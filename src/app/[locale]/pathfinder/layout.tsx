@@ -1,13 +1,12 @@
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import LearnSubnav from '@/components/learn/LearnSubnav';
+import LearnShell from '@/components/learn/LearnShell';
 
 export default function PathfinderLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-black text-white">
       <Header />
-      <LearnSubnav />
-      <div className="relative isolate overflow-hidden">
+      <div className="relative isolate overflow-clip">
         <div
           aria-hidden="true"
           data-focus-decor
@@ -17,7 +16,7 @@ export default function PathfinderLayout({ children }: { children: React.ReactNo
               'radial-gradient(circle at 18% 24%, var(--site-glow-deep), transparent 38%), radial-gradient(circle at 82% 12%, var(--site-glow-accent), transparent 34%)',
           }}
         />
-        <div className="min-w-0">{children}</div>
+        <LearnShell>{children}</LearnShell>
       </div>
       <Footer />
     </div>

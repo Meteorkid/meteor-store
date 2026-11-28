@@ -7,16 +7,17 @@ describe('学习与机会栏目归位', () => {
     ['/pathfinder/opportunities', 'discover'],
     ['/pathfinder/items/item-1', 'discover'],
     ['/pathfinder/topics', 'discover'],
+    ['/pathfinder/topics/ai', 'discover'],
     ['/pathfinder/organizations/example', 'discover'],
     ['/pathfinder/weekly', 'discover'],
+    ['/pathfinder/directions/backend', 'discover'],
+    ['/pathfinder/plan', 'workbench'],
+    ['/pathfinder/saved', 'saved'],
     ['/study', 'workbench'],
     ['/study/courses', 'workbench'],
     ['/study/ielts', 'workbench'],
-    ['/study/ielts/listening', 'listening'],
-    ['/study/ielts/listening/part-1', 'listening'],
-    ['/pathfinder/directions/backend', 'directions'],
-    ['/pathfinder/plan', 'plan'],
-    ['/pathfinder/saved', 'saved'],
+    ['/study/ielts/listening', 'workbench'],
+    ['/study/ielts/listening/part-1', 'workbench'],
     ['/masters', 'applications'],
     ['/phd', 'applications'],
     ['/zh/products', null],
@@ -24,22 +25,32 @@ describe('学习与机会栏目归位', () => {
     expect(learnPrimaryForPath(pathname)).toBe(expected);
   });
 
-  it('发现下的二级分类只保留聚合信息的三项', () => {
-    expect(learnSecondaryFor('discover').map(item => item.key)).toEqual(['opportunities', 'topics', 'weekly']);
+  it('发现把机会库、学习方向、主题与机构、本周收在同一栏', () => {
+    expect(learnSecondaryFor('discover').map(item => item.key)).toEqual([
+      'overview', 'opportunities', 'directions', 'topics', 'weekly',
+    ]);
   });
 
-  it('工作台下不再重复雅思听力，写作归工作台', () => {
-    expect(learnSecondaryFor('workbench').map(item => item.key)).toEqual(['courses', 'algorithms', 'writing', 'vocabulary']);
+  it('工作台把学习计划、课程、算法、雅思听写与生词本收在同一栏', () => {
+    expect(learnSecondaryFor('workbench').map(item => item.key)).toEqual([
+      'overview', 'plan', 'courses', 'algorithms', 'listening', 'writing', 'vocabulary',
+    ]);
+  });
+
+  it('申请日历与我的收藏没有下一级栏目', () => {
+    expect(learnSecondaryFor('applications')).toEqual([]);
+    expect(learnSecondaryFor('saved')).toEqual([]);
+  });
+
+  it('详情页归属对应下一级栏目', () => {
+    expect(learnSecondaryActive('/pathfinder', 'overview')).toBe(true);
+    expect(learnSecondaryActive('/study', 'overview')).toBe(true);
+    expect(learnSecondaryActive('/pathfinder/items/item-1', 'opportunities')).toBe(true);
+    expect(learnSecondaryActive('/pathfinder/directions/ai', 'directions')).toBe(true);
+    expect(learnSecondaryActive('/pathfinder/organizations/acme', 'topics')).toBe(true);
+    expect(learnSecondaryActive('/pathfinder/plan', 'plan')).toBe(true);
+    expect(learnSecondaryActive('/study/ielts/listening/part-1', 'listening')).toBe(true);
     expect(learnSecondaryActive('/study/ielts/listening/part-1', 'writing')).toBe(false);
     expect(learnSecondaryActive('/study/ielts', 'writing')).toBe(true);
-  });
-
-  it('详情页归属对应二级栏目', () => {
-    expect(learnSecondaryActive('/pathfinder/items/item-1', 'opportunities')).toBe(true);
-    expect(learnSecondaryActive('/pathfinder/organizations/acme', 'topics')).toBe(true);
-  });
-
-  it('申请日历不再生成与页面内部 Tab 重复的二级条目', () => {
-    expect(learnSecondaryFor('applications')).toEqual([]);
   });
 });

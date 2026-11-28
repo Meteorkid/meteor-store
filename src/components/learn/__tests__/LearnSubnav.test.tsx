@@ -17,10 +17,21 @@ function render(pathname: string) {
   return renderToStaticMarkup(<LearnSubnav />);
 }
 
-describe('学习与机会统一栏目条', () => {
-  it('发现页把机会库、主题与机构、本周收在第二级', () => {
+describe('学习与机会一级栏目条', () => {
+  it('一级只有发现、学习工作台、申请日历、我的收藏', () => {
+    const html = render('/masters');
+    for (const href of ['/pathfinder', '/study', '/masters', '/pathfinder/saved']) {
+      expect(html).toContain(`href="${href}"`);
+    }
+    for (const removed of ['/study/ielts/listening', '/pathfinder/directions/ai', '/pathfinder/plan']) {
+      expect(html).not.toContain(`href="${removed}"`);
+    }
+  });
+
+  it('发现页把机会库、学习方向、主题与机构、本周收进折叠的下一级', () => {
     const html = render('/pathfinder/opportunities');
     expect(html).toContain('href="/pathfinder/opportunities"');
+    expect(html).toContain('href="/pathfinder/directions/ai"');
     expect(html).toContain('href="/pathfinder/topics"');
     expect(html).toContain('href="/pathfinder/weekly"');
     expect(html).toContain('aria-label="secondaryAria"');
@@ -29,36 +40,19 @@ describe('学习与机会统一栏目条', () => {
     expect(html).not.toContain('href="/study/courses"');
   });
 
-  it('学习工作台不再平铺所有学习页，课程、算法、写作、生词本归到第二级', () => {
-    const html = render('/study/courses');
-    expect(html).toContain('href="/study/courses"');
-    expect(html).toContain('href="/study/algorithms"');
-    expect(html).toContain('href="/study/ielts"');
-    expect(html).toContain('href="/study/vocabulary"');
-    expect(html).not.toContain('href="/pathfinder/opportunities"');
-    expect((html.match(/aria-current="true"/g) ?? [])).toHaveLength(1);
-    expect((html.match(/aria-current="page"/g) ?? [])).toHaveLength(1);
-  });
-
-  it('雅思听力是一级入口，不再被工作台或写作吞掉', () => {
+  it('雅思听力收在学习工作台下，不再占一级', () => {
     const html = render('/study/ielts/listening');
     expect((html.match(/aria-current="true"/g) ?? [])).toHaveLength(1);
-    expect(html).not.toContain('aria-label="secondaryAria"');
-    expect(html).not.toContain('aria-current="page"');
+    expect(html).toContain('href="/study/ielts/listening"');
+    expect(html).toContain('href="/study/ielts"');
+    expect(html).toContain('aria-label="secondaryAria"');
   });
 
-  it('申请日历只保留一级入口，不与日历页内部的硕士/博士 Tab 重复', () => {
+  it('申请日历没有下一级，保留页面内部的硕士/博士 Tab', () => {
     const html = render('/masters');
     expect(html).toContain('href="/masters"');
     expect(html).toContain('aria-current="true"');
     expect(html).not.toContain('aria-label="secondaryAria"');
     expect(html).not.toContain('href="/phd"');
-  });
-
-  it('一级导航包含七个有区别的目的地', () => {
-    const html = render('/pathfinder');
-    for (const href of ['/pathfinder', '/study', '/study/ielts/listening', '/pathfinder/directions/ai', '/pathfinder/plan', '/masters', '/pathfinder/saved']) {
-      expect(html).toContain(`href="${href}"`);
-    }
   });
 });

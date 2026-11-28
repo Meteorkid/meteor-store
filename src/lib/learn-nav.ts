@@ -1,23 +1,34 @@
-export type LearnPrimaryKey = 'discover' | 'workbench' | 'listening' | 'directions' | 'plan' | 'applications' | 'saved';
-export type LearnSecondaryKey = 'opportunities' | 'topics' | 'weekly' | 'courses' | 'algorithms' | 'writing' | 'vocabulary';
+export type LearnPrimaryKey = 'discover' | 'workbench' | 'applications' | 'saved';
+export type LearnSecondaryKey =
+  | 'overview'
+  | 'opportunities'
+  | 'directions'
+  | 'topics'
+  | 'weekly'
+  | 'plan'
+  | 'courses'
+  | 'algorithms'
+  | 'listening'
+  | 'writing'
+  | 'vocabulary';
 
+/**
+ * 一级只保留真正不同的目的地。
+ * 机会库、学习方向、主题与机构、本周都属于「发现」；课程、算法、雅思、生词本、
+ * 学习计划都属于「学习工作台」。它们的下一级放在左侧竖栏，不再横向叠加第三层。
+ */
 export const LEARN_PRIMARY: readonly { key: LearnPrimaryKey; href: string }[] = [
   { key: 'discover', href: '/pathfinder' },
   { key: 'workbench', href: '/study' },
-  { key: 'listening', href: '/study/ielts/listening' },
-  { key: 'directions', href: '/pathfinder/directions/ai' },
-  { key: 'plan', href: '/pathfinder/plan' },
   { key: 'applications', href: '/masters' },
   { key: 'saved', href: '/pathfinder/saved' },
 ];
 
-/** 一级入口按最长语义前缀归位；听力必须先于学习工作台判断。 */
 export function learnPrimaryForPath(pathname: string): LearnPrimaryKey | null {
-  if (/^\/study\/ielts\/listening(?:\/|$)/.test(pathname)) return 'listening';
-  if (/^\/pathfinder\/directions(?:\/|$)/.test(pathname)) return 'directions';
-  if (/^\/pathfinder\/plan(?:\/|$)/.test(pathname)) return 'plan';
   if (/^\/pathfinder\/saved(?:\/|$)/.test(pathname)) return 'saved';
   if (/^\/(?:masters|phd)(?:\/|$)/.test(pathname)) return 'applications';
+  // 学习计划虽然是 /pathfinder 路径，但功能属于学习工作台。
+  if (/^\/pathfinder\/plan(?:\/|$)/.test(pathname)) return 'workbench';
   if (/^\/study(?:\/|$)/.test(pathname)) return 'workbench';
   if (/^\/pathfinder(?:\/|$)/.test(pathname)) return 'discover';
   return null;
@@ -25,20 +36,22 @@ export function learnPrimaryForPath(pathname: string): LearnPrimaryKey | null {
 
 const SECONDARY: Record<LearnPrimaryKey, readonly { key: LearnSecondaryKey; href: string }[]> = {
   discover: [
+    { key: 'overview', href: '/pathfinder' },
     { key: 'opportunities', href: '/pathfinder/opportunities' },
+    { key: 'directions', href: '/pathfinder/directions/ai' },
     { key: 'topics', href: '/pathfinder/topics' },
     { key: 'weekly', href: '/pathfinder/weekly' },
   ],
   workbench: [
+    { key: 'overview', href: '/study' },
+    { key: 'plan', href: '/pathfinder/plan' },
     { key: 'courses', href: '/study/courses' },
     { key: 'algorithms', href: '/study/algorithms' },
+    { key: 'listening', href: '/study/ielts/listening' },
     { key: 'writing', href: '/study/ielts' },
     { key: 'vocabulary', href: '/study/vocabulary' },
   ],
   applications: [],
-  listening: [],
-  directions: [],
-  plan: [],
   saved: [],
 };
 
@@ -46,19 +59,27 @@ export function learnSecondaryFor(primary: LearnPrimaryKey | null) {
   return primary ? SECONDARY[primary] : [];
 }
 
-/** 二级条目的高亮：详情页也要归属到对应栏目，但写作不能吞掉听力。 */
+/** 左侧竖栏的高亮：详情页也归到对应栏目，写作不能吞掉听力。 */
 export function learnSecondaryActive(pathname: string, key: LearnSecondaryKey): boolean {
   switch (key) {
+    case 'overview':
+      return pathname === '/pathfinder' || pathname === '/study';
     case 'opportunities':
       return /^\/pathfinder\/(?:opportunities|items)(?:\/|$)/.test(pathname);
+    case 'directions':
+      return /^\/pathfinder\/directions(?:\/|$)/.test(pathname);
     case 'topics':
       return /^\/pathfinder\/(?:topics|organizations)(?:\/|$)/.test(pathname);
     case 'weekly':
       return /^\/pathfinder\/weekly(?:\/|$)/.test(pathname);
+    case 'plan':
+      return /^\/pathfinder\/plan(?:\/|$)/.test(pathname);
     case 'courses':
       return /^\/study\/courses(?:\/|$)/.test(pathname);
     case 'algorithms':
       return /^\/study\/algorithms(?:\/|$)/.test(pathname);
+    case 'listening':
+      return /^\/study\/ielts\/listening(?:\/|$)/.test(pathname);
     case 'writing':
       return /^\/study\/ielts(?:\/|$)/.test(pathname) && !/^\/study\/ielts\/listening(?:\/|$)/.test(pathname);
     case 'vocabulary':
