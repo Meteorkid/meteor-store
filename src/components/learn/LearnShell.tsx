@@ -1,23 +1,25 @@
 'use client';
 
+import { useSearchParams } from 'next/navigation';
 import { usePathname } from '@/i18n/navigation';
 import { learnPrimaryForPath, learnSecondaryFor } from '@/lib/learn-nav';
 import LearnSubnav from './LearnSubnav';
 import LearnSidebar from './LearnSidebar';
 
 /**
- * 一级栏条 + 桌面左侧下一级栏。没有下一级栏目（申请日历、我的收藏）时直接渲染
- * 页面内容，不留下空侧栏。桌面以下由 LearnSubnav 自带的折叠菜单接管子栏目。
+ * 一级栏条 + 宽屏左侧下一级栏。没有下一级栏目（我的收藏）时直接渲染页面内容，
+ * 不留下空侧栏。窄屏由 LearnSubnav 自带的竖向折叠菜单接管子栏目。
  */
 export default function LearnShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const year = useSearchParams().get('year');
   const primary = learnPrimaryForPath(pathname);
   const secondary = learnSecondaryFor(primary);
 
   if (!primary || secondary.length === 0) {
     return (
       <>
-        <LearnSubnav />
+        <LearnSubnav year={year} />
         {children}
       </>
     );
@@ -25,10 +27,10 @@ export default function LearnShell({ children }: { children: React.ReactNode }) 
 
   return (
     <>
-      <LearnSubnav />
-      <div className="xl:mx-auto xl:w-full xl:max-w-7xl xl:px-4">
-        <div className="xl:grid xl:grid-cols-[184px_minmax(0,1fr)] xl:gap-4">
-          <LearnSidebar primary={primary} secondary={secondary} />
+      <LearnSubnav year={year} />
+      <div className="md:mx-auto md:w-full md:max-w-7xl md:px-4">
+        <div className="md:grid md:grid-cols-[160px_minmax(0,1fr)] md:gap-3 lg:grid-cols-[168px_minmax(0,1fr)] lg:gap-4 xl:grid-cols-[184px_minmax(0,1fr)]">
+          <LearnSidebar primary={primary} secondary={secondary} year={year} />
           <div className="min-w-0">{children}</div>
         </div>
       </div>

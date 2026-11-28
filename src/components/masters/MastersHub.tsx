@@ -28,6 +28,8 @@ export interface MastersHubProps {
   watchesFailed?: boolean;
   /** 上方图表初始显示方式；申请列表始终保留。 */
   initialCalendarMode?: 'calendar' | 'timeline';
+  /** 左侧竖栏已经提供硕士/博士切换时，隐藏页面内的同名 Tab。 */
+  hideKindSwitch?: boolean;
 }
 
 function subscribeClock(listener: () => void) {
@@ -49,7 +51,7 @@ export default function MastersHub(props: MastersHubProps) {
   return <MastersHubForIdentity key={`${props.kind ?? 'masters'}:${identity === null ? 'guest' : `user:${identity}`}:${props.year}`} {...props} activeUserId={identity} />;
 }
 
-function MastersHubForIdentity({ kind = 'masters', year, nowIso, rounds, userId, activeUserId, initialWatches, watchedRounds, loadFailed = false, watchesFailed = false, initialCalendarMode = 'calendar' }: MastersHubProps & { activeUserId: string | null }) {
+function MastersHubForIdentity({ kind = 'masters', year, nowIso, rounds, userId, activeUserId, initialWatches, watchedRounds, loadFailed = false, watchesFailed = false, initialCalendarMode = 'calendar', hideKindSwitch = false }: MastersHubProps & { activeUserId: string | null }) {
   const locale = useLocale() === 'en' ? 'en' : 'zh';
   const config = admissionsConfig[kind];
   const copy = (kind === 'phd' ? phdText : mastersText)[locale];
@@ -183,9 +185,11 @@ function MastersHubForIdentity({ kind = 'masters', year, nowIso, rounds, userId,
       <header className="border-b border-white/10 pb-5">
         <Link href="/daily" className="inline-flex min-h-10 items-center t-footnote text-violet-200">← {locale === 'zh' ? '每日一新' : 'Daily Fresh'}</Link>
         <p className="mt-2 t-eyebrow text-violet-300">{config.eyebrow}</p>
-        <nav aria-label={locale === 'zh' ? '申请学位' : 'Application degree'} className="mt-3 flex gap-3">
-          {(['masters', 'phd'] as const).map(value => <Link key={value} href={`${admissionsConfig[value].href}?year=${year}`} aria-current={kind === value ? 'page' : undefined} className={`inline-flex min-h-11 items-center border-b-2 px-2 text-sm ${kind === value ? 'border-violet-300 text-violet-100' : 'border-transparent text-white/60'}`}>{admissionsConfig[value].label[locale]}</Link>)}
-        </nav>
+        {!hideKindSwitch && (
+          <nav aria-label={locale === 'zh' ? '申请学位' : 'Application degree'} className="mt-3 flex gap-3">
+            {(['masters', 'phd'] as const).map(value => <Link key={value} href={`${admissionsConfig[value].href}?year=${year}`} aria-current={kind === value ? 'page' : undefined} className={`inline-flex min-h-11 items-center border-b-2 px-2 text-sm ${kind === value ? 'border-violet-300 text-violet-100' : 'border-transparent text-white/60'}`}>{admissionsConfig[value].label[locale]}</Link>)}
+          </nav>
+        )}
         <h1 className="mt-3 t-title-1 text-white">{copy.title}</h1>
         <p className="mt-2 t-footnote text-white/70">{copy.description}</p>
         <SourceLanguageNote locale={locale} />

@@ -48,11 +48,12 @@ describe('学习与机会一级栏目条', () => {
     expect(html).toContain('aria-label="secondaryAria"');
   });
 
-  it('申请日历没有下一级，保留页面内部的硕士/博士 Tab', () => {
+  it('申请日历把硕士/博士收进下一级，不再只靠页面内部 Tab', () => {
     const html = render('/masters');
     expect(html).toContain('href="/masters"');
-    expect(html).toContain('aria-current="true"');
-    expect(html).not.toContain('aria-label="secondaryAria"');
-    expect(html).not.toContain('href="/phd"');
+    expect(html).toContain('href="/phd"');
+    expect(html).toContain('aria-label="secondaryAria"');
+    expect((html.match(/aria-current="true"/g) ?? [])).toHaveLength(1);
+    expect((html.match(/aria-current="page"/g) ?? [])).toHaveLength(1);
   });
 });

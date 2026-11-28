@@ -37,8 +37,8 @@ describe('学习与机会栏目归位', () => {
     ]);
   });
 
-  it('申请日历与我的收藏没有下一级栏目', () => {
-    expect(learnSecondaryFor('applications')).toEqual([]);
+  it('申请日历把硕士与博士收在左侧竖栏，我的收藏没有下一级', () => {
+    expect(learnSecondaryFor('applications').map(item => item.key)).toEqual(['masters', 'phd']);
     expect(learnSecondaryFor('saved')).toEqual([]);
   });
 
@@ -52,5 +52,8 @@ describe('学习与机会栏目归位', () => {
     expect(learnSecondaryActive('/study/ielts/listening/part-1', 'listening')).toBe(true);
     expect(learnSecondaryActive('/study/ielts/listening/part-1', 'writing')).toBe(false);
     expect(learnSecondaryActive('/study/ielts', 'writing')).toBe(true);
+    expect(learnSecondaryActive('/masters', 'masters')).toBe(true);
+    expect(learnSecondaryActive('/phd', 'phd')).toBe(true);
+    expect(learnSecondaryActive('/masters', 'phd')).toBe(false);
   });
 });

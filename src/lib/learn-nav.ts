@@ -10,7 +10,9 @@ export type LearnSecondaryKey =
   | 'algorithms'
   | 'listening'
   | 'writing'
-  | 'vocabulary';
+  | 'vocabulary'
+  | 'masters'
+  | 'phd';
 
 /**
  * 一级只保留真正不同的目的地。
@@ -51,7 +53,10 @@ const SECONDARY: Record<LearnPrimaryKey, readonly { key: LearnSecondaryKey; href
     { key: 'writing', href: '/study/ielts' },
     { key: 'vocabulary', href: '/study/vocabulary' },
   ],
-  applications: [],
+  applications: [
+    { key: 'masters', href: '/masters' },
+    { key: 'phd', href: '/phd' },
+  ],
   saved: [],
 };
 
@@ -84,5 +89,9 @@ export function learnSecondaryActive(pathname: string, key: LearnSecondaryKey): 
       return /^\/study\/ielts(?:\/|$)/.test(pathname) && !/^\/study\/ielts\/listening(?:\/|$)/.test(pathname);
     case 'vocabulary':
       return /^\/study\/vocabulary(?:\/|$)/.test(pathname);
+    case 'masters':
+      return /^\/masters(?:\/|$)/.test(pathname);
+    case 'phd':
+      return /^\/phd(?:\/|$)/.test(pathname);
   }
 }

@@ -9,15 +9,19 @@ import { LEARN_PRIMARY, learnPrimaryForPath, learnSecondaryActive, learnSecondar
  *
  * 一级只保留四个真正不同的目的地：发现、学习工作台、申请日历、我的收藏。
  * 机会库 / 学习方向 / 主题与机构 / 本周属于「发现」，课程 / 算法 / 雅思 / 生词本 /
- * 学习计划属于「学习工作台」。这些下一级在桌面端放到左侧竖栏，不再横向叠第二行；
- * 桌面以下用当前栏目的折叠菜单，避免三层栏条压在一起。
+ * 学习计划属于「学习工作台」。这些下一级在平板与桌面端放到左侧竖栏，不再横向叠第二行；
+ * 更窄的屏幕用当前栏目的竖向折叠菜单，避免三层栏条压在一起。
  */
-export default function LearnSubnav() {
+export default function LearnSubnav({ year }: { year?: string | null }) {
   const pathname = usePathname();
   const t = useTranslations('PathfinderHub.navigation');
   const primary = learnPrimaryForPath(pathname);
   const secondary = learnSecondaryFor(primary);
   const activeSecondary = secondary.find(item => learnSecondaryActive(pathname, item.key));
+  const hrefFor = (href: string, key: string) =>
+    year && (key === 'applications' || key === 'masters' || key === 'phd')
+      ? `${href}?year=${encodeURIComponent(year)}`
+      : href;
 
   return (
     <nav aria-label={t('ariaLabel')} data-study-subnav className="border-b border-white/10 bg-black/60 backdrop-blur-md">
@@ -28,7 +32,7 @@ export default function LearnSubnav() {
             return (
               <Link
                 key={item.key}
-                href={item.href}
+                href={hrefFor(item.href, item.key)}
                 aria-current={active ? 'true' : undefined}
                 className={`relative inline-flex min-h-12 shrink-0 items-center px-3 text-sm transition-colors duration-200 after:absolute after:inset-x-3 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-violet-300 after:transition-transform after:duration-200 sm:px-3.5 ${
                   active
@@ -44,7 +48,7 @@ export default function LearnSubnav() {
       </div>
 
       {primary && secondary.length > 0 && (
-        <details className="group border-t border-white/[0.06] bg-white/[0.02] xl:hidden">
+        <details className="group border-t border-white/[0.06] bg-white/[0.02] md:hidden">
           <summary className="mx-auto flex min-h-11 w-full max-w-7xl cursor-pointer list-none items-center gap-2 px-4 t-footnote text-white/55 [&::-webkit-details-marker]:hidden">
             <span className="t-eyebrow text-white/40">{t(primary)}</span>
             <span aria-hidden="true" className="h-3 w-px bg-white/15" />
@@ -53,13 +57,13 @@ export default function LearnSubnav() {
               <path d="M5.5 8 10 12.5 14.5 8" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
             </svg>
           </summary>
-          <div role="group" aria-label={t('secondaryAria')} className="mx-auto grid w-full max-w-7xl grid-cols-2 gap-1 px-4 pb-3 pt-1 sm:grid-cols-3">
+          <div role="group" aria-label={t('secondaryAria')} className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-1 px-4 pb-3 pt-1 sm:grid-cols-2">
             {secondary.map(item => {
               const active = learnSecondaryActive(pathname, item.key);
               return (
                 <Link
                   key={item.key}
-                  href={item.href}
+                  href={hrefFor(item.href, item.key)}
                   aria-current={active ? 'page' : undefined}
                   className={`inline-flex min-h-10 items-center rounded-lg px-3 text-sm transition-colors ${
                     active ? 'bg-white/10 font-semibold text-white' : 'text-white/55 hover:bg-white/[0.05] hover:text-white/80'

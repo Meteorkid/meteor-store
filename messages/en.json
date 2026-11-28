@@ -2031,7 +2031,10 @@
       "courses": "Courses & GPA",
       "algorithms": "Algorithm practice",
       "writing": "IELTS writing",
-      "vocabulary": "Vocabulary"
+      "vocabulary": "Vocabulary",
+      "masters": "Master’s",
+      "phd": "PhD"
+
     },
     "discover": {
       "metaTitle": "Meteor Pathfinder · Trusted learning and opportunity guide",

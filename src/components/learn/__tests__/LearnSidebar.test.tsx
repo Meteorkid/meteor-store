@@ -13,9 +13,9 @@ vi.mock('@/i18n/navigation', () => ({
 
 import LearnSidebar from '../LearnSidebar';
 
-function render(pathname: string, primary: 'discover' | 'workbench') {
+function render(pathname: string, primary: 'discover' | 'workbench' | 'applications', year?: string) {
   state.pathname = pathname;
-  return renderToStaticMarkup(<LearnSidebar primary={primary} secondary={learnSecondaryFor(primary)} />);
+  return renderToStaticMarkup(<LearnSidebar primary={primary} secondary={learnSecondaryFor(primary)} year={year} />);
 }
 
 describe('左侧下一级栏目', () => {
@@ -25,6 +25,13 @@ describe('左侧下一级栏目', () => {
       expect(html).toContain(`href="${href}"`);
     }
     expect(html).toContain('aria-label="secondaryAria"');
+    expect((html.match(/aria-current="page"/g) ?? [])).toHaveLength(1);
+  });
+
+  it('申请日历竖栏把硕士/博士竖排，并保留所选入学年', () => {
+    const html = render('/masters', 'applications', '2028');
+    expect(html).toContain('href="/masters?year=2028"');
+    expect(html).toContain('href="/phd?year=2028"');
     expect((html.match(/aria-current="page"/g) ?? [])).toHaveLength(1);
   });
 
