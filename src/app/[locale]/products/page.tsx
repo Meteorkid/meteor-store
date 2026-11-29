@@ -3,9 +3,9 @@ import { getTranslations } from 'next-intl/server';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ProductCard from '@/components/ProductCard';
+import ProductsSubnav from '@/components/products/ProductsSubnav';
 import PassOwnedBadge from '@/components/PassOwnedBadge';
 import CelestialField from '@/components/CelestialField';
-import { SectionMasthead, SectionTabs } from '@/components/section/SectionPage';
 import { products, localizeProduct } from '@/data/products';
 import { flagshipProductIds, selectLabProducts, selectProductLine } from '@/data/product-tracks';
 import { FOUR_SYMBOLS } from '@/data/celestial';
@@ -58,51 +58,24 @@ export default async function ProductsPage({ params }: Props) {
             className="pointer-events-none absolute left-1/2 top-0 h-[480px] w-[820px] -translate-x-1/2 -translate-y-1/3 rounded-full blur-3xl"
             style={{ background: `radial-gradient(circle, rgb(${lineAccent.rgb} / 0.10) 0%, transparent 70%)` }}
           />
-          <SectionMasthead
-            className="relative z-10"
-            accent={lineAccent.rgb}
-            eyebrow={t('eyebrow')}
-            title={t('title')}
-            description={t('description')}
-            actions={(
-              <>
-                <a href="#core" className="inline-flex min-h-11 items-center rounded-xl bg-white px-5 text-sm font-semibold text-black transition-colors hover:bg-white/85">
-                  {t('browseLine')}
-                </a>
-                <a href="#lab" className="inline-flex min-h-11 items-center rounded-xl border border-white/15 bg-white/[0.04] px-5 text-sm font-semibold text-white transition-colors hover:bg-white/[0.08]">
-                  {t('browseLab')}
-                </a>
-              </>
-            )}
-            aside={(
-              <div className="glass-card rounded-2xl p-5">
-                <p className="t-eyebrow text-white/60">{t('productMix')}</p>
-                <div className="mt-4 grid grid-cols-2 gap-3">
-                  <div>
-                    <strong className="block t-title-3 tabular-nums text-white">{line.length}</strong>
-                    <span className="t-footnote text-white/50">{t('navLine')}</span>
-                  </div>
-                  <div>
-                    <strong className="block t-title-3 tabular-nums text-white">{lab.length}</strong>
-                    <span className="t-footnote text-white/50">{t('navLab')}</span>
-                  </div>
+          <header className="relative z-10">
+            <div className="mx-auto w-full max-w-7xl px-4 pb-1 pt-8 md:pt-10">
+              <div className="flex flex-col gap-3 lg:flex-row lg:items-baseline lg:justify-between lg:gap-8">
+                <div className="flex min-w-0 flex-wrap items-baseline gap-x-4 gap-y-1">
+                  <h1 className="t-title-2 text-white">{t('title')}</h1>
+                  <p className="t-footnote max-w-xl text-white/55">{t('description')}</p>
                 </div>
-                <p className="mt-4 border-t border-white/10 pt-3 t-footnote text-pretty text-white/55">
-                  {t('inventoryNote', { total: all.length, free: funnel.length })}
+                <p className="t-footnote shrink-0 text-pretty text-white/40">
+                  <span className="mr-1.5 text-white/55">{t('productMix')}</span>
+                  {t('inventoryLine', { total: all.length, line: line.length, free: funnel.length, lab: lab.length })}
                 </p>
               </div>
-            )}
-          />
+            </div>
+          </header>
 
-          <SectionTabs
-            className="relative z-10 bg-black/20 backdrop-blur-sm"
+          <ProductsSubnav
             ariaLabel={t('sectionNav')}
-            accent={lineAccent.rgb}
-            items={[
-              { href: '#core', label: t('navLine'), active: true, count: line.length },
-              { href: '#free', label: t('groupFree'), count: funnel.length },
-              { href: '#lab', label: t('navLab'), count: lab.length },
-            ]}
+            items={[...line, ...lab].map((product) => ({ id: product.id, name: product.name }))}
           />
         </div>
 
@@ -111,7 +84,7 @@ export default async function ProductsPage({ params }: Props) {
         </div>
 
         {/* ── 主线工具 ── */}
-        <section id="core" className="relative scroll-mt-24 pb-12 pt-10 md:pb-16 md:pt-14">
+        <section id="core" className="relative scroll-mt-24 pb-10 pt-8 md:pb-12 md:pt-10">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 top-0 h-px"
@@ -126,9 +99,11 @@ export default async function ProductsPage({ params }: Props) {
             />
 
             <GroupLabel text={t('groupCore')} rgb={lineAccent.rgb} />
-            <div className="mb-12 grid grid-cols-1 gap-7 md:grid-cols-2">
+            <div className="mb-10 grid grid-cols-1 gap-7 md:grid-cols-2">
               {flagship.map((product) => (
-                <ProductCard key={product.id} product={product} priority locale={locale as Locale} />
+                <div key={product.id} id={product.id} className="scroll-mt-28">
+                  <ProductCard product={product} priority locale={locale as Locale} />
+                </div>
               ))}
             </div>
 
@@ -136,7 +111,9 @@ export default async function ProductsPage({ params }: Props) {
               <GroupLabel text={t('groupFree')} rgb={lineAccent.rgb} note={t('groupFreeNote')} />
               <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
                 {funnel.map((product) => (
-                  <ProductCard key={product.id} product={product} locale={locale as Locale} />
+                  <div key={product.id} id={product.id} className="scroll-mt-28">
+                    <ProductCard product={product} locale={locale as Locale} />
+                  </div>
                 ))}
               </div>
             </section>
@@ -158,7 +135,7 @@ export default async function ProductsPage({ params }: Props) {
         </div>
 
         {/* ── 实验室 ── */}
-        <section id="lab" className="relative scroll-mt-24 overflow-hidden py-14 md:py-20">
+        <section id="lab" className="relative scroll-mt-24 overflow-hidden py-10 md:py-14">
           <CelestialField seed="lab-black-tortoise" rgb={labAccent.rgb} className="products-atlas-field" />
           <div className="mx-auto w-full max-w-7xl px-4">
             <SectionHeading
@@ -169,7 +146,9 @@ export default async function ProductsPage({ params }: Props) {
             />
             <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
               {lab.map((product) => (
-                <ProductCard key={product.id} product={product} locale={locale as Locale} />
+                <div key={product.id} id={product.id} className="scroll-mt-28">
+                  <ProductCard product={product} locale={locale as Locale} />
+                </div>
               ))}
             </div>
           </div>
@@ -184,14 +163,14 @@ export default async function ProductsPage({ params }: Props) {
 /** 分区标题：眉标写产品分组，正标题下压一条同色细线 */
 function SectionHeading({ label, rgb, title, note }: { label: string; rgb: string; title: string; note: string }) {
   return (
-    <div className="mb-10 max-w-3xl">
-      <p className="t-eyebrow mb-4 flex items-center gap-2.5 uppercase" style={{ color: `rgb(${rgb} / 0.95)` }}>
+    <div className="mb-7 max-w-3xl">
+      <p className="t-eyebrow mb-2.5 flex items-center gap-2.5 uppercase" style={{ color: `rgb(${rgb} / 0.95)` }}>
         <span aria-hidden="true" className="h-px w-6" style={{ background: `rgb(${rgb} / 0.7)` }} />
         {label}
       </p>
-      <h2 className="t-title-1 mb-3 text-balance text-white">{title}</h2>
-      <div aria-hidden="true" className="mb-4 h-px w-16" style={{ background: `rgb(${rgb} / 0.45)` }} />
-      <p className="t-body max-w-2xl text-pretty text-white/60">{note}</p>
+      <h2 className="t-title-2 mb-2.5 text-balance text-white">{title}</h2>
+      <div aria-hidden="true" className="mb-3 h-px w-12" style={{ background: `rgb(${rgb} / 0.45)` }} />
+      <p className="max-w-2xl text-pretty text-sm leading-relaxed text-white/55">{note}</p>
     </div>
   );
 }
@@ -199,7 +178,7 @@ function SectionHeading({ label, rgb, title, note }: { label: string; rgb: strin
 /** 组标题：一颗小星 + 标签，比 h3 更轻，用来分「核心 / 免费」两组 */
 function GroupLabel({ text, rgb, note }: { text: string; rgb: string; note?: string }) {
   return (
-    <div className="mb-5">
+    <div className="mb-4">
       <h3 className="t-title-4 flex items-center gap-2.5 text-white/85">
         <span
           aria-hidden="true"

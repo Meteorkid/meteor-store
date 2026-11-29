@@ -370,14 +370,11 @@
     "labTitle": "实验室",
     "trialAvailable": "在线试用 · Beta",
     "freeLifetimeClaim": "限时免费领取永久授权",
-    "eyebrow": "作品 / PRODUCTS",
-    "browseLine": "浏览主线工具",
-    "browseLab": "进入实验室",
-    "sectionNav": "产品分区",
+    "sectionNav": "作品索引",
     "navLine": "主线工具",
     "navLab": "实验室",
     "productMix": "作品构成",
-    "inventoryNote": "共 {total} 件；免费入口 {free} 件。"
+    "inventoryLine": "主线 {line} · 免费 {free} · 实验室 {lab} · 共 {total} 件"
   },
   "BlogPage": {
     "title": "博客",

@@ -1,0 +1,93 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+
+export interface ProductsSubnavItem {
+  id: string;
+  name: string;
+}
+
+/**
+ * 作品页的二级导航：把 13 件作品的名字直接铺成一条液态玻璃索引。
+ *
+ * 和「学习与机会」的二级条同一个形制（glass + rounded-2xl + 内层胶囊），
+ * 但这里不切页，而是跳到同页对应的产品卡：点一次就知道「有哪些作品」，
+ * 也顺手完成定位。当前作品按滚动位置高亮，滚动条里的激活项会自动露出来。
+ */
+export default function ProductsSubnav({
+  items,
+  ariaLabel,
+}: {
+  items: ProductsSubnavItem[];
+  ariaLabel: string;
+}) {
+  const [active, setActive] = useState(items[0]?.id ?? '');
+  const boxRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const probe = window.scrollY + 170;
+      let current = items[0]?.id ?? '';
+      for (const item of items) {
+        const el = document.getElementById(item.id);
+        if (el && el.getBoundingClientRect().top + window.scrollY <= probe) current = item.id;
+      }
+      setActive(current);
+    };
+
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [items]);
+
+  // 激活项在窄屏上可能滚出横向可视区，随手把它带回来（只动容器自身，不滚整页）
+  useEffect(() => {
+    const box = boxRef.current;
+    const link = box?.querySelector<HTMLElement>(`[data-product-link="${active}"]`);
+    if (!box || !link) return;
+    const boxRect = box.getBoundingClientRect();
+    const linkRect = link.getBoundingClientRect();
+    if (linkRect.left < boxRect.left) box.scrollLeft -= boxRect.left - linkRect.left + 8;
+    else if (linkRect.right > boxRect.right) box.scrollLeft += linkRect.right - boxRect.right + 8;
+  }, [active]);
+
+  if (items.length === 0) return null;
+
+  return (
+    <nav
+      aria-label={ariaLabel}
+      data-products-subnav
+      className="relative z-20 mx-auto w-full max-w-7xl px-4 pb-5 pt-4 md:pt-5"
+    >
+      <div className="glass inline-flex max-w-full rounded-2xl p-1.5">
+        <div
+          ref={boxRef}
+          className="flex min-w-0 items-center overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [mask-image:linear-gradient(90deg,#000_0,#000_calc(100%_-_32px),transparent)] xl:[mask-image:none]"
+        >
+          {items.map(item => {
+            const current = active === item.id;
+            return (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                data-product-link={item.id}
+                aria-current={current ? 'true' : undefined}
+                className={`inline-flex min-h-9 shrink-0 items-center rounded-xl px-2 text-[13px] transition-colors duration-200 ${
+                  current
+                    ? 'bg-white/[0.12] font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]'
+                    : 'text-white/55 hover:bg-white/[0.05] hover:text-white/85'
+                }`}
+              >
+                {item.name}
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </nav>
+  );
+}

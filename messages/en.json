@@ -370,14 +370,11 @@
     "labTitle": "The Lab",
     "trialAvailable": "Online trial · Beta",
     "freeLifetimeClaim": "Free lifetime license for a limited time",
-    "eyebrow": "PRODUCTS / WORKS",
-    "browseLine": "Browse the main line",
-    "browseLab": "Enter the lab",
-    "sectionNav": "Product sections",
+    "sectionNav": "Product index",
     "navLine": "Main line",
     "navLab": "The lab",
     "productMix": "Product mix",
-    "inventoryNote": "{total} works in total; {free} free entry points."
+    "inventoryLine": "Main {line} · Free {free} · Lab {lab} · {total} total"
   },
   "BlogPage": {
     "title": "Blog",
