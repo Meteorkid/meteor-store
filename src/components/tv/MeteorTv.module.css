@@ -1033,6 +1033,31 @@
   }
 }
 
+/* 1080p @2x 的 960×540：只剩一屏给 masthead 和 Hero，副标题让位给筛选条。 */
+@media (max-height: 620px) {
+  .lede {
+    display: none;
+  }
+
+  .hero,
+  .heroContent {
+    min-height: 360px;
+  }
+
+  .heroContent {
+    padding: 20px 28px;
+  }
+
+  .heroTitle {
+    margin-top: 12px;
+    font-size: clamp(30px, 3.6vw, 42px);
+  }
+
+  .heroSummary {
+    -webkit-line-clamp: 2;
+  }
+}
+
 /*
  * 矮视口统一走紧凑档：960×540（1080p @2x）、1280×720（4K @3x）、
  * 1366×768（部分电视浏览器）都要在一屏里看到 masthead + Hero + 筛选。
