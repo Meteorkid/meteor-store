@@ -247,7 +247,8 @@
   outline: none;
   background: #fff;
   color: #000;
-  transform: scale(1.04);
+  transform: scale(1.05);
+  box-shadow: 0 0 0 3px rgb(255 255 255 / .38), 0 18px 44px rgb(255 255 255 / .18);
 }
 
 .secondaryButton:hover,
@@ -932,16 +933,6 @@
   font-size: 13px;
 }
 
-.playerHint {
-  position: absolute;
-  right: 24px;
-  bottom: 20px;
-  margin: 0;
-  color: rgb(255 255 255 / .4);
-  font-size: 11px;
-  pointer-events: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .card,
   .poster,
@@ -1246,9 +1237,5 @@
 
   .playerTop {
     padding: 18px 18px 44px;
-  }
-
-  .playerHint {
-    display: none;
   }
 }

@@ -419,6 +419,16 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
   };
 
   useEffect(() => {
+    // 播放器/详情是整屏浮层：锁住页面滚动，返回键才能被 APK 当成关闭浮层。
+    if (!playingFilm && !activeFilm) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [playingFilm, activeFilm]);
+
+  useEffect(() => {
     if (playingFilm || activeFilm) return;
     const onKey = (event: KeyboardEvent) => {
       if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter'].includes(event.key)) return;
@@ -840,7 +850,6 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
               <a href={tvFilmSourceUrl(playingFilm)} target="_blank" rel="noreferrer">{copy.openSource}</a>
             </div>
           )}
-          <p className={styles.playerHint}>{copy.playerHint}</p>
         </div>
       )}
     </div>
