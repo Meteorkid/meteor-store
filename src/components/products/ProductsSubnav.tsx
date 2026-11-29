@@ -1,10 +1,12 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 
 export interface ProductsSubnavItem {
   id: string;
   name: string;
+  /** 分组：同一组内不加分隔，组与组之间画一根细分隔线 */
+  group?: string;
 }
 
 /**
@@ -98,9 +100,17 @@ export default function ProductsSubnav({
           ref={boxRef}
           className="flex min-w-0 items-center overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [mask-image:linear-gradient(90deg,#000_0,#000_calc(100%_-_32px),transparent)] xl:[mask-image:none]"
         >
-          {items.map(item => {
+          {items.map((item, index) => {
             const current = active === item.id;
+            const startsGroup = index > 0 && item.group !== items[index - 1]?.group;
             return (
+              <Fragment key={item.id}>
+                {startsGroup && (
+                  <span
+                    aria-hidden="true"
+                    className="mx-1 h-3.5 w-px shrink-0 self-center bg-white/15"
+                  />
+                )}
               <a
                 key={item.id}
                 href={`#${item.id}`}
@@ -111,7 +121,7 @@ export default function ProductsSubnav({
                   pinUntilRef.current = Date.now() + 1200;
                   setActive(item.id);
                 }}
-                className={`inline-flex min-h-9 shrink-0 items-center rounded-xl px-2 text-[13px] transition-colors duration-200 ${
+                className={`inline-flex min-h-9 shrink-0 items-center rounded-xl px-1.5 text-[13px] transition-colors duration-200 ${
                   current
                     ? 'bg-white/[0.12] font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]'
                     : 'text-white/55 hover:bg-white/[0.05] hover:text-white/85'
@@ -119,6 +129,7 @@ export default function ProductsSubnav({
               >
                 {item.name}
               </a>
+              </Fragment>
             );
           })}
         </div>

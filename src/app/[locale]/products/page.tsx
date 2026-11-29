@@ -75,7 +75,10 @@ export default async function ProductsPage({ params }: Props) {
 
           <ProductsSubnav
             ariaLabel={t('sectionNav')}
-            items={[...line, ...lab].map((product) => ({ id: product.id, name: product.name }))}
+            items={[
+              ...line.map((product) => ({ id: product.id, name: product.name, group: 'line' })),
+              ...lab.map((product) => ({ id: product.id, name: product.name, group: 'lab' })),
+            ]}
           />
         </div>
 
