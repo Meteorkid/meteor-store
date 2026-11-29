@@ -425,7 +425,11 @@
   scroll-snap-type: x proximity;
 }
 
-.rail::-webkit-scrollbar {
+.railWide {
+  grid-auto-columns: minmax(300px, 380px);
+}
+
+.railWide::-webkit-scrollbar {
   display: none;
 }
 
@@ -444,7 +448,15 @@
 }
 
 /* tvOS：焦点卡片放大并压出白色圆角描边，标题一起亮起来。 */
-.card:hover .posterWrap {
+.card:hover .cardWide .posterWrap {
+  aspect-ratio: 16 / 9;
+}
+
+.cardWide .cardText strong {
+  font-size: 17px;
+}
+
+.posterWrap {
   box-shadow: 0 0 0 3px rgb(255 255 255 / .55), 0 24px 54px rgb(0 0 0 / .55);
 }
 
@@ -611,8 +623,8 @@
 
 .continueTime {
   padding-left: 2px;
-  color: rgb(255 255 255 / .42);
-  font-size: 11px;
+  color: rgb(255 255 255 / .46);
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -973,6 +985,10 @@
   .rail {
     grid-auto-columns: minmax(200px, 244px);
     gap: 24px;
+  }
+
+  .railWide {
+    grid-auto-columns: minmax(360px, 460px);
   }
 
   .cardText strong {

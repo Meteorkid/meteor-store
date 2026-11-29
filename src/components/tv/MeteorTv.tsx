@@ -157,6 +157,7 @@ function FilmCard({
   copy,
   progress,
   finished,
+  wide,
   onOpen,
 }: {
   film: TvFilm;
@@ -164,6 +165,7 @@ function FilmCard({
   copy: (typeof tvText)['zh' | 'en'];
   progress?: FilmProgress;
   finished?: boolean;
+  wide?: boolean;
   onOpen: (film: TvFilm) => void;
 }) {
   const percent = progressPercent(progress);
@@ -171,7 +173,7 @@ function FilmCard({
   return (
     <button
       type="button"
-      className={styles.card}
+      className={`${styles.card} ${wide ? styles.cardWide : ''}`}
       data-tv-card={film.id}
       style={accents(film)}
       onClick={() => onOpen(film)}
@@ -181,7 +183,7 @@ function FilmCard({
         {/* 每部片的 2:3 剧照来自片源抽帧，保存在 public/tv/posters。 */}
         <img
           className={styles.poster}
-          src={tvFilmPosterUrl(film)}
+          src={wide ? tvFilmHeroUrl(film) : tvFilmPosterUrl(film)}
           alt=""
           loading="eager"
           decoding="async"
@@ -312,14 +314,11 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
       .flatMap(([id, value]) => {
         const film = tvFilms.find(item => item.id === id);
         if (!film) return [];
-        // 没看完的已经在「继续观看」里，别再在同一屏下面重复一遍。
-        const live = progress[id];
-        const unfinished = live ? progressPercent(live) < 96 : !value.finished;
-        return unfinished ? [] : [{ film, value }];
+        return [{ film, value }];
       })
       .sort((a, b) => b.value.lastWatchedAt - a.value.lastWatchedAt)
       .slice(0, 12);
-  }, [history, progress, progressReady]);
+  }, [history, progressReady]);
 
   const collectionFilms = useMemo(() => {
     return tvFilmCollections
@@ -645,6 +644,29 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
             </div>
           </div>
 
+          {showBrowse && continueWatching.length > 0 && (
+            <section className={styles.section} aria-labelledby="meteor-tv-continue-title">
+              <SectionHead id="meteor-tv-continue-title" title={copy.continueTitle} />
+              <div className={`${styles.rail} ${styles.railWide}`}>
+                {continueWatching.map(({ film, value }) => (
+                  <div key={film.id} className={styles.continueItem}>
+                    <FilmCard
+                      film={film}
+                      locale={locale}
+                      copy={copy}
+                      progress={value}
+                      wide
+                      onOpen={openFilm}
+                    />
+                    <span className={styles.continueTime}>
+                      {formatClock(value.current)} / {formatClock(value.duration)} · {Math.round(progressPercent(value))}%
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
           {showBrowse && recentPlays.length > 0 && (
             <section className={styles.section} id="meteor-tv-recent" aria-labelledby="meteor-tv-recent-title">
               <div className={styles.sectionHead}>
@@ -664,28 +686,6 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
                     finished={value.finished}
                     onOpen={openFilm}
                   />
-                ))}
-              </div>
-            </section>
-          )}
-
-          {showBrowse && continueWatching.length > 0 && (
-            <section className={styles.section} aria-labelledby="meteor-tv-continue-title">
-              <SectionHead id="meteor-tv-continue-title" title={copy.continueTitle} />
-              <div className={styles.rail}>
-                {continueWatching.map(({ film, value }) => (
-                  <div key={film.id} className={styles.continueItem}>
-                    <FilmCard
-                      film={film}
-                      locale={locale}
-                      copy={copy}
-                      progress={value}
-                      onOpen={openFilm}
-                    />
-                    <span className={styles.continueTime}>
-                      {formatClock(value.current)} / {formatClock(value.duration)} · {Math.round(progressPercent(value))}%
-                    </span>
-                  </div>
                 ))}
               </div>
             </section>
