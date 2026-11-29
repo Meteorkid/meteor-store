@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const authorized = canAccessTv(session);
   const copy = tvText[locale === 'en' ? 'en' : 'zh'];
   return {
-    title: authorized ? copy.title : notFoundTitle(locale),
+    title: { absolute: authorized ? copy.title : notFoundTitle(locale) },
     description: authorized ? copy.lede : undefined,
     robots: { index: false, follow: false },
   };

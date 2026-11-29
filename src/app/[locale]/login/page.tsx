@@ -9,15 +9,22 @@ import { getBrowserExperience } from '@/data/app-manifest';
 
 export async function generateMetadata({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<{ next?: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
+  const { next } = await searchParams;
+  const isTvLogin = normalizeLoginReturn(next) === '/tv';
   const t = await getTranslations({ locale, namespace: 'LoginPage' });
+  const title = locale === 'en' ? 'Sign in to Meteor TV' : '登录 Meteor TV';
 
   return {
-    title: t('title'),
-    description: t('description'),
+    title: isTvLogin ? { absolute: title } : t('title'),
+    description: isTvLogin
+      ? (locale === 'en' ? 'Use the TV account to enter the private cinema.' : '使用电视专用账号进入私人影院。')
+      : t('description'),
     // 登录页没有可索引的内容，出现在搜索结果里只会让用户点进来再被要求登录。
     robots: { index: false, follow: false },
   };
