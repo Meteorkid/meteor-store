@@ -38,6 +38,42 @@
         false
       );
     }
+
+    // 登录页也要能用遥控器上下移动焦点：Android 壳会把方向键转成合成事件，
+    // 这里不接管的话，焦点会永远停在第一个输入框。
+    function loginFields() {
+      var nodes = doc.querySelectorAll('input:not([type="hidden"]),button,a[href]');
+      var list = [];
+      for (var i = 0; i < nodes.length; i++) {
+        if (nodes[i].offsetParent !== null && !nodes[i].disabled) list.push(nodes[i]);
+      }
+      return list;
+    }
+
+    window.addEventListener(
+      'keydown',
+      function (event) {
+        var key = event.key || '';
+        var code = event.keyCode;
+        var down = code === 40 || key === 'ArrowDown';
+        var up = code === 38 || key === 'ArrowUp';
+        if (!down && !up) return;
+        var list = loginFields();
+        if (!list.length) return;
+        var index = list.indexOf(doc.activeElement);
+        if (index < 0) index = -1;
+        index = (index + (down ? 1 : -1) + list.length) % list.length;
+        try {
+          list[index].focus();
+        } catch (e) {
+          /* ignore */
+        }
+        if (event.preventDefault) event.preventDefault();
+        if (event.stopPropagation) event.stopPropagation();
+      },
+      true
+    );
+
     return;
   }
 
