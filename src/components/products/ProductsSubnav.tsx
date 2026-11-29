@@ -28,9 +28,16 @@ export default function ProductsSubnav({
     const onScroll = () => {
       const probe = window.scrollY + 170;
       let current = items[0]?.id ?? '';
+      let currentTop = -Infinity;
       for (const item of items) {
         const el = document.getElementById(item.id);
-        if (el && el.getBoundingClientRect().top + window.scrollY <= probe) current = item.id;
+        if (!el) continue;
+        const top = el.getBoundingClientRect().top + window.scrollY;
+        // 三列网格里一行三张卡共享同一个 top：取该行第一张，别把高亮甩到行尾
+        if (top <= probe && top > currentTop) {
+          currentTop = top;
+          current = item.id;
+        }
       }
       setActive(current);
     };
