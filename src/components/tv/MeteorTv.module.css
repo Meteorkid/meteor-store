@@ -1033,43 +1033,6 @@
   }
 }
 
-/* 1080p @2x 的 960×540：只剩一屏给 masthead 和 Hero，副标题让位给筛选条。 */
-@media (max-height: 620px) {
-  .shell {
-    padding-top: 10px;
-  }
-
-  .masthead {
-    padding-bottom: 12px;
-  }
-
-  .lede {
-    display: none;
-  }
-
-  .wordmark {
-    font-size: clamp(34px, 4vw, 46px);
-  }
-
-  .hero,
-  .heroContent {
-    min-height: 336px;
-  }
-
-  .heroContent {
-    padding: 20px 28px;
-  }
-
-  .heroTitle {
-    margin-top: 12px;
-    font-size: clamp(30px, 3.6vw, 42px);
-  }
-
-  .heroSummary {
-    -webkit-line-clamp: 2;
-  }
-}
-
 /*
  * 矮视口统一走紧凑档：960×540（1080p @2x）、1280×720（4K @3x）、
  * 1366×768（部分电视浏览器）都要在一屏里看到 masthead + Hero + 筛选。
@@ -1198,6 +1161,43 @@
     margin-top: 16px;
     padding-top: 12px;
     font-size: 11px;
+  }
+}
+
+/* 1080p @2x 的 960×540：一屏只剩 masthead 和 Hero，副标题让位给筛选条。必须排在 820 档之后。 */
+@media (max-height: 620px) {
+  .shell {
+    padding-top: 10px;
+  }
+
+  .masthead {
+    padding-bottom: 12px;
+  }
+
+  .lede {
+    display: none;
+  }
+
+  .wordmark {
+    font-size: clamp(34px, 4vw, 46px);
+  }
+
+  .hero,
+  .heroContent {
+    min-height: 336px;
+  }
+
+  .heroContent {
+    padding: 20px 28px;
+  }
+
+  .heroTitle {
+    margin-top: 12px;
+    font-size: clamp(30px, 3.6vw, 42px);
+  }
+
+  .heroSummary {
+    -webkit-line-clamp: 2;
   }
 }
 
