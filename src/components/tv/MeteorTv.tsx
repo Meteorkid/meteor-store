@@ -468,7 +468,16 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('resize', onScroll);
+    // 首屏图片/字体陆续撑开高度，前两秒多算几次，别让高亮停在错的分段上。
+    const timers = [300, 900, 1800].map(delay => window.setTimeout(onScroll, delay));
+    window.addEventListener('load', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      window.removeEventListener('load', onScroll);
+      timers.forEach(timer => window.clearTimeout(timer));
+    };
   }, []);
 
   // tvOS 的 tab 是直接切过去，不做网页式平滑滚动；老 WebView 对 smooth 支持也不稳。
