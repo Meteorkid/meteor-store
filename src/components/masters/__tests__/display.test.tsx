@@ -28,6 +28,14 @@ describe('申请日历展示', () => {
     expect(html).not.toContain('value="taught"');
     expect(html).toContain('申请列表');
     expect(html).toContain('aria-label="日历显示"');
+    expect(html).not.toContain('aria-label="项目范围"');
+  });
+
+  it('我的申请作用域由 URL 决定，登录回跳也保留 scope', () => {
+    const html = renderToStaticMarkup(<MastersHub year={2028} initialScope="mine" nowIso="2026-10-14T04:00:00Z"
+      rounds={[]} userId={null} initialWatches={[]} watchedRounds={[]} />);
+    expect(html).toContain('href="/login?next=%2Fmasters%3Fyear%3D2028%26scope%3Dmine"');
+    expect(html).not.toContain('aria-label="项目范围"');
   });
 
   it('收录范围按公开年份去重，不把筛选或私人关注计入学校项目数', () => {

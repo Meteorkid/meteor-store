@@ -34,6 +34,13 @@ describe('全年申请日历页面', () => {
     expect(mocks.listMastersRounds).toHaveBeenCalledWith(2024);
   });
 
+  it('把第三级 scope 传给内容区，非法值回落为全部项目', async () => {
+    const mine = await MastersPage({ params: Promise.resolve({ locale: 'zh' }), searchParams: Promise.resolve({ year: '2028', scope: 'mine' }) });
+    expect(renderToStaticMarkup(mine)).toContain('&quot;initialScope&quot;:&quot;mine&quot;');
+    const fallback = await MastersPage({ params: Promise.resolve({ locale: 'zh' }), searchParams: Promise.resolve({ year: '2028', scope: 'other' }) });
+    expect(renderToStaticMarkup(fallback)).toContain('&quot;initialScope&quot;:&quot;all&quot;');
+  });
+
   it.each(['2019', '2101', '2027abc', ''])('拒绝非法年份 %s', async year => {
     await expect(MastersPage({ params: Promise.resolve({ locale: 'zh' }), searchParams: Promise.resolve({ year }) })).rejects.toThrow('NOT_FOUND');
     expect(mocks.listMastersRounds).not.toHaveBeenCalled();

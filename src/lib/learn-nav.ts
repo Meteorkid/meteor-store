@@ -1,4 +1,5 @@
 export type LearnPrimaryKey = 'discover' | 'workbench' | 'applications' | 'saved';
+export type LearnScope = 'all' | 'mine';
 export type LearnSecondaryKey =
   | 'overview'
   | 'opportunities'
@@ -18,6 +19,7 @@ export type LearnSecondaryKey =
  * 一级只保留真正不同的目的地。
  * 机会库、学习方向、主题与机构、本周都属于「发现」；课程、算法、雅思、生词本、
  * 学习计划都属于「学习工作台」。它们的下一级放在左侧竖栏，不再横向叠加第三层。
+ * 硕士/博士下面的「全部项目 / 我的申请」是第三级，也放在同一竖栏里。
  */
 export const LEARN_PRIMARY: readonly { key: LearnPrimaryKey; href: string }[] = [
   { key: 'discover', href: '/pathfinder' },
@@ -62,6 +64,17 @@ const SECONDARY: Record<LearnPrimaryKey, readonly { key: LearnSecondaryKey; href
 
 export function learnSecondaryFor(primary: LearnPrimaryKey | null) {
   return primary ? SECONDARY[primary] : [];
+}
+
+/** 第三级只出现在申请日历的两个学位下：全部项目 / 我的申请。 */
+export function learnScopesFor(key: LearnSecondaryKey): readonly LearnScope[] {
+  return key === 'masters' || key === 'phd' ? ['all', 'mine'] : [];
+}
+
+/** URL 里缺省或非法 scope 都按「全部项目」处理。 */
+export function normalizeLearnScope(value: string | string[] | null | undefined): LearnScope {
+  const text = Array.isArray(value) ? value[0] : value;
+  return text === 'mine' ? 'mine' : 'all';
 }
 
 /** 左侧竖栏的高亮：详情页也归到对应栏目，写作不能吞掉听力。 */

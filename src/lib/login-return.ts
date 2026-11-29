@@ -33,8 +33,10 @@ const ALLOWED_LOGIN_RETURNS = new Set([
 export function normalizeLoginReturn(value: string | null | undefined): string {
   if (typeof value !== 'string' || !value) return '/';
   if (ALLOWED_LOGIN_RETURNS.has(value)) return value;
-  const admissions = /^\/(?:masters|phd)\?year=(\d{4})$/.exec(value);
-  if (admissions?.[0] === value && Number(admissions[1]) >= 2020 && Number(admissions[1]) <= 2100) return value;
+  const admissionsYear = /^\/(?:masters|phd)\?year=(\d{4})(?:&scope=(?:all|mine))?$/.exec(value);
+  if (admissionsYear?.[0] === value && Number(admissionsYear[1]) >= 2020 && Number(admissionsYear[1]) <= 2100) return value;
+  // 没有显式年份时，第三级作用域仍可回到默认入学年的同一页。
+  if (/^\/(?:masters|phd)\?scope=(?:all|mine)$/.test(value)) return value;
   const daily = normalizeDailyReturn(value);
   if (daily) return daily;
 

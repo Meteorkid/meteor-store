@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { learnPrimaryForPath, learnSecondaryActive, learnSecondaryFor } from '../learn-nav';
+import { learnPrimaryForPath, learnScopesFor, learnSecondaryActive, learnSecondaryFor, normalizeLearnScope } from '../learn-nav';
 
 describe('学习与机会栏目归位', () => {
   it.each([
@@ -40,6 +40,17 @@ describe('学习与机会栏目归位', () => {
   it('申请日历把硕士与博士收在左侧竖栏，我的收藏没有下一级', () => {
     expect(learnSecondaryFor('applications').map(item => item.key)).toEqual(['masters', 'phd']);
     expect(learnSecondaryFor('saved')).toEqual([]);
+  });
+
+  it('硕士/博士下面各有全部项目与我的申请两个第三级', () => {
+    expect(learnScopesFor('masters')).toEqual(['all', 'mine']);
+    expect(learnScopesFor('phd')).toEqual(['all', 'mine']);
+    expect(learnScopesFor('topics')).toEqual([]);
+    expect(normalizeLearnScope('mine')).toBe('mine');
+    expect(normalizeLearnScope('all')).toBe('all');
+    expect(normalizeLearnScope(['mine', 'all'])).toBe('mine');
+    expect(normalizeLearnScope('nonsense')).toBe('all');
+    expect(normalizeLearnScope(null)).toBe('all');
   });
 
   it('详情页归属对应下一级栏目', () => {

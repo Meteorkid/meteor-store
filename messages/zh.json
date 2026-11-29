@@ -2017,6 +2017,8 @@
     "navigation": {
       "ariaLabel": "学习与机会导航",
       "secondaryAria": "发现与学习工作台的下一级分类",
+      "allProjects": "全部项目",
+      "myApplications": "我的申请",
       "discover": "发现",
       "overview": "概览",
       "workbench": "学习工作台",
@@ -2034,7 +2036,6 @@
       "vocabulary": "生词本",
       "masters": "硕士申请",
       "phd": "博士申请"
-
     },
     "discover": {
       "metaTitle": "Meteor Pathfinder · 可信学习与机会导航",

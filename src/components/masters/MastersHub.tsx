@@ -30,6 +30,8 @@ export interface MastersHubProps {
   initialCalendarMode?: 'calendar' | 'timeline';
   /** 左侧竖栏已经提供硕士/博士切换时，隐藏页面内的同名 Tab。 */
   hideKindSwitch?: boolean;
+  /** 左侧第三级「全部项目 / 我的申请」带来的初始作用域。 */
+  initialScope?: 'all' | 'mine';
 }
 
 function subscribeClock(listener: () => void) {
@@ -51,18 +53,19 @@ export default function MastersHub(props: MastersHubProps) {
   return <MastersHubForIdentity key={`${props.kind ?? 'masters'}:${identity === null ? 'guest' : `user:${identity}`}:${props.year}`} {...props} activeUserId={identity} />;
 }
 
-function MastersHubForIdentity({ kind = 'masters', year, nowIso, rounds, userId, activeUserId, initialWatches, watchedRounds, loadFailed = false, watchesFailed = false, initialCalendarMode = 'calendar', hideKindSwitch = false }: MastersHubProps & { activeUserId: string | null }) {
+function MastersHubForIdentity({ kind = 'masters', year, nowIso, rounds, userId, activeUserId, initialWatches, watchedRounds, loadFailed = false, watchesFailed = false, initialCalendarMode = 'calendar', hideKindSwitch = false, initialScope = 'all' }: MastersHubProps & { activeUserId: string | null }) {
   const locale = useLocale() === 'en' ? 'en' : 'zh';
   const config = admissionsConfig[kind];
   const copy = (kind === 'phd' ? phdText : mastersText)[locale];
-  const returnTo = `${config.href}?year=${year}`;
+  const returnTo = `${config.href}?year=${year}${initialScope === 'mine' ? '&scope=mine' : ''}`;
   const router = useRouter();
   const sameIdentity = activeUserId !== null && activeUserId === userId;
   const needsFetch = activeUserId !== null && !sameIdentity;
   const [watches, setWatches] = useState(sameIdentity ? initialWatches : []);
   const [ownRounds, setOwnRounds] = useState(sameIdentity ? watchedRounds : []);
   const [watchStatus, setWatchStatus] = useState<'ready' | 'loading' | 'failed'>(needsFetch ? 'loading' : sameIdentity && watchesFailed ? 'failed' : 'ready');
-  const [view, setView] = useState<'all' | 'mine'>('all');
+  // 项目范围现在是左侧第三级导航，视图完全由 URL 的 scope 决定，不再保留第二套按钮状态。
+  const view = initialScope;
   const [calendarMode, setCalendarMode] = useState<'calendar' | 'timeline'>(initialCalendarMode);
   const [detailSelection, setDetailSelection] = useState<{ roundId: string; trigger?: HTMLElement } | null>(null);
   const [drafts, setDrafts] = useState<Record<string, MastersRoundDraft>>({});
@@ -193,7 +196,7 @@ function MastersHubForIdentity({ kind = 'masters', year, nowIso, rounds, userId,
         <h1 className="mt-3 t-title-1 text-white">{copy.title}</h1>
         <p className="mt-2 t-footnote text-white/70">{copy.description}</p>
         <SourceLanguageNote locale={locale} />
-        <form className="mt-4 flex flex-wrap items-end gap-3" onSubmit={event => { event.preventDefault(); const value = Number(yearInput); if (Number.isInteger(value) && value >= 2020 && value <= 2100) router.push(`${config.href}?year=${value}`); }}>
+        <form className="mt-4 flex flex-wrap items-end gap-3" onSubmit={event => { event.preventDefault(); const value = Number(yearInput); if (Number.isInteger(value) && value >= 2020 && value <= 2100) router.push(`${config.href}?year=${value}${view === 'mine' ? '&scope=mine' : ''}`); }}>
           <label className="t-footnote text-white/70" htmlFor={`${kind}-year`}>{copy.year}<input id={`${kind}-year`} type="number" min={2020} max={2100} required value={yearInput} onChange={event => setYearInput(event.target.value)} className={`${selectClass} max-w-36`} /></label>
           <button type="submit" className={buttonClass}>{copy.applyYear}</button>
         </form>
@@ -205,14 +208,6 @@ function MastersHubForIdentity({ kind = 'masters', year, nowIso, rounds, userId,
         <details className="mt-3 t-footnote text-white/60"><summary className="min-h-10 cursor-pointer py-2">{copy.aboutDates}</summary><p>{copy.yearHint}</p><p className="mt-2 max-w-3xl">{copy.scope}</p></details>
       </header>
 
-      <div className="mt-6">
-        <div>
-          <p className="mb-2 t-footnote text-white/70">{locale === 'zh' ? '项目范围' : 'Programme scope'}</p>
-          <div className="inline-flex gap-3" role="group" aria-label={locale === 'zh' ? '项目范围' : 'Programme scope'}>
-            {(['all', 'mine'] as const).map(value => <button key={value} type="button" onClick={() => setView(value)} aria-pressed={view === value} className={`min-h-11 border-b-2 px-2 py-2 text-sm font-medium ${view === value ? 'border-violet-300 text-violet-100' : 'border-transparent text-white/60'}`}>{copy[value]}</button>)}
-          </div>
-        </div>
-      </div>
       <div className="my-4 grid gap-4 sm:grid-cols-2">
         <label className="t-footnote text-white/70">{copy.region}<select className={selectClass} value={filters.region} onChange={event => setFilters(previous => ({ ...previous, region: event.target.value }))}><option value="">{copy.allOption}</option>{mastersRegions.map(region => <option key={region.id} value={region.id}>{region[locale]}</option>)}</select></label>
         <label className="t-footnote text-white/70">{copy.deadlineWindow}<select className={selectClass} value={filters.deadlineWindow ?? ''} onChange={event => setFilters(previous => ({ ...previous, deadlineWindow: event.target.value ? Number(event.target.value) as 30 | 60 | 90 : undefined }))}><option value="">{copy.allDates}</option>{([30, 60, 90] as const).map(days => <option key={days} value={days}>{copy.nextDays.replace('{days}', String(days))}</option>)}</select></label>

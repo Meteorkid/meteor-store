@@ -2,7 +2,7 @@
 
 import { useSearchParams } from 'next/navigation';
 import { usePathname } from '@/i18n/navigation';
-import { learnPrimaryForPath, learnSecondaryFor } from '@/lib/learn-nav';
+import { learnPrimaryForPath, learnSecondaryFor, normalizeLearnScope } from '@/lib/learn-nav';
 import LearnSubnav from './LearnSubnav';
 import LearnSidebar from './LearnSidebar';
 
@@ -12,14 +12,16 @@ import LearnSidebar from './LearnSidebar';
  */
 export default function LearnShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const year = useSearchParams().get('year');
+  const params = useSearchParams();
+  const year = params.get('year');
+  const scope = normalizeLearnScope(params.get('scope'));
   const primary = learnPrimaryForPath(pathname);
   const secondary = learnSecondaryFor(primary);
 
   if (!primary || secondary.length === 0) {
     return (
       <>
-        <LearnSubnav year={year} />
+        <LearnSubnav year={year} scope={scope} />
         {children}
       </>
     );
@@ -27,10 +29,10 @@ export default function LearnShell({ children }: { children: React.ReactNode }) 
 
   return (
     <>
-      <LearnSubnav year={year} />
+      <LearnSubnav year={year} scope={scope} />
       <div className="md:mx-auto md:w-full md:max-w-7xl md:px-4">
         <div className="md:grid md:grid-cols-[160px_minmax(0,1fr)] md:gap-3 lg:grid-cols-[168px_minmax(0,1fr)] lg:gap-4 xl:grid-cols-[184px_minmax(0,1fr)]">
-          <LearnSidebar primary={primary} secondary={secondary} year={year} />
+          <LearnSidebar primary={primary} secondary={secondary} year={year} scope={scope} />
           <div className="min-w-0">{children}</div>
         </div>
       </div>

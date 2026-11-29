@@ -40,6 +40,11 @@ describe('博士申请日历页面', () => {
     expect(mocks.listPhdRounds).toHaveBeenCalledWith(2024);
   });
 
+  it('把第三级 scope 传给内容区', async () => {
+    const page = await PhdPage({ params: Promise.resolve({ locale: 'zh' }), searchParams: Promise.resolve({ year: '2028', scope: 'mine' }) });
+    expect(renderToStaticMarkup(page)).toContain('&quot;initialScope&quot;:&quot;mine&quot;');
+  });
+
   it.each(['2019', '2101', '2027abc', ''])('拒绝非法年份 %s', async year => {
     await expect(PhdPage({ params: Promise.resolve({ locale: 'zh' }), searchParams: Promise.resolve({ year }) })).rejects.toThrow('NOT_FOUND');
     expect(mocks.listPhdRounds).not.toHaveBeenCalled();

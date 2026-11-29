@@ -12,9 +12,9 @@ vi.mock('@/i18n/navigation', () => ({
 
 import LearnSubnav from '../LearnSubnav';
 
-function render(pathname: string) {
+function render(pathname: string, scope: 'all' | 'mine' = 'all') {
   state.pathname = pathname;
-  return renderToStaticMarkup(<LearnSubnav />);
+  return renderToStaticMarkup(<LearnSubnav scope={scope} />);
 }
 
 describe('学习与机会一级栏目条', () => {
@@ -48,12 +48,22 @@ describe('学习与机会一级栏目条', () => {
     expect(html).toContain('aria-label="secondaryAria"');
   });
 
-  it('申请日历把硕士/博士收进下一级，不再只靠页面内部 Tab', () => {
+  it('申请日历把硕士/博士以及各自的项目范围收进竖向折叠菜单', () => {
     const html = render('/masters');
-    expect(html).toContain('href="/masters"');
-    expect(html).toContain('href="/phd"');
+    for (const href of ['/masters', '/phd', '/masters?scope=mine', '/phd?scope=mine']) {
+      expect(html).toContain(`href="${href}"`);
+    }
     expect(html).toContain('aria-label="secondaryAria"');
     expect((html.match(/aria-current="true"/g) ?? [])).toHaveLength(1);
     expect((html.match(/aria-current="page"/g) ?? [])).toHaveLength(1);
+    expect(html).toContain('allProjects');
+    expect(html).toContain('myApplications');
+  });
+
+  it('我的申请时摘要显示第三级，菜单内只高亮我的申请', () => {
+    const html = render('/masters', 'mine');
+    expect(html).toContain('myApplications');
+    expect((html.match(/aria-current="page"/g) ?? [])).toHaveLength(1);
+    expect(html).toContain('href="/masters?scope=mine"');
   });
 });

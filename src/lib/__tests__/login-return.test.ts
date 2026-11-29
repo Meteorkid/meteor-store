@@ -26,11 +26,11 @@ describe('normalizeLoginReturn', () => {
     '/study/ielts?next=https://evil.example'])('雅思回跳拒绝非法 slug 与额外参数：%s', value => {
     expect(normalizeLoginReturn(value)).toBe('/');
   });
-  it.each(['/masters?year=2020', '/masters?year=2100', '/phd', '/phd?year=2027'])('申请页回跳保留学位与合法入学年份：%s', value => {
+  it.each(['/masters?year=2020', '/masters?year=2100', '/phd', '/phd?year=2027', '/masters?year=2028&scope=mine', '/phd?scope=mine'])('申请页回跳保留学位与合法入学年份：%s', value => {
     expect(normalizeLoginReturn(value)).toBe(value);
     expect(new URL(buildLoginHref(value), 'https://store.test').searchParams.get('next')).toBe(value);
   });
-  it.each(['/phd?year=2019', '/masters?year=2101', '/phd?year=2027&year=2028', '/phd?year=2027&next=/admin',
+  it.each(['/phd?year=2019', '/masters?year=2101', '/phd?year=2027&year=2028', '/phd?year=2027&next=/admin', '/phd?scope=other', '/masters?scope=mine&year=2028',
     '/phd?year=2027#admin', '/phd?year=2027\n', '/phd?year=02027', '/phd?year=2027.0', '/phd?year=%32%30%32%37'])('申请页拒绝非法年份与额外回跳参数：%s', value => {
     expect(normalizeLoginReturn(value)).toBe('/');
   });

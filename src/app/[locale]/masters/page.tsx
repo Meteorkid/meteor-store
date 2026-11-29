@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
 import Header from '@/components/Header';
 import LearnShell from '@/components/learn/LearnShell';
+import { normalizeLearnScope } from '@/lib/learn-nav';
 import Footer from '@/components/Footer';
 import MastersHub from '@/components/masters/MastersHub';
 import { mastersText } from '@/components/masters/text';
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function MastersPage({ params, searchParams }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ year?: string | string[] }>;
+  searchParams: Promise<{ year?: string | string[]; scope?: string | string[] }>;
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -36,6 +37,7 @@ export default async function MastersPage({ params, searchParams }: {
   if (typeof yearText !== 'string' || !/^\d{4}$/.test(yearText)) notFound();
   const year = Number(yearText);
   if (year < 2020 || year > 2100) notFound();
+  const initialScope = normalizeLearnScope(query.scope);
   const session = await getSession();
   const [roundsResult, watchesResult] = await Promise.allSettled([
     listMastersRounds(year), session ? getMastersWatches(session.userId) : Promise.resolve([]),
@@ -55,6 +57,7 @@ export default async function MastersPage({ params, searchParams }: {
         <MastersHub
           hideKindSwitch
           year={year}
+          initialScope={initialScope}
           nowIso={now.toISOString()}
           userId={session?.userId ?? null}
           rounds={rounds}

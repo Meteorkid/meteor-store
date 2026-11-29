@@ -2017,6 +2017,8 @@
     "navigation": {
       "ariaLabel": "Learn & explore navigation",
       "secondaryAria": "Discover and workbench categories",
+      "allProjects": "All programmes",
+      "myApplications": "My applications",
       "discover": "Discover",
       "overview": "Overview",
       "workbench": "Workbench",
@@ -2034,7 +2036,6 @@
       "vocabulary": "Vocabulary",
       "masters": "Master’s",
       "phd": "PhD"
-
     },
     "discover": {
       "metaTitle": "Meteor Pathfinder · Trusted learning and opportunity guide",
