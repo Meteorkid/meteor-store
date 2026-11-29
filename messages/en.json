@@ -354,8 +354,8 @@
     "usageGuide": "Full usage guide →"
   },
   "ProductsPage": {
-    "title": "Projects on the Star Chart",
-    "description": "One carefully built product line, and a lab free to experiment. Both live on this star chart.",
+    "title": "Products",
+    "description": "Main tools, free entry points, and lab projects—browse by purpose.",
     "free": "Free",
     "from": "from",
     "details": "Details",
@@ -370,19 +370,14 @@
     "labTitle": "The Lab",
     "trialAvailable": "Online trial · Beta",
     "freeLifetimeClaim": "Free lifetime license for a limited time",
-    "eyebrow": "Azure Dragon · Work / METEOR ATLAS",
+    "eyebrow": "PRODUCTS / WORKS",
     "browseLine": "Browse the main line",
     "browseLab": "Enter the lab",
-    "chartEyebrow": "Chart coordinates",
-    "statWorks": "projects",
-    "statRegions": "star regions",
-    "statMansions": "mansions",
-    "chartAside": "{line} main-line tools and {lab} lab projects. Work beyond the twenty-eight mansions is recorded as a guest star, not forced into a mansion.",
     "sectionNav": "Product sections",
-    "navAll": "All work",
     "navLine": "Main line",
     "navLab": "The lab",
-    "navChart": "Star chart"
+    "productMix": "Product mix",
+    "inventoryNote": "{total} works in total; {free} free entry points."
   },
   "BlogPage": {
     "title": "Blog",
@@ -1755,7 +1750,8 @@
     "writtenAt": "Written one late night after a deadline",
     "ctaProducts": "See the tools built in these late nights",
     "ctaEmail": "Write an email to the owner",
-    "doubleClickHint": "Try double-clicking the blank space ✦"
+    "doubleClickHint": "Try double-clicking the blank space ✦",
+    "ctaDesignStory": "The star map behind the products"
   },
   "TagDirectory": {
     "searchLabel": "Search tags",
@@ -2611,5 +2607,22 @@
     "uploadedLabel": "Images uploaded",
     "warningsHeading": "Please review",
     "openBackend": "Open WeChat backend"
+  },
+  "StoryDesignPage": {
+    "title": "The star map behind the products",
+    "description": "The Azure Dragon, Black Tortoise, and twenty-eight mansions are not decoration. Here is how each work is placed—and why the product page now only shows products.",
+    "eyebrow": "DESIGN STORY",
+    "backToProducts": "Back to products",
+    "asideNote": "Main line {line} · lab {lab}; guest stars sit outside the mansions.",
+    "whyEyebrow": "WHY SPLIT",
+    "whyTitle": "The product page sells; the story page tells",
+    "whyBody": "The product page once introduced every work through a full star-map vocabulary: why the Azure Dragon, why the Black Tortoise, why the eighth work is a guest star. None of that was wrong, but it stood in front of the products—visitors had to read the design before they could see the price or the entry point.",
+    "whyBody2": "Now the product page answers only three questions: what it is, what it does, and how to get it. The star map stays on this page, for people who want one more layer.",
+    "productRoleTitle": "Product page",
+    "productRoleBody": "Name, summary, platforms, price, entry point.",
+    "storyRoleTitle": "Story page",
+    "storyRoleBody": "Star map, mansion names, guest stars, and why they sit there.",
+    "docsNote": "A shorter version lives in the help center:",
+    "docsLink": "The star map behind the products"
   }
 }

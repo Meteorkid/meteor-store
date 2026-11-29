@@ -264,12 +264,18 @@ export default function StoryLetter() {
         </div>
       </div>
 
-      <div className="scroll-animate mt-16 flex flex-col sm:flex-row gap-4 justify-center">
+      <div className="scroll-animate mt-16 flex flex-col sm:flex-row flex-wrap gap-4 justify-center">
         <Link
           href="/products"
           className="px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 text-white text-sm font-medium text-center hover:opacity-90 transition-opacity"
         >
           {t('ctaProducts')}
+        </Link>
+        <Link
+          href="/story/design"
+          className="px-6 py-3 rounded-xl border border-violet-300/25 bg-violet-500/10 text-violet-100 text-sm text-center hover:bg-violet-500/15 transition-colors"
+        >
+          {t('ctaDesignStory')}
         </Link>
         <a
           href="mailto:meteor@stu.gpnu.edu.cn"

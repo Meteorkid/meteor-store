@@ -354,8 +354,8 @@
     "usageGuide": "完整调用指南 →"
   },
   "ProductsPage": {
-    "title": "星图上的作品",
-    "description": "一条认真打磨的产品线，和一个自由试错的实验室。都在这张星图上。",
+    "title": "作品",
+    "description": "主线工具、免费入口与实验室项目，按用途浏览。",
     "free": "免费",
     "from": "起",
     "details": "详情",
@@ -370,19 +370,14 @@
     "labTitle": "实验室",
     "trialAvailable": "在线试用 · Beta",
     "freeLifetimeClaim": "限时免费领取永久授权",
-    "eyebrow": "青龙 · 作品 / METEOR ATLAS",
+    "eyebrow": "作品 / PRODUCTS",
     "browseLine": "浏览主线工具",
     "browseLab": "进入实验室",
-    "chartEyebrow": "星图坐标",
-    "statWorks": "件作品",
-    "statRegions": "个星区",
-    "statMansions": "宿",
-    "chartAside": "主线 {line} 件 · 实验室 {lab} 件；多出的作品记作客星，不挤占二十八宿。",
     "sectionNav": "产品分区",
-    "navAll": "全部作品",
     "navLine": "主线工具",
     "navLab": "实验室",
-    "navChart": "星图索引"
+    "productMix": "作品构成",
+    "inventoryNote": "共 {total} 件；免费入口 {free} 件。"
   },
   "BlogPage": {
     "title": "博客",
@@ -1755,7 +1750,8 @@
     "writtenAt": "写于某个赶完 DDL 的深夜",
     "ctaProducts": "去看看这些深夜敲出来的工具",
     "ctaEmail": "给店主写封邮件",
-    "doubleClickHint": "试试在空白处双击 ✦"
+    "doubleClickHint": "试试在空白处双击 ✦",
+    "ctaDesignStory": "产品背后的星图"
   },
   "TagDirectory": {
     "searchLabel": "搜索标签",
@@ -2611,5 +2607,22 @@
     "uploadedLabel": "已转存图片数",
     "warningsHeading": "需要注意",
     "openBackend": "打开公众号后台"
+  },
+  "StoryDesignPage": {
+    "title": "产品背后的星图",
+    "description": "青龙、玄武与二十八宿不是装饰。这里解释每件作品如何落位，以及为什么产品页只保留产品。",
+    "eyebrow": "设计故事 / DESIGN STORY",
+    "backToProducts": "返回作品页",
+    "asideNote": "主线 {line} 件 · 实验室 {lab} 件；客星不挤占二十八宿。",
+    "whyEyebrow": "为什么分开",
+    "whyTitle": "产品页负责产品，故事页负责故事",
+    "whyBody": "产品页曾经用一整套星图语言介绍每一件作品：为什么是青龙，为什么是玄武，为什么第八件要叫客星。这些内容本身没有错，但它们挡在了产品前面——访客要先读懂设计，才看得到价格和入口。",
+    "whyBody2": "现在产品页只回答三个问题：这是什么、能做什么、怎么拿到。星图留在这一页，给愿意多读一层的人。",
+    "productRoleTitle": "产品页",
+    "productRoleBody": "名称、简介、平台、价格、入口。",
+    "storyRoleTitle": "故事页",
+    "storyRoleBody": "星图、宿名、客星，以及为什么这样排。",
+    "docsNote": "帮助中心有一篇更短的说明：",
+    "docsLink": "产品背后的星图"
   }
 }

@@ -159,6 +159,28 @@ export const helpArticles: HelpArticleMeta[] = [
     },
   },
 
+  {
+    slug: 'product-design-story',
+    category: 'getting-started',
+    kind: 'how-to',
+    order: 50,
+    readingMinutes: 3,
+    updatedAt: '2026-11-29',
+    commercial: false,
+    relatedSlugs: ['start-here', 'navigate-and-search'],
+    title: {
+      zh: '产品背后的星图：为什么产品页只放产品',
+      en: 'The Star Map Behind the Products: Why the Product Page Only Shows Products',
+    },
+    excerpt: {
+      zh: '二十八宿与设计语言不在产品页展开。这里说明星图如何给作品定位，以及去哪里看完整故事。',
+      en: 'The twenty-eight mansions and design language no longer sit on the product page. Here is how the star map places each work, and where to read the full story.',
+    },
+    keywords: {
+      zh: ['产品页', '设计故事', '星图', '二十八宿', '青龙', '玄武', '客星', '作品'],
+      en: ['products page', 'design story', 'star map', 'twenty-eight mansions', 'Azure Dragon', 'Black Tortoise', 'guest star', 'works'],
+    },
+  },
   // ========== 账户与资格 (5) ==========
   {
     slug: 'create-and-verify-account',
