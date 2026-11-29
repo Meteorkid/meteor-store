@@ -22,6 +22,7 @@ export default function ProductsSubnav({
   ariaLabel: string;
 }) {
   const [active, setActive] = useState(items[0]?.id ?? '');
+  const activeRef = useRef(active);
   const boxRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -29,17 +30,27 @@ export default function ProductsSubnav({
       const probe = window.scrollY + 170;
       let current = items[0]?.id ?? '';
       let currentTop = -Infinity;
+      let groupStart = current;
       for (const item of items) {
         const el = document.getElementById(item.id);
         if (!el) continue;
         const top = el.getBoundingClientRect().top + window.scrollY;
-        // 三列网格里一行三张卡共享同一个 top：取该行第一张，别把高亮甩到行尾
         if (top <= probe && top > currentTop) {
           currentTop = top;
           current = item.id;
+          groupStart = item.id;
         }
       }
-      setActive(current);
+      // 三列网格里一行三张卡共享同一个 top，靠 scrollY 分不出点的是哪张：
+      // 已经停在这行的那张保留高亮，否则落到行首。
+      const activeEl = document.getElementById(activeRef.current);
+      const activeTop = activeEl ? activeEl.getBoundingClientRect().top + window.scrollY : Infinity;
+      const stillInRow = Math.abs(activeTop - currentTop) < 1;
+      const next = stillInRow ? activeRef.current : groupStart;
+      if (next !== activeRef.current) {
+        activeRef.current = next;
+        setActive(next);
+      }
     };
 
     onScroll();
@@ -68,7 +79,7 @@ export default function ProductsSubnav({
     <nav
       aria-label={ariaLabel}
       data-products-subnav
-      className="relative z-20 mx-auto w-full max-w-7xl px-4 pb-5 pt-4 md:pt-5"
+      className="relative z-20 mx-auto w-full max-w-7xl px-4 pb-1 pt-3 md:pt-4"
     >
       <div className="glass inline-flex max-w-full rounded-2xl p-1.5">
         <div
@@ -83,6 +94,10 @@ export default function ProductsSubnav({
                 href={`#${item.id}`}
                 data-product-link={item.id}
                 aria-current={current ? 'true' : undefined}
+                onClick={() => {
+                  activeRef.current = item.id;
+                  setActive(item.id);
+                }}
                 className={`inline-flex min-h-9 shrink-0 items-center rounded-xl px-2 text-[13px] transition-colors duration-200 ${
                   current
                     ? 'bg-white/[0.12] font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]'
