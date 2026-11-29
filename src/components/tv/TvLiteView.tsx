@@ -266,7 +266,7 @@ export default function TvLiteView({
         </button>
       </div>
       <div className="tv-player-toast" id="tv-player-toast" aria-live="polite" />
-      <video id="tv-video" className="tv-player-video" tabIndex={-1} controls playsInline preload="none" />
+      <video id="tv-video" className="tv-player-video" tabIndex={-1} playsInline preload="none" />
     </div>
 
     {!inlineAssets && <script src="/tv-lite/tv.js" nonce={nonce} defer />}

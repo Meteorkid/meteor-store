@@ -426,6 +426,13 @@ body {
   display: block;
 }
 
+.tv-player-video::-webkit-media-controls,
+.tv-player-video::-webkit-media-controls-enclosure,
+.tv-player-video::-webkit-media-controls-panel,
+.tv-player-video::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+}
+
 .tv-player-video {
   position: absolute;
   top: 0;
