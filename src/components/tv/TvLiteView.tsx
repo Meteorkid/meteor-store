@@ -59,7 +59,7 @@ export default function TvLiteView({
     const error = errorCode ? ERROR_TEXT[errorCode]?.[lang] : null;
 
     return (
-    <div className="tv-root tv-login-root" data-tv-version="1.6.0">
+    <div className="tv-root tv-login-root" data-tv-version="1.6.1">
       {!inlineAssets && <TvStyle />}
       <div className="tv-login-inner">
         <div className="tv-login-card">
@@ -69,6 +69,10 @@ export default function TvLiteView({
             {lang === 'zh'
               ? '使用电视专用账号进入私人影院。登录一次，这台电视会长期记住。'
               : 'Use the TV account to enter the private cinema. This TV stays signed in.'}
+          </p>
+
+          <p className="tv-login-hint">
+            {lang === 'zh' ? '按遥控器 OK 键开始输入' : 'Press OK on the remote to start typing'}
           </p>
 
           {error && <p className="tv-error">{error}</p>}
@@ -85,7 +89,6 @@ export default function TvLiteView({
               type="email"
               inputMode="email"
               autoComplete="username"
-              autoFocus
               required
               placeholder="you@example.com"
             />
@@ -128,7 +131,7 @@ export default function TvLiteView({
   ];
 
   return (
-  <div className="tv-root" data-tv-version="1.6.0">
+  <div className="tv-root" data-tv-version="1.6.1">
     {!inlineAssets && <TvStyle />}
 
     <header className="tv-top">
