@@ -28,6 +28,38 @@ type ProgressMap = Record<string, FilmProgress>;
 type Filter = TvFilmCollection | 'all';
 
 const STORAGE_KEY = 'meteor-tv-progress-v1';
+/** 观看历史单独存：看完了也要留在“最近播放”里，进度那份会归零。 */
+const HISTORY_KEY = 'meteor-tv-history-v1';
+
+type HistoryEntry = { lastWatchedAt: number; finished: boolean };
+type HistoryMap = Record<string, HistoryEntry>;
+
+function readHistory(): HistoryMap {
+  try {
+    const raw = window.localStorage.getItem(HISTORY_KEY);
+    if (!raw) return {};
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
+    const result: HistoryMap = {};
+    for (const [id, value] of Object.entries(parsed as Record<string, unknown>)) {
+      if (!value || typeof value !== 'object' || Array.isArray(value)) continue;
+      const entry = value as Partial<HistoryEntry>;
+      if (typeof entry.lastWatchedAt !== 'number' || !Number.isFinite(entry.lastWatchedAt)) continue;
+      result[id] = { lastWatchedAt: entry.lastWatchedAt, finished: entry.finished === true };
+    }
+    return result;
+  } catch {
+    return {};
+  }
+}
+
+function saveHistory(value: HistoryMap) {
+  try {
+    window.localStorage.setItem(HISTORY_KEY, JSON.stringify(value));
+  } catch {
+    // 存不下就只在内存里保留，不影响播放。
+  }
+}
 
 function readProgress(): ProgressMap {
   try {
@@ -93,6 +125,15 @@ function PlayGlyph() {
   );
 }
 
+function TvGlyph() {
+  return (
+    <svg className={styles.tvGlyph} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <rect x="2.6" y="4.6" width="18.8" height="12.4" rx="2.6" />
+      <path d="M8.2 20.2h7.6" />
+    </svg>
+  );
+}
+
 function SearchGlyph() {
   return (
     <svg className={styles.searchGlyph} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -115,12 +156,14 @@ function FilmCard({
   locale,
   copy,
   progress,
+  finished,
   onOpen,
 }: {
   film: TvFilm;
   locale: 'zh' | 'en';
   copy: (typeof tvText)['zh' | 'en'];
   progress?: FilmProgress;
+  finished?: boolean;
   onOpen: (film: TvFilm) => void;
 }) {
   const percent = progressPercent(progress);
@@ -145,6 +188,7 @@ function FilmCard({
         />
         <span className={styles.posterShade} aria-hidden="true" />
         <span className={styles.cardPlay} aria-hidden="true"><PlayGlyph /></span>
+        {finished && <span className={styles.finishedBadge}>{copy.finishedLabel}</span>}
         {percent > 0 && (
           <span className={styles.cardProgressTrack} aria-hidden="true">
             <span className={styles.cardProgressBar} style={{ width: `${percent}%` }} />
@@ -191,9 +235,11 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
   const [activeFilm, setActiveFilm] = useState<TvFilm | null>(null);
   const [playingFilm, setPlayingFilm] = useState<TvFilm | null>(null);
   const [progress, setProgress] = useState<ProgressMap>({});
+  const [history, setHistory] = useState<HistoryMap>({});
   const [progressReady, setProgressReady] = useState(false);
   const [playbackError, setPlaybackError] = useState(false);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
   const lastSavedAt = useRef(0);
 
   useEffect(() => {
@@ -201,6 +247,7 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
     // 挂载后再补上观看进度，避免 hydration 前后两套初始值。
     const timer = window.setTimeout(() => {
       setProgress(readProgress());
+      setHistory(readHistory());
       setProgressReady(true);
     }, 0);
     return () => window.clearTimeout(timer);
@@ -257,6 +304,17 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
       .sort((a, b) => b.value.updatedAt - a.value.updatedAt);
   }, [progress, progressReady]);
 
+  const recentPlays = useMemo(() => {
+    if (!progressReady) return [];
+    return Object.entries(history)
+      .flatMap(([id, value]) => {
+        const film = tvFilms.find(item => item.id === id);
+        return film ? [{ film, value }] : [];
+      })
+      .sort((a, b) => b.value.lastWatchedAt - a.value.lastWatchedAt)
+      .slice(0, 12);
+  }, [history, progressReady]);
+
   const collectionFilms = useMemo(() => {
     return tvFilmCollections
       .map(collection => ({
@@ -285,16 +343,28 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
     if (!force && Date.now() - lastSavedAt.current < 4000) return;
     if (!Number.isFinite(video.duration) || video.duration <= 0) return;
     lastSavedAt.current = Date.now();
+    const watchedAt = Date.now();
     setProgress(previous => {
       const next: ProgressMap = {
         ...previous,
         [film.id]: {
           current: Math.min(video.currentTime, video.duration),
           duration: video.duration,
-          updatedAt: Date.now(),
+          updatedAt: watchedAt,
         },
       };
       saveProgress(next);
+      return next;
+    });
+    setHistory(previous => {
+      if (previous[film.id]?.finished && video.currentTime < video.duration - 8) {
+        // 重看已看完的片子：保留历史顺序，但重新算作未看完。
+        const next = { ...previous, [film.id]: { lastWatchedAt: watchedAt, finished: false } };
+        saveHistory(next);
+        return next;
+      }
+      const next = { ...previous, [film.id]: { lastWatchedAt: watchedAt, finished: previous[film.id]?.finished === true } };
+      saveHistory(next);
       return next;
     });
   };
@@ -313,18 +383,55 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
 
   const handleEnded = () => {
     if (!playingFilm) return;
+    const film = playingFilm;
     setProgress(previous => {
-      const next = { ...previous };
-      delete next[playingFilm.id];
+      const entry = previous[film.id];
+      if (!entry) return previous;
+      const next: ProgressMap = { ...previous, [film.id]: { ...entry, current: entry.duration, updatedAt: Date.now() } };
       saveProgress(next);
       return next;
     });
+    setHistory(previous => {
+      const next: HistoryMap = { ...previous, [film.id]: { lastWatchedAt: Date.now(), finished: true } };
+      saveHistory(next);
+      return next;
+    });
+  };
+
+  const clearHistory = () => {
+    setProgress({});
+    setHistory({});
+    saveProgress({});
+    saveHistory({});
+  };
+
+  const scrollToId = (id: string) => {
+    if (id === 'top') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   const closePlayer = () => {
     setPlaybackError(false);
     setPlayingFilm(null);
   };
+
+  useEffect(() => {
+    if (playingFilm || activeFilm) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter'].includes(event.key)) return;
+      const active = document.activeElement;
+      if (active && active !== document.body && active !== document.documentElement) return;
+      const first = document.querySelector<HTMLElement>('[data-tv-tab]');
+      if (!first) return;
+      event.preventDefault();
+      first.focus();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [playingFilm, activeFilm]);
 
   const handleCardKeyNav = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     const key = event.key;
@@ -333,103 +440,159 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
     if (!current) return;
     const cards = Array.from(
       event.currentTarget.querySelectorAll<HTMLElement>('[data-tv-card]'),
-    ).filter(card => card.offsetParent !== null);
-    const index = cards.indexOf(current);
-    if (index === -1) return;
-    const step = key === 'ArrowLeft' ? -1 : key === 'ArrowRight' ? 1 : key === 'ArrowUp' ? -4 : 4;
-    const next = cards[Math.min(cards.length - 1, Math.max(0, index + step))];
-    if (!next || next === current) return;
+    ).filter(card => card.offsetParent !== null && card !== current);
+    const rect = current.getBoundingClientRect();
+    const horizontal = key === 'ArrowLeft' || key === 'ArrowRight';
+    let best: { element: HTMLElement; score: number } | null = null;
+    for (const card of cards) {
+      const box = card.getBoundingClientRect();
+      // 左右只在同一行里走；上下按整页几何找最近的一张，遥控器才能跨 shelf 移动。
+      if (horizontal && Math.abs(box.top - rect.top) > rect.height / 2) continue;
+      const forward = horizontal
+        ? key === 'ArrowRight' ? box.left - rect.left : rect.left - box.left
+        : key === 'ArrowDown' ? box.top - rect.top : rect.top - box.top;
+      if (forward <= 4) continue;
+      const score = horizontal
+        ? Math.abs(forward) + Math.abs(box.top - rect.top) * 2
+        : Math.abs(forward) * 2 + Math.abs(box.left - rect.left);
+      if (!best || score < best.score) best = { element: card, score };
+    }
+    if (!best) return;
     event.preventDefault();
-    next.focus();
+    best.element.focus();
   };
 
   return (
     <div className={styles.tv} id="top" onKeyDown={handleCardKeyNav}>
       <div className={styles.atmosphere} aria-hidden="true" />
-      <div className={styles.shell}>
-        <header className={styles.masthead}>
-          <div className={styles.mastheadCopy}>
-            <p className={`t-eyebrow ${styles.eyebrow}`}>{copy.eyebrow}</p>
-            <h1 className={styles.wordmark}>
-              Meteor <span>TV</span>
-            </h1>
-            <p className={styles.lede}>{copy.lede}</p>
-          </div>
-          <div className={styles.mastheadBadges}>
-            <span className={`glass ${styles.badge}`}>{copy.adminBadge}</span>
-            <span className={`glass ${styles.badge}`}>{copy.sourceBadge}</span>
-          </div>
-        </header>
+      <header className={styles.topbar}>
+        <div className={styles.brand}>
+          <span className={styles.brandGlyph} aria-hidden="true"><TvGlyph /></span>
+          <span className={styles.brandName}>Meteor TV</span>
+        </div>
+        <nav className={styles.tabs} aria-label={copy.navAria}>
+          <button
+            type="button"
+            data-tv-tab
+            className={`${styles.tab} ${styles.tabActive}`}
+            aria-current="page"
+            onClick={() => scrollToId('top')}
+          >
+            {copy.navWatch}
+          </button>
+          <button type="button" className={styles.tab} onClick={() => scrollToId('meteor-tv-recent')}>
+            {copy.navRecent}
+          </button>
+          <button type="button" className={styles.tab} onClick={() => scrollToId('meteor-tv-library')}>
+            {copy.navLibrary}
+          </button>
+          <button
+            type="button"
+            className={styles.tab}
+            onClick={() => {
+              scrollToId('meteor-tv-search');
+              searchRef.current?.focus();
+            }}
+          >
+            {copy.navSearch}
+          </button>
+        </nav>
+        <span className={styles.topbarMeta}>{copy.adminBadge}</span>
+      </header>
 
+      <main className={styles.main}>
         <section className={styles.hero} style={accents(featured)} aria-labelledby="meteor-tv-featured-title">
           <div className={styles.heroMedia} aria-hidden="true">
             <img src={tvFilmHeroUrl(featured)} alt="" fetchPriority="high" decoding="async" />
           </div>
           <div className={styles.heroShade} aria-hidden="true" />
-          <div className={styles.heroContent}>
-            <div className={styles.heroKicker}>
-              <span className={styles.heroKickerLine} aria-hidden="true" />
-              {copy.featuredEyebrow}
-            </div>
-            <h2 id="meteor-tv-featured-title" className={styles.heroTitle}>
-              {featured.title[locale]}
-            </h2>
-            <p className={styles.heroOriginal}>{featured.originalTitle} · {featured.year}</p>
-            <p className={styles.heroMeta}>
-              {copy.runtime(featured.runtimeMinutes)} · {featured.genres.map(genre => genre[locale]).join(' / ')} · {copy.featuredLabel}
-            </p>
-            <p className={styles.heroSummary}>{featured.summary[locale]}</p>
-            <div className={styles.heroActions}>
-              <button type="button" className={styles.primaryButton} onClick={() => startFilm(featured)}>
-                <span aria-hidden="true"><PlayGlyph /></span>
-                {progress[featured.id] && isStarted(progress[featured.id]) ? copy.resume : copy.play}
-              </button>
-              <button type="button" className={styles.secondaryButton} onClick={() => openFilm(featured)}>
-                {copy.details}
-              </button>
+          <div className={styles.heroInner}>
+            <div className={styles.heroContent}>
+              <p className={styles.heroKicker}>{copy.featuredEyebrow}</p>
+              <h1 id="meteor-tv-featured-title" className={styles.heroTitle}>
+                {featured.title[locale]}
+              </h1>
+              <p className={styles.heroMetaSolid}>
+                {featured.originalTitle} · {featured.year} · {copy.runtime(featured.runtimeMinutes)} · {featured.genres.map(genre => genre[locale]).join(' / ')}
+              </p>
+              <p className={styles.heroSummary}>{featured.summary[locale]}</p>
+              <div className={styles.heroActions}>
+                <button type="button" className={styles.primaryButton} onClick={() => startFilm(featured)}>
+                  <span aria-hidden="true"><PlayGlyph /></span>
+                  {progress[featured.id] && isStarted(progress[featured.id]) ? copy.resume : copy.play}
+                </button>
+                <button type="button" className={styles.secondaryButton} onClick={() => openFilm(featured)}>
+                  {copy.details}
+                </button>
+              </div>
             </div>
           </div>
         </section>
 
-        <div className={styles.controls}>
-          <div className={`glass ${styles.searchBox}`}>
-            <span className={styles.searchIcon} aria-hidden="true"><SearchGlyph /></span>
-            <input
-              className={styles.searchInput}
-              type="search"
-              value={query}
-              onChange={event => setQuery(event.target.value)}
-              placeholder={copy.searchPlaceholder}
-              aria-label={copy.searchLabel}
-            />
-          </div>
-          <div className={styles.filters} role="group" aria-label={copy.collectionTitle}>
-            <button
-              type="button"
-              className={`${styles.filterChip} ${filter === 'all' ? styles.filterActive : ''}`}
-              onClick={() => setFilter('all')}
-              aria-pressed={filter === 'all'}
-            >
-              {copy.all}
-            </button>
-            {tvFilmCollections.map(collection => (
+        <div className={styles.body}>
+          <div className={styles.controls} id="meteor-tv-search">
+            <div className={styles.searchBox}>
+              <span className={styles.searchIcon} aria-hidden="true"><SearchGlyph /></span>
+              <input
+                ref={searchRef}
+                className={styles.searchInput}
+                type="search"
+                value={query}
+                onChange={event => setQuery(event.target.value)}
+                placeholder={copy.searchPlaceholder}
+                aria-label={copy.searchLabel}
+              />
+            </div>
+            <div className={styles.filters} role="group" aria-label={copy.collectionTitle}>
               <button
-                key={collection.id}
                 type="button"
-                className={`${styles.filterChip} ${filter === collection.id ? styles.filterActive : ''}`}
-                onClick={() => setFilter(collection.id)}
-                aria-pressed={filter === collection.id}
+                className={`${styles.filterChip} ${filter === 'all' ? styles.filterActive : ''}`}
+                onClick={() => setFilter('all')}
+                aria-pressed={filter === 'all'}
               >
-                {collection.label[locale]}
+                {copy.all}
               </button>
-            ))}
+              {tvFilmCollections.map(collection => (
+                <button
+                  key={collection.id}
+                  type="button"
+                  className={`${styles.filterChip} ${filter === collection.id ? styles.filterActive : ''}`}
+                  onClick={() => setFilter(collection.id)}
+                  aria-pressed={filter === collection.id}
+                >
+                  {collection.label[locale]}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
 
-        {showBrowse && (
-          <section className={styles.section} aria-labelledby="meteor-tv-continue-title">
-            <SectionHead id="meteor-tv-continue-title" title={copy.continueTitle} />
-            {continueWatching.length > 0 ? (
+          {showBrowse && recentPlays.length > 0 && (
+            <section className={styles.section} id="meteor-tv-recent" aria-labelledby="meteor-tv-recent-title">
+              <div className={styles.sectionHead}>
+                <h2 id="meteor-tv-recent-title" className={styles.sectionTitle}>{copy.recentTitle}</h2>
+                <button type="button" className={styles.ghostButton} onClick={clearHistory}>
+                  {copy.recentClear}
+                </button>
+              </div>
+              <div className={styles.rail}>
+                {recentPlays.map(({ film, value }) => (
+                  <FilmCard
+                    key={film.id}
+                    film={film}
+                    locale={locale}
+                    copy={copy}
+                    progress={progress[film.id]}
+                    finished={value.finished}
+                    onOpen={openFilm}
+                  />
+                ))}
+              </div>
+            </section>
+          )}
+
+          {showBrowse && continueWatching.length > 0 && (
+            <section className={styles.section} aria-labelledby="meteor-tv-continue-title">
+              <SectionHead id="meteor-tv-continue-title" title={copy.continueTitle} />
               <div className={styles.rail}>
                 {continueWatching.map(({ film, value }) => (
                   <div key={film.id} className={styles.continueItem}>
@@ -446,88 +609,85 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
                   </div>
                 ))}
               </div>
-            ) : (
-              <p className={styles.emptyNote}>{copy.continueEmpty}</p>
-            )}
-          </section>
-        )}
+            </section>
+          )}
 
-        {showBrowse && (
-          <section className={styles.section} aria-labelledby="meteor-tv-picks-title">
-            <SectionHead
-              id="meteor-tv-picks-title"
-              eyebrow={copy.featuredLabel}
-              title={copy.picksTitle}
-              blurb={copy.picksBlurb}
-            />
-            <div className={styles.rail}>
-              {tvFilms.slice(0, 9).map(film => (
-                <FilmCard
-                  key={film.id}
-                  film={film}
-                  locale={locale}
-                  copy={copy}
-                  progress={progress[film.id]}
-                  onOpen={openFilm}
+          {showBrowse && (
+            <div id="meteor-tv-library">
+              <section className={styles.section} aria-labelledby="meteor-tv-picks-title">
+                <SectionHead
+                  id="meteor-tv-picks-title"
+                  eyebrow={copy.featuredLabel}
+                  title={copy.picksTitle}
+                  blurb={copy.picksBlurb}
                 />
-              ))}
-            </div>
-          </section>
-        )}
+                <div className={styles.rail}>
+                  {tvFilms.slice(0, 9).map(film => (
+                    <FilmCard
+                      key={film.id}
+                      film={film}
+                      locale={locale}
+                      copy={copy}
+                      progress={progress[film.id]}
+                      onOpen={openFilm}
+                    />
+                  ))}
+                </div>
+              </section>
 
-        {(isSearching || isFiltering) && (
-          <section className={styles.section} aria-labelledby="meteor-tv-results-title">
-            <SectionHead
-              id="meteor-tv-results-title"
-              title={copy.resultsTitle}
-              blurb={copy.filmCount(filteredFilms.length)}
-            />
-            {filteredFilms.length > 0 ? (
-              <div className={styles.grid}>
-                {filteredFilms.map(film => (
-                  <FilmCard
-                    key={film.id}
-                    film={film}
-                    locale={locale}
-                    copy={copy}
-                    progress={progress[film.id]}
-                    onOpen={openFilm}
+              {collectionFilms.map(collection => (
+                <section key={collection.id} className={styles.section} aria-labelledby={`meteor-tv-${collection.id}-title`}>
+                  <SectionHead
+                    id={`meteor-tv-${collection.id}-title`}
+                    title={collection.label[locale]}
+                    blurb={collection.blurb[locale]}
                   />
-                ))}
-              </div>
-            ) : (
-              <p className={styles.emptyNote}>{copy.resultsEmpty}</p>
-            )}
-          </section>
-        )}
-
-        {showBrowse && collectionFilms.map(collection => (
-          <section key={collection.id} className={styles.section} aria-labelledby={`meteor-tv-${collection.id}-title`}>
-            <SectionHead
-              id={`meteor-tv-${collection.id}-title`}
-              title={collection.label[locale]}
-              blurb={collection.blurb[locale]}
-            />
-            <div className={styles.rail}>
-              {collection.films.map(film => (
-                <FilmCard
-                  key={film.id}
-                  film={film}
-                  locale={locale}
-                  copy={copy}
-                  progress={progress[film.id]}
-                  onOpen={openFilm}
-                />
+                  <div className={styles.rail}>
+                    {collection.films.map(film => (
+                      <FilmCard
+                        key={film.id}
+                        film={film}
+                        locale={locale}
+                        copy={copy}
+                        progress={progress[film.id]}
+                        onOpen={openFilm}
+                      />
+                    ))}
+                  </div>
+                </section>
               ))}
             </div>
-          </section>
-        ))}
+          )}
 
-        <footer className={styles.footerNote}>
-          <span>{copy.adminOnlyNote}</span>
-          <a href="#top" className={styles.backToTop}>{copy.backToTop} ↑</a>
-        </footer>
-      </div>
+          {(isSearching || isFiltering) && (
+            <section className={styles.section} aria-labelledby="meteor-tv-results-title">
+              <SectionHead
+                id="meteor-tv-results-title"
+                title={copy.resultsTitle}
+                blurb={copy.filmCount(filteredFilms.length)}
+              />
+              {filteredFilms.length > 0 ? (
+                <div className={styles.grid}>
+                  {filteredFilms.map(film => (
+                    <FilmCard
+                      key={film.id}
+                      film={film}
+                      locale={locale}
+                      copy={copy}
+                      progress={progress[film.id]}
+                      onOpen={openFilm}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <p className={styles.emptyNote}>{copy.resultsEmpty}</p>
+              )}
+            </section>
+          )}
+
+          <footer className={styles.footerNote}>{copy.adminOnlyNote}</footer>
+        </div>
+      </main>
 
       {activeFilm && (
         <div

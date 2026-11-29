@@ -9,6 +9,8 @@ describe('全屏体验路由识别', () => {
     '/en/apps/tollow/trial',
     '/zh/apps/ex-memory',
     '/en/apps/ex-memory/',
+    '/zh/tv',
+    '/en/tv/',
   ])('%s 不加载商城全局特效', (pathname) => {
     expect(isFullscreenExperiencePath(pathname)).toBe(true);
   });
