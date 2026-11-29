@@ -183,8 +183,15 @@ export default function BlogTimeline({ posts, anchorsRef }: BlogTimelineProps) {
 
   return (
     <div
-      className="fixed right-4 top-1/2 z-40 hidden -translate-y-1/2 lg:block"
-      style={{ height: 'min(76vh, 640px)' }}
+      className="fixed top-1/2 z-40 hidden -translate-y-1/2 min-[1200px]:block"
+      style={{
+        height: 'min(76vh, 640px)',
+        // 贴正文右缘，而不是贴屏幕右缘。原来写 fixed right-4，窗口越宽时间轴越往外漂：
+        // 1440 时离正文 256px，2560 时 816px，3840 时 1456px，北斗把手还会被视口裁掉半截。
+        // 正文列最宽 896px 且居中，右缘恒在 50% + 448px；这里落在它右侧 124px，
+        // 正好容下 40px 把手和把手左侧的日期标签，任何宽度下间距都一致。
+        right: 'max(1rem, calc(50% - 572px))',
+      }}
     >
       <div ref={railRef} className="relative h-full">
         {/* 轨道：渐变细线 + 上下渐隐 */}
