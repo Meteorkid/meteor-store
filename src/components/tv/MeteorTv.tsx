@@ -436,8 +436,25 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
   const handleCardKeyNav = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     const key = event.key;
     if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(key)) return;
-    const current = (event.target as HTMLElement).closest<HTMLElement>('[data-tv-card]');
-    if (!current) return;
+    const target = event.target as HTMLElement;
+    // 电视上搜索框是焦点陷阱：上下键要能退回片库和导航。
+    if (target.tagName === 'INPUT') {
+      if (key === 'ArrowDown' || key === 'ArrowUp') {
+        event.preventDefault();
+        const next = document.querySelector<HTMLElement>(key === 'ArrowDown' ? '[data-tv-card]' : '[data-tv-tab]');
+        next?.focus();
+      }
+      return;
+    }
+    const current = target.closest<HTMLElement>('[data-tv-card]');
+    if (!current) {
+      // 顶部导航不在卡片序列里：下键要能落到主视觉按钮。
+      if (key === 'ArrowDown') {
+        event.preventDefault();
+        document.querySelector<HTMLElement>('[data-tv-card]')?.focus();
+      }
+      return;
+    }
     const cards = Array.from(
       event.currentTarget.querySelectorAll<HTMLElement>('[data-tv-card]'),
     ).filter(card => card.offsetParent !== null && card !== current);
@@ -517,11 +534,11 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
               </p>
               <p className={styles.heroSummary}>{featured.summary[locale]}</p>
               <div className={styles.heroActions}>
-                <button type="button" className={styles.primaryButton} onClick={() => startFilm(featured)}>
+                <button type="button" data-tv-card="hero-play" className={styles.primaryButton} onClick={() => startFilm(featured)}>
                   <span aria-hidden="true"><PlayGlyph /></span>
                   {progress[featured.id] && isStarted(progress[featured.id]) ? copy.resume : copy.play}
                 </button>
-                <button type="button" className={styles.secondaryButton} onClick={() => openFilm(featured)}>
+                <button type="button" data-tv-card="hero-detail" className={styles.secondaryButton} onClick={() => openFilm(featured)}>
                   {copy.details}
                 </button>
               </div>
