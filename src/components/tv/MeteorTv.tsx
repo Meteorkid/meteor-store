@@ -11,7 +11,6 @@ import {
   tvFilmPosterUrl,
   tvFilmHeroUrl,
   tvFilmRuntime,
-  tvFilmSourceUrl,
   type TvFilm,
   type TvFilmCollection,
 } from '@/data/tv-films';
@@ -242,6 +241,12 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
   const [history, setHistory] = useState<HistoryMap>({});
   const [progressReady, setProgressReady] = useState(false);
   const [playbackError, setPlaybackError] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [playhead, setPlayhead] = useState(0);
+  const [runtime, setRuntime] = useState(0);
+  const [chromeOn, setChromeOn] = useState(true);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const chromeTimer = useRef<number | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const lastSavedAt = useRef(0);
@@ -377,11 +382,39 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
     });
   };
 
+  const revealChrome = (autoHide = true) => {
+    setChromeOn(true);
+    if (chromeTimer.current) window.clearTimeout(chromeTimer.current);
+    if (!autoHide) return;
+    chromeTimer.current = window.setTimeout(() => setChromeOn(false), 3800);
+  };
+
+  const togglePlay = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      void video.play();
+    } else {
+      video.pause();
+    }
+    revealChrome();
+  };
+
+  const seekBy = (delta: number) => {
+    const video = videoRef.current;
+    if (!video || !Number.isFinite(video.duration)) return;
+    video.currentTime = Math.max(0, Math.min(video.duration - 1, video.currentTime + delta));
+    revealChrome();
+  };
+
   const handleTimeUpdate = (event: SyntheticEvent<HTMLVideoElement>) => {
-    if (playingFilm) rememberProgress(playingFilm, event.currentTarget);
+    const video = event.currentTarget;
+    setPlayhead(video.currentTime);
+    if (playingFilm) rememberProgress(playingFilm, video);
   };
 
   const handleLoadedMetadata = (event: SyntheticEvent<HTMLVideoElement>) => {
+    setRuntime(event.currentTarget.duration || 0);
     if (!playingFilm) return;
     const saved = progress[playingFilm.id];
     if (isStarted(saved)) {
@@ -449,6 +482,33 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
     const top = node.getBoundingClientRect().top + window.scrollY - 104;
     window.scrollTo({ top, behavior: 'auto' });
   };
+
+  useEffect(() => {
+    if (!playingFilm) return;
+    const firstHide = window.setTimeout(() => setChromeOn(false), 3800);
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        seekBy(-10);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        seekBy(10);
+      } else if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        togglePlay();
+      } else if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+        event.preventDefault();
+        revealChrome();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.clearTimeout(firstHide);
+      if (chromeTimer.current) window.clearTimeout(chromeTimer.current);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [playingFilm]);
 
   const closePlayer = () => {
     setPlaybackError(false);
@@ -842,21 +902,11 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
                     <span aria-hidden="true"><PlayGlyph /></span>
                     {activeProgress && isStarted(activeProgress) ? copy.resume : copy.play}
                   </button>
-                  <a
-                    className={styles.secondaryButton}
-                    href={tvFilmSourceUrl(activeFilm)}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {copy.openSource}
-                  </a>
                 </div>
                 <div className={styles.rightsBox}>
                   <span className={styles.creditLabel}>{copy.rights}</span>
                   <p>{copy.rightsNote}</p>
-                  <a href={tvFilmSourceUrl(activeFilm)} target="_blank" rel="noreferrer">
-                    archive.org/details/{activeFilm.archiveId}
-                  </a>
+                  <span className={styles.rightsUrl}>archive.org/details/{activeFilm.archiveId}</span>
                 </div>
               </div>
             </div>
@@ -866,39 +916,66 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
 
       {playingFilm && (
         <div className={styles.playerBackdrop} role="dialog" aria-modal="true" aria-label={playingFilm.title[locale]}>
-          <div className={styles.playerTop}>
-            <div className={styles.playerHeading}>
-              <p>{playingFilm.title[locale]}</p>
-              <span>{playingFilm.year} · {copy.source}: Internet Archive</span>
-            </div>
-            <button
-              type="button"
-              className={styles.closeButton}
-              onClick={closePlayer}
-              aria-label={copy.close}
-            >
-              <CloseGlyph />
-            </button>
-          </div>
           <video
             key={playingFilm.id}
             className={styles.playerVideo}
             src={tvFilmPlaybackUrl(playingFilm)}
             poster={tvFilmPosterUrl(playingFilm)}
-            controls
+            ref={videoRef}
             autoPlay
             playsInline
             preload="metadata"
             onTimeUpdate={handleTimeUpdate}
             onLoadedMetadata={handleLoadedMetadata}
-            onPause={event => rememberProgress(playingFilm, event.currentTarget, true)}
+            onDurationChange={event => setRuntime(event.currentTarget.duration || 0)}
+            onPlay={() => { setPaused(false); revealChrome(); }}
+            onPause={event => {
+              setPaused(true);
+              rememberProgress(playingFilm, event.currentTarget, true);
+              revealChrome(false);
+            }}
             onEnded={handleEnded}
             onError={() => setPlaybackError(true)}
+            onClick={() => (chromeOn ? setChromeOn(false) : revealChrome())}
           />
+          <div className={`${styles.playerChrome} ${chromeOn || paused ? styles.playerChromeOn : ''}`}>
+            <div className={styles.playerChromeTop}>
+              <div>
+                <strong>{playingFilm.title[locale]}</strong>
+                <span>{playingFilm.year} · {playingFilm.originalTitle}</span>
+              </div>
+              <button
+                type="button"
+                className={styles.playerClose}
+                onClick={closePlayer}
+                aria-label={copy.close}
+              >
+                <CloseGlyph />
+              </button>
+            </div>
+            {paused && !playbackError && (
+              <span className={styles.playerPauseGlyph} aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="86" height="86" fill="currentColor"><path d="M8 5h3v14H8zM13 5h3v14h-3z" /></svg>
+              </span>
+            )}
+            <div className={styles.playerBar}>
+              <button type="button" className={styles.playerToggle} onClick={togglePlay} tabIndex={-1} aria-label={paused ? '播放' : '暂停'}>
+                {paused ? <PlayGlyph /> : <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>}
+              </button>
+              <span className={styles.playerClock}>{formatClock(playhead)}</span>
+              <span className={styles.playerTrack} aria-hidden="true">
+                <span
+                  className={styles.playerFill}
+                  style={{ width: `${runtime > 0 ? Math.min(100, (playhead / runtime) * 100) : 0}%` }}
+                />
+              </span>
+              <span className={styles.playerClock}>{formatClock(runtime)}</span>
+            </div>
+          </div>
           {playbackError && (
             <div className={styles.playerError} role="alert">
               <p>{copy.playError}</p>
-              <a href={tvFilmSourceUrl(playingFilm)} target="_blank" rel="noreferrer">{copy.openSource}</a>
+
             </div>
           )}
         </div>
