@@ -274,17 +274,19 @@ export default async function TvLitePage({
         </div>
       ))}
 
-      <div className="tv-player" id="tv-player" role="dialog" aria-modal="true" aria-label="Player">
+      <div className="tv-player" id="tv-player" role="dialog" aria-modal="true" aria-label="Player" tabIndex={-1}>
         <div className="tv-player-bar">
           <div className="tv-player-heading">
             <p id="tv-player-title" className="tv-player-title" />
             <span className="tv-player-sub">Internet Archive</span>
+            <p className="tv-player-keys">← → 快退 / 快进 10 秒 · ↑ ↓ 音量 · OK 暂停</p>
           </div>
           <button type="button" className="tv-close" data-close="1" data-focusable="1" aria-label={copy.close}>
             ×
           </button>
         </div>
-        <video id="tv-video" className="tv-player-video" controls playsInline preload="none" />
+        <div className="tv-player-toast" id="tv-player-toast" aria-live="polite" />
+        <video id="tv-video" className="tv-player-video" tabIndex={-1} controls playsInline preload="none" />
       </div>
 
       <script src="/tv-lite/tv.js" nonce={nonce} defer />

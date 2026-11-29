@@ -3,7 +3,7 @@ import { compare, hash } from 'bcryptjs';
 import { eq } from 'drizzle-orm';
 import { db } from '@/lib/db';
 import { users } from '@/lib/db/schema';
-import { SESSION_COOKIE_NAME, SESSION_MAX_AGE, signSession } from '@/lib/auth';
+import { SESSION_COOKIE_NAME, TV_SESSION_MAX_AGE, signSession } from '@/lib/auth';
 import { canAccessTv } from '@/lib/tv-access';
 import { rateLimit, getClientIp } from '@/lib/rate-limit';
 import { assertMatchingOrigin } from '@/lib/csrf';
@@ -66,20 +66,23 @@ export async function POST(req: NextRequest) {
   if (user.totpEnabled) return redirectBack(locale, '5');
   if (!canAccessTv({ email: user.email, emailVerified: true })) return redirectBack(locale, '2');
 
-  const token = await signSession({
-    userId: user.id,
-    email: user.email,
-    name: user.name ?? undefined,
-    tokenVersion: user.tokenVersion,
-    emailVerified: true,
-  });
+  const token = await signSession(
+    {
+      userId: user.id,
+      email: user.email,
+      name: user.name ?? undefined,
+      tokenVersion: user.tokenVersion,
+      emailVerified: true,
+    },
+    TV_SESSION_MAX_AGE,
+  );
 
   const res = NextResponse.redirect(new URL(`${getSiteUrl()}/${locale}/tv-lite`), 303);
   res.cookies.set(SESSION_COOKIE_NAME, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     sameSite: 'lax',
-    maxAge: SESSION_MAX_AGE,
+    maxAge: TV_SESSION_MAX_AGE,
     path: '/',
   });
   return res;

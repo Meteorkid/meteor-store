@@ -11,12 +11,42 @@
   'use strict';
 
   var doc = document;
-  if (doc.querySelector('.tv-login-root')) return;
+
+  // 登录页：记住上次输入的邮箱，减少遥控器打字。登录本身仍是原生表单，不依赖这段脚本。
+  if (doc.querySelector('.tv-login-root')) {
+    var emailInput = doc.getElementById('tv-email');
+    var passwordInput = doc.getElementById('tv-password');
+    try {
+      var savedEmail = window.localStorage.getItem('meteor-tv-email');
+      if (emailInput && savedEmail && !emailInput.value) {
+        emailInput.value = savedEmail;
+        if (passwordInput) passwordInput.focus();
+      }
+    } catch (e) {
+      /* 无 localStorage 时忽略 */
+    }
+    if (emailInput && emailInput.form) {
+      emailInput.form.addEventListener(
+        'submit',
+        function () {
+          try {
+            window.localStorage.setItem('meteor-tv-email', emailInput.value);
+          } catch (e) {
+            /* ignore */
+          }
+        },
+        false
+      );
+    }
+    return;
+  }
 
   var root = doc.querySelector('.tv-root');
   var player = doc.getElementById('tv-player');
   var video = doc.getElementById('tv-video');
   var playerTitle = doc.getElementById('tv-player-title');
+  var playerToast = doc.getElementById('tv-player-toast');
+  var toastTimer = 0;
   var lastTrigger = null;
   var detailTrigger = null;
   var currentFilm = '';
@@ -221,6 +251,64 @@
     writePositions(map);
   }
 
+  function formatTime(value) {
+    if (!value || !isFinite(value)) return '00:00';
+    var total = Math.floor(value);
+    var minutes = Math.floor(total / 60);
+    var seconds = total % 60;
+    return (minutes < 10 ? '0' : '') + minutes + ':' + (seconds < 10 ? '0' : '') + seconds;
+  }
+
+  function toast(message) {
+    if (!playerToast) return;
+    playerToast.textContent = message;
+    playerToast.className = 'tv-player-toast is-on';
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      playerToast.className = 'tv-player-toast';
+    }, 1500);
+  }
+
+  function seekBy(delta) {
+    try {
+      var duration = video.duration;
+      if (!duration || !isFinite(duration)) {
+        toast('还在缓冲，稍等一下');
+        return;
+      }
+      var next = Math.max(0, Math.min(duration - 1, video.currentTime + delta));
+      video.currentTime = next;
+      toast((delta > 0 ? '快进 10 秒 · ' : '快退 10 秒 · ') + formatTime(next) + ' / ' + formatTime(duration));
+    } catch (e) {
+      /* ignore */
+    }
+  }
+
+  function changeVolume(delta) {
+    try {
+      var next = Math.max(0, Math.min(1, (video.volume || 1) + delta));
+      video.volume = next;
+      video.muted = next === 0;
+      toast('音量 ' + Math.round(next * 100) + '%');
+    } catch (e) {
+      /* ignore */
+    }
+  }
+
+  function togglePlay() {
+    try {
+      if (video.paused) {
+        video.play();
+        toast('播放');
+      } else {
+        video.pause();
+        toast('暂停');
+      }
+    } catch (e) {
+      /* ignore */
+    }
+  }
+
   function openPlayer(btn) {
     var url = btn.getAttribute('data-url');
     if (!url) return;
@@ -245,12 +333,21 @@
       /* 自动播放被拒时，用户还可以按确认键 */
     }
 
-    // 把焦点交给 video，方向键才能交给原生控件做快进/音量。
+    // 焦点交给播放器容器而不是 <video>：确认键由 tv.js 统一处理，
+    // 避免原生控件和脚本各响应一次导致暂停/播放互相抵消。
     try {
-      video.focus();
+      player.focus();
     } catch (e) {
       /* ignore */
     }
+    // 部分内核在 play() 之后会把焦点抢回 video，延迟再收一次。
+    window.setTimeout(function () {
+      try {
+        player.focus();
+      } catch (e) {
+        /* ignore */
+      }
+    }, 120);
   }
 
   function activate(el) {
@@ -307,7 +404,24 @@
       }
 
       if (playerOpen) {
-        // 播放时不抢方向键，交给 <video> 的原生控件。
+        // 播放时接管遥控器：左右快进/快退、上下调音量、确认暂停。
+        // 这些按键在 Android 壳里被转成合成 KeyboardEvent，原生控件收不到，
+        // 所以必须在脚本这一层做完整映射。
+        if (code === 37 || key === 'ArrowLeft') {
+          seekBy(-10);
+        } else if (code === 39 || key === 'ArrowRight') {
+          seekBy(10);
+        } else if (code === 38 || key === 'ArrowUp') {
+          changeVolume(0.1);
+        } else if (code === 40 || key === 'ArrowDown') {
+          changeVolume(-0.1);
+        } else if (code === 13 || key === 'Enter' || code === 32 || code === 179) {
+          togglePlay();
+        } else {
+          return;
+        }
+        if (event.preventDefault) event.preventDefault();
+        if (event.stopPropagation) event.stopPropagation();
         return;
       }
 
