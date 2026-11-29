@@ -4,8 +4,13 @@ import { cookies } from 'next/headers';
 import { db } from './db';
 import { users } from './db/schema';
 
-const COOKIE_NAME = 'ms_session';
-const MAX_AGE = 60 * 60 * 24 * 30; // 30 days
+export const SESSION_COOKIE_NAME = 'ms_session';
+export const SESSION_MAX_AGE = 60 * 60 * 24 * 30; // 30 days
+/** 电视是长期登录设备：浏览器对 Set-Cookie 的 max-age 上限约 400 天，取满。 */
+export const TV_SESSION_MAX_AGE = 60 * 60 * 24 * 400;
+
+const COOKIE_NAME = SESSION_COOKIE_NAME;
+const MAX_AGE = SESSION_MAX_AGE;
 
 function getSecret() {
   const secret = process.env.JWT_SECRET;
@@ -30,19 +35,30 @@ type DecodedSessionPayload = Omit<SessionPayload, 'emailVerified'> & {
   emailVerified?: true;
 };
 
-export async function createSession(payload: SessionPayload): Promise<string> {
+/**
+ * 只签名，不落 cookie。
+ *
+ * 电视端是原生 `<form>` 提交，跳转响应必须由 Route Handler 直接写
+ * `Set-Cookie`；`cookies()` 那套更适合 Server Action，这里留一个可复用的
+ * 签名入口，避免电视登录为了拿 token 再走一遍别扭的 cookie 上下文。
+ */
+export async function signSession(payload: SessionPayload, maxAge: number = MAX_AGE): Promise<string> {
   if (payload.emailVerified !== true) {
     throw new Error('Cannot create a session for an unverified email');
   }
 
-  const token = await new SignJWT({
+  return new SignJWT({
     ...payload,
     tokenVersion: payload.tokenVersion ?? 0,
   })
     .setProtectedHeader({ alg: 'HS256' })
     .setIssuedAt()
-    .setExpirationTime(`${MAX_AGE}s`)
+    .setExpirationTime(`${maxAge}s`)
     .sign(getSecret());
+}
+
+export async function createSession(payload: SessionPayload): Promise<string> {
+  const token = await signSession(payload);
 
   const jar = await cookies();
   jar.set(COOKIE_NAME, token, {

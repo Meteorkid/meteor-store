@@ -6,7 +6,8 @@ export function isFullscreenExperiencePath(pathname: string): boolean {
   if (segments[0] && LOCALES.has(segments[0])) segments.shift();
 
   // 电视端只要影院本体：粒子、彩蛋、站内搜索都不该出现。
-  if (segments[0] === 'tv') return segments.length === 1;
+  // `/tv` 是桌面版，`/tv-lite` 是旧内核电视专用版，两者都算全屏体验。
+  if (segments[0] === 'tv' || segments[0] === 'tv-lite') return segments.length === 1;
 
   if (segments[0] !== 'apps') return false;
 
