@@ -24,9 +24,12 @@ export default function ProductsSubnav({
   const [active, setActive] = useState(items[0]?.id ?? '');
   const activeRef = useRef(active);
   const boxRef = useRef<HTMLDivElement>(null);
+  // 点名字触发的平滑滚动途中会经过好几行，期间别让 spy 把高亮改成路过的那行
+  const pinUntilRef = useRef(0);
 
   useEffect(() => {
     const onScroll = () => {
+      if (Date.now() < pinUntilRef.current) return;
       const probe = window.scrollY + 170;
       let current = items[0]?.id ?? '';
       let currentTop = -Infinity;
@@ -53,12 +56,21 @@ export default function ProductsSubnav({
       }
     };
 
+    const unpin = () => {
+      pinUntilRef.current = 0;
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
+    window.addEventListener('wheel', unpin, { passive: true });
+    window.addEventListener('touchstart', unpin, { passive: true });
+    window.addEventListener('keydown', unpin);
     return () => {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
+      window.removeEventListener('wheel', unpin);
+      window.removeEventListener('touchstart', unpin);
+      window.removeEventListener('keydown', unpin);
     };
   }, [items]);
 
@@ -96,6 +108,7 @@ export default function ProductsSubnav({
                 aria-current={current ? 'true' : undefined}
                 onClick={() => {
                   activeRef.current = item.id;
+                  pinUntilRef.current = Date.now() + 1200;
                   setActive(item.id);
                 }}
                 className={`inline-flex min-h-9 shrink-0 items-center rounded-xl px-2 text-[13px] transition-colors duration-200 ${
