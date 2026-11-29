@@ -1,8 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
 import MeteorTv from '@/components/tv/MeteorTv';
 import { tvText } from '@/components/tv/text';
 import { canAccessTv, getTvPageSession } from '@/lib/tv-access';
@@ -41,11 +39,9 @@ export default async function MeteorTvPage({ params }: { params: Promise<{ local
 
   return (
     <div className="min-h-screen bg-black text-white">
-      <Header />
       <main>
         <MeteorTv locale={locale} />
       </main>
-      <Footer />
     </div>
   );
 }

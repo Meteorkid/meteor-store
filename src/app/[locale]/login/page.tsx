@@ -35,21 +35,28 @@ export default async function LoginPage({
   setRequestLocale(locale);
   const returnTo = normalizeLoginReturn(next);
   const app = products.find(product => getBrowserExperience(product)?.href === returnTo);
+  const isTvLogin = returnTo === '/tv';
 
   return (
     <div className="min-h-screen bg-black text-white">
-      <Header />
-      <main className="container mx-auto flex items-center justify-center px-4 py-16 md:py-24">
+      {!isTvLogin && <Header />}
+      <main
+        className={
+          isTvLogin
+            ? 'flex min-h-screen items-center justify-center px-6 py-10'
+            : 'container mx-auto flex items-center justify-center px-4 py-16 md:py-24'
+        }
+      >
         {/* mfa=1 由微信扫码回调重定向带上：挑战票在 httpOnly cookie 里，URL 只留无害标记 */}
         <AuthForm
           verified={verified === '1'}
           wechatError={wechat ?? null}
           mfaChallenge={mfa === '1'}
           next={returnTo}
-          appName={app?.name[locale === 'en' ? 'en' : 'zh']}
+          appName={isTvLogin ? 'Meteor TV' : app?.name[locale === 'en' ? 'en' : 'zh']}
         />
       </main>
-      <Footer />
+      {!isTvLogin && <Footer />}
     </div>
   );
 }

@@ -302,36 +302,45 @@ export default function AuthForm({
     }
   };
 
-  const inputClass = 'w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder-gray-600 outline-none transition-colors focus:border-violet-500/50';
+  const isTv = next === '/tv';
+  const inputClass = isTv
+    ? 'w-full rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4 text-lg text-white placeholder-gray-600 outline-none transition-colors focus:border-violet-500/50'
+    : 'w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder-gray-600 outline-none transition-colors focus:border-violet-500/50';
 
   return (
-    <div className="w-full max-w-sm">
-      <div className="mb-8 flex rounded-xl border border-white/10 bg-white/[0.03] p-1">
-        <button
-          type="button"
-          onClick={() => { setMode('login'); setError(''); setConfirmPassword(''); setCaptcha(null); }}
-          className={`flex-1 rounded-lg py-2 text-sm font-medium transition-all ${
-            mode === 'login' ? 'bg-white/10 text-white' : 'text-gray-500 hover:text-white'
-          }`}
-        >
-          {t('loginButton')}
-        </button>
-        <button
-          type="button"
-          onClick={() => { setMode('register'); setError(''); }}
-          className={`flex-1 rounded-lg py-2 text-sm font-medium transition-all ${
-            mode === 'register' ? 'bg-white/10 text-white' : 'text-gray-500 hover:text-white'
-          }`}
-        >
-          {t('registerButton')}
-        </button>
-      </div>
+    <div className={isTv ? 'w-full max-w-2xl' : 'w-full max-w-sm'}>
+      {!isTv && (
+        <div className="mb-8 flex rounded-xl border border-white/10 bg-white/[0.03] p-1">
+          <button
+            type="button"
+            onClick={() => { setMode('login'); setError(''); setConfirmPassword(''); setCaptcha(null); }}
+            className={`flex-1 rounded-lg py-2 text-sm font-medium transition-all ${
+              mode === 'login' ? 'bg-white/10 text-white' : 'text-gray-500 hover:text-white'
+            }`}
+          >
+            {t('loginButton')}
+          </button>
+          <button
+            type="button"
+            onClick={() => { setMode('register'); setError(''); }}
+            className={`flex-1 rounded-lg py-2 text-sm font-medium transition-all ${
+              mode === 'register' ? 'bg-white/10 text-white' : 'text-gray-500 hover:text-white'
+            }`}
+          >
+            {t('registerButton')}
+          </button>
+        </div>
+      )}
 
-      <h1 className="mb-2 text-2xl font-bold">
+      <h1 className={isTv ? 'mb-3 text-4xl font-bold tracking-[-0.03em]' : 'mb-2 text-2xl font-bold'}>
         {mode === 'login' && appName ? t('loginToApp', { name: appName }) : t(mode === 'login' ? 'welcomeBack' : 'createAccount')}
       </h1>
-      <p className="mb-8 text-sm text-gray-400">
-        {mode === 'login' ? t('loginSubtitle') : t('registerSubtitle')}
+      <p className={isTv ? 'mb-8 text-base leading-relaxed text-gray-400' : 'mb-8 text-sm text-gray-400'}>
+        {mode === 'login'
+          ? (isTv
+              ? (locale === 'en' ? 'Use the TV account to enter the private cinema.' : '使用电视专用账号进入私人影院。')
+              : t('loginSubtitle'))
+          : t('registerSubtitle')}
       </p>
 
       {verified && (
@@ -402,7 +411,7 @@ export default function AuthForm({
               <EyeIcon open={showPassword} />
             </button>
           </div>
-          {mode === 'login' && (
+          {mode === 'login' && !isTv && (
             <div className="mt-2 text-right">
               <Link href="/forgot-password" className="text-xs text-violet-400 transition-colors hover:text-violet-300">
                 {t('forgotPassword')}
@@ -472,24 +481,28 @@ export default function AuthForm({
         <button
           type="submit"
           disabled={loading || (mode === 'register' && (!captcha || !agreed))}
-          className="w-full rounded-xl bg-violet-600 py-3 text-sm font-semibold text-white transition-colors hover:bg-violet-500 disabled:opacity-50"
+          className={isTv
+            ? 'w-full rounded-2xl bg-violet-600 py-4 text-lg font-semibold text-white transition-colors hover:bg-violet-500 disabled:opacity-50'
+            : 'w-full rounded-xl bg-violet-600 py-3 text-sm font-semibold text-white transition-colors hover:bg-violet-500 disabled:opacity-50'}
         >
           {loading ? t('processing') : mode === 'login' ? t('loginButton') : t('registerButton')}
         </button>
       </form>
 
-      <p className="mt-6 text-center text-xs text-gray-600">
-        {mode === 'login' ? t('noAccount') : t('hasAccount')}
-        <button
-          type="button"
-          onClick={() => { setMode(mode === 'login' ? 'register' : 'login'); setError(''); setConfirmPassword(''); setCaptcha(null); }}
-          className="ml-1 text-violet-400 hover:text-violet-300"
-        >
-          {mode === 'login' ? t('registerNow') : t('goLogin')}
-        </button>
-      </p>
+      {!isTv && (
+        <p className="mt-6 text-center text-xs text-gray-600">
+          {mode === 'login' ? t('noAccount') : t('hasAccount')}
+          <button
+            type="button"
+            onClick={() => { setMode(mode === 'login' ? 'register' : 'login'); setError(''); setConfirmPassword(''); setCaptcha(null); }}
+            className="ml-1 text-violet-400 hover:text-violet-300"
+          >
+            {mode === 'login' ? t('registerNow') : t('goLogin')}
+          </button>
+        </p>
+      )}
 
-      {mode === 'login' && (
+      {mode === 'login' && !isTv && (
         <div className="mt-6">
           <div className="mb-4 flex items-center gap-3 text-xs text-gray-600">
             <span className="h-px flex-1 bg-white/10" />
@@ -509,7 +522,7 @@ export default function AuthForm({
         </div>
       )}
 
-      {mode === 'login' && (
+      {mode === 'login' && !isTv && (
         <div className="mt-8 border-t border-white/[0.06] pt-6">
           <p className="text-center text-xs text-gray-600">
             {t('agreePrefix')}{' '}
