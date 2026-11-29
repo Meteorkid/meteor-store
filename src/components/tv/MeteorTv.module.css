@@ -448,15 +448,7 @@
 }
 
 /* tvOS：焦点卡片放大并压出白色圆角描边，标题一起亮起来。 */
-.card:hover .cardWide .posterWrap {
-  aspect-ratio: 16 / 9;
-}
-
-.cardWide .cardText strong {
-  font-size: 17px;
-}
-
-.posterWrap {
+.card:hover .posterWrap {
   box-shadow: 0 0 0 3px rgb(255 255 255 / .55), 0 24px 54px rgb(0 0 0 / .55);
 }
 
@@ -484,6 +476,14 @@
   box-shadow: 0 16px 38px rgb(0 0 0 / .34);
   isolation: isolate;
   transition: box-shadow 200ms ease;
+}
+
+.card.cardWide .posterWrap {
+  aspect-ratio: 16 / 9;
+}
+
+.card.cardWide .cardText strong {
+  font-size: 17px;
 }
 
 .poster {

@@ -417,8 +417,8 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
     // tvOS 的顶栏会随位置换高亮，并且滚出首屏后变实心，别让 hero 的残影从栏后透出来。
     const onScroll = () => {
       setScrolled(window.scrollY > 12);
-      const marks: Array<['recent' | 'library' | 'search', string]> = [
-        ['search', 'meteor-tv-search'],
+      // 搜索框在首屏下方，不算一个“页”，只按片库/最近播放两段判定。
+      const marks: Array<['recent' | 'library', string]> = [
         ['library', 'meteor-tv-library'],
         ['recent', document.getElementById('meteor-tv-recent') ? 'meteor-tv-recent' : 'meteor-tv-continue'],
       ];
@@ -426,7 +426,7 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
       let next: 'watch' | 'recent' | 'library' | 'search' = 'watch';
       for (const [key, id] of marks) {
         const node = document.getElementById(id);
-        if (node && node.offsetTop <= line) {
+        if (node && node.getBoundingClientRect().top + window.scrollY <= line) {
           next = key;
           break;
         }
@@ -626,6 +626,8 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
                 onChange={event => setQuery(event.target.value)}
                 placeholder={copy.searchPlaceholder}
                 aria-label={copy.searchLabel}
+                onFocus={() => setActiveTab('search')}
+                onBlur={() => setActiveTab('watch')}
               />
             </div>
             <div className={styles.filters} role="group" aria-label={copy.collectionTitle}>
