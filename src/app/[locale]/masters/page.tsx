@@ -53,7 +53,7 @@ export default async function MastersPage({ params, searchParams }: {
   return <div className="min-h-screen bg-black text-white">
     <Header />
     <LearnShell>
-      <main className="container mx-auto px-4 pb-12 pt-10 sm:pb-16 sm:pt-14">
+      <main className="container mx-auto px-4 pb-10 pt-6 sm:pb-12 sm:pt-8">
         <MastersHub
           hideKindSwitch
           year={year}

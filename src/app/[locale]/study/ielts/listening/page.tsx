@@ -58,12 +58,12 @@ export default async function ListeningLibraryPage({ params, searchParams }: {
   const currentClass = 'inline-flex min-h-10 items-center justify-center rounded-xl border border-violet-300/40 bg-violet-400/15 px-3 text-sm font-semibold text-white';
 
   return <div className="mx-auto max-w-6xl">
-    <header className="border-b border-white/10 pb-9">
+    <header className="border-b border-white/10 pb-5">
       <p className="t-eyebrow text-violet-300">{copy.eyebrow}</p>
-      <h1 className="mt-3 t-title-1 text-white">{copy.title}</h1>
+      <h1 className="mt-2 t-title-2 text-white">{copy.title}</h1>
       {typedLocale === 'zh' && <p lang="en" className="mt-1.5 text-lg font-medium text-white/55">IELTS Listening Library</p>}
-      <p className="mt-4 max-w-3xl t-body text-white/60">{copy.description}</p>
-      <p className="mt-3 t-footnote text-white/45">{copy.disclaimer}</p>
+      <p className="mt-2 max-w-3xl t-body text-white/60">{copy.description}</p>
+      <p className="mt-2 t-footnote text-white/45">{copy.disclaimer}</p>
       <div className="mt-5 flex flex-wrap items-center gap-2">
         <span className="rounded-full border border-white/12 bg-white/5 px-3 py-1 text-xs text-white/70">{copy.testsCount(tests.length)}</span>
         <span className="rounded-full border border-white/12 bg-white/5 px-3 py-1 text-xs text-white/70">{copy.partsCount(lessons.length)}</span>

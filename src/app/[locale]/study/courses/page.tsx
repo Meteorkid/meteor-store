@@ -41,10 +41,10 @@ export default async function StudyCoursesPage({ params }: { params: Promise<{ l
 
   return (
     <div className="mx-auto max-w-6xl">
-      <header className="mb-10 border-b border-white/10 pb-9">
+      <header className="mb-6 border-b border-white/10 pb-5">
         <p className="t-eyebrow text-violet-300">{copy.eyebrow}</p>
-        <h1 className="mt-3 t-title-1 text-white">{copy.title}</h1>
-        <p className="mt-4 max-w-3xl t-body text-white/60">{copy.description}</p>
+        <h1 className="mt-2 t-title-2 text-white">{copy.title}</h1>
+        <p className="mt-2 max-w-3xl t-body text-white/60">{copy.description}</p>
       </header>
       <CoursesManager
         initialCourses={coursesResult.status === 'fulfilled' ? coursesResult.value : []}

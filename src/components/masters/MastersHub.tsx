@@ -185,7 +185,7 @@ function MastersHubForIdentity({ kind = 'masters', year, nowIso, rounds, userId,
 
   return (
     <div className="mx-auto max-w-5xl">
-      <header className="border-b border-white/10 pb-5">
+      <header className="border-b border-white/10 pb-4">
         <Link href="/daily" className="inline-flex min-h-10 items-center t-footnote text-violet-200">← {locale === 'zh' ? '每日一新' : 'Daily Fresh'}</Link>
         <p className="mt-2 t-eyebrow text-violet-300">{config.eyebrow}</p>
         {!hideKindSwitch && (
@@ -193,19 +193,19 @@ function MastersHubForIdentity({ kind = 'masters', year, nowIso, rounds, userId,
             {(['masters', 'phd'] as const).map(value => <Link key={value} href={`${admissionsConfig[value].href}?year=${year}`} aria-current={kind === value ? 'page' : undefined} className={`inline-flex min-h-11 items-center border-b-2 px-2 text-sm ${kind === value ? 'border-violet-300 text-violet-100' : 'border-transparent text-white/60'}`}>{admissionsConfig[value].label[locale]}</Link>)}
           </nav>
         )}
-        <h1 className="mt-3 t-title-1 text-white">{copy.title}</h1>
-        <p className="mt-2 t-footnote text-white/70">{copy.description}</p>
+        <h1 className="mt-2 t-title-2 text-white">{copy.title}</h1>
+        <p className="mt-1.5 t-footnote text-white/70">{copy.description}</p>
         <SourceLanguageNote locale={locale} />
-        <form className="mt-4 flex flex-wrap items-end gap-3" onSubmit={event => { event.preventDefault(); const value = Number(yearInput); if (Number.isInteger(value) && value >= 2020 && value <= 2100) router.push(`${config.href}?year=${value}${view === 'mine' ? '&scope=mine' : ''}`); }}>
+        <form className="mt-3 flex flex-wrap items-end gap-3" onSubmit={event => { event.preventDefault(); const value = Number(yearInput); if (Number.isInteger(value) && value >= 2020 && value <= 2100) router.push(`${config.href}?year=${value}${view === 'mine' ? '&scope=mine' : ''}`); }}>
           <label className="t-footnote text-white/70" htmlFor={`${kind}-year`}>{copy.year}<input id={`${kind}-year`} type="number" min={2020} max={2100} required value={yearInput} onChange={event => setYearInput(event.target.value)} className={`${selectClass} max-w-36`} /></label>
           <button type="submit" className={buttonClass}>{copy.applyYear}</button>
         </form>
-        {!loadFailed && <aside data-masters-coverage className="mt-4 space-y-1 rounded-xl border border-white/10 px-4 py-3 t-footnote text-white/70">
+        {!loadFailed && <aside data-masters-coverage className="mt-3 space-y-1 rounded-xl border border-white/10 px-4 py-3 t-footnote text-white/70">
           <p>{copy.coverage.replace('{schools}', String(coveredSchools.size)).replace('{programmes}', String(coveredProgrammes.size)).replace('{rounds}', String(publicYearRounds.length))}</p>
           <p>{copy.coveredRegions}: {coveredRegions.length ? coveredRegions.map(region => region[locale]).join(locale === 'zh' ? '、' : ', ') : copy.noCoverage}</p>
           <p className="text-white/60">{copy.coverageHint}</p>
         </aside>}
-        <details className="mt-3 t-footnote text-white/60"><summary className="min-h-10 cursor-pointer py-2">{copy.aboutDates}</summary><p>{copy.yearHint}</p><p className="mt-2 max-w-3xl">{copy.scope}</p></details>
+        <details className="mt-2 t-footnote text-white/60"><summary className="min-h-10 cursor-pointer py-2">{copy.aboutDates}</summary><p>{copy.yearHint}</p><p className="mt-2 max-w-3xl">{copy.scope}</p></details>
       </header>
 
       <div className="my-4 grid gap-4 sm:grid-cols-2">

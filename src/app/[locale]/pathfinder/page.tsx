@@ -47,21 +47,21 @@ export default async function PathfinderPage({ params }: { params: Promise<{ loc
   const samplePlan = buildSamplePlan(catalog, locale === 'en' ? 'en' : 'zh', new Date());
 
   return (
-    <main className="container mx-auto px-4 py-10 sm:py-14 lg:py-16">
+    <main className="container mx-auto px-4 py-6 sm:py-8">
       <div className="mx-auto max-w-7xl">
-        <header className="grid grid-cols-1 gap-8 border-b border-white/10 pb-10 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-end lg:pb-12">
+        <header className="grid grid-cols-1 gap-6 border-b border-white/10 pb-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-end">
           <div>
             <p className="t-eyebrow text-violet-300">{t('eyebrow')}</p>
-            <h1 className="mt-4 max-w-4xl t-display text-white">{t('title')}</h1>
-            <p className="mt-5 max-w-2xl t-body text-white/60">{t('description')}</p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <Link href="/pathfinder/opportunities" className="rounded-xl bg-violet-600 px-5 py-3 text-center text-sm font-semibold text-white hover:bg-violet-500">
+            <h1 className="mt-2 max-w-4xl t-title-2 text-white">{t('title')}</h1>
+            <p className="mt-2 max-w-2xl t-body text-white/60">{t('description')}</p>
+            <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+              <Link href="/pathfinder/opportunities" className="rounded-xl bg-violet-600 px-4 py-3 text-center text-sm font-semibold whitespace-nowrap text-white hover:bg-violet-500">
                 {t('browse')}
               </Link>
-              <Link href="/pathfinder/plan" className="rounded-xl border border-white/10 bg-white/[0.04] px-5 py-3 text-center text-sm font-semibold text-white hover:bg-white/[0.08]">
+              <Link href="/pathfinder/plan" className="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-center text-sm font-semibold whitespace-nowrap text-white hover:bg-white/[0.08]">
                 {t('buildPlan')}
               </Link>
-              <Link href="/competitions" className="rounded-xl border border-white/10 bg-white/[0.04] px-5 py-3 text-center text-sm font-semibold text-white hover:bg-white/[0.08]">
+              <Link href="/competitions" className="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-center text-sm font-semibold whitespace-nowrap text-white hover:bg-white/[0.08]">
                 {locale === 'en' ? 'Competition planner' : '国家学科竞赛表'}
               </Link>
             </div>
@@ -83,7 +83,7 @@ export default async function PathfinderPage({ params }: { params: Promise<{ loc
             action 才是真正有层次的那一层（阅读 → 最小可复现练习 →
             只改一个变量做对比 → 提交最小贡献 → 整理成果 → 复盘）。
           */
-          <section className="border-b border-white/10 py-10 sm:py-12">
+          <section className="border-b border-white/10 py-7 sm:py-9">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <p className="t-eyebrow text-violet-300">{t('samplePlanEyebrow')}</p>
@@ -123,7 +123,7 @@ export default async function PathfinderPage({ params }: { params: Promise<{ loc
           ))}
         </section>
 
-        <section className="py-10 sm:py-14">
+        <section className="py-7 sm:py-9">
           <div className="mb-6 flex items-end justify-between gap-4">
             <div>
               <p className="t-eyebrow text-violet-300">{t('directionsEyebrow')}</p>
@@ -142,7 +142,7 @@ export default async function PathfinderPage({ params }: { params: Promise<{ loc
           </div>
         </section>
 
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_300px]">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_300px]">
           <div className="min-w-0">
             {homeFeed.deadlined.length > 0 && (
               <section>
@@ -169,14 +169,14 @@ export default async function PathfinderPage({ params }: { params: Promise<{ loc
             )}
 
             {homeFeed.openSource.length > 0 && (
-              <section className="mt-12 sm:mt-16">
+              <section className="mt-8 sm:mt-10">
                 <SectionHeader eyebrow={t('openSourceEyebrow')} title={t('openSourceTitle')} href="/pathfinder/opportunities?type=open-source" linkLabel={t('viewAll')} />
                 <div>{homeFeed.openSource.map((item) => <CatalogItemCard key={item.id} item={item} locale={typedLocale} />)}</div>
               </section>
             )}
 
             {homeFeed.updates.length > 0 && (
-              <section className="mt-12 sm:mt-16">
+              <section className="mt-8 sm:mt-10">
                 <SectionHeader eyebrow={t('updatesEyebrow')} title={t('updatesTitle')} />
                 <p className="mb-2 max-w-2xl text-sm leading-6 text-white/60">{t('updatesDescription')}</p>
                 <div>{homeFeed.updates.map((item) => <CatalogItemCard key={item.id} item={item} locale={typedLocale} />)}</div>

@@ -64,11 +64,11 @@ export default async function StudyDashboardPage({ params }: { params: Promise<{
 
   return (
     <div className="mx-auto max-w-6xl">
-      <header className="mb-10 border-b border-white/10 pb-9">
+      <header className="mb-6 border-b border-white/10 pb-5">
         <p className="t-eyebrow text-violet-300">{copy.eyebrow}</p>
-        <h1 className="mt-3 t-title-1 text-white">{copy.title}</h1>
-        <p className="mt-4 max-w-3xl t-body text-white/60">{copy.description}</p>
-        <p className="mt-3 t-footnote text-white/60">{copy.todayLabel} · {today}</p>
+        <h1 className="mt-2 t-title-2 text-white">{copy.title}</h1>
+        <p className="mt-2 max-w-3xl t-body text-white/60">{copy.description}</p>
+        <p className="mt-2 t-footnote text-white/60">{copy.todayLabel} · {today}</p>
       </header>
 
       <div className="grid gap-8 lg:grid-cols-2">
@@ -135,7 +135,7 @@ export default async function StudyDashboardPage({ params }: { params: Promise<{
             <Link href="/study/vocabulary" className="inline-flex min-h-11 items-center t-footnote text-violet-200 underline underline-offset-4">{copy.openVocabulary} →</Link>
           </div>
           {vocabulary === null ? <p role="status" className="mt-4 t-footnote text-amber-200">{copy.loadFailed}</p> : <>
-            <p className="mt-3 t-footnote text-white/75">{copy.vocabularyDue.replace('{count}', String(vocabulary.dueCount))}</p>
+            <p className="mt-2 t-footnote text-white/75">{copy.vocabularyDue.replace('{count}', String(vocabulary.dueCount))}</p>
             <div className="mt-4"><VocabularyReviewQueue
               key={userId}
               initialEntries={vocabulary.entries} ownerId={userId} locale={typedLocale} />

@@ -66,6 +66,26 @@ export function learnSecondaryFor(primary: LearnPrimaryKey | null) {
   return primary ? SECONDARY[primary] : [];
 }
 
+export type LearnChildKey = 'directionAi' | 'directionFrontend' | 'directionBackend' | 'directionData';
+
+export type LearnChild = { key: LearnChildKey; href: string };
+
+/** 学习方向下的四条路线是第三级竖栏，不再在页面里横排一排胶囊。 */
+const DIRECTION_CHILDREN: readonly LearnChild[] = [
+  { key: 'directionAi', href: '/pathfinder/directions/ai' },
+  { key: 'directionFrontend', href: '/pathfinder/directions/frontend' },
+  { key: 'directionBackend', href: '/pathfinder/directions/backend' },
+  { key: 'directionData', href: '/pathfinder/directions/data' },
+];
+
+export function learnChildrenFor(key: LearnSecondaryKey): readonly LearnChild[] {
+  return key === 'directions' ? DIRECTION_CHILDREN : [];
+}
+
+export function learnChildActive(pathname: string, href: string): boolean {
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
 /** 第三级只出现在申请日历的两个学位下：全部项目 / 我的申请。 */
 export function learnScopesFor(key: LearnSecondaryKey): readonly LearnScope[] {
   return key === 'masters' || key === 'phd' ? ['all', 'mine'] : [];

@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
-import { LEARN_PRIMARY, learnPrimaryForPath, learnScopesFor, learnSecondaryActive, learnSecondaryFor, type LearnScope } from '@/lib/learn-nav';
+import { LEARN_PRIMARY, learnChildActive, learnChildrenFor, learnPrimaryForPath, learnScopesFor, learnSecondaryActive, learnSecondaryFor, type LearnScope } from '@/lib/learn-nav';
 
 /**
  * 学习与机会的一级栏目条。
@@ -18,6 +18,9 @@ export default function LearnSubnav({ year, scope = 'all' }: { year?: string | n
   const primary = learnPrimaryForPath(pathname);
   const secondary = learnSecondaryFor(primary);
   const activeSecondary = secondary.find(item => learnSecondaryActive(pathname, item.key));
+  const activeChild = activeSecondary
+    ? learnChildrenFor(activeSecondary.key).find(child => learnChildActive(pathname, child.href))
+    : undefined;
   const hrefFor = (href: string, key: string) =>
     year && (key === 'applications' || key === 'masters' || key === 'phd')
       ? `${href}?year=${encodeURIComponent(year)}`
@@ -31,8 +34,8 @@ export default function LearnSubnav({ year, scope = 'all' }: { year?: string | n
   };
 
   return (
-    <nav aria-label={t('ariaLabel')} data-study-subnav className="border-b border-white/10 bg-black/60 backdrop-blur-md">
-      <div className="mx-auto w-full max-w-7xl px-4">
+    <nav aria-label={t('ariaLabel')} data-study-subnav className="relative z-20 mx-auto w-full max-w-7xl px-4 pt-5 md:pt-6">
+      <div className="glass relative inline-flex max-w-full flex-col rounded-2xl p-1.5">
         <div className="flex items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {LEARN_PRIMARY.map(item => {
             const active = primary === item.key;
@@ -41,10 +44,10 @@ export default function LearnSubnav({ year, scope = 'all' }: { year?: string | n
                 key={item.key}
                 href={hrefFor(item.href, item.key)}
                 aria-current={active ? 'true' : undefined}
-                className={`relative inline-flex min-h-12 shrink-0 items-center px-3 text-sm transition-colors duration-200 after:absolute after:inset-x-3 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-violet-300 after:transition-transform after:duration-200 sm:px-3.5 ${
+                className={`inline-flex min-h-10 shrink-0 items-center rounded-xl px-3.5 text-sm transition-colors duration-200 sm:px-4 ${
                   active
-                    ? 'font-semibold text-white after:scale-x-100'
-                    : 'text-white/55 hover:text-white/85'
+                    ? 'bg-white/[0.12] font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]'
+                    : 'text-white/55 hover:bg-white/[0.05] hover:text-white/85'
                 }`}
               >
                 {t(item.key)}
@@ -52,62 +55,84 @@ export default function LearnSubnav({ year, scope = 'all' }: { year?: string | n
             );
           })}
         </div>
-      </div>
 
-      {primary && secondary.length > 0 && (
-        <details className="group border-t border-white/[0.06] bg-white/[0.02] md:hidden">
-          <summary className="mx-auto flex min-h-11 w-full max-w-7xl cursor-pointer list-none items-center gap-2 px-4 t-footnote text-white/55 [&::-webkit-details-marker]:hidden">
-            <span className="t-eyebrow text-white/40">{t(primary)}</span>
-            <span aria-hidden="true" className="h-3 w-px bg-white/15" />
-            <span className="font-semibold text-white">
-              {t((activeSecondary ?? secondary[0]).key)}
-              {primary === 'applications' && scope === 'mine' ? ` · ${t('myApplications')}` : ''}
-            </span>
-            <svg aria-hidden="true" viewBox="0 0 20 20" className="ml-auto h-4 w-4 text-white/45 transition-transform duration-200 group-open:rotate-180">
-              <path d="M5.5 8 10 12.5 14.5 8" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-            </svg>
-          </summary>
-          <div role="group" aria-label={t('secondaryAria')} className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-1 px-4 pb-3 pt-1">
-            {secondary.map(item => {
-              const active = learnSecondaryActive(pathname, item.key);
-              const scopes = learnScopesFor(item.key);
-              return (
-                <div key={item.key}>
-                  <Link
-                    href={hrefFor(item.href, item.key)}
-                    aria-current={active && scopes.length === 0 ? 'page' : undefined}
-                    className={`flex min-h-10 items-center rounded-lg px-3 text-sm transition-colors ${
-                      active ? 'bg-white/10 font-semibold text-white' : 'text-white/55 hover:bg-white/[0.05] hover:text-white/80'
-                    }`}
-                  >
-                    {t(item.key)}
-                  </Link>
-                  {scopes.length > 0 && (
-                    <ul className="ml-4 mt-0.5 space-y-0.5 border-l border-white/10 pl-3">
-                      {scopes.map(nextScope => {
-                        const childActive = active && scope === nextScope;
-                        return (
-                          <li key={nextScope}>
-                            <Link
-                              href={scopeHref(item.href, nextScope)}
-                              aria-current={childActive ? 'page' : undefined}
-                              className={`flex min-h-10 items-center rounded-lg px-3 text-xs transition-colors ${
-                                childActive ? 'bg-white/[0.06] font-semibold text-violet-100' : 'text-white/45 hover:bg-white/[0.04] hover:text-white/75'
-                              }`}
-                            >
-                              {t(nextScope === 'all' ? 'allProjects' : 'myApplications')}
-                            </Link>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </details>
-      )}
+        {primary && secondary.length > 0 && (
+          <details className="group mt-1 border-t border-white/[0.07] md:hidden">
+            <summary className="flex min-h-10 w-full cursor-pointer list-none items-center gap-2 rounded-xl px-2.5 t-footnote text-white/55 [&::-webkit-details-marker]:hidden">
+              <span className="t-eyebrow text-white/40">{t(primary)}</span>
+              <span aria-hidden="true" className="h-3 w-px bg-white/15" />
+              <span className="min-w-0 truncate font-semibold text-white">
+                {t((activeSecondary ?? secondary[0]).key)}
+                {activeChild ? ` · ${t(activeChild.key)}` : ''}
+                {primary === 'applications' && scope === 'mine' ? ` · ${t('myApplications')}` : ''}
+              </span>
+              <svg aria-hidden="true" viewBox="0 0 20 20" className="ml-auto h-4 w-4 shrink-0 text-white/45 transition-transform duration-200 group-open:rotate-180">
+                <path d="M5.5 8 10 12.5 14.5 8" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+              </svg>
+            </summary>
+            <div role="group" aria-label={t('secondaryAria')} className="grid grid-cols-1 gap-1 px-1.5 pb-1.5 pt-0.5">
+              {secondary.map(item => {
+                const active = learnSecondaryActive(pathname, item.key);
+                const scopes = learnScopesFor(item.key);
+                const children = learnChildrenFor(item.key);
+                return (
+                  <div key={item.key}>
+                    <Link
+                      href={hrefFor(item.href, item.key)}
+                      aria-current={active && scopes.length === 0 ? 'page' : undefined}
+                      className={`flex min-h-10 items-center rounded-lg px-3 text-sm transition-colors ${
+                        active ? 'bg-white/10 font-semibold text-white' : 'text-white/55 hover:bg-white/[0.05] hover:text-white/80'
+                      }`}
+                    >
+                      {t(item.key)}
+                    </Link>
+                    {children.length > 0 && (
+                      <ul className="ml-4 mt-0.5 space-y-0.5 border-l border-white/10 pl-3">
+                        {children.map(child => {
+                          const childActive = learnChildActive(pathname, child.href);
+                          return (
+                            <li key={child.key}>
+                              <Link
+                                href={child.href}
+                                aria-current={childActive ? 'page' : undefined}
+                                className={`flex min-h-9 items-center rounded-lg px-3 text-xs transition-colors ${
+                                  childActive ? 'bg-white/[0.06] font-semibold text-violet-100' : 'text-white/45 hover:bg-white/[0.04] hover:text-white/75'
+                                }`}
+                              >
+                                {t(child.key)}
+                              </Link>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    )}
+                    {scopes.length > 0 && (
+                      <ul className="ml-4 mt-0.5 space-y-0.5 border-l border-white/10 pl-3">
+                        {scopes.map(nextScope => {
+                          const childActive = active && scope === nextScope;
+                          return (
+                            <li key={nextScope}>
+                              <Link
+                                href={scopeHref(item.href, nextScope)}
+                                aria-current={childActive ? 'page' : undefined}
+                                className={`flex min-h-9 items-center rounded-lg px-3 text-xs transition-colors ${
+                                  childActive ? 'bg-white/[0.06] font-semibold text-violet-100' : 'text-white/45 hover:bg-white/[0.04] hover:text-white/75'
+                                }`}
+                              >
+                                {t(nextScope === 'all' ? 'allProjects' : 'myApplications')}
+                              </Link>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </details>
+        )}
+      </div>
     </nav>
   );
 }

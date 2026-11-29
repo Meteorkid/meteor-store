@@ -55,12 +55,12 @@ export default function NationalCompetitionPlanner({ locale, year, years, nowIso
 
   return (
     <div className="min-h-screen bg-black text-white">
-      <main className="container mx-auto px-4 pb-16 pt-10 sm:pt-14">
+      <main className="container mx-auto px-4 pb-12 pt-6">
         <div className="mx-auto max-w-7xl">
           <header className="border-b border-white/10 pb-8">
             <Link href="/pathfinder" className="inline-flex min-h-10 items-center t-footnote text-violet-200">← {copy.back}</Link>
             <p className="mt-3 t-eyebrow text-violet-300">{copy.eyebrow}</p>
-            <h1 className="mt-3 t-title-1 text-white">{copy.title}</h1>
+            <h1 className="mt-3 t-title-2 text-white">{copy.title}</h1>
             <p className="mt-4 max-w-4xl t-body text-white/60">{copy.description}</p>
             <p className="mt-3 max-w-4xl t-footnote text-white/60">{copy.classification}</p>
 

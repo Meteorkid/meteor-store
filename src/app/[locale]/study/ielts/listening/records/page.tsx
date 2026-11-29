@@ -64,7 +64,7 @@ export default async function ListeningRecordsPage({ params }: { params: Promise
   return <div className="mx-auto max-w-5xl">
     <header className="border-b border-white/10 pb-8">
       <Link href="/study/ielts/listening" className="t-footnote text-white/55 transition-colors hover:text-white">{copy.backToLibrary}</Link>
-      <h1 className="mt-3 t-title-1 text-white">{records.title}</h1>
+      <h1 className="mt-2 t-title-2 text-white">{records.title}</h1>
       {typedLocale === 'zh' && <p lang="en" className="mt-1.5 text-lg font-medium text-white/55">Listening practice records · Wrong-answer book</p>}
       <p className="mt-3 max-w-3xl t-body text-white/60">{records.description}</p>
       {overview && <div className="mt-4 flex flex-wrap gap-2">
@@ -85,7 +85,7 @@ export default async function ListeningRecordsPage({ params }: { params: Promise
       </div> : <>
         <section className="mt-9">
           <h2 className="t-title-2 text-white">{records.summaryTitle}</h2>
-          {wrongBook.length === 0 ? <p className="mt-3 t-footnote text-white/50">{records.noWrong}</p> : <div className="mt-3 space-y-2">
+          {wrongBook.length === 0 ? <p className="mt-2 t-footnote text-white/50">{records.noWrong}</p> : <div className="mt-3 space-y-2">
             {wrongBook.map(entry => {
               const label = lessonLabel(entry.lessonSlug, typedLocale, records.goneLesson);
               return <div key={entry.lessonSlug} className="flex flex-col gap-2 rounded-xl border border-white/10 bg-white/[0.04] p-3.5 sm:flex-row sm:items-center sm:justify-between">

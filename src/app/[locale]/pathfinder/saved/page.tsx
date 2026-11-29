@@ -46,12 +46,12 @@ export default async function PathfinderSavedPage({
   const expired = saved?.filter(({ item }) => !isCatalogItemPublicAt(item)) ?? [];
 
   return (
-    <main className="container mx-auto px-4 py-10 sm:py-14 lg:py-16">
+    <main className="container mx-auto px-4 py-6 sm:py-8">
       <div className="mx-auto max-w-5xl">
-        <header className="mb-10 border-b border-white/10 pb-9">
+        <header className="mb-6 border-b border-white/10 pb-5">
           <p className="t-eyebrow text-violet-300">{t('eyebrow')}</p>
-          <h1 className="mt-3 t-title-1 text-white">{t('title')}</h1>
-          <p className="mt-4 max-w-3xl t-body text-white/60">{t('description')}</p>
+          <h1 className="mt-2 t-title-2 text-white">{t('title')}</h1>
+          <p className="mt-2 max-w-3xl t-body text-white/60">{t('description')}</p>
         </header>
 
         {saved === null ? (

@@ -40,32 +40,15 @@ export default async function PathfinderDirectionPage({ params }: { params: Prom
   const items = sortByRecency(await listCatalogItems({ direction: guide.slug, learningEligible: true })).slice(0, 8);
 
   return (
-    <main className="container mx-auto px-4 py-10 sm:py-14 lg:py-16">
+    <main className="container mx-auto px-4 py-6 sm:py-8">
       <div className="mx-auto max-w-7xl">
-        <nav aria-label={t('directionNav')} className="no-scrollbar -mx-4 mb-9 flex gap-2 overflow-x-auto px-4">
-          {PATHFINDER_DIRECTION_GUIDES.map((direction) => (
-            <Link
-              key={direction.slug}
-              href={`/pathfinder/directions/${direction.slug}`}
-              aria-current={direction.slug === guide.slug ? 'page' : undefined}
-              className={`shrink-0 rounded-full border px-4 py-2 text-sm font-semibold ${
-                direction.slug === guide.slug
-                  ? 'border-violet-400/40 bg-violet-500/15 text-white'
-                  : 'border-white/10 text-white/60 hover:text-white/80'
-              }`}
-            >
-              {localizedText(direction.title, locale)}
-            </Link>
-          ))}
-        </nav>
-
-        <header className="border-b border-white/10 pb-10">
+        <header className="border-b border-white/10 pb-6">
           <p className="t-eyebrow text-violet-300">{t('eyebrow')}</p>
-          <h1 className="mt-4 max-w-4xl t-display text-white">{localizedText(guide.title, locale)}</h1>
-          <p className="mt-5 max-w-3xl t-body text-white/60">{localizedText(guide.description, locale)}</p>
+          <h1 className="mt-2 max-w-4xl t-title-2 text-white">{localizedText(guide.title, locale)}</h1>
+          <p className="mt-2 max-w-3xl t-body text-white/60">{localizedText(guide.description, locale)}</p>
         </header>
 
-        <div className="grid grid-cols-1 gap-10 py-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:py-14">
+        <div className="grid grid-cols-1 gap-8 py-8 lg:grid-cols-[minmax(0,1fr)_300px]">
           <div className="min-w-0">
             <section>
               <p className="t-eyebrow text-violet-300">{t('mapEyebrow')}</p>

@@ -2031,7 +2031,11 @@
       "writing": "IELTS writing",
       "vocabulary": "Vocabulary",
       "masters": "Master’s",
-      "phd": "PhD"
+      "phd": "PhD",
+      "directionAi": "AI",
+      "directionFrontend": "Frontend",
+      "directionBackend": "Backend",
+      "directionData": "Data science"
     },
     "discover": {
       "metaTitle": "Meteor Pathfinder · Trusted learning and opportunity guide",

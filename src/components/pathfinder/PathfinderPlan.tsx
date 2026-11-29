@@ -84,7 +84,7 @@ export default function PathfinderPlanView({
           </span>
           <span className="t-footnote text-white/60">{t('duration', { weeks: response.plan.durationWeeks })}</span>
         </div>
-        <h2 className="mt-4 t-title-1 text-white">{response.plan.title}</h2>
+        <h2 className="mt-3 t-title-2 text-white">{response.plan.title}</h2>
         <p className="mt-4 max-w-3xl t-body text-white/60">{response.plan.summary}</p>
 
         <div className="mt-6">

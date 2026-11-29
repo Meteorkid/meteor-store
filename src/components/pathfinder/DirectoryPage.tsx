@@ -50,9 +50,9 @@ export default async function DirectoryPage({
   const savedIds = new Set(saves.map((save) => save.itemId));
 
   return (
-    <main className="container mx-auto px-4 py-10 sm:py-14 lg:py-16">
+    <main className="container mx-auto px-4 py-6 sm:py-8">
       <div className="mx-auto max-w-5xl">
-        <nav className="mb-8 flex flex-wrap items-center gap-2 t-footnote text-white/60" aria-label={t('breadcrumb')}>
+        <nav className="mb-5 flex flex-wrap items-center gap-2 t-footnote text-white/60" aria-label={t('breadcrumb')}>
           <Link href="/pathfinder">{t('discover')}</Link>
           <span aria-hidden="true">/</span>
           <Link href={kind === 'topic' ? '/pathfinder/topics' : '/pathfinder/organizations'}>
@@ -60,11 +60,11 @@ export default async function DirectoryPage({
           </Link>
         </nav>
 
-        <header className="mb-10 border-b border-white/10 pb-9">
+        <header className="mb-6 border-b border-white/10 pb-5">
           <p className="t-eyebrow text-violet-300">{t(`eyebrow.${kind}`)}</p>
-          <h1 className="mt-3 t-title-1 text-white">{label}</h1>
-          <p className="mt-4 t-body text-white/60">{t('count', { count: items.length })}</p>
-          <div className="mt-6">
+          <h1 className="mt-2 t-title-2 text-white">{label}</h1>
+          <p className="mt-2 t-body text-white/60">{t('count', { count: items.length })}</p>
+          <div className="mt-4">
             <FollowButton
               kind={kind}
               value={normalized}
@@ -103,11 +103,11 @@ export async function DirectoryIndex({
   const base = kind === 'topic' ? '/pathfinder/topics' : '/pathfinder/organizations';
 
   return (
-    <main className="container mx-auto px-4 py-10 sm:py-14 lg:py-16">
+    <main className="container mx-auto px-4 py-6 sm:py-8">
       <div className="mx-auto max-w-5xl">
-        <header className="mb-10 border-b border-white/10 pb-9">
+        <header className="mb-6 border-b border-white/10 pb-5">
           <p className="t-eyebrow text-violet-300">{t(`eyebrow.${kind}`)}</p>
-          <h1 className="mt-3 t-title-1 text-white">{t(`index.${kind}`)}</h1>
+          <h1 className="mt-2 t-title-2 text-white">{t(`index.${kind}`)}</h1>
           <p className="mt-4 max-w-3xl t-body text-white/60">{t(`indexDescription.${kind}`)}</p>
         </header>
 

@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
-import { learnScopesFor, learnSecondaryActive, type LearnPrimaryKey, type LearnScope, type LearnSecondaryKey } from '@/lib/learn-nav';
+import { learnChildActive, learnChildrenFor, learnScopesFor, learnSecondaryActive, type LearnPrimaryKey, type LearnScope, type LearnSecondaryKey } from '@/lib/learn-nav';
 
 type Props = {
   primary: LearnPrimaryKey | null;
@@ -29,22 +29,27 @@ export default function LearnSidebar({ primary, secondary, year, scope = 'all' }
   };
 
   return (
-    <aside className="hidden pt-10 md:block">
-      <nav aria-label={t('secondaryAria')} className="sticky top-28 border-l border-white/10 pl-4">
-        <p className="t-footnote font-semibold text-white/70">{t(primary)}</p>
+    <aside className="hidden pt-6 md:block">
+      <div className="sticky top-24">
+        <nav aria-label={t('secondaryAria')} className="glass-card rounded-2xl p-2.5">
+        <p className="flex items-center gap-2 px-2 pb-2 pt-1 t-eyebrow text-white/45">
+          <span aria-hidden="true" className="h-1 w-1 rounded-full bg-violet-300 shadow-[0_0_8px_var(--site-accent)]" />
+          {t(primary)}
+        </p>
         <ul className="mt-3 space-y-0.5">
           {secondary.map(item => {
             const active = learnSecondaryActive(pathname, item.key);
             const scopes = learnScopesFor(item.key);
+            const children = learnChildrenFor(item.key);
             return (
               <li key={item.key}>
                 <Link
                   href={hrefFor(item.href, item.key)}
                   aria-current={active && scopes.length === 0 ? 'page' : undefined}
-                  className={`flex min-h-10 items-center gap-2 rounded-lg px-2.5 text-sm transition-colors ${
+                  className={`flex min-h-9 items-center gap-2 rounded-lg px-2.5 text-[13px] transition-colors ${
                     active
-                      ? 'bg-white/[0.06] font-semibold text-white'
-                      : 'text-white/55 hover:bg-white/[0.03] hover:text-white/80'
+                      ? 'bg-violet-500/10 font-semibold text-white shadow-[inset_2px_0_0_rgb(167_139_250/0.72)]'
+                      : 'text-white/55 hover:bg-white/[0.04] hover:text-white/80'
                   }`}
                 >
                   <span
@@ -53,8 +58,30 @@ export default function LearnSidebar({ primary, secondary, year, scope = 'all' }
                   />
                   {t(item.key)}
                 </Link>
+                {children.length > 0 && (
+                  <ul className="ml-3 mt-0.5 space-y-0.5 border-l border-white/10 pl-2">
+                    {children.map(child => {
+                      const childActive = learnChildActive(pathname, child.href);
+                      return (
+                        <li key={child.key}>
+                          <Link
+                            href={child.href}
+                            aria-current={childActive ? 'page' : undefined}
+                            className={`flex min-h-8 items-center rounded-md px-2 text-xs transition-colors ${
+                              childActive
+                                ? 'bg-white/[0.06] font-semibold text-violet-100'
+                                : 'text-white/45 hover:bg-white/[0.03] hover:text-white/75'
+                            }`}
+                          >
+                            {t(child.key)}
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
                 {scopes.length > 0 && (
-                  <ul className="ml-5 mt-0.5 space-y-0.5 border-l border-white/10 pl-2">
+                  <ul className="ml-3 mt-0.5 space-y-0.5 border-l border-white/10 pl-2">
                     {scopes.map(nextScope => {
                       const childActive = active && scope === nextScope;
                       return (
@@ -62,9 +89,9 @@ export default function LearnSidebar({ primary, secondary, year, scope = 'all' }
                           <Link
                             href={scopeHref(item.href, nextScope)}
                             aria-current={childActive ? 'page' : undefined}
-                            className={`flex min-h-9 items-center rounded-md px-2 text-xs transition-colors ${
+                            className={`flex min-h-8 items-center rounded-md px-2 text-xs transition-colors ${
                               childActive
-                                ? 'bg-white/[0.05] font-semibold text-violet-100'
+                                ? 'bg-white/[0.06] font-semibold text-violet-100'
                                 : 'text-white/45 hover:bg-white/[0.03] hover:text-white/75'
                             }`}
                           >
@@ -79,7 +106,8 @@ export default function LearnSidebar({ primary, secondary, year, scope = 'all' }
             );
           })}
         </ul>
-      </nav>
+        </nav>
+      </div>
     </aside>
   );
 }

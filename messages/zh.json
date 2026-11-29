@@ -2031,7 +2031,11 @@
       "writing": "雅思写作",
       "vocabulary": "生词本",
       "masters": "硕士申请",
-      "phd": "博士申请"
+      "phd": "博士申请",
+      "directionAi": "人工智能",
+      "directionFrontend": "前端开发",
+      "directionBackend": "后端开发",
+      "directionData": "数据科学"
     },
     "discover": {
       "metaTitle": "Meteor Pathfinder · 可信学习与机会导航",
