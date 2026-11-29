@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- 本地剧照走 public/tv/posters 的动态路径，使用原生 img 即可。 */
 'use client';
 
-import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, SyntheticEvent } from 'react';
+import type { CSSProperties, SyntheticEvent } from 'react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   tvFilms,
@@ -433,10 +433,11 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [playingFilm, activeFilm]);
 
-  const handleCardKeyNav = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+  const handleCardKeyNav = (event: KeyboardEvent) => {
     const key = event.key;
     if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(key)) return;
-    const target = event.target as HTMLElement;
+    const target = event.target as HTMLElement | null;
+    if (!target) return;
     // 电视上搜索框是焦点陷阱：上下键要能退回片库和导航。
     if (target.tagName === 'INPUT') {
       if (key === 'ArrowDown' || key === 'ArrowUp') {
@@ -456,7 +457,7 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
       return;
     }
     const cards = Array.from(
-      event.currentTarget.querySelectorAll<HTMLElement>('[data-tv-card]'),
+      document.querySelectorAll<HTMLElement>('[data-tv-card]'),
     ).filter(card => card.offsetParent !== null && card !== current);
     const rect = current.getBoundingClientRect();
     const horizontal = key === 'ArrowLeft' || key === 'ArrowRight';
@@ -479,8 +480,15 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
     best.element.focus();
   };
 
+  useEffect(() => {
+    // APK 用 window.dispatchEvent 转发遥控方向键，监听必须挂在 window 上，
+    // 挂在页面容器里收不到（1.4.0 之前就是这样）。
+    window.addEventListener('keydown', handleCardKeyNav);
+    return () => window.removeEventListener('keydown', handleCardKeyNav);
+  });
+
   return (
-    <div className={styles.tv} id="top" onKeyDown={handleCardKeyNav}>
+    <div className={styles.tv} id="top">
       <div className={styles.atmosphere} aria-hidden="true" />
       <header className={styles.topbar}>
         <div className={styles.brand}>

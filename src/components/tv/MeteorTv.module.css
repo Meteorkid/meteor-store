@@ -691,11 +691,7 @@
   transform: scale(1.03);
 }
 
-.closeButton:focus-visible,
-.primaryButton:focus-visible,
-.secondaryButton:focus-visible,
-.filterChip:focus-visible,
-.backToTop:focus-visible {
+.closeButton:focus-visible {
   outline: 2px solid rgb(255 255 255 / .75);
   outline-offset: 3px;
 }
