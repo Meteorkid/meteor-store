@@ -656,15 +656,18 @@
 
 .detailSheet {
   position: relative;
-  width: min(1000px, 100%);
+  width: min(1120px, 100%);
   max-height: 92vh;
   overflow: auto;
-  border: 1px solid rgb(255 255 255 / .14);
-  border-radius: 30px;
-  background: rgb(11 11 15 / .86);
-  box-shadow: 0 40px 120px rgb(0 0 0 / .6), inset 0 1px 0 rgb(255 255 255 / .12);
-  scrollbar-width: thin;
-  scrollbar-color: rgb(255 255 255 / .2) transparent;
+  border-radius: 26px;
+  background: #0a0a0b;
+  box-shadow: 0 40px 120px rgb(0 0 0 / .7);
+  scrollbar-width: none;
+}
+
+/* Apple TV 的详情页没有滚动条；内容按视口裁，遥控不会掉进滚动区。 */
+.detailSheet::-webkit-scrollbar {
+  display: none;
 }
 
 .closeButton {
@@ -708,8 +711,7 @@
   align-self: start;
   aspect-ratio: 2 / 3;
   overflow: hidden;
-  border: 1px solid rgb(255 255 255 / .12);
-  border-radius: 22px;
+  border-radius: 16px;
   background: #111116;
   box-shadow: 0 24px 60px rgb(0 0 0 / .35);
 }
@@ -1220,19 +1222,44 @@
 
   .detailSheet {
     max-height: 94vh;
-    border-radius: 22px;
+    border-radius: 20px;
   }
 
   .detailGrid {
-    padding: 22px 18px 26px;
+    grid-template-columns: 124px minmax(0, 1fr);
+    gap: 18px;
+    padding: 20px 22px;
   }
 
   .detailPosterWrap {
-    width: min(190px, 68%);
+    width: 124px;
   }
 
   .detailTitle {
-    font-size: 34px;
+    font-size: 30px;
+  }
+
+  .detailMeta {
+    margin-top: 10px;
+  }
+
+  .detailSummary {
+    display: -webkit-box;
+    margin-top: 10px;
+    overflow: hidden;
+    font-size: 12px;
+    line-height: 1.55;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  .credits,
+  .rightsBox {
+    display: none;
+  }
+
+  .detailActions {
+    margin-top: 14px;
   }
 
   .playerTop {
