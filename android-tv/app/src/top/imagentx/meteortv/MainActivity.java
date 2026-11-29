@@ -40,6 +40,10 @@ public class MainActivity extends Activity {
             "var next=cards[Math.min(cards.length-1,Math.max(0,index+arrows[e.key]))];" +
             "if(next){next.focus();e.preventDefault();e.stopPropagation();}" +
             "},true);" +
+            "var style=document.getElementById('meteor-tv-app-only');" +
+            "if(!style){style=document.createElement('style');style.id='meteor-tv-app-only';" +
+            "style.textContent='header,footer{display:none!important}main{padding-top:0!important}body{background:#05060a!important}';" +
+            "document.head.appendChild(style);}" +
             "var first=document.querySelector('[data-tv-card]');if(first)first.focus();" +
             "})()";
 
@@ -125,12 +129,19 @@ public class MainActivity extends Activity {
         webView.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, String url) {
-                if (url.startsWith("http://") || url.startsWith("https://")) return false;
-                try {
-                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
-                } catch (Exception ignored) {
-                }
-                return true;
+                // 电视专用：只允许影院页和登录页；站内其它页面、注册/找回密码和站外链接
+                // 全部吞掉，避免这台电视被当成普通浏览器。
+                if (url == null || !(url.startsWith("http://") || url.startsWith("https://"))) return true;
+                Uri uri = Uri.parse(url);
+                String host = uri.getHost();
+                String path = uri.getPath();
+                if (host == null || path == null) return true;
+                boolean siteHost = host.equals("www.imagentx.top") || host.equals("imagentx.top");
+                if (!siteHost) return true;
+                return !(path.startsWith("/zh/tv")
+                        || path.startsWith("/zh/login")
+                        || path.startsWith("/en/tv")
+                        || path.startsWith("/en/login"));
             }
 
             @Override
