@@ -233,6 +233,8 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<Filter>('all');
   const [activeFilm, setActiveFilm] = useState<TvFilm | null>(null);
+  const [activeTab, setActiveTab] = useState<'watch' | 'recent' | 'library' | 'search'>('watch');
+  const [scrolled, setScrolled] = useState(false);
   const [playingFilm, setPlayingFilm] = useState<TvFilm | null>(null);
   const [progress, setProgress] = useState<ProgressMap>({});
   const [history, setHistory] = useState<HistoryMap>({});
@@ -309,11 +311,15 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
     return Object.entries(history)
       .flatMap(([id, value]) => {
         const film = tvFilms.find(item => item.id === id);
-        return film ? [{ film, value }] : [];
+        if (!film) return [];
+        // 没看完的已经在「继续观看」里，别再在同一屏下面重复一遍。
+        const live = progress[id];
+        const unfinished = live ? progressPercent(live) < 96 : !value.finished;
+        return unfinished ? [] : [{ film, value }];
       })
       .sort((a, b) => b.value.lastWatchedAt - a.value.lastWatchedAt)
       .slice(0, 12);
-  }, [history, progressReady]);
+  }, [history, progress, progressReady]);
 
   const collectionFilms = useMemo(() => {
     return tvFilmCollections
@@ -404,6 +410,31 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
     saveProgress({});
     saveHistory({});
   };
+
+  useEffect(() => {
+    // tvOS 的顶栏会随位置换高亮，并且滚出首屏后变实心，别让 hero 的残影从栏后透出来。
+    const onScroll = () => {
+      setScrolled(window.scrollY > 12);
+      const marks: Array<['recent' | 'library' | 'search', string]> = [
+        ['search', 'meteor-tv-search'],
+        ['library', 'meteor-tv-library'],
+        ['recent', 'meteor-tv-recent'],
+      ];
+      const line = window.scrollY + 140;
+      let next: 'watch' | 'recent' | 'library' | 'search' = 'watch';
+      for (const [key, id] of marks) {
+        const node = document.getElementById(id);
+        if (node && node.offsetTop <= line) {
+          next = key;
+          break;
+        }
+      }
+      setActiveTab(next);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const scrollToId = (id: string) => {
     if (id === 'top') {
@@ -502,7 +533,7 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
   return (
     <div className={styles.tv} id="top">
       <div className={styles.atmosphere} aria-hidden="true" />
-      <header className={styles.topbar}>
+      <header className={`${styles.topbar} ${scrolled ? styles.topbarSolid : ''}`}>
         <div className={styles.brand}>
           <span className={styles.brandGlyph} aria-hidden="true"><TvGlyph /></span>
           <span className={styles.brandName}>Meteor TV</span>
@@ -511,21 +542,32 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
           <button
             type="button"
             data-tv-tab
-            className={`${styles.tab} ${styles.tabActive}`}
-            aria-current="page"
+            className={`${styles.tab} ${activeTab === 'watch' ? styles.tabActive : ''}`}
+            aria-current={activeTab === 'watch' ? 'page' : undefined}
             onClick={() => scrollToId('top')}
           >
             {copy.navWatch}
           </button>
-          <button type="button" className={styles.tab} onClick={() => scrollToId('meteor-tv-recent')}>
+          <button
+            type="button"
+            className={`${styles.tab} ${activeTab === 'recent' ? styles.tabActive : ''}`}
+            aria-current={activeTab === 'recent' ? 'page' : undefined}
+            onClick={() => scrollToId('meteor-tv-recent')}
+          >
             {copy.navRecent}
           </button>
-          <button type="button" className={styles.tab} onClick={() => scrollToId('meteor-tv-library')}>
+          <button
+            type="button"
+            className={`${styles.tab} ${activeTab === 'library' ? styles.tabActive : ''}`}
+            aria-current={activeTab === 'library' ? 'page' : undefined}
+            onClick={() => scrollToId('meteor-tv-library')}
+          >
             {copy.navLibrary}
           </button>
           <button
             type="button"
-            className={styles.tab}
+            className={`${styles.tab} ${activeTab === 'search' ? styles.tabActive : ''}`}
+            aria-current={activeTab === 'search' ? 'page' : undefined}
             onClick={() => {
               scrollToId('meteor-tv-search');
               searchRef.current?.focus();
