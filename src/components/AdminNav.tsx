@@ -41,6 +41,7 @@ export default function AdminNav({ counts }: { counts?: AdminBadgeCounts }) {
       title: t('groupContent'),
       items: [
         { href: '/admin/review', label: t('review'), badge: counts?.pendingPosts },
+        { href: '/tv', label: 'Meteor TV' },
         { href: '/admin/posts', label: t('posts') },
         { href: '/admin/daily', label: locale === 'en' ? 'Daily Fresh' : '每日一新' },
         { href: '/admin/wechat-draft', label: locale === 'en' ? 'WeChat drafts' : '公众号草稿' },

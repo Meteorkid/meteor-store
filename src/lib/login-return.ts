@@ -14,6 +14,7 @@ const ALLOWED_LOGIN_RETURNS = new Set([
   '/pricing',
   '/student',
   '/orders',
+  '/tv',
   '/redeem',
   '/blog/submit',
   '/blog/my-posts',
