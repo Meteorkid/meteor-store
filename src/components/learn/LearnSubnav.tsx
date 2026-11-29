@@ -33,7 +33,7 @@ export default function LearnSubnav({ year, scope = 'all' }: { year?: string | n
   return (
     <nav aria-label={t('ariaLabel')} data-study-subnav className="relative z-20 mx-auto w-full max-w-7xl px-4 pt-5 md:pt-6">
       <div className="glass relative inline-flex max-w-full flex-col rounded-2xl p-1.5">
-        <div className="grid grid-cols-3 gap-1 md:flex md:items-center md:overflow-x-auto md:[scrollbar-width:none] md:[&::-webkit-scrollbar]:hidden">
+        <div className="grid grid-cols-3 gap-1 sm:flex sm:items-center sm:overflow-x-auto sm:[scrollbar-width:none] sm:[&::-webkit-scrollbar]:hidden">
           {LEARN_PRIMARY.map(item => {
             const active = primary === item.key;
             return (
@@ -41,7 +41,7 @@ export default function LearnSubnav({ year, scope = 'all' }: { year?: string | n
                 key={item.key}
                 href={hrefFor(item.href, item.key)}
                 aria-current={active ? 'true' : undefined}
-                className={`inline-flex min-h-10 shrink-0 items-center justify-center rounded-xl px-3 text-sm transition-colors duration-200 md:justify-start md:px-4 ${
+                className={`inline-flex min-h-10 shrink-0 items-center justify-center rounded-xl px-3 text-sm transition-colors duration-200 sm:justify-start sm:px-3 lg:px-4 ${
                   active
                     ? 'bg-white/[0.12] font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]'
                     : 'text-white/55 hover:bg-white/[0.05] hover:text-white/85'
@@ -54,7 +54,7 @@ export default function LearnSubnav({ year, scope = 'all' }: { year?: string | n
         </div>
 
         {primary && secondary.length > 0 && (
-          <details className="group mt-1 border-t border-white/[0.07] md:hidden">
+          <details className="group mt-1 border-t border-white/[0.07] sm:hidden">
             <summary className="flex min-h-10 w-full cursor-pointer list-none items-center gap-2 rounded-xl px-2.5 t-footnote text-white/55 [&::-webkit-details-marker]:hidden">
               <span className="t-eyebrow text-white/40">{t(primary)}</span>
               <span aria-hidden="true" className="h-3 w-px bg-white/15" />
