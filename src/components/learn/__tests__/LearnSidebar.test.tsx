@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
-import { learnSecondaryFor } from '@/lib/learn-nav';
+import { learnSecondaryFor, type LearnPrimaryKey } from '@/lib/learn-nav';
 
 const state = vi.hoisted(() => ({ pathname: '/pathfinder/opportunities' }));
 vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
@@ -13,18 +13,35 @@ vi.mock('@/i18n/navigation', () => ({
 
 import LearnSidebar from '../LearnSidebar';
 
-function render(pathname: string, primary: 'discover' | 'workbench' | 'applications', year?: string, scope: 'all' | 'mine' = 'all') {
+function render(pathname: string, primary: LearnPrimaryKey, year?: string, scope: 'all' | 'mine' = 'all') {
   state.pathname = pathname;
   return renderToStaticMarkup(<LearnSidebar primary={primary} secondary={learnSecondaryFor(primary)} year={year} scope={scope} />);
 }
 
 describe('左侧下一级栏目', () => {
-  it('发现页竖栏包含概览、机会库、学习方向、主题与机构、本周', () => {
-    const html = render('/pathfinder/opportunities', 'discover');
-    for (const href of ['/pathfinder', '/pathfinder/opportunities', '/pathfinder/directions/ai', '/pathfinder/topics', '/pathfinder/weekly']) {
-      expect(html).toContain(`href="${href}"`);
-    }
+  it('发现页竖栏只放概览与本周', () => {
+    const html = render('/pathfinder', 'discover');
+    for (const href of ['/pathfinder', '/pathfinder/weekly']) expect(html).toContain(`href="${href}"`);
+    expect(html).not.toContain('href="/pathfinder/opportunities"');
     expect(html).toContain('aria-label="secondaryAria"');
+    expect((html.match(/aria-current="page"/g) ?? [])).toHaveLength(1);
+  });
+
+  it('机会库竖栏放全部机会与主题机构，机会库父项不重复高亮', () => {
+    const html = render('/pathfinder/opportunities', 'opportunities');
+    for (const href of ['/pathfinder/opportunities', '/pathfinder/topics']) expect(html).toContain(`href="${href}"`);
+    expect(html).toContain('allOpportunities');
+    expect((html.match(/aria-current="page"/g) ?? [])).toHaveLength(1);
+  });
+
+  it('学习方向把四条路线竖排，不再嵌套第三级', () => {
+    const html = render('/pathfinder/directions/frontend', 'directions');
+    for (const href of [
+      '/pathfinder/directions/ai',
+      '/pathfinder/directions/frontend',
+      '/pathfinder/directions/backend',
+      '/pathfinder/directions/data',
+    ]) expect(html).toContain(`href="${href}"`);
     expect((html.match(/aria-current="page"/g) ?? [])).toHaveLength(1);
   });
 
@@ -56,5 +73,10 @@ describe('左侧下一级栏目', () => {
       expect(html).toContain(`href="${href}"`);
     }
     expect((html.match(/aria-current="page"/g) ?? [])).toHaveLength(1);
+  });
+
+  it('我的收藏没有下一级，竖栏不渲染', () => {
+    const html = render('/pathfinder/saved', 'saved');
+    expect(html).toBe('');
   });
 });

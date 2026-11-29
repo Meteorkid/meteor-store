@@ -18,26 +18,54 @@ function render(pathname: string, scope: 'all' | 'mine' = 'all') {
 }
 
 describe('学习与机会一级栏目条', () => {
-  it('一级只有发现、学习工作台、申请日历、我的收藏', () => {
+  it('一级至少有发现、机会库、学习方向、学习工作台、申请日历、我的收藏', () => {
     const html = render('/masters');
-    for (const href of ['/pathfinder', '/study', '/masters', '/pathfinder/saved']) {
+    for (const href of [
+      '/pathfinder',
+      '/pathfinder/opportunities',
+      '/pathfinder/directions/ai',
+      '/study',
+      '/masters',
+      '/pathfinder/saved',
+    ]) {
       expect(html).toContain(`href="${href}"`);
     }
-    for (const removed of ['/study/ielts/listening', '/pathfinder/directions/ai', '/pathfinder/plan']) {
-      expect(html).not.toContain(`href="${removed}"`);
-    }
+    expect((html.match(/aria-current="true"/g) ?? [])).toHaveLength(1);
   });
 
-  it('发现页把机会库、学习方向、主题与机构、本周收进折叠的下一级', () => {
+  it('机会库只把全部机会与主题机构收进折叠的下一级', () => {
     const html = render('/pathfinder/opportunities');
     expect(html).toContain('href="/pathfinder/opportunities"');
-    expect(html).toContain('href="/pathfinder/directions/ai"');
     expect(html).toContain('href="/pathfinder/topics"');
-    expect(html).toContain('href="/pathfinder/weekly"');
+    expect(html).toContain('allOpportunities');
+    expect(html).not.toContain('href="/pathfinder/weekly"');
     expect(html).toContain('aria-label="secondaryAria"');
     expect((html.match(/aria-current="true"/g) ?? [])).toHaveLength(1);
     expect((html.match(/aria-current="page"/g) ?? [])).toHaveLength(1);
     expect(html).not.toContain('href="/study/courses"');
+  });
+
+  it('发现只放概览与本周', () => {
+    const html = render('/pathfinder');
+    expect(html).toContain('href="/pathfinder"');
+    expect(html).toContain('href="/pathfinder/weekly"');
+    expect(html).not.toContain('href="/pathfinder/topics"');
+    expect((html.match(/aria-current="page"/g) ?? [])).toHaveLength(1);
+  });
+
+  it('学习方向把四条路线平铺在折叠菜单里，不再有第三级父项', () => {
+    const html = render('/pathfinder/directions/frontend');
+    for (const href of [
+      '/pathfinder/directions/ai',
+      '/pathfinder/directions/frontend',
+      '/pathfinder/directions/backend',
+      '/pathfinder/directions/data',
+    ]) {
+      expect(html).toContain(`href="${href}"`);
+    }
+    expect((html.match(/aria-current="true"/g) ?? [])).toHaveLength(1);
+    expect((html.match(/aria-current="page"/g) ?? [])).toHaveLength(1);
+    expect(html).toContain('aria-label="secondaryAria"');
   });
 
   it('雅思听力收在学习工作台下，不再占一级', () => {

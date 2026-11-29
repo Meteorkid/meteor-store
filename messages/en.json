@@ -2012,7 +2012,7 @@
   "PathfinderHub": {
     "navigation": {
       "ariaLabel": "Learn & explore navigation",
-      "secondaryAria": "Discover and workbench categories",
+      "secondaryAria": "Secondary categories for learn & explore",
       "allProjects": "All programmes",
       "myApplications": "My applications",
       "discover": "Discover",
@@ -2035,7 +2035,8 @@
       "directionAi": "AI",
       "directionFrontend": "Frontend",
       "directionBackend": "Backend",
-      "directionData": "Data science"
+      "directionData": "Data science",
+      "allOpportunities": "All opportunities"
     },
     "discover": {
       "metaTitle": "Meteor Pathfinder · Trusted learning and opportunity guide",

@@ -1,16 +1,22 @@
 import { describe, expect, it } from 'vitest';
-import { learnPrimaryForPath, learnScopesFor, learnSecondaryActive, learnSecondaryFor, normalizeLearnScope } from '../learn-nav';
+import { LEARN_PRIMARY, learnPrimaryForPath, learnScopesFor, learnSecondaryActive, learnSecondaryFor, normalizeLearnScope } from '../learn-nav';
 
 describe('学习与机会栏目归位', () => {
+  it('一级至少有五个分类且不重复', () => {
+    expect(LEARN_PRIMARY.length).toBeGreaterThanOrEqual(5);
+    expect(new Set(LEARN_PRIMARY.map(item => item.key)).size).toBe(LEARN_PRIMARY.length);
+    expect(new Set(LEARN_PRIMARY.map(item => item.href)).size).toBe(LEARN_PRIMARY.length);
+  });
+
   it.each([
     ['/pathfinder', 'discover'],
-    ['/pathfinder/opportunities', 'discover'],
-    ['/pathfinder/items/item-1', 'discover'],
-    ['/pathfinder/topics', 'discover'],
-    ['/pathfinder/topics/ai', 'discover'],
-    ['/pathfinder/organizations/example', 'discover'],
     ['/pathfinder/weekly', 'discover'],
-    ['/pathfinder/directions/backend', 'discover'],
+    ['/pathfinder/opportunities', 'opportunities'],
+    ['/pathfinder/items/item-1', 'opportunities'],
+    ['/pathfinder/topics', 'opportunities'],
+    ['/pathfinder/topics/ai', 'opportunities'],
+    ['/pathfinder/organizations/example', 'opportunities'],
+    ['/pathfinder/directions/backend', 'directions'],
     ['/pathfinder/plan', 'workbench'],
     ['/pathfinder/saved', 'saved'],
     ['/study', 'workbench'],
@@ -25,9 +31,14 @@ describe('学习与机会栏目归位', () => {
     expect(learnPrimaryForPath(pathname)).toBe(expected);
   });
 
-  it('发现把机会库、学习方向、主题与机构、本周收在同一栏', () => {
-    expect(learnSecondaryFor('discover').map(item => item.key)).toEqual([
-      'overview', 'opportunities', 'directions', 'topics', 'weekly',
+  it('发现只放概览与本周，机会库放全部机会与主题机构', () => {
+    expect(learnSecondaryFor('discover').map(item => item.key)).toEqual(['overview', 'weekly']);
+    expect(learnSecondaryFor('opportunities').map(item => item.key)).toEqual(['opportunities', 'topics']);
+  });
+
+  it('学习方向把四条路线平铺为二级竖栏', () => {
+    expect(learnSecondaryFor('directions').map(item => item.key)).toEqual([
+      'directionAi', 'directionFrontend', 'directionBackend', 'directionData',
     ]);
   });
 
@@ -56,8 +67,11 @@ describe('学习与机会栏目归位', () => {
   it('详情页归属对应下一级栏目', () => {
     expect(learnSecondaryActive('/pathfinder', 'overview')).toBe(true);
     expect(learnSecondaryActive('/study', 'overview')).toBe(true);
+    expect(learnSecondaryActive('/pathfinder/weekly', 'weekly')).toBe(true);
     expect(learnSecondaryActive('/pathfinder/items/item-1', 'opportunities')).toBe(true);
-    expect(learnSecondaryActive('/pathfinder/directions/ai', 'directions')).toBe(true);
+    expect(learnSecondaryActive('/pathfinder/directions/ai', 'directionAi')).toBe(true);
+    expect(learnSecondaryActive('/pathfinder/directions/frontend', 'directionFrontend')).toBe(true);
+    expect(learnSecondaryActive('/pathfinder/directions/frontend', 'directionAi')).toBe(false);
     expect(learnSecondaryActive('/pathfinder/organizations/acme', 'topics')).toBe(true);
     expect(learnSecondaryActive('/pathfinder/plan', 'plan')).toBe(true);
     expect(learnSecondaryActive('/study/ielts/listening/part-1', 'listening')).toBe(true);

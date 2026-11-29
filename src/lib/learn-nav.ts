@@ -1,11 +1,20 @@
-export type LearnPrimaryKey = 'discover' | 'workbench' | 'applications' | 'saved';
+export type LearnPrimaryKey =
+  | 'discover'
+  | 'opportunities'
+  | 'directions'
+  | 'workbench'
+  | 'applications'
+  | 'saved';
 export type LearnScope = 'all' | 'mine';
 export type LearnSecondaryKey =
   | 'overview'
-  | 'opportunities'
-  | 'directions'
-  | 'topics'
   | 'weekly'
+  | 'opportunities'
+  | 'topics'
+  | 'directionAi'
+  | 'directionFrontend'
+  | 'directionBackend'
+  | 'directionData'
   | 'plan'
   | 'courses'
   | 'algorithms'
@@ -16,13 +25,14 @@ export type LearnSecondaryKey =
   | 'phd';
 
 /**
- * 一级只保留真正不同的目的地。
- * 机会库、学习方向、主题与机构、本周都属于「发现」；课程、算法、雅思、生词本、
- * 学习计划都属于「学习工作台」。它们的下一级放在左侧竖栏，不再横向叠加第三层。
- * 硕士/博士下面的「全部项目 / 我的申请」是第三级，也放在同一竖栏里。
+ * 一级是六个真正不同的使用场景。机会库、学习方向从原来的「发现」里拆出来，
+ * 让顶部胶囊栏有足够宽度，也不必把所有东西都塞进一个下拉。
+ * 学习计划虽然挂在 /pathfinder 路径下，功能属于学习工作台。
  */
 export const LEARN_PRIMARY: readonly { key: LearnPrimaryKey; href: string }[] = [
   { key: 'discover', href: '/pathfinder' },
+  { key: 'opportunities', href: '/pathfinder/opportunities' },
+  { key: 'directions', href: '/pathfinder/directions/ai' },
   { key: 'workbench', href: '/study' },
   { key: 'applications', href: '/masters' },
   { key: 'saved', href: '/pathfinder/saved' },
@@ -31,9 +41,10 @@ export const LEARN_PRIMARY: readonly { key: LearnPrimaryKey; href: string }[] = 
 export function learnPrimaryForPath(pathname: string): LearnPrimaryKey | null {
   if (/^\/pathfinder\/saved(?:\/|$)/.test(pathname)) return 'saved';
   if (/^\/(?:masters|phd)(?:\/|$)/.test(pathname)) return 'applications';
-  // 学习计划虽然是 /pathfinder 路径，但功能属于学习工作台。
   if (/^\/pathfinder\/plan(?:\/|$)/.test(pathname)) return 'workbench';
   if (/^\/study(?:\/|$)/.test(pathname)) return 'workbench';
+  if (/^\/pathfinder\/directions(?:\/|$)/.test(pathname)) return 'directions';
+  if (/^\/pathfinder\/(?:opportunities|items|topics|organizations)(?:\/|$)/.test(pathname)) return 'opportunities';
   if (/^\/pathfinder(?:\/|$)/.test(pathname)) return 'discover';
   return null;
 }
@@ -41,10 +52,17 @@ export function learnPrimaryForPath(pathname: string): LearnPrimaryKey | null {
 const SECONDARY: Record<LearnPrimaryKey, readonly { key: LearnSecondaryKey; href: string }[]> = {
   discover: [
     { key: 'overview', href: '/pathfinder' },
-    { key: 'opportunities', href: '/pathfinder/opportunities' },
-    { key: 'directions', href: '/pathfinder/directions/ai' },
-    { key: 'topics', href: '/pathfinder/topics' },
     { key: 'weekly', href: '/pathfinder/weekly' },
+  ],
+  opportunities: [
+    { key: 'opportunities', href: '/pathfinder/opportunities' },
+    { key: 'topics', href: '/pathfinder/topics' },
+  ],
+  directions: [
+    { key: 'directionAi', href: '/pathfinder/directions/ai' },
+    { key: 'directionFrontend', href: '/pathfinder/directions/frontend' },
+    { key: 'directionBackend', href: '/pathfinder/directions/backend' },
+    { key: 'directionData', href: '/pathfinder/directions/data' },
   ],
   workbench: [
     { key: 'overview', href: '/study' },
@@ -66,26 +84,6 @@ export function learnSecondaryFor(primary: LearnPrimaryKey | null) {
   return primary ? SECONDARY[primary] : [];
 }
 
-export type LearnChildKey = 'directionAi' | 'directionFrontend' | 'directionBackend' | 'directionData';
-
-export type LearnChild = { key: LearnChildKey; href: string };
-
-/** 学习方向下的四条路线是第三级竖栏，不再在页面里横排一排胶囊。 */
-const DIRECTION_CHILDREN: readonly LearnChild[] = [
-  { key: 'directionAi', href: '/pathfinder/directions/ai' },
-  { key: 'directionFrontend', href: '/pathfinder/directions/frontend' },
-  { key: 'directionBackend', href: '/pathfinder/directions/backend' },
-  { key: 'directionData', href: '/pathfinder/directions/data' },
-];
-
-export function learnChildrenFor(key: LearnSecondaryKey): readonly LearnChild[] {
-  return key === 'directions' ? DIRECTION_CHILDREN : [];
-}
-
-export function learnChildActive(pathname: string, href: string): boolean {
-  return pathname === href || pathname.startsWith(`${href}/`);
-}
-
 /** 第三级只出现在申请日历的两个学位下：全部项目 / 我的申请。 */
 export function learnScopesFor(key: LearnSecondaryKey): readonly LearnScope[] {
   return key === 'masters' || key === 'phd' ? ['all', 'mine'] : [];
@@ -102,14 +100,20 @@ export function learnSecondaryActive(pathname: string, key: LearnSecondaryKey): 
   switch (key) {
     case 'overview':
       return pathname === '/pathfinder' || pathname === '/study';
-    case 'opportunities':
-      return /^\/pathfinder\/(?:opportunities|items)(?:\/|$)/.test(pathname);
-    case 'directions':
-      return /^\/pathfinder\/directions(?:\/|$)/.test(pathname);
-    case 'topics':
-      return /^\/pathfinder\/(?:topics|organizations)(?:\/|$)/.test(pathname);
     case 'weekly':
       return /^\/pathfinder\/weekly(?:\/|$)/.test(pathname);
+    case 'opportunities':
+      return /^\/pathfinder\/(?:opportunities|items)(?:\/|$)/.test(pathname);
+    case 'topics':
+      return /^\/pathfinder\/(?:topics|organizations)(?:\/|$)/.test(pathname);
+    case 'directionAi':
+      return /^\/pathfinder\/directions\/ai(?:\/|$)/.test(pathname);
+    case 'directionFrontend':
+      return /^\/pathfinder\/directions\/frontend(?:\/|$)/.test(pathname);
+    case 'directionBackend':
+      return /^\/pathfinder\/directions\/backend(?:\/|$)/.test(pathname);
+    case 'directionData':
+      return /^\/pathfinder\/directions\/data(?:\/|$)/.test(pathname);
     case 'plan':
       return /^\/pathfinder\/plan(?:\/|$)/.test(pathname);
     case 'courses':
