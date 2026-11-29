@@ -1032,6 +1032,10 @@
     padding: 12px;
   }
 
+  .rightsBox {
+    display: none;
+  }
+
   .detailGrid {
     grid-template-columns: 180px minmax(0, 1fr);
     gap: 24px;
@@ -1129,6 +1133,65 @@
   .rail {
     grid-auto-columns: minmax(150px, 172px);
     gap: 16px;
+  }
+
+  .detailBackdrop {
+    padding: 10px;
+  }
+
+  .detailSheet {
+    max-height: 96vh;
+    border-radius: 20px;
+  }
+
+  .detailGrid {
+    grid-template-columns: 118px minmax(0, 1fr);
+    gap: 16px;
+    padding: 16px 20px;
+  }
+
+  .detailPosterWrap {
+    width: 118px;
+  }
+
+  .detailKicker {
+    margin-bottom: 6px;
+  }
+
+  .detailTitle {
+    font-size: 28px;
+  }
+
+  .detailMeta {
+    margin-top: 8px;
+  }
+
+  .detailMeta span {
+    min-height: 24px;
+    font-size: 10px;
+  }
+
+  .detailProgress {
+    margin-top: 10px;
+  }
+
+  .detailSummary {
+    display: -webkit-box;
+    margin-top: 8px;
+    overflow: hidden;
+    font-size: 12px;
+    line-height: 1.5;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .credits,
+  .rightsBox {
+    display: none;
+  }
+
+  .detailActions {
+    margin-top: 12px;
   }
 }
 
