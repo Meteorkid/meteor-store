@@ -314,11 +314,14 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
       .flatMap(([id, value]) => {
         const film = tvFilms.find(item => item.id === id);
         if (!film) return [];
+        // 已经在「继续观看」里的不重复出现，两排各自有明确含义。
+        const live = progress[id];
+        if (live && isStarted(live) && progressPercent(live) < 96) return [];
         return [{ film, value }];
       })
       .sort((a, b) => b.value.lastWatchedAt - a.value.lastWatchedAt)
       .slice(0, 12);
-  }, [history, progressReady]);
+  }, [history, progress, progressReady]);
 
   const collectionFilms = useMemo(() => {
     return tvFilmCollections
@@ -417,7 +420,7 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
       const marks: Array<['recent' | 'library' | 'search', string]> = [
         ['search', 'meteor-tv-search'],
         ['library', 'meteor-tv-library'],
-        ['recent', 'meteor-tv-recent'],
+        ['recent', document.getElementById('meteor-tv-recent') ? 'meteor-tv-recent' : 'meteor-tv-continue'],
       ];
       const line = window.scrollY + 140;
       let next: 'watch' | 'recent' | 'library' | 'search' = 'watch';
@@ -435,12 +438,16 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // tvOS 的 tab 是直接切过去，不做网页式平滑滚动；老 WebView 对 smooth 支持也不稳。
   const scrollToId = (id: string) => {
     if (id === 'top') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'auto' });
       return;
     }
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const node = document.getElementById(id);
+    if (!node) return;
+    const top = node.getBoundingClientRect().top + window.scrollY - 104;
+    window.scrollTo({ top, behavior: 'auto' });
   };
 
   const closePlayer = () => {
@@ -551,7 +558,7 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
             type="button"
             className={`${styles.tab} ${activeTab === 'recent' ? styles.tabActive : ''}`}
             aria-current={activeTab === 'recent' ? 'page' : undefined}
-            onClick={() => scrollToId('meteor-tv-recent')}
+            onClick={() => scrollToId(recentPlays.length > 0 ? 'meteor-tv-recent' : 'meteor-tv-continue')}
           >
             {copy.navRecent}
           </button>
@@ -645,7 +652,7 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
           </div>
 
           {showBrowse && continueWatching.length > 0 && (
-            <section className={styles.section} aria-labelledby="meteor-tv-continue-title">
+            <section className={styles.section} id="meteor-tv-continue" aria-labelledby="meteor-tv-continue-title">
               <SectionHead id="meteor-tv-continue-title" title={copy.continueTitle} />
               <div className={`${styles.rail} ${styles.railWide}`}>
                 {continueWatching.map(({ film, value }) => (
