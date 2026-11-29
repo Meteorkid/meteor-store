@@ -920,7 +920,7 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
             key={playingFilm.id}
             className={styles.playerVideo}
             src={tvFilmPlaybackUrl(playingFilm)}
-            poster={tvFilmPosterUrl(playingFilm)}
+            poster={tvFilmHeroUrl(playingFilm)}
             ref={videoRef}
             autoPlay
             playsInline
