@@ -9,6 +9,7 @@ import {
   tvFilmCollections,
   tvFilmHeroUrl,
   tvFilmPlaybackUrl,
+  tvFilmFallbackUrl,
   tvFilmPosterUrl,
   type TvFilm,
 } from '@/data/tv-films';
@@ -179,6 +180,7 @@ export default async function TvLitePage({
               data-focusable="1"
               data-play={featured.id}
               data-url={tvFilmPlaybackUrl(featured)}
+              data-url-alt={tvFilmFallbackUrl(featured)}
               data-poster={tvFilmPosterUrl(featured)}
               data-title={`${featured.title[lang]} · ${featured.year}`}
             >
@@ -263,6 +265,7 @@ export default async function TvLitePage({
                   data-focusable="1"
                   data-play={film.id}
                   data-url={tvFilmPlaybackUrl(film)}
+                  data-url-alt={tvFilmFallbackUrl(film)}
                   data-poster={tvFilmPosterUrl(film)}
                   data-title={`${film.title[lang]} · ${film.year}`}
                 >

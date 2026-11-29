@@ -20,6 +20,8 @@ export type TvFilm = {
   archiveId: string;
   /** MP4 path inside the item, relative to /download/{archiveId}/. */
   file: string;
+  /** 备用直连地址：Archive 的下载重定向偶尔会落到不可达的节点。 */
+  fallbackUrl?: string;
   title: LocalizedText;
   originalTitle: string;
   year: number;
@@ -256,6 +258,11 @@ export const tvFilms: TvFilm[] = [
     id: 'dementia-13',
     archiveId: 'dementia-13-1963_202312',
     file: 'Dementia 13 (1963).mp4',
+    // archive.org 会按地理/负载把下载 302 到某个节点，2026-11 实测这条被转到
+    // 一个连不上的加拿大节点（Chrome 报 ERR_TUNNEL_CONNECTION_FAILED）。
+    // 直连该条目的工作节点作为兜底，文件与主片源是同一份。
+    fallbackUrl:
+      'https://dn801201.us.archive.org/0/items/dementia-13-1963_202312/Dementia%2013%20(1963).mp4',
     title: { zh: '痴呆十三', en: 'Dementia 13' },
     originalTitle: 'Dementia 13',
     year: 1963,
@@ -323,6 +330,10 @@ export function tvFilmPlaybackUrl(film: TvFilm): string {
   const encodedId = encodeURIComponent(film.archiveId);
   const encodedPath = film.file.split('/').map(encodeURIComponent).join('/');
   return `https://archive.org/download/${encodedId}/${encodedPath}`;
+}
+
+export function tvFilmFallbackUrl(film: TvFilm): string | undefined {
+  return film.fallbackUrl;
 }
 
 export function tvFilmPosterUrl(film: TvFilm): string {

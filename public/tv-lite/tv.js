@@ -83,10 +83,32 @@
   var playerTitle = doc.getElementById('tv-player-title');
   var playerToast = doc.getElementById('tv-player-toast');
   var toastTimer = 0;
+  var fallbackTried = false;
   var lastTrigger = null;
   var detailTrigger = null;
   var currentFilm = '';
   var lastSavedAt = 0;
+
+  // 主片源报错（Archive 下载节点不可达等）时自动切备用直连。
+  if (video) {
+    video.addEventListener(
+      'error',
+      function () {
+        var fallback = video.getAttribute('data-fallback');
+        if (!fallback || fallbackTried) return;
+        fallbackTried = true;
+        toast('主片源不可用，切换备用线路');
+        video.setAttribute('src', fallback);
+        try {
+          video.load();
+          video.play();
+        } catch (e) {
+          /* ignore */
+        }
+      },
+      false
+    );
+  }
 
   function isVisible(el) {
     return !!(el && (el.offsetWidth || el.offsetHeight || el.getClientRects().length));
@@ -230,12 +252,20 @@
     player.className = 'tv-player';
     try {
       video.removeAttribute('src');
+      video.removeAttribute('data-fallback');
       video.load();
     } catch (e) {
       /* ignore */
     }
+    fallbackTried = false;
     syncOverlayState();
-    if (lastTrigger) setFocus(lastTrigger);
+    // 从详情里起播时，lastTrigger 是已经隐藏的详情按钮，focus 会掉到 body；
+    // 这时退回打开详情的那张卡片，遥控器才不会“失联”。
+    if (lastTrigger && isVisible(lastTrigger)) {
+      setFocus(lastTrigger);
+    } else if (detailTrigger && isVisible(detailTrigger)) {
+      setFocus(detailTrigger);
+    }
     return true;
   }
 
@@ -251,10 +281,12 @@
     player.className = 'tv-player';
     try {
       video.removeAttribute('src');
+      video.removeAttribute('data-fallback');
       video.load();
     } catch (e) {
       /* ignore */
     }
+    fallbackTried = false;
     if (!silent) syncOverlayState();
     return true;
   }
@@ -360,7 +392,9 @@
     player.className = 'tv-player is-open';
     syncOverlayState();
 
+    fallbackTried = false;
     video.setAttribute('poster', btn.getAttribute('data-poster') || '');
+    video.setAttribute('data-fallback', btn.getAttribute('data-url-alt') || '');
     video.setAttribute('src', url);
     try {
       video.load();
