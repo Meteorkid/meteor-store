@@ -85,7 +85,8 @@
 
 .hero {
   position: relative;
-  min-height: 610px;
+  /* 视口矮的时候自己收缩：768 高的电视/窗口不至于首屏就滚动。 */
+  min-height: clamp(420px, 58vh, 610px);
   overflow: hidden;
   border: 1px solid rgb(255 255 255 / .13);
   border-radius: 32px;
@@ -122,7 +123,7 @@
   position: relative;
   z-index: 2;
   display: flex;
-  min-height: 610px;
+  min-height: clamp(420px, 58vh, 610px);
   max-width: 760px;
   flex-direction: column;
   justify-content: flex-end;
@@ -862,6 +863,37 @@
   color: rgb(255 255 255 / .4);
   font-size: 11px;
   pointer-events: none;
+}
+
+/* 4K 电视（3840×2160 @2x）的 CSS 视口是 1920×1080：1440 的内容列在 3 米外偏小，单独放宽。 */
+@media (min-width: 1600px) {
+  .shell {
+    width: min(100%, 1760px);
+  }
+
+  .wordmark {
+    font-size: clamp(64px, 4.6vw, 92px);
+  }
+
+  .lede {
+    max-width: 980px;
+    font-size: 16px;
+  }
+
+  .heroContent {
+    max-width: 1000px;
+    padding: clamp(40px, 3.6vw, 76px);
+  }
+
+  .heroTitle {
+    max-width: 900px;
+    font-size: clamp(52px, 4.6vw, 92px);
+  }
+
+  .heroSummary {
+    max-width: 760px;
+    font-size: 16px;
+  }
 }
 
 @media (max-width: 900px) {
