@@ -39,9 +39,13 @@ function escapeScript(source: string): string {
   return source.replace(/<\/script/gi, '<\\/script');
 }
 
-export async function GET(request: Request) {
+export async function GET(
+  request: Request,
+  { params }: { params: Promise<{ locale: string }> },
+) {
   const url = new URL(request.url);
-  const locale = url.searchParams.get('locale') === 'en' ? 'en' : 'zh';
+  const { locale: rawLocale } = await params;
+  const locale = rawLocale === 'en' ? 'en' : 'zh';
   const errorCode = url.searchParams.get('e') ?? undefined;
 
   // 不用 getTvPageSession 的 React cache：Route Handler 不在组件渲染树里，

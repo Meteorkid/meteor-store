@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import createMiddleware from 'next-intl/middleware';
 import { routing } from '@/i18n/routing';
 import { SITE_URL } from '@/lib/constants';
@@ -34,16 +34,6 @@ export function proxy(request: NextRequest) {
   const nonce = crypto.randomUUID().replace(/-/g, '') + crypto.randomUUID().replace(/-/g, '');
 
   const pathname = new URL(request.url).pathname;
-
-  // 电视页走纯 HTML 出口：不经过 [locale]/loading.tsx 的站点骨架，
-  // 也不依赖 React hydration。地址保持 /zh/tv-lite，内部重写到 /tv-lite-raw。
-  const tvMatch = /^\/(zh|en)\/tv-lite\/?$/.exec(pathname);
-  if (tvMatch) {
-    const target = request.nextUrl.clone();
-    target.pathname = '/tv-lite-raw';
-    target.searchParams.set('locale', tvMatch[1]);
-    return NextResponse.rewrite(target);
-  }
 
   // 把 nonce 和 pathname 写到 request headers，让服务端组件能读到
   const requestHeaders = new Headers(request.headers);
@@ -152,6 +142,6 @@ export const config = {
   // vendor/mediapipe/，按目录排除；其余固定脚本逐个列出。构建产物的 js 走
   // _next/static，上面已经排除。
   matcher: [
-    '/((?!api|vendor/mediapipe(?:/|$)|tv-lite-raw(?:/|$)|tv-lite(?:/|$)|_next/static|_next/image|favicon.ico|favicon.svg|robots.txt|sitemap.xml|manifest.webmanifest|sw\\.js|meteor-runner\\.js|.*\\.(?:png|jpg|jpeg|gif|webp|avif|svg|ico|css|txt|xml|html|json|md|mp4|webm|mov|glb|gltf|bin|wasm|woff|woff2|ttf)).*)',
+    '/((?!api|vendor/mediapipe(?:/|$)|(?:zh|en)/tv-lite(?:/|$)|tv-lite(?:/|$)|_next/static|_next/image|favicon.ico|favicon.svg|robots.txt|sitemap.xml|manifest.webmanifest|sw\\.js|meteor-runner\\.js|.*\\.(?:png|jpg|jpeg|gif|webp|avif|svg|ico|css|txt|xml|html|json|md|mp4|webm|mov|glb|gltf|bin|wasm|woff|woff2|ttf)).*)',
   ],
 };
