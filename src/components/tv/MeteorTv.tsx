@@ -2,7 +2,7 @@
 'use client';
 
 import type { CSSProperties, SyntheticEvent } from 'react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   tvFilms,
   tvFilmCollections,
@@ -14,16 +14,22 @@ import {
   type TvFilm,
   type TvFilmCollection,
 } from '@/data/tv-films';
+import {
+  emptyTvWatchData,
+  filterTvHistory,
+  mergeTvWatchData,
+  normalizeTvWatchData,
+  serializeTvWatchData,
+  type TvHistoryEntry,
+  type TvProgressEntry,
+  type TvWatchData,
+} from '@/lib/tv/watch-state';
 import { tvText } from './text';
 import { SEEK_SECONDS, seekTarget, stepVolume } from './playback-time';
 import styles from './MeteorTv.module.css';
 
-type FilmProgress = {
-  current: number;
-  duration: number;
-  updatedAt: number;
-};
-
+type FilmProgress = TvProgressEntry;
+type HistoryEntry = TvHistoryEntry;
 type ProgressMap = Record<string, FilmProgress>;
 type Filter = TvFilmCollection | 'all';
 type Tab = 'watch' | 'library' | 'history' | 'search';
@@ -31,9 +37,12 @@ type Tab = 'watch' | 'library' | 'history' | 'search';
 const STORAGE_KEY = 'meteor-tv-progress-v1';
 /** 观看历史单独存：看完了也要留在“最近播放”里，进度那份会归零。 */
 const HISTORY_KEY = 'meteor-tv-history-v1';
+/** 清空/单条移除的墓碑；存在这里，跨端拉取后旧记录才不会复活。 */
+const HISTORY_META_KEY = 'meteor-tv-history-meta-v1';
 
-type HistoryEntry = { lastWatchedAt: number; finished: boolean };
 type HistoryMap = Record<string, HistoryEntry>;
+type HistoryMeta = { clearedAt: number; removed: Record<string, number> };
+type SyncStatus = 'checking' | 'synced' | 'local';
 type HistoryItem = { film: TvFilm; value: HistoryEntry; progress: FilmProgress | undefined };
 
 function readHistory(): HistoryMap {
@@ -96,6 +105,54 @@ function saveProgress(value: ProgressMap) {
   } catch {
     // 隐私模式或存储已满时，播放本身不应受影响。
   }
+}
+
+function readHistoryMeta(): HistoryMeta {
+  try {
+    const raw = window.localStorage.getItem(HISTORY_META_KEY);
+    if (!raw) return { clearedAt: 0, removed: {} };
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return { clearedAt: 0, removed: {} };
+    const meta = parsed as { clearedAt?: unknown; removed?: unknown };
+    const clearedAt = typeof meta.clearedAt === 'number' && Number.isFinite(meta.clearedAt) && meta.clearedAt >= 0
+      ? meta.clearedAt
+      : 0;
+    const removed: Record<string, number> = {};
+    if (meta.removed && typeof meta.removed === 'object' && !Array.isArray(meta.removed)) {
+      for (const [id, value] of Object.entries(meta.removed as Record<string, unknown>)) {
+        if (!/^[a-z0-9][a-z0-9-]{0,79}$/.test(id)) continue;
+        if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) continue;
+        removed[id] = value;
+      }
+    }
+    return { clearedAt, removed };
+  } catch {
+    return { clearedAt: 0, removed: {} };
+  }
+}
+
+function saveHistoryMeta(value: HistoryMeta) {
+  try {
+    window.localStorage.setItem(HISTORY_META_KEY, JSON.stringify(value));
+  } catch {
+    // 墓碑丢不起，但存储失败也不能阻塞播放；下一次同步会从服务端补回来。
+  }
+}
+
+function readLocalWatchData(): TvWatchData {
+  const meta = readHistoryMeta();
+  return normalizeTvWatchData({
+    history: filterTvHistory(readHistory(), meta.clearedAt, meta.removed),
+    progress: readProgress(),
+    historyClearedAt: meta.clearedAt,
+    historyRemoved: meta.removed,
+  });
+}
+
+function saveLocalWatchData(value: TvWatchData) {
+  saveProgress(value.progress);
+  saveHistory(value.history);
+  saveHistoryMeta({ clearedAt: value.historyClearedAt, removed: value.historyRemoved });
 }
 
 function isStarted(value: FilmProgress | undefined): boolean {
@@ -336,17 +393,123 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
   const detailTriggerRef = useRef<HTMLElement | null>(null);
   const overlayWasOpen = useRef(false);
   const lastSavedAt = useRef(0);
+  const [syncStatus, setSyncStatus] = useState<SyncStatus>('checking');
+  const watchRef = useRef<TvWatchData>(emptyTvWatchData());
+  const uploadTimer = useRef<number | null>(null);
+  const syncInFlight = useRef(false);
+  const pendingUpload = useRef(false);
+  const uploadRef = useRef<(() => Promise<void>) | null>(null);
+
+  const applyWatchData = useCallback((value: TvWatchData) => {
+    const normalized = normalizeTvWatchData(value);
+    watchRef.current = normalized;
+    setProgress(normalized.progress);
+    setHistory(normalized.history);
+    saveLocalWatchData(normalized);
+  }, []);
+
+  const uploadState = useCallback(async () => {
+    if (syncInFlight.current) {
+      pendingUpload.current = true;
+      return;
+    }
+    syncInFlight.current = true;
+    try {
+      const payload = normalizeTvWatchData(watchRef.current);
+      const response = await fetch('/api/tv/state', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: serializeTvWatchData(payload),
+      });
+      if (!response.ok) throw new Error(`sync failed: ${response.status}`);
+      const saved = normalizeTvWatchData(await response.json());
+      const merged = mergeTvWatchData(saved, watchRef.current);
+      applyWatchData(merged);
+      setSyncStatus('synced');
+      // 上传途中本机又播了一会儿：服务端还没拿到这部分，补一次。
+      if (serializeTvWatchData(merged) !== serializeTvWatchData(saved)) pendingUpload.current = true;
+    } catch {
+      setSyncStatus('local');
+    } finally {
+      syncInFlight.current = false;
+      if (pendingUpload.current) {
+        pendingUpload.current = false;
+        window.setTimeout(() => void uploadRef.current?.(), 600);
+      }
+    }
+  }, [applyWatchData]);
+
+  useEffect(() => {
+    uploadRef.current = uploadState;
+  }, [uploadState]);
+
+  const queueUpload = useCallback(() => {
+    if (uploadTimer.current) window.clearTimeout(uploadTimer.current);
+    uploadTimer.current = window.setTimeout(() => {
+      uploadTimer.current = null;
+      void uploadState();
+    }, 1200);
+  }, [uploadState]);
+
+  const updateLocalWatch = useCallback((mutator: (current: TvWatchData) => TvWatchData) => {
+    const next = normalizeTvWatchData(mutator(watchRef.current));
+    watchRef.current = next;
+    setProgress(next.progress);
+    setHistory(next.history);
+    saveLocalWatchData(next);
+    queueUpload();
+  }, [queueUpload]);
+
+  const syncFromServer = useCallback(async () => {
+    try {
+      const response = await fetch('/api/tv/state', { cache: 'no-store' });
+      if (!response.ok) throw new Error(`sync read failed: ${response.status}`);
+      const server = normalizeTvWatchData(await response.json());
+      const merged = mergeTvWatchData(server, watchRef.current);
+      const localHasNewer = serializeTvWatchData(merged) !== serializeTvWatchData(server);
+      applyWatchData(merged);
+      setSyncStatus('synced');
+      if (localHasNewer) queueUpload();
+    } catch {
+      // 离线、没登录或服务端故障都退回本机模式，播放和历史继续可用。
+      setSyncStatus('local');
+    }
+  }, [applyWatchData, queueUpload]);
 
   useEffect(() => {
     // 放进异步回调：服务端渲染时没有 localStorage，先渲染空状态，
-    // 挂载后再补上观看进度，避免 hydration 前后两套初始值。
+    // 挂载后再补上本地状态，避免 hydration 前后两套初始值。
     const timer = window.setTimeout(() => {
-      setProgress(readProgress());
-      setHistory(readHistory());
+      const local = readLocalWatchData();
+      watchRef.current = local;
+      setProgress(local.progress);
+      setHistory(local.history);
       setProgressReady(true);
+      void syncFromServer();
     }, 0);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [syncFromServer]);
+
+  useEffect(() => {
+    // 电视常年开着：定时拉一次，切回前台/窗口聚焦时再拉一次。
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === 'visible') void syncFromServer();
+    }, 45_000);
+    const onFocus = () => void syncFromServer();
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') void syncFromServer();
+    };
+    window.addEventListener('focus', onFocus);
+    window.addEventListener('online', onFocus);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener('focus', onFocus);
+      window.removeEventListener('online', onFocus);
+      document.removeEventListener('visibilitychange', onVisibility);
+      if (uploadTimer.current) window.clearTimeout(uploadTimer.current);
+    };
+  }, [syncFromServer]);
 
 
 
@@ -497,28 +660,24 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
     if (!Number.isFinite(video.duration) || video.duration <= 0) return;
     lastSavedAt.current = Date.now();
     const watchedAt = Date.now();
-    setProgress(previous => {
-      const next: ProgressMap = {
-        ...previous,
-        [film.id]: {
-          current: Math.min(video.currentTime, video.duration),
-          duration: video.duration,
-          updatedAt: watchedAt,
+    updateLocalWatch(current => {
+      const previousHistory = current.history[film.id];
+      const nextFinished = previousHistory?.finished === true && video.currentTime >= video.duration - 8;
+      return {
+        ...current,
+        progress: {
+          ...current.progress,
+          [film.id]: {
+            current: Math.min(video.currentTime, video.duration),
+            duration: video.duration,
+            updatedAt: watchedAt,
+          },
+        },
+        history: {
+          ...current.history,
+          [film.id]: { lastWatchedAt: watchedAt, finished: nextFinished },
         },
       };
-      saveProgress(next);
-      return next;
-    });
-    setHistory(previous => {
-      if (previous[film.id]?.finished && video.currentTime < video.duration - 8) {
-        // 重看已看完的片子：保留历史顺序，但重新算作未看完。
-        const next = { ...previous, [film.id]: { lastWatchedAt: watchedAt, finished: false } };
-        saveHistory(next);
-        return next;
-      }
-      const next = { ...previous, [film.id]: { lastWatchedAt: watchedAt, finished: previous[film.id]?.finished === true } };
-      saveHistory(next);
-      return next;
     });
   };
 
@@ -627,27 +786,33 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
     setEnded(true);
     setPaused(false);
     setChromeOn(false);
-    setProgress(previous => {
-      const entry = previous[film.id];
-      if (!entry) return previous;
-      const next: ProgressMap = { ...previous, [film.id]: { ...entry, current: entry.duration, updatedAt: Date.now() } };
-      saveProgress(next);
-      return next;
-    });
-    setHistory(previous => {
-      const next: HistoryMap = { ...previous, [film.id]: { lastWatchedAt: Date.now(), finished: true } };
-      saveHistory(next);
-      return next;
+    const finishedAt = Date.now();
+    updateLocalWatch(current => {
+      const entry = current.progress[film.id];
+      return {
+        ...current,
+        progress: entry
+          ? { ...current.progress, [film.id]: { ...entry, current: entry.duration, updatedAt: finishedAt } }
+          : current.progress,
+        history: {
+          ...current.history,
+          [film.id]: { lastWatchedAt: finishedAt, finished: true },
+        },
+      };
     });
   };
 
   const removeHistoryItem = (filmId: string) => {
-    setHistory(previous => {
-      if (!(filmId in previous)) return previous;
-      const next: HistoryMap = { ...previous };
-      delete next[filmId];
-      saveHistory(next);
-      return next;
+    updateLocalWatch(current => {
+      if (!(filmId in current.history)) return current;
+      const history = { ...current.history };
+      delete history[filmId];
+      return {
+        ...current,
+        history,
+        // 用墓碑记住“什么时候删的”：离线设备晚点上传旧记录也不会复活。
+        historyRemoved: { ...current.historyRemoved, [filmId]: Date.now() },
+      };
     });
     window.setTimeout(() => {
       const nextCard = document.querySelector<HTMLElement>('[data-tv-rail^="history-"] [data-tv-card]');
@@ -667,8 +832,13 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
 
   const confirmClearHistory = () => {
     // 只动历史，不动 progress：清历史不应该把「继续观看」也弄没。
-    setHistory({});
-    saveHistory({});
+    // clearedAt 是全局墓碑，旧设备手里的历史回来时会被它挡掉。
+    updateLocalWatch(current => ({
+      ...current,
+      history: {},
+      historyClearedAt: Date.now(),
+      historyRemoved: {},
+    }));
     setClearConfirm(false);
     window.setTimeout(() => {
       document.querySelector<HTMLElement>('[data-tv-rail="history-empty"] [data-tv-card]')?.focus();
@@ -1434,9 +1604,16 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
                   </section>
                 ))
               )}
-              {historyItems.length > 0 && (
-                <p className={styles.historyFootnote}>{copy.historyLocalNote}</p>
-              )}
+              <p
+                className={`${styles.historyFootnote} ${syncStatus === 'local' ? styles.historyFootnoteWarn : ''}`}
+                data-tv-sync-status={syncStatus}
+              >
+                {syncStatus === 'synced'
+                  ? copy.historySyncSynced
+                  : syncStatus === 'checking'
+                    ? copy.historySyncChecking
+                    : copy.historySyncLocal}
+              </p>
             </>
           )}
 

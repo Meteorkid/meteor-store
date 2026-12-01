@@ -1634,6 +1634,10 @@
   letter-spacing: .01em;
 }
 
+.historyFootnoteWarn {
+  color: rgb(255 196 120 / .52);
+}
+
 .historyEmpty {
   display: flex;
   min-height: 56vh;

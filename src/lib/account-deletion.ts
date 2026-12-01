@@ -27,6 +27,7 @@ import {
   tollowPracticeSessions,
   tollowTextFavorites,
   topicProposals,
+  tvWatchStates,
   users,
 } from './db/schema';
 import { deleteAvatar, keyFromUrl } from './avatar-storage';
@@ -63,6 +64,7 @@ export async function deleteUserAccount(input: DeleteUserAccountInput): Promise<
     db.delete(tollowBookProgress).where(eq(tollowBookProgress.userId, input.userId)),
     db.delete(tollowPracticeSessions).where(eq(tollowPracticeSessions.userId, input.userId)),
     db.delete(tollowTextFavorites).where(eq(tollowTextFavorites.userId, input.userId)),
+    db.delete(tvWatchStates).where(eq(tvWatchStates.userId, input.userId)),
     db.delete(studyCourses).where(eq(studyCourses.userId, input.userId)),
     db.delete(studyDeadlines).where(eq(studyDeadlines.userId, input.userId)),
     db.delete(studyProblems).where(eq(studyProblems.userId, input.userId)),

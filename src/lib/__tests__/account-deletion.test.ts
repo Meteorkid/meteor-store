@@ -22,6 +22,7 @@ import {
   tollowBookProgress,
   tollowPracticeSessions,
   tollowTextFavorites,
+  tvWatchStates,
   users,
 } from '../db/schema';
 
@@ -130,6 +131,7 @@ describe('账户数据删除顺序', () => {
     expect(state.deletedTables).toContain(tollowBookProgress);
     expect(state.deletedTables).toContain(tollowPracticeSessions);
     expect(state.deletedTables).toContain(tollowTextFavorites);
+    expect(state.deletedTables).toContain(tvWatchStates);
     expect(state.deletedTables.indexOf(tollowBookProgress)).toBeLessThan(
       state.deletedTables.indexOf(users),
     );

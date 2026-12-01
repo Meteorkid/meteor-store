@@ -6,6 +6,7 @@ import type { MastersRegion, MastersRoundDetails, MastersWatchInput } from '../m
 import type { StudyCourseStatus, StudyDeadlineKind, StudyDeadlineStatus, StudyProblemDifficulty, StudyProblemStatus } from '../study/types';
 import type { IeltsPairContent, IeltsPairSource, IeltsPairStatus, IeltsTask } from '../ielts/types';
 import type { VocabularySnapshot } from '../study/vocabulary-types';
+import type { TvHistoryEntry, TvProgressEntry } from '../tv/watch-state';
 
 export const mastersRounds = pgTable('masters_rounds', {
   id: text('id').primaryKey(),
@@ -1158,4 +1159,27 @@ export const ieltsListeningAttempts = pgTable('ielts_listening_attempts', {
   ),
   check('ielts_listening_attempts_duration_check', sql`${t.durationSec} >= 0 AND ${t.durationSec} <= 86400`),
   check('ielts_listening_attempts_created_check', sql`${t.createdAt} ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}T'`),
+]);
+
+
+/**
+ * Meteor TV 的跨端观看状态：每个账号一行。
+ *
+ * history 与 progress 故意分两个 jsonb 字段存，清空历史时只改
+ * history_cleared_at，播放进度保持不动；单条移除用 history_removed
+ * 记墓碑，离线设备恢复后不会把旧记录带回来。
+ */
+export const tvWatchStates = pgTable('tv_watch_states', {
+  userId: text('user_id').primaryKey(),
+  history: jsonb('history').$type<Record<string, TvHistoryEntry>>().notNull(),
+  progress: jsonb('progress').$type<Record<string, TvProgressEntry>>().notNull(),
+  historyClearedAt: bigint('history_cleared_at', { mode: 'number' }).notNull().default(0),
+  historyRemoved: jsonb('history_removed').$type<Record<string, number>>().notNull(),
+  updatedAt: text('updated_at').notNull(),
+}, t => [
+  check('tv_watch_states_history_check', sql`jsonb_typeof(${t.history}) = 'object' AND octet_length(${t.history}::text) <= 65536`),
+  check('tv_watch_states_progress_check', sql`jsonb_typeof(${t.progress}) = 'object' AND octet_length(${t.progress}::text) <= 65536`),
+  check('tv_watch_states_removed_check', sql`jsonb_typeof(${t.historyRemoved}) = 'object' AND octet_length(${t.historyRemoved}::text) <= 65536`),
+  check('tv_watch_states_cleared_check', sql`${t.historyClearedAt} >= 0`),
+  check('tv_watch_states_updated_check', sql`${t.updatedAt} ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}T'`),
 ]);
