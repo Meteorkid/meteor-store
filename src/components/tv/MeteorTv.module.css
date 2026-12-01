@@ -68,6 +68,7 @@
   display: flex;
   min-width: 0;
   align-items: center;
+  margin-inline: auto;
   gap: 3px;
   overflow-x: auto;
   padding: 5px;
@@ -125,7 +126,6 @@
 .topbarMeta {
   display: inline-flex;
   min-height: 40px;
-  margin-left: auto;
   flex-shrink: 0;
   align-items: center;
   border-radius: 999px;
