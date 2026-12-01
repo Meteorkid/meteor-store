@@ -174,6 +174,7 @@ function FilmCard({
       type="button"
       className={`${styles.card} ${wide ? styles.cardWide : ''}`}
       data-tv-card={film.id}
+      data-tv-film={film.id}
       style={accents(film)}
       onClick={() => onOpen(film)}
       aria-label={`${copy.details}: ${title}`}
@@ -235,6 +236,8 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
   const [filter, setFilter] = useState<Filter>('all');
   const [activeFilm, setActiveFilm] = useState<TvFilm | null>(null);
   const [activeTab, setActiveTab] = useState<'watch' | 'recent' | 'library' | 'search'>('watch');
+  const [ambientId, setAmbientId] = useState<string | null>(null);
+  const lastFocusedByRow = useRef<Record<string, string>>({});
   const [scrolled, setScrolled] = useState(false);
   const [playingFilm, setPlayingFilm] = useState<TvFilm | null>(null);
   const [progress, setProgress] = useState<ProgressMap>({});
@@ -341,6 +344,7 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
   const isFiltering = filter !== 'all';
   const showBrowse = !isSearching && !isFiltering;
   const activeProgress = activeFilm ? progress[activeFilm.id] : undefined;
+  const ambientFilm = (ambientId && tvFilms.find(film => film.id === ambientId)) || featured;
 
   const openFilm = (film: TvFilm) => {
     setActiveFilm(film);
@@ -567,35 +571,108 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
     }
     const current = target.closest<HTMLElement>('[data-tv-card]');
     if (!current) {
-      // 顶部导航不在卡片序列里：下键要能落到主视觉按钮。
+      // 顶部导航不在卡片序列里：下键落到当前视口里的那一行，而不是永远跳回主视觉。
       if (key === 'ArrowDown') {
         event.preventDefault();
-        document.querySelector<HTMLElement>('[data-tv-card]')?.focus();
+        const rails = Array.from(document.querySelectorAll<HTMLElement>('[data-tv-rail]'));
+        const inView = rails.find(rail => {
+          const box = rail.getBoundingClientRect();
+          return box.top < window.innerHeight * 0.85 && box.bottom > 80;
+        });
+        const rail = inView ?? rails[0];
+        const cards = rail
+          ? Array.from(rail.querySelectorAll<HTMLElement>('[data-tv-card]')).filter(card => card.offsetParent !== null)
+          : [];
+        const rememberedId = rail ? lastFocusedByRow.current[rail.getAttribute('data-tv-rail') ?? ''] : null;
+        const targetCard = (rememberedId && cards.find(card => card.getAttribute('data-tv-card') === rememberedId)) || cards[0];
+        targetCard?.focus();
       }
       return;
     }
-    const cards = Array.from(
-      document.querySelectorAll<HTMLElement>('[data-tv-card]'),
-    ).filter(card => card.offsetParent !== null && card !== current);
+    const currentRail = current.closest<HTMLElement>('[data-tv-rail]');
+    const railCards = currentRail
+      ? Array.from(currentRail.querySelectorAll<HTMLElement>('[data-tv-card]'))
+          .filter(card => card.offsetParent !== null)
+      : [current];
     const rect = current.getBoundingClientRect();
     const horizontal = key === 'ArrowLeft' || key === 'ArrowRight';
-    let best: { element: HTMLElement; score: number } | null = null;
-    for (const card of cards) {
-      const box = card.getBoundingClientRect();
-      // 左右只在同一行里走；上下按整页几何找最近的一张，遥控器才能跨 shelf 移动。
-      if (horizontal && Math.abs(box.top - rect.top) > rect.height / 2) continue;
-      const forward = horizontal
-        ? key === 'ArrowRight' ? box.left - rect.left : rect.left - box.left
-        : key === 'ArrowDown' ? box.top - rect.top : rect.top - box.top;
-      if (forward <= 4) continue;
-      const score = horizontal
-        ? Math.abs(forward) + Math.abs(box.top - rect.top) * 2
-        : Math.abs(forward) * 2 + Math.abs(box.left - rect.left);
-      if (!best || score < best.score) best = { element: card, score };
+
+    // 左右只在本 row 内走（Norigin/LRUD 的做法：同一条轨道不跨行），到边就停住。
+    if (horizontal) {
+      event.preventDefault();
+      let best: HTMLElement | null = null;
+      let bestScore = Number.POSITIVE_INFINITY;
+      for (const card of railCards) {
+        if (card === current) continue;
+        const box = card.getBoundingClientRect();
+        const forward = key === 'ArrowRight' ? box.left - rect.left : rect.left - box.left;
+        if (forward <= 4) continue;
+        const overlap = Math.min(box.bottom, rect.bottom) - Math.max(box.top, rect.top);
+        if (overlap < Math.min(box.height, rect.height) * 0.5) continue;
+        if (Math.abs(forward) < bestScore) {
+          bestScore = Math.abs(forward);
+          best = card;
+        }
+      }
+      best?.focus();
+      return;
     }
-    if (!best) return;
+
+    // 上下按整页的 row 移动；进入一行时优先回到这行上次停留的卡片（focus memory）。
     event.preventDefault();
-    best.element.focus();
+    const direction = key === 'ArrowDown' ? 1 : -1;
+    const rows = Array.from(document.querySelectorAll<HTMLElement>('[data-tv-rail]'))
+      .filter(rail => rail !== currentRail && rail.offsetParent !== null)
+      .map(rail => ({ rail, box: rail.getBoundingClientRect() }))
+      .filter(({ box }) => direction === 1
+        ? box.top >= rect.bottom - 8
+        : box.bottom <= rect.top + 8);
+    if (rows.length === 0) {
+      if (direction === -1) document.querySelector<HTMLElement>('[data-tv-tab]')?.focus();
+      return;
+    }
+    rows.sort((a, b) => {
+      const gapA = direction === 1 ? a.box.top - rect.bottom : rect.top - a.box.bottom;
+      const gapB = direction === 1 ? b.box.top - rect.bottom : rect.top - b.box.bottom;
+      return gapA - gapB;
+    });
+    const targetRow = rows[0].rail;
+    const candidates = Array.from(targetRow.querySelectorAll<HTMLElement>('[data-tv-card]'))
+      .filter(card => card.offsetParent !== null);
+    const rememberedId = lastFocusedByRow.current[targetRow.getAttribute('data-tv-rail') ?? ''];
+    const remembered = rememberedId
+      ? candidates.find(card => card.getAttribute('data-tv-card') === rememberedId)
+      : null;
+    if (remembered) {
+      remembered.focus();
+      return;
+    }
+    const centerX = rect.left + rect.width / 2;
+    let nearest: HTMLElement | null = candidates[0] ?? null;
+    let nearestScore = Number.POSITIVE_INFINITY;
+    for (const card of candidates) {
+      const box = card.getBoundingClientRect();
+      const score = Math.abs(box.left + box.width / 2 - centerX);
+      if (score < nearestScore) {
+        nearestScore = score;
+        nearest = card;
+      }
+    }
+    nearest?.focus();
+  };
+
+  const handleFocusCapture = (event: React.FocusEvent<HTMLElement>) => {
+    const card = event.target.closest<HTMLElement>('[data-tv-card]');
+    if (!card) return;
+    const rail = card.closest<HTMLElement>('[data-tv-rail]');
+    if (rail) {
+      lastFocusedByRow.current[rail.getAttribute('data-tv-rail') ?? ''] = card.getAttribute('data-tv-card') ?? '';
+    }
+    setAmbientId(card.getAttribute('data-tv-film'));
+    // 只把卡片滚进可视区，横向交给 rail，纵向交给页面；不抢用户已经看好的位置。
+    if (card.hasAttribute('data-tv-film')) {
+      card.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
   };
 
   useEffect(() => {
@@ -606,8 +683,11 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
   });
 
   return (
-    <div className={styles.tv} id="top">
+    <div className={styles.tv} id="top" onFocusCapture={handleFocusCapture}>
       <div className={styles.atmosphere} aria-hidden="true" />
+      <div className={styles.ambient} aria-hidden="true">
+        <img key={ambientFilm.id} src={tvFilmHeroUrl(ambientFilm)} alt="" />
+      </div>
       <header className={`${styles.topbar} ${scrolled ? styles.topbarSolid : ''}`}>
         <div className={styles.brand}>
           <span className={styles.brandGlyph} aria-hidden="true"><TvGlyph /></span>
@@ -670,7 +750,7 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
                 {featured.originalTitle} · {featured.year} · {copy.runtime(featured.runtimeMinutes)} · {featured.genres.map(genre => genre[locale]).join(' / ')}
               </p>
               <p className={styles.heroSummary}>{featured.summary[locale]}</p>
-              <div className={styles.heroActions}>
+              <div className={styles.heroActions} data-tv-rail="hero">
                 <button type="button" data-tv-card="hero-play" className={styles.primaryButton} onClick={() => startFilm(featured)}>
                   <span aria-hidden="true"><PlayGlyph /></span>
                   {progress[featured.id] && isStarted(progress[featured.id]) ? copy.resume : copy.play}
@@ -725,7 +805,7 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
           {showBrowse && continueWatching.length > 0 && (
             <section className={styles.section} id="meteor-tv-continue" aria-labelledby="meteor-tv-continue-title">
               <SectionHead id="meteor-tv-continue-title" title={copy.continueTitle} />
-              <div className={`${styles.rail} ${styles.railWide}`}>
+              <div className={`${styles.rail} ${styles.railWide}`} data-tv-rail="continue">
                 {continueWatching.map(({ film, value }) => (
                   <div key={film.id} className={styles.continueItem}>
                     <FilmCard
@@ -753,7 +833,7 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
                   {copy.recentClear}
                 </button>
               </div>
-              <div className={styles.rail}>
+              <div className={styles.rail} data-tv-rail="recent">
                 {recentPlays.map(({ film, value }) => (
                   <FilmCard
                     key={film.id}
@@ -778,7 +858,7 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
                   title={copy.picksTitle}
                   blurb={copy.picksBlurb}
                 />
-                <div className={styles.rail}>
+                <div className={styles.rail} data-tv-rail="picks">
                   {tvFilms.slice(0, 9).map(film => (
                     <FilmCard
                       key={film.id}
@@ -799,7 +879,7 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
                     title={collection.label[locale]}
                     blurb={collection.blurb[locale]}
                   />
-                  <div className={styles.rail}>
+                  <div className={styles.rail} data-tv-rail={`collection-${collection.id}`}>
                     {collection.films.map(film => (
                       <FilmCard
                         key={film.id}

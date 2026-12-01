@@ -118,6 +118,41 @@
   white-space: nowrap;
 }
 
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  opacity: .5;
+  pointer-events: none;
+}
+
+.ambient img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(46px) saturate(.85) brightness(.52);
+  transform: scale(1.14);
+  animation: ambientIn 900ms ease both;
+}
+
+.ambient::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% -10%, rgb(0 0 0 / .1) 0%, rgb(0 0 0 / .62) 55%, #000 100%);
+}
+
+@keyframes ambientIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 1100px) {
+  .ambient { display: none; }
+}
+
 .main {
   position: relative;
   z-index: 1;
@@ -420,6 +455,7 @@
   overflow-x: auto;
   /* 上下留白给焦点放大，不然第一排会被裁掉一圈。 */
   padding: 14px 10px 30px;
+  scroll-padding-inline: 72px;
   scrollbar-width: none;
   scroll-padding-inline: 10px;
   scroll-snap-type: x proximity;
@@ -459,7 +495,31 @@
 }
 
 .card:focus-visible .posterWrap {
-  box-shadow: 0 0 0 4px rgb(255 255 255 / .96), 0 30px 64px rgb(0 0 0 / .62);
+  box-shadow: 0 0 0 3px rgb(255 255 255 / .96), 0 34px 70px rgb(0 0 0 / .72);
+}
+
+/* tvOS 的焦点高光：一道斜向镜头光扫过海报，再留一点顶部反射。 */
+.posterWrap::after {
+  content: '';
+  position: absolute;
+  inset: -30% -20%;
+  z-index: 2;
+  background:
+    linear-gradient(115deg, transparent 38%, rgb(255 255 255 / .26) 46%, rgb(255 255 255 / .06) 51%, transparent 58%),
+    radial-gradient(120% 80% at 20% 0%, rgb(255 255 255 / .16), transparent 60%);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-60%);
+}
+
+.card:focus-visible .posterWrap::after {
+  animation: focusSheen 900ms cubic-bezier(.2, .7, .2, 1) 40ms 1 both;
+}
+
+@keyframes focusSheen {
+  0% { opacity: 0; transform: translateX(-55%); }
+  30% { opacity: .95; }
+  100% { opacity: 0; transform: translateX(55%); }
 }
 
 .card:focus-visible .cardText strong {
@@ -1102,6 +1162,11 @@
   .card:hover .poster,
   .card:focus-visible .poster {
     transform: none;
+  }
+
+  .card:focus-visible .posterWrap::after,
+  .ambient img {
+    animation: none;
   }
 
 .cardPlay {
