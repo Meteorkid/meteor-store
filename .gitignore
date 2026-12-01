@@ -98,3 +98,6 @@ promo/
 
 # 构建产物备份（沙箱禁止批量删除时用 mv 移开的旧 .next，事后可手工删）
 .next.bak-*/
+
+# 私人影院的本机试播地址
+/.tv-preview.json

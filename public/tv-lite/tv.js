@@ -84,6 +84,8 @@
   var playerToast = doc.getElementById('tv-player-toast');
   var toastTimer = 0;
   var fallbackTried = false;
+  var hls = null;
+  var preview = false;
   var lastTrigger = null;
   var detailTrigger = null;
   var currentFilm = '';
@@ -95,7 +97,10 @@
       'error',
       function () {
         var fallback = video.getAttribute('data-fallback');
-        if (!fallback || fallbackTried) return;
+        if (!fallback || fallbackTried) {
+          if (preview) toast('试播地址暂不可用');
+          return;
+        }
         fallbackTried = true;
         toast('主片源不可用，切换备用线路');
         video.setAttribute('src', fallback);
@@ -251,6 +256,7 @@
     savePosition(true);
     player.className = 'tv-player';
     try {
+      if (hls) { hls.destroy(); hls = null; }
       video.removeAttribute('src');
       video.removeAttribute('data-fallback');
       video.load();
@@ -280,6 +286,7 @@
     savePosition(true);
     player.className = 'tv-player';
     try {
+      if (hls) { hls.destroy(); hls = null; }
       video.removeAttribute('src');
       video.removeAttribute('data-fallback');
       video.load();
@@ -386,6 +393,8 @@
     var detail = doc.querySelector('.tv-overlay.is-open');
     if (detail) detail.className = 'tv-overlay';
 
+    var playerSub = doc.querySelector('.tv-player-sub');
+    if (playerSub) playerSub.textContent = btn.getAttribute('data-preview') === '1' ? 'Meteor TV · Preview' : 'Internet Archive';
     if (playerTitle) playerTitle.innerHTML = '';
     if (playerTitle) playerTitle.appendChild(doc.createTextNode(btn.getAttribute('data-title') || ''));
 
@@ -395,10 +404,23 @@
     fallbackTried = false;
     video.setAttribute('poster', btn.getAttribute('data-poster') || '');
     video.setAttribute('data-fallback', btn.getAttribute('data-url-alt') || '');
-    video.setAttribute('src', url);
-    try {
+    preview = btn.getAttribute('data-preview') === '1';
+    if (btn.getAttribute('data-hls') === '1' && window.Hls && window.Hls.isSupported()) {
+      hls = new window.Hls({ enableWorker: false });
+      hls.on(window.Hls.Events.ERROR, function (_, event) {
+        if (event.fatal) toast('试播地址暂不可用');
+      });
+      hls.on(window.Hls.Events.MANIFEST_PARSED, function () {
+        var pending = video.play();
+        if (pending && pending.catch) pending.catch(function () {});
+      });
+      hls.loadSource(url);
+      hls.attachMedia(video);
+    } else try {
+      video.setAttribute('src', url);
       video.load();
-      video.play();
+      var pending = video.play();
+      if (pending && pending.catch) pending.catch(function () {});
     } catch (e) {
       /* 自动播放被拒时，用户还可以按确认键 */
     }

@@ -12,6 +12,7 @@ import {
 } from '@/data/tv-films';
 import { tvText } from '@/components/tv/text';
 import TvStyle from '@/components/tv/TvStyle';
+import { previewItems } from '@/lib/tv-preview';
 
 type Lang = 'zh' | 'en';
 type TvSession = { name?: string | null; email?: string | null; emailVerified?: boolean } | null;
@@ -44,6 +45,7 @@ export default function TvLiteView({
   session,
   errorCode,
   inlineAssets = false,
+  previewEnabled = false,
   nonce,
 }: {
   lang: Lang;
@@ -51,6 +53,7 @@ export default function TvLiteView({
   errorCode?: string;
   /** true 时由 route handler 在 shell 里内联 CSS/JS，页面本身不再带资源标签。 */
   inlineAssets?: boolean;
+  previewEnabled?: boolean;
   nonce?: string;
 }) {
   const copy = tvText[lang];
@@ -174,6 +177,23 @@ export default function TvLiteView({
     </section>
 
     <div className="tv-body">
+      {previewEnabled && (
+        <section className="tv-section" aria-label={lang === 'zh' ? '试播' : 'Preview'}>
+          <h2>{lang === 'zh' ? '试播' : 'Preview'}</h2>
+          <div className="tv-actions" data-focusable-group="preview">
+            {previewItems.map(item => (
+              <button
+                type="button" key={item.id} className="tv-btn" data-focusable="1"
+                data-play={`preview-${item.id}`} data-title={item[lang]} data-preview="1"
+                data-hls={item.type === 'hls' ? '1' : undefined}
+                data-url={`/api/tv/preview?id=${item.id}`}
+              >
+                ▶ {item[lang]}
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
       {sections.map(section => (
         <section className="tv-section" key={section.id}>
           <h2 className="tv-section-title">{section.title}</h2>

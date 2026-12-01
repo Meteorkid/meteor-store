@@ -5,6 +5,7 @@ import { canAccessTv } from '@/lib/tv-access';
 import { getSession } from '@/lib/auth';
 import { getSiteUrl } from '@/lib/constants';
 import TvLiteView from '@/components/tv/TvLiteView';
+import { loadPreviewSource, previewMp4Origins } from '@/lib/tv-preview';
 
 /**
  * 电视端的纯 HTML 出口。
@@ -56,8 +57,18 @@ export async function GET(
     return new Response('Forbidden', { status: 403 });
   }
 
+  const previewEnabled = Boolean(session && loadPreviewSource('endgame'));
+  let playerLib = '';
+  if (previewEnabled) {
+    try {
+      const videoRequire = createRequire(nodeRequire.resolve('@react-three/drei/package.json'));
+      playerLib = escapeScript(readFileSync(videoRequire.resolve('hls.js/dist/hls.light.min.js'), 'utf8'));
+    } catch {
+      // 旧 WebView 仍可播放原有 MP4，支持原生 HLS 的设备可直接加载试播清单。
+    }
+  }
   const body = renderToStaticMarkup(
-    <TvLiteView lang={locale} session={session} errorCode={errorCode} inlineAssets />,
+    <TvLiteView lang={locale} session={session} errorCode={errorCode} previewEnabled={previewEnabled} inlineAssets />,
   );
   const css = readPublic('tv-lite/tv.css');
   const js = escapeScript(readPublic('tv-lite/tv.js'));
@@ -76,6 +87,7 @@ export async function GET(
     '</head>',
     '<body>',
     body,
+    previewEnabled ? `<script>${playerLib}</script>` : '',
     `<script>${js}</script>`,
     '</body>',
     '</html>',
@@ -93,7 +105,7 @@ export async function GET(
         "style-src 'unsafe-inline'",
         "script-src 'unsafe-inline'",
         `img-src 'self' data: blob: ${getSiteUrl()} https://archive.org https://*.archive.org`,
-        "media-src 'self' https://archive.org https://*.archive.org",
+        `media-src 'self' https://archive.org https://*.archive.org${previewEnabled ? ' blob: ' + previewMp4Origins.join(' ') : ''}`,
         "connect-src 'self'",
         "frame-ancestors 'none'",
         'upgrade-insecure-requests',
