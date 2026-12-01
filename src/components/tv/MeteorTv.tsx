@@ -15,7 +15,7 @@ import {
   type TvFilmCollection,
 } from '@/data/tv-films';
 import { tvText } from './text';
-import { SEEK_SECONDS, seekTarget } from './playback-time';
+import { SEEK_SECONDS, seekTarget, stepVolume } from './playback-time';
 import styles from './MeteorTv.module.css';
 
 type FilmProgress = {
@@ -233,6 +233,7 @@ function SectionHead({
 type PreviewFilm = Pick<TvFilm, 'id' | 'title'> & {
   previewType: 'mp4' | 'hls';
   previewUrl: string;
+  posterUrl: string;
   episode?: string;
 };
 type PlayerFilm = TvFilm | PreviewFilm;
@@ -265,6 +266,9 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
   const [fullscreenError, setFullscreenError] = useState(false);
   const playingPreview = playingFilm && 'previewType' in playingFilm ? playingFilm : null;
   const chromeTimer = useRef<number | null>(null);
+  const volume = useRef(1);
+  const volumeTimer = useRef<number | null>(null);
+  const [volumeNotice, setVolumeNotice] = useState<number | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const detailPlayRef = useRef<HTMLButtonElement>(null);
   const nextPlayRef = useRef<HTMLButtonElement>(null);
@@ -390,6 +394,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
     setPlayhead(0);
     setRuntime(0);
     setFullscreenError(false);
+    setVolumeNotice(null);
     revealChrome();
     setPlaybackError(false);
     setEnded(false);
@@ -602,7 +607,19 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
     const firstHide = window.setTimeout(() => setChromeOn(false), 3800);
     const onKey = (event: KeyboardEvent) => {
       const target = event.target instanceof HTMLElement ? event.target : null;
-      if (target?.closest('input,select,textarea,[contenteditable]')) return;
+      if (target?.closest('select,textarea,[contenteditable]')) return;
+      if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+        const video = videoRef.current;
+        if (!video) return;
+        event.preventDefault();
+        video.volume = stepVolume(video.volume, event.key === 'ArrowUp' ? 1 : -1);
+        volume.current = video.volume;
+        setVolumeNotice(Math.round(video.volume * 100));
+        if (volumeTimer.current !== null) window.clearTimeout(volumeTimer.current);
+        volumeTimer.current = window.setTimeout(() => setVolumeNotice(null), 1200);
+        return;
+      }
+      if (target?.closest('input')) return;
       if (event.key.toLowerCase() === 'f' && !event.repeat) {
         event.preventDefault();
         void toggleFullscreen();
@@ -618,9 +635,6 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
         if (target?.closest('button,a')) return;
         event.preventDefault();
         togglePlay();
-      } else if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
-        event.preventDefault();
-        revealChrome();
       }
     };
     window.addEventListener('keydown', onKey);
@@ -628,6 +642,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
       window.removeEventListener('keydown', onKey);
       window.clearTimeout(firstHide);
       if (chromeTimer.current) window.clearTimeout(chromeTimer.current);
+      if (volumeTimer.current !== null) window.clearTimeout(volumeTimer.current);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [playingFilm, ended]);
@@ -660,7 +675,6 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
 
   useEffect(() => {
     if (!activeFilm && !playingFilm) return;
-    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Escape' || (playerRef.current && document.fullscreenElement === playerRef.current)) return;
@@ -673,22 +687,12 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
       else playerRef.current?.focus();
     }, 80);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      document.body.style.overflow = '';
       window.removeEventListener('keydown', onKeyDown);
       window.clearTimeout(focusTimer);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeFilm, playingFilm]);
-
-  useEffect(() => {
-    // 播放器/详情是整屏浮层：锁住页面滚动，返回键才能被 APK 当成关闭浮层。
-    if (!playingFilm && !activeFilm) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = previous;
-    };
-  }, [playingFilm, activeFilm]);
 
   useEffect(() => {
     if (playingFilm || activeFilm) return;
@@ -930,10 +934,11 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
           <section className={styles.previewRail} aria-label={locale === 'zh' ? '试播' : 'Preview'} data-tv-rail="preview">
             <h2>{locale === 'zh' ? '试播' : 'Preview'}</h2>
             <div className={styles.previewItems}>
-              {previews.filter(item => !item.episode || item.episode === '1').map(item => (
-                <button key={item.id} type="button" className={styles.playerAction}
+              {previews.filter(item => !item.episode || item === previews.find(entry => entry.episode)).map(item => (
+                <button key={item.id} type="button" className={styles.previewCard}
                   data-tv-card={item.id} onClick={() => startFilm(item)}>
-                  {item.episode ? (locale === 'zh' ? '风生水起' : 'Feng Sheng Shui Qi') : item.title[locale]}
+                  <img src={item.posterUrl} alt="" decoding="async" />
+                  <span>{item.episode ? (locale === 'zh' ? '风生水起' : 'Feng Sheng Shui Qi') : item.title[locale]}</span>
                 </button>
               ))}
             </div>
@@ -1306,7 +1311,10 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
             playsInline
             preload="metadata"
             onTimeUpdate={handleTimeUpdate}
-            onLoadedMetadata={handleLoadedMetadata}
+            onLoadedMetadata={event => {
+              event.currentTarget.volume = volume.current;
+              handleLoadedMetadata(event);
+            }}
             onDurationChange={event => setRuntime(event.currentTarget.duration || 0)}
             onPlay={() => { setPaused(false); revealChrome(); }}
             onPause={event => {
@@ -1374,6 +1382,11 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
               {fullscreenError && <span role="status">{locale === 'zh' ? '浏览器未能进入全屏' : 'Fullscreen unavailable'}</span>}
             </div>
           </div>
+          {!ended && volumeNotice !== null && (
+            <div className={styles.volumeNotice} role="status">
+              {locale === 'zh' ? '音量' : 'Volume'} {volumeNotice}%
+            </div>
+          )}
           {ended && upNextFilm && (
             <div className={styles.upNext}>
               <div className={styles.upNextArt} aria-hidden="true">
