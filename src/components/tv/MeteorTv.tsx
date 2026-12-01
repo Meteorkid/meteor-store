@@ -252,6 +252,9 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const chromeTimer = useRef<number | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const detailPlayRef = useRef<HTMLButtonElement>(null);
+  const detailTriggerRef = useRef<HTMLElement | null>(null);
+  const overlayWasOpen = useRef(false);
   const searchRef = useRef<HTMLInputElement>(null);
   const lastSavedAt = useRef(0);
 
@@ -276,12 +279,26 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
       else setActiveFilm(null);
     };
     window.addEventListener('keydown', onKeyDown);
-    const focusTimer = window.setTimeout(() => closeButtonRef.current?.focus(), 80);
+    const focusTimer = window.setTimeout(() => {
+      if (activeFilm) detailPlayRef.current?.focus();
+      else closeButtonRef.current?.focus();
+    }, 80);
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', onKeyDown);
       window.clearTimeout(focusTimer);
     };
+  }, [activeFilm, playingFilm]);
+
+  useEffect(() => {
+    if (activeFilm || playingFilm) {
+      overlayWasOpen.current = true;
+      return;
+    }
+    if (!overlayWasOpen.current) return;
+    overlayWasOpen.current = false;
+    // 关闭详情/播放器后回到刚才那张卡，别把焦点丢给 body。
+    detailTriggerRef.current?.focus();
   }, [activeFilm, playingFilm]);
 
   const featured = useMemo(() => {
@@ -348,6 +365,7 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
   const ambientFilm = (ambientId && tvFilms.find(film => film.id === ambientId)) || featured;
 
   const openFilm = (film: TvFilm) => {
+    detailTriggerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setActiveFilm(film);
   };
 
@@ -568,6 +586,20 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
   const handleCardKeyNav = (event: KeyboardEvent) => {
     const key = event.key;
     if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(key)) return;
+    // 播放器自己处理方向键；详情浮层里只在浮层按钮之间走，不能穿透到背后的卡片。
+    if (playingFilm) return;
+    if (activeFilm) {
+      const dialog = document.querySelector<HTMLElement>('[role="dialog"][aria-modal="true"]');
+      const items = dialog
+        ? Array.from(dialog.querySelectorAll<HTMLElement>('button, [href], input')).filter(item => item.offsetParent !== null)
+        : [];
+      if (!items.length) return;
+      event.preventDefault();
+      const index = items.indexOf(document.activeElement as HTMLElement);
+      const step = key === 'ArrowDown' || key === 'ArrowRight' ? 1 : -1;
+      items[(index + step + items.length) % items.length]?.focus();
+      return;
+    }
     // APK 把事件 dispatch 在 window 上，event.target 往往不是真正获得焦点的元素。
     // 一律以 document.activeElement 为准，否则会在主视觉按钮上原地打转。
     const activeElement = document.activeElement;
@@ -1002,7 +1034,6 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
                 <div className={styles.detailMeta}>
                   <span>{copy.runtime(activeFilm.runtimeMinutes)}</span>
                   <span>{activeFilm.genres.map(genre => genre[locale]).join(' / ')}</span>
-                  <span>{copy.licenseLabel(activeFilm.license)}</span>
                 </div>
                 {activeProgress && isStarted(activeProgress) && (
                   <div className={styles.detailProgress}>
@@ -1024,15 +1055,10 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
                   </div>
                 </div>
                 <div className={styles.detailActions}>
-                  <button type="button" className={styles.primaryButton} onClick={() => startFilm(activeFilm)}>
+                  <button ref={detailPlayRef} type="button" className={styles.primaryButton} onClick={() => startFilm(activeFilm)}>
                     <span aria-hidden="true"><PlayGlyph /></span>
                     {activeProgress && isStarted(activeProgress) ? copy.resume : copy.play}
                   </button>
-                </div>
-                <div className={styles.rightsBox}>
-                  <span className={styles.creditLabel}>{copy.rights}</span>
-                  <p>{copy.rightsNote}</p>
-                  <span className={styles.rightsUrl}>archive.org/details/{activeFilm.archiveId}</span>
                 </div>
               </div>
             </div>
