@@ -1445,7 +1445,7 @@
 
 .historyHeader {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 24px;
   margin-bottom: clamp(16px, 2.2vh, 26px);

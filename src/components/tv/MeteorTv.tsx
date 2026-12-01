@@ -329,6 +329,8 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const clearHistoryRef = useRef<HTMLButtonElement>(null);
   const clearCancelRef = useRef<HTMLButtonElement>(null);
+  const seeAllContinueRef = useRef<HTMLButtonElement>(null);
+  const seeAllRecentRef = useRef<HTMLButtonElement>(null);
   const detailPlayRef = useRef<HTMLButtonElement>(null);
   const nextPlayRef = useRef<HTMLButtonElement>(null);
   const detailTriggerRef = useRef<HTMLElement | null>(null);
@@ -648,7 +650,8 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
       return next;
     });
     window.setTimeout(() => {
-      document.querySelector<HTMLElement>('[data-tv-rail^="history-"] [data-tv-card]')?.focus();
+      const nextCard = document.querySelector<HTMLElement>('[data-tv-rail^="history-"] [data-tv-card]');
+      (nextCard ?? document.querySelector<HTMLElement>('[data-tv-card="history-empty-action"]') ?? clearHistoryRef.current)?.focus();
     }, 60);
   };
 
@@ -984,6 +987,17 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
       return;
     }
 
+    // 首页 shelf 的上方是该行的「查看全部」；再往上才是 tab。
+    if (key === 'ArrowUp' && tab === 'watch' && currentRail) {
+      const railName = currentRail.getAttribute('data-tv-rail');
+      const seeAll = railName === 'continue' ? seeAllContinueRef.current : railName === 'recent' ? seeAllRecentRef.current : null;
+      if (seeAll) {
+        event.preventDefault();
+        seeAll.focus();
+        return;
+      }
+    }
+
     // 历史页第一排的上方是页面标题栏：先落到「清空历史」，再往上才是 tab。
     if (key === 'ArrowUp' && tab === 'history' && current.closest('[data-history-item]')) {
       const firstHistoryRail = document.querySelector<HTMLElement>('[data-tv-rail^="history-"]');
@@ -1175,7 +1189,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
                 <section className={styles.section} aria-labelledby="meteor-tv-continue-title">
                   <div className={styles.sectionHead}>
                     <h2 id="meteor-tv-continue-title" className={styles.sectionTitle}>{copy.continueTitle}</h2>
-                    <button type="button" className={styles.ghostButton} onClick={() => switchTab('history')}>
+                    <button type="button" ref={seeAllContinueRef} data-tv-card="see-all-continue" className={styles.ghostButton} onClick={() => switchTab('history')}>
                       {copy.viewAll}
                     </button>
                   </div>
@@ -1203,7 +1217,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
                 <section className={styles.section} aria-labelledby="meteor-tv-recent-title">
                   <div className={styles.sectionHead}>
                     <h2 id="meteor-tv-recent-title" className={styles.sectionTitle}>{copy.recentTitle}</h2>
-                    <button type="button" className={styles.ghostButton} onClick={() => switchTab('history')}>
+                    <button type="button" ref={seeAllRecentRef} data-tv-card="see-all-recent" className={styles.ghostButton} onClick={() => switchTab('history')}>
                       {copy.viewAll}
                     </button>
                   </div>
