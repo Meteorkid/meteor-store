@@ -1,18 +1,28 @@
 import type { DebateTranscript } from '@/lib/debate-transcripts/types';
+import { cynicism2014 } from './2014-cynicism';
+import { aiWork2016 } from './2016-ai-work';
 import { opportunity2017 } from './2017-opportunity-vision';
 import { worldCup2018 } from './2018-world-cup-final';
 import { refinedPoverty2019 } from './2019-refined-poverty';
+import { catPainting2019 } from './2019-cat-painting';
+import { reviveLovedOne2019 } from './2019-revive-loved-one';
 import { partnerCity2019 } from './2019-partner-city';
 import { friendsDebate2019 } from './2019-entertainment-abuse';
+import { godAbove2022 } from './2022-god-above';
 import { fulltimeChild2023 } from './2023-fulltime-child';
 import { independentWoman2023 } from './2023-independent-woman';
 import { sincerity2023 } from './2023-sincerity';
 import { trueLove2024 } from './2024-true-love';
 import { competition2024 } from './2024-competition-self';
 import { caotai2024 } from './2024-ragtag-troupe';
+import { publicResource2024 } from './2024-public-resource';
+import { alternativeLife2024 } from './2024-alternative-life';
 import { passion2025 } from './2025-passion-baseline';
+import { restart2025 } from './2025-restart';
 import { friendFamily2026 } from './2026-friend-family';
 import { girlhoodSuccess2026 } from './2026-girlhood-success';
+import { newDebate2026 } from './2026-new-debate';
+import { situationship2026 } from './2026-situationship';
 
 /**
  * 随代码上线的辩论双语文稿。
@@ -25,18 +35,28 @@ import { girlhoodSuccess2026 } from './2026-girlhood-success';
  * 列表、上一篇/下一篇、sitemap 都用同一顺序。
  */
 export const debateTranscripts: DebateTranscript[] = [
+  cynicism2014,
+  aiWork2016,
   opportunity2017,
   worldCup2018,
   refinedPoverty2019,
+  catPainting2019,
+  reviveLovedOne2019,
   partnerCity2019,
   friendsDebate2019,
+  godAbove2022,
   fulltimeChild2023,
   independentWoman2023,
   sincerity2023,
   trueLove2024,
   competition2024,
   caotai2024,
+  publicResource2024,
+  alternativeLife2024,
   passion2025,
+  restart2025,
   friendFamily2026,
   girlhoodSuccess2026,
+  newDebate2026,
+  situationship2026,
 ];

@@ -24,7 +24,7 @@ describe('辩论双语文稿库', () => {
     const slugs = debateTranscripts.map(entry => entry.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
     for (const entry of debateTranscripts) {
-      expect(entry.year).toBeGreaterThanOrEqual(2017);
+      expect(entry.year).toBeGreaterThanOrEqual(2014);
       expect(entry.videoUrl).toMatch(/^https:\/\/www\.bilibili\.com\/video\//);
       expect(entry.segments.length).toBeGreaterThanOrEqual(4);
       expect(entry.notes.length).toBeGreaterThanOrEqual(2);
@@ -44,7 +44,7 @@ describe('辩论双语文稿库', () => {
         if (prevDate && currDate) expect(currDate >= prevDate).toBe(true);
       }
     }
-    expect(list[0].year).toBe(2017);
+    expect(list[0].year).toBe(2014);
     expect(list.at(-1)?.year).toBe(2026);
   });
 
