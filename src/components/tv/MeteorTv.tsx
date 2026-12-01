@@ -26,6 +26,7 @@ type FilmProgress = {
 
 type ProgressMap = Record<string, FilmProgress>;
 type Filter = TvFilmCollection | 'all';
+type Tab = 'watch' | 'library' | 'history' | 'search';
 
 const STORAGE_KEY = 'meteor-tv-progress-v1';
 /** 观看历史单独存：看完了也要留在“最近播放”里，进度那份会归零。 */
@@ -33,6 +34,7 @@ const HISTORY_KEY = 'meteor-tv-history-v1';
 
 type HistoryEntry = { lastWatchedAt: number; finished: boolean };
 type HistoryMap = Record<string, HistoryEntry>;
+type HistoryItem = { film: TvFilm; value: HistoryEntry; progress: FilmProgress | undefined };
 
 function readHistory(): HistoryMap {
   try {
@@ -113,6 +115,49 @@ function formatClock(seconds: number): string {
   return `${minutes}:${String(total % 60).padStart(2, '0')}`;
 }
 
+type HistoryBucket = 'today' | 'yesterday' | 'week' | 'earlier';
+
+/** 以本地日历日判断，避免用“距今小时数”把昨天深夜算成今天。 */
+function historyBucketFor(timestamp: number, now = Date.now()): HistoryBucket {
+  const current = new Date(now);
+  const today = new Date(current.getFullYear(), current.getMonth(), current.getDate()).getTime();
+  const watched = new Date(timestamp);
+  const watchedDay = new Date(watched.getFullYear(), watched.getMonth(), watched.getDate()).getTime();
+  if (watchedDay >= today) return 'today';
+  const yesterday = new Date(current.getFullYear(), current.getMonth(), current.getDate() - 1).getTime();
+  if (watchedDay === yesterday) return 'yesterday';
+  const weekStart = new Date(
+    current.getFullYear(),
+    current.getMonth(),
+    current.getDate() - ((current.getDay() + 6) % 7),
+  ).getTime();
+  if (watchedDay >= weekStart) return 'week';
+  return 'earlier';
+}
+
+/** “今天 19:06 / 昨天 20:15 / 3 天前 / 11月12日”，给历史页和最近播放共用。 */
+function formatHistoryStamp(timestamp: number, locale: 'zh' | 'en', now = Date.now()): string {
+  if (!Number.isFinite(timestamp) || timestamp <= 0) return '';
+  const current = new Date(now);
+  const today = new Date(current.getFullYear(), current.getMonth(), current.getDate()).getTime();
+  const watched = new Date(timestamp);
+  const watchedDay = new Date(watched.getFullYear(), watched.getMonth(), watched.getDate()).getTime();
+  const dayDiff = Math.round((today - watchedDay) / 86_400_000);
+  const time = new Intl.DateTimeFormat(locale === 'zh' ? 'zh-CN' : 'en-US', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: locale !== 'zh',
+  }).format(timestamp);
+  if (dayDiff <= 0) return locale === 'zh' ? `今天 ${time}` : `Today ${time}`;
+  if (dayDiff === 1) return locale === 'zh' ? `昨天 ${time}` : `Yesterday ${time}`;
+  if (dayDiff < 7) return locale === 'zh' ? `${dayDiff} 天前` : `${dayDiff} days ago`;
+  return new Intl.DateTimeFormat(locale === 'zh' ? 'zh-CN' : 'en-US', {
+    year: dayDiff > 300 ? 'numeric' : undefined,
+    month: 'short',
+    day: 'numeric',
+  }).format(timestamp);
+}
+
 function accents(film: TvFilm): CSSProperties {
   return { '--film-accent': film.accent } as CSSProperties;
 }
@@ -139,6 +184,16 @@ function SearchGlyph() {
     <svg className={styles.searchGlyph} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
       <circle cx="10.5" cy="10.5" r="6.2" />
       <path d="M15.2 15.2 20 20" />
+    </svg>
+  );
+}
+
+function HistoryGlyph() {
+  return (
+    <svg className={styles.historyGlyph} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="12" r="8.4" />
+      <path d="M12 7.4v5.1l3.2 2" />
+      <path d="M4.4 8.6 3.2 4.8l3.8 1.2" />
     </svg>
   );
 }
@@ -246,7 +301,8 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
   const [previewRailOpen, setPreviewRailOpen] = useState(false);
   const [filter, setFilter] = useState<Filter>('all');
   const [activeFilm, setActiveFilm] = useState<TvFilm | null>(null);
-  const [tab, setTab] = useState<'watch' | 'library' | 'search'>('watch');
+  const [tab, setTab] = useState<Tab>('watch');
+  const [clearConfirm, setClearConfirm] = useState(false);
   const [clock, setClock] = useState('');
   const [ambientId, setAmbientId] = useState<string | null>(null);
   const lastFocusedByRow = useRef<Record<string, string>>({});
@@ -271,6 +327,8 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
   const volumeTimer = useRef<number | null>(null);
   const [volumeNotice, setVolumeNotice] = useState<number | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const clearHistoryRef = useRef<HTMLButtonElement>(null);
+  const clearCancelRef = useRef<HTMLButtonElement>(null);
   const detailPlayRef = useRef<HTMLButtonElement>(null);
   const nextPlayRef = useRef<HTMLButtonElement>(null);
   const detailTriggerRef = useRef<HTMLElement | null>(null);
@@ -346,8 +404,37 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
         return [{ film, value }];
       })
       .sort((a, b) => b.value.lastWatchedAt - a.value.lastWatchedAt)
-      .slice(0, 12);
+      .slice(0, 10);
   }, [history, progress, progressReady]);
+
+  const historyItems = useMemo<HistoryItem[]>(() => {
+    if (!progressReady) return [];
+    return Object.entries(history)
+      .flatMap(([id, value]) => {
+        const film = tvFilms.find(item => item.id === id);
+        return film ? [{ film, value, progress: progress[id] }] : [];
+      })
+      .sort((a, b) => b.value.lastWatchedAt - a.value.lastWatchedAt);
+  }, [history, progress, progressReady]);
+
+  const historyGroups = useMemo(() => {
+    const buckets: Record<HistoryBucket, HistoryItem[]> = {
+      today: [],
+      yesterday: [],
+      week: [],
+      earlier: [],
+    };
+    for (const item of historyItems) buckets[historyBucketFor(item.value.lastWatchedAt)].push(item);
+    const labels: Record<HistoryBucket, string> = {
+      today: copy.historyGroupToday,
+      yesterday: copy.historyGroupYesterday,
+      week: copy.historyGroupWeek,
+      earlier: copy.historyGroupEarlier,
+    };
+    return (['today', 'yesterday', 'week', 'earlier'] as const)
+      .filter(id => buckets[id].length > 0)
+      .map(id => ({ id, label: labels[id], items: buckets[id] }));
+  }, [historyItems, copy]);
 
   // 播放结束后的“下一部”：同类型里先找没看完的，再退到全片库。
   // Plex / Jellyfin 的 Up Next 也是这样把“刚看完”排除掉，避免推回同一部。
@@ -552,17 +639,58 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
     });
   };
 
-  const clearHistory = () => {
-    setProgress({});
-    setHistory({});
-    saveProgress({});
-    saveHistory({});
+  const removeHistoryItem = (filmId: string) => {
+    setHistory(previous => {
+      if (!(filmId in previous)) return previous;
+      const next: HistoryMap = { ...previous };
+      delete next[filmId];
+      saveHistory(next);
+      return next;
+    });
+    window.setTimeout(() => {
+      document.querySelector<HTMLElement>('[data-tv-rail^="history-"] [data-tv-card]')?.focus();
+    }, 60);
   };
+
+  const requestClearHistory = () => {
+    setClearConfirm(true);
+    window.setTimeout(() => clearCancelRef.current?.focus(), 60);
+  };
+
+  const cancelClearHistory = () => {
+    setClearConfirm(false);
+    window.setTimeout(() => clearHistoryRef.current?.focus(), 60);
+  };
+
+  const confirmClearHistory = () => {
+    // 只动历史，不动 progress：清历史不应该把「继续观看」也弄没。
+    setHistory({});
+    saveHistory({});
+    setClearConfirm(false);
+    window.setTimeout(() => {
+      document.querySelector<HTMLElement>('[data-tv-rail="history-empty"] [data-tv-card]')?.focus();
+    }, 60);
+  };
+
+  useEffect(() => {
+    if (!clearConfirm) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      event.stopPropagation();
+      cancelClearHistory();
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [clearConfirm]);
 
   useEffect(() => {
     // 「试播」还是测试中的入口，海报资源没齐；默认不占电视首屏，
     // 需要验证播放器时用 /tv?preview=1 打开。
-    setPreviewRailOpen(new URLSearchParams(window.location.search).has('preview'));
+    const timer = window.setTimeout(() => {
+      setPreviewRailOpen(new URLSearchParams(window.location.search).has('preview'));
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {
@@ -596,8 +724,9 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
   }, []);
 
   // tvOS 的 tab 是切页，不是网页锚点：切过去就是新的一屏。
-  const switchTab = (next: 'watch' | 'library' | 'search') => {
+  const switchTab = (next: Tab) => {
     setTab(next);
+    setClearConfirm(false);
     setFilter('all');
     setQuery('');
     setKeyboardOpen(true);
@@ -605,6 +734,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
     window.setTimeout(() => {
       if (next === 'watch') document.querySelector<HTMLElement>('[data-tv-card="hero-play"]')?.focus();
       else if (next === 'library') document.querySelector<HTMLElement>('[data-tv-rail="filters"] [data-tv-card]')?.focus();
+      else if (next === 'history') document.querySelector<HTMLElement>('[data-tv-rail^="history-"] [data-tv-card]')?.focus();
       else document.querySelector<HTMLElement>('[data-tv-rail="quick"] [data-tv-card]')?.focus();
     }, 160);
   };
@@ -733,6 +863,19 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
       items[(index + step + items.length) % items.length]?.focus();
       return;
     }
+    // 清空确认框打开时，方向键只在两个按钮之间走，不能漏到背后的历史卡片。
+    if (clearConfirm) {
+      const dialog = document.querySelector<HTMLElement>('[data-tv-history-confirm]');
+      const items = dialog
+        ? Array.from(dialog.querySelectorAll<HTMLElement>('button')).filter(item => item.offsetParent !== null)
+        : [];
+      if (!items.length) return;
+      event.preventDefault();
+      const index = items.indexOf(document.activeElement as HTMLElement);
+      const step = key === 'ArrowDown' || key === 'ArrowRight' ? 1 : -1;
+      items[(index + step + items.length) % items.length]?.focus();
+      return;
+    }
     // APK 把事件 dispatch 在 window 上，event.target 往往不是真正获得焦点的元素。
     // 一律以 document.activeElement 为准，否则会在主视觉按钮上原地打转。
     const activeElement = document.activeElement;
@@ -767,6 +910,32 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
       return;
     }
     const current = target.closest<HTMLElement>('[data-tv-card]');
+    if (current?.getAttribute('data-tv-card') === 'history-clear') {
+      event.preventDefault();
+      if (key === 'ArrowDown') {
+        document.querySelector<HTMLElement>('[data-tv-rail^="history-"] [data-tv-card]')?.focus();
+      } else if (key === 'ArrowUp') {
+        const activeTab = document.querySelector<HTMLElement>('[data-tv-tab][aria-current="page"]');
+        (activeTab ?? document.querySelector<HTMLElement>('[data-tv-tab]'))?.focus();
+      }
+      return;
+    }
+    if (current?.hasAttribute('data-tv-history-remove') && key === 'ArrowUp') {
+      event.preventDefault();
+      current.closest('[data-history-item]')
+        ?.querySelector<HTMLElement>('button[data-tv-card]:not([data-tv-history-remove])')
+        ?.focus();
+      return;
+    }
+    if (key === 'ArrowDown' && current && !current.hasAttribute('data-tv-history-remove')) {
+      const item = current.closest<HTMLElement>('[data-history-item]');
+      const remove = item?.querySelector<HTMLElement>('[data-tv-history-remove]');
+      if (remove) {
+        event.preventDefault();
+        remove.focus();
+        return;
+      }
+    }
     if (!current) {
       // 顶部导航不在卡片序列里：下键落到当前视口里的那一行，而不是永远跳回主视觉。
       if (key === 'ArrowDown') {
@@ -789,7 +958,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
     const currentRail = current.closest<HTMLElement>('[data-tv-rail]');
     const railCards = currentRail
       ? Array.from(currentRail.querySelectorAll<HTMLElement>('[data-tv-card]'))
-          .filter(card => card.offsetParent !== null)
+          .filter(card => card.offsetParent !== null && !card.hasAttribute('data-tv-history-remove'))
       : [current];
     const rect = current.getBoundingClientRect();
     const horizontal = key === 'ArrowLeft' || key === 'ArrowRight';
@@ -815,6 +984,16 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
       return;
     }
 
+    // 历史页第一排的上方是页面标题栏：先落到「清空历史」，再往上才是 tab。
+    if (key === 'ArrowUp' && tab === 'history' && current.closest('[data-history-item]')) {
+      const firstHistoryRail = document.querySelector<HTMLElement>('[data-tv-rail^="history-"]');
+      if (currentRail === firstHistoryRail && clearHistoryRef.current) {
+        event.preventDefault();
+        clearHistoryRef.current.focus();
+        return;
+      }
+    }
+
     // 上下按整页的 row 移动；进入一行时优先回到这行上次停留的卡片（focus memory）。
     event.preventDefault();
     const direction = key === 'ArrowDown' ? 1 : -1;
@@ -825,7 +1004,14 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
         ? box.top >= rect.bottom - 8
         : box.bottom <= rect.top + 8);
     if (rows.length === 0) {
-      if (direction === -1) document.querySelector<HTMLElement>('[data-tv-tab]')?.focus();
+      if (direction === -1) {
+        const firstHistoryRail = document.querySelector<HTMLElement>('[data-tv-rail^="history-"]');
+        if (tab === 'history' && currentRail === firstHistoryRail && clearHistoryRef.current) {
+          clearHistoryRef.current.focus();
+          return;
+        }
+        document.querySelector<HTMLElement>('[data-tv-tab]')?.focus();
+      }
       return;
     }
     rows.sort((a, b) => {
@@ -835,7 +1021,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
     });
     const targetRow = rows[0].rail;
     const candidates = Array.from(targetRow.querySelectorAll<HTMLElement>('[data-tv-card]'))
-      .filter(card => card.offsetParent !== null);
+      .filter(card => card.offsetParent !== null && !card.hasAttribute('data-tv-history-remove'));
     const rememberedId = lastFocusedByRow.current[targetRow.getAttribute('data-tv-rail') ?? ''];
     const remembered = rememberedId
       ? candidates.find(card => card.getAttribute('data-tv-card') === rememberedId)
@@ -860,7 +1046,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
 
   const handleFocusCapture = (event: React.FocusEvent<HTMLElement>) => {
     const card = event.target.closest<HTMLElement>('[data-tv-card]');
-    if (!card) return;
+    if (!card || card.hasAttribute('data-tv-history-remove')) return;
     const rail = card.closest<HTMLElement>('[data-tv-rail]');
     if (rail) {
       lastFocusedByRow.current[rail.getAttribute('data-tv-rail') ?? ''] = card.getAttribute('data-tv-card') ?? '';
@@ -918,6 +1104,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
           {([
             ['watch', copy.navWatch],
             ['library', copy.navLibrary],
+            ['history', copy.navHistory],
             ['search', copy.navSearch],
           ] as const).map(([id, label]) => (
             <button
@@ -986,9 +1173,14 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
             <>
               {continueWatching.length > 0 && (
                 <section className={styles.section} aria-labelledby="meteor-tv-continue-title">
-                  <SectionHead id="meteor-tv-continue-title" title={copy.continueTitle} />
+                  <div className={styles.sectionHead}>
+                    <h2 id="meteor-tv-continue-title" className={styles.sectionTitle}>{copy.continueTitle}</h2>
+                    <button type="button" className={styles.ghostButton} onClick={() => switchTab('history')}>
+                      {copy.viewAll}
+                    </button>
+                  </div>
                   <div className={`${styles.rail} ${styles.railWide}`} data-tv-rail="continue">
-                    {continueWatching.map(({ film, value }) => (
+                    {continueWatching.slice(0, 10).map(({ film, value }) => (
                       <div key={film.id} className={styles.continueItem}>
                         <FilmCard
                           film={film}
@@ -1009,23 +1201,25 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
 
               {recentPlays.length > 0 && (
                 <section className={styles.section} aria-labelledby="meteor-tv-recent-title">
-                  <div className={styles.sectionHead} data-tv-rail="recent-head">
+                  <div className={styles.sectionHead}>
                     <h2 id="meteor-tv-recent-title" className={styles.sectionTitle}>{copy.recentTitle}</h2>
-                    <button type="button" data-tv-card="recent-clear" className={styles.ghostButton} onClick={clearHistory}>
-                      {copy.recentClear}
+                    <button type="button" className={styles.ghostButton} onClick={() => switchTab('history')}>
+                      {copy.viewAll}
                     </button>
                   </div>
                   <div className={styles.rail} data-tv-rail="recent">
                     {recentPlays.map(({ film, value }) => (
-                      <FilmCard
-                        key={film.id}
-                        film={film}
-                        locale={locale}
-                        copy={copy}
-                        progress={progress[film.id]}
-                        finished={value.finished}
-                        onOpen={openFilm}
-                      />
+                      <div key={film.id} className={styles.recentItem}>
+                        <FilmCard
+                          film={film}
+                          locale={locale}
+                          copy={copy}
+                          progress={progress[film.id]}
+                          finished={value.finished}
+                          onOpen={openFilm}
+                        />
+                        <span className={styles.recentStamp}>{formatHistoryStamp(value.lastWatchedAt, locale)}</span>
+                      </div>
                     ))}
                   </div>
                 </section>
@@ -1104,6 +1298,127 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
 
               {collectionFilms.length === 0 && (
                 <p className={styles.emptyNote}>{copy.resultsEmpty}</p>
+              )}
+            </>
+          )}
+
+          {tab === 'history' && (
+            <>
+              <header className={styles.historyHeader}>
+                <div>
+                  <h1 className={styles.historyTitle}>{copy.historyTitle}</h1>
+                  {historyItems.length > 0 && (
+                    <p className={styles.historyBlurb}>{copy.historyCount(historyItems.length)}</p>
+                  )}
+                </div>
+                {historyItems.length > 0 && (
+                  <button
+                    ref={clearHistoryRef}
+                    type="button"
+                    data-tv-card="history-clear"
+                    className={styles.ghostButton}
+                    onClick={requestClearHistory}
+                  >
+                    {copy.historyClear}
+                  </button>
+                )}
+              </header>
+
+              {clearConfirm && (
+                <div
+                  className={styles.historyConfirm}
+                  role="alertdialog"
+                  aria-labelledby="meteor-tv-history-clear-title"
+                  data-tv-history-confirm
+                >
+                  <div className={styles.historyConfirmCopy}>
+                    <strong id="meteor-tv-history-clear-title">{copy.historyClearTitle}</strong>
+                    <p>{copy.historyClearBody}</p>
+                  </div>
+                  <button
+                    ref={clearCancelRef}
+                    type="button"
+                    className={styles.historyCancel}
+                    onClick={cancelClearHistory}
+                  >
+                    {copy.historyClearCancel}
+                  </button>
+                  <button
+                    type="button"
+                    className={`${styles.historyCancel} ${styles.historyDanger}`}
+                    onClick={confirmClearHistory}
+                  >
+                    {copy.historyClearConfirm}
+                  </button>
+                </div>
+              )}
+
+              {historyItems.length === 0 ? (
+                <div className={styles.historyEmpty} data-tv-rail="history-empty">
+                  <span className={styles.historyEmptyGlyph} aria-hidden="true"><HistoryGlyph /></span>
+                  <h2 className={styles.historyEmptyTitle}>{copy.historyEmptyTitle}</h2>
+                  <p className={styles.historyEmptyBody}>{copy.historyEmptyBody}</p>
+                  <button
+                    type="button"
+                    data-tv-card="history-empty-action"
+                    className={styles.primaryButton}
+                    onClick={() => switchTab('library')}
+                  >
+                    {copy.historyGoLibrary}
+                  </button>
+                </div>
+              ) : (
+                historyGroups.map(group => (
+                  <section
+                    key={group.id}
+                    className={`${styles.section} ${styles.historySection}`}
+                    aria-labelledby={`meteor-tv-history-${group.id}-title`}
+                  >
+                    <div className={styles.historyGroupHead}>
+                      <h2 id={`meteor-tv-history-${group.id}-title`} className={styles.historyGroupTitle}>
+                        {group.label}
+                      </h2>
+                      <span className={styles.historyGroupCount}>{group.items.length}</span>
+                    </div>
+                    <div className={`${styles.rail} ${styles.railWide}`} data-tv-rail={`history-${group.id}`}>
+                      {group.items.map(({ film, value, progress: itemProgress }) => {
+                        const percent = itemProgress ? Math.round(progressPercent(itemProgress)) : 0;
+                        const state = value.finished
+                          ? copy.finishedLabel
+                          : itemProgress && isStarted(itemProgress)
+                            ? copy.historyProgress(formatClock(itemProgress.current), formatClock(itemProgress.duration), percent)
+                            : copy.historyWatched;
+                        return (
+                          <div key={film.id} className={styles.historyItem} data-history-item>
+                            <FilmCard
+                              film={film}
+                              locale={locale}
+                              copy={copy}
+                              progress={itemProgress}
+                              finished={value.finished}
+                              wide
+                              onOpen={openFilm}
+                            />
+                            <div className={styles.historyMeta}>
+                              <span className={styles.historyStamp}>{formatHistoryStamp(value.lastWatchedAt, locale)}</span>
+                              <span className={styles.historyState}>{state}</span>
+                              <button
+                                type="button"
+                                className={styles.historyRemove}
+                                data-tv-card={`history-remove-${film.id}`}
+                                data-tv-history-remove
+                                aria-label={copy.historyRemoveAria(film.title[locale])}
+                                onClick={() => removeHistoryItem(film.id)}
+                              >
+                                {copy.historyRemove}
+                              </button>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </section>
+                ))
               )}
             </>
           )}
