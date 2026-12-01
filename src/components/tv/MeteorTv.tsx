@@ -236,6 +236,7 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
   const [filter, setFilter] = useState<Filter>('all');
   const [activeFilm, setActiveFilm] = useState<TvFilm | null>(null);
   const [activeTab, setActiveTab] = useState<'watch' | 'recent' | 'library' | 'search'>('watch');
+  const [clock, setClock] = useState('');
   const [ambientId, setAmbientId] = useState<string | null>(null);
   const lastFocusedByRow = useRef<Record<string, string>>({});
   const [scrolled, setScrolled] = useState(false);
@@ -449,6 +450,17 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
     saveProgress({});
     saveHistory({});
   };
+
+  useEffect(() => {
+    // tvOS 顶栏右上角是时间，不是站点标语。
+    const tick = () => {
+      const now = new Date();
+      setClock(`${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`);
+    };
+    tick();
+    const timer = window.setInterval(tick, 20000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     // tvOS 的顶栏会随位置换高亮，并且滚出首屏后变实心，别让 hero 的残影从栏后透出来。
@@ -757,7 +769,7 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
             {copy.navSearch}
           </button>
         </nav>
-        <span className={styles.topbarMeta}>{copy.adminBadge}</span>
+        <span className={styles.topbarMeta}>{clock}</span>
       </header>
 
       <main className={styles.main}>
@@ -948,7 +960,6 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
             </section>
           )}
 
-          <footer className={styles.footerNote}>{copy.adminOnlyNote}</footer>
         </div>
       </main>
 
