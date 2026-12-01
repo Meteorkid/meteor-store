@@ -23,7 +23,7 @@ import SectionPage, { generateMetadata as sectionMetadata } from '../section/[se
 import { generateMetadata as postMetadata } from '../p/[id]/page';
 import { generateMetadata as filePostMetadata } from '../[slug]/page';
 
-describe('博客 RSS 自动发现与可见订阅入口', () => {
+describe('博客 RSS 自动发现', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.getSession.mockResolvedValue(null);
@@ -36,7 +36,8 @@ describe('博客 RSS 自动发现与可见订阅入口', () => {
     const list = await blogMetadata({ params });
     const html = renderToStaticMarkup(await BlogPage({ params, searchParams: Promise.resolve({}) }));
     expect(list.alternates?.types?.['application/rss+xml']).toBe(`/${locale}/blog/feed.xml`);
-    expect(html).toContain(`href="/${locale}/blog/feed.xml"`);
+    // 列表页不再摆裸 "RSS" 按钮：普通访客点开只会看到一段 XML，订阅交给 head 的自动发现。
+    expect(html).not.toContain('RSS');
 
     const sectionParams = Promise.resolve({ locale, section: 'tech' });
     const section = await sectionMetadata({ params: sectionParams, searchParams: Promise.resolve({}) });

@@ -66,13 +66,6 @@ export default async function BlogPage({
           >
             {t('myPosts')}
           </Link>
-          <a
-            href={`/${locale}/blog/feed.xml`}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] px-4 text-sm font-medium text-white/75 transition-colors hover:bg-white/[0.08] hover:text-white"
-          >
-            <span aria-hidden>◉</span>
-            RSS
-          </a>
         </div>
       </div>
     </header>
