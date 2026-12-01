@@ -836,9 +836,9 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
 
               {recentPlays.length > 0 && (
                 <section className={styles.section} aria-labelledby="meteor-tv-recent-title">
-                  <div className={styles.sectionHead}>
+                  <div className={styles.sectionHead} data-tv-rail="recent-head">
                     <h2 id="meteor-tv-recent-title" className={styles.sectionTitle}>{copy.recentTitle}</h2>
-                    <button type="button" className={styles.ghostButton} onClick={clearHistory}>
+                    <button type="button" data-tv-card="recent-clear" className={styles.ghostButton} onClick={clearHistory}>
                       {copy.recentClear}
                     </button>
                   </div>
