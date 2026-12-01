@@ -233,6 +233,7 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
   const locale: 'zh' | 'en' = rawLocale === 'en' ? 'en' : 'zh';
   const copy = tvText[locale];
   const [query, setQuery] = useState('');
+  const [keyboardOpen, setKeyboardOpen] = useState(true);
   const [filter, setFilter] = useState<Filter>('all');
   const [activeFilm, setActiveFilm] = useState<TvFilm | null>(null);
   const [tab, setTab] = useState<'watch' | 'library' | 'search'>('watch');
@@ -529,6 +530,7 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
     setTab(next);
     setFilter('all');
     setQuery('');
+    setKeyboardOpen(true);
     window.scrollTo({ top: 0, behavior: 'auto' });
     window.setTimeout(() => {
       if (next === 'watch') document.querySelector<HTMLElement>('[data-tv-card="hero-play"]')?.focus();
@@ -1014,7 +1016,11 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
                     data-tv-card={`quick-${term}`}
                     className={`${styles.filterChip} ${normalizedQuery === term.toLowerCase() ? styles.filterActive : ''}`}
                     aria-pressed={normalizedQuery === term.toLowerCase()}
-                    onClick={() => setQuery(current => (current.trim().toLowerCase() === term.toLowerCase() ? '' : term))}
+                    onClick={() => {
+                      const active = query.trim().toLowerCase() === term.toLowerCase();
+                      setQuery(active ? '' : term);
+                      setKeyboardOpen(false);
+                    }}
                   >
                     {term}
                   </button>
@@ -1023,19 +1029,36 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
                   type="button"
                   data-tv-card="quick-clear"
                   className={styles.filterChip}
-                  onClick={() => setQuery('')}
+                  onClick={() => {
+                    setQuery('');
+                    setKeyboardOpen(true);
+                  }}
                 >
                   {copy.keyClear}
                 </button>
+                <button
+                  type="button"
+                  data-tv-card="quick-keyboard"
+                  className={styles.filterChip}
+                  onClick={() => {
+                    setKeyboardOpen(true);
+                    window.setTimeout(() => {
+                      document.querySelector<HTMLElement>('[data-tv-card="key-A"]')?.focus();
+                    }, 160);
+                  }}
+                >
+                  {copy.keyKeyboard}
+                </button>
               </div>
 
+              {keyboardOpen && (
               <div className={styles.keyboard} role="group" aria-label={copy.searchKeyboard}>
                 <p className={styles.keyboardHint}>{copy.searchKeyboard}</p>
                 {[
                   ['A', 'B', 'C', 'D', 'E', 'F', 'G'],
                   ['H', 'I', 'J', 'K', 'L', 'M', 'N'],
                   ['O', 'P', 'Q', 'R', 'S', 'T', 'U'],
-                  ['V', 'W', 'X', 'Y', 'Z', copy.keySpace, copy.keyDelete],
+                  ['V', 'W', 'X', 'Y', 'Z', copy.keySpace, copy.keyDelete, copy.keyDone],
                 ].map((row, rowIndex) => (
                   <div key={`keys-${rowIndex}`} className={styles.keyRow} data-tv-rail={`keys-${rowIndex}`}>
                     {row.map(label => (
@@ -1047,7 +1070,12 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
                         onClick={() => {
                           if (label === copy.keySpace) setQuery(current => `${current} `);
                           else if (label === copy.keyDelete) setQuery(current => current.slice(0, -1));
-                          else setQuery(current => `${current}${label.toLowerCase()}`);
+                          else if (label === copy.keyDone) {
+                            setKeyboardOpen(false);
+                            window.setTimeout(() => {
+                              document.querySelector<HTMLElement>('[data-tv-rail^="results-"] [data-tv-card]')?.focus();
+                            }, 160);
+                          } else setQuery(current => `${current}${label.toLowerCase()}`);
                         }}
                       >
                         {label}
@@ -1056,6 +1084,7 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
                   </div>
                 ))}
               </div>
+              )}
 
               <section className={styles.section} aria-labelledby="meteor-tv-results-title">
                 <SectionHead
