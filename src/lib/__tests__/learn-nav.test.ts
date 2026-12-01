@@ -24,6 +24,8 @@ describe('学习与机会栏目归位', () => {
     ['/study/ielts', 'workbench'],
     ['/study/ielts/listening', 'workbench'],
     ['/study/ielts/listening/part-1', 'workbench'],
+    ['/study/tem8', 'workbench'],
+    ['/study/tem8/mock-01', 'workbench'],
     ['/masters', 'applications'],
     ['/phd', 'applications'],
     ['/zh/products', null],
@@ -44,7 +46,7 @@ describe('学习与机会栏目归位', () => {
 
   it('工作台把学习计划、课程、算法、雅思听写、辩论与生词本收在同一栏', () => {
     expect(learnSecondaryFor('workbench').map(item => item.key)).toEqual([
-      'overview', 'plan', 'courses', 'algorithms', 'listening', 'writing', 'debate', 'vocabulary',
+      'overview', 'plan', 'courses', 'algorithms', 'listening', 'writing', 'tem8', 'debate', 'vocabulary',
     ]);
   });
 
@@ -80,6 +82,9 @@ describe('学习与机会栏目归位', () => {
     expect(learnSecondaryActive('/study/debate', 'debate')).toBe(true);
     expect(learnSecondaryActive('/study/debate/2018-world-cup-final', 'debate')).toBe(true);
     expect(learnSecondaryActive('/study/debate', 'writing')).toBe(false);
+    expect(learnSecondaryActive('/study/tem8', 'tem8')).toBe(true);
+    expect(learnSecondaryActive('/study/tem8/mock-01', 'tem8')).toBe(true);
+    expect(learnSecondaryActive('/study/tem8', 'writing')).toBe(false);
     expect(learnSecondaryActive('/masters', 'masters')).toBe(true);
     expect(learnSecondaryActive('/phd', 'phd')).toBe(true);
     expect(learnSecondaryActive('/masters', 'phd')).toBe(false);

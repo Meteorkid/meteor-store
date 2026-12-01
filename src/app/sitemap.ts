@@ -8,6 +8,7 @@ import { listCatalogItems } from '@/lib/pathfinder/catalog';
 import { listIeltsPairs } from '@/lib/ielts/catalog';
 import { listListeningLessons } from '@/lib/ielts-listening/catalog';
 import { listDebateTranscripts } from '@/lib/debate-transcripts/catalog';
+import { listTem8Papers } from '@/lib/tem8/catalog';
 import { CHANGELOG_PRODUCT_IDS } from '@/data/product-changelog';
 import { alternativeDetails } from '@/data/xisland-alternative-details';
 
@@ -66,6 +67,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/study/ielts`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.7 },
     { url: `${BASE_URL}/study/debate`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.7 },
     { url: `${BASE_URL}/study/ielts/listening`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.7 },
+    { url: `${BASE_URL}/study/tem8`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.7 },
     { url: `${BASE_URL}/pathfinder/opportunities`, lastModified: now, changeFrequency: 'daily' as const, priority: 0.7 },
     { url: `${BASE_URL}/pathfinder/plan`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.6 },
     { url: `${BASE_URL}/pathfinder/topics`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.5 },
@@ -234,6 +236,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }))
   );
 
+  // 英语专八整卷：题库总览在 staticPages 里，每套卷子单独收录；
+  // 作答与分数保存在本机，不进 sitemap。
+  const tem8Pages = listTem8Papers().flatMap(paper =>
+    LOCALES.map(locale => ({
+      url: `${BASE_URL}/${locale}/study/tem8/${paper.slug}`,
+      lastModified: now,
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+      alternates: {
+        languages: {
+          zh: `${BASE_URL}/zh/study/tem8/${paper.slug}`,
+          en: `${BASE_URL}/en/study/tem8/${paper.slug}`,
+        },
+      },
+    }))
+  );
+
   // 只收录「可上手」的条目（`learningEligible`）。
   //
   // 2026-11-05：这里原本无条件输出全部目录条目，sitemap 因此有 1352 条，其中 1098 条
@@ -336,6 +355,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...changelogPages,
     ...helpPages,
     ...listeningPages,
+    ...tem8Pages,
     ...ieltsPairPages,
     ...debatePages,
     ...pathfinderItemPages,

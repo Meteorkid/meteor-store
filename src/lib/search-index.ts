@@ -85,7 +85,7 @@ const PAGE_ENGLISH: Record<string, { title: string; subtitle?: string }> = {
 const PUBLIC_NAV_PATHS = new Set([
   '/daily', '/masters', '/phd', '/pathfinder', '/pathfinder/directions/ai', '/pathfinder/plan',
   '/pathfinder/opportunities', '/competitions', '/pathfinder/topics', '/pathfinder/weekly',
-  '/blog/tags', '/blog/api-guide', '/support', '/study/ielts', '/study/ielts/listening',
+  '/blog/tags', '/blog/api-guide', '/support', '/study/ielts', '/study/ielts/listening', '/study/tem8',
 ]);
 const NAV_SEARCH_ALIASES: Record<string, string> = {
   'daily-overview': '每日一新 日刊 日报 daily reading digest',
@@ -98,6 +98,7 @@ const NAV_SEARCH_ALIASES: Record<string, string> = {
   competitions: '国家 学科竞赛 比赛 国A 国B 报名 时间 日历 national competition contest planner register',
   'study-ielts': '雅思 IELTS 雅思写作 作文 范文 写作对照 ielts writing essays',
   'study-listening': '雅思听力 听力 听力题库 原文 精听 点词查词 listening IELTS listening transcript dictation',
+  'study-tem8': '专八 英语专业八级 TEM8 TEM-8 整卷 真题 模拟卷 听力 阅读 改错 翻译 写作 full paper mock exam',
 };
 
 function navigationPageEntries(locale: Locale): SearchEntry[] {
