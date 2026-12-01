@@ -6,10 +6,11 @@ import { WordLookupResultSchema, type WordLookupResult } from '@/lib/ielts/word-
 import VocabularySaveAction from '@/components/study/VocabularySaveAction';
 import styles from './IeltsWordLookupPanel.module.css';
 
-/** 被点词来自哪里：写作对照句，还是听力原文的某一句。两者共用这一块浮层。 */
+/** 被点词来自哪里：雅思写作对照句、听力原文，或辩论文稿的某一段。 */
 export type IeltsLookupTarget =
   | { kind: 'writing'; slug: string; segmentIndex: number; side: 'low' | 'high' }
-  | { kind: 'listening'; slug: string; sentenceIndex: number };
+  | { kind: 'listening'; slug: string; sentenceIndex: number }
+  | { kind: 'debate'; slug: string; segmentIndex: number };
 
 interface Props {
   target: IeltsLookupTarget;
@@ -82,16 +83,24 @@ export default function IeltsWordLookupPanel({ target, word, locale, anchor, onC
   const [attempt, setAttempt] = useState(0);
   const [lookup, setLookup] = useState<LookupState | null>(null);
   const [speech, setSpeech] = useState<{ key: string; status: SpeechStatus } | null>(null);
-  const endpoint = target.kind === 'writing' ? '/api/ielts/word-lookup' : '/api/ielts/listening/word-lookup';
+  const endpoint = target.kind === 'writing'
+    ? '/api/ielts/word-lookup'
+    : target.kind === 'listening' ? '/api/ielts/listening/word-lookup' : '/api/debate/word-lookup';
   const body = JSON.stringify(target.kind === 'writing'
     ? { slug: target.slug, segmentIndex: target.segmentIndex, side: target.side, word }
-    : { slug: target.slug, sentenceIndex: target.sentenceIndex, word });
+    : target.kind === 'listening'
+      ? { slug: target.slug, sentenceIndex: target.sentenceIndex, word }
+      : { slug: target.slug, segmentIndex: target.segmentIndex, word });
   const returnTo = target.kind === 'writing'
     ? `/study/ielts/${target.slug}`
-    : `/study/ielts/listening/${target.slug}#sentence-${target.sentenceIndex + 1}`;
+    : target.kind === 'listening'
+      ? `/study/ielts/listening/${target.slug}#sentence-${target.sentenceIndex + 1}`
+      : `/study/debate/${target.slug}#segment-${target.segmentIndex + 1}`;
   const requestKey = target.kind === 'writing'
     ? `writing/${target.slug}/${target.segmentIndex}/${target.side}/${word}`
-    : `listening/${target.slug}/${target.sentenceIndex}/${word}`;
+    : target.kind === 'listening'
+      ? `listening/${target.slug}/${target.sentenceIndex}/${word}`
+      : `debate/${target.slug}/${target.segmentIndex}/${word}`;
   const state = lookup?.key === requestKey ? lookup : null;
   const result = state?.status === 'success' ? state.result : null;
 

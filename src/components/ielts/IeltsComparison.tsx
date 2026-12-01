@@ -255,7 +255,7 @@ export default function IeltsComparison({ slug, locale, segments }: Props) {
         </ol>
       )}
       {lookup && <IeltsWordLookupPanel
-        key={`${lookup.target.kind}/${lookup.target.slug}/${'segmentIndex' in lookup.target ? `${lookup.target.segmentIndex}/${lookup.target.side}` : lookup.target.sentenceIndex}/${lookup.word}`}
+        key={`${lookup.target.kind}/${lookup.target.slug}/${lookup.target.kind === 'writing' ? `${lookup.target.segmentIndex}/${lookup.target.side}` : lookup.target.kind === 'listening' ? lookup.target.sentenceIndex : lookup.target.segmentIndex}/${lookup.word}`}
         target={lookup.target} word={lookup.word} locale={locale} anchor={lookup.anchor} onClose={() => setLookup(null)} />}
     </div>
   );

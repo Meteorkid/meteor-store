@@ -105,3 +105,29 @@ describe('听力原文的生词快照', () => {
     expect(verifyVocabularyReceipt(`${changed}.${signature}`)).toBeNull();
   });
 });
+
+const debateSnapshot: VocabularySnapshot = {
+  word: 'sanction', lemma: 'sanction', partOfSpeech: 'noun', meaningZh: '制裁', usageZh: '这里与“制止”形成对照。',
+  source: 'ai', sentence: 'But if 制 really means sanction, there is far too much to discuss.', sentenceZh: '可如果“制”真是制裁，我们能讨论的东西就太多了。',
+  debateSlug: '2014-civil-violence', titleZh: '以暴制暴是不是正义', titleEn: 'Is Fighting Violence with Violence Just?', segmentIndex: 0,
+};
+
+describe('辩论文稿的生词快照', () => {
+  it('按辩论来源签发与还原，保留中英原段与段索引', () => {
+    const issued = issueVocabularyReceipt(debateSnapshot)!;
+    expect(issued.saveToken.split('.')).toHaveLength(2);
+    expect(verifyVocabularyReceipt(issued.saveToken)).toEqual({ snapshot: debateSnapshot, sourceKey: issued.sourceKey });
+    expect(issued.sourceKey).toBe(vocabularySourceKey({ word: ' Sanction ', sentence: debateSnapshot.sentence }));
+  });
+
+  it('辩论定位键不能与写作、听力混用，越界段索引不签发', () => {
+    expect(issueVocabularyReceipt({ ...debateSnapshot, pairSlug: 'local-business', side: 'high' })).toBeNull();
+    expect(issueVocabularyReceipt({ ...debateSnapshot, listeningSlug: 'test-01-part-1', sentenceIndex: 0 })).toBeNull();
+    expect(issueVocabularyReceipt({ ...debateSnapshot, segmentIndex: 40 })).toBeNull();
+    expect(issueVocabularyReceipt({ ...debateSnapshot, debateSlug: '../private' })).toBeNull();
+  });
+
+  it('英文句里没有这个完整词就不签发', () => {
+    expect(issueVocabularyReceipt({ ...debateSnapshot, word: 'sanctions' })).toBeNull();
+  });
+});

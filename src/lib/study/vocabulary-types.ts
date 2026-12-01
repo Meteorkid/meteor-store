@@ -34,14 +34,28 @@ export const ListeningVocabularySnapshotSchema = VocabularySnapshotBaseSchema.ex
 }).strict();
 
 /**
- * 两种来源靠各自的键区分（pairSlug / listeningSlug），两边都是 strict，
- * 所以多出来的键不会被静默吞掉。库里已有的写作快照不需要迁移。
+ * 来自辩论双语文稿的收藏。英文段落是译文，中文段落是现场原声；
+ * 两者都随快照保存，回跳定位到该场的具体段。
+ */
+export const DebateVocabularySnapshotSchema = VocabularySnapshotBaseSchema.extend({
+  debateSlug: z.string().trim().regex(/^[a-z0-9-]{3,80}$/),
+  segmentIndex: z.number().int().min(0).max(39),
+}).strict();
+
+/**
+ * 三种来源靠各自的键区分（pairSlug / listeningSlug / debateSlug），
+ * 每一边都是 strict，所以多出来的键不会被静默吞掉。库里已有的快照不需要迁移。
  * 读来源相关字段前先用 `in` 收窄，别直接读 pairSlug。
  */
-export const VocabularySnapshotSchema = z.union([WritingVocabularySnapshotSchema, ListeningVocabularySnapshotSchema]);
+export const VocabularySnapshotSchema = z.union([
+  WritingVocabularySnapshotSchema,
+  ListeningVocabularySnapshotSchema,
+  DebateVocabularySnapshotSchema,
+]);
 export type VocabularySnapshot = z.infer<typeof VocabularySnapshotSchema>;
 export type WritingVocabularySnapshot = z.infer<typeof WritingVocabularySnapshotSchema>;
 export type ListeningVocabularySnapshot = z.infer<typeof ListeningVocabularySnapshotSchema>;
+export type DebateVocabularySnapshot = z.infer<typeof DebateVocabularySnapshotSchema>;
 
 export interface VocabularyEntry {
   id: string;

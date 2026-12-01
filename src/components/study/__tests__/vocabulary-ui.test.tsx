@@ -251,6 +251,26 @@ describe('私人生词本列表', () => {
     expect(words()).not.toContain('生词本还是空的');
   });
 
+  it('辩论来源可回跳到原段，并标出段号', () => {
+    const debateEntry: VocabularyEntry = {
+      ...entry,
+      id: 'word-debate',
+      snapshot: {
+        word: 'sanction', lemma: 'sanction', partOfSpeech: 'noun', meaningZh: '制裁', usageZh: '',
+        source: 'ai', sentence: 'But if 制 really means sanction, there is far too much to discuss.',
+        sentenceZh: '可如果“制”真是制裁，我们能讨论的东西就太多了。',
+        titleZh: '以暴制暴是不是正义', titleEn: 'Is Fighting Violence with Violence Just?',
+        debateSlug: '2014-civil-violence', segmentIndex: 2,
+      },
+    };
+    renderComponent = () => VocabularyManager({ initialData: { ...list, entries: [debateEntry], total: 1, dueCount: 0 }, ownerId: 'user-a', locale: 'zh' });
+    render();
+    const link = nodes().find(node => node.type === 'a' && String(node.props.href).includes('/study/debate/2014-civil-violence#segment-3'));
+    expect(link).toBeDefined();
+    expect(words(link)).toContain('辩论文稿');
+    expect(words(link)).toContain('第 3 段');
+  });
+
   it('删除须页内确认，失败保留记录与确认操作', async () => {
     const fetchMock = vi.fn().mockResolvedValue(response({}, 503)); vi.stubGlobal('fetch', fetchMock);
     render(); click('删除');

@@ -138,7 +138,7 @@ export default async function DebateTranscriptPage({ params }: { params: Promise
       </header>
 
       <div className="mt-6">
-        <DebateReader locale={typedLocale} segments={entry.segments} videoUrl={entry.videoUrl} />
+        <DebateReader locale={typedLocale} slug={entry.slug} segments={entry.segments} videoUrl={entry.videoUrl} />
       </div>
 
       <div className="mt-12">
