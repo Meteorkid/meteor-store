@@ -998,7 +998,17 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
                     data-tv-card={`quick-${term}`}
                     className={`${styles.filterChip} ${normalizedQuery === term.toLowerCase() ? styles.filterActive : ''}`}
                     aria-pressed={normalizedQuery === term.toLowerCase()}
-                    onClick={() => setQuery(current => (current.trim().toLowerCase() === term.toLowerCase() ? '' : term))}
+                    onClick={() => {
+                      const active = query.trim().toLowerCase() === term.toLowerCase();
+                      setQuery(active ? '' : term);
+                      if (!active) {
+                        // 快捷词就是“搜索建议”：选中后直接把焦点交给结果，
+                        // 不用再跨过四排键盘按五次下键。
+                        window.setTimeout(() => {
+                          document.querySelector<HTMLElement>('[data-tv-rail^="results-"] [data-tv-card]')?.focus();
+                        }, 220);
+                      }
+                    }}
                   >
                     {term}
                   </button>
