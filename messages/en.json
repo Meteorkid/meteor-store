@@ -667,7 +667,7 @@
   },
   "OpenSourcePage": {
     "title": "Open Source Projects",
-    "description": "Truly open-source projects released under the MIT license. Source code is free to use, modify, and distribute — every one built from our own itch.",
+    "description": "Projects released under MIT or Apache-2.0. Use, modify, and distribute the source under each project’s license.",
     "projects": "projects",
     "license": "License",
     "contribute": "Want to learn more? Browse all products and find the right tool for you.",
@@ -1015,7 +1015,7 @@
     "feature1Item3": "Nothing to install",
     "feature1Item4": "Close and go",
     "feature2Title": "Source you can read",
-    "feature2Desc": "Five projects under MIT; installers ship with published checksums",
+    "feature2Desc": "Open-source projects with published installer checksums",
     "feature2Item1": "MIT licensed",
     "feature2Item2": "SHA-256 published",
     "feature2Item3": "Short-lived download links",

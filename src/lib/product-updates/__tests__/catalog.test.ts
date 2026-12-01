@@ -41,8 +41,14 @@ describe('动态下载目录', () => {
     vi.stubEnv('SOFTWARE_LICENSE_ENABLED', 'true');
     for (const id of ['xnook', 'xisland']) {
       const product = await getProductWithCurrentDownloads(id);
-      expect(product!.downloads!.every(file => file.gated === false)).toBe(true);
+      expect(product!.downloads!.find(file => file.id === 'dmg')?.gated).toBe(false);
       expect(product!.downloads![0].note!.zh).toContain('激活码');
+      if (id === 'xnook') {
+        const preview = product!.downloads!.find(file => file.id === 'windows-x64-preview');
+        expect(preview?.gated).not.toBe(true);
+        expect(preview?.url).toContain('/releases/download/windows-v0.5.1/');
+        expect(preview?.note?.zh).toContain('WebView2');
+      }
       // 限免是运营策略：零元档必须保留，否则定价区会变成空白、用户也领不到码
       expect(product!.pricing.some(plan => plan.price === 0)).toBe(true);
       expect(products.find(item => item.id === id)!.downloads![0].gated).toBe(true);

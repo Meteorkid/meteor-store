@@ -11,17 +11,22 @@ describe('DuoCast 产品目录', () => {
     expect(products.filter((product) => product.id === 'duocast')).toHaveLength(1);
     expect(duocast.category).toBe('utility');
     expect(getProductTrack('duocast')).toBe('lab');
-    expect(labProductIds.at(-1)).toBe('duocast');
-    expect(productDisplayOrderIds.at(-1)).toBe('duocast');
+    expect(labProductIds).toContain('duocast');
+    expect(productDisplayOrderIds).toContain('duocast');
     expect(productLineIds).not.toContain('duocast');
     expect(duocast.pricing).toHaveLength(1);
     expect(duocast.pricing[0]).toMatchObject({ id: 'free', price: 0 });
     expect(duocast.pricing[0].originalPrice).toBeUndefined();
   });
 
-  it('仅提供已核实的 Apple Silicon 构建，经私有 R2 匿名下载', () => {
-    expect(duocast.platforms).toEqual(['macOS 14.2+', 'Apple Silicon']);
-    expect(duocast.downloads).toHaveLength(1);
+  it('Apple Silicon 使用私有 R2，Windows 便携版使用官方发布', () => {
+    expect(duocast.platforms).toEqual(['macOS 14.2+', 'Apple Silicon', 'Windows']);
+    expect(duocast.downloads).toHaveLength(2);
+    expect(duocast.downloads?.find(download => download.id === 'windows-x64')).toMatchObject({
+      version: '0.1.4',
+      url: 'https://github.com/Meteorkid/duocast/releases/download/v0.1.4-windows/DuoCast-v0.1.4-win-x64-portable.zip',
+      sha256: '3c7acae4c732b89349ff4b3b8a6ca524cf299fc11bed55acb81184ac510829d1',
+    });
     expect(duocast.downloads![0]).toMatchObject({
       id: 'macos-arm64',
       icon: 'zip',
@@ -44,8 +49,8 @@ describe('DuoCast 产品目录', () => {
     expect(product.quickstart?.note).toContain('Apple');
     expect(product.quickstart?.note).toContain(locale === 'zh' ? '未经 Apple 公证' : 'not notarized by Apple');
     expect(product.quickstart?.note).toContain(locale === 'zh' ? '录屏与系统录音' : 'Screen & System Audio Recording');
-    expect(product.description).toContain(locale === 'zh' ? '不保证两副蓝牙耳机同时播放' : 'simultaneous playback on two Bluetooth headsets is not guaranteed');
-    expect(product.description).toContain(locale === 'zh' ? 'Windows 暂无安装包' : 'no Windows installer is available yet');
+    expect(product.description).toContain(locale === 'zh' ? '不保证两副蓝牙耳机同时播放' : 'Simultaneous playback on two Bluetooth headsets is not guaranteed');
+    expect(product.description).toContain(locale === 'zh' ? 'Windows 10/11 x64 便携版' : 'portable Windows 10/11 x64 build');
     expect(product.description).not.toMatch(/永久免费|free forever|lifetime free/i);
   });
 

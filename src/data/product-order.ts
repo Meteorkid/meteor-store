@@ -12,6 +12,8 @@ export const productDisplayOrderIds = [
   'claude-phone-control',
   'cursor-source-analyzer',
   'duocast',
+  'maclike',
+  'selection-translator',
 ] as const;
 
 export function selectProductsInDisplayOrder<T extends { id: string }>(

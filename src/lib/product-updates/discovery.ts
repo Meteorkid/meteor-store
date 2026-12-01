@@ -197,7 +197,18 @@ async function inspectGitHub(product: CurrentProduct, source: GitHubSource, row:
   const downloads = product.downloads.filter(download => rules.some(rule => rule.fileId === download.id));
   row.currentVersion = baseline(downloads);
   if (!rules.length || downloads.length !== rules.length) throw new SourceError('没有唯一的已登记下载条目，不会新增或替换其他平台。');
-  const release = await readJson(`https://api.github.com/repos/Meteorkid/${source.repository}/releases/latest`, fetcher);
+  const releasesUrl = `https://api.github.com/repos/Meteorkid/${source.repository}/releases`;
+  let release = await readJson(`${releasesUrl}/latest`, fetcher);
+  // DuoCast 的 Windows 独立发布可以占据 GitHub latest，后台仍检查已登记的 macOS 渠道。
+  if (source.productId === 'duocast' && /^v[0-9]+\.[0-9]+\.[0-9]+-windows$/.test(String(release.tag_name))) {
+    const history: unknown = JSON.parse(await readRemote(`${releasesUrl}?per_page=30`, fetcher, MAX_JSON_BYTES));
+    if (!Array.isArray(history)) throw new SourceError('官方来源返回了无效数据。', 'error');
+    const candidates = history.map(record).filter(item =>
+      item.draft === false && item.prerelease === false && /^v?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(String(item.tag_name)),
+    );
+    candidates.sort((a, b) => compareVersions(String(b.tag_name), String(a.tag_name)));
+    if (candidates.length) release = candidates[0];
+  }
   row.latestVersion = releaseVersion(release);
   row.releaseId = release.id as number;
   row.tag = release.tag_name as string;

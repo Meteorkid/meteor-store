@@ -1,6 +1,6 @@
 ## Prepare your Mac and output devices
 
-DuoCast routes one audio source to up to three outputs, each with its own volume, delay and 10-band EQ. The current package requires **macOS 14.2 or later on an Apple Silicon Mac**. A Windows installer is not available yet.
+DuoCast routes one audio source to up to three outputs, each with its own volume, delay and 10-band EQ. The current package requires **macOS 14.2 or later on an Apple Silicon Mac**. Windows 10/11 x64 users can download the portable build from the same page, extract it, and run `DuoCast.exe`. It bundles the .NET runtime and is unsigned. The instructions below are for macOS.
 
 Connect your headphones or speakers before opening the app. A wired headset paired with a Bluetooth headset is a useful starting setup. Simultaneous playback on two Bluetooth headsets depends on the system and devices; DuoCast does not guarantee this combination.
 

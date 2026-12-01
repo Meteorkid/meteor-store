@@ -667,7 +667,7 @@
   },
   "OpenSourcePage": {
     "title": "开源项目",
-    "description": "采用 MIT 协议的真开源项目。源码可自由使用、修改与分发，每一款都是从自己的痒点出发打磨的工具。",
+    "description": "这些项目采用 MIT 或 Apache-2.0 许可证。你可以按各项目的许可证使用、修改和分发源码。",
     "projects": "个项目",
     "license": "协议",
     "contribute": "想要了解更多？浏览全部产品，找到适合你的工具。",
@@ -1015,7 +1015,7 @@
     "feature1Item3": "无需安装",
     "feature1Item4": "关掉就走",
     "feature2Title": "源码可查",
-    "feature2Desc": "五款以 MIT 协议开源，安装包公示校验和",
+    "feature2Desc": "开源项目公开源码，安装包公示校验和",
     "feature2Item1": "MIT 协议",
     "feature2Item2": "SHA-256 公示",
     "feature2Item3": "短时效下载链接",

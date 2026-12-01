@@ -88,6 +88,17 @@ describe('产品官方更新发现', () => {
     }]);
   });
 
+  it('DuoCast 的 Windows 正式发布占据 latest 时仍检查 macOS 安装包', async () => {
+    const mac = githubRelease('duocast', '0.1.1');
+    const windows = { ...mac, id: 456, tag_name: 'v0.1.4-windows', assets: [] };
+    const fetcher = vi.fn<typeof fetch>(async input =>
+      Response.json(String(input).endsWith('/latest') ? windows : [windows, mac]),
+    );
+    const [row] = await discoverProductUpdates([current('duocast', '0.1.0')], { fetcher });
+    expect(row).toMatchObject({ status: 'update', latestVersion: '0.1.1', releaseId: 123, tag: 'v0.1.1' });
+    expect(row.assets.map(asset => asset.fileId)).toEqual(['macos-arm64']);
+  });
+
   it('隔离单个来源失败并继续检查另一个产品，不泄漏原始异常 URL 或凭证', async () => {
     const fetcher = vi.fn<typeof fetch>(async input => {
       if (String(input).includes('/XIsland/')) throw new Error('https://user:secret@127.0.0.1/?token=private');

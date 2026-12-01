@@ -26,12 +26,15 @@ const languageColors: Record<string, string> = {
   Python: '#3572A5',
   TypeScript: '#3178C6',
   JavaScript: '#F1E05A',
+  'C#': '#178600',
   Swift: '#F05138',
   'C++': '#f34b7d',
   Rust: '#DEA584',
 };
 
-const projectMeta: Record<string, { language: string; descKey: string }> = {
+const projectMeta: Record<string, { language: string; descKey?: string }> = {
+  maclike: { language: 'C#' },
+  'selection-translator': { language: 'Swift' },
   omnicrawl: { language: 'Python', descKey: 'descOmnicrawl' },
   'chakra-visualizer': { language: 'TypeScript', descKey: 'descChakraVisualizer' },
   'claude-phone-control': { language: 'TypeScript', descKey: 'descClaudePhoneControl' },
@@ -46,7 +49,7 @@ export default async function OpenSourcePage({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'OpenSourcePage' });
 
-  const openSourceProducts = products.filter((p) => p.license === 'mit');
+  const openSourceProducts = products.filter((p) => p.license);
   const localizedProducts = openSourceProducts.map((p) =>
     localizeProduct(p, locale as Locale),
   );
@@ -68,7 +71,7 @@ export default async function OpenSourcePage({
           {/* Stats bar */}
           <div className="mb-14 flex flex-wrap gap-6 text-sm text-gray-500">
             <span><strong className="text-white">{localizedProducts.length}</strong> {t('projects')}</span>
-            <span><strong className="text-white">MIT</strong> {t('license')}</span>
+            <span><strong className="text-white">MIT · Apache-2.0</strong> {t('license')}</span>
           </div>
 
           {/* Project grid */}
@@ -77,7 +80,7 @@ export default async function OpenSourcePage({
               const meta = projectMeta[product.id];
               const lang = meta?.language || 'TypeScript';
               const langColor = languageColors[lang] || '#8b949e';
-              const desc = meta ? t(meta.descKey) : product.tagline;
+              const desc = meta?.descKey ? t(meta.descKey) : product.tagline;
 
               return (
                 <Link
@@ -119,7 +122,7 @@ export default async function OpenSourcePage({
 
                     {/* License */}
                     <span className="rounded border border-emerald-400/30 bg-emerald-400/10 px-1.5 py-0.5 text-[11px] text-emerald-300">
-                      MIT
+                      {product.license === 'mit' ? 'MIT' : 'Apache-2.0'}
                     </span>
                   </div>
                 </Link>

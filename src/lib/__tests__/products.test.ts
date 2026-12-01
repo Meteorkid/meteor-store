@@ -70,7 +70,7 @@ describe('产品公开下载源', () => {
      * 源码默认门控，开关一开用户才能先试用再决定买不买。
      */
     for (const product of [xnook, xisland]) {
-      for (const d of product?.downloads ?? []) {
+      for (const d of product?.downloads?.filter(file => file.icon === 'dmg') ?? []) {
         expect(d.gated).toBe(true);
         expect(d.r2Key).toBeTruthy();
       }

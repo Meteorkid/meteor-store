@@ -37,6 +37,8 @@ export const labProductIds = [
   'ex-memory',
   'ui-design-system',
   'duocast',
+  'maclike',
+  'selection-translator',
 ] as const;
 
 /**

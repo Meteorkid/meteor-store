@@ -23,7 +23,7 @@
 | OmniCrawl | PyPI `omnicrawl-core` | 已发布包的版本和安装链接，开发阶段单独提示 |
 | DuoCast | `Meteorkid/duocast` GitHub Releases | 已登记的 macOS arm64 ZIP；校验单一 `DuoCast.app` 与内部 arm64 主程序 |
 
-Statux npm、Web/Docker、Ex-Memory helper Beta、Windows 测试包不是这些稳定安装包的替代来源。ZIP 只接受已登记的 DuoCast 文件名、单一 `DuoCast.app` 顶层应用和带完整 `__TEXT` load command 的 arm64 Mach-O 主程序；加密 ZIP、ZIP64、Unicode Path Extra、额外顶层内容及解压后超过 128 MiB 的包会拒绝。相同版本但 SHA 不同会阻止同步，不能把它当成当前文件已损坏。签名公证状态不会因为同步而改变。
+Statux npm、Web/Docker、Ex-Memory helper Beta、Windows 版本不参与这套同步。DuoCast 的 Windows 发布成为 GitHub latest 时，后台从发布历史检查 macOS 稳定版。ZIP 只接受已登记的 DuoCast 文件名、单一 `DuoCast.app` 顶层应用和带完整 `__TEXT` load command 的 arm64 Mach-O 主程序；加密 ZIP、ZIP64、Unicode Path Extra、额外顶层内容及解压后超过 128 MiB 的包会拒绝。相同版本但 SHA 不同会阻止同步，不能把它当成当前文件已损坏。签名公证状态不会因为同步而改变。
 
 ## 运行要求与存储
 

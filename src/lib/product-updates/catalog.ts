@@ -115,7 +115,7 @@ function withDownloads(product: Product, catalog: ReleaseCatalog): Product {
     downloads: product.downloads?.map((download) => ({
       ...download,
       ...catalog.downloads[product.id]?.[download.id],
-      ...(trialDownload ? {
+      ...(trialDownload && download.gated ? {
         gated: false,
         note: {
           zh: '免费下载，完整试用 14 天。试用结束后可用激活码继续使用。',

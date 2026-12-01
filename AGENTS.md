@@ -505,7 +505,7 @@ Footer 和内容列；后台页面**只写自己的正文**，不要再各自套
 
 ### DuoCast 上架边界
 
-- DuoCast为独立免费lab工具，现仅提供macOS14.2+ / Apple Silicon包；没有Windows安装包或已声明的开源许可证，不标MIT。安装包ad-hoc签名、未经Apple公证。
+- DuoCast为独立免费lab工具，提供 macOS 14.2+ Apple Silicon 和 Windows 10/11 x64 便携版。macOS 包 ad-hoc 签名、未经 Apple 公证；Windows 包链接到官方 GitHub Release。仓库未声明开源许可证，不标 MIT。
 - 下载使用稳定ID`macos-arm64`及私有R2短时签名，无需登录；后台产品更新控制台已登记官方`DuoCast-{version}-macOS-arm64.zip`，同步前会校验单一`DuoCast.app`、Info.plist与内部arm64主程序。安装与权限帮助为`duocast-first-play`。
 - 追加展示顺序不改变首页布局和主线产品顺序；封面基于真实界面做参数操作示意，第三槽始终等待设备，不能伪装实测三台设备同时播放。
 - 运行期Pass当前保留历史12款展开，只排除新增DuoCast；不能借新增产品收回其他历史权益。显式免费入库记录仍保留。

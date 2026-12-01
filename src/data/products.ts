@@ -73,8 +73,8 @@ export interface Product {
    * 挂同一个 DMG —— 公开挂在 GitHub 上的包是门控不住的。
    */
   github?: string;
-  /** 开源许可证。'mit' 才算是真开源，会进 /open-source 页面；其余产品（源码可用-非商业等）不展示为开源 */
-  license?: 'mit';
+  /** 已核实的开源许可证，用于 /open-source 展示。 */
+  license?: 'mit' | 'apache-2.0';
   demo?: string;
   /** 独立的站内在线体验页；与产品官网 demo、付费站内应用 appUrl 分开。 */
   experienceUrl?: string;
@@ -158,8 +158,8 @@ export interface LocalizedProduct {
    * 挂同一个 DMG —— 公开挂在 GitHub 上的包是门控不住的。
    */
   github?: string;
-  /** 开源许可证。'mit' 才算是真开源，会进 /open-source 页面；其余产品（源码可用-非商业等）不展示为开源 */
-  license?: 'mit';
+  /** 已核实的开源许可证，用于 /open-source 展示。 */
+  license?: 'mit' | 'apache-2.0';
   demo?: string;
   experienceUrl?: string;
   /** 站内集成的在线应用地址（如 /apps/tollow）。有该字段说明产品是纯 Web 应用 */
@@ -782,8 +782,8 @@ export const products: Product[] = [
     name: { zh: 'XNook', en: 'XNook' },
     tagline: { zh: 'macOS 工具中心', en: 'macOS Tool Center' },
     description: {
-      zh: 'macOS Dynamic Island 风格工具中心，风格化的工具集合，提升你的工作效率。',
-      en: 'A macOS Dynamic Island-style tool center — a stylized collection of tools to boost your productivity.',
+      zh: 'macOS Dynamic Island 风格工具中心，风格化的工具集合，提升你的工作效率。另提供 Windows x64 预览版。',
+      en: 'A macOS Dynamic Island-style tool center — a stylized collection of tools to boost your productivity. A Windows x64 preview is also available.',
     },
     features: [
       { zh: 'Dynamic Island 风格', en: 'Dynamic Island style' },
@@ -826,11 +826,23 @@ export const products: Product[] = [
         version: '1.3.30',
         sha256: 'febcd0db52a56a48f416aed3e99f9630cffcdb5416751487f0f20e01e27fa84e',
       },
+      {
+        id: 'windows-x64-preview',
+        label: { zh: 'Windows x64 预览版', en: 'Windows x64 preview' },
+        icon: 'zip',
+        url: 'https://github.com/Meteorkid/XNook/releases/download/windows-v0.5.1/XNook_0.5.1_x64-setup.exe',
+        version: '0.5.1',
+        sha256: '0b37bdd5f08bb421c239990534b7c3b98bbff26770349975a973a27146558ebc',
+        note: {
+          zh: 'Windows 10 1809 及以上，需 WebView2。安装包自签名，使用 XNook 服务端试用与激活。',
+          en: 'Windows 10 1809 or later with WebView2. The installer is self-signed and uses XNook server-side trial and activation.',
+        },
+      },
     ],
     category: 'utility',
     icon: '📱',
     gradient: 'from-pink-500 to-rose-500',
-    platforms: ['macOS', 'Menu Bar', 'Utility'],
+    platforms: ['macOS', 'Windows', 'Utility'],
     media: {
       cover: '/products/xnook/cover-v2.webp',
       demo: '/products/xnook/demo-v2.mp4',
@@ -1043,16 +1055,16 @@ export const products: Product[] = [
   {
     id: 'duocast',
     name: { zh: 'DuoCast', en: 'DuoCast' },
-    tagline: { zh: 'Mac 多路音频输出工具', en: 'Multi-output audio for Mac' },
+    tagline: { zh: '多路音频输出工具', en: 'Multi-output audio routing' },
     description: {
-      zh: '将系统声音或本地音频分发到最多 3 路输出，每路独立调节音量、延迟与 10 段 EQ。当前提供 Apple Silicon Mac 安装包；不保证两副蓝牙耳机同时播放，Windows 暂无安装包。',
-      en: 'Route system audio or a local file to up to three outputs, with independent volume, delay and 10-band EQ for each. An Apple Silicon Mac build is available; simultaneous playback on two Bluetooth headsets is not guaranteed, and no Windows installer is available yet.',
+      zh: '将系统声音或本地音频分发到最多 3 路输出，每路独立调节音量、延迟与 10 段 EQ。提供 Apple Silicon Mac 版和 Windows 10/11 x64 便携版。不保证两副蓝牙耳机同时播放。',
+      en: 'Route system audio or a local file to up to three outputs, with independent volume, delay and 10-band EQ for each. Available for Apple Silicon Mac and as a portable Windows 10/11 x64 build. Simultaneous playback on two Bluetooth headsets is not guaranteed.',
     },
     features: [
       { zh: '最多 3 路音频输出，每路独立控制', en: 'Up to three audio outputs with independent controls' },
       { zh: '每路独立音量、延迟补偿与 10 段 EQ', en: 'Independent volume, delay compensation and 10-band EQ per output' },
       { zh: '采集系统声音或本地音频文件，无需安装虚拟声卡', en: 'Capture system audio or play a local file without a virtual audio driver' },
-      { zh: '按 App 选择系统声音采集范围', en: 'Choose which apps to capture system audio from' },
+      { zh: 'macOS 支持按 App 选择系统声音采集范围', en: 'Choose which apps to capture system audio from on macOS' },
       { zh: '设备热插拔：接入新设备，断开时仅停止对应输出', en: 'Hot-plug devices; disconnecting one stops only its output' },
       { zh: '按设备记住音量、延迟和 EQ 设置', en: 'Remember volume, delay and EQ settings for each device' },
     ],
@@ -1062,9 +1074,9 @@ export const products: Product[] = [
         name: { zh: '免费', en: 'Free' },
         price: 0,
         features: [
-          { zh: 'macOS 版下载', en: 'macOS app download' },
+          { zh: 'macOS 与 Windows 版下载', en: 'macOS and Windows downloads' },
           { zh: '最多 3 路输出与独立参数调节', en: 'Up to three outputs with independent settings' },
-          { zh: 'App 音频采集与设备参数记忆', en: 'Per-app audio capture and saved device settings' },
+          { zh: 'macOS 按 App 采集与设备参数记忆', en: 'Per-app audio capture on macOS and saved device settings' },
         ],
       },
     ],
@@ -1086,11 +1098,23 @@ export const products: Product[] = [
         sha256: '92efeae754d2da37459047d936bcca9855c9a5ec9b3fc74d19b4b3c9755eae28',
         note: { zh: 'macOS 14.2 及以上；ad-hoc 签名，未经 Apple 公证', en: 'macOS 14.2 or later; ad-hoc signed, not notarized by Apple' },
       },
+      {
+        id: 'windows-x64',
+        label: { zh: 'Windows x64 便携版', en: 'Windows x64 portable' },
+        icon: 'zip',
+        url: 'https://github.com/Meteorkid/duocast/releases/download/v0.1.4-windows/DuoCast-v0.1.4-win-x64-portable.zip',
+        version: '0.1.4',
+        sha256: '3c7acae4c732b89349ff4b3b8a6ca524cf299fc11bed55acb81184ac510829d1',
+        note: {
+          zh: 'Windows 10/11 x64，解压后运行 DuoCast.exe。内置 .NET 运行时，未签名。',
+          en: 'Windows 10/11 x64. Extract and run DuoCast.exe. Bundles the .NET runtime and is unsigned.',
+        },
+      },
     ],
     category: 'utility',
     icon: '🎧',
     gradient: 'from-cyan-500 to-blue-500',
-    platforms: ['macOS 14.2+', 'Apple Silicon'],
+    platforms: ['macOS 14.2+', 'Apple Silicon', 'Windows'],
     macBundleName: 'DuoCast.app',
     media: {
       cover: '/products/duocast/cover-v2.webp',
@@ -1103,6 +1127,74 @@ export const products: Product[] = [
         { src: '/products/duocast/screenshot-3-v2.webp', alt: { zh: 'DuoCast 延迟补偿 — 把有线那几路拖到与蓝牙对齐', en: 'DuoCast delay compensation — align wired routes with Bluetooth' } },
         { src: '/products/duocast/screenshot-4-v2.webp', alt: { zh: 'DuoCast 热插拔 — 拔掉一副只断那一路', en: 'DuoCast hot-swap — unplug one route, the rest keep playing' } },
       ],
+    },
+  },
+  {
+    id: 'maclike',
+    name: { zh: 'MacLike', en: 'MacLike' },
+    tagline: { zh: 'Windows 桌面主题与组件管理', en: 'Desktop theme and component management for Windows' },
+    description: {
+      zh: '用一份主题配置管理 Windows 上的 macOS 风格组件。支持冲突检查、系统体检、快照回滚和主题包交换，提供图形界面与命令行。',
+      en: 'Manage macOS-style Windows components with a single theme configuration. Check conflicts, assess system health, roll back snapshots, and share theme packs from the desktop app or CLI.',
+    },
+    features: [
+      { zh: '统一配置 11 个第三方组件', en: 'Manage settings for 11 third-party components' },
+      { zh: '组件冲突检查与快照回滚', en: 'Component conflict checks and snapshot rollback' },
+      { zh: '主题包导入导出', en: 'Theme pack import and export' },
+    ],
+    pricing: [{ id: 'free', name: { zh: '免费', en: 'Free' }, price: 0, features: [] }],
+    github: 'https://github.com/Meteorkid/MacLike',
+    license: 'mit',
+    downloads: [{
+      id: 'windows-x64',
+      label: { zh: 'Windows x64 运行包', en: 'Windows x64 build' },
+      icon: 'zip',
+      url: 'https://github.com/Meteorkid/MacLike/releases/download/v1.20.0/MacLike-Core-v1.20.0.zip',
+      version: '1.20.0',
+      sha256: 'e1a5d1d8e29c578123a07425e430aef7530e167a3ff9fd57bac4b49ad53265a1',
+      note: { zh: 'Windows 10/11 x64，需 .NET 9 Desktop Runtime。未签名。', en: 'Windows 10/11 x64. Requires .NET 9 Desktop Runtime. Unsigned.' },
+    }],
+    category: 'utility',
+    icon: '🪟',
+    gradient: 'from-blue-500 to-cyan-500',
+    platforms: ['Windows'],
+    media: {
+      cover: '/products/maclike/cover-v2.webp',
+      screenshots: [{ src: '/products/maclike/screenshot-1-v2.webp', alt: { zh: 'MacLike 概览界面', en: 'MacLike overview screen' } }],
+    },
+  },
+  {
+    id: 'selection-translator',
+    name: { zh: 'SelectionTranslator', en: 'SelectionTranslator' },
+    tagline: { zh: '结合原文语境的 macOS 划词翻译', en: 'Context-aware translation for selected text on macOS' },
+    description: {
+      zh: '选中文字后，结合所在句子、段落或整篇文章解释词句，在浮窗中查看结果。支持截图 OCR、翻译历史和生词本。',
+      en: 'Translate selected text in the context of its sentence, paragraph, or document. View results in a floating panel and use screenshot OCR, translation history, and a vocabulary list.',
+    },
+    features: [
+      { zh: '上下文划词翻译与离线词典', en: 'Context-aware selection translation and offline dictionaries' },
+      { zh: '截图 OCR 与多栏、表格识别', en: 'Screenshot OCR with multi-column and table recognition' },
+      { zh: '翻译历史与生词本', en: 'Translation history and vocabulary list' },
+    ],
+    pricing: [{ id: 'free', name: { zh: '免费', en: 'Free' }, price: 0, features: [] }],
+    github: 'https://github.com/Meteorkid/SelectionTranslator',
+    license: 'apache-2.0',
+    downloads: [{
+      id: 'macos-arm64',
+      label: { zh: 'macOS 安装包（Apple 芯片）', en: 'macOS app (Apple Silicon)' },
+      icon: 'zip',
+      url: 'https://github.com/Meteorkid/SelectionTranslator/releases/download/v0.4.8/SelectionTranslator-0.4.8.zip',
+      version: '0.4.8',
+      sha256: '0b4ec43d3d9251fb0b90df28dc3f578b55e6e0264491e0bcfa80c708168d6e75',
+      note: { zh: 'macOS 14 及以上，Apple Development 签名，未经 Apple 公证。', en: 'macOS 14 or later. Apple Development signed, not notarized by Apple.' },
+    }],
+    category: 'utility',
+    icon: '🌐',
+    gradient: 'from-teal-500 to-emerald-500',
+    platforms: ['macOS', 'Apple Silicon'],
+    media: {
+      cover: '/products/selection-translator/cover-v2.webp',
+      screenshots: [{ src: '/products/selection-translator/screenshot-1-v2.webp', alt: { zh: 'SelectionTranslator 上下文翻译设置', en: 'SelectionTranslator context settings' } }],
     },
   },
 ];

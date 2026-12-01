@@ -5,8 +5,8 @@ export const orbitProductGroups = [
   { id: 'earth', name: { zh: '地球', en: 'Earth' }, productIds: ['xisland', 'xnook'] },
   { id: 'mars', name: { zh: '火星', en: 'Mars' }, productIds: ['claude-phone-control', 'cursor-source-analyzer'] },
   { id: 'jupiter', name: { zh: '木星', en: 'Jupiter' }, productIds: ['ex-memory', 'tollow'] },
-  { id: 'saturn', name: { zh: '土星', en: 'Saturn' }, productIds: ['duocast'] },
-  { id: 'uranus', name: { zh: '天王星', en: 'Uranus' }, productIds: ['skeleton-anatomy'] },
+  { id: 'saturn', name: { zh: '土星', en: 'Saturn' }, productIds: ['duocast', 'maclike'] },
+  { id: 'uranus', name: { zh: '天王星', en: 'Uranus' }, productIds: ['skeleton-anatomy', 'selection-translator'] },
   { id: 'neptune', name: { zh: '海王星', en: 'Neptune' }, productIds: ['chakra-visualizer', 'webgl-fluid-sim'] },
 ] as const;
 

@@ -16,6 +16,8 @@ const expectedOrder = [
   'claude-phone-control',
   'cursor-source-analyzer',
   'duocast',
+  'maclike',
+  'selection-translator',
 ];
 
 describe('产品展示顺序', () => {
