@@ -830,7 +830,6 @@
   "BlogSectionPage": {
     "blogSuffix": "Meteor Store Blog",
     "notFound": "Section Not Found - Meteor Store",
-    "subscribe": "Subscribe",
     "starTooltip": "The 28 mansions and Four Symbols for this section"
   },
   "StarMap": {

@@ -43,7 +43,8 @@ describe('博客 RSS 自动发现', () => {
     const section = await sectionMetadata({ params: sectionParams, searchParams: Promise.resolve({}) });
     const sectionHtml = renderToStaticMarkup(await SectionPage({ params: sectionParams, searchParams: Promise.resolve({}) }));
     expect(section.alternates?.types?.['application/rss+xml']).toBe(`/${locale}/blog/section/tech/feed.xml`);
-    expect(sectionHtml).toContain(`href="/${locale}/blog/section/tech/feed.xml"`);
+    // 订阅入口只留在页脚一处，列表和分区页都不再单摆按钮。
+    expect(sectionHtml).not.toContain('feed.xml');
   });
 
   it.each(['zh', 'en'])('%s 投稿和旧文件详情发现所属分区的同语言 RSS', async locale => {

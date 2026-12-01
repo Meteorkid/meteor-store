@@ -830,7 +830,6 @@
   "BlogSectionPage": {
     "blogSuffix": "Meteor Store 博客",
     "notFound": "分区未找到 - Meteor Store",
-    "subscribe": "订阅",
     "starTooltip": "本分区对应的二十八宿与四象"
   },
   "StarMap": {

@@ -113,12 +113,6 @@ export default async function BlogSectionPage({ params, searchParams }: SectionP
               </span>
             )}
           </div>
-          <a
-            href={`/${locale}/blog/section/${section.slug}/feed.xml`}
-            className="t-footnote shrink-0 text-white/60 transition-colors duration-200 hover:text-white/70"
-          >
-            <span aria-hidden>◉</span> {t('subscribe')}
-          </a>
         </header>
       }
     >
