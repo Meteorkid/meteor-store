@@ -2,11 +2,20 @@ import type { DebateTranscript } from '@/lib/debate-transcripts/types';
 import { cynicism2014 } from './2014-cynicism';
 import { cannabis2014 } from './2014-cannabis';
 import { enterWorld2014 } from './2014-enter-world';
+import { civilViolence2014 } from './2014-civil-violence';
+import { civilViolenceCon2014 } from './2014-civil-violence-con';
+import { eliteEmigration2015 } from './2015-elite-emigration';
 import { aiWork2016 } from './2016-ai-work';
 import { goodPerson2016 } from './2016-good-person';
+import { loveMemory2016 } from './2016-love-memory';
+import { hateMemory2016 } from './2016-hate-memory';
 import { opportunity2017 } from './2017-opportunity-vision';
 import { worldCup2018 } from './2018-world-cup-final';
 import { godProof2018 } from './2018-god-proof';
+import { burnMoneyPro2018 } from './2018-burn-money-pro';
+import { burnMoneyCon2018 } from './2018-burn-money-con';
+import { anxietyMarketing2018 } from './2018-anxiety-marketing';
+import { subtraction2018 } from './2018-subtraction';
 import { refinedPoverty2019 } from './2019-refined-poverty';
 import { catPainting2019 } from './2019-cat-painting';
 import { reviveLovedOne2019 } from './2019-revive-loved-one';
@@ -14,6 +23,7 @@ import { partnerCity2019 } from './2019-partner-city';
 import { friendsDebate2019 } from './2019-entertainment-abuse';
 import { verbalDestiny2019 } from './2019-verbal-destiny';
 import { absurdity2019 } from './2019-absurdity';
+import { busyLeisure2019 } from './2019-busy-leisure';
 import { supermom2020 } from './2020-supermom';
 import { godAbove2022 } from './2022-god-above';
 import { fulltimeChild2023 } from './2023-fulltime-child';
@@ -48,11 +58,20 @@ export const debateTranscripts: DebateTranscript[] = [
   cynicism2014,
   cannabis2014,
   enterWorld2014,
+  civilViolence2014,
+  civilViolenceCon2014,
+  eliteEmigration2015,
   aiWork2016,
   goodPerson2016,
+  loveMemory2016,
+  hateMemory2016,
   opportunity2017,
   worldCup2018,
   godProof2018,
+  burnMoneyPro2018,
+  burnMoneyCon2018,
+  anxietyMarketing2018,
+  subtraction2018,
   refinedPoverty2019,
   catPainting2019,
   reviveLovedOne2019,
@@ -60,6 +79,7 @@ export const debateTranscripts: DebateTranscript[] = [
   friendsDebate2019,
   verbalDestiny2019,
   absurdity2019,
+  busyLeisure2019,
   supermom2020,
   godAbove2022,
   fulltimeChild2023,
