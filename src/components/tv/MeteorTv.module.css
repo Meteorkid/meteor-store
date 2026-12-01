@@ -171,7 +171,9 @@
 
 .hero {
   position: relative;
-  min-height: clamp(560px, 82vh, 900px);
+  /* 留出首屏下方约 28% 的空间：第一排海报必须露出来，
+     否则遥控器用户看不到“下面还有内容”。 */
+  min-height: clamp(500px, 72vh, 820px);
   overflow: hidden;
   background: #000;
   isolation: isolate;
@@ -1013,6 +1015,127 @@
   opacity: 1;
 }
 
+/* 播放结束后的下一部：不自动跳，先把下一张海报铺满屏，按 OK 再接着放。 */
+.upNext {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  overflow: hidden;
+  background: #000;
+}
+
+.upNextArt,
+.upNextShade {
+  position: absolute;
+  inset: 0;
+}
+
+.upNextArt img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+  opacity: .82;
+}
+
+.upNextShade {
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / .94) 0%, rgb(0 0 0 / .72) 36%, rgb(0 0 0 / .12) 74%, rgb(0 0 0 / 0) 100%),
+    linear-gradient(0deg, #000 0%, rgb(0 0 0 / .8) 20%, rgb(0 0 0 / .16) 58%, rgb(0 0 0 / .06) 100%);
+}
+
+.upNextContent {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  width: min(900px, 72%);
+  height: 100%;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 clamp(44px, 5.5vw, 106px) clamp(52px, 9vh, 108px);
+}
+
+.upNextKicker {
+  margin: 0;
+  color: rgb(255 255 255 / .56);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.upNextTitle {
+  margin: 14px 0 0;
+  font-size: clamp(52px, 5.4vw, 104px);
+  font-weight: 700;
+  line-height: .96;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.upNextMeta {
+  margin: 18px 0 0;
+  color: rgb(255 255 255 / .6);
+  font-size: 14px;
+  letter-spacing: .01em;
+}
+
+.upNextSummary {
+  display: -webkit-box;
+  max-width: 700px;
+  margin: 14px 0 0;
+  overflow: hidden;
+  color: rgb(255 255 255 / .72);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.upNextActions {
+  margin-top: 28px;
+}
+
+.upNextHint {
+  margin: 16px 0 0;
+  color: rgb(255 255 255 / .42);
+  font-size: 13px;
+  letter-spacing: .02em;
+}
+
+@media (max-height: 620px) {
+  .upNextContent {
+    width: 78%;
+    padding-bottom: 34px;
+  }
+
+  .upNextTitle {
+    margin-top: 8px;
+    font-size: clamp(38px, 4.6vw, 58px);
+  }
+
+  .upNextMeta {
+    margin-top: 10px;
+    font-size: 12px;
+  }
+
+  .upNextSummary {
+    margin-top: 8px;
+    font-size: 13px;
+    -webkit-line-clamp: 2;
+  }
+
+  .upNextActions {
+    margin-top: 16px;
+  }
+
+  .upNextHint {
+    margin-top: 10px;
+    font-size: 11px;
+  }
+}
+
+
 .playerChromeTop {
   display: flex;
   align-items: flex-start;
@@ -1155,7 +1278,7 @@
 
 /* 分页（片库/搜索）没有 hero，内容要从顶栏下方开始。 */
 .bodyPaged {
-  padding-top: clamp(104px, 12vh, 146px);
+  padding-top: clamp(96px, 9.5vh, 118px);
 }
 
 .filtersPage {
