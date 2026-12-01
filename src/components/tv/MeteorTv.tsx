@@ -243,6 +243,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
   const copy = tvText[locale];
   const [query, setQuery] = useState('');
   const [keyboardOpen, setKeyboardOpen] = useState(true);
+  const [previewRailOpen, setPreviewRailOpen] = useState(false);
   const [filter, setFilter] = useState<Filter>('all');
   const [activeFilm, setActiveFilm] = useState<TvFilm | null>(null);
   const [tab, setTab] = useState<'watch' | 'library' | 'search'>('watch');
@@ -557,6 +558,12 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
     saveProgress({});
     saveHistory({});
   };
+
+  useEffect(() => {
+    // 「试播」还是测试中的入口，海报资源没齐；默认不占电视首屏，
+    // 需要验证播放器时用 /tv?preview=1 打开。
+    setPreviewRailOpen(new URLSearchParams(window.location.search).has('preview'));
+  }, []);
 
   useEffect(() => {
     // 壳启动时会把焦点丢给第一个 [data-tv-card]（现在第一个是 tab），
@@ -930,7 +937,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
       </header>
 
       <main className={styles.main}>
-        {tab === 'watch' && previews.length > 0 && (
+        {tab === 'watch' && previewRailOpen && previews.length > 0 && (
           <section className={styles.previewRail} aria-label={locale === 'zh' ? '试播' : 'Preview'} data-tv-rail="preview">
             <h2>{locale === 'zh' ? '试播' : 'Preview'}</h2>
             <div className={styles.previewItems}>
