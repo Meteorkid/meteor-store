@@ -11,6 +11,8 @@ import { trueLove2024 } from './2024-true-love';
 import { competition2024 } from './2024-competition-self';
 import { caotai2024 } from './2024-ragtag-troupe';
 import { passion2025 } from './2025-passion-baseline';
+import { friendFamily2026 } from './2026-friend-family';
+import { girlhoodSuccess2026 } from './2026-girlhood-success';
 
 /**
  * 随代码上线的辩论双语文稿。
@@ -35,4 +37,6 @@ export const debateTranscripts: DebateTranscript[] = [
   competition2024,
   caotai2024,
   passion2025,
+  friendFamily2026,
+  girlhoodSuccess2026,
 ];

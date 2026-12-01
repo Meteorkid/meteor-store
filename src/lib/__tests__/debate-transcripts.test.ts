@@ -45,7 +45,7 @@ describe('辩论双语文稿库', () => {
       }
     }
     expect(list[0].year).toBe(2017);
-    expect(list.at(-1)?.year).toBe(2025);
+    expect(list.at(-1)?.year).toBe(2026);
   });
 
   it('同一年有确切日期的排在无日期之前', () => {
