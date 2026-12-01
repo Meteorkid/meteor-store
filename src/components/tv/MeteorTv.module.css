@@ -124,19 +124,20 @@
 
 .topbarMeta {
   display: inline-flex;
-  min-height: 38px;
+  min-height: 40px;
   margin-left: auto;
   flex-shrink: 0;
   align-items: center;
   border-radius: 999px;
-  padding: 0 16px;
+  padding: 0 18px;
   background:
-    linear-gradient(180deg, rgb(255 255 255 / .09), rgb(255 255 255 / .035));
+    linear-gradient(180deg, rgb(255 255 255 / .12), rgb(255 255 255 / .045));
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / .14),
-    inset 0 0 0 1px rgb(255 255 255 / .06);
-  color: rgb(255 255 255 / .78);
-  font-size: 15px;
+    inset 0 1px 0 rgb(255 255 255 / .18),
+    inset 0 0 0 1px rgb(255 255 255 / .08),
+    0 10px 26px rgb(0 0 0 / .28);
+  color: rgb(255 255 255 / .86);
+  font-size: 16px;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
   letter-spacing: .015em;
@@ -173,14 +174,19 @@
 
 /* 电视上不出现任何滚动条：焦点移动时它会闪一下，非常出戏。 */
 :global(html),
-:global(body) {
+:global(body),
+.tv,
+.tv * {
   scrollbar-width: none;
 }
 
 :global(html)::-webkit-scrollbar,
-.rail::-webkit-scrollbar {
+:global(body)::-webkit-scrollbar,
+.tv::-webkit-scrollbar,
+.tv *::-webkit-scrollbar {
   width: 0;
   height: 0;
+  display: none;
 }
 
 @keyframes ambientIn {
@@ -432,18 +438,18 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 12px;
   padding: 3px 8px;
 }
 
 .key {
   display: flex;
-  width: clamp(54px, 4.1vw, 78px);
-  height: clamp(44px, 4.8vh, 54px);
+  width: clamp(56px, 4.5vw, 86px);
+  height: clamp(46px, 5.4vh, 60px);
   align-items: center;
   justify-content: center;
   border: 0;
-  border-radius: 14px;
+  border-radius: 16px;
   background:
     linear-gradient(180deg, rgb(255 255 255 / .12), rgb(255 255 255 / .055));
   box-shadow:
@@ -452,7 +458,7 @@
     0 8px 20px rgb(0 0 0 / .18);
   color: rgb(255 255 255 / .92);
   font-family: inherit;
-  font-size: clamp(15px, 1.1vw, 18px);
+  font-size: clamp(16px, 1.2vw, 20px);
   font-weight: 600;
   letter-spacing: .01em;
   cursor: pointer;
@@ -476,17 +482,17 @@
 }
 
 .filterChip {
-  min-height: 46px;
+  min-height: 48px;
   border: 0;
-  border-radius: 15px;
-  padding: 0 18px;
+  border-radius: 17px;
+  padding: 0 20px;
   background:
     linear-gradient(180deg, rgb(255 255 255 / .09), rgb(255 255 255 / .04));
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / .13),
     inset 0 0 0 1px rgb(255 255 255 / .05);
   color: rgb(255 255 255 / .62);
-  font-size: 15px;
+  font-size: 16px;
   white-space: nowrap;
   transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
 }
@@ -865,7 +871,7 @@
   width: min(1120px, 100%);
   max-height: 92vh;
   overflow: auto;
-  border-radius: 32px;
+  border-radius: 34px;
   background:
     linear-gradient(180deg, rgb(30 30 34 / .78), rgb(14 14 17 / .72));
   box-shadow:
