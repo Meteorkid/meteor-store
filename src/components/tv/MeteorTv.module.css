@@ -93,8 +93,10 @@
 }
 
 .tabActive {
+  /* 选中是文字变白，焦点才是整块反白；两者不要长得一样。 */
   color: #fff;
-  background: rgb(255 255 255 / .12);
+  font-weight: 650;
+  background: transparent;
 }
 
 .tab:hover {
@@ -173,7 +175,7 @@
   position: relative;
   /* 留出首屏下方约 28% 的空间：第一排海报必须露出来，
      否则遥控器用户看不到“下面还有内容”。 */
-  min-height: clamp(500px, 72vh, 820px);
+  min-height: clamp(500px, 66vh, 760px);
   overflow: hidden;
   background: #000;
   isolation: isolate;
@@ -403,6 +405,11 @@
 .section {
   margin-top: clamp(44px, 6vh, 76px);
   scroll-margin-top: 104px;
+}
+
+/* 首屏第一排贴着主视觉出现，像 tvOS 的 shelf 一样露半截海报。 */
+.body > .section:first-child {
+  margin-top: clamp(22px, 3vh, 34px);
 }
 
 .sectionHead {
