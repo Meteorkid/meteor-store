@@ -755,11 +755,10 @@
   right: 12px;
   bottom: 12px;
   left: 12px;
-  height: 3px;
+  height: 4px;
   overflow: hidden;
   border-radius: 999px;
-  background: rgb(0 0 0 / .52);
-  box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .24);
+  background: rgb(0 0 0 / .55);
 }
 
 .cardProgressBar {
