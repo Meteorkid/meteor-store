@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
 import MeteorTv from '@/components/tv/MeteorTv';
 import { tvText } from '@/components/tv/text';
+import { loadPreviewSource, previewItems } from '@/lib/tv-preview';
 import { canAccessTv, getTvPageSession } from '@/lib/tv-access';
 import { buildLoginHref } from '@/lib/login-return';
 import { notFoundTitle } from '@/lib/seo';
@@ -37,10 +38,18 @@ export default async function MeteorTvPage({ params }: { params: Promise<{ local
   if (!session) return redirect({ href: buildLoginHref('/tv'), locale });
   if (!canAccessTv(session)) notFound();
 
+  const previews = previewItems.filter(item => loadPreviewSource(item.id)).map(item => ({
+    id: `preview-${item.id}`,
+    title: { zh: item.zh, en: item.en },
+    previewType: item.type,
+    previewUrl: `/api/tv/preview?id=${item.id}`,
+    episode: /^feng-([123])$/.exec(item.id)?.[1],
+  }));
+
   return (
     <div className="min-h-screen bg-black text-white">
       <main>
-        <MeteorTv locale={locale} />
+        <MeteorTv locale={locale} previews={previews} />
       </main>
     </div>
   );

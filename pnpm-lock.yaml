@@ -71,6 +71,9 @@ importers:
       gray-matter:
         specifier: ^4.0.3
         version: 4.0.3
+      hls.js:
+        specifier: 1.6.16
+        version: 1.6.16
       html-to-text:
         specifier: ^9.0.5
         version: 9.0.5

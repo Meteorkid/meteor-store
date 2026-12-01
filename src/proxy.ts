@@ -1,3 +1,4 @@
+import { previewMp4Origins } from '@/data/tv-preview-origins';
 import { NextRequest } from 'next/server';
 import createMiddleware from 'next-intl/middleware';
 import { routing } from '@/i18n/routing';
@@ -49,7 +50,7 @@ export function proxy(request: NextRequest) {
   const isTrial = /\/apps\/.+\/trial$/.test(pathname);
 
   // 构造本请求的 CSP，把 nonce 注入进去
-  const csp = buildCsp(nonce, isTrial);
+  const csp = buildCsp(nonce, isTrial, /^\/(?:(?:zh|en)\/)?tv\/?$/.test(pathname));
 
   // 如果是重定向响应，直接返回（不需要添加 CSP）
   if (intlResponse.status >= 300 && intlResponse.status < 400) {
@@ -62,7 +63,7 @@ export function proxy(request: NextRequest) {
   return intlResponse;
 }
 
-function buildCsp(nonce: string, isTrial = false): string {
+function buildCsp(nonce: string, isTrial = false, isTv = false): string {
   const isDev = process.env.NODE_ENV === 'development';
   const sentryIngest = 'https://*.ingest.us.sentry.io';
 
@@ -96,7 +97,7 @@ function buildCsp(nonce: string, isTrial = false): string {
     `connect-src 'self' https://*.neon.tech https://api.resend.com https://openapi.alipay.com ${sentryIngest}`,
     // 雅思听力录音放在私有 R2 bucket，下载接口 302 到预签名地址；media-src 需放行 R2 域名，
     // 否则 default-src 'self' 会把 <audio> 拦掉。未配置 R2 时不注入该来源。
-    `media-src 'self' ${archiveOrigins}${r2Origin ? ` ${r2Origin}` : ''}`,
+    `media-src 'self' ${archiveOrigins}${r2Origin ? ` ${r2Origin}` : ''}${isTv ? ' blob: ' + previewMp4Origins.join(' ') : ''}`,
     // 在线体验与现有 trial 均为同源 iframe；显式声明，避免未来扩大 default-src 时连带放宽。
     "frame-src 'self'",
     // trial 路由允许同源 iframe 内嵌；其余页面禁止被嵌入（防点击劫持）

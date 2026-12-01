@@ -1315,23 +1315,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.playerTrack {
-  position: relative;
-  display: block;
-  height: 5px;
-  flex: 1;
-  overflow: hidden;
-  border-radius: 999px;
-  background: rgb(255 255 255 / .22);
-}
-
-.playerFill {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: #fff;
-}
-
 .rightsUrl {
   color: rgb(255 255 255 / .55);
   font-size: 12px;
@@ -1807,4 +1790,52 @@
   .upNextArt img {
     animation: none;
   }
+}
+
+.previewRail {
+  padding: 22px clamp(16px, 5vw, 64px);
+}
+
+.previewItems {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.playerChrome:focus-within {
+  opacity: 1;
+}
+
+.playerChrome:not(.playerChromeOn):not(:focus-within) .playerBar,
+.playerChrome:not(.playerChromeOn):not(:focus-within) .playerChromeTop {
+  pointer-events: none;
+}
+
+.playerBar {
+  flex-wrap: wrap;
+  gap: clamp(7px, 1.3vw, 18px);
+}
+
+.playerSeek {
+  flex: 1 1 110px;
+  min-width: 60px;
+  margin: 0;
+  accent-color: #fff;
+  cursor: pointer;
+}
+
+.playerAction {
+  padding: 7px 12px;
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: 8px;
+  background: #18191c;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.playerAction:focus-visible,
+.playerSeek:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
 }

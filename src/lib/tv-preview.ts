@@ -1,5 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { previewMp4Origins } from '@/data/tv-preview-origins';
+
+export { previewMp4Origins };
 
 export const previewItems = [
   { id: 'iron-man', zh: '钢铁侠', en: 'Iron Man', type: 'mp4' },
@@ -8,12 +11,6 @@ export const previewItems = [
   { id: 'feng-2', zh: '风生水起 · 第 02 集', en: 'Feng Sheng Shui Qi · Episode 02', type: 'mp4' },
   { id: 'feng-3', zh: '风生水起 · 第 03 集', en: 'Feng Sheng Shui Qi · Episode 03', type: 'mp4' },
 ] as const;
-
-export const previewMp4Origins = [
-  'https://findermp.video.qq.com',
-  'https://v11-default.365yg.com',
-  'https://v26-default.365yg.com',
-];
 
 const sourceOrigins = new Set([
   'https://videocut-upload-sz.oss-cn-shenzhen.aliyuncs.com',
