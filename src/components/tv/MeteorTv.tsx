@@ -556,9 +556,14 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
   const handleCardKeyNav = (event: KeyboardEvent) => {
     const key = event.key;
     if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(key)) return;
-    // APK 把事件 dispatch 在 window 上，event.target 不是元素；此时以实际焦点为准。
-    const eventTarget = event.target;
-    const target = eventTarget instanceof HTMLElement ? eventTarget : document.activeElement;
+    // APK 把事件 dispatch 在 window 上，event.target 往往不是真正获得焦点的元素。
+    // 一律以 document.activeElement 为准，否则会在主视觉按钮上原地打转。
+    const activeElement = document.activeElement;
+    const target = activeElement instanceof HTMLElement
+      && activeElement !== document.body
+      && activeElement !== document.documentElement
+      ? activeElement
+      : (event.target instanceof HTMLElement ? event.target : null);
     if (!(target instanceof HTMLElement) || target === document.body || target === document.documentElement) return;
     // 电视上搜索框是焦点陷阱：上下键要能退回片库和导航。
     if (target.tagName === 'INPUT') {
