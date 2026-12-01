@@ -678,15 +678,17 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
     // 电视上表现为焦点移走了、画面却停在原地。这里显式算页面与 rail 的滚动量。
     if (card.hasAttribute('data-tv-film')) {
       const rect = card.getBoundingClientRect();
-      const topSafe = 150;
       const bottomSafe = window.innerHeight - 140;
-      if (rect.top < topSafe || rect.bottom > bottomSafe) {
+      const rail = card.closest<HTMLElement>('[data-tv-rail]');
+      const section = rail?.closest<HTMLElement>('section') ?? null;
+      const sectionTop = section ? section.getBoundingClientRect().top : rect.top;
+      if (rect.top < 96 || rect.bottom > bottomSafe) {
+        // 进入一行时把这一段的标题一起顶到顶栏下方，tvOS / Plex 都是这个构图。
         window.scrollTo({
-          top: Math.max(0, window.scrollY + rect.top - 170),
+          top: Math.max(0, window.scrollY + sectionTop - 104),
           behavior: 'smooth',
         });
       }
-      const rail = card.closest<HTMLElement>('[data-tv-rail]');
       if (rail && rail.scrollWidth > rail.clientWidth + 4) {
         const railRect = rail.getBoundingClientRect();
         const pad = 72;
