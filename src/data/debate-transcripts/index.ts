@@ -2,6 +2,7 @@ import type { DebateTranscript } from '@/lib/debate-transcripts/types';
 import { opportunity2017 } from './2017-opportunity-vision';
 import { worldCup2018 } from './2018-world-cup-final';
 import { refinedPoverty2019 } from './2019-refined-poverty';
+import { partnerCity2019 } from './2019-partner-city';
 import { friendsDebate2019 } from './2019-entertainment-abuse';
 import { trueLove2024 } from './2024-true-love';
 import { competition2024 } from './2024-competition-self';
@@ -22,6 +23,7 @@ export const debateTranscripts: DebateTranscript[] = [
   opportunity2017,
   worldCup2018,
   refinedPoverty2019,
+  partnerCity2019,
   friendsDebate2019,
   trueLove2024,
   competition2024,
