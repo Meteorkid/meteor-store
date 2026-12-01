@@ -144,6 +144,17 @@
     radial-gradient(ellipse at 50% -10%, rgb(0 0 0 / .1) 0%, rgb(0 0 0 / .62) 55%, #000 100%);
 }
 
+/* 电视上不出现任何滚动条：焦点移动时它会闪一下，非常出戏。 */
+:global(html) {
+  scrollbar-width: none;
+}
+
+:global(html)::-webkit-scrollbar,
+.rail::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
 @keyframes ambientIn {
   from { opacity: 0; }
   to { opacity: 1; }
