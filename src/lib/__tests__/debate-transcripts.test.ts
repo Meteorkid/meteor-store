@@ -40,7 +40,7 @@ describe('辩论双语文稿库', () => {
       if (list[index].year === list[index - 1].year) {
         const prevDate = list[index - 1].date ?? '';
         const currDate = list[index].date ?? '';
-        if (prevDate && !currDate) expect(currDate).not.toBe('');
+        if (!prevDate) expect(currDate).toBe('');
         if (prevDate && currDate) expect(currDate >= prevDate).toBe(true);
       }
     }
