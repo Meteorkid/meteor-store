@@ -13,7 +13,7 @@ import { defaultMastersYear, type MastersSummary } from '@/lib/masters/types';
 import { dailyChannels, DAILY_CHANNEL_IDS, isDailyHistoryDate, shiftDailyDate, type DailyEdition, type DailyPreferences, type DailyPreferencesState, type PreviousPublishedDailyDates } from '@/lib/daily/types';
 import EditionContent from './EditionContent';
 import DailyOverview from './DailyOverview';
-import DailyChannelNav from './DailyChannelNav';
+import DailySubnav from './DailySubnav';
 import { DAILY_PREFERENCES_EVENT, DAILY_STORAGE_EVENT, GUEST_PREFERENCES_KEY, DailyPreferencesOwnerChangedError, dailyReadStorageKey, getDailyEditionEntries, latestDailyUpdate, orderDailyChannels, parseAccountPreferences, parseGuestPreferences, parseReadKeys, pickPreferences, toggleReadKey, visibleChannels } from './state';
 import { fetchDailyEditions, subscribeDailyDate, subscribeDailyRefresh } from './refresh';
 import { dailyText } from './text';
@@ -252,6 +252,7 @@ function DailyHubForIdentity({ date, today: initialToday, editions: initialEditi
     if (isDailyHistoryDate(value, today)) router.push(`/daily?date=${value}${viewAll ? '&view=all' : ''}`);
   };
   const buttonClass = 'inline-flex min-h-11 items-center justify-center rounded-xl border border-white/15 px-4 py-2 text-sm font-medium text-white disabled:opacity-40';
+  const compactControl = 'inline-flex h-10 items-center justify-center rounded-xl border border-white/15 px-3 text-sm font-medium text-white disabled:opacity-40';
   const readingLinkClass = 'inline-flex min-h-11 items-center text-sm font-medium daily-accent-soft underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 daily-accent-focus';
   const backToOverview = date === today ? copy.backToTodayOverview : copy.backToEditionOverview;
   const nextCalendar = selectedChannels.includes('masters') ? dailyChannels.find(channel => channel.id === 'masters') : undefined;
@@ -307,37 +308,63 @@ function DailyHubForIdentity({ date, today: initialToday, editions: initialEditi
   }, [sectionKey]);
 
   return (
-    <div className="mx-auto max-w-6xl">
-      <header className="border-b border-white/10 pb-6">
-        <p className="t-eyebrow daily-accent-text">DAILY FRESH</p>
-        <h1 className="mt-3 t-title-1 text-white">{copy.title}</h1>
-        <p className="mt-2 max-w-2xl t-footnote text-white/70">{copy.description}</p>
+    <div className="mx-auto max-w-7xl">
+      <header className="border-b border-white/10 pb-4">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <h1 className="t-title-2 text-white">{copy.title}</h1>
+          <p className="t-footnote text-white/60">{copy.description}</p>
+        </div>
         <SourceLanguageNote locale={locale} />
-        {today !== initialToday && date < today && <p className="mt-3 t-footnote daily-accent-soft" role="status">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <button type="button" disabled={!isDailyHistoryDate(previousDate, today)} onClick={() => changeDate(previousDate)} aria-label={copy.previous} className={`${compactControl} w-10 px-0`}>←</button>
+            <label className="sr-only" htmlFor="daily-date">{copy.dateLabel}</label>
+            <input id="daily-date" type="date" value={date} min={shiftDailyDate(today, -29)} max={today} onChange={event => changeDate(event.target.value)}
+              className="h-10 min-w-0 rounded-xl border border-white/15 bg-background px-3 text-sm text-white" />
+            <button type="button" disabled={date === today} onClick={() => changeDate(nextDate)} aria-label={copy.next} className={`${compactControl} w-10 px-0`}>→</button>
+            {date !== today && <Link href={viewAll ? '/daily?view=all' : '/daily'} className={compactControl}>{copy.today}</Link>}
+          </div>
+          <p className="t-footnote text-white/60">
+            {latestUpdate ? <>{copy.updated} <time dateTime={latestUpdate}>{new Intl.DateTimeFormat(locale === 'zh' ? 'zh-CN' : 'en-GB', { timeZone: 'Asia/Shanghai', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(latestUpdate))}</time> · {copy.beijingTime}</> : copy.firstEdition}
+            {' · '}{copy.historyShort}
+            {date === today && <> · <Link href={`/daily?date=${previousDate}${viewAll ? '&view=all' : ''}`} className="daily-accent-soft underline underline-offset-4">{copy.previousEdition} →</Link></>}
+          </p>
+        </div>
+        {today !== initialToday && date < today && <p className="mt-2 t-footnote daily-accent-soft" role="status">
           {copy.newDay} <Link href={view === 'all' ? '/daily?view=all' : '/daily'} className="underline underline-offset-4">{copy.openToday} {today} →</Link>
         </p>}
-        {date === today && !loadFailed && recentDate && !editionEntries.some(entry => entry.status === 'published') && <p className="mt-3 t-footnote daily-accent-soft">
+        {date === today && !loadFailed && recentDate && !editionEntries.some(entry => entry.status === 'published') && <p className="mt-2 t-footnote daily-accent-soft">
           {copy.recentEditionNotice} <Link href={`/daily?date=${recentDate}&view=all`} className="underline underline-offset-4">{copy.latestPublished} · {recentDate} →</Link>
         </p>}
-        <p className="mt-3 t-footnote text-white/60">{latestUpdate ? <>{copy.updated} <time dateTime={latestUpdate}>{new Intl.DateTimeFormat(locale === 'zh' ? 'zh-CN' : 'en-GB', { timeZone: 'Asia/Shanghai', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(latestUpdate))}</time> · {copy.beijingTime}</> : copy.firstEdition}</p>
-        {date === today && <p className="mt-2 t-footnote text-white/60">{latestUpdate && <>{copy.firstEdition} · </>}<Link href={`/daily?date=${previousDate}${viewAll ? '&view=all' : ''}`} className="daily-accent-soft underline underline-offset-4">{copy.previousEdition}</Link></p>}
-        <div className="mt-5 flex flex-wrap items-center gap-2">
-          <button type="button" disabled={!isDailyHistoryDate(previousDate, today)} onClick={() => changeDate(previousDate)} aria-label={copy.previous} className={buttonClass}>←</button>
-          <label className="sr-only" htmlFor="daily-date">{copy.dateLabel}</label>
-          <input id="daily-date" type="date" value={date} min={shiftDailyDate(today, -29)} max={today} onChange={event => changeDate(event.target.value)}
-            className="min-h-11 min-w-0 rounded-xl border border-white/15 bg-background px-3 py-2 text-sm text-white" />
-          <button type="button" disabled={date === today} onClick={() => changeDate(nextDate)} aria-label={copy.next} className={buttonClass}>→</button>
-          {date !== today && <Link href={viewAll ? '/daily?view=all' : '/daily'} className={buttonClass}>{copy.today}</Link>}
-        </div>
-        <p className="mt-3 t-footnote text-white/60">{copy.history}</p>
       </header>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 py-5">
-        <div role="group" aria-label={locale === 'zh' ? '栏目视图' : 'Channel view'} className="inline-flex rounded-xl border border-white/10 bg-white/[0.03] p-1">
-          {(['all', 'following'] as const).map(value => <button key={value} type="button" aria-pressed={view === value} onClick={() => changeView(value)}
-            className={`min-h-10 rounded-lg px-4 py-2 text-sm font-medium ${view === value ? 'bg-white/10 text-white' : 'text-white/60'}`}>{copy[value]}</button>)}
+      <div className="mt-4 flex flex-wrap items-center gap-3">
+        {!loadFailed && selectedChannels.length > 0 && <div className="min-w-0 w-full lg:flex-1"><DailySubnav
+          ariaLabel={copy.channelNav}
+          overviewLabel={date === today ? copy.overviewToday : copy.overviewEdition}
+          items={[
+            ...editionEntries.map(entry => ({
+              id: entry.channel.id,
+              label: entry.channel[locale],
+              status: entry.status,
+              isRead: entry.isRead,
+              statusLabel: entry.status === 'published' ? (entry.isRead ? copy.read : copy.statusPublished)
+                : entry.status === 'empty' ? copy.statusEmpty
+                : entry.status === 'failed' ? copy.statusFailed
+                : copy.statusUnpublished,
+            })),
+            ...(nextCalendar ? [{ id: 'masters', label: nextCalendar[locale], status: 'calendar' as const, isRead: false, statusLabel: copy.overviewYearRound }] : []),
+          ]}
+          activeId={activeSection}
+          onNavigate={setActiveSection}
+        /></div>}
+        <div className="flex w-full flex-wrap items-center justify-between gap-2 lg:ml-auto lg:w-auto lg:justify-end">
+          <div role="group" aria-label={locale === 'zh' ? '栏目视图' : 'Channel view'} className="inline-flex rounded-xl border border-white/10 bg-white/[0.03] p-1">
+            {(['all', 'following'] as const).map(value => <button key={value} type="button" aria-pressed={view === value} onClick={() => changeView(value)}
+              className={`min-h-8 rounded-lg px-3 text-[13px] font-medium ${view === value ? 'bg-white/10 text-white' : 'text-white/60'}`}>{copy[value]}</button>)}
+          </div>
+          <button type="button" className="inline-flex h-9 items-center rounded-xl border border-white/15 px-3.5 text-[13px] font-medium text-white disabled:opacity-40" onClick={() => editing ? setEditing(false) : openSettings()} disabled={preferenceStatus !== 'ready' || saving} aria-expanded={editing} aria-controls="daily-settings">{copy.manage}</button>
         </div>
-        <button type="button" className={buttonClass} onClick={() => editing ? setEditing(false) : openSettings()} disabled={preferenceStatus !== 'ready' || saving} aria-expanded={editing} aria-controls="daily-settings">{copy.manage}</button>
       </div>
 
       {preferenceStatus !== 'ready' && <div className="mb-5 rounded-xl border border-amber-300/20 px-4 py-3" role="status">
@@ -419,14 +446,7 @@ function DailyHubForIdentity({ date, today: initialToday, editions: initialEditi
         <h2 className="t-title-3 text-white">{copy.noChannels}</h2><p className="mt-3 t-body text-white/70">{copy.noChannelsHint}</p>
         <button type="button" onClick={openSettings} className={`${buttonClass} mt-6`}>{copy.manage}</button>
       </section> : <>
-        <DailyChannelNav variant="mobile" entries={editionEntries} showMasters={selectedChannels.includes('masters')}
-          activeId={activeSection} onNavigate={id => setActiveSection(id)} locale={locale} copy={copy}
-          overviewLabel={date === today ? copy.overviewToday : copy.overviewEdition} />
-        <div className="mt-2 grid gap-6 lg:grid-cols-[14rem_minmax(0,1fr)] xl:grid-cols-[15rem_minmax(0,1fr)]">
-          <DailyChannelNav variant="desktop" entries={editionEntries} showMasters={selectedChannels.includes('masters')}
-            activeId={activeSection} onNavigate={id => setActiveSection(id)} locale={locale} copy={copy}
-            overviewLabel={date === today ? copy.overviewToday : copy.overviewEdition} />
-          <div className="min-w-0">
+        <div className="mt-5 min-w-0">
             {!loadFailed && <DailyOverview entries={editionEntries} isToday={date === today} showMasters={selectedChannels.includes('masters')} locale={locale} copy={copy} />}
             <div className="space-y-5 sm:space-y-6">
             {editionEntries.map(({ channel, edition, status, isRead }, index) => {
@@ -442,7 +462,7 @@ function DailyHubForIdentity({ date, today: initialToday, editions: initialEditi
               const statusLabel = status === 'published' ? copy.statusPublished : status === 'empty' ? copy.statusEmpty : status === 'failed' ? copy.statusFailed : copy.statusUnpublished;
               const statusTone = status === 'failed' ? 'border-amber-300/25 text-amber-200' : status === 'published' ? 'border-emerald-300/25 text-emerald-200' : 'border-white/15 text-white/55';
               return <article key={channel.id} id={channel.id} tabIndex={-1} className="scroll-mt-28 overflow-hidden rounded-2xl border border-white/12 bg-white/[0.025]" aria-labelledby={`daily-${channel.id}-title`}>
-                <header className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-white/12 bg-white/[0.035] px-5 py-4 sm:px-8">
+                <header className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-white/12 bg-white/[0.035] px-5 py-3.5 sm:px-7">
                   <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border daily-accent-border daily-accent-surface font-mono text-[11px] font-semibold daily-accent-soft">{String(index + 1).padStart(2, '0')}</span>
                   <div className="min-w-0">
                     <p className="t-eyebrow daily-accent-text">{channel[locale]}</p>
@@ -453,10 +473,10 @@ function DailyHubForIdentity({ date, today: initialToday, editions: initialEditi
                     <span className={`rounded-full border px-2.5 py-1 t-footnote ${statusTone}`}>{statusLabel}</span>
                   </div>
                 </header>
-                <div className="p-5 sm:p-8">
-                  <h2 id={`daily-${channel.id}-title`} className="t-title-2 text-white">{title}</h2>
+                <div className="p-5 sm:p-7">
+                  <h2 id={`daily-${channel.id}-title`} className="t-title-3 text-white">{title}</h2>
                   {coverage && <p className="mt-3 t-footnote text-white/60">{copy.sourceCoverage}: {coverage}</p>}
-                  {published && edition?.summary && <p className="mt-3 t-body text-white/70">{edition.summary}</p>}
+                  {published && edition?.summary && <p className="mt-2.5 text-sm leading-relaxed text-white/65">{edition.summary}</p>}
                   {published && edition?.content ? <>
                     <div className="mt-7"><EditionContent key={edition.id} content={edition.content} copy={copy} locale={locale} /></div>
                     <button type="button" onClick={() => toggleRead(editionReadKey)} aria-pressed={isRead} className={`${buttonClass} mt-7`}>
@@ -480,7 +500,6 @@ function DailyHubForIdentity({ date, today: initialToday, editions: initialEditi
             })}
               {selectedChannels.includes('masters') && <div className="mt-1"><MastersSummaryCard summary={mastersSummary} year={defaultMastersYear(new Date(`${today}T00:00:00+08:00`))} issueDate={date} today={today} locale={locale} failed={mastersSummaryFailed} /></div>}
             </div>
-          </div>
         </div>
       </>}
       {nextCalendar && !loadFailed && editionEntries.length > 0 && <a href="#daily-overview" className={readingLinkClass}>{backToOverview}</a>}

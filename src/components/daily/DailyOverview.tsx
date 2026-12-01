@@ -14,7 +14,7 @@ export default function DailyOverview({ entries, isToday, showMasters, locale, c
   const read = published.filter(entry => entry.isRead).length;
   const title = isToday ? copy.overviewToday : copy.overviewEdition;
 
-  return <nav id="daily-overview" tabIndex={-1} aria-label={title} className="mb-6 scroll-mt-24 border-b border-white/10 pb-6">
+  return <nav id="daily-overview" tabIndex={-1} aria-label={title} className="mb-5 scroll-mt-24 border-b border-white/10 pb-5">
     <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
       <h2 className="t-title-4 text-white">{title}</h2>
       <p className="t-footnote text-white/60">
@@ -22,7 +22,7 @@ export default function DailyOverview({ entries, isToday, showMasters, locale, c
         {published.length > 0 && <> · {copy.read} {read}/{published.length}</>}
       </p>
     </div>
-    <ul className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-2 xl:grid-cols-3">
+    <ul className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-2 xl:grid-cols-4">
       {entries.map(({ channel, edition, status, isRead }) => {
         const content = status === 'published' ? edition?.content : null;
         const previewTitle = content && content.kind !== 'english' ? content.items[0]?.title : edition?.title;
