@@ -1003,7 +1003,7 @@
   height: 4px;
   overflow: hidden;
   border-radius: 999px;
-  background: rgb(255 255 255 / .16);
+  background: rgb(0 0 0 / .42);
 }
 
 .detailProgressTrack > span {
