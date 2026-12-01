@@ -758,12 +758,15 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
       const rail = card.closest<HTMLElement>('[data-tv-rail]');
       const section = rail?.closest<HTMLElement>('section') ?? null;
       const sectionTop = section ? section.getBoundingClientRect().top : rect.top;
-      if (rect.top < 96 || rect.bottom > bottomSafe) {
-        // 进入一行时把这一段的标题一起顶到顶栏下方，tvOS / Plex 都是这个构图。
+      if (rect.top < 96 || rect.top > bottomSafe) {
+        // 整行还在视口外：把这一段的标题一起顶到顶栏下方，tvOS / Plex 都是这个构图。
         window.scrollTo({
           top: Math.max(0, window.scrollY + sectionTop - 104),
           behavior: 'smooth',
         });
+      } else if (rect.bottom > bottomSafe) {
+        // 只差一点就出屏：轻推一下，不要把搜索框和筛选行整段顶走。
+        window.scrollBy({ top: rect.bottom - bottomSafe + 24, behavior: 'smooth' });
       }
       if (rail && rail.scrollWidth > rail.clientWidth + 4) {
         const railRect = rail.getBoundingClientRect();
