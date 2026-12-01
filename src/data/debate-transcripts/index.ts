@@ -1,13 +1,20 @@
 import type { DebateTranscript } from '@/lib/debate-transcripts/types';
 import { cynicism2014 } from './2014-cynicism';
+import { cannabis2014 } from './2014-cannabis';
+import { enterWorld2014 } from './2014-enter-world';
 import { aiWork2016 } from './2016-ai-work';
+import { goodPerson2016 } from './2016-good-person';
 import { opportunity2017 } from './2017-opportunity-vision';
 import { worldCup2018 } from './2018-world-cup-final';
+import { godProof2018 } from './2018-god-proof';
 import { refinedPoverty2019 } from './2019-refined-poverty';
 import { catPainting2019 } from './2019-cat-painting';
 import { reviveLovedOne2019 } from './2019-revive-loved-one';
 import { partnerCity2019 } from './2019-partner-city';
 import { friendsDebate2019 } from './2019-entertainment-abuse';
+import { verbalDestiny2019 } from './2019-verbal-destiny';
+import { absurdity2019 } from './2019-absurdity';
+import { supermom2020 } from './2020-supermom';
 import { godAbove2022 } from './2022-god-above';
 import { fulltimeChild2023 } from './2023-fulltime-child';
 import { independentWoman2023 } from './2023-independent-woman';
@@ -19,10 +26,13 @@ import { publicResource2024 } from './2024-public-resource';
 import { alternativeLife2024 } from './2024-alternative-life';
 import { passion2025 } from './2025-passion-baseline';
 import { restart2025 } from './2025-restart';
+import { womenException2025 } from './2025-women-exception';
+import { beauty2025 } from './2025-beauty';
 import { friendFamily2026 } from './2026-friend-family';
 import { girlhoodSuccess2026 } from './2026-girlhood-success';
 import { newDebate2026 } from './2026-new-debate';
 import { situationship2026 } from './2026-situationship';
+import { growthPain2026 } from './2026-growth-pain';
 
 /**
  * 随代码上线的辩论双语文稿。
@@ -36,14 +46,21 @@ import { situationship2026 } from './2026-situationship';
  */
 export const debateTranscripts: DebateTranscript[] = [
   cynicism2014,
+  cannabis2014,
+  enterWorld2014,
   aiWork2016,
+  goodPerson2016,
   opportunity2017,
   worldCup2018,
+  godProof2018,
   refinedPoverty2019,
   catPainting2019,
   reviveLovedOne2019,
   partnerCity2019,
   friendsDebate2019,
+  verbalDestiny2019,
+  absurdity2019,
+  supermom2020,
   godAbove2022,
   fulltimeChild2023,
   independentWoman2023,
@@ -55,8 +72,11 @@ export const debateTranscripts: DebateTranscript[] = [
   alternativeLife2024,
   passion2025,
   restart2025,
+  womenException2025,
+  beauty2025,
   friendFamily2026,
   girlhoodSuccess2026,
   newDebate2026,
   situationship2026,
+  growthPain2026,
 ];
