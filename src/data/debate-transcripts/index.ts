@@ -4,6 +4,7 @@ import { worldCup2018 } from './2018-world-cup-final';
 import { refinedPoverty2019 } from './2019-refined-poverty';
 import { partnerCity2019 } from './2019-partner-city';
 import { friendsDebate2019 } from './2019-entertainment-abuse';
+import { sincerity2023 } from './2023-sincerity';
 import { trueLove2024 } from './2024-true-love';
 import { competition2024 } from './2024-competition-self';
 import { caotai2024 } from './2024-ragtag-troupe';
@@ -25,6 +26,7 @@ export const debateTranscripts: DebateTranscript[] = [
   refinedPoverty2019,
   partnerCity2019,
   friendsDebate2019,
+  sincerity2023,
   trueLove2024,
   competition2024,
   caotai2024,
