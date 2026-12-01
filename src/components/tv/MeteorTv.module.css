@@ -1285,7 +1285,9 @@
 
 /* 分页（片库/搜索）没有 hero，内容要从顶栏下方开始。 */
 .bodyPaged {
-  padding-top: clamp(96px, 9.5vh, 118px);
+  /* 片库/搜索不是首屏，但也不该在顶栏下空出半屏；
+     焦点进入某一行时再由脚本把该段标题顶到 104px。 */
+  padding-top: clamp(48px, 5.2vh, 64px);
 }
 
 .filtersPage {
@@ -1372,7 +1374,7 @@
   }
 
   .hero {
-    min-height: clamp(430px, 68vh, 620px);
+    min-height: clamp(380px, 58vh, 560px);
   }
 
   .heroContent {
@@ -1449,7 +1451,7 @@
   }
 }
 
-/* 960×540（1080p @2x）：一屏要看到导航 + 主视觉 + 筛选，必须排在 820 档之后。 */
+/* 960×540（1080p @2x）：一屏要看到导航 + 主视觉 + 第一排海报，必须排在 820 档之后。 */
 @media (max-height: 620px) {
   .topbar {
     min-height: 56px;
@@ -1466,7 +1468,7 @@
   }
 
   .hero {
-    min-height: 380px;
+    min-height: 300px;
   }
 
   .heroKicker {

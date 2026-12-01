@@ -246,6 +246,7 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
   const [progressReady, setProgressReady] = useState(false);
   const [playbackError, setPlaybackError] = useState(false);
   const [paused, setPaused] = useState(false);
+  const [ended, setEnded] = useState(false);
   const [playhead, setPlayhead] = useState(0);
   const [runtime, setRuntime] = useState(0);
   const [chromeOn, setChromeOn] = useState(true);
@@ -253,6 +254,7 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
   const chromeTimer = useRef<number | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const detailPlayRef = useRef<HTMLButtonElement>(null);
+  const nextPlayRef = useRef<HTMLButtonElement>(null);
   const detailTriggerRef = useRef<HTMLElement | null>(null);
   const overlayWasOpen = useRef(false);
   const searchRef = useRef<HTMLInputElement>(null);
@@ -349,6 +351,21 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
       .slice(0, 12);
   }, [history, progress, progressReady]);
 
+  // 播放结束后的“下一部”：同类型里先找没看完的，再退到全片库。
+  // Plex / Jellyfin 的 Up Next 也是这样把“刚看完”排除掉，避免推回同一部。
+  const upNextFilm = useMemo(() => {
+    if (!playingFilm) return null;
+    const remaining = tvFilms.filter(film => {
+      if (film.id === playingFilm.id) return false;
+      if (history[film.id]?.finished) return false;
+      return true;
+    });
+    const sameCollection = remaining.filter(film => film.collection === playingFilm.collection);
+    // 全部看完时也给一个可播的落点，别把结束页留在纯黑屏。
+    const fallback = tvFilms.find(film => film.id !== playingFilm.id) ?? null;
+    return sameCollection[0] ?? remaining[0] ?? fallback;
+  }, [history, playingFilm]);
+
   const collectionFilms = useMemo(() => {
     return tvFilmCollections
       .map(collection => ({
@@ -376,6 +393,7 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
 
   const startFilm = (film: TvFilm) => {
     setPlaybackError(false);
+    setEnded(false);
     setActiveFilm(null);
     setPlayingFilm(film);
   };
@@ -453,6 +471,9 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
   const handleEnded = () => {
     if (!playingFilm) return;
     const film = playingFilm;
+    setEnded(true);
+    setPaused(false);
+    setChromeOn(false);
     setProgress(previous => {
       const entry = previous[film.id];
       if (!entry) return previous;
@@ -513,11 +534,12 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
     window.setTimeout(() => {
       if (next === 'watch') document.querySelector<HTMLElement>('[data-tv-card="hero-play"]')?.focus();
       else if (next === 'library') document.querySelector<HTMLElement>('[data-tv-rail="filters"] [data-tv-card]')?.focus();
-    }, 140);
+      else searchRef.current?.focus();
+    }, 160);
   };
 
   useEffect(() => {
-    if (!playingFilm) return;
+    if (!playingFilm || ended) return;
     const firstHide = window.setTimeout(() => setChromeOn(false), 3800);
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'ArrowLeft') {
@@ -541,10 +563,29 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
       if (chromeTimer.current) window.clearTimeout(chromeTimer.current);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [playingFilm]);
+  }, [playingFilm, ended]);
+
+  // 播放结束后的下一部：只保留一个主按钮，OK 直接接着放；返回键回片库。
+  useEffect(() => {
+    if (!ended || !upNextFilm) return;
+    const focusTimer = window.setTimeout(() => nextPlayRef.current?.focus(), 80);
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Enter' || event.key === ' ' || event.keyCode === 13) {
+        event.preventDefault();
+        startFilm(upNextFilm);
+      }
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => {
+      window.clearTimeout(focusTimer);
+      window.removeEventListener('keydown', onKey, true);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ended, upNextFilm]);
 
   const closePlayer = () => {
     setPlaybackError(false);
+    setEnded(false);
     setPlayingFilm(null);
   };
 
@@ -1078,7 +1119,7 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
             onError={() => setPlaybackError(true)}
             onClick={() => (chromeOn ? setChromeOn(false) : revealChrome())}
           />
-          <div className={`${styles.playerChrome} ${chromeOn || paused ? styles.playerChromeOn : ''}`}>
+          <div className={`${styles.playerChrome} ${!ended && (chromeOn || paused) ? styles.playerChromeOn : ''}`}>
             <div className={styles.playerChromeTop}>
               <div>
                 <strong>{playingFilm.title[locale]}</strong>
@@ -1112,6 +1153,35 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
               <span className={styles.playerClock}>{formatClock(runtime)}</span>
             </div>
           </div>
+          {ended && upNextFilm && (
+            <div className={styles.upNext}>
+              <div className={styles.upNextArt} aria-hidden="true">
+                <img src={tvFilmHeroUrl(upNextFilm)} alt="" decoding="async" />
+              </div>
+              <div className={styles.upNextShade} aria-hidden="true" />
+              <div className={styles.upNextContent}>
+                <p className={styles.upNextKicker}>{copy.upNext}</p>
+                <h2 className={styles.upNextTitle}>{upNextFilm.title[locale]}</h2>
+                <p className={styles.upNextMeta}>
+                  {upNextFilm.originalTitle} · {upNextFilm.year} · {copy.runtime(upNextFilm.runtimeMinutes)} ·{' '}
+                  {upNextFilm.genres.map(genre => genre[locale]).join(' / ')}
+                </p>
+                <p className={styles.upNextSummary}>{upNextFilm.summary[locale]}</p>
+                <div className={styles.upNextActions}>
+                  <button
+                    ref={nextPlayRef}
+                    type="button"
+                    className={styles.primaryButton}
+                    onClick={() => startFilm(upNextFilm)}
+                  >
+                    <span aria-hidden="true"><PlayGlyph /></span>
+                    {copy.play}
+                  </button>
+                </div>
+                <p className={styles.upNextHint}>{copy.upNextHint}</p>
+              </div>
+            </div>
+          )}
           {playbackError && (
             <div className={styles.playerError} role="alert">
               <p>{copy.playError}</p>
