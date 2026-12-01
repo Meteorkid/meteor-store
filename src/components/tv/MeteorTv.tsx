@@ -674,9 +674,28 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
       lastFocusedByRow.current[rail.getAttribute('data-tv-rail') ?? ''] = card.getAttribute('data-tv-card') ?? '';
     }
     setAmbientId(card.getAttribute('data-tv-film'));
-    // 只把卡片滚进可视区，横向交给 rail，纵向交给页面；不抢用户已经看好的位置。
+    // scrollIntoView 会被 rail 的横向滚动容器截住（overflow-x:auto 时另一轴也变成 auto），
+    // 电视上表现为焦点移走了、画面却停在原地。这里显式算页面与 rail 的滚动量。
     if (card.hasAttribute('data-tv-film')) {
-      card.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      const rect = card.getBoundingClientRect();
+      const topSafe = 150;
+      const bottomSafe = window.innerHeight - 140;
+      if (rect.top < topSafe || rect.bottom > bottomSafe) {
+        window.scrollTo({
+          top: Math.max(0, window.scrollY + rect.top - 170),
+          behavior: 'smooth',
+        });
+      }
+      const rail = card.closest<HTMLElement>('[data-tv-rail]');
+      if (rail && rail.scrollWidth > rail.clientWidth + 4) {
+        const railRect = rail.getBoundingClientRect();
+        const pad = 72;
+        if (rect.left < railRect.left + pad) {
+          rail.scrollBy({ left: rect.left - railRect.left - pad, behavior: 'smooth' });
+        } else if (rect.right > railRect.right - pad) {
+          rail.scrollBy({ left: rect.right - railRect.right + pad, behavior: 'smooth' });
+        }
+      }
     }
   };
 
