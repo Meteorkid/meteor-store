@@ -7,6 +7,7 @@ import { SHOW_PRICING, SITE_URL } from '@/lib/constants';
 import { listCatalogItems } from '@/lib/pathfinder/catalog';
 import { listIeltsPairs } from '@/lib/ielts/catalog';
 import { listListeningLessons } from '@/lib/ielts-listening/catalog';
+import { listDebateTranscripts } from '@/lib/debate-transcripts/catalog';
 import { CHANGELOG_PRODUCT_IDS } from '@/data/product-changelog';
 import { alternativeDetails } from '@/data/xisland-alternative-details';
 
@@ -63,6 +64,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/phd`, lastModified: now, changeFrequency: 'daily' as const, priority: 0.7 },
     { url: `${BASE_URL}/competitions`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.7 },
     { url: `${BASE_URL}/study/ielts`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.7 },
+    { url: `${BASE_URL}/study/debate`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.7 },
     { url: `${BASE_URL}/study/ielts/listening`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.7 },
     { url: `${BASE_URL}/pathfinder/opportunities`, lastModified: now, changeFrequency: 'daily' as const, priority: 0.7 },
     { url: `${BASE_URL}/pathfinder/plan`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.6 },
@@ -199,6 +201,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }))
   );
 
+  // 辩论双语文稿：每篇都是完整的原创转写与翻译，按年份稳定收录。
+  const debatePages = listDebateTranscripts().flatMap((entry) =>
+    LOCALES.map((locale) => ({
+      url: `${BASE_URL}/${locale}/study/debate/${entry.slug}`,
+      lastModified: entry.date ?? now,
+      changeFrequency: 'yearly' as const,
+      priority: 0.6,
+      alternates: {
+        languages: {
+          zh: `${BASE_URL}/zh/study/debate/${entry.slug}`,
+          en: `${BASE_URL}/en/study/debate/${entry.slug}`,
+        },
+      },
+    }))
+  );
+
   // 雅思听力：每个 Part 是独立的原创练习单元（原文、答案与讲解都在这一页），
   // 可以单独被搜到；题库总览在 staticPages 里。录音与分数因人而异，不进 sitemap。
   const listeningPages = listListeningLessons().flatMap((lesson) =>
@@ -319,6 +337,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...helpPages,
     ...listeningPages,
     ...ieltsPairPages,
+    ...debatePages,
     ...pathfinderItemPages,
     ...blogSectionPages,
     ...blogPostPages,

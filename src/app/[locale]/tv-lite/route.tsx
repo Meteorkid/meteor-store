@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import { canAccessTv } from '@/lib/tv-access';
 import { getSession } from '@/lib/auth';
+import { getSiteUrl } from '@/lib/constants';
 import TvLiteView from '@/components/tv/TvLiteView';
 
 /**
@@ -91,7 +92,7 @@ export async function GET(
         "default-src 'self'",
         "style-src 'unsafe-inline'",
         "script-src 'unsafe-inline'",
-        "img-src 'self' data: blob: https://www.imagentx.top https://archive.org https://*.archive.org",
+        `img-src 'self' data: blob: ${getSiteUrl()} https://archive.org https://*.archive.org`,
         "media-src 'self' https://archive.org https://*.archive.org",
         "connect-src 'self'",
         "frame-ancestors 'none'",

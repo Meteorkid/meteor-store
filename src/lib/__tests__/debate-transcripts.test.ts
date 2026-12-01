@@ -1,0 +1,91 @@
+import { describe, expect, it } from 'vitest';
+import { debateTranscripts } from '@/data/debate-transcripts';
+import { debateNeighbors, listDebateTranscripts, getDebateTranscript } from '@/lib/debate-transcripts/catalog';
+import { compareDebateTranscripts, DebateTranscriptSchema } from '@/lib/debate-transcripts/types';
+import { debateTimecodeToSeconds, debateVideoAt } from '@/lib/debate-transcripts/time';
+
+/**
+ * 文稿库的内容体检。
+ *
+ * 这类页面没有后台，错一个字就跟着下一次部署上线；所以协议、排序、
+ * 视频源与双语完整性都在 CI 里钉住。新增一篇时，这个文件先绿，再谈排版。
+ */
+
+describe('辩论双语文稿库', () => {
+  it('每一篇都通过协议校验', () => {
+    expect(debateTranscripts.length).toBeGreaterThanOrEqual(4);
+    for (const entry of debateTranscripts) {
+      const parsed = DebateTranscriptSchema.safeParse(entry);
+      expect(parsed.success, `${entry.slug}: ${parsed.success ? '' : parsed.error.issues[0]?.message}`).toBe(true);
+    }
+  });
+
+  it('slug 唯一，年份与视频源都成立', () => {
+    const slugs = debateTranscripts.map(entry => entry.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    for (const entry of debateTranscripts) {
+      expect(entry.year).toBeGreaterThanOrEqual(2017);
+      expect(entry.videoUrl).toMatch(/^https:\/\/www\.bilibili\.com\/video\//);
+      expect(entry.segments.length).toBeGreaterThanOrEqual(4);
+      expect(entry.notes.length).toBeGreaterThanOrEqual(2);
+      expect(entry.keyPhrases.length).toBeGreaterThanOrEqual(3);
+      expect(entry.takeaways.length).toBe(entry.takeawaysEn.length);
+    }
+  });
+
+  it('列表严格按年份升序，同一年按日期稳定排序', () => {
+    const list = listDebateTranscripts();
+    for (let index = 1; index < list.length; index += 1) {
+      expect(list[index].year).toBeGreaterThanOrEqual(list[index - 1].year);
+      if (list[index].year === list[index - 1].year) {
+        const prevDate = list[index - 1].date ?? '';
+        const currDate = list[index].date ?? '';
+        if (prevDate && !currDate) expect(currDate).not.toBe('');
+        if (prevDate && currDate) expect(currDate >= prevDate).toBe(true);
+      }
+    }
+    expect(list[0].year).toBe(2017);
+    expect(list.at(-1)?.year).toBe(2025);
+  });
+
+  it('同一年有确切日期的排在无日期之前', () => {
+    const base = debateTranscripts[0];
+    const dated = { ...base, slug: 'a-dated', year: 2030, date: '2030-01-01' };
+    const undated = { ...base, slug: 'b-undated', year: 2030, date: undefined };
+    expect(compareDebateTranscripts(dated, undated)).toBeLessThan(0);
+    expect(compareDebateTranscripts(undated, dated)).toBeGreaterThan(0);
+  });
+
+  it('时间码能换算成秒并生成带起播时间的视频链接', () => {
+    expect(debateTimecodeToSeconds('00:08')).toBe(8);
+    expect(debateTimecodeToSeconds('05:12')).toBe(312);
+    const url = debateVideoAt('https://www.bilibili.com/video/BV1XG3GekE4t/', '05:12');
+    expect(url).toContain('t=312');
+    expect(url.startsWith('https://www.bilibili.com/video/BV1XG3GekE4t/')).toBe(true);
+  });
+
+  it('每段都有时间码与两种语言，且英文不是中文的复制', () => {
+    for (const entry of debateTranscripts) {
+      for (const segment of entry.segments) {
+        expect(segment.time).toMatch(/^\d{2}:\d{2}$/);
+        expect(segment.zh.trim().length).toBeGreaterThan(10);
+        expect(segment.en.trim().length).toBeGreaterThan(20);
+        expect(segment.en).not.toBe(segment.zh);
+      }
+    }
+  });
+
+  it('详情查找与上一篇/下一篇使用同一顺序', () => {
+    const list = listDebateTranscripts();
+    expect(getDebateTranscript(list[0].slug)?.slug).toBe(list[0].slug);
+    expect(getDebateTranscript('not-a-real-slug')).toBeNull();
+
+    const first = debateNeighbors(list[0].slug);
+    expect(first.previous).toBeNull();
+    expect(first.next?.slug).toBe(list[1].slug);
+
+    const last = debateNeighbors(list.at(-1)!.slug);
+    expect(last.next).toBeNull();
+    expect(last.previous?.slug).toBe(list.at(-2)!.slug);
+  });
+});

@@ -14,9 +14,10 @@ describe('全站二级导航', () => {
   it('保留五个清晰分组，每组包含总览和两到三列', () => {
     const groups = getHeaderNavigation(true);
     expect(groups.map(group => group.id)).toEqual(['products', 'daily', 'learn', 'content', 'help']);
-    // 原有 40 个入口、独立博士申请入口、学科竞赛规划入口、学习工作台三入口、雅思写作对照与生词本。
+    // 原有 40 个入口、独立博士申请入口、学科竞赛规划入口、学习工作台三入口、雅思写作对照与生词本、
+    // 辩论双语文稿学习区入口。
     // 这个上限是「别再往里塞」的闸门，不是目标值：每加一个入口都要同时改这里。
-    expect(links().length).toBeLessThanOrEqual(47);
+    expect(links().length).toBeLessThanOrEqual(48);
     for (const group of groups) {
       expect(group.sections.length).toBeGreaterThanOrEqual(2);
       expect(group.sections.length).toBeLessThanOrEqual(3);
@@ -54,6 +55,13 @@ describe('全站二级导航', () => {
   it('内容分区跟随唯一配置，不手写第二套分区', () => {
     const hrefs = links().map(link => link.href);
     expect(hrefs.filter(href => href.startsWith('/blog/section/'))).toEqual(blogSections.map(section => `/blog/section/${section.slug}`));
+  });
+
+  it('辩论双语文稿是学习区入口，不占用博客分区', () => {
+    const hrefs = links().map(link => link.href);
+    expect(hrefs).toContain('/study/debate');
+    expect(blogSections.map(section => section.id)).not.toContain('debate-transcript');
+    expect(hrefs).not.toContain('/blog/section/debate-transcript');
   });
 
   it('每个菜单目标都有实际页面，实验室锚点没有漂移', () => {

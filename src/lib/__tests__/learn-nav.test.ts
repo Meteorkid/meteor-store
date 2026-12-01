@@ -42,9 +42,9 @@ describe('学习与机会栏目归位', () => {
     ]);
   });
 
-  it('工作台把学习计划、课程、算法、雅思听写与生词本收在同一栏', () => {
+  it('工作台把学习计划、课程、算法、雅思听写、辩论与生词本收在同一栏', () => {
     expect(learnSecondaryFor('workbench').map(item => item.key)).toEqual([
-      'overview', 'plan', 'courses', 'algorithms', 'listening', 'writing', 'vocabulary',
+      'overview', 'plan', 'courses', 'algorithms', 'listening', 'writing', 'debate', 'vocabulary',
     ]);
   });
 
@@ -77,6 +77,9 @@ describe('学习与机会栏目归位', () => {
     expect(learnSecondaryActive('/study/ielts/listening/part-1', 'listening')).toBe(true);
     expect(learnSecondaryActive('/study/ielts/listening/part-1', 'writing')).toBe(false);
     expect(learnSecondaryActive('/study/ielts', 'writing')).toBe(true);
+    expect(learnSecondaryActive('/study/debate', 'debate')).toBe(true);
+    expect(learnSecondaryActive('/study/debate/2018-world-cup-final', 'debate')).toBe(true);
+    expect(learnSecondaryActive('/study/debate', 'writing')).toBe(false);
     expect(learnSecondaryActive('/masters', 'masters')).toBe(true);
     expect(learnSecondaryActive('/phd', 'phd')).toBe(true);
     expect(learnSecondaryActive('/masters', 'phd')).toBe(false);
