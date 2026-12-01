@@ -257,7 +257,6 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
   const nextPlayRef = useRef<HTMLButtonElement>(null);
   const detailTriggerRef = useRef<HTMLElement | null>(null);
   const overlayWasOpen = useRef(false);
-  const searchRef = useRef<HTMLInputElement>(null);
   const lastSavedAt = useRef(0);
 
   useEffect(() => {
@@ -534,7 +533,7 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
     window.setTimeout(() => {
       if (next === 'watch') document.querySelector<HTMLElement>('[data-tv-card="hero-play"]')?.focus();
       else if (next === 'library') document.querySelector<HTMLElement>('[data-tv-rail="filters"] [data-tv-card]')?.focus();
-      else searchRef.current?.focus();
+      else document.querySelector<HTMLElement>('[data-tv-rail="quick"] [data-tv-card]')?.focus();
     }, 160);
   };
 
@@ -979,19 +978,67 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
           {tab === 'search' && (
             <>
               <div className={styles.controls}>
-                <div className={styles.searchBox} data-tv-rail="search">
+                <div className={styles.searchField} role="search" aria-label={copy.searchLabel}>
                   <span className={styles.searchIcon} aria-hidden="true"><SearchGlyph /></span>
-                  <input
-                    ref={searchRef}
-                    data-tv-card="search-input"
-                    className={styles.searchInput}
-                    type="search"
-                    value={query}
-                    onChange={event => setQuery(event.target.value)}
-                    placeholder={copy.searchPlaceholder}
-                    aria-label={copy.searchLabel}
-                  />
+                  <span className={query ? styles.searchValue : styles.searchPlaceholder}>
+                    {query || copy.searchPlaceholder}
+                  </span>
+                  {query && <span className={styles.searchCount}>{copy.filmCount(filteredFilms.length)}</span>}
                 </div>
+              </div>
+
+              <div className={styles.quickRow} data-tv-rail="quick" role="group" aria-label={copy.searchQuick}>
+                {(locale === 'zh'
+                  ? ['恐怖', '黑色电影', '科幻', '希区柯克', '默片']
+                  : ['Horror', 'Film Noir', 'Sci-Fi', 'Hitchcock', 'Silent']
+                ).map(term => (
+                  <button
+                    key={term}
+                    type="button"
+                    data-tv-card={`quick-${term}`}
+                    className={`${styles.filterChip} ${normalizedQuery === term.toLowerCase() ? styles.filterActive : ''}`}
+                    aria-pressed={normalizedQuery === term.toLowerCase()}
+                    onClick={() => setQuery(current => (current.trim().toLowerCase() === term.toLowerCase() ? '' : term))}
+                  >
+                    {term}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  data-tv-card="quick-clear"
+                  className={styles.filterChip}
+                  onClick={() => setQuery('')}
+                >
+                  {copy.keyClear}
+                </button>
+              </div>
+
+              <div className={styles.keyboard} role="group" aria-label={copy.searchKeyboard}>
+                <p className={styles.keyboardHint}>{copy.searchKeyboard}</p>
+                {[
+                  ['A', 'B', 'C', 'D', 'E', 'F', 'G'],
+                  ['H', 'I', 'J', 'K', 'L', 'M', 'N'],
+                  ['O', 'P', 'Q', 'R', 'S', 'T', 'U'],
+                  ['V', 'W', 'X', 'Y', 'Z', copy.keySpace, copy.keyDelete],
+                ].map((row, rowIndex) => (
+                  <div key={`keys-${rowIndex}`} className={styles.keyRow} data-tv-rail={`keys-${rowIndex}`}>
+                    {row.map(label => (
+                      <button
+                        key={label}
+                        type="button"
+                        data-tv-card={`key-${label}`}
+                        className={styles.key}
+                        onClick={() => {
+                          if (label === copy.keySpace) setQuery(current => `${current} `);
+                          else if (label === copy.keyDelete) setQuery(current => current.slice(0, -1));
+                          else setQuery(current => `${current}${label.toLowerCase()}`);
+                        }}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                ))}
               </div>
 
               <section className={styles.section} aria-labelledby="meteor-tv-results-title">

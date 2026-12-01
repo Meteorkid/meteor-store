@@ -147,7 +147,8 @@
 }
 
 /* 电视上不出现任何滚动条：焦点移动时它会闪一下，非常出戏。 */
-:global(html) {
+:global(html),
+:global(body) {
   scrollbar-width: none;
 }
 
@@ -328,22 +329,18 @@
   margin-top: clamp(24px, 4vh, 40px);
 }
 
-.searchBox {
+.searchField {
   display: flex;
-  height: 56px;
-  flex: 1 1 420px;
-  max-width: 860px;
+  height: clamp(60px, 6.6vh, 70px);
+  flex: 1 1 520px;
+  max-width: 880px;
+  margin: 0 auto;
   align-items: center;
-  gap: 12px;
-  border-radius: 12px;
-  padding: 0 20px;
-  background: rgb(255 255 255 / .08);
-  transition: background-color 160ms ease, box-shadow 160ms ease;
-}
-
-.searchBox:focus-within {
-  background: rgb(255 255 255 / .12);
-  box-shadow: 0 0 0 2px rgb(255 255 255 / .55);
+  gap: 14px;
+  border-radius: 14px;
+  padding: 0 22px;
+  background: rgb(255 255 255 / .07);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .07);
 }
 
 .searchIcon {
@@ -351,19 +348,87 @@
   color: rgb(255 255 255 / .5);
 }
 
-.searchInput {
-  width: 100%;
+.searchValue {
   min-width: 0;
-  border: 0;
-  outline: 0;
-  background: transparent;
+  overflow: hidden;
   color: #fff;
-  font-size: 17px;
-  line-height: 1.5;
+  font-size: clamp(18px, 1.5vw, 23px);
+  font-weight: 550;
+  letter-spacing: -.015em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.searchInput::placeholder {
-  color: rgb(255 255 255 / .38);
+.searchPlaceholder {
+  min-width: 0;
+  overflow: hidden;
+  color: rgb(255 255 255 / .4);
+  font-size: clamp(16px, 1.25vw, 19px);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.searchCount {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: rgb(255 255 255 / .46);
+  font-size: 13px;
+  letter-spacing: .01em;
+}
+
+/* 搜索页自己画的键盘：遥控器可达，且不会弹出手机版输入法。 */
+.quickRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.keyboard {
+  margin-top: clamp(20px, 2.8vh, 30px);
+}
+
+.keyboardHint {
+  margin: 0 0 10px;
+  text-align: center;
+  color: rgb(255 255 255 / .32);
+  font-size: 12px;
+  letter-spacing: .02em;
+}
+
+.keyRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 3px 8px;
+}
+
+.key {
+  display: flex;
+  width: clamp(54px, 4.1vw, 78px);
+  height: clamp(44px, 4.8vh, 54px);
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 11px;
+  background: rgb(255 255 255 / .09);
+  color: rgb(255 255 255 / .92);
+  font-family: inherit;
+  font-size: clamp(15px, 1.1vw, 18px);
+  font-weight: 600;
+  letter-spacing: .01em;
+  cursor: pointer;
+  transition: transform 150ms ease, background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+
+.key:focus-visible {
+  outline: none;
+  background: #fff;
+  color: #000;
+  transform: scale(1.08);
+  box-shadow: 0 12px 34px rgb(0 0 0 / .5);
 }
 
 .filters {
@@ -1520,7 +1585,7 @@
     margin-top: 16px;
   }
 
-  .searchBox {
+  .searchField {
     width: 100%;
     height: 44px;
     flex: 0 0 auto;
@@ -1637,7 +1702,7 @@
     flex-direction: column;
   }
 
-  .searchBox {
+  .searchField {
     width: 100%;
     flex: 0 0 auto;
   }
