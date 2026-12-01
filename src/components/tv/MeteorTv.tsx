@@ -1434,6 +1434,9 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
                   </section>
                 ))
               )}
+              {historyItems.length > 0 && (
+                <p className={styles.historyFootnote}>{copy.historyLocalNote}</p>
+              )}
             </>
           )}
 
