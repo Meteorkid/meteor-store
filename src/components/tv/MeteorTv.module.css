@@ -328,6 +328,7 @@
   display: flex;
   height: 56px;
   flex: 1 1 420px;
+  max-width: 860px;
   align-items: center;
   gap: 12px;
   border-radius: 12px;
@@ -1150,6 +1151,23 @@
   margin-top: 12px;
   color: #fff;
   font-size: 13px;
+}
+
+/* 分页（片库/搜索）没有 hero，内容要从顶栏下方开始。 */
+.bodyPaged {
+  padding-top: clamp(104px, 12vh, 146px);
+}
+
+.filtersPage {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  margin-bottom: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.filtersPage::-webkit-scrollbar {
+  height: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
