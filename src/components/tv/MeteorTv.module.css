@@ -219,13 +219,28 @@
   overflow: hidden;
 }
 
-.heroMedia img {
+.heroImage {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 28%;
-  transform: scale(1.01);
+  object-position: var(--hero-position, center 28%);
+  opacity: 0;
+  transform: scale(1.02);
+  transition: opacity 1100ms cubic-bezier(.2, .7, .2, 1);
+  will-change: opacity, transform;
+}
+
+.heroImageActive {
+  z-index: 1;
   opacity: .94;
+  animation: heroImageDrift 18s cubic-bezier(.2, .6, .3, 1) both;
+}
+
+@keyframes heroImageDrift {
+  from { transform: scale(1.03) translate3d(0, 0, 0); }
+  to { transform: scale(1.085) translate3d(-1.1%, -1%, 0); }
 }
 
 /* 全出血主视觉靠底部渐变与页面黑底接上，不做圆角卡片。 */
@@ -233,8 +248,8 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgb(0 0 0 / .9) 0%, rgb(0 0 0 / .62) 34%, rgb(0 0 0 / .12) 66%, rgb(0 0 0 / 0) 88%),
-    linear-gradient(0deg, #000 1%, rgb(0 0 0 / .82) 22%, rgb(0 0 0 / .28) 52%, rgb(0 0 0 / .06) 100%);
+    linear-gradient(90deg, rgb(0 0 0 / .95) 0%, rgb(0 0 0 / .84) 24%, rgb(0 0 0 / .52) 50%, rgb(0 0 0 / .1) 74%, rgb(0 0 0 / 0) 92%),
+    linear-gradient(0deg, #000 0%, rgb(0 0 0 / .8) 18%, rgb(0 0 0 / .22) 52%, rgb(0 0 0 / .04) 100%);
 }
 
 .heroInner {
@@ -250,14 +265,37 @@
 }
 
 .heroContent {
+  position: relative;
   max-width: 800px;
   padding-bottom: clamp(38px, 6vh, 84px);
+  isolation: isolate;
+}
+
+/* 亮场剧照上给文案一层很软的局部暗角，不额外压暗整张图。 */
+.heroContent::before {
+  position: absolute;
+  z-index: -1;
+  inset: -70px -110px -36px -90px;
+  background: radial-gradient(ellipse at 32% 58%, rgb(0 0 0 / .58) 0%, rgb(0 0 0 / .3) 46%, transparent 72%);
+  filter: blur(22px);
+  content: '';
+  pointer-events: none;
+}
+
+.heroCopyText {
+  animation: heroCopyIn 760ms cubic-bezier(.16, 1, .3, 1) both;
+}
+
+@keyframes heroCopyIn {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 .heroKicker {
   margin: 0;
-  color: rgb(255 255 255 / .56);
+  color: rgb(255 255 255 / .64);
   font-size: 12px;
+  text-shadow: 0 1px 10px rgb(0 0 0 / .8);
   font-weight: 650;
   letter-spacing: .2em;
   text-transform: uppercase;
@@ -269,15 +307,17 @@
   font-weight: 700;
   line-height: .96;
   letter-spacing: -.045em;
+  text-shadow: 0 2px 26px rgb(0 0 0 / .5);
   text-wrap: balance;
 }
 
 .heroMetaSolid {
   margin: 20px 0 0;
-  color: rgb(255 255 255 / .62);
+  color: rgb(255 255 255 / .76);
   font-size: 15px;
   font-variant-numeric: tabular-nums;
   letter-spacing: .01em;
+  text-shadow: 0 1px 10px rgb(0 0 0 / .8);
 }
 
 .heroSummary {
@@ -285,9 +325,10 @@
   max-width: 640px;
   margin: 16px 0 0;
   overflow: hidden;
-  color: rgb(255 255 255 / .74);
+  color: rgb(255 255 255 / .84);
   font-size: 17px;
   line-height: 1.7;
+  text-shadow: 0 1px 12px rgb(0 0 0 / .75);
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
 }
@@ -297,6 +338,74 @@
   flex-wrap: wrap;
   gap: 14px;
   margin-top: 32px;
+}
+
+.heroPager {
+  position: absolute;
+  z-index: 4;
+  right: clamp(20px, 4vw, 72px);
+  bottom: clamp(18px, 2.8vh, 30px);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  border: 1px solid rgb(255 255 255 / .08);
+  border-radius: 999px;
+  padding: 5px 7px;
+  background: rgb(8 9 12 / .3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+}
+
+.heroDot {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+@media (max-height: 960px) {
+  .heroPager {
+    top: clamp(16px, 3vh, 28px);
+    right: clamp(20px, 4vw, 72px);
+    bottom: auto;
+  }
+}
+
+.heroDotCore {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / .28);
+  transition: width 420ms cubic-bezier(.2, .8, .2, 1), background-color 420ms ease, box-shadow 220ms ease;
+}
+
+.heroDotActive .heroDotCore {
+  width: 20px;
+  background: #fff;
+}
+
+.heroDot:focus-visible {
+  outline: none;
+}
+
+.heroDot:focus-visible .heroDotCore {
+  box-shadow: 0 0 0 2px #05060a, 0 0 0 4px rgb(255 255 255 / .92);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroImageActive,
+  .heroCopyText {
+    animation: none;
+  }
+
+  .heroImage {
+    transition: none;
+  }
 }
 
 .primaryButton,

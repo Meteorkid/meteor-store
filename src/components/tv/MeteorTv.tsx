@@ -39,6 +39,7 @@ const STORAGE_KEY = 'meteor-tv-progress-v1';
 const HISTORY_KEY = 'meteor-tv-history-v1';
 /** 清空/单条移除的墓碑；存在这里，跨端拉取后旧记录才不会复活。 */
 const HISTORY_META_KEY = 'meteor-tv-history-meta-v1';
+const HERO_ROTATE_MS = 9000;
 
 type HistoryMap = Record<string, HistoryEntry>;
 type HistoryMeta = { clearedAt: number; removed: Record<string, number> };
@@ -219,6 +220,18 @@ function accents(film: TvFilm): CSSProperties {
   return { '--film-accent': film.accent } as CSSProperties;
 }
 
+/** 主视觉按片微调纵向裁切重心。 */
+const HERO_POSITIONS: Record<string, string> = {
+  'night-of-the-living-dead': 'center 28%',
+  metropolis: 'center 42%',
+  detour: 'center 40%',
+  nosferatu: 'center 50%',
+};
+
+function heroPosition(film: TvFilm): string {
+  return HERO_POSITIONS[film.id] ?? 'center 28%';
+}
+
 function PlayGlyph() {
   return (
     <svg className={styles.playGlyph} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -356,6 +369,10 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
   const [query, setQuery] = useState('');
   const [keyboardOpen, setKeyboardOpen] = useState(true);
   const [previewRailOpen, setPreviewRailOpen] = useState(false);
+  const [heroIndex, setHeroIndex] = useState(0);
+  const [heroHovered, setHeroHovered] = useState(false);
+  const [heroPagerFocused, setHeroPagerFocused] = useState(false);
+  const [heroVisible, setHeroVisible] = useState(true);
   const [filter, setFilter] = useState<Filter>('all');
   const [activeFilm, setActiveFilm] = useState<TvFilm | null>(null);
   const [tab, setTab] = useState<Tab>('watch');
@@ -524,10 +541,36 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
     detailTriggerRef.current?.focus();
   }, [activeFilm, playingFilm]);
 
-  const featured = useMemo(() => {
-    const ordered = [...tvFilms].sort((a, b) => (a.featuredOrder ?? 99) - (b.featuredOrder ?? 99));
-    return ordered[0] ?? tvFilms[0];
+  const heroFilms = useMemo(() => {
+    const editorial = tvFilms
+      .filter(film => film.featuredOrder !== undefined)
+      .sort((a, b) => (a.featuredOrder ?? 99) - (b.featuredOrder ?? 99));
+    return (editorial.length ? editorial : tvFilms.slice(0, 1)).slice(0, 4);
   }, []);
+  const featured = heroFilms[heroIndex] ?? heroFilms[0] ?? tvFilms[0];
+
+  useEffect(() => {
+    const sync = () => setHeroVisible(document.visibilityState !== 'hidden');
+    sync();
+    document.addEventListener('visibilitychange', sync);
+    return () => document.removeEventListener('visibilitychange', sync);
+  }, []);
+
+  useEffect(() => {
+    if (heroFilms.length < 2 || tab !== 'watch' || activeFilm || playingFilm || heroHovered || heroPagerFocused || !heroVisible) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = window.setTimeout(() => {
+      setHeroIndex(previous => (previous + 1) % heroFilms.length);
+    }, HERO_ROTATE_MS);
+    return () => window.clearTimeout(timer);
+  }, [activeFilm, heroFilms.length, heroHovered, heroIndex, heroPagerFocused, heroVisible, playingFilm, tab]);
+
+  useEffect(() => {
+    // 遥控器停在分页圆点上时，自动轮播也跟着把焦点交给新的圆点。
+    const active = document.activeElement;
+    if (!(active instanceof HTMLElement) || !active.closest('[data-tv-rail="hero-pager"]')) return;
+    document.querySelector<HTMLElement>(`[data-tv-card="hero-dot-${heroIndex}"]`)?.focus();
+  }, [heroIndex]);
 
   const normalizedQuery = query.trim().toLowerCase();
   const filteredFilms = useMemo(() => {
@@ -1323,21 +1366,39 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
           </section>
         )}
         {tab === 'watch' && (
-        <section className={styles.hero} style={accents(featured)} aria-labelledby="meteor-tv-featured-title">
+        <section
+          className={styles.hero}
+          style={accents(featured)}
+          aria-labelledby="meteor-tv-featured-title"
+          onMouseEnter={() => setHeroHovered(true)}
+          onMouseLeave={() => setHeroHovered(false)}
+        >
           <div className={styles.heroMedia} aria-hidden="true">
-            <img src={tvFilmHeroUrl(featured)} alt="" fetchPriority="high" decoding="async" />
+            {heroFilms.map((film, index) => (
+              <img
+                key={film.id}
+                src={tvFilmHeroUrl(film)}
+                alt=""
+                className={`${styles.heroImage} ${index === heroIndex ? styles.heroImageActive : ''}`}
+                style={{ '--hero-position': heroPosition(film) } as CSSProperties}
+                fetchPriority={index === 0 ? 'high' : 'auto'}
+                decoding="async"
+              />
+            ))}
           </div>
           <div className={styles.heroShade} aria-hidden="true" />
           <div className={styles.heroInner}>
             <div className={styles.heroContent}>
-              <p className={styles.heroKicker}>{copy.featuredEyebrow}</p>
-              <h1 id="meteor-tv-featured-title" className={styles.heroTitle}>
-                {featured.title[locale]}
-              </h1>
-              <p className={styles.heroMetaSolid}>
-                {featured.originalTitle} · {featured.year} · {copy.runtime(featured.runtimeMinutes)} · {featured.genres.map(genre => genre[locale]).join(' / ')}
-              </p>
-              <p className={styles.heroSummary}>{featured.summary[locale]}</p>
+              <div key={featured.id} className={styles.heroCopyText}>
+                <p className={styles.heroKicker}>{copy.featuredEyebrow}</p>
+                <h1 id="meteor-tv-featured-title" className={styles.heroTitle}>
+                  {featured.title[locale]}
+                </h1>
+                <p className={styles.heroMetaSolid}>
+                  {featured.originalTitle} · {featured.year} · {copy.runtime(featured.runtimeMinutes)} · {featured.genres.map(genre => genre[locale]).join(' / ')}
+                </p>
+                <p className={styles.heroSummary}>{featured.summary[locale]}</p>
+              </div>
               <div className={styles.heroActions} data-tv-rail="hero">
                 <button type="button" data-tv-card="hero-play" className={styles.primaryButton} onClick={() => startFilm(featured)}>
                   <span aria-hidden="true"><PlayGlyph /></span>
@@ -1349,6 +1410,32 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
               </div>
             </div>
           </div>
+          {heroFilms.length > 1 && (
+            <div
+              className={styles.heroPager}
+              data-tv-rail="hero-pager"
+              role="group"
+              aria-label={copy.heroPagerAria}
+              onFocus={() => setHeroPagerFocused(true)}
+              onBlur={event => {
+                if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setHeroPagerFocused(false);
+              }}
+            >
+              {heroFilms.map((film, index) => (
+                <button
+                  key={film.id}
+                  type="button"
+                  data-tv-card={`hero-dot-${index}`}
+                  className={`${styles.heroDot} ${index === heroIndex ? styles.heroDotActive : ''}`}
+                  aria-label={copy.heroSlideAria(index + 1, heroFilms.length, film.title[locale])}
+                  aria-current={index === heroIndex ? 'true' : undefined}
+                  onClick={() => setHeroIndex(index)}
+                >
+                  <span className={styles.heroDotCore} aria-hidden="true" />
+                </button>
+              ))}
+            </div>
+          )}
         </section>
         )}
 
