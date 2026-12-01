@@ -11,11 +11,11 @@ export const debateText = {
   zh: {
     metaTitle: '辩论双语文稿 · 詹青云辩论发言',
     metaDescription:
-      '把值得反复读的辩论结辩与决赛发言按现场视频逐字转写，再逐段译成英文。中文原声与英文对照，附译注、重点表达与学习提示。',
+      '把值得反复读的辩论结辩与决赛发言按现场视频逐句校订，再逐段译成英文。中文原声与英文对照，附译注、重点表达与学习提示。',
     eyebrow: 'BILINGUAL DEBATE TRANSCRIPTS',
     title: '辩论双语文稿',
     description:
-      '把值得反复读的辩论结辩与决赛发言，按现场视频逐字转写，再逐段译成英文。不摘要、不改写；语气、停顿和重复尽量保留。中文以画面字幕校对，英文以忠实为先，典故与译法另附说明。',
+      '把值得反复读的辩论结辩与决赛发言，按现场视频逐句校订，再逐段译成英文。删去口头填充与重复，保留论证原意与语气；中文以画面字幕校对，英文以意译为主，典故与译法另附说明。',
     library: '文稿库',
     libraryCount: (count: number) => `${count} 篇 · 按年份升序`,
     collectionNote: '收录 2017–2026 十四场完整发言：十一场结辩、一场冠军争夺战发言、两场《奇葩说》完整发言（队长选拔赛与魔王驾到赛）；来源覆盖华语辩论世界杯、华语辩坛老友赛、国际华语辩论邀请赛与《奇葩说》。',
@@ -54,16 +54,16 @@ export const debateText = {
     next: '下一篇',
     relatedTitle: '按年份继续读',
     copyright:
-      '文本据公开视频逐字转写，仅供学习与研究；著作权归原作者及赛事主办方所有。',
+      '文本据公开视频校订整理，仅供学习与研究；著作权归原作者及赛事主办方所有。',
   },
   en: {
     metaTitle: 'Bilingual Debate Transcripts · Zhan Qingyun’s Debate Speeches',
     metaDescription:
-      'Closing speeches and final-round addresses worth rereading, transcribed from the recording and translated paragraph by paragraph into English, with notes on allusions, key phrases and rhetorical moves.',
+      'Closing speeches and final-round addresses worth rereading, edited from the recording and translated paragraph by paragraph into English, with notes on allusions, key phrases and rhetorical moves.',
     eyebrow: 'BILINGUAL DEBATE TRANSCRIPTS',
     title: 'Bilingual Debate Transcripts',
     description:
-      'Closing speeches and final-round addresses worth rereading, transcribed word for word from the recording and translated paragraph by paragraph into English. Nothing is summarized or rewritten; tone, pauses and repetitions are kept wherever possible. The Chinese is checked against the broadcast subtitles; the English aims at fidelity first.',
+      'Closing speeches and final-round addresses worth rereading, edited from the recording and translated paragraph by paragraph into English. Verbal fillers and repetitions are removed; the argument and tone are kept. The Chinese is checked against the broadcast subtitles; the English translates for sense, with notes on allusions and phrasing.',
     library: 'Library',
     libraryCount: (count: number) => `${count} speeches · chronological`,
     collectionNote: 'Fourteen complete speeches from 2017 to 2026: eleven closings, one championship-round address and two full I Can I BB speeches (the captain-selection round and the guest-star match), drawn from the Chinese Debate World Cup, the Chinese Debate Friends Tournament, the International Chinese Debate Invitational and I Can I BB.',
@@ -102,7 +102,7 @@ export const debateText = {
     next: 'Next',
     relatedTitle: 'Continue by year',
     copyright:
-      'Transcribed from publicly available video for study and research. Copyright remains with the speaker and the tournament organizers.',
+      'Edited from publicly available video for study and research. Copyright remains with the speaker and the tournament organizers.',
   },
 } as const;
 
