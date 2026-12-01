@@ -639,6 +639,19 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
       ? activeElement
       : (event.target instanceof HTMLElement ? event.target : null);
     if (!(target instanceof HTMLElement) || target === document.body || target === document.documentElement) return;
+    // 快捷词已经筛出结果时，下键直接进结果；不要先穿过四排键盘。
+    if (
+      key === 'ArrowDown'
+      && normalizedQuery
+      && target.closest('[data-tv-rail="quick"]')
+    ) {
+      const firstResult = document.querySelector<HTMLElement>('[data-tv-rail^="results-"] [data-tv-card]');
+      if (firstResult) {
+        event.preventDefault();
+        firstResult.focus();
+        return;
+      }
+    }
     // 电视上搜索框是焦点陷阱：上下键要能退回片库和导航。
     if (target.tagName === 'INPUT') {
       if (key === 'ArrowDown' || key === 'ArrowUp') {
@@ -1001,17 +1014,7 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
                     data-tv-card={`quick-${term}`}
                     className={`${styles.filterChip} ${normalizedQuery === term.toLowerCase() ? styles.filterActive : ''}`}
                     aria-pressed={normalizedQuery === term.toLowerCase()}
-                    onClick={() => {
-                      const active = query.trim().toLowerCase() === term.toLowerCase();
-                      setQuery(active ? '' : term);
-                      if (!active) {
-                        // 快捷词就是“搜索建议”：选中后直接把焦点交给结果，
-                        // 不用再跨过四排键盘按五次下键。
-                        window.setTimeout(() => {
-                          document.querySelector<HTMLElement>('[data-tv-rail^="results-"] [data-tv-card]')?.focus();
-                        }, 220);
-                      }
-                    }}
+                    onClick={() => setQuery(current => (current.trim().toLowerCase() === term.toLowerCase() ? '' : term))}
                   >
                     {term}
                   </button>
