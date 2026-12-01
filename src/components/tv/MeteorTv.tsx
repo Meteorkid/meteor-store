@@ -1073,7 +1073,9 @@ export default function MeteorTv({ locale: rawLocale }: { locale: string }) {
                           else if (label === copy.keyDone) {
                             setKeyboardOpen(false);
                             window.setTimeout(() => {
-                              document.querySelector<HTMLElement>('[data-tv-rail^="results-"] [data-tv-card]')?.focus();
+                              const next = document.querySelector<HTMLElement>('[data-tv-rail^="results-"] [data-tv-card]')
+                                ?? document.querySelector<HTMLElement>('[data-tv-card="quick-clear"]');
+                              next?.focus();
                             }, 160);
                           } else setQuery(current => `${current}${label.toLowerCase()}`);
                         }}
