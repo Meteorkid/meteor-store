@@ -73,6 +73,8 @@ export interface Product {
    * 挂同一个 DMG —— 公开挂在 GitHub 上的包是门控不住的。
    */
   github?: string;
+  /** 尚处于源码预览阶段的平台构建说明。 */
+  sourcePreview?: { url: string; label: LocalizedText };
   /** 已核实的开源许可证，用于 /open-source 展示。 */
   license?: 'mit' | 'apache-2.0';
   demo?: string;
@@ -158,6 +160,7 @@ export interface LocalizedProduct {
    * 挂同一个 DMG —— 公开挂在 GitHub 上的包是门控不住的。
    */
   github?: string;
+  sourcePreview?: { url: string; label: string };
   /** 已核实的开源许可证，用于 /open-source 展示。 */
   license?: 'mit' | 'apache-2.0';
   demo?: string;
@@ -579,8 +582,8 @@ export const products: Product[] = [
     name: { zh: 'XIsland', en: 'XIsland' },
     tagline: { zh: '面向 AI 的 macOS 灵动岛', en: 'macOS Dynamic Island for AI' },
     description: {
-      zh: '为所有 AI 编码代理打造的 macOS 灵动岛风格控制塔。风格化的 AI 代理控制中心。',
-      en: 'A macOS Dynamic Island-style control tower for all your AI coding agents. A stylized AI agent control center.',
+      zh: '为所有 AI 编码代理打造的 macOS 灵动岛风格控制塔。Windows x64 版的源码与构建说明见 GitHub。',
+      en: 'A macOS Dynamic Island-style control tower for all your AI coding agents. Source code and build instructions for the Windows x64 version are available on GitHub.',
     },
     features: [
       { zh: 'Dynamic Island 风格界面', en: 'Dynamic Island-style interface' },
@@ -671,6 +674,10 @@ export const products: Product[] = [
       },
     ],
     github: 'https://github.com/Meteorkid/XIsland',
+    sourcePreview: {
+      url: 'https://github.com/Meteorkid/XIsland/blob/main/windows/README.md',
+      label: { zh: 'Windows 版 · 构建说明', en: 'Windows version · Build guide' },
+    },
     macBundleName: 'X Island.app',
     downloads: [
       {
@@ -1218,6 +1225,9 @@ export function localizeProduct(product: Product, locale: Locale): LocalizedProd
       features: p.features.map((f) => f[locale]),
     })),
     github: product.github,
+    sourcePreview: product.sourcePreview
+      ? { url: product.sourcePreview.url, label: product.sourcePreview.label[locale] }
+      : undefined,
     license: product.license,
     demo: product.demo,
     experienceUrl: product.experienceUrl,

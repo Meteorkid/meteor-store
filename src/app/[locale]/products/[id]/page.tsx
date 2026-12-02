@@ -162,6 +162,16 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
                   {licenseClaimed ? t('licenseClaimOwnedCta') : t('claimLicenseCta')}
                 </a>
               )}
+              {product.sourcePreview && (
+                <a
+                  href={product.sourcePreview.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4"
+                >
+                  {product.sourcePreview.label}
+                </a>
+              )}
               {product.github && (
                 <a
                   href={product.github}
