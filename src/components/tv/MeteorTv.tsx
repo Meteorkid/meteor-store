@@ -2898,7 +2898,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
             src={'previewType' in playingFilm
               ? playingFilm.previewType === 'mp4' ? playingFilm.previewUrl : undefined
               : tvFilmPlaybackUrl(playingFilm)}
-            poster={'previewType' in playingFilm ? (playingFilm.direct ? playingFilm.posterUrl : undefined) : tvFilmHeroUrl(playingFilm)}
+            poster={'previewType' in playingFilm ? undefined : tvFilmHeroUrl(playingFilm)}
             ref={videoRef}
             autoPlay={(playingPreview?.sources?.length ?? 0) < 2}
             playsInline
