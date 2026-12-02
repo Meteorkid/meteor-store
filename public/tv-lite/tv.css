@@ -958,3 +958,75 @@ body {
     margin: 14px auto 0;
   }
 }
+
+/* 1280×720 等矮屏电视：让整张登录卡留在首屏，避免登录按钮被推出屏幕。 */
+@media (min-width: 1200px) and (max-height: 800px) {
+  .tv-login-inner {
+    width: 560px;
+    padding: 24px 0;
+  }
+
+  .tv-login-card {
+    padding: 26px 32px;
+    border-radius: 18px;
+  }
+
+  .tv-login-brand {
+    margin-bottom: 10px;
+  }
+
+  .tv-login-title {
+    margin-bottom: 6px;
+    font-size: 32px;
+  }
+
+  .tv-login-lede {
+    margin-bottom: 12px;
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  .tv-login-hint {
+    margin-bottom: 10px;
+    font-size: 13px;
+  }
+
+  .tv-quick {
+    margin-bottom: 12px;
+    padding: 12px;
+  }
+
+  .tv-quick-lede {
+    margin-bottom: 6px;
+  }
+
+  .tv-quick-code {
+    font-size: 26px;
+  }
+
+  .tv-quick-qr {
+    width: 96px;
+    height: 96px;
+  }
+
+  .tv-login-divider {
+    margin: 10px 0 12px;
+  }
+
+  .tv-input {
+    height: 50px;
+    margin-bottom: 10px;
+    font-size: 17px;
+    line-height: 50px;
+  }
+
+  .tv-submit {
+    height: 52px;
+    margin-top: 2px;
+    font-size: 18px;
+  }
+
+  .tv-login-foot {
+    margin-top: 12px;
+  }
+}
