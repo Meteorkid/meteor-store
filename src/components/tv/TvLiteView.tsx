@@ -47,6 +47,9 @@ export default function TvLiteView({
   inlineAssets = false,
   previewEnabled = false,
   nonce,
+  pairCode,
+  pairUrl,
+  pairQr,
 }: {
   lang: Lang;
   session: TvSession;
@@ -55,6 +58,10 @@ export default function TvLiteView({
   inlineAssets?: boolean;
   previewEnabled?: boolean;
   nonce?: string;
+  /** 手机扫码登录的 6 位码；未登录时由 route handler 生成。 */
+  pairCode?: string;
+  pairUrl?: string;
+  pairQr?: string;
 }) {
   const copy = tvText[lang];
 
@@ -62,7 +69,7 @@ export default function TvLiteView({
     const error = errorCode ? ERROR_TEXT[errorCode]?.[lang] : null;
 
     return (
-    <div className="tv-root tv-login-root" data-tv-version="1.6.1">
+    <div className="tv-root tv-login-root" data-tv-version="1.7.0">
       {!inlineAssets && <TvStyle />}
       <div className="tv-login-inner">
         <div className="tv-login-card">
@@ -79,6 +86,38 @@ export default function TvLiteView({
           </p>
 
           {error && <p className="tv-error">{error}</p>}
+
+          {pairCode && (
+            <>
+              <div className="tv-quick">
+                <div className="tv-quick-copy">
+                  <p className="tv-quick-kicker">
+                    {lang === 'zh' ? '手机扫码登录' : 'Sign in with your phone'}
+                  </p>
+                  <p className="tv-quick-lede">
+                    {lang === 'zh'
+                      ? '用已登录 Meteor 的手机扫码，或在手机打开 imagentx.top/tv-pair 输入下面的代码。'
+                      : 'Scan with a signed-in phone, or open imagentx.top/tv-pair and enter the code below.'}
+                  </p>
+                  <strong className="tv-quick-code">{pairCode}</strong>
+                  {pairUrl && <p className="tv-quick-url">{pairUrl.replace(/^https?:\/\//, '')}</p>}
+                  <p className="tv-quick-foot">
+                    {lang === 'zh' ? '5 分钟内有效 · 授权后电视会自动刷新' : 'Valid for 5 minutes · the TV refreshes automatically'}
+                  </p>
+                </div>
+                {pairQr && (
+                  <img
+                    className="tv-quick-qr"
+                    src={pairQr}
+                    alt={lang === 'zh' ? `扫码登录代码 ${pairCode}` : `Sign-in code ${pairCode}`}
+                  />
+                )}
+              </div>
+              <div className="tv-login-divider">
+                <span>{lang === 'zh' ? '或使用电视账号密码' : 'or use the TV account password'}</span>
+              </div>
+            </>
+          )}
 
           <form method="post" action="/api/tv/login">
             <input type="hidden" name="locale" value={lang} />
@@ -134,7 +173,7 @@ export default function TvLiteView({
   ];
 
   return (
-  <div className="tv-root" data-tv-version="1.6.1">
+  <div className="tv-root" data-tv-version="1.7.0">
     {!inlineAssets && <TvStyle />}
 
     <header className="tv-top">

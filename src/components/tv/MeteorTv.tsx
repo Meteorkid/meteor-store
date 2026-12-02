@@ -15,6 +15,18 @@ import {
   type TvFilmCollection,
 } from '@/data/tv-films';
 import {
+  tvChannels,
+  tvLiveChannels,
+  tvLiveGroupLabels,
+  type TvChannelId,
+} from '@/data/tv-channels';
+import {
+  buildChannelSchedule,
+  formatChannelTime,
+  getChannelById,
+  nextChannelFilm,
+} from '@/lib/tv/channel-schedule';
+import {
   emptyTvWatchData,
   filterTvHistory,
   mergeTvWatchData,
@@ -32,7 +44,11 @@ type FilmProgress = TvProgressEntry;
 type HistoryEntry = TvHistoryEntry;
 type ProgressMap = Record<string, FilmProgress>;
 type Filter = TvFilmCollection | 'all';
-type Tab = 'watch' | 'library' | 'history' | 'search';
+type Tab = 'watch' | 'channels' | 'library' | 'history' | 'search';
+type RandomMode = 'all' | 'unwatched' | 'short';
+type PlaybackContext =
+  | { kind: 'vod' }
+  | { kind: 'channel'; channelId: TvChannelId; channelName: string; offsetSeconds: number };
 
 const STORAGE_KEY = 'meteor-tv-progress-v1';
 /** 观看历史单独存：看完了也要留在“最近播放”里，进度那份会归零。 */
@@ -40,6 +56,16 @@ const HISTORY_KEY = 'meteor-tv-history-v1';
 /** 清空/单条移除的墓碑；存在这里，跨端拉取后旧记录才不会复活。 */
 const HISTORY_META_KEY = 'meteor-tv-history-meta-v1';
 const HERO_ROTATE_MS = 9000;
+const AMBIENT_IDLE_MS = 120_000;
+
+/** 排片和随机都发生在用户按键之后；集中在这里，避免在渲染路径直接取时间/随机数。 */
+function nowMs() {
+  return Date.now();
+}
+
+function randomIndex(length: number) {
+  return Math.floor(Math.random() * Math.max(1, length));
+}
 
 type HistoryMap = Record<string, HistoryEntry>;
 type HistoryMeta = { clearedAt: number; removed: Record<string, number> };
@@ -216,6 +242,11 @@ function formatHistoryStamp(timestamp: number, locale: 'zh' | 'en', now = Date.n
   }).format(timestamp);
 }
 
+function cardById(id: string): HTMLElement | null {
+  return Array.from(document.querySelectorAll<HTMLElement>('[data-tv-card]'))
+    .find(card => card.getAttribute('data-tv-card') === id) ?? null;
+}
+
 function accents(film: TvFilm): CSSProperties {
   return { '--film-accent': film.accent } as CSSProperties;
 }
@@ -236,6 +267,17 @@ function PlayGlyph() {
   return (
     <svg className={styles.playGlyph} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
       <path d="M9 5.8c0-1.1 1.2-1.8 2.15-1.2l8.2 5.2c.9.55.9 1.85 0 2.4l-8.2 5.2C10.2 18.2 9 17.5 9 16.4z" />
+    </svg>
+  );
+}
+
+function ShuffleGlyph() {
+  return (
+    <svg className={styles.shuffleGlyph} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M4 7h3.2c1.4 0 2.5.7 3.3 1.9l3 4.2c.8 1.2 1.9 1.9 3.3 1.9H20" />
+      <path d="m17.4 12 2.6 3-2.6 3" />
+      <path d="M4 17h3.2c1.4 0 2.5-.7 3.3-1.9l3-4.2C14.3 9.7 15.4 9 16.8 9H20" />
+      <path d="m17.4 6 2.6 3-2.6 3" />
     </svg>
   );
 }
@@ -358,7 +400,7 @@ function SectionHead({
 type PreviewFilm = Pick<TvFilm, 'id' | 'title'> & {
   previewType: 'mp4' | 'hls';
   previewUrl: string;
-  posterUrl: string;
+  posterUrl?: string;
   episode?: string;
 };
 type PlayerFilm = TvFilm | PreviewFilm;
@@ -374,12 +416,24 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
   const [heroPagerFocused, setHeroPagerFocused] = useState(false);
   const [heroVisible, setHeroVisible] = useState(true);
   const [filter, setFilter] = useState<Filter>('all');
+  const [decade, setDecade] = useState<number | null>(null);
   const [activeFilm, setActiveFilm] = useState<TvFilm | null>(null);
   const [tab, setTab] = useState<Tab>('watch');
   const [clearConfirm, setClearConfirm] = useState(false);
+  const [randomOpen, setRandomOpen] = useState(false);
+  const [randomFilm, setRandomFilm] = useState<TvFilm | null>(null);
+  const [randomMode, setRandomMode] = useState<RandomMode>('unwatched');
+  const [activeChannelId, setActiveChannelId] = useState<TvChannelId>('classics');
+  const [channelNow, setChannelNow] = useState(nowMs);
+  const [playbackContext, setPlaybackContext] = useState<PlaybackContext>({ kind: 'vod' });
+  const [screensaver, setScreensaver] = useState(false);
   const [clock, setClock] = useState('');
   const [ambientId, setAmbientId] = useState<string | null>(null);
   const lastFocusedByRow = useRef<Record<string, string>>({});
+  const tabMemory = useRef<Partial<Record<Tab, { cardId: string; scrollY: number }>>>({});
+  const randomTriggerRef = useRef<HTMLElement | null>(null);
+  const screensaverReturnFocus = useRef<HTMLElement | null>(null);
+  const playbackContextRef = useRef<PlaybackContext>({ kind: 'vod' });
   const [scrolled, setScrolled] = useState(false);
   const [playingFilm, setPlayingFilm] = useState<PlayerFilm | null>(null);
   const [progress, setProgress] = useState<ProgressMap>({});
@@ -548,6 +602,17 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
     return (editorial.length ? editorial : tvFilms.slice(0, 1)).slice(0, 4);
   }, []);
   const featured = heroFilms[heroIndex] ?? heroFilms[0] ?? tvFilms[0];
+  const activeChannel = getChannelById(activeChannelId);
+  const channelSchedule = useMemo(
+    () => buildChannelSchedule(activeChannel, channelNow),
+    [activeChannel, channelNow],
+  );
+
+  useEffect(() => {
+    if (tab !== 'channels') return;
+    const timer = window.setInterval(() => setChannelNow(nowMs()), 30_000);
+    return () => window.clearInterval(timer);
+  }, [tab]);
 
   useEffect(() => {
     const sync = () => setHeroVisible(document.visibilityState !== 'hidden');
@@ -573,9 +638,21 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
   }, [heroIndex]);
 
   const normalizedQuery = query.trim().toLowerCase();
+  const decadeOptions = useMemo(() => {
+    const counts = new Map<number, number>();
+    for (const film of tvFilms) {
+      const start = Math.floor(film.year / 10) * 10;
+      counts.set(start, (counts.get(start) ?? 0) + 1);
+    }
+    return Array.from(counts.entries())
+      .sort((a, b) => a[0] - b[0])
+      .map(([value, count]) => ({ value, count }));
+  }, []);
+
   const filteredFilms = useMemo(() => {
     return tvFilms.filter(film => {
       if (filter !== 'all' && film.collection !== filter) return false;
+      if (decade !== null && Math.floor(film.year / 10) * 10 !== decade) return false;
       if (!normalizedQuery) return true;
       const haystack = [
         film.title.zh,
@@ -588,7 +665,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
       ].join(' ').toLowerCase();
       return haystack.includes(normalizedQuery);
     });
-  }, [filter, locale, normalizedQuery]);
+  }, [decade, filter, locale, normalizedQuery]);
 
   const continueWatching = useMemo(() => {
     if (!progressReady) return [];
@@ -644,10 +721,14 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
       .map(id => ({ id, label: labels[id], items: buckets[id] }));
   }, [historyItems, copy]);
 
-  // 播放结束后的“下一部”：同类型里先找没看完的，再退到全片库。
+  // 播放结束后的“下一部”：电影台按频道顺序，点播按同类型里没看完的。
   // Plex / Jellyfin 的 Up Next 也是这样把“刚看完”排除掉，避免推回同一部。
+  const playbackChannel = playbackContext.kind === 'channel'
+    ? getChannelById(playbackContext.channelId)
+    : null;
   const upNextFilm = useMemo(() => {
     if (!playingFilm || 'previewType' in playingFilm) return null;
+    if (playbackChannel) return nextChannelFilm(playbackChannel, playingFilm.id);
     const remaining = tvFilms.filter(film => {
       if (film.id === playingFilm.id) return false;
       if (history[film.id]?.finished) return false;
@@ -657,7 +738,16 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
     // 全部看完时也给一个可播的落点，别把结束页留在纯黑屏。
     const fallback = tvFilms.find(film => film.id !== playingFilm.id) ?? null;
     return sameCollection[0] ?? remaining[0] ?? fallback;
-  }, [history, playingFilm]);
+  }, [history, playbackChannel, playingFilm]);
+
+  const randomCandidateCount = useMemo(() => {
+    const count = tvFilms.filter(film => {
+      if (randomMode === 'unwatched' && (history[film.id] || isStarted(progress[film.id]))) return false;
+      if (randomMode === 'short' && film.runtimeMinutes > 90) return false;
+      return true;
+    }).length;
+    return count || tvFilms.length;
+  }, [history, progress, randomMode]);
 
   const collectionFilms = useMemo(() => {
     return tvFilmCollections
@@ -684,8 +774,10 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
     setActiveFilm(film);
   };
 
-  const startFilm = (film: PlayerFilm) => {
+  const startFilm = (film: PlayerFilm, context: PlaybackContext = { kind: 'vod' }) => {
     if (playingFilm && videoRef.current) rememberProgress(playingFilm, videoRef.current, true);
+    playbackContextRef.current = context;
+    setPlaybackContext(context);
     lastSavedAt.current = 0;
     setPlayhead(0);
     setRuntime(0);
@@ -698,7 +790,68 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
     setPlayingFilm(film);
   };
 
+  const startActiveChannel = () => {
+    const schedule = buildChannelSchedule(activeChannel, nowMs());
+    const program = schedule.current;
+    startFilm(program.film, {
+      kind: 'channel',
+      channelId: activeChannel.id,
+      channelName: activeChannel.name[locale],
+      offsetSeconds: program.elapsedSeconds,
+    });
+  };
+
+  const startUpNext = () => {
+    if (!upNextFilm) return;
+    if (playbackChannel) {
+      startFilm(upNextFilm, {
+        kind: 'channel',
+        channelId: playbackChannel.id,
+        channelName: playbackChannel.name[locale],
+        offsetSeconds: 0,
+      });
+    } else {
+      startFilm(upNextFilm);
+    }
+  };
+
+  const pickRandomFilm = (mode: RandomMode) => {
+    const eligible = tvFilms.filter(film => {
+      if (mode === 'unwatched' && (history[film.id] || isStarted(progress[film.id]))) return false;
+      if (mode === 'short' && film.runtimeMinutes > 90) return false;
+      return true;
+    });
+    const pool = eligible.length > 0 ? eligible : tvFilms;
+    const currentId = randomFilm?.id;
+    const withoutCurrent = pool.length > 1 ? pool.filter(film => film.id !== currentId) : pool;
+    return withoutCurrent[randomIndex(withoutCurrent.length)] ?? pool[0] ?? tvFilms[0];
+  };
+
+  const openRandom = () => {
+    randomTriggerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setRandomFilm(pickRandomFilm(randomMode));
+    setRandomOpen(true);
+  };
+
+  const closeRandom = () => {
+    setRandomOpen(false);
+    window.setTimeout(() => randomTriggerRef.current?.focus(), 80);
+  };
+
+  const chooseRandomMode = (mode: RandomMode) => {
+    setRandomMode(mode);
+    setRandomFilm(pickRandomFilm(mode));
+  };
+
+  const startRandomFilm = () => {
+    if (!randomFilm) return;
+    setRandomOpen(false);
+    startFilm(randomFilm);
+  };
+
   const rememberProgress = (film: PlayerFilm, video: HTMLVideoElement, force = false) => {
+    // 电影台是“直播”，不写入点播进度；否则下次从片库打开会从半场开始。
+    if (playbackContextRef.current.kind === 'channel') return;
     if (!force && Date.now() - lastSavedAt.current < 4000) return;
     if (!Number.isFinite(video.duration) || video.duration <= 0) return;
     lastSavedAt.current = Date.now();
@@ -817,6 +970,14 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
   const handleLoadedMetadata = (event: SyntheticEvent<HTMLVideoElement>) => {
     setRuntime(event.currentTarget.duration || 0);
     if (!playingFilm) return;
+    const duration = event.currentTarget.duration;
+    if (!Number.isFinite(duration) || duration <= 0) return;
+    const context = playbackContextRef.current;
+    if (context.kind === 'channel') {
+      // 片长元数据会和真实片源差一两分钟；宁可落在结束前两秒，也不要 seek 到 NaN。
+      event.currentTarget.currentTime = Math.min(context.offsetSeconds, Math.max(0, duration - 2));
+      return;
+    }
     const saved = progress[playingFilm.id];
     if (isStarted(saved)) {
       event.currentTarget.currentTime = saved.current;
@@ -829,6 +990,8 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
     setEnded(true);
     setPaused(false);
     setChromeOn(false);
+    // 电影台不写观看进度，只让结束页给出“下一场”。
+    if (playbackContextRef.current.kind === 'channel') return;
     const finishedAt = Date.now();
     updateLocalWatch(current => {
       const entry = current.progress[film.id];
@@ -901,6 +1064,85 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
   }, [clearConfirm]);
 
   useEffect(() => {
+    if (!randomOpen) return;
+    const focusTimer = window.setTimeout(() => {
+      document.querySelector<HTMLElement>('[data-tv-card="random-play"]')?.focus();
+    }, 80);
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      event.stopPropagation();
+      closeRandom();
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => {
+      window.clearTimeout(focusTimer);
+      window.removeEventListener('keydown', onKey, true);
+    };
+    // closeRandom 是稳定的组件内函数，这里只关心浮层开关。
+  }, [randomOpen]);
+
+  useEffect(() => {
+    // 首页闲置两分钟后进入“待机放映室”；播放器、详情和随机弹层都不触发。
+    if (playingFilm || activeFilm || randomOpen || screensaver) return;
+    let timer = window.setTimeout(() => {
+      if (document.visibilityState !== 'visible') return;
+      const active = document.activeElement;
+      screensaverReturnFocus.current = active instanceof HTMLElement ? active : null;
+      setScreensaver(true);
+    }, AMBIENT_IDLE_MS);
+
+    const arm = () => {
+      if (timer) window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        if (document.visibilityState !== 'visible') return;
+        const active = document.activeElement;
+        screensaverReturnFocus.current = active instanceof HTMLElement ? active : null;
+        setScreensaver(true);
+      }, AMBIENT_IDLE_MS);
+    };
+    const events = ['keydown', 'pointermove', 'pointerdown', 'focusin'] as const;
+    for (const name of events) window.addEventListener(name, arm, true);
+    return () => {
+      window.clearTimeout(timer);
+      for (const name of events) window.removeEventListener(name, arm, true);
+    };
+  }, [activeFilm, playingFilm, randomOpen, screensaver]);
+
+  useEffect(() => {
+    // /tv?ambient=1 直接打开待机画面，方便电视上验收屏保构图。
+    const timer = window.setTimeout(() => {
+      if (!new URLSearchParams(window.location.search).has('ambient')) return;
+      const active = document.activeElement;
+      screensaverReturnFocus.current = active instanceof HTMLElement ? active : null;
+      setScreensaver(true);
+    }, 900);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    if (!screensaver) return;
+    const wake = (event: Event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      setScreensaver(false);
+      window.setTimeout(() => {
+        const target = screensaverReturnFocus.current;
+        if (target && target.offsetParent !== null) target.focus();
+        else document.querySelector<HTMLElement>('[data-tv-card="hero-play"]')?.focus();
+      }, 60);
+    };
+    window.addEventListener('keydown', wake, true);
+    window.addEventListener('pointerdown', wake, true);
+    window.addEventListener('wheel', wake, { capture: true, passive: false });
+    return () => {
+      window.removeEventListener('keydown', wake, true);
+      window.removeEventListener('pointerdown', wake, true);
+      window.removeEventListener('wheel', wake, true);
+    };
+  }, [screensaver]);
+
+  useEffect(() => {
     // 「试播」还是测试中的入口，海报资源没齐；默认不占电视首屏，
     // 需要验证播放器时用 /tv?preview=1 打开。
     const timer = window.setTimeout(() => {
@@ -940,16 +1182,33 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
   }, []);
 
   // tvOS 的 tab 是切页，不是网页锚点：切过去就是新的一屏。
+  const saveTabMemory = () => {
+    const active = document.activeElement;
+    const card = active instanceof HTMLElement ? active.closest<HTMLElement>('[data-tv-card]') : null;
+    if (!card || card.hasAttribute('data-tv-tab') || card.hasAttribute('data-tv-history-remove')) return;
+    const id = card.getAttribute('data-tv-card');
+    if (!id) return;
+    tabMemory.current[tab] = { cardId: id, scrollY: window.scrollY };
+  };
+
   const switchTab = (next: Tab) => {
+    saveTabMemory();
     setTab(next);
     setClearConfirm(false);
-    setFilter('all');
     setQuery('');
     setKeyboardOpen(true);
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (next === 'channels') setChannelNow(nowMs());
+    const memory = tabMemory.current[next];
+    window.scrollTo({ top: memory?.scrollY ?? 0, behavior: 'auto' });
     window.setTimeout(() => {
+      const remembered = memory ? cardById(memory.cardId) : null;
+      if (remembered && remembered.offsetParent !== null) {
+        remembered.focus();
+        return;
+      }
       if (next === 'watch') document.querySelector<HTMLElement>('[data-tv-card="hero-play"]')?.focus();
-      else if (next === 'library') document.querySelector<HTMLElement>('[data-tv-rail="filters"] [data-tv-card]')?.focus();
+      else if (next === 'channels') document.querySelector<HTMLElement>('[data-tv-rail="channel-picker"] [data-tv-card]')?.focus();
+      else if (next === 'library') document.querySelector<HTMLElement>('[data-tv-rail="decades"] [data-tv-card]')?.focus();
       else if (next === 'history') document.querySelector<HTMLElement>('[data-tv-rail^="history-"] [data-tv-card]')?.focus();
       else document.querySelector<HTMLElement>('[data-tv-rail="quick"] [data-tv-card]')?.focus();
     }, 160);
@@ -1007,7 +1266,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Enter' || event.key === ' ' || event.keyCode === 13) {
         event.preventDefault();
-        startFilm(upNextFilm);
+        startUpNext();
       }
     };
     window.addEventListener('keydown', onKey, true);
@@ -1077,6 +1336,35 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
       const index = items.indexOf(document.activeElement as HTMLElement);
       const step = key === 'ArrowDown' || key === 'ArrowRight' ? 1 : -1;
       items[(index + step + items.length) % items.length]?.focus();
+      return;
+    }
+    // 随机选片浮层：按空间关系走，不能穿透到背后的首页。
+    if (randomOpen) {
+      event.preventDefault();
+      const active = document.activeElement;
+      const id = active instanceof HTMLElement ? active.getAttribute('data-tv-card') ?? '' : '';
+      const focusCard = (target: string) => {
+        document.querySelector<HTMLElement>(`[data-tv-card="${target}"]`)?.focus();
+      };
+      const modes = ['all', 'unwatched', 'short'].map(mode => `random-mode-${mode}`);
+      const actions = ['random-play', 'random-again'];
+      if (key === 'ArrowLeft' || key === 'ArrowRight') {
+        const group = id.startsWith('random-mode-') ? modes : actions.includes(id) ? actions : null;
+        if (!group) return;
+        const index = Math.max(0, group.indexOf(id));
+        const step = key === 'ArrowRight' ? 1 : -1;
+        focusCard(group[(index + step + group.length) % group.length]);
+        return;
+      }
+      if (key === 'ArrowDown') {
+        if (id === 'random-close') focusCard(`random-mode-${randomMode}`);
+        else if (id.startsWith('random-mode-')) focusCard('random-play');
+        return;
+      }
+      if (key === 'ArrowUp') {
+        if (id.startsWith('random-mode-')) focusCard('random-close');
+        else if (actions.includes(id)) focusCard(`random-mode-${randomMode}`);
+      }
       return;
     }
     // 清空确认框打开时，方向键只在两个按钮之间走，不能漏到背后的历史卡片。
@@ -1275,8 +1563,12 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
     const card = event.target.closest<HTMLElement>('[data-tv-card]');
     if (!card || card.hasAttribute('data-tv-history-remove')) return;
     const rail = card.closest<HTMLElement>('[data-tv-rail]');
+    const cardId = card.getAttribute('data-tv-card') ?? '';
     if (rail) {
-      lastFocusedByRow.current[rail.getAttribute('data-tv-rail') ?? ''] = card.getAttribute('data-tv-card') ?? '';
+      lastFocusedByRow.current[rail.getAttribute('data-tv-rail') ?? ''] = cardId;
+    }
+    if (cardId && !card.hasAttribute('data-tv-tab')) {
+      tabMemory.current[tab] = { cardId, scrollY: window.scrollY };
     }
     setAmbientId(card.getAttribute('data-tv-film'));
     // scrollIntoView 会被 rail 的横向滚动容器截住（overflow-x:auto 时另一轴也变成 auto），
@@ -1330,6 +1622,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
         <nav className={styles.tabs} aria-label={copy.navAria} data-tv-rail="tabs">
           {([
             ['watch', copy.navWatch],
+            ['channels', copy.navChannels],
             ['library', copy.navLibrary],
             ['history', copy.navHistory],
             ['search', copy.navSearch],
@@ -1358,7 +1651,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
               {previews.filter(item => !item.episode || item === previews.find(entry => entry.episode)).map(item => (
                 <button key={item.id} type="button" className={styles.previewCard}
                   data-tv-card={item.id} onClick={() => startFilm(item)}>
-                  <img src={item.posterUrl} alt="" decoding="async" />
+                  {item.posterUrl && <img src={item.posterUrl} alt="" decoding="async" />}
                   <span>{item.episode ? (locale === 'zh' ? '风生水起' : 'Feng Sheng Shui Qi') : item.title[locale]}</span>
                 </button>
               ))}
@@ -1406,6 +1699,10 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
                 </button>
                 <button type="button" data-tv-card="hero-detail" className={styles.secondaryButton} onClick={() => openFilm(featured)}>
                   {copy.details}
+                </button>
+                <button type="button" data-tv-card="hero-random" className={styles.secondaryButton} onClick={openRandom}>
+                  <span aria-hidden="true"><ShuffleGlyph /></span>
+                  {copy.randomButton}
                 </button>
               </div>
             </div>
@@ -1519,8 +1816,175 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
             </>
           )}
 
+          {tab === 'channels' && (
+            <>
+              <header className={styles.channelHeader}>
+                <p className={styles.sectionEyebrow}>{copy.channelEyebrow}</p>
+                <h1 className={styles.channelTitle}>{copy.channelTitle}</h1>
+                <p className={styles.channelLede}>{copy.channelLede}</p>
+              </header>
+
+              <div className={styles.channelPicker} data-tv-rail="channel-picker" role="group" aria-label={copy.channelBadge}>
+                {tvChannels.map(channel => (
+                  <button
+                    key={channel.id}
+                    type="button"
+                    data-tv-card={`channel-${channel.id}`}
+                    className={`${styles.channelChip} ${activeChannel.id === channel.id ? styles.channelChipActive : ''}`}
+                    aria-pressed={activeChannel.id === channel.id}
+                    onClick={() => {
+                      setActiveChannelId(channel.id);
+                      setChannelNow(Date.now());
+                    }}
+                  >
+                    <span className={styles.channelChipNo}>CH.{channel.number}</span>
+                    <strong>{channel.name[locale]}</strong>
+                    <span>{channel.tagline[locale]}</span>
+                  </button>
+                ))}
+              </div>
+
+              <section className={styles.channelHero} style={accents(channelSchedule.current.film)} aria-labelledby="meteor-tv-channel-now">
+                <div className={styles.channelHeroArt} aria-hidden="true">
+                  <img src={tvFilmHeroUrl(channelSchedule.current.film)} alt="" decoding="async" />
+                </div>
+                <div className={styles.channelHeroShade} aria-hidden="true" />
+                <div className={styles.channelHeroBody}>
+                  <p className={styles.channelLiveLine}>
+                    <span className={styles.liveDot} aria-hidden="true" />
+                    CH.{activeChannel.number} · {copy.channelLive}
+                  </p>
+                  <h2 id="meteor-tv-channel-now" className={styles.channelHeroTitle}>
+                    {channelSchedule.current.film.title[locale]}
+                  </h2>
+                  <p className={styles.channelHeroMeta}>
+                    {channelSchedule.current.film.originalTitle} · {channelSchedule.current.film.year} · {copy.runtime(channelSchedule.current.film.runtimeMinutes)} ·{' '}
+                    {channelSchedule.current.film.genres.map(genre => genre[locale]).join(' / ')}
+                  </p>
+                  <div className={styles.channelProgress} aria-hidden="true">
+                    <span style={{ width: `${Math.min(100, (channelSchedule.offsetSeconds / Math.max(1, channelSchedule.current.film.runtimeMinutes * 60)) * 100)}%` }} />
+                  </div>
+                  <p className={styles.channelNextLine}>
+                    {formatClock(channelSchedule.offsetSeconds)} / {formatClock(channelSchedule.current.film.runtimeMinutes * 60)}
+                    <span>·</span>
+                    {copy.channelNext} {formatChannelTime(channelSchedule.next.startAt, locale)} 《{channelSchedule.next.film.title[locale]}》
+                  </p>
+                  <div className={styles.channelActions} data-tv-rail="channel-actions">
+                    <button type="button" data-tv-card="channel-join" className={styles.primaryButton} onClick={startActiveChannel}>
+                      <span aria-hidden="true"><PlayGlyph /></span>
+                      {copy.channelJoin}
+                    </button>
+                    <button type="button" data-tv-card="channel-detail" className={styles.secondaryButton} onClick={() => openFilm(channelSchedule.current.film)}>
+                      {copy.channelDetail}
+                    </button>
+                  </div>
+                </div>
+              </section>
+
+              <section className={styles.section} aria-labelledby="meteor-tv-channel-schedule">
+                <SectionHead
+                  id="meteor-tv-channel-schedule"
+                  eyebrow={`CH.${activeChannel.number}`}
+                  title={copy.channelScheduleTitle}
+                  blurb={copy.channelScheduleBlurb}
+                />
+                <div className={`${styles.rail} ${styles.channelScheduleRail}`} data-tv-rail="channel-schedule">
+                  {channelSchedule.upcoming.map((program, index) => (
+                    <button
+                      key={`${program.film.id}-${index}`}
+                      type="button"
+                      data-tv-card={`channel-program-${index}`}
+                      className={`${styles.channelProgram} ${index === 0 ? styles.channelProgramLive : ''}`}
+                      onClick={() => {
+                        if (index === 0) startActiveChannel();
+                        else openFilm(program.film);
+                      }}
+                    >
+                      <span className={styles.channelProgramTime}>
+                        {index === 0 ? copy.channelLive : formatChannelTime(program.startAt, locale)}
+                      </span>
+                      <span className={styles.channelProgramPoster}>
+                        <img src={tvFilmPosterUrl(program.film)} alt="" loading="lazy" decoding="async" />
+                      </span>
+                      <strong>{program.film.title[locale]}</strong>
+                      <span className={styles.channelProgramMeta}>
+                        {program.film.year} · {copy.runtime(program.film.runtimeMinutes)}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </section>
+
+              <section className={styles.section} aria-labelledby="meteor-tv-live-title">
+                <SectionHead
+                  id="meteor-tv-live-title"
+                  title={copy.liveTitle}
+                  blurb={copy.liveBlurb}
+                />
+                {(['cctv', 'satellite'] as const).map(group => (
+                  <div key={group} className={styles.liveGroup}>
+                    <div className={styles.liveGroupHead}>
+                      <h3>{tvLiveGroupLabels[group][locale]}</h3>
+                      <span>{tvLiveChannels.filter(channel => channel.group === group).length}</span>
+                    </div>
+                    <div className={styles.liveRail} data-tv-rail={`live-${group}`}>
+                      {tvLiveChannels.filter(channel => channel.group === group).map(channel => (
+                        <a
+                          key={channel.id}
+                          data-tv-card={`live-${channel.id}`}
+                          className={styles.liveCard}
+                          href={channel.officialUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          style={{ '--live-accent': channel.accent } as CSSProperties}
+                        >
+                          <span className={styles.liveCardMark}>{channel.shortName}</span>
+                          <strong>{channel.name[locale]}</strong>
+                          <span className={styles.liveCardNote}>{channel.note[locale]}</span>
+                          <span className={styles.liveCardAction}>{copy.liveOfficial}</span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </section>
+            </>
+          )}
+
           {tab === 'library' && (
             <>
+              <section className={styles.decadeBlock} aria-labelledby="meteor-tv-decades-title">
+                <div className={styles.decadeHead}>
+                  <h2 id="meteor-tv-decades-title">{copy.decadeTitle}</h2>
+                  <span>{copy.decadeHint}</span>
+                </div>
+                <div className={styles.decadeRail} data-tv-rail="decades" role="group" aria-label={copy.decadeTitle}>
+                  <button
+                    type="button"
+                    data-tv-card="decade-all"
+                    className={`${styles.decadeCard} ${decade === null ? styles.decadeCardActive : ''}`}
+                    onClick={() => setDecade(null)}
+                    aria-pressed={decade === null}
+                  >
+                    <strong>{copy.decadeAll}</strong>
+                    <span>{copy.decadeCount(tvFilms.length)}</span>
+                  </button>
+                  {decadeOptions.map(option => (
+                    <button
+                      key={option.value}
+                      type="button"
+                      data-tv-card={`decade-${option.value}`}
+                      className={`${styles.decadeCard} ${decade === option.value ? styles.decadeCardActive : ''}`}
+                      onClick={() => setDecade(decade === option.value ? null : option.value)}
+                      aria-pressed={decade === option.value}
+                    >
+                      <strong>{copy.decadeLabel(option.value)}</strong>
+                      <span>{copy.decadeCount(option.count)}</span>
+                    </button>
+                  ))}
+                </div>
+              </section>
+
               <div className={`${styles.filters} ${styles.filtersPage}`} role="group" aria-label={copy.collectionTitle} data-tv-rail="filters">
                 <button
                   type="button"
@@ -1829,6 +2293,36 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
         </div>
       </main>
 
+      {screensaver && (
+        <div
+          className={styles.screensaver}
+          data-tv-screensaver
+          role="dialog"
+          aria-modal="true"
+          aria-label={copy.screensaverHint}
+        >
+          <div className={styles.screensaverWall} aria-hidden="true">
+            {heroFilms.map((film, index) => (
+              <img
+                key={film.id}
+                src={tvFilmHeroUrl(film)}
+                alt=""
+                className={styles.screensaverStill}
+                style={{ '--still-index': index } as CSSProperties}
+                decoding="async"
+              />
+            ))}
+          </div>
+          <div className={styles.screensaverShade} aria-hidden="true" />
+          <div className={styles.screensaverCopy}>
+            <p className={styles.screensaverKicker}>{copy.screensaverKicker}</p>
+            <time className={styles.screensaverClock}>{clock}</time>
+            <p className={styles.screensaverNow}>{copy.screensaverNow} · {featured.title[locale]}</p>
+            <p className={styles.screensaverHint}>{copy.screensaverHint}</p>
+          </div>
+        </div>
+      )}
+
       {activeFilm && (
         <div
           className={styles.detailBackdrop}
@@ -1900,6 +2394,71 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
         </div>
       )}
 
+      {randomOpen && randomFilm && (
+        <div className={styles.randomBackdrop} role="presentation" onClick={closeRandom}>
+          <div
+            className={`glass-lg ${styles.randomSheet}`}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="meteor-tv-random-title"
+            data-tv-random
+            onClick={event => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              data-tv-card="random-close"
+              className={styles.closeButton}
+              onClick={closeRandom}
+              aria-label={copy.randomClose}
+            >
+              <CloseGlyph />
+            </button>
+            <div className={styles.randomPosterWrap}>
+              <img src={tvFilmPosterUrl(randomFilm)} alt="" className={styles.randomPoster} decoding="async" />
+            </div>
+            <div className={styles.randomBody}>
+              <p className={styles.detailKicker}>{copy.randomKicker}</p>
+              <h2 id="meteor-tv-random-title" className={styles.randomTitle}>{randomFilm.title[locale]}</h2>
+              <p className={styles.randomMeta}>
+                {randomFilm.originalTitle} · {randomFilm.year} · {copy.runtime(randomFilm.runtimeMinutes)} ·{' '}
+                {randomFilm.genres.map(genre => genre[locale]).join(' / ')}
+              </p>
+              <p className={styles.randomSummary}>{randomFilm.summary[locale]}</p>
+              <p className={styles.randomLede}>{copy.randomLede}</p>
+              <div className={styles.randomModes} data-tv-rail="random-modes">
+                {([
+                  ['all', copy.randomAll],
+                  ['unwatched', copy.randomUnwatched],
+                  ['short', copy.randomShort],
+                ] as const).map(([mode, label]) => (
+                  <button
+                    key={mode}
+                    type="button"
+                    data-tv-card={`random-mode-${mode}`}
+                    className={`${styles.filterChip} ${randomMode === mode ? styles.filterActive : ''}`}
+                    aria-pressed={randomMode === mode}
+                    onClick={() => chooseRandomMode(mode)}
+                  >
+                    {label}
+                  </button>
+                ))}
+                <span className={styles.randomCount}>{copy.randomCount(randomCandidateCount)}</span>
+              </div>
+              <div className={styles.randomActions} data-tv-rail="random-actions">
+                <button type="button" data-tv-card="random-play" className={styles.primaryButton} onClick={startRandomFilm}>
+                  <span aria-hidden="true"><PlayGlyph /></span>
+                  {copy.randomPlay}
+                </button>
+                <button type="button" data-tv-card="random-again" className={styles.secondaryButton} onClick={() => setRandomFilm(pickRandomFilm(randomMode))}>
+                  <span aria-hidden="true"><ShuffleGlyph /></span>
+                  {copy.randomAgain}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {playingFilm && (
         <div ref={playerRef} className={styles.playerBackdrop} role="dialog" aria-modal="true" tabIndex={-1} aria-label={playingFilm.title[locale]} onPointerMove={() => revealChrome()}>
           <video
@@ -1930,13 +2489,27 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
             onClick={togglePlay}
             onDoubleClick={() => void toggleFullscreen()}
           />
+          {playbackContext.kind === 'channel' && !runtime && !playbackError && (
+            <div className={styles.channelLoading} aria-live="polite">
+              <span className={styles.channelLoadingDot} aria-hidden="true" />
+              <strong>{copy.channelConnecting}</strong>
+              <span>{formatClock(playbackContext.offsetSeconds)} · {copy.channelLive}</span>
+            </div>
+          )}
           <div className={`${styles.playerChrome} ${(!ended && (chromeOn || paused || playbackError) || ended && Boolean(playingPreview)) ? styles.playerChromeOn : ''}`}>
             <div className={styles.playerChromeTop}>
               <div>
                 <strong>{playingFilm.title[locale]}</strong>
-                {'previewType' in playingFilm
-                  ? <span>{locale === 'zh' ? '试播' : 'Preview'}</span>
-                  : <span>{playingFilm.year} · {playingFilm.originalTitle}</span>}
+                {playbackContext.kind === 'channel' ? (
+                  <span className={styles.playerLive}>
+                    <i aria-hidden="true" />
+                    LIVE · CH.{getChannelById(playbackContext.channelId).number} {playbackContext.channelName}
+                  </span>
+                ) : 'previewType' in playingFilm ? (
+                  <span>{locale === 'zh' ? '试播' : 'Preview'}</span>
+                ) : (
+                  <span>{playingFilm.year} · {playingFilm.originalTitle}</span>
+                )}
               </div>
               <button
                 type="button"
@@ -1997,7 +2570,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
               </div>
               <div className={styles.upNextShade} aria-hidden="true" />
               <div className={styles.upNextContent}>
-                <p className={styles.upNextKicker}>{copy.upNext}</p>
+                <p className={styles.upNextKicker}>{playbackChannel ? copy.channelUpNext : copy.upNext}</p>
                 <h2 className={styles.upNextTitle}>{upNextFilm.title[locale]}</h2>
                 <p className={styles.upNextMeta}>
                   {upNextFilm.originalTitle} · {upNextFilm.year} · {copy.runtime(upNextFilm.runtimeMinutes)} ·{' '}
@@ -2009,7 +2582,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
                     ref={nextPlayRef}
                     type="button"
                     className={styles.primaryButton}
-                    onClick={() => startFilm(upNextFilm)}
+                    onClick={startUpNext}
                   >
                     <span aria-hidden="true"><PlayGlyph /></span>
                     {copy.play}

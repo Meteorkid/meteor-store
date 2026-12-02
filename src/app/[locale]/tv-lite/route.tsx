@@ -1,11 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
+import QRCode from 'qrcode';
+import { NextResponse } from 'next/server';
 import { canAccessTv } from '@/lib/tv-access';
-import { getSession } from '@/lib/auth';
+import { getSession, SESSION_COOKIE_NAME, signSession, TV_SESSION_MAX_AGE } from '@/lib/auth';
 import { getSiteUrl } from '@/lib/constants';
 import TvLiteView from '@/components/tv/TvLiteView';
 import { loadPreviewSource, previewMp4Origins } from '@/lib/tv-preview';
+import { createTvPairing, getTvPairing, takeApprovedTvPairing } from '@/lib/tv/pairing';
 
 /**
  * 电视端的纯 HTML 出口。
@@ -49,6 +52,23 @@ export async function GET(
   const { locale: rawLocale } = await params;
   const locale = rawLocale === 'en' ? 'en' : 'zh';
   const errorCode = url.searchParams.get('e') ?? undefined;
+  const pairParam = url.searchParams.get('pair');
+
+  // 手机已经批准了这台电视：在这里换一次正式会话，然后回到干净的登录页。
+  // 先于 getSession 执行，因为电视此时还没有 cookie。
+  const approved = takeApprovedTvPairing(pairParam);
+  if (approved) {
+    const token = await signSession(approved, TV_SESSION_MAX_AGE);
+    const response = NextResponse.redirect(new URL(`${getSiteUrl()}/${locale}/tv-lite`), 303);
+    response.cookies.set(SESSION_COOKIE_NAME, token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      maxAge: TV_SESSION_MAX_AGE,
+      path: '/',
+    });
+    return response;
+  }
 
   // 不用 getTvPageSession 的 React cache：Route Handler 不在组件渲染树里，
   // 直接读一次会话，避免跨请求缓存住登录态。
@@ -56,6 +76,31 @@ export async function GET(
   if (session && !canAccessTv(session)) {
     return new Response('Forbidden', { status: 403 });
   }
+
+  let pairCode: string | undefined;
+  if (!session) {
+    // 没有 pair 参数时先生成一个码，再 303 到带码的地址；后续刷新都复用
+    // 同一个码，直到手机批准或 5 分钟过期。
+    const pairing = getTvPairing(pairParam) ?? createTvPairing();
+    if (pairing.code !== pairParam) {
+      const target = new URL(`${getSiteUrl()}/${locale}/tv-lite`);
+      target.searchParams.set('pair', pairing.code);
+      if (errorCode) target.searchParams.set('e', errorCode);
+      return NextResponse.redirect(target, 303);
+    }
+    pairCode = pairing.code;
+  }
+
+  const pairUrl = pairCode
+    ? `${getSiteUrl()}/${locale}/tv-pair?code=${encodeURIComponent(pairCode)}`
+    : undefined;
+  const pairQr = pairUrl
+    ? await QRCode.toDataURL(pairUrl, {
+        margin: 1,
+        width: 320,
+        color: { dark: '#05060a', light: '#ffffff' },
+      }).catch(() => undefined)
+    : undefined;
 
   const previewEnabled = Boolean(session && loadPreviewSource('endgame'));
   let playerLib = '';
@@ -68,7 +113,16 @@ export async function GET(
     }
   }
   const body = renderToStaticMarkup(
-    <TvLiteView lang={locale} session={session} errorCode={errorCode} previewEnabled={previewEnabled} inlineAssets />,
+    <TvLiteView
+      lang={locale}
+      session={session}
+      errorCode={errorCode}
+      previewEnabled={previewEnabled}
+      inlineAssets
+      pairCode={pairCode}
+      pairUrl={pairUrl}
+      pairQr={pairQr}
+    />,
   );
   const css = readPublic('tv-lite/tv.css');
   const js = escapeScript(readPublic('tv-lite/tv.js'));
@@ -83,6 +137,7 @@ export async function GET(
     '<meta name="color-scheme" content="dark">',
     '<meta name="robots" content="noindex,nofollow">',
     '<title>Meteor TV</title>',
+    pairCode && !errorCode ? '<meta http-equiv="refresh" content="4">' : '',
     `<style>${css}</style>`,
     '</head>',
     '<body>',

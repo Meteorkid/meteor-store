@@ -845,3 +845,116 @@ body {
   font-size: 18px;
   color: rgba(255, 255, 255, 0.55);
 }
+
+/* ---------- 手机扫码登录 ---------- */
+
+.tv-quick {
+  margin: 0 0 18px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+}
+
+.tv-quick-copy {
+  min-width: 0;
+  padding-right: 16px;
+}
+
+.tv-quick-kicker {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #b9aaff;
+}
+
+.tv-quick-lede {
+  margin: 0 0 8px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.tv-quick-code {
+  display: block;
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 32px;
+  line-height: 1.1;
+  letter-spacing: 0.24em;
+  color: #fff;
+}
+
+.tv-quick-url {
+  margin: 6px 0 0;
+  font-family: "SF Mono", Menlo, Consolas, monospace;
+  font-size: 10px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.35);
+  word-break: break-all;
+}
+
+.tv-quick-foot {
+  margin: 7px 0 0;
+  font-size: 10px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.tv-quick-qr {
+  display: block;
+  width: 120px;
+  height: 120px;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: #fff;
+  image-rendering: pixelated;
+}
+
+.tv-login-divider {
+  position: relative;
+  margin: 14px 0 18px;
+  text-align: center;
+}
+
+.tv-login-divider:before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.tv-login-divider span {
+  position: relative;
+  padding: 0 10px;
+  background: #0c0e15;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+@media (max-width: 520px) {
+  .tv-quick {
+    display: block;
+    text-align: center;
+  }
+  .tv-quick-copy {
+    padding-right: 0;
+  }
+  .tv-quick-qr {
+    margin: 14px auto 0;
+  }
+}

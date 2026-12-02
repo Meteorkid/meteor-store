@@ -34,6 +34,9 @@ const ALLOWED_LOGIN_RETURNS = new Set([
 export function normalizeLoginReturn(value: string | null | undefined): string {
   if (typeof value !== 'string' || !value) return '/';
   if (ALLOWED_LOGIN_RETURNS.has(value)) return value;
+  // 手机授权电视扫码登录：只允许 6 位数字码，避免把任意查询参数带回登录页。
+  const tvPairMatch = /^\/tv-pair\?code=\d{6}$/.exec(value);
+  if (tvPairMatch?.[0] === value) return value;
   const admissionsYear = /^\/(?:masters|phd)\?year=(\d{4})(?:&scope=(?:all|mine))?$/.exec(value);
   if (admissionsYear?.[0] === value && Number(admissionsYear[1]) >= 2020 && Number(admissionsYear[1]) <= 2100) return value;
   // 没有显式年份时，第三级作用域仍可回到默认入学年的同一页。

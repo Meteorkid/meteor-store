@@ -15,6 +15,15 @@ describe('normalizeLoginReturn', () => {
   it.each(['/blog/p/', '/blog/p/abc123?next=/admin', '/blog/p/abc/def', `/blog/p/${'a'.repeat(65)}`])('拒绝非法文章回跳：%s', value => {
     expect(normalizeLoginReturn(value)).toBe('/');
   });
+  it('手机授权电视扫码登录后回到带 6 位码的授权页', () => {
+    const value = '/tv-pair?code=123456';
+    expect(normalizeLoginReturn(value)).toBe(value);
+    expect(new URL(buildLoginHref(value), 'https://store.test').searchParams.get('next')).toBe(value);
+  });
+  it.each(['/tv-pair', '/tv-pair?code=12345', '/tv-pair?code=1234567', '/tv-pair?code=abcdef',
+    '/tv-pair?code=123456&next=https://evil.example', '/tv-pair?code=123456#x'])('拒绝不合法的电视授权回跳：%s', (value) => {
+    expect(normalizeLoginReturn(value)).toBe('/');
+  });
   it('听力练习记录页登录后回到记录本，而不是被退回首面', () => {
     const value = '/study/ielts/listening/records';
     expect(normalizeLoginReturn(value)).toBe(value);

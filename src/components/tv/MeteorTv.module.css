@@ -2343,3 +2343,910 @@
   font-variant-numeric: tabular-nums;
   pointer-events: none;
 }
+
+/* ── 电影台 ─────────────────────────────────────────────────────────── */
+
+.channelHeader {
+  padding: clamp(8px, 2vh, 22px) 0 0;
+}
+
+.channelTitle {
+  max-width: 980px;
+  margin: 6px 0 0;
+  font-size: clamp(36px, 3.2vw, 54px);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.channelLede {
+  max-width: 720px;
+  margin: 12px 0 0;
+  color: rgb(255 255 255 / .52);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.channelPicker {
+  display: flex;
+  gap: 12px;
+  margin-top: clamp(16px, 2.6vh, 26px);
+  overflow-x: auto;
+  padding: 12px 10px 16px;
+  scroll-padding-inline: 10px;
+  scrollbar-width: none;
+}
+
+.channelPicker::-webkit-scrollbar,
+.channelScheduleRail::-webkit-scrollbar,
+.liveRail::-webkit-scrollbar,
+.decadeRail::-webkit-scrollbar {
+  display: none;
+}
+
+.channelChip {
+  display: flex;
+  min-width: 248px;
+  flex-direction: column;
+  gap: 5px;
+  border: 0;
+  border-radius: 20px;
+  padding: 16px 18px;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / .09), rgb(255 255 255 / .045));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08);
+  color: rgb(255 255 255 / .58);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.channelChip strong {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -.02em;
+}
+
+.channelChip > span:last-child {
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.channelChipNo {
+  color: rgb(255 255 255 / .42);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .18em;
+}
+
+.channelChipActive {
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / .19), rgb(255 255 255 / .1));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / .22),
+    inset 0 0 0 1px rgb(255 255 255 / .16);
+  color: rgb(255 255 255 / .72);
+}
+
+.channelChip:hover,
+.channelChip:focus-visible {
+  outline: none;
+  background: #fff;
+  color: #000;
+  transform: scale(1.025);
+}
+
+.channelChip:hover strong,
+.channelChip:hover .channelChipNo,
+.channelChip:focus-visible strong,
+.channelChip:focus-visible .channelChipNo {
+  color: #000;
+}
+
+.channelHero {
+  position: relative;
+  min-height: clamp(380px, 42vh, 490px);
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: 30px;
+  background: #08080a;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08), 0 32px 90px rgb(0 0 0 / .46);
+  isolation: isolate;
+}
+
+.channelHeroArt,
+.channelHeroArt img,
+.channelHeroShade {
+  position: absolute;
+  inset: 0;
+}
+
+.channelHeroArt img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  filter: saturate(.92) contrast(1.04);
+  animation: channelArtIn 1.1s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+@keyframes channelArtIn {
+  from { transform: scale(1.035); opacity: .6; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.channelHeroShade {
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / .93) 0%, rgb(0 0 0 / .76) 34%, rgb(0 0 0 / .24) 66%, rgb(0 0 0 / .02) 100%),
+    linear-gradient(0deg, rgb(0 0 0 / .94) 0%, rgb(0 0 0 / .42) 38%, rgb(0 0 0 / .04) 78%);
+}
+
+.channelHeroBody {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  max-width: 900px;
+  min-height: inherit;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(24px, 3.2vw, 44px);
+}
+
+.channelLiveLine {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  color: rgb(255 255 255 / .66);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.liveDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff453a;
+  box-shadow: 0 0 0 4px rgb(255 69 58 / .16);
+  animation: livePulse 2s ease-in-out infinite;
+}
+
+@keyframes livePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .38; }
+}
+
+.channelHeroTitle {
+  margin: 16px 0 0;
+  font-size: clamp(46px, 4.9vw, 86px);
+  font-weight: 700;
+  line-height: .98;
+  letter-spacing: -.05em;
+  text-shadow: 0 2px 30px rgb(0 0 0 / .52);
+  text-wrap: balance;
+}
+
+.channelHeroMeta {
+  margin: 15px 0 0;
+  color: rgb(255 255 255 / .62);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.channelProgress {
+  width: min(420px, 70%);
+  height: 3px;
+  margin-top: 20px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(255 255 255 / .18);
+}
+
+.channelProgress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #fff;
+  transition: width 1s linear;
+}
+
+.channelNextLine {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 0;
+  color: rgb(255 255 255 / .46);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.channelNextLine span {
+  opacity: .5;
+}
+
+.channelActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.channelScheduleRail {
+  grid-auto-columns: minmax(196px, 222px);
+}
+
+.channelProgram {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
+  border: 0;
+  border-radius: 16px;
+  padding: 0;
+  background: transparent;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  scroll-snap-align: start;
+}
+
+.channelProgramTime {
+  color: rgb(255 255 255 / .48);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .06em;
+}
+
+.channelProgramPoster {
+  display: block;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #101014;
+  transition: box-shadow 180ms ease, transform 180ms ease;
+}
+
+.channelProgramPoster img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  filter: saturate(.85);
+}
+
+.channelProgram strong {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.channelProgramMeta {
+  color: rgb(255 255 255 / .36);
+  font-size: 11px;
+}
+
+.channelProgramLive .channelProgramTime {
+  color: #ff6b61;
+}
+
+.channelProgramLive .channelProgramPoster {
+  box-shadow: inset 0 0 0 2px rgb(255 90 80 / .7);
+}
+
+.channelProgram:hover .channelProgramPoster,
+.channelProgram:focus-visible .channelProgramPoster {
+  transform: scale(1.035);
+  box-shadow: 0 0 0 3px #fff, 0 16px 40px rgb(0 0 0 / .6);
+}
+
+.channelProgram:focus-visible {
+  outline: none;
+}
+
+/* ── 官方电视直播目录 ─────────────────────────────────────────────── */
+
+.liveGroup {
+  margin-top: clamp(28px, 4vh, 44px);
+}
+
+.liveGroupHead {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.liveGroupHead h3 {
+  margin: 0;
+  color: rgb(255 255 255 / .68);
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: .04em;
+}
+
+.liveGroupHead span {
+  color: rgb(255 255 255 / .28);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.liveRail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(218px, 258px);
+  gap: 14px;
+  margin-inline: -8px;
+  overflow-x: auto;
+  padding: 12px 8px 20px;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+}
+
+.liveCard {
+  position: relative;
+  display: flex;
+  min-height: 148px;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  overflow: hidden;
+  border-radius: 22px;
+  padding: 18px;
+  background:
+    radial-gradient(120% 100% at 100% 0%, rgb(255 255 255 / .16), transparent 46%),
+    linear-gradient(145deg, var(--live-accent, #333) 0%, #0c0d11 82%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12);
+  color: #fff;
+  text-decoration: none;
+  scroll-snap-align: start;
+  transition: transform 200ms cubic-bezier(.2, .8, .2, 1), box-shadow 200ms ease;
+}
+
+.liveCard::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(0deg, rgb(0 0 0 / .5), transparent 58%);
+  content: '';
+  pointer-events: none;
+}
+
+.liveCard > * {
+  position: relative;
+  z-index: 1;
+}
+
+.liveCardMark {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -.05em;
+  opacity: .92;
+}
+
+.liveCard strong {
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -.02em;
+}
+
+.liveCardNote {
+  color: rgb(255 255 255 / .56);
+  font-size: 11px;
+}
+
+.liveCardAction {
+  color: rgb(255 255 255 / .62);
+  font-size: 11px;
+  font-weight: 550;
+}
+
+.liveCard:hover,
+.liveCard:focus-visible {
+  outline: none;
+  transform: scale(1.035);
+  box-shadow: 0 0 0 3px #fff, 0 22px 56px rgb(0 0 0 / .6);
+}
+
+/* ── 年代索引 ─────────────────────────────────────────────────────── */
+
+.decadeBlock {
+  margin-top: clamp(8px, 2vh, 18px);
+}
+
+.decadeHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.decadeHead h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -.01em;
+}
+
+.decadeHead span {
+  color: rgb(255 255 255 / .36);
+  font-size: 11px;
+}
+
+.decadeRail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(128px, 156px);
+  gap: 10px;
+  margin-inline: -8px;
+  overflow-x: auto;
+  padding: 12px 8px 14px;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+}
+
+.decadeCard {
+  display: flex;
+  min-height: 92px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 4px;
+  border: 0;
+  border-radius: 16px;
+  padding: 14px;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / .075), rgb(255 255 255 / .035));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .07);
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  scroll-snap-align: start;
+  transition: background-color 160ms ease, transform 160ms ease, color 160ms ease;
+}
+
+.decadeCard strong {
+  font-size: 24px;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -.04em;
+}
+
+.decadeCard span {
+  color: rgb(255 255 255 / .4);
+  font-size: 10px;
+}
+
+.decadeCardActive {
+  background: rgb(255 255 255 / .16);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .2);
+}
+
+.decadeCard:hover,
+.decadeCard:focus-visible {
+  outline: none;
+  background: #fff;
+  color: #000;
+  transform: scale(1.045);
+}
+
+.decadeCard:hover span,
+.decadeCard:focus-visible span {
+  color: rgb(0 0 0 / .48);
+}
+
+/* ── 随便放一部 ───────────────────────────────────────────────────── */
+
+.randomBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: clamp(18px, 4vw, 56px);
+  background: rgb(0 0 0 / .78);
+  -webkit-backdrop-filter: blur(22px) saturate(1.2);
+  backdrop-filter: blur(22px) saturate(1.2);
+  animation: randomFadeIn 220ms ease both;
+}
+
+@keyframes randomFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.randomSheet {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(190px, 280px) minmax(0, 1fr);
+  width: min(1020px, 92vw);
+  max-height: min(760px, 86vh);
+  overflow: auto;
+  border-radius: 30px;
+  background:
+    radial-gradient(120% 100% at 0% 0%, rgb(255 255 255 / .14), transparent 46%),
+    linear-gradient(155deg, #191a20 0%, #0b0c10 72%);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / .14),
+    0 44px 120px rgb(0 0 0 / .8);
+  animation: randomSheetIn 320ms cubic-bezier(.16, 1, .3, 1) both;
+}
+
+@keyframes randomSheetIn {
+  from { opacity: 0; transform: translate3d(0, 22px, 0) scale(.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.randomPosterWrap {
+  min-height: 100%;
+  padding: 18px;
+}
+
+.randomPoster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 580px;
+  border-radius: 18px;
+  object-fit: cover;
+  background: #111;
+}
+
+.randomBody {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(34px, 5vw, 66px) clamp(24px, 4vw, 58px) clamp(28px, 4vw, 48px) 0;
+}
+
+.randomTitle {
+  margin: 10px 0 0;
+  font-size: clamp(38px, 4.4vw, 64px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.05em;
+  text-wrap: balance;
+}
+
+.randomMeta {
+  margin: 13px 0 0;
+  color: rgb(255 255 255 / .48);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.randomSummary {
+  display: -webkit-box;
+  max-width: 560px;
+  margin: 18px 0 0;
+  overflow: hidden;
+  color: rgb(255 255 255 / .72);
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.randomLede {
+  margin: 16px 0 0;
+  color: rgb(255 255 255 / .36);
+  font-size: 12px;
+}
+
+.randomModes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.randomCount {
+  margin-left: auto;
+  color: rgb(255 255 255 / .32);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.randomActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* ── 待机放映室 ───────────────────────────────────────────────────── */
+
+.screensaver {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  overflow: hidden;
+  background: #000;
+  animation: screensaverIn 900ms cubic-bezier(.2, .7, .2, 1) both;
+}
+
+@keyframes screensaverIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.screensaverWall {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 6px;
+  opacity: .68;
+  filter: saturate(.62) brightness(.82) blur(1px);
+  animation: screensaverWallDrift 42s ease-in-out infinite alternate;
+}
+
+.screensaverStill {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: screensaverStillIn 2.4s cubic-bezier(.2, .7, .2, 1) both;
+  animation-delay: calc(var(--still-index, 0) * 120ms);
+}
+
+@keyframes screensaverStillIn {
+  from { opacity: 0; transform: scale(1.04); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes screensaverWallDrift {
+  from { transform: scale(1.02) translate3d(-.6%, -.4%, 0); }
+  to { transform: scale(1.08) translate3d(.6%, .4%, 0); }
+}
+
+.screensaverShade {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(80% 80% at 50% 50%, rgb(0 0 0 / .1) 0%, rgb(0 0 0 / .58) 100%),
+    linear-gradient(0deg, rgb(0 0 0 / .72), transparent 58%);
+}
+
+.screensaverCopy {
+  position: absolute;
+  z-index: 2;
+  bottom: clamp(40px, 7vh, 88px);
+  left: clamp(28px, 5vw, 84px);
+  max-width: 860px;
+}
+
+.screensaverKicker {
+  margin: 0;
+  color: rgb(255 255 255 / .52);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .3em;
+}
+
+.screensaverClock {
+  display: block;
+  margin-top: 8px;
+  font-size: clamp(84px, 11vw, 168px);
+  font-weight: 200;
+  line-height: .9;
+  letter-spacing: -.07em;
+  font-variant-numeric: tabular-nums;
+}
+
+.screensaverNow {
+  margin: 18px 0 0;
+  color: rgb(255 255 255 / .78);
+  font-size: 14px;
+}
+
+.screensaverHint {
+  margin: 12px 0 0;
+  color: rgb(255 255 255 / .46);
+  font-size: 12px;
+  letter-spacing: .04em;
+}
+
+/* 播放器里的直播状态，别和普通试播混在一起。 */
+.playerHeading .playerLive {
+  color: #ff6b61;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: .08em;
+}
+
+.playerLive i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: #ff453a;
+  box-shadow: 0 0 0 3px rgb(255 69 58 / .16);
+  animation: livePulse 2s ease-in-out infinite;
+}
+
+@media (max-width: 980px) {
+  .channelHero {
+    min-height: 470px;
+    border-radius: 22px;
+  }
+
+  .channelHeroBody {
+    padding: 26px;
+  }
+
+  .randomSheet {
+    grid-template-columns: 170px minmax(0, 1fr);
+    width: 94vw;
+  }
+
+  .randomBody {
+    padding: 28px 24px 24px 0;
+  }
+}
+
+@media (max-width: 680px) {
+  .channelPicker {
+    margin-inline: -10px;
+  }
+
+  .channelChip {
+    min-width: 210px;
+  }
+
+  .channelHero {
+    min-height: 430px;
+  }
+
+  .channelHeroTitle {
+    font-size: 38px;
+  }
+
+  .channelProgress {
+    width: 82%;
+  }
+
+  .channelProgram {
+    min-width: 180px;
+  }
+
+  .liveRail {
+    grid-auto-columns: minmax(190px, 74vw);
+  }
+
+  .randomBackdrop {
+    padding: 12px;
+  }
+
+  .randomSheet {
+    display: block;
+    max-height: 88vh;
+    border-radius: 22px;
+  }
+
+  .randomPosterWrap {
+    height: 210px;
+    padding: 12px 12px 0;
+  }
+
+  .randomPoster {
+    height: 100%;
+    object-position: center 22%;
+  }
+
+  .randomBody {
+    padding: 20px;
+  }
+
+  .randomTitle {
+    font-size: 34px;
+  }
+
+  .screensaverWall {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 3px;
+  }
+
+  .screensaverCopy {
+    right: 22px;
+    bottom: 30px;
+    left: 22px;
+  }
+
+  .screensaverClock {
+    font-size: 86px;
+  }
+}
+
+@media (max-height: 640px) {
+  .channelHero {
+    min-height: 360px;
+  }
+
+  .channelHeroBody {
+    padding: 22px;
+  }
+
+  .channelHeroTitle {
+    font-size: clamp(34px, 4vw, 52px);
+  }
+
+  .channelHeroMeta {
+    margin-top: 8px;
+    font-size: 12px;
+  }
+
+  .channelProgress {
+    margin-top: 12px;
+  }
+
+  .channelActions {
+    margin-top: 14px;
+  }
+
+  .screensaverCopy {
+    bottom: 28px;
+  }
+
+  .screensaverClock {
+    font-size: 80px;
+  }
+}
+
+/* 主视觉按钮里的洗牌图标：和文字共用同一套描边色。 */
+.shuffleGlyph {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 频道切入 archive.org 片源时，元数据可能要比封面慢几秒。 */
+.channelLoading {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / .58);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12);
+  color: rgb(255 255 255 / .72);
+  font-size: 12px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.channelLoading strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+.channelLoadingDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff453a;
+  box-shadow: 0 0 0 4px rgb(255 69 58 / .14);
+  animation: livePulse 1.4s ease-in-out infinite;
+}
