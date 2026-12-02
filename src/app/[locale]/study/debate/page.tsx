@@ -73,6 +73,7 @@ export default async function DebateLibraryPage({ params }: { params: Promise<{ 
     topic: entry.topic[typedLocale],
     event: entry.event[typedLocale],
     side: entry.side[typedLocale],
+    speaker: entry.speaker[typedLocale],
     duration: entry.duration,
     summary: typedLocale === 'en' ? entry.summaryEn : entry.summary,
     segments: entry.segments.length,

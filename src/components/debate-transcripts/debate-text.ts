@@ -9,16 +9,18 @@ export type DebateLocale = 'zh' | 'en';
 
 export const debateText = {
   zh: {
-    metaTitle: '辩论双语文稿 · 詹青云辩论发言',
+    metaTitle: '辩论双语文稿 · 华语辩手完整发言',
     metaDescription:
-      '把值得反复读的辩论结辩与决赛发言按现场视频逐句校订，再逐段译成英文。中文原声与英文对照，附译注、重点表达与学习提示。',
+      '收录詹青云、席瑞、熊浩、庞颖、黄执中的辩论结辩、决赛发言与完整单段发言，按现场视频逐句校订并逐段译成英文，附译注、重点表达与学习提示。',
     eyebrow: 'BILINGUAL DEBATE TRANSCRIPTS',
     title: '辩论双语文稿',
     description:
-      '把值得反复读的辩论结辩、决赛发言与完整单段发言，按现场视频逐句校订，再逐段译成英文。删去口头填充与重复，保留论证原意与语气；中文以画面字幕校对，英文以意译为主，典故与译法另附说明。',
+      '收录詹青云、席瑞、熊浩、庞颖、黄执中的辩论结辩、决赛发言与完整单段发言，按现场视频逐句校订，再逐段译成英文。删去口头填充与重复，保留论证原意与语气；中文以画面字幕校对，英文以意译为主，典故与译法另附说明。',
     library: '文稿库',
     libraryCount: (count: number) => `${count} 篇 · 按年份升序`,
-    collectionNote: '收录 2014–2026 四十四场完整发言：三十六场结辩/总结陈词、一场冠军争夺战发言、一场三辩陈词、一场答辩、五场《奇葩说》完整发言（队长选拔赛、魔王驾到赛、救画还是救猫、复活最爱的人、妈妈是超人）；来源覆盖华语辩论世界杯、华语辩坛老友赛、国际华语辩论邀请赛与《奇葩说》。',
+    collectionNote: '按辩手收录 2014–2026 完整发言，覆盖华语辩论世界杯、华语辩坛老友赛、国际华语辩论邀请赛与《奇葩说》；可按辩手、年份筛选，也可搜索标题、辩题与赛事。',
+    filterSpeaker: '辩手',
+    allSpeakers: '全部辩手',
     filterYear: '年份',
     allYears: '全部',
     searchLabel: '搜索文稿',
@@ -59,16 +61,18 @@ export const debateText = {
       '文本据公开视频校订整理，仅供学习与研究；著作权归原作者及赛事主办方所有。',
   },
   en: {
-    metaTitle: 'Bilingual Debate Transcripts · Zhan Qingyun’s Debate Speeches',
+    metaTitle: 'Bilingual Debate Transcripts · Complete Speeches by Chinese Debaters',
     metaDescription:
-      'Closing speeches and final-round addresses worth rereading, edited from the recording and translated paragraph by paragraph into English, with notes on allusions, key phrases and rhetorical moves.',
+      'Complete closing and final-round speeches by Zhan Qingyun, Xi Rui, Xiong Hao, Pang Ying and Huang Zhizhong, edited from the recordings and translated paragraph by paragraph into English, with notes on allusions, key phrases and rhetorical moves.',
     eyebrow: 'BILINGUAL DEBATE TRANSCRIPTS',
     title: 'Bilingual Debate Transcripts',
     description:
-      'Closing speeches, final-round addresses and complete single speeches worth rereading, edited from the recording and translated paragraph by paragraph into English. Verbal fillers and repetitions are removed; the argument and tone are kept. The Chinese is checked against the broadcast subtitles; the English translates for sense, with notes on allusions and phrasing.',
+      'Complete closing and final-round speeches by Zhan Qingyun, Xi Rui, Xiong Hao, Pang Ying and Huang Zhizhong, edited from the recordings and translated paragraph by paragraph into English. Verbal fillers and repetitions are removed; the argument and tone are kept. The Chinese is checked against the broadcast subtitles; the English translates for sense, with notes on allusions and phrasing.',
     library: 'Library',
     libraryCount: (count: number) => `${count} speeches · chronological`,
-    collectionNote: 'Forty-four complete speeches from 2014 to 2026: thirty-six closing or summary speeches, one championship-round address, one third-speaker speech, one reply speech and five full I Can I BB speeches (the captain-selection round, the guest-star match, painting-versus-cat, reviving a loved one and “Mum Is a Superhero”), drawn from the Chinese Debate World Cup, the Chinese Debate Friends Tournament, the International Chinese Debate Invitational and I Can I BB.',
+    collectionNote: 'Complete speeches from 2014 to 2026, organized by speaker and drawn from the Chinese Debate World Cup, the Chinese Debate Friends Tournament, the International Chinese Debate Invitational and I Can I BB. Filter by speaker or year, or search by title, motion and tournament.',
+    filterSpeaker: 'Speaker',
+    allSpeakers: 'All speakers',
     filterYear: 'Year',
     allYears: 'All',
     searchLabel: 'Search transcripts',

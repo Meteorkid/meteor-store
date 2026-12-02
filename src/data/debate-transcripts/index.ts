@@ -43,6 +43,10 @@ import { girlhoodSuccess2026 } from './2026-girlhood-success';
 import { newDebate2026 } from './2026-new-debate';
 import { situationship2026 } from './2026-situationship';
 import { growthPain2026 } from './2026-growth-pain';
+import { huangChihChungTranscripts } from './huang-chih-chung';
+import { xiRuiTranscripts } from './xi-rui';
+import { xiongHaoTranscripts } from './xiong-hao';
+import { pangYingTranscripts } from './pang-ying';
 
 /**
  * 随代码上线的辩论双语文稿。
@@ -99,4 +103,8 @@ export const debateTranscripts: DebateTranscript[] = [
   newDebate2026,
   situationship2026,
   growthPain2026,
+  ...huangChihChungTranscripts,
+  ...xiRuiTranscripts,
+  ...xiongHaoTranscripts,
+  ...pangYingTranscripts,
 ];
