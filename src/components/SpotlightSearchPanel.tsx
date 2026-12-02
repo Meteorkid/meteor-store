@@ -1,5 +1,6 @@
 'use client';
 
+import ProductLogo from './ProductLogo';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from '@/i18n/navigation';
 import { useLocale, useTranslations } from 'next-intl';
@@ -443,6 +444,7 @@ export default function SpotlightSearchPanel({ onClose }: { onClose: (restoreFoc
           ${active ? 'bg-purple-500/20 border-l-2 border-purple-400 pl-[18px]' : 'border-l-2 border-transparent hover:bg-white/[0.04]'}
           ${!isEmpty ? 'animate-search-result-in' : ''}`}>
         <span className="min-w-0 flex items-center gap-3">
+          <ProductLogo src={entry.logo} size={24} />
           <span className="min-w-0">
             <span className="flex items-center gap-1.5">
               {isEmpty ? (

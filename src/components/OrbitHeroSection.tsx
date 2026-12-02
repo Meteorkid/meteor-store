@@ -7,6 +7,7 @@ import { orbitProductGroups, type OrbitPlanetId } from '@/data/orbit-products';
 import { Link } from '@/i18n/navigation';
 import { useReducedMotion } from '@/lib/motion';
 import { DEFAULT_ORBIT_SPEED, orbitSpeedForSlider, orbitSpeedSliderPosition } from './orbit/orbit-motion';
+import ProductLogo from './ProductLogo';
 import styles from './OrbitHeroSection.module.css';
 
 const OrbitScene = dynamic(() => import('./orbit/OrbitScene'));
@@ -15,6 +16,7 @@ export interface OrbitProduct {
   id: string;
   name: string;
   tagline: string;
+  logo?: string;
 }
 
 export default function OrbitHeroSection({ products }: { products: readonly OrbitProduct[] }) {
@@ -151,7 +153,7 @@ export default function OrbitHeroSection({ products }: { products: readonly Orbi
               {selectedPlanet && !english && <>{' '}<span className={styles.originalName} lang="en">{selectedPlanet.originalName}</span></>}
             </h2>
             {selected
-              ? <p><strong>{selected.name}</strong> <span>{selected.tagline}</span></p>
+              ? <p className="flex items-center gap-2"><ProductLogo src={selected.logo} size={20} /><span><strong>{selected.name}</strong> {selected.tagline}</span></p>
               : <p>{english ? `${planets.length} planets · ${products.length} products` : `${planets.length} 颗行星 · ${products.length} 款产品`}</p>}
           </div>
           <div className={styles.actions}>
@@ -173,7 +175,7 @@ export default function OrbitHeroSection({ products }: { products: readonly Orbi
                       setSelection({ planetId: planet.id, productId: product.id });
                       closeCatalogue();
                     }}>
-                      <span>{product.name}</span><small>{planet.name}</small>
+                      <span className="flex items-center gap-2"><ProductLogo src={product.logo} size={20} />{product.name}</span><small>{planet.name}</small>
                     </button>
                   </li>
                 )))}
@@ -188,7 +190,7 @@ export default function OrbitHeroSection({ products }: { products: readonly Orbi
               {selectedPlanet.products.map(product => (
                 <button key={product.id} type="button" aria-pressed={selected?.id === product.id}
                   onClick={() => setSelection({ planetId: selectedPlanet.id, productId: product.id })}>
-                  {product.name}
+                  <span className="inline-flex items-center gap-1.5"><ProductLogo src={product.logo} size={18} />{product.name}</span>
                 </button>
               ))}
             </div>

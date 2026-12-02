@@ -1,5 +1,6 @@
 import { existsSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
+import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
 import { products } from '../products';
 
@@ -17,6 +18,17 @@ const publicPath = (url: string) => resolve(process.cwd(), 'public', url.replace
 const withMedia = products.filter((product) => product.media);
 
 describe('产品页媒体', () => {
+  it('每款产品有独立的方形 WebP 图标', async () => {
+    for (const product of products) {
+      const logo = `/products/${product.id}/logo.webp`;
+      expect(product.logo).toBe(logo);
+      const image = await sharp(publicPath(logo)).metadata();
+      expect(image.format).toBe('webp');
+      expect(image.width).toBe(192);
+      expect(image.height).toBe(192);
+    }
+  });
+
   it('每款产品都有封面，且至少有宣传片或一张界面实景', () => {
     expect(withMedia.length).toBe(products.length);
     for (const product of withMedia) {

@@ -2,6 +2,7 @@ import { LocalizedProduct } from '@/data/products';
 import { MANSION_NAMES } from '@/data/celestial';
 import { SHOW_PRICING } from '@/lib/constants';
 import ProductVisual from '@/components/ProductVisual';
+import ProductLogo from '@/components/ProductLogo';
 import TransitionLink from '@/components/TransitionLink';
 import { getTranslations } from 'next-intl/server';
 import { hasLimitedFreeLicense } from '@/lib/software-licenses/offers';
@@ -75,9 +76,12 @@ export default async function ProductCard({
 
       <div className="relative px-3 pb-3 pt-5">
         {/* Title */}
-        <div className="mb-2 min-w-0">
-          <h3 className="text-xl font-bold text-white" style={{ viewTransitionName: `product-title-${product.id}` }}>{product.name}</h3>
-          <p className="mt-1 text-sm text-gray-400">{product.tagline}</p>
+        <div className="mb-2 flex min-w-0 items-start gap-3">
+          <ProductLogo src={product.logo} />
+          <div className="min-w-0">
+            <h3 className="break-words text-xl font-bold text-white" style={{ viewTransitionName: `product-title-${product.id}` }}>{product.name}</h3>
+            <p className="mt-1 text-sm text-gray-400">{product.tagline}</p>
+          </div>
         </div>
 
         <div className="mb-4 flex flex-wrap gap-2">

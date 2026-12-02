@@ -45,10 +45,11 @@ export default async function Home({
   setRequestLocale(locale);
   const language = locale === 'en' ? 'en' : 'zh';
   const freeLicenseOffers = currentFreeLicenseOffers(language);
-  const orbitProducts = products.map(({ id, name, tagline }) => ({
+  const orbitProducts = products.map(({ id, name, tagline, logo }) => ({
     id,
     name: name[language],
     tagline: tagline[language],
+    logo,
   }));
 
   return (

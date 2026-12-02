@@ -1,3 +1,4 @@
+import ProductLogo from '@/components/ProductLogo';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { getSession } from '@/lib/auth';
 import { getUserEntitlementSummary } from '@/lib/entitlements';
@@ -111,19 +112,22 @@ export default async function MyAppsPage({ params }: MyAppsPageProps) {
                 return (
                   <li
                     key={e.productId}
-                    className="glass-card flex items-center justify-between rounded-2xl p-5"
+                    className="glass-card flex items-center justify-between gap-3 rounded-2xl p-5"
                   >
-                    <div>
-                      <h2 className="text-lg font-semibold text-white">{e.productName}</h2>
-                      <p className="mt-1 text-sm text-white/50">
-                        {/* Pass 的档位由 passPlanId 本地化渲染，
-                            planName 里不再塞中文，否则英文站会冒出「年付」 */}
-                        {e.viaPass && e.passPlanId
-                          ? `${e.planName} · ${passPlanLabels[e.passPlanId]}`
-                          : e.planName}
-                        {!e.viaPass && e.billingPeriod === 'annual' ? ' · ' + t('annual') : ''}
-                        {e.expiresAt ? ' · ' + t('passExpires', { date: formatExpiry(e.expiresAt) }) : ''}
-                      </p>
+                    <div className="flex min-w-0 items-start gap-3">
+                      <ProductLogo src={product.logo} />
+                      <div className="min-w-0">
+                        <h2 className="text-lg font-semibold text-white">{e.productName}</h2>
+                        <p className="mt-1 text-sm text-white/50">
+                          {/* Pass 的档位由 passPlanId 本地化渲染，
+                              planName 里不再塞中文，否则英文站会冒出「年付」 */}
+                          {e.viaPass && e.passPlanId
+                            ? `${e.planName} · ${passPlanLabels[e.passPlanId]}`
+                            : e.planName}
+                          {!e.viaPass && e.billingPeriod === 'annual' ? ' · ' + t('annual') : ''}
+                          {e.expiresAt ? ' · ' + t('passExpires', { date: formatExpiry(e.expiresAt) }) : ''}
+                        </p>
+                      </div>
                     </div>
                     <Link
                       href={access.href}

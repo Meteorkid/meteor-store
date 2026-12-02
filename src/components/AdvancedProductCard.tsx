@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { LocalizedProduct } from '@/data/products';
 import { SHOW_PRICING, categoryColors, categoryLabels, categoryLabelsEn } from '@/lib/constants';
 import ProductVisual from './ProductVisual';
+import ProductLogo from './ProductLogo';
 import TransitionLink from './TransitionLink';
 
 interface AdvancedProductCardProps {
@@ -78,14 +79,15 @@ export default function AdvancedProductCard({ product, freeLifetimeClaim = false
           </div>
 
           {/* Title */}
-          <h3 className="text-lg font-semibold text-white mb-1.5 group-hover:text-primary transition-colors" style={{ viewTransitionName: `product-title-${product.id}` }}>
-            {product.name}
-          </h3>
-
-          {/* Tagline */}
-          <p className="text-sm text-white/60 mb-4 line-clamp-2 leading-relaxed">
-            {product.tagline}
-          </p>
+          <div className="mb-4 flex items-start gap-3">
+            <ProductLogo src={product.logo} />
+            <div className="min-w-0">
+              <h3 className="mb-1.5 break-words text-lg font-semibold text-white transition-colors group-hover:text-primary" style={{ viewTransitionName: `product-title-${product.id}` }}>
+                {product.name}
+              </h3>
+              <p className="line-clamp-2 text-sm leading-relaxed text-white/60">{product.tagline}</p>
+            </div>
+          </div>
 
           {/* Price + CTA row */}
           <div className="flex items-center justify-between">

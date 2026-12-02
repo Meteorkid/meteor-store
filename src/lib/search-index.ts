@@ -19,6 +19,7 @@ export interface SearchEntry {
   id: string;
   title: string;
   subtitle?: string;
+  logo?: string;
   group: SearchGroup;
   href: string;
   /** 参与匹配的全部文本（小写） */
@@ -174,6 +175,7 @@ export function buildIndex(locale: Locale): SearchEntry[] {
         : (locale === 'zh' ? '全屏应用 · 直接使用' : 'Full-screen app · No sign-in required'),
       group: '产品',
       href: app.href,
+      logo: product.logo,
       directQueries,
       keywords: [product.id, product.name, product.tagline, ...product.keywords, ...directQueries].join(' ').toLowerCase(),
     })];
@@ -185,6 +187,7 @@ export function buildIndex(locale: Locale): SearchEntry[] {
       subtitle: p.tagline,
       group: '产品',
       href: `/products/${p.id}`,
+      logo: p.logo,
       // `p.keywords` 是产品数据里的检索词（如 XIsland 的 `Claude Code hooks`）。
       // 不并进来，用户搜「hooks」在站内搜不到这款产品 —— 名称、标语和特性列表
       // 里都没有这个词，只有集成表里有，而那张表不进索引。

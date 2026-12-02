@@ -4,6 +4,7 @@ import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import ProductLogo from '@/components/ProductLogo';
 import { products, localizeProduct } from '@/data/products';
 import type { Locale } from '@/i18n/routing';
 
@@ -31,52 +32,6 @@ const languageColors: Record<string, string> = {
   'C++': '#f34b7d',
   Rust: '#DEA584',
 };
-
-const glyphPaths: Record<string, React.ReactNode> = {
-  omnicrawl: (
-    <>
-      <circle cx="12" cy="12" r="3" />
-      <path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8" />
-    </>
-  ),
-  'selection-translator': (
-    <>
-      <path d="M4 6h8M8 6v8M6 14h4M13 8h7M16.5 8v10M14 18h5" />
-    </>
-  ),
-  'claude-phone-control': (
-    <>
-      <rect x="7" y="3" width="10" height="18" rx="2.5" />
-      <path d="M10.5 6.5h3M12 18h.01" />
-    </>
-  ),
-  'chakra-visualizer': (
-    <>
-      <path d="M12 3v9l7 4M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z" />
-    </>
-  ),
-  'cursor-source-analyzer': (
-    <>
-      <path d="m9 8-4 4 4 4M15 8l4 4-4 4M13 5l-2 14" />
-    </>
-  ),
-  maclike: (
-    <>
-      <rect x="3" y="4" width="18" height="12" rx="2" />
-      <path d="M8 20h8M12 16v4M7 9h4M7 12h7" />
-    </>
-  ),
-};
-
-function ProjectGlyph({ id }: { id: string }) {
-  return (
-    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-emerald-200/80">
-      <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        {glyphPaths[id] ?? <path d="m8 6-5 6 5 6M16 6l5 6-5 6" />}
-      </svg>
-    </span>
-  );
-}
 
 const projectMeta: Record<string, { language: string; descKey?: string }> = {
   maclike: { language: 'C#' },
@@ -137,7 +92,7 @@ export default async function OpenSourcePage({
                 >
                   <div>
                     <div className="mb-2.5 flex items-center gap-3">
-                      <ProjectGlyph id={product.id} />
+                      <ProductLogo src={product.logo} size={32} />
                       <h2 className="text-base font-semibold text-white transition-colors group-hover:text-emerald-300">
                         {product.name}
                       </h2>

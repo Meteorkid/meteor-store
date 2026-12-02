@@ -1,3 +1,4 @@
+import ProductLogo from '@/components/ProductLogo';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { and, eq, or } from 'drizzle-orm';
@@ -143,7 +144,10 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
 
         <section className="mb-12 mt-3 grid items-center gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
           <div>
-            <h1 className="text-4xl font-bold tracking-tight text-white md:text-5xl" style={{ viewTransitionName: `product-title-${product.id}` }}>{product.name}</h1>
+            <div className="flex items-center gap-3 sm:gap-4">
+              <ProductLogo src={product.logo} size={52} />
+              <h1 className="min-w-0 break-words text-4xl font-bold tracking-tight text-white md:text-5xl" style={{ viewTransitionName: `product-title-${product.id}` }}>{product.name}</h1>
+            </div>
             <p className="mt-2 text-base text-violet-200">{product.tagline}</p>
             <p className="mt-3 max-w-xl text-[15px] leading-7 text-gray-400">{product.description}</p>
             <div className="mt-6 flex flex-wrap gap-2.5">

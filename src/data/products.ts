@@ -95,6 +95,7 @@ export interface Product {
   downloads?: DownloadLink[];
   category: 'ai' | 'developer' | 'design' | 'utility';
   icon: string;
+  logo?: string;
   gradient: string;
   platforms: string[];
   /**
@@ -177,6 +178,7 @@ export interface LocalizedProduct {
   downloads?: LocalizedDownloadLink[];
   category: 'ai' | 'developer' | 'design' | 'utility';
   icon: string;
+  logo?: string;
   gradient: string;
   platforms: string[];
   /**
@@ -280,6 +282,7 @@ export const products: Product[] = [
     ],
     category: 'developer',
     icon: '🕷️',
+    logo: '/products/omnicrawl/logo.webp',
     gradient: 'from-purple-500 to-pink-500',
     platforms: ['Python', 'CLI', 'API'],
     media: {
@@ -350,6 +353,7 @@ export const products: Product[] = [
     github: 'https://github.com/Meteorkid/ex-memory',
     category: 'ai',
     icon: '🪞',
+    logo: '/products/ex-memory/logo.webp',
     gradient: 'from-red-500 to-orange-500',
     platforms: ['Web'],
     media: {
@@ -432,6 +436,7 @@ export const products: Product[] = [
     github: 'https://github.com/Meteorkid/skeleton-anatomy',
     category: 'design',
     icon: '🦴',
+    logo: '/products/skeleton-anatomy/logo.webp',
     gradient: 'from-gray-500 to-blue-500',
     platforms: ['Web', '3D', 'Mobile'],
     media: {
@@ -514,6 +519,7 @@ export const products: Product[] = [
     github: 'https://github.com/Meteorkid/ui-design-system',
     category: 'design',
     icon: '🎨',
+    logo: '/products/ui-design-system/logo.webp',
     gradient: 'from-blue-500 to-cyan-500',
     platforms: ['AI Agent', 'Design', 'CLI'],
     media: {
@@ -564,6 +570,7 @@ export const products: Product[] = [
     ],
     category: 'developer',
     icon: '📊',
+    logo: '/products/statux/logo.webp',
     gradient: 'from-green-500 to-emerald-500',
     platforms: ['macOS', 'iTerm2', 'CLI'],
     media: {
@@ -706,6 +713,7 @@ export const products: Product[] = [
     ],
     category: 'developer',
     icon: '🏝️',
+    logo: '/products/xisland/logo.webp',
     gradient: 'from-indigo-500 to-purple-500',
     platforms: ['macOS', 'Menu Bar', 'AI Agent'],
     media: {
@@ -769,6 +777,7 @@ export const products: Product[] = [
     github: 'https://github.com/Meteorkid/Tollow',
     category: 'utility',
     icon: '📈',
+    logo: '/products/tollow/logo.webp',
     gradient: 'from-yellow-500 to-orange-500',
     platforms: ['Web', 'Typing', 'Analytics'],
     media: {
@@ -848,6 +857,7 @@ export const products: Product[] = [
     ],
     category: 'utility',
     icon: '📱',
+    logo: '/products/xnook/logo.webp',
     gradient: 'from-pink-500 to-rose-500',
     platforms: ['macOS', 'Windows', 'Utility'],
     media: {
@@ -910,6 +920,7 @@ export const products: Product[] = [
     license: 'mit',
     category: 'utility',
     icon: '🌀',
+    logo: '/products/chakra-visualizer/logo.webp',
     gradient: 'from-cyan-500 to-blue-500',
     platforms: ['Web', 'WebGL', 'Camera'],
     media: {
@@ -957,6 +968,7 @@ export const products: Product[] = [
     github: 'https://github.com/Meteorkid/floatlight',
     category: 'utility',
     icon: '🌊',
+    logo: '/products/webgl-fluid-sim/logo.webp',
     gradient: 'from-sky-500 to-indigo-500',
     platforms: ['Web', 'WebGL', 'Mobile'],
     media: {
@@ -1004,6 +1016,7 @@ export const products: Product[] = [
     license: 'mit',
     category: 'developer',
     icon: '📲',
+    logo: '/products/claude-phone-control/logo.webp',
     gradient: 'from-emerald-500 to-teal-500',
     platforms: ['macOS', 'Windows', 'Mobile'],
     media: {
@@ -1046,6 +1059,7 @@ export const products: Product[] = [
     license: 'mit',
     category: 'developer',
     icon: '🔬',
+    logo: '/products/cursor-source-analyzer/logo.webp',
     gradient: 'from-amber-500 to-orange-500',
     platforms: ['Web', 'React', 'TypeScript'],
     media: {
@@ -1120,6 +1134,7 @@ export const products: Product[] = [
     ],
     category: 'utility',
     icon: '🎧',
+    logo: '/products/duocast/logo.webp',
     gradient: 'from-cyan-500 to-blue-500',
     platforms: ['macOS 14.2+', 'Apple Silicon', 'Windows'],
     macBundleName: 'DuoCast.app',
@@ -1163,6 +1178,7 @@ export const products: Product[] = [
     }],
     category: 'utility',
     icon: '🪟',
+    logo: '/products/maclike/logo.webp',
     gradient: 'from-blue-500 to-cyan-500',
     platforms: ['Windows'],
     media: {
@@ -1197,6 +1213,7 @@ export const products: Product[] = [
     }],
     category: 'utility',
     icon: '🌐',
+    logo: '/products/selection-translator/logo.webp',
     gradient: 'from-teal-500 to-emerald-500',
     platforms: ['macOS', 'Apple Silicon'],
     media: {
@@ -1253,6 +1270,7 @@ export function localizeProduct(product: Product, locale: Locale): LocalizedProd
     })),
     category: product.category,
     icon: product.icon,
+    logo: product.logo,
     gradient: product.gradient,
     platforms: product.platforms,
     macBundleName: product.macBundleName,
