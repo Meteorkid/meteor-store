@@ -54,7 +54,7 @@ export default async function PricingPage({
           description={t('description', { count: productLineIds.length })}
         />
 
-        <div className="mx-auto w-full max-w-7xl px-4 py-12 md:py-16">
+        <div className="mx-auto w-full max-w-7xl px-4 py-8 md:py-10">
           <PricingSection
             productCount={productLineIds.length}
             freeLicenseOffers={currentFreeLicenseOffers(locale === 'en' ? 'en' : 'zh')}

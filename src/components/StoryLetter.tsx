@@ -134,7 +134,7 @@ function Feather({ className = '', style }: { className?: string; style?: React.
 
 function BreathDivider() {
   return (
-    <div className="scroll-animate letter-line letter-line--divider text-center" aria-hidden="true">
+    <div className="letter-line letter-line--divider text-center" aria-hidden="true">
       <span className="story-divider text-purple-400/40 text-xs tracking-[0.5em]">·&ensp;·&ensp;·</span>
     </div>
   );
@@ -180,7 +180,7 @@ export default function StoryLetter() {
       elements.push(
         <p
           key={i}
-          className="scroll-animate letter-line text-purple-200/90 font-medium text-base md:text-lg"
+          className="letter-line text-base font-medium text-purple-200/90 md:text-lg"
           style={{ animationDelay: stagger }}
         >
           {obj.href ? (
@@ -196,7 +196,7 @@ export default function StoryLetter() {
       elements.push(
         <p
           key={i}
-          className="scroll-animate letter-line"
+          className="letter-line"
           style={{ animationDelay: stagger }}
         >
           {para as string}
@@ -215,7 +215,7 @@ export default function StoryLetter() {
   });
 
   return (
-    <article className="relative max-w-xl mx-auto px-6 py-24 md:py-32">
+    <article className="relative mx-auto max-w-xl px-6 pb-16 pt-8 md:pt-10">
       {/* 飘在信纸周围的羽毛。偏移量让羽片落在正文栏之外，不压字；
           不裁剪（父级 main 已有 overflow-hidden 兜住横向溢出）。
           窄屏正文占满宽度，两侧没有容身之处，只会露出几根羽枝像渲染残留，所以 md 以下不出现。
@@ -235,10 +235,10 @@ export default function StoryLetter() {
         />
       </div>
 
-      <header className="mb-14 text-center scroll-animate">
-        <Feather className="mx-auto mb-3 w-7 text-purple-300/50 rotate-[-12deg]" />
-        <p className="text-purple-300/60 text-sm font-mono mb-4">☄ /story</p>
-        <h1 className="t-title-1 text-white">{t('headerTitle')}</h1>
+      <header className="mb-8 text-center">
+        <Feather className="mx-auto mb-2 w-6 rotate-[-12deg] text-purple-300/50" />
+        <p className="t-eyebrow mb-1.5 text-purple-300/70">/story</p>
+        <h1 className="t-title-2 text-white">{t('headerTitle')}</h1>
       </header>
 
       <div className="letter-body relative text-white/75">
@@ -250,7 +250,7 @@ export default function StoryLetter() {
             <div className="story-meteor-line__track" />
             <div className="story-meteor-line__glow" />
           </div>
-          <div className="scroll-animate pt-6 flex items-start justify-end gap-4 leading-relaxed">
+          <div className="flex items-start justify-end gap-4 pt-6 leading-relaxed">
             {/* 刚落笔搁在一旁的那支羽毛笔 */}
             <Feather className="w-8 shrink-0 mt-1 rotate-[28deg] text-amber-200/45" />
             <div className="text-right">
@@ -264,7 +264,7 @@ export default function StoryLetter() {
         </div>
       </div>
 
-      <div className="scroll-animate mt-16 flex flex-col sm:flex-row flex-wrap gap-4 justify-center">
+      <div className="mt-16 flex flex-col flex-wrap justify-center gap-4 sm:flex-row">
         <Link
           href="/products"
           className="px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 text-white text-sm font-medium text-center hover:opacity-90 transition-opacity"
@@ -285,7 +285,7 @@ export default function StoryLetter() {
         </a>
       </div>
 
-      <p className="scroll-animate mt-8 text-center text-white/60 text-xs">
+      <p className="mt-8 text-center text-xs text-white/60">
         {t('doubleClickHint')}
       </p>
     </article>

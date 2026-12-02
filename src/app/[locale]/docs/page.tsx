@@ -6,8 +6,8 @@ import Footer from '@/components/Footer';
 import { helpCategories, localizeHelpArticles } from '@/data/help-articles';
 import { buildHelpSearchEntries } from '@/data/help-search.server';
 import HelpCenterSearch from '@/components/help/HelpCenterSearch';
-import HelpCosmicBg from '@/components/help/HelpCosmicBg';
 import { OpenInPanelButton } from '@/components/help/OpenInPanelButton';
+import HelpCosmicBg from '@/components/help/HelpCosmicBg';
 import { SectionMasthead, SectionTabs } from '@/components/section/SectionPage';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
@@ -71,6 +71,9 @@ export default async function DocsPage({ params, searchParams }: DocsPageProps) 
               <p className="mt-2 t-footnote text-white/60">
                 {isZh ? '支持标题、摘要与关键词；也可以直接按分类浏览。' : 'Search titles, excerpts, and keywords, or browse by category.'}
               </p>
+              <div className="mt-3">
+                <OpenInPanelButton slug="start-here" variant="text" />
+              </div>
             </div>
           )}
         />
@@ -84,9 +87,9 @@ export default async function DocsPage({ params, searchParams }: DocsPageProps) 
           }))}
         />
 
-        <div className="mx-auto w-full max-w-7xl px-4 pb-16 pt-10 md:pb-20 md:pt-12">
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-14">
-            <div className="min-w-0 space-y-14">
+        <div className="mx-auto w-full max-w-7xl px-4 pb-12 pt-6 md:pt-8">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start lg:gap-12">
+            <div className="min-w-0 space-y-10">
               {populatedCategories.map((category) => (
                 <section
                   key={category.id}
@@ -118,12 +121,9 @@ export default async function DocsPage({ params, searchParams }: DocsPageProps) 
                             </h3>
                             <p className="t-footnote line-clamp-2 text-pretty text-white/60">{article.excerpt}</p>
                           </div>
-                          <div className="mt-1 flex shrink-0 items-center gap-1">
-                            <OpenInPanelButton slug={article.slug} variant="icon" className="relative z-10" />
-                            <span aria-hidden className="text-white/25 transition-colors duration-300 group-hover:text-violet-300/70">
-                              →
-                            </span>
-                          </div>
+                          <span aria-hidden className="mt-0.5 shrink-0 text-white/25 transition-colors duration-300 group-hover:text-violet-300/70">
+                            →
+                          </span>
                         </div>
                       </article>
                     ))}

@@ -70,7 +70,20 @@ export default function ScrollAnimateInit() {
 
     // 限定查询范围到主内容区域
     const root = document.getElementById('__next') || document.body;
-    root.querySelectorAll('.scroll-animate').forEach(observeElement);
+    const scan = () => root.querySelectorAll('.scroll-animate').forEach(observeElement);
+    scan();
+    // 流式渲染时页面主体可能晚于布局里的本组件挂载；补两次扫描，
+    // 避免首屏内容因为没被 observer 接管而一直停在 opacity:0。
+    const raf = requestAnimationFrame(scan);
+    const rescan = setTimeout(scan, 600);
+    // 兜底：即使 IntersectionObserver 因容器/时序问题没有回调，
+    // 也要让已经在视口内的内容显示出来。
+    const fallback = setTimeout(() => {
+      document.querySelectorAll('.scroll-animate:not(.visible)').forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) el.classList.add('visible');
+      });
+    }, 1200);
 
     const mutationObserver = new MutationObserver((mutations) => {
       for (const mutation of mutations) {
@@ -87,6 +100,9 @@ export default function ScrollAnimateInit() {
     mutationObserver.observe(root, { childList: true, subtree: true });
 
     return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(rescan);
+      clearTimeout(fallback);
       observer.disconnect();
       mutationObserver.disconnect();
       timeouts.forEach((id) => clearTimeout(id));

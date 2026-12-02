@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import BlogPageShell from '@/components/blog/BlogPageShell';
+import { Link } from '@/i18n/navigation';
 import BlogList from '@/components/BlogList';
 import TopicProposalForm from '@/components/TopicProposalForm';
 import { findFeedTags } from '@/data/blog-feed';
@@ -113,6 +114,9 @@ export default async function BlogSectionPage({ params, searchParams }: SectionP
               </span>
             )}
           </div>
+          <Link href="/blog" className="ml-auto hidden min-h-8 items-center t-footnote text-white/50 transition-colors hover:text-white/80 sm:inline-flex">
+            {locale === 'en' ? 'All posts' : '全部文章'} →
+          </Link>
         </header>
       }
     >

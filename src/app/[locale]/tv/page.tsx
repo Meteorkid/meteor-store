@@ -7,7 +7,7 @@ import { loadPreviewSource, previewItems } from '@/lib/tv-preview';
 import { canAccessTv, getTvPageSession } from '@/lib/tv-access';
 import { buildLoginHref } from '@/lib/login-return';
 import { notFoundTitle } from '@/lib/seo';
-import { redirect } from '@/i18n/navigation';
+import { Link } from '@/i18n/navigation';
 
 export const dynamic = 'force-dynamic';
 
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const authorized = canAccessTv(session);
   const copy = tvText[locale === 'en' ? 'en' : 'zh'];
   return {
-    title: { absolute: authorized ? copy.title : notFoundTitle(locale) },
+    title: { absolute: authorized || !session ? copy.title : notFoundTitle(locale) },
     description: authorized ? copy.lede : undefined,
     robots: { index: false, follow: false },
   };
@@ -35,7 +35,41 @@ export default async function MeteorTvPage({ params }: { params: Promise<{ local
   setRequestLocale(locale);
 
   const session = await getTvPageSession();
-  if (!session) return redirect({ href: buildLoginHref('/tv'), locale });
+  const gateCopy = locale === 'en'
+    ? {
+        eyebrow: 'METEOR TV · PRIVATE SCREENING ROOM',
+        title: 'Meteor TV',
+        body: 'A private screening room for the owner and the TV account. Sign in to continue.',
+        features: ['Public-domain films', 'No ads, no autoplay feed', 'Watch progress is remembered'],
+        login: 'Sign in',
+        back: 'Back to home',
+      }
+    : {
+        eyebrow: 'METEOR TV · 私人放映室',
+        title: 'Meteor TV',
+        body: '这是店主与电视账号专用的私人放映室，登录后继续。',
+        features: ['公版电影片库', '没有片头广告与推荐流', '记住每一部看到哪里'],
+        login: '登录',
+        back: '返回首页',
+      };
+  if (!session) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-black px-6 text-white">
+        <div className="w-full max-w-sm text-center">
+          <p className="t-eyebrow justify-center text-violet-300">{gateCopy.eyebrow}</p>
+          <h1 className="mt-3 t-title-2 text-white">{gateCopy.title}</h1>
+          <p className="mx-auto mt-2 max-w-xs t-footnote leading-6 text-white/55">{gateCopy.body}</p>
+          <ul className="mx-auto mt-5 flex max-w-xs flex-wrap justify-center gap-x-3 gap-y-1.5 t-footnote text-white/40">
+            {gateCopy.features.map(feature => <li key={feature} className="rounded-full border border-white/10 px-2.5 py-1">{feature}</li>)}
+          </ul>
+          <div className="mt-6 flex flex-col items-center gap-3">
+            <Link href={buildLoginHref('/tv')} className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-white px-6 text-sm font-semibold text-black transition-colors hover:bg-gray-200">{gateCopy.login}</Link>
+            <Link href="/" className="inline-flex min-h-10 items-center text-xs text-white/50 underline underline-offset-4 hover:text-white/80">{gateCopy.back}</Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
   if (!canAccessTv(session)) notFound();
 
   const previews = previewItems.filter(item => loadPreviewSource(item.id)).map(item => ({

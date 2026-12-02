@@ -80,12 +80,6 @@ export default async function PathfinderOpportunitiesPage({
               <div className="flex flex-wrap items-center gap-3">
                 <p className="t-footnote text-white/60">{t('traceable')}</p>
                 <a
-                  href={`/${locale}/pathfinder/feed.xml`}
-                  className="rounded-lg border border-white/10 px-3 py-1.5 text-xs font-semibold text-white/60 transition-colors hover:bg-white/[0.05] hover:text-white"
-                >
-                  ◉ RSS
-                </a>
-                <a
                   href="/api/v1/pathfinder/openapi.json"
                   className="rounded-lg border border-white/10 px-3 py-1.5 text-xs font-semibold text-white/60 transition-colors hover:bg-white/[0.05] hover:text-white"
                 >

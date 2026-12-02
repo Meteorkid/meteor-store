@@ -22,6 +22,7 @@ export default async function MyAppsPage({ params }: MyAppsPageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'MyAppsPage' });
+  const zh = locale === 'zh';
 
   const session = await getSession();
   const summary = session
@@ -46,13 +47,22 @@ export default async function MyAppsPage({ params }: MyAppsPageProps) {
   return (
     <div className="min-h-screen bg-black text-white">
       <Header />
-      <main className="container mx-auto px-4 py-16">
-        <div className="mx-auto max-w-3xl">
-          <h1 className="mb-2 text-3xl font-bold">{t('title')}</h1>
-          <p className="mb-10 text-white/50">{t('description')}</p>
+      <main className="container mx-auto px-4 pb-12 pt-6">
+        <div className="mx-auto max-w-4xl">
+          <header className="border-b border-white/10 pb-4">
+            <p className="t-eyebrow mb-1.5 flex items-center gap-2 text-violet-300">
+              <span aria-hidden className="h-px w-5 bg-current opacity-60" />
+              ACCOUNT
+            </p>
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <h1 className="t-title-2 text-white">{t('title')}</h1>
+              <p className="t-footnote max-w-2xl text-white/60">{t('description')}</p>
+            </div>
+          </header>
+          <div className="mt-6 max-w-3xl">
 
           {!session ? (
-            <div className="glass-card rounded-2xl p-10 text-center">
+            <div className="glass-card rounded-2xl p-7 text-center sm:p-9">
               <svg className="mx-auto mb-4 w-10 h-10 text-white/30" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1"><path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" /></svg>
               <p className="mb-6 text-white/60">{t('loginHint')}</p>
               <Link
@@ -66,7 +76,7 @@ export default async function MyAppsPage({ params }: MyAppsPageProps) {
             /* Pass 到期是静默失效（支付宝是单次付款不是代扣），
                不单独说明的话用户会以为是 bug */
             passExpiredAt ? (
-              <div className="glass-card !border-amber-500/20 !bg-amber-500/[0.05] rounded-2xl p-10 text-center">
+              <div className="glass-card !border-amber-500/20 !bg-amber-500/[0.05] rounded-2xl p-7 text-center sm:p-9">
                 <svg className="mx-auto mb-4 w-10 h-10 text-amber-400/40" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1"><path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                 <p className="mb-2 text-white/80">{t('passExpiredTitle')}</p>
                 <p className="mb-6 text-sm text-white/50">
@@ -80,7 +90,7 @@ export default async function MyAppsPage({ params }: MyAppsPageProps) {
                 </Link>
               </div>
             ) : (
-              <div className="glass-card rounded-2xl p-10 text-center">
+              <div className="glass-card rounded-2xl p-7 text-center sm:p-9">
                 <svg className="mx-auto mb-4 w-10 h-10 text-white/30" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1"><path strokeLinecap="round" strokeLinejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" /></svg>
                 <p className="mb-6 text-white/60">{t('emptyHint')}</p>
                 <Link
@@ -126,6 +136,23 @@ export default async function MyAppsPage({ params }: MyAppsPageProps) {
               })}
             </ul>
           )}
+
+          <div className="mt-6 grid gap-3 sm:grid-cols-3">
+            {[
+              { href: '/products', title: zh ? '浏览全部产品' : 'Browse all products', note: zh ? '工具、应用与授权方式' : 'Tools, apps, and licensing' },
+              { href: '/account', title: zh ? '账户与授权' : 'Account and licenses', note: zh ? '邮箱、订单与设备管理' : 'Email, orders, and devices' },
+              { href: '/docs', title: zh ? '帮助中心' : 'Help center', note: zh ? '安装、激活与常见问题' : 'Install, activate, and FAQs' },
+            ].map(item => (
+              <Link key={item.href} href={item.href} className="glass-card group flex items-center justify-between gap-3 rounded-xl px-4 py-3 transition-colors hover:border-white/20">
+                <span className="min-w-0">
+                  <span className="block text-sm font-semibold text-white/90 group-hover:text-white">{item.title}</span>
+                  <span className="mt-0.5 block t-footnote text-white/45">{item.note}</span>
+                </span>
+                <span aria-hidden className="shrink-0 text-white/25 transition-colors group-hover:text-violet-300">→</span>
+              </Link>
+            ))}
+          </div>
+          </div>
         </div>
       </main>
       <Footer />

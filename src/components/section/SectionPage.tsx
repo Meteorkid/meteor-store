@@ -32,22 +32,26 @@ export function SectionMasthead({
 
   return (
     <header className={`border-b border-white/10 ${className}`}>
-      <div className="mx-auto grid w-full max-w-7xl gap-8 px-4 py-12 md:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(280px,360px)] lg:items-end lg:gap-12">
-        <div className="min-w-0">
-          <p className="t-eyebrow mb-4 flex items-center gap-2.5 text-violet-300" style={eyebrowStyle}>
-            <span
-              aria-hidden="true"
-              className="h-px w-6 bg-current opacity-60"
-            />
-            {eyebrow}
-          </p>
-          <h1 className="t-title-1 max-w-4xl text-balance text-white">{title}</h1>
-          {description && (
-            <p className="t-body mt-4 max-w-[42rem] text-pretty text-white/65">{description}</p>
-          )}
-          {actions && <div className="mt-7 flex flex-wrap items-center gap-3">{actions}</div>}
+      <div className="mx-auto w-full max-w-7xl px-4 pb-4 pt-6 sm:pb-5 sm:pt-8">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+          <div className="min-w-0">
+            <p className="t-eyebrow mb-1.5 flex items-center gap-2 text-violet-300" style={eyebrowStyle}>
+              <span
+                aria-hidden="true"
+                className="h-px w-5 bg-current opacity-60"
+              />
+              {eyebrow}
+            </p>
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <h1 className="t-title-2 text-balance text-white">{title}</h1>
+              {description && (
+                <p className="t-footnote max-w-[54rem] text-pretty text-white/60">{description}</p>
+              )}
+            </div>
+            {actions && <div className="mt-3 flex flex-wrap items-center gap-2">{actions}</div>}
+          </div>
+          {aside && <div className="w-full shrink-0 lg:w-[320px]">{aside}</div>}
         </div>
-        {aside && <div className="min-w-0">{aside}</div>}
       </div>
     </header>
   );
@@ -85,7 +89,7 @@ export function SectionTabs({
     <nav aria-label={ariaLabel} className={`border-b border-white/10 ${className}`}>
       <div className="mx-auto w-full max-w-7xl px-4">
         <div className="relative">
-          <div className="flex items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="flex items-center gap-1 overflow-x-auto pr-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden max-lg:[mask-image:linear-gradient(90deg,#000_calc(100%_-_20px),transparent)]">
           {items.map((item) => {
             const content = (
               <>

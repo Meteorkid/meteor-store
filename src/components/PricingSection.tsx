@@ -120,7 +120,7 @@ export default function PricingSection({
           {cosmic && <ConstellationField />}
           <PassStatusNotice error={pass.error} onRetry={pass.retry} />
 
-          <div className={`grid grid-cols-1 gap-8 md:grid-cols-3 ${cosmic ? 'pl-4 md:pl-0' : ''}`}>
+          <div className={`grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3 xl:gap-8 ${cosmic ? 'md:pl-0' : ''}`}>
             {passPlans.map((plan, index) => (
               <div
                 key={plan.id}

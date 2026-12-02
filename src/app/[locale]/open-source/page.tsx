@@ -32,6 +32,52 @@ const languageColors: Record<string, string> = {
   Rust: '#DEA584',
 };
 
+const glyphPaths: Record<string, React.ReactNode> = {
+  omnicrawl: (
+    <>
+      <circle cx="12" cy="12" r="3" />
+      <path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8" />
+    </>
+  ),
+  'selection-translator': (
+    <>
+      <path d="M4 6h8M8 6v8M6 14h4M13 8h7M16.5 8v10M14 18h5" />
+    </>
+  ),
+  'claude-phone-control': (
+    <>
+      <rect x="7" y="3" width="10" height="18" rx="2.5" />
+      <path d="M10.5 6.5h3M12 18h.01" />
+    </>
+  ),
+  'chakra-visualizer': (
+    <>
+      <path d="M12 3v9l7 4M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z" />
+    </>
+  ),
+  'cursor-source-analyzer': (
+    <>
+      <path d="m9 8-4 4 4 4M15 8l4 4-4 4M13 5l-2 14" />
+    </>
+  ),
+  maclike: (
+    <>
+      <rect x="3" y="4" width="18" height="12" rx="2" />
+      <path d="M8 20h8M12 16v4M7 9h4M7 12h7" />
+    </>
+  ),
+};
+
+function ProjectGlyph({ id }: { id: string }) {
+  return (
+    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-emerald-200/80">
+      <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        {glyphPaths[id] ?? <path d="m8 6-5 6 5 6M16 6l5 6-5 6" />}
+      </svg>
+    </span>
+  );
+}
+
 const projectMeta: Record<string, { language: string; descKey?: string }> = {
   maclike: { language: 'C#' },
   'selection-translator': { language: 'Swift' },
@@ -57,25 +103,26 @@ export default async function OpenSourcePage({
   return (
     <div className="min-h-screen bg-black text-white">
       <Header />
-      <main className="container mx-auto px-4 py-16 md:py-20">
+      <main className="container mx-auto px-4 pb-16 pt-6 sm:pt-8">
         <div className="mx-auto max-w-5xl">
           {/* Hero */}
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.24em] text-emerald-400">
-            Open Source
-          </p>
-          <h1 className="mb-4 text-4xl font-bold md:text-5xl">{t('title')}</h1>
-          <p className="mb-6 max-w-2xl text-lg text-gray-400">
-            {t('description')}
-          </p>
-
-          {/* Stats bar */}
-          <div className="mb-14 flex flex-wrap gap-6 text-sm text-gray-500">
-            <span><strong className="text-white">{localizedProducts.length}</strong> {t('projects')}</span>
-            <span><strong className="text-white">MIT · Apache-2.0</strong> {t('license')}</span>
-          </div>
+          <header className="border-b border-white/10 pb-4">
+            <p className="t-eyebrow mb-1.5 flex items-center gap-2 text-emerald-300">
+              <span aria-hidden className="h-px w-5 bg-current opacity-60" />
+              Open Source
+            </p>
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <h1 className="t-title-2 text-white">{t('title')}</h1>
+              <p className="t-footnote max-w-2xl text-pretty text-white/60">{t('description')}</p>
+            </div>
+            <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 t-footnote text-white/45">
+              <span><strong className="font-semibold text-white/80">{localizedProducts.length}</strong> {t('projects')}</span>
+              <span><strong className="font-semibold text-white/80">MIT · Apache-2.0</strong> {t('license')}</span>
+            </div>
+          </header>
 
           {/* Project grid */}
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
             {localizedProducts.map((product) => {
               const meta = projectMeta[product.id];
               const lang = meta?.language || 'TypeScript';
@@ -89,9 +136,9 @@ export default async function OpenSourcePage({
                   className="glass-card group flex flex-col justify-between rounded-2xl p-6"
                 >
                   <div>
-                    <div className="mb-3 flex items-center gap-3">
-                      <span className="text-xl" aria-hidden>{product.icon}</span>
-                      <h2 className="text-lg font-bold text-white transition-colors group-hover:text-emerald-300">
+                    <div className="mb-2.5 flex items-center gap-3">
+                      <ProjectGlyph id={product.id} />
+                      <h2 className="text-base font-semibold text-white transition-colors group-hover:text-emerald-300">
                         {product.name}
                       </h2>
                     </div>

@@ -167,7 +167,7 @@ function MastersHubForIdentity({ kind = 'masters', year, nowIso, rounds, userId,
     if (filtered.some(round => round.id === roundId)) setDetailSelection({ roundId, trigger });
   };
   const buttonClass = 'inline-flex min-h-11 items-center justify-center rounded-xl border border-white/15 px-4 py-2 text-sm font-medium text-white disabled:opacity-40';
-  const selectClass = 'mt-2 min-h-11 w-full rounded-xl border border-white/15 bg-background px-3 text-sm text-white';
+  const selectClass = 'min-h-10 w-full rounded-xl border border-white/12 bg-background px-2.5 text-sm text-white';
   const saveWatch = (input: MastersWatchInput) => { void updateWatch(input.roundId, input); };
   const renderRound = (round: MastersRound, idPrefix = 'round') => {
     const watch = watches.find(item => item.roundId === round.id);
@@ -185,47 +185,77 @@ function MastersHubForIdentity({ kind = 'masters', year, nowIso, rounds, userId,
 
   return (
     <div className="mx-auto max-w-5xl">
-      <header className="border-b border-white/10 pb-4">
-        <Link href="/daily" className="inline-flex min-h-10 items-center t-footnote text-violet-200">← {locale === 'zh' ? '每日一新' : 'Daily Fresh'}</Link>
-        <p className="mt-2 t-eyebrow text-violet-300">{config.eyebrow}</p>
-        {!hideKindSwitch && (
-          <nav aria-label={locale === 'zh' ? '申请学位' : 'Application degree'} className="mt-3 flex gap-3">
-            {(['masters', 'phd'] as const).map(value => <Link key={value} href={`${admissionsConfig[value].href}?year=${year}`} aria-current={kind === value ? 'page' : undefined} className={`inline-flex min-h-11 items-center border-b-2 px-2 text-sm ${kind === value ? 'border-violet-300 text-violet-100' : 'border-transparent text-white/60'}`}>{admissionsConfig[value].label[locale]}</Link>)}
-          </nav>
-        )}
-        <h1 className="mt-2 t-title-2 text-white">{copy.title}</h1>
-        <p className="mt-1.5 t-footnote text-white/70">{copy.description}</p>
+      <header className="border-b border-white/10 pb-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <Link href="/daily" className="inline-flex min-h-8 items-center t-footnote text-violet-200">← {locale === 'zh' ? '每日一新' : 'Daily Fresh'}</Link>
+          {!hideKindSwitch && (
+            <nav aria-label={locale === 'zh' ? '申请学位' : 'Application degree'} className="flex items-center gap-1">
+              {(['masters', 'phd'] as const).map(value => <Link key={value} href={`${admissionsConfig[value].href}?year=${year}`} aria-current={kind === value ? 'page' : undefined} className={`inline-flex min-h-8 items-center rounded-lg border px-2.5 text-xs font-semibold ${kind === value ? 'border-violet-300/40 bg-violet-500/15 text-violet-100' : 'border-white/10 bg-white/[0.03] text-white/55 hover:text-white'}`}>{admissionsConfig[value].label[locale]}</Link>)}
+            </nav>
+          )}
+        </div>
+        <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <p className="t-eyebrow text-violet-300">{config.eyebrow}</p>
+          <h1 className="t-title-2 text-white">{copy.title}</h1>
+          <p className="t-footnote max-w-3xl text-pretty text-white/60">{copy.description}</p>
+        </div>
         <SourceLanguageNote locale={locale} />
-        <form className="mt-3 flex flex-wrap items-end gap-3" onSubmit={event => { event.preventDefault(); const value = Number(yearInput); if (Number.isInteger(value) && value >= 2020 && value <= 2100) router.push(`${config.href}?year=${value}${view === 'mine' ? '&scope=mine' : ''}`); }}>
-          <label className="t-footnote text-white/70" htmlFor={`${kind}-year`}>{copy.year}<input id={`${kind}-year`} type="number" min={2020} max={2100} required value={yearInput} onChange={event => setYearInput(event.target.value)} className={`${selectClass} max-w-36`} /></label>
-          <button type="submit" className={buttonClass}>{copy.applyYear}</button>
-        </form>
-        {!loadFailed && <aside data-masters-coverage className="mt-3 space-y-1 rounded-xl border border-white/10 px-4 py-3 t-footnote text-white/70">
-          <p>{copy.coverage.replace('{schools}', String(coveredSchools.size)).replace('{programmes}', String(coveredProgrammes.size)).replace('{rounds}', String(publicYearRounds.length))}</p>
-          <p>{copy.coveredRegions}: {coveredRegions.length ? coveredRegions.map(region => region[locale]).join(locale === 'zh' ? '、' : ', ') : copy.noCoverage}</p>
-          <p className="text-white/60">{copy.coverageHint}</p>
-        </aside>}
-        <details className="mt-2 t-footnote text-white/60"><summary className="min-h-10 cursor-pointer py-2">{copy.aboutDates}</summary><p>{copy.yearHint}</p><p className="mt-2 max-w-3xl">{copy.scope}</p></details>
+        <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-2">
+          <form className="flex items-center gap-1.5" onSubmit={event => { event.preventDefault(); const value = Number(yearInput); if (Number.isInteger(value) && value >= 2020 && value <= 2100) router.push(`${config.href}?year=${value}${view === 'mine' ? '&scope=mine' : ''}`); }}>
+            <label className="flex items-center gap-1.5 t-footnote text-white/50" htmlFor={`${kind}-year`}>
+              {copy.year}
+              <input id={`${kind}-year`} type="number" min={2020} max={2100} required value={yearInput} onChange={event => setYearInput(event.target.value)} className="h-8 w-[4.5rem] rounded-lg border border-white/12 bg-background px-2 text-xs tabular-nums text-white outline-none focus:border-violet-400/60" />
+            </label>
+            <button type="submit" className="inline-flex h-8 items-center rounded-lg border border-white/15 px-2.5 text-xs text-white/80 hover:bg-white/[0.06]">{copy.applyYear}</button>
+          </form>
+          <span aria-hidden className="h-3 w-px bg-white/10" />
+          <nav aria-label={locale === 'zh' ? '申请范围' : 'Application scope'} className="flex items-center gap-1">
+            {([
+              { key: 'all' as const, href: `${config.href}?year=${year}`, label: copy.all },
+              { key: 'mine' as const, href: activeUserId ? `${config.href}?year=${year}&scope=mine` : buildLoginHref(`${config.href}?year=${year}&scope=mine`), label: copy.mine },
+            ]).map(item => <Link key={item.key} href={item.href} aria-current={view === item.key ? 'page' : undefined} className={`inline-flex min-h-8 items-center rounded-lg px-2.5 text-xs ${view === item.key ? 'bg-white/[0.08] font-semibold text-white' : 'text-white/50 hover:text-white/80'}`}>{item.label}</Link>)}
+          </nav>
+        </div>
+        <details className="mt-2 rounded-lg border border-white/10 bg-white/[0.02]">
+          <summary className="flex min-h-8 cursor-pointer list-none items-center gap-2 px-3 t-footnote text-white/50 [&::-webkit-details-marker]:hidden">
+            <span aria-hidden className="text-white/30">›</span>
+            {locale === 'zh'
+              ? `覆盖 ${coveredSchools.size} 校 · ${coveredProgrammes.size} 项目 · ${publicYearRounds.length} 轮次`
+              : `${coveredSchools.size} schools · ${coveredProgrammes.size} programmes · ${publicYearRounds.length} rounds`}
+          </summary>
+          <div className="space-y-1.5 border-t border-white/10 px-3 py-2.5 t-footnote leading-6 text-white/55">
+            {!loadFailed && <p>{copy.coverage.replace('{schools}', String(coveredSchools.size)).replace('{programmes}', String(coveredProgrammes.size)).replace('{rounds}', String(publicYearRounds.length))}</p>}
+            {!loadFailed && <p>{copy.coveredRegions}: {coveredRegions.length ? coveredRegions.map(region => region[locale]).join(locale === 'zh' ? '、' : ', ') : copy.noCoverage}</p>}
+            {!loadFailed && <p>{copy.coverageHint}</p>}
+            <p>{copy.yearHint}</p>
+            <p>{copy.scope}</p>
+          </div>
+        </details>
       </header>
 
-      <div className="my-4 grid gap-4 sm:grid-cols-2">
-        <label className="t-footnote text-white/70">{copy.region}<select className={selectClass} value={filters.region} onChange={event => setFilters(previous => ({ ...previous, region: event.target.value }))}><option value="">{copy.allOption}</option>{mastersRegions.map(region => <option key={region.id} value={region.id}>{region[locale]}</option>)}</select></label>
-        <label className="t-footnote text-white/70">{copy.deadlineWindow}<select className={selectClass} value={filters.deadlineWindow ?? ''} onChange={event => setFilters(previous => ({ ...previous, deadlineWindow: event.target.value ? Number(event.target.value) as 30 | 60 | 90 : undefined }))}><option value="">{copy.allDates}</option>{([30, 60, 90] as const).map(days => <option key={days} value={days}>{copy.nextDays.replace('{days}', String(days))}</option>)}</select></label>
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <label className="min-w-0 flex-1 sm:w-40 sm:flex-none"><span className="sr-only">{copy.region}</span><select className={selectClass} value={filters.region} onChange={event => setFilters(previous => ({ ...previous, region: event.target.value }))}><option value="">{copy.allOption}</option>{mastersRegions.map(region => <option key={region.id} value={region.id}>{region[locale]}</option>)}</select></label>
+        <label className="min-w-0 flex-1 sm:w-44 sm:flex-none"><span className="sr-only">{copy.deadlineWindow}</span><select className={selectClass} value={filters.deadlineWindow ?? ''} onChange={event => setFilters(previous => ({ ...previous, deadlineWindow: event.target.value ? Number(event.target.value) as 30 | 60 | 90 : undefined }))}><option value="">{copy.allDates}</option>{([30, 60, 90] as const).map(days => <option key={days} value={days}>{copy.nextDays.replace('{days}', String(days))}</option>)}</select></label>
+        <details className="relative w-full sm:w-auto">
+          <summary className="inline-flex min-h-10 w-full cursor-pointer list-none items-center justify-center gap-1.5 rounded-xl border border-white/12 px-3 text-xs text-white/65 [&::-webkit-details-marker]:hidden sm:w-auto">
+            {copy.moreFilters}{[filters.school, filters.subject, filters.intake, filters.studyType].some(Boolean) ? ` · ${copy.filtersActive}` : ''}
+            <span aria-hidden className="text-white/35">›</span>
+          </summary>
+          <div className="mt-2 grid gap-2 rounded-xl border border-white/12 bg-background p-3 sm:absolute sm:right-0 sm:z-20 sm:mt-1 sm:w-80 sm:bg-zinc-950/95 sm:backdrop-blur">
+            {([['school', 'university'], ['subject', 'subject'], ['intake', 'intakeLabel']] as const).map(([field, detail]) => <label key={field} className="t-footnote text-white/60">{copy[field]}<select className={`${selectClass} mt-1`} value={filters[field]} onChange={event => setFilters(previous => ({ ...previous, [field]: event.target.value }))}><option value="">{copy.allOption}</option>{options(detail).map(value => <option key={value} value={value}>{value}</option>)}</select></label>)}
+            {kind === 'masters' && <label className="t-footnote text-white/60">{copy.studyType}<select className={`${selectClass} mt-1`} value={filters.studyType} onChange={event => setFilters(previous => ({ ...previous, studyType: event.target.value }))}><option value="">{copy.allOption}</option><option value="taught">{copy.taught}</option><option value="research">{copy.research}</option></select></label>}
+            <button type="button" className="inline-flex min-h-9 items-center justify-center rounded-lg border border-white/12 px-3 text-xs text-white/70" onClick={() => setFilters({ year, region: '', school: '', subject: '', studyType: '', intake: '' })}>{copy.resetFilters}</button>
+          </div>
+        </details>
       </div>
-      <details className="mb-5 rounded-xl border border-white/10 px-4"><summary className="min-h-11 cursor-pointer py-3 t-footnote text-white/70">{copy.moreFilters}{[filters.school, filters.subject, filters.intake, filters.studyType].some(Boolean) ? ` · ${copy.filtersActive}` : ''}</summary><div className="grid gap-4 pb-4 sm:grid-cols-2 lg:grid-cols-3">
-        {([['school', 'university'], ['subject', 'subject'], ['intake', 'intakeLabel']] as const).map(([field, detail]) => <label key={field} className="t-footnote text-white/70">{copy[field]}<select className={selectClass} value={filters[field]} onChange={event => setFilters(previous => ({ ...previous, [field]: event.target.value }))}><option value="">{copy.allOption}</option>{options(detail).map(value => <option key={value} value={value}>{value}</option>)}</select></label>)}
-        {kind === 'masters' && <label className="t-footnote text-white/70">{copy.studyType}<select className={selectClass} value={filters.studyType} onChange={event => setFilters(previous => ({ ...previous, studyType: event.target.value }))}><option value="">{copy.allOption}</option><option value="taught">{copy.taught}</option><option value="research">{copy.research}</option></select></label>}
-        <button type="button" className={`${buttonClass} self-end`} onClick={() => setFilters({ year, region: '', school: '', subject: '', studyType: '', intake: '' })}>{copy.resetFilters}</button>
-      </div></details>
 
-      {!activeUserId && <p className="mb-4 t-footnote text-white/60"><Link href={buildLoginHref(returnTo)} className="inline-flex min-h-10 items-center text-violet-200 underline underline-offset-4">{copy.login}</Link></p>}
       {activeUserId && watchStatus !== 'ready' && <div role="status" className="mb-6 rounded-xl border border-amber-300/20 p-5"><p className="t-footnote text-amber-200">{watchStatus === 'loading' ? copy.loading : copy.watchesFailed}</p>{watchStatus === 'failed' && <button type="button" onClick={reloadWatches} className={`${buttonClass} mt-3`}>{copy.retry}</button>}</div>}
       {view === 'all' && loadFailed ? <div role="alert" className="rounded-xl border border-amber-300/20 p-7"><h2 className="t-title-3 text-white">{copy.contentFailed}</h2><button type="button" onClick={() => router.refresh()} className={`${buttonClass} mt-4`}>{copy.retry}</button></div>
         : view === 'mine' && (!activeUserId || watchStatus !== 'ready') ? null
           : <>
-            <div className="mb-4 flex justify-end">
+            <div className="mb-3 mt-3 flex justify-end">
               <div className="inline-flex rounded-xl border border-white/10 bg-white/[0.03] p-1" role="group" aria-label={copy.viewGroup}>
-                {(['calendar', 'timeline'] as const).map(value => <button key={value} type="button" onClick={() => setCalendarMode(value)} aria-pressed={calendarMode === value} data-masters-detail-fallback={calendarMode === value ? 'true' : undefined} className={`min-h-11 rounded-lg px-4 py-2 text-sm font-medium ${calendarMode === value ? 'bg-white/10 text-white' : 'text-white/60'}`}>{value === 'calendar' ? copy.viewCalendar : copy.viewTimeline}</button>)}
+                {(['calendar', 'timeline'] as const).map(value => <button key={value} type="button" onClick={() => setCalendarMode(value)} aria-pressed={calendarMode === value} data-masters-detail-fallback={calendarMode === value ? 'true' : undefined} className={`min-h-9 rounded-lg px-3 py-1.5 text-xs font-medium ${calendarMode === value ? 'bg-white/10 text-white' : 'text-white/55'}`}>{value === 'calendar' ? copy.viewCalendar : copy.viewTimeline}</button>)}
               </div>
             </div>
             {calendarMode === 'calendar'

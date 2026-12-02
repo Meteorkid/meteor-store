@@ -3,7 +3,7 @@ import { buildOpenGraphMetadata } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
 import Header from '@/components/Header';
-import LearnShell from '@/components/learn/LearnShell';
+import LearnSubnav from '@/components/learn/LearnSubnav';
 import { normalizeLearnScope } from '@/lib/learn-nav';
 import Footer from '@/components/Footer';
 import MastersHub from '@/components/masters/MastersHub';
@@ -52,19 +52,17 @@ export default async function MastersPage({ params, searchParams }: {
 
   return <div className="min-h-screen bg-black text-white">
     <Header />
-    <LearnShell>
-      <main className="container mx-auto px-4 pb-10 pt-6 sm:pb-12 sm:pt-8">
-        <MastersHub
-          hideKindSwitch
-          year={year}
-          initialScope={initialScope}
-          nowIso={now.toISOString()}
-          userId={session?.userId ?? null}
-          rounds={rounds}
-          initialWatches={watches} watchedRounds={watchedRounds}
-          loadFailed={roundsResult.status === 'rejected'} watchesFailed={watchesResult.status === 'rejected' || watchedRoundsResult.status === 'rejected'} />
-      </main>
-    </LearnShell>
+    <LearnSubnav year={String(year)} scope={initialScope} hideMobileSecondary />
+    <main className="container mx-auto px-4 pb-10 pt-2 sm:pb-12">
+      <MastersHub
+        year={year}
+        initialScope={initialScope}
+        nowIso={now.toISOString()}
+        userId={session?.userId ?? null}
+        rounds={rounds}
+        initialWatches={watches} watchedRounds={watchedRounds}
+        loadFailed={roundsResult.status === 'rejected'} watchesFailed={watchesResult.status === 'rejected' || watchedRoundsResult.status === 'rejected'} />
+    </main>
     <Footer />
   </div>;
 }

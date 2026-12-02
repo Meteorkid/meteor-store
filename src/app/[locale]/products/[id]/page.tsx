@@ -127,26 +127,26 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
         dangerouslySetInnerHTML={{ __html: safeJsonLd([productSchema, breadcrumbSchema]) }}
       />
       <Header />
-      <main className="container mx-auto px-4 py-12">
-        <TransitionLink href="/products" className="mb-10 inline-flex items-center gap-2 text-gray-400 transition-colors hover:text-white">
-          <span aria-hidden>←</span> {t('backToProducts')}
-        </TransitionLink>
+      <main className="container mx-auto px-4 pb-12 pt-4">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+          <TransitionLink href="/products" className="inline-flex min-h-8 items-center gap-1.5 t-footnote text-gray-400 transition-colors hover:text-white">
+            <span aria-hidden>←</span> {t('backToProducts')}
+          </TransitionLink>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {product.platforms.map((platform) => (
+              <span key={platform} className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[11px] text-gray-300">
+                {platform}
+              </span>
+            ))}
+          </div>
+        </div>
 
-        <section className="mb-20 grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
+        <section className="mb-12 mt-3 grid items-center gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
           <div>
-            <div className="mb-5 flex items-center gap-3">
-              <div className="flex flex-wrap gap-2">
-                {product.platforms.map((platform) => (
-                  <span key={platform} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-gray-300">
-                    {platform}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <h1 className="text-4xl font-bold tracking-tight text-white md:text-6xl" style={{ viewTransitionName: `product-title-${product.id}` }}>{product.name}</h1>
-            <p className="mt-4 text-xl text-violet-200">{product.tagline}</p>
-            <p className="mt-5 text-lg leading-8 text-gray-400">{product.description}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <h1 className="text-4xl font-bold tracking-tight text-white md:text-5xl" style={{ viewTransitionName: `product-title-${product.id}` }}>{product.name}</h1>
+            <p className="mt-2 text-base text-violet-200">{product.tagline}</p>
+            <p className="mt-3 max-w-xl text-[15px] leading-7 text-gray-400">{product.description}</p>
+            <div className="mt-6 flex flex-wrap gap-2.5">
               {primaryDownload ? (
                 <a href="#download" className="inline-flex items-center gap-2 rounded-full bg-violet-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-violet-500">
                   <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>

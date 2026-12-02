@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
 import { LEARN_PRIMARY, learnPrimaryForPath, learnScopesFor, learnSecondaryActive, learnSecondaryFor, type LearnScope, type LearnSecondaryKey } from '@/lib/learn-nav';
@@ -11,13 +12,20 @@ import { LEARN_PRIMARY, learnPrimaryForPath, learnScopesFor, learnSecondaryActiv
  * 申请日历、我的收藏。二级放在平板与桌面左侧竖栏；更窄的屏幕用当前栏目的
  * 竖向折叠菜单，避免多层栏条压在一起。
  */
-export default function LearnSubnav({ year, scope = 'all' }: { year?: string | null; scope?: LearnScope }) {
+export default function LearnSubnav({ year, scope = 'all', hideMobileSecondary = false }: { year?: string | null; scope?: LearnScope; hideMobileSecondary?: boolean }) {
   const pathname = usePathname();
   const t = useTranslations('PathfinderHub.navigation');
   const primary = learnPrimaryForPath(pathname);
   const secondary = learnSecondaryFor(primary);
   const activeSecondary = secondary.find(item => learnSecondaryActive(pathname, item.key));
   const secondaryLabel = (key: LearnSecondaryKey) => t(key === 'opportunities' ? 'allOpportunities' : key);
+  const primaryRowRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = primaryRowRef.current;
+    const active = row?.querySelector<HTMLElement>('[aria-current="true"]');
+    if (!row || !active) return;
+    row.scrollLeft = Math.max(0, active.offsetLeft - (row.clientWidth - active.offsetWidth) / 2);
+  }, [primary]);
   const hrefFor = (href: string, key: string) =>
     year && (key === 'applications' || key === 'masters' || key === 'phd')
       ? `${href}?year=${encodeURIComponent(year)}`
@@ -32,8 +40,8 @@ export default function LearnSubnav({ year, scope = 'all' }: { year?: string | n
 
   return (
     <nav aria-label={t('ariaLabel')} data-study-subnav className="relative z-20 mx-auto w-full max-w-7xl px-4 pt-5 md:pt-6">
-      <div className="glass relative inline-flex max-w-full flex-col rounded-2xl p-1.5">
-        <div className="grid grid-cols-3 gap-1 sm:flex sm:items-center sm:overflow-x-auto sm:[scrollbar-width:none] sm:[&::-webkit-scrollbar]:hidden">
+      <div className="glass relative flex w-full max-w-full flex-col rounded-2xl p-1.5 sm:w-fit">
+        <div ref={primaryRowRef} className="flex w-full min-w-0 items-center gap-1 overflow-x-auto [mask-image:linear-gradient(to_right,transparent_0,black_12px,black_calc(100%-12px),transparent_100%)] [scrollbar-width:none] sm:[mask-image:none] [&::-webkit-scrollbar]:hidden">
           {LEARN_PRIMARY.map(item => {
             const active = primary === item.key;
             return (
@@ -53,7 +61,7 @@ export default function LearnSubnav({ year, scope = 'all' }: { year?: string | n
           })}
         </div>
 
-        {primary && secondary.length > 0 && (
+        {!hideMobileSecondary && primary && secondary.length > 0 && (
           <details className="group mt-1 border-t border-white/[0.07] sm:hidden">
             <summary className="flex min-h-10 w-full cursor-pointer list-none items-center gap-2 rounded-xl px-2.5 t-footnote text-white/55 [&::-webkit-details-marker]:hidden">
               <span className="t-eyebrow text-white/40">{t(primary)}</span>

@@ -86,15 +86,18 @@
 }
 
 /* 平板竖屏的高度主要来自视口，不让“看见你”被底部锚定拉得太远。 */
+@media (min-width:701px) and (max-width:1024px) {
+  .hero { height:clamp(660px,calc(100svh - 72px),740px); }
+}
 @media (min-width:701px) and (max-width:850px) and (min-height:900px) {
   .discoverWrap { top:55%; bottom:auto; transform:translateY(-50%); }
 }
 @media (min-width:621px) and (max-width:700px) {
-  .hero { height:max(600px,calc(100svh - var(--home-header-height,76px))); }
-  .discoverWrap { left:7%; right:auto; bottom:105px; }
+  .hero { height:clamp(620px,calc(100svh - 60px),700px); }
+  .discoverWrap { left:7%; right:auto; top:auto; bottom:105px; transform:none; }
 }
 @media (max-width:620px) {
-  .hero { height:max(564px,calc(100svh - var(--home-header-height,76px))); }
+  .hero { height:clamp(600px,calc(100svh - 60px),680px); }
   .copy { top:72px; left:26px; width:calc(100% - 52px); }
   .eyebrow { gap:9px; margin-bottom:26px; }
   .eyebrowLine { width:18px; }
@@ -106,7 +109,7 @@
   .englishDescription { --type-height:16px; }
   .actions { gap:24px; margin-top:36px; margin-left:0; }
   .entry { min-width:0; width:calc((100% - 24px)/2); column-gap:12px; min-height:62px; }
-  .discoverWrap { left:26px; right:auto; bottom:117px; }
+  .discoverWrap { left:26px; right:auto; top:auto; bottom:104px; transform:none; }
   .discover { gap:15px; }
   .orbit { width:49px; height:49px; }
   .peopleLabel { --type-height:23px; }

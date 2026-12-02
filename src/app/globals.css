@@ -773,15 +773,8 @@ html {
  * 读起来仍是同一张纸——同时那一格空白就是段间距，不需要额外 margin。
  */
 .letter-line {
-  line-height: var(--letter-rule-h);
-  padding-bottom: var(--letter-rule-h);
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent calc(var(--letter-rule-h) - 1px),
-    var(--letter-rule) calc(var(--letter-rule-h) - 1px),
-    var(--letter-rule) var(--letter-rule-h)
-  );
+  line-height: 1.95;
+  padding-bottom: 1.15em;
 }
 
 /* 分隔符只占一格：前一段自己已经留了一格空白，分隔符再留一格，
@@ -790,26 +783,7 @@ html {
   padding-bottom: 0;
 }
 
-/* 信纸左侧的装订线。比横向格线略重一点，才读得出是装订线而不是又一条格线；
-   但仍取格线与主题强调色的同族色——暖色在这套冷色材质里太跳。
-   窄屏没有富余的横向空间，会贴到视口边缘，所以只在 md 以上出现。 */
-@media (min-width: 768px) {
-  .letter-body::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    bottom: var(--letter-rule-h);
-    left: -1.5rem;
-    width: 1px;
-    background: linear-gradient(
-      to bottom,
-      transparent,
-      color-mix(in srgb, var(--site-accent-soft) 24%, transparent) 6%,
-      color-mix(in srgb, var(--site-accent-soft) 24%, transparent) 94%,
-      transparent
-    );
-  }
-}
+
 
 /* 羽毛装饰：静态倾角写在 transform 上，漂移动画把它作为基准继续旋转，
    这样 prefers-reduced-motion 下关掉动画，倾角还在。 */
