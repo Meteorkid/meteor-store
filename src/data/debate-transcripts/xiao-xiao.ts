@@ -50,7 +50,7 @@ export const xiaoXiaoTranscripts: DebateTranscript[] = [
       {
         "time": "01:06",
         "zh": "然后我还要说一下我对奇葩说这个节目的看法吧。你不说也可以啊。小子都想好了，你不要打断我。因为我觉得就是，我为什么愿意来这个节目？说真的，这个名字我真的挺诧异的。说奇葩说，就算你让我最后拿到冠军，我也是高兴不起来。我是奇葩说的冠军？就算我拿了第一名之后，我的演艺道路就被定型了，我再想转型当花瓶就有点不太可能了。",
-        "en": "Then I also want to talk about my views on the show 'I Can I BB'. You don't have to say it. I've already thought it through, don't interrupt me. Because I think, why am I willing to come on this show? To be honest, I was quite surprised by the name. 'I Can I BB'—even if you let me win the championship in the end, I wouldn't be happy. Me, the champion of 'I Can I BB'? Even if I take first place, my acting career would be pigeonholed, and it would be a bit impossible for me to transition into being a花瓶 (a pretty face)."
+        "en": "Then I also want to talk about my views on the show 'I Can I BB'. You don't have to say it. I've already thought it through, don't interrupt me. Because I think, why am I willing to come on this show? To be honest, I was quite surprised by the name. 'I Can I BB'—even if you let me win the championship in the end, I wouldn't be happy. Me, the champion of 'I Can I BB'? Even if I take first place, my acting career would be pigeonholed, and it would be a bit impossible for me to transition into being a vase (a pretty face)."
       },
       {
         "time": "01:32",
@@ -179,7 +179,7 @@ export const xiaoXiaoTranscripts: DebateTranscript[] = [
     "segments": [
       {
         "time": "00:09",
-        "zh": "我说真的，我刚才对面辩友验我一直很费解，从小到大没有见过这么想当狗的人。还直接举出一个哈里王子的例子来说，人家为什么是贵族？人家因为天生是王室。",
+        "zh": "我说真的，我刚才对面辩友让我一直很费解，从小到大没有见过这么想当狗的人。还直接举出一个哈里王子的例子来说，人家为什么是贵族？人家因为天生是王室。",
         "en": "Honestly, I've been puzzled by the opposing debater's argument just now. I've never seen anyone so eager to be a dog. You even cited Prince Harry as an example—why is he noble? Because he was born into royalty."
       },
       {
@@ -194,7 +194,7 @@ export const xiaoXiaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "00:52",
-        "zh": "而我会告诉他：亲爱的，你单身，并不是因为你条件差，你要相信总有一个条件比你更差的人，愿意跟你在意，你仅仅是因为要求高。",
+        "zh": "而我会告诉他：亲爱的，你单身，并不是因为你条件差，你要相信总有一个条件比你更差的人，愿意跟你在一起，你仅仅是因为要求高。",
         "en": "Instead, I would tell them: 'Darling, you're single not because your conditions are poor. Believe that there's always someone with even worse conditions willing to be with you—you're single simply because you have high standards.'"
       },
       {
@@ -465,7 +465,7 @@ export const xiaoXiaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "00:32",
-        "zh": "如果我们两个没有分手，我们两个还在一起，那你就没有办法做我们两个人的朋友，因为我选择了我的爱。那如果我们两个在一起了，我们两个就完全没有问题了吗？这个时候我心里有问题：也许周富城说的是对的呢？他是去埋下那根刺的人。",
+        "zh": "如果我们两个没有分手，我们两个还在一起，那你就没有办法做我们两个人的朋友，因为我选择了我的爱。那如果我们两个在一起了，我们两个就完全没有问题了吗？这个时候我心里有问题：也许周思成说的是对的呢？他是去埋下那根刺的人。",
         "en": "If we don't break up and are still together, then you can't be friends with both of us, because I chose my love. But if we stay together, does that mean we have no problems at all? At this point, I have doubts: maybe Zhou Fucheng was right? He is the one who planted that thorn."
       },
       {
@@ -624,7 +624,7 @@ export const xiaoXiaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "00:42",
-        "zh": "因为当我跟你在一起的时候，我为你戴上了紧箍手，我们两个共同度过那九九八十一难。",
+        "zh": "因为当我跟你在一起的时候，我为你戴上了紧箍咒，我们两个共同度过那九九八十一难。",
         "en": "Because when I am with you, I put the golden headband on for you, and together we endure the eighty-one trials."
       },
       {
@@ -745,7 +745,7 @@ export const xiaoXiaoTranscripts: DebateTranscript[] = [
       {
         "time": "00:20",
         "zh": "我不让你们追，不是怕你们追不到，而是怕你们每次都追到，但永远追不到真爱。",
-        "en": "I'm not telling you not to pursue, not because I'm afraid you won't succeed, but because I'm afraid you'll succeed every time yet never catch true love."
+        "en": "I'm telling you not to pursue, not because I'm afraid you won't succeed, but because I'm afraid you'll succeed every time yet never catch true love."
       },
       {
         "time": "00:27",
@@ -1027,7 +1027,7 @@ export const xiaoXiaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "03:11",
-        "zh": "我承认，有些人请客吃饭是为了自己的面子嘛。但是在我看来，性价比更重视的是用户体验。什么意思？今天我们请客吃饭，往往有可能请的不是朋友，我们可能会请一个同事，或者是我工作上的前辈，我可能需要他在生活和工作上对我多多提携和多多指证。我们追求的是，这顿饭能发挥多大的作用。而当你一味地只追求自己面子的时候，你请你的领导去一个连你领导看到都瞠目结实，领导都买不下去单的一个餐厅的时候，你的领导心里面想的是：这小伙子家境不错，应该不需要额外再多多照顾了吧。",
+        "zh": "我承认，有些人请客吃饭是为了自己的面子嘛。但是在我看来，性价比更重视的是用户体验。什么意思？今天我们请客吃饭，往往有可能请的不是朋友，我们可能会请一个同事，或者是我工作上的前辈，我可能需要他在生活和工作上对我多多提携和多多指正。我们追求的是，这顿饭能发挥多大的作用。而当你一味地只追求自己面子的时候，你请你的领导去一个连你领导看到都瞠目结舌，领导都买不下去单的一个餐厅的时候，你的领导心里面想的是：这小伙子家境不错，应该不需要额外再多多照顾了吧。",
         "en": "I admit some people treat guests for their own face. But in my view, cost-effectiveness values user experience more. What does that mean? Today, when we treat someone, it might not be a friend; it could be a colleague or a senior at work, and I might need their support and guidance in life and work. We pursue how much effect this meal can have. When you solely pursue your own face and take your leader to a restaurant that stuns even them, where they can't even afford to pay, your leader thinks: this young man has a good family background, probably doesn't need extra care."
       },
       {
@@ -1269,12 +1269,12 @@ export const xiaoXiaoTranscripts: DebateTranscript[] = [
     "segments": [
       {
         "time": "00:00",
-        "zh": "好 好 好 好 好 好 来来来。是啦 是啦 哎呦。是一开始是说要请马老师，然后马老师跟我说 吐槽大会呀，什么节目 你去帮我上得了。怎么样 哎 妈 你在看吗？我今天又穿成这样出来帮你赚钱啦。大家好 我是肖肖。",
+        "zh": "好 好 好 好 好 好 来来来。是啦 是啦 哎呦。是一开始是说要请马老师，然后马老师跟我说 吐槽大会呀，什么节目 你去帮我上得了。怎么样 哎 妈 你在看吗？我今天又穿成这样出来帮你赚钱啦。大家好 我是肖骁。",
         "en": "Okay, okay, okay, come on. Yeah, yeah, oh. At first, they said they'd invite Teacher Ma, and then Teacher Ma told me, 'Roast! What kind of show is that? You go on for me.' How about that? Hey, Mom, are you watching? I'm dressed like this again to make money for you. Hello everyone, I'm Xiao Xiao."
       },
       {
         "time": "00:35",
-        "zh": "今天来到这个节目吧，看到这些嘉宾 我很有感触。我觉得人生只有两条路：要不你就红得像张雨绮，要不你就和产品经理做一起。王岳伦老师，你知道你老婆来了坐哪儿吗？坐那儿。你来了只能坐在产品经理旁边。你一个混娱乐圈的，跟人家一个知名度，你不丢人啊？算了，我还坐第二排呢。我就觉得吧，在娱乐圈里，只要没有红成张雨绮这样，都是产品经理。",
+        "zh": "今天来到这个节目吧，看到这些嘉宾 我很有感触。我觉得人生只有两条路：要不你就红得像张雨绮，要不你就和产品经理坐一起。王岳伦老师，你知道你老婆来了坐哪儿吗？坐那儿。你来了只能坐在产品经理旁边。你一个混娱乐圈的，跟人家一个知名度，你不丢人啊？算了，我还坐第二排呢。我就觉得吧，在娱乐圈里，只要没有红成张雨绮这样，都是产品经理。",
         "en": "Coming to this show today and seeing these guests, I feel deeply. I think there are only two paths in life: either you're as famous as Zhang Yuqi, or you sit with the product managers. Teacher Wang Yuelun, do you know where your wife sits when she comes? Over there. When you come, you can only sit next to the product manager. You're in the entertainment industry, with the same level of fame as them—aren't you ashamed? Forget it, I'm sitting in the second row. I just think that in the entertainment circle, anyone who isn't as famous as Zhang Yuqi is a product manager."
       },
       {
@@ -1309,7 +1309,7 @@ export const xiaoXiaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "05:13",
-        "zh": "这个终于说到张雨绮了。传说这个张雨绮拍戏的时候特别投入。拍美人鱼的时候，本来没有扇巴掌的戏，非要夹。人家邓超不想扇他，他就一个巴掌过去：你扇不扇我？妈呀，这种敬业精神，我要是演戏我肯定不行，因为我这个脸一巴掌过来就歪了。",
+        "zh": "这个终于说到张雨绮了。传说这个张雨绮拍戏的时候特别投入。拍美人鱼的时候，本来没有扇巴掌的戏，非要加。人家邓超不想扇他，他就一个巴掌过去：你扇不扇我？妈呀，这种敬业精神，我要是演戏我肯定不行，因为我这个脸一巴掌过来就歪了。",
         "en": "Finally, talking about Zhang Yuqi. Legend has it that Zhang Yuqi is extremely dedicated when filming. When shooting The Mermaid, there was originally no slapping scene, but she insisted on adding one. Deng Chao didn't want to slap her, so she gave him a slap: 'Are you going to slap me or not?' My god, such professionalism—if I were acting, I definitely couldn't do it, because my face would go crooked from one slap."
       },
       {
@@ -1545,7 +1545,7 @@ export const xiaoXiaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "00:39",
-        "zh": "肉体出轨，它会在你们正常发生性生活，哎呦，这种话不好好不好意思说呀，这是在你和你正常的那个伴侣，这是鬼那个伴侣型房式的时候，因为你曾经肉体出轨过，所以你会不自觉的拿来跟它对比，这种对比就是对你的伴侣的侮辱，你知道吗？你对我活的侮辱。",
+        "zh": "肉体出轨，它会在你们正常发生性生活，哎呦，这种话不好好不好意思说呀，这是在你和你正常的那个伴侣，这是跟那个伴侣行房事的时候，因为你曾经肉体出轨过，所以你会不自觉的拿来跟它对比，这种对比就是对你的伴侣的侮辱，你知道吗？你对我活的侮辱。",
         "en": "Physical infidelity—it will, when you're normally having sex, oh dear, this kind of talk is embarrassing to say—this is when you and your normal partner, when you're doing it with your partner, because you've had physical infidelity before, you'll unconsciously compare. This comparison is an insult to your partner, you know? You insult me."
       },
       {
@@ -1810,8 +1810,8 @@ export const xiaoXiaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:44",
-        "zh": "每次看到大家说，肖骁又把我说哭了，有什么感想吗？这小说也太容易哭了吧，这是什么好哭的。没有没有，其实我最多看的是那个，肖骁又开始了。",
-        "en": "Every time I see people say, 'Xiao Xiao made me cry again,' how do you feel? This novel is too easy to cry about; what's there to cry about? No, no, actually what I see most is 'Xiao Xiao is at it again.'"
+        "zh": "每次看到大家说，肖骁又把我说哭了，有什么感想吗？这肖骁也太容易哭了吧，这是什么好哭的。没有没有，其实我最多看的是那个，肖骁又开始了。",
+        "en": "Every time I see people say, 'Xiao Xiao made me cry again,' how do you feel? Xiao Xiao is too easy to cry about; what's there to cry about? No, no, actually what I see most is 'Xiao Xiao is at it again.'"
       },
       {
         "time": "01:59",
@@ -1935,7 +1935,7 @@ export const xiaoXiaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "00:52",
-        "zh": "然后我觉得轻松愁其实是给大家提供了一个特别好的平台。因为我觉得其实大家在做善事这件事情聪明是非常重要的，一定要选一个好的平台，然后你信任的平台。",
+        "zh": "然后我觉得轻松筹其实是给大家提供了一个特别好的平台。因为我觉得其实大家在做善事这件事情聪明是非常重要的，一定要选一个好的平台，然后你信任的平台。",
         "en": "And I think Qingsongchou actually provides a very good platform for everyone. Because I think when doing good deeds, being smart is very important. You must choose a good platform, a platform you trust."
       },
       {
@@ -2045,7 +2045,7 @@ export const xiaoXiaoTranscripts: DebateTranscript[] = [
       {
         "time": "00:00",
         "zh": "哎呦，我的妈呀，说好我控制时间，一个二个来分享来了。好，我今天想跟大家聊一下会讲话。《奇葩说》第一季播出是在2014年10月29号。我为什么记这个日期记得这么清楚？是因为从那天开始到今天我都没有谈过恋爱。所以你们知道会讲话对我来说是什么？会讲话可能你们观众会接受，但是如果想要谈恋爱的话，另一半眼中你就是会吵架。",
-        "en": "Oh my god, we agreed I'd control the time, but one after another you all came to share. Okay, today I want to talk about being a good talker. The seventh season of 'I Can I BB' aired on October 29, 2014. Why do I remember this date so clearly? Because from that day until today, I haven't been in a relationship. So you know what being a good talker means to me? Being a good talker might be accepted by you, the audience, but if you want to date, in your partner's eyes, you're just good at arguing."
+        "en": "Oh my god, we agreed I'd control the time, but one after another you all came to share. Okay, today I want to talk about being a good talker. The first season of 'I Can I BB' aired on October 29, 2014. Why do I remember this date so clearly? Because from that day until today, I haven't been in a relationship. So you know what being a good talker means to me? Being a good talker might be accepted by you, the audience, but if you want to date, in your partner's eyes, you're just good at arguing."
       },
       {
         "time": "00:31",
@@ -2054,17 +2054,17 @@ export const xiaoXiaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:37",
-        "zh": "会讲话在奇葩说它应该是几格线？这个舞台上谁都会讲话，谁都会讲话。然后我觉得奇葩说让大家觉得很恐惧的一件事情是，我觉得它是一个让人特别容易看得出在上边。所以我觉得表达能力会讲话是奇葩说的几格线。然后我会觉得在奇葩说的舞台上我觉得其实真的能走到最后的模式书你变得越来越会讲话而是你懂得越来越去思考。就好像首尔刚才讲奇葩说改变了他对很多问题的看法，对我来说也是。以前我也是觉得天哪open marriage是什么呀好快乐的样子。对，我想不是女子无才便是得男子无才也是得，谈恋爱这个事情不分男女。",
+        "zh": "会讲话在奇葩说它应该是几格线？这个舞台上谁都会讲话，谁都会讲话。然后我觉得奇葩说让大家觉得很恐惧的一件事情是，我觉得它是一个让人特别容易看得出在上边。所以我觉得表达能力会讲话是奇葩说的几格线。然后我会觉得在奇葩说的舞台上我觉得其实真的能走到最后的模式书你变得越来越会讲话而是你懂得越来越去思考。就好像首尔刚才讲奇葩说改变了他对很多问题的看法，对我来说也是。以前我也是觉得天哪open marriage是什么呀好快乐的样子。对，我想不是女子无才便是德男子无才也是德，谈恋爱这个事情不分男女。",
         "en": "What's the baseline for being a good talker on 'I Can I BB'? Everyone on this stage can talk, everyone. And I think one thing that makes 'I Can I BB' terrifying is that it's very easy to see through people on stage. So I think expression and being a good talker are the baseline for 'I Can I BB'. And I feel that on the stage of 'I Can I BB', what really gets you to the end is not becoming a better talker, but learning to think more. Just like Shou'er said earlier that 'I Can I BB' changed his views on many issues, it's the same for me. I used to think, oh my god, what is open marriage? It sounds so happy. Right, I think it's not that women are virtuous only without talent, men too. Dating is not gender-specific."
       },
       {
         "time": "02:25",
-        "zh": "其实我觉得，会讲话不是优点，是你要在适当的时候会讲话。所以我真的觉得聪明很重要。没有人喜欢蛇变群儒的伴侣，是不是？有的时候我们看一些，我告诉你，有一次我参加活动，跟我一场是一个美中类的活动。我在这儿挖挖地讲，哇，这个产品里面有绞砂碗，还有维生素1，我的妈妈烫氧化，什么都一堆。然后旁边人家那个偶像男子团体人家问最近在干什么，呼吸和响你。",
+        "zh": "其实我觉得，会讲话不是优点，是你要在适当的时候会讲话。所以我真的觉得聪明很重要。没有人喜欢舌辩群儒的伴侣，是不是？有的时候我们看一些，我告诉你，有一次我参加活动，跟我一场是一个美中类的活动。我在这儿挖挖地讲，哇，这个产品里面有绞砂碗，还有维生素1，我的妈妈烫氧化，什么都一堆。然后旁边人家那个偶像男子团体人家问最近在干什么，呼吸和想你。",
         "en": "Actually, I think being a good talker is not a virtue; it's about speaking well at the right time. So I really think being smart is important. No one likes a partner who argues with everyone, right? Sometimes we see some... Let me tell you, once I attended an event, it was a Sino-US event. I was talking endlessly here: wow, this product contains... and vitamin B1, my mom... oxidation, and a bunch of stuff. Then next to me, that idol boy band, when asked what they've been up to recently, they just said 'breathing and thinking of you.'"
       },
       {
         "time": "03:01",
-        "zh": "其实很多时候真诚这个东西它不是不能包装，它其实可以包装。就是你一开始在跟别人对话的时候，你不要把自己放得那么高，因为当你把自己放得很高的时候，别人就不愿意听你讲话了。其实你可以让自己稍微降一点点，因为我第一期就太喜欢自嘲了。后来我觉得我自嘲也没有说服你，大家看看我现在，对不对。所以我会觉得其实自嘲是一个非常好的，让别人愿意倾听你讲话，或者是跟你拉近距离的这样的一个方式。而且奇葩说现在很多变手，大家也都在用这样子的方式方法在做这样子的事情。对，我觉得自嘲是可以去参考的一个东西。但是自嘲不是自扁，这两者是有区别的。",
+        "zh": "其实很多时候真诚这个东西它不是不能包装，它其实可以包装。就是你一开始在跟别人对话的时候，你不要把自己放得那么高，因为当你把自己放得很高的时候，别人就不愿意听你讲话了。其实你可以让自己稍微降一点点，因为我第一期就太喜欢自嘲了。后来我觉得我自嘲也没有说服你，大家看看我现在，对不对。所以我会觉得其实自嘲是一个非常好的，让别人愿意倾听你讲话，或者是跟你拉近距离的这样的一个方式。而且奇葩说现在很多辩手，大家也都在用这样子的方式方法在做这样子的事情。对，我觉得自嘲是可以去参考的一个东西。但是自嘲不是自贬，这两者是有区别的。",
         "en": "Actually, many times sincerity is not something that can't be packaged; it can be packaged. When you first start talking with others, don't put yourself too high, because when you put yourself too high, others won't want to listen to you. You can lower yourself a bit. Because in the first season I loved self-deprecation too much. Later I felt my self-deprecation didn't convince you either—look at me now, right? So I think self-deprecation is a very good way to make others willing to listen to you or to close the distance. And many debaters on 'I Can I BB' are using this method. Yes, I think self-deprecation is something worth referencing. But self-deprecation is not self-depreciation; there's a difference."
       },
       {
@@ -2174,7 +2174,7 @@ export const xiaoXiaoTranscripts: DebateTranscript[] = [
     "segments": [
       {
         "time": "00:00",
-        "zh": "我是一个非常喜欢打断自己的男生。严格一日上来讲，我说你与其说我爱美，不如说我自卑。所以你看我会用尖锐的语言去包装自己，我会用好看的衣服、试图把自己整的好看的脸去包装我自己。你说你内心单纯的爱美吗？我不觉得。就是有的时候我觉得大家不要自己骗自己了，就是什么东西就是我打断的漂亮是为了我愉悦我自己愉悦？有个鬼啊愉悦！有的时候讲真，你哪怕1%的程度，你是为了滋养别人的眼睛，那都是一种自卑的一个包装。所以我一直都不太相信说什么我是为了愉悦我自己在做任何事情。至少对于我来说，你看我现在说话，我必须要加一个对我来说，还有一些词，比如说某种程度上，我有一个朋友，都要活在安全状态下。",
+        "zh": "我是一个非常喜欢打断自己的男生。严格一日上来讲，我说你与其说我爱美，不如说我自卑。所以你看我会用尖锐的语言去包装自己，我会用好看的衣服、试图把自己整的好看的脸去包装我自己。你说你内心单纯的爱美吗？我不觉得。就是有的时候我觉得大家不要自己骗自己了，就是什么东西就是我打扮得漂亮是为了愉悦我自己？有个鬼啊愉悦！有的时候讲真，你哪怕1%的程度，你是为了滋养别人的眼睛，那都是一种自卑的一个包装。所以我一直都不太相信说什么我是为了愉悦我自己在做任何事情。至少对于我来说，你看我现在说话，我必须要加一个对我来说，还有一些词，比如说某种程度上，我有一个朋友，都要活在安全状态下。",
         "en": "I'm a guy who loves to interrupt himself. Strictly speaking, I'd say it's not that I love beauty, it's that I feel inferior. So you see, I use sharp language to package myself, I use nice clothes, I try to make my face look good to package myself. Do you purely love beauty from the bottom of your heart? I don't think so. Sometimes I think we shouldn't fool ourselves. What do you mean, I dress up beautifully to please myself? Pleasure my ass! Sometimes, to be honest, even if it's just 1%, you're doing it to nourish others' eyes, that's a packaging of inferiority. So I've never really believed people who say they do everything to please themselves. At least for me, look at how I speak now, I have to add 'for me', and some other words like 'to some extent', 'I have a friend', all to stay in a safe state."
       },
       {
@@ -2184,17 +2184,17 @@ export const xiaoXiaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:15",
-        "zh": "小的时候我妈还有她的两个闺蜜，彼此都带了孩子一共三个小孩。那会儿呢我是潘志华长大的，我们潘志华开了第一家肯德基，那会儿肯德基是奢侈品，就是不是说那个家家天天都能吃的这样子一个东西。然后家长就给了我们三个小孩一人一百块钱，然后去买肯德基。在排队的时候我就大家都点好了，然后我就一百块钱递过去，我把三个人的单都买了。然后回来的时候端过来的时候我妈脸下子就臭了。我妈要说钱呢？然后我就说我钱就是买单了什么的。然后阿姨我妈的闺蜜，那个阿姨一下子就反应过来了，赶紧就拿50块钱立刻塞到我妈手里。我妈说没事什么什么。我妈下来就跟我讲，她说你为什么要冲这个大头？他们都是双职工，只有我一个人带你，你为什么要去做这样子的事情？对不对？就是说大家每个小孩你自己买自己的就可以了。我妈会觉得我有点装，但是我想说我当时真的没有这样子想法，就是我刚好人家说收费的时候我就递给她。",
+        "zh": "小的时候我妈还有她的两个闺蜜，彼此都带了孩子一共三个小孩。那会儿呢我是在攀枝花长大的，我们攀枝花开的第一家肯德基，那会儿肯德基是奢侈品，就是不是说那个家家天天都能吃的这样子一个东西。然后家长就给了我们三个小孩一人一百块钱，然后去买肯德基。在排队的时候我就大家都点好了，然后我就一百块钱递过去，我把三个人的单都买了。然后回来的时候端过来的时候我妈脸一下子就臭了。我妈要说钱呢？然后我就说我钱就是买单了什么的。然后阿姨我妈的闺蜜，那个阿姨一下子就反应过来了，赶紧就拿50块钱立刻塞到我妈手里。我妈说没事什么什么。我妈下来就跟我讲，她说你为什么要冲这个大头？他们都是双职工，只有我一个人带你，你为什么要去做这样子的事情？对不对？就是说大家每个小孩你自己买自己的就可以了。我妈会觉得我有点装，但是我想说我当时真的没有这样子想法，就是我刚好人家说收费的时候我就递给她。",
         "en": "When I was little, my mom and her two best friends each brought their kids, three children in total. We were in Panzhihua, where the first KFC opened. Back then KFC was a luxury, not something every family could eat every day. The parents gave each of us three kids 100 yuan to buy KFC. While queuing, everyone ordered, and I handed over my 100 yuan and paid for all three. When I brought the food back, my mom's face immediately fell. She asked, 'Where's the money?' I said I used it to pay. Then the auntie, my mom's friend, quickly realized and stuffed 50 yuan into my mom's hand. My mom said it was fine, but later she told me, 'Why did you show off? They all have two working parents, only I'm raising you alone. Why did you do that? Each kid should just pay for themselves.' My mom thought I was being pretentious, but I really didn't have that intention; I just handed over the money when they asked for payment."
       },
       {
         "time": "02:13",
-        "zh": "然后长大了之后就跟我妈讲，我说妈你知道这个事其实对我印象特别大，我现在跟你表达我还有点想哭。我说对我印象特别大。我妈说我没有想到你会记得这件事情。我说这件事情我记得非常久。就是这样子的瞬间，就太多这样子的瞬间了。我是真的有怪我爸妈，我怪我爸走得太早，怪我妈太抠。我是有，但是也真实的是因为这事我现在跟我妈不是一个特别喜欢交流和沟通的状态，就是得过且过吧，就是彼此看彼此如果不顺眼的话，就是没有什么原则性的问题，就不需要去讨论它。我觉得其实很多单亲家庭都有这样子的问题，不是说两个人相依为命长大了就变得更亲，而其实彼此会更在意彼此的感受吧，对，其实会更疏离一点。",
+        "zh": "然后长大了之后就跟我妈讲，我说妈你知道这个事其实对我影响特别大，我现在跟你表达我还有点想哭。我说对我影响特别大。我妈说我没有想到你会记得这件事情。我说这件事情我记得非常久。就是这样子的瞬间，就太多这样子的瞬间了。我是真的有怪我爸妈，我怪我爸走得太早，怪我妈太抠。我是有，但是也真实的是因为这事我现在跟我妈不是一个特别喜欢交流和沟通的状态，就是得过且过吧，就是彼此看彼此如果不顺眼的话，就是没有什么原则性的问题，就不需要去讨论它。我觉得其实很多单亲家庭都有这样子的问题，不是说两个人相依为命长大了就变得更亲，而其实彼此会更在意彼此的感受吧，对，其实会更疏离一点。",
         "en": "When I grew up, I told my mom, 'Mom, you know this incident left a huge impression on me. I still want to cry when I talk about it.' My mom said she never thought I'd remember it. I said I remembered it for a very long time. There are too many moments like that. I do blame my parents: I blame my dad for leaving too early, and my mom for being too stingy. I do, but it's also true that because of this, my mom and I are not in a state of frequent communication; we just get by. If we don't see eye to eye, as long as there's no issue of principle, we don't need to discuss it. I think many single-parent families have this problem: it's not that the two depend on each other and grow closer, but rather they become more concerned about each other's feelings, yet actually more distant."
       },
       {
         "time": "03:01",
-        "zh": "我妈其实她是一个挺拧巴的人，我们俩最大的问题就是好话不会好好说，也是一个我觉得现在基本上所有家长的一个通病，就真的觉得自己不配过好日子。我讲一个小细节你就知道我妈是哪种人。她这两天在北京帮我搬家，然后我前一天晚上，就是中秋节的前一天晚上，我中秋节跟她吵一个大架。我们家每逢过年过节就吵架，一定是吵个大架。就是我那天还发一个朋友圈，我说真的是过年过节，就是一年对彼此负面情绪的清算就来了。中秋节的前天晚上，我前两天前三天我就跟我妈讲，我说我订了一个餐厅，我说那天我带你出去吃顿好的，我们出去吃就别在家吃了。我妈说好花好多好的。中秋节的前天晚上我点外卖，我晚上饿了我点外卖，我点的有点多，就我生饭生菜。因为我妈一直都给我讲，她说你要节约，就是你不能说什么那个每次点这么多你又吃不完又浪费什么的。这话没错吧？没错。但是我告诉你哦，他又用一种非常奇怪的方式来惩罚我外卖点多了。就第二天我们要去吃中秋节的晚餐了到点了，我说妈我们出去吃饭了。然后我妈就说昨天的外卖你又点那么多，我们没吃完我们就在家吃外卖，是昨天的生饭生菜。他是会用这样子方式去惩罚你的，你也不舒服他也不舒服。然后我说过中秋节我们两个人在家吃昨天晚的剩饭生菜，这好看嘛？我妈又说，那没有关系啊，我本来晚上我也吃的少，我晚上我也吃的少，我就那个，我就吃那个，就挺那个什么的了，你要吃你跟你朋友去吃嘛，我在家吃生饭生菜就可以了。他是这样的人，同时还有引发你的愧疚。对，我说，那我怎么，怎么出去吃呢，我怎么出去吃这个饭？他是属于这样子的人，所以他就是一个特别拧巴的人，他会用他自己特立独行的方式去惩罚你。现在我对我妈表达爱的方式又非常的粗暴，我说你钱够不够啊？打点钱，等等。我妈对我的表达就是你吃了没有，不要那么晚睡，少喝点酒，就是这样子。大家不会有什么新的交流。",
+        "zh": "我妈其实她是一个挺拧巴的人，我们俩最大的问题就是好话不会好好说，也是一个我觉得现在基本上所有家长的一个通病，就真的觉得自己不配过好日子。我讲一个小细节你就知道我妈是哪种人。她这两天在北京帮我搬家，然后我前一天晚上，就是中秋节的前一天晚上，我中秋节跟她吵一个大架。我们家每逢过年过节就吵架，一定是吵个大架。就是我那天还发一个朋友圈，我说真的是过年过节，就是一年对彼此负面情绪的清算就来了。中秋节的前天晚上，我前两天前三天我就跟我妈讲，我说我订了一个餐厅，我说那天我带你出去吃顿好的，我们出去吃就别在家吃了。我妈说好花好多好的。中秋节的前天晚上我点外卖，我晚上饿了我点外卖，我点的有点多，就我剩饭剩菜。因为我妈一直都给我讲，她说你要节约，就是你不能说什么那个每次点这么多你又吃不完又浪费什么的。这话没错吧？没错。但是我告诉你哦，他又用一种非常奇怪的方式来惩罚我外卖点多了。就第二天我们要去吃中秋节的晚餐了到点了，我说妈我们出去吃饭了。然后我妈就说昨天的外卖你又点那么多，我们没吃完我们就在家吃外卖，是昨天的剩饭剩菜。他是会用这样子方式去惩罚你的，你也不舒服他也不舒服。然后我说过中秋节我们两个人在家吃昨天晚的剩饭生菜，这好看嘛？我妈又说，那没有关系啊，我本来晚上我也吃的少，我晚上我也吃的少，我就那个，我就吃那个，就挺那个什么的了，你要吃你跟你朋友去吃嘛，我在家吃剩饭剩菜就可以了。他是这样的人，同时还有引发你的愧疚。对，我说，那我怎么，怎么出去吃呢，我怎么出去吃这个饭？他是属于这样子的人，所以他就是一个特别拧巴的人，他会用他自己特立独行的方式去惩罚你。现在我对我妈表达爱的方式又非常的粗暴，我说你钱够不够啊？打点钱，等等。我妈对我的表达就是你吃了没有，不要那么晚睡，少喝点酒，就是这样子。大家不会有什么新的交流。",
         "en": "My mom is actually a very conflicted person. Our biggest problem is that we can't say nice things nicely, which I think is a common problem for almost all parents now: they really feel they don't deserve a good life. Let me tell you a small detail and you'll know what kind of person my mom is. These past two days she's been in Beijing helping me move. The night before, the night before Mid-Autumn Festival, I had a big fight with her on Mid-Autumn Festival. Our family always fights during holidays, always a big fight. That day I even posted on Moments: 'Truly, holidays are when the year's negative emotions toward each other are settled.' The night before Mid-Autumn Festival, two or three days earlier, I told my mom, 'I booked a restaurant. I'll take you out for a nice meal that day. Let's eat out, not at home.' My mom said okay. The night before Mid-Autumn Festival, I ordered takeout because I was hungry. I ordered a bit too much, raw rice and vegetables. Because my mom always tells me to be frugal, not to order so much and waste food. That's right, isn't it? Right. But let me tell you, she used a very strange way to punish me for ordering too much takeout. The next day, when it was time for our Mid-Autumn dinner, I said, 'Mom, let's go out to eat.' Then my mom said, 'You ordered so much takeout yesterday, we didn't finish it, so let's eat takeout at home, the raw rice and vegetables from yesterday.' She punishes you in this way, making both you and her uncomfortable. Then I said, 'It's Mid-Autumn Festival, and we're at home eating yesterday's leftovers? Does that look good?' My mom said, 'That's okay, I eat little at night anyway. I'll just eat that. If you want to eat, go with your friends. I'll just eat the raw rice and vegetables at home.' She's that kind of person, and she also makes you feel guilty. I said, 'Then how can I go out to eat? How can I enjoy this meal?' She's like that, a very conflicted person who punishes you in her own unique way. Now my way of expressing love to my mom is very rough: I ask, 'Do you have enough money? I'll transfer some.' My mom's way is 'Have you eaten? Don't sleep too late, drink less.' That's it. We don't have new conversations."
       },
       {
@@ -2209,7 +2209,7 @@ export const xiaoXiaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "06:26",
-        "zh": "我爸他不是突然离开的，就是他从我两岁就开始生病，他是十岁离开的，所以大家都有一个非常强烈的一个心理建设了。就包括我爸爸走的前两天，我觉得他自己都预感得到，但是那会儿我十岁大家都有意识了。我爸爸会跟我讲，他说那个儿子有一天我可能就坐宇宙飞船，我就突然有一天消失了。我心里你当然你肯定是要不动身色，我现在想说什么还宇宙飞船？谁不知道什么个事啊？你就别宇宙飞船了，就这样子。所以其实前妻给我铺垫的很完整。爸爸的早逝，然后妈妈的性格和你之间的关系，会影响你的一些婚恋观吗？不会，我真的觉得不会。因为我爸和我妈关系很好，不太会影响我自己的一个婚恋观。但是我是确实不想结婚生孩子的人，这个就是我蛮坚持的。因为倒不是说有什么利益上的牵扯，我是想不到任何一件事情、任何一段感情，或者可能是我没有遇到还是怎么样，就是扯这个字的意义到底是什么？我觉得结婚的话无所谓就是把生活当中的糟粕直接带入你的爱情关系里了。",
+        "zh": "我爸他不是突然离开的，就是他从我两岁就开始生病，他是十岁离开的，所以大家都有一个非常强烈的一个心理建设了。就包括我爸爸走的前两天，我觉得他自己都预感得到，但是那会儿我十岁大家都有意识了。我爸爸会跟我讲，他说那个儿子有一天我可能就坐宇宙飞船，我就突然有一天消失了。我心里你当然你肯定是要不动声色，我现在想说什么还宇宙飞船？谁不知道什么个事啊？你就别宇宙飞船了，就这样子。所以其实前期给我铺垫得很完整。爸爸的早逝，然后妈妈的性格和你之间的关系，会影响你的一些婚恋观吗？不会，我真的觉得不会。因为我爸和我妈关系很好，不太会影响我自己的一个婚恋观。但是我是确实不想结婚生孩子的人，这个就是我蛮坚持的。因为倒不是说有什么利益上的牵扯，我是想不到任何一件事情、任何一段感情，或者可能是我没有遇到还是怎么样，就是扯这个字的意义到底是什么？我觉得结婚的话无所谓就是把生活当中的糟粕直接带入你的爱情关系里了。",
         "en": "My dad didn't leave suddenly; he started getting sick when I was two and passed away when I was ten, so everyone had a strong psychological preparation. Even two days before my dad passed, I think he sensed it himself, but I was ten and everyone was aware. My dad told me, 'Son, one day I might take a spaceship and suddenly disappear.' Of course, you have to keep a straight face. Now I think, what spaceship? Who doesn't know what's going on? Don't give me that spaceship talk. So actually, the earlier period prepared me completely. Did your dad's early death, your mom's personality, and your relationship affect your views on marriage and love? No, I really don't think so. Because my dad and mom had a good relationship, it doesn't really affect my views. But I truly don't want to get married or have children; I'm quite insistent on that. It's not about any interests; I just can't think of any reason, any relationship, or maybe I haven't met the right person, but what's the meaning of marriage? I think marriage just brings the dregs of life directly into your love relationship."
       },
       {
@@ -2345,7 +2345,7 @@ export const xiaoXiaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "02:38",
-        "zh": "因为我那会北漂，我自己是没有钱是租房子的，我当时是住在一个双井，那会被拆了，现在已经北京已经没有了。我住在一个集装箱，我在蹭我一个朋友，一个女生，他是跳钢管舞的，在三里团跳钢管舞的。然后他是租了一个上下铺，一天好像多少钱，25块钱、50块钱我忘了。他睡上铺我睡下铺反正，我们是这么住的。每天吃方便面也觉得倍好吃。对我现在都在回味老痰酸菜配一个那个火腿肠。真的我那会真没有觉得自己苦，我现在回想也没有觉得自己苦。我就是当下我总能够想到方法去愉悦我自己。",
+        "zh": "因为我那会北漂，我自己是没有钱是租房子的，我当时是住在一个双井，那会被拆了，现在已经北京已经没有了。我住在一个集装箱，我在蹭我一个朋友，一个女生，他是跳钢管舞的，在三里屯跳钢管舞的。然后他是租了一个上下铺，一天好像多少钱，25块钱、50块钱我忘了。他睡上铺我睡下铺反正，我们是这么住的。每天吃方便面也觉得倍好吃。对我现在都在回味老坛酸菜配一个那个火腿肠。真的我那会真没有觉得自己苦，我现在回想也没有觉得自己苦。我就是当下我总能够想到方法去愉悦我自己。",
         "en": "Because when I was drifting in Beijing, I had no money to rent a place. I lived in Shuangjing, which was demolished later, it's gone from Beijing now. I lived in a container, crashing with a friend, a girl who danced pole dancing, at Sanlitun. She rented a bunk bed, I think it was how much per day, 25 or 50 yuan, I forgot. She slept on the top bunk and I slept on the bottom, that's how we lived. Eating instant noodles every day felt delicious. Right, even now I reminisce about pickled cabbage noodles with a ham sausage. Really, at that time I didn't feel I had it hard, and looking back now I don't feel I had it hard either. I'm always able to find a way to please myself in the moment."
       },
       {
@@ -2370,7 +2370,7 @@ export const xiaoXiaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "05:12",
-        "zh": "我是一个特别喜欢对马老师撒娇的人。比如说有段时间我很喜欢迟到，马老师就说，晓骁就是一个成功的艺人，是不能够就是说经常迟到什么样的。然后他就会给你点到为止。然后我跟他的一个互相的一个交流状态什么，我说好马老师，你给我最后三次机会，如果我再迟到三次，你就不要爱我了。好，他说好，我再给你三次机会，你再迟到三次我就不爱你了。好，我就卡住了迟到两次，最后一次我就是死不迟到，再也不会迟到的这样的感觉。",
+        "zh": "我是一个特别喜欢对马老师撒娇的人。比如说有段时间我很喜欢迟到，马老师就说，肖骁就是一个成功的艺人，是不能够就是说经常迟到什么样的。然后他就会给你点到为止。然后我跟他的一个互相的一个交流状态什么，我说好马老师，你给我最后三次机会，如果我再迟到三次，你就不要爱我了。好，他说好，我再给你三次机会，你再迟到三次我就不爱你了。好，我就卡住了迟到两次，最后一次我就是死不迟到，再也不会迟到的这样的感觉。",
         "en": "I'm someone who really likes to act spoiled with Mr. Ma. For example, for a while I was often late, and Mr. Ma said, Xiao Xiao is a successful artist, you can't be frequently late and so on. Then he would just touch on it lightly. And our mutual communication style, I said okay Mr. Ma, give me three last chances, if I'm late three more times, then don't love me anymore. Okay, he said okay, I'll give you three more chances, if you're late three more times I won't love you anymore. Okay, so I held back and was late twice, the last time I absolutely would not be late, never be late again, that feeling."
       },
       {

@@ -100,7 +100,7 @@ export const independentWoman2023: DebateTranscript = {
     {
       time: '04:52',
       zh: `我们在这里就是要告诉大家：不要被这样的人骗了。不是要做女超人、要做女强人才能做独立女性。独立女性只有一个标准，就是为自己的价值而活，而不是为社会的女性形象期待而活。谢谢。`,
-      en: `We are here to tell you: do not be fooled by those people. You do not have to be a superwoman or a iron lady to be an independent woman. There is only one standard: live for your own value, not for society’s expectations of what a woman should look like. Thank you.`,
+      en: `We are here to tell you: do not be fooled by those people. You do not have to be a superwoman or an iron lady to be an independent woman. There is only one standard: live for your own value, not for society’s expectations of what a woman should look like. Thank you.`,
     },
   ],
   notes: [

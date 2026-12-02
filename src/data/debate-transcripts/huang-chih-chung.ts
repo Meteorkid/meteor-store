@@ -48,7 +48,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "00:24",
-        "zh": "对方辩友，我们今天聊过几个问题，对方辩友，我们今天谈到唐山藏去取经，对方辩友一直来老陶孙猴子，那可是我们要了解，孙悟空为什么能有七十二变，他不也是被太上老君关在那个链丹里头练了半天才火眼金睛吗？他不是也是去求仙求佛才学到这七十二变，难道孙猴子当初蹦出来的时候他就自满自足，他说现在为止还是水帘洞的一个小猴王而已，怎么会成佛成仙呢？",
+        "zh": "对方辩友，我们今天聊过几个问题，对方辩友，我们今天谈到唐三藏去取经，对方辩友一直来老陶孙猴子，那可是我们要了解，孙悟空为什么能有七十二变，他不也是被太上老君关在那个链丹里头练了半天才火眼金睛吗？他不是也是去求仙求佛才学到这七十二变，难道孙猴子当初蹦出来的时候他就自满自足，他说现在为止还是水帘洞的一个小猴王而已，怎么会成佛成仙呢？",
         "en": "Opponent, we have discussed several issues today. Opponent, we talked about Tang Sanzang going to fetch the scriptures, and you keep bringing up the Monkey King. But we need to understand: why could Sun Wukong have seventy-two transformations? Wasn't he locked in Laozi's alchemy furnace and refined for a long time before he gained his fiery golden eyes? Didn't he also seek immortals and buddhas to learn these transformations? If the monkey had been complacent when he first popped out, he would still be just a little monkey king in the Water Curtain Cave—how could he become a buddha or an immortal?"
       },
       {
@@ -68,7 +68,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "02:38",
-        "zh": "他们看的到光缅的门面，我们看的到厕所，他们看的到锦衣浴室，我们看的到收水桶，这样眼界的不同，难道不是一种成长，难道不是我们所希望我们的小孩子，也能够偶尔试一下的成长吗？父母心是父母心，成长却是希望小孩子自己去历练，这两者是不一样的，谢谢",
+        "zh": "他们看的到光鲜的门面，我们看的到厕所，他们看的到锦衣浴室，我们看的到收水桶，这样眼界的不同，难道不是一种成长，难道不是我们所希望我们的小孩子，也能够偶尔试一下的成长吗？父母心是父母心，成长却是希望小孩子自己去历练，这两者是不一样的，谢谢",
         "en": "They see the polished facade; we see the toilets. They see the silks and jades; we see the water buckets. Isn't this difference in perspective a kind of growth? Isn't it the kind of growth we hope our children can occasionally experience? Parental love is one thing, but growth requires children to experience things themselves—these two are different. Thank you."
       }
     ],
@@ -187,12 +187,12 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:37",
-        "zh": "可是我们就要想想看了，如果我们去念大学，遇到两个老师，一个是严格的老师，一个是偷懒的老师，随便课程都让你趴，随不管你教什么作业，他会给你高分，这种是顺境，可是你的心智会成长吗？最后我们来想到有关品格的问题。对方辩友如果我生在一个父母极度宠爱的顺境环境里，打破花瓶，父母说没有关系。",
+        "zh": "可是我们就要想想看了，如果我们去念大学，遇到两个老师，一个是严格的老师，一个是偷懒的老师，随便课程都让你趴，不管你交什么作业，他会给你高分，这种是顺境，可是你的心智会成长吗？最后我们来想到有关品格的问题。对方辩友如果我生在一个父母极度宠爱的顺境环境里，打破花瓶，父母说没有关系。",
         "en": "But let's think about it: if we go to university and meet two teachers—one strict, one lazy who lets you slide through courses and gives you high marks no matter what homework you turn in—that's favorable circumstances, but will your mind grow? Finally, let's consider character. Opposing debater, if I were born into a favorable environment where my parents dote on me extremely, and I break a vase, my parents say it's okay."
       },
       {
         "time": "01:58",
-        "zh": "作用小孩子，没有关系。对方辩友这样的溺爱，是有会正常吗？谢谢。",
+        "zh": "作为小孩子，没有关系。对方辩友这样的溺爱，是有会正常吗？谢谢。",
         "en": "As a child, it's okay. Opposing debater, with such spoiling, will the child develop normally? Thank you."
       }
     ],
@@ -301,17 +301,17 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "00:30",
-        "zh": "其次，让我们来看看这里的发展，我帮我们今天总共举出四项数据，告诉大家，不管是教育心理学家杰姆斯蒂尔对于电脑影响学童注意力方面的问题，还是美国专家认为电脑应该过度依赖造成学童创造力降低减半的问题，还是日本医学界他去论证，又由电脑造成成成年人百分之十的记忆力严重萎缩的问题，这么斩钉解体的论证，对方辩友怎么不敢提呢？",
+        "zh": "其次，让我们来看看这里的发展，我方今天总共举出四项数据，告诉大家，不管是教育心理学家杰姆斯蒂尔对于电脑影响学童注意力方面的问题，还是美国专家认为电脑应该过度依赖造成学童创造力降低减半的问题，还是日本医学界他去论证，由电脑造成成年人百分之十的记忆力严重萎缩的问题，这么斩钉截铁的论证，对方辩友怎么不敢提呢？",
         "en": "Second, let us look at the development here. Today we have cited four pieces of data to show you: whether it is educational psychologist James Steyer's findings on computers affecting schoolchildren's attention, or American experts' claim that over-reliance on computers causes children's creativity to drop by half, or the Japanese medical community's argument that computers cause a severe 10% shrinkage in adults' memory—such conclusive arguments, why does our opponent not dare to mention them?"
       },
       {
         "time": "00:59",
-        "zh": "对方辩友的另外一种说法是，对方辩友，科技虽然捧了很多篓子，可是科技也在不断地捕这些篓子，看来看去，这些篓子我们还是要相信科技，那我们就不知道对方辩友信心从哪里来了？我们都知道，我们今天这场辩题，我们不能够预测一百年后科技是怎么样，因为对方辩友随便你怎么说，我们走好怎么信了，我们不知道嘛，可是我们今天这场辩论比赛不是辩论对方辩友你相信什么，是辩论我们今天面对的是什么，我们今天面对这么严重的问题，很多人他的工作被科技取代了，他没有工作，对方辩友可以说，哎呀，那没有关系，再去找工作嘛，",
+        "zh": "对方辩友的另外一种说法是，对方辩友，科技虽然捅了很多篓子，可是科技也在不断地补这些篓子，看来看去，这些篓子我们还是要相信科技，那我们就不知道对方辩友信心从哪里来了？我们都知道，我们今天这场辩题，我们不能够预测一百年后科技是怎么样，因为对方辩友随便你怎么说，我们走好怎么信了，我们不知道嘛，可是我们今天这场辩论比赛不是辩论对方辩友你相信什么，是辩论我们今天面对的是什么，我们今天面对这么严重的问题，很多人他的工作被科技取代了，他没有工作，对方辩友可以说，哎呀，那没有关系，再去找工作嘛，",
         "en": "Another argument from our opponent is: although technology has made many messes, technology is also constantly cleaning them up. Looking at it this way, we still have to trust technology. Then we don't know where our opponent's confidence comes from. We all know that in this debate, we cannot predict what technology will be like in a hundred years, because no matter what our opponent says, how can we just believe it? We don't know. But today's debate competition is not about what you believe, but about what we face today. Today we face such serious problems: many people's jobs have been replaced by technology, and they have no work. Our opponent can say, 'Oh, that's okay, just go find another job.'"
       },
       {
         "time": "01:42",
-        "zh": "这场辩论时代的生活，可是难道我们在面对一部分人牺牲他的发展机会，而成就知识精英，白领新贵的时候，不能怀着一点怜悯之心，不能够承认我的发展是不完全的，是因为是牺牲一部分人的吗？我们难道还昂首阔步的说，哎呀，是全面的发展，一看身边怎么少了这么多人，不是所有人都跟上吗，对方辩友，对方辩友，对方辩友，你虽然解决了很多环境问题，可是不断捅出环境的问题，对方辩友，这些捅出的楼子你怎么办，还是只有相信科技，可是对方辩友，你要我们怎么去相信，所以对方辩友，科技的发展不是全面，谢谢大家",
+        "zh": "这场辩论时代的生活，可是难道我们在面对一部分人牺牲他的发展机会，而成就知识精英，白领新贵的时候，不能怀着一点怜悯之心，不能够承认我的发展是不完全的，是因为是牺牲一部分人的吗？我们难道还昂首阔步的说，哎呀，是全面的发展，一看身边怎么少了这么多人，不是所有人都跟上吗，对方辩友，对方辩友，对方辩友，你虽然解决了很多环境问题，可是不断捅出环境的问题，对方辩友，这些捅出的篓子你怎么办，还是只有相信科技，可是对方辩友，你要我们怎么去相信，所以对方辩友，科技的发展不是全面，谢谢大家",
         "en": "This debate is about life in this era. But when facing the fact that some people sacrifice their development opportunities to make knowledge elites and white-collar nouveaux riches successful, can we not have a little compassion? Can we not admit that my development is incomplete because it comes at the expense of some people? Can we still stride forward proudly and say, 'Oh, it's all-round development,' while noticing that so many people around us are missing? Not everyone has kept up. Our opponent, our opponent, our opponent—although you have solved many environmental problems, you keep creating new ones. Our opponent, what will you do about these messes you've created? Still only trust technology? But our opponent, how do you expect us to trust it? So, our opponent, technological development is not all-round. Thank you everyone."
       }
     ],
@@ -421,17 +421,17 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "00:31",
-        "zh": "这是一个难题，我试着回答这个难题，可是其实大家不知道印象深不深，我们刚才在质询的过程当中已经给对方出过一个同样的难题了。我说过，用同样的标准来看运动能不能强生，他说不能。用同样的标准来看读书能不能变聪明，也不能。这当然的嘛，如果你只读书也不吃饭，你怎么会变聪明呢？因为你马上病了就死掉了。",
+        "zh": "这是一个难题，我试着回答这个难题，可是其实大家不知道印象深不深，我们刚才在质询的过程当中已经给对方出过一个同样的难题了。我说过，用同样的标准来看运动能不能强身，他说不能。用同样的标准来看读书能不能变聪明，也不能。这当然的嘛，如果你只读书也不吃饭，你怎么会变聪明呢？因为你马上病了就死掉了。",
         "en": "This is a tough question, and I will try to answer it. But I wonder if you remember: during the cross-examination earlier, we already posed the same tough question to the other side. I said, by the same standard, can exercise strengthen the body? He said no. By the same standard, can reading make you smarter? Also no. Of course—if you only read and never eat, how could you become smarter? You would get sick and die immediately."
       },
       {
         "time": "00:54",
-        "zh": "所以我们要知道，今天上比赛大家要公平一点，在验证高薪能不能养廉之前有个控制变因，贪污你要抓，我也要抓。道德教育你要教，我们干嘛不教呢？可是有一点我们两个立场不同，我们认为高薪是有助于廉的，你认为高薪是无助于廉的。第二，在高薪有助于跟无助于的情况下呢？你要知道，运动有助于强生是说运动的人比较不容易生病，不是说运动的人刀枪不入，水火不清啊。",
+        "zh": "所以我们要知道，今天上比赛大家要公平一点，在验证高薪能不能养廉之前有个控制变因，贪污你要抓，我也要抓。道德教育你要教，我们干嘛不教呢？可是有一点我们两个立场不同，我们认为高薪是有助于廉的，你认为高薪是无助于廉的。第二，在高薪有助于跟无助于的情况下呢？你要知道，运动有助于强身是说运动的人比较不容易生病，不是说运动的人刀枪不入，水火不侵啊。",
         "en": "So we must be fair in this debate. Before testing whether high salary can cultivate integrity, there is a controlled variable: you want to catch corruption, and so do I. You want to teach moral education—why wouldn't we? But there is one difference between our positions: we believe high salary helps integrity, you believe it does not. Second, under the conditions of helping or not helping, you must know that 'exercise strengthens the body' means people who exercise are less likely to get sick, not that they are invulnerable to weapons, fire, or water."
       },
       {
         "time": "01:28",
-        "zh": "你不能说有人运动了，结果还生病，所以运动就不能有助于强生，这样太苛刻。用这个角度来看，任何的社会问题都会失之于偏激。我们要知道，人的有没有欲望？有。人的欲望有没有极限？如您所说的，恐怕是没有。可是这证明了什么？这难道就证明了，所以人一辈子就离不开鞭子跟棍子吗？这难道就证明了，所以只要没有鞭子，没有棍子跟着你，世界上就没有任何一种力量，",
+        "zh": "你不能说有人运动了，结果还生病，所以运动就不能有助于强身，这样太苛刻。用这个角度来看，任何的社会问题都会失之于偏激。我们要知道，人的有没有欲望？有。人的欲望有没有极限？如您所说的，恐怕是没有。可是这证明了什么？这难道就证明了，所以人一辈子就离不开鞭子跟棍子吗？这难道就证明了，所以只要没有鞭子，没有棍子跟着你，世界上就没有任何一种力量，",
         "en": "You cannot say that because someone who exercises still gets sick, exercise cannot help strengthen the body—that is too harsh. From this perspective, any social issue would be viewed in an extreme way. We must know: do people have desires? Yes. Do desires have limits? As you said, probably not. But what does that prove? Does it prove that people can never escape the whip and the stick for their whole lives? Does it prove that as long as no whip or stick follows you, there is no force in the world"
       },
       {
@@ -560,7 +560,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:44",
-        "zh": "这不完全是合作，误把这个合作对方辩友，你上了美国的档啊。我们都知道在这个过程当中，美国在主导整个世界市场的过程当中，欧洲人跟他抗议，日本人跟他抗议，发达中国人跟他抗议，可是那些最核心最强大的国家，没有办法。他依然有能力主导所有的世界，这是我们今天这场比赛当中第一个要点出的重点，他让许多表面的合作隐藏着竞争的暗逃汹涌。",
+        "zh": "这不完全是合作，误把这个合作对方辩友，你上了美国的档啊。我们都知道在这个过程当中，美国在主导整个世界市场的过程当中，欧洲人跟他抗议，日本人跟他抗议，发达中国人跟他抗议，可是那些最核心最强大的国家，没有办法。他依然有能力主导所有的世界，这是我们今天这场比赛当中第一个要点出的重点，他让许多表面的合作隐藏着竞争的暗潮汹涌。",
         "en": "This is not entirely cooperation. You've mistaken this cooperation, opposing debater—you've fallen for America's trap. We all know that in this process, while the U.S. dominates the entire world market, Europeans protest against it, Japanese protest against it, developed Chinese protest against it, but those core and most powerful countries have no way out. It still has the ability to dominate the whole world. This is the first key point we must highlight in today's debate: it allows many surface cooperations to hide surging undercurrents of competition."
       },
       {
@@ -580,12 +580,12 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "03:26",
-        "zh": "我们不是在辩论你想要发生什么事，我们是在辩论这个世界上真实在发生什么事。如果我们不能认清真实，我们怎么可以保持想象呢？或者如果我们因为想象而误认真实，这不是很危险的吗？我们要保持批判，保持警觉，就是对这个了解啊。第三，我们告诉各位的就是，在全境全球化之后，有人拿到财物，有人拿到废弃物，",
+        "zh": "我们不是在辩论你想要发生什么事，我们是在辩论这个世界上真实在发生什么事。如果我们不能认清真实，我们怎么可以保持想象呢？或者如果我们因为想象而误认真实，这不是很危险的吗？我们要保持批判，保持警觉，就是对这个了解啊。第三，我们告诉各位的就是，在全球全球化之后，有人拿到财物，有人拿到废弃物，",
         "en": "We are not debating what you want to happen; we are debating what is actually happening in this world. If we cannot recognize reality, how can we maintain imagination? Or if we mistake imagination for reality, isn't that very dangerous? We must remain critical and vigilant—that is understanding this. Third, we tell you that after full globalization, some get goods, some get waste—"
       },
       {
         "time": "03:47",
-        "zh": "每年五千万顿，往人家家里到最后付给人家一件钱，对方辩友，这也叫合作。这个也叫合作，那什么还叫做竞争？没有了吗？我今天跟你一起写报告，结果你一负责写报告，我负责签名拿去交，对方辩友，这个也叫合作。不是这样讲的，谢谢大家。好，时间到。好，感谢这款双方同学的精彩辩论，最后由评委来评判，本场比赛到此结束。",
+        "zh": "每年五千万吨，往人家家里到最后付给人家一件钱，对方辩友，这也叫合作。这个也叫合作，那什么还叫做竞争？没有了吗？我今天跟你一起写报告，结果你一负责写报告，我负责签名拿去交，对方辩友，这个也叫合作。不是这样讲的，谢谢大家。好，时间到。好，感谢双方同学的精彩辩论，最后由评委来评判，本场比赛到此结束。",
         "en": "Fifty million tons every year, dumped at others' homes, and in the end paying them a penny—opposing debater, you call this cooperation too? If this is also cooperation, then what is competition? Is there none left? Today I write a report with you: you're responsible for writing, I'm responsible for signing and submitting—opposing debater, you call this cooperation too? That's not how it works. Thank you, everyone. Okay, time's up. Okay, thanks to both teams for the wonderful debate. Now the judges will deliberate. This match is over."
       }
     ],
@@ -695,7 +695,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "00:38",
-        "zh": "烘柴给人一种迷思，好像我这个也会，这个也会，那个也会，好像我很能干。可是有时候我们大家要小心一点，不要陷入这种迷思里面，那有时候是一种骗自己。任何的学科刚入门的时候，你成果都可以很好，都可以有一定的成就。",
+        "zh": "通才给人一种迷思，好像我这个也会，这个也会，那个也会，好像我很能干。可是有时候我们大家要小心一点，不要陷入这种迷思里面，那有时候是一种骗自己。任何的学科刚入门的时候，你成果都可以很好，都可以有一定的成就。",
         "en": "The jack-of-all-trades gives people a myth, as if I can do this, this, and that, as if I'm very capable. But sometimes we should be careful not to fall into this myth; sometimes it's self-deception. When you first enter any discipline, you can achieve good results and have certain accomplishments."
       },
       {
@@ -710,22 +710,22 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "02:01",
-        "zh": "他是民国初年的大读书人，他一辈子又办报纸，又写文章，他会写诗，然后呢，他也做政治运动。他晚年的时候，如果你读过他的自传就知道，晚年的时候门生记载的是，他在床上门生围着一圈，他讨讨大哭，他说我这一辈子，我很有才能，他自己知道，可是我背多厉分到晚年时，一事无成。专才不只是跟对方在谈社会竞争，",
+        "zh": "他是民国初年的大读书人，他一辈子又办报纸，又写文章，他会写诗，然后呢，他也做政治运动。他晚年的时候，如果你读过他的自传就知道，晚年的时候门生记载的是，他在床上门生围着一圈，他讨讨大哭，他说我这一辈子，我很有才能，他自己知道，可是我被多力分到晚年时，一事无成。专才不只是跟对方在谈社会竞争，",
         "en": "He was a great scholar in the early Republic of China. Throughout his life he ran newspapers, wrote articles, wrote poetry, and also engaged in political movements. In his later years, if you've read his autobiography, you'd know that his disciples recorded that in his later years, he was on his bed with disciples gathered around, crying loudly. He said, 'In my life, I have great talent—he knew it himself—but I was distracted by many things and achieved nothing in my later years.' Specialists are not just talking about social competition with the other side;"
       },
       {
         "time": "02:32",
-        "zh": "我们要跟大家讲的是，专才有一个更高的目的，他是一种追求卓越，一个人如果背多厉分，他不能够卓越。Michael Jordan他每天要练五个小时投篮，如果他五个小时只练一个小时投篮，一个小时练练棒球，一个小时练练捉球，一个小时练练长跑，他不会是篮球之神。他自己其实也试过，一天到晚被人家三振，",
+        "zh": "我们要跟大家讲的是，专才有一个更高的目的，他是一种追求卓越，一个人如果被多力分，他不能够卓越。Michael Jordan他每天要练五个小时投篮，如果他五个小时只练一个小时投篮，一个小时练练棒球，一个小时练练捉球，一个小时练练长跑，他不会是篮球之神。他自己其实也试过，一天到晚被人家三振，",
         "en": "We want to tell everyone that specialists have a higher purpose: it's a pursuit of excellence. If a person is distracted by many things, he cannot achieve excellence. Michael Jordan practiced shooting for five hours every day. If he only practiced shooting for one hour out of five, and spent one hour on baseball, one hour on catching balls, one hour on long-distance running, he wouldn't be the god of basketball. He actually tried it himself, and was struck out all day long,"
       },
       {
         "time": "02:58",
-        "zh": "三振他的还是没什么名气的，憋脚投手。一个人为什么要有专业能力，就是因为专业能力，是一个人的核心竞争力，对方辩友今天跟我们谈了很多，我们其实要跟他比较的是，在每一个不同的领域，我为什么考医生的时候，我在考医生执照的时候，他不会同时考我量子物理，如果照对方说我又会量子物理，又会英学，我应该更有竞争力，",
+        "zh": "三振他的还是没什么名气的，蹩脚投手。一个人为什么要有专业能力，就是因为专业能力，是一个人的核心竞争力，对方辩友今天跟我们谈了很多，我们其实要跟他比较的是，在每一个不同的领域，我为什么考医生的时候，我在考医生执照的时候，他不会同时考我量子物理，如果照对方说我又会量子物理，又会英学，我应该更有竞争力，",
         "en": "and the one who struck him out was a nobody, a lousy pitcher. Why should a person have professional ability? Because professional ability is a person's core competitiveness. The opposing debater has talked a lot with us today. What we actually want to compare is: in each different field, why is it that when I take the medical exam, when I take the medical license exam, they don't test me on quantum physics at the same time? If, as the other side says, I know quantum physics and also English, I should be more competitive,"
       },
       {
         "time": "03:25",
-        "zh": "不去提拔这种有竞争力的人，为什么我在考律师执照的时候，他不考我跳交际舞，如果我又会医生，又会交际舞，应该可以跟爱因斯坦比肩的话，那为什么他不提拔我这种，更有竞争能力的人，如果你今天要去找一个人看病，你要找一个人帮你脑部动手术，你要找一个会跳交际舞的医生，还是一个医术开得很好的医生，",
+        "zh": "不去提拔这种有竞争力的人，为什么我在考律师执照的时候，他不考我跳交际舞，如果我又会医生，又会交际舞，应该可以跟爱因斯坦比肩的话，那为什么他不提拔我这种，更有竞争能力的人，如果你今天要去找一个人看病，你要找一个人帮你脑部动手术，你要找一个会跳交际舞的医生，还是一个医术很好的医生，",
         "en": "why don't they promote this kind of competitive person? Why is it that when I take the bar exam, they don't test me on ballroom dancing? If I were both a doctor and a ballroom dancer, and could be on par with Einstein, then why don't they promote someone like me, who is more competitive? If you need to find someone to see a doctor today, to perform brain surgery on you, would you look for a doctor who can dance ballroom, or a doctor with excellent medical skills?"
       },
       {
@@ -795,8 +795,8 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
     "slug": "2016-baike-duel",
     "year": 2016,
     "title": {
-      "zh": "规则与善良：当好人被规则辜负",
-      "en": "Rules and Goodness: When Good People Are Failed by Rules"
+      "zh": "信息爆炸时代，知识获取更需要速度还是深度",
+      "en": "In the Age of Information Explosion, Does Knowledge Acquisition Need Speed or Depth More?"
     },
     "topic": {
       "zh": "信息爆炸时代，知识获取更需要速度还是深度",
@@ -834,7 +834,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "02:45",
-        "zh": "我们都是为了我们，或者是为了教学，或者是为了跟人聊天。有些人纯粹的，还是百姓百科，朋友，外界的，能达到我们的目的。这个时候，怎么样的手段，就是最好的。在这个时代，已经没有大百科全出世的学问家了。就是一个兮兮爆炸的时代。没有的人知道所有的学问。而我们只是要不知道，对我们最有用的知识就可以了。",
+        "zh": "我们都是为了我们，或者是为了教学，或者是为了跟人聊天。有些人纯粹的，还是百姓百科，朋友，外界的，能达到我们的目的。这个时候，怎么样的手段，就是最好的。在这个时代，已经没有大百科全书式的学问家了。就是一个信息爆炸的时代。没有人知道所有的学问。而我们只是要知道，对我们最有用的知识就可以了。",
         "en": "We all do it for ourselves, or for teaching, or for chatting with others. Some people purely use Baidu Baike, friends, external sources, to achieve our goals. At this point, whatever means work best are the best. In this era, there are no more scholars who know everything like a great encyclopedia. It's an era of explosion. No one knows all knowledge. We just need to not know—to know what is most useful to us is enough."
       },
       {
@@ -849,7 +849,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "04:31",
-        "zh": "基本上，你吸收的速度早就已经这么上了。绝大多数你现在所能够搜集到的知识，看到的范围，超过了你能够吸收和理解的范围。事实上，你现在也需要知识。你上网，比如说人怀度，你搜一个你想要的东西。出来几百页，几千页，几万页。对你而言，什么更重要？深度和准确比较重要。因为你看不完那一切。所以，如果要问我知识爆炸之外的特色是什么？",
+        "zh": "基本上，你吸收的速度早就已经这么上了。绝大多数你现在所能够搜集到的知识，看到的范围，超过了你能够吸收和理解的范围。事实上，你现在也需要知识。你上网，比如说百度，你搜一个你想要的东西。出来几百页，几千页，几万页。对你而言，什么更重要？深度和准确比较重要。因为你看不完那一切。所以，如果要问我知识爆炸之外的特色是什么？",
         "en": "Basically, your absorption speed has long been up there. The vast majority of knowledge you can now collect and the scope you see exceed what you can absorb and understand. In fact, you need knowledge now. You go online, for example, to Baidu, and search for something you want. Hundreds, thousands, tens of thousands of pages come out. What is more important to you? Depth and accuracy are more important. Because you can't finish reading all of it. So, if you ask me what characterizes the knowledge explosion beyond speed?"
       },
       {
@@ -864,17 +864,17 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "06:10",
-        "zh": "你看，我们生命有限大，知识无限大，不是说好好学习。后来人装子说的是。所以，有些人生命去学习无限的知识，那纯粹可爱。当然就有个人的各种各样的爱意。但是时间，也没有时间真正去了解一个知识。所以，这个时候，我成为在你特别感性的某一个方面，你可能会成为专家，你要付出深度。可是为什么我们会需要做做引擎，我需要信息化，确定化的信息。",
+        "zh": "你看，我们生命有限大，知识无限大，不是说好好学习。后来庄子说的是。所以，有些人生命去学习无限的知识，那纯粹可爱。当然就有个人的各种各样的爱意。但是时间，也没有时间真正去了解一个知识。所以，这个时候，我成为在你特别感性的某一个方面，你可能会成为专家，你要付出深度。可是为什么我们会需要做做引擎，我需要信息化，确定化的信息。",
         "en": "You see, our life is limited, knowledge is unlimited—it's not about studying hard. Later Zhuangzi said that. So, some people use their lives to learn unlimited knowledge—that's purely cute. Of course, everyone has various preferences. But there's no time to truly understand one piece of knowledge. So at this time, I become—in some aspect you're particularly passionate about, you might become an expert, you need to pay depth. But why do we need search engines? I need information, definite information."
       },
       {
         "time": "06:44",
-        "zh": "再者是因为其他方面，我就是要之前的知道就好。比如说那一句装子，你让我把身后的全部背下来，可以吗？不可以。像那一句刚刚改成知道就好。够了。OK，你的意思是，你的意思还一直没有在。我用摆论，我用搜寻语气，要解决的是眼前的问题。快更重要。不是，正如同刚才前面也提到的。我们现在大多数人搜寻一件事情，我搜寻一个人的明星，我搜寻一部电影。",
+        "zh": "再者是因为其他方面，我就是要之前的知道就好。比如说那一句庄子，你让我把身后的全部背下来，可以吗？不可以。像那一句刚刚改成知道就好。够了。OK，你的意思是，你的意思还一直没有在。我用摆论，我用搜寻语气，要解决的是眼前的问题。快更重要。不是，正如同刚才前面也提到的。我们现在大多数人搜寻一件事情，我搜寻一个人的明星，我搜寻一部电影。",
         "en": "Furthermore, in other aspects, I just need to know it beforehand. For example, that line from Zhuangzi—can you ask me to memorize everything behind it? No. Like that line just changed to 'know it is enough.' Enough. OK, your point is, your point has never been there. I use debate, I use search tone, to solve the immediate problem. Faster is more important. No, just as mentioned earlier. Most of us now search for something—I search for a celebrity, I search for a movie."
       },
       {
         "time": "07:14",
-        "zh": "我们大部分要从中得到的是知识的乐趣。而不一定只是写学校的报告。相反，学校的报告统计印不完了，跟你生命大概没什么交集。你大多数想知道的是你好奇，你让知识不再是工具，解决眼前的问题，应付了这些报告。大多数我们上白课，我们是好奇于某个知识点。当我去查白课语调的时候，我想要知道的是想要知道更深。",
+        "zh": "我们大部分要从中得到的是知识的乐趣。而不一定只是写学校的报告。相反，学校的报告统计印不完了，跟你生命大概没什么交集。你大多数想知道的是你好奇，你让知识不再是工具，解决眼前的问题，应付了这些报告。大多数我们上百科，我们是好奇于某个知识点。当我去查白课语调的时候，我想要知道的是想要知道更深。",
         "en": "Most of what we want to get from it is the joy of knowledge, not necessarily just writing school reports. On the contrary, school reports are endless and have little intersection with your life. Most of what you want to know is out of curiosity. You make knowledge no longer a tool to solve immediate problems and deal with reports. Most of the time we go to Baike, we are curious about a certain knowledge point. When I look up Baike entries, what I want to know is deeper."
       },
       {
@@ -914,7 +914,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "11:23",
-        "zh": "就是我本来是想知道的那个地点。可是呢，它带着你到达某一个你自己没有想过的破坏源。就像IS的梦游仙境一样，你进到那个曲曲折折的兔子洞，你不知道那个洞有多深，你不知道那个洞往哪里。有一些东西你从来没有想过去看，可是在这一点点一点一点的过程当中呢，你发现自己被带到了那里。你被带到了那里。",
+        "zh": "就是我本来是想知道的那个地点。可是呢，它带着你到达某一个你自己没有想过的破坏源。就像爱丽丝梦游仙境一样，你进到那个曲曲折折的兔子洞，你不知道那个洞有多深，你不知道那个洞往哪里。有一些东西你从来没有想过去看，可是在这一点点一点一点的过程当中呢，你发现自己被带到了那里。你被带到了那里。",
         "en": "that is, the place I originally wanted to know. But it takes you to some source of destruction you never thought of. Like Alice's Adventures in Wonderland, you enter that winding rabbit hole, you don't know how deep it is, you don't know where it goes. Some things you never thought to look at, but in this little by little process, you find yourself brought there. You are brought there."
       },
       {
@@ -1059,17 +1059,17 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
     "segments": [
       {
         "time": "00:00",
-        "zh": "我现在坦白地说一件事情，马安九是一个表里不一的人，因为他对外说他最爱的是台湾，可是其实他最爱的是我，说话。我们今天在谈表里不一，对方辩友告诉我们内心有邪恶，人当然有邪恶，我告诉我们人的邪恶很多的是，从你小的时候，我们每一个人小的时候，我们都是表里不一的人。因为我们很简单，我们不喜欢的就是坏，喜欢的就是好的，有拿这个东西就是我要，拿到东西我就要哭。",
-        "en": "Let me confess something: Ma Anjiu is a person who is inconsistent inside and out, because publicly he says he loves Taiwan the most, but actually he loves me the most. [Laughter] Today we are discussing inconsistency. Our opponents tell us that there is evil in the heart—of course people have evil. I tell you that much of human evil comes from childhood. When we were young, every one of us was inconsistent inside and out. It's simple: what we dislike is bad, what we like is good; if we want something, we take it; if we get it, we cry."
+        "zh": "我现在坦白地说一件事情，马安九是一个表里不一的人，因为他对外说他最爱的是台湾，可是其实他最爱的是我，说话。我们今天在谈表里不一，对方辩友告诉我们内心有邪恶，人当然有邪恶，我告诉我们人的邪恶很多的是，从你小的时候，我们每一个人小的时候，我们都是表里不一的人。因为我们很简单，我们不喜欢的就是坏，喜欢的就是好的，要拿这个东西就是我要，拿不到东西我就要哭。",
+        "en": "Let me confess something: Ma Anjiu is a person who is inconsistent inside and out, because publicly he says he loves Taiwan the most, but actually he loves me the most. [Laughter] Today we are discussing inconsistency. Our opponents tell us that there is evil in the heart—of course people have evil. I tell you that much of human evil comes from childhood. When we were young, every one of us was inconsistent inside and out. It's simple: what we dislike is bad, what we like is good; if we want something, we take it; if we can't get it, we cry."
       },
       {
         "time": "00:34",
-        "zh": "我的喜怒哀乐，我做的不舒服，痛苦，或者是对别人不欣赏，都可以很明白的在脸上，因为我们那时候没有责任。父母会容纳，老师会包容，我们看你长大了之后，你就会发觉这世界怎么没有那么简单？如果你的家门进到了社会之后，你会发觉很不对，社会不会邀你，对社会尽一些责任。于是你会在一路的跌跌撞撞当中，像对方所输的，有些事不能做。",
+        "zh": "我的喜怒哀乐，我做的不舒服，痛苦，或者是对别人不欣赏，都可以很明白的在脸上，因为我们那时候没有责任。父母会容纳，老师会包容，我们看你长大了之后，你就会发觉这世界怎么没有那么简单？如果你的家门进到了社会之后，你会发觉很不对，社会不会邀你，对社会尽一些责任。于是你会在一路的跌跌撞撞当中，像对方所说的，有些事不能做。",
         "en": "My joys and sorrows, my discomfort, pain, or disapproval of others can all be clearly shown on my face, because at that time we had no responsibilities. Parents would accommodate, teachers would tolerate. But as you grow up, you realize the world isn't that simple. Once you step out of your home into society, you find it's very different—society won't invite you to shirk responsibility; you must take some responsibility. So through all the bumps and bruises, as our opponents said, some things cannot be done."
       },
       {
         "time": "01:10",
-        "zh": "可是，你要知道，你必须知道他自己的心里有些感觉藏起来。尽管黑人，可是我对外讲话，我不能说这种话。我对那个身处，我觉得很嫉妒。我对外我要说，他的得奖是应该的。我内心有愤怒，有仇恨，可是我没有说。因为我知道，当我站在工作人员的那一刹那的时候，我讲的话是要对全体负责的。可是，经济上非论是讨论一件事，就是我内内这种感受，我是要承认它，仍然存在，还是我要告诉我自己，其实我都是假的，这些东西我并不恨，我并不讨厌它，我并没有嫉妒，我没有，我没有。",
+        "zh": "可是，你要知道，你必须知道他自己的心里有些感觉藏起来。尽管黑人，可是我对外讲话，我不能说这种话。我对那个身处，我觉得很嫉妒。我对外我要说，他的得奖是应该的。我内心有愤怒，有仇恨，可是我没有说。因为我知道，当我站在工作人员的那一刹那的时候，我讲的话是要对全体负责的。可是，经济上非论是讨论一件事，就是我内心这种感受，我是要承认它，仍然存在，还是我要告诉我自己，其实我都是假的，这些东西我并不恨，我并不讨厌它，我并没有嫉妒，我没有，我没有。",
         "en": "But you must know that you have to hide some feelings in your heart. Despite the darkness, when I speak publicly, I cannot say such things. I feel jealous of that person's position. Publicly I must say his award is deserved. I have anger and hatred inside, but I don't say it. Because I know that when I stand as a staff member, my words must be responsible to everyone. But the real question is: should I acknowledge that these inner feelings still exist, or should I tell myself that they are all fake—that I don't hate, don't dislike, don't envy? No, no."
       },
       {
@@ -1079,23 +1079,23 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "02:26",
-        "zh": "对方说包装的时候，才是嘲笑这个包装。对我而言，感谢我们人类还有这个包装。我们愿意彼此包装自己，所有我们才能够相合的相处。我如果，那就只有两种可恶。一种是我们每一个人都要努力的把自己给活卖，就是把自己给格式化。但我连内心深深都跟社会想要做的一模一样，就是我愿意。我为什么，我为什么要牺牲我自己的喜怒哀乐。",
+        "zh": "对方说包装的时候，才是嘲笑这个包装。对我而言，感谢我们人类还有这个包装。我们愿意彼此包装自己，所以我们才能够相合的相处。我如果，那就只有两种可恶。一种是我们每一个人都要努力的把自己给活卖，就是把自己给格式化。但我连内心深深都跟社会想要做的一模一样，就是我愿意。我为什么，我为什么要牺牲我自己的喜怒哀乐。",
         "en": "When the opponents talk about packaging, they are mocking it. To me, I am grateful that humanity still has this packaging. We are willing to package ourselves for each other, and that is why we can get along harmoniously. If not, there are only two terrible options. One is that each of us must strive to sell ourselves out—to format ourselves completely. To make even our deepest hearts exactly what society wants—that is what I am willing to do? Why, why should I sacrifice my own joys and sorrows?"
       },
       {
         "time": "02:58",
-        "zh": "我如果有贪念，好，我知道我不能够展露出来，可是我内心深处，为什么不能仍然保持这种欲望。我如果真的有让我嫉妒过真正的事情，我见了面，我还是会跟他握手，我会说我们仍然是好伙伴，一起努力搭配。可是我内心深处，为什么不能告诉我自己，我其实真的很讨厉他。每一个人都是这样子。我们对坏，我们对坏，我们努力做一个好国民。",
+        "zh": "我如果有贪念，好，我知道我不能够展露出来，可是我内心深处，为什么不能仍然保持这种欲望。我如果真的有让我嫉妒过真正的事情，我见了面，我还是会跟他握手，我会说我们仍然是好伙伴，一起努力搭配。可是我内心深处，为什么不能告诉我自己，我其实真的很讨厌他。每一个人都是这样子。我们对坏，我们对坏，我们努力做一个好国民。",
         "en": "If I have greed, fine, I know I cannot reveal it, but why can't I still keep this desire deep inside? If there is something that truly makes me jealous, when we meet, I will still shake hands and say we are still good partners working together. But deep inside, why can't I tell myself that I actually really dislike him? Everyone is like this. We strive to be good citizens despite the bad, despite the bad."
       },
       {
         "time": "03:24",
-        "zh": "像对方说的，他是个典范。他的功能就是我在面对社会的那一刻，我不要给社会有不良的影响。可是当我回来，我关起了不是自己的时候，可不可以告诉我，我可不可以告诉我自己，我没有错，这不像邪恶。每个人都是这样子，我心里有一个小小黑黑的厨藏师，在里面。我并没有错误，因为那是我自己。我拒绝告诉你说，我要因为社会责任，而把我自己的内衣全倒掉。",
-        "en": "As the opponents said, he is a role model. His function is that when I face society, I must not have a bad influence. But when I return and close the door, can I tell myself that I am not wrong, that this is not evil? Everyone is like this; I have a little dark chef hidden inside. I am not wrong, because that is myself. I refuse to tell you that for social responsibility, I must throw out all my inner self."
+        "zh": "像对方说的，他是个典范。他的功能就是我在面对社会的那一刻，我不要给社会有不良的影响。可是当我回来，我关起了不是自己的时候，可不可以告诉我，我可不可以告诉我自己，我没有错，这不像邪恶。每个人都是这样子，我心里有一个小小黑黑的储藏室，在里面。我并没有错误，因为那是我自己。我拒绝告诉你说，我要因为社会责任，而把我自己的内在全倒掉。",
+        "en": "As the opponents said, he is a role model. His function is that when I face society, I must not have a bad influence. But when I return and close the door, can I tell myself that I am not wrong, that this is not evil? Everyone is like this; I have a little dark storage room hidden inside. I am not wrong, because that is myself. I refuse to tell you that for social responsibility, I must throw out all my inner self."
       },
       {
         "time": "03:57",
-        "zh": "我不要把我的厨藏师清通，我不要被社会和司法一模一样。谢谢大家。",
-        "en": "I don't want to clear out my inner chef; I don't want to be exactly the same as society and the law. Thank you, everyone."
+        "zh": "我不要把我的储藏室清空，我不要被社会格式化一模一样。谢谢大家。",
+        "en": "I don't want to clear out my inner storage room; I don't want to be formatted exactly the same as society. Thank you, everyone."
       }
     ],
     "notes": [
@@ -1198,7 +1198,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "00:30",
-        "zh": "提倡一个正确的价值，对这个社会是有用的，因为价值是行为的引导。提倡一个正确的价值，有助于帮助我们解决很多事实上难以解决的问题。好，所以如果我们今天辩论这个题目，它的目的就是要寻找一个正确的价值，寻找一个对在座友谊、对电视机前面友谊、对所有听过这场辩论朋友友谊的价值，我们就要想想看，什么叫做友谊的价值？",
+        "zh": "提倡一个正确的价值，对这个社会是有用的，因为价值是行为的引导。提倡一个正确的价值，有助于帮助我们解决很多事实上难以解决的问题。好，所以如果我们今天辩论这个题目，它的目的就是要寻找一个正确的价值，寻找一个对在座有益、对电视机前面有益、对所有听过这场辩论朋友有益的价值，我们就要想想看，什么叫做有益的价值？",
         "en": "Advocating a correct value is useful to society, because values guide behavior. Advocating a correct value helps us solve many problems that are otherwise difficult to solve. So if today's debate aims to find a correct value, a value that is friendly to everyone present, to everyone watching on TV, to everyone who has heard this debate, then we must think: what is a friendly value?"
       },
       {
@@ -1218,12 +1218,12 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "02:09",
-        "zh": "就是人活着就要去摄取自然，而我们人活着太多了，人太多了，我们摄取太多了，我们找不到第二条路。人为什么活那么多？很简单，因为我们人有情感。大自然给生物的限制是天敌，人要违抗天敌。大自然给生物的限制是疾病，人要治疗疾病。大自然给一个北京人人的平均寿命是三十岁，可是我们现在父母活到七十，我们还希望买一个药品让他能够粘延益寿。",
+        "zh": "就是人活着就要去摄取自然，而我们人活着太多了，人太多了，我们摄取太多了，我们找不到第二条路。人为什么活那么多？很简单，因为我们人有情感。大自然给生物的限制是天敌，人要违抗天敌。大自然给生物的限制是疾病，人要治疗疾病。大自然给一个北京人的平均寿命是三十岁，可是我们现在父母活到七十，我们还希望买一个药品让他能够延年益寿。",
         "en": "It is that to live, humans must consume nature. And there are too many of us, we consume too much, and we can't find another way. Why do so many people live? Simply because humans have emotions. Nature limits creatures with natural enemies; humans resist natural enemies. Nature limits creatures with disease; humans treat disease. Nature gave a Beijing person an average lifespan of thirty years, but now our parents live to seventy, and we still hope to buy medicine to prolong their lives."
       },
       {
         "time": "02:42",
-        "zh": "这是错的吗？也许，也许从对方辩友的自然观念当中是错的，也许从物竞天择的角度是错的，也许从大自然那个认为一代一代要淘汰老的、不要那么快还站着粮食的观念当中是错的。可是在人的情感当中，我们不能够宣扬这是错的。我也绝对不敢站在这里告诉大家这是错的。我知道最后一只猪、最后一只老虎，非常的珍贵，因为没有了就没有了。",
+        "zh": "这是错的吗？也许，也许从对方辩友的自然观念当中是错的，也许从物竞天择的角度是错的，也许从大自然那个认为一代一代要淘汰老的、不要那么快还占着粮食的观念当中是错的。可是在人的情感当中，我们不能够宣扬这是错的。我也绝对不敢站在这里告诉大家这是错的。我知道最后一只猪、最后一只老虎，非常的珍贵，因为没有了就没有了。",
         "en": "Is this wrong? Perhaps, perhaps from the opposing side's view of nature it is wrong; perhaps from the perspective of natural selection it is wrong; perhaps from nature's view that generation after generation should eliminate the old, that they shouldn't stand around consuming food so long, it is wrong. But in human feelings, we cannot preach that this is wrong. I absolutely dare not stand here and tell everyone this is wrong. I know the last pig, the last tiger, is extremely precious, because once gone, it's gone forever."
       },
       {
@@ -1481,12 +1481,12 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "00:28",
-        "zh": "我们之所以能够双方都执生正硬，因为我们双方都愿意遵守一个更公平、更稳固的做基础。如果我们今天不是这样，没有这个基础，变成这方面有你讲话我可以打上，你问我问题我可以不回答，如果这方面有我们打输了，你刚刚拿了奖金之后，我们过去把它抢过来，这方面有这种不叫竞争，这时候人类都没有竞争，一切都变成弱肉强食，一切都变成势强凌弱，这时候所有为了竞争而积极的努力将不会化成正硬。",
+        "zh": "我们之所以能够双方都执生正硬，因为我们双方都愿意遵守一个更公平、更稳固的基础。如果我们今天不是这样，没有这个基础，变成这方面有你讲话我可以打上，你问我问题我可以不回答，如果这方面有我们打输了，你刚刚拿了奖金之后，我们过去把它抢过来，这方面有这种不叫竞争，这时候人类都没有竞争，一切都变成弱肉强食，一切都变成势强凌弱，这时候所有为了竞争而积极的努力将不会化成正硬。",
         "en": "The reason both sides can achieve positive-sum outcomes is that both are willing to abide by a fairer, more stable foundation. If we didn't have this today, without this foundation, it would become: you speak and I can hit you; you ask me a question and I can refuse to answer; if we lose, after you just got the prize, we go and snatch it. That is not competition. At that point, humanity has no competition; everything becomes the law of the jungle, the strong bullying the weak. Then all positive efforts made for competition will not turn into positive-sum results."
       },
       {
         "time": "00:58",
-        "zh": "这方面的动力都只会变成内耗跟自相残杀的两败俱伤。所以我们今天这场比赛要告诉对方的是，这方面有我们不是敌人，我们只为一个辨识，我们真正的敌人是对真理跟对自我的盲点。你们不是我们的敌人，我们也不是你们的敌人，从某一个阶层来看，我们在竞争，从更高阶层来看，我们是在为真理而合作，我们的合作可以等于底下的观众，可以等于底下的评委，可以等于电视机前面更多的人，有更正面的帮助。",
+        "zh": "这方面的动力都只会变成内耗跟自相残杀的两败俱伤。所以我们今天这场比赛要告诉对方的是，这方面有我们不是敌人，我们只为一个辨识，我们真正的敌人是对真理跟对自我的盲点。你们不是我们的敌人，我们也不是你们的敌人，从某一个层次来看，我们在竞争，从更高阶层来看，我们是在为真理而合作，我们的合作可以等于底下的观众，可以等于底下的评委，可以等于电视机前面更多的人，有更正面的帮助。",
         "en": "The driving force would only become internal friction and mutual destruction, a lose-lose outcome. So what we want to tell the other side in today's match is: we are not enemies; we are only here for a debate. Our real enemies are the blind spots regarding truth and ourselves. You are not our enemies, and we are not yours. From one level, we are competing; from a higher level, we are cooperating for truth. Our cooperation can benefit the audience below, the judges below, and more people in front of their TVs—it has a more positive impact."
       },
       {
@@ -1511,22 +1511,22 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "03:14",
-        "zh": "一群小孩在打篮球的时候，如果有一个小孩来，他不守规则，他动辄，违满规则，我们会说这小孩干嘛，不合作，不合作的小孩有什么下场，跟这一方说的太真一样，不好意思，竞赛，我不跟你玩了，这方面我不跟你竞争了，现在这方面，我的时间快到了，我等一下就坐下来，因为我合作于这个规则，等一下会轮你，",
+        "zh": "一群小孩在打篮球的时候，如果有一个小孩来，他不守规则，他动辄违反规则，我们会说这小孩干嘛，不合作，不合作的小孩有什么下场，跟这一方说的太真一样，不好意思，竞赛，我不跟你玩了，这方面我不跟你竞争了，现在这方面，我的时间快到了，我等一下就坐下来，因为我合作于这个规则，等一下会轮你，",
         "en": "When a group of kids play basketball, if one kid comes and doesn't follow the rules, breaks the rules at every turn, we'd say, what's this kid doing? Not cooperating. What happens to a non-cooperative kid? Just like what this side said—sorry, competition, I won't play with you; I won't compete with you. Now, my time is almost up; I'll sit down soon because I cooperate with the rules, and later it will be your turn."
       },
       {
         "time": "03:34",
-        "zh": "你站起来，告诉大家凌方的立场，我们的立场虽然是对立的，可是我们对真理的共同追求，是合作的，我会交话，没有没有，你会站起来，你要告诉大家你的看法，我们虽然观点对立，可是我相信这是你与我们对大家的合作，我是凌方的谢谢。好，谢谢主席，大家好，回顾我们今天的辩认赛，我觉得对方被我的逻辑是非常简单的，因为所有的竞争都是建议在合作的基础上的，所有的竞争它都是合作，",
+        "zh": "你站起来，告诉大家凌方的立场，我们的立场虽然是对立的，可是我们对真理的共同追求，是合作的，我会交话，没有没有，你会站起来，你要告诉大家你的看法，我们虽然观点对立，可是我相信这是你与我们对大家的合作，我是凌方的谢谢。好，谢谢主席，大家好，回顾我们今天的辩论赛，我觉得对方被我的逻辑是非常简单的，因为所有的竞争都是建立在合作的基础上的，所有的竞争它都是合作，",
         "en": "You stand up and tell everyone the other side's position. Although our positions are opposed, our common pursuit of truth is cooperative. I will hand over—no, no—you will stand up, you will tell everyone your view. Although our views are opposed, I believe this is your cooperation with us for everyone. I am from the other side, thank you. OK, thank you, Chair. Hello everyone. Looking back at today's debate, I think the other side's logic is very simple: all competition is built on the foundation of cooperation; all competition is cooperation."
       },
       {
         "time": "04:03",
-        "zh": "所以合作比竞争多，我们说简单它是一个，真的是一个非常好的东西，它可以使我们更容易听得懂，更容易接受，想必对方被我，你也意识到了这一点，所以你也是这么做的，但是对方被我，你要想到，今天我们是来打大决赛的，我们有这么优秀的评委，我们有这么多热心的观众，对方被我，就算我们今天不收门票，你也不要光光给大家讲这么一点点的利润嘛，",
+        "zh": "所以合作比竞争多，我们说简单它是一个，真的是一个非常好的东西，它可以使我们更容易听得懂，更容易接受，想必对方辩友，你也意识到了这一点，所以你也是这么做的，但是对方辩友，你要想到，今天我们是来打大决赛的，我们有这么优秀的评委，我们有这么多热心的观众，对方辩友，就算我们今天不收门票，你也不要光光给大家讲这么一点点的利润嘛，",
         "en": "So cooperation is more than competition. We say simple—it really is a very good thing; it makes us easier to understand and accept. Surely my fellow debater, you also realize this, so you do the same. But my fellow debater, you should think: today we are here for the grand final. We have such excellent judges, so many enthusiastic audience members. My fellow debater, even if we don't charge admission today, don't just give everyone such a tiny bit of profit."
       },
       {
         "time": "04:33",
-        "zh": "对方被我，你也要告诉我，你们利润的原则就是，不要那么多，只要一点点，所以我一直用事例来问对方被我，市场的原则是不是竞争，对方被我当然是否认的，那我就觉得很奇怪，利益就这么多，消费者就这么多，消费者的需求就这么多，企业是无穷无尽的涌进来，你叫我给谁呢？只能大家一起争嘛，对不对？我们都是没有办法，没有人可以很容易的，没有人会无缘无故的去竞争的嘛，所以对方被我刚才也提到了辩论赛，我们常常讲，场下是朋友，场上是对手，对方被我，您知不知道我在场上也很想跟您做朋友，但是对不起，我做不到，我只能跟您做对手，因为奖杯只有一个，我们很无奈，所以对方被我，您不要告诉我，我们这12支队伍，经过千斤，",
+        "zh": "对方辩友，你也要告诉我，你们利润的原则就是，不要那么多，只要一点点，所以我一直用事例来问对方辩友，市场的原则是不是竞争，对方辩友当然是否认的，那我就觉得很奇怪，利益就这么多，消费者就这么多，消费者的需求就这么多，企业是无穷无尽的涌进来，你叫我给谁呢？只能大家一起争嘛，对不对？我们都是没有办法，没有人可以很容易的，没有人会无缘无故的去竞争的嘛，所以对方辩友刚才也提到了辩论赛，我们常常讲，场下是朋友，场上是对手，对方辩友，您知不知道我在场上也很想跟您做朋友，但是对不起，我做不到，我只能跟您做对手，因为奖杯只有一个，我们很无奈，所以对方辩友，您不要告诉我，我们这12支队伍，经过千斤，",
         "en": "My fellow debater, you also need to tell me that your principle of profit is: not that much, just a little bit. So I kept using examples to ask my fellow debater: is the market principle competition? My fellow debater of course denies it. Then I find it strange: there is only so much profit, so many consumers, so much consumer demand, and enterprises pour in endlessly. Who do you want me to give it to? Everyone can only compete, right? We have no choice; no one can easily—no one competes for no reason. So my fellow debater also mentioned the debate competition. We often say: friends off stage, opponents on stage. My fellow debater, do you know I also really want to be friends with you on stage? But sorry, I can't; I can only be your opponent, because there is only one trophy. We are helpless. So my fellow debater, don't tell me that our 12 teams, after a thousand—"
       },
       {
@@ -1655,7 +1655,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "05:10",
-        "zh": "一个人生活得精不精彩，有没有价值，就像邱岑刚才提到过的，而不是由长度来判断，是由宽度来判断，而更大的弧度是由自我的认知来判断。自己觉得自己的生命值得珍惜，值得把握，活得再短也精彩，也很有趣。觉得没有意义，觉得无聊，或者再长都有人跳楼，要不然就是不小心一高兴又怎么样。所以在这种情况下，我们要看的是，尝试这种行为对我们这些下垫虫子的心理上会造成什么样的改变。",
+        "zh": "一个人生活得精不精彩，有没有价值，就像邱岑刚才提到过的，而不是由长度来判断，是由宽度来判断，而更大的弧度是由自我的认知来判断。自己觉得自己的生命值得珍惜，值得把握，活得再短也精彩，也很有趣。觉得没有意义，觉得无聊，或者再长都有人跳楼，要不然就是不小心一高兴又怎么样。所以在这种情况下，我们要看的是，尝试这种行为对我们这些下等虫子的心理上会造成什么样的改变。",
         "en": "Whether a person's life is wonderful and valuable—as Qiu Cen just mentioned—is not judged by length but by breadth, and the greater arc is judged by self-perception. If you feel your life is worth cherishing and seizing, then no matter how short it is, it's wonderful and interesting. If you feel it's meaningless and boring, then no matter how long it is, some people still jump off buildings, or accidentally get happy and do something. So in this situation, what we need to look at is what this attempt does to the psychology of us lowly worms."
       },
       {
@@ -1675,7 +1675,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "07:06",
-        "zh": "我们现在是四十岁，我们跟人家约会，吃到半秒钟和半秒钟不叫什么吃到，半小时叫吃到的严重。当你活七百岁的时候，吃到七天之后，可能要没什么意思。这样基本上对方还算是个守信的人。你懂我的意思吗？因为人在整个的生理时钟给断掉了。在这种情况下，你的生理不会变得更丰富，会跟现在一样丰富。你懂吗？因为你的时间都拉长了嘛。",
+        "zh": "我们现在是四十岁，我们跟人家约会，迟到半秒钟和半秒钟不叫什么迟到，半小时叫迟到的严重。当你活七百岁的时候，迟到七天之后，可能要没什么意思。这样基本上对方还算是个守信的人。你懂我的意思吗？因为人在整个的生理时钟给断掉了。在这种情况下，你的生理不会变得更丰富，会跟现在一样丰富。你懂吗？因为你的时间都拉长了嘛。",
         "en": "We are now forty years old; when we date someone, being half a second late and half a second late isn't called being late—half an hour is called seriously late. When you live to seven hundred, being seven days late probably means nothing. At that point, the other party is basically still considered a keeper of promises. Do you understand what I mean? Because the entire biological clock is broken. In this situation, your physiology won't become richer—it'll be as rich as now. You understand? Because your time is all stretched out."
       },
       {
@@ -1700,7 +1700,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "09:22",
-        "zh": "你把问题什么比不平，你也不会折损他的威风。他说你可以做你自己想做的事情。他终于不会在这个赞同，你不会拿他比，我托尔·布莱姆。我全浪可以在沙滩上晒太阳。所以老师可以在这边评比赛。所以老师如果永远年轻，他们就要下来跟我们打。很压力大。好险，这些长江的全浪可以在沙滩上晒太阳。你看看我们后浪潮起潮落。",
+        "zh": "你把问题什么比不平，你也不会折损他的威风。他说你可以做你自己想做的事情。他终于不会在这个战场，你不会拿他比，我托尔·布莱姆。我前浪可以在沙滩上晒太阳。所以老师可以在这边评比赛。所以老师如果永远年轻，他们就要下来跟我们打。很压力大。好险，这些长江的前浪可以在沙滩上晒太阳。你看看我们后浪潮起潮落。",
         "en": "No matter what you compare, you won't diminish his prestige. He says you can do what you want. He finally won't be in this position—you won't compare him to Thor·Bram. The whole wave can sunbathe on the beach. So teachers can judge competitions here. So if teachers stayed forever young, they'd have to come down and debate us. Very stressful. Luckily, these Yangtze River waves can sunbathe on the beach. Look at us later waves rising and falling."
       },
       {
@@ -1937,12 +1937,12 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
     "segments": [
       {
         "time": "00:00",
-        "zh": "好，大家好。首先跟大家讲一个观念，爱这种东西是要受讨厌后才能被证明为爱。没有经济讨厌前，嘴巴说的那些都不叫爱，那不知道是一八道的东西。我现在可以被在想所有人为外面我爱你，没被讨厌前，我每次放三摊说我爱你，没有事要。你们都说你们爱我，你也是骗人，你还骗你自己。为什么？在没受讨厌前，我听你说你爱我是信你，你当我昨天才出来问的。",
+        "zh": "好，大家好。首先跟大家讲一个观念，爱这种东西是要受讨厌后才能被证明为爱。没有经济讨厌前，嘴巴说的那些都不叫爱，那不知道是一八道的东西。我现在可以被在想所有人为外面我爱你，没被讨厌前，我每次放三摊说我爱你，没有事要。你们都说你们爱我，你也是骗人，你还骗你自己。为什么？在没受考验前，我听你说你爱我是信你，你当我昨天才出来问的。",
         "en": "Hello, everyone. First, let me share a concept: love can only be proven as love after it has been tested. Before any test, what you say with your mouth isn't love—it's just nonsense. I can now think of everyone outside saying 'I love you' to me; before being tested, every time I say 'I love you' casually, it means nothing. You all say you love me, but you're lying, and you're lying to yourselves. Why? Before being tested, if I hear you say you love me, I'd believe you—do you think I was born yesterday?"
       },
       {
         "time": "00:35",
-        "zh": "所以，报道一定是，所有人遇到自己喜欢的东西，心中都有一点欲骗。由此，在没受讨厌前，你会以为那叫爱，对方也以为那叫爱。多少弹破的爱情故事都是因为他们都以为那叫爱。不是这样，什么时候那叫爱？有考验。什么叫考验？就是，不是说你为我栽星星栽月亮叫爱，栽月亮叫爱。你如果为我栽星星栽月亮，你又为谁的女人栽星栽月亮，你那根本不叫爱。栽星星栽月亮，你乱栽朵野花，我只为你栽朵野花都叫爱。",
+        "zh": "所以，报道一定是，所有人遇到自己喜欢的东西，心中都有一点欲骗。由此，在没受讨厌前，你会以为那叫爱，对方也以为那叫爱。多少破碎的爱情故事都是因为他们都以为那叫爱。不是这样，什么时候那叫爱？有考验。什么叫考验？就是，不是说你为我栽星星栽月亮叫爱，栽月亮叫爱。你如果为我栽星星栽月亮，你又为谁的女人栽星栽月亮，你那根本不叫爱。栽星星栽月亮，你乱栽朵野花，我只为你栽朵野花都叫爱。",
         "en": "So, it must be reported that everyone, when encountering something they like, has a bit of self-deception. Thus, before being tested, you think that's love, and the other person thinks that's love. How many broken love stories are because they both thought that was love. That's not it. When is it love? When there's a test. What's a test? It's not that picking stars and the moon for me is love. If you pick stars and the moon for me, but you also pick stars and the moon for some other woman, that's not love at all. Picking stars and the moon—if you randomly pick a wildflower for me, just picking a wildflower for me is love."
       },
       {
@@ -1968,7 +1968,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       {
         "time": "05:11",
         "zh": "这是为什么你很多的痛苦都来自于你爱的人。你妈妈进你的门是不用敲门的，为什么？他觉得他超爱你。他可以干涉你的婚姻，干涉你的工作，干涉你的成绩。为什么？因为他觉得他爱你。再说各位，你这辈子也许没什么仇人。可是你自己想想看，你这辈子最多的冲突，最大的纠纷都来自于那些声称爱你的人。爱是有压力的。",
-        "en": "This is why much of your pain comes from the people you love. Your mother doesn't knock when entering your room—why? She thinks she loves you so much. She can interfere with your marriage, your job, your grades. Why? Because she thinks she loves you. Furthermore, you may not have many enemies in this life. But think about it: the most conflicts and biggest disputes in your life come from those who claim to love you. Love is pressure."
+        "en": "This is why much of your pain comes from the people you love. Your mother doesn't knock when entering your room—why? She thinks she loves you so much. She can interfere with your marriage, your job, your grades. Why? Because she thinks she loves you. Furthermore, you may not have many enemies in this life. But think about it: most of the conflicts and the biggest disputes in your life come from those who claim to love you. Love is pressure."
       },
       {
         "time": "05:36",
@@ -1982,17 +1982,17 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "06:29",
-        "zh": "她懂客制。所以她的爱就是有限制。第二种母亲她已经爱到什么地步？分不出这样你的人生我的人生。这是咱娘俩的人生。你跟他在一起就毁了我们的人生。你跟他男的在一起你怎么可以这样对我？爱是有魔性。爱的本质就是有魔性。好险。所以我们才要宣扬克制。为什么要克制？就是因为爱本身是放肆才要克制。为什么我们要说节制饮酒？",
+        "zh": "她懂克制。所以她的爱就是有限制。第二种母亲她已经爱到什么地步？分不出这样你的人生我的人生。这是咱娘俩的人生。你跟他在一起就毁了我们的人生。你跟他男的在一起你怎么可以这样对我？爱是有魔性。爱的本质就是有魔性。好险。所以我们才要宣扬克制。为什么要克制？就是因为爱本身是放肆才要克制。为什么我们要说节制饮酒？",
         "en": "She understands restraint. So her love is limited. The second mother has loved to the point where she can't distinguish your life from my life. This is our life as mother and daughter. If you are with him, you ruin our lives. How can you be with that man and treat me like this? Love has a demonic nature. The essence of love is demonic. Luckily. That's why we promote restraint. Why restrain? Because love itself is indulgent, that's why we need restraint. Why do we say drink in moderation?"
       },
       {
         "time": "06:59",
-        "zh": "因为饮酒的本质是放肆，懂吗？饮酒的本质是放肆它那种愉悦、欢快、魔性。会让你一喝再喝跟中毒成瘾一样。这跟爱有什么两样？就一模一样。所以对方辩友讲爱是克制是什么？是要克制你的爱。是要克制你的爱。不爱那么多，只爱一点点。别人的爱像海参，我的爱情浅。不是越浓烈越好的。不是越浓烈越好的。所以我们今天在讲爱，为什么要讲放肆？",
-        "en": "Because the essence of drinking is indulgence, understand? The essence of drinking is indulgence—that pleasure, joy, demonic nature. It makes you drink again and again like an addiction. How is that different from love? Exactly the same. So what does the other side mean by 'love is restraint'? It means restraining your love. Restraining your love. Don't love so much, love just a little. Others' love is like sea cucumber, my love is shallow. It's not that the more intense the better. Not the more intense the better. So today when we talk about love, why do we talk about indulgence?"
+        "zh": "因为饮酒的本质是放肆，懂吗？饮酒的本质是放肆它那种愉悦、欢快、魔性。会让你一喝再喝跟中毒成瘾一样。这跟爱有什么两样？就一模一样。所以对方辩友讲爱是克制是什么？是要克制你的爱。是要克制你的爱。不爱那么多，只爱一点点。别人的爱像海深，我的爱情浅。不是越浓烈越好的。不是越浓烈越好的。所以我们今天在讲爱，为什么要讲放肆？",
+        "en": "Because the essence of drinking is indulgence, understand? The essence of drinking is indulgence—that pleasure, joy, demonic nature. It makes you drink again and again like an addiction. How is that different from love? Exactly the same. So what does the other side mean by 'love is restraint'? It means restraining your love. Restraining your love. Don't love so much, love just a little. Others' love is as deep as the sea, my love is shallow. It's not that the more intense the better. Not the more intense the better. So today when we talk about love, why do we talk about indulgence?"
       },
       {
         "time": "07:34",
-        "zh": "就是讲这个意思。在座各位你要知道，人生最大的痛苦都来自爱。这是为什么人家出家的人就讲，由爱故生忧，由爱故生不。你的忧虑跟恐惧都来自于那浓烈的爱。要怎么离开痛苦？要怎么离开痛苦？宗教人士就讲要出家咯。对不对？出家就没有爱。众生都平等。众生平等不是爱众生咯。是众生都跟草木一样平等。心就静了。",
+        "zh": "就是讲这个意思。在座各位你要知道，人生最大的痛苦都来自爱。这是为什么人家出家的人就讲，由爱故生忧，由爱故生怖。你的忧虑跟恐惧都来自于那浓烈的爱。要怎么离开痛苦？要怎么离开痛苦？宗教人士就讲要出家咯。对不对？出家就没有爱。众生都平等。众生平等不是爱众生咯。是众生都跟草木一样平等。心就静了。",
         "en": "That's the point. Everyone here should know that life's greatest suffering comes from love. This is why those who become monastics say, 'From love comes worry, from love comes fear.' Your worries and fears all come from that intense love. How to leave suffering? How to leave suffering? Religious people say to become a monastic. Right? Leaving home means no love. All beings are equal. Equality of all beings is not loving all beings. It's that all beings are equal like plants and trees. Then the mind is calm."
       }
     ],
@@ -2110,13 +2110,13 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "02:28",
-        "zh": "更何况每一年半所有的资讯量再翻上一番，我跟不上啊，对方朋友。所以资讯科技带来的是书本概念的解构。什么解构？我刚刚说过了，在网路上求取知识的时候，是以你自己脑中的系统来做知识的安排。他说书本，这个是作者帮我安排的，第一页叫起点，最后一页叫终点，这个作者写的第三章，他决定第四章要接待第三章后面，这是作者的系统。可是到了网路上以后，",
+        "zh": "更何况每一年半所有的资讯量再翻上一番，我跟不上啊，对方朋友。所以资讯科技带来的是书本概念的解构。什么解构？我刚刚说过了，在网路上求取知识的时候，是以你自己脑中的系统来做知识的安排。他说书本，这个是作者帮我安排的，第一页叫起点，最后一页叫终点，这个作者写的第三章，他决定第四章要接在第三章后面，这是作者的系统。可是到了网路上以后，",
         "en": "Moreover, all information doubles every year and a half—I can't keep up, my friend. So information technology brings the deconstruction of the concept of the book. What deconstruction? As I said, when seeking knowledge online, you arrange knowledge according to the system in your own mind. He says the book is arranged by the author for me: the first page is the starting point, the last page is the end point; the author writes chapter three and decides that chapter four should follow chapter three—that's the author's system. But online,"
       },
       {
         "time": "02:57",
-        "zh": "一个读者可以依照自己的思绪去决定他学习的节点要怎么走。也就是说你自己决定知识的起点，自己决定知识的终点。在网路上出本的概念，卷，那个卷，出本这个单位的概念被拆散了，知识变成汇合成一条汪洋，你本身下来是没有什么起点跟终点的概念。现在这种现象已经渐渐明白了，像你看网路上的危机百科，就是无数人的脑袋不断在里头，不断地修补增添的结果。而未来这种情况会越来越明显，读书破万卷跟不上，",
-        "en": "a reader can decide how to navigate their learning nodes according to their own thoughts. That is, you decide the starting point of knowledge yourself, and you decide the end point yourself. Online, the concept of the volume—the unit of the volume—is broken apart. Knowledge merges into a vast ocean; you yourself have no concept of a starting or ending point. This phenomenon is becoming clear now. Look at Wikipedia online: it's the result of countless minds constantly修补 and adding inside. And in the future, this will become more and more obvious. Reading ten thousand books can't keep up,"
+        "zh": "一个读者可以依照自己的思绪去决定他学习的节点要怎么走。也就是说你自己决定知识的起点，自己决定知识的终点。在网路上书本的概念，卷，那个卷，书本这个单位的概念被拆散了，知识变成汇合成一条汪洋，你本身下来是没有什么起点跟终点的概念。现在这种现象已经渐渐明白了，像你看网路上的维基百科，就是无数人的脑袋不断在里头，不断地修补增添的结果。而未来这种情况会越来越明显，读书破万卷跟不上，",
+        "en": "a reader can decide how to navigate their learning nodes according to their own thoughts. That is, you decide the starting point of knowledge yourself, and you decide the end point yourself. Online, the concept of the volume—the unit of the volume—is broken apart. Knowledge merges into a vast ocean; you yourself have no concept of a starting or ending point. This phenomenon is becoming clear now. Look at Wikipedia online: it's the result of countless minds constantly patching and adding inside. And in the future, this will become more and more obvious. Reading ten thousand books can't keep up,"
       },
       {
         "time": "03:32",
@@ -2233,22 +2233,22 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:46",
-        "zh": "可是现在小孩子，照对方的说法，他有聪明的方法，他向GoGo去打关公，控格，祭拜的理由，按Enter。这方朋友，你知道他会搜寻什么吗？我们搜过，第一笔资料是行天宫的网站，他里头说，祭拜关公的理由是因为他义博云天、忠勇过人，过五官、斩六将，于是小朋友把他复制贴上，说老师我答案来了，这个答案有价值吗？",
+        "zh": "可是现在小孩子，照对方的说法，他有聪明的方法，他向Google去打关公，空格，祭拜的理由，按Enter。对方朋友，你知道他会搜寻什么吗？我们搜过，第一笔资料是行天宫的网站，他里头说，祭拜关公的理由是因为他义博云天、忠勇过人，过五关、斩六将，于是小朋友把他复制贴上，说老师我答案来了，这个答案有价值吗？",
         "en": "But now, according to the opposing side, children have a smart method: they go to Google, type 'Guan Gong,' space, 'reasons for worship,' press Enter. Opposing friends, do you know what they would find? We searched it. The first result is the website of Xingtian Temple, which says the reason for worshipping Guan Gong is because he was righteous, loyal, and brave, passing five gates and slaying six generals. So the child copies and pastes it, saying, 'Teacher, here's my answer.' Does this answer have any value?"
       },
       {
         "time": "02:12",
-        "zh": "什么叫义博云天，这小孩子懂吗？他什么都不懂。网路让我们有了答案，没有过程。对方辩友，你跟我们讲，说人可以行万里路，对方辩友，行万里路如果没有知识，不读书的话，是一点价值都没有的。你去看黄河，你不读书，你就看到一大腿水就往那边流。你去看比萨斜塔，就说，哎哟，这塔怎么盖这么歪啊？你去看赤壁，你不读书，你去看赤壁，你还会觉得，哎哟，里头怎么有个铁毛扎着我的脚。",
+        "zh": "什么叫义薄云天，这小孩子懂吗？他什么都不懂。网路让我们有了答案，没有过程。对方辩友，你跟我们讲，说人可以行万里路，对方辩友，行万里路如果没有知识，不读书的话，是一点价值都没有的。你去看黄河，你不读书，你就看到一大腿水就往那边流。你去看比萨斜塔，就说，哎哟，这塔怎么盖这么歪啊？你去看赤壁，你不读书，你去看赤壁，你还会觉得，哎哟，里头怎么有个铁锚扎着我的脚。",
         "en": "What does 'righteousness reaching the clouds' mean? Does the child understand? He understands nothing. The internet gives us answers without process. Opposing side, you tell us that one can travel ten thousand miles. Opposing side, if you travel ten thousand miles without knowledge, without reading, it is completely worthless. You go see the Yellow River—without reading, you just see a big stream of water flowing by. You go see the Leaning Tower of Pisa and say, 'Oh, why is this tower built so crooked?' You go see the Red Cliffs—without reading, you'd even feel, 'Oh, why is there an iron anchor poking my foot?'"
       },
       {
         "time": "02:44",
         "zh": "不读书，你行万里路看什么都是肤浅的，你永远只有资讯，你没有知识。为什么我们要提倡你，仍然要读书破万卷，是因为我们也警觉到了。资讯科技是那么的有趣，它诱惑力那么的大，正如林芳所说，他是林志玲在教你学英文。可是我不相信被林志玲教着学英文的人会听林志玲在讲什么，他眼睛都盯着他的脸。有趣不代表有效，快速不一定代表好，简单直接的东西不一定是方，不一定是对我们有益的。",
-        "en": "Without reading, no matter what you see on your travels, it's superficial. You will always have only information, not knowledge. Why do we advocate that you should still read ten thousand books? Because we are also alert to this: information technology is so interesting, so tempting. As Lin Fang said, it's like Lin Chi-ling teaching you English. But I don't believe that people taught English by Lin Chi-ling would listen to what she's saying—their eyes are fixed on her face. Interesting doesn't mean effective; fast doesn't necessarily mean good; simple and direct things are not necessarily right, not necessarily beneficial to us."
+        "en": "Without reading, no matter what you see on your travels, it's superficial. You will always have only information, not knowledge. Why do we advocate that you should still read ten thousand books? Because we are also alert to this: information technology is so interesting, so tempting. As Lin Chi-ling said, it's like Lin Chi-ling teaching you English. But I don't believe that people taught English by Lin Chi-ling would listen to what she's saying—their eyes are fixed on her face. Interesting doesn't mean effective; fast doesn't necessarily mean good; simple and direct things are not necessarily right, not necessarily beneficial to us."
       },
       {
         "time": "03:20",
-        "zh": "因为求知、求学，常常就是一段漫长而艰苦的过程，这是没有捷径可以抄的，没有简单的东西可以让你绕过去的。所以为什么还要读书破万卷，就因为书本相较于你们那些东西而言，的确他太枯燥了，所以现在的小孩他已经失去了。坐下来两个小时，仔仔细细一页一页翻完这本书的能力，他连这一点耐心都没有了。对他而言，这多无趣，上网多简单，读生物学的课本多无聊，discovery多有趣，为什么我们去看大狮子去杀羚羊，为什么要读生狮子的消化器官。",
+        "zh": "因为求知、求学，常常就是一段漫长而艰苦的过程，这是没有捷径可以抄的，没有简单的东西可以让你绕过去的。所以为什么还要读书破万卷，就因为书本相较于你们那些东西而言，的确他太枯燥了，所以现在的小孩他已经失去了。坐下来两个小时，仔仔细细一页一页翻完这本书的能力，他连这一点耐心都没有了。对他而言，这多无趣，上网多简单，读生物学的课本多无聊，discovery多有趣，为什么我们去看大狮子去杀羚羊，为什么要读狮子的消化器官。",
         "en": "Because seeking knowledge and learning are often a long and arduous process; there are no shortcuts to take, no simple things to let you bypass it. So why still read ten thousand books? Because compared to your gadgets, books are indeed too boring. That's why today's children have lost the ability to sit down for two hours and carefully turn page by page to finish a book. They don't even have that patience. To them, how boring; going online is so easy; reading biology textbooks is so dull; Discovery is so interesting. Why watch a lion kill an antelope, why read about a lion's digestive organs?"
       },
       {
@@ -2368,8 +2368,8 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "00:55",
-        "zh": "可是什么是人生的成功，这绝对是主观判断。难道我会有一个客观的标准来说，一定要有稀有谷，有家有业，要成功的人生，一定要有农产，有职业，才叫做成为了人生，没有，这一定是客观，而一定是主观判断。成功与否，客观。这甚至是你人生的目的性，你的人生成功是主观。也由于什么是你人生的追求的标准是主观，",
-        "en": "But what constitutes success in life is absolutely a subjective judgment. Would there be an objective standard saying one must have rare valleys, family and property, and a successful life must have farmland and occupation to be called a life? No, this must be objective, and must be subjective judgment. Success or not is objective. This is even the purpose of your life; your life's success is subjective. And because the standard of what you pursue in life is subjective,"
+        "zh": "可是什么是人生的成功？这绝对是主观判断。难道我会有一个客观标准，说一定要有房有车、有家有业，才叫成功的人生？一定要有房产、有职业，才叫做人生？没有。这一定不是客观，而一定是主观判断。成功与否，不是客观的。这甚至是你人生的目的性；你的人生成功是主观的。也由于什么是你人生的追求的标准是主观的。",
+        "en": "But what constitutes success in life? It is absolutely a subjective judgment. Would there be an objective standard saying one must own a house and a car, have a family and a career, to call it a successful life? Must one have property and a profession to be called a life? No. This must not be objective; it must be a subjective judgment. Success or not is not objective. This is even the purpose of your life; your life's success is subjective. And because the standard of what you pursue in life is subjective."
       },
       {
         "time": "01:21",
@@ -2512,7 +2512,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "00:57",
-        "zh": "在人生的历程而言，你觉得这算什么？你20岁的时候失恋，会觉得整个世界都毁灭了。你50岁的时候你会觉得是什么？人生历练嘛，历练嘛。如果我在20岁谈恋爱，先想会不会成功？它会不会妨碍我的学习？它是不是值得我的专注？这个人以后是不是值得讨来做老婆？万一她红杏出墙了，我怎么办？现在先不要请她去吃饭，万一她另情别恋，我不是帮人家养老婆，我算这么多。",
+        "zh": "在人生的历程而言，你觉得这算什么？你20岁的时候失恋，会觉得整个世界都毁灭了。你50岁的时候你会觉得是什么？人生历练嘛，历练嘛。如果我在20岁谈恋爱，先想会不会成功？它会不会妨碍我的学习？它是不是值得我的专注？这个人以后是不是值得讨来做老婆？万一她红杏出墙了，我怎么办？现在先不要请她去吃饭，万一她移情别恋，我不是帮人家养老婆，我算这么多。",
         "en": "In the course of life, what do you think this counts for? When you are 20 and break up, you feel the whole world is destroyed. When you are 50, what would you think? It's just life experience, experience. If I date at 20, first think: will it succeed? Will it hinder my studies? Is it worth my focus? Is this person worth marrying in the future? What if she has an affair? What should I do? Now don't invite her to dinner first, in case she falls for someone else, aren't I raising a wife for someone else? I calculate so much."
       },
       {
@@ -2542,7 +2542,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "03:44",
-        "zh": "他是吃不掉的，学习的经历，挫折的感慨也是丢不掉的，为什么一定要用那么功利的角度来衡量一切呢？我们今天大家来辩论这场辩论比赛谁也没包含必胜的把握，而且我相信其实这十二队当中大多数的队伍都不是赢得这场比赛，或赢得某一场比赛对于来这边的好或坏来做判断，时间到。",
+        "zh": "他是吃不掉的，学习的经历，挫折的感慨也是丢不掉的，为什么一定要用那么功利的角度来衡量一切呢？我们今天大家来辩论这场辩论比赛谁也没有必胜的把握，而且我相信其实这十二队当中大多数的队伍都不是赢得这场比赛，或赢得某一场比赛对于来这边的好或坏来做判断，时间到。",
         "en": "He cannot consume them; the experience of learning, the sentiments of setbacks cannot be thrown away either. Why must we measure everything from such a utilitarian perspective? Today, none of us in this debate competition has a guarantee of winning, and I believe that most of the twelve teams are not here to judge whether winning this match or a certain match is good or bad for coming here. Time's up."
       }
     ],
@@ -2829,8 +2829,8 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
     "slug": "2018-wuda-extra",
     "year": 2018,
     "title": {
-      "zh": "中山大学 vs 武汉大学加赛",
-      "en": "Sun Yat-sen University vs Wuhan University Extra Round"
+      "zh": "汽车行业发展：技术创新还是思维创新（中山大学 vs 武汉大学加赛）",
+      "en": "Automotive Industry Development: Technological Innovation or Conceptual Innovation? (Sun Yat-sen University vs Wuhan University Extra Round)"
     },
     "topic": {
       "zh": "汽车行业发展：技术创新 vs 思维创新",
@@ -2868,7 +2868,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:05",
-        "zh": "能源汽车没有办法普及，真的如对方他所说的是因为太有风险技术。我告诉大家说，所有的新技术使用，它初期必然会有破战。汽车没有，你知不知道我们发明的第一台汽车，曾经撞死了多少人？",
+        "zh": "新能源汽车没有办法普及，真的如对方他所说的是因为太有风险的技术。我告诉大家说，所有的新技术使用，它初期必然会有挑战。汽车没有，你知不知道我们发明的第一台汽车，曾经撞死了多少人？",
         "en": "New energy vehicles cannot become widespread—is it really, as the other side says, because the technology is too risky? Let me tell you: all new technologies inevitably face setbacks in their early stages. Cars? Do you know how many people the first car we invented killed?"
       },
       {
@@ -3052,8 +3052,8 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:03",
-        "zh": "今天法官判你有没有死刑，是任硬币决定。你没有罪，人家可以荒谬地指控你有罪，而法官也荒谬地同意，这叫荒谬。这种时候照对方的说法——你看对方在讲到辩论赛的时候说，我可以抗议裁判，可是如果裁判真的不愿意跟我辩论，我只好接受了，因为这像理性屈服。胡说！这叫做非理性屈服。怎么叫做向理性屈服？你想想看，对辩论赛他们讲得这么轻巧，如果今天不是辩论赛的胜负靠硬币决定，是一个人有没有罪、有没有杀人靠硬币决定的时候，他还能讲得这么理直气壮吗？他还可以说这时候就努力往生命的下一阶段，下一个阶段是死刑啊！不是那么轻巧的。",
-        "en": "Today, whether a judge sentences you to death is decided by a coin toss. You are innocent, but someone can absurdly accuse you of guilt, and the judge absurdly agrees—that is absurdity. At such a time, according to the other side—you see, when they talked about debate competitions, they said, 'I can protest to the judge, but if the judge really refuses to debate with me, I have to accept it, because this is rational submission.' Nonsense! This is irrational submission. How is it submission to reason? Think about it—they speak so lightly of debate competitions. If today it were not a debate competition's victory decided by a coin toss, but a person's guilt or whether they killed someone decided by a coin toss, could they still speak so righteously? Could they still say, 'At this time, just strive toward the next stage of life'—the next stage is death penalty! It is not that light."
+        "zh": "今天法官判你有没有死刑，是任硬币决定。你没有罪，人家可以荒谬地指控你有罪，而法官也荒谬地同意，这叫荒谬。这种时候照对方的说法——你看对方在讲到辩论赛的时候说，我可以抗议裁判，可是如果裁判真的不愿意跟我辩论，我只好接受了，因为这向理性屈服。胡说！这叫做非理性屈服。怎么叫做向理性屈服？你想想看，对辩论赛他们讲得这么轻巧，如果今天不是辩论赛的胜负靠硬币决定，是一个人有没有罪、有没有杀人靠硬币决定的时候，他还能讲得这么理直气壮吗？他还可以说这时候就努力往生命的下一阶段，下一个阶段是死刑啊！不是那么轻巧的。",
+        "en": "Today, whether a judge sentences you to death is decided by a coin toss. You are innocent, but someone can absurdly accuse you of guilt, and the judge absurdly agrees—that is absurdity. At such a time, according to the other side—you see, when they talked about debate competitions, they said, 'I can protest to the judge, but if the judge really refuses to debate with me, I have to accept it, because this is submission to reason.' Nonsense! This is irrational submission. How is it submission to reason? Think about it—they speak so lightly of debate competitions. If today it were not a debate competition's victory decided by a coin toss, but a person's guilt or whether they killed someone decided by a coin toss, could they still speak so righteously? Could they still say, 'At this time, just strive toward the next stage of life'—the next stage is death penalty! It is not that light."
       },
       {
         "time": "01:46",
@@ -3067,7 +3067,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "02:58",
-        "zh": "我们今天在辩论这件事情，重点是：我们并没有反对坦然面对的重要。人生的起起落落，很多事情可以坦然的，不要纠缠，不要给自己找麻烦。可是今天的关键在于荒谬，它不是一个不如意的事，是一个荒谬的不如意。荒谬就等于是，如果我对这件事情都能投降，那我还做什么人呢？如果我能够承认裁判比赛输赢可以今天平脸、明天看，明天看你的衣服好不好，后天看他长得顺不顺眼，那我们还打什么辩论？如果今天国家今天要收多少税，明天多少岁，看早上国王起来的心情而定，我们还当顺民，那我们是人还是畜生？",
+        "zh": "我们今天在辩论这件事情，重点是：我们并没有反对坦然面对的重要。人生的起起落落，很多事情可以坦然的，不要纠缠，不要给自己找麻烦。可是今天的关键在于荒谬，它不是一个不如意的事，是一个荒谬的不如意。荒谬就等于是，如果我对这件事情都能投降，那我还做什么人呢？如果我能够承认裁判比赛输赢可以今天看脸、明天看，明天看你的衣服好不好，后天看他长得顺不顺眼，那我们还打什么辩论？如果今天国家今天要收多少税，明天多少岁，看早上国王起来的心情而定，我们还当顺民，那我们是人还是畜生？",
         "en": "The key point in our debate today is this: we are not opposing the importance of calm acceptance. In life's ups and downs, many things can be calmly accepted—do not get entangled, do not make trouble for yourself. But the key today is absurdity. It is not a matter of misfortune; it is an absurd misfortune. Absurdity means: if I can surrender even to this, what kind of person am I? If I can accept that a debate competition's outcome can be decided today by a coin toss, tomorrow by looking at your clothes, the day after by whether the judge finds your face pleasing—then why are we even debating? If today the state decides how much tax to collect, or at what age, based on the king's mood when he wakes up, and we still act as obedient subjects—are we humans or beasts?"
       },
       {
@@ -3190,7 +3190,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "02:05",
-        "zh": "你知道在以前啊，只有帝王将相、才子佳人才有专记，只有他们的人生才被觉得值得记录的那么认真。你知道一个大将军统兵百万，你完全可以想象在历史上有这么多的纸跟笔，有这么多的访谈，有这么多关切，你的人生起伏，你的喜怒哀乐，你的感慨领悟，记下来啊，留下来啊。为什么？因为记忆就是一个人活着的证据，就是他活在这个世间留下的痕迹。而这个大将军手下的百万雄兵呢？诗人很浪漫啊，叫做谈笑间强弩灰飞烟灭。这一百万个人谁没有人生起伏啊？谁没有自己的心得感悟啊？谁没有自己生命中的拨刀汹涌啊？谁没自己想要留下来的故事？谁不想为这世界留下点痕迹啊？可是呢，灰飞烟灭啊，什么都没有留下来啊。",
+        "zh": "你知道在以前啊，只有帝王将相、才子佳人才有专记，只有他们的人生才被觉得值得记录的那么认真。你知道一个大将军统兵百万，你完全可以想象在历史上有这么多的纸跟笔，有这么多的访谈，有这么多关切，你的人生起伏，你的喜怒哀乐，你的感慨领悟，记下来啊，留下来啊。为什么？因为记忆就是一个人活着的证据，就是他活在这个世间留下的痕迹。而这个大将军手下的百万雄兵呢？诗人很浪漫啊，叫做谈笑间樯橹灰飞烟灭。这一百万个人谁没有人生起伏啊？谁没有自己的心得感悟啊？谁没有自己生命中的波涛汹涌啊？谁没自己想要留下来的故事？谁不想为这世界留下点痕迹啊？可是呢，灰飞烟灭啊，什么都没有留下来啊。",
         "en": "You know, in the past, only emperors, generals, and talented scholars had biographies. Only their lives were deemed worthy of such careful recording. You know, a great general commands a million soldiers. You can imagine that in history there were so many pens and papers, so many interviews, so much attention—your life's ups and downs, your joys and sorrows, your reflections and insights—recorded and kept. Why? Because memory is the evidence that a person lived, the trace they left in this world. But what about the million soldiers under that general? The poet was romantic: 'Laughing and chatting, the mighty foes are reduced to ashes.' Did none of these million people have life's ups and downs? Did none have their own insights? Did none have their own turbulent waves in life? Who didn't have a story they wanted to leave behind? Who didn't want to leave a mark on this world? But no—reduced to ashes, nothing left behind."
       },
       {
@@ -3215,12 +3215,12 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "08:08",
-        "zh": "我回去如果见到我女朋友，我跟她说我爱你。她说我知道我知道你爱我。我说你不懂。我们俩在一起这么久了，你不懂。我的意思是，我爱你。我们常常听过有一句话叫做，听了那么多道理，还是过不好这一生。为什么？因为很多时候，你听懂了，你没真的懂。你的那个意思跟我那个意思，你就你没真的懂我懂的那个是什么。关卡不在我这边，关卡在你们这边。即便我今天刚才举了一个我爱你的例子，举了一个情人补卓的例子，台下各位观众，直播前的各位观众，哎呀想就是要告诉我们说，个人要有人生经验要有体悟吗？要有那种触动的心情吗？那样比较重要？真不是。",
+        "zh": "我回去如果见到我女朋友，我跟她说我爱你。她说我知道我知道你爱我。我说你不懂。我们俩在一起这么久了，你不懂。我的意思是，我爱你。我们常常听过有一句话叫做，听了那么多道理，还是过不好这一生。为什么？因为很多时候，你听懂了，你没真的懂。你的那个意思跟我那个意思，你就你没真的懂我懂的那个是什么。关卡不在我这边，关卡在你们这边。即便我今天刚才举了一个我爱你的例子，举了一个情能补拙的例子，台下各位观众，直播前的各位观众，哎呀想就是要告诉我们说，个人要有人生经验要有体悟吗？要有那种触动的心情吗？那样比较重要？真不是。",
         "en": "If I go back and see my girlfriend, I tell her I love her. She says, I know, I know you love me. I say, you don't understand. We've been together so long, you don't understand. What I mean is, I love you. We often hear a saying: 'Having heard so many truths, yet still failing to live a good life.' Why? Because often you hear it and understand it, but you don't truly get it. Your meaning and my meaning—you don't really understand what I understand. The barrier is not on my side; the barrier is on your side. Even though I just gave an example of 'I love you,' gave an example of 'love can compensate for the clumsy,' the audience below, the audience watching the live stream—oh, they might think it's telling us that personal experience and realization are important, that having that touching feeling is more important? Not at all."
       },
       {
         "time": "09:00",
-        "zh": "就是你不自己走一轮哦，你感受不到。你不是那个，你知道，情能补着的时候啊，如果你是那个着的人，你真感受不到这句话。如果你感受不到，如果你是那个巧的人，而你又一直在领先，你也感受不到这句话。你是那个巧的人，又明明看这些家伙执着的，可是你感受到，不要再你妈的了，就是直播呢。就是有些东西，让人肃然起劲的时候，我说，我对这句话有全然不同的理解啦。这句话，再也不只是影响我的认知，它可以影响我的情绪，影响我的行为，影响我对世界的态度。它再也不是只是眼前的那一句话啦。以前听了，只是为了要答题得分，写下情能补着，写下注释。现在不是啦，这句话对我意思不一样啦。然后现在如果我遇到一个年纪很轻的，就像在座各位的，我说你把你刚才的那个感触跟大家分享分享，我分享不出来啦。",
+        "zh": "就是你不自己走一轮哦，你感受不到。你不是那个，你知道，情能补拙的时候啊，如果你是那个着的人，你真感受不到这句话。如果你感受不到，如果你是那个巧的人，而你又一直在领先，你也感受不到这句话。你是那个巧的人，又明明看这些家伙执着的，可是你感受到，不要再你妈的了，就是直播呢。就是有些东西，让人肃然起敬的时候，我说，我对这句话有全然不同的理解啦。这句话，再也不只是影响我的认知，它可以影响我的情绪，影响我的行为，影响我对世界的态度。它再也不是只是眼前的那一句话啦。以前听了，只是为了要答题得分，写下情能补拙，写下注释。现在不是啦，这句话对我意思不一样啦。然后现在如果我遇到一个年纪很轻的，就像在座各位的，我说你把你刚才的那个感触跟大家分享分享，我分享不出来啦。",
         "en": "It's that unless you go through it yourself, you can't feel it. You're not that—you know, when it comes to 'love can compensate for the clumsy,' if you are the clumsy one, you truly can't feel this sentence. If you can't feel it, if you are the clever one and always ahead, you also can't feel this sentence. You are the clever one, and you clearly see these guys being clumsy, but you feel—oh, stop it, this is live. Some things, when they make you feel awe, I say, I have a completely different understanding of this sentence. This sentence no longer just affects my cognition; it can affect my emotions, my behavior, my attitude toward the world. It's no longer just that sentence in front of me. In the past, I listened just to answer questions and score points, wrote down 'love can compensate for the clumsy,' wrote annotations. Now it's different; this sentence means something different to me. And now if I meet a young person, like everyone here, and I say, share your feeling just now with everyone, I can't share it."
       }
     ],
@@ -3329,8 +3329,8 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "00:07",
-        "zh": "我所见过那些道歉失败的人几乎都有共同的特征。道歉的人最有力犯的一个错叫做什么？急着让对方别生气。",
-        "en": "Almost all the people I've seen who fail at apologizing share a common trait. What is the most powerful mistake an apologizer makes? Rushing to make the other person stop being angry."
+        "zh": "我所见过那些道歉失败的人几乎都有共同的特征。道歉的人最容易犯的一个错叫做什么？急着让对方别生气。",
+        "en": "Almost all the people I've seen who fail at apologizing share a common trait. What is the most common mistake an apologizer makes? Rushing to make the other person stop being angry."
       },
       {
         "time": "00:15",
@@ -3344,7 +3344,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "00:39",
-        "zh": "可是你要知道什么叫生气？生气就是发吹你的情绪，就是把情绪发出去。叫人家别生气，意思就是我不打算承担你的情绪。我道歉完了，希望这件事情就了了，你不要再把情绪扔给我了。那就是道歉一定会失败。",
+        "zh": "可是你要知道什么叫生气？生气就是发泄你的情绪，就是把情绪发出去。叫人家别生气，意思就是我不打算承担你的情绪。我道歉完了，希望这件事情就了了，你不要再把情绪扔给我了。那就是道歉一定会失败。",
         "en": "But you need to know what being angry means. Being angry is venting your emotions, letting emotions out. Telling someone not to be angry means I don't plan to bear your emotions. I've finished apologizing, I hope this matter is over, don't throw your emotions at me anymore. That means the apology is bound to fail."
       },
       {
@@ -3359,7 +3359,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:09",
-        "zh": "而如果你也有这些所谓小小的心魔，那么你可以来试试看，听我们这套课程。希望我能够帮助你解决那些内耗的一系列问题，因为只有招准问题，我们才能够对症下药。",
+        "zh": "而如果你也有这些所谓小小的心魔，那么你可以来试试看，听我们这套课程。希望我能够帮助你解决那些内耗的一系列问题，因为只有找准问题，我们才能够对症下药。",
         "en": "And if you also have these so-called little inner demons, then you can try listening to our course. I hope I can help you solve those series of problems of internal friction, because only by identifying the problem accurately can we prescribe the right remedy."
       }
     ],
@@ -3475,12 +3475,12 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "00:30",
-        "zh": "我不知道你们有没有冤枉过。我小时候看小说，小说上的主角，我印象很深刻，《神雕侠侣》。然后我跟小龙女，碍时去练了个玉女心经，隔着一个花丛，她两个衣服要解开，手掌贴着，练了玉女心经，干干净净。练到一半，全能叫两个道士闯进来，她觉得你们两个没干好事。好，书上怎么说？她说啊，赵志敬哈哈一笑，说都说古墓派是个姑娘派，哥哥冰清玉洁，没想到暗里龌龊无比，收藏少年，木天洗地的干着吊吊。然后呢，想说怎么说？听完之后，心目焦急，胸口郁闷无比。小龙女只变出三个字到一胡说。啪，一口血。",
+        "zh": "我不知道你们有没有冤枉过。我小时候看小说，小说上的主角，我印象很深刻，《神雕侠侣》。然后我跟小龙女，碍时去练了个玉女心经，隔着一个花丛，她两个衣服要解开，手掌贴着，练了玉女心经，干干净净。练到一半，全真教两个道士闯进来，她觉得你们两个没干好事。好，书上怎么说？她说啊，赵志敬哈哈一笑，说都说古墓派是个姑娘派，个个冰清玉洁，没想到暗里龌龊无比，收藏少年，木天洗地的干着吊吊。然后呢，想说怎么说？听完之后，心目焦急，胸口郁闷无比。小龙女只变出三个字到一胡说。啪，一口血。",
         "en": "I don't know if you've ever been wronged. When I was a kid reading novels, the protagonist left a deep impression on me—The Return of the Condor Heroes. And I with Xiaolongnü, we practiced the Jade Maiden Heart Sutra, separated by a flower bush, clothes had to be undone, palms touching, practicing the Jade Maiden Heart Sutra, pure and clean. Halfway through, two Taoist priests barged in, thinking you two were up to no good. Well, what does the book say? She said, Zhao Zhijing laughed heartily, saying everyone knows the Ancient Tomb Sect is a sect of maidens, pure as ice and jade, but unexpectedly they're secretly filthy, keeping young men, doing unspeakable things. And then? What did she say? After hearing this, her heart was anxious, her chest extremely depressed. Xiaolongnü could only utter three words: 'Nonsense!' Then, she spat out a mouthful of blood."
       },
       {
         "time": "01:06",
-        "zh": "我小时候看的时候看的也是激动无比。我没有经历过大冤枉，这是我所见过的大冤枉。我小时候看第一次看小说，都是我所经历的大冤枉。而跟我之后的经历很像。你们被冤枉的时候，应该也有同样的感觉，叫做好像胸口上有吐血的感觉。那什么意思？咽不下这口气。人争一口气，佛争一炷香。我小时候看这段的时候，我们都以为什么叫人争一口气？我们天天向上要努力，要争气。不是的，实际上有些事情就不能验下去，佛都验不下去。",
+        "zh": "我小时候看的时候看的也是激动无比。我没有经历过大冤枉，这是我所见过的大冤枉。我小时候看第一次看小说，都是我所经历的大冤枉。而跟我之后的经历很像。你们被冤枉的时候，应该也有同样的感觉，叫做好像胸口上有吐血的感觉。那什么意思？咽不下这口气。人争一口气，佛争一炷香。我小时候看这段的时候，我们都以为什么叫人争一口气？我们天天向上要努力，要争气。不是的，实际上有些事情就不能咽下去，佛都咽不下去。",
         "en": "When I read this as a kid, I was extremely thrilled. I hadn't experienced any great injustice; this was the greatest injustice I had ever seen. The first time I read a novel as a kid, it was the greatest injustice I had experienced. And it was very similar to my later experiences. When you're wronged, you probably feel the same way—like you want to spit blood from your chest. What does that mean? You can't swallow this insult. A person fights for dignity, a Buddha fights for a stick of incense. When I read this passage as a kid, we all thought, what does 'a person fights for dignity' mean? We strive upward every day, we must win honor. No, actually some things you just can't swallow, even Buddha can't swallow them."
       },
       {
@@ -3490,7 +3490,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "02:04",
-        "zh": "现在怎么做？我发帖。当我发帖在网上的时候，我不吃了求那些侮辱我的人能看到，我也不吃了求他们都会同意。我没有那么在意的是真相，我把人事要讲出来。佛都争一出香，斗鹅冤，要斗冤了吧。人世间解不了你的冤，斗鹅怎么说？也是老天爷你开开眼呢。老天爷能改变的人世间的一切，不行。我给你下一首六月学吧，我给你下一场六月雪吧。",
+        "zh": "现在怎么做？我发帖。当我发帖在网上的时候，我不乞求那些侮辱我的人能看到，我也不乞求他们都会同意。我没有那么在意的是真相，我把人事要讲出来。佛都争一出香，斗鹅冤，要斗冤了吧。人世间解不了你的冤，斗鹅怎么说？也是老天爷你开开眼呢。老天爷能改变的人世间的一切，不行。我给你下一场六月雪吧，我给你下一场六月雪吧。",
         "en": "What do we do now? I post online. When I post online, I don't beg those who insulted me to see it, nor do I beg them to agree. I don't care that much about the truth; I want to speak out about human affairs. Even Buddha fights for a stick of incense—fight the injustice, you have to fight the injustice. The human world can't resolve your grievance. What does fighting mean? It's also 'Heaven, open your eyes.' Heaven can change everything in the human world—no. I'll send you a 'June snow', I'll send you a snowfall in June."
       },
       {
@@ -3601,7 +3601,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
     "segments": [
       {
         "time": "00:00",
-        "zh": "我一直不想把过去对你所有的埋怨、所有的恨，这么恨他，你不爽他，所有的愤怒在这段旅程中展现出来。也许你之后发现当年讨厌错人了，你就欠他一个道歉。要快乐勇敢地向亲走，我今天做到了我想要的那个我，跟自己许到大和解。",
+        "zh": "我一直不想把过去对你所有的埋怨、所有的恨，这么恨他，你不爽他，所有的愤怒在这段旅程中展现出来。也许你之后发现当年讨厌错人了，你就欠他一个道歉。要快乐勇敢地向前走，我今天做到了我想要的那个我，跟自己许下大和解。",
         "en": "I have always been unwilling to show all the resentment and hatred I had for you in the past—hating him so much, you not liking him—all the anger during this journey. Maybe later you'll find that you hated the wrong person back then, and you owe him an apology. Move forward happily and bravely. Today I have become the me I wanted to be, and I have achieved a great reconciliation with myself."
       },
       {
@@ -4021,8 +4021,8 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:06",
-        "zh": "而当你很惊讶地发现这一点，发觉天上的圣母不能保护你的时候，你就觉得我这个家伙怎么跟他对抗啊？你弹着弹着，越来越气，越来越气，最后你指着主席老师说，我也……就是这样，极端引发极端，极端塑造极端。当一方骂对方持男癌的时候，另外一方就骂你田园女权。没见过这种人吗？极端塑造极端。",
-        "en": "When you discover this with surprise and realize that the heavenly圣母 cannot protect you, you wonder: how do I fight this guy? As you go on, you get angrier and angrier, until you point at the chair and say, 'I also...' That's it—extremism triggers extremism, extremism shapes extremism. When one side curses the other as male chauvinist pigs, the other side curses you as rural feminists. Haven't you seen such people? Extremism shapes extremism."
+        "zh": "而当你很惊讶地发现这一点，发觉天上的圣母不能保护你的时候，你就觉得我这个家伙怎么跟他对抗啊？你弹着弹着，越来越气，越来越气，最后你指着主席老师说，我也……就是这样，极端引发极端，极端塑造极端。当一方骂对方直男癌的时候，另外一方就骂你田园女权。没见过这种人吗？极端塑造极端。",
+        "en": "When you discover this with surprise and realize that the heavenly Madonna cannot protect you, you wonder: how do I fight this guy? As you go on, you get angrier and angrier, until you point at the chair and say, 'I also...' That's it—extremism triggers extremism, extremism shapes extremism. When one side curses the other as male chauvinist pigs, the other side curses you as rural feminists. Haven't you seen such people? Extremism shapes extremism."
       },
       {
         "time": "01:35",
@@ -4031,7 +4031,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "02:08",
-        "zh": "而且更重要的是，就算我退一万步讲，周帅是一个很强大的人，可是我们法律本来就不是保护像周帅这样的人，我们是保护脆弱的、残缺的、不自信的人。我们在保护下一个逐轴老师，不要被这个诅咒老师带偏的人。我们在保护同样内心有过空洞，可是不要在这边找到同好，而且以为自己可以取暖的人。我们在保护的是这样的人。",
+        "zh": "而且更重要的是，就算我退一万步讲，周帅是一个很强大的人，可是我们法律本来就不是保护像周帅这样的人，我们是保护脆弱的、残缺的、不自信的人。我们在保护下一个竹州老师，不要被这个竹州老师带偏的人。我们在保护同样内心有过空洞，可是不要在这边找到同好，而且以为自己可以取暖的人。我们在保护的是这样的人。",
         "en": "And more importantly, even if I concede ten thousand steps and say Zhou Shuai is a very strong person, our law was never meant to protect people like Zhou Shuai. We protect the fragile, the incomplete, the insecure. We protect the next Teacher Zhuzhou from being led astray by this cursed teacher. We protect those who also have had voids in their hearts but should not find like-minded people here and think they can warm themselves. We protect these people."
       },
       {
@@ -4182,13 +4182,13 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "04:02",
-        "zh": "如果你现在在座的各位，你相信有这种东西，你这辈子就要追寻的是这种东西，如果你是15岁我可以接受，如果你是20岁我略微惋惜，如果你是30岁还相信这句话，而且由衷的鼓掌，一定要看医生。我以前他们常会问我一个问题，就只中学校好多人我恋爱脑该怎么办。我以前不知道什么叫恋爱脑，这玩意儿不是一个专有名词。好，我跟你讲，刚才那个就是最典型的恋爱脑，就是相信爱就是无条件的、不问理由的、爱就是不讲道理的。不是说爱是最讲道理的——爱是最讲道理的。人跟人怎么互出、怎么对待、怎么收获，是很讲道理的。你所谓的不讲道理，只是因为你听不懂那个道理。",
+        "zh": "如果你现在在座的各位，你相信有这种东西，你这辈子就要追寻的是这种东西，如果你是15岁我可以接受，如果你是20岁我略微惋惜，如果你是30岁还相信这句话，而且由衷的鼓掌，一定要看医生。我以前他们常会问我一个问题，就中学里好多人问我恋爱脑该怎么办。我以前不知道什么叫恋爱脑，这玩意儿不是一个专有名词。好，我跟你讲，刚才那个就是最典型的恋爱脑，就是相信爱就是无条件的、不问理由的、爱就是不讲道理的。不是说爱是最讲道理的——爱是最讲道理的。人跟人怎么付出、怎么对待、怎么收获，是很讲道理的。你所谓的不讲道理，只是因为你听不懂那个道理。",
         "en": "If any of you sitting here believe such a thing exists and that your life's quest is to find it: if you're 15, I can accept it; if you're 20, I feel a little regret; if you're 30 and still believe this and applaud sincerely, you definitely need to see a doctor. People used to ask me a question—many in middle school: “I'm love-struck, what should I do?” I didn't know what love-struck meant; it's not a technical term. Well, let me tell you, what I just described is the most typical love-struck thinking: believing love is unconditional, asking no reason, that love is unreasonable. It's not that love is the most reasonable—love is the most reasonable. How people give to each other, treat each other, and reap from each other is very much a matter of reason. What you call unreasonable is just because you don't understand that reason."
       },
       {
         "time": "04:50",
         "zh": "就像是一个人，如果没有学过万有引力，他说笔会掉下来，这是不讲道理的，因为他没念书，他当然觉得不讲道理。那你念了书就知道引力，你就知道这玩意是讲道理的。所以跟各位讲，不要太过神话这个东西。尤其是正因为这种想象，在真实世界中难以存在、难以寻觅，这就是为什么人类要发明上帝。因为只有上帝才是不问条件、不设原因、无条件地爱你。那是因为我们想象出有一个人，那个人看不见摸不着，可是只要你信他他就爱你。神爱世人，佛度众生，那是我们因为这个爱的想象而创造出的东西。世间没有人爱我，终有个上帝爱我，他不会问任何条件，他都爱我。所以已经进到宗教层次，宗教就是因为你找不到世俗的对应物而创造的。而能做到这一点基本上是上帝，你要在俗世找上帝，你毕竟失望，三岁还要找上帝，一定看病。",
-        "en": "It's like a person who has never learned about gravity saying a pen falling is unreasonable—because he hasn't studied, of course he finds it unreasonable. But once you've studied, you know gravity, and you know this thing is reasonable. So let me tell you, don't overly mythologize this. Especially because this kind of imagination is hard to exist and hard to find in the real world—that's why humans invented God. Because only God loves you without asking conditions, without setting reasons, unconditionally. That's because we imagined a being who is invisible and intangible, but as long as you believe in him, he loves you. “God loves the world, Buddha saves all beings”—that's something we created out of this imagination of love. “No one in the world loves me, but at least God loves me; he asks no conditions, he loves me.” So it has already entered the religious level; religion is created because you can't find a worldly counterpart. And being able to do this is basically God. If you seek God in the secular world, you'll inevitably be disappointed; if you're still seeking God at three, you definitely need a doctor."
+        "en": "It's like a person who has never learned about gravity saying a pen falling is unreasonable—because he hasn't studied, of course he finds it unreasonable. But once you've studied, you know gravity, and you know this thing is reasonable. So let me tell you, don't overly mythologize this. Especially because this kind of imagination is hard to exist and hard to find in the real world—that's why humans invented God. Because only God loves you without asking conditions, without setting reasons, unconditionally. That's because we imagined a being who is invisible and intangible, but as long as you believe in him, he loves you. “God loves the world, Buddha saves all beings”—that's something we created out of this imagination of love. “No one in the world loves me, but at least God loves me; he asks no conditions, he loves me.” So it has already entered the religious level; religion is created because you can't find a worldly counterpart. And being able to do this is basically God. If you seek God in the secular world, you'll inevitably be disappointed; if you're still seeking God at thirty, you definitely need a doctor."
       }
     ],
     "notes": [
@@ -4309,7 +4309,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "02:08",
-        "zh": "所以什么叫做思想钢印？就是我们刚刚前面讲的，有另外一个名词，刚才熊浩也提到过了，它其实就叫做意志力托管。我听到这个词，是从我年轻时候读到的一本书，书名蛮不正经的，叫做《苹果橘子经济学》，它是一本贤书。他那个作者，芝加哥大学经济学教授史蒂芬·里维特，他提了一个观念，什么叫做——我猜这也不是他创的观念，可是至少是我看到他讲的观念——什么叫做意志力托管？就是你去找个教练逼你去健身，这时候你是选择了一个让你没选择的选择，他就让你在这个地方不要用到你的意志力了。你去把你的冰箱上了锁，只有在某个时间内才能打开，国外有卖这种冰箱，他就是选择让你没选择，在这一刻就不要用你的意志力了，用不到你的意志力了。",
+        "zh": "所以什么叫做思想钢印？就是我们刚刚前面讲的，有另外一个名词，刚才熊浩也提到过了，它其实就叫做意志力托管。我听到这个词，是从我年轻时候读到的一本书，书名蛮不正经的，叫做《苹果橘子经济学》，它是一本闲书。他那个作者，芝加哥大学经济学教授史蒂芬·里维特，他提了一个观念，什么叫做——我猜这也不是他创的观念，可是至少是我看到他讲的观念——什么叫做意志力托管？就是你去找个教练逼你去健身，这时候你是选择了一个让你没选择的选择，他就让你在这个地方不要用到你的意志力了。你去把你的冰箱上了锁，只有在某个时间内才能打开，国外有卖这种冰箱，他就是选择让你没选择，在这一刻就不要用你的意志力了，用不到你的意志力了。",
         "en": "So what is an ideological stamp? As we just mentioned, there's another term, which Xiong Hao also mentioned earlier: it's actually called willpower delegation. I heard this term from a book I read when I was young, with a rather informal title, \"Freakonomics\"—it's a good book. The author, Steven Levitt, an economics professor at the University of Chicago, proposed a concept—I guess he didn't invent it, but at least I saw it from him—what is willpower delegation? It's when you hire a coach to force you to work out; then you've chosen a choice that leaves you no choice, so you don't need to use your willpower in this area. You put a lock on your fridge that only opens at certain times—they sell such fridges abroad—that's choosing to leave you no choice, so at that moment you don't need to use your willpower, you can't use your willpower."
       },
       {
@@ -4319,7 +4319,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "03:44",
-        "zh": "因为我跟各位报告，在爱情当中有好多更有价值的面向。“我爱你，你爱我”，这看起来是浪漫的，对很多的小年轻而言，这已经是爱情跟亲密关系中的终点。不是的，那是起点，那是起点。在这个基础之上，我们也许才能够谈到所谓的更深度的自我揭露，我们会谈到相互之间的启发，会谈到所谓高度被理解之后的那种亲密感与认同感，那个是更高层次，或更让你觉得宝贵的东西。可是很可惜的事，我跟你讲真的很可惜，我录过一个节目叫《再见爱人》，我在里头看到太多的人，好多的伴侣，终其一生都卡在那个潜水区，互相在问你爱不爱我、我爱不爱你、你昨天说爱我、今天是否依然爱我、明天会不会变得更爱我。他在这个地方充满了各种猜忌跟不安全，永远就卡在这一区，他一辈子到不了深水区。",
+        "zh": "因为我跟各位报告，在爱情当中有好多更有价值的面向。“我爱你，你爱我”，这看起来是浪漫的，对很多的小年轻而言，这已经是爱情跟亲密关系中的终点。不是的，那是起点，那是起点。在这个基础之上，我们也许才能够谈到所谓的更深度的自我揭露，我们会谈到相互之间的启发，会谈到所谓高度被理解之后的那种亲密感与认同感，那个是更高层次，或更让你觉得宝贵的东西。可是很可惜的事，我跟你讲真的很可惜，我录过一个节目叫《再见爱人》，我在里头看到太多的人，好多的伴侣，终其一生都卡在那个浅水区，互相在问你爱不爱我、我爱不爱你、你昨天说爱我、今天是否依然爱我、明天会不会变得更爱我。他在这个地方充满了各种猜忌跟不安全，永远就卡在这一区，他一辈子到不了深水区。",
         "en": "Because let me tell you, in love there are many more valuable aspects. \"I love you, you love me\"—this seems romantic, and for many young people, it's already the endpoint of love and intimacy. No, that's the starting point, the starting point. On this foundation, perhaps we can then talk about deeper self-disclosure, mutual inspiration, and the intimacy and sense of identity that come from being highly understood—that's a higher level, or something you find more precious. But unfortunately—I tell you, it's really a pity—I recorded a show called \"See You Again, Lover,\" and I saw too many people there, many couples, who spend their whole lives stuck in the shallow zone, asking each other, \"Do you love me? Do I love you? You said you loved me yesterday; do you still love me today? Will you love me more tomorrow?\" They're filled with suspicion and insecurity here, forever stuck in this zone, and they can never reach the deep zone in their lifetime."
       },
       {
@@ -4438,7 +4438,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:25",
-        "zh": "东方同学他们开了一个商店，这个商店里面有很多很多东西，很多很多我们能想要懂的东西，比如说音乐比如说浪漫比如说酒，比如说很多很多东西。这个商店对很多很多人来讲它足够了，因为他们的世界不需要别的东西，他也看不到这个商店不卖的东西。可是我方认为今天这个辩题的意义，就是这个商店是不是对我们在座的每一个人，每一个你我他都是足够了的？我方不这么认为。我方认为这个世界上有一些人，他们很痛苦。对，有的人的痛苦，他是执着于口腹之欲的，他是执着于生存的问题的，这些人在宁芳的商店里面可能能够得到很大的满足。可是还有一些人，他执着的东西是道，是人生的意义，是我是谁，我要去哪我从哪里来。这些人他想去商店买到东西，是我人生的意义是什么？这个东西宁芳买不到。",
+        "zh": "东方同学他们开了一个商店，这个商店里面有很多很多东西，很多很多我们能想要懂的东西，比如说音乐比如说浪漫比如说酒，比如说很多很多东西。这个商店对很多很多人来讲它足够了，因为他们的世界不需要别的东西，他也看不到这个商店不卖的东西。可是我方认为今天这个辩题的意义，就是这个商店是不是对我们在座的每一个人，每一个你我他都是足够了的？我方不这么认为。我方认为这个世界上有一些人，他们很痛苦。对，有的人的痛苦，他是执着于口腹之欲的，他是执着于生存的问题的，这些人在明方的商店里面可能能够得到很大的满足。可是还有一些人，他执着的东西是道，是人生的意义，是我是谁，我要去哪我从哪里来。这些人他想去商店买到东西，是我人生的意义是什么？这个东西明方买不到。",
         "en": "Our opponents opened a shop filled with many things, many things we desire and understand—music, romance, wine, and so on. For many people, this shop is enough because their world needs nothing else, and they cannot see what the shop does not sell. But our side believes the meaning of today's debate is whether this shop is enough for every one of us here, for every you, me, and him. We do not think so. We believe there are people in this world who suffer greatly. Yes, some people's suffering comes from clinging to appetites, to survival issues; these people may find great satisfaction in the opponents' shop. But there are others who cling to the Dao, to the meaning of life, to 'who am I, where am I going, where do I come from?' These people want to buy from the shop the answer to 'what is the meaning of my life?'—and this the opponents cannot sell."
       },
       {
@@ -4453,7 +4453,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "04:08",
-        "zh": "你们之所以一直讲说没有钱没有钱钱买不到，因为你太年轻，你看不到在一切高尚事物背后的物质力量。你不了解一旦缺乏这些你习以为常的物质力量，所有的高尚都会崩塌。一个人心中没有挂岸，断绝一切欲念是一种方法，满足一切欲念也是一种方法。后者买得到，前者呢有钱人不需要，懂吗？你说一个人可以放下可以放宽心，你知不知道真正的有钱人其实比穷人更宽心呢？你懂吗？手机摔了，笑一笑，没事没事，大家再买，人没事吧？人没事就好。财富、资源能够让你宽心，能够让你放下，能够让你跟人家擦撞的时候，先问人有没有事。那我要陪你车，不用不用不用不用，先走先走先走。让你变得和蔼可亲而慈悲。佛要搞一辈子做到的事情，有钱人今天下午就可以做得到。",
+        "zh": "你们之所以一直讲说没有钱没有钱钱买不到，因为你太年轻，你看不到在一切高尚事物背后的物质力量。你不了解一旦缺乏这些你习以为常的物质力量，所有的高尚都会崩塌。一个人心中没有挂碍，断绝一切欲念是一种方法，满足一切欲念也是一种方法。后者买得到，前者呢有钱人不需要，懂吗？你说一个人可以放下可以放宽心，你知不知道真正的有钱人其实比穷人更宽心呢？你懂吗？手机摔了，笑一笑，没事没事，大家再买，人没事吧？人没事就好。财富、资源能够让你宽心，能够让你放下，能够让你跟人家擦撞的时候，先问人有没有事。那我要陪你车，不用不用不用不用，先走先走先走。让你变得和蔼可亲而慈悲。佛要搞一辈子做到的事情，有钱人今天下午就可以做得到。",
         "en": "The reason you keep saying 'no money, no money, money can't buy' is that you are too young. You cannot see the material force behind all noble things. You do not understand that once these material forces you take for granted are lacking, all nobility collapses. Having no attachments in one's heart and cutting off all desires is one method; satisfying all desires is another. The latter can be bought; the former, rich people don't need it—understand? You say a person can let go and be at ease—do you know that truly rich people are actually more at ease than the poor? You understand? Phone drops, laugh it off, 'No problem, no problem, everyone buy another one, are you okay? As long as you're okay.' Wealth and resources can make you feel at ease, can make you let go, can make you, when you bump into someone, first ask if they are okay. 'I should pay for your car.' 'No, no, no, no, go ahead, go ahead.' They make you kind, amiable, and compassionate. What the Buddha spent a lifetime achieving, a rich person can do this afternoon."
       },
       {
@@ -4597,17 +4597,17 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:43",
-        "zh": "我们现在的好多对于古人的理解，子不与怪力乱生，它原本是什么意思，对不对？孔子说唯女子与小人难养也，它原本是什么意思？不重要。我们后面有好多变异的解法，每一个解法搞不好都比原始的版本更精彩。所以这就是这个意思。当然你如果说坏的角度来看，说这个变异如果造成了破坏，造成了伤害，造成了仇视，造成了沟通的不顺畅，那这个变异也是要被怎么样？也是要被淘汰的。我不要说是用消灭，就是被自然淘汰的。所以对误解，你要有一个比较正常的心态来看待。你不用像周帅一样，要不然就是故意特意抬举它，要不然就特意跟你讲说，哎呀这个东西，不要把它当成是一个会发生的，那都是属于过度反应。",
+        "zh": "我们现在的好多对于古人的理解，子不语怪力乱神，它原本是什么意思，对不对？孔子说唯女子与小人难养也，它原本是什么意思？不重要。我们后面有好多变异的解法，每一个解法搞不好都比原始的版本更精彩。所以这就是这个意思。当然你如果说坏的角度来看，说这个变异如果造成了破坏，造成了伤害，造成了仇视，造成了沟通的不顺畅，那这个变异也是要被怎么样？也是要被淘汰的。我不要说是用消灭，就是被自然淘汰的。所以对误解，你要有一个比较正常的心态来看待。你不用像周帅一样，要不然就是故意特意抬举它，要不然就特意跟你讲说，哎呀这个东西，不要把它当成是一个会发生的，那都是属于过度反应。",
         "en": "Many of our current understandings of the ancients—'The Master did not speak of prodigies, feats of strength, disorder, or spirits'—what did it originally mean, right? Confucius said, 'Only women and petty people are hard to deal with.' What did it originally mean? It doesn't matter. We have many mutated interpretations later, and each one might be more brilliant than the original version. So that's the meaning. Of course, from a bad angle, if this mutation causes destruction, harm, hatred, or poor communication, then this mutation should also be—what? Also eliminated. I don't want to say 'destroyed,' but naturally eliminated. So you should have a more normal mindset toward misunderstanding. You don't need to be like Zhou Shuai, either deliberately elevating it, or specifically telling you, 'Oh, this thing, don't treat it as something that will happen'—those are overreactions."
       },
       {
         "time": "02:28",
-        "zh": "试想一下刚才周帅讲到阅读理解，他的反应就叫做过度反应。他说你看阅读理解伤害我们好多小孩子，你让他去写那个作家到底什么意思，作家自己都写不出来。的确有些情况下我承认是这样。可是各位当你们在微博上看到那些争论，或看到人家发帖，人家说文长不看，或者是作者明明都已经写得很清楚了，他说你为什么这样，是不是有一个人说圆帖看都不看就在评论。阅读理解对我们现代的人社会还是很重要的呀，对不对？你还是得具备这个能力呀。也许解释为什么作者写一张蓝色的窗帘，这种艺术形式的理解不需要去训练，不需要规定标准答案。可是作者提到反基因——不不不，这个什么——转基因目前没有明确证据造成伤害的这句话，如果你完全都看不懂，或者是把它误解成别的意思，对你实际生活是有伤害的。",
+        "zh": "试想一下刚才周帅讲到阅读理解，他的反应就叫做过度反应。他说你看阅读理解伤害我们好多小孩子，你让他去写那个作家到底什么意思，作家自己都写不出来。的确有些情况下我承认是这样。可是各位当你们在微博上看到那些争论，或看到人家发帖，人家说文长不看，或者是作者明明都已经写得很清楚了，他说你为什么这样，是不是有一个人说原帖看都不看就在评论。阅读理解对我们现代的人社会还是很重要的呀，对不对？你还是得具备这个能力呀。也许解释为什么作者写一张蓝色的窗帘，这种艺术形式的理解不需要去训练，不需要规定标准答案。可是作者提到反基因——不不不，这个什么——转基因目前没有明确证据造成伤害的这句话，如果你完全都看不懂，或者是把它误解成别的意思，对你实际生活是有伤害的。",
         "en": "Think about Zhou Shuai's point on reading comprehension—his reaction is what I call overreaction. He said reading comprehension harms many children: you make them write about what the author really meant, and even the author couldn't write it. I admit that in some cases it's true. But when you see arguments on Weibo, or see people posting, saying 'TL;DR' (too long; didn't read), or when the author has clearly written something and someone says 'Why did you do this?'—isn't there someone commenting without even reading the original post? Reading comprehension is still very important for modern society, right? You still need that ability. Maybe interpreting why the author wrote about a blue curtain—that kind of artistic understanding doesn't need training or standard answers. But when the author mentions anti-GMO—no, no, what is it—'currently there is no clear evidence that GMOs cause harm'—if you completely fail to understand that, or misunderstand it as something else, it can harm your real life."
       },
       {
         "time": "03:24",
-        "zh": "所以就像刚才讲的，阅读理解重不重要？重要，在一定的程度上让所有的误解保持被淘汰的机制重要，重要，我们要不要面对误解是很有可能发生的事？事实上我们要理解误解是一定会发生的，是一定会发生的。只要你传播的够久远，只要你复制的清代子这个代数够多，它就一定会发生的。因为像我们前面所讲的就是在所有复制的过程当中它有高度不确定性，它有自身的不确定性，言者的不确定性，听者的不确定性。而且事实上我给你们讲一件重要的事，你们如果到时候看这段的直播，你倒数到我们中间那个六分钟的时候，周帅前面在反驳我会不会飞的那一段，是他听错了我的意思。",
+        "zh": "所以就像刚才讲的，阅读理解重不重要？重要，在一定的程度上让所有的误解保持被淘汰的机制重要，重要，我们要不要面对误解是很有可能发生的事？事实上我们要理解误解是一定会发生的，是一定会发生的。只要你传播的够久远，只要你复制的亲代子代这个代数够多，它就一定会发生的。因为像我们前面所讲的就是在所有复制的过程当中它有高度不确定性，它有自身的不确定性，言者的不确定性，听者的不确定性。而且事实上我给你们讲一件重要的事，你们如果到时候看这段的直播，你倒数到我们中间那个六分钟的时候，周帅前面在反驳我会不会飞的那一段，是他听错了我的意思。",
         "en": "So as I just said, is reading comprehension important? Yes, to a certain extent, it's important to maintain a mechanism where misunderstandings are eliminated. Should we face the fact that misunderstanding is very likely to happen? In fact, we must understand that misunderstanding will definitely happen—definitely. As long as your dissemination lasts long enough, as long as the number of generations copied is large enough, it will definitely happen. Because, as we said earlier, in all copying processes there is high uncertainty: uncertainty from the speaker, uncertainty from the listener. And actually, let me tell you something important: if you watch the livestream of this later, count back to the six-minute mark—Zhou Shuai's earlier rebuttal about whether I can fly—that was him mishearing my meaning."
       },
       {
@@ -4750,7 +4750,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "00:39",
-        "zh": "你看，你说真正的逍遥，是很神秘的，一个人居然沉着风，他们能飞，他都不是真逍遥，没人拥有啊，你懂吗？所以我跟你讲，你们讲的那些老子佛教有个特色，他们都穷人。穷人仇富，他们很多的世界上的东西他得不到，他幻想出一种境界，叫做没人能得到。所以你别看着有钱人那么开心，我跟你讲，我以下讲了三样东西，他们一辈子也不会有。第一种，逍遥，他们就算能坐飞机不是真逍遥，因为他们还要有个机可以置于物，他得自个儿飞。",
+        "zh": "你看，你说真正的逍遥，是很神秘的，一个人居然乘着风，他们能飞，他都不是真逍遥，没人拥有啊，你懂吗？所以我跟你讲，你们讲的那些老子佛教有个特色，他们都穷人。穷人仇富，他们很多的世界上的东西他得不到，他幻想出一种境界，叫做没人能得到。所以你别看着有钱人那么开心，我跟你讲，我以下讲了三样东西，他们一辈子也不会有。第一种，逍遥，他们就算能坐飞机不是真逍遥，因为他们还要有个机可以置于物，他得自个儿飞。",
         "en": "You see, you talk about true freedom—it's very mysterious. A person who can ride the wind and fly—that's not true freedom either. No one possesses it, you know? So I tell you, the Laozi and Buddhism you talk about have a characteristic: they were all poor people. Poor people are jealous of the rich; they can't get many things in the world, so they fantasize about a realm that no one can attain. So don't look at rich people as so happy—I'll tell you three things they will never have in their lifetime. The first is freedom: even if they can take a plane, it's not true freedom, because they still need a machine to rely on; they have to fly by themselves."
       },
       {
@@ -4765,17 +4765,17 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "02:54",
-        "zh": "可是有钱的人怎么晚上睡得着觉？因为他知道他想要的东西都在他的设成范围内，他知道他的能力与资源匹配得上他的野心。在座的各位，你们在寻求自己人生的幸福的时候，多半都是走这条路，所以你们要上班要努力挣钱。因为钱能换来财富自由，你看财富自由其实就是自由，只是你为了要让他染上你的铜色味加一个财富，其实财富自由就是心灵自由，就是我不用出卖我自己，懂我意思吧？但我必须，由于财富不自由，我必须要为一个我讨厌的人打工的时候，我的心灵就不自由。财富自由就是心灵自由。",
+        "zh": "可是有钱的人怎么晚上睡得着觉？因为他知道他想要的东西都在他的射程范围内，他知道他的能力与资源匹配得上他的野心。在座的各位，你们在寻求自己人生的幸福的时候，多半都是走这条路，所以你们要上班要努力挣钱。因为钱能换来财富自由，你看财富自由其实就是自由，只是你为了要让他染上你的铜色味加一个财富，其实财富自由就是心灵自由，就是我不用出卖我自己，懂我意思吧？但我必须，由于财富不自由，我必须要为一个我讨厌的人打工的时候，我的心灵就不自由。财富自由就是心灵自由。",
         "en": "But how do rich people sleep at night? Because they know what they want is within their reach; they know their abilities and resources match their ambitions. Everyone here, when seeking happiness in life, mostly take this path, so you have to work and earn money. Because money can buy financial freedom—you see, financial freedom is actually freedom, but you add 'financial' to give it your money-colored tint. Actually, financial freedom is spiritual freedom: it means I don't have to sell myself, you know what I mean? But I must—because of financial unfreedom, when I have to work for someone I hate, my spirit is not free. Financial freedom is spiritual freedom."
       },
       {
         "time": "03:41",
-        "zh": "那种认为只有钱有什么了不起，我内心深处可以找到自由，你们第一个，你们有见过这种人吗？第二个，这种人他就算真的得到了，难道另一条路径得不到吗？第三个，这种人得到的其中一个原因是什么，你知道吗？他还没有享受过财富的滋味，所以他放弃比较容易，懂吗？一个乞丐，你说我安平乐道，让你过好日子过三天，再把好日子抽走的时候，你痛苦得要死。",
+        "zh": "那种认为只有钱有什么了不起，我内心深处可以找到自由，你们第一个，你们有见过这种人吗？第二个，这种人他就算真的得到了，难道另一条路径得不到吗？第三个，这种人得到的其中一个原因是什么，你知道吗？他还没有享受过财富的滋味，所以他放弃比较容易，懂吗？一个乞丐，你说我安贫乐道，让你过好日子过三天，再把好日子抽走的时候，你痛苦得要死。",
         "en": "Those who think 'money is no big deal, I can find freedom deep in my heart'—first, have you ever met such a person? Second, even if such a person truly achieves it, can't the other path achieve it too? Third, do you know one reason such a person achieves it? He hasn't yet tasted wealth, so it's easier for him to give up, you know? A beggar—you say I'm content with poverty—let him live a good life for three days, then take it away, and he'll be in agony."
       },
       {
         "time": "04:15",
-        "zh": "再讲，就算你能安平乐道，一单食一瓢饮，人不堪其忧，回不改其乐，那一单食一瓢饮哪来的？天上掉下来的？要有钱在背后撑着。唐三藏取经，大功德，取经路上要不要有人那么一天到晚说师父我们去化园吧，化园给你的人，他就是送你钱。无数有钱的人在捐给唐三藏，这个师父让你化园，师父让你来我家住，师父来我送你一层。他们在背后，你不觉得他们有功德？你觉得唐三藏有功德？神经病。以上。",
+        "zh": "再讲，就算你能安贫乐道，一箪食一瓢饮，人不堪其忧，回不改其乐，那一箪食一瓢饮哪来的？天上掉下来的？要有钱在背后撑着。唐三藏取经，大功德，取经路上要不要有人那么一天到晚说师父我们去化缘吧，化缘给你的人，他就是送你钱。无数有钱的人在捐给唐三藏，这个师父让你化缘，师父让你来我家住，师父来我送你一层。他们在背后，你不觉得他们有功德？你觉得唐三藏有功德？神经病。以上。",
         "en": "Furthermore, even if you can be content with poverty—a single dish of food, a single gourd of drink, others cannot bear the hardship, but Hui doesn't change his joy—where does that single dish and gourd come from? Fall from the sky? There must be money supporting it behind the scenes. Tang Sanzang's journey for scriptures was a great merit—didn't he need someone on the road to say 'Master, let's go beg for alms'? Those who gave him alms were giving him money. Countless rich people donated to Tang Sanzang: 'Master, let me give you alms,' 'Master, come stay at my home,' 'Master, I'll give you a floor.' They were behind him—don't you think they have merit? You think Tang Sanzang has merit? Crazy. That's all."
       }
     ],
@@ -4885,17 +4885,17 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "00:27",
-        "zh": "佛陀知道你们这些王八蛋欲望无穷，就算我佛陀发了大怨心，给你长生药，你还要发财药；给你发财药，你还要爱情药；给你爱情药，你还要权利药；给你权利药，让你就像这个印度王子一样拥有一切，他他妈的还是苦嘛。佛陀知道，要救你们这些王八蛋不是用这种方法。所以你知道吗，解众生苦的方法，不是满足众生的贪，不是去研发什么长生药给你。贪嗔痴才是让你哭。",
+        "zh": "佛陀知道你们这些王八蛋欲望无穷，就算我佛陀发了大怨心，给你长生药，你还要发财药；给你发财药，你还要爱情药；给你爱情药，你还要权利药；给你权利药，让你就像这个印度王子一样拥有一切，他他妈的还是苦嘛。佛陀知道，要救你们这些王八蛋不是用这种方法。所以你知道吗，解众生苦的方法，不是满足众生的贪，不是去研发什么长生药给你。贪嗔痴才是让你苦。",
         "en": "The Buddha knows that you bastards have endless desires. Even if I, the Buddha, with great resolve, give you the elixir of immortality, you'll still want the elixir of wealth; give you the elixir of wealth, you'll want the elixir of love; give you the elixir of love, you'll want the elixir of power; give you the elixir of power, letting you possess everything like this Indian prince—he'd still be miserable as hell. The Buddha knows that saving you bastards isn't done this way. So you see, the method to relieve the suffering of sentient beings is not to satisfy their greed, not to develop some elixir of immortality for you. Greed, anger, and ignorance are what make you cry."
       },
       {
         "time": "01:00",
-        "zh": "这是最简单的道理，这才是你们要关心的就是，我的贪嗔痴怎么解啊？魔不能解，佛能解。佛怎么解来？佛有个概念，他有智慧，万物皆无自信。自是自己的自，信是信德的信。什么意思？今天有一个人拿刀宰了我家人，你说你恨，你恨什么？我说我恨那个人。佛陀问，你为什么不恨那把刀？我说我怎么会恨那把刀呢？那把刀给我什么事情？恨，当然是恨那个人，是那个人杀的啊。",
+        "zh": "这是最简单的道理，这才是你们要关心的就是，我的贪嗔痴怎么解啊？魔不能解，佛能解。佛怎么解来？佛有个概念，他有智慧，万物皆无自性。自是自己的自，性是信德的性。什么意思？今天有一个人拿刀宰了我家人，你说你恨，你恨什么？我说我恨那个人。佛陀问，你为什么不恨那把刀？我说我怎么会恨那把刀呢？那把刀给我什么事情？恨，当然是恨那个人，是那个人杀的啊。",
         "en": "This is the simplest truth. This is what you should care about: how do I resolve my greed, anger, and ignorance? Demons cannot resolve it; the Buddha can. How does the Buddha resolve it? The Buddha has a concept—he has wisdom: all things lack self-nature. 'Self' as in one's own self, 'nature' as in the nature of virtue. What does that mean? Today someone takes a knife and kills my family member. You say you hate—what do you hate? I say I hate that person. The Buddha asks, why don't you hate the knife? I say, how could I hate the knife? What did the knife do to me? Hate, of course I hate the person—it was the person who killed!"
       },
       {
         "time": "01:29",
-        "zh": "对你的，我所讲，你为什么不恨那个刀？因为刀无自信。什么叫自信？就是我刚刚讲的，就是刀本身是被摆布的，是被左右的，刀只是傀儡拿在人手上，所以你不会恨啊，你恨人。可是来众生啊，我们都是傀儡，都是一连串因果恋下的傀儡。我为什么今天会站在这一边？多少因果我站在这里。你们为什么会坐在下面？多少因果你们坐在下面。我们在这个洪流般的因果当中，多少自己能决定？众生都没办法决定，我们都是供业所起，供业所消。",
+        "zh": "对你的，我所讲，你为什么不恨那个刀？因为刀无自性。什么叫自性？就是我刚刚讲的，就是刀本身是被摆布的，是被左右的，刀只是傀儡拿在人手上，所以你不会恨啊，你恨人。可是来众生啊，我们都是傀儡，都是一连串因果链下的傀儡。我为什么今天会站在这一边？多少因果我站在这里。你们为什么会坐在下面？多少因果你们坐在下面。我们在这个洪流般的因果当中，多少自己能决定？众生都没办法决定，我们都是共业所起，共业所消。",
         "en": "Exactly. As I said, why don't you hate the knife? Because the knife lacks self-nature. What is self-nature? As I just said, the knife itself is manipulated, controlled; the knife is just a puppet in someone's hand, so you don't hate it—you hate the person. But come, sentient beings, we are all puppets, puppets under a chain of causality. Why am I standing on this side today? How much causality brought me here. Why are you sitting below? How much causality brought you here. In this torrent of causality, how much can we decide? Sentient beings cannot decide; we are all arisen from collective karma and dissolved by collective karma."
       },
       {
@@ -5004,7 +5004,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
     "segments": [
       {
         "time": "00:01",
-        "zh": "看到一句话我特别印象深，他说我们中国人的家庭关系最里巴的一点，就叫做当面拒绝沟通，背后默默奉献，然后把这种一方被瞒在鼓里的情况当作感动。小时候父母不告诉孩子家里穷，好感动；长大后孩子对父母报喜不报忧，好感动；小时候父母生病不让孩子知道，好感动；长大后孩子知道父母得绝症，不跟父母讲也好感动。有毛病啊！为什么我们的师父要穿完这么多的谎言，然后大家都觉得很感动？",
+        "zh": "看到一句话我特别印象深，他说我们中国人的家庭关系最里巴的一点，就叫做当面拒绝沟通，背后默默奉献，然后把这种一方被瞒在鼓里的情况当作感动。小时候父母不告诉孩子家里穷，好感动；长大后孩子对父母报喜不报忧，好感动；小时候父母生病不让孩子知道，好感动；长大后孩子知道父母得绝症，不跟父母讲也好感动。有毛病啊！为什么我们的父母要编完这么多的谎言，然后大家都觉得很感动？",
         "en": "I saw a saying that struck me deeply: the most tangled aspect of Chinese family relationships is refusing to communicate face-to-face while silently sacrificing behind the scenes, and then treating the situation where one party is kept in the dark as moving. When parents don't tell their children the family is poor, how moving; when children grow up and report only good news to parents, how moving; when parents hide their illness from children, how moving; when children learn a parent has a terminal illness and don't tell them, also how moving. What's wrong with us? Why do we have to weave so many lies and everyone finds it moving?"
       },
       {
@@ -5024,7 +5024,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "03:14",
-        "zh": "我觉得比起提醒孩子看到自己的付出，发现孩子会主动地去体谅别人，才是更好的教育。我和十二姐一样也在单亲家庭长大，我听到最多的一句话就是：家里没钱，你妈一个人养你不容易。我小的时候跟大人逛超市，总是不敢抬头，总是看着地板，因为我很担心看到自己想要的零食。可是我知道家里不富裕。有一次我盯着一个展架面前的那个橘子罐头看了很久，但是没忍住摸了一下，被我姥姥发现了。她过来犹豫了一会儿，还是买下了。我到现在都还记得那个罐头的价格七块九，因为回去了路上她跟我说，这顿罐头的钱可以抵我们吃一顿饭了。我当然知道她毫无恶意，可是你知道我不知道为什么，那天晚上我吃到了我觉得我这辈子最苦的罐头。",
+        "zh": "我觉得比起提醒孩子看到自己的付出，发现孩子会主动地去体谅别人，才是更好的教育。我和十二姐一样也在单亲家庭长大，我听到最多的一句话就是：家里没钱，你妈一个人养你不容易。我小的时候跟大人逛超市，总是不敢抬头，总是看着地板，因为我很担心看到自己想要的零食。可是我知道家里不富裕。有一次我盯着一个展架面前的那个橘子罐头看了很久，但是没忍住摸了一下，被我姥姥发现了。她过来犹豫了一会儿，还是买下了。我到现在都还记得那个罐头的价格七块九，因为回去的路上她跟我说，这顿罐头的钱可以抵我们吃一顿饭了。我当然知道她毫无恶意，可是你知道我不知道为什么，那天晚上我吃到了我觉得我这辈子最苦的罐头。",
         "en": "I think rather than reminding children of our sacrifices, discovering that children spontaneously empathize with others is better education. Like Sister Twelve, I grew up in a single-parent family. The phrase I heard most was: 'We have no money at home; it's not easy for your mom to raise you alone.' When I was little and went to the supermarket with adults, I never dared to look up, always staring at the floor, because I was afraid of seeing snacks I wanted. But I knew the family was not well-off. Once I stared at a can of oranges on a shelf for a long time, but couldn't resist touching it, and my grandmother noticed. She came over, hesitated, and still bought it. I still remember the price: seven yuan and ninety cents. Because on the way home she told me, 'This can of oranges costs as much as a meal for us.' Of course I knew she meant no harm, but I don't know why—that night I ate what I think was the bitterest can of oranges in my life."
       },
       {
@@ -5192,17 +5192,17 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:19",
-        "zh": "各位要了解，人的同理心跟不忍心，它是有范围的。而它范围的大小，跟你对这个世界的认识的高低，很有关系。我们听过一个在学校小学教语文的朋友跟我们分享，他在小学里头教小孩子课文里念到朱自清的那篇著名的文章叫《背影》，里头提到因为父亲是个胖子，当他弯下腰去捡橘子的时候，全部好多同学哈哈大笑，胖子捡橘子。他一开始很错愕，他转念也就懂了，不是这些小孩冷血，是因为他不太年轻了，他不太可能去理解他对这个世界的认识很有限，他没有办法理解到就是那一段背影里面所提到的伤感。所以他们的同理心范围很窄的，不是冷血，是因为他们听不到更遥远的哭声。",
+        "zh": "各位要了解，人的同理心跟不忍心，它是有范围的。而它范围的大小，跟你对这个世界的认识的高低，很有关系。我们听过一个在学校小学教语文的朋友跟我们分享，他在小学里头教小孩子课文里念到朱自清的那篇著名的文章叫《背影》，里头提到因为父亲是个胖子，当他弯下腰去捡橘子的时候，全部好多同学哈哈大笑，胖子捡橘子。他一开始很错愕，他转念也就懂了，不是这些小孩冷血，是因为他太年轻了，他不太可能去理解他对这个世界的认识很有限，他没有办法理解到就是那一段背影里面所提到的伤感。所以他们的同理心范围很窄的，不是冷血，是因为他们听不到更遥远的哭声。",
         "en": "Everyone should understand that human empathy and compassion have a scope. And the size of that scope is closely related to the level of your understanding of the world. We heard a friend who teaches Chinese in an elementary school share with us that when he taught children the famous essay by Zhu Ziqing called 'Back View,' which mentions that because the father was fat, when he bent down to pick up oranges, many classmates laughed out loud—'fat man picking oranges.' He was initially stunned, but then he understood: it's not that these children are cold-blooded, but that they are too young; it's unlikely they can understand—their understanding of the world is very limited. They cannot comprehend the sadness mentioned in that passage of 'Back View.' So their empathy has a narrow scope. It's not cold-bloodedness; it's because they cannot hear more distant cries."
       },
       {
         "time": "02:23",
-        "zh": "同样的道理，这世界上你知道，我们的同情心是跟你这个世界的认知，刚刚说过，相关。亲人的离去你会难过，隔壁村的死活关我屁事，不好意思，关我屁事。对对对，对，你看你们还笑，就是什么听不到遥远的哭声，对不对？而一个人如果能够做到叫人饥几饥，人溺几溺，我说这个人了不起哦，对不对？因为他对这个世界的认识不在周遭而已。",
+        "zh": "同样的道理，这世界上你知道，我们的同情心是跟你这个世界的认知，刚刚说过，相关。亲人的离去你会难过，隔壁村的死活关我屁事，不好意思，关我屁事。对对对，对，你看你们还笑，就是什么听不到遥远的哭声，对不对？而一个人如果能够做到人饥己饥，人溺己溺，我说这个人了不起哦，对不对？因为他对这个世界的认识不在周遭而已。",
         "en": "By the same logic, you know, our compassion is related to our understanding of the world, as just said. You feel sad when a relative passes away, but the life and death of the next village—what does it have to do with me? Sorry, what does it have to do with me? Right, right, right—see, you're still laughing—that's what it means to not hear distant cries, right? And if a person can achieve 'when others are hungry, I am hungry; when others drown, I drown,' I say that person is remarkable, right? Because their understanding of the world is not limited to their surroundings."
       },
       {
         "time": "03:04",
-        "zh": "猫的叫声跟婴儿是很像的，他是很触及心灵的，他挑动的都是人间最本能的反应啊。看到一只猫被烧死，我好难过，光想就不敢想象啊。至于这幅画，啥？八大山人？没听过。人名还山名啊？烧得怎么样呢？不是八个人吗？另外七个再画一幅吗？他没感觉，不是因为他冷血，他听不到遥远的哭声。",
+        "zh": "猫的叫声跟婴儿是很像的，他是很触及心灵的，他挑动的都是人间最本能的反应啊。看到一只猫被烧死，我好难过，光想就不敢想象啊。至于这幅画，啥？八大山人？没听过。人名还是山名啊？烧得怎么样呢？不是八个人吗？另外七个再画一幅吗？他没感觉，不是因为他冷血，他听不到遥远的哭声。",
         "en": "A cat's cry is very similar to a baby's; it touches the soul deeply, stirring the most instinctive human reactions. Seeing a cat burned to death—I feel so sad, I can't even imagine it. As for this painting—what? Badashanren? Never heard of it. Is that a person's name or a mountain's name? How did it burn? Isn't it eight people? Can the other seven paint another one? He feels nothing—not because he's cold-blooded, but because he cannot hear distant cries."
       },
       {
@@ -5312,7 +5312,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "00:30",
-        "zh": "黄执中的本能，哪个人不愿意活下去啊？你老是说人不是中彩票，每一个绝症病人，不好，是说人不是中彩票，每一个绝症病人都希望自己是中彩票的那一个啊。而且我们就那么不相信今天的科技吗？有多少病在五年前是绝症，今天可以治好；有多少病在十年前必死无疑，今天可以。二十年前你跟一个人说了癌症就是宣判死刑，现在有多少癌症早期和中期的病人康复了？",
+        "zh": "哪个人不愿意活下去啊？你老是说人不是中彩票，每一个绝症病人，不好，是说人不是中彩票，每一个绝症病人都希望自己是中彩票的那一个啊。而且我们就那么不相信今天的科技吗？有多少病在五年前是绝症，今天可以治好；有多少病在十年前必死无疑，今天可以。二十年前你跟一个人说了癌症就是宣判死刑，现在有多少癌症早期和中期的病人康复了？",
         "en": "Huang Chih-Chung's instinct—who doesn't want to live? You keep saying people aren't winning the lottery; every terminally ill patient—no, you say people aren't winning the lottery—every terminally ill patient hopes to be the one who wins the lottery. And are we really that distrustful of today's technology? How many diseases were terminal five years ago and are curable today? How many diseases were certain death ten years ago and are treatable today? Twenty years ago, telling someone they had cancer was a death sentence; now how many early- and mid-stage cancer patients have recovered?"
       },
       {
@@ -5337,7 +5337,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "11:20",
-        "zh": "熊浩刚才说，爱是责任，责任无法外加。他坚定地相信，只要没有刚硬，就算离开也是个体面的离开。刚才的每一句话，都是熊浩的刚硬。你要知道人就是这样，人的思维里天生带刚硬。我跟各位报告，他所相信的这一切，难道不是另一种刚硬吗？你的三观，所谓世界观、价值观、善恶观，你的审美，你的口味跟偏好，难道是你出于自行选择的结果吗？没有。我跟各位讲，那就是刚硬，来自于你成长的环境，来自于你过去的经历，一切的逃缩所产生的刚硬。",
+        "zh": "熊浩刚才说，爱是责任，责任无法外加。他坚定地相信，只要没有刚硬，就算离开也是个体面的离开。刚才的每一句话，都是熊浩的刚硬。你要知道人就是这样，人的思维里天生带刚硬。我跟各位报告，他所相信的这一切，难道不是另一种刚硬吗？你的三观，所谓世界观、价值观、善恶观，你的审美，你的口味跟偏好，难道是你出于自行选择的结果吗？没有。我跟各位讲，那就是刚硬，来自于你成长的环境，来自于你过去的经历，一切的退缩所产生的刚硬。",
         "en": "Xiong Hao just said love is responsibility, and responsibility cannot be imposed from outside. He firmly believes that as long as there is no rigidity, even leaving is a dignified departure. Every word just now was Xiong Hao's rigidity. You must know that this is how people are—human thinking is innately rigid. Let me tell you, isn't everything he believes another kind of rigidity? Your worldview, your values, your sense of good and evil, your aesthetics, your tastes and preferences—are they the result of your own choice? No. I tell you, that is rigidity, coming from the environment you grew up in, from your past experiences, the rigidity produced by all your evasions."
       },
       {
@@ -5347,7 +5347,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "13:22",
-        "zh": "我跟各位报告，不但我们每个人身上带着刚硬，而且大多时候我们身上的刚硬是闲不察、视而不见、无从选择。你身上在国族的思想下、家族的思想下，你的道德标准从哪里来？绝对不是你选择而来的。你的刚硬不是菜单。所以很妙耶，当你身上带了一堆刚硬的时候，你说：哎呀，那个人可不能打思想刚硬。这就像是一个人，左边刺头龙，右边刺个虎，头发染了五颜六色叼着烟说：哎呦，你看那小妞定个耳洞，我才真是不正经啊，正经女孩哪有人打耳洞的，像话吗？对不对？所以尤其是你的刚硬是无所觉而得到的，人家至少是深刻思考之后，清楚明白其后果而打上的。从某种角度，人家还比你清醒一点。人家的刚硬，好歹是知道了我是打这个刚硬的；你是不知道的。人生不是在刚硬有无之间做选择，是在不同的刚硬当中做选择。",
+        "zh": "我跟各位报告，不但我们每个人身上带着刚硬，而且大多时候我们身上的刚硬是习焉不察、视而不见、无从选择。你身上在国族的思想下、家族的思想下，你的道德标准从哪里来？绝对不是你选择而来的。你的刚硬不是菜单。所以很妙耶，当你身上带了一堆刚硬的时候，你说：哎呀，那个人可不能打思想刚硬。这就像是一个人，左边刺头龙，右边刺个虎，头发染了五颜六色叼着烟说：哎呦，你看那小妞打个耳洞，我才真是不正经啊，正经女孩哪有人打耳洞的，像话吗？对不对？所以尤其是你的刚硬是无所觉而得到的，人家至少是深刻思考之后，清楚明白其后果而打上的。从某种角度，人家还比你清醒一点。人家的刚硬，好歹是知道了我是打这个刚硬的；你是不知道的。人生不是在刚硬有无之间做选择，是在不同的刚硬当中做选择。",
         "en": "Let me tell you, not only does each of us carry rigidity, but most of the time our rigidity is unexamined, overlooked, and not chosen. Under national and familial ideology, where do your moral standards come from? Absolutely not from your own choice. Your rigidity is not a menu. So it's funny: when you carry a bunch of rigidity yourself, you say, 'Oh, that person must not be implanted with ideological rigidity.' It's like a person with a dragon tattooed on the left and a tiger on the right, hair dyed in five colors, cigarette in mouth, saying, 'Oh look at that girl with an ear piercing—I'm truly improper. What proper girl gets an ear piercing? Is that acceptable?' Right? Especially when your rigidity is acquired unconsciously, while others at least pierced after deep thought, clearly understanding the consequences. From a certain angle, they are more clear-headed than you. Their rigidity, at least, they know they chose it; you don't. Life is not a choice between having rigidity and not having it; it's a choice among different rigidities."
       },
       {
@@ -5357,7 +5357,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "15:37",
-        "zh": "而这点不是我胡说的。来，现在才该上投影片。你看，因为你对消费者可以胡说八道，你对国家申请产品名称不能胡说八道。你看这个大厂牌，我要找的是大厂牌九样，因为三无响响上他叫能源和炉烤炉都随便他叫。你看他这个叫什么？产品名称叫电烤炉。这个产品名称是必须以你产品实际功能去申请的，他不能乱讲的。后面刮号，他才刮胡他讲空气炸锅，那是他的绰号。这个电烤炉绰号叫空气炸锅。所以来，我跟各位讲，可以了。",
+        "zh": "而这点不是我胡说的。来，现在才该上投影片。你看，因为你对消费者可以胡说八道，你对国家申请产品名称不能胡说八道。你看这个大厂牌，我要找的是大厂牌九样，因为三无响响上他叫能源和炉烤炉都随便他叫。你看他这个叫什么？产品名称叫电烤炉。这个产品名称是必须以你产品实际功能去申请的，他不能乱讲的。后面括号，他括号里讲空气炸锅，那是他的绰号。这个电烤炉绰号叫空气炸锅。所以来，我跟各位讲，可以了。",
         "en": "And I'm not making this up. Now it's time for the slide. You see, because you can talk nonsense to consumers, but you cannot talk nonsense when applying for a product name with the state. Look at this big brand—I wanted a big brand, nine samples—because for no-name brands they can call it an energy stove or oven whatever they like. Look at what this one is called: product name 'electric roasting oven.' This product name must be applied based on the actual function of the product; it cannot be arbitrary. In parentheses, they add 'air fryer'—that's its nickname. This electric roasting oven's nickname is air fryer. So, let me tell you, that's enough."
       },
       {
@@ -5491,7 +5491,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:37",
-        "zh": "再来，对方说我们在讲犯罪啊，你们在讲批图、在讲小说。不，你知道我们在讲什么吗？我们在讲美。我问你，批图是不是撒谎？对方说是。其实不只是批图，拍照的时候取景其实也是撒谎。不同的取景就是对现实的某些挑选。我可以把一个大厅拍起来很广大，可以把一个男的拍起来比较高，侧个脸让女朋友看起来脸小一点，这都是取景。可不可以剪辑？你拍一部电影几十个小时，播放出来挑选觉得好的部分结在一起，上瘾的时候120分钟，这些都是某种程度的说谎，这都是每一种程度的美化。",
+        "zh": "再来，对方说我们在讲犯罪啊，你们在讲批图、在讲小说。不，你知道我们在讲什么吗？我们在讲美。我问你，批图是不是撒谎？对方说是。其实不只是批图，拍照的时候取景其实也是撒谎。不同的取景就是对现实的某些挑选。我可以把一个大厅拍起来很广大，可以把一个男的拍起来比较高，侧个脸让女朋友看起来脸小一点，这都是取景。可不可以剪辑？你拍一部电影几十个小时，播放出来挑选觉得好的部分结在一起，上映的时候120分钟，这些都是某种程度的说谎，这都是每一种程度的美化。",
         "en": "Next, the opposing side says we're talking about crime, while you're talking about photo editing and novels. No—do you know what we're talking about? We're talking about beauty. I ask you: is photo editing lying? The opposing side says yes. Actually, it's not just photo editing; framing a shot is also lying. Different framing is a selection of reality. I can make a hall look vast, make a man look taller, turn his face to make his girlfriend's face look smaller—all this is framing. What about editing? You shoot a film for dozens of hours, then select the good parts and piece them together, making it 120 minutes when it's released. These are all forms of lying to some degree, all forms of beautification to some degree."
       },
       {
@@ -5506,7 +5506,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "04:11",
-        "zh": "人最擅长的是什么你知道吗？骗自己。什么叫做自我感觉良好？什么叫做自我感觉良好？你们在座的每一个人都觉得自己这辈子还有点机会，我还有点旧，我还可以再抢救一下。即便我现在数学不好，学校没考好也找不到对象，我认为我人生还有希望。你那些希望从哪里来的？因为在你挑选的那些片段当中，你选择了能够让你今天晚上睡得着觉的片段，能让你能活。",
+        "zh": "人最擅长的是什么你知道吗？骗自己。什么叫做自我感觉良好？什么叫做自我感觉良好？你们在座的每一个人都觉得自己这辈子还有点机会，我还有点救，我还可以再抢救一下。即便我现在数学不好，学校没考好也找不到对象，我认为我人生还有希望。你那些希望从哪里来的？因为在你挑选的那些片段当中，你选择了能够让你今天晚上睡得着觉的片段，能让你能活。",
         "en": "Do you know what people are best at? Lying to themselves. What does 'feeling good about oneself' mean? What does it mean? Every one of you sitting here feels you still have a chance in this life—I still have some old stuff, I can still be saved. Even if my math is bad now, I didn't do well in school, and I can't find a partner, I believe my life still has hope. Where does that hope come from? Because among the fragments you've selected, you chose the ones that let you sleep at night, that let you live."
       },
       {
@@ -5623,7 +5623,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       {
         "time": "00:43",
         "zh": "而这个过程当中，请问口若悬河重不重要？不重要。是不是一定要唇枪舌剑也不重要。我们常常讲问题，什么叫做问题？你说问题还不简单？问题就是出毛病了吗？这不叫问题。问题是一个人期待跟现实之间的落差。比如说在座的各位，如果我问你们，你现在身上穿的这件衣服有没有问题？你看一看你可能会说，没问题啊，好端端的。是，可是如果我换一种方式，我问，你觉得你现在穿的这件衣服，是你所能想象最好的衣服吗？你可能就不会答事了，对不对？",
-        "en": "In this process, is eloquence important? No, it's not. Is it necessary to have a war of words? Also not important. We often talk about problems. What is a problem? You might say, isn't it simple? A problem is when something goes wrong, right? That's not what a problem is. A problem is the gap between a person's expectations and reality. For example, if I ask you here, does the clothes you're wearing right now have any problems? You look and might say, no problem, it's perfectly fine. Yes, but if I ask in another way: do you think the clothes you're wearing are the best clothes you can imagine? You might not be so sure, right?"
+        "en": "In this process, is eloquence important? No, it's not. Is it necessary to have a war of words? Also not important. We often talk about problems. What is a problem? You might say, isn't it simple? A problem is when something goes wrong, right? That's not what a problem is. A problem is the gap between a person's expectations and reality. For example, if I ask you here, do the clothes you're wearing right now have any problems? You look and might say, no problem, it's perfectly fine. Yes, but if I ask in another way: do you think the clothes you're wearing are the best clothes you can imagine? You might not be so sure, right?"
       },
       {
         "time": "01:26",
@@ -5632,7 +5632,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "02:12",
-        "zh": "所以各位懂吗？所谓问题不是一个客观存在的事物，它是一个可以被人创造的。我们常常会听到老师跟他的学生说，你是个问题学生，王小明你有问题。当他说这句话的时候，他真正要表达的意思是什么？王小明你的表现我都满意？你的行为没有达到我的标准，你的态度我不接受。也就是当他说这句话的时候，他其实说的都是我我我。那是王小明的现实跟你自己心中的期待的落差。",
+        "zh": "所以各位懂吗？所谓问题不是一个客观存在的事物，它是一个可以被人创造的。我们常常会听到老师跟他的学生说，你是个问题学生，王小明你有问题。当他说这句话的时候，他真正要表达的意思是什么？王小明你的表现我都不满意？你的行为没有达到我的标准，你的态度我不接受。也就是当他说这句话的时候，他其实说的都是我我我。那是王小明的现实跟你自己心中的期待的落差。",
         "en": "So do you understand? A so-called problem is not an objectively existing thing; it can be created by people. We often hear teachers say to students, 'You are a problem student. Wang Xiaoming, you have problems.' When he says this, what does he really mean? 'Wang Xiaoming, I'm satisfied with your performance? Your behavior hasn't met my standards, your attitude is unacceptable to me.' That is, when he says this, he's actually saying 'I, I, I.' It's the gap between Wang Xiaoming's reality and your own expectations."
       },
       {
@@ -5758,21 +5758,21 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       {
         "time": "00:24",
         "zh": "没有人会承认我是直接被钱买的，可是我告诉你，买你的那一切背后都是钱。",
-        "en": "No one admits to being directly bought by money, but I tell you, everything that buys you is money behind it."
+        "en": "No one admits to being directly bought by money, but I tell you, everything that buys you has money behind it."
       },
       {
         "time": "00:45",
         "zh": "你们刚刚讲了很多东西，你说感觉没有钱，那是因为你忘记钱在背后。当别人说不好意思喝热水的时候，不好意思，我的男朋友从欧洲买了机票来，到我门口给热水，或者是直接把我接到欧洲去。你的照顾脱离了物质，只有晚上打电话跟你说多喝热水，女的就会说你那什么直男癌。我再说一次，没有人会承认我是直接被钱买的，可是我告诉你，买你的那一切背后都是钱。你以为的无瑕之物，其背后恰恰是由物质堆砌出来的。",
-        "en": "You just said a lot of things, saying you feel there's no money—that's because you forget money is behind it. When others say 'sorry, just drink hot water,' she says, 'Sorry, my boyfriend bought a ticket from Europe, came to my door to give me hot water, or directly took me to Europe.' Your care divorced from materiality is just a phone call at night telling her to drink hot water; the girl would call you a sexist jerk. I say again, no one admits to being directly bought by money, but I tell you, everything that buys you is money behind it. The flawless things you imagine are precisely built on materiality."
+        "en": "You just said a lot of things, saying you feel there's no money—that's because you forget money is behind it. When others say 'sorry, just drink hot water,' she says, 'Sorry, my boyfriend bought a ticket from Europe, came to my door to give me hot water, or directly took me to Europe.' Your care divorced from materiality is just a phone call at night telling her to drink hot water; the girl would call you a sexist jerk. I say again, no one admits to being directly bought by money, but I tell you, everything that buys you has money behind it. The flawless things you imagine are precisely built on materiality."
       },
       {
         "time": "01:14",
-        "zh": "谈到逍遥这种冲向概念更是聚集奸选。你看你说真正的逍遥是很神秘的，一个人居然沉着风他妈能飞，他都不是真逍遥，没人拥有啊，你懂吗？所以我跟你讲，你们讲的那些老子啊，佛教有个特色，他们都穷人，穷人仇富。他们很多的世界上的东西他得不到，他幻想出一种境界叫做没人能得到。",
+        "zh": "谈到逍遥这种冲向概念更是聚集奸选。你看你说真正的逍遥是很神秘的，一个人居然乘着风能飞，他都不是真逍遥，没人拥有啊，你懂吗？所以我跟你讲，你们讲的那些老子啊，佛教有个特色，他们都穷人，穷人仇富。他们很多的世界上的东西他得不到，他幻想出一种境界叫做没人能得到。",
         "en": "When it comes to concepts like 'free wandering,' it's even more revealing. You say true free wandering is mysterious—a person riding the wind, flying—that's not true free wandering, no one possesses it, you know? So I tell you, those Laozi and Buddhism you talk about have a characteristic: they were poor, and the poor resent the rich. They couldn't get many things in the world, so they imagined a realm that no one can attain."
       },
       {
         "time": "01:38",
-        "zh": "所以有了物质基础变定，人心才会更加宽厚，损失可以坦然接受，帮助可以大方其余。坏掉的手机会说再买一个就好，需要阶级的困难也能大手一会。比如说你在一个救人一命的时候，说不好意思，我爸要开刀，缺二十万，我为什么不能够救他？不是因为我没这个心，我没这个钱。就算我有这个钱，如果我只有二十万，我舍不得；可是如果我有二十亿，我舍得。反之生活拮据会使人的心胸变得狭隘，因为自己的生活已然一地鸡毛，拿了多余的宽厚去反补世界。",
+        "zh": "所以有了物质基础奠定，人心才会更加宽厚，损失可以坦然接受，帮助可以大方给予。坏掉的手机会说再买一个就好，需要阶级的困难也能大手一会。比如说你在一个救人一命的时候，说不好意思，我爸要开刀，缺二十万，我为什么不能够救他？不是因为我没这个心，我没这个钱。就算我有这个钱，如果我只有二十万，我舍不得；可是如果我有二十亿，我舍得。反之生活拮据会使人的心胸变得狭隘，因为自己的生活已然一地鸡毛，拿了多余的宽厚去反哺世界。",
         "en": "So with a material foundation, people become more generous; losses can be accepted calmly, help can be given freely. A broken phone—just buy another; a difficult situation—can be handled with a wave of the hand. For example, when saving a life, someone says, 'Sorry, my dad needs surgery, short of 200,000, why can't I save him?' Not because I lack the heart, but I lack the money. Even if I had the money, if I only had 200,000, I'd be reluctant; but if I had 2 billion, I'd be willing. Conversely, a tight life makes people narrow-minded, because their own life is already a mess, and they have no extra generosity to give back to the world."
       },
       {
@@ -5782,7 +5782,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "02:27",
-        "zh": "钱不是万能的，但足够多的钱能买到你想要的99%，包括你以为买不到的东西。但更深的是这场辩论之后，听众对观点的延伸。按照正方的逻辑等，如果钱能买到的东西越多，就意味着普通人的生存空间越逼色。世界90%的财富赚在1%的人手里，如果公司可以买走你的下班时，建议的朋友圈你的隐私，甚至你的价值观，那么当所有东西都可以拿来售卖，表面看起来这应该是我们最值钱的时刻，实际上却是我们最不值钱的时刻。当思考跳脱于具体的事物之外时，这场辩论便不再只是辩题，而是对现实的一次扣问。",
+        "zh": "钱不是万能的，但足够多的钱能买到你想要的99%，包括你以为买不到的东西。但更深的是这场辩论之后，听众对观点的延伸。按照正方的逻辑等，如果钱能买到的东西越多，就意味着普通人的生存空间越逼仄。世界90%的财富攥在1%的人手里，如果公司可以买走你的下班时，建议的朋友圈你的隐私，甚至你的价值观，那么当所有东西都可以拿来售卖，表面看起来这应该是我们最值钱的时刻，实际上却是我们最不值钱的时刻。当思考跳脱于具体的事物之外时，这场辩论便不再只是辩题，而是对现实的一次扣问。",
         "en": "Money isn't omnipotent, but enough money can buy 99% of what you want, including things you think can't be bought. But deeper is the audience's extension of the argument after this debate. According to the affirmative logic, the more money can buy, the more the survival space of ordinary people is squeezed. 90% of the world's wealth is in the hands of 1%. If companies can buy your off-hours, your friends circle, your privacy, even your values, then when everything can be sold, on the surface this should be our most valuable moment, but in fact it is our most worthless moment. When thinking goes beyond concrete things, this debate is no longer just a topic, but a questioning of reality."
       }
     ],

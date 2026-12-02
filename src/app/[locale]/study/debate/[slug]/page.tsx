@@ -6,6 +6,8 @@ import { debateNeighbors, getDebateTranscript } from '@/lib/debate-transcripts/c
 import { debateCopy } from '@/components/debate-transcripts/debate-text';
 import DebateReader from '@/components/debate-transcripts/DebateReader';
 import DebateStudyNotes from '@/components/debate-transcripts/DebateStudyNotes';
+import DebateGoldenLines from '@/components/debate-transcripts/DebateGoldenLines';
+import { debateQuotes } from '@/data/debate-transcripts/quotes';
 import { SITE_URL } from '@/lib/constants';
 import { safeJsonLd } from '@/lib/seo';
 import { buildBreadcrumbSchema } from '@/lib/structured-data';
@@ -144,6 +146,8 @@ export default async function DebateTranscriptPage({ params }: { params: Promise
       <div className="mt-12">
         <DebateStudyNotes locale={typedLocale} keyPhrases={entry.keyPhrases} notes={entry.notes} takeaways={takeaways} />
       </div>
+
+      <DebateGoldenLines locale={typedLocale} quotes={debateQuotes[entry.slug] ?? []} />
 
       <p className="mt-12 border-t border-white/10 pt-6 t-footnote text-white/40">{copy.copyright}</p>
 

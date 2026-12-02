@@ -59,7 +59,7 @@ export const xiongHaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:11",
-        "zh": "对方辩友把代替说得好好艰深啊，他们说只有内在美代替发挥了外在美能够发挥的作用才能叫代替。就是只有我读了书以后，我的眼睛长大一点，鼻子长高一点，这才叫代替。难道书本是美容院吗？这恰恰是对方辩友刚才告诉我们的。按照您方的逻辑，我们没有必要去花钱来修饰外在门。对方辩友，我不知道您在我方的立场当中如何解释出，因为要代替所以我一定要取舍呢？代替是一种能力，代替也是一种依据，能够代替并不意味着要取之舍之啊。",
+        "zh": "对方辩友把代替说得好艰深啊，他们说只有内在美代替发挥了外在美能够发挥的作用才能叫代替。就是只有我读了书以后，我的眼睛长大一点，鼻子长高一点，这才叫代替。难道书本是美容院吗？这恰恰是对方辩友刚才告诉我们的。按照您方的逻辑，我们没有必要去花钱来修饰外在门。对方辩友，我不知道您在我方的立场当中如何解释出，因为要代替所以我一定要取舍呢？代替是一种能力，代替也是一种依据，能够代替并不意味着要取之舍之啊。",
         "en": "Opposing debater makes 'replacement' sound so profound. They say only when inner beauty performs the functions that outer beauty can perform can it be called replacement. That is, only after I read books do my eyes grow bigger and my nose grow taller—that's what you call replacement. Is a book a beauty salon? This is exactly what the opposing debater just told us. According to your logic, we need not spend money to adorn our outer appearance. Opposing debater, I don't know how you infer from our position that because replacement is needed, we must choose and discard. Replacement is a capability; replacement is also a basis. Being able to replace does not mean we must take one and discard the other."
       },
       {
@@ -74,7 +74,7 @@ export const xiongHaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "02:28",
-        "zh": "对方辩友只看到了中国的立法力却没看到英国的立法力，这可不是普遍的规律。另外今天我们讨论辩题中的代替，请问每个代替和一般意义上的物物相议有没有区别呢？就算立法不同我想对人的相貌都是有相同的尊重。我再想请问前一阵子我们开拍新版的神雕侠女，找不到小龙女的合适人选，我的队友说我的外在还不错，您觉得我可以去演小龙女吗？",
+        "zh": "对方辩友只看到了中国的立法力却没看到英国的立法力，这可不是普遍的规律。另外今天我们讨论辩题中的代替，请问每个代替和一般意义上的物物相换有没有区别呢？就算立法不同我想对人的相貌都是有相同的尊重。我再想请问前一阵子我们开拍新版的神雕侠女，找不到小龙女的合适人选，我的队友说我的外在还不错，您觉得我可以去演小龙女吗？",
         "en": "Opposing debater only sees China's legislative power but not Britain's; this is not a universal rule. Moreover, today we discuss 'replacement' in the debate topic. May I ask whether every replacement differs from the general sense of exchanging one thing for another? Even if legislation differs, I think there is equal respect for human appearance. I'd like to ask again: recently when we started filming a new version of The Return of the Condor Heroes, we couldn't find a suitable actress for Xiaolongnü. My teammate said my outer appearance is not bad—do you think I could play Xiaolongnü?"
       },
       {
@@ -89,8 +89,8 @@ export const xiongHaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "03:47",
-        "zh": "对方辩友，实际上您方的代替不一样，还是内在美和内在美都有。比如我们说曾志伟，我们看就看他演跑江湖的角色，难道您认为如果他有内在美，他都可以去演流星花园了吗？对方辩友刚才告诉我们，今天他们不允许社会上出现内在美代替外在美的情况。我们来看这样一个例子：任美国总统时间最长的罗斯福先生，是一位在轮椅上断了双腿的残疾。对方辩友，这样他用内在的力量代替他的外在，取得美国人民这样的代替存在吗？",
-        "en": "Opposing debater, actually your replacement is different—it still requires both inner beauty and inner beauty. For example, we see Zeng Zhiwei playing streetwise roles; do you think if he had inner beauty, he could play in Meteor Garden? The opposing debater just told us that today they do not allow the situation where inner beauty replaces outer beauty in society. Let's look at this example: Mr. Roosevelt, the longest-serving U.S. president, was a disabled man with broken legs in a wheelchair. Opposing debater, in this way he used inner strength to replace his outer [deficiency] and won over the American people—does such replacement exist?"
+        "zh": "对方辩友，实际上您方的代替不一样，还是内在美和外在美都有。比如我们说曾志伟，我们看就看他演跑江湖的角色，难道您认为如果他有内在美，他都可以去演流星花园了吗？对方辩友刚才告诉我们，今天他们不允许社会上出现内在美代替外在美的情况。我们来看这样一个例子：任美国总统时间最长的罗斯福先生，是一位在轮椅上断了双腿的残疾。对方辩友，这样他用内在的力量代替他的外在，取得美国人民这样的代替存在吗？",
+        "en": "Opposing debater, actually your replacement is different—it still requires both inner beauty and outer beauty. For example, we see Zeng Zhiwei playing streetwise roles; do you think if he had inner beauty, he could play in Meteor Garden? The opposing debater just told us that today they do not allow the situation where inner beauty replaces outer beauty in society. Let's look at this example: Mr. Roosevelt, the longest-serving U.S. president, was a disabled man with broken legs in a wheelchair. Opposing debater, in this way he used inner strength to replace his outer [deficiency] and won over the American people—does such replacement exist?"
       },
       {
         "time": "04:16",
@@ -104,12 +104,12 @@ export const xiongHaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "05:12",
-        "zh": "对方辩友，我们从来没有说美了容不能活。我说的意思是说你要把人家的容给毁了你不能活呀。对方刚才我方口误说是毁的容，对方辩友我们再来看下一个例子：著名作家托尔斯泰年幼的时候因为长相起手所以非常自卑，但最后他为什么成为了一代文豪？难道不是内在美代替外在美吗？我们说一个人是文豪的时候，难道是说他长得帅就是文豪吗？这个时候本来就看他文章写的好不好，内在修养高不高，这哪里有什么代替呢？",
+        "zh": "对方辩友，我们从来没有说美了容不能活。我说的意思是说你要把人家的容给毁了你不能活呀。对方刚才我方口误说是毁的容，对方辩友我们再来看下一个例子：著名作家托尔斯泰年幼的时候因为长相奇丑所以非常自卑，但最后他为什么成为了一代文豪？难道不是内在美代替外在美吗？我们说一个人是文豪的时候，难道是说他长得帅就是文豪吗？这个时候本来就看他文章写的好不好，内在修养高不高，这哪里有什么代替呢？",
         "en": "Opposing debater, we never said that after cosmetic surgery one cannot live. What I meant is that if you destroy someone's appearance, you cannot live. Just now our side misspoke and said 'destroyed appearance.' Opposing debater, let's look at the next example: the famous writer Tolstoy was very self-conscious in his youth because of his appearance, but why did he eventually become a literary giant? Was it not inner beauty replacing outer beauty? When we call someone a literary giant, do we mean he is handsome? At that point we look at whether his writing is good and whether his inner cultivation is high—where is the replacement?"
       },
       {
         "time": "05:41",
-        "zh": "对方辩友忽略了我方的语境啊。我方说托尔斯泰自小因为长相而自卑。请你看第二个问题：诺贝尔自小的时候也是非常自卑，他的哥哥甚至都认为这样一个孩子没有必要生活在这个世界上。但诺贝尔今后的成绩却铭刻在诺贝尔奖章之上。这是不是内在美代替了外在美为人类所肯定呢？对方今天抽起量论证出内在美非常重要，这点我方也承认，但重要就表示能代替吗？",
+        "zh": "对方辩友忽略了我方的语境啊。我方说托尔斯泰自小因为长相而自卑。请你看第二个问题：诺贝尔自小的时候也是非常自卑，他的哥哥甚至都认为这样一个孩子没有必要生活在这个世界上。但诺贝尔今后的成绩却铭刻在诺贝尔奖章之上。这是不是内在美代替了外在美为人类所肯定呢？对方今天充其量论证出内在美非常重要，这点我方也承认，但重要就表示能代替吗？",
         "en": "Opposing debater ignores our context. We said Tolstoy was self-conscious from childhood because of his appearance. Please look at the second point: Nobel was also very self-conscious as a child, and his brother even thought such a child need not live in this world. But Nobel's later achievements are engraved on the Nobel Prize medal. Is this not inner beauty replacing outer beauty and being affirmed by humanity? Today the opposing side at best proves that inner beauty is very important—we admit that—but does importance mean it can replace?"
       },
       {
@@ -240,7 +240,7 @@ export const xiongHaoTranscripts: DebateTranscript[] = [
     "segments": [
       {
         "time": "00:00",
-        "zh": "谢谢主席，大家好。说过今天整场辩论呢，今天对方辩友无非是要跟我们新闻一个事实讲，什么讲呢？今天对方辩友要我们论证，这些假新闻，这些煽动性的东西，这些扭曲性的新闻，都可以是好新闻，要我们在这里说服大家，这是一个好新闻的时候，这只要辩论这个辩题呢，其实这样辩论这个辩题一点意义都没有，因为今天这个辩题本意并不再次。",
+        "zh": "谢谢主席，大家好。说过今天整场辩论呢，今天对方辩友无非是要跟我们新闻一个事实讲，什么讲呢？今天对方辩友要我们论证，这些假新闻，这些煽动性的东西，这些扭曲性的新闻，都可以是好新闻，要我们在这里说服大家，这是一个好新闻的时候，这只要辩论这个辩题呢，其实这样辩论这个辩题一点意义都没有，因为今天这个辩题本意并不在此。",
         "en": "Thank you, Mr. Chairman. Hello everyone. Throughout today's debate, the opposition has essentially been trying to make a point about journalism. What point? They want us to prove that fake news, these fabricated things, these distorted reports can all be good news, and to persuade everyone here that this is good news. If that's what debating this motion means, then debating it this way is completely meaningless, because that is not the original intent of this motion."
       },
       {
@@ -250,12 +250,12 @@ export const xiongHaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:18",
-        "zh": "还有第一个单忧呢，今天对方辩友去单忧讲说，今天非客观新闻将来阻止大家的知情权。可是国方讲说，这恰巧好相反。为什么呢？我们可以看到，如果不是安大深入车程的战地，去揭露俄罗斯军队如何去对待那些战友，如果今天华王参报没有去揭露这个日本普京也是多么的残忍，是多么的无人到的时候，同样的今天，今天欢迎光报，今天跟大家讲说，今天地球已经生病的病路高往了，我没有想给地球关灯一小时，我们要是想定环保回动。如果没有他们这些加入个人观点的报道，我们今天会不会知道日本的精力是多么悉悍？我们今天会不会知道我们地球的情况是怎样？我们今天会不会知道车程材料会是怎样？我方说不会。因为只有飞客光报道，发生成河光报道，飞客光报道同样可以激发这个事情出来。",
-        "en": "And the first concern: the opposition worries that non-objective news will hinder people's right to know. But we say it is exactly the opposite. Why? We can see that if it weren't for Anna's in-depth war zone reports exposing how Russian troops treat those comrades, if the Chinese newspapers hadn't exposed how cruel and inhumane Japan's Putin was, and similarly, if the newspapers hadn't told everyone that the Earth is already sick and the road is high, and that we want to turn off lights for an hour for environmental action—without these reports that include personal viewpoints, would we know today how ferocious Japan's energy is? Would we know what our Earth's situation is like? Would we know what the war zone materials are like? We say no. Because only non-objective reporting, only this kind of reporting, can bring these things to light."
+        "zh": "还有第一个担忧呢，今天对方辩友去担忧讲说，今天非客观新闻将来阻止大家的知情权。可是国方讲说，这恰巧好相反。为什么呢？我们可以看到，如果不是安大深入车程的战地，去揭露俄罗斯军队如何去对待那些战友，如果今天华王参报没有去揭露这个日本普京也是多么的残忍，是多么的无人到的时候，同样的今天，今天欢迎光报，今天跟大家讲说，今天地球已经生病的病路高往了，我没有想给地球关灯一小时，我们要是想定环保回动。如果没有他们这些加入个人观点的报道，我们今天会不会知道日本的精力是多么悉悍？我们今天会不会知道我们地球的情况是怎样？我们今天会不会知道车程材料会是怎样？我方说不会。因为只有飞客光报道，发生成河光报道，飞客光报道同样可以激发这个事情出来。",
+        "en": "And the first concern: the opposition worries that non-objective news will hinder people's right to know. But we say it is exactly the opposite. Why? We can see that if it weren't for Anna's in-depth war zone reports exposing how Russian troops treat those comrades, if the Chinese newspapers hadn't exposed how cruel and inhumane the Japanese military was, and similarly, if the newspapers hadn't told everyone that the Earth is already sick and the road is high, and that we want to turn off lights for an hour for environmental action—without these reports that include personal viewpoints, would we know today how ferocious Japan's energy is? Would we know what our Earth's situation is like? Would we know what the war zone materials are like? We say no. Because only non-objective reporting, only this kind of reporting, can bring these things to light."
       },
       {
         "time": "02:13",
-        "zh": "接下来对方辩友第三U，他对客观和普客观定义有点模糊。今天对方辩友跟我们讲说，加入个人观点就不可以是客观的报道吗？我方就跟对方讲说，即使涉及人什么，但是无论我们有五个权威，一个是美联社，韩国陈江学院莫比荣老师，或是李良荣，副单学李良荣新闻教学的教授，也告诉我们说，非客观的新闻其实并不是假新闻，而是在新闻知识里头呢，我们将个人的观点包括谴责，包括给予建议建设性的发展，让我们世界，让我们人民更加知道事情背后真正的意义来更让行业更加容易发展。",
+        "zh": "接下来对方辩友第三点，他对客观和非客观定义有点模糊。今天对方辩友跟我们讲说，加入个人观点就不可以是客观的报道吗？我方就跟对方讲说，即使涉及人什么，但是无论我们有五个权威，一个是美联社，韩国陈江学院莫比荣老师，或是李良荣，副单学李良荣新闻教学的教授，也告诉我们说，非客观的新闻其实并不是假新闻，而是在新闻知识里头呢，我们将个人的观点包括谴责，包括给予建议建设性的发展，让我们世界，让我们人民更加知道事情背后真正的意义来更让行业更加容易发展。",
         "en": "Next, the opposition's third point: their definition of objectivity and non-objectivity is a bit vague. They ask us: can't a report that includes personal viewpoints still be objective? We tell them: even if it involves personal elements, we have five authorities—the Associated Press, Professor Mo Birong from Korea's Chenjiang College, and Professor Li Liangrong, a professor of journalism at Fudan University—who tell us that non-objective news is not fake news. Rather, in journalism, we include personal viewpoints, including condemnation and constructive suggestions, so that our world and our people can better understand the true meaning behind events and the industry can develop more easily."
       },
       {
@@ -265,7 +265,7 @@ export const xiongHaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "03:35",
-        "zh": "本事同根真相见何在一起，今天客观报道能达到新闻目的同样的，今天我方非客观报导都可以达到新闻目的的时候，为什么对方辩友要把我们赶尽杀绝，不给我们后路呢？今天如果最后用这个指准客观新闻出现，不准不客观新闻表现的行为，简直就会让我们新闻也黯然失色走向默落。其实我方是要提倡，今天客观跟不客观新闻应该并行，这样我们新闻也才有着发展，新闻上无免失望时会才半点的更迟，第四全台发挥的更运劲。谢谢。",
+        "zh": "本事同根真相见何在一起，今天客观报道能达到新闻目的同样的，今天我方非客观报导都可以达到新闻目的的时候，为什么对方辩友要把我们赶尽杀绝，不给我们后路呢？今天如果最后用这个只准客观新闻出现，不准不客观新闻表现的行为，简直就会让我们新闻也黯然失色走向没落。其实我方是要提倡，今天客观跟不客观新闻应该并行，这样我们新闻也才有着发展，新闻上无免失望时会才半点的更迟，第四全台发挥的更运劲。谢谢。",
         "en": "We are born from the same root; why be so hasty in judging each other? Today, when objective reporting can achieve journalistic goals, and our non-objective reporting can also achieve them, why does the opposition want to wipe us out and leave us no way out? If in the end only objective news is allowed and non-objective news is forbidden, it would simply make journalism lose its luster and decline. In fact, we advocate that objective and non-objective news should run in parallel, so that journalism can develop, and the news arena can function more vigorously. Thank you."
       }
     ],
@@ -397,8 +397,8 @@ export const xiongHaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "02:59",
-        "zh": "他让你放弃那种居高临下的服饰，而让你跟众生、跟众念、跟凡俗紧紧地在一起，为所有不可理喻的事情去做辩护，为所有需要辩护的东西去伸张价值。这是辩手的基本素养。在某种意义上，在某种意义上，辩论就是要你打掉可悲，从而涵养慈悲。汉娜·阿伦特有一个经典的说法，她说当有辩论的地方，权威就暂时终止。什么意思？她说有辩论，你就在讲话，我就在聆听；反过来，一时如是我就在讲话，你就在聆听。我们真正在交流。如果我知道正确答案，我跟你辩什么呀？我命令你、教育你、指导你，我自上而下地以市长自居，你去实行就好，你去理解就好，你去学习就好，你给我争辩个毛线？正是因为我相信你也可能有可取之处，你也可能有合理之处，我们才真正让生命在这个意义上发生观点的交织，我们真正平等了。你在辩论中剥去那些外部的枷锁，重新还原成真正的人。",
-        "en": "It makes you abandon that condescending attire and tightly connect with all beings, all thoughts, and the mundane, to defend all unreasonable things and assert value for all that needs defense. This is the basic literacy of a debater. In a sense, in a sense, debate is to strip away the pitiful and thus cultivate compassion. Hannah Arendt has a classic saying: where there is debate, authority temporarily ceases. What does it mean? She says when there is debate, you speak and I listen; conversely, sometimes I speak and you listen. We are truly communicating. If I knew the correct answer, why would I debate with you? I would command, educate, guide you, and as a mayor from above, you just implement, understand, learn—why the hell would you argue with me? It is precisely because I believe you may also have merit and reason that we truly let life intertwine views in this sense, and we become truly equal. In debate, you strip away external shackles and restore yourself to a true human."
+        "zh": "他让你放弃那种居高临下的俯视，而让你跟众生、跟众念、跟凡俗紧紧地在一起，为所有不可理喻的事情去做辩护，为所有需要辩护的东西去伸张价值。这是辩手的基本素养。在某种意义上，在某种意义上，辩论就是要你打掉可悲，从而涵养慈悲。汉娜·阿伦特有一个经典的说法，她说当有辩论的地方，权威就暂时终止。什么意思？她说有辩论，你就在讲话，我就在聆听；反过来，一时如是我就在讲话，你就在聆听。我们真正在交流。如果我知道正确答案，我跟你辩什么呀？我命令你、教育你、指导你，我自上而下地以市长自居，你去实行就好，你去理解就好，你去学习就好，你给我争辩个毛线？正是因为我相信你也可能有可取之处，你也可能有合理之处，我们才真正让生命在这个意义上发生观点的交织，我们真正平等了。你在辩论中剥去那些外部的枷锁，重新还原成真正的人。",
+        "en": "It makes you abandon that condescending gaze and tightly connect with all beings, all thoughts, and the mundane, to defend all unreasonable things and assert value for all that needs defense. This is the basic literacy of a debater. In a sense, in a sense, debate is to strip away the pitiful and thus cultivate compassion. Hannah Arendt has a classic saying: where there is debate, authority temporarily ceases. What does it mean? She says when there is debate, you speak and I listen; conversely, sometimes I speak and you listen. We are truly communicating. If I knew the correct answer, why would I debate with you? I would command, educate, guide you, and as a mayor from above, you just implement, understand, learn—why the hell would you argue with me? It is precisely because I believe you may also have merit and reason that we truly let life intertwine views in this sense, and we become truly equal. In debate, you strip away external shackles and restore yourself to a true human."
       },
       {
         "time": "03:57",
@@ -507,21 +507,21 @@ export const xiongHaoTranscripts: DebateTranscript[] = [
       {
         "time": "00:32",
         "zh": "小时候父母带我去孔庙，跟着人群走过那个叫学海的小池塘，跨过理学门的牌坊，进入大成殿。只见正前面站着一个合手而立的夫子，他的前面有勘台，勘台上有牌位，牌位上有一行小字。我透过人群仔细看，那上头的字是万世师表。我长大了我明白，这四个字对中华民族无比隆重，它用来专门修饰那些我们这个文明的人格典范和精神导师。",
-        "en": "When I was a child, my parents took me to the Confucius Temple. We followed the crowd past the small pond called Xuehai, crossed the archway of the Gate of Neo-Confucianism, and entered the Dacheng Hall. There, right in front, stood a夫子 with hands clasped. In front of him was an altar, on which was a plaque with a line of small characters. Peering through the crowd, I saw the words: 'Eternal Teacher.' When I grew up, I understood that these four characters are immensely solemn to the Chinese nation; they are reserved for those who are the paragons of character and spiritual mentors of our civilization."
+        "en": "When I was a child, my parents took me to the Confucius Temple. We followed the crowd past the small pond called Xuehai, crossed the archway of the Gate of Neo-Confucianism, and entered the Dacheng Hall. There, right in front, stood a master with hands clasped. In front of him was an altar, on which was a plaque with a line of small characters. Peering through the crowd, I saw the words: 'Eternal Teacher.' When I grew up, I understood that these four characters are immensely solemn to the Chinese nation; they are reserved for those who are the paragons of character and spiritual mentors of our civilization."
       },
       {
         "time": "01:13",
-        "zh": "坦率说，当我拿到这个题目的时候，我突然想到现实。我们所占占据的这个现实社会，天下兮兮皆为利来，天下攘攘皆为利亡。导师这个词多少恐怕也受其污染了吧。什么人都敢称导师，教人唱歌、教人理财、教人成功、教人创业，所有人都称导师。我不是说这样的称呼错了，我是说有一点不甘。你会不会有时候有点迟疑，就是这世上除了那些教人成功的人，还会不会有一种不一样的人，他以他的生命质量重新撑起导师这两个字的隆重分量，他与他自己的生命光亮重新点亮导师这两个字的生命光滑。如果有，他是谁？他是何等模样？",
+        "zh": "坦率说，当我拿到这个题目的时候，我突然想到现实。我们所占据的这个现实社会，天下熙熙皆为利来，天下攘攘皆为利往。导师这个词多少恐怕也受其污染了吧。什么人都敢称导师，教人唱歌、教人理财、教人成功、教人创业，所有人都称导师。我不是说这样的称呼错了，我是说有一点不甘。你会不会有时候有点迟疑，就是这世上除了那些教人成功的人，还会不会有一种不一样的人，他以他的生命质量重新撑起导师这两个字的隆重分量，他与他自己的生命光亮重新点亮导师这两个字的生命光华。如果有，他是谁？他是何等模样？",
         "en": "Frankly, when I received this topic, I suddenly thought of reality. In this real society we occupy, 'All under heaven are bustling for profit; all under heaven are bustling for gain.' The word 'mentor' has likely been tainted as well. Anyone dares to call themselves a mentor—teaching people to sing, to manage finances, to succeed, to start businesses—everyone is a mentor. I'm not saying such titles are wrong; I'm saying I feel a bit unwilling. Don't you sometimes hesitate, wondering: besides those who teach success, is there another kind of person who, through the quality of their life, restores the solemn weight of the word 'mentor,' and through the light of their own life, rekindles the luster of the word 'mentor'? If such a person exists, who is he? What does he look like?"
       },
       {
         "time": "02:05",
-        "zh": "我大学时代到安徽支教，从上海出发，火车转汽车然后步行，最终到达了大别山深处的安徽金寨的一所小学。第二天一早，我们和太阳一起起身，来到学校当中推开教室的门，发现孩子的眼睛被阳光照得无比彻亮。我们拿半截粉笔，开始在黑板上书写语文、数学、英语。下课的时候我们这帮大孩子和山里的娃一起在红旗下嬉戏，那个声音放肆地要命，穿出好远好远，引得那些村里面的孩子家长都好奇地往里望。我拿到导师这个题目，进入我头脑的便是那大别山深处的朗朗书声，便是孩子们的眼睛，便是求知的精神，以及在那个小小的校园当中的白墙上，一句让我难以忘怀的话。他说：教育为公，以达天下为公。",
+        "zh": "我大学时代到安徽支教，从上海出发，火车转汽车然后步行，最终到达了大别山深处的安徽金寨的一所小学。第二天一早，我们和太阳一起起身，来到学校当中推开教室的门，发现孩子的眼睛被阳光照得无比彻亮。我们拿半截粉笔，开始在黑板上书写语文、数学、英语。下课的时候我们这帮大孩子和山里的娃一起在红旗下嬉戏，那个声音放肆地要命，传出好远好远，引得那些村里面的孩子家长都好奇地往里望。我拿到导师这个题目，进入我头脑的便是那大别山深处的朗朗书声，便是孩子们的眼睛，便是求知的精神，以及在那个小小的校园当中的白墙上，一句让我难以忘怀的话。他说：教育为公，以达天下为公。",
         "en": "During my college years, I went to Anhui for volunteer teaching. Starting from Shanghai, we took a train, then a bus, then walked, and finally reached a primary school in Jinzhai, Anhui, deep in the Dabie Mountains. Early the next morning, we rose with the sun, entered the school, and pushed open the classroom door. We found the children's eyes shining brilliantly in the sunlight. We took half-used chalk and began writing Chinese, math, and English on the blackboard. After class, we big kids and the village children played together under the red flag. The noise was wildly unrestrained, carrying far and wide, attracting curious looks from the village parents. When I received the topic 'mentor,' what came to my mind was the sound of reading deep in the Dabie Mountains, the children's eyes, the spirit of seeking knowledge, and a phrase on the white wall of that small campus that I can never forget. It said: 'Education for the public, to achieve a world for the public.'"
       },
       {
         "time": "03:05",
-        "zh": "我们问校长，这是谁说的？校长说，我们安徽老乡，陶行知。陶行知，安徽歙县人，1891年生，1946年时。他先后在南京汇文书院、金陵大学和美国伊利诺伊大学、哥伦比亚大学求学，主修教育。陶行知1917年回国。",
+        "zh": "我们问校长，这是谁说的？校长说，我们安徽老乡，陶行知。陶行知，安徽歙县人，1891年生，1946年逝世。他先后在南京汇文书院、金陵大学和美国伊利诺伊大学、哥伦比亚大学求学，主修教育。陶行知1917年回国。",
         "en": "We asked the principal, 'Who said this?' The principal said, 'Our fellow Anhui native, Tao Xingzhi.' Tao Xingzhi was born in 1891 in She County, Anhui, and passed away in 1946. He studied at the University of Nanking, Jinling University, and in the United States at the University of Illinois and Columbia University, majoring in education. Tao Xingzhi returned to China in 1917."
       }
     ],
@@ -626,17 +626,17 @@ export const xiongHaoTranscripts: DebateTranscript[] = [
     "segments": [
       {
         "time": "00:00",
-        "zh": "是什么在未来？在那个即将到来的未来，可以多少让我们的生命有些依傍，让我们不至于彻底向上？这一切的不确定，它的背后藏着一个我们习以为常，但却历久弥新的东西。这是一个最好的时代，这是一个最坏的时代，这是一个智慧的时代，这是一个愚蠢的时代。这是希望的春天，这是绝望的冬天。我们应有尽有，我们一无所有。人们直通天堂，人们直堕地狱。我想这段话大家都熟悉，它来自英国大作家狄更斯的名著《双城记》。每当我们个人遭遇到生命的徘徊、茫然与不确定，每当这个时代在转折变迁与进步的时候，这是一段最常被引用的修辞。今天恐怕我们又站在了一个类似双城记的时代，不是吗？这个世界各种各样的价值观正在遭受不确定的洗刷，不是吗？你和我所在的职业都在面临这样或那样的危机。",
+        "zh": "是什么在未来？在那个即将到来的未来，可以多少让我们的生命有些依傍，让我们不至于彻底慌张？这一切的不确定，它的背后藏着一个我们习以为常，但却历久弥新的东西。这是一个最好的时代，这是一个最坏的时代，这是一个智慧的时代，这是一个愚蠢的时代。这是希望的春天，这是绝望的冬天。我们应有尽有，我们一无所有。人们直通天堂，人们直堕地狱。我想这段话大家都熟悉，它来自英国大作家狄更斯的名著《双城记》。每当我们个人遭遇到生命的徘徊、茫然与不确定，每当这个时代在转折变迁与进步的时候，这是一段最常被引用的修辞。今天恐怕我们又站在了一个类似双城记的时代，不是吗？这个世界各种各样的价值观正在遭受不确定的洗刷，不是吗？你和我所在的职业都在面临这样或那样的危机。",
         "en": "What is in the future? In that upcoming future, what can give our lives some support, so that we don't completely panic? Behind all this uncertainty hides something we take for granted but is ever-new. This is the best of times, this is the worst of times, this is the age of wisdom, this is the age of foolishness. This is the spring of hope, this is the winter of despair. We have everything before us, we have nothing before us. People go direct to heaven, people go direct the other way. I think everyone is familiar with this passage; it comes from the famous novel A Tale of Two Cities by the great British writer Dickens. Whenever we personally encounter hesitation, confusion, and uncertainty in life, whenever this era is undergoing transition, change, and progress, this is the most frequently quoted rhetoric. Today we probably stand in an era similar to A Tale of Two Cities, don't we? Various values in this world are being washed by uncertainty, aren't they? The professions you and I are in are facing crises of one kind or another."
       },
       {
         "time": "01:24",
-        "zh": "教师在遭受挑战。曾经教师的工作相对简单，我们只是把知识从上一个世代向年轻的你手中传递。而今天因为你手中有了科技的父权，你可以制约这种传递。医生在遭受挑战。曾经的医生我们相信，她是关于我们健康和病理最杰出的顾问。而今天因为大数据和人工智能对我们激励每一个信息的提取，也许当我们的病况和各种病例做完比照之后，人工智能会给你更准确的诊断。商业在遭受挑战。曾经我们在大商场中走来走去进行挑选，而今天我们不需要走来走去，你只需要移动你的手指货物便送到你的家门。我们在这样一个变动的时代中，这一切的不确定挑战和慌张，它的背后藏着一个我们习以为常但却历久迷新的东西，它叫科技。正如这个现场，你看这光，你看这影，你看这一切被科技扶持保护，有时候竟然就快忘记了，它正悄悄地把你我替代。",
-        "en": "Teachers are being challenged. Once, teaching was relatively simple; we just passed knowledge from the previous generation into your young hands. But today, because you have the patriarchy of technology in your hands, you can restrict this transmission. Doctors are being challenged. Once, we believed that doctors were the most outstanding consultants regarding our health and pathology. But today, because big data and artificial intelligence extract every piece of information about us, perhaps after comparing our conditions with various cases, AI will give you a more accurate diagnosis. Business is being challenged. Once we walked around in shopping malls to choose, but today we don't need to walk around; you just move your fingers and goods are delivered to your door. In such a changing era, behind all this uncertainty, challenge, and panic hides something we take for granted but is ever-new; it is called technology. Just like this scene: look at the light, look at the shadow, look at all this supported and protected by technology. Sometimes we almost forget that it is quietly replacing you and me."
+        "zh": "教师在遭受挑战。曾经教师的工作相对简单，我们只是把知识从上一个世代向年轻的你手中传递。而今天因为你手中有了科技的赋权，你可以制约这种传递。医生在遭受挑战。曾经的医生我们相信，她是关于我们健康和病理最杰出的顾问。而今天因为大数据和人工智能对我们激励每一个信息的提取，也许当我们的病况和各种病例做完比照之后，人工智能会给你更准确的诊断。商业在遭受挑战。曾经我们在大商场中走来走去进行挑选，而今天我们不需要走来走去，你只需要移动你的手指货物便送到你的家门。我们在这样一个变动的时代中，这一切的不确定挑战和慌张，它的背后藏着一个我们习以为常但却历久弥新的东西，它叫科技。正如这个现场，你看这光，你看这影，你看这一切被科技扶持保护，有时候竟然就快忘记了，它正悄悄地把你我替代。",
+        "en": "Teachers are being challenged. Once, teaching was relatively simple; we just passed knowledge from the previous generation into your young hands. But today, because you have the empowerment of technology in your hands, you can restrict this transmission. Doctors are being challenged. Once, we believed that doctors were the most outstanding consultants regarding our health and pathology. But today, because big data and artificial intelligence extract every piece of information about us, perhaps after comparing our conditions with various cases, AI will give you a more accurate diagnosis. Business is being challenged. Once we walked around in shopping malls to choose, but today we don't need to walk around; you just move your fingers and goods are delivered to your door. In such a changing era, behind all this uncertainty, challenge, and panic hides something we take for granted but is ever-new; it is called technology. Just like this scene: look at the light, look at the shadow, look at all this supported and protected by technology. Sometimes we almost forget that it is quietly replacing you and me."
       },
       {
         "time": "02:38",
-        "zh": "有些会员耸听，我们说一个曾经的故事。我们这个世代的年轻人可能已经忘记了，这个世界上曾经存在这样的一种职业，它叫排字员。在曾经的出版业，在曾经的印刷业，因为所有的出版都需要人工来完成活字的排版，因此排字员这个工作必不可小。在那个硕大的仓库当中，放着各种规格各种造型的中华文字的字符。我们这个时候需要一双翘手，它灵动快速而又准确地穿过层层的阻碍，寻找到那些我们所需要的闪着光芒的字眼，把它提取出来排列成行。因为只有这样，我们脑中的思想才会落于文字，那白纸之上才会呈现黑字斑斑。你我若是完成这个职业，那布满字符的仓库将是一个进得去却出不来的迷宫。可对于他们，排字员，轰着双手进去，却领着花账出来。这是一份叫人尊敬、骄傲乃至不可取代的工作，直到Word诞生。",
+        "zh": "有些危言耸听，我们说一个曾经的故事。我们这个世代的年轻人可能已经忘记了，这个世界上曾经存在这样的一种职业，它叫排字员。在曾经的出版业，在曾经的印刷业，因为所有的出版都需要人工来完成活字的排版，因此排字员这个工作必不可少。在那个硕大的仓库当中，放着各种规格各种造型的中华文字的字符。我们这个时候需要一双巧手，它灵动快速而又准确地穿过层层的阻碍，寻找到那些我们所需要的闪着光芒的字眼，把它提取出来排列成行。因为只有这样，我们脑中的思想才会落于文字，那白纸之上才会呈现黑字斑斑。你我若是完成这个职业，那布满字符的仓库将是一个进得去却出不来的迷宫。可对于他们，排字员，轰着双手进去，却领着花账出来。这是一份叫人尊敬、骄傲乃至不可取代的工作，直到Word诞生。",
         "en": "Some may say it's alarmist, but let me tell a story from the past. Young people of our generation may have forgotten that there once existed a profession called typesetter. In the former publishing and printing industries, because all publications required manual typesetting, the job of typesetter was indispensable. In that huge warehouse, characters of Chinese text in various specifications and shapes were stored. We needed a pair of skilled hands, agile, fast, and accurate, to pass through layers of obstacles, find the shining words we needed, extract them, and arrange them into lines. Only in this way would the thoughts in our minds fall into text, and black characters appear on white paper. If you or I were to do this job, the warehouse full of characters would be a maze you can enter but cannot leave. But for them, the typesetters, they went in with busy hands and came out with a paycheck. This was a respected, proud, and even irreplaceable job, until Word was born."
       },
       {
@@ -646,17 +646,17 @@ export const xiongHaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "05:01",
-        "zh": "若是我们抬手挥去这数十年的光阴，我们把目光重新放出到当下。2015年IBM认知科学大赛上，多伦多大学的一个科技团队带来了一款颇不一样的人工智能机器人，它的名字叫Ross。它是一个人工智能律师。这款机器人超越了我们的想象。我想很多人对机器人的想象仍然是它是一个帮助我打扫家庭房间的工具，或者他是一个更有效率的切刀削面的师傅。但Ross不是。Ross这是一个高度继承的装置，它到今天已经可以回答律师和客户对他提出的专业法律问题。我们都知道，一个国家的法治越是发达，越是昌明，那相关的规范系统就越是复杂和致命。而律师们当他遭遇到一个案件，他需要给当事人提供答案的时候，他需要在海量的规则中寻找那个像沧海一粟般凌落的规范，让他们完美地对接。这个工作非常消耗律师们的时间。而今天，在世界的一些顶级律所，这个工作可以由Ross来完成。你用口头的方式把指令给他，他数秒之内给你答案。更重要的，当你在娱乐、休闲、健身、旅游乃至睡觉的时候，他都在工作。对他而言，工作是一种不需要加班费的永恒修行。",
+        "zh": "若是我们抬手挥去这数十年的光阴，我们把目光重新放出到当下。2015年IBM认知科学大赛上，多伦多大学的一个科技团队带来了一款颇不一样的人工智能机器人，它的名字叫Ross。它是一个人工智能律师。这款机器人超越了我们的想象。我想很多人对机器人的想象仍然是它是一个帮助我打扫家庭房间的工具，或者他是一个更有效率的切刀削面的师傅。但Ross不是。Ross这是一个高度集成的装置，它到今天已经可以回答律师和客户对他提出的专业法律问题。我们都知道，一个国家的法治越是发达，越是昌明，那相关的规范系统就越是复杂和致命。而律师们当他遭遇到一个案件，他需要给当事人提供答案的时候，他需要在海量的规则中寻找那个像沧海一粟般凌落的规范，让他们完美地对接。这个工作非常消耗律师们的时间。而今天，在世界的一些顶级律所，这个工作可以由Ross来完成。你用口头的方式把指令给他，他数秒之内给你答案。更重要的，当你在娱乐、休闲、健身、旅游乃至睡觉的时候，他都在工作。对他而言，工作是一种不需要加班费的永恒修行。",
         "en": "If we wave away these decades and refocus on the present. At the 2015 IBM Cognitive Science Competition, a tech team from the University of Toronto brought a rather different AI robot named Ross. It is an AI lawyer. This robot surpasses our imagination. I think many people's imagination of robots is still that it is a tool to help me clean the house, or a more efficient noodle-cutting master. But Ross is not. Ross is a highly integrated device; to this day it can answer professional legal questions posed by lawyers and clients. We all know that the more developed and enlightened a country's rule of law is, the more complex and vital its regulatory system becomes. When lawyers encounter a case and need to provide answers to clients, they need to search through massive rules to find the scattered norms like a drop in the ocean and connect them perfectly. This work consumes a lot of lawyers' time. Today, in some top law firms in the world, this work can be done by Ross. You give it instructions orally, and it gives you answers within seconds. More importantly, when you are entertaining, relaxing, exercising, traveling, or even sleeping, it is working. For it, work is an eternal practice that requires no overtime pay."
       },
       {
         "time": "06:38",
-        "zh": "我不知道讲到这儿，各位多少会不会有一点点紧张？你回看自己，你回看自己所在的那个职业，在这个科技的潮水中，它会不会有一些摇晃？在明天这个科技的大潮，会不会把你所在的这个行业就这样连根拔除，让你失去工作？而这一次如果你丢掉工作，竟然丝毫不关乎于你是否努力。我们在一个最好的时代，我们在一个最坏的时代。这里是希望的春天，这里是绝望的冬天。人们直通天堂，人们直堕地狱。我们必须要思考一个问题了，那就是是什么在未来，在那个即将到来的未来，可以多少让我们的生命有些一棒，让我们不至于彻底慌张。",
+        "zh": "我不知道讲到这儿，各位多少会不会有一点点紧张？你回看自己，你回看自己所在的那个职业，在这个科技的潮水中，它会不会有一些摇晃？在明天这个科技的大潮，会不会把你所在的这个行业就这样连根拔除，让你失去工作？而这一次如果你丢掉工作，竟然丝毫不关乎于你是否努力。我们在一个最好的时代，我们在一个最坏的时代。这里是希望的春天，这里是绝望的冬天。人们直通天堂，人们直堕地狱。我们必须要思考一个问题了，那就是是什么在未来，在那个即将到来的未来，可以多少让我们的生命有些依傍，让我们不至于彻底慌张。",
         "en": "I don't know if by now you feel a little nervous. Look back at yourself, look back at your profession; in this tide of technology, will it waver? In tomorrow's technological wave, will your industry be uprooted and leave you jobless? And this time, if you lose your job, it has nothing to do with whether you work hard. We are in the best of times, we are in the worst of times. Here is the spring of hope, here is the winter of despair. People go direct to heaven, people go direct to hell. We must think about a question: what is in the future, in that upcoming future, that can give our lives some support, so that we don't completely panic?"
       },
       {
         "time": "07:33",
-        "zh": "如果我们仔细检视科技对人的替代，我们会发现这种替代是从人的四肢开始的。毫无疑问，科技快过我的双脚；毫无疑问，科技可以灿烂过我笔头的脸；毫无疑问，科技目之所及会超过我们目之所及；毫无疑问，科技更加波澜群实，它会超过最勤奋学者的记忆。如果面前有一个硕大的镜子，你站在面前，你和你尽忠着自己对视，你看一看，你身体的哪一部分能量居然可以战胜科技而有所保存？我告诉你你会失望的。你的双手与双脚，你的面容与肌肤，你的目力与头颅，这一切都将被科技替代。那回过头来，作为万物灵长的你和我，又是靠什么，在未来的机器人面前，居然能够多少守护住我们的尊严、信心和勇气的那是人心，那是人内心的力量，这个力量它不可取代。",
+        "zh": "如果我们仔细检视科技对人的替代，我们会发现这种替代是从人的四肢开始的。毫无疑问，科技快过我的双脚；毫无疑问，科技可以灿烂过我笔头的脸；毫无疑问，科技目之所及会超过我们目之所及；毫无疑问，科技更加波澜群实，它会超过最勤奋学者的记忆。如果面前有一个硕大的镜子，你站在面前，你和你镜中的自己对视，你看一看，你身体的哪一部分能量居然可以战胜科技而有所保存？我告诉你你会失望的。你的双手与双脚，你的面容与肌肤，你的目力与头颅，这一切都将被科技替代。那回过头来，作为万物灵长的你和我，又是靠什么，在未来的机器人面前，居然能够多少守护住我们的尊严、信心和勇气的那是人心，那是人内心的力量，这个力量它不可取代。",
         "en": "If we carefully examine technology's replacement of humans, we will find that this replacement starts from human limbs. Without a doubt, technology is faster than my feet; without a doubt, technology can be more brilliant than my pen; without a doubt, technology's vision will exceed ours; without a doubt, technology is more comprehensive and will surpass the memory of the most diligent scholar. If there is a huge mirror in front of you, and you stand before it, looking at yourself, take a look: which part of your body's energy can actually defeat technology and be preserved? I tell you, you will be disappointed. Your hands and feet, your face and skin, your eyesight and head—all will be replaced by technology. Then, as the lord of all things, you and I, what can we rely on to, before future robots, somehow protect our dignity, confidence, and courage? It is the human heart, the power within the human heart, and this power cannot be replaced."
       },
       {
@@ -805,7 +805,7 @@ export const xiongHaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "04:41",
-        "zh": "这个时代让我们蜷缩在这种碎片化的尘埃当中，我们都病了。我们必须要重新捡拾起阅读的习惯，我们必须要重新恢复起那种求学的兴致，因为只有这样，你才有可能真正成熟，健了，最后精神成人。慢一点，近一点，定一点，给不是手机，而是自己的心一点时间。我真的不知道在这个如此喧嚣的时代，真的还有别的时代声音，比这个忠告更重要吗？",
+        "zh": "这个时代让我们蜷缩在这种碎片化的尘埃当中，我们都病了。我们必须要重新捡拾起阅读的习惯，我们必须要重新恢复起那种求学的兴致，因为只有这样，你才有可能真正成熟，健全了，最后精神成人。慢一点，近一点，定一点，给不是手机，而是自己的心一点时间。我真的不知道在这个如此喧嚣的时代，真的还有别的时代声音，比这个忠告更重要吗？",
         "en": "This era makes us curl up in the dust of fragmentation. We are all sick. We must pick up the habit of reading again; we must restore that enthusiasm for learning. Because only in this way can you truly mature, become healthy, and finally become a spiritual adult. Slow down a bit, get closer a bit, be more composed—give some time not to your phone, but to your own heart. I really don't know, in such a noisy era, whether there is any other voice of the era more important than this advice."
       }
     ],
@@ -1048,7 +1048,7 @@ export const xiongHaoTranscripts: DebateTranscript[] = [
     "segments": [
       {
         "time": "00:00",
-        "zh": "我是复旦大学的熊浩，第一次来到太原，第一次来到山西。没想到第一次来就是见证这样的一个特殊的时刻，我们在全国即将展开的演说的巡演在这个地方隆重开启。了解者们会知道，平常的工作实际上是一名普通的大学老师，所以大学当中主要的工作就是教学与科研。但是当有闲暇的时候，我有一个小习惯，就是在我自己的微博上去回答网友们各种各样的问题。加以时光之积累，渐渐地已经回答了各种各样、明目繁多、五花八门的各类问题。有的时候坐下来回头一看，自己感觉到有一些错愕，我会感到奇怪：为什么今天的年轻生命会有那么多困惑呢？",
+        "zh": "我是复旦大学的熊浩，第一次来到太原，第一次来到山西。没想到第一次来就是见证这样的一个特殊的时刻，我们在全国即将展开的演说的巡演在这个地方隆重开启。了解者们会知道，平常的工作实际上是一名普通的大学老师，所以大学当中主要的工作就是教学与科研。但是当有闲暇的时候，我有一个小习惯，就是在我自己的微博上去回答网友们各种各样的问题。加以时光之积累，渐渐地已经回答了各种各样、名目繁多、五花八门的各类问题。有的时候坐下来回头一看，自己感觉到有一些错愕，我会感到奇怪：为什么今天的年轻生命会有那么多困惑呢？",
         "en": "I am Xiong Hao from Fudan University. This is my first visit to Taiyuan, my first visit to Shanxi. I never expected that my first visit would be to witness such a special moment—the national tour of speeches about to unfold, grandly launched here. Those who know me know that my regular job is actually that of an ordinary university teacher, so my main work at the university is teaching and research. But when I have leisure time, I have a little habit: I answer all kinds of questions from netizens on my Weibo. Over time, I have gradually answered a wide variety of questions—diverse and multifarious. Sometimes when I sit down and look back, I feel somewhat astonished. I wonder: why do today's young lives have so much confusion?"
       },
       {
@@ -1329,37 +1329,37 @@ export const xiongHaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "03:06",
-        "zh": "回避、竞争、退让、妥协或打赌，在座的各位听众的第一反应，一定是这四种当中的某一种类型。以上你们所选的可能，这四种当中的任何一种，都不是最理想的。这最理想的类型应该叫合作型。合作型的人，他不会忙着去分一百块钱，相反的他会邀请你，邀请所有的跟他的对话对象参与进来说，我们要不要开开脑洞，集思广益，头脑风暴，来收集所有的瑕疵于想象，来判断一下有没有任何一种可能，能通过携手，让这一百块钱发挥一百块以上的功用，能够让这一百块钱给我们积累超过一百的收益。",
-        "en": "Avoiding, competing, accommodating, compromising, or gambling—the first reaction of everyone in the audience must be one of these four types. Any one of these four types you may have chosen is not the most ideal. The most ideal type should be called the collaborative type. A collaborative person will not busy himself with dividing the hundred yuan. Instead, he will invite you, invite all his dialogue partners, to participate and say, shall we brainstorm, pool our wisdom, and collect all the flaws in our imagination to judge whether there is any possibility that, by joining hands, we can make this hundred yuan serve a function greater than a hundred yuan, and enable this hundred yuan to accumulate for us returns exceeding one hundred."
+        "zh": "回避、竞争、退让、妥协或打赌，在座的各位听众的第一反应，一定是这四种当中的某一种类型。以上你们所选的可能，这四种当中的任何一种，都不是最理想的。这最理想的类型应该叫合作型。合作型的人，他不会忙着去分一百块钱，相反的他会邀请你，邀请所有的跟他的对话对象参与进来说，我们要不要开开脑洞，集思广益，头脑风暴，来收集所有的遐思与想象，来判断一下有没有任何一种可能，能通过携手，让这一百块钱发挥一百块以上的功用，能够让这一百块钱给我们积累超过一百的收益。",
+        "en": "Avoiding, competing, accommodating, compromising, or gambling—the first reaction of everyone in the audience must be one of these four types. Any one of these four types you may have chosen is not the most ideal. The most ideal type should be called the collaborative type. A collaborative person will not busy himself with dividing the hundred yuan. Instead, he will invite you, invite all his dialogue partners, to participate and say, shall we brainstorm, pool our wisdom, and collect all our musings and imaginations to judge whether there is any possibility that, by joining hands, we can make this hundred yuan serve a function greater than a hundred yuan, and enable this hundred yuan to accumulate for us returns exceeding one hundred."
       },
       {
         "time": "03:54",
-        "zh": "合作性的人，他所关心的不是存量的划分，而是增量的创造。它所紧盯的不是眼前的现实，而是未来的可能。它会花最大的心力，和你一起携手共鸣，以实现把柄做大，而不是简单把柄分好。可遗憾的是，我们大部分人都会天然地具备所谓合作的心智模式，要真正看得到可能的未来，却需要长期的训练知识的浇灌，甚至别样的眼光。我们这个学科花很多时间就是希望帮助各位摆脱你原神态的那种天真与莽撞，而更成熟的能够携手并进向未来。",
+        "zh": "合作性的人，他所关心的不是存量的划分，而是增量的创造。它所紧盯的不是眼前的现实，而是未来的可能。它会花最大的心力，和你一起携手共赢，以实现把饼做大，而不是简单把饼分好。可遗憾的是，我们大部分人都会天然地具备所谓合作的心智模式，要真正看得到可能的未来，却需要长期的训练知识的浇灌，甚至别样的眼光。我们这个学科花很多时间就是希望帮助各位摆脱你原生态的那种天真与莽撞，而更成熟的能够携手并进向未来。",
         "en": "A collaborative person cares not about dividing the existing stock, but about creating incremental value. What he fixes his eyes on is not the reality before him, but the possibilities of the future. He will spend the greatest effort to join hands and resonate with you, in order to make the pie bigger, rather than simply dividing the pie well. Unfortunately, most of us are naturally equipped with the so-called collaborative mindset, yet to truly see the possible future requires long-term training, the watering of knowledge, and even a different kind of vision. Our discipline spends a lot of time hoping to help you escape the naivety and recklessness of your original state, and to move forward hand in hand toward the future more maturely."
       },
       {
         "time": "04:40",
-        "zh": "如果说在个人的层面我们能够证明，无论是在经验中还是在学理中，携手能够创造更大的双赢，那如果我们把目光拉大拉长，看到世界与国家的通缉，也把这种通缉看成另外的一种携手的话，它的结果又会是如何呢？我们把时光调回到公元六七世纪。在那个时间，欧洲西罗马帝国灭亡将近两百年，那个时候的欧洲正在遭受所谓宗教裁判所的经营和破坏。西方，那个在今天依然领先着西方，却正在遭遇所谓的无知封闭愚昧，受他们的困扰，以至于在那个所谓的黑暗时代里，沉沉不可忠许。所以啊，即使是如此骄傲的西方，如果染上了夜郎自大而与世界分割的毛病，也会痛苦不堪。",
+        "zh": "如果说在个人的层面我们能够证明，无论是在经验中还是在学理中，携手能够创造更大的双赢，那如果我们把目光拉大拉长，看到世界与国家的通缉，也把这种通缉看成另外的一种携手的话，它的结果又会是如何呢？我们把时光调回到公元六七世纪。在那个时间，欧洲西罗马帝国灭亡将近两百年，那个时候的欧洲正在遭受所谓宗教裁判所的经营和破坏。西方，那个在今天依然领先着西方，却正在遭遇所谓的无知封闭愚昧，受他们的困扰，以至于在那个所谓的黑暗时代里，沉沉不可终日。所以啊，即使是如此骄傲的西方，如果染上了夜郎自大而与世界分割的毛病，也会痛苦不堪。",
         "en": "If at the individual level we can prove that, whether in experience or in theory, joining hands can create greater win-win outcomes, then if we broaden and lengthen our gaze to see the connections between the world and nations, and regard such connections as another kind of joining hands, what would the result be? Let us turn time back to the sixth and seventh centuries AD. At that time, the Western Roman Empire had been extinct for nearly two hundred years, and Europe was suffering from the operation and destruction of the so-called Inquisition. The West—that West which still leads today—was then encountering so-called ignorance, closure, and benightedness, troubled by them, so that in that so-called Dark Age it sank into deep obscurity. So even the West, proud as it is, if infected with the disease of arrogant self-importance and separation from the world, would suffer unbearably."
       },
       {
         "time": "05:40",
-        "zh": "可说你身在那个时代，你恰好又有这个机缘，能够跋涉重阳，来到我们神秘的东土。在这里进入我们这个国家的首都，你又会看见什么呢？策马扬鞭，近城缓行，你举目应该看到的是所谓春尘无处不飞花的迎面归例。你所能体察到的一定是稻米留纸，树米白的普遍繁荣。你脚下踩的这条大街，名唤作朱雀，它是整个这个国家首都的中心街道，它宽150米，南北纵横5公里远。但在这个辽阔街道的两侧，却被无比细腻而人性地设计了下水的通道和人行的步道。是的，一个灿烂城市的细致不韦，一定会让你觉得妥贴周详。",
+        "zh": "可说你身在那个时代，你恰好又有这个机缘，能够跋涉重洋，来到我们神秘的东土。在这里进入我们这个国家的首都，你又会看见什么呢？策马扬鞭，近城缓行，你举目应该看到的是所谓春尘无处不飞花的迎面归例。你所能体察到的一定是稻米流脂，粟米白的普遍繁荣。你脚下踩的这条大街，名唤作朱雀，它是整个这个国家首都的中心街道，它宽150米，南北纵横5公里远。但在这个辽阔街道的两侧，却被无比细腻而人性地设计了下水的通道和人行的步道。是的，一个灿烂城市的细致入微，一定会让你觉得妥贴周详。",
         "en": "But suppose you were in that era, and you happened to have the opportunity to travel across mountains to our mysterious Eastern land. Here, entering the capital of our country, what would you see? Riding your horse and raising your whip, then slowing down as you approach the city, you should look up and see the so-called welcome of spring dust flying everywhere without a place it does not reach. What you would perceive must be the general prosperity of rice and grain. The street beneath your feet is named Zhuque, the central street of the entire capital of this country. It is 150 meters wide and stretches five kilometers from north to south. Yet on both sides of this vast street, drainage channels and pedestrian walkways have been designed with extreme delicacy and humanity. Yes, the meticulousness of a splendid city will surely make you feel properly cared for and thoroughly considered."
       },
       {
         "time": "06:35",
-        "zh": "路上行人非常安顿从容，商贾云集，车来攘往，因为在这里有来自东方的、西方的、国内的、国外的各种商人与货帽。大家都知道这座城是那传说中丝绸之路的起点。你步行临近大明宫，组长外交的红卢寺官员出来迎接你。简单攀谈你就可以迅速判断，它可以快速切换多国外语。闲谈中你知道，这个城市当中的外国人已经快超过3%了，这个数字超过今天的北京。他其中有史杰、有商人、有留学生、有学问僧，甚至那个国家的监察部长，他的国籍乃是外国人。闲谈中你大概得知，这个国家的总体人口快要超过八千万了，而整个欧洲若要积累到这样的人口规模，还要再花去八百个光明。是的，这里是中国的生活，而这里同时是世界的心脏。",
+        "zh": "路上行人非常安顿从容，商贾云集，车来攘往，因为在这里有来自东方的、西方的、国内的、国外的各种商人与货物。大家都知道这座城是那传说中丝绸之路的起点。你步行临近大明宫，主管外交的鸿胪寺官员出来迎接你。简单攀谈你就可以迅速判断，它可以快速切换多国外语。闲谈中你知道，这个城市当中的外国人已经快超过3%了，这个数字超过今天的北京。其中有使节、有商人、有留学生、有学问僧，甚至那个国家的监察部长，他的国籍乃是外国人。闲谈中你大概得知，这个国家的总体人口快要超过八千万了，而整个欧洲若要积累到这样的人口规模，还要再花去八百年。是的，这里是中国的生活，而这里同时是世界的心脏。",
         "en": "The pedestrians on the road are very settled and unhurried; merchants gather like clouds, and vehicles come and go. For here there are merchants and goods from the East and the West, from home and abroad. Everyone knows this city is the starting point of the legendary Silk Road. As you walk near the Daming Palace, officials from the Honglu Temple in charge of foreign affairs come out to welcome you. After a brief conversation you can quickly judge that they can rapidly switch among multiple foreign languages. In casual talk you learn that foreigners in this city already account for nearly 3%, a number exceeding that of today's Beijing. Among them are envoys, merchants, international students, learned monks, and even the country's minister of supervision, whose nationality is foreign. From the conversation you roughly learn that the country's total population is about to exceed eighty million, while for all of Europe to accumulate to such a population scale, it would take another eight hundred years. Yes, here is Chinese life, and here at the same time is the heart of the world."
       },
       {
         "time": "07:44",
-        "zh": "它与源源不竭的力量和无比开放的胸襟，让七十多个国家在此相会，让各式各样的文明璀璨升华。在这个特殊的地方，它所含聚的那种荣荣的高雅和那种开明的达官，即使让这个世界最远方的智者，对东土也心想往直。莫哈默德不是说吗，真理其实远在中国。这便是王伟笔下所谓九天昌和开宫殿，万国一贯败面流的盛世永远。作为中国人，我们应该要记住这个隆重的历史时间，这个时间叫开元天堡。这座城市是唐都长安。圣堂之所以是圣堂，在于他有这样的哑量、胸襟和力气，而让所有的一切都可以与自己携手。",
-        "en": "With its inexhaustible power and incomparably open胸怀, it brought more than seventy countries together here, allowing civilizations of all kinds to shine and rise. In this special place, the elegance it gathered and the enlightened openness it displayed made even the wisest from the farthest corners of the world yearn for the Eastern land. Didn't Muhammad say that truth is actually far away in China? This is what Wang Wei described as the prosperous era of the nine heavens opening the palace gates, with ten thousand countries coming to pay homage. As Chinese, we should remember this grand historical moment. This moment is called the Kaiyuan and Tianbao eras. This city is Chang'an, the capital of Tang. The reason the sacred Tang is sacred lies in its such magnanimity, breadth of mind, and strength, allowing all things to join hands with itself."
+        "zh": "它以源源不竭的力量和无比开放的胸襟，让七十多个国家在此相会，让各式各样的文明璀璨升华。在这个特殊的地方，它所含聚的那种荣荣的高雅和那种开明的达官，即使让这个世界最远方的智者，对东土也心向往之。穆罕默德不是说吗，真理其实远在中国。这便是王伟笔下所谓九天昌和开宫殿，万国一贯败面流的盛世永远。作为中国人，我们应该要记住这个隆重的历史时间，这个时间叫开元天宝。这座城市是唐都长安。圣堂之所以是圣堂，在于他有这样的雅量、胸襟和力气，而让所有的一切都可以与自己携手。",
+        "en": "With its inexhaustible power and incomparably open embrace, it brought more than seventy countries together here, allowing civilizations of all kinds to shine and rise. In this special place, the elegance it gathered and the enlightened openness it displayed made even the wisest from the farthest corners of the world yearn for the Eastern land. Didn't Muhammad say that truth is actually far away in China? This is what Wang Wei described as the prosperous era of the nine heavens opening the palace gates, with ten thousand countries coming to pay homage. As Chinese, we should remember this grand historical moment. This moment is called the Kaiyuan and Tianbao eras. This city is Chang'an, the capital of Tang. The reason the sacred Tang is sacred lies in its such magnanimity, breadth of mind, and strength, allowing all things to join hands with itself."
       },
       {
         "time": "08:46",
-        "zh": "在那里可以有战士一记绝尘豪迈于大漠边关，但同时可以有影视能够终南归影与世事完成从容的词别。在那里可以有家国天下的大我，所谓锦江春色来天地，玉蕾浮云变古今；但与此同时也可以有自由放达的小我，所谓天子忽来不上船，自称城市九中仙。难怪有学者说，唐代不是一个文化的堡垒，而是一个灿烂的文化群岛。难怪有学者说，唐代是我中华第一次把个人的繁荣与国家的强盛携手放到了一起。",
+        "zh": "在那里可以有战士一骑绝尘豪迈于大漠边关，但同时可以有影视能够终南归影与世事完成从容的词别。在那里可以有家国天下的大我，所谓锦江春色来天地，玉垒浮云变古今；但与此同时也可以有自由放达的小我，所谓天子呼来不上船，自称臣是酒中仙。难怪有学者说，唐代不是一个文化的堡垒，而是一个灿烂的文化群岛。难怪有学者说，唐代是我中华第一次把个人的繁荣与国家的强盛携手放到了一起。",
         "en": "There, there could be warriors galloping proudly across the desert frontier, and at the same time there could be recluses retiring to the Zhongnan Mountains to take a calm leave of worldly affairs. There, there could be the greater self of family and nation, as in the lines 'spring colors of the Jin River come to heaven and earth, jade-like clouds change past and present'; but at the same time there could also be the free and unrestrained smaller self, as in 'the Son of Heaven summons me, but I won't board the boat, calling myself a wine immortal in the city.' No wonder a scholar said that the Tang Dynasty was not a cultural fortress but a brilliant archipelago of cultures. No wonder a scholar said that the Tang Dynasty was the first time in China that individual prosperity and national strength were joined hands and placed together."
       },
       {
@@ -1369,7 +1369,7 @@ export const xiongHaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "10:18",
-        "zh": "我深深地相信啊，携手的人，他一定会散发出那种君子的风范，所谓与人玫瑰手有余香。而携手的国，他一定会有那种万千的气象，让我们真正的崇拜，以至于由衷的向往。所以我想说，我们作为这个世代的年轻人，我们应该相信，携手共赢是可能的。我们应该鼓励国家携手共赢的愿景，这样的一种思维方式和这样一种心智思考，不仅仅可以帮助你拉起旁人的手，更重要的是让你养育爱心、养育信任和养育格局。而这种爱心信任与格局将会变成一种内生性的力量，让你清醒，让你开明，它带领我们走向未来的抵达。这种抵达不仅仅是抵达内心深处一个更好的自己，更是抵达一个多元璀璨的新世界。谢谢各位。",
+        "zh": "我深深地相信啊，携手的人，他一定会散发出那种君子的风范，所谓赠人玫瑰，手有余香。而携手的国，他一定会有那种万千的气象，让我们真正的崇拜，以至于由衷的向往。所以我想说，我们作为这个世代的年轻人，我们应该相信，携手共赢是可能的。我们应该鼓励国家携手共赢的愿景，这样的一种思维方式和这样一种心智思考，不仅仅可以帮助你拉起旁人的手，更重要的是让你养育爱心、养育信任和养育格局。而这种爱心信任与格局将会变成一种内生性的力量，让你清醒，让你开明，它带领我们走向未来的抵达。这种抵达不仅仅是抵达内心深处一个更好的自己，更是抵达一个多元璀璨的新世界。谢谢各位。",
         "en": "I deeply believe that a person who joins hands will surely give off the demeanor of a gentleman—as the saying goes, 'give roses to others and your hands retain fragrance.' And a country that joins hands will surely have that grand atmosphere that makes us truly admire and sincerely yearn for it. So I want to say that we, as young people of this generation, should believe that win-win collaboration is possible. We should encourage the vision of national win-win collaboration. Such a way of thinking and such a mindset can not only help you take others' hands, but more importantly nurture love, trust, and breadth of vision. And this love, trust, and breadth of vision will become an endogenous force that makes you clear-headed and open-minded, leading us toward the arrival of the future. This arrival is not only arriving at a better self deep in the heart, but also arriving at a pluralistic and brilliant new world. Thank you, everyone."
       }
     ],
@@ -1479,7 +1479,7 @@ export const xiongHaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:32",
-        "zh": "那今天这个题字那么多，我先讲第一个唏嘘。第一个唏嘘来自哪里？这个题不是两个人不相爱，然后我们对他们施加帮助让他们相爱；不是他们相爱，而且他们的相爱非常浓烈，他们的相爱叫什么叫相伴一生。他们要相伴一生，而且这种相伴一生不是默契是允诺，他们决定相伴一生。奇了个怪了，在这个浓烈而明确的爱面前，为什么还要假借于外物来给自己的爱恋去打上一个可持续的保障，叫做思想钢印？我揣夺来揣夺去，我发现这根本不是个逻辑问题，这是一个情绪感受。你有没有可能调动你的身躯，把它放到别人的灵魂旁边去，看他的世界和他在世界中邂逅的挑战？我想来想去，这对恋爱人只有一个理由，他们要去做这件事，两个字：生怕。就生怕今天爱还握在手中，明天烟消云散。",
+        "zh": "那今天这个题字那么多，我先讲第一个唏嘘。第一个唏嘘来自哪里？这个题不是两个人不相爱，然后我们对他们施加帮助让他们相爱；不是他们相爱，而且他们的相爱非常浓烈，他们的相爱叫什么叫相伴一生。他们要相伴一生，而且这种相伴一生不是默契是允诺，他们决定相伴一生。奇了个怪了，在这个浓烈而明确的爱面前，为什么还要假借于外物来给自己的爱恋去打上一个可持续的保障，叫做思想钢印？我揣度来揣度去，我发现这根本不是个逻辑问题，这是一个情绪感受。你有没有可能调动你的身躯，把它放到别人的灵魂旁边去，看他的世界和他在世界中邂逅的挑战？我想来想去，这对恋爱人只有一个理由，他们要去做这件事，两个字：生怕。就生怕今天爱还握在手中，明天烟消云散。",
         "en": "Today's topic has so many words, so let me first talk about the first sigh. Where does the first sigh come from? This topic is not about two people who don't love each other and we help them fall in love; it's not that they love each other, but their love is very intense—their love is called 'companionship for a lifetime.' They want to spend their lives together, and this companionship is not tacit understanding but a promise; they decide to spend their lives together. How strange! In the face of this intense and clear love, why still resort to external things to give their love a sustainable guarantee called an 'ideological imprint'? I've pondered back and forth and found that this is not a logical issue at all; it's an emotional feeling. Can you possibly transport your body next to someone else's soul to see their world and the challenges they encounter in the world? After much thought, there is only one reason for this couple to do this—two words: fear. Fear that today love is still in hand, but tomorrow it vanishes."
       },
       {
@@ -1489,7 +1489,7 @@ export const xiongHaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "03:26",
-        "zh": "走到这儿，正方和我方的分歧才出现。正方的分歧，我觉得思想钢印我完全赞同学长的定义，我不想把思想钢印变得特别恐怖。但是无论怎么形容，思想钢印在本质上它是一个动作，是上锁，就是加一个外在的固定性，而以这个变幻不拘的东西以某种安全。但是这个人世间特别奇妙的和吊诡的事情是在于，上锁这个动作本身就携带生怕。你一旦上锁，你就怕什么？有人开锁，你还要同时会害怕有人撬锁。因为你明明白白知道，不管这个锁是真实的还是虚拟的，一把钥匙它可以开一把锁。于是后这个锁上你为了加固这种牢固你会加另外一把锁，你会加另外一把锁，你会加另外一把锁。面中那种绵延不绝的生怕你用锁的方式去解决，这与其说是解决了问题，这不如说是连绵了生怕。",
+        "zh": "走到这儿，正方和我方的分歧才出现。正方的分歧，我觉得思想钢印我完全赞同学长的定义，我不想把思想钢印变得特别恐怖。但是无论怎么形容，思想钢印在本质上它是一个动作，是上锁，就是加一个外在的固定性，而以这个变幻不拘的东西以某种安全。但是这个人世间特别奇妙的和吊诡的事情是在于，上锁这个动作本身就携带生怕。你一旦上锁，你就怕什么？有人开锁，你还要同时会害怕有人撬锁。因为你明明白白知道，不管这个锁是真实的还是虚拟的，一把钥匙它可以开一把锁。于是后这个锁上你为了加固这种牢固你会加另外一把锁，你会加另外一把锁，你会加另外一把锁。面中那种绵延不绝的生怕你用锁的方式去解决，这与其说是解决了问题，这不如说是绵延了生怕。",
         "en": "Up to this point, the divergence between the proposition and our side emerges. Regarding the divergence, I completely agree with my senior's definition of ideological imprint; I don't want to make it seem terrifying. But no matter how you describe it, an ideological imprint is essentially an action: locking, adding an external fixity to something ever-changing for the sake of some security. But the particularly wondrous and paradoxical thing in this world is that the act of locking itself carries fear. Once you lock, what are you afraid of? Someone unlocking. You will also fear someone picking the lock. Because you clearly know, whether the lock is real or virtual, one key can open one lock. Then on this lock, to reinforce its security, you will add another lock, you will add another lock, you will add another lock. That endless fear—you try to solve it by locking, which is not so much solving the problem as perpetuating the fear."
       },
       {
@@ -1504,7 +1504,7 @@ export const xiongHaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "06:09",
-        "zh": "所以我们我方的立场是要劝诫这些被生怕所折磨的爱人们，能够治愈你们的，不是像对方所言以各种半妙的羞辞上一把一把锁，不管它是锁在你的心灵中还是你的灵魂上。治愈你的只有你重访世界时猝不及防的笑颜，只有与那难以自拔的世界之大重新相遇，只有看见青春翻涌成塌，只有穿越弹指而出的盛夏，是晚风吹来吹过的白发，是世界重新回归辽阔安稳和自恰。这些层层叠叠的美好，像雪一样落在你的身上，最终他们合力来治愈各位，不管你是在爱情中还是生活中，这三年一经回忆就隐隐作痛的伤疤。",
+        "zh": "所以我们我方的立场是要劝诫这些被生怕所折磨的爱人们，能够治愈你们的，不是像对方所言以各种半妙的羞辞上一把一把锁，不管它是锁在你的心灵中还是你的灵魂上。治愈你的只有你重访世界时猝不及防的笑颜，只有与那难以自拔的世界之大重新相遇，只有看见青春翻涌成塔，只有穿越弹指而出的盛夏，是晚风吹来吹过的白发，是世界重新回归辽阔安稳和自洽。这些层层叠叠的美好，像雪一样落在你的身上，最终他们合力来治愈各位，不管你是在爱情中还是生活中，这三年一经回忆就隐隐作痛的伤疤。",
         "en": "So our stance is to advise these lovers tormented by fear: what can heal you is not, as the other side suggests, putting lock after lock with all sorts of clever rhetoric, whether on your mind or your soul. What heals you is only the unprepared smile when you revisit the world, only re-encountering the overwhelming vastness of the world, only seeing youth surge into towers, only passing through the midsummer that slips through your fingers, the evening breeze blowing through white hair, the world returning to vastness, stability, and harmony. These layers upon layers of beauty fall on you like snow, and ultimately they join forces to heal the scars that ache faintly at the memory of these three years, whether in love or in life."
       },
       {
@@ -1626,7 +1626,7 @@ export const xiongHaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "00:48",
-        "zh": "这所事让我想起来，2023年有一个非常被大家热烈讨论的主题词，叫社会时钟。似乎在我们的现实生活中，越来越多的人感觉自己正在被一把统一而僵化的时间标指控制。什么时候上学，什么时候工作，什么时候买房，什么时候结婚，本来宽广无垠的生命竟然煞时间变成了一条窄窄的单行道，而所谓的人生居然沦为了一个定点打卡的机械过程。事实上社会时钟作为一个给我们的人生成长提供模糊参考的大致刻度，从古至今其实一直都存在。但为什么在今天，它却遭致了我们越来越深的厌烦？这里面答案非常多，原因也非常复杂，但我相信其中一个特别重要，就是当这种统一的时间观念，当它遭遇了现代科技的加持之后，它会逐渐从外在于我们的刻度，变成内在于我们的追逐。它不是进入我们生活，它支配了我们的生活。而当这种统一的时间观念，我们自己的时间就会随之消失。",
+        "zh": "这件事让我想起来，2023年有一个非常被大家热烈讨论的主题词，叫社会时钟。似乎在我们的现实生活中，越来越多的人感觉自己正在被一把统一而僵化的时间标尺控制。什么时候上学，什么时候工作，什么时候买房，什么时候结婚，本来宽广无垠的生命竟然霎时间变成了一条窄窄的单行道，而所谓的人生居然沦为了一个定点打卡的机械过程。事实上社会时钟作为一个给我们的人生成长提供模糊参考的大致刻度，从古至今其实一直都存在。但为什么在今天，它却遭致了我们越来越深的厌烦？这里面答案非常多，原因也非常复杂，但我相信其中一个特别重要，就是当这种统一的时间观念，当它遭遇了现代科技的加持之后，它会逐渐从外在于我们的刻度，变成内在于我们的追逐。它不是进入我们生活，它支配了我们的生活。而当这种统一的时间观念，我们自己的时间就会随之消失。",
         "en": "This reminds me of a hotly discussed keyword in 2023: the social clock. It seems that in our real lives, more and more people feel controlled by a unified and rigid time scale. When to go to school, when to work, when to buy a house, when to marry—life, originally vast and boundless, suddenly becomes a narrow one-way street, and so-called life is reduced to a mechanical process of clocking in at fixed points. In fact, the social clock, as a rough scale providing vague reference for our life growth, has always existed since ancient times. But why today does it incur increasingly deep annoyance? There are many answers and complex reasons, but I believe one is particularly important: when this unified time concept is reinforced by modern technology, it gradually transforms from an external scale into an internal pursuit. It doesn't just enter our lives; it dominates our lives. And when this unified time concept prevails, our own time disappears."
       },
       {
@@ -1636,22 +1636,22 @@ export const xiongHaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "03:06",
-        "zh": "那么作为一个研究冲突解决的学者，我们可不可以经由一些冲突解决的方法和理论，帮助大家缓解那种内在心灵中的与己为敌呢？我在这里给大家提供三个小小的处方，希望对大家能够有一些帮助。第一个处方：丰沛你的人文素养。我在三年前去游玩过苏州的著名的景点卓正园。在这个卓正园当中，我留意到了一个小小的景观，它是一个一点都不大的宣庭。这个宣庭特别普通，以至于周围的游人不会留意它，就像普通的我们不会被人特别地注意。但是如果你站在这个宣庭的前面，你抬头去看，你会发现这个宣庭的上面有一块匾，上面写的这个宣庭的名字，叫与谁同坐宣。突然之间，你会想到苏氏的词：闲蚁胡床，鱼宫楼外风千朵。与谁同坐？明月，清风。",
+        "zh": "那么作为一个研究冲突解决的学者，我们可不可以经由一些冲突解决的方法和理论，帮助大家缓解那种内在心灵中的与己为敌呢？我在这里给大家提供三个小小的处方，希望对大家能够有一些帮助。第一个处方：丰沛你的人文素养。我在三年前去游玩过苏州的著名景点拙政园。在这个卓正园当中，我留意到了一个小小的景观，它是一个一点都不大的轩亭。这个宣庭特别普通，以至于周围的游人不会留意它，就像普通的我们不会被人特别地注意。但是如果你站在这个宣庭的前面，你抬头去看，你会发现这个宣庭的上面有一块匾，上面写的这个宣庭的名字，叫与谁同坐轩。突然之间，你会想到苏氏的词：闲倚胡床，庾公楼外峰千朵。与谁同坐？明月，清风。",
         "en": "As a scholar of conflict resolution, can we use some conflict resolution methods and theories to help alleviate that inner enmity with oneself? I offer three small prescriptions here, hoping to be of some help. The first prescription: enrich your humanistic literacy. Three years ago, I visited the famous Zhuozheng Garden in Suzhou. In this garden, I noticed a small pavilion, not big at all. It is so ordinary that visitors around don't notice it, just as ordinary people like us are not particularly noticed. But if you stand in front of this pavilion and look up, you will find a plaque above it with the pavilion's name: 'With Whom to Sit Pavilion.' Suddenly, you think of Su Shi's poem: 'Idly leaning on the folding chair, outside the Fish Palace Tower a thousand lotus blossoms in the wind. With whom to sit? The bright moon, the clear breeze.'"
       },
       {
         "time": "04:15",
-        "zh": "那些在现实生活中孤独站立的人们，那些在和社会时中的搏斗中瑟瑟发抖的人们，苏氏告诉你：亲爱的你们，你一点都不孤独。抬头看到的明月，两甲索迎的清风，曾经陪伴过他，曾经陪伴过这个被发配十二年的宋代文人。他在一直和时间的对抗，一直逆流而上。而今天还是这方月色，还是这缕清风，一直在，他一直悬绕在你的身边。他也许不能帮助你解决那些特别轻微而具体的问题，但他在告诉你：你又怎么会孤独呢？伟大的人文典籍就是这样，他永远能够隔着千百年的光阴，给现实中的你一个暖暖的拥抱。他永远可以是那些焦躁灵魂的解药，他永远可以是与己为敌者的半片安眠药。",
+        "zh": "那些在现实生活中孤独站立的人们，那些在和社会时钟的搏斗中瑟瑟发抖的人们，苏氏告诉你：亲爱的你们，你一点都不孤独。抬头看到的明月，两甲索迎的清风，曾经陪伴过他，曾经陪伴过这个被发配十二年的宋代文人。他在一直和时间的对抗，一直逆流而上。而今天还是这方月色，还是这缕清风，一直在，他一直悬绕在你的身边。他也许不能帮助你解决那些特别轻微而具体的问题，但他在告诉你：你又怎么会孤独呢？伟大的人文典籍就是这样，他永远能够隔着千百年的光阴，给现实中的你一个暖暖的拥抱。他永远可以是那些焦躁灵魂的解药，他永远可以是与己为敌者的半片安眠药。",
         "en": "To those who stand alone in real life, those who tremble in the struggle against the social clock, Su Shi tells you: dear ones, you are not alone at all. The bright moon you look up to, the clear breeze that brushes your cheeks, once accompanied him, accompanied this Song dynasty literatus who was exiled for twelve years. He fought against time, always going upstream. Today, the same moonlight, the same breeze, are still there, always lingering around you. They may not help you solve those trivial and concrete problems, but they tell you: how could you be lonely? Great humanistic classics are like this: they can always reach across thousands of years to give you a warm embrace. They can always be the antidote for restless souls, always half a sleeping pill for those at war with themselves."
       },
       {
         "time": "05:14",
-        "zh": "第二个处方：巩固你的内在自我。你想想看，在社会时钟的压力当中，不断盘旋着你，实际上价值观是蛮拧巴的，对吧？你很难做决定，到底是卷还是躺，到底是向前还是后退，到底是追求人生属于自己的那份自在，还是享有社会抬举的那种自由？不同的价值观怎么选？肯定是选一个更靠近你本我和真实的哪。但是怎么样看见那个真实的自己呢？我在这里提供一个简单的方法，叫透过情绪内观和巩固自我。哈佛大学的教授，冲突姐姐专家丹尼尔·夏皮罗，他有一个非常重要的理论。他说所谓的情绪状态，并不是某种非理性的失控，情绪状态实际上你核心需求未必满足时所激发的正常波涛。",
+        "zh": "第二个处方：巩固你的内在自我。你想想看，在社会时钟的压力当中，不断盘旋着你，实际上价值观是蛮拧巴的，对吧？你很难做决定，到底是卷还是躺，到底是向前还是后退，到底是追求人生属于自己的那份自在，还是享有社会抬举的那种自由？不同的价值观怎么选？肯定是选一个更靠近你本我和真实的哪。但是怎么样看见那个真实的自己呢？我在这里提供一个简单的方法，叫透过情绪内观和巩固自我。哈佛大学的教授，冲突解决专家丹尼尔·夏皮罗，他有一个非常重要的理论。他说所谓的情绪状态，并不是某种非理性的失控，情绪状态实际上你核心需求未必满足时所激发的正常波涛。",
         "en": "The second prescription: consolidate your inner self. Think about it: under the pressure of the social clock, the values swirling within you are quite tangled, right? It's hard to decide whether to strive or lie flat, to move forward or backward, to pursue your own ease in life or enjoy the freedom endorsed by society. How to choose among different values? Surely choose the one closer to your true self. But how to see that true self? I offer a simple method: inner observation through emotions to consolidate the self. Harvard professor and conflict resolution expert Daniel Shapiro has an important theory. He says so-called emotional states are not some irrational loss of control; they are actually normal waves triggered when your core needs are not met."
       },
       {
         "time": "06:12",
-        "zh": "我们举个例子，比方在座同学们，你非常反感去团建，公司组织团建，单位组织团建，你非常反感，就由衷地抗拒。那个情绪徘徊在你的心里，久久不散的那种烦。不要把这个情绪轻易放走，不要悬到这个情绪的上面，而是进入这个情绪。你想想看你为什么会那么烦？你也许特别在意的是工作与生活特别清晰的边界；你也许特别在意的是我上了一周的班了，学了一个星期了，周末的时间，我得找一个自己属于自己的天地，让自己沉浅和放松进去。哪怕是刷一天的剧，哪怕是看一天的书，哪怕是发一天的呆，啥也不干。你特别在意在精神领域，得有一块属于自己的自由地。所以你看，在情绪当中的胶着，实际上正在引领你看见自己真实的需求和盼望。",
+        "zh": "我们举个例子，比方在座同学们，你非常反感去团建，公司组织团建，单位组织团建，你非常反感，就由衷地抗拒。那个情绪徘徊在你的心里，久久不散的那种烦。不要把这个情绪轻易放走，不要悬到这个情绪的上面，而是进入这个情绪。你想想看你为什么会那么烦？你也许特别在意的是工作与生活特别清晰的边界；你也许特别在意的是我上了一周的班了，学了一个星期了，周末的时间，我得找一个自己属于自己的天地，让自己沉浸和放松进去。哪怕是刷一天的剧，哪怕是看一天的书，哪怕是发一天的呆，啥也不干。你特别在意在精神领域，得有一块属于自己的自由地。所以你看，在情绪当中的胶着，实际上正在引领你看见自己真实的需求和盼望。",
         "en": "For example, students here, you strongly dislike team-building activities organized by your company or unit. You resist from the bottom of your heart. That emotion lingers in your heart, a persistent annoyance. Don't let this emotion go easily, don't hover above it, but enter it. Think about why you are so annoyed. Perhaps you particularly care about a clear boundary between work and life; perhaps you care that after a week of work or study, on the weekend you need to find a world of your own to sink into and relax—even if it's binge-watching for a day, reading for a day, or just spacing out doing nothing. You particularly care about having a free space in the spiritual realm. So you see, the entanglement in emotion is actually leading you to see your true needs and hopes."
       },
       {
@@ -1662,16 +1662,16 @@ export const xiongHaoTranscripts: DebateTranscript[] = [
       {
         "time": "08:53",
         "zh": "第三个处方，对我自己也很有用，我把它称之为叫刻意创造那种逆反式的闲暇。什么叫逆反式的闲暇？这五个字的重点不是闲暇，而是逆反，而不是放空。没事，让自己休息下来，而是去创造那种和白天的日光精神，也就是那种周而复始的刻板的白日生活，明显不一样的逃逸偏离甚至是批判。比方说对于我自己来讲，我上了一天班我特别累的时候，什么是我的逆反呢？我在家里面打PS5，我一打可以打好几个小时，这是一种逆反。那再比方说大家到夜市上去，对吧？不仅逛一逛，家里面那些有用没用的东西，就去拿出去卖一卖，你试试看，超爽，这是另外一种逆反。再比方说加入一个旅行团，谁都不认识，你不仅阅历风景，你还阅历了一些陌生的人，又是一种逆反。再比方说找一些搭子，因为简单兴趣的重叠，不需要长期的相伴，就是在这些兴趣发生的时候，你们相互之间可以搭把手，又是一种逆反。让自己超越白日太阳下的周而复始，看见微亮月光下的生命清欢，这就是逆反。所以所谓的逆反式闲暇，是一种对月光精神的追望和寄托。",
-        "en": "The third prescription, which is also very useful for me, I call it deliberately creating rebellious leisure. What is rebellious leisure? The key is not leisure but rebellion—not just emptying your mind and resting, but creating an escape, deviation, or even critique that is clearly different from the daytime sunlight spirit, that is, the repetitive, rigid daytime life. For example, for me, after a tiring day at work, what is my rebellion? I play PS5 at home for hours. That's one kind of rebellion. Another example: go to a night market, not just browse, but take those useful or useless things from home and sell them. Try it—it feels great. That's another rebellion. Another: join a tour group where you know no one. You not only experience the scenery but also encounter strangers. That's another rebellion. Another: find some activity partners based on simple shared interests, without needing long-term companionship—just helping each other out when the interest arises. That's another rebellion. Let yourself transcend the repetition under the daytime sun and see the pure joy of life under the faint moonlight. That is rebellion. So-called rebellious leisure is a pursuit and寄托 of the moonlight spirit."
+        "en": "The third prescription, which is also very useful for me, I call it deliberately creating rebellious leisure. What is rebellious leisure? The key is not leisure but rebellion—not just emptying your mind and resting, but creating an escape, deviation, or even critique that is clearly different from the daytime sunlight spirit, that is, the repetitive, rigid daytime life. For example, for me, after a tiring day at work, what is my rebellion? I play PS5 at home for hours. That's one kind of rebellion. Another example: go to a night market, not just browse, but take those useful or useless things from home and sell them. Try it—it feels great. That's another rebellion. Another: join a tour group where you know no one. You not only experience the scenery but also encounter strangers. That's another rebellion. Another: find some activity partners based on simple shared interests, without needing long-term companionship—just helping each other out when the interest arises. That's another rebellion. Let yourself transcend the repetition under the daytime sun and see the pure joy of life under the faint moonlight. That is rebellion. So-called rebellious leisure is a pursuit and embodiment of the moonlight spirit."
       },
       {
         "time": "10:18",
-        "zh": "2024年，如果我们展望即将到来的下一年，如果与己为敌的这种交夺状态还依然持续，如果现代人还是普遍地痛感于自己生活当中那种荒荡感，我相信，我们会看见月光精神更大规模的复兴，我们甚至会看见月光市场更加多元的涌现。月光精神跟工作无关，但它也不是简单的不工作，它是希望你超越你的工作，通过这种意义的探索，从而完成自我上的寻觅。月光精神不是星光不负赶路人，而是星光不负赏月人。月光精神是一种把工作作为生活的背景，而不是相反的那种歌颂。月光精神是劝你慢一点，放轻松，多尝试试试看，产生对常规生活的那种偏离。因为在这种偏离中，你会见到生活的芭蕾。",
+        "zh": "2024年，如果我们展望即将到来的下一年，如果与己为敌的这种胶着状态还依然持续，如果现代人还是普遍地痛感于自己生活当中那种荒荡感，我相信，我们会看见月光精神更大规模的复兴，我们甚至会看见月光市场更加多元的涌现。月光精神跟工作无关，但它也不是简单的不工作，它是希望你超越你的工作，通过这种意义的探索，从而完成自我上的寻觅。月光精神不是星光不负赶路人，而是星光不负赏月人。月光精神是一种把工作作为生活的背景，而不是相反的那种歌颂。月光精神是劝你慢一点，放轻松，多尝试试试看，产生对常规生活的那种偏离。因为在这种偏离中，你会见到生活的芭蕾。",
         "en": "In 2024, if we look ahead to the coming year, if this state of being at war with oneself continues, if modern people still universally feel the desolation in their lives, I believe we will see a larger revival of the moonlight spirit, and even more diverse emergences of the moonlight market. The moonlight spirit has nothing to do with work, but it is not simply not working; it hopes you transcend your work and, through this exploration of meaning, complete your self-search. The moonlight spirit is not 'starlight rewards the traveler' but 'starlight rewards the moon-gazer.' The moonlight spirit is a celebration of work as the background of life, not the opposite. The moonlight spirit advises you to slow down, relax, try more, and create deviations from routine life. Because in such deviations, you will see the ballet of life."
       },
       {
         "time": "12:17",
-        "zh": "2023年经历了太多与己为敌的人们，我真心地建议大家重新减实月光精神，重新奔向月光市场。在月光下，让自己重新站立起来。因为当你由衷快乐地站立时，那自洽的生命独走，才会真的开始。谢谢大家。",
+        "zh": "2023年经历了太多与己为敌的人们，我真心地建议大家重新捡拾月光精神，重新奔向月光市场。在月光下，让自己重新站立起来。因为当你由衷快乐地站立时，那自洽的生命独走，才会真的开始。谢谢大家。",
         "en": "In 2023, having witnessed too many people at war with themselves, I sincerely suggest everyone rediscover the moonlight spirit and rush to the moonlight market. Under the moonlight, let yourself stand up again. Because when you stand joyfully, the self-consistent life's solo dance truly begins. Thank you."
       }
     ],
@@ -1780,7 +1780,7 @@ export const xiongHaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "00:40",
-        "zh": "生怕不会被解决，只能被新的美好一周期。2023年1月8日，上海浦东机场迎来第一批无需隔离即可入境的国际游客。我在短视频看到这些画面的时候，我画面里全部是那种远远的相互奔跑和久别重逢的。就在这个时候BGM里突然传来非常熟悉的歌声：想见你，想见你，只想见你，未来过去，我只想见你，穿越了千个万个时间线，人海里相遇。",
+        "zh": "生怕不会被解决，只能被新的美好治愈。2023年1月8日，上海浦东机场迎来第一批无需隔离即可入境的国际游客。我在短视频看到这些画面的时候，我画面里全部是那种远远的相互奔跑和久别重逢的。就在这个时候BGM里突然传来非常熟悉的歌声：想见你，想见你，只想见你，未来过去，我只想见你，穿越了千个万个时间线，人海里相遇。",
         "en": "Fear cannot be resolved; it can only be replaced by new beauty. On January 8, 2023, Shanghai Pudong Airport welcomed the first batch of international travelers who could enter without quarantine. When I saw these scenes in short videos, all I saw were people running toward each other from afar and reuniting after long separations. Just then, a very familiar song suddenly came through the background music: 'I want to see you, I want to see you, I only want to see you; future or past, I only want to see you, crossing thousands of timelines, meeting in the sea of people.'"
       },
       {
@@ -1918,7 +1918,7 @@ export const xiongHaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "06:26",
-        "zh": "我们在今天，我们今天的主题叫为新时代发声。我想说新时代，新的声音总是个大的前提吧。我们在新时代当中，我们能带来，我们能抒发新的声音。而辩论能让你想得到那个拓展的思想边疆，让你真正讲出新的声音。但你这一年只做完的事情一半，而那个声音向你涌来，你绝对不能保证这个声音是你喜欢的，是你认同的，是你接受的。但你准备好欣赏它了吗？准备好聆听它了吗？准备好以大大的慈悲去听懂别人的不容易了吗？如果你真正做好这样的准备，当新时代的新声音向你抵达的时候，它才不是变成一个战场，而是变成一场交响。",
+        "zh": "我们在今天，我们今天的主题叫为新时代发声。我想说新时代，新的声音总是个大的前提吧。我们在新时代当中，我们能带来，我们能抒发新的声音。而辩论能让你想得到那个拓展的思想边疆，让你真正讲出新的声音。但你只做完了一半的事情，而那个声音向你涌来，你绝对不能保证这个声音是你喜欢的，是你认同的，是你接受的。但你准备好欣赏它了吗？准备好聆听它了吗？准备好以大大的慈悲去听懂别人的不容易了吗？如果你真正做好这样的准备，当新时代的新声音向你抵达的时候，它才不是变成一个战场，而是变成一场交响。",
         "en": "Today, our theme is 'Speaking for the New Era.' I want to say that a new era—new voices—is always a major premise. In the new era, we can bring forth, we can express new voices. And debate can let you reach that expanded frontier of thought, letting you truly speak new voices. But you've only done half the work this year. When that voice surges toward you, you absolutely cannot guarantee that this voice is one you like, agree with, or accept. But are you ready to appreciate it? Ready to listen to it? Ready to understand others' hardships with great compassion? If you truly make such preparations, when the new voices of the new era reach you, they won't become a battlefield but a symphony."
       },
       {
@@ -2032,12 +2032,12 @@ export const xiongHaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "00:54",
-        "zh": "她小时候喜欢舞蹈，奶奶往往会把她换到身边，搬开她的手掌，在她的手心处画一只眼睛，告诉她：舞蹈这件事不是一个人的放纵，而是与神灵在做沟通。所以那时候的杨丽萍，就可以在万物之细腻处看到别样风光。当她走过那个开满荷花的池塘，她会留意到一只洁白的孔雀从菩提树上缓缓飞落，昂着她端庄的头，在她面前开屏。她的每一根羽毛就像团花一样点点绽放。之所谓锐采千条，万物也许都没有办法言说，但万物一定有他们自己的舞姿与歌谣。大地有琴，万物有灵。",
+        "zh": "她小时候喜欢舞蹈，奶奶往往会把她唤到身边，搬开她的手掌，在她的手心处画一只眼睛，告诉她：舞蹈这件事不是一个人的放纵，而是与神灵在做沟通。所以那时候的杨丽萍，就可以在万物之细腻处看到别样风光。当她走过那个开满荷花的池塘，她会留意到一只洁白的孔雀从菩提树上缓缓飞落，昂着她端庄的头，在她面前开屏。她的每一根羽毛就像团花一样点点绽放。之所谓锐采千条，万物也许都没有办法言说，但万物一定有他们自己的舞姿与歌谣。大地有琴，万物有灵。",
         "en": "When she was little, she loved dancing. Her grandmother would often take her aside, open her palm, draw an eye on it, and tell her: dancing is not self-indulgence but communication with the gods. So even then, Yang Liping could see unique scenery in the finest details of all things. When she walked past a lotus pond in full bloom, she would notice a pure white peacock slowly descending from a bodhi tree, holding its dignified head, spreading its tail before her. Each feather bloomed like a flower. As the saying goes, 'thousands of hues are gathered,' all things may not speak, but they surely have their own dances and songs. The earth has its melody, all things have spirits."
       },
       {
         "time": "01:44",
-        "zh": "成年后，杨丽萍到达北京，加入中国最一流的舞蹈剧团。可她在童年时候所受到的那种艺术熏陶与艺术教养，成为她人格当中不可妥协的部分。在那个时候人们喜欢群舞，一大群人快速地把手直往同一个方向，一秒钟都不允许迟疑。而杨丽萍说不，她不喜欢这样。她要让自己的身体慢慢铺张开，跟着音乐去自由荡漾。在那个时候，所有人都学芭蕾，希望垫起脚尖，把自己的身体抄离出大地。杨丽萍说不，她要把自己的身体伏下来，和大地母亲紧紧相拥。那些年她特立独行，她活成一道孤立的光。",
+        "zh": "成年后，杨丽萍到达北京，加入中国最一流的舞蹈剧团。可她在童年时候所受到的那种艺术熏陶与艺术教养，成为她人格当中不可妥协的部分。在那个时候人们喜欢群舞，一大群人快速地把手直往同一个方向，一秒钟都不允许迟疑。而杨丽萍说不，她不喜欢这样。她要让自己的身体慢慢铺张开，跟着音乐去自由荡漾。在那个时候，所有人都学芭蕾，希望垫起脚尖，把自己的身体抽离出大地。杨丽萍说不，她要把自己的身体伏下来，和大地母亲紧紧相拥。那些年她特立独行，她活成一道孤立的光。",
         "en": "As an adult, Yang Liping went to Beijing and joined China's top dance troupe. But the artistic influence and upbringing she received in childhood became an uncompromising part of her character. At that time, people liked group dances, where a large group quickly moved their hands in the same direction without a second's hesitation. But Yang Liping said no, she didn't like it. She wanted her body to slowly unfold and sway freely with the music. At that time, everyone learned ballet, hoping to stand on tiptoe and lift their bodies off the ground. Yang Liping said no, she wanted to lower her body and embrace Mother Earth tightly. In those years, she was unconventional, living as an isolated light."
       },
       {
@@ -2194,7 +2194,7 @@ export const xiongHaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "02:29",
-        "zh": "最后我送给大家八个字，这八个字曾经典换过禅宗六祖的慧能大师，叫“应无所住而生其心”。慧能大师的生平非常独特，慧能从小没有受过非常好的家庭教育，出身极为平庸和平凡，从小的时候靠出劳动力背东西来让自己生活。但有一次背柴火的时候，把柴火背到一个店家，突然在街边有老玉在诵读佛教的典籍，脱口而出这八个字，惠能当时大彻悟。",
+        "zh": "最后我送给大家八个字，这八个字曾经点化过禅宗六祖的慧能大师，叫“应无所住而生其心”。慧能大师的生平非常独特，慧能从小没有受过非常好的家庭教育，出身极为平庸和平凡，从小的时候靠出劳动力背东西来让自己生活。但有一次背柴火的时候，把柴火背到一个店家，突然在街边有老妪在诵读佛教的典籍，脱口而出这八个字，慧能当时大彻悟。",
         "en": "Finally, I'd like to share with you eight characters that once transformed the Sixth Patriarch of Zen, Master Hui Neng: 'Let the mind arise without dwelling on anything.' Master Hui Neng's life was very unique. He received no good family education from a young age, came from an extremely ordinary and humble background, and supported himself by physical labor carrying things. But once, while carrying firewood to a shop, he suddenly heard an old woman reciting Buddhist scriptures on the street, and these eight characters came out of her mouth. Hui Neng was instantly enlightened."
       },
       {
@@ -2209,7 +2209,7 @@ export const xiongHaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "04:18",
-        "zh": "所以我这样讲跟大家讲的时候，并不在于熊浩老师这些事情都做到了，我没做到。我跟各位一样，有的时候经常遭遇虚无、无所事事、不知道要干什么的某种焦灼。当我焦灼这些事情的时候，我关闭我的手机，我把我的主要的注意力向那座收敛，去阅读我最近的情绪：什么事情让我最近极为开心，什么事情让我最近极为的失落。我跟随这些小小的步子，尽最大的努力让自己无所住，生其心。这是一个很大的方法，但我相信在你很小的个人生活世界里，会沉淀启发。谢谢大家。",
+        "zh": "所以我这样讲跟大家讲的时候，并不在于熊浩老师这些事情都做到了，我没做到。我跟各位一样，有的时候经常遭遇虚无、无所事事、不知道要干什么的某种焦灼。当我焦灼这些事情的时候，我关闭我的手机，我把我的主要的注意力向内收敛，去阅读我最近的情绪：什么事情让我最近极为开心，什么事情让我最近极为的失落。我跟随这些小小的步子，尽最大的努力让自己无所住，生其心。这是一个很大的方法，但我相信在你很小的个人生活世界里，会沉淀启发。谢谢大家。",
         "en": "So when I say this to you, it's not that Teacher Xiong Hao has achieved all these things—I haven't. Like everyone, I sometimes encounter nihilism, idleness, and a certain anxiety of not knowing what to do. When I'm anxious about these things, I turn off my phone, converge my main attention inward, and read my recent emotions: what has made me extremely happy recently, what has made me extremely lost recently. I follow these small steps and try my best to let the mind arise without dwelling on anything. This is a big method, but I believe it will settle and inspire you in your small personal world. Thank you, everyone."
       }
     ],
@@ -2319,7 +2319,7 @@ export const xiongHaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "00:32",
-        "zh": "唐天宝十二载，公元七五三年，太子师李泌受宰相杨国忠陷害，因敢欲施案被玄宗贬斥至湖北景春。临行前李泌进宫谢恩，再见了玄宗之后离开新庆宫。离开新庆宫之时，就见不远处奔来一个跌跌撞撞的小太监。他赶紧迎上去说：“内官大人，到此事有何事啊？”太监说：“李先生可否一事请教？”",
+        "zh": "唐天宝十二载，公元七五三年，太子师李泌受宰相杨国忠陷害，因敢欲施案被玄宗贬斥至湖北景春。临行前李泌进宫谢恩，再见了玄宗之后离开新庆宫。离开新庆宫之时，就见不远处奔来一个跌跌撞撞的小太监。他赶紧迎上去说：“内官大人，到此有何事啊？”太监说：“李先生可否一事请教？”",
         "en": "In the twelfth year of Tianbao, 753 AD, Li Bi, tutor to the crown prince, was framed by Chancellor Yang Guozhong and exiled by Emperor Xuanzong to Jingchun, Hubei, due to a case of daring to act. Before departing, Li Bi entered the palace to express gratitude. After bidding farewell to Xuanzong, he left the Xin Qing Palace. As he was leaving, he saw a stumbling young eunuch running toward him. He quickly stepped forward and said, 'Eunuch, what brings you here?' The eunuch replied, 'Sir Li, may I ask you a question?'"
       },
       {
@@ -2339,12 +2339,12 @@ export const xiongHaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "03:10",
-        "zh": "“可是想求爱情历时而不变？”贵妃含首点敢。“请娘娘，这世间您所欲之万物，有何事可以历时而不变？”这盛唐的贵妃稍作四尊，“三郎的大唐江山。”这目光恰好落在这晶莹剔透的荔枝之上。还有这每每每盛夏，",
+        "zh": "“可是想求爱情历时而不变？”贵妃颔首点头。“请娘娘，这世间您所欲之万物，有何事可以历时而不变？”这盛唐的贵妃稍作四尊，“三郎的大唐江山。”这目光恰好落在这晶莹剔透的荔枝之上。还有这每每每盛夏，",
         "en": "'Is it that you wish to seek love that endures unchanged?' The concubine nodded in assent. 'May I ask, Your Highness, among all things in this world that you desire, what can endure unchanged through time?' The concubine of the glorious Tang thought for a moment. 'Sanlang's Tang empire.' Her gaze happened to fall on the crystal-clear lychees. And also, every midsummer,"
       },
       {
         "time": "03:41",
-        "zh": "每每初一、每每十五必定送到这新庆宫中的长安荔枝。要经历长安尽得这年盛夏岭南湿润之土著的天空，垂炼无汗烙两灾无病两害，方能破土出芽。经员工悉心栽培，在这一人多高的树上方能第一波长出大约一百颗果子。果实刚刚成熟，不能早不能晚，下在七成之时，农人便要将荔枝连果树叶一并取下，如一棵小小的树苗，径直放到一个硕大的特制竹筒中。这个竹筒内分内外两层，内部存放荔枝，而外侧则是仙洞的冰块，片刻都不可迟疑。单人独骑上马奔驰五十里换人换马换兵，走八百里加急的军事一道，昼夜冰城，风雨无阻。这路上若是壮了人，无论死伤皆不耽误。",
+        "zh": "每每初一、每每十五必定送到这新庆宫中的长安荔枝。要经历长安尽得这年盛夏岭南湿润之土著的天空，垂炼无汗烙两灾无病两害，方能破土出芽。经员工悉心栽培，在这一人多高的树上方能第一波长出大约一百颗果子。果实刚刚成熟，不能早不能晚，下在七成之时，农人便要将荔枝连果树叶一并取下，如一棵小小的树苗，径直放到一个硕大的特制竹筒中。这个竹筒内分内外两层，内部存放荔枝，而外侧则是仙洞的冰块，片刻都不可迟疑。单人独骑上马奔驰五十里换人换马换兵，走八百里加急的军事一道，昼夜兼程，风雨无阻。这路上若是壮了人，无论死伤皆不耽误。",
         "en": "Every first and fifteenth of the month, lychees from Chang'an must be delivered to this Xin Qing Palace. They must endure the humid soil of Lingnan in midsummer, be refined without sweat or scorching, free from two disasters and two harms, before they can break through the soil and sprout. Through the careful cultivation of workers, on trees over a person's height, the first batch can grow about a hundred fruits. When the fruit is just ripe—neither early nor late—at seventy percent maturity, farmers must pick the lychees together with the leaves, like a small sapling, and place them directly into a huge specially made bamboo tube. This bamboo tube has two layers: the inner layer holds the lychees, and the outer layer contains ice from immortal caves. Not a moment can be delayed. A single rider gallops fifty li, then switches person, horse, and soldier, traveling the eight-hundred-li urgent military route, day and night through ice and city, regardless of wind or rain. If on the road a person is injured, regardless of death or injury, the delivery must not be delayed."
       },
       {
@@ -2354,7 +2354,7 @@ export const xiongHaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "05:07",
-        "zh": "若阎官能够秉笔直书，知见君王而不求明哲保身；若有司能够秉公直断，这独中之人；若有司上，天子犯法与庶民同罪，而来这使命必达的长安荔枝。佛道在您眼中，这一颗颗荔枝只是使命的必达；在臣的眼中，那是无数前提、无数机缘、无数因果如此密密匝匝拧成的一条纤细的死线。",
+        "zh": "若言官能够秉笔直书，知见君王而不求明哲保身；若有司能够秉公直断，这独中之人；若有司上，天子犯法与庶民同罪，而来这使命必达的长安荔枝。佛道在您眼中，这一颗颗荔枝只是使命的必达；在臣的眼中，那是无数前提、无数机缘、无数因果如此密密匝匝拧成的一条纤细的死线。",
         "en": "If the eunuch could write truthfully and advise the ruler without seeking self-preservation; if the authorities could judge impartially, this person in prison; if the authorities above, the Son of Heaven commits a crime and is punished like a commoner—then comes the mission-must-be-accomplished Chang'an lychee. In your eyes, each lychee is merely the fulfillment of a mission; in my eyes, it is countless preconditions, countless chances, countless causes and effects tightly twisted into a thin, fragile thread of death."
       },
       {
@@ -2369,7 +2369,7 @@ export const xiongHaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "07:25",
-        "zh": "这刚硬般很久的爱恋不过只是一枚暗恋的。",
+        "zh": "这刚硬般很久的爱恋不过只是一枚暗恋的荔枝。",
         "en": "This love, as hard as iron and long-lasting, is nothing but a lychee of secret love."
       }
     ],
@@ -2483,7 +2483,7 @@ export const xiongHaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:59",
-        "zh": "金庸里头有一段特别好，一个叫屠龙刀，一个叫倚天剑。屠龙刀里头是兵法，我们靠这个兵法赶走元朝人。可是万一继位的那些皇帝，对不对？依然没有得批苍生，依然没有好好做事怎么办？咱们还有倚天剑。倚天剑什么呀？功夫高手取你项上人头。我没有办法推翻你的朝廷，可是我可以取你项上人头。就像吕四娘跟雍正一样。当然这个例子不好，雍正是不是好人，另外一回事。所以我们说它不是一场梦的原因，它不会消失的，它会等待，所有的种子，所有的活种都会等待，而它永远不会熄灭。只要你哪天出了事，只要你哪天把时代搞成了非常手段，这不是梦我告诉你，这不是梦。永远都会有人站出来，永远都会有人瞧不过。",
+        "zh": "金庸里头有一段特别好，一个叫屠龙刀，一个叫倚天剑。屠龙刀里头是兵法，我们靠这个兵法赶走元朝人。可是万一继位的那些皇帝，对不对？依然没有泽被苍生，依然没有好好做事怎么办？咱们还有倚天剑。倚天剑什么呀？功夫高手取你项上人头。我没有办法推翻你的朝廷，可是我可以取你项上人头。就像吕四娘跟雍正一样。当然这个例子不好，雍正是不是好人，另外一回事。所以我们说它不是一场梦的原因，它不会消失的，它会等待，所有的种子，所有的活种都会等待，而它永远不会熄灭。只要你哪天出了事，只要你哪天把时代搞成了非常手段，这不是梦我告诉你，这不是梦。永远都会有人站出来，永远都会有人瞧不过。",
         "en": "There is a wonderful passage in Jin Yong: one is called the Dragon-Slaying Saber, the other the Heaven-Reliant Sword. Inside the Dragon-Slaying Saber is military strategy; we used it to drive out the Yuan dynasty. But what if the succeeding emperors, right? Still do not care for the people, still do not govern well? Then we still have the Heaven-Reliant Sword. What is the Heaven-Reliant Sword? A martial arts master takes your head. I cannot overthrow your court, but I can take your head. Just like Lü Siniang and Emperor Yongzheng. Of course, this example is not good—whether Yongzheng was a good man is another matter. So the reason we say it is not a dream is that it will not disappear; it will wait. All seeds, all living seeds will wait, and it will never be extinguished. As long as one day something happens, as long as one day you turn the era into one of extraordinary means—this is not a dream, I tell you, this is not a dream. There will always be someone who stands up, always someone who cannot stand by."
       },
       {
@@ -2607,7 +2607,7 @@ export const xiongHaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "03:07",
-        "zh": "大概走到忠诚的时候，你可以知道我人生什么是我真正拥抱并由衷隐落的那个好。但向上的梯子一旦没有好就变成多，多就是在横向上的铺障，因为纵向的可能没有了，只能在横向中铺障，多就是占有。所以现代社会的标准好一旦消失，多就成为标准，多就是占有更多钱、占有更多物、占有更多生命、占有更多权利。",
+        "zh": "大概走到忠诚的时候，你可以知道我人生什么是我真正拥抱并由衷隐落的那个好。但向上的梯子一旦没有好就变成多，多就是在横向上的铺张，因为纵向的可能没有了，只能在横向中铺张，多就是占有。所以现代社会的标准好一旦消失，多就成为标准，多就是占有更多钱、占有更多物、占有更多生命、占有更多权利。",
         "en": "When you reach loyalty, you can know what in life is the good you truly embrace and sincerely settle into. But once the upward ladder lacks good, it becomes more; more is horizontal expansion, because vertical possibility is gone, so you can only expand horizontally; more is possession. Thus once the standard good disappears in modern society, more becomes the standard: more money, more things, more lives, more rights."
       },
       {
@@ -2705,7 +2705,7 @@ export const xiongHaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "09:06",
-        "zh": "我一个外国朋友跟我分享过一个故事，我非常的记忆犹新。他说他学了中文之后才发现我们把developing country翻译成了“发展中国家”，明明是个等级被我们翻译成了一种奔跑的律动，还有发达国家不发展中。发展中意味着什么？一切都在生发，眼前都还有光亮，一切欣欣向荣不停下，保持着合适的奔跑。这是第一个点，满是个坏消息，到满了它意味着什么？衰退、破坏即将降临。再往前走，如果满不是个好消息，那我们在2026年的今天，此时此刻啊，能想象那个满吗？我觉得想象不了。我今天什么事情都想象不了，未来职业还存在吗？我还存在吗？大学教育还存在吗？各种学科的分历还存在吗？说的再扎心一点，未来表达还存在吗？面对科技如此汹涌的浪潮，今天你以既往的认知、既有的经验和既久的时代格局对未来下一个持续的赌注，因为是20岁的人问要不要换一条路，我们只有此时此刻的经验啊。",
+        "zh": "我一个外国朋友跟我分享过一个故事，我非常的记忆犹新。他说他学了中文之后才发现我们把developing country翻译成了“发展中国家”，明明是个等级被我们翻译成了一种奔跑的律动，还有发达国家不发展中。发展中意味着什么？一切都在生发，眼前都还有光亮，一切欣欣向荣不停下，保持着合适的奔跑。这是第一个点，满是个坏消息，到满了它意味着什么？衰退、破坏即将降临。再往前走，如果满不是个好消息，那我们在2026年的今天，此时此刻啊，能想象那个满吗？我觉得想象不了。我今天什么事情都想象不了，未来职业还存在吗？我还存在吗？大学教育还存在吗？各种学科的分野还存在吗？说的再扎心一点，未来表达还存在吗？面对科技如此汹涌的浪潮，今天你以既往的认知、既有的经验和既久的时代格局对未来下一个持续的赌注，因为是20岁的人问要不要换一条路，我们只有此时此刻的经验啊。",
         "en": "A foreign friend shared a story with me that I remember vividly. He said that only after learning Chinese did he realize we translate 'developing country' as 'developing country'—a hierarchy translated into a rhythm of running, and 'developed country' as not developing. What does 'developing' mean? Everything is growing, there is still light ahead, everything is thriving without stopping, maintaining a proper run. That's the first point: 'full' is bad news; when full, it means decline and destruction are imminent. Moving forward, if 'full' is not good news, then today in 2026, at this moment, can we imagine that 'full'? I think we cannot. I cannot imagine anything today. Will future professions still exist? Will I still exist? Will university education still exist? Will the divisions of disciplines still exist? To put it more piercingly, will expression still exist in the future? Facing such a surging wave of technology, today you place a continuous bet on the future based on past cognition, existing experience, and the long-standing era pattern—because it's a 20-year-old asking whether to change paths, we only have the experience of this moment."
       },
       {
@@ -2715,12 +2715,12 @@ export const xiongHaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "10:55",
-        "zh": "刚才清云把表达说得非常好，表达当然有价值，但表达的价值在本质上我们把它可以称之为叫成果形天赋，就它解决的问题是答质是理解是实现，是你说了之后你能召唤这个世界，就像刚才说的我有成果而且我这个成果可以永恒成长。如果真要选，不得已要选，被迫要选，我建议你选成长形天赋。成长形天赋不是允诺你成功的，你不一定成功，你拥有了这个天赋以后你也不一定事事顺遂，但真正的价值就是在不顺遂的时候你还能做什么，你内心当中还能不能长出枝芽。什么样的东西叫做所谓的成长形天赋？比方说永远乐观的天赋，比方说心会被摔碎但是愿意一点点把它重新拼接起来并回归炙热的天赋，比方说有机会的时候就在堂会上演一下，没有机会呢认认真真安安静静静快快乐乐做个看戏的观众，跟这个时代去硬核，让真正的成长不是终局答案而有可能翻转调试回身再出发。所以今天我们在一个命运的选择的现场被学长调回到了二十多年前，你在一个巨大的天赋的列表中，我提醒你两件事：第一看见满删除；第二即使要选，选那个直往未来的永远的热泪灵狂。谢谢大家。",
+        "zh": "刚才清云把表达说得非常好，表达当然有价值，但表达的价值在本质上我们把它可以称之为叫成果形天赋，就它解决的问题是答质是理解是实现，是你说了之后你能召唤这个世界，就像刚才说的我有成果而且我这个成果可以永恒成长。如果真要选，不得已要选，被迫要选，我建议你选成长形天赋。成长形天赋不是允诺你成功的，你不一定成功，你拥有了这个天赋以后你也不一定事事顺遂，但真正的价值就是在不顺遂的时候你还能做什么，你内心当中还能不能长出枝芽。什么样的东西叫做所谓的成长形天赋？比方说永远乐观的天赋，比方说心会被摔碎但是愿意一点点把它重新拼接起来并回归炙热的天赋，比方说有机会的时候就在堂会上演一下，没有机会呢认认真真安安静静静快快乐乐做个看戏的观众，跟这个时代去硬核，让真正的成长不是终局答案而有可能翻转调试回身再出发。所以今天我们在一个命运的选择的现场被学长调回到了二十多年前，你在一个巨大的天赋的列表中，我提醒你两件事：第一看见满删除；第二即使要选，选那个直往未来的永远的热泪盈眶。谢谢大家。",
         "en": "Just now Qingyun spoke very well of expression. Expression certainly has value, but in essence its value can be called an outcome-oriented talent—it solves the problem of answering, understanding, and realizing; after you speak, you can summon the world, as just said, I have results and these results can grow eternally. If you really must choose, if forced to choose, I suggest you choose a growth-oriented talent. A growth-oriented talent does not promise you success; you may not succeed, and after possessing this talent you may not have everything go smoothly, but the true value is what you can still do when things are not smooth, whether your heart can still sprout branches. What kind of thing is a so-called growth-oriented talent? For example, the talent of always being optimistic; for example, the talent of having your heart shattered but being willing to piece it back together bit by bit and return to fervor; for example, when there is an opportunity, perform at the hall, and when there is no opportunity, earnestly, quietly, and happily be an audience member watching the play, hardcore with this era, letting true growth not be the final answer but possibly flip, adjust, turn back, and set off again. So today, at the scene of a fateful choice, we are brought back by the senior to more than twenty years ago, before a huge list of talents. I remind you of two things: first, see 'full' and delete it; second, even if you must choose, choose the one that goes straight to the future, forever passionately in tears. Thank you, everyone."
       },
       {
         "time": "17:20",
-        "zh": "我觉得可能不同的学科的回应方式不大一样。经济学会说那我们应该分散风险，所以这个题要击溃的是一个我们应该把满极给我们的quota分配在不同的天赋池当中，让风险可以在不同的选项中靠一个综合的指标体系来进行化解。佛教给我们的回答又不雅一样，佛教的回答说这个问题就是个错问题，没有满没有天赋没有你没有一个没有希望也没有不希望，当下过好正念。刚才学长讲的就是不要为未来过度担心，不要为过往过度拉扯，在纯然的此时此刻的当下跟着你的心流前进，选往一个暂时可以驻足的地方并允许它发生反转。从政治学的角度看，如果你有一个满极的人类天赋很可怕的，因为你可以非常擅长的流畅的不制造任何疼痛的分配公众的注意力，这可能是需要提防的情况。我只会最后说一点，如果按照刚才清云的标准陪伴任何时间都可以进入有持续的进步空间，如果这个就是一个最好的人力满极天赋的话，这样的天赋在我看来太多了，完全不需要选表达。比方说运动可以陪伴任何时候都可以进入，不是任何时候都要攀登珠峰或成为奥运冠军，但任何时候都可以剪辑起让自己运动的习惯，一个爱好进入一个爱好，任何时候不管你是志同还是老人都可以重新回到那个最本真的快乐中。包括刚才李老师提到的聆听，聆听所有刚才清云所说的标准他全部满足。所以一样的最大的问题是这个题的问题。我最后吐槽一句就是这个超变半的活动经常让我十点多钟来辩论对吧，就是上个会上一次是年会不能停这次是堂会不能停是吧。所以那你说这个题大家听到了现在能够带走什么？带走任何此时此刻的微小而闪亮的快乐，不许此行莫追求满旗。好的谢谢熊浩学长。",
+        "zh": "我觉得可能不同的学科的回应方式不大一样。经济学会说那我们应该分散风险，所以这个题要击溃的是一个我们应该把满极给我们的quota分配在不同的天赋池当中，让风险可以在不同的选项中靠一个综合的指标体系来进行化解。佛教给我们的回答又不大一样，佛教的回答说这个问题就是个错问题，没有满没有天赋没有你没有一个没有希望也没有不希望，当下过好正念。刚才学长讲的就是不要为未来过度担心，不要为过往过度拉扯，在纯然的此时此刻的当下跟着你的心流前进，选往一个暂时可以驻足的地方并允许它发生反转。从政治学的角度看，如果你有一个满极的人类天赋很可怕的，因为你可以非常擅长的流畅的不制造任何疼痛的分配公众的注意力，这可能是需要提防的情况。我只会最后说一点，如果按照刚才清云的标准陪伴任何时间都可以进入有持续的进步空间，如果这个就是一个最好的人力满极天赋的话，这样的天赋在我看来太多了，完全不需要选表达。比方说运动可以陪伴任何时候都可以进入，不是任何时候都要攀登珠峰或成为奥运冠军，但任何时候都可以剪辑起让自己运动的习惯，一个爱好进入一个爱好，任何时候不管你是稚童还是老人都可以重新回到那个最本真的快乐中。包括刚才李老师提到的聆听，聆听所有刚才清云所说的标准他全部满足。所以一样的最大的问题是这个题的问题。我最后吐槽一句就是这个超变半的活动经常让我十点多钟来辩论对吧，就是上个会上一次是年会不能停这次是堂会不能停是吧。所以那你说这个题大家听到了现在能够带走什么？带走任何此时此刻的微小而闪亮的快乐，不许此行莫追求满旗。好的谢谢熊浩学长。",
         "en": "I think different disciplines respond differently. Economics would say we should diversify risks, so what this question must defeat is that we should allocate the quota given by max-level across different talent pools, so that risk can be resolved through a comprehensive indicator system among different options. Buddhism gives us a different answer: it says this question is a wrong question—there is no full, no talent, no you, no hope and no no-hope; live the present well with mindfulness. What the senior just said is not to worry excessively about the future, not to be overly pulled by the past, in the pure here and now follow your flow, choose a place where you can temporarily pause and allow it to reverse. From a political science perspective, if you have a max-level human talent it's terrifying, because you can be very good at fluently allocating public attention without causing any pain—this may be a situation to guard against. I will only say one last thing: if according to Qingyun's standard, companionship can enter at any time and there is continuous room for progress, if this is the best human max-level talent, then such talents are too many in my view, and there is absolutely no need to choose expression. For example, sports can accompany you and you can enter at any time; you don't always have to climb Everest or become an Olympic champion, but at any time you can edit and pick up the habit of exercising, a hobby, enter a hobby; at any time, whether you are Zhi Tong or an old person, you can return to that most authentic joy. Including the listening mentioned by Teacher Li just now—listening satisfies all the standards Qingyun just mentioned. So the same biggest problem is the problem of this question. My final complaint is that this super debate half event often makes me come to debate at ten o'clock, right? Last time at the annual meeting it was 'Annual Meeting Cannot Stop,' this time it's 'Hall Meeting Cannot Stop,' right? So what can everyone take away from this question now? Take away any tiny and shining happiness of this moment; don't seek the full flag. Okay, thank you, Senior Xiong Hao."
       },
       {
@@ -2735,7 +2735,7 @@ export const xiongHaoTranscripts: DebateTranscript[] = [
       },
       {
         "time": "29:09",
-        "zh": "在今天这个时代里面，假如有两个人小张和小王，他们同时在大厂丢失了他们的工作，这种说法可以宣传一个所谓的受害者的叙事，他会被点赞会被传播会被关注，然后他变成一个集体的情绪，所有人用点赞在为他取暖。但另外一个人叫小王，他可能对这个公司眷恋更深牵判更重，拿了一个更大更大的纸箱搬走他的所有的一切，他就站在那个空旷的房间中，他想跟这一切告别，但他没有能力没有兴趣去发表去进入网络的传播系统。不一样追星器械吗？表达从来不是中立的，表达同时在编码同时在筛选，那些容易进入传播的东西会被更多人看见。而真正的问题是，凭什么有的人的疼痛一定要表达他才会是真正的疼呢？一旦他不表达我们就应该以忘他吗？真正要问的问题是不是责怪他“你的表达你怎么那么差呀，怎么我们都听不到啊，怎么我们都听不懂啊”，而是说良心能不能向那些沉默的地方前进前进前进。我知道我讲的这些话不一定讨喜的，今天是表达者的50岁的生日啊，而且学长在我心中就是满级的表达者。我讲这些是什么呢？我在刚才听的过程当中我一直在紧张，完了完了完了，但直到我看到了他讲大海，这救了我。你问我要去往何方，我指着方向。谢谢大家。",
+        "zh": "在今天这个时代里面，假如有两个人小张和小王，他们同时在大厂丢失了他们的工作，这种说法可以宣传一个所谓的受害者的叙事，他会被点赞会被传播会被关注，然后他变成一个集体的情绪，所有人用点赞在为他取暖。但另外一个人叫小王，他可能对这个公司眷恋更深牵绊更重，拿了一个更大更大的纸箱搬走他的所有的一切，他就站在那个空旷的房间中，他想跟这一切告别，但他没有能力没有兴趣去发表去进入网络的传播系统。不一样追星器械吗？表达从来不是中立的，表达同时在编码同时在筛选，那些容易进入传播的东西会被更多人看见。而真正的问题是，凭什么有的人的疼痛一定要表达他才会是真正的疼呢？一旦他不表达我们就应该遗忘他吗？真正要问的问题是不是责怪他“你的表达你怎么那么差呀，怎么我们都听不到啊，怎么我们都听不懂啊”，而是说良心能不能向那些沉默的地方前进前进前进。我知道我讲的这些话不一定讨喜的，今天是表达者的50岁的生日啊，而且学长在我心中就是满级的表达者。我讲这些是什么呢？我在刚才听的过程当中我一直在紧张，完了完了完了，但直到我看到了他讲大海，这救了我。你问我要去往何方，我指着方向。谢谢大家。",
         "en": "In today's era, suppose two people, Xiao Zhang and Xiao Wang, both lose their jobs at a big tech company. This narrative can promote a so-called victim's story; it will be liked, spread, and noticed, then it becomes a collective emotion, everyone warming him with likes. But the other person, Xiao Wang, may be more attached to the company, more heavily invested, takes an even bigger cardboard box to move all his things, stands in that empty room, wants to say goodbye to it all, but he lacks the ability and interest to post and enter the online dissemination system. Isn't it different from chasing stars? Expression is never neutral; expression simultaneously codes and filters; things that easily enter dissemination are seen by more people. And the real question is: why must some people's pain be expressed for it to be truly painful? Once he doesn't express it, should we forget him? The real question to ask is not to blame him—'Your expression, why is it so poor, why can't we hear you, why can't we understand you?'—but to ask whether conscience can advance, advance, advance toward those silent places. I know these words may not be pleasing; today is the 50th birthday of an expresser, and in my heart the senior is a max-level expresser. Why am I saying this? While listening just now I was nervous the whole time—oh no, oh no, oh no—but then I saw him talk about the sea, and that saved me. You ask me where I want to go; I point the direction. Thank you, everyone."
       }
     ],

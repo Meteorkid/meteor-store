@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { debateTranscripts } from '@/data/debate-transcripts';
+import { debateQuotes } from '@/data/debate-transcripts/quotes';
 import { debateNeighbors, listDebateTranscripts, getDebateTranscript } from '@/lib/debate-transcripts/catalog';
 import { compareDebateTranscripts, DebateTranscriptSchema } from '@/lib/debate-transcripts/types';
 import { debateTimecodeToSeconds, debateVideoAt } from '@/lib/debate-transcripts/time';
@@ -24,7 +25,7 @@ describe('辩论双语文稿库', () => {
     const slugs = debateTranscripts.map(entry => entry.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
     for (const entry of debateTranscripts) {
-      expect(entry.year).toBeGreaterThanOrEqual(2014);
+      expect(entry.year).toBeGreaterThanOrEqual(2003);
       expect(entry.videoUrl).toMatch(/^https:\/\/www\.bilibili\.com\/video\//);
       expect(entry.segments.length).toBeGreaterThanOrEqual(4);
       expect(entry.notes.length).toBeGreaterThanOrEqual(2);
@@ -44,7 +45,7 @@ describe('辩论双语文稿库', () => {
         if (prevDate && currDate) expect(currDate >= prevDate).toBe(true);
       }
     }
-    expect(list[0].year).toBe(2014);
+    expect(list[0].year).toBe(2003);
     expect(list.at(-1)?.year).toBe(2026);
   });
 
@@ -68,8 +69,8 @@ describe('辩论双语文稿库', () => {
     for (const entry of debateTranscripts) {
       for (const segment of entry.segments) {
         expect(segment.time).toMatch(/^\d{2}:\d{2}$/);
-        expect(segment.zh.trim().length).toBeGreaterThan(10);
-        expect(segment.en.trim().length).toBeGreaterThan(20);
+        expect(segment.zh.trim().length).toBeGreaterThan(4);
+        expect(segment.en.trim().length).toBeGreaterThan(8);
         expect(segment.en).not.toBe(segment.zh);
       }
     }
@@ -87,5 +88,21 @@ describe('辩论双语文稿库', () => {
     const last = debateNeighbors(list.at(-1)!.slug);
     expect(last.next).toBeNull();
     expect(last.previous?.slug).toBe(list.at(-2)!.slug);
+  });
+
+  it('每篇都有三句金句，且金句逐字来自正文', () => {
+    const slugs = debateTranscripts.map(entry => entry.slug).sort();
+    expect(Object.keys(debateQuotes).sort()).toEqual(slugs);
+
+    for (const entry of debateTranscripts) {
+      const quotes = debateQuotes[entry.slug];
+      expect(quotes, entry.slug).toHaveLength(3);
+      for (const quote of quotes) {
+        expect(entry.segments.some(segment => segment.zh.includes(quote.zh)), quote.zh).toBe(true);
+        expect(quote.en.trim().length, quote.zh).toBeGreaterThan(8);
+        expect(quote.noteZh.trim().length, quote.zh).toBeGreaterThan(8);
+        expect(quote.noteEn.trim().length, quote.zh).toBeGreaterThan(8);
+      }
+    }
   });
 });

@@ -60,7 +60,7 @@ export const supermom2020: DebateTranscript = {
     },
     {
       time: '03:02',
-      zh: `“超人”这个词，问题在哪里？超人是一种先天的能力。可是没有任何一个女孩，是在一夜之间就变成超人妈妈的。在养育孩子这个问题上，我们总觉得“妈妈你行你上”，其实是“妈妈不得不上”。爸爸去哪了？所以她才不得不行。当时你爸爸稍微努力一点，你多试试你也可以的。可是你说了“妈妈是超人”，这就是不愿帮忙的爸爸在甩锅。甩锅之后，妈妈们作为超人的妈妈们，他们活成了什么人，就没有人再关心了。这就好像在超级英雄的电影里，我们总是有问题出现的时候，才期待超级英雄的出现；而当问题解决的时候，电影就结束了。`,
+      zh: `“超人”这个词，问题在哪里？超人是一种先天的能力。可是没有任何一个女孩，是在一夜之间就变成超人妈妈的。在养育孩子这个问题上，我们总觉得“妈妈你行你上”，其实是“妈妈不得不上”。爸爸去哪了？所以她才不得不行。当时你爸爸稍微努力一点，你多试试你也可以的。可是你说了“妈妈是超人”，这就是不愿帮忙的爸爸在甩锅。甩锅之后，妈妈们作为超人的妈妈们，她们活成了什么人，就没有人再关心了。这就好像在超级英雄的电影里，我们总是有问题出现的时候，才期待超级英雄的出现；而当问题解决的时候，电影就结束了。`,
       en: `What is the problem with the word “superhero”? A superhero has an innate ability. But no girl becomes a superhero mother overnight. In raising a child, we always say, “Mum, you can do it, you go” — when in fact it is “Mum has no choice but to go”. Where is Dad? That is why she has no choice but to be able. If Dad tried a little harder, he could do it too. But once you say “mum is a superhero”, the father who does not want to help has passed the buck. And after the buck is passed, no one cares any more what kind of person the superhero mothers become. It is like a superhero film: we expect the superhero only when a problem appears; when the problem is solved, the film ends.`,
     },
   ],

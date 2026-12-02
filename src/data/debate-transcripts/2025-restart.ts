@@ -59,7 +59,7 @@ export const restart2025: DebateTranscript = {
     },
     {
       time: '01:58',
-      zh: `第二，因为我们不相信人生是被一些单一的选择决定的。它甚至不是被人生的任何一个未来的选择决定的。你可能觉得自己这一生庸庸碌碌，从来没有改变过什么。但是有一天你开车来到了他乡的公路面前，你选择了停下车来，跪在路边，求后面的人不要再往前开。你可能觉得自己这一生平平凡凡，从来没有被任何人需要过。但是你第二天遇到了一只流浪小猫，你愿意给它一个家呢？`,
+      zh: `第二，因为我们不相信人生是被一些单一的选择决定的。它甚至不是被人生的任何一个未来的选择决定的。你可能觉得自己这一生庸庸碌碌，从来没有改变过什么。但是有一天你开车来到了他乡的公路面前，你选择了停下车来，跪在路边，求后面的人不要再往前开。你可能觉得自己这一生平平凡凡，从来没有被任何人需要过。但是你第二天遇到了一只流浪小猫，你愿意给它一个家吗？`,
       en: `Second, because we do not believe a life is decided by a few single choices. It is not even decided by any one future choice. You may feel that your life has been mediocre and that you have never changed anything. But one day you drive onto a road in a foreign place, and you choose to stop the car, kneel by the roadside, and beg the people behind you not to drive on. You may feel that your life has been ordinary and that no one has ever needed you. But the next day you meet a stray kitten — and you are willing to give it a home.`,
     },
     {

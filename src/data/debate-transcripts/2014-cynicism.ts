@@ -70,7 +70,7 @@ export const cynicism2014: DebateTranscript = {
     {
       time: '02:35',
       zh: `对方今天理解犬儒主义者：我知道从古典到今天，犬儒主义者本来是一些极端的理想主义者，怀着理想来到这个世界。就像哲学家欧文·豪说的，中国的极权社会常常从乌托邦的梦想开始，在狂热的理想主义中走入恐怖统治，最后变成愤世嫉俗、玩世不恭的虚无，变成犬儒。`,
-      en: `The other side tries to understand the cynic: I know that from classical times to today, cynics began as extreme idealists who came into the world carrying ideals. As the philosopher Irving Howe said, a totalitarian society often begins with a utopian dream, passes through fanatical idealism into terror, and finally turns into indignant, flippant nihilism — into cynicism.`,
+      en: `The other side tries to understand the cynic: I know that from classical times to today, cynics began as extreme idealists who came into the world carrying ideals. As the philosopher Irving Howe said, a totalitarian society often begins with a utopian dream, passes through fanatical idealism into terror, and finally turns into cynical, flippant nihilism — into cynicism.`,
     },
     {
       time: '03:05',

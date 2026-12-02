@@ -380,12 +380,12 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:31",
-        "zh": "第二件事情，所以对方辩友今天问题是他不给出路。他说高考有问题，他不说怎么解决。他说社会在卷，你老板也卷在其中，他不说怎么解决。他说AI极化了这个社会的矛盾，可是我问你，不发展AI吗？批判是没有出路的呀。周老师，我很期待听到您的解法。第二件事情，他们在阐释真问题和假问题上面有一个很大的问题。我告诉你，词语是什么？词语代表着世界观。当你在诉说说内卷是一个真问题的时候，接下来你的解决之道就特别简单。你知道他的解决之道是什么？不是深度思考，是你就别内卷了。你听听对面是不是一直都是这样一个方式？",
-        "en": "Second thing, so the opposing side's problem today is that they don't offer a way out. They say the college entrance exam has problems, but they don't say how to solve them. They say society is involuting, your boss is also involved, but they don't say how to solve it. They say AI has polarized social contradictions, but I ask you, not develop AI? Criticism offers no way out. Teacher Zhou, I look forward to hearing your solution. Second thing, they have a big problem in explaining real and false problems. I tell you, what are words? Words represent worldviews. When you complain that involution is a real problem, then your solution is particularly simple. Do you know what their solution is? Not deep thinking, but just don't involute. Listen to the other side—isn't it always this way?"
+        "zh": "第二件事情，所以对方辩友今天问题是他不给出路。他说高考有问题，他不说怎么解决。他说社会在卷，你老板也卷在其中，他不说怎么解决。他说AI极化了这个社会的矛盾，可是我问你，不发展AI吗？批判是没有出路的呀。周老师，我很期待听到您的解法。第二件事情，他们在阐释真问题和假问题上面有一个很大的问题。我告诉你，词语是什么？词语代表着世界观。当你在诉说内卷是一个真问题的时候，接下来你的解决之道就特别简单。你知道他的解决之道是什么？不是深度思考，是你就别内卷了。你听听对面是不是一直都是这样一个方式？",
+        "en": "Second thing, so the opposing side's problem today is that they don't offer a way out. They say the college entrance exam has problems, but they don't say how to solve them. They say society is involuting, your boss is also involved, but they don't say how to solve it. They say AI has polarized social contradictions, but I ask you, should we not develop AI? Criticism offers no way out. Teacher Zhou, I look forward to hearing your solution. Second thing, they have a big problem in explaining real and false problems. I tell you, what are words? Words represent worldviews. When you complain that involution is a real problem, then your solution is particularly simple. Do you know what their solution is? Not deep thinking, but just don't involute. Listen to the other side—isn't it always this way?"
       },
       {
         "time": "02:20",
-        "zh": "你别卷嘛，人生有活法的，你去搞职业教育嘛。你大学副教授，别人搞职业教育，如果社会观念不先改变，如果高考的指挥棒不改变，如果分配体制不改变，你有什么资格让他别内卷？你有什么能力让他先走？谁敢呢？谁敢呢？问题不出在这儿。所以内卷是个假问题。为什么？因为内卷是表征，它是问题的癥结。问题在哪儿？问题在分配体制之上。如果你把所有的眼光都放在内卷上，你就不会看到分配体制。有我还有一分多钟时间，我的天啊。分配体制上有什么问题？所以关键在哪里？关键在于如果我告诉你内卷是个假问题，接下来我们就不用去劝导各位来放弃内卷。我要的是谁能够做出这套分配体制决策的人怎么样？",
+        "zh": "你别卷嘛，人生有活法的，你去搞职业教育嘛。你大学副教授，别人搞职业教育，如果社会观念不先改变，如果高考的指挥棒不改变，如果分配体制不改变，你有什么资格让他别内卷？你有什么能力让他先走？谁敢呢？谁敢呢？问题不出在这儿。所以内卷是个假问题。为什么？因为内卷是表征，它是问题的症结。问题在哪儿？问题在分配体制之上。如果你把所有的眼光都放在内卷上，你就不会看到分配体制。有我还有一分多钟时间，我的天啊。分配体制上有什么问题？所以关键在哪里？关键在于如果我告诉你内卷是个假问题，接下来我们就不用去劝导各位来放弃内卷。我要的是谁能够做出这套分配体制决策的人怎么样？",
         "en": "Don't involute, there are ways to live, go into vocational education. You are a university associate professor, others go into vocational education—if social perceptions don't change first, if the college entrance exam baton doesn't change, if the distribution system doesn't change, what right do you have to tell them not to involute? What ability do you have to make them go first? Who dares? Who dares? The problem is not here. So involution is a false problem. Why? Because involution is a symptom, it is the crux of the problem. Where is the problem? The problem is in the distribution system. If you put all your focus on involution, you won't see the distribution system. I still have over a minute, my God. What problems are in the distribution system? So where is the key? The key is, if I tell you involution is a false problem, then next we don't need to persuade everyone to give up involution. What I want is for those who can make decisions about this distribution system to do what?"
       },
       {
@@ -523,8 +523,8 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:49",
-        "zh": "所以你知道女性这么凝视回去，它不成功。但是男人凝视女性为什么这么大的伤害呢？这里面有一个最大的问题，就是凝视啊，它不是审美静观，不是说今天这个在地点上看到这个女孩子长得很好看就行了，而是什么呢？这个女儿长得很好看，睡起来应该还是不错的；那个胸很大，摸一把还是不错的。你千万别觉得很邪恶，我在宿舍里面经常听到男性回去这么评价女性，你们自己想一想是不是经常这么。因为在这个过程中性是带有战友欲望的，所以为什么女性害怕？因为性是带有攻击行为的。所以男性在怎么凝视女性？你最好美，但是不能所有人觉得你美，不然你就是骚浪贱；你最好美，如果你不挑选我，",
-        "en": "So you know women's counter-gaze doesn't succeed. But why does the male gaze on women cause such harm? There's a biggest problem here: the gaze is not aesthetic contemplation—it's not just seeing a girl at a location today and thinking she's pretty. It's: this girl is pretty, she'd probably be good in bed; that one has big breasts, she'd be good to touch. Don't think it's evil—I often hear men in the dormitory evaluate women like this when they go back. Think about it, isn't it often like this? Because in this process, sex carries combat desire, so why are women afraid? Because sex carries aggressive behavior. So how do men gaze at women? You'd better be beautiful, but not everyone can think you're beautiful, otherwise you're a slut; you'd better be beautiful, and if you don't choose me,"
+        "zh": "所以你知道女性这么凝视回去，它不成功。但是男人凝视女性为什么这么大的伤害呢？这里面有一个最大的问题，就是凝视啊，它不是审美静观，不是说今天这个在地点上看到这个女孩子长得很好看就行了，而是什么呢？这个女儿长得很好看，睡起来应该还是不错的；那个胸很大，摸一把还是不错的。你千万别觉得很邪恶，我在宿舍里面经常听到男性回去这么评价女性，你们自己想一想是不是经常这么。因为在这个过程中性是带有占有欲望的，所以为什么女性害怕？因为性是带有攻击行为的。所以男性在怎么凝视女性？你最好美，但是不能所有人觉得你美，不然你就是骚浪贱；你最好美，如果你不挑选我，",
+        "en": "So you know women's counter-gaze doesn't succeed. But why does the male gaze on women cause such harm? There's a biggest problem here: the gaze is not aesthetic contemplation—it's not just seeing a girl at a location today and thinking she's pretty. It's: this girl is pretty, she'd probably be good in bed; that one has big breasts, she'd be good to touch. Don't think it's evil—I often hear men in the dormitory evaluate women like this when they go back. Think about it, isn't it often like this? Because in this process, sex carries possessive desire, so why are women afraid? Because sex carries aggressive behavior. So how do men gaze at women? You'd better be beautiful, but not everyone can think you're beautiful, otherwise you're a slut; you'd better be beautiful, and if you don't choose me,"
       },
       {
         "time": "02:36",
@@ -543,18 +543,18 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "03:34",
-        "zh": "你看在男性眼里面凝视是一个玩笑，是一个笑话，他生怕你不凝视，是注意力的争夺。可是在女性这里，那是生命不能承受至今的无法言说。这种事情你说出来，别人管你矫情；不说呢，我难受。我再次强调，我们八位辩手站在这里聊女性议题，一定要注意一个点：为什么我不倡导男性经常为女性发声？",
+        "zh": "你看在男性眼里面凝视是一个玩笑，是一个笑话，他生怕你不凝视，是注意力的争夺。可是在女性这里，那是生命不能承受之轻的无法言说。这种事情你说出来，别人管你矫情；不说呢，我难受。我再次强调，我们八位辩手站在这里聊女性议题，一定要注意一个点：为什么我不倡导男性经常为女性发声？",
         "en": "You see, in men's eyes the gaze is a joke, a laughing matter; he's afraid you won't gaze at him—it's a competition for attention. But for women, it's an unbearable lightness of life, an unspeakable thing. If you speak out about this, others call you melodramatic; if you don't, you suffer. I emphasize again, we eight debaters standing here discussing women's issues must pay attention to one point: why don't I advocate men frequently speaking for women?"
       },
       {
         "time": "03:55",
-        "zh": "因为你真正的做不到理解那些感受，很多时候是有相隔的，经验与经验之间有隔离的，那是一种偏见的隐形的暴力。第二件事情我来讲我们如何达到平权的进步。今天不是说我只用论对方不退步，很简单，你临时回去没有用。我经过最恶毒女性的评价就是这个女生，我送给我白送我都不娶。你告诉我你怎么临时回去？",
-        "en": "Because you truly cannot understand those feelings; often there is a gap, a separation between experiences—that is an invisible violence of prejudice. The second thing I'll discuss is how we achieve progress toward equality. Today it's not about me just arguing and the other side not backing down; simply put, your temporary reversal is useless. The most vicious evaluation of women I've encountered is: 'This girl, even if given to me for free, I wouldn't marry her.' Tell me, how do you temporarily gaze back?"
+        "zh": "因为你真正的做不到理解那些感受，很多时候是有相隔的，经验与经验之间有隔离的，那是一种偏见的隐形的暴力。第二件事情我来讲我们如何达到平权的进步。今天不是说我只用论对方不退步，很简单，你凝视回去没有用。我经过最恶毒女性的评价就是这个女生，我送给我白送我都不娶。你告诉我你怎么凝视回去？",
+        "en": "Because you truly cannot understand those feelings; often there is a gap, a separation between experiences—that is an invisible violence of prejudice. The second thing I'll discuss is how we achieve progress toward equality. Today it's not about me just arguing and the other side not backing down; simply put, your gazing back is useless. The most vicious evaluation of women I've encountered is: 'This girl, even if given to me for free, I wouldn't marry her.' Tell me, how do you temporarily gaze back?"
       },
       {
         "time": "04:19",
-        "zh": "你说我看你长成这样我还不嫁呢，临时回去了吧？有用吗？你觉得反击到位了吗？好，第二种情况怎么临时回去？我来看各种各样的资源，就你也配娶我？你给几个钱啊？你有彩礼吗？你看临时他的社会资源，对不对？临时他的人脉，临时他的地位，都不成功。为什么？这是一种自我物化，开始标价了。在这个过程中为什么不成功？",
-        "en": "You say, 'Looking at you like that, I wouldn't marry you either'—that's a temporary reversal, right? Is it useful? Do you think the counterattack is adequate? Okay, second situation: how to temporarily gaze back? I look at various resources—'You deserve to marry me? How much money do you give? Do you have bride price?' You see, temporarily targeting his social resources, right? Temporarily his connections, temporarily his status—none succeed. Why? This is a form of self-objectification, starting to put a price tag. Why doesn't it succeed in this process?"
+        "zh": "你说我看你长成这样我还不嫁呢，凝视回去了吧？有用吗？你觉得反击到位了吗？好，第二种情况怎么凝视回去？我来看各种各样的资源，就你也配娶我？你给几个钱啊？你有彩礼吗？你看凝视他的社会资源，对不对？凝视他的人脉，凝视他的地位，都不成功。为什么？这是一种自我物化，开始标价了。在这个过程中为什么不成功？",
+        "en": "You say, 'Looking at you like that, I wouldn't marry you either'—that's gazing back, right? Is it useful? Do you think the counterattack is adequate? Okay, second situation: how to temporarily gaze back? I look at various resources—'You deserve to marry me? How much money do you give? Do you have bride price?' You see, gazing at his social resources, right? Gazing at his connections, gazing at his status—none succeed. Why? This is a form of self-objectification, starting to put a price tag. Why doesn't it succeed in this process?"
       },
       {
         "time": "04:39",
@@ -715,7 +715,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       {
         "time": "03:08",
         "zh": "那么对于第一个部分的讨论，原因是因为什么呢？其实正方，我开始以为他不想聊危险性，后来我发现，其实第一个部分，在危险性的战场上面，反方前半场都被带着走了。因为正方压根就不用跟你比，进来就一个人，绿衣男，然后怎么怎么样，怎么怎么样，看起来危险系数也不大，也不大。那么这个时候由于它在这个地方，对吧，大家讲了，它是由一个性骚扰的过程受阻之后，然后很生气，演化成了一个暴力，然后旁观进行加注，然后完成了这样的一个理论。所以对于反方来说，我觉得整场的拆解基本上是没有的，因为基本上是在于就是有没有听到。当然我还是很欣赏你们的行为艺术，但是我对那个视频是有看了一下的，我认为那个声音是听得到的。",
-        "en": "So for the discussion of the first part, what's the reason? Actually, the proposition—I initially thought they didn't want to talk about danger, but later I found that in the first part, on the battlefield of danger, the opposition was led astray in the first half. Because the proposition doesn't need to compare with you: only one person comes in, the man in green, and then such and such, it seems the danger level isn't high, not high. So at this point, because of this, as everyone said, it was after a sexual harassment process was受阻, then he got angry, evolved into violence, then bystanders added fuel, and completed such a theory. So for the opposition, I think there was basically no dismantling throughout the debate, because it was basically about whether it was heard. Of course, I still appreciate your performance art, but I did watch that video, and I think the sound could be heard."
+        "en": "So for the discussion of the first part, what's the reason? Actually, the proposition—I initially thought they didn't want to talk about danger, but later I found that in the first part, on the battlefield of danger, the opposition was led astray in the first half. Because the proposition doesn't need to compare with you: only one person comes in, the man in green, and then such and such, it seems the danger level isn't high, not high. So at this point, because of this, as everyone said, it was after a sexual harassment process was blocked, then he got angry, evolved into violence, then bystanders added fuel, and completed such a theory. So for the opposition, I think there was basically no dismantling throughout the debate, because it was basically about whether it was heard. Of course, I still appreciate your performance art, but I did watch that video, and I think the sound could be heard."
       },
       {
         "time": "03:57",
@@ -891,7 +891,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:10",
-        "zh": "黄鹤路上有很多家饭店，只有这里是我的夜东京。人什么时候需要夜东京？我告诉你，就是在外部环境不好的时候，才更需要夜东京。一个艺人什么时候需要充电？是的，你在外部交往的过程中都可以遇到风险，所以我才更想回来。因为此心安处是无家。陈晓妍赛事部里面那碗泡饭，不管我是不是保总，他都会给我留住，这是我回来的意义。我今天在上面待了40分钟，有一个难得的独处时间，我真的很努力很努力地在想：我为什么回来打这样辩论赛？以及我为什么会喜欢辩论？",
+        "zh": "黄鹤路上有很多家饭店，只有这里是我的夜东京。人什么时候需要夜东京？我告诉你，就是在外部环境不好的时候，才更需要夜东京。一个艺人什么时候需要充电？是的，你在外部交往的过程中都可以遇到风险，所以我才更想回来。因为此心安处是吾家。陈晓妍赛事部里面那碗泡饭，不管我是不是保总，他都会给我留住，这是我回来的意义。我今天在上面待了40分钟，有一个难得的独处时间，我真的很努力很努力地在想：我为什么回来打这样辩论赛？以及我为什么会喜欢辩论？",
         "en": "There are many restaurants on Huanghe Road, but only this one is my Night Tokyo. When does a person need Night Tokyo? I tell you, it's when the external environment is bad that you need Night Tokyo even more. When does an artist need to recharge? Yes, you can encounter risks in the process of external interaction, so I want to come back even more. Because where the heart is at peace is home. That bowl of rice porridge in Chen Xiaoyan's events department—whether I am President Bao or not, he will keep it for me. This is the meaning of my return. I stayed up there for 40 minutes today, a rare moment of solitude, and I really, really tried hard to think: why did I come back to participate in this debate competition? And why do I like debate?"
       },
       {
@@ -901,7 +901,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "02:48",
-        "zh": "所以我经常想跟大家分享一件事情：评委在听东西的时候听什么？听工坊吗？不是，是听一颗少年心，是听你有没有真实的一颗心放在这个辩论的语言之下，放到这个辩论的修辞之下。我们以前组织过一个超辩联赛，全世界所有的辩论队的好的辩手基本上都聚集了过来。我很怀念那个时候，因为那个时候我有一支队伍，我和陈林月在一起，那个队伍就叫做少年心。少年心是总是诗。这就是为什么我会一次回到一次又一次回到这个浪漫的家园里面。",
+        "zh": "所以我经常想跟大家分享一件事情：评委在听东西的时候听什么？听工坊吗？不是，是听一颗少年心，是听你有没有真实的一颗心放在这个辩论的语言之下，放到这个辩论的修辞之下。我们以前组织过一个超辩联赛，全世界所有的辩论队的好的辩手基本上都聚集了过来。我很怀念那个时候，因为那个时候我有一支队伍，我和陈林月在一起，那个队伍就叫做少年心。少年心总是诗。这就是为什么我会一次回到一次又一次回到这个浪漫的家园里面。",
         "en": "So I often want to share one thing with everyone: what do judges listen to when they listen? Do they listen to workshops? No, they listen to a youthful heart. They listen to whether you have a genuine heart placed beneath the language of debate, beneath the rhetoric of debate. We once organized a Super Debate League, and basically all the good debaters from debate teams around the world gathered together. I really miss that time, because then I had a team, I was with Chen Linyue, and that team was called Youthful Heart. Youthful heart is always poetry. This is why I return again and again to this romantic homeland."
       },
       {
@@ -1010,7 +1010,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
     "segments": [
       {
         "time": "00:02",
-        "zh": "我尽量不让大家转钟啊然后呢我觉得这个辩题呢我觉得坦白来讲双方打的呢不值得我们花这么多时间点评但是呢因为我介于我坐在这呢大家有疑惑我还是要点评说一下这个辩题我先说我看到但不很多人吐槽这道题不好围绕着辩题可变性在我这呢",
+        "zh": "我尽量不让大家转钟啊然后呢我觉得这个辩题呢我觉得坦白来讲双方打的呢不值得我们花这么多时间点评但是呢因为我介于我坐在这呢大家有疑惑我还是要点评说一下这个辩题我先说我看到有很多人吐槽这道题不好围绕着辩题可变性在我这呢",
         "en": "I'll try not to let everyone stay up too late. Then, I think this motion—frankly speaking, the debate between both sides is not worth spending so much time commenting on. But since I'm sitting here and everyone has doubts, I still need to comment on this motion. Let me first say what I see—many people complain that this motion is not good, around the variability of the motion, in my view..."
       },
       {
@@ -1020,12 +1020,12 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "00:58",
-        "zh": "当然是一种比较常见的视角所以在我的判册里面会补证说我没有心正是因为你认为难打的吃方往往也是出彩的吃方这是因为辩论的真理只是在某一单一情景下的真理而同样的对待辩题还有一种语用学的视角是这个概念在实际层面在我们所探讨论的今天它是怎么得到接收的它是怎么被运用的",
+        "zh": "当然是一种比较常见的视角所以在我的判册里面会补证说我没有心正是因为你认为难打的吃方往往也是出彩的持方这是因为辩论的真理只是在某一单一情景下的真理而同样的对待辩题还有一种语用学的视角是这个概念在实际层面在我们所探讨论的今天它是怎么得到接收的它是怎么被运用的",
         "en": "Of course, that's a relatively common perspective. So in my judging criteria, I would add that I am not being unfair—precisely because the side you think is difficult to argue is often also the brilliant side. This is because the truth in debate is only truth in a single scenario. And similarly, there is a pragmatic perspective on the motion: how this concept is received and applied at the practical level in what we are discussing today."
       },
       {
         "time": "01:23",
-        "zh": "今天的反方走的就是这么一条路线我认为今天反方的立论跟我的思路跟我对这道遍题我自己的思路是差不多的感受但是你们对自己的立论的就是接收肯定是没有我对你们论的理解深刻的但我不会把我的补证放到我的评判里面去所以我的票是一定分走了的但是这个分走并不亏",
+        "zh": "今天的反方走的就是这么一条路线我认为今天反方的立论跟我的思路跟我对这道辩题我自己的思路是差不多的但是你们对自己的立论的就是接收肯定是没有我对你们论的理解深刻的但我不会把我的补证放到我的评判里面去所以我的票是一定分走了的但是这个分走并不亏",
         "en": "Today the opposition is taking exactly this route. I think the opposition's case today is similar to my own thinking, my own approach to this motion. But your reception of your own case is certainly not as deep as my understanding of your argument. However, I will not put my supplementary judgment into my evaluation. So my vote is definitely split, but this split is not a loss."
       },
       {
@@ -1050,7 +1050,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "03:21",
-        "zh": "亲密关系不是逻辑成立的是所有美好的倡导一旦掉入到现实生活当中都是一地鸡毛都是一地鸡毛所以当我在想要获得情绪价值的时候对方也想获得情绪价值的时候怎么办呢而我之所以说你们对自己的利润不深刻的原因是因为你们不停强调优先级什么叫优先级我认为本质上亲密关系优先级",
+        "zh": "亲密关系不是逻辑成立的是所有美好的倡导一旦掉入到现实生活当中都是一地鸡毛都是一地鸡毛所以当我在想要获得情绪价值的时候对方也想获得情绪价值的时候怎么办呢而我之所以说你们对自己的立论不深刻的原因是因为你们不停强调优先级什么叫优先级我认为本质上亲密关系优先级",
         "en": "Intimate relationships are not established by logic. All beautiful advocacies, once they fall into real life, become a mess—a complete mess. So when I want to obtain emotional value and the other person also wants to obtain emotional value, what do we do? And the reason I say you are not profound about your own argument is because you keep emphasizing priority. What is priority? I think essentially, the priority in intimate relationships..."
       },
       {
@@ -1075,7 +1075,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "05:13",
-        "zh": "好那造出来这个例子怎么解决呢造出来的例子解决方案在正方那里得到的回答是要学习要倾听要沟通我到后面听了再具体一点你跟我说的是什么呢三遍三遍跟我说的是你陪了我三点钟陪了我去看日出我在三点钟我下一次再陪你打游戏对吧如果亲密关系真这么好沟通那世界上就不应该起来矛盾了呀",
+        "zh": "好那造出来这个例子怎么解决呢造出来的例子解决方案在正方那里得到的回答是要学习要倾听要沟通我到后面听了再具体一点你跟我说的是什么呢三遍三遍跟我说的是你陪了我三点钟陪了我去看日出我在三点钟我下一次再陪你打游戏对吧如果亲密关系真这么好沟通那世界上就不应该有矛盾了呀",
         "en": "Okay, how to solve this fabricated example? The solution to the fabricated example from the proposition was: learn, listen, communicate. Later I heard something more specific. What did you tell me? Three times, three times you told me: you accompanied me at 3 o'clock to watch the sunrise, and next time at 3 o'clock I'll accompany you to play games, right? If intimate relationships were really so easy to communicate, then there shouldn't be conflicts in the world."
       },
       {
@@ -1090,7 +1090,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "06:31",
-        "zh": "可是你想一想所有的论证方法不同本质都是什么都是叙事因为单点来看逻辑非常容易拉平不是吗一个亲密关系辩题什么逻辑不能拉平啊你出一个点我出一个点你出一份实证资料我看过你的资料对冲一般变手打到这就OK了就没有什么进步了好的变手是在这个之上还能完成细节的刻画",
+        "zh": "可是你想一想所有的论证方法不同本质都是什么都是叙事因为单点来看逻辑非常容易拉平不是吗一个亲密关系辩题什么逻辑不能拉平啊你出一个点我出一个点你出一份实证资料我看过你的资料对冲一般辩手打到这就OK了就没有什么进步了好的辩手是在这个之上还能完成细节的刻画",
         "en": "But think about it—all different argumentation methods are essentially what? They are all narratives. Because from a single point, logic is very easy to level, isn't it? For an intimate relationship motion, what logic cannot be leveled? You bring up a point, I bring up a point; you bring empirical data, I've seen your data and counter it. An average debater reaches this point and it's OK—no further progress. A good debater can complete the depiction of details on top of this."
       },
       {
@@ -1100,12 +1100,12 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "07:20",
-        "zh": "可不可以呢你至少要给我一个你确实举了一个花儿与少年我以为你要举明场面是第二季结果你举的是第五季第五季的星之类和王安宇怎么能成为亲密关系的呢我实话实说我也录了点节目在台上录节目关系特别好的台下一般不联系所以我喜欢辩论赛因为辩论赛比较真诚台上台下都有联系",
+        "zh": "可不可以呢你至少要给我一个你确实举了一个花儿与少年我以为你要举明场面是第二季结果你举的是第五季第五季的辛芷蕾和王安宇怎么能成为亲密关系的呢我实话实说我也录了点节目在台上录节目关系特别好的台下一般不联系所以我喜欢辩论赛因为辩论赛比较真诚台上台下都有联系",
         "en": "Is that okay? At least give me one—you did give one: 'Divas Hit the Road.' I thought you were going to cite the famous scene from Season 2, but you cited Season 5. How can Xin Zhilei and Wang Anyu in Season 5 become an intimate relationship? To be honest, I've also recorded some shows. When recording shows on stage, those with particularly good relationships usually don't keep in touch off stage. That's why I like debate competitions—because debate is more sincere; there's connection both on and off stage."
       },
       {
         "time": "07:48",
-        "zh": "节目娱乐圈一般都不能用那个面上来看而是面上他俩也不说对吧所以所以我只能说啊我只能说我觉得我特别想正方到节变为止给我一个具体的例子因为为什么呢因为美好的理念都可以存在但你得证明它能实行不然一个非常完美的理念你推到最后千人千面我们学学的过程叫倾听",
+        "zh": "节目娱乐圈一般都不能用那个面上来看而是面上他俩也不说对吧所以所以我只能说啊我只能说我觉得我特别想正方到结辩为止给我一个具体的例子因为为什么呢因为美好的理念都可以存在但你得证明它能实行不然一个非常完美的理念你推到最后千人千面我们学学的过程叫倾听",
         "en": "In the entertainment industry, generally you can't judge by what's on the surface—and on the surface they don't even say it, right? So I can only say—I can only say I really want the proposition, until the closing statement, to give me a concrete example. Why? Because beautiful ideas can exist, but you have to prove they can be implemented. Otherwise, a very perfect idea pushed to the end becomes 'a thousand people, a thousand faces.' The process we learn is called listening."
       },
       {
@@ -1125,12 +1125,12 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "09:21",
-        "zh": "然后妈妈说你的饭做太行了你为什么要做这顿饭为什么会出现这样的场景三遍什么时候会出现这样的场景还是二遍什么时候会出现这样的场景还有第二个场景那一定是你说的你说我在表达我不喜欢我的丈母娘就是不喜欢你妈的时候我的表达是就是我可以带有情绪但那个情绪",
+        "zh": "然后妈妈说你的饭做太咸了为什么会出现这样的场景三遍什么时候会出现这样的场景还是二遍什么时候会出现这样的场景还有第二个场景那一定是你说的你说我在表达我不喜欢我的丈母娘就是不喜欢你妈的时候我的表达是就是我可以带有情绪但那个情绪",
         "en": "And then the mother says your cooking is too awful—why did you cook this meal? Why would such a scenario occur? Three times—when would such a scenario occur? Or twice—when would such a scenario occur? And the second scenario must be what you said: when I express that I don't like my mother-in-law—that is, I don't like your mom—my expression is that I can have emotions, but that emotion..."
       },
       {
         "time": "09:43",
-        "zh": "我不是冷静的说我不喜欢你妈而撒娇宝宝你妈妈让我好难受怎么你这么表达了对方就不会对你很介意就是这些情景真的都是你意造的你回去回忆一下这些话都是胡话真的是胡话就是绝对是乱七八糟的东西就是你稍微给我一个真实的情景什么叫面对真实什么叫面对真实就是其实我说的意思就是",
+        "zh": "我不是冷静的说我不喜欢你妈而撒娇宝宝你妈妈让我好难受怎么你这么表达了对方就不会对你很介意就是这些情景真的都是你臆造的你回去回忆一下这些话都是胡话真的是胡话就是绝对是乱七八糟的东西就是你稍微给我一个真实的情景什么叫面对真实什么叫面对真实就是其实我说的意思就是",
         "en": "I'm not calmly saying 'I don't like your mom,' but acting coquettishly: 'Baby, your mom makes me so uncomfortable.' How could expressing it this way make the other person not mind? These scenarios are really all fabricated by you. Go back and recall—these words are nonsense, really nonsense, absolutely messy stuff. Just give me a slightly real scenario. What does facing reality mean? What does facing reality mean? Actually, what I mean is..."
       },
       {
@@ -1140,12 +1140,12 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "10:30",
-        "zh": "你们要去面对而关系要走到深水区你去看再见爱人对吧我们职中学长节目关系要走到深水区就是你跨不跨不跨了过去那个深度关系能敞开聊的坎不然一段关系十几年可能都是同床异谋可能都是同床异谋所以我觉得这一点你们完全没讲我都在补证一点我觉得这个题其实还有一个往深度探讨的问题",
+        "zh": "你们要去面对而关系要走到深水区你去看再见爱人对吧我们职中学长节目关系要走到深水区就是你跨不跨不跨了过去那个深度关系能敞开聊的坎不然一段关系十几年可能都是同床异梦可能都是同床异梦所以我觉得这一点你们完全没讲我都在补证一点我觉得这个题其实还有一个往深度探讨的问题",
         "en": "You need to face it, and the relationship needs to go into deep water. Look at 'See You Again'—right? Our senior's show—the relationship needs to go into deep water: whether you can cross the threshold where the deep relationship can be openly discussed. Otherwise, a relationship of over a decade may be 'same bed, different dreams'—may be 'same bed, different dreams.' So I think you completely didn't talk about this point. I'm supplementing a bit. I think this motion actually has another issue worth exploring in depth."
       },
       {
         "time": "10:52",
-        "zh": "是当正方回应反方说我们其实就缺少很多直接的沟通因为我认为今天正方其实社会语境塑造的很好就是那个结构性的我们缺乏的那个部分塑造的很好那其实往下的时候反方给了一层回应反方的回应是说什么呢他说我们大概我们的习惯里面一直不缺乏就是中国人的代机里面不缺乏情绪沟通",
+        "zh": "是当正方回应反方说我们其实就缺少很多直接的沟通因为我认为今天正方其实社会语境塑造的很好就是那个结构性的我们缺乏的那个部分塑造的很好那其实往下的时候反方给了一层回应反方的回应是说什么呢他说我们大概我们的习惯里面一直不缺乏就是中国人的代际里面不缺乏情绪沟通",
         "en": "It's that when the proposition responded to the opposition, saying we actually lack a lot of direct communication—because I think today the proposition shaped the social context very well, that structural part we lack was shaped very well. Then when going deeper, the opposition gave a layer of response. What was the opposition's response? He said that in our habits, we probably have never lacked—that in Chinese people's generational connections, emotional communication is never lacking."
       },
       {
@@ -1175,7 +1175,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "13:07",
-        "zh": "而在正方那边我认为缺少一个明确的情景我为什么这么判我也最后交代一下我的判准因为我鼓励变手多做一步我永远鼓励多做一步这个我之前跟建标学长讨论过可能建标学长觉得说到这个份上在辩论赛是OK的我觉得不OK因为我觉得都2024年了我鼓励你做如果你做错了",
+        "zh": "而在正方那边我认为缺少一个明确的情景我为什么这么判我也最后交代一下我的判准因为我鼓励辩手多做一步我永远鼓励多做一步这个我之前跟建标学长讨论过可能建标学长觉得说到这个份上在辩论赛是OK的我觉得不OK因为我觉得都2024年了我鼓励你做如果你做错了",
         "en": "And on the proposition's side, I think there is a lack of a clear scenario. Why I judge this way—I will also finally explain my judging criteria: because I encourage debaters to go one step further. I always encourage going one step further. I discussed this with Senior Jianbiao before. Maybe Senior Jianbiao thinks that saying to this extent is OK in a debate competition. I don't think it's OK because I think it's already 2024. I encourage you to do it. If you do it wrong..."
       },
       {
@@ -1290,7 +1290,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
     "segments": [
       {
         "time": "00:04",
-        "zh": "我不是说我很厉害，是因为我们坚持的东西不同。你以为这个动作对于我来说是放弃吗？我在坚持什么？有人竞技辩论坚持赢，我坚持精彩和内容输出。我们坚持的标准不同，所以不用赞用我很潇洒。我们都有自己想要的东西。",
+        "zh": "我不是说我很厉害，是因为我们坚持的东西不同。你以为这个动作对于我来说是放弃吗？我在坚持什么？有人竞技辩论坚持赢，我坚持精彩和内容输出。我们坚持的标准不同，所以不用赞美我很潇洒。我们都有自己想要的东西。",
         "en": "I'm not saying I'm impressive; it's that what we persist in differs. Do you think this action is giving up for me? What am I persisting in? Some in competitive debate persist in winning; I persist in brilliance and content output. Our standards of persistence differ, so there's no need to praise me as being free and easy. We all have things we want."
       },
       {
@@ -1300,7 +1300,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "00:57",
-        "zh": "比去年更好？熟悉我的朋友一定知道，我是一个特别努力奋进、一步步往前走的人，我会为了自己一句话没有说好回去自责很久。可是去年因为一些事情，我的工作出现了一个职业发展的中断，那个时候我非常焦虑。对于这种优积主义，对于这种更好生活，我焦虑到每天睡不着觉。我要怎么办呢？",
+        "zh": "比去年更好？熟悉我的朋友一定知道，我是一个特别努力奋进、一步步往前走的人，我会为了自己一句话没有说好回去自责很久。可是去年因为一些事情，我的工作出现了一个职业发展的中断，那个时候我非常焦虑。对于这种优绩主义，对于这种更好生活，我焦虑到每天睡不着觉。我要怎么办呢？",
         "en": "Better than last year? Friends who know me well must know that I am someone who strives hard and moves forward step by step; I would go back and blame myself for a long time over one poorly phrased sentence. But last year, due to some things, my career development was interrupted. At that time I was extremely anxious. Over this perfectionism, over this better life, I was so anxious I couldn't sleep every day. What was I to do?"
       },
       {
@@ -1360,7 +1360,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "05:54",
-        "zh": "难道他们之前在接触这个专业的时候没有一个自然而然的水到渠上的声音告诉他这个东西不是你应该坚持的吗？你们有没有发现一件事：当全世界都在鼓励坚持的时候，说明这个世界真正在奖赏的是放弃。他们才需要鼓励坚持。用一个类比来讲，难认定你做了一件很高难度的事情，是这个世界现在对于坚持唯一的奖赏。",
+        "zh": "难道他们之前在接触这个专业的时候没有一个自然而然的水到渠成的声音告诉他这个东西不是你应该坚持的吗？你们有没有发现一件事：当全世界都在鼓励坚持的时候，说明这个世界真正在奖赏的是放弃。他们才需要鼓励坚持。用一个类比来讲，难认定你做了一件很高难度的事情，是这个世界现在对于坚持唯一的奖赏。",
         "en": "Did they not, when first encountering this profession, have a natural, spontaneous voice telling them this is not what you should persist in? Have you noticed one thing: when the whole world is encouraging persistence, it shows that what the world truly rewards is giving up. They are the ones who need encouragement to persist. By analogy, recognizing that you have done something very difficult is now the world's only reward for persistence."
       }
     ],
@@ -1469,7 +1469,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:00",
-        "zh": "就是说所以呢，我是觉得我没有想到你们最后不仅不走到福克，最后走的是珠希。就是你最后把所有关于人性当中的正当欲望成分基本产生出了一个下降的成分，就是下坠的成分。这里面我就说一下两个观感。其实高手过招胜负在什么呢？第一个细节诠释，第二个就是整体的策略。这个策略集中在正方。",
+        "zh": "就是说所以呢，我是觉得我没有想到你们最后不仅不走到福克，最后走的是朱熹。就是你最后把所有关于人性当中的正当欲望成分基本产生出了一个下降的成分，就是下坠的成分。这里面我就说一下两个观感。其实高手过招胜负在什么呢？第一个细节诠释，第二个就是整体的策略。这个策略集中在正方。",
         "en": "So, I didn't expect that in the end you not only didn't go to Foucault, but went to Zhu Xi. You basically turned all the legitimate desires in human nature into a downward component, a component of falling. Here I'll mention two observations. What determines victory when experts compete? First, detailed interpretation; second, overall strategy. This strategy is concentrated on the affirmative side."
       },
       {
@@ -1494,7 +1494,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "03:03",
-        "zh": "这个度本身它就不可以被定量，本身它就是个模态的变化。同样的邓立军的秘密之音，我认为正方接得很巧妙，因为你们的逻辑是邓立军合理化了，你们敢不敢论我们今天论节里面的极化合理化？对不对？但其实你看今天正方对于邓立军秘密之音的解释是社会意识形态和思想道德的流变，这就失之粗书。",
+        "zh": "这个度本身它就不可以被定量，本身它就是个模态的变化。同样的邓丽君的秘密之音，我认为正方接得很巧妙，因为你们的逻辑是邓立军合理化了，你们敢不敢论我们今天论节里面的极化合理化？对不对？但其实你看今天正方对于邓立军秘密之音的解释是社会意识形态和思想道德的流变，这就失之粗疏。",
         "en": "This degree itself cannot be quantified; it's a modal change. Similarly, Deng Lijun's 'Secret Voice,' I think the affirmative side handled it cleverly, because your logic is that Deng Lijun was rationalized—dare you argue the polarization rationalization in today's debate? Right? But actually, look at the affirmative side's explanation of Deng Lijun's 'Secret Voice' today: it's the evolution of social ideology and moral thought, which is too crude."
       },
       {
@@ -1504,8 +1504,8 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "03:48",
-        "zh": "那如果说我们再往下走，第二个部分关于商业模式的诠释上面，这就来到了我要给反方的建议。什么叫细节诠释？你看在商业模式上面，正方用了一个进酒令的例子，说是进商品，你们就是说是进内容进产品，没问题，两方逻辑都能对冲。但为什么最后判给了正方？这里我给反二做一个建议。当你在说",
-        "en": "If we go further, the second part is about the interpretation of business models, which brings me to my suggestions for the negative side. What is detailed interpretation? You see, on business models, the affirmative side used the example of the 'Prohibition Order,' saying it's about banning goods; you say it's about banning content and products—no problem, both logics can对冲. But why was it ultimately judged for the affirmative side? Here I'll give a suggestion to the second debater on the negative side. When you say"
+        "zh": "那如果说我们再往下走，第二个部分关于商业模式的诠释上面，这就来到了我要给反方的建议。什么叫细节诠释？你看在商业模式上面，正方用了一个禁酒令的例子，说是禁商品，你们就是说是进内容进产品，没问题，两方逻辑都能对冲。但为什么最后判给了正方？这里我给反二做一个建议。当你在说",
+        "en": "If we go further, the second part is about the interpretation of business models, which brings me to my suggestions for the negative side. What is detailed interpretation? You see, on business models, the affirmative side used the example of the 'Prohibition Order,' saying it's about banning goods; you say it's about banning content and products—no problem, both logics can offset each other. But why was it ultimately judged for the affirmative side? Here I'll give a suggestion to the second debater on the negative side. When you say"
       },
       {
         "time": "04:10",
@@ -1519,7 +1519,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "04:54",
-        "zh": "你是不是要进摆磁展？至少你们要在前面花一个陈词的小时间告诉我，为什么他在你的事与里面是类似于今天正方提出短视频的商业逻辑，这个是你们要矩阵的和阐释的。而这套逻辑不是用类比形成的，因为类比形成正方打得霸道一点，我可以说我们聊的不是一个东西，你不用管了。所以事实上",
+        "zh": "你是不是要进摆磁展？至少你们要在前面花一个陈词的小时间告诉我，为什么他在你的叙事里面是类似于今天正方提出短视频的商业逻辑，这个是你们要矩阵的和阐释的。而这套逻辑不是用类比形成的，因为类比形成正方打得霸道一点，我可以说我们聊的不是一个东西，你不用管了。所以事实上",
         "en": "Do you want to ban magnetic displays? At least you should spend a little time in your opening statement to tell me why, in your narrative, it's similar to the affirmative side's business logic of short videos—this is what you need to matrix and interpret. And this logic is not formed by analogy, because if it's formed by analogy, the affirmative side can play more domineeringly and say, 'We're not talking about the same thing, you don't need to care.' So in fact"
       },
       {
@@ -1664,7 +1664,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:01",
-        "zh": "什么叫怦然心动？什么叫一见钟情？什么叫除雀乌山不适云，碧海连天夜夜心？没有这种感性冲动，你是不可能真正成就一段关系的。所有的关系都始于冲动，都是那个恋爱脑的瞬间而已啊。而你们在一遍立论中提了一个非常重要的一本书，叫马尔库塞的《爱欲与文明》。如果你们顺着这个思路论证下去，它的本质其实是现代文明压抑了人的爱欲，及一种冲动的感性欲望，变成了马尔库塞另一本书当中提到的单向度的人。就这个逻辑。所以重点，你后面的论证都对，前提去哪儿了？你的现代社会、现代人、那个理性人、那个麻木不堪的人的勾勒去哪儿了？",
+        "zh": "什么叫怦然心动？什么叫一见钟情？什么叫除却巫山不是云，碧海青天夜夜心？没有这种感性冲动，你是不可能真正成就一段关系的。所有的关系都始于冲动，都是那个恋爱脑的瞬间而已啊。而你们在一遍立论中提了一个非常重要的一本书，叫马尔库塞的《爱欲与文明》。如果你们顺着这个思路论证下去，它的本质其实是现代文明压抑了人的爱欲，及一种冲动的感性欲望，变成了马尔库塞另一本书当中提到的单向度的人。就这个逻辑。所以重点，你后面的论证都对，前提去哪儿了？你的现代社会、现代人、那个理性人、那个麻木不堪的人的勾勒去哪儿了？",
         "en": "What is heart-fluttering? What is love at first sight? What is 'the solitary mountain beyond the clouds, the heart nightly at the azure sea'? Without this emotional impulse, you cannot truly achieve a relationship. All relationships begin with impulse—they are just that moment of 'love brain.' And in your first constructive speech, you mentioned a very important book: Marcuse's Eros and Civilization. If you follow that line of reasoning, its essence is that modern civilization represses human eros, turning impulsive emotional desire into what Marcuse calls one-dimensional man in another book. That's the logic. So the key point: your later arguments are all correct, but where is the premise? Where is your sketch of modern society, modern people, that rational person, that numb person?"
       },
       {
@@ -1835,7 +1835,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:10",
-        "zh": "各位，我帮各位梳理一下。首先第一从逻辑上来说，如果对方真的相信说超人对这个世界是有害的话，你就必须要证明一件事情就是怂人对这个世界是有意义的。你们想一想对方的所有的逻辑倒过来说，怂人让这个世界越来越好，人越弱越好控制，人越弱我们越不怕他发疯。一个智商为零的疯子轻轻松轻被搞定，对不对？所以对方的所有的观点最后推出一个结论：人类越弱世界越好。这就回到了对方最开始的一个问题所在，他们根本没弄明白一件事情。我再强调一遍，人类的福祉的增加跟人类社会的整体风险性的降低永远是矛盾的。",
+        "zh": "各位，我帮各位梳理一下。首先第一从逻辑上来说，如果对方真的相信说超人对这个世界是有害的话，你就必须要证明一件事情就是怂人对这个世界是有意义的。你们想一想对方的所有的逻辑倒过来说，怂人让这个世界越来越好，人越弱越好控制，人越弱我们越不怕他发疯。一个智商为零的疯子轻轻松松被搞定，对不对？所以对方的所有的观点最后推出一个结论：人类越弱世界越好。这就回到了对方最开始的一个问题所在，他们根本没弄明白一件事情。我再强调一遍，人类的福祉的增加跟人类社会的整体风险性的降低永远是矛盾的。",
         "en": "Ladies and gentlemen, let me sort this out for you. First, logically, if the opposing side truly believes Superman is harmful to the world, you must prove one thing: that cowardly people are meaningful to the world. Think about it—reverse all their logic: cowardly people make the world better and better; the weaker people are, the easier they are to control; the weaker people are, the less we fear them going mad. A madman with zero IQ is easily dealt with, right? So all their arguments ultimately lead to one conclusion: the weaker humanity is, the better the world is. This brings us back to their initial problem—they never understood one thing. Let me emphasize again: the increase in human welfare and the reduction of overall risk in human society are always in conflict."
       },
       {
@@ -1855,22 +1855,22 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "04:11",
-        "zh": "今天我们来看这个世界变得更好是变坏？对方老是说你们两个标准矛盾，这两个标准尺度不同。我们刚才一开始就说了，我们在人类社会和在世界两个维度都愿意展开讨论。在人类维度当中，超人的出现提供了科技出现的可能性，击落我们看到了未来加速的这种脚步。他对人类来讲在科技快速跃迁式的发展当中提到的注意是不可取代的，因为其他方面没有可取代的那个对象。而在世界的角度来讲，我们必须尊重进化术的方向，而超人的出现在物种意义上，他本身是进化的一步的跨越的飞升，这是双方已经达成的共识。所以即便到最后时刻，对方对于世界这个尺度上对于进化方向也没有展开。而我们刚才说了物种多样性，对方老说跟生物大爆炸相比，我们说的是41年的尺度，是个41年，所以这是一个微观宏观的尺度变化上的区别。",
+        "zh": "今天我们来看这个世界变得更好是变坏？对方老是说你们两个标准矛盾，这两个标准尺度不同。我们刚才一开始就说了，我们在人类社会和在世界两个维度都愿意展开讨论。在人类维度当中，超人的出现提供了科技出现的可能性，击落我们看到了未来加速的这种脚步。他对人类来讲在科技快速跃迁式的发展当中提到的作用是不可取代的，因为其他方面没有可取代的那个对象。而在世界的角度来讲，我们必须尊重进化术的方向，而超人的出现在物种意义上，他本身是进化的一步的跨越的飞升，这是双方已经达成的共识。所以即便到最后时刻，对方对于世界这个尺度上对于进化方向也没有展开。而我们刚才说了物种多样性，对方老说跟生物大爆炸相比，我们说的是41年的尺度，是个41年，所以这是一个微观宏观的尺度变化上的区别。",
         "en": "Today, are we looking at whether the world gets better or worse? The opposing side keeps saying our two standards are contradictory, but these are different scales. We said at the beginning that we are willing to debate on both dimensions: human society and the world. On the human dimension, Superman's emergence provides the possibility of technological breakthroughs; we see the accelerating pace of the future. For humanity, in the rapid leapfrog development of technology, his role is irreplaceable because there is no substitute in other aspects. On the world dimension, we must respect the direction of evolution, and Superman's emergence, in species terms, is itself a leap and ascent in evolution—this is a consensus both sides have reached. So even at the last moment, the opposing side has not elaborated on the direction of evolution on the world scale. And we just mentioned species diversity; the opposing side keeps comparing it to the biological explosion, but we are talking about a scale of 41 years—41 years—so this is a difference between micro and macro scales."
       },
       {
         "time": "05:00",
-        "zh": "时间已经到了，所以接下来对方可以论证一下对方的标准，就是不是只有秒哥可以一打四，我的对变也可以一打四。所以我跟你讲，没有必要研究秒哥，是因为研究了秒哥，我们所有人都变成了罗秒，但因为不研究罗秒，我才不会成为席瑞。而我相信罗淼乐于看到席瑞有自己的风格在这个舞台上，这才叫物种多样性。来，第二点，他们告诉我们什么呢？他们告诉我今天我们是在科学的范围内探讨，所有的超人也得有一个限度。限度是什么呢？就是你不光要有为人类做贡献的决心，而且你不能违背物理规律。我就奇怪了，我们拍超人电影的时候，哪件事情不违背物理规律？人类经常搞出一些自己都控制不了的事情，这件事情很难理解嘛？如果人类什么时候都能够自己控制，我们的社会还会出现这么多问题嘛？我们的问题从何而来就在于我们太自信了，我们觉得所有东西我们都可以把它限制住。而为什么对方今天加这么多限制你们想过没有？因为他们也意识到如果超人没有限制，这个世界会变得有多危险。所以他方不停要跟我们争夺定义、争夺限制，而他方今天恰恰暴露了他方的软弱，就是他们不敢有更进一步的想象力：当超人能力更大的时候我们会怎么样？",
+        "zh": "时间已经到了，所以接下来对方可以论证一下对方的标准，就是不是只有秒哥可以一打四，我的对辩也可以一打四。所以我跟你讲，没有必要研究秒哥，是因为研究了秒哥，我们所有人都变成了罗秒，但因为不研究罗秒，我才不会成为席瑞。而我相信罗淼乐于看到席瑞有自己的风格在这个舞台上，这才叫物种多样性。来，第二点，他们告诉我们什么呢？他们告诉我今天我们是在科学的范围内探讨，所有的超人也得有一个限度。限度是什么呢？就是你不光要有为人类做贡献的决心，而且你不能违背物理规律。我就奇怪了，我们拍超人电影的时候，哪件事情不违背物理规律？人类经常搞出一些自己都控制不了的事情，这件事情很难理解嘛？如果人类什么时候都能够自己控制，我们的社会还会出现这么多问题嘛？我们的问题从何而来就在于我们太自信了，我们觉得所有东西我们都可以把它限制住。而为什么对方今天加这么多限制你们想过没有？因为他们也意识到如果超人没有限制，这个世界会变得有多危险。所以他方不停要跟我们争夺定义、争夺限制，而他方今天恰恰暴露了他方的软弱，就是他们不敢有更进一步的想象力：当超人能力更大的时候我们会怎么样？",
         "en": "Time is up, so next the opposing side can argue their standard—that it's not only Brother Miao who can go one against four; my opponent can too. So let me tell you, there's no need to study Brother Miao, because if we study Brother Miao, we all become Luo Miao, but because we don't study Luo Miao, I won't become Xi Rui. And I believe Luo Miao is happy to see Xi Rui have his own style on this stage—that's what species diversity means. Now, second point, what did they tell us? They told us that today we are discussing within the scope of science, and all Supermen must have limits. What are the limits? Not only must you have the determination to contribute to humanity, but you also cannot violate physical laws. I find it strange—when we make Superman movies, which thing doesn't violate physical laws? Humans often create things they can't control themselves; is that hard to understand? If humans could always control everything, would our society still have so many problems? Where do our problems come from? They come from our overconfidence—we think we can limit everything. And why does the opposing side add so many restrictions today? Have you thought about it? Because they also realize how dangerous the world would become if Superman had no limits. So they keep fighting us over definitions and restrictions, and today they have exactly exposed their weakness: they dare not imagine further—what would happen when Superman's abilities are even greater?"
       },
       {
         "time": "06:08",
-        "zh": "他方谈科学研究，我不知道为什么我听到这个词特别不舒服。有什么东西生来就是供人类研究的吗？今天我们有一个超人，他诞生的意义不是为了维持正义，这已经是我想到最庸俗的论点，对方不谈。对方跟我谈的是供给科学研究。我听起来什么叫科学研究？我告诉你，研究就有主体，就有课题。当我主体在研究课题的时候，这件事情本身就不公平。因为我记得曾经有一位五大的辩手说过，人是目的不是工具。可是当你在把别人放到研究事业的时候，你再把它当工具，你并不是真的在希望这个世界变得更美好，而是在满足人类自己的私欲。到底谁才是人类的中心主义？这是对方今天犯的第三个错误。",
+        "zh": "他方谈科学研究，我不知道为什么我听到这个词特别不舒服。有什么东西生来就是供人类研究的吗？今天我们有一个超人，他诞生的意义不是为了维持正义，这已经是我想到最庸俗的论点，对方不谈。对方跟我谈的是供给科学研究。我听起来什么叫科学研究？我告诉你，研究就有主体，就有课题。当我主体在研究课题的时候，这件事情本身就不公平。因为我记得曾经有一位五大的辩手说过，人是目的不是工具。可是当你在把别人放到研究事业的时候，你在把它当工具，你并不是真的在希望这个世界变得更美好，而是在满足人类自己的私欲。到底谁才是人类的中心主义？这是对方今天犯的第三个错误。",
         "en": "They talk about scientific research—I don't know why hearing this term makes me particularly uncomfortable. Is there anything born to be studied by humans? Today we have a Superman; the meaning of his birth is not to maintain justice—that's already the most vulgar argument I can think of, and they don't discuss it. What they discuss with me is supplying scientific research. What does scientific research mean to me? Let me tell you, research implies a subject and an object. When I as the subject study the object, the matter itself is unfair. Because I remember a debater from the Five Universities once said: humans are ends, not tools. But when you put others into research, you are treating them as tools. You are not really hoping to make the world a better place; you are satisfying human selfish desires. Who exactly is the anthropocentrist here? This is the third mistake the opposing side has made today."
       },
       {
         "time": "06:47",
-        "zh": "第四个错误是什么呢？对方错误好多。对方第四个错误就是告诉我们说物种多样性的问题。他们说研究带来物种多样性，我觉得研究恰恰是抹杀了物种多样性。什么叫超级水道？超级水道的诞生让水道结构更加单一，让其他水道的生存空间近乎没有。这难道是真正的叫做激发了生物的多样性吗？好，对方点讲完了。我方点特别简单，我不想多赘述，我就只想说一个，就是我觉得吧，人应该是一个均衡的三角形。我刚才提出来了，这个三角形我给各位提一个模型，叫做什么呢？叫做能力，叫做道德，还要有智慧。你光有能力、光有道德，有可能好心办坏事，没智慧也不行。而你知道什么叫观念的水位？就是当你赋予一个人能力越强的时候，他必须同时抬高他道德的要求和他智慧的要求。而这三者只要缺一个，这个三角形就是不完整的，而这个世界就会发生危险。这个危险不来源于道德的好坏，它来源于极端，它来源于极端。如果你们想象不出一个超人可以在所有方面齐头并颈，那么这个社会就会出现一个极端的人。这不叫超人，这会很可怕。",
+        "zh": "第四个错误是什么呢？对方错误好多。对方第四个错误就是告诉我们说物种多样性的问题。他们说研究带来物种多样性，我觉得研究恰恰是抹杀了物种多样性。什么叫超级水稻？超级水稻的诞生让水稻结构更加单一，让其他水稻的生存空间近乎没有。这难道是真正的叫做激发了生物的多样性吗？好，对方点讲完了。我方点特别简单，我不想多赘述，我就只想说一个，就是我觉得吧，人应该是一个均衡的三角形。我刚才提出来了，这个三角形我给各位提一个模型，叫做什么呢？叫做能力，叫做道德，还要有智慧。你光有能力、光有道德，有可能好心办坏事，没智慧也不行。而你知道什么叫观念的水位？就是当你赋予一个人能力越强的时候，他必须同时抬高他道德的要求和他智慧的要求。而这三者只要缺一个，这个三角形就是不完整的，而这个世界就会发生危险。这个危险不来源于道德的好坏，它来源于极端，它来源于极端。如果你们想象不出一个超人可以在所有方面齐头并进，那么这个社会就会出现一个极端的人。这不叫超人，这会很可怕。",
         "en": "What is the fourth mistake? They have so many mistakes. Their fourth mistake is telling us about species diversity. They say research brings species diversity, but I think research actually erases species diversity. What is super rice? The birth of super rice makes the rice structure more uniform and leaves almost no living space for other rice varieties. Is this really called stimulating biodiversity? Okay, I've finished their points. Our points are very simple; I don't want to elaborate. I just want to say one thing: I think a person should be a balanced triangle. I just proposed this triangle—let me give you a model: ability, morality, and also wisdom. If you only have ability and morality, you might do bad things with good intentions; without wisdom, it won't work. And do you know what the water level of ideas means? It means when you give a person stronger abilities, you must simultaneously raise the requirements for their morality and wisdom. If any one of these three is missing, the triangle is incomplete, and the world will be in danger. This danger does not come from good or bad morality; it comes from extremity, it comes from extremity. If you cannot imagine a Superman who can advance evenly on all fronts, then society will produce an extreme person. That's not a Superman; that would be terrifying."
       },
       {
@@ -1885,7 +1885,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "09:42",
-        "zh": "最后我讲一个点，叫做超人恰恰不是人类自信的来源，它恰恰是对人力量的否定。因为当这个社会有超人的时候，我们忽略了我们真是身边的平凡人，每个平凡人也有自己的闪光点。对不起，我平凡人。因为我们发现人终其一身努力，也没有办法打破自己的上限。那个时候超人一下子可以解救海啸、解救地震，可是武警部队、消防官兵我们忽略了。而恰恰是平凡人，让我们看到了人身为人的本质性力量。",
+        "zh": "最后我讲一个点，叫做超人恰恰不是人类自信的来源，它恰恰是对人力量的否定。因为当这个社会有超人的时候，我们忽略了我们真是身边的平凡人，每个平凡人也有自己的闪光点。对不起，我是平凡人。因为我们发现人终其一生努力，也没有办法打破自己的上限。那个时候超人一下子可以解救海啸、解救地震，可是武警部队、消防官兵我们忽略了。而恰恰是平凡人，让我们看到了人身为人的本质性力量。",
         "en": "The last point I want to make is that Superman is precisely not the source of human confidence; it is precisely a denial of human power. Because when society has a Superman, we ignore the ordinary people truly around us—every ordinary person also has their own shining moments. Sorry, I am an ordinary person. Because we find that despite a lifetime of effort, people cannot break their own limits. At that time, Superman can instantly rescue tsunamis and earthquakes, but we ignore the armed police and firefighters. And it is precisely ordinary people who let us see the essential power of being human."
       }
     ],
@@ -2031,12 +2031,12 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "04:26",
-        "zh": "听起来一点也不像必需品。那再往上讲，就是您方觉得，就是一个东西，它可以不是人人皆有，甚至很少人都有，毕竟您方的爱情标准也蛮高的，对吧？但它也是必需品，哪怕很少人拥有，但它也是必需品，你同意吗？你说的拥有紫色的事情是恋爱关系吗？我方觉得每一个人都会拥有对于爱情这个概念的想象，是如社会建构的，所以他还是每个人都拥有。这是你一方只带那个对象不对。如果你觉得他对人类有价值，那他就是必需品的话，那我问你酒是不是必需品？",
+        "zh": "听起来一点也不像必需品。那再往上讲，就是您方觉得，就是一个东西，它可以不是人人皆有，甚至很少人都有，毕竟您方的爱情标准也蛮高的，对吧？但它也是必需品，哪怕很少人拥有，但它也是必需品，你同意吗？你说的拥有所指的事情是恋爱关系吗？我方觉得每一个人都会拥有对于爱情这个概念的想象，是如社会建构的，所以他还是每个人都拥有。这是你一方只带那个对象不对。如果你觉得他对人类有价值，那他就是必需品的话，那我问你酒是不是必需品？",
         "en": "It doesn't sound like a necessity at all. Let's go further: your side believes that something can be not possessed by everyone, even possessed by very few—after all, your standard for love is quite high, right? But it is still a necessity, even if few possess it, it is still a necessity. Do you agree? When you say possessing purple things, do you mean romantic relationships? We believe everyone possesses the imagination of the concept of love, as socially constructed, so it is still possessed by everyone. This is where your side's object is wrong. If you think that as long as it has value for humanity, it is a necessity, then I ask you: is alcohol a necessity?"
       },
       {
         "time": "04:59",
-        "zh": "酒可以确认人类这个群体的存在吗？你这类比不太对吧。哇，多少的先贤从酒中悟到，李白斗酒十百天，他的文化价值，他的心灵价值，酒是不是必需品？不是，你只是说酒这件事情它可以带来那些功利性的事情，但这跟我方所说的那一个，它可以构建你对于人类这个群体的凝聚，可以构建你对人类这个群体的尊严，我方不懂得可类。九文化也可以凝聚人类啊。你说的事情是在那个关系，人与人之间的那个，在具体微观情况当中的那个关系，但我方说的事情是在整体人类群体，在历史脉络洪流当中，我们是怎么确认彼此的存在，这层次应该不一样吧。",
+        "zh": "酒可以确认人类这个群体的存在吗？你这类比不太对吧。哇，多少的先贤从酒中悟到，李白斗酒诗百篇，他的文化价值，他的心灵价值，酒是不是必需品？不是，你只是说酒这件事情它可以带来那些功利性的事情，但这跟我方所说的那一个，它可以构建你对于人类这个群体的凝聚，可以构建你对人类这个群体的尊严，我方不懂得可类。九文化也可以凝聚人类啊。你说的事情是在那个关系，人与人之间的那个，在具体微观情况当中的那个关系，但我方说的事情是在整体人类群体，在历史脉络洪流当中，我们是怎么确认彼此的存在，这层次应该不一样吧。",
         "en": "Can alcohol confirm the existence of humanity as a group? Your analogy is not quite right. Wow, how many sages have realized from alcohol—Li Bai with a hundred poems from a gallon of wine—its cultural value, its spiritual value. Is alcohol a necessity? No, you're only saying that alcohol can bring those utilitarian things, but that's not the same as what we're saying: it can construct your cohesion towards humanity, construct your dignity towards humanity. We don't understand the analogy. Wine culture can also unite humanity. What you're talking about is that relationship between people, in specific micro-situations, but what we're talking about is in the overall human group, in the torrent of historical context, how we confirm each other's existence. The levels should be different, right?"
       },
       {
@@ -2151,7 +2151,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "00:47",
-        "zh": "第二，反方一直在要事实。那好，在这里我要重申一下我方观点：00后改变了职场。那么今天我要讨论的只有三件事：00后改变了职场的什么事实？00后改变了职场的规则。内卷大厂拼多多，最开始是996、007，为什么现在变成了加班需要申请？因为一个22岁的女生死在了凌晨一点下班的路上。二十二岁呀，花儿一样的年纪。没有人愿意加班工作，没有人愿意工作到猝死，甚至这位女生会发朋友圈歌颂公司，她说我未多多守边疆。但是她用她的生命改变了这个职场的规则，这个职场不再因为她而加班了。",
+        "zh": "第二，反方一直在要事实。那好，在这里我要重申一下我方观点：00后改变了职场。那么今天我要讨论的只有三件事：00后改变了职场的什么事实？00后改变了职场的规则。内卷大厂拼多多，最开始是996、007，为什么现在变成了加班需要申请？因为一个22岁的女生死在了凌晨一点下班的路上。二十二岁呀，花儿一样的年纪。没有人愿意加班工作，没有人愿意工作到猝死，甚至这位女生会发朋友圈歌颂公司，她说我为多多守边疆。但是她用她的生命改变了这个职场的规则，这个职场不再因为她而加班了。",
         "en": "Second, the negative side keeps asking for facts. Alright, here I will reiterate our position: the post-00s have changed the workplace. So today I will discuss only three things: what facts show that the post-00s changed the workplace? The post-00s changed workplace rules. In the involution of big companies like Pinduoduo, initially there was 996 and 007. Why has it now become that overtime requires application? Because a 22-year-old girl died on her way home from work at 1 a.m. Twenty-two years old, a flower-like age. No one is willing to work overtime, no one is willing to work to death, and even this girl would post on WeChat Moments praising the company. She said, 'I guard the frontier for Pinduoduo.' But she used her life to change the rules of this workplace. This workplace no longer requires overtime because of her."
       },
       {
@@ -2161,12 +2161,12 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "02:50",
-        "zh": "还有一封离职信特别特别网红，他说老板凶我，我就要辞职。那么试问，这位老板下次再凶别人的时候，会不会想起这位00后的这句话？他的态度会不会和缓一点？甚至他以后就不再凶这个人了。我们要知道，改变从来都不是一蹴而就的巨变，往往也是水滴石穿的渗透。均可见，嘉兴南湖之上，那一艘小小的红船在百年之后已经成长成了微微巨轮改变了世界。红船之上坐的是二十出头的年轻人。均可见天安门广场之上手摇红旗的也是二十岁出头的年轻人，他们拉开了五四运动的帷幕。",
+        "zh": "还有一封离职信特别特别网红，他说老板凶我，我就要辞职。那么试问，这位老板下次再凶别人的时候，会不会想起这位00后的这句话？他的态度会不会和缓一点？甚至他以后就不再凶这个人了。我们要知道，改变从来都不是一蹴而就的巨变，往往也是水滴石穿的渗透。君可见，嘉兴南湖之上，那一艘小小的红船在百年之后已经成长成了巍巍巨轮改变了世界。红船之上坐的是二十出头的年轻人。君可见天安门广场之上手摇红旗的也是二十岁出头的年轻人，他们拉开了五四运动的帷幕。",
         "en": "There is also a very viral resignation letter: he said, 'If the boss yells at me, I will resign.' So, will this boss think of this post-00s's words the next time he yells at someone? Will his attitude soften a bit? Or even stop yelling at this person altogether? We must know that change is never a sudden huge transformation; it is often a gradual, water-dripping-through-stone infiltration. It is evident that on the South Lake in Jiaxing, that small red boat has grown into a giant ship over a century and changed the world. On that red boat sat young people in their early twenties. It is also evident that on Tiananmen Square, those waving red flags were also young people in their early twenties; they opened the curtain of the May Fourth Movement."
       },
       {
         "time": "03:40",
-        "zh": "红旗叫我农奴己，黑手高悬霸主编。未有牺牲多壮志，赶叫日月唤新天。唤新天的就是这二十岁出头的00后啊，他们改变了世界。凭什么今天你告诉我，二十出头的00后，反方却看不见他们改变了职场？甚至有些时候，00后改变职场的时候，都不用那一页写满了字的离职信；00后改变职场的时候，往往用一张白纸就够了。",
+        "zh": "红旗卷起农奴戟，黑手高悬霸主鞭。为有牺牲多壮志，敢教日月换新天。唤新天的就是这二十岁出头的00后啊，他们改变了世界。凭什么今天你告诉我，二十出头的00后，反方却看不见他们改变了职场？甚至有些时候，00后改变职场的时候，都不用那一页写满了字的离职信；00后改变职场的时候，往往用一张白纸就够了。",
         "en": "The red flag calls me to rise as a slave, the black hand hangs high the tyrant's whip. Without sacrifice, there is no great ambition; we dare to call the sun and moon to renew the sky. The ones who renew the sky are these post-00s in their early twenties; they have changed the world. Why then do you tell me today that the negative side cannot see that the post-00s in their early twenties have changed the workplace? Sometimes, when the post-00s change the workplace, they don't even need a resignation letter filled with words; often, a blank sheet of paper is enough."
       }
     ],
@@ -2266,7 +2266,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
     "segments": [
       {
         "time": "00:09",
-        "zh": "很潇洒，对不对？这个指在我的辩论生涯里面思过无数次。我没有一次结辩是提前准备的，也没有一次结辩看过自己记录的东西。我不是说我很厉害，是因为我们坚持的东西不同。你以为这个动作对于我来说是放弃吗？我在坚持什么？有人竞技辩论坚持赢，我坚持精彩和内容输出。我们坚持的标准不同，所以不用赞用我很潇洒。我很潇洒，我们都有自己想要的东西，而且我特别清楚我怎么实现我想要的东西，这是我的优点。",
+        "zh": "很潇洒，对不对？这个动作在我的辩论生涯里面想过无数次。我没有一次结辩是提前准备的，也没有一次结辩看过自己记录的东西。我不是说我很厉害，是因为我们坚持的东西不同。你以为这个动作对于我来说是放弃吗？我在坚持什么？有人竞技辩论坚持赢，我坚持精彩和内容输出。我们坚持的标准不同，所以不用赞美我很潇洒。我很潇洒，我们都有自己想要的东西，而且我特别清楚我怎么实现我想要的东西，这是我的优点。",
         "en": "Very cool, right? I've thought about this gesture countless times in my debate career. I've never prepared a closing statement in advance, nor have I ever looked at my notes during one. I'm not saying I'm amazing; it's because what we persist in is different. Do you think this gesture means giving up? What am I persisting in? Some persist in winning competitive debates; I persist in brilliance and content output. Our standards of persistence differ, so you don't need to praise me as cool. I am cool—we all have what we want, and I know exactly how to achieve it. That's my strength."
       },
       {
@@ -2413,17 +2413,17 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:01",
-        "zh": "世界不是这么简单的生活是复杂的。你没有办法找到一个邪恶的本源，然后你自己声称我就是一个正义的人，我们去打败邪恶，这个世界就会迎来胜利。我们已经过了那个年代的想象了。因为对我们来说，世界是人与人之间的关系。我们刚才所提到的发展问题，所提到的环境问题，所提到的信仰问题、文化问题，哪一个不都是人与人之间的关系问题？而不是简单的把一个邪恶的事物给打败了，我们就最终迎来了胜利。",
+        "zh": "世界不是这么简单，生活是复杂的。你没有办法找到一个邪恶的本源，然后你自己声称我就是一个正义的人，我们去打败邪恶，这个世界就会迎来胜利。我们已经过了那个年代的想象了。因为对我们来说，世界是人与人之间的关系。我们刚才所提到的发展问题，所提到的环境问题，所提到的信仰问题、文化问题，哪一个不都是人与人之间的关系问题？而不是简单的把一个邪恶的事物给打败了，我们就最终迎来了胜利。",
         "en": "The world is not that simple; life is complex. You cannot find a source of evil and then claim, 'I am a righteous person, we will defeat evil, and the world will achieve victory.' We have passed that era of imagination. Because for us, the world is about relationships between people. The development issues, environmental issues, belief issues, and cultural issues we just mentioned—aren't they all issues of relationships between people? It's not simply defeating an evil thing and then we finally achieve victory."
       },
       {
         "time": "01:20",
-        "zh": "每个平凡人也有自己的闪光点。对不起，我平凡人，因为我们发现人终其一生努力也没有办法打破自己的上限。那个时候超人一下子可以解救海啸，解救地震，可是武警部队消防官兵我们忽略了。而恰恰是平凡人让我们看到了人身为人的本质性力量。就是我一直在想一个问题，我觉得什么时候对方把喜欢二字抬得这么有力量，以至于你告诉他任何的领域，他都告诉你只要你喜欢，你就能享受。可是我觉得你知道这个东西为什么学习不了？",
+        "zh": "每个平凡人也有自己的闪光点。对不起，我是平凡人，因为我们发现人终其一生努力也没有办法打破自己的上限。那个时候超人一下子可以解救海啸，解救地震，可是武警部队消防官兵我们忽略了。而恰恰是平凡人让我们看到了人身为人的本质性力量。就是我一直在想一个问题，我觉得什么时候对方把喜欢二字抬得这么有力量，以至于你告诉他任何的领域，他都告诉你只要你喜欢，你就能享受。可是我觉得你知道这个东西为什么学习不了？",
         "en": "Every ordinary person also has their own shining moments. Sorry, I am an ordinary person, because we find that despite a lifetime of effort, one cannot break through one's upper limit. At that time, a superman could instantly rescue a tsunami, rescue an earthquake, but we ignore the armed police and firefighters. It is precisely ordinary people who show us the essential power of being human. I have been thinking about a question: when did the opposing side elevate the word 'like' to such power that no matter what field you tell them, they say as long as you like it, you can enjoy it. But I think, do you know why this cannot be learned?"
       },
       {
         "time": "01:58",
-        "zh": "因为喜欢的东西不可以勉强。青云姐姐喜欢的东西不可以勉强，就是不是我偏要勉强喜欢就能喜欢来的。我觉得如果让人选择喜欢的工作并且为之奋斗一生，美不美好？很美好。但是他不能一个社会的倡导。因为我觉得当你得到一份喜欢的工作并且在享受的时候，你的态度应该是感激，你的态度应该是庆幸。",
+        "zh": "因为喜欢的东西不可以勉强。青云姐姐喜欢的东西不可以勉强，就是不是我偏要勉强喜欢就能喜欢来的。我觉得如果让人选择喜欢的工作并且为之奋斗一生，美不美好？很美好。但是他不能成为一个社会的倡导。因为我觉得当你得到一份喜欢的工作并且在享受的时候，你的态度应该是感激，你的态度应该是庆幸。",
         "en": "Because you cannot force what you like. Sister Qingyun, you cannot force what you like; it's not that I insist on forcing it and then I can like it. I think if people could choose a job they like and strive for it for a lifetime, is that beautiful? Very beautiful. But it cannot be a societal advocacy. Because I think when you get a job you like and are enjoying it, your attitude should be gratitude, your attitude should be feeling lucky."
       },
       {
@@ -2598,12 +2598,12 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "00:49",
-        "zh": "可是对于女人的评价都是如此的单一。所以你发现没，同样的凝视，为什么在女人身上你倒置以男人不可以实行？原因很简单，因为凝视的标准是在整个父权结构的背景下被设定的。各位，什么是平权？平权绝对不是女性严正父权制社会男性开出了老路，学会相互报复相互堕落，而是我们要走一条自己的新路。",
+        "zh": "可是对于女人的评价都是如此的单一。所以你发现没，同样的凝视，为什么在女人身上你倒置以男人不可以实行？原因很简单，因为凝视的标准是在整个父权结构的背景下被设定的。各位，什么是平权？平权绝对不是女性沿着父权制社会男性走出的老路，学会相互报复相互堕落，而是我们要走一条自己的新路。",
         "en": "But the evaluation of women is so one-dimensional. So you see, why is it that the same gaze, when applied to women, you reverse it and men can't implement it? The reason is simple: the standards of the gaze are set within the entire patriarchal structure. Everyone, what is equality? Equality is absolutely not women strictly following the old path men took in a patriarchal society, learning to retaliate and degrade each other, but rather we must walk a new path of our own."
       },
       {
         "time": "01:16",
-        "zh": "什么时候是新路？从终止互相伤害开始，从开错各动各动更多可能开始，从想一想提醒男性任何时候凝视都是不正常的开始。凝视不是看，在英文里面叫gaze，它是一种权力规训，从打破权力智库开始。因为我们的新城我们的前途我们的真途是新城大海，它绝对不是简单的你看我一眼或者我看你一眼这么简单。",
+        "zh": "什么时候是新路？从终止互相伤害开始，从开错各动各动更多可能开始，从想一想提醒男性任何时候凝视都是不正常的开始。凝视不是看，在英文里面叫gaze，它是一种权力规训，从打破权力桎梏开始。因为我们的星辰我们的前途我们的征途是星辰大海，它绝对不是简单的你看我一眼或者我看你一眼这么简单。",
         "en": "When is it a new path? It starts from ending mutual harm, from opening up more possibilities, from thinking and reminding men that the gaze is always abnormal. The gaze is not looking; in English it's called 'gaze,' it's a power discipline, starting from breaking the power think tank. Because our new city, our future, our true path is the new city and the sea, it's absolutely not as simple as you looking at me or me looking at you."
       },
       {
@@ -2618,12 +2618,12 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "02:29",
-        "zh": "对吧，能挣几个钱。对女性的评价主要是基于哪个方面啊？生理性方面，对不对？美不美。其实你再想一想，为什么这么分？傅玄之非常狡猾，他在这么分的过程中掌握资源的是谁啊？他逼着男性进步。我这里绝对不是冒犯各位男性，我知道男人生活很不容易，要达成这些标准也很不容易，因为他逼着男性必须掌握资源。",
-        "en": "Right, how much money you can earn. What is the evaluation of women mainly based on? Physical aspects, right? Beautiful or not. Actually, think again, why divide it this way? Fu Xuanzhi is very cunning. In this division, who controls resources? He forces men to progress. I'm absolutely not offending men here; I know men's lives are not easy, and meeting these standards is also not easy, because he forces men to must control resources."
+        "zh": "对吧，能挣几个钱。对女性的评价主要是基于哪个方面啊？生理性方面，对不对？美不美。其实你再想一想，为什么这么分？父权制非常狡猾，他在这么分的过程中掌握资源的是谁啊？他逼着男性进步。我这里绝对不是冒犯各位男性，我知道男人生活很不容易，要达成这些标准也很不容易，因为他逼着男性必须掌握资源。",
+        "en": "Right, how much money you can earn. What is the evaluation of women mainly based on? Physical aspects, right? Beautiful or not. Actually, think again, why divide it this way? The patriarchy is very cunning. In this division, who controls resources? He forces men to progress. I'm absolutely not offending men here; I know men's lives are not easy, and meeting these standards is also not easy, because he forces men to control resources."
       },
       {
         "time": "02:50",
-        "zh": "而女性要掌握资源只有一种方式，就是你长得足够美，你服务于男性审美，我在生理性上对你做出评价。所以凝视，凝视你女人用男人凝视女人的方法倒着凝视回去没有用，男性不在乎我长得美不美，光我有什么关系啊？你说那我凝视一下你的社会其他形态，没关系，你自信再不计怎么样呢？我比你懂得多嘛。",
+        "zh": "而女性要掌握资源只有一种方式，就是你长得足够美，你服务于男性审美，我在生理性上对你做出评价。所以凝视，凝视你女人用男人凝视女人的方法倒着凝视回去没有用，男性不在乎我长得美不美，跟我有什么关系啊？你说那我凝视一下你的社会其他形态，没关系，你自信再不计怎么样呢？我比你懂得多嘛。",
         "en": "And for women to control resources, there's only one way: you must be beautiful enough, you serve male aesthetics, and I evaluate you on physical aspects. So the gaze—if women use the method men gaze at women to gaze back, it's useless. Men don't care if I'm beautiful or not, what does it matter to me? You say then I'll gaze at your other social forms, it doesn't matter, you're confident no matter what? I know more than you do."
       },
       {
@@ -2633,8 +2633,8 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "03:40",
-        "zh": "那个胸很大，摸一把还是不错的。你千万别觉得很邪恶，我在宿舍里面经常听到男性回去这么评价女性，你们自己想一想是不是经常这么。因为在这个过程中性是带有战友欲望的，所以为什么女性害怕？因为性是带有攻击行为的。所以男性在怎么凝视女性？你最好美，但是不能所有人觉得你美，不然你就是骚浪贱。",
-        "en": "That chest is big, it'd be nice to touch. Don't think it's evil; I often hear men in the dormitory evaluate women like this. Think about it, isn't it often like this? Because in this process, sex carries comrade desire, so why are women afraid? Because sex carries aggressive behavior. So how do men gaze at women? You'd better be beautiful, but not everyone can think you're beautiful, otherwise you're a slut."
+        "zh": "那个胸很大，摸一把还是不错的。你千万别觉得很邪恶，我在宿舍里面经常听到男性回去这么评价女性，你们自己想一想是不是经常这么。因为在这个过程中性是带有占有欲望的，所以为什么女性害怕？因为性是带有攻击行为的。所以男性在怎么凝视女性？你最好美，但是不能所有人觉得你美，不然你就是骚浪贱。",
+        "en": "That chest is big, it'd be nice to touch. Don't think it's evil; I often hear men in the dormitory evaluate women like this. Think about it, isn't it often like this? Because in this process, sex carries possessive desire, so why are women afraid? Because sex carries aggressive behavior. So how do men gaze at women? You'd better be beautiful, but not everyone can think you're beautiful, otherwise you're a slut."
       },
       {
         "time": "04:02",
@@ -2653,17 +2653,17 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "05:09",
-        "zh": "是一个笑话。他生怕你不凝视，是注意力的争夺。可是在女性这里，那是生命不能承受至今的无法言说。这种事情你说出来别人管你矫情，不说呢我难受。我再次强调，我们八位辩手站在这里聊女性议题一定要注意一个点，为什么我不倡导男性经常为女性发声？因为你真正的做不到理解那些感受。",
+        "zh": "是一个笑话。他生怕你不凝视，是注意力的争夺。可是在女性这里，那是生命不能承受之重的无法言说。这种事情你说出来别人管你矫情，不说呢我难受。我再次强调，我们八位辩手站在这里聊女性议题一定要注意一个点，为什么我不倡导男性经常为女性发声？因为你真正的做不到理解那些感受。",
         "en": "It's a joke. He's afraid you won't gaze at him; it's a competition for attention. But for women, it's an unbearable, unspeakable burden. If you speak out, others say you're being melodramatic; if you don't, you suffer. I emphasize again, we eight debaters standing here discussing women's issues must pay attention to one point: why don't I advocate men often speaking for women? Because you truly cannot understand those feelings."
       },
       {
         "time": "05:30",
-        "zh": "很多时候是有相隔的，经验与经验之间有隔离的，那就是一种偏见的隐形的暴力。第二件事情我来讲我们如何达到平权的进步。今天不是说我只用论对方不退步，很简单，你临时回去没有用。我经过最恶毒女性的评价就是这个女生我送给我白送我都不娶。你告诉我你怎么临时回去？你说哼我看你长得这样，",
+        "zh": "很多时候是有相隔的，经验与经验之间有隔离的，那就是一种偏见的隐形的暴力。第二件事情我来讲我们如何达到平权的进步。今天不是说我只用论对方不退步，很简单，你凝视回去没有用。我经过最恶毒女性的评价就是这个女生我送给我白送我都不娶。你告诉我你怎么临时回去？你说哼我看你长得这样，",
         "en": "Many times there is a gap, there is isolation between experiences, and that is an invisible violence of prejudice. The second thing I'll talk about is how we achieve progress towards equality. Today it's not about just arguing that the other side won't back down; it's simple: your counter-gazing is useless. The most vicious evaluation of women I've heard is: 'This girl, even if given to me for free, I wouldn't marry her.' Tell me, how do you gaze back? You say, 'Hmph, look at how you look,'"
       },
       {
         "time": "05:53",
-        "zh": "我还不嫁呢。临时回去了吧？有用吗？你觉得反击到位了吗？好，第二种情况怎么临时回去？我来看各种各样的资源，就你也配娶我？你给几个钱啊？你有彩礼吗？你看，临时他的社会资源对不对？临时他的人脉，临时他的地位，都不成功。为什么？这是一种自我物化，开始标价了。在这个过程中为什么不成功？",
+        "zh": "我还不嫁呢。凝视回去了吧？有用吗？你觉得反击到位了吗？好，第二种情况怎么凝视回去？我来看各种各样的资源，就你也配娶我？你给几个钱啊？你有彩礼吗？你看，凝视他的社会资源对不对？凝视他的人脉，凝视他的地位，都不成功。为什么？这是一种自我物化，开始标价了。在这个过程中为什么不成功？",
         "en": "'I wouldn't marry you either.' You've gazed back, right? Is it useful? Do you think the counterattack is adequate? Okay, what about the second situation, how to gaze back? I'll look at various resources: 'You're worthy of marrying me? How much money do you give? Do you have bride price?' See, counter-gazing at his social resources, right? Counter-gazing at his connections, counter-gazing at his status—all unsuccessful. Why? This is a kind of self-objectification, starting to put a price tag. Why is it unsuccessful in this process?"
       },
       {
@@ -2744,8 +2744,8 @@ export const xiRuiTranscripts: DebateTranscript[] = [
     "slug": "2023-xi-highlights-3",
     "year": 2023,
     "title": {
-      "zh": "席瑞辩论名场面（1）",
-      "en": "Xi Rui's Classic Debate Moments (1)"
+      "zh": "席瑞辩论名场面（3）",
+      "en": "Xi Rui's Signature Debate Moments (3)"
     },
     "topic": {
       "zh": "道德审判与筛选机制",
@@ -2793,7 +2793,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:10",
-        "zh": "我们讨厌的人呢第三件事情我们来讲道德审判的正当性在来我刚才讲其实你们发现法律审判他为什么看中程序正义我刚才没讲得特别清楚因为公权力法庭审判它主要是公权力公权力在这个过程中如果你不稍加限制就有可能导致非常严重的后果所以辛普森案和法庭审判之间出现了问题",
+        "zh": "我们讨厌的人呢第三件事情我们来讲道德审判的正当性再来我刚才讲其实你们发现法律审判他为什么看中程序正义我刚才没讲得特别清楚因为公权力法庭审判它主要是公权力公权力在这个过程中如果你不稍加限制就有可能导致非常严重的后果所以辛普森案和法庭审判之间出现了问题",
         "en": "—people we hate? Third point: let's talk about the legitimacy of moral judgment. Just now I mentioned why legal trials emphasize procedural justice—I didn't explain it clearly enough. Because public power, court trials are mainly public power. In this process, if you don't restrict it a little, it may lead to very serious consequences. That's why problems arose between the Simpson case and court trials."
       },
       {
@@ -2803,7 +2803,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "02:00",
-        "zh": "里长中国古代有那个乡怨那个东西才更可怕所以孔子才说他说乡怨得之贼你知道为什么我们在说他是言论自由的一个部分是因为现代社会之所以把道德评判下放给每一个人他有一个基本预设是现代性的主体性原则叫做每一个人都应该有他自己的理智做出他认为的道德评判做出符合社会",
+        "zh": "里长中国古代有那个乡愿那个东西才更可怕所以孔子才说他说乡怨得之贼你知道为什么我们在说他是言论自由的一个部分是因为现代社会之所以把道德评判下放给每一个人他有一个基本预设是现代性的主体性原则叫做每一个人都应该有他自己的理智做出他认为的道德评判做出符合社会",
         "en": "—village heads. In ancient China there was that 'village resentment'—that thing was even more terrifying. That's why Confucius said, 'The thief of virtue is the village resentment.' Do you know why we say it is part of freedom of speech? Because modern society delegates moral judgment to everyone based on a basic presupposition: the principle of modern subjectivity—that every person should have their own reason to make the moral judgments they consider right, judgments that conform to social—"
       },
       {
@@ -2818,7 +2818,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "03:05",
-        "zh": "所有对你说你不掌握全貌就不能评论的人本质上都是不想让你说话本质上都是所以我说我们要敢欲做出道德评判还需要怎么样不断去修正道德评判而且这过程中一定会伴随着道德评判的翻转甚至我在这里可能会挑战一下评委常识其实罪与罚相配的这个观点也是一个现代性原则",
+        "zh": "所有对你说你不掌握全貌就不能评论的人本质上都是不想让你说话本质上都是所以我说我们要敢于做出道德评判还需要怎么样不断去修正道德评判而且这过程中一定会伴随着道德评判的翻转甚至我在这里可能会挑战一下评委常识其实罪与罚相配的这个观点也是一个现代性原则",
         "en": "—that everyone who tells you 'you can't comment without the whole picture' essentially doesn't want you to speak. Essentially. So I say we must dare to make moral judgments, and we need to constantly revise them. And this process will inevitably be accompanied by reversals of moral judgment. I might even challenge the judges' common sense here: actually, the idea that crime and punishment should match is also a modern principle."
       },
       {
@@ -2833,7 +2833,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "04:09",
-        "zh": "是我跟一个法学同学针对法学论点上的争议的时候在讨论这个争议的时候出现一个非常大的问题就是他说反正你也不懂法最后还是我们法学认人说了算我那天非常生气我说中华人民共和国的法律应该是中华人民共和国的人民说了算是服务于中华人民共和国的人民而不是服务于你们这群法学生的",
+        "zh": "是我跟一个法学同学针对法学论点上的争议的时候在讨论这个争议的时候出现一个非常大的问题就是他说反正你也不懂法最后还是我们法学人说了算我那天非常生气我说中华人民共和国的法律应该是中华人民共和国的人民说了算是服务于中华人民共和国的人民而不是服务于你们这群法学生的",
         "en": "—when I had a dispute with a law student over a legal argument, a huge problem arose: he said, 'Anyway, you don't understand law, so in the end we law people have the final say.' I was very angry that day. I said, the law of the People's Republic of China should be decided by the people of the People's Republic of China, serving the people of the People's Republic of China, not serving you law students—"
       },
       {
@@ -2848,7 +2848,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "05:11",
-        "zh": "今天对方所有讲的东西我觉得无非就是服务在规训和惩罚里面所说的对吧对这个世界的批判也不是我的问题不是老板的问题是系统的问题系统这个词非常有魔力就是你不知道是谁的问题那我问你然后呢崔阳说的对高考那道完新填空你用了绝大部分时间从九分上到十分没有意义",
+        "zh": "今天对方所有讲的东西我觉得无非就是服务在规训和惩罚里面所说的对吧对这个世界的批判也不是我的问题不是老板的问题是系统的问题系统这个词非常有魔力就是你不知道是谁的问题那我问你然后呢崔阳说的对高考那道完形填空你用了绝大部分时间从九分上到十分没有意义",
         "en": "—everything the opposing side said today, I think, is nothing but what is described in 'Discipline and Punish,' right? Criticism of this world is also not my problem—not the boss's problem, but the system's problem. The word 'system' is very magical: you don't know whose problem it is. Then I ask you: and then what? Cui Yang is right—for that fill-in-the-blank question in the college entrance exam, you spent most of your time going from nine points to ten points, which is meaningless."
       },
       {
@@ -2858,7 +2858,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "05:57",
-        "zh": "可是谁给你创造价值的资源和条件不好意思筛选你要先拿到那张入场券新国变就是这样的我见过很多变手很多人都想来启发说很多人都想站到新国变的舞台上说你给我一个三分钟很多人在淘汰敢言都恨不得要超时为什么人们太缺少舞台了没有人会觉得自己不是能为这个世界不能创造价值的",
+        "zh": "可是谁给你创造价值的资源和条件不好意思筛选你要先拿到那张入场券新国辩就是这样的我见过很多辩手很多人都想来启发说很多人都想站到新国变的舞台上说你给我一个三分钟很多人在淘汰敢言都恨不得要超时为什么人们太缺少舞台了没有人会觉得自己不是能为这个世界不能创造价值的",
         "en": "—but who gives you the resources and conditions to create value? Sorry, screening—you must first get that admission ticket. New National Debate is like this. I've seen many debaters, many people want to inspire, many people want to stand on the stage of New National Debate, saying 'give me three minutes.' Many people in the elimination round wish they could go overtime. Why? People lack stages too much. No one thinks they cannot create value for this world—"
       },
       {
@@ -2868,7 +2868,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "06:43",
-        "zh": "可是我问你不发展AI吗批判是没有出路的呀周老师我很期待听到您的解法第二件事情他们在阐释真问题和假问题上面有一个很大的问题我告诉你词语是什么词语代表的是世界观当你在诉说说内卷是一个真问题的时候接下来你的解决之道就特别简单你知道他的解决之道是什么",
+        "zh": "可是我问你不发展AI吗批判是没有出路的呀周老师我很期待听到您的解法第二件事情他们在阐释真问题和假问题上面有一个很大的问题我告诉你词语是什么词语代表的是世界观当你在诉说内卷是一个真问题的时候接下来你的解决之道就特别简单你知道他的解决之道是什么",
         "en": "—but I ask you, not develop AI? Criticism has no way out. Teacher Zhou, I look forward to hearing your solution. Second point: they have a big problem in explaining true and false problems. I tell you, what are words? Words represent worldviews. When you complain that involution is a real problem, then your solution is particularly simple. Do you know what their solution is?"
       }
     ],
@@ -3323,7 +3323,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       {
         "time": "00:00",
         "zh": "高处不胜寒，我坐这儿我才感觉到好冷，比线下还冷，下面还冷。我先说两个观感层面的事情。我觉得这场比赛有推进、有对话，而且现场都是基于双方开出的例子在做全试与反全试，这是优点，所以听起来让人感觉很好，有对话感。但是会发现这个辩题到教练指导了、完了之后的一轮发言还有推进，到自由辩和结辩基本就属于重复了。这个推进的不靠前，就是没有办法往下推进是一个遗憾。就是我认为双方辩手的素养是完全足够的，那只能证明一件事情：就是要么在理论层面上出现了停滞，要么在经验层面上不够了。",
-        "en": "It's cold at the top—only sitting here do I feel how cold it is, colder than offline, even colder below. Let me first talk about two observations. I think this match had advancement and dialogue, and the现场 was all based on examples offered by both sides, doing full-testing and counter-testing—that's a strength, so it sounded good and felt dialogic. But you'll notice that after the coach's guidance and the first round of speeches, there was still advancement; by the free debate and closing statements, it was basically repetition. The advancement didn't come early enough—the inability to push further is a pity. I think the debaters' competence on both sides is fully sufficient, so that can only prove one thing: either there was stagnation at the theoretical level, or there was insufficient experience."
+        "en": "It's cold at the top—only sitting here do I feel how cold it is, colder than offline, even colder below. Let me first talk about two observations. I think this match had advancement and dialogue, and the live scene was all based on examples offered by both sides, doing full-testing and counter-testing—that's a strength, so it sounded good and felt dialogic. But you'll notice that after the coach's guidance and the first round of speeches, there was still advancement; by the free debate and closing statements, it was basically repetition. The advancement didn't come early enough—the inability to push further is a pity. I think the debaters' competence on both sides is fully sufficient, so that can only prove one thing: either there was stagnation at the theoretical level, or there was insufficient experience."
       },
       {
         "time": "00:43",
@@ -3338,26 +3338,26 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       {
         "time": "02:10",
         "zh": "我先说一个直接的观感，但是好的部分也很好。然后我们比较一下，其实正方跟反方有很多理论上是直接对上了东西。正方第一个论点其实就是讲有认可才有动力，有动力就有认可，所以可以不断前进，在这个过程中有不断满足的快乐。反方对于这个部分有几重挑战。第一个挑战就是陈颖用这个澳门赌博21点的例子，虽然我没玩过，但我大概能猜到。然后正方呢，就是回应是陈颖是陈颖的问题，极端是极端的问题，不是我这件事情本身的问题。那反方在这一点上有没有给出更详尽的挑战呢？有的。他说我们现在就是要比较，谁更能够带来一个人深陷其中的问题，即便是极端的问题，那么到底何者更容易促进极端？比如说我追求完谢宇学长的卡片，我追不追求职中学长的卡片？追求完职中的还有其他人的。我认为这个是说服了我的。正方没打了，这个是很明显的一个攻防，后面没推进下去了，我不知道原因何在，还是你们只准备用切割这种方式来完成这一部分的防守。",
-        "en": "Let me give a direct observation, but the good parts were also very good. Then let's compare: actually, the affirmative and negative had many theoretical points that directly clashed. The affirmative's first argument was essentially that recognition brings motivation, motivation brings recognition, so one can keep advancing, and in this process there is the joy of continuous satisfaction. The negative had several challenges to this. The first challenge was Chen Ying's example of Macau gambling at 21 points—though I haven't played, I can roughly guess. The affirmative responded that Chen Ying's issue is Chen Ying's problem, extremity is extremity's problem, not the problem of the thing itself. Did the negative give a more detailed challenge on this point? Yes. He said we now need to compare who is more likely to bring about a person's deep immersion, even extreme problems—so which is more likely to promote extremity? For example, after I pursue Senior Xie Yu's card, do I pursue Senior Zhi Zhong's card? After Zhi Zhong's, there are others'. I think this persuaded me. The affirmative didn't fight back; this was an obvious attack and defense, and it wasn't pushed further. I don't know why—or did you only prepare to use切割 (cutting) to complete this part of the defense?"
+        "en": "Let me give a direct observation, but the good parts were also very good. Then let's compare: actually, the affirmative and negative had many theoretical points that directly clashed. The affirmative's first argument was essentially that recognition brings motivation, motivation brings recognition, so one can keep advancing, and in this process there is the joy of continuous satisfaction. The negative had several challenges to this. The first challenge was Chen Ying's example of Macau gambling at 21 points—though I haven't played, I can roughly guess. The affirmative responded that Chen Ying's issue is Chen Ying's problem, extremity is extremity's problem, not the problem of the thing itself. Did the negative give a more detailed challenge on this point? Yes. He said we now need to compare who is more likely to bring about a person's deep immersion, even extreme problems—so which is more likely to promote extremity? For example, after I pursue Senior Xie Yu's card, do I pursue Senior Zhi Zhong's card? After Zhi Zhong's, there are others'. I think this persuaded me. The affirmative didn't fight back; this was an obvious attack and defense, and it wasn't pushed further. I don't know why—or did you only prepare to use cutting to complete this part of the defense?"
       },
       {
         "time": "03:12",
-        "zh": "那么第二个部分就是否定，就是反方很敏锐地说，你举的都是好例子，但是不是所有人都像谢宇一样是个好人，对吧？我们的裁判标准里面有很多，有很多奇奇怪怪的标准，有发色的标准、有着装的标准，那怎么办呢？你没被打击过，对吧？你要被打击过怎么办？好，那这个问题回应了之后，郑芳的二辩的回应是，所以我们号召大家都要成为善良的人。这个回应是不成立的，这个回应是不成立的。这个回应不成立第一来源于它不可行，第二件事情来源于就是这也不应该是郑芳的价值立场。因为说白了，其实正方在这个时候恰恰应该把社会面给凸显出来，就是要有好的有坏的都有评价，社会评价才有意义。如果社会评价单一化是件多么恐怖的事情。社会评价至于自我评价的一个最大不同就在于你能听到相反的声音。尽管这里面一定会有鱼龙混杂的，一定会有这个不好的声音，但是社会评价的要义就在于它要让你在不停地遇到好人和坏人当中去磨砺。所以他跟你的三辩的论才能对上。",
+        "zh": "那么第二个部分就是否定，就是反方很敏锐地说，你举的都是好例子，但是不是所有人都像谢宇一样是个好人，对吧？我们的裁判标准里面有很多，有很多奇奇怪怪的标准，有发色的标准、有着装的标准，那怎么办呢？你没被打击过，对吧？你要被打击过怎么办？好，那这个问题回应了之后，正方的二辩的回应是，所以我们号召大家都要成为善良的人。这个回应是不成立的，这个回应是不成立的。这个回应不成立第一来源于它不可行，第二件事情来源于就是这也不应该是正方的价值立场。因为说白了，其实正方在这个时候恰恰应该把社会面给凸显出来，就是要有好的有坏的都有评价，社会评价才有意义。如果社会评价单一化是件多么恐怖的事情。社会评价至于自我评价的一个最大不同就在于你能听到相反的声音。尽管这里面一定会有鱼龙混杂的，一定会有这个不好的声音，但是社会评价的要义就在于它要让你在不停地遇到好人和坏人当中去磨砺。所以他跟你的三辩的论才能对上。",
         "en": "The second part is negation: the negative keenly pointed out that all your examples are good ones, but not everyone is a good person like Xie Yu, right? Our judging criteria include many strange standards—hair color standards, dress code standards—so what then? You haven't been struck down, right? What if you have been? Well, after this question was addressed, the affirmative's second debater responded: so we call on everyone to become kind people. This response doesn't hold; it doesn't hold. It fails first because it's unfeasible, and second because it shouldn't be the affirmative's value stance. To put it plainly, the affirmative at this moment should precisely highlight the social dimension—there must be both good and bad evaluations for social evaluation to be meaningful. How terrifying it would be if social evaluation were monolithic. The biggest difference between social evaluation and self-evaluation is that you can hear opposing voices. Although there will surely be a mix of good and bad, surely there will be unpleasant voices, the essence of social evaluation is that it makes you temper yourself by constantly encountering good and bad people. Only then does it connect with your third debater's argument."
       },
       {
         "time": "04:25",
-        "zh": "自我为什么不空洞？就是因为你好的坏的都吸纳过。英雄在找到自我的这个旅程当中，当然不是只有好的，一路遇贵人，你的自我也没有成长起来。那是贵人帮助人，那是你命运好、运气好，不是你的自我够强大。英雄要成为英雄，一定有一个反派，一定要遇到很多很多不好的评委，才能珍惜打到国际赛的机会，对不对？这是一个跟你二三辩完全连起来的一个叙事方式，但是你们没做。所以再有了第三重一个延伸的小工坊正方延伸的关于消解。如果所有人都像就退一步讲，如果所有人都像谢宇学长一样，都写好的那怎么办呢？那也消解了好与坏的意义。然后正方二辩的最后回应还是落到了不会它会量身定制、因材施教。但如果因材施教都是好的，说明还是回到了第二重工坊的问题。那么这个部分我认为正方是有欠缺的。",
+        "zh": "自我为什么不空洞？就是因为你好的坏的都吸纳过。英雄在找到自我的这个旅程当中，当然不是只有好的，一路遇贵人，你的自我也没有成长起来。那是贵人帮助人，那是你命运好、运气好，不是你的自我够强大。英雄要成为英雄，一定有一个反派，一定要遇到很多很多不好的评委，才能珍惜打到国际赛的机会，对不对？这是一个跟你二三辩完全连起来的一个叙事方式，但是你们没做。所以再有了第三重一个延伸的小工坊正方延伸的关于消解。如果所有人都像就退一步讲，如果所有人都像谢宇学长一样，都写好的那怎么办呢？那也消解了好与坏的意义。然后正方二辩的最后回应还是落到了不会它会量身定制、因材施教。但如果因材施教都是好的，说明还是回到了第二重攻防的问题。那么这个部分我认为正方是有欠缺的。",
         "en": "Why isn't the self empty? Because you've absorbed both good and bad. In the hero's journey to find the self, of course it's not only good—meeting benefactors all the way, your self wouldn't grow either. That's benefactors helping you; that's your good fate, your good luck, not your self being strong enough. For a hero to become a hero, there must be a villain; you must encounter many, many bad judges to cherish the chance to compete internationally, right? This is a narrative that fully connects with your second and third debaters, but you didn't do it. So there was a third extension—a small workshop the affirmative extended about dissolution. If everyone, just hypothetically, if everyone were like Senior Xie Yu and wrote good comments, what then? That would also dissolve the meaning of good and bad. Then the affirmative's second debater's final response still landed on: no, it will be tailored and individualized. But if individualized teaching is all good, that returns to the second workshop's problem. So in this part I think the affirmative was lacking."
       },
       {
         "time": "05:21",
-        "zh": "但为什么我做票落到正方？是因为在个人层面上的比较我认为打平，因为反方也有一个很大的欠缺。反方说的是不稳定，这个相当有意思。到底是人的自我更不稳定，还是源于外部的社会评价更不稳定？这种不稳定性的诠释是由反方开出的立论，但我认为反方没有做到很好的诠释。这个是一个，因为这是一个很有趣值得琢磨的问题。郑芳也非常大胆地在前半场就给予了挑战，就是人会自我怀疑，人不光还自我怀疑，还会自我变动，还会自我矛盾，这就是双标的来源，对吧？人是一个特别复杂的过程。外界的标准里面，他一定遵从着某种社会范式，就是底下坐着三位评委，不是完全依照自我来的，他们至少要符合一下辩论裁判的一些基本规范和标准。但是自我是一个很晦暗的东西，有时候你自己做出抉择也不见得。当然这部分我并不认为正方诠释得很好，但是是因为这个论点是反方开的，那这个论点是你反方该有的论证义务。所以双方在这个地方的争议是一个我觉得比较有意思的问题。那么我认为反方在这一部分关于稳定的叙述上面并没有足够达成。",
+        "zh": "但为什么我做票落到正方？是因为在个人层面上的比较我认为打平，因为反方也有一个很大的欠缺。反方说的是不稳定，这个相当有意思。到底是人的自我更不稳定，还是源于外部的社会评价更不稳定？这种不稳定性的诠释是由反方开出的立论，但我认为反方没有做到很好的诠释。这个是一个，因为这是一个很有趣值得琢磨的问题。正方也非常大胆地在前半场就给予了挑战，就是人会自我怀疑，人不光还自我怀疑，还会自我变动，还会自我矛盾，这就是双标的来源，对吧？人是一个特别复杂的过程。外界的标准里面，他一定遵从着某种社会范式，就是底下坐着三位评委，不是完全依照自我来的，他们至少要符合一下辩论裁判的一些基本规范和标准。但是自我是一个很晦暗的东西，有时候你自己做出抉择也不见得。当然这部分我并不认为正方诠释得很好，但是是因为这个论点是反方开的，那这个论点是你反方该有的论证义务。所以双方在这个地方的争议是一个我觉得比较有意思的问题。那么我认为反方在这一部分关于稳定的叙述上面并没有足够达成。",
         "en": "But why did my ballot go to the affirmative? Because on the personal level, I think the comparison was a tie, since the negative also had a big deficiency. The negative talked about instability—this is quite interesting. Is it the person's self that is more unstable, or is it the external social evaluation that is more unstable? This interpretation of instability was opened by the negative's case, but I think the negative didn't interpret it well. This is one—because it's a very interesting question worth pondering. The affirmative also boldly challenged in the first half: people self-doubt; not only do they self-doubt, they also self-change and self-contradict—that's the source of double standards, right? A person is a very complex process. External standards must follow some social paradigm—the three judges sitting below aren't acting entirely on their own; they must at least conform to some basic norms and standards of debate judging. But the self is a very obscure thing; sometimes even your own choices aren't reliable. Of course, I don't think the affirmative interpreted this part very well, but because this argument was opened by the negative, it's the negative's burden of proof. So the dispute here is a rather interesting question, I think. And I believe the negative did not sufficiently achieve the narrative about stability in this part."
       },
       {
         "time": "06:36",
-        "zh": "那当然了，正方还给出了第二重，当然也是质询前半段打的，就是稳定不代表快乐，有时候不稳定也意味着惊喜。这当然只是某一个环节的发挥，但是就止不于此了。所以这场比赛有很多可以延伸的东西。个人层面就到这了。其实我认为这个地方有一个很深度的探讨，就是关于你认为何者能体现出来的控制性强，并不代表自我对自我享有着绝对控制。你想反方今天有一句攻防说，我可以控制我自己的热爱。既然是热爱它怎么有可能得到控制呢？对吧？一定冲破了理性。那第二件事情就是我认为今天我叛这场比赛的核心是关于社会层面的争议上面。社会层面的争议上面的探讨非常精彩，它有来有回，我认为它至少有两步。郑芳今天说的是社会邻居共识，有了各种各样的价值理念，反方说的是我自身要有创造和满足。那么这个时候的郑芳其实率先挑战了一下反方，他说的话意思挑扩的不是很明确在前半场，但大概有了这个意思，意思是你自我的评价从何而来的？就是从何而来的。当然他前面扣了一顶帽子，这里我也想说一下下。",
+        "zh": "那当然了，正方还给出了第二重，当然也是质询前半段打的，就是稳定不代表快乐，有时候不稳定也意味着惊喜。这当然只是某一个环节的发挥，但是就止不于此了。所以这场比赛有很多可以延伸的东西。个人层面就到这了。其实我认为这个地方有一个很深度的探讨，就是关于你认为何者能体现出来的控制性强，并不代表自我对自我享有着绝对控制。你想反方今天有一句攻防说，我可以控制我自己的热爱。既然是热爱它怎么有可能得到控制呢？对吧？一定冲破了理性。那第二件事情就是我认为今天我判这场比赛的核心是关于社会层面的争议上面。社会层面的争议上面的探讨非常精彩，它有来有回，我认为它至少有两步。郑芳今天说的是社会邻居共识，有了各种各样的价值理念，反方说的是我自身要有创造和满足。那么这个时候的正方其实率先挑战了一下反方，他说的话意思挑扩的不是很明确在前半场，但大概有了这个意思，意思是你自我的评价从何而来的？就是从何而来的。当然他前面扣了一顶帽子，这里我也想说一下下。",
         "en": "Of course, the affirmative also offered a second layer, also from the first half of the cross-examination: stability doesn't mean happiness; sometimes instability also means surprise. This was of course just a play in one segment, but it stopped there. So this match had many things that could be extended. The personal level ends here. Actually, I think there's a deep discussion here: about which you think shows stronger control—but that doesn't mean the self has absolute control over itself. Consider the negative's attack today: I can control my own passion. But if it's passion, how can it be controlled? Right? It must break through rationality. The second thing is that I think the core of my ballot in this match is about the dispute at the social level. The discussion at the social level was very exciting, with back-and-forth. I think it had at least two steps. The affirmative today talked about social neighbor consensus, with various value concepts; the negative talked about having one's own creation and satisfaction. At this time, the affirmative actually took the lead in challenging the negative—his words weren't very clear in the first half, but roughly had this meaning: where does your self-evaluation come from? Just where does it come from? Of course, he put a label on it earlier, and I want to mention this too."
       },
       {
@@ -3372,7 +3372,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "10:22",
-        "zh": "那么就接下来是围绕这两重方式的讨论。两重方式的讨论上面，我认为反方有没有完成快乐的论证、更不快乐的论证呢？没有。这就是最后票没落下的原因。因为主要就在讨论反方的第一个部分。我们先说一下，如果你要让自我的优先性高于社会评价，能够整合诸种社会评价，这个时候用的最好的例子不是孟子，因为用到孟子你们后面很难再说，因为说下去你会发现孟子那一套非常社会化，非常社会化。其实应该用王阳明，其实应该用王阳明心学当中的部分。这个心就是你们不停在想：我今天能不能说出一句话，为什么不经由别人的反馈，我仍然能够知道良知何在？我仍然能够知道善与恶的标准何在？这是一个过程的叙述。我认为反旁之间吃亏就吃亏在这个过程没有诠释出来。它诠释一个结果就是我知道。其实说白了怎么知道？你打得多了就知道。还是一个阶段的问题。就是我只要能够在这个辩论赛上打得足够多，见识到不同的评判标准足够多，我到了最后我就可以随心所欲不欲举了，我就可以知道我想说的话是不是符合这道辩题的。有这个历练的过程，但有一个开悟的过程。但可惜这个过程当中的节点和经验性的诠释都没诠释出来，留下的是一个很奇怪的结果。因为心学的诠释来源于过程性的思考、突破、动物，它一定不来源于结果性的呈现。",
+        "zh": "那么就接下来是围绕这两重方式的讨论。两重方式的讨论上面，我认为反方有没有完成快乐的论证、更不快乐的论证呢？没有。这就是最后票没落下的原因。因为主要就在讨论反方的第一个部分。我们先说一下，如果你要让自我的优先性高于社会评价，能够整合诸种社会评价，这个时候用的最好的例子不是孟子，因为用到孟子你们后面很难再说，因为说下去你会发现孟子那一套非常社会化，非常社会化。其实应该用王阳明，其实应该用王阳明心学当中的部分。这个心就是你们不停在想：我今天能不能说出一句话，为什么不经由别人的反馈，我仍然能够知道良知何在？我仍然能够知道善与恶的标准何在？这是一个过程的叙述。我认为反旁之间吃亏就吃亏在这个过程没有诠释出来。它诠释一个结果就是我知道。其实说白了怎么知道？你打得多了就知道。还是一个阶段的问题。就是我只要能够在这个辩论赛上打得足够多，见识到不同的评判标准足够多，我到了最后我就可以随心所欲不逾矩了，我就可以知道我想说的话是不是符合这道辩题的。有这个历练的过程，但有一个开悟的过程。但可惜这个过程当中的节点和经验性的诠释都没诠释出来，留下的是一个很奇怪的结果。因为心学的诠释来源于过程性的思考、突破、动物，它一定不来源于结果性的呈现。",
         "en": "Next is the discussion around these two approaches. On the discussion of the two approaches, do I think the negative completed the argument for happiness—or for greater unhappiness? No. That's why the final ballot didn't fall that way. Because the main discussion was on the negative's first part. Let's first say: if you want the priority of the self to be higher than social evaluation and able to integrate various social evaluations, the best example to use here is not Mencius, because once you use Mencius, it's hard to say more later—as you go on, you'll find Mencius's framework is very socialized, very socialized. Actually, you should use Wang Yangming—actually, you should use parts of Wang Yangming's School of Mind. This heart is what you keep thinking about: can I say a sentence today—why, without others' feedback, can I still know where conscience lies? I still know where the standard of good and evil lies? This is a narrative of process. I think the negative's disadvantage was precisely that this process wasn't interpreted. It interpreted a result: I know. To put it plainly, how do you know? You know after playing enough. It's still a matter of stages. That is, as long as I play enough in this debate tournament and see enough different judging standards, in the end I can follow my heart's desires without overstepping the rules, and I can know whether what I want to say fits this motion. There is a process of experience, but also a process of enlightenment. Unfortunately, the nodes and experiential interpretations in this process weren't interpreted; what was left was a very strange result. Because the interpretation of the School of Mind comes from process-oriented thinking, breakthroughs, and actions—it definitely does not come from result-oriented presentation."
       },
       {
@@ -3505,16 +3505,16 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       {
         "time": "00:00",
         "zh": "我赞同剑苗学长的观点。我认为这场比赛双方辩手由于在表述上面的很多留白，必须给到评委以自己对于内容介入的空间，不然纯凭场上的内容和局面没有办法做出评判。第二件事情是我说一下我评这场比赛的纠结度非常之低。我之所以评这场比赛不怎么纠结的原因，绝对不是因为反方的技术不如正方，而是因为反方在立论上面出现了我认为很大的一个失误点，以及在攻防策略上的失误点。而这种失误点据我所揣测，我会认为跟你们的攻防策略的选取有很大关系，可能是因为你们在模辩赛当中形成的思维惯性，导致你们对正方的立论设定的倾听不足而导致的。因为我现在看大家的比赛看得少，因为坦白来讲就是各位年纪都已经年轻我太多了，所以我现在只能通过这一场比赛来给出建议。",
-        "en": "I agree with Senior Jianmiao's point. I think in this debate, because both sides left much blank in their expressions, the judges must be given room to intervene with their own understanding; otherwise, it's impossible to judge purely based on the content and situation on stage. Second, I want to say that my difficulty in judging this debate is very low. The reason I don't struggle much is definitely not that the opposition's skills are inferior to the government's, but that the opposition made, in my view, a major mistake in their argumentation and in their attack-and-defense strategy. And this mistake, I suspect, is closely related to your choice of attack-and-defense strategy—perhaps due to the惯性 formed in practice debates, which led to insufficient listening to the government's argumentation setup. Because I watch fewer debates now—frankly, all of you are much younger than me—so I can only give advice based on this one debate."
+        "en": "I agree with Senior Jianmiao's point. I think in this debate, because both sides left much blank in their expressions, the judges must be given room to intervene with their own understanding; otherwise, it's impossible to judge purely based on the content and situation on stage. Second, I want to say that my difficulty in judging this debate is very low. The reason I don't struggle much is definitely not that the opposition's skills are inferior to the government's, but that the opposition made, in my view, a major mistake in their argumentation and in their attack-and-defense strategy. And this mistake, I suspect, is closely related to your choice of attack-and-defense strategy—perhaps due to the inertia formed in practice debates, which led to insufficient listening to the government's argumentation setup. Because I watch fewer debates now—frankly, all of you are much younger than me—so I can only give advice based on this one debate."
       },
       {
         "time": "00:58",
-        "zh": "我今天也会给反方着重提两个建议，因为我认为六强都是会进入总决赛的，所以这个胜负可能不是那么的关键。我会真心实意想给国官提两个建议，一会儿我会在那个里面去说。今天正方这个论开出来的第一个设定，第一个他认为认可不是对于所有人的追求与认可，所以他首先做了一轮保护性的设定，这个设定是说我追求特定对象的认可。这个在语境说服的程度上足不足呢？我可以说我是全部接收的。那么所以针对于反方的攻防，我举一个最简单的例子，这个时候你应该怎么打？你应该还是继续重申教，我会追求所有人的设定吗？这个人也要这样，这个人也要这样，所以我会矛盾，我会失去自我吗？我认为这个攻防不是说不能打，而是它绝对不是百分之百切题的，起码在这个场上的形式上。那真正我觉得有意义的攻防在哪里了？是，你恰恰你认可的人，他不认可你给你造成的绝大的打击，那是更惨重的，因为那是你自己所选取的认可对象，这是单恋啊，对吧？这是你的不稳定性啊。这个部分反方打没打？打了。够不够？不够。",
+        "zh": "我今天也会给反方着重提两个建议，因为我认为六强都是会进入总决赛的，所以这个胜负可能不是那么的关键。我会真心实意想给国官提两个建议，一会儿我会在那个里面去说。今天正方这个论开出来的第一个设定，第一个他认为认可不是对于所有人的追求与认可，所以他首先做了一轮保护性的设定，这个设定是说我追求特定对象的认可。这个在语境说服的程度上足不足呢？我可以说我是全部接收的。那么所以针对于反方的攻防，我举一个最简单的例子，这个时候你应该怎么打？你应该还是继续重申，我会追求所有人的设定吗？这个人也要这样，这个人也要这样，所以我会矛盾，我会失去自我吗？我认为这个攻防不是说不能打，而是它绝对不是百分之百切题的，起码在这个场上的形式上。那真正我觉得有意义的攻防在哪里了？是，你恰恰你认可的人，他不认可你给你造成的绝大的打击，那是更惨重的，因为那是你自己所选取的认可对象，这是单恋啊，对吧？这是你的不稳定性啊。这个部分反方打没打？打了。够不够？不够。",
         "en": "Today I will also give two key suggestions to the opposition, because I think all top six will enter the finals, so winning or losing may not be that critical. I sincerely want to give two suggestions to the national team, and I will mention them later. Today, the first setting the government opened with—first, they believe recognition is not the pursuit and recognition of everyone, so they first made a protective setting: I pursue the recognition of specific people. Is this sufficient in terms of contextual persuasion? I can say I fully accept it. So regarding the opposition's attack and defense, let me give a simplest example: how should you attack at this point? You should still continue to reiterate: would I pursue everyone's setting? This person too, that person too, so would I be contradictory, would I lose myself? I think this attack is not that it can't be made, but it's definitely not 100% on point, at least in the form on this stage. Then where is the truly meaningful attack? It's that the very person you recognize does not recognize you, causing you a huge blow—that's even more severe, because that's the recognition object you chose yourself. This is unrequited love, right? This is your instability. Did the opposition attack this part? Yes. Was it enough? Not enough."
       },
       {
         "time": "02:08",
-        "zh": "因为你是这样的啊，就是当场上是这样的，我们叫递进攻防和平行攻防。递进攻防是我一个攻防沿下去能打几层，这叫递进攻防，递进攻防越多越好。平行攻防不是越多越好的，因为你要听正方论的设定啊，不然最后就会变成天女散花，每个攻防都是平均用力的时候，你最有力的那个反驳点在哪里呢？那我认为正方起码今天他讲述了，起码在他的论证上面，他有很大的一层的阻拦，就是我只针对特定的人，而且说的确实也对。你想正方二辩都不惜一茂，弹幕之大不韪，敢跟弹幕这么对话的情况下，那反方是不是得做出更多的回应呢？我认为这个部分反方我没有听到更有力的续致的表述。",
+        "zh": "因为你是这样的啊，就是当场上是这样的，我们叫递进攻防和平行攻防。递进攻防是我一个攻防沿下去能打几层，这叫递进攻防，递进攻防越多越好。平行攻防不是越多越好的，因为你要听正方论的设定啊，不然最后就会变成天女散花，每个攻防都是平均用力的时候，你最有力的那个反驳点在哪里呢？那我认为正方起码今天他讲述了，起码在他的论证上面，他有很大的一层的阻拦，就是我只针对特定的人，而且说的确实也对。你想正方二辩都不惜冒天下之大不韪，敢跟弹幕这么对话的情况下，那反方是不是得做出更多的回应呢？我认为这个部分反方我没有听到更有力的细致的表述。",
         "en": "Because you are like this—on stage it's like this—we call it progressive attack and parallel attack. Progressive attack means one attack can penetrate several layers; the more layers, the better. Parallel attack is not the more the better, because you need to listen to the government's argumentation setup; otherwise, it will end up like scattered flowers, and when every attack uses equal force, where is your most powerful refutation point? I think the government at least today explained—at least in their argumentation, they had a big layer of defense: I only target specific people, and that's indeed correct. Think about it: the government's second speaker even risked public disapproval, daring to talk to the bullet comments like that—shouldn't the opposition respond more? I think in this part, I didn't hear a more powerful and continuous statement from the opposition."
       },
       {
@@ -3658,11 +3658,11 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       {
         "time": "00:00",
         "zh": "他讲了一首诗词，苏轼的“不思量，自难忘”，我也特别喜欢这首诗词。但我要跟各位揭示一下，文学有一个底层逻辑，就是你知道文学里面经常歌颂离别，我们觉得非常凄美，那是因为我们非常无奈，我们不得不面对离别。你刚才说《长恨歌》，《长恨歌》后一句是什么？是“但愿心似金钿坚，天上人间会相见”。",
-        "en": "He quoted a poem by Su Shi: 'Without thinking, yet hard to forget.' I also love this poem. But I want to reveal a underlying logic of literature: you know literature often praises parting, and we find it very poignant, but that's because we are very helpless—we have to face parting. You just mentioned 'The Song of Everlasting Sorrow'; what is the next line? It is 'I wish our hearts were as firm as gold and our love as strong as a hairpin, so that we may meet again in heaven or on earth.'"
+        "en": "He quoted a poem by Su Shi: 'Without thinking, yet hard to forget.' I also love this poem. But I want to reveal an underlying logic of literature: you know literature often praises parting, and we find it very poignant, but that's because we are very helpless—we have to face parting. You just mentioned 'The Song of Everlasting Sorrow'; what is the next line? It is 'I wish our hearts were as firm as gold and our love as strong as a hairpin, so that we may meet again in heaven or on earth.'"
       },
       {
         "time": "00:22",
-        "zh": "我们没办法相见，所以我们才只能说离别要让大家接受。而科技的目的是什么？科技让我们活得不用这么坚强。他相信有朝一日生者可以死，死者可以生，情不知所起，一往才生。今天这道题有一个关键，就是如果我的爱人离世的时候，我是几岁的人？在场的各位包括我都非常年轻，拿到这道题第一个印象，",
+        "zh": "我们没办法相见，所以我们才只能说离别要让大家接受。而科技的目的是什么？科技让我们活得不用这么坚强。他相信有朝一日生者可以死，死者可以生，情不知所起，一往而深。今天这道题有一个关键，就是如果我的爱人离世的时候，我是几岁的人？在场的各位包括我都非常年轻，拿到这道题第一个印象，",
         "en": "We cannot meet, so we can only say parting to make everyone accept it. And what is the purpose of technology? Technology lets us live without having to be so strong. He believes that one day the living can die and the dead can live; love comes from nowhere, yet grows deeper. There is a key point in today's topic: how old am I when my loved one passes away? Everyone here, including me, is very young. The first impression upon receiving this topic,"
       },
       {
@@ -3677,7 +3677,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:50",
-        "zh": "我们会面对非常多脆弱的需求。“欲买桂花同载酒，终不似，少年游。”当人生走到尽头的时候，回忆会成为我们的本能。到那个时候，回忆是最后的堡垒，最后的家园，最后的归程，也是老人家最后也最宝贵的东西。我的太姥姥的晚年经常在一个摇椅上一坐就是一笑舞，什么都不干。我就看着他在阳台上发呆，",
+        "zh": "我们会面对非常多脆弱的需求。“欲买桂花同载酒，终不似，少年游。”当人生走到尽头的时候，回忆会成为我们的本能。到那个时候，回忆是最后的堡垒，最后的家园，最后的归程，也是老人家最后也最宝贵的东西。我的太姥姥的晚年经常在一个摇椅上一坐就是一下午，什么都不干。我就看着他在阳台上发呆，",
         "en": "We will face many fragile needs. 'I want to buy osmanthus and carry wine with me, but after all, it is not like the travels of my youth.' When life comes to an end, memory becomes our instinct. By then, memory is the last fortress, the last home, the last journey back, and the last and most precious thing for the elderly. In her later years, my great-grandmother would often sit in a rocking chair for a whole afternoon, doing nothing. I would watch her staring blankly on the balcony,"
       },
       {
@@ -3702,7 +3702,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "04:10",
-        "zh": "就学不会放手，就沉眠其中，就学不会分开吧？同样的，我们现在也用很多社交软件来记录我们的感悟与点滴的生活，为的就是不让回忆流失。其实今天这个技艺AI只是一系列科技发展的演化版、进化版而已，它没有什么特别的。唯一的不同在于对方还没有习惯这样一个新的科技，他们没有习惯这个新的科技，",
+        "zh": "就学不会放手，就沉眠其中，就学不会分开吧？同样的，我们现在也用很多社交软件来记录我们的感悟与点滴的生活，为的就是不让回忆流失。其实今天这个技术AI只是一系列科技发展的演化版、进化版而已，它没有什么特别的。唯一的不同在于对方还没有习惯这样一个新的科技，他们没有习惯这个新的科技，",
         "en": "Makes you unable to learn to let go, to wallow in it, to learn to separate? Similarly, we now use many social apps to record our feelings and daily life, precisely to prevent memories from fading. Actually, today's AI is just an evolved, upgraded version of a series of technological developments; there's nothing special about it. The only difference is that the opposing side hasn't gotten used to such new technology, they haven't gotten used to this new technology,"
       },
       {
@@ -3712,7 +3712,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "05:12",
-        "zh": "让他自己慢慢翻看。好，我要跟他说，你现在看到的是席瑞先生的整个人生，而幸好这次你没有错过。你不仅没有错过我那一点点轻狂和一点点勤奋，你也没有错过，你也没有错过轻狂和勤奋背后的故事，以及那些使我成为我自己的石窝。",
+        "zh": "让他自己慢慢翻看。好，我要跟他说，你现在看到的是席瑞先生的整个人生，而幸好这次你没有错过。你不仅没有错过我那一点点轻狂和一点点勤奋，你也没有错过，你也没有错过轻狂和勤奋背后的故事，以及那些使我成为我自己的时刻。",
         "en": "Let him slowly look through it himself. Okay, I want to tell him, what you are seeing now is the entire life of Mr. Xi Rui, and fortunately this time you didn't miss it. You not only didn't miss my little frivolity and little diligence, you also didn't miss, you didn't miss the stories behind the frivolity and diligence, and those stone nests that made me who I am."
       }
     ],
@@ -3881,8 +3881,8 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "05:28",
-        "zh": "那你就不再论证短暂地让人提供焦虑，因为你们的野心还比较大，你们还补证了一个是你们企图论证消费主义式的玄学在继而增强人的焦虑，对不对？你要论证这个，你们方的齿方肯定也是成立的那我们就来看这个玄学的衰变状态。玄学的衰变状态之后呢，对于反方来说集中就是有几个质疑。",
-        "en": "Then you no longer argue that it temporarily provides anxiety, because your ambition is greater—you also supplemented an argument attempting to prove that consumerist metaphysics subsequently enhances people's anxiety, right? You have to argue this, and your side's teeth—certainly also holds. Then let's look at this decayed state of metaphysics. After the decayed state of metaphysics, for the negative, there are concentrated several questions."
+        "zh": "那你就不再论证短暂地让人提供焦虑，因为你们的野心还比较大，你们还补证了一个是你们企图论证消费主义式的玄学在继而增强人的焦虑，对不对？你要论证这个，你们方的立场肯定也是成立的，那我们就来看这个玄学的衰变状态。玄学的衰变状态之后呢，对于反方来说集中就是有几个质疑。",
+        "en": "Then you no longer argue that it temporarily provides anxiety, because your ambition is greater—you also supplemented an argument attempting to prove that consumerist metaphysics subsequently enhances people's anxiety, right? You have to argue this, and your side's position certainly also holds. Then let's look at this decayed state of metaphysics. After the decayed state of metaphysics, for the negative, there are concentrated several questions."
       },
       {
         "time": "05:54",
@@ -3916,7 +3916,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "08:34",
-        "zh": "人会在心中算，我花出去的钱和我接下来要求的愿匹配不匹配。所以我的朋友在旁边说了一句非常那个的话，我就买了新陈则刑，我就买了99块钱的香。为什么呢？因为这个的核心就是他仍然把它纳入到了计算范畴。可是有计算范畴，人就又不会无理性地去消费，一定要上那个投箱，一定就是我今天要抢到第一炷香。",
+        "zh": "人会在心中算，我花出去的钱和我接下来要求的愿匹配不匹配。所以我的朋友在旁边说了一句非常那个的话，我就买了99块钱的香。为什么呢？因为这个的核心就是他仍然把它纳入到了计算范畴。可是有计算范畴，人就又不会无理性地去消费，一定要上那个投箱，一定就是我今天要抢到第一炷香。",
         "en": "People calculate in their hearts whether the money I spend matches the wish I'm about to make. So my friend next to me said something very—I then bought—I bought the 99-yuan incense. Why? Because the core is that he still incorporated it into the calculative category. But with a calculative category, people won't irrationally consume, insisting on that donation box, insisting that today I must grab the first incense stick."
       },
       {
@@ -3971,7 +3971,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "13:14",
-        "zh": "现代没有真玄学，所有的玄学本质上无非都是社会现实的阶层反映，就跟上香的阶层是一模一样的。所以祝福怎么可能是无限的呢？那个能烧999住高香的人，就是可以把名字写在了佛祖观音的莲座底下，而那个只烧99住香的人，他的香上不配留下自己的名字。如果你一开始把符号系统——",
+        "zh": "现代没有真玄学，所有的玄学本质上无非都是社会现实的阶层反映，就跟上香的阶层是一模一样的。所以祝福怎么可能是无限的呢？那个能烧999柱高香的人，就是可以把名字写在了佛祖观音的莲座底下，而那个只烧99柱香的人，他的香上不配留下自己的名字。如果你一开始把符号系统——",
         "en": "There is no true metaphysics in modern times; all metaphysics is essentially nothing but a class reflection of social reality, exactly the same as the class hierarchy of burning incense. So how could blessings be infinite? The person who can burn the 999 high incense can have their name written under the lotus seat of Buddha and Guanyin, while the person who only burns the 99 incense does not deserve to leave their name on the incense. If from the beginning you directly connect the symbolic system—"
       },
       {
@@ -4098,13 +4098,13 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "02:48",
-        "zh": "我认为这个东西也是我一会儿说明我跟反方觉得我自己在这个上面我没办法给反方的一个很重要的原因。尽管正方确实没有做出合理和好的诠释，我觉得这里的诠释有两点。第一点事情你从历史性的看，在我的判准里面一直有一句话叫与我们的当下和周遭不隔，这也是我想提醒双方辩手的：我们是不是要把每一道辩题处理成永恒辩题？什么叫永恒辩题？辩论不是证明真理的，辩论是有语境和情境的，它在我的情境塑造下成立不代表它跳脱这个情境放之四海永久成立。那这道题缘何而来呢？反方今天告诉我们说底层的人，或者说更贫穷的人，或者说更无助的人更容易迷信，更迷信的人更容易破产，更容易破产的人更容易自杀。这些东西最后哪怕你推到的是因果性我都相信，可是问题是哪个时代底层的人不是更迷信？一直都是一直都是，因为它对生活的无力感特别少加上它的知识文化贫困导致这些东西很容易趁虚而入。",
+        "zh": "我认为这个东西也是我一会儿说明我跟反方觉得我自己在这个上面我没办法给反方的一个很重要的原因。尽管正方确实没有做出合理和好的诠释，我觉得这里的诠释有两点。第一点事情你从历史性的看，在我的判准里面一直有一句话叫与我们的当下和周遭不隔，这也是我想提醒双方辩手的：我们是不是要把每一道辩题处理成永恒辩题？什么叫永恒辩题？辩论不是证明真理的，辩论是有语境和情境的，它在我的情境塑造下成立不代表它跳脱这个情境放之四海永久成立。那这道题缘何而来呢？反方今天告诉我们说底层的人，或者说更贫穷的人，或者说更无助的人更容易迷信，更迷信的人更容易破产，更容易破产的人更容易自杀。这些东西最后哪怕你推到的是因果性我都相信，可是问题是哪个时代底层的人不是更迷信？一直都是一直都是，因为它对生活的无力感特别强加上它的知识文化贫困导致这些东西很容易趁虚而入。",
         "en": "I think this is also an important reason why I will explain later that I feel I cannot give the negative side on this point. Although the affirmative side indeed did not make a reasonable and good interpretation, I think there are two points to the interpretation here. First, from a historical perspective, in my criteria there has always been a saying: 'not separated from our present and surroundings.' This is also what I want to remind both debaters: should we treat every motion as an eternal motion? What is an eternal motion? Debate is not about proving truth; debate has context and situation. That it holds under my constructed situation does not mean it holds universally and eternally beyond this situation. Then why does this motion arise? The negative side today tells us that lower-class people, or poorer people, or more helpless people are more prone to superstition; more superstitious people are more likely to go bankrupt; more bankrupt people are more likely to commit suicide. Even if you push these to causality, I believe them. But the question is: in which era were lower-class people not more superstitious? It has always been so, always, because their sense of powerlessness in life is particularly strong, plus their poverty in knowledge and culture makes these things easily take advantage."
       },
       {
         "time": "04:00",
-        "zh": "它都不需要信仰有系统的玄学，只要是一个随便看起来的大师都很容易去剥削它。而事实上这底层的人面对的并不只有一重，也就是玄学和与资本结合的剥削，它是在社会处于多重剥削被载质的地位的。而为什么这道题在24年的新国辩出现，年轻人拥抱玄学会被媒体变成一个网络文化现象出现？我想一定不是源于我们突然发现了原来底层的人很迷信，而是因为我们没有办法解释为什么诸位受过高等教育的人也开始去烧香拜，也开始盘串了，也开始旅游地选在了寺庙，也开始吃醋，也开始去身心灵了。我想这是一个变量，这个变量在体现时代的社会心理，这叫社会心理的体会与描摹。",
-        "en": "It doesn't even need systematic metaphysics with faith; any casually looking master can easily exploit it. In fact, the lower class faces not just one layer—that is, metaphysics combined with capital exploitation—but is in a position of multiple exploitations in society. And why does this motion appear in the 2024 New National Debate, and why is 'young people embracing metaphysics' turned by the media into an internet cultural phenomenon? I think it certainly does not stem from a sudden discovery that lower-class people are superstitious, but because we cannot explain why you, the highly educated, also start burning incense and worshipping, also start playing with prayer beads, also choose temples as tourist destinations, also start 'eating vinegar' [jealousy?], and also start going for body-mind-spirit practices. I think this is a variable, and this variable reflects the social psychology of the times—this is the experience and depiction of social psychology."
+        "zh": "它都不需要信仰有系统的玄学，只要是一个随便看起来的大师都很容易去剥削它。而事实上这底层的人面对的并不只有一重，也就是玄学和与资本结合的剥削，它是在社会处于多重剥削被载质的地位的。而为什么这道题在24年的新国辩出现，年轻人拥抱玄学会被媒体变成一个网络文化现象出现？我想一定不是源于我们突然发现了原来底层的人很迷信，而是因为我们没有办法解释为什么诸位受过高等教育的人也开始去烧香拜，也开始盘串了，也开始旅游地选在了寺庙，也开始吃素，也开始去身心灵了。我想这是一个变量，这个变量在体现时代的社会心理，这叫社会心理的体会与描摹。",
+        "en": "It doesn't even need systematic metaphysics with faith; any casually looking master can easily exploit it. In fact, the lower class faces not just one layer—that is, metaphysics combined with capital exploitation—but is in a position of multiple exploitations in society. And why does this motion appear in the 2024 New National Debate, and why is 'young people embracing metaphysics' turned by the media into an internet cultural phenomenon? I think it certainly does not stem from a sudden discovery that lower-class people are superstitious, but because we cannot explain why you, the highly educated, also start burning incense and worshipping, also start playing with prayer beads, also choose temples as tourist destinations, also start eating vegetarian, and also start going for body-mind-spirit practices. I think this is a variable, and this variable reflects the social psychology of the times—this is the experience and depiction of social psychology."
       },
       {
         "time": "04:54",
@@ -4138,8 +4138,8 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "11:00",
-        "zh": "在资源有限的情况下，当代的年轻人怎么办？当面对着世界经济开始出现智障，当面对着个人的这个网上的渠道和个人的发展的神话开始出现受阻的时候，当这一代的年轻人面对着孔一己的困境的时候，我最后拥抱一下玄学，我觉得你要打的是这种委屈感。但我觉得确实从三辩到四辩这个委屈感的延伸没有让我觉得特别好，但是我非常欣赏说明你有第一手的玄学经验。我觉得所有的玄学都是动态解释，我非常赞同这件事情，因为所有的玄学都遵循那个福德是一个平衡的，最终是一个平衡的。然后我最后再想说一下，其实还有一个可以深挖的点，关于玄学这个事情到底会不会陷入内卷化的趋势。",
-        "en": "Under limited resources, what can contemporary young people do? When the world economy begins to show 'mental retardation' [sluggishness], when the online channels for individuals and the myth of personal development begin to be blocked, when this generation of young people faces the predicament of Kong Yiji, I finally embrace metaphysics. I think what you want to hit is this sense of grievance. But I do think that the extension of this sense of grievance from the third to the fourth speaker didn't make me feel particularly good, but I really appreciate that it shows you have first-hand metaphysical experience. I think all metaphysics is dynamic interpretation; I very much agree with this, because all metaphysics follows that fortune and virtue are a balance, ultimately a balance. Then I want to say one last thing: there is actually another point that can be dug deeper—whether metaphysics will fall into a trend of involution."
+        "zh": "在资源有限的情况下，当代的年轻人怎么办？当面对着世界经济开始出现滞胀，当面对着个人的这个网上的渠道和个人的发展的神话开始出现受阻的时候，当这一代的年轻人面对着孔一己的困境的时候，我最后拥抱一下玄学，我觉得你要打的是这种委屈感。但我觉得确实从三辩到四辩这个委屈感的延伸没有让我觉得特别好，但是我非常欣赏说明你有第一手的玄学经验。我觉得所有的玄学都是动态解释，我非常赞同这件事情，因为所有的玄学都遵循那个福德是一个平衡的，最终是一个平衡的。然后我最后再想说一下，其实还有一个可以深挖的点，关于玄学这个事情到底会不会陷入内卷化的趋势。",
+        "en": "Under limited resources, what can contemporary young people do? When the world economy begins to show stagflation, when the online channels for individuals and the myth of personal development begin to be blocked, when this generation of young people faces the predicament of Kong Yiji, I finally embrace metaphysics. I think what you want to hit is this sense of grievance. But I do think that the extension of this sense of grievance from the third to the fourth speaker didn't make me feel particularly good, but I really appreciate that it shows you have first-hand metaphysical experience. I think all metaphysics is dynamic interpretation; I very much agree with this, because all metaphysics follows that fortune and virtue are a balance, ultimately a balance. Then I want to say one last thing: there is actually another point that can be dug deeper—whether metaphysics will fall into a trend of involution."
       },
       {
         "time": "11:48",
@@ -4148,8 +4148,8 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "12:42",
-        "zh": "我觉得这是我补证的一个小工房。所以我最后想说的是，我觉得反方今天的切口很漂亮，技术操作很漂亮，价值延伸非常合理，但是如果你是拿了这么一大块利好，那我觉得你得承担起这个利好，还用这个占适的一切，还用不让我赶紧。当然那我们现在的尺寸都可以超越是身材好，我们现在的尺寸正在復许可能不是是个人精神的人。",
-        "en": "I think this is a small workshop I supplemented. So what I want to say in the end is: I think the negative side's切入点 today is beautiful, technical operation is beautiful, value extension is very reasonable, but if you have taken such a big advantage, then I think you have to bear this advantage, and also use everything that is appropriate, and also not let me hurry. Of course, then our current dimensions can all transcend—it's good physique; our current dimensions are being restored, maybe not for the spiritual person."
+        "zh": "我觉得这是我补证的一个小工房。所以我最后想说的是，我觉得反方今天的切入点很漂亮，技术操作很漂亮，价值延伸非常合理，但是如果你是拿了这么一大块利好，那我觉得你得承担起这个利好，还用这个占适的一切，还用不让我赶紧。当然那我们现在的尺寸都可以超越是身材好，我们现在的尺寸正在復许可能不是是个人精神的人。",
+        "en": "I think this is a small workshop I supplemented. So what I want to say in the end is: I think the negative side's entry point today is beautiful, technical operation is beautiful, value extension is very reasonable, but if you have taken such a big advantage, then I think you have to bear this advantage, and also use everything that is appropriate, and also not let me hurry. Of course, then our current dimensions can all transcend—it's good physique; our current dimensions are being restored, maybe not for the spiritual person."
       }
     ],
     "notes": [
@@ -4284,12 +4284,12 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "10:32",
-        "zh": "因为唐三藏误解了孙悟空，误解了孙悟空，念了好多紧箍咒，师徒之间产生了嫌隙，这股嫌隙的力量没法排除，外化成了孙悟空的对手。所以自内以后，把假悟空打死，心猿化解，一体修成，西游记在师徒之间毅然的和谐。但在想啊，为什么吴承恩在写的时候要设计一体两心呢？明明不就是孙悟空外化出来的心猿，为什么哪里来的什么六耳猕猴，被如来佛祖说成，这四上还有四种玩猴，另外这四种玩猴怎么怎么样，编造一个故事呢？",
+        "zh": "因为唐三藏误解了孙悟空，误解了孙悟空，念了好多紧箍咒，师徒之间产生了嫌隙，这股嫌隙的力量没法排除，外化成了孙悟空的对手。所以自此以后，把假悟空打死，心猿化解，一体修成，西游记在师徒之间依然和谐。但在想啊，为什么吴承恩在写的时候要设计一体两心呢？明明不就是孙悟空外化出来的心猿，为什么哪里来的什么六耳猕猴，被如来佛祖说成，这四上还有四种玩猴，另外这四种玩猴怎么怎么样，编造一个故事呢？",
         "en": "Because Tang Sanzang misunderstood Sun Wukong—misunderstood him and recited the tight-band spell many times—a rift grew between master and disciple. The power of this rift could not be dispelled and externalized into Sun Wukong's opponent. So afterward, when the fake Wukong was killed, the mind-monkey was resolved, the one body was cultivated, and Journey to the West achieved harmony between master and disciple. But think: why did Wu Cheng'en design 'one body, two minds'? It was clearly just the mind-monkey externalized from Sun Wukong—why invent a six-eared macaque, whom the Buddha described as one of four types of playful monkeys, and fabricate a story?"
       },
       {
         "time": "11:09",
-        "zh": "我想原因很简单，其实自我啊，是一个很高傲的词，世界上压根无所谓自我这个词。我们这个世界上有现在流行一种思潮，叫做自己做自己，每个人要做自己，然后超越自己，超越自己。我问你自己是什么呢？自己有你过去读过的书，有你走过的路，有你遇到过的对手，有你经历的事。自我从来都是一个不断被行塑，不断敞开，不断变化的流动的过程，而永远不是一个终点。",
+        "zh": "我想原因很简单，其实自我啊，是一个很高傲的词，世界上压根无所谓自我这个词。我们这个世界上有现在流行一种思潮，叫做自己做自己，每个人要做自己，然后超越自己，超越自己。我问你自己是什么呢？自己有你过去读过的书，有你走过的路，有你遇到过的对手，有你经历的事。自我从来都是一个不断被形塑，不断敞开，不断变化的流动的过程，而永远不是一个终点。",
         "en": "I think the reason is simple: the self is a very proud word, but in fact there is no such thing as the self. There is a trend in our world today called 'be yourself'—everyone should be themselves and then transcend themselves. I ask you, what is the self? The self includes the books you have read, the roads you have walked, the opponents you have faced, the things you have experienced. The self is always a fluid process, constantly being shaped, constantly opening up, constantly changing—never a destination."
       },
       {
@@ -4412,7 +4412,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
     "segments": [
       {
         "time": "00:04",
-        "zh": "那年杏花微雨，你说你是果郡王，原来从一开始便都是错的。这句话的意思不是说不准爱上果郡王，而是我们开始就误以为对方是适令我，这注定了一段爱情，从开头就难以圆满。",
+        "zh": "那年杏花微雨，你说你是果郡王，原来从一开始便都是错的。这句话的意思不是说不准爱上果郡王，而是我们开始就误以为对方是适合我，这注定了一段爱情，从开头就难以圆满。",
         "en": "That year, with apricot blossoms in the drizzle, you said you were Prince Guo. It turns out everything was wrong from the very beginning. This doesn't mean it's forbidden to fall in love with Prince Guo; rather, we mistakenly thought the other was the one for us from the start. This doomed the relationship to be unfulfilled from the outset."
       },
       {
@@ -4427,7 +4427,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:45",
-        "zh": "那个小时啊，我们绕着中关村的善园街走了一圈又一圈。我和他聊我的姐姐里的安然应不应该抚养幼弟，我和她聊人生若只如初见是可喜还是可悲，我和她聊当主席宣布赛果的那一刻，我心里是如何的翻江倒海。当然我们也聊了聊她的工作。那几天我们天天见面，因为和她见面是我疲惫备赛当中很难得的粉红色的泡泡，更是因为我惊奇地发现，她居然不觉得这些辩题很无聊。但是夏天总是过得很快，就像那一年北大输得也很早。输了之后呢，我鼓起勇气向他表白。他说，我喜欢和你在一起的瞬间，但我们不适合在一起。我说为什么。他回复我的原话是，因为你是还有旺盛热情、表达欲和情绪的年轻人，而我可能已经慢慢对探究世界、人的观点和情绪开始麻木。这是一种错位感。",
+        "zh": "那一个小时啊，我们绕着中关村的善园街走了一圈又一圈。我和他聊我的姐姐里的安然应不应该抚养幼弟，我和她聊人生若只如初见是可喜还是可悲，我和她聊当主席宣布赛果的那一刻，我心里是如何的翻江倒海。当然我们也聊了聊她的工作。那几天我们天天见面，因为和她见面是我疲惫备赛当中很难得的粉红色的泡泡，更是因为我惊奇地发现，她居然不觉得这些辩题很无聊。但是夏天总是过得很快，就像那一年北大输得也很早。输了之后呢，我鼓起勇气向他表白。他说，我喜欢和你在一起的瞬间，但我们不适合在一起。我说为什么。他回复我的原话是，因为你是还有旺盛热情、表达欲和情绪的年轻人，而我可能已经慢慢对探究世界、人的观点和情绪开始麻木。这是一种错位感。",
         "en": "That hour, we walked around Shanyuan Street in Zhongguancun loop after loop. I talked with him about whether An Ran in 'My Sister' should raise her younger brother, whether 'life as first sight' is joyful or sad, and how my heart was in turmoil when the chairman announced the result. Of course, we also talked about his work. Those days we met every day, because meeting him was a rare pink bubble in my exhausting preparation, and even more because I was amazed to find that he didn't think these debate topics were boring. But summer always passes quickly, just as Peking University lost early that year. After the loss, I mustered the courage to confess to him. He said, 'I like the moments with you, but we are not suitable to be together.' I asked why. His exact words were, 'Because you are a young person with vigorous passion, desire to express, and emotions, while I may have gradually become numb to exploring the world and people's views and emotions. It's a sense of mismatch.'"
       },
       {
@@ -4437,7 +4437,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "03:38",
-        "zh": "第二种遗憾，对方说，曾经拥有美好不就够了吗，不就值得吗？可是在爱情中曾经拥有一段美好的回忆，不像是你拿了奥斯卡的终身成就奖，从此就进入了名人堂。奖项可以刻在奖杯上，可是爱人的名字只能刻在我心里。可是我们的心总是要随着我们的身体，跟着年龄的变化，被这个世界被这个社会对我们的规训和要求，推向生活的前端。我们要去上一个又一个的海岸的。这也是为什么林友嘉会唱，我们曾相爱真叫我心酸。今年我25岁，硕士毕业，工作两年。坦白说，我内心的小鹿已经快变成一条老狗了。是因为我对于亲密关系的巨翅是我的懦弱，是因为我觉得被需要也许不是一种幸福，是因为我怕爱会让人更不自由，更是因为我的爱也曾朝花夕食过。",
+        "zh": "第二种遗憾，对方说，曾经拥有美好不就够了吗，不就值得吗？可是在爱情中曾经拥有一段美好的回忆，不像是你拿了奥斯卡的终身成就奖，从此就进入了名人堂。奖项可以刻在奖杯上，可是爱人的名字只能刻在我心里。可是我们的心总是要随着我们的身体，跟着年龄的变化，被这个世界被这个社会对我们的规训和要求，推向生活的前端。我们要去上一个又一个的海岸的。这也是为什么林友嘉会唱，我们曾相爱真叫我心酸。今年我25岁，硕士毕业，工作两年。坦白说，我内心的小鹿已经快变成一条老狗了。是因为我对于亲密关系的恐惧是我的懦弱，是因为我觉得被需要也许不是一种幸福，是因为我怕爱会让人更不自由，更是因为我的爱也曾朝花夕拾过。",
         "en": "The second kind of regret: the other side says, isn't having had something beautiful enough? Isn't it worth it? But having a beautiful memory in love is not like winning an Oscar for lifetime achievement and entering the Hall of Fame. Awards can be engraved on trophies, but the name of a lover can only be engraved in my heart. Yet our hearts must, along with our bodies and as we age, be pushed to the forefront of life by the world and society's discipline and demands. We have to go ashore again and again. That's why Lin Youjia sings, 'We once loved, it truly makes my heart ache.' This year I'm 25, with a master's degree and two years of work. Frankly, the little deer in my heart has almost become an old dog. It's because my fear of intimacy is my cowardice, because I think being needed may not be happiness, because I'm afraid love makes people less free, and even more because my love, too, once bloomed in the morning and faded at dusk."
       },
       {
@@ -4447,7 +4447,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "05:46",
-        "zh": "一段美好的感情，会衬得你往后的人生满是荒漠。所以最后，就像刚刚编影人说的，你看电影最后，双方男女主不是都释怀了吗？双方偶遇之后甚至没有回头，只是对着彼此的背影挥了挥手。像刚刚陈主席说的，值得吗？值得。放下了吗？放下了。你问我知足吗？我知足。可是我觉得我知足，不是因为我们谈了一段圆满的恋爱，而是因为在我寥寥草草写满遗憾的青春里，我的遗憾与你有关。谢谢。",
+        "zh": "一段美好的感情，会衬得你往后的人生满是荒漠。所以最后，就像刚刚编剧说的，你看电影最后，双方男女主不是都释怀了吗？双方偶遇之后甚至没有回头，只是对着彼此的背影挥了挥手。像刚刚陈主席说的，值得吗？值得。放下了吗？放下了。你问我知足吗？我知足。可是我觉得我知足，不是因为我们谈了一段圆满的恋爱，而是因为在我寥寥草草写满遗憾的青春里，我的遗憾与你有关。谢谢。",
         "en": "A beautiful relationship will make the rest of your life seem like a desert. So in the end, as the screenwriter just said, look at the end of the movie—don't both the male and female leads let go? After they run into each other, they don't even turn back; they just wave at each other's backs. As Chairman Chen just said, was it worth it? Worth it. Have you let go? Let go. You ask if I'm content? I'm content. But I think I'm content not because we had a fulfilling love, but because in my hastily written youth full of regrets, my regrets are connected to you. Thank you."
       },
       {
@@ -4589,18 +4589,18 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "02:31",
-        "zh": "不敢回答这个问题。我来告诉你为什么我方不做善恶判断，是因为在他的眼里面知道有一些更好的获取快乐的方式。我们对快乐的想象和期待不应该停留于此。我帮你把那本句没说完的话补完，所以你方承不承认乐子人的快乐不是我们对快乐想象的终点？方方，我们换一位，正方换一位，正方开始。",
+        "zh": "不敢回答这个问题。我来告诉你为什么我方不做善恶判断，是因为在他的眼里面知道有一些更好的获取快乐的方式。我们对快乐的想象和期待不应该停留于此。我帮你把那句没说完的话补完，所以你方承不承认乐子人的快乐不是我们对快乐想象的终点？方方，我们换一位，正方换一位，正方开始。",
         "en": "afraid to answer this question. Let me tell you why our side does not make good-evil judgments: because in his eyes, he knows there are some better ways to obtain happiness. Our imagination and expectation of happiness should not stop here. I'll help you finish the sentence you didn't finish: so does your side admit that the joy of 'joy-watchers' is not the endpoint of our imagination of happiness? Fang Fang, let's switch, the affirmative switch a debater, the affirmative begins."
       },
       {
         "time": "02:56",
-        "zh": "其实是这样的，如果你希望纠正一个行为，最坏的方法就是否认这个行为的真实性。快乐本身是一种很底层的体验，我感觉到了我就得到了快乐。快乐不等同于幸福，不等同于信念，不等同于理想。刚才我方问你借网瘾这个例子里面，这个人打游戏他明明很快乐，你是告诉他说你的快乐是虚假的，",
+        "zh": "其实是这样的，如果你希望纠正一个行为，最坏的方法就是否认这个行为的真实性。快乐本身是一种很底层的体验，我感觉到了我就得到了快乐。快乐不等同于幸福，不等同于信念，不等同于理想。刚才我方问你戒网瘾这个例子里面，这个人打游戏他明明很快乐，你是告诉他说你的快乐是虚假的，",
         "en": "Actually it's like this: if you want to correct a behavior, the worst method is to deny the authenticity of this behavior. Happiness itself is a very fundamental experience; if I feel it, I get happiness. Happiness is not equivalent to well-being, not equivalent to belief, not equivalent to ideals. Just now our side asked you about the example of curing internet addiction: this person is clearly very happy playing games, and you tell him that your happiness is false,"
       },
       {
         "time": "03:20",
-        "zh": "这种方式比较好，还是承认这个快乐的真实性再为此做出相对应的方法比较好？不好意思，我是在问他有没有离开网瘾之后获得更多快乐的方法。如果你认为看乐子就是借网瘾，那说明我们这个社会网瘾的人变多了。我是在问您方今天论证的底线是不是就是告诉我们这件事无所谓，多巴胺内非态结构都一样，无所谓，",
-        "en": "which way is better, or is it better to acknowledge the authenticity of this happiness and then make corresponding methods for it? Sorry, I was asking him whether there is a method to obtain more happiness after leaving internet addiction. If you think watching fun is like curing internet addiction, that means there are more internet-addicted people in our society. I am asking whether the bottom line of your side's argument today is to tell us that this matter doesn't matter, dopamine and internal啡肽 structures are all the same, it doesn't matter,"
+        "zh": "这种方式比较好，还是承认这个快乐的真实性再为此做出相对应的方法比较好？不好意思，我是在问他有没有离开网瘾之后获得更多快乐的方法。如果你认为看乐子就是戒网瘾，那说明我们这个社会网瘾的人变多了。我是在问您方今天论证的底线是不是就是告诉我们这件事无所谓，多巴胺内啡肽结构都一样，无所谓，",
+        "en": "which way is better, or is it better to acknowledge the authenticity of this happiness and then make corresponding methods for it? Sorry, I was asking him whether there is a method to obtain more happiness after leaving internet addiction. If you think watching fun is like curing internet addiction, that means there are more internet-addicted people in our society. I am asking whether the bottom line of your side's argument today is to tell us that this matter doesn't matter, dopamine and endorphin structures are all the same, it doesn't matter,"
       },
       {
         "time": "03:45",
@@ -4609,7 +4609,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "04:09",
-        "zh": "对不对？如果我们连打游戏的快乐都要去否定，并在这个的基础之上编写出一套借网瘾的方式，我告诉你这个方法是非常脆弱的。因为当小孩发在打游戏那一刻他体会到了快乐的时候，他就不相信你了，他就知道你在骗他，你整个的借网瘾的途径全部都会崩塌。学长我再说一遍，打游戏没有伤害别人，",
+        "zh": "对不对？如果我们连打游戏的快乐都要去否定，并在这个的基础之上编写出一套戒网瘾的方式，我告诉你这个方法是非常脆弱的。因为当小孩发在打游戏那一刻他体会到了快乐的时候，他就不相信你了，他就知道你在骗他，你整个的戒网瘾的途径全部都会崩塌。学长我再说一遍，打游戏没有伤害别人，",
         "en": "right? If we even deny the happiness of playing games and on this basis compile a set of methods to cure internet addiction, I tell you this method is very fragile. Because when the child feels happiness at the moment of playing games, he will not believe you, he will know you are lying to him, and your entire path of curing internet addiction will collapse. Senior, I say again, playing games does not harm others,"
       },
       {
@@ -4619,7 +4619,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "04:54",
-        "zh": "然后我在心里面默念说功德简易，我要去做点好事。如果按照你的说法，我的乐是假的呀，我干嘛要反思呢？我根本都不承认它的存在，我根本都不承认自己居然会为一个地狱笑话感到快乐，我为什么要进行反思？所以这是我方所一直强调的：真和假的问题是优先于一切道德判断的事实判断的问题。",
+        "zh": "然后我在心里面默念说功德减一，我要去做点好事。如果按照你的说法，我的乐是假的呀，我干嘛要反思呢？我根本都不承认它的存在，我根本都不承认自己居然会为一个地狱笑话感到快乐，我为什么要进行反思？所以这是我方所一直强调的：真和假的问题是优先于一切道德判断的事实判断的问题。",
         "en": "and then I silently recite 'merit minus one, I need to do some good deeds.' If according to your saying, my joy is fake, why should I reflect? I don't acknowledge its existence at all, I don't acknowledge that I would actually feel happy for a hell joke, why should I reflect? So this is what our side has always emphasized: the question of true and false is a factual judgment that takes priority over all moral judgments."
       },
       {
@@ -4629,7 +4629,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "05:42",
-        "zh": "它不应该成为生活的终极形态。而这道题的诞生垄断权还真不是在你方手里。我方马上就要跟大家讲，我们最早是一个大梦想的时代，接下来我们进入到了小确信的生活，终于在2024年的当天我们在讨论乐子人。我们的快乐去哪儿了？我们对快乐的想象为什么突然匮乏了？任何的辩题都暗含了时代背景，",
+        "zh": "它不应该成为生活的终极形态。而这道题的诞生垄断权还真不是在你方手里。我方马上就要跟大家讲，我们最早是一个大梦想的时代，接下来我们进入到了小确幸的生活，终于在2024年的当天我们在讨论乐子人。我们的快乐去哪儿了？我们对快乐的想象为什么突然匮乏了？任何的辩题都暗含了时代背景，",
         "en": "it should not become the ultimate form of life. And the monopoly on the birth of this topic is really not in your hands. Our side is about to tell everyone: we first had an era of big dreams, then we entered a life of small certainties, and finally on the day of 2024 we are discussing 'joy-watchers'. Where has our happiness gone? Why has our imagination of happiness suddenly become scarce? Any debate topic implies a background of the times,"
       },
       {
@@ -4639,8 +4639,8 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "06:34",
-        "zh": "逻辑不能论真快乐，知识不能消解快乐，可是我还蛮失望的，因为对方只是带动了前两轮，然后接下来定入到了内飞泰多巴胺的讨论，或者你们的整活，就是这个呀。所以讨论快乐本身就是不快乐的体现。如果我们现在都过得非常幸福，我们还要讨论快乐呀？这是我的第一个疑惑。第二个疑惑就是我说的",
-        "en": "logic cannot prove true happiness, knowledge cannot dissolve happiness, but I am quite disappointed, because the opposing side only energized the first two rounds, and then it settled into the discussion of internal啡肽 and dopamine, or your whole act—that's it. So discussing happiness itself is a manifestation of unhappiness. If we are all living very happily now, would we still discuss happiness? This is my first doubt. The second doubt is what I said—"
+        "zh": "逻辑不能论真快乐，知识不能消解快乐，可是我还蛮失望的，因为对方只是带动了前两轮，然后接下来进入到了内啡肽多巴胺的讨论，或者你们的整活，就是这个呀。所以讨论快乐本身就是不快乐的体现。如果我们现在都过得非常幸福，我们还要讨论快乐呀？这是我的第一个疑惑。第二个疑惑就是我说的",
+        "en": "logic cannot prove true happiness, knowledge cannot dissolve happiness, but I am quite disappointed, because the opposing side only energized the first two rounds, and then it settled into the discussion of endorphins and dopamine, or your whole act—that's it. So discussing happiness itself is a manifestation of unhappiness. If we are all living very happily now, would we still discuss happiness? This is my first doubt. The second doubt is what I said—"
       }
     ],
     "notes": [
@@ -4754,17 +4754,17 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "02:31",
-        "zh": "他不快乐。人不是站在世界之外的。第三种就是乐子，我过得不快乐，但我也不愿意放弃跟这个世界的连结，于是把他解惑成了跟这个世界只有一种原因就是以攻击任性。我拿到这个题的时候我还有另外一种感受：乐子人明明只有那么一丁点乐，为什么进入那个状态我就要把自己叫做乐子人？为什么我们在逃避什么？我们对乐的底线为什么突然变得如此之低？对吧，苍蝇牛腿就是肉，只要笑了就是乐。为什么我们在逃避什么？是不是因为我们整个社会都害怕承认痛苦？为什么痛苦很丢人吗？我有一次参加一个活动，也是前两年我过得非常不好的时候，很多人过来寒暄问席瑞最近怎样。",
+        "zh": "他不快乐。人不是站在世界之外的。第三种就是乐子，我过得不快乐，但我也不愿意放弃跟这个世界的连结，于是把他解惑成了跟这个世界只有一种原因就是以攻击任性。我拿到这个题的时候我还有另外一种感受：乐子人明明只有那么一丁点乐，为什么进入那个状态我就要把自己叫做乐子人？为什么我们在逃避什么？我们对乐的底线为什么突然变得如此之低？对吧，苍蝇腿也是肉，只要笑了就是乐。为什么我们在逃避什么？是不是因为我们整个社会都害怕承认痛苦？为什么痛苦很丢人吗？我有一次参加一个活动，也是前两年我过得非常不好的时候，很多人过来寒暄问席瑞最近怎样。",
         "en": "They are unhappy. People are not standing outside the world. The third type is the joker: I'm unhappy, but I'm unwilling to give up my connection to the world, so I resolve it into having only one reason with the world—attacking willfulness. When I got this topic, I had another feeling: the joker clearly has only a tiny bit of joy, so why do I call myself a joker when I enter that state? What are we avoiding? Why has our bottom line for joy suddenly become so low? Right, a fly's leg is still meat; as long as you laugh, it's joy. What are we avoiding? Is it because our whole society is afraid to admit pain? Why is pain shameful? I once attended an event, also in the past two years when I was doing very poorly. Many people came to chat and asked, 'Xi Rui, how have you been lately?'"
       },
       {
         "time": "03:17",
-        "zh": "我说我过得很不好。石鸿雨把我拉到旁边说你这个人真牛，别人问你过得怎么样客套一下，你说你过得很不好，别人都不会接话了。我当时望着石鸿雨我说可是我就是过得不好。为什么感觉整个社会都期待要变得快乐？好像不快乐就是我的错是吗？如果我不快乐，我不能跟朋友在一起聚会，然后当我说了我不快乐，所有的朋友都特紧张，因为他们觉得他们有义务帮我变得快乐。这就像结了小时候我拍照片，如果我笑不出来我妈妈就会打我一下说你在照片里面为什么不笑啊，很晦气。为什么痛苦应该被看见？我们不应该戴着面具苦中作乐。我过得不开心，我痛苦，所以梁秋阳我拥抱你，承认需要拥抱不羞耻。",
+        "zh": "我说我过得很不好。石鸿雨把我拉到旁边说你这个人真牛，别人问你过得怎么样客套一下，你说你过得很不好，别人都不会接话了。我当时望着石鸿雨我说可是我就是过得不好。为什么感觉整个社会都期待要变得快乐？好像不快乐就是我的错是吗？如果我不快乐，我不能跟朋友在一起聚会，然后当我说了我不快乐，所有的朋友都特紧张，因为他们觉得他们有义务帮我变得快乐。这就像小时候我拍照片，如果我笑不出来我妈妈就会打我一下说你在照片里面为什么不笑啊，很晦气。为什么痛苦应该被看见？我们不应该戴着面具苦中作乐。我过得不开心，我痛苦，所以梁秋阳我拥抱你，承认需要拥抱不羞耻。",
         "en": "I said I was doing very badly. Shi Hongyu pulled me aside and said, 'You're really something. When people ask how you are, it's just polite chat, and you say you're doing badly—they won't know how to respond.' I looked at Shi Hongyu and said, 'But I am doing badly.' Why does it feel like the whole society expects you to become happy? As if not being happy is my fault? If I'm unhappy, I can't get together with friends, and when I say I'm unhappy, all my friends get nervous because they feel obligated to help me become happy. It's like when I was a kid taking photos—if I couldn't smile, my mom would hit me and say, 'Why aren't you smiling in the photo? It's bad luck.' Why should pain be seen? We shouldn't wear masks and force joy. I'm unhappy, I'm in pain, so Liang Qiuyang, I embrace you—admitting the need for a hug is not shameful."
       },
       {
         "time": "04:04",
-        "zh": "我也需要你的拥抱，因为我在杭州这两年过得没有我想象中那么幸福，这很难承认吗？妄想这个社会多少人需要拥抱、需要抚摸、需要安慰、需要共鸣？为什么非得戴上面具把这件事情命名成快乐？而最后我想说什么？我想说痛苦是有价值，痛苦是有价值，因为痛苦是我爱过的证据，是我破碎的裂缝。但只有这样我才能够重生。什么是归属感？把花儿与少年变在一起是经过无数的磨合才成为了我们。没有痛苦的过程没有贵属感。快乐不应该被终端化，因为真正的快乐都是坚持在非常辛苦的路上。花花面对这样一道题有什么可以跟大家分享的？",
+        "zh": "我也需要你的拥抱，因为我在杭州这两年过得没有我想象中那么幸福，这很难承认吗？妄想这个社会多少人需要拥抱、需要抚摸、需要安慰、需要共鸣？为什么非得戴上面具把这件事情命名成快乐？而最后我想说什么？我想说痛苦是有价值，痛苦是有价值，因为痛苦是我爱过的证据，是我破碎的裂缝。但只有这样我才能够重生。什么是归属感？把花儿与少年变在一起是经过无数的磨合才成为了我们。没有痛苦的过程没有归属感。快乐不应该被终端化，因为真正的快乐都是坚持在非常辛苦的路上。花花面对这样一道题有什么可以跟大家分享的？",
         "en": "I also need your hug, because my past two years in Hangzhou have been less happy than I imagined. Is that so hard to admit? How many people in this society need hugs, caresses, comfort, resonance? Why must we wear masks and name this happiness? And finally, what do I want to say? I want to say that pain has value—pain has value—because pain is evidence that I have loved, it is the cracks in my brokenness. But only through this can I be reborn. What is a sense of belonging? Bringing 'Flowers and Youth' together is through countless run-ins that we become 'us'. Without a painful process, there is no sense of belonging. Happiness should not be terminalized, because true happiness is always persevered on a very arduous path. Huahua, facing this topic, what can you share with everyone?"
       },
       {
@@ -4890,7 +4890,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:07",
-        "zh": "是散坐满天心的状态，他只有微弱的光芒，他一样会在某一刻的时候怀疑自己。我觉得走过少数路的人，就你在人生某一刻做过少数选择的人，你都会不停地怀疑自己和质疑自己，那个状态其实还蛮难的。最后我在想，我在想为什么这个辩题的诠释非常有意思，我认为正方是因为对省力很早做了一个",
+        "zh": "是散落满天星的状态，他只有微弱的光芒，他一样会在某一刻的时候怀疑自己。我觉得走过少数路的人，就你在人生某一刻做过少数选择的人，你都会不停地怀疑自己和质疑自己，那个状态其实还蛮难的。最后我在想，我在想为什么这个辩题的诠释非常有意思，我认为正方是因为对省力很早做了一个",
         "en": "are like scattered stars in the sky, with only faint light, and they too will doubt themselves at some moment. I think people who have walked the minority path, who have made minority choices at some point in life, will constantly doubt and question themselves—that state is actually quite difficult. Finally, I was thinking about why the interpretation of this debate topic is so interesting. I think the affirmative side made a very early"
       },
       {
@@ -4935,7 +4935,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "05:22",
-        "zh": "就是太阳底下没有新鲜事的戏剧是什么呢？尽管在这个世界上的舞台可以演出战争这样的宏大场面，但是它一而再再而三地上演福山说人的终结和历史的终结，尼采说默认社会其实不也是来源于人类想象力的枯竭吗？而想象力的枯竭剧作就会开始积写和重复。我们说2024是一个回旋标的年代",
+        "zh": "就是太阳底下没有新鲜事的戏剧是什么呢？尽管在这个世界上的舞台可以演出战争这样的宏大场面，但是它一而再再而三地上演福山说人的终结和历史的终结，尼采说默认社会其实不也是来源于人类想象力的枯竭吗？而想象力的枯竭剧作就会开始积写和重复。我们说2024是一个回旋镖的年代",
         "en": "What is a drama with nothing new under the sun? Although the stage of this world can perform grand scenes like war, it repeatedly stages Fukuyama's 'End of Man' and 'End of History'; Nietzsche's 'default society'—isn't it also from the exhaustion of human imagination? And when imagination is exhausted, plays begin to accumulate and repeat. We say 2024 is an era of boomerangs"
       },
       {
@@ -5049,7 +5049,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
     "segments": [
       {
         "time": "00:00",
-        "zh": "你们最后要想的一个问题就是，中华文化的本质如果要变成世界文化可以接收的形式，它一定不是一个内核和形式二分法的问题。因为一旦形式改变，它就必然不是中华文化。你最后就要论到这个份上。而这个语境我给你施举两例啊，但这个问题你必须把中华文化的根理解得很深。",
+        "zh": "你们最后要想的一个问题就是，中华文化的本质如果要变成世界文化可以接收的形式，它一定不是一个内核和形式二分法的问题。因为一旦形式改变，它就必然不是中华文化。你最后就要论到这个份上。而这个语境我给你试举两例啊，但这个问题你必须把中华文化的根理解得很深。",
         "en": "The ultimate question you need to consider is this: if the essence of Chinese culture is to be transformed into a form acceptable to world culture, it is definitely not a matter of a dichotomy between core and form. Because once the form changes, it is necessarily no longer Chinese culture. You have to argue to this extent. In this context, let me give you two examples, but for this question you must understand the roots of Chinese culture very deeply."
       },
       {
@@ -5064,12 +5064,12 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:18",
-        "zh": "第二个事情，我再说一个比较有意思的事情。比如你传播中华文化，你们讲一带一路以后为贵。可是你知道，这个问题你来不得简化的一个原因是因为在中国人的认知体系里面，国家并不是最高位置的单位，中国人是有天下观的，匹夫有责，天下兴亡匹夫有责，对吧，这个天下观是超越民族国家。但西方在近代历史上面建立民族国家，国家就是它的最终单位，所以为什么西方不可能理解这个思维，因为民族国家单位势必会导致征战与纷争。",
+        "zh": "第二个事情，我再说一个比较有意思的事情。比如你传播中华文化，你们讲一带一路以后以和为贵。可是你知道，这个问题你来不得简化的一个原因是因为在中国人的认知体系里面，国家并不是最高位置的单位，中国人是有天下观的，匹夫有责，天下兴亡匹夫有责，对吧，这个天下观是超越民族国家。但西方在近代历史上面建立民族国家，国家就是它的最终单位，所以为什么西方不可能理解这个思维，因为民族国家单位势必会导致征战与纷争。",
         "en": "The second thing, let me mention something more interesting. For example, when you spread Chinese culture, you talk about 'peace is precious' after the Belt and Road. But you know, one reason this cannot be simplified is that in the Chinese cognitive system, the state is not the highest unit. Chinese people have the tianxia worldview: every common man has a responsibility, 'the rise and fall of all under heaven is the responsibility of every common man,' right? This tianxia worldview transcends the nation-state. But the West established nation-states in modern history, and the state is its ultimate unit. That's why the West cannot understand this thinking, because the nation-state unit inevitably leads to wars and disputes."
       },
       {
         "time": "01:51",
-        "zh": "但是天下是超越的。所以在中国人的现代表述当中，这个天下观就是人类命运共同体，做了转化。但西方人听不懂，西方人听不懂。所以你看你怎么去解释这个事情，怎么对于和平的向往就是所有人的追求呢？我认为反方，我当然我这只事举两例，你们要挖掘的其实是中华文化内在的某一些本质性的根。而这个根，它如果以西方现代话语作为转化，基本不可能按照反方的理解去进行。",
+        "zh": "但是天下是超越的。所以在中国人的现代表述当中，这个天下观就是人类命运共同体，做了转化。但西方人听不懂，西方人听不懂。所以你看你怎么去解释这个事情，怎么对于和平的向往就是所有人的追求呢？我认为反方，我当然我只是举两例，你们要挖掘的其实是中华文化内在的某一些本质性的根。而这个根，它如果以西方现代话语作为转化，基本不可能按照反方的理解去进行。",
         "en": "But tianxia is transcendent. So in modern Chinese expression, this tianxia worldview has been transformed into the community with a shared future for mankind. But Westerners don't understand it, they don't understand it. So you see how you explain this, how the yearning for peace is everyone's pursuit? I think the opposition—of course I'm just giving two examples here—what you need to excavate are actually some essential roots inherent in Chinese culture. And if these roots are transformed using modern Western discourse, it is basically impossible to proceed according to the opposition's understanding."
       },
       {
@@ -5184,7 +5184,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "00:22",
-        "zh": "今天大家说的很对，我们对00后好像都是一个外部视角。一方面是源于我们可能今天场上没有00后，但另一方面又或许其实还有一个缺位，就是00后并不只是一种外部认知的视角，它也是一种自我的定位。这是以一个必然的身份的焦虑，它是处在历史节点的这一代人如何理解自身。",
+        "zh": "今天大家说的很对，我们对00后好像都是一个外部视角。一方面是源于我们可能今天场上没有00后，但另一方面又或许其实还有一个缺位，就是00后并不只是一种外部认知的视角，它也是一种自我的定位。这是一种必然的身份的焦虑，它是处在历史节点的这一代人如何理解自身。",
         "en": "What everyone said today is quite right: our view of the post-00s seems to be an external perspective. On the one hand, that's because there may be no post-00s on this stage today; but on the other hand, perhaps there's another absence—the post-00s is not just an external cognitive perspective, it's also a self-positioning. This is an inevitable identity anxiety: how this generation at a historical juncture understands itself."
       },
       {
@@ -5329,12 +5329,12 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "00:49",
-        "zh": "我当然在想啊，为什么吴承恩在写的时候要设计一体两心呢？我想原因很简单：其实自我啊，是一个很包傲的词。世界上压根无所谓自我。现在流行一种思潮叫做自己做自己，每个人要做自己，然后超越自己超越自己。不过你自己是什么呢？自己有你过去读过的书，有你走过的路，有你遇到过的对手，有你经历的事。自我从来都是一个不断被书写、不断敞开、不断变化的流动的过程。",
+        "zh": "我当然在想啊，为什么吴承恩在写的时候要设计一体两心呢？我想原因很简单：其实自我啊，是一个很高傲的词。世界上压根无所谓自我。现在流行一种思潮叫做自己做自己，每个人要做自己，然后超越自己超越自己。不过你自己是什么呢？自己有你过去读过的书，有你走过的路，有你遇到过的对手，有你经历的事。自我从来都是一个不断被书写、不断敞开、不断变化的流动的过程。",
         "en": "I naturally wonder: why did Wu Cheng'en design 'one body, two minds' when he wrote this? I think the reason is simple: the self is actually a very arrogant word. There is no such thing as the self in the world. There is a popular trend now called 'being yourself'—everyone wants to be themselves and then transcend themselves. But what is yourself? Yourself includes the books you have read, the roads you have walked, the opponents you have met, the things you have experienced. The self has always been a fluid process of constant writing, constant opening, and constant change."
       },
       {
         "time": "01:21",
-        "zh": "而永远不是一个中，一个认为可以战胜自我的人，他的视野里面容纳不了这个世界的变化。一个认为可以无限战胜自我的人，他的高傲让他觉得自我永无止境。所以在西游记里藏着一个最美好的彩蛋，他告诉你：其实如果你不以异己的方式，不以跳脱出来、把自己当对手的方式看待自己，你也压根不能修心修成毕体。",
+        "zh": "而永远不是一个中，一个认为可以战胜自我的人，他的视野里面容纳不了这个世界的变化。一个认为可以无限战胜自我的人，他的高傲让他觉得自我永无止境。所以在西游记里藏着一个最美好的彩蛋，他告诉你：其实如果你不以异己的方式，不以跳脱出来、把自己当对手的方式看待自己，你也压根不能修心修成一体。",
         "en": "It is never a fixed center. A person who believes they can conquer the self cannot accommodate the changes of this world in their vision. A person who believes they can infinitely conquer the self, their arrogance makes them feel the self is endless. So there is a most beautiful Easter egg hidden in Journey to the West: it tells you that if you do not view yourself in an alienated way, if you do not jump out and treat yourself as an opponent, you cannot cultivate the mind and achieve perfection at all."
       },
       {
@@ -5444,7 +5444,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
     "segments": [
       {
         "time": "00:09",
-        "zh": "主持人说了半天，我说不交换，就当打了自卡。大概是小的时候兴趣班上多了，所以现在没有兴趣上班。我们也不想把旅游去当作上班，因为有这个打卡，我们还是想活在自己的情绪。如果我们感觉到孤独，就到人多的地方去走走；如果我们失恋了，我们想自己冷静一下，就尽量不要去人多比较炸堆的地方。这个就是我们认为的沉浸式旅游，而不在于说真正获得了多少多少高深的文化，只要有获得有关于自己的满足就可以了。",
+        "zh": "主持人说了半天，我说不交换，就当打了打卡。大概是小的时候兴趣班上多了，所以现在没有兴趣上班。我们也不想把旅游去当作上班，因为有这个打卡，我们还是想活在自己的情绪。如果我们感觉到孤独，就到人多的地方去走走；如果我们失恋了，我们想自己冷静一下，就尽量不要去人多比较炸堆的地方。这个就是我们认为的沉浸式旅游，而不在于说真正获得了多少多少高深的文化，只要有获得有关于自己的满足就可以了。",
         "en": "The host talked for a long time, and I said no exchange—just treat it as a self-check-in. Probably because I attended too many hobby classes as a child, I have no interest in working now. We don't want to treat travel as work either, because with this check-in, we still want to live in our own emotions. If we feel lonely, we go to crowded places; if we are heartbroken and want to calm down, we try to avoid crowded, bustling places. This is what we consider immersive travel—not about how much profound culture you truly acquire, but as long as you gain satisfaction related to yourself, that's enough."
       },
       {
@@ -5454,37 +5454,37 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:25",
-        "zh": "第二个可叫可怜。刚刚对方一遍说了，我们很多朋友他没时间去旅游啊，他就只能打卡。对，但是我们要说，这就是一种可怜。那个有个词叫什么苦中作乐，苦中作乐本质是苦还是乐？这点请大家审慈。最后我们就要说可悲了。今天是我第二次来进，我第一次来竞云的时候是七年前，我就在大桥旁边吃了烧饼和馄饨；我第二次来竞云的时候还是吃了烧饼和馄饨，没有吃爽面和挑肉羹。为什么？因为在别的人眼里烧饼是竞云的符号和标志。我回去以后我就害怕，这次你去竞云你吃烧饼了没有？我害怕我说回答出来说没有，他会说啊那你白去了。所以我就被规训的要去必须要吃烧饼。",
+        "zh": "第二个可叫可怜。刚刚对方一遍说了，我们很多朋友他没时间去旅游啊，他就只能打卡。对，但是我们要说，这就是一种可怜。那个有个词叫什么苦中作乐，苦中作乐本质是苦还是乐？这点请大家审视。最后我们就要说可悲了。今天是我第二次来竞云，我第一次来竞云的时候是七年前，我就在大桥旁边吃了烧饼和馄饨；我第二次来竞云的时候还是吃了烧饼和馄饨，没有吃爽面和挑肉羹。为什么？因为在别的人眼里烧饼是竞云的符号和标志。我回去以后我就害怕，这次你去竞云你吃烧饼了没有？我害怕我说回答出来说没有，他会说啊那你白去了。所以我就被规训得必须要吃烧饼。",
         "en": "The second 'ke' is 'pitiful.' The opposing side just said that many of our friends don't have time to travel, so they can only check in. Right, but we say this is a kind of pitifulness. There's a phrase—what is it—'finding joy in suffering.' Is the essence of finding joy in suffering joy or suffering? Please consider this. Finally, we come to 'tragic.' Today is my second time coming to Jinyun. The first time was seven years ago, and I ate shaobing and wontons by the bridge. The second time I came to Jinyun, I still ate shaobing and wontons, and didn't try the cool noodles or meat soup. Why? Because in others' eyes, shaobing is the symbol and icon of Jinyun. After I go back, I'm afraid—this time you went to Jinyun, did you eat shaobing? I'm afraid to answer no, because he'll say, 'Ah, then you wasted your trip.' So I was disciplined into having to eat shaobing."
       },
       {
         "time": "02:25",
-        "zh": "不这样，朋友们我就白来了。包括我妈妈跟我一起去旅游的时候，她就一定要拍照片，而且不能拍风景照，必须得拍人物照，因为不拍照她就白来了。所以那些阿姨的人在景区拍照，她就这样，如果不做这样的动作，他们就白来了。可是我们想这是真正的放松自己、逃避自己反抗的一种旅游吗？是。所以我们想为什么李白关于这个孟浩然的，李白的黄鹤楼为什么会输顶崔翰的黄鹤楼？因为李白打了一个崔翰的卡，他有后发优势，但仍然写不过崔翰。为什么？围剑长江天气流就是，就是打不过日暮相关何处是烟墨江上使人虫。他打的是崔翰的卡，他们的异想过于雷同，因此李白输了。李白应该是什么？张爱萍老师知道，叫天圣恶才必游庸，前进三金缓复来，这才是李白嘛，对不对？所以他一大卡，虽然有后发优势，输了。",
+        "zh": "不这样，朋友们我就白来了。包括我妈妈跟我一起去旅游的时候，她就一定要拍照片，而且不能拍风景照，必须得拍人物照，因为不拍照她就白来了。所以那些阿姨的人在景区拍照，她就这样，如果不做这样的动作，他们就白来了。可是我们想这是真正的放松自己、逃避自己反抗的一种旅游吗？是。所以我们想为什么李白关于这个孟浩然的，李白的黄鹤楼为什么会输顶崔翰的黄鹤楼？因为李白打了一个崔翰的卡，他有后发优势，但仍然写不过崔翰。为什么？惟见长江天际流，就是打不过日暮乡关何处是，烟波江上使人愁。他打的是崔翰的卡，他们的异想过于雷同，因此李白输了。李白应该是什么？张爱萍老师知道，叫天圣恶才必游庸，前进三金缓复来，这才是李白嘛，对不对？所以他一大卡，虽然有后发优势，输了。",
         "en": "If not, friends, then I've wasted my trip. Including when my mom travels with me, she must take photos—and not scenery photos, but photos of people, because without photos she's wasted her trip. So those aunties taking photos at scenic spots, they do this—if they don't do this, they've wasted their trip. But we ask: Is this truly a kind of travel that relaxes oneself, escapes oneself, resists? Yes. So we wonder why Li Bai's poem about Yellow Crane Tower, about Meng Haoran, why did Li Bai's Yellow Crane Tower lose to Cui Hao's Yellow Crane Tower? Because Li Bai checked in at Cui Hao's spot; he had the advantage of coming later, but still couldn't outwrite Cui Hao. Why? 'The sword surrounds the Yangtze, the weather flows'—it just can't beat 'Where is my hometown at dusk? The misty waves on the river sadden the traveler.' He was checking in at Cui Hao's spot, their imaginations were too similar, so Li Bai lost. What should Li Bai be? Teacher Zhang Aiping knows: 'Heavenly born talent must be useful, a thousand pieces of gold scattered will come back'—that's Li Bai, right? So when he checked in, despite the latecomer advantage, he lost."
       },
       {
         "time": "03:38",
-        "zh": "其实我想告诉大家的是，每个人都有自己的台阶，台阶上总有人在俯视你，总有人在仰视你，但唯独平视自己的时候，才能找到真正的自己。我们的辩论结束了，但是思考才刚刚开始。感谢杨慧先生，不愧是我们辩论界最能打的律师，结辩成词也能夹带一些肢体语言这种思惑。那么我们接下来同样有请正方思安辩做出总结诚词，计时开始。",
+        "zh": "其实我想告诉大家的是，每个人都有自己的台阶，台阶上总有人在俯视你，总有人在仰视你，但唯独平视自己的时候，才能找到真正的自己。我们的辩论结束了，但是思考才刚刚开始。感谢杨慧先生，不愧是我们辩论界最能打的律师，结辩成词也能夹带一些肢体语言这种思惑。那么我们接下来同样有请正方四辩做出总结陈词，计时开始。",
         "en": "Actually, what I want to tell everyone is that everyone has their own step. On the step, there are always people looking down on you, and always people looking up at you, but only when you look level at yourself can you find your true self. Our debate is over, but thinking has just begun. Thank you, Mr. Yang Hui, truly the most capable lawyer in our debate circle—even in closing statements you can slip in some body language and such charm. Next, let's invite the affirmative's fourth debater to make the closing statement. Timing starts now."
       },
       {
         "time": "04:08",
-        "zh": "谢谢各位。旅游当然不是上班，但旅游更不可以是上课。你想到的是你的妈妈，我想到的是我小时候的老师。到了一个景点立马布置一篇，回去写一篇读课感哦，刚才老师讲了一个什么知识点。现在到了动物园，我们还能看到有些妈妈对着自己孩子说猴子猴子英文是什么Monkey，吓死人了吓死人干嘛呀，好不容易出来玩一趟非要弄得大家都不开心。这就是对方辩友。对方辩友说旅游嘛你那个叫社交，社交从来都是旅游当中的一环。山水田园诗到了唐代还有一种写法叫故人具鸡黍，邀我至田家，开轩面场圃，把酒话桑麻。社交从来都是旅游当中。对方辩友总要说旅游是深度是面向自我的过程，和当地人交流的过程。我说不是。",
+        "zh": "谢谢各位。旅游当然不是上班，但旅游更不可以是上课。你想到的是你的妈妈，我想到的是我小时候的老师。到了一个景点立马布置一篇，回去写一篇读后感哦，刚才老师讲了一个什么知识点。现在到了动物园，我们还能看到有些妈妈对着自己孩子说猴子猴子英文是什么Monkey，吓死人了吓死人干嘛呀，好不容易出来玩一趟非要弄得大家都不开心。这就是对方辩友。对方辩友说旅游嘛你那个叫社交，社交从来都是旅游当中的一环。山水田园诗到了唐代还有一种写法叫故人具鸡黍，邀我至田家，开轩面场圃，把酒话桑麻。社交从来都是旅游当中。对方辩友总要说旅游是深度是面向自我的过程，和当地人交流的过程。我说不是。",
         "en": "Thank you everyone. Travel is certainly not work, but travel even more cannot be a class. You thought of your mom; I thought of my childhood teacher. Arriving at a scenic spot, immediately assigning an essay—go back and write a reading reflection—oh, what knowledge point did the teacher just mention? Now at the zoo, we can still see some moms saying to their kids, 'Monkey, monkey, what's monkey in English? Monkey!' It's killing me—killing me, why? Finally out for fun, and you have to make everyone unhappy. That's the opposing debater. The opposing debater says travel—that's called socializing. Socializing has always been a part of travel. Pastoral poetry in the Tang Dynasty had another style: 'An old friend brings chicken and millet, invites me to his farmhouse; opening the window facing the fields, we drink wine and talk of mulberries.' Socializing has always been part of travel. The opposing debater always says travel is deep, a process facing oneself, a process of communicating with locals. I say no."
       },
       {
         "time": "04:54",
-        "zh": "我妈去年退休了，我一直在让她到处玩。你以为对于她来说，她记下来的是她到过的三亚、到过了杭州的什么历史典故、神话传说吗？不是，就是一张照片回去讲故事：我儿子带我出去玩了。因为在他们那一代人意里面，有一个最根本的恐惧，落伍的恐惧。地方的文旅需要神话，需要文学，需要传说；人需要认同，人需要连结，人需要归属。所以对方拼命想要证明我跟你不一样，我是深度的。我说不，等你活到一定年龄，你会发现我们都一样，而且越来越想要活成都一样。因为对于他那个年代的人来说，很害怕自己落伍，很害怕自己掉队了。旅游从来就是可以被分享的，不是吗？没有谁是顾方自上，如果有顾方自上，你有什么不去打座呢？我一直在想，你有什么不去冥想呢？你有什么要旅游呢？旅游不就是让你融入到更大的世界当中吗？而更大的世界也应该包含你回来之后分享给你的那群亲人和朋友啊。",
+        "zh": "我妈去年退休了，我一直在让她到处玩。你以为对于她来说，她记下来的是她到过的三亚、到过了杭州的什么历史典故、神话传说吗？不是，就是一张照片回去讲故事：我儿子带我出去玩了。因为在他们那一代人心里面，有一个最根本的恐惧，落伍的恐惧。地方的文旅需要神话，需要文学，需要传说；人需要认同，人需要连结，人需要归属。所以对方拼命想要证明我跟你不一样，我是深度的。我说不，等你活到一定年龄，你会发现我们都一样，而且越来越想要活成一样。因为对于他那个年代的人来说，很害怕自己落伍，很害怕自己掉队了。旅游从来就是可以被分享的，不是吗？没有谁是顾方自上，如果有顾方自上，你有什么不去打座呢？我一直在想，你有什么不去冥想呢？你有什么要旅游呢？旅游不就是让你融入到更大的世界当中吗？而更大的世界也应该包含你回来之后分享给你的那群亲人和朋友啊。",
         "en": "My mom retired last year, and I've been encouraging her to travel everywhere. Do you think what she remembers is the Sanya she visited, or the historical allusions and myths of Hangzhou? No, it's just a photo to go back and tell a story: 'My son took me out to travel.' Because in their generation's minds, there is a fundamental fear—the fear of falling behind. Local cultural tourism needs myths, needs literature, needs legends; people need identity, people need connection, people need belonging. So the opposing side desperately wants to prove 'I am different from you, I am deep.' I say no—when you reach a certain age, you'll find we are all the same, and increasingly want to live the same. Because for people of that era, they are very afraid of falling behind, very afraid of being left out. Travel has always been shareable, hasn't it? No one is a solitary person. If there were solitary people, why wouldn't you go meditate? I've always wondered, why wouldn't you go meditate? Why travel? Isn't travel about integrating yourself into a larger world? And the larger world should also include the relatives and friends you share with after you return."
       },
       {
         "time": "05:50",
-        "zh": "所以第一个旅游的目的是什么，我们要搞清楚。打卡式旅游确确实实伴随着是旅游生活方式的变化。我承认旅游文化不是我们去到一个有文化的地方，然后吸收它的文化；旅游文化是在探究旅行这种形式在今天发生了什么样新的改变。这个改变是什么？我可以毫不讳言，那就是它越来越少地注重实践价值。随着商业化带来的同质化改变，越来越多的旅行总区从外貌上看几乎毫无区别，虽然历史故事各不一样，但是还有什么是不一样的？是展示的功能。越来越多的人需要发朋友圈，在这个自媒体时代，还要发小红书，还要P图。这种展示的功能在帮助我们自我理解自己的身份，为什么就不可以？而为什么会导致这种改变？我方说宽容一点，多元一点，很简单，因为女方不敢聊真问题。真问题是什么？是我们就活在这样的碎片化社会当中。不是因为我是席瑞和普通人不一样，是因为今天的一个普通人生活和工作就是分不开的呀。生活碎片化了，所以社交要搭字化，所以没有办法有亲密关系，所以没办法长期稳定投入在一个大部头的作品里面。三分钟看完一本书，一分钟看完一部电影，碎片化是潮流和趋势，我们没办法抵抗。你方怎么改变？旅游只是生活系统当中的一个子系统而已，如果生活不改变，我拿什么改变我的旅行方式？",
+        "zh": "所以第一个旅游的目的是什么，我们要搞清楚。打卡式旅游确确实实伴随着是旅游生活方式的变化。我承认旅游文化不是我们去到一个有文化的地方，然后吸收它的文化；旅游文化是在探究旅行这种形式在今天发生了什么样新的改变。这个改变是什么？我可以毫不讳言，那就是它越来越少地注重实践价值。随着商业化带来的同质化改变，越来越多的旅行总区从外貌上看几乎毫无区别，虽然历史故事各不一样，但是还有什么是不一样的？是展示的功能。越来越多的人需要发朋友圈，在这个自媒体时代，还要发小红书，还要P图。这种展示的功能在帮助我们自我理解自己的身份，为什么就不可以？而为什么会导致这种改变？我方说宽容一点，多元一点，很简单，因为你方不敢聊真问题。真问题是什么？是我们就活在这样的碎片化社会当中。不是因为我是席瑞和普通人不一样，是因为今天的一个普通人生活和工作就是分不开的呀。生活碎片化了，所以社交要标签化，所以没有办法有亲密关系，所以没办法长期稳定投入在一个大部头的作品里面。三分钟看完一本书，一分钟看完一部电影，碎片化是潮流和趋势，我们没办法抵抗。你方怎么改变？旅游只是生活系统当中的一个子系统而已，如果生活不改变，我拿什么改变我的旅行方式？",
         "en": "So first, what is the purpose of travel? We need to be clear. Check-in tourism is indeed accompanied by changes in the travel lifestyle. I admit that travel culture is not about going to a cultured place and absorbing its culture; travel culture is about exploring what new changes have occurred in the form of travel today. What is this change? I can say without hesitation: it increasingly focuses less on practical value. With commercialization bringing homogenization, more and more tourist areas look almost indistinguishable in appearance, though their historical stories differ. But what else is different? The function of display. More and more people need to post on WeChat Moments; in this self-media era, they also post on Xiaohongshu and edit photos. This display function helps us understand our own identity—why is that not allowed? And why does this change happen? Our side says: be more tolerant, more pluralistic. It's simple, because the opposing side dares not discuss the real problem. What is the real problem? It's that we live in such a fragmented society. It's not because I, Xi Rui, am different from ordinary people; it's because for an ordinary person today, life and work are inseparable. Life is fragmented, so socializing becomes tag-based, so there's no way to have intimate relationships, so there's no way to invest long-term stably in a big work. Finish a book in three minutes, finish a movie in one minute—fragmentation is the trend, we cannot resist. How can your side change it? Travel is just a subsystem within the life system. If life doesn't change, with what can I change my way of traveling?"
       },
       {
         "time": "07:11",
-        "zh": "最后一件事情，旅行的体验感觉快乐，与你带的时间无关，与你认识多少人无关。谢灵云的山水师，灵鹤脸无色，云霞收西飞。什么是好的诗歌？诗歌是把最为瞬间的感受浓缩在诗句的虎祸当中流传千古。而他也依然是他开场，因为其实真正的诗句都是瞬间的动法，大概是能够依然能收工。",
+        "zh": "最后一件事情，旅行的体验感觉快乐，与你带的时间无关，与你认识多少人无关。谢灵云的山水师，灵鹤脸无色，云霞收西飞。什么是好的诗歌？诗歌是把最为瞬间的感受浓缩在诗句的琥珀当中流传千古。而他也依然是他开场，因为其实真正的诗句都是瞬间的动法，大概是能够依然能收工。",
         "en": "One last thing: the joy of travel experience has nothing to do with the time you bring, and nothing to do with how many people you know. Xie Lingyun's landscape poetry: 'The spirit crane's face colorless, clouds and rosy hues gather and fly west.' What is good poetry? Poetry condenses the most momentary feelings into the tiger's den of verses and passes them down through the ages. And he is still his opening, because truly, poetic lines are all momentary movements, probably still able to wrap up."
       }
     ],
@@ -5590,7 +5590,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
     "segments": [
       {
         "time": "00:00",
-        "zh": "同学你好，我对你是真爱和我和你是真爱有没有区别？都可以，有没有区别？有区别。好，我对你是一个我说了算的判断，但是我和你可能就不能用这么简单的判断方式了。我听完你的理论，告诉大家，我觉得这两者可以同时存在。我知道，但我先区分二者不是一个意思。我问你，我听你的理论，我只听出来真爱是当事人的当局者亲，旁观的人是没有资格指手画脚的，对不对？我问你，幻觉可不可以是我后知后觉的当局者亲？你愿不愿尊重一下我的判断呢？可是按照这样的怀疑论的角度，没有人能说自己是真爱，因为事后都有可能反悔。这是时间的要素。你可不可以尊重我后知后觉觉得，哎呀，其实那都不是灵魂伴侣，那只是一种幻觉？我的这种当局者亲，你尊不尊重？我尊重啊，但是这不影响我可以在当下感受到真爱。我知道，可见我的感受旁人无法非议，这是双方都可以对对方有的指责，这不是辩论的重点。我再问你下一个问题，问个常识，没有肉体上的往来不叫做肉体伴侣，对吧？是，但是您方是想告诉我真爱必须要有肉体的参与吗？好，我问你了，没有灵魂也不能叫灵魂伴侣，请问你通过什么方式确认他拥有灵魂呢？",
+        "zh": "同学你好，我对你是真爱和我和你是真爱有没有区别？都可以，有没有区别？有区别。好，我对你是一个我说了算的判断，但是我和你可能就不能用这么简单的判断方式了。我听完你的理论，告诉大家，我觉得这两者可以同时存在。我知道，但我先区分二者不是一个意思。我问你，我听你的理论，我只听出来真爱是当事人的当局者清，旁观的人是没有资格指手画脚的，对不对？我问你，幻觉可不可以是我后知后觉的当局者清？你愿不愿尊重一下我的判断呢？可是按照这样的怀疑论的角度，没有人能说自己是真爱，因为事后都有可能反悔。这是时间的要素。你可不可以尊重我后知后觉觉得，哎呀，其实那都不是灵魂伴侣，那只是一种幻觉？我的这种当局者清，你尊不尊重？我尊重啊，但是这不影响我可以在当下感受到真爱。我知道，可见我的感受旁人无法非议，这是双方都可以对对方有的指责，这不是辩论的重点。我再问你下一个问题，问个常识，没有肉体上的往来不叫做肉体伴侣，对吧？是，但是您方是想告诉我真爱必须要有肉体的参与吗？好，我问你了，没有灵魂也不能叫灵魂伴侣，请问你通过什么方式确认他拥有灵魂呢？",
         "en": "Hello, classmate. Is there a difference between 'I truly love you' and 'we truly love each other'? It can be either. Is there a difference? Yes. Well, 'I love you' is a judgment I make, but 'we love each other' cannot be judged so simply. After hearing your theory, let me tell everyone: I think both can coexist. I know, but first I distinguish that the two are not the same. Let me ask you: from your theory, I only hear that true love is the personal experience of the parties involved, and bystanders have no right to interfere, right? Let me ask you: can an illusion be my belated personal experience? Would you respect my judgment? But from such a skeptical perspective, no one can claim true love, because afterwards one might regret it. This is the element of time. Can you respect my belated realization that, oh, actually that wasn't a soulmate, it was just an illusion? Do you respect my personal experience? I do, but that doesn't affect that I can feel true love in the moment. I know. So my feelings cannot be criticized by others. This is an accusation both sides can make against each other; it's not the focus of the debate. Let me ask you the next question, a common-sense one: without physical interaction, it's not called a physical partner, right? Yes, but are you trying to tell me that true love must involve physical participation? Okay, let me ask you: without a soul, it can't be called a soulmate. How do you confirm that he has a soul?"
       },
       {
@@ -5747,11 +5747,11 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       {
         "time": "00:00",
         "zh": "我的主要看法和前面两位评委是一致的，但我会给出一些其他的分享和建议。首先我觉得这个辩题我评得非常应景，这两天正好我也在遭受一个非常小范围的网络冲击，所以我很期待。第二件事情就是我评这个题很纠结，因为我发现它是愚蠢还是恶意，这个题目是我最害怕的一类题，就是它是一个机身弹诞生机的题。要解决这个题我觉得它需要语言很精准，第二个它需要过程很精细。我认为反方今天确实是超出我的期待，但是我觉得白璧微瑕，我一会会说瑕在哪。那正方呢，我今天觉得前半场其实是有点可惜的。今天这个辩题我觉得反方打得像正方，正方打得像反方，因为反方它给出很多举证之后是正方来进行挑战的。",
-        "en": "My main view aligns with the previous two judges, but I'll offer some additional sharing and suggestions. First, I find this topic very timely—these past two days I've been experiencing a very small-scale online attack, so I was looking forward to it. Second, judging this topic was tricky because I find it's about stupidity or malice. This is the type of topic I fear most—it's a 'machine-gun birth machine' type of topic. To solve it, I think it requires precise language and fine-grained process. I think the opposition today truly exceeded my expectations, but there are minor flaws—I'll point them out later. As for the proposition, I feel the first half was a bit regrettable. In today's debate, I think the opposition played like the proposition, and the proposition played like the opposition, because after the opposition presented much evidence, it was the proposition that challenged it."
+        "en": "My main view aligns with the previous two judges, but I'll offer some additional sharing and suggestions. First, I find this topic very timely—these past two days I've been experiencing a very small-scale online attack, so I was looking forward to it. Second, judging this topic was tricky because I find it's about stupidity or malice. This is the type of topic I fear most—it's a 'which came first, the chicken or the egg' type of topic. To solve it, I think it requires precise language and fine-grained process. I think the opposition today truly exceeded my expectations, but there are minor flaws—I'll point them out later. As for the proposition, I feel the first half was a bit regrettable. In today's debate, I think the opposition played like the proposition, and the proposition played like the opposition, because after the opposition presented much evidence, it was the proposition that challenged it."
       },
       {
         "time": "00:48",
-        "zh": "所以我们以反方的论作为视角来检验。反方有两个论点，第一个论点其实我并不是特别赞同，就是我跟王兴学长的感觉一样，你打认知不全面，但是认知不全面能不能叫愚蠢这件事是很危险的。我觉得正方四辩抓点抓得很准，你第一个问题本上是问他，那像海德格尔这么聪明的人他也是愚蠢吗？对吧？那没有人能了解全貌，尤其在互联网上，或者能不能直接震到互联网的媒介属性，它就本来就没有办法能让你了解全貌。所以我觉得这个点上呢，但是我觉得打着前半场打着打着呢出现了一个小偏移，正方战场变成了叫极恶如仇啊，就这个里面有对施暴者或者作恶者的恶意。我觉得这条论证思路呢它就有点反常识了，它就稍稍有那么一点反常识了。我认为这个东西呢就停在这尬在这了。",
+        "zh": "所以我们以反方的论作为视角来检验。反方有两个论点，第一个论点其实我并不是特别赞同，就是我跟王兴学长的感觉一样，你打认知不全面，但是认知不全面能不能叫愚蠢这件事是很危险的。我觉得正方四辩抓点抓得很准，你第一个问题本上是问他，那像海德格尔这么聪明的人他也是愚蠢吗？对吧？那没有人能了解全貌，尤其在互联网上，或者能不能直接震到互联网的媒介属性，它就本来就没有办法能让你了解全貌。所以我觉得这个点上呢，但是我觉得打着前半场打着打着呢出现了一个小偏移，正方战场变成了叫嫉恶如仇啊，就这个里面有对施暴者或者作恶者的恶意。我觉得这条论证思路呢它就有点反常识了，它就稍稍有那么一点反常识了。我认为这个东西呢就停在这尬在这了。",
         "en": "So let's examine from the opposition's perspective. The opposition has two arguments. I don't particularly agree with the first one—I feel the same as senior Wang Xing—you argue incomplete cognition, but whether incomplete cognition can be called stupidity is dangerous. I think the proposition's fourth debater grasped the point accurately. Your first question basically asked him: is someone as smart as Heidegger also stupid? Right? No one can understand the whole picture, especially on the internet, or can we directly attribute it to the media nature of the internet—it inherently makes it impossible to understand the whole picture. So I think on this point, but as the first half progressed, there was a small shift: the proposition's battlefield became 'hating evil as if it were an enemy,' which contains malice toward the perpetrator or wrongdoer. I think this line of reasoning is somewhat counterintuitive, just slightly counterintuitive. I think this thing stopped and got stuck here."
       },
       {
@@ -5766,7 +5766,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "03:24",
-        "zh": "因为恶意这个部分反方其实到了自由辩一直在重复，就是你给我证根源，你给我证根源，我们非常尊重恶愚蠢的关系。那我看到反方做了几层挑战其实是比较吃力的。这个挑战是这样的：首先第一，正方提出了一个框架，而日本那个艳女的那个例子，它符合情色产业的利益，所以它不是愚蠢，它是经济计算。这个例子我接受到了，我认为打得不够痛，我认为只打了一轮，在分数票上我有一定的体现。这里就是我说你白璧微瑕的部分，你反方为什么不解决呢？你不解决吗？他已经在告诉你那不是愚蠢，那是一个社会的选择，那就是理性的选择。特朗普选择驱除境外人员，我觉得这里最好的解释方式就是，你算错了呀，你怎么会觉得现在贡献日本文化产业的是情色产业和如女产业呢？难道不是美妆行业吗？所以一个尊重女性的社会可以释放女性最大的购买力，不然为什么我们电商发展得这么好呢？我认为这个例子是很容易解释的，因为在愚蠢的框架里面，你那个计算不一定为对，你还得负担一个论证义务，就是你算的是对的呀，你比了吗？我认为这个部分是我觉得没有听到的，这个部分的分数我又在反方这边反映。",
+        "zh": "因为恶意这个部分反方其实到了自由辩一直在重复，就是你给我证根源，你给我证根源，我们非常尊重恶愚蠢的关系。那我看到反方做了几层挑战其实是比较吃力的。这个挑战是这样的：首先第一，正方提出了一个框架，而日本那个艳女的那个例子，它符合情色产业的利益，所以它不是愚蠢，它是经济计算。这个例子我接受到了，我认为打得不够痛，我认为只打了一轮，在分数票上我有一定的体现。这里就是我说你白璧微瑕的部分，你反方为什么不解决呢？你不解决吗？他已经在告诉你那不是愚蠢，那是一个社会的选择，那就是理性的选择。特朗普选择驱除境外人员，我觉得这里最好的解释方式就是，你算错了呀，你怎么会觉得现在贡献日本文化产业的是情色产业和辱女产业呢？难道不是美妆行业吗？所以一个尊重女性的社会可以释放女性最大的购买力，不然为什么我们电商发展得这么好呢？我认为这个例子是很容易解释的，因为在愚蠢的框架里面，你那个计算不一定为对，你还得负担一个论证义务，就是你算的是对的呀，你比了吗？我认为这个部分是我觉得没有听到的，这个部分的分数我又在反方这边反映。",
         "en": "Because on the malice part, the opposition kept repeating in the free debate: 'You prove the root to me, you prove the root to me, we very much respect the relationship between malice and stupidity.' I saw the opposition make several layers of challenges, which were quite strenuous. The challenge was like this: first, the proposition proposed a framework, and the example of Japanese porn actresses—it fits the interests of the porn industry, so it's not stupidity, it's economic calculation. I accepted this example, but I think it wasn't hit hard enough; I think it was only hit for one round, and I reflected that somewhat in the score. This is where I mentioned your minor flaw—why didn't the opposition solve it? Didn't you solve it? He was already telling you that's not stupidity, that's a social choice, that's a rational choice. Trump choosing to deport foreigners—I think the best explanation here is: you calculated wrong! How could you think that what contributes to Japan's cultural industry now is the porn industry and the women-as-objects industry? Isn't it the beauty industry? So a society that respects women can unleash women's greatest purchasing power—otherwise why is our e-commerce developing so well? I think this example is easy to explain, because within the framework of stupidity, your calculation isn't necessarily correct; you also bear a burden of proof—that your calculation is correct, did you compare? I think this part is what I didn't hear, and I reflected the score for this part on the opposition side again."
       },
       {
@@ -5897,8 +5897,8 @@ export const xiRuiTranscripts: DebateTranscript[] = [
     "segments": [
       {
         "time": "00:00",
-        "zh": "我不是辩手，所以我不擅长他时间。另外我确实要恳请主席和场空给我一点时间，一是咱们确实没论，二其实不会说服，也是有点心眼话想跟大家分享。这个题我想聊三件事：第一个词是接受，第二个词是坦然，最后一个词是烟火。我们先来看看接受。我们今天价值观跟对方一模一样，我们完全觉得麻瓜有自己的精彩时刻。",
-        "en": "I'm not a debater, so I'm not good at his time. Also, I do need to ask the chair and the floor to give me a little time: first, we really don't have a case, and second, I'm not good at persuasion, but I do have some heartfelt words to share. On this topic I want to talk about three things: the first word is acceptance, the second is equanimity, and the last is fireworks. Let's first look at acceptance. Our values today are exactly the same as the other side's; we completely believe that Muggles have their own wonderful moments."
+        "zh": "我不是辩手，所以我不擅长拖时间。另外我确实要恳请主席和场空给我一点时间，一是咱们确实没论，二其实不会说服，也是有点心眼话想跟大家分享。这个题我想聊三件事：第一个词是接受，第二个词是坦然，最后一个词是烟火。我们先来看看接受。我们今天价值观跟对方一模一样，我们完全觉得麻瓜有自己的精彩时刻。",
+        "en": "I'm not a debater, so I'm not good at stalling. Also, I do need to ask the chair and the floor to give me a little time: first, we really don't have a case, and second, I'm not good at persuasion, but I do have some heartfelt words to share. On this topic I want to talk about three things: the first word is acceptance, the second is equanimity, and the last is fireworks. Let's first look at acceptance. Our values today are exactly the same as the other side's; we completely believe that Muggles have their own wonderful moments."
       },
       {
         "time": "00:26",
@@ -5908,7 +5908,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       {
         "time": "00:50",
         "zh": "我们刚才聊了，像赫敏父母都是麻瓜，他也可以是魔法师；像魔法师家庭也会有哑炮。是的，我想提供另外一种视角。你要知道纯正血统论的拥护者在哈利波特里面还真是伏地魔和他的追随者。可是我在看哈利波特的时候，我觉得有个地方很矛盾也很有趣：明明掌握了魔法的魔法师，为什么那么忌惮遭受人类麻瓜的迫害呢？",
-        "en": "We just talked about how Hermione's parents are both Muggles, yet he can still be a wizard; and wizarding families can also have Squibs. Yes, I want to offer another perspective. You should know that the supporters of pure-blood supremacy in Harry Potter are really Voldemort and his followers. But when I was reading Harry Potter, I found something contradictory and interesting: wizards who clearly have mastered magic—why are they so afraid of being persecuted by human Muggles?"
+        "en": "We just talked about how Hermione's parents are both Muggles, yet she can still be a wizard; and wizarding families can also have Squibs. Yes, I want to offer another perspective. You should know that the supporters of pure-blood supremacy in Harry Potter are really Voldemort and his followers. But when I was reading Harry Potter, I found something contradictory and interesting: wizards who clearly have mastered magic—why are they so afraid of being persecuted by human Muggles?"
       },
       {
         "time": "01:13",
@@ -5917,7 +5917,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:40",
-        "zh": "其实我觉得不管你最后是什么，都不要用接受这个词，因为接受背后传递出来的心态是生活在别处。我当不了魔法师，我可不可以去成为一个有吸引力的爱人？我可不可以去成为一个负责任的禅使官？我可以成为一个活跃的变手？而我就是觉得这个辩题的第一点是我想跟对方分享的：语词很重要，人生需要成为。",
+        "zh": "其实我觉得不管你最后是什么，都不要用接受这个词，因为接受背后传递出来的心态是生活在别处。我当不了魔法师，我可不可以去成为一个有吸引力的爱人？我可不可以去成为一个负责任的禅使官？我可以成为一个活跃的辩手？而我就是觉得这个辩题的第一点是我想跟对方分享的：语词很重要，人生需要成为。",
         "en": "Actually, I think no matter what you ultimately become, don't use the word 'acceptance,' because the mindset behind acceptance is that life is elsewhere. I can't be a wizard—can I become an attractive lover? Can I become a responsible meditation officer? Can I become an active debater? And I just think the first point of this debate topic that I want to share with the other side is: words matter, and life needs becoming."
       },
       {
@@ -5927,12 +5927,12 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "02:34",
-        "zh": "年轻的希达多在佛经的教义里面是找不到成佛的道路的，后来遇到了佛陀，他仍然要选择离开，自己去寻找成佛的道路。我看一个高赞评论是这么评价的，他说我们这一生啊都是在路上，我们要路过踌躇满志，路过困顿怀疑，路过傲慢无礼，路过爱与不爱，路过幡然醒悟。可是当你走完了这一圈路，你发现回到起点，一如希达多回到那条最初的河流，见到那个最初的渔夫的时候，你才会发现你不该坦然，因为没有越境千帆的坦然都是假货的。",
+        "zh": "年轻的悉达多在佛经的教义里面是找不到成佛的道路的，后来遇到了佛陀，他仍然要选择离开，自己去寻找成佛的道路。我看一个高赞评论是这么评价的，他说我们这一生啊都是在路上，我们要路过踌躇满志，路过困顿怀疑，路过傲慢无礼，路过爱与不爱，路过幡然醒悟。可是当你走完了这一圈路，你发现回到起点，一如希达多回到那条最初的河流，见到那个最初的渔夫的时候，你才会发现你不该坦然，因为没有历尽千帆的坦然都是假的。",
         "en": "The young Siddhartha could not find the path to Buddhahood in the teachings of the sutras. Later, when he met the Buddha, he still chose to leave and seek the path to Buddhahood himself. I saw a highly upvoted comment that evaluated it this way: it said that in this life we are all on the road; we pass through complacency, through hardship and doubt, through arrogance and rudeness, through love and lovelessness, through sudden awakening. But when you finish this circle of the road, you find yourself back at the starting point, just as Siddhartha returned to that first river and saw that first ferryman—only then will you discover that you should not be equanimous, because equanimity without having crossed a thousand sails is all fake."
       },
       {
         "time": "02:59",
-        "zh": "庞英杰讲甜柠檬什么时候会出现？酸柠檬就是我明明不坦然，我要逼自己坦然，假装很潇洒。奇葩星球那一年冠军诞生的时候，漫天金箔，我到现在还记得我站在二排，我和高明一起在二排，有一个金箔飘到了我当时绿色的灯心绒的西装之上。原谅我没有办法挥一挥衣袖如此潇洒，贪心地把这片金箔带出了那个屋。我当时以为我抓住的是人生的未来和机遇，可是很快奇葩星球没有没有了，或者我们到现在也没找到穿越回去的方法。我自己保留着这个金箔。",
+        "zh": "庞英杰讲甜柠檬什么时候会出现？酸柠檬就是我明明不坦然，我要逼自己坦然，假装很潇洒。奇葩星球那一年冠军诞生的时候，漫天金箔，我到现在还记得我站在二排，我和高明一起在二排，有一个金箔飘到了我当时绿色的灯心绒的西装之上。原谅我没有办法挥一挥衣袖如此潇洒，贪心地把这片金箔带出了那个屋。我当时以为我抓住的是人生的未来和机遇，可是很快奇葩星球没有了，或者我们到现在也没找到穿越回去的方法。我自己保留着这个金箔。",
         "en": "When does Pang Yingjie's sweet lemon appear? A sour lemon is when I am clearly not equanimous but force myself to be equanimous, pretending to be very cool. The year the champion of Qipa Planet was born, gold foil filled the sky. I still remember I was standing in the second row—Gao Ming and I were together in the second row—and a piece of gold foil drifted onto my green corduroy suit at the time. Forgive me for not being able to wave my sleeve so coolly; I greedily carried this piece of gold foil out of that room. At the time I thought I had grasped the future and opportunity of life, but soon Qipa Planet was gone—or we still haven't found a way to travel back. I kept this gold foil myself."
       },
       {
@@ -5972,7 +5972,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "07:14",
-        "zh": "当你被信息茧房困住的时候，他在那边呐喊，你说不对，你一定在骗我。为什么你记得？还记得我从戏法说带出了那个金箔吗？我可能侥幸地逃脱过这个世界的遗忘咒。在英雄叙事、神话传说里面有一个规律：上一代的英雄会成为下一代英雄的启迪者。我不是英雄，但我今天希望唤醒各位，让你们去做自己的英雄。",
+        "zh": "当你被信息茧房困住的时候，他在那边呐喊，你说不对，你一定在骗我。为什么你记得？还记得我从奇葩说带出了那个金箔吗？我可能侥幸地逃脱过这个世界的遗忘咒。在英雄叙事、神话传说里面有一个规律：上一代的英雄会成为下一代英雄的启迪者。我不是英雄，但我今天希望唤醒各位，让你们去做自己的英雄。",
         "en": "When you are trapped in an information cocoon, it cries out over there, and you say, No, you must be lying to me. Why do you remember? Do you still remember that I brought out that gold foil from the magic show? I may have luckily escaped this world's Forgetfulness Charm. In hero narratives and myths and legends there is a pattern: the previous generation of heroes becomes the inspirer of the next generation of heroes. I am not a hero, but today I hope to awaken everyone, to let you be your own heroes."
       },
       {
@@ -6109,7 +6109,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       {
         "time": "03:16",
         "zh": "第二件事情，我觉得这个辩题很鸡贼，因为要完美，我们真正要的不是完美的伴侣，我们要的是完美的关系。这个辩题甚至不敢问你要不要一键按下去我们就收回一段完美关系，他不敢问这个事情。柏拉图说得很对，他说人本身就是残缺和不完整的，但是两个不完整的人、不完美的人能不能磨合出一段完美的关系？我觉得这是我们今天讨论的重点。所以换而言之，我对这个比喻有一个经典的解读：如果对方很完美，是一个非常规则、非常圆滑的球，那我得是多大一个坑啊？黄圣依越体贴越完美，杨子就越混蛋。我不想要黄圣依，但是我更不想成为杨子。",
-        "en": "Second, this motion is tricky because what we truly want isn't a perfect partner but a perfect relationship. The motion doesn't even dare to ask if you'd press a button to get a perfect relationship; it avoids that. Plato was right: humans are inherently incomplete, but can two incomplete, imperfect people磨合 into a perfect relationship? That's our focus today. So I have a classic interpretation of this metaphor: if the other is perfect, a very regular, smooth ball, then what a huge pit I must be! The more considerate and perfect Huang Shengyi is, the more bastardly Yang Zi becomes. I don't want Huang Shengyi, but I even less want to become Yang Zi."
+        "en": "Second, this motion is tricky because what we truly want isn't a perfect partner but a perfect relationship. The motion doesn't even dare to ask if you'd press a button to get a perfect relationship; it avoids that. Plato was right: humans are inherently incomplete, but can two incomplete, imperfect people work out a perfect relationship? That's our focus today. So I have a classic interpretation of this metaphor: if the other is perfect, a very regular, smooth ball, then what a huge pit I must be! The more considerate and perfect Huang Shengyi is, the more bastardly Yang Zi becomes. I don't want Huang Shengyi, but I even less want to become Yang Zi."
       },
       {
         "time": "04:04",
@@ -6203,12 +6203,12 @@ export const xiRuiTranscripts: DebateTranscript[] = [
     "segments": [
       {
         "time": "00:00",
-        "zh": "你知道我在哪个场合当中是最深刻地感受到抽象文化吗？对我来说是独要般的存在，就是陆琴帆说的时候。陆琴帆说的时候大家知道，我喜欢讲道理，我这个人吧，就因为所以喜欢讲道理。那琴帆说我也喜欢讲道理，有时候讲一些长一点的道理。导演跟我们进行开录之前的应前会，录前会第一天真实告诉我们：道理要多，逻辑长一步，观众少一半。我如果用三部逻辑，因为所以所以，因此我方便及得正，只能放到最后三遍、四遍收尾的时候讲。因为放到前面讲，那一天好累好累我还跟你讲啊算了我就换台了。",
+        "zh": "你知道我在哪个场合当中是最深刻地感受到抽象文化吗？对我来说是独要般的存在，就是陆琴帆说的时候。陆琴帆说的时候大家知道，我喜欢讲道理，我这个人吧，就因为所以喜欢讲道理。那琴帆说我也喜欢讲道理，有时候讲一些长一点的道理。导演跟我们进行开录之前的录前会，录前会第一天真实告诉我们：道理要多，逻辑长一步，观众少一半。我如果用三部逻辑，因为所以所以，因此我方便及得正，只能放到最后三遍、四遍收尾的时候讲。因为放到前面讲，那一天好累好累我还跟你讲啊算了我就换台了。",
         "en": "Do you know on what occasion I most deeply felt abstract culture? For me, it's a unique existence—it was when Lu Qinfan spoke. When Lu Qinfan spoke, everyone knew I like to reason. I'm the kind of person who, because of that, likes to reason. Qinfan said he also likes to reason, sometimes giving longer reasoning. The director held a pre-recording meeting with us before recording. On the first day of the pre-recording meeting, they told us truthfully: more reasoning, logic extends one step, audience halves. If I use three-step logic—because, therefore, therefore, thus I can just get it right—I can only put it at the end, in the last three or four rounds for the closing. Because if I put it earlier, that day I'm so tired, so tired, and I'm still reasoning to you—forget it, I'll just change the channel."
       },
       {
         "time": "00:30",
-        "zh": "所以讲三部逻辑的辩手很快讲两部，讲两部逻辑的辩手讲一部，讲一部逻辑的辩手发现，那为什么还要有这一部呢？其实不需要有逻辑的，只需要情景，只需要场景，只需要身份，只需要情绪，只需要卷入，只需要讲一个特别跟你们生活接的情景，把你带入到一个角色当中，正比高呼情绪一煽动，如果最后还有一个金句再加一个暴梗，啪啪啪，全场哈哈一路啪就全部了。逻辑逻辑在这个时代显得很狗笑，很苍白，很老等。算了。",
+        "zh": "所以讲三部逻辑的辩手很快讲两部，讲两部逻辑的辩手讲一部，讲一部逻辑的辩手发现，那为什么还要有这一部呢？其实不需要有逻辑的，只需要情景，只需要场景，只需要身份，只需要情绪，只需要卷入，只需要讲一个特别跟你们生活接的情景，把你带入到一个角色当中，振臂高呼情绪一煽动，如果最后还有一个金句再加一个暴梗，啪啪啪，全场哈哈一路啪就全部了。逻辑逻辑在这个时代显得很搞笑，很苍白，很老套。算了。",
         "en": "So debaters who use three-step logic quickly switch to two-step; those who use two-step switch to one-step; and those who use one-step logic discover—why even have this one step? Actually, you don't need logic at all; you just need scenarios, settings, identities, emotions, involvement. Just tell a scenario that closely connects to your life, bring you into a role, and with a wave of emotional agitation—if there's a punchline at the end plus a viral meme, bang bang bang, the whole audience laughs and it's all over. Logic, logic seems so ridiculous, so pale, so old-fashioned in this era. Forget it."
       },
       {
@@ -6223,12 +6223,12 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "02:01",
-        "zh": "可是只要这个公众舆论场当中抽象文化一介入，理性就消散。今天我们这场老友赛在B站上是有弹幕的，只要有一个人在看起来弹幕里玩抽象，所有的弹幕就会形成一个抽象的曲阵。任何一个人在其中进行理性的深刻的稍微有价值或观点类的发言，别人就咦咦在干嘛，然后他就走了，他就注销账号了。过去十年有多少微博账号注销了？你们所关注的那些看得见的那些真正的有价值的观点的展开是在变多还是在变少？",
+        "zh": "可是只要这个公众舆论场当中抽象文化一介入，理性就消散。今天我们这场老友赛在B站上是有弹幕的，只要有一个人在看起来弹幕里玩抽象，所有的弹幕就会形成一个抽象的矩阵。任何一个人在其中进行理性的深刻的稍微有价值或观点类的发言，别人就咦咦在干嘛，然后他就走了，他就注销账号了。过去十年有多少微博账号注销了？你们所关注的那些看得见的那些真正的有价值的观点的展开是在变多还是在变少？",
         "en": "But as soon as abstract culture intervenes in the public opinion arena, rationality dissipates. Today's friendly match has bullet comments on Bilibili. As long as one person plays with abstraction in the bullet comments, all the bullet comments will form an abstract array. Anyone who makes a rational, profound, slightly valuable or opinion-based statement in it—others go 'huh, what are they doing'—and then they leave, they delete their account. How many Weibo accounts have been deleted in the past decade? The visible, truly valuable expansions of viewpoints that you follow—are they increasing or decreasing?"
       },
       {
         "time": "02:25",
-        "zh": "对方刚才提到说就算要看毒药和解药也要看环境，要看长期。今天对方回头看一看，中国的、中国互联网还是英国的还是整个世界的年轻人的互联网，到底是理性至上的那一块铁板需要你的一个抽象的滴滋留地来完全解构，还是早已陷入一场解构的狂欢？理性还是当中珍惜珍贵但是不断抽离，现在你们能碰到一点已经很珍贵很珍贵。我告诉他也撑不了多久了，撑不了了，因为流量在召唤。这个世界就是按这个规律来玩的。如果我给大家不断地煽动情绪，我就能不断地获得流量，我就不断地出现在大家的视野里，我就不断地玩抽象，这就是它的卷入机制。这个卷入机制是资本的，是媒介的，背后是整个媒介环境学无可替代的时候的大论。",
+        "zh": "对方刚才提到说就算要看毒药和解药也要看环境，要看长期。今天对方回头看一看，中国的、中国互联网还是英国的还是整个世界的年轻人的互联网，到底是理性至上的那一块铁板需要你的一个抽象的自留地来完全解构，还是早已陷入一场解构的狂欢？理性还是当中珍惜珍贵但是不断抽离，现在你们能碰到一点已经很珍贵很珍贵。我告诉他也撑不了多久了，撑不了了，因为流量在召唤。这个世界就是按这个规律来玩的。如果我给大家不断地煽动情绪，我就能不断地获得流量，我就不断地出现在大家的视野里，我就不断地玩抽象，这就是它的卷入机制。这个卷入机制是资本的，是媒介的，背后是整个媒介环境学无可替代的时候的大论。",
         "en": "The opposing side just mentioned that even to look at poison and antidote, we must consider the environment and the long term. Today, let the opposing side look back: China's internet, or Britain's, or the entire world's youth internet—is it really that iron plate of rationality supreme that needs your abstract little free zone to completely deconstruct, or has it long since fallen into a carnival of deconstruction? Rationality is still precious and rare but constantly withdrawing. Being able to encounter a bit of it now is already very precious. I tell him it won't last long—it can't, because traffic is calling. The world plays by this rule. If I constantly incite emotions, I can constantly gain traffic, constantly appear in everyone's view, constantly play with abstraction—this is its involvement mechanism. This involvement mechanism is capital's, media's, backed by the entire media ecology's irreplaceable grand theory."
       },
       {
@@ -6480,7 +6480,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "00:21",
-        "zh": "齐瑞，我打断一下。当时马上就要上场，我没有时间追问自己的内心。不，你等一下。就在那样一个情境当中，此时的我感到自己的主体性弱，你能不能给我一个主体性强的方法，让我可以安心上场？我没有。因为你对主体性的强与弱的理解有问题。我听到现在，我特别讨厌一个词：主体性弱。为什么我们要比较、衡量、对比主体性？主体性是关于个人的课题。我在谈一个恋爱，我一定要比我的恋爱和陈宁月的恋爱哪一个更甜吗？这就是问题。主体性不应该被评判和比较，因为从进入评判和比较开始，这就是规训。",
+        "zh": "席瑞，我打断一下。当时马上就要上场，我没有时间追问自己的内心。不，你等一下。就在那样一个情境当中，此时的我感到自己的主体性弱，你能不能给我一个主体性强的方法，让我可以安心上场？我没有。因为你对主体性的强与弱的理解有问题。我听到现在，我特别讨厌一个词：主体性弱。为什么我们要比较、衡量、对比主体性？主体性是关于个人的课题。我在谈一个恋爱，我一定要比我的恋爱和陈宁月的恋爱哪一个更甜吗？这就是问题。主体性不应该被评判和比较，因为从进入评判和比较开始，这就是规训。",
         "en": "Qi Rui, let me interrupt. We were about to go on stage; I had no time to question my inner self. No, wait. In that very situation, I felt my subjectivity was weak. Can you give me a method to strengthen it so I can go on stage with peace of mind? I don't have one. Because your understanding of strong versus weak subjectivity is flawed. From what I've heard so far, I particularly dislike the term 'weak subjectivity.' Why must we compare, measure, and contrast subjectivity? Subjectivity is a personal matter. If I'm in a relationship, must I compare whether my relationship is sweeter than Chen Ningyue's? That's the problem. Subjectivity should not be judged or compared, because once you enter judgment and comparison, that is discipline."
       },
       {
@@ -6495,7 +6495,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "02:14",
-        "zh": "我再问第二个问题。你不能打断我。我能不能多解释一句？你一会儿可以继续解释，因为你发现我也愿意给你时间。谢谢你。我能不能理解，民方的主体性最后，无论是漫长的探索还是当下的自我窥探，最后是要独立判断、是要自主选择？我应该没有理解错你的意思吧？对，独立判断、独立选择、承担责任。所以你看刚才老陈，他巧妙地把人际交往的意义丢给我。等会许瑞，不是我要——咱们向前看，你不是让我解释这个吗？咱们向前看，因为我觉得接下来这个问题更重要。好，那你说。",
+        "zh": "我再问第二个问题。你不能打断我。我能不能多解释一句？你一会儿可以继续解释，因为你发现我也愿意给你时间。谢谢你。我能不能理解，民方的主体性最后，无论是漫长的探索还是当下的自我窥探，最后是要独立判断、是要自主选择？我应该没有理解错你的意思吧？对，独立判断、独立选择、承担责任。所以你看刚才老陈，他巧妙地把人际交往的意义丢给我。等会席瑞，不是我要——咱们向前看，你不是让我解释这个吗？咱们向前看，因为我觉得接下来这个问题更重要。好，那你说。",
         "en": "Let me ask a second question. You can't interrupt me. Can I explain a bit more? You can continue explaining later, because you see I'm willing to give you time. Thank you. Can I understand that your side's subjectivity ultimately—whether through lengthy exploration or immediate self-examination—comes down to independent judgment and autonomous choice? I shouldn't be misunderstanding you, right? Yes, independent judgment, independent choice, taking responsibility. So you see, Old Chen just now cleverly tossed the meaning of interpersonal interaction to me. Wait, Xu Rui, it's not what I want—let's look forward, didn't you ask me to explain this? Let's look forward, because I think the next question is more important. Okay, go ahead."
       },
       {

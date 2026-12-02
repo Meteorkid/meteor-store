@@ -37,6 +37,14 @@ export const DebateKeyPhraseSchema = z.object({
   noteEn: z.string().trim().min(1).max(700),
 }).strict();
 export type DebateKeyPhrase = z.infer<typeof DebateKeyPhraseSchema>;
+export const DebateQuoteSchema = z.object({
+  zh: z.string().trim().min(1).max(300),
+  en: z.string().trim().min(1).max(600),
+  noteZh: z.string().trim().min(1).max(800),
+  noteEn: z.string().trim().min(1).max(1000),
+}).strict();
+export type DebateQuote = z.infer<typeof DebateQuoteSchema>;
+
 
 export const DebateTranscriptSchema = z.object({
   slug: z.string().trim().regex(/^[a-z0-9-]{3,80}$/),

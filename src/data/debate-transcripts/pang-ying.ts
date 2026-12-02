@@ -94,7 +94,7 @@ export const pangYingTranscripts: DebateTranscript[] = [
       },
       {
         "time": "09:30",
-        "zh": "那个根本就不是长寿所带来的吗？对我们有板子又打错了对象。武汉疾病与控制预防中心，让武汉的人力寿命在五年内提高了两岁。您告诉我，武汉政府难道在造非福吗？刚才对方提到新加坡的例子，大家可能会嫌我又要来举数据了，但是事实上就是，我们新加坡有百分之八十八的老人出来工作呢，他们解决到年龄是他们找工作最大的障碍，长寿给他们带来的什么福？",
+        "zh": "那个根本就不是长寿所带来的吗？对我们有板子又打错了对象。武汉疾病预防控制中心，让武汉的人均寿命在五年内提高了两岁。您告诉我，武汉政府难道在造非福吗？刚才对方提到新加坡的例子，大家可能会嫌我又要来举数据了，但是事实上就是，我们新加坡有百分之八十八的老人出来工作呢，他们解决到年龄是他们找工作最大的障碍，长寿给他们带来的什么福？",
         "en": "Is that not brought by longevity? You are hitting the wrong target. The Wuhan Center for Disease Control and Prevention raised Wuhan's life expectancy by two years in five years. Tell me, is the Wuhan government creating misfortune? The opponent mentioned Singapore; you may be tired of me citing data again, but the fact is, 88 percent of our elderly in Singapore come out to work, and age is their biggest obstacle in finding jobs. What blessing does longevity bring them?"
       },
       {
@@ -104,7 +104,7 @@ export const pangYingTranscripts: DebateTranscript[] = [
       },
       {
         "time": "10:06",
-        "zh": "前提是我们要提高质量。就像我们祝人，福寿比南山，这前提是福如东海。如果没有东海的福，哪里来南山的寿啊？对方辩友，这只是一个简单的互文罢了，告诉大家福和寿本来就是同一个概念，你方是不是有点混为一谈呢？对啊，我们看所谓的寿带来福，就必须是福先存在。",
+        "zh": "前提是我们要提高质量。就像我们祝人，福如东海，寿比南山，这前提是福如东海。如果没有东海的福，哪里来南山的寿啊？对方辩友，这只是一个简单的互文罢了，告诉大家福和寿本来就是同一个概念，你方是不是有点混为一谈呢？对啊，我们看所谓的寿带来福，就必须是福先存在。",
         "en": "The prerequisite is that we must improve quality. Just as we wish people 'may your fortune be as boundless as the Eastern Sea and your life as long as the Southern Mountain'—the prerequisite is fortune like the Eastern Sea. Without the fortune of the Eastern Sea, where does the longevity of the Southern Mountain come from? Opponent, this is merely a simple intertextual expression, telling everyone that fortune and longevity are originally the same concept. Are you not conflating them? Yes, for longevity to bring blessing, the blessing must exist first."
       }
     ],
@@ -211,12 +211,12 @@ export const pangYingTranscripts: DebateTranscript[] = [
       {
         "time": "05:11",
         "zh": "谢谢主席，各位大虾、菜鸟大家好。今天呢，听了楼上的发言，噢，感到实在是激动的内牛满面，噢，实在是会场稀犯。对方的GG5201314斯米达，就是这样一段用语，台下究竟有几个人可以完全的理解呢？语言存在最根本的目的是什么？传达信息，承载思想。如果今天增加进去的成分已经影响了语言的功能，它怎么能是丰富？绝对是污染啊。",
-        "en": "Thank you, Mr. Chairman, and hello everyone, you big shots and newbies. Today, after listening to the speech upstairs, oh, I'm so excited that my inner cow is in tears, oh, the venue is really稀犯. The opponent's GG5201314斯米达, just like this passage, how many people in the audience can fully understand it? What is the most fundamental purpose of language? To convey information and carry thoughts. If the added components today have already affected the function of language, how can it be enrichment? It is absolutely pollution."
+        "en": "Thank you, Mr. Chair. Hello, big shots and newbies. Today, after hearing the speech upstairs, oh, I was so moved that tears streamed down my face—the venue was absolutely wild. The opponent's 'GG5201314 simida'—just one passage like that—how many people in the audience can fully understand it? What is the most fundamental purpose of language? To convey information and carry thought. If the elements added today have already impaired the function of language, how can it be enrichment? It is absolute pollution."
       },
       {
         "time": "05:40",
-        "zh": "网络语言有三大特点。首先，它的产生规模非常之大，传播速度快，影响范围广。我们看到第二点是现在网络用语产生的随意性非常之强。我发音不标准，泪流满面变成了内流满面；我打字打错了，我们管理网络的版主变成了生长斑点的竹子斑竹。这样的语言随意性太强，没有规矩，没有规范，真是让人仗而合上摸不着头脑啊。",
-        "en": "Internet language has three major characteristics. First, its scale of production is very large, its spread is fast, and its influence is wide. The second point we see is that the randomness of current Internet language is extremely strong. If my pronunciation is non-standard, 'tears streaming down my face' becomes 'inner flow all over my face'; if I type wrongly, the moderator who manages the network becomes 'bamboo with spots growing'. Such language is too random, without rules or norms, truly making people close their hands and feel confused."
+        "zh": "网络语言有三大特点。首先，它的产生规模非常之大，传播速度快，影响范围广。我们看到第二点是现在网络用语产生的随意性非常之强。我发音不标准，泪流满面变成了内流满面；我打字打错了，我们管理网络的版主变成了生长斑点的竹子斑竹。这样的语言随意性太强，没有规矩，没有规范，真是让人丈二和尚摸不着头脑啊。",
+        "en": "Internet language has three major characteristics. First, its scale of production is very large, its spread is fast, and its influence is wide. The second point we see is that the randomness of current Internet language is extremely strong. If my pronunciation is non-standard, 'tears streaming down my face' becomes 'inner flow all over my face'; if I type wrongly, the moderator who manages the network becomes 'bamboo with spots growing'. Such language is too random, without rules or norms, truly making people completely baffled."
       },
       {
         "time": "06:11",
@@ -235,8 +235,8 @@ export const pangYingTranscripts: DebateTranscript[] = [
       },
       {
         "time": "07:59",
-        "zh": "当我们的青少年学会了这样创造语言非常随意的态度以后，我们只要一声音相近就可以一起用，字形相近就可以一起用，只要好玩我们就可以刻意地更改我们的语言。那么到以后，我们的语言的传承在哪里？预言的功能在哪里？好，难道是丰富吗？谢谢邦凡。",
-        "en": "After our young people learn such a very casual attitude of creating language, as long as the pronunciation is similar we can use it together, as long as the character form is similar we can use it together, as long as it's fun we can deliberately change our language. Then in the future, where is the inheritance of our language? Where is the function of prophecy? Well, is this enrichment? Thank you, opponent."
+        "zh": "当我们的青少年学会了这样创造语言非常随意的态度以后，我们只要一声音相近就可以一起用，字形相近就可以一起用，只要好玩我们就可以刻意地更改我们的语言。那么到以后，我们的语言的传承在哪里？语言的功能在哪里？好，难道是丰富吗？谢谢邦凡。",
+        "en": "After our young people learn such a very casual attitude of creating language, as long as the pronunciation is similar we can use it together, as long as the character form is similar we can use it together, as long as it's fun we can deliberately change our language. Then in the future, where is the inheritance of our language? Where is the function of language? Well, is this enrichment? Thank you, opponent."
       },
       {
         "time": "08:48",
@@ -245,7 +245,7 @@ export const pangYingTranscripts: DebateTranscript[] = [
       },
       {
         "time": "09:07",
-        "zh": "那请问你，它可以准确地表达这种高仿真的中国社会文化现象，提升语学语言的准确度，更传实地表达，是不是丰富语言呢？谁说的？现在说了山寨，我觉得可能是山山村里面的一个村子嘛，谁说一定要这个意思？为什么表意是清晰了呢？对方同学，你自己不知道，代表下一场的两支队伍都不明白山寨的意思吗？我们知道这种意思有时候都会弄混嘛。所以还是请您正面回答一下，如果说是丰富的话，那小孩子把喜欢说成稀饭如何再丰富？所以说有混淆那就是污染语言。",
+        "zh": "那请问你，它可以准确地表达这种高仿真的中国社会文化现象，提升语学语言的准确度，更传实地表达，是不是丰富语言呢？谁说的？现在说了山寨，我觉得可能是山村里面的一个村子嘛，谁说一定要这个意思？为什么表意是清晰了呢？对方同学，你自己不知道，代表下一场的两支队伍都不明白山寨的意思吗？我们知道这种意思有时候都会弄混嘛。所以还是请您正面回答一下，如果说是丰富的话，那小孩子把喜欢说成稀饭如何再丰富？所以说有混淆那就是污染语言。",
         "en": "Then may I ask you, it can accurately express this high-imitation Chinese social and cultural phenomenon, enhance the accuracy of linguistic language, and express more truly—is this enriching language? Who said that? Now when we say shanzhai, I think it might be a village in the mountains—who said it must mean this? Why is the meaning clear? Opponent, you yourself don't know—does that mean the two teams in the next match don't understand the meaning of shanzhai? We know that this meaning sometimes gets confused. So please answer directly: if it is enrichment, then how is it more enriching when a child says 'rice porridge' for 'like'? So if there is confusion, then it is polluting language."
       },
       {
@@ -280,7 +280,7 @@ export const pangYingTranscripts: DebateTranscript[] = [
       },
       {
         "time": "12:15",
-        "zh": "总结完全作物，我们发现相声也有错音错字，难道说相声都在污染我们的语言吗？今天有没有百分之五十小学生连相声和普通话分不清楚呢？但有百分之五十小学生连网络用语和正常用语分不清楚的时候，如何是丰富？所以为什么小学生可以分辨相声和正统华语，却不能分辨网络用语和正统华语呢？双重标准什么意思？相声这么多年了也就一个说说学逗唱，但我们网络用语大规模快速地侵入我们日常的语言，为什么是一种丰富？所以那么多年的对方也只有那三个例子，你不觉得您方是在危言耸听吗？",
+        "zh": "总结完全错误，我们发现相声也有错音错字，难道说相声都在污染我们的语言吗？今天有没有百分之五十小学生连相声和普通话分不清楚呢？但有百分之五十小学生连网络用语和正常用语分不清楚的时候，如何是丰富？所以为什么小学生可以分辨相声和正统华语，却不能分辨网络用语和正统华语呢？双重标准什么意思？相声这么多年了也就一个说说学逗唱，但我们网络用语大规模快速地侵入我们日常的语言，为什么是一种丰富？所以那么多年的对方也只有那三个例子，你不觉得您方是在危言耸听吗？",
         "en": "To summarize completely, we find that crosstalk also has wrong pronunciation and wrong characters—does that mean crosstalk is polluting our language? Today, are there fifty percent of primary school students who cannot distinguish crosstalk from standard Mandarin? But when fifty percent of primary school students cannot distinguish Internet language from normal language, how is that enrichment? So why can primary school students distinguish crosstalk from orthodox Chinese, but cannot distinguish Internet language from orthodox Chinese? What does double standard mean? Crosstalk has been around for so many years and there is only one 'speak, learn, tease, sing', but our Internet language has invaded our daily language on a large scale and rapidly—why is that enrichment? So after so many years, the opponent still only has those three examples—don't you think your side is being alarmist?"
       },
       {
@@ -290,7 +290,7 @@ export const pangYingTranscripts: DebateTranscript[] = [
       },
       {
         "time": "13:19",
-        "zh": "对方不要，你要看长远一点。当时我们这种随意造字的心态被青少年学了，我们以后的语言随便音随便意都可以随便用，那比赛结果公布之前还是按照惯例有请我们今天的海外评委也是前最佳辩论员蒋昌健教授为我们两对今天的表现做点评。反方的一变给我们的印象是他对辩论的节奏的把控和场上的临场的发挥，实际上让我们觉得这是一个优秀的辩论队员应该具有的气质。今天最闪耀的一颗心就是他。再次感谢蒋教授，也感谢其他四位评委，谢谢你们。",
+        "zh": "对方不要，你要看长远一点。当时我们这种随意造字的心态被青少年学了，我们以后的语言随便音随便意都可以随便用，那比赛结果公布之前还是按照惯例有请我们今天的海外评委也是前最佳辩论员蒋昌健教授为我们两对今天的表现做点评。反方的一辩给我们的印象是他对辩论的节奏的把控和场上的临场的发挥，实际上让我们觉得这是一个优秀的辩论队员应该具有的气质。今天最闪耀的一颗心就是他。再次感谢蒋教授，也感谢其他四位评委，谢谢你们。",
         "en": "Opponent, don't—you need to look further. At that time, this casual attitude of creating characters was learned by young people, and in the future our language can be used casually with any sound and any meaning. Before the competition results are announced, as usual, let's invite today's overseas judge and former best debater, Professor Jiang Changjian, to comment on the performance of our two teams today. The opposition's first debater gave us the impression that his control of the debate rhythm and his on-the-spot performance actually made us feel that this is the temperament an excellent debate team member should have. Today's most shining star is him. Thanks again to Professor Jiang, and thanks to the other four judges, thank you."
       }
     ],
@@ -435,7 +435,7 @@ export const pangYingTranscripts: DebateTranscript[] = [
       },
       {
         "time": "05:19",
-        "zh": "我们也会改善宁方所谓的社会价值倡导，我们也会做。可是问题是宁方刚刚前面也说了，如果否定自由意志的存在，人是完全不用负任何一点责任的。因为自由人的意志的自由决定了我们的言论，决定了我们的行为。当意志自由不存在的时候，坦白说一切的行为都不用负，那我们官人来干嘛？对不对？",
+        "zh": "我们也会改善宁方所谓的社会价值倡导，我们也会做。可是问题是宁方刚刚前面也说了，如果否定自由意志的存在，人是完全不用负任何一点责任的。因为自由人的意志的自由决定了我们的言论，决定了我们的行为。当意志自由不存在的时候，坦白说一切的行为都不用负，那我们关人来干嘛？对不对？",
         "en": "and we will also improve what your side calls social value advocacy; we will do that too. But the problem is, as your side just said earlier, if you deny the existence of free will, then humans need not bear any responsibility at all. Because the free will of free people determines our speech and our actions. When free will does not exist, frankly, no action needs to be responsible—then what are we officials here for? Right?"
       },
       {
@@ -574,7 +574,7 @@ export const pangYingTranscripts: DebateTranscript[] = [
       },
       {
         "time": "03:30",
-        "zh": "但这些事情是不是因为它违背伦理，它就不应该做，一定是一个禁区不能踏入？我方认为不是的。伦理只是一个非常单一的考量，而当我们在划定市场禁区的时候，它其实是一个社会政策、一个公共政策，我们必须抱着一个更加宏观、更加全面、考虑到社会中每一种人的利益这样的方式。其实就很像我们辩手在打这个Origan嘛，虚根结损嘛。我今天要不要划定一个市场禁区，完全就是一个政策的虚根结损。正方站出来，啪，这个东西违背伦理不能做。所以我们认为这不是一个负责任的讨论。而应该用什么划定伦理？再回应下面一个问题：市场是可以有伦理的，市场的伦理怎么划定？要靠整个社会的利益，公立、公益最大化，明白吗？我方不是说市场自己规定自己，我对市场的要求可以超越市场本身。比如说黑市这个东西，讲实话市场不会在乎的，但我们因为有了黑市，会违背大家的这种我们自己的一些福利吧。所以即使它不违背市场，我们也可以因为黑市丛生而让一些比如说毒品合法化，大麻毒法合法化，仅仅是因为如果因为伦理禁止它，会有更大的避害。这是我方今天想说的，谢谢大家。",
+        "zh": "但这些事情是不是因为它违背伦理，它就不应该做，一定是一个禁区不能踏入？我方认为不是的。伦理只是一个非常单一的考量，而当我们在划定市场禁区的时候，它其实是一个社会政策、一个公共政策，我们必须抱着一个更加宏观、更加全面、考虑到社会中每一种人的利益这样的方式。其实就很像我们辩手在打这个 Original Position 嘛，成本收益嘛。我今天要不要划定一个市场禁区，完全就是一个政策的成本收益。正方站出来，啪，这个东西违背伦理不能做。所以我们认为这不是一个负责任的讨论。而应该用什么划定伦理？再回应下面一个问题：市场是可以有伦理的，市场的伦理怎么划定？要靠整个社会的利益，公立、公益最大化，明白吗？我方不是说市场自己规定自己，我对市场的要求可以超越市场本身。比如说黑市这个东西，讲实话市场不会在乎的，但我们因为有了黑市，会违背大家的这种我们自己的一些福利吧。所以即使它不违背市场，我们也可以因为黑市丛生而让一些比如说毒品合法化，大麻毒法合法化，仅仅是因为如果因为伦理禁止它，会有更大的避害。这是我方今天想说的，谢谢大家。",
         "en": "But does that mean these things should not be done simply because they violate ethics, and must be forbidden zones that cannot be entered? Our side thinks not. Ethics is just one very single consideration, and when we delineate market forbidden zones, it is actually a social policy, a public policy. We must adopt a more macro, more comprehensive approach that considers the interests of every kind of person in society. It's very much like us debaters doing an original position, a cost-benefit analysis. Whether I should delineate a market forbidden zone today is entirely a policy cost-benefit analysis. The proposition stands up and says, 'Bang! This thing violates ethics and cannot be done.' So we think this is not a responsible discussion. What should be used to delineate ethics? Let me respond to the next question: the market can have ethics. How should market ethics be delineated? It must rely on the interests of the whole society, maximizing public welfare and public good, understand? Our side is not saying the market regulates itself; our demands on the market can transcend the market itself. For example, the black market—frankly, the market doesn't care—but because we have a black market, it violates some of our own welfare. So even if it doesn't violate the market, we can, because of the proliferation of black markets, legalize some things like drugs, marijuana legalization, simply because if we prohibit it on ethical grounds, there will be greater harm. This is what our side wants to say today. Thank you everyone."
       }
     ],
@@ -690,7 +690,7 @@ export const pangYingTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:07",
-        "zh": "我方的意思是说，宁方也提出要控枪，化人之认为，宁方也认可有问题，因此我们要做禁枪和控枪的对比。禁枪了之后，我没有枪，我家人也都没有枪；控枪的社会，只有我不能买枪，我的叔叔、阿姨、伯伯、隔壁邻居都是枪。哪个更安全？庞颖，走私也可以，3D打印机也可以，改造玩具枪也可以，怎么就全都合法来源了呢？我方是问您，宁方怎么禁合法良民手中的枪，可以解决80%的犯罪分子手中非法走私的枪的问题？",
+        "zh": "我方的意思是说，宁方也提出要控枪，我方认为，宁方也认可有问题，因此我们要做禁枪和控枪的对比。禁枪了之后，我没有枪，我家人也都没有枪；控枪的社会，只有我不能买枪，我的叔叔、阿姨、伯伯、隔壁邻居都有枪。哪个更安全？庞颖，走私也可以，3D打印机也可以，改造玩具枪也可以，怎么就全都合法来源了呢？我方是问您，宁方怎么禁合法良民手中的枪，可以解决80%的犯罪分子手中非法走私的枪的问题？",
         "en": "Our point is that your side also proposes gun control and acknowledges there is a problem, so we must compare a ban versus control. After a ban, I have no gun, my family has no guns; in a control society, only I cannot buy a gun, while my uncles, aunts, and neighbors all have guns. Which is safer? Pang Ying, smuggling works, 3D printers work, modifying toy guns works—how is it all from legal sources? We ask: how does banning guns from law-abiding citizens solve the problem of 80% of criminals holding illegally smuggled guns?"
       },
       {
@@ -705,7 +705,7 @@ export const pangYingTranscripts: DebateTranscript[] = [
       },
       {
         "time": "02:56",
-        "zh": "好，最后一遍说明了。大家如果真的是因为枪一言不合掏枪，那么禁枪以后激情所有的谋杀率的数量应该会下降的。但是澳大利亚说没有。您又看一个社会—梁方中间的那个过渡，您方没有论证。请问您过渡这个时候，千万个没有枪的良民，请问您一下，原来那250万的良民还可以自己保护自己，现在他们怎么办？",
+        "zh": "好，最后一遍说明了。大家如果真的是因为枪一言不合掏枪，那么禁枪以后激情所有的谋杀率的数量应该会下降的。但是澳大利亚说没有。您又看一个社会—两方中间的那个过渡，您方没有论证。请问您过渡这个时候，千万个没有枪的良民，请问您一下，原来那250万的良民还可以自己保护自己，现在他们怎么办？",
         "en": "Alright, let me explain one last time. If people really pull guns in a moment of anger, then after a ban, all passion-related murder rates should decline. But Australia says no. You look at a society—the transition in the middle that your side has not justified. During the transition, millions of law-abiding citizens without guns—what about the original 2.5 million law-abiding citizens who could protect themselves? What do they do now?"
       },
       {
@@ -720,7 +720,7 @@ export const pangYingTranscripts: DebateTranscript[] = [
       },
       {
         "time": "04:22",
-        "zh": "不是，是因为双方数据查到的资料有冲突。我方认为澳大利亚的部长已经出台解释，那个是部枪协会的数据。去揪这种东西没有问题，我们要看背后的激励。您方解释一下从逻辑上，为什么一个没有枪的事件，一言不合打人的概率反而会更高？不理解。",
+        "zh": "不是，是因为双方数据查到的资料有冲突。我方认为澳大利亚的部长已经出台解释，那个是步枪协会的数据。去揪这种东西没有问题，我们要看背后的激励。您方解释一下从逻辑上，为什么一个没有枪的事件，一言不合打人的概率反而会更高？不理解。",
         "en": "No, it's because the data both sides found conflict. Our side believes the Australian minister has issued an explanation; that was data from the gun association. It's fine to nitpick that, but we need to look at the underlying incentives. Please explain logically: why in a gun-free environment would the probability of hitting someone in a moment of anger be higher? I don't understand."
       },
       {
@@ -751,7 +751,7 @@ export const pangYingTranscripts: DebateTranscript[] = [
       {
         "time": "05:51",
         "zh": "对方辩友，不就是黑枪问题吗？首先第一，我现在没有办法从我身边的平民手中拿了，这个渠道没有。如果要走私特别的难，所以基本上坏人手中的枪是固定的。在固定的时候，我警察可不可以对黑社会进行查抄？可不可以对窝点进行查抄？可不可以去查那些就是吸毒特别多的地区？那在这种情况下万一有人拿枪抢劫了，我抓住他，枪又拿回来了。在总数固定的情况下，我一年一年地减少，最后十年之内完全解决，换来长治久安，为什么不好？",
-        "en": "Opponent, isn't it just the black gun problem? First, I can no longer get guns from ordinary citizens around me—that channel is gone. Smuggling would be extremely difficult, so basically the guns in criminals' hands are fixed. With a fixed number, can't the police raid gangs? Raid hideouts? Search areas with heavy drug use? If someone robs with a gun, I catch him and the gun is recovered. With a fixed total, reducing year by year, completely solved within ten years,换来 long-term peace—why is that bad?"
+        "en": "Opponent, isn't it just the black gun problem? First, I can no longer get guns from ordinary citizens around me—that channel is gone. Smuggling would be extremely difficult, so basically the guns in criminals' hands are fixed. With a fixed number, can't the police raid gangs? Raid hideouts? Search areas with heavy drug use? If someone robs with a gun, I catch him and the gun is recovered. With a fixed total, reducing year by year, completely solved within ten years, in exchange for long-term peace—why is that bad?"
       },
       {
         "time": "06:22",
@@ -760,7 +760,7 @@ export const pangYingTranscripts: DebateTranscript[] = [
       },
       {
         "time": "06:42",
-        "zh": "对，没有。中国的邻国缅甸那些金山脚国家卖毒，可是我们有海关去查。所以如果今天美国要禁枪，哪怕邻国卖枪，我们也可以查，对不对？来继续追问一下您了：今天美国现状特别差，因为枪支造成的直接间接经济损失高达2200亿美元。您方要如何解决这么高昂的社会成本？",
+        "zh": "对，没有。中国的邻国缅甸那些金三角国家卖毒，可是我们有海关去查。所以如果今天美国要禁枪，哪怕邻国卖枪，我们也可以查，对不对？来继续追问一下您了：今天美国现状特别差，因为枪支造成的直接间接经济损失高达2200亿美元。您方要如何解决这么高昂的社会成本？",
         "en": "Right, no. China's neighbor Myanmar and those Golden Triangle countries sell drugs, but we have customs to check. So if the U.S. bans guns today, even if neighbors sell guns, we can check, right? Let me follow up: the current U.S. situation is terrible—direct and indirect economic losses from guns amount to $220 billion. How will you solve such high social costs?"
       },
       {
@@ -771,7 +771,7 @@ export const pangYingTranscripts: DebateTranscript[] = [
       {
         "time": "07:32",
         "zh": "没有，从来都没有跟您打成本的问题。我方今天就是在跟您解决安全问题。所以您方来解释一下，在这种情况下，您方总是不停地给我预设很未来的情况，就从来没有告诉我现实到底如何存在。澳大利亚的现实您难道不看吗？非常好，成本不是问题，这个对方辩友承认了。那下面我看安全的问题，我们承认我们不可能解决所有的安全问题，但两个世界对比会不会更好？",
-        "en": "No, we have never argued about cost. Today we are addressing safety. So please explain: in this situation, you keep预设 very future scenarios for me, but never tell me how reality actually is. Don't you look at Australia's reality? Very good—cost is not a problem, the opponent admitted that. Now let's look at safety. We admit we cannot solve all safety problems, but compared to the two worlds, wouldn't it be better?"
+        "en": "No, we have never argued about cost. Today we are addressing safety. So please explain: in this situation, you keep presupposing very future scenarios for me, but never tell me how reality actually is. Don't you look at Australia's reality? Very good—cost is not a problem, the opponent admitted that. Now let's look at safety. We admit we cannot solve all safety problems, but compared to the two worlds, wouldn't it be better?"
       },
       {
         "time": "07:56",
@@ -935,7 +935,7 @@ export const pangYingTranscripts: DebateTranscript[] = [
       },
       {
         "time": "03:04",
-        "zh": "荣誉Ｐ已经说了，荣誉Ｐ第一个看社会的经济效益，荣誉Ｐ第二个看道德效益。可是我方在新加坡里子告诉你，他既不合乎经济效益又不合乎道德效益，您方怎么推动同性平权？我方进步的机制就是人检讨自己，以及看看能不能得到更好的发展。但是您方在权利天赋的情况下，请问我要怎么检讨天到底出错了没有？因为天绝对对嘛。",
+        "zh": "荣誉Ｐ已经说了，荣誉Ｐ第一个看社会的经济效益，荣誉Ｐ第二个看道德效益。可是我方在新加坡例子告诉你，他既不合乎经济效益又不合乎道德效益，您方怎么推动同性平权？我方进步的机制就是人检讨自己，以及看看能不能得到更好的发展。但是您方在权利天赋的情况下，请问我要怎么检讨天到底出错了没有？因为天绝对对嘛。",
         "en": "We've already said: first, look at social economic utility; second, look at moral utility. But in the Singapore case, we tell you it fits neither economic nor moral utility—how do you promote LGBT equality? Our mechanism for progress is that humans examine themselves and see whether they can achieve better development. But under natural rights, how do I examine whether Heaven has erred? Because Heaven is absolutely right."
       },
       {
@@ -1137,8 +1137,8 @@ export const pangYingTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:33",
-        "zh": "中国古代的时候有这种说法叫做军权神兽，这是因为军权是神兽的意思，您方觉得军权神兽和权力天赋是一个意思吗？按照您方刚刚的权力天赋是为了反对军权神兽这个概念提出来的，这件事情您知道吗？我知道但是军权神兽同样是，所以说契约本身背后的理念可以不同，我们要选一个更好的理念。",
-        "en": "In ancient China, there was a saying called 'the divine right of kings'—this means that military power is divinely bestowed. Does your side think that the divine right of kings and Heaven-endowed rights mean the same thing? According to what you just said, the concept of Heaven-endowed rights was proposed to oppose the divine right of kings. Do you know this? I know, but the divine right of kings is also the same. So the ideas behind contracts can differ, and we need to choose a better idea."
+        "zh": "中国古代的时候有这种说法叫做军权神兽，这是因为君权神授的意思，您方觉得君权神授和权力天赋是一个意思吗？按照您方刚刚的权力天赋是为了反对君权神授这个概念提出来的，这件事情您知道吗？我知道但是君权神授同样是，所以说契约本身背后的理念可以不同，我们要选一个更好的理念。",
+        "en": "In ancient China, there was a saying called 'the divine right of kings'—this means that royal power is divinely bestowed. Does your side think that the divine right of kings and Heaven-endowed rights mean the same thing? According to what you just said, the concept of Heaven-endowed rights was proposed to oppose the divine right of kings. Do you know this? I know, but the divine right of kings is also the same. So the ideas behind contracts can differ, and we need to choose a better idea."
       },
       {
         "time": "01:57",
@@ -1442,7 +1442,7 @@ export const pangYingTranscripts: DebateTranscript[] = [
       },
       {
         "time": "03:59",
-        "zh": "它其实暗指的一个概念是女性的独立很多时候是需要我们努力去证明的。只有做成了您方这样子的女强人，我们大家才会勉为其难地说一句你独立。请问这种夸赞是真的夸赞吗？我不觉得是您方说的这样。事实上不是吗？不是，我来给你举个例子。比如说帕皮匠，事业够成功吧？王思文，脱口秀女王，事业够成功吧？",
+        "zh": "它其实暗指的一个概念是女性的独立很多时候是需要我们努力去证明的。只有做成了您方这样子的女强人，我们大家才会勉为其难地说一句你独立。请问这种夸赞是真的夸赞吗？我不觉得是您方说的这样。事实上不是吗？不是，我来给你举个例子。比如说papi酱，事业够成功吧？王思文，脱口秀女王，事业够成功吧？",
         "en": "actually implies that women's independence often needs to be proven through effort. Only when a woman becomes a strong woman like you, will everyone reluctantly say you are independent. Is this kind of praise really praise? I don't think it's as your side says. Isn't it? No, let me give you an example. For instance, Papi Jiang—her career is successful enough, right? Wang Siwen, the queen of talk shows—her career is successful enough, right?"
       },
       {
@@ -1761,7 +1761,7 @@ export const pangYingTranscripts: DebateTranscript[] = [
       },
       {
         "time": "00:32",
-        "zh": "这场辩论的主题是：选择与大多数人一致的生活方式，是省力的人生路径吗？反方大概没有跟对面的拉拉队做过背调，居然摆出出柜足球运动员过得并不幸福的例子。拉拉队员留恋即刻反杀：就是您说的他是一个LGBT群体，如果按大多数来选择，他是不是应该结婚？我们这里说的只是让他不要去违背自己的心，去形婚去一辈子骗自己家人、骗自己，而不是说他一定要站起来对大众说我是LGBT、我厉害、我和大家与众不同。我们只是让大家不要作违背自己内心的选择去骗自己以及骗别人。",
+        "zh": "这场辩论的主题是：选择与大多数人一致的生活方式，是省力的人生路径吗？反方大概没有跟对面的拉拉队做过背调，居然摆出出柜足球运动员过得并不幸福的例子。拉拉队员刘恋即刻反杀：就是您说的他是一个LGBT群体，如果按大多数来选择，他是不是应该结婚？我们这里说的只是让他不要去违背自己的心，去形婚去一辈子骗自己家人、骗自己，而不是说他一定要站起来对大众说我是LGBT、我厉害、我和大家与众不同。我们只是让大家不要作违背自己内心的选择去骗自己以及骗别人。",
         "en": "The topic of this debate is: Is choosing a lifestyle consistent with the majority an easier life path? The opposing side probably didn't do background research on the lesbian team opposite them, and actually brought up the example of an out football player who is not happy. The lesbian team member Liu Lian immediately counterattacked: As you said, he is an LGBTQ person. If he chose according to the majority, shouldn't he get married? What we are saying here is simply that he should not go against his heart, enter a sham marriage, and deceive his family and himself for a lifetime—not that he must stand up and tell the public, 'I am LGBTQ, I am awesome, I am different from everyone.' We are just asking people not to make choices that violate their inner selves and deceive themselves and others."
       },
       {
@@ -1880,7 +1880,7 @@ export const pangYingTranscripts: DebateTranscript[] = [
       },
       {
         "time": "00:25",
-        "zh": "条约没有强制力，管不住疯子，管不住谎文字。所以你也知道有核条约对吧？我知道并没有用，所以有也没有用。好，你告诉我，在有制的条约下，发生核战争的几率有多高，你是如何计算的？",
+        "zh": "条约没有强制力，管不住疯子，管不住谎话。所以你也知道有核条约对吧？我知道并没有用，所以有也没有用。好，你告诉我，在有核的条约下，发生核战争的几率有多高，你是如何计算的？",
         "en": "Treaties have no binding force; they can't control madmen, they can't control lies. So you also know about nuclear treaties, right? I know they're useless, so having them is useless. Okay, tell me, under existing treaties, how high is the probability of nuclear war, and how do you calculate it?"
       },
       {
@@ -1900,7 +1900,7 @@ export const pangYingTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:36",
-        "zh": "好，那再来请问，太阳的能量终有一天会耗尽这件事情，五十亿年。没关系，我不管多长时间。科学家有可能出错，科学家有可能出错，不一定。为什么呢，因为科学家有可能出错。我们也可能在五十一年前，宇宙的能量会被耗尽这件事，不是宇宙是太阳。我们有可能在那几前已经逃出了太阳系哦。",
+        "zh": "好，那再来请问，太阳的能量终有一天会耗尽这件事情，五十亿年。没关系，我不管多长时间。科学家有可能出错，科学家有可能出错，不一定。为什么呢，因为科学家有可能出错。我们也可能在五十亿年前，宇宙的能量会被耗尽这件事，不是宇宙是太阳。我们有可能在那几前已经逃出了太阳系哦。",
         "en": "Okay, then let me ask again: the sun's energy will eventually run out, in five billion years. It doesn't matter, I don't care how long. Scientists might be wrong, scientists might be wrong, not necessarily. Why? Because scientists might be wrong. We might also, fifty-one years ago, the universe's energy would be exhausted—not the universe, the sun. We might have already escaped the solar system before then."
       },
       {
@@ -1915,7 +1915,7 @@ export const pangYingTranscripts: DebateTranscript[] = [
       },
       {
         "time": "02:48",
-        "zh": "好，庞颖，我举出的理论都是霍金的理论嘛，可以比，没问题。但是前一个最佳的理论被证伪，代表后一个理论会被证伪，这两个两者之间没有，都没证伪，都算是真的，也是我方赢的。庞颖你也承认，宇宙终有一天会灭亡这件事情目前没有被证伪。我不能承认。对方辩友承出证据之间，没一个可能发生的事情，很多事情没有办法被证伪，比如说黑天鹅。谢谢盛方。",
+        "zh": "好，庞颖，我举出的理论都是霍金的理论嘛，可以比，没问题。但是前一个最佳的理论被证伪，代表后一个理论会被证伪，这两个两者之间没有，都没证伪，都算是真的，也是我方赢的。庞颖你也承认，宇宙终有一天会灭亡这件事情目前没有被证伪。我不能承认。对方辩友承出证据之间，没一个可能发生的事情，很多事情没有办法被证伪，比如说黑天鹅。谢谢正方。",
         "en": "Okay, Pang Ying, the theories I cited are all Hawking's theories, so they can be compared, no problem. But the previous best theory being falsified means the latter theory will be falsified—there's no such relation between the two; neither is falsified, both are considered true, and that's our win. Pang Ying, you also admit that the universe will eventually perish has not been falsified so far. I cannot admit that. Opponent, between the evidence presented, not one possible event—many things cannot be falsified, such as the black swan. Thank you, Sheng Fang."
       }
     ],
@@ -2035,7 +2035,7 @@ export const pangYingTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:01",
-        "zh": "我觉得这个判准似乎跟我方的判准不太一样。我方说自由意志作为抽象概念存在，是说它有社会共识，大家认可它使用它，所以共识的时候，我们给这个东西共识起一个名字。我这个自由和不自由不能是随便起的，得根据这个东西本身概念的特性有关。那下面我问一下您这个概念的特性，您今天有没有论证过，人的主体主观能动性能够超越客观因素对我们的制约？您方打算论证这个东西吗？",
+        "zh": "我觉得这个判准似乎跟我方的判准不太一样。我方说自由意志作为抽象概念存在，是说它有社会共识，大家认可它使用它，所以共识的时候，我们给这个东西共识起一个名字。我这个自由和不自由不能是随便起的，得跟这个东西本身概念的特性有关。那下面我问一下您这个概念的特性，您今天有没有论证过，人的主体主观能动性能够超越客观因素对我们的制约？您方打算论证这个东西吗？",
         "en": "I think this criterion seems different from ours. We say free will exists as an abstract concept because there is social consensus—people recognize and use it—so by consensus we give this thing a name. But 'free' or 'not free' cannot be assigned arbitrarily; it must relate to the characteristics of the thing itself. Now let me ask about the characteristics of this concept: have you argued today that human subjective agency can transcend the constraints of objective factors? Do you plan to argue this?"
       },
       {
@@ -2165,8 +2165,8 @@ export const pangYingTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:49",
-        "zh": "今天是不是我身处娱乐圈，我就一定要承担一个给人发泄情绪、让观众达到情绪自由，但有些人进入娱乐产业是因为他喜欢音乐的创作，是喜欢它提升自己的演戏，演出一个艺术创作的好片。我们参加奇葩说是因为喜欢辩论。是不是我一旦进入了这个公共事业，我就必须抢买抢买，被你绑上一个给人达到情绪自由这样的工作？但是一半都像七拍四六拍，它是一样的地方待遇。在我的艺人身上，这种观念您放上，我的专业性对我来说，这个叫鲜血情绪，跟我骂这个演员本身是两回事对不对？",
-        "en": "Today, just because I am in the entertainment industry, must I take on the job of letting people vent emotions and achieve emotional freedom? But some people enter the entertainment industry because they love music creation, or because they love improving their acting and producing good artistic films. We participate in Qipa Shuo because we love debate. Once I enter this public career, must I be forced into a job that provides emotional freedom for others? But half of it is like seven beats and four six beats, it's the same treatment. On my artists, this concept you put on, my professionalism to me, this is called fresh blood emotion, and cursing this actor himself are two different things, right?"
+        "zh": "今天是不是我身处娱乐圈，我就一定要承担一个给人发泄情绪、让观众达到情绪自由，但有些人进入娱乐产业是因为他喜欢音乐的创作，是喜欢它提升自己的演戏，演出一个艺术创作的好片。我们参加奇葩说是因为喜欢辩论。是不是我一旦进入了这个公共事业，我就必须抢买抢买，被你绑上一个给人达到情绪自由这样的工作？但是一半都像七拍四六拍，它是一样的地方待遇。在我的艺人身上，这种观念您放上，我的专业性对我来说，这个叫宣泄情绪，跟我骂这个演员本身是两回事对不对？",
+        "en": "Today, just because I am in the entertainment industry, must I take on the job of letting people vent emotions and achieve emotional freedom? But some people enter the entertainment industry because they love music creation, or because they love improving their acting and producing good artistic films. We participate in Qipa Shuo because we love debate. Once I enter this public career, must I be forced into a job that provides emotional freedom for others? But half of it is like seven beats and four six beats, it's the same treatment. On my artists, this concept you put on, my professionalism to me, this is called venting emotions, and cursing this actor himself are two different things, right?"
       },
       {
         "time": "02:38",
@@ -2185,7 +2185,7 @@ export const pangYingTranscripts: DebateTranscript[] = [
       },
       {
         "time": "05:33",
-        "zh": "认为忙是一种有所求的状态，闲是一种无所求的状态。我们认为人，等会儿啊，人的那个金字塔顶端是自我实现，所以一个人不可能一辈子什么都不图获得快乐。你如果能在你忙着寻求到你自己人生价值的时候，你闲下来的时间，你才能享受，对不对？为什么无所求很难？因为人本身，我们马斯洛基塔化的，我们是有必须追求的东西的。这些东西你凭主光意愿是割舍不掉的。你必须在这些东西达到了之后，你才能享受那些无所求的时光。这是为什么你要忙着先找到自己的人生价值，可以是大价值，可以是小价值，可以是种花，可以是唱歌，可以是做一个金融的工作都没问题。但忙着找到自己的价值，你自然而然的就能享受闲暇的时光，不然你怎么学都学不会。念经吗？",
+        "zh": "认为忙是一种有所求的状态，闲是一种无所求的状态。我们认为人，等会儿啊，人的那个金字塔顶端是自我实现，所以一个人不可能一辈子什么都不图获得快乐。你如果能在你忙着寻求到你自己人生价值的时候，你闲下来的时间，你才能享受，对不对？为什么无所求很难？因为人本身，我们马斯洛金字塔化的，我们是有必须追求的东西的。这些东西你凭主观意愿是割舍不掉的。你必须在这些东西达到了之后，你才能享受那些无所求的时光。这是为什么你要忙着先找到自己的人生价值，可以是大价值，可以是小价值，可以是种花，可以是唱歌，可以是做一个金融的工作都没问题。但忙着找到自己的价值，你自然而然的就能享受闲暇的时光，不然你怎么学都学不会。念经吗？",
         "en": "We believe busyness is a state of seeking, and leisure is a state of not seeking. We believe that people—wait a moment—the top of the human pyramid is self-actualization, so a person cannot be happy by seeking nothing all their life. If you can seek your own life value while busy, then in your leisure time you can enjoy it, right? Why is it hard to seek nothing? Because humans, in Maslow's hierarchy, we have things we must pursue. These things cannot be discarded by willpower alone. You must achieve these things before you can enjoy times of seeking nothing. This is why you need to be busy first to find your life value—it can be a big value or a small value, it can be gardening, singing, or a finance job, no problem. But by being busy finding your value, you will naturally be able to enjoy leisure time; otherwise, no matter how you learn, you can't. Chanting scriptures?"
       }
     ],
@@ -2302,18 +2302,18 @@ export const pangYingTranscripts: DebateTranscript[] = [
       },
       {
         "time": "00:43",
-        "zh": "好，庞老师别急，打到我刚才没说完。我陪你聊心流。《霸王别姬》都看过，陈蝶衣是在唱戏的过程之中最有心流的人，这个世界上没有人比他更爱唱戏，他可以唱三天三夜都不累。告诉我最后陈蝶衣的结局是什么？您还是以您自己在揣测它。省力与否是一个主观判断。今天你觉得我在这打辩论看上去生死历劫非常费力，不代表我自己这么认为。所以这个是主观的判断。您说他怎么样不作数。",
-        "en": "Alright, Teacher Pang, don't rush, let me finish what I was saying. Let me discuss flow with you. Everyone has seen Farewell My Concubine. Chen Dieyi is the person who experiences the most flow in the process of singing opera; no one in the world loves opera more than he does, and he can sing for three days and nights without getting tired. Tell me, what was Chen Dieyi's ending? You're still speculating based on yourself. Whether something is effort-saving is a subjective judgment. Today you think that I'm debating here and it looks like a life-and-death struggle, very laborious, but that doesn't mean I see it that way. So this is a subjective judgment. What you say doesn't count."
+        "zh": "好，庞老师别急，打到我刚才没说完。我陪你聊心流。《霸王别姬》都看过，程蝶衣是在唱戏的过程之中最有心流的人，这个世界上没有人比他更爱唱戏，他可以唱三天三夜都不累。告诉我最后陈蝶衣的结局是什么？您还是以您自己在揣测它。省力与否是一个主观判断。今天你觉得我在这打辩论看上去生死历劫非常费力，不代表我自己这么认为。所以这个是主观的判断。您说他怎么样不作数。",
+        "en": "Alright, Teacher Pang, don't rush, let me finish what I was saying. Let me discuss flow with you. Everyone has seen Farewell My Concubine. Cheng Dieyi is the person who experiences the most flow in the process of singing opera; no one in the world loves opera more than he does, and he can sing for three days and nights without getting tired. Tell me, what was Chen Dieyi's ending? You're still speculating based on yourself. Whether something is effort-saving is a subjective judgment. Today you think that I'm debating here and it looks like a life-and-death struggle, very laborious, but that doesn't mean I see it that way. So this is a subjective judgment. What you say doesn't count."
       },
       {
         "time": "01:14",
-        "zh": "比如说我前一段时间见到了颜宁老师，我读他的报道，说他每天在研究院做16个小时的工作。然后我问他，我说老师您有想过要躺平吗？您这么辛苦，有想做躺平吗？是我太俗吗？我觉得陈蝶衣当他发现自己爱的人和爱他的事业都没有给他任何的反馈，当他最终在那个舞台中终于醒过来选择结束自己的人生，这还不能论证他的挣扎？我不知道你还要什么样的证据来论述他的挣扎。",
-        "en": "For example, I met Professor Yan Ning a while ago. I read reports saying she works 16 hours a day at the research institute. Then I asked her, 'Teacher, have you ever thought about lying flat? You work so hard, do you want to just lie flat?' Is it just me being too vulgar? I think when Chen Dieyi realized that neither the person he loved nor the career he loved gave him any feedback, and when he finally woke up on that stage and chose to end his life, doesn't that prove his struggle? I don't know what other evidence you need to prove his struggle."
+        "zh": "比如说我前一段时间见到了颜宁老师，我读他的报道，说他每天在研究院做16个小时的工作。然后我问他，我说老师您有想过要躺平吗？您这么辛苦，有想做躺平吗？是我太俗吗？我觉得程蝶衣当他发现自己爱的人和爱他的事业都没有给他任何的反馈，当他最终在那个舞台中终于醒过来选择结束自己的人生，这还不能论证他的挣扎？我不知道你还要什么样的证据来论述他的挣扎。",
+        "en": "For example, I met Professor Yan Ning a while ago. I read reports saying she works 16 hours a day at the research institute. Then I asked her, 'Teacher, have you ever thought about lying flat? You work so hard, do you want to just lie flat?' Is it just me being too vulgar? I think when Cheng Dieyi realized that neither the person he loved nor the career he loved gave him any feedback, and when he finally woke up on that stage and chose to end his life, doesn't that prove his struggle? I don't know what other evidence you need to prove his struggle."
       },
       {
         "time": "01:45",
-        "zh": "玫瑰少年这首歌听过，叶永志的故事。当他在一个性别气质被大家被多数人所打压的情况之下，他最终选择结束自己的生命。还是你要告诉我，他在结束自己生命的那一刻是笑着死的？你看啊，最方便哦，你重复一下他刚才说的话。他说陈蝶衣这个人非常痛苦，是因为他最后没有得到任何东西，没有得到正反馈。他说的正反馈是什么？永远指的是就一个成就，是一个世俗意义上的正反馈。看到没有？他从来在用世俗意义上的正反馈，也就是成就，来评价一个人省力与否。这恰恰是对方自己都被儒家思想打上了一个思想钢印。",
-        "en": "Have you heard the song 'Rose Boy'? The story of Ye Yongzhi. When his gender expression was suppressed by everyone, by the majority, he ultimately chose to end his life. Or are you going to tell me that at the moment he ended his life, he died with a smile? Look, the most convenient thing—repeat what he just said. He said Chen Dieyi was very miserable because in the end he got nothing, no positive feedback. What does he mean by positive feedback? It always refers to an achievement, a positive feedback in the worldly sense. See? He always uses worldly positive feedback, that is, achievement, to evaluate whether someone's life is effort-saving. This is precisely the other side being stamped with an ideological brand by Confucianism."
+        "zh": "玫瑰少年这首歌听过，叶永志的故事。当他在一个性别气质被大家被多数人所打压的情况之下，他最终选择结束自己的生命。还是你要告诉我，他在结束自己生命的那一刻是笑着死的？你看啊，最方便哦，你重复一下他刚才说的话。他说程蝶衣这个人非常痛苦，是因为他最后没有得到任何东西，没有得到正反馈。他说的正反馈是什么？永远指的是就一个成就，是一个世俗意义上的正反馈。看到没有？他从来在用世俗意义上的正反馈，也就是成就，来评价一个人省力与否。这恰恰是对方自己都被儒家思想打上了一个思想钢印。",
+        "en": "Have you heard the song 'Rose Boy'? The story of Ye Yongzhi. When his gender expression was suppressed by everyone, by the majority, he ultimately chose to end his life. Or are you going to tell me that at the moment he ended his life, he died with a smile? Look, the most convenient thing—repeat what he just said. He said Cheng Dieyi was very miserable because in the end he got nothing, no positive feedback. What does he mean by positive feedback? It always refers to an achievement, a positive feedback in the worldly sense. See? He always uses worldly positive feedback, that is, achievement, to evaluate whether someone's life is effort-saving. This is precisely the other side being stamped with an ideological brand by Confucianism."
       },
       {
         "time": "02:30",
@@ -2460,18 +2460,18 @@ export const pangYingTranscripts: DebateTranscript[] = [
       },
       {
         "time": "00:45",
-        "zh": "我给您读一个。现在青少年的抑郁率，想必大家有所耳闻，是已经翻了很多倍的。前九就有一个14岁跳楼的女孩，她其实是一个努力去成为大多数家长喜欢的孩子的这么一个女孩。她在自己跳楼的艺术上写着：想想也没什么，其实你们爱的不是我，而是冲进班级前十的我，是考得满分的我。你们心中完美的女儿太优秀了，我达不到呀。你们口中美好的小学、轻松地预备快乐的初一，都是我儿命扛下来的，还有什么魔鬼的出二出三我根本不敢想象。",
+        "zh": "我给您读一个。现在青少年的抑郁率，想必大家有所耳闻，是已经翻了很多倍的。前不久就有一个14岁跳楼的女孩，她其实是一个努力去成为大多数家长喜欢的孩子的这么一个女孩。她在自己跳楼的遗书上写着：想想也没什么，其实你们爱的不是我，而是冲进班级前十的我，是考得满分的我。你们心中完美的女儿太优秀了，我达不到呀。你们口中美好的小学、轻松地预备快乐的初一，都是我拿命扛下来的，还有什么魔鬼的初二初三我根本不敢想象。",
         "en": "Let me read you something. The current adolescent depression rate, as you may have heard, has multiplied many times over. Just before the ninth, there was a 14-year-old girl who jumped to her death. She was actually a girl who tried hard to become the child most parents like. In her suicide note, she wrote: 'On second thought, it's nothing. Actually, you don't love me; you love the me who rushes into the top ten of the class, the me who scores full marks. The perfect daughter in your hearts is too excellent—I can't reach it. The wonderful primary school you speak of, the relaxed preparatory and happy first year of middle school—I endured them all with my life. And the devilish second and third years of middle school, I simply dare not imagine.'"
       },
       {
         "time": "01:26",
-        "zh": "反方，我们换一位。好的，对，那对方辩友，您刚刚讲啊，那个出租生选择自杀，是因为他想要做班级的前一前而做不到，所以这个时候他的死是因为他害怕成为大多数，他对于成为大多数有恐惧，这一点在折磨他，对不对？不是，是这个教育体制的体系只有高分才能被认对是好学生的这个教育体系的价值评价体系，把它变成了这样。所以我们要告诉大家，我还没说完。如果这是一个良好的教育体系是什么？不像对方说的我就是不参加学习，我就是不参加高考，而是我们允许这些孩子有不同的价值评价体系。他要是一个爱学习，正方时间到。",
+        "zh": "反方，我们换一位。好的，对，那对方辩友，您刚刚讲啊，那个出租生选择自杀，是因为他想要做班级的前一前而做不到，所以这个时候他的死是因为他害怕成为大多数，他对于成为大多数有恐惧，这一点在折磨他，对不对？不是，是这个教育体制的体系只有高分才能被认作是好学生的这个教育体系的价值评价体系，把它变成了这样。所以我们要告诉大家，我还没说完。如果这是一个良好的教育体系是什么？不像对方说的我就是不参加学习，我就是不参加高考，而是我们允许这些孩子有不同的价值评价体系。他要是一个爱学习，正方时间到。",
         "en": "Opposition, let's switch speakers. Okay, yes. So, opposing debater, you just said that the student who committed suicide did so because he wanted to be at the top of the class and couldn't, so his death was because he feared becoming the majority—he had a fear of becoming the majority, and that tormented him, right? No, it's this educational system where only high scores are recognized as good students—this value evaluation system of education turned him into this. So we want to tell everyone—I haven't finished. What would a good educational system be? Not like the opposing side says, that I just don't study, I just don't take the college entrance exam, but that we allow these children to have different value evaluation systems. If he loves learning—Pro side, time's up."
       },
       {
         "time": "02:16",
-        "zh": "反方还有一分钟，一分十五秒。对，所以在这个地方恰恰是引向了我方的一个价值倡导。如果说要说我方今天在这边有什么呼吁、有什么倡议的话，恰恰是把对方辩友这种优积主义给打败掉。为什么呢？因为我们这个社会往往有一种思维倾向是害怕成为普通的人。对方辩友说你看，就是因为我们现在的教育体系只认可优等生，优等生永远是少数人。而我方恰恰是说，不要害怕成为大多数人。我们这个社会有一种非常浓重的对于大多数人的厌弃跟歧视。比如说大多数人喜欢看的漫画叫什么？民工漫，对吧？大多数人喜欢听的音乐呢？QQ音乐三巨头。这些称呼一旦被提出来，都是带有轻蔑跟贬义在里面的。",
-        "en": "Opposition has one minute left, one minute fifteen seconds. Right, so this is exactly where our value advocacy comes in. If we are to say what our side is calling for or advocating today, it is precisely to defeat the opposing debater's elitism. Why? Because our society often has a tendency to fear becoming ordinary. The opposing debater says, look, it's because our current educational system only recognizes top students, and top students are always a minority. But our side is precisely saying: don't be afraid of becoming the majority. Our society has a very strong disdain and discrimination against the majority. For example, what are the comics most people like called? 'Migrant-worker manga,' right? What about the music most people like? 'The Big Three of QQ Music.' Once these labels are raised, they all carry contempt and derogation."
+        "zh": "反方还有一分钟，一分十五秒。对，所以在这个地方恰恰是引向了我方的一个价值倡导。如果说要说我方今天在这边有什么呼吁、有什么倡议的话，恰恰是把对方辩友这种优绩主义给打败掉。为什么呢？因为我们这个社会往往有一种思维倾向是害怕成为普通的人。对方辩友说你看，就是因为我们现在的教育体系只认可优等生，优等生永远是少数人。而我方恰恰是说，不要害怕成为大多数人。我们这个社会有一种非常浓重的对于大多数人的厌弃跟歧视。比如说大多数人喜欢看的漫画叫什么？民工漫，对吧？大多数人喜欢听的音乐呢？QQ音乐三巨头。这些称呼一旦被提出来，都是带有轻蔑跟贬义在里面的。",
+        "en": "Opposition has one minute left, one minute fifteen seconds. Right, so this is exactly where our value advocacy comes in. If we are to say what our side is calling for or advocating today, it is precisely to defeat the opposing debater's elitism. Why? Because our society often has a tendency to fear becoming ordinary. The opposing debater says, look, it's because our current educational system only recognizes top students, and top students are always a minority. But our side is precisely saying: don't be afraid of becoming the majority. Our society has a very strong disdain and discrimination against the majority. For example, what are the comics most people like called? 'mainstream manga,' right? What about the music most people like? 'The Big Three of QQ Music.' Once these labels are raised, they all carry contempt and derogation."
       },
       {
         "time": "03:00",
@@ -2730,7 +2730,7 @@ export const pangYingTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:18",
-        "zh": "有一个负责临终关怀的医生，他采访了所有他处理过的病人，排名前五的死前最会后悔的事情，第一名就是我多么希望我有勇气按照自己的想法去过这一生。我不想终其一生只满足了他人期待的样子。什么是第二个后悔？第二个后悔跟我们对不平凡的理解有关。我问康永哥，康永哥你是一个不平凡的人吗？康永哥说在写作方面比他有成就的人有很多。我问很多人，我说如果有一个护士，他救了的人跟特丽莎修女一样多，但是没有人知道他的成就，没有人知道他的名字，他是不是一个不平凡的人？大家都迟疑了。",
+        "zh": "有一个负责临终关怀的医生，他采访了所有他处理过的病人，排名前五的死前最后悔的事情，第一名就是我多么希望我有勇气按照自己的想法去过这一生。我不想终其一生只满足了他人期待的样子。什么是第二个后悔？第二个后悔跟我们对不平凡的理解有关。我问康永哥，康永哥你是一个不平凡的人吗？康永哥说在写作方面比他有成就的人有很多。我问很多人，我说如果有一个护士，他救了的人跟特丽莎修女一样多，但是没有人知道他的成就，没有人知道他的名字，他是不是一个不平凡的人？大家都迟疑了。",
         "en": "There was a hospice doctor who interviewed all the patients he had cared for. Among the top five regrets before death, the number one was: 'I wish I had had the courage to live my life according to my own ideas.' I don't want to spend my whole life only fulfilling others' expectations. What is the second regret? The second regret relates to our understanding of extraordinariness. I asked Brother Kangyong: 'Are you an extraordinary person?' He said many people have greater achievements than him in writing. I asked many people: 'If there is a nurse who has saved as many people as Mother Teresa, but no one knows his achievements, no one knows his name, is he an extraordinary person?' Everyone hesitated."
       },
       {
@@ -2760,7 +2760,7 @@ export const pangYingTranscripts: DebateTranscript[] = [
       },
       {
         "time": "05:33",
-        "zh": "我们是不是一个平凡的人，这不是我们的出生决定的，这不是我们的天赋决定的，他是由我们每一个寻常人的选择决定。成就他们不凡的是什么？是你我都有的内心的一个种子，是每个人心中都有的一颗可以战发出神性的种子。你我可以是天地浮游，可以是沧海一粟，我们可以做普通的蚂蚁，我们可以绽放美丽的神性。如果今天终其一生我回顾一生，没有一件事情可以让我感到骄傲，如果没有一个人我因为是我的存在改变了他的人生，我后悔。我不是为了那个结果后悔，我有那么多的机会可以拥抱这个世界，打破自己内心的枷锁，释放我的神性，我为什么没有敢踏出那一步？这是我后悔的东西。我就后悔，我在二十岁那年听了一首歌叫《平凡之路》，然后我就竟然相信了，人生的结局只能是平凡。",
+        "zh": "我们是不是一个平凡的人，这不是我们的出生决定的，这不是我们的天赋决定的，他是由我们每一个寻常人的选择决定。成就他们不凡的是什么？是你我都有的内心的一个种子，是每个人心中都有的一颗可以散发出神性的种子。你我可以是天地浮游，可以是沧海一粟，我们可以做普通的蚂蚁，我们可以绽放美丽的神性。如果今天终其一生我回顾一生，没有一件事情可以让我感到骄傲，如果没有一个人我因为是我的存在改变了他的人生，我后悔。我不是为了那个结果后悔，我有那么多的机会可以拥抱这个世界，打破自己内心的枷锁，释放我的神性，我为什么没有敢踏出那一步？这是我后悔的东西。我就后悔，我在二十岁那年听了一首歌叫《平凡之路》，然后我就竟然相信了，人生的结局只能是平凡。",
         "en": "Whether we are ordinary is not determined by our birth, not by our talent; it is determined by the choices of each of us ordinary people. What makes them extraordinary? It is a seed within each of us, a seed in every heart that can unleash divinity. You and I can be mayflies between heaven and earth, a drop in the ocean; we can be ordinary ants, and we can bloom with beautiful divinity. If today, looking back on my whole life, there is not a single thing that makes me proud, if there is not a single person whose life was changed because of my existence, I will regret it. I don't regret it for that result; I had so many opportunities to embrace this world, to break the shackles in my heart, to release my divinity. Why didn't I dare to take that step? That is what I regret. I regret that at twenty I heard a song called 'The Ordinary Road' and actually believed that the ending of life could only be ordinariness."
       },
       {
@@ -2876,7 +2876,7 @@ export const pangYingTranscripts: DebateTranscript[] = [
       },
       {
         "time": "00:22",
-        "zh": "我想问，我想问为什么加法等于无心工作？我给您再解释这个意思：如果我是一个无心工作的人，您强加这个社会责任也没有任何意义，因为即使强加了我也只是凑合一下。但是不如让我，我们今天在讨论的是加法和减法，不是有心无心工作，对不对？所以是加法的心态让我更有心工作建设祖国，还是减法的心态让我更有心工作建设祖国？这是我们今天比较的东西，对不对？您方知道为什么有的人无心建设祖国吗？因为社会要求他养家糊口，如果他不养家糊口社会谴责他不孝。",
+        "zh": "我想问为什么加法等于无心工作？我给您再解释这个意思：如果我是一个无心工作的人，您强加这个社会责任也没有任何意义，因为即使强加了我也只是凑合一下。但是不如让我，我们今天在讨论的是加法和减法，不是有心无心工作，对不对？所以是加法的心态让我更有心工作建设祖国，还是减法的心态让我更有心工作建设祖国？这是我们今天比较的东西，对不对？您方知道为什么有的人无心建设祖国吗？因为社会要求他养家糊口，如果他不养家糊口社会谴责他不孝。",
         "en": "I want to ask, why does addition equal lack of motivation to work? Let me explain again: if I am a person with no motivation to work, imposing social responsibility on me is meaningless, because even if imposed, I will just go through the motions. But rather than let me—today we are discussing addition and subtraction, not motivation to work, right? So is it an addition mindset that makes me more motivated to work and build the country, or a subtraction mindset? That is what we are comparing today, right? Do you know why some people lack motivation to build the country? Because society demands they support their families; if they don't, society condemns them as unfilial."
       },
       {
@@ -2886,17 +2886,17 @@ export const pangYingTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:26",
-        "zh": "我方减到不需要减到无欲无求，减到佛的状态才能论证变体吧？好，非常好。所以我们现在双方有一个平台：对方减的可能是不必要的东西，我方加的是好的东西。在这样的情况下哪个世界更好？您方也说提升能力两者都能提升，您给我论证一下为什么减法能比加法更好地提升能力。对方表，很简单，我方不需要在能力的提升上超越您方，原因很简单：我们减法的目的是为了追求，我方只需要论证减法有专注，所以提升能力的优势，而您方就要提出一个相抗的优势来和我方进行比较。好，我们大脑在青年阶段还没有完全的发育成熟，在这个时候我们需要多元的刺激，是不是加法能够更好的提升能力？",
+        "zh": "我方减到不需要减到无欲无求，减到佛的状态才能论证辩题吧？好，非常好。所以我们现在双方有一个平台：对方减的可能是不必要的东西，我方加的是好的东西。在这样的情况下哪个世界更好？您方也说提升能力两者都能提升，您给我论证一下为什么减法能比加法更好地提升能力。对方辩友，很简单，我方不需要在能力的提升上超越您方，原因很简单：我们减法的目的是为了追求，我方只需要论证减法有专注，所以提升能力的优势，而您方就要提出一个相抗的优势来和我方进行比较。好，我们大脑在青年阶段还没有完全的发育成熟，在这个时候我们需要多元的刺激，是不是加法能够更好的提升能力？",
         "en": "Does our side have to reduce to the point of no desires, to a Buddhist state, to prove the motion? Good, excellent. So now both sides have a platform: the other side may subtract unnecessary things, while our side adds good things. In this case, which world is better? You also say both can enhance abilities; then argue for me why subtraction can better enhance abilities than addition. Opposing debater, it's simple: our side does not need to surpass yours in enhancing abilities. The reason is simple: our subtraction aims at pursuit, and we only need to prove that subtraction brings focus, thus an advantage in enhancing abilities, while you need to propose a counterbalancing advantage to compare with ours. Good, our brains are not fully mature in youth, and at this time we need diverse stimulation—doesn't addition better enhance abilities?"
       },
       {
         "time": "02:09",
-        "zh": "可是对方表，您方所指的多元的刺激到底指的是环境的多样，还是我单一情况下追求目标的深远？如果指的是单一目标的深远的话，我方的专注同样能做到。就是新的尝试、学习新的知识、有新的社交，这些东西能够更好的提升我的能力，对不对？可是我只打辩论，我会遇到新的辩友，我会在新的环境，我会打新的比赛，也一样有同样的效果。为什么我方的专注就不能做到同样的效果？您方没有论证啊。因为您方没有欲求，是什么在驱动着您做这些事情？",
+        "zh": "可是对方辩友，您方所指的多元的刺激到底指的是环境的多样，还是我单一情况下追求目标的深远？如果指的是单一目标的深远的话，我方的专注同样能做到。就是新的尝试、学习新的知识、有新的社交，这些东西能够更好的提升我的能力，对不对？可是我只打辩论，我会遇到新的辩友，我会在新的环境，我会打新的比赛，也一样有同样的效果。为什么我方的专注就不能做到同样的效果？您方没有论证啊。因为您方没有欲求，是什么在驱动着您做这些事情？",
         "en": "But opposing debater, does the diverse stimulation you refer to mean diversity of environment, or the depth of pursuing a goal in a single situation? If it means the depth of a single goal, our focus can achieve that too. That is, new attempts, learning new knowledge, new social interactions—these can better enhance my abilities, right? But if I only debate, I will meet new debaters, I will be in new environments, I will participate in new competitions, and the same effect occurs. Why can't our focus achieve the same effect? You haven't argued. Because you have no desires, what drives you to do these things?"
       },
       {
         "time": "02:28",
-        "zh": "可是对方表，我友谊第一比赛第二，为什么我低欲求的状态就不能够不断参加比赛？恰恰是那些高欲求的人，他觉得这个比赛不能赢他就不打，他觉得这个比赛不行他就不打。在这样的情况之下，是不是我方享受纯粹乐趣才能这样吧？对方辩友，您方来跟我说一下，有加法的问题在于哪一变？加法的问题在于我可能会做很多本来不那么想，就像您方说的强加给我一些社会责任，我可能好。为什么我加法一定要加自己不愿意做的事情？",
+        "zh": "可是对方辩友，我友谊第一比赛第二，为什么我低欲求的状态就不能够不断参加比赛？恰恰是那些高欲求的人，他觉得这个比赛不能赢他就不打，他觉得这个比赛不行他就不打。在这样的情况之下，是不是我方享受纯粹乐趣才能这样吧？对方辩友，您方来跟我说一下，有加法的问题在于哪一边？加法的问题在于我可能会做很多本来不那么想，就像您方说的强加给我一些社会责任，我可能好。为什么我加法一定要加自己不愿意做的事情？",
         "en": "But opposing debater, I put friendship first and competition second; why can't I, in a low-desire state, keep participating in competitions? It is precisely those with high desires who, feeling they can't win, won't participate; feeling the competition is not good, they won't participate. In this case, isn't it our side that enjoys pure pleasure and can do this? Opposing debater, tell me, what is the problem with addition? The problem with addition is that I might do many things I don't really want to, like you said, imposing social responsibilities on me, I might—good. Why must addition add things I am unwilling to do?"
       },
       {
@@ -3012,7 +3012,7 @@ export const pangYingTranscripts: DebateTranscript[] = [
       {
         "time": "00:21",
         "zh": "我不认为。好，那你觉得这是成长是吧？对。成长在哪儿？成长的内容是什么？就是你方今天把成长切割了。我问你方，你方是啥？不看消极面？我认为不是。我丢掉了一些东西也可以是成长，因为我丢掉了我才意识到珍惜。很多时候是失去的痛感让我重新做了人生的价值排序。",
-        "en": "I don't think so. Okay, so you think this is growth, right? Yes. Where is the growth? What is the content of growth? It's that your side has cut growth into pieces today. I ask your side: what is your side? Not looking at the negative side? I don't think so. Losing something can also be growth, because only after losing do I realize to cherish. Many times, it is the pain of loss that makes me re-order the values in life."
+        "en": "I don't think so. Okay, so you think this is growth, right? Yes. Where is the growth? What is the content of growth? It's that your side has cut growth into pieces today. I ask your side: what is your side? Not looking at the negative side? I don't think so. Losing something can also be growth, because only after losing do I realize how to cherish. Many times, it is the pain of loss that makes me re-order the values in life."
       },
       {
         "time": "00:43",
@@ -3155,7 +3155,7 @@ export const pangYingTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:05",
-        "zh": "今天风吹，它不是为了吹散你的头发，只是风吹的时候你恰好在那里。所以对方说的所有客观的规律，我方认同它存在，但它叫不叫主导？不叫。因为它第一，没有目的性；第二，没有方向性。根本没有主观的东西，何谈得上主导？比如给大家举几个例子，我们说导字会说什么？导游，或者导师，对吧？今天你请了一个导师，这个导师你誓死是活它不管你，你唱得好听唱得坏它也不管你，请问这样的导师叫做什么导师啊？大自然、客观的规律就像那个不是导师的导师一样，其实它根本不care我们在这个世界上生还是死，它只是存在。而我们人的世界是我们自己构建、自己主宰的。",
+        "zh": "今天风吹，它不是为了吹散你的头发，只是风吹的时候你恰好在那里。所以对方说的所有客观的规律，我方认同它存在，但它叫不叫主导？不叫。因为它第一，没有目的性；第二，没有方向性。根本没有主观的东西，何谈得上主导？比如给大家举几个例子，我们说导字会说什么？导游，或者导师，对吧？今天你请了一个导师，这个导师你是死是活它不管你，你唱得好听唱得坏它也不管你，请问这样的导师叫做什么导师啊？大自然、客观的规律就像那个不是导师的导师一样，其实它根本不care我们在这个世界上生还是死，它只是存在。而我们人的世界是我们自己构建、自己主宰的。",
         "en": "Today the wind blows, not to mess up your hair—it's just that you happen to be there when the wind blows. So all the objective laws the opposing side mentions—we agree they exist, but do they dominate? No. Because first, they have no purpose; second, they have no direction. Something without any subjectivity—how can it dominate? For example, when we say the word 'guide' (dao), what do we think of? A tour guide, or a mentor, right? Today you hire a mentor; this mentor doesn't care whether you live or die, doesn't care whether you sing well or badly. What kind of mentor is that? Nature and objective laws are like that mentor who is not really a mentor—it simply doesn't care whether we live or die in this world; it just exists. But our human world is constructed and dominated by ourselves."
       },
       {
@@ -3185,12 +3185,12 @@ export const pangYingTranscripts: DebateTranscript[] = [
       },
       {
         "time": "05:45",
-        "zh": "现实的设定，是现实的设定。假设我们不需要用语言这么效率低的东西了，我们用心电感应，今天我们还需要辩论呢？我们今天要交流，我们对一个概念的看法，我就这样跟你说，我这么跟您说吧，就搞定了你知道吗？什么等会啊，我这么跟你说，您方今天的逻辑就是，通过一个东西的结果来论证他有没有主导，结果上有影响就叫做他主导了。但我们这个事情呢，不能这么看。",
+        "zh": "现实的设定，是现实的设定。假设我们不需要用语言这么效率低的东西了，我们用心电感应，今天我们还需要辩论吗？我们今天要交流，我们对一个概念的看法，我就这样跟你说，我这么跟您说吧，就搞定了你知道吗？什么等会啊，我这么跟你说，您方今天的逻辑就是，通过一个东西的结果来论证他有没有主导，结果上有影响就叫做他主导了。但我们这个事情呢，不能这么看。",
         "en": "The setting of reality—it's the setting of reality. Suppose we no longer need such inefficient things as language; we use telepathy. Would we still need debate today? Today we need to communicate, to share our views on a concept—I just tell you like this, I say to you like this, and it's done, you know? What, wait—I tell you like this: your logic today is to argue whether something dominates by its results; if there is an impact on the results, you call it domination. But we can't look at this matter that way."
       },
       {
         "time": "06:16",
-        "zh": "主导，主导为什么？主导必须要有一个目的，有一个方向，才有这个导。导，造字在字典里，在定义，它是引领。所以客观上产生作用，不能论评。那同理，人类的理想对于世界来说也不过就是有影响而已。今天我们所得到的所有的结果都不过是现实和理想加在一起的作用。可是我们要看谁才是主要作用，对不对？",
+        "zh": "主导，主导为什么？主导必须要有一个目的，有一个方向，才有这个导。导，造字在字典里，在定义，它是引领。所以客观上产生作用，不能评论。那同理，人类的理想对于世界来说也不过就是有影响而已。今天我们所得到的所有的结果都不过是现实和理想加在一起的作用。可是我们要看谁才是主要作用，对不对？",
         "en": "Domination—why domination? Domination must have a purpose, a direction, for there to be this 'guiding'. 'Dao' (guide)—its character formation in the dictionary, in definition, is to lead. So objectively producing an effect cannot be evaluated as domination. Similarly, human ideals for the world are also just an influence. All the results we have today are merely the combined effect of reality and ideals. But we need to see which is the primary effect, right?"
       },
       {
@@ -3315,7 +3315,7 @@ export const pangYingTranscripts: DebateTranscript[] = [
       },
       {
         "time": "02:29",
-        "zh": "OK，除了这些以外，我们来看第三点，也就是我们的比较。对方如果今天想通过自然来毁掉全人类，无非有几种可能。第一个就是外星，比如说彗星撞地球，上一次发生的时候，我相信大家都很熟悉，就是恐龙，那个是6500万年前，对于恐龙这种庞大且无脑的生物，在被彗星撞了之后，他们还在地球上活了200万年才死，人类是有办法解决这个危机的。下一个是太阳，太阳毁灭还有51年，这51年能够人类现有的文明再重复25000次，所以这些东西都可以被人类所解决，就像牛津大学有一个调查，在8个可能毁坏人类的元素中，7个都是人类自己，谢谢大家。",
+        "zh": "OK，除了这些以外，我们来看第三点，也就是我们的比较。对方如果今天想通过自然来毁掉全人类，无非有几种可能。第一个就是外星，比如说彗星撞地球，上一次发生的时候，我相信大家都很熟悉，就是恐龙，那个是6500万年前，对于恐龙这种庞大且无脑的生物，在被彗星撞了之后，他们还在地球上活了200万年才死，人类是有办法解决这个危机的。下一个是太阳，太阳毁灭还有51亿年，这51年能够人类现有的文明再重复25000次，所以这些东西都可以被人类所解决，就像牛津大学有一个调查，在8个可能毁坏人类的元素中，7个都是人类自己，谢谢大家。",
         "en": "OK, besides these, let's look at the third point, our comparison. If the opposing side wants to destroy all humanity through nature, there are only a few possibilities. The first is extraterrestrial, such as a comet hitting Earth. The last time that happened, I believe everyone is familiar with—the dinosaurs, 65 million years ago. For huge and brainless creatures like dinosaurs, after being hit by a comet, they still lived on Earth for 2 million years before dying. Humans have ways to solve this crisis. Next is the sun; the sun will be destroyed in 5.1 billion years—in that time, human civilization could repeat 25,000 times. So these things can be solved by humans. As an Oxford University survey shows, out of 8 possible factors that could destroy humanity, 7 are humans themselves. Thank you."
       },
       {
@@ -3345,7 +3345,7 @@ export const pangYingTranscripts: DebateTranscript[] = [
       },
       {
         "time": "05:11",
-        "zh": "不是宇宙，是太阳，我们有可能在那几前已经逃出了太阳系。不要逃，不要逃，不要逃，我问你的是有可能逃，真的有可能逃。整个宇宙的能量被耗尽，这件事情一定发生，还是不一定发生？不一定。为什么？您方有科学证明，一定的，我们还没有看到这个科学理论，这最多是一种假想。",
+        "zh": "不是宇宙，是太阳，我们有可能在那之前已经逃出了太阳系。不要逃，不要逃，不要逃，我问你的是有可能逃，真的有可能逃。整个宇宙的能量被耗尽，这件事情一定发生，还是不一定发生？不一定。为什么？您方有科学证明，一定的，我们还没有看到这个科学理论，这最多是一种假想。",
         "en": "Not the universe, the sun. We might have already escaped the solar system before then. Don't escape, don't escape, don't escape. I'm asking you, is it possible to escape? Really possible to escape. The entire universe's energy being exhausted—will this definitely happen, or not necessarily? Not necessarily. Why? Does your side have scientific proof that it definitely will? We haven't seen this scientific theory; at most it's a hypothesis."
       },
       {
@@ -3370,7 +3370,7 @@ export const pangYingTranscripts: DebateTranscript[] = [
       },
       {
         "time": "07:14",
-        "zh": "我在51年之内，有没有可能做这个宇宙飞船离开我的太阳系？有没有可能？做我这个宇宙飞船离开太阳系？有可能有可能，没问题。根据我方的资料，太阳毁灭是51年，我方并没有看到宇宙毁灭的资料，所以这个对方要问证，为什么宇宙会毁灭？我方的资料是太阳会毁灭，万事有始有终。",
+        "zh": "我在51亿年之内，有没有可能做这个宇宙飞船离开我的太阳系？有没有可能？做我这个宇宙飞船离开太阳系？有可能有可能，没问题。根据我方的资料，太阳毁灭是51亿年，我方并没有看到宇宙毁灭的资料，所以这个对方要问证，为什么宇宙会毁灭？我方的资料是太阳会毁灭，万事有始有终。",
         "en": "Within 5.1 billion years, is it possible to build a spaceship to leave my solar system? Is it possible? Build a spaceship to leave the solar system? Possible, possible, no problem. According to our data, the sun will be destroyed in 5.1 billion years; we have not seen data on the universe's destruction, so the opposing side needs to prove why the universe will be destroyed. Our data says the sun will be destroyed—everything has a beginning and an end."
       },
       {
@@ -3400,7 +3400,7 @@ export const pangYingTranscripts: DebateTranscript[] = [
       },
       {
         "time": "09:33",
-        "zh": "所以在这一段的轮回中，两万千次，这个可能性会不会越来越大？OK，谢谢大家。",
+        "zh": "所以在这一段的轮回中，两万五千次，这个可能性会不会越来越大？OK，谢谢大家。",
         "en": "So in this cycle, twenty thousand times, will this possibility grow larger and larger? OK, thank you everyone."
       }
     ],
@@ -3635,7 +3635,7 @@ export const pangYingTranscripts: DebateTranscript[] = [
       {
         "time": "00:15",
         "zh": "在第二层公共服务均等化的背后，有一种观念认为男的是战士、女的是平民，所以要把女的保护起来、隔离起来。这不恰恰坐实了女性没有跟男性平等竞争的能力吗？有没有男性观念的改变，和我建立一个让女性比较舒适的去处，这两件事情不冲突。",
-        "en": "Here, Li Jiaya, behind the second layer of public service equalization, there are some like Wei Yanyuan, Ao Diding. Because look, if you put that example into today's context, he thinks men are warriors and women are civilians, so women should be protected and isolated. Doesn't this exactly confirm that women lack the ability to compete equally with men? Does the change in men's attitudes conflict with me creating a more comfortable place for women to grow? Conflict. I hope you'll challenge our side in the cross-examination later. You can give me time anytime, and I can explain anytime. Because this is the women's battlefield, I don't want to spend our time on it. I answer without spending your time, but cross-examination should follow the cross-examiner's rhythm. Okay. You go, you go. Thank you."
+        "en": "Behind the second layer of public-service equalization, there is an idea that men are warriors and women are civilians, so women must be protected and isolated. Doesn't that precisely confirm that women lack the ability to compete equally with men? Does a change in men's attitudes conflict with my creating a more comfortable place for women to grow? They do not conflict. I hope you will challenge our side later in cross-examination. You can give me time anytime, and I can explain anytime. Because this is the women's battlefield, I don't want to spend our time on it. I answer without spending your time, but cross-examination should follow the cross-examiner's rhythm. Okay. You go, you go. Thank you."
       },
       {
         "time": "01:02",
@@ -3775,7 +3775,7 @@ export const pangYingTranscripts: DebateTranscript[] = [
       },
       {
         "time": "00:40",
-        "zh": "你方以为的娱乐至上是每个人在网上装猫，彼此一起喵喵叫；实际上是大家在网上C语言狂飙。社会心理学家Owen Goffman把人的行为分为两类：一类是前台行为，一类是后台行为。前台行为是我自己主动做出的行为。在娱乐至上的这个氛围里，果壳宇宙里的那个王者，他的前台行为是脱离自己的真实社会责任的。",
+        "zh": "你方以为的娱乐至上是每个人在网上装猫，彼此一起喵喵叫；实际上是大家在网上C语言狂飙。社会心理学家欧文·戈夫曼把人的行为分为两类：一类是前台行为，一类是后台行为。前台行为是我自己主动做出的行为。在娱乐至上的这个氛围里，果壳宇宙里的那个王者，他的前台行为是脱离自己的真实社会责任的。",
         "en": "Your side imagines entertainment-obsessed culture as everyone pretending to be cats online, meowing together; but in reality, it's everyone unleashing a storm of C-language (cursing) online. Social psychologist Erving Goffman divides human behavior into two categories: front-stage behavior and back-stage behavior. Front-stage behavior is what I actively choose to do. In this entertainment-obsessed atmosphere, the king of the nutshell universe—his front-stage behavior is detached from his real social responsibilities."
       },
       {
@@ -3954,23 +3954,23 @@ export const pangYingTranscripts: DebateTranscript[] = [
       },
       {
         "time": "03:53",
-        "zh": "你倒在说你不需要老师给你发转信，只需要老师迟迟关心你。但如果今天这个老师不但，这个他不关心你，但是关心所有其他的人你痛不痛？",
+        "zh": "你倒在说你不需要老师给你发短信，只需要老师迟迟关心你。但如果今天这个老师不但，这个他不关心你，但是关心所有其他的人你痛不痛？",
         "en": "You are saying instead that you don't need the teacher to send you a message, you only need the teacher to care about you late. But if today this teacher not only—he doesn't care about you, but cares about all other people—are you in pain?"
       },
       {
         "time": "04:04",
-        "zh": "我觉得其实不准备，因为只是要看情况，也就是在不同的语境下，他照照我和对我的感受其实是影响有区别的。如果平时当中我从头感受到他对我的关心，或者说这种关心是默默付出校，我之前觉得那个初中同学，他只是看似腼腆，看似不对我初中的时候，实际上他心里是非常爱我，就是爱不我的我觉得也没有关系啊。",
+        "zh": "我觉得其实不准备，因为只是要看情况，也就是在不同的语境下，他照照我和对我的感受其实是影响有区别的。如果平时当中我从头感受到他对我的关心，或者说这种关心是默默付出，我之前觉得那个初中同学，他只是看似腼腆，看似不对我初中的时候，实际上他心里是非常爱我，就是爱不我的我觉得也没有关系啊。",
         "en": "I think actually it's not prepared, because it just depends on the situation—that is, in different contexts, his shining on me and my feelings are actually affected differently. If in daily life I feel his care for me from the beginning, or this care is silently given—I previously thought that junior high school classmate, he just seemed shy, seemed not to me in junior high, but actually in his heart he loved me very much—that is, loving me not—I think it doesn't matter either."
       },
       {
         "time": "04:27",
-        "zh": "我觉得总结一下学妹的这个想法，他就有点像我去照毕业照了，但是这毕业照里面有太多的人，我们独特。但如果今天大家照遍照没有带你去，你会不会更同？就是神经人需要的，我就是猜他是一个很独特，甚至也能回忆一下我们的一个特别厚词，就是说他是一个渣男，他渣了十几个女孩，但是今天不渣我，他只缺我一个，是说你找钱最特别的那一个。",
-        "en": "I think to summarize this junior sister's idea, it is a bit like me going to take a graduation photo, but there are too many people in this graduation photo—we are unique. But if today everyone takes photos and doesn't bring you, would you be more—? That is what a neurotic person needs. I just guess he is very unique, and we can even recall a special phrase of ours—that is, he is a scumbag, he scummed a dozen girls, but today he doesn't scum me, he only lacks me—meaning you are the most special one he looks for."
+        "zh": "我觉得总结一下学妹的这个想法，他就有点像我去照毕业照了，但是这毕业照里面有太多的人，我们不独特。但如果今天大家照遍照没有带你去，你会不会更同？就是神经人需要的，我就是猜他是一个很独特，甚至也能回忆一下我们的一个特别厚词，就是说他是一个渣男，他渣了十几个女孩，但是今天不渣我，他只缺我一个，是说你找钱最特别的那一个。",
+        "en": "I think to summarize this junior sister's idea, it is a bit like me going to take a graduation photo, but there are too many people in this graduation photo—we are not unique. But if today everyone takes photos and doesn't bring you, would you be more—? That is what a neurotic person needs. I just guess he is very unique, and we can even recall a special phrase of ours—that is, he is a scumbag, he scummed a dozen girls, but today he doesn't scum me, he only lacks me—meaning you are the most special one he looks for."
       },
       {
         "time": "04:51",
         "zh": "首先刚才老师这个例子，他已经认了。先说渣男，渣男是人都爱就不爱我，我是不是有点什么问题啊？同时那么多，为什么才追求我一个呢？我觉得我可能会想为什么，然后我就开始怀疑自己。我小时候有个这种阶段，我感觉到男生变得对所有的女的都追过，他单单没追过。我觉得好没变得好痛苦啊。我恰觉的是他对我这种保护和明确的边界感。如果还没有像普通女神都一样，那我们特别没有任何区别，是不是更生气一点？你就是喜欢区别是吧？",
-        "en": "First, the teacher's example just now—he has already admitted it. Let's talk about the scumbag first: the scumbag loves everyone but not me—is there something wrong with me? There are so many at the same time, why pursue only me? I think I might wonder why, and then I start to doubt myself. When I was little, I had this stage: I felt that boys had pursued all the girls, but not me alone. I felt so painful. I happen to think it is his protection and clear boundaries toward me. If it were not the same as an ordinary goddess, then we would have no difference at all—wouldn't that be even more angering? You just like differences, right?"
+        "en": "First, the teacher's example just now—he has already admitted it. Let's talk about the scumbag first: the scumbag loves everyone but not me—is there something wrong with me? There are so many at the same time, why pursue only me? I think I might wonder why, and then I start to doubt myself. When I was little, I had this stage: I felt that boys had pursued all the girls, but not me alone. I felt so much pain. I happen to think it is his protection and clear boundaries toward me. If it were not the same as an ordinary goddess, then we would have no difference at all—wouldn't that be even more angering? You just like differences, right?"
       },
       {
         "time": "05:33",
@@ -4148,7 +4148,7 @@ export const pangYingTranscripts: DebateTranscript[] = [
       },
       {
         "time": "16:02",
-        "zh": "最近很火的一个词叫配得感。真正的配得感，我觉得指的不是说我们舍得去买一杯奶茶，去买一件贵的衣服，或者一个新款的手机。真正的配得感是：这是我的人生，我的人生的酸甜苦辣它是属于我的。我的痛苦没有任何一个人可以代替我去经历，那就代表真正的幸福没有任何一个人可以替我去定义。不是只有世俗意义上的精英才配拥有自由。人只要可以自立，人只要可以把自己不饿死，我们就配拥有自由，我们就配按照自己的意愿去过一生。所以最后一句话，愿我们在人生的旷野中，不疾不虚，自在生长。谢谢大家。",
+        "zh": "最近很火的一个词叫配得感。真正的配得感，我觉得指的不是说我们舍得去买一杯奶茶，去买一件贵的衣服，或者一个新款的手机。真正的配得感是：这是我的人生，我的人生的酸甜苦辣它是属于我的。我的痛苦没有任何一个人可以代替我去经历，那就代表真正的幸福没有任何一个人可以替我去定义。不是只有世俗意义上的精英才配拥有自由。人只要可以自立，人只要可以把自己不饿死，我们就配拥有自由，我们就配按照自己的意愿去过一生。所以最后一句话，愿我们在人生的旷野中，不疾不徐，自在生长。谢谢大家。",
         "en": "A popular term lately is 'deservingness.' True deservingness, I think, does not mean being willing to buy a cup of milk tea, an expensive piece of clothing, or a new phone. True deservingness is: this is my life, and the ups and downs of my life belong to me. No one can experience my pain on my behalf, which means no one can define true happiness for me. It is not only the worldly elites who deserve freedom. As long as a person can be self-reliant, as long as a person can keep themselves from starving, we deserve freedom—we deserve to live our lives according to our own wishes. So one last sentence: may we, in the wilderness of life, grow freely without haste or fear. Thank you everyone."
       }
     ],
@@ -4262,27 +4262,27 @@ export const pangYingTranscripts: DebateTranscript[] = [
     "segments": [
       {
         "time": "00:00",
-        "zh": "我不信男人，我信我的好朋友。我就不反驳这一点。迷茫的人以答案，这是辩论的意义。您方给答案，我方也给答案，博弈的过程当中，我们才有可能得出真知，而不是您方坐在中间，我方坐在正方。那我问一下，如果今天我是一个迷茫的人，我找你去，你就会告诉我，和好朋友组建家庭会比婚姻更好，是吗？我会说，就像我会说，你的未来会更好一样，我不会否定你和好朋友组成家庭。而您方说你的未来不会更好，这是一个绝对性的判断。",
+        "zh": "我不信男人，我信我的好朋友。我就不反驳这一点。迷茫的人要答案，这是辩论的意义。您方给答案，我方也给答案，博弈的过程当中，我们才有可能得出真知，而不是您方坐在中间，我方坐在正方。那我问一下，如果今天我是一个迷茫的人，我找你去，你就会告诉我，和好朋友组建家庭会比婚姻更好，是吗？我会说，就像我会说，你的未来会更好一样，我不会否定你和好朋友组成家庭。而您方说你的未来不会更好，这是一个绝对性的判断。",
         "en": "I don't trust men; I trust my good friends. I won't refute that. Giving answers to the confused—that's the meaning of debate. You give answers, we give answers; only through this contest can we reach true knowledge, rather than you sitting in the middle and us on the affirmative. So let me ask: if today I am a confused person and I come to you, would you tell me that building a family with a good friend is better than marriage? I would say, just as I would say your future will be better, I would not deny you forming a family with a good friend. But your side says your future will not be better—that is an absolute judgment."
       },
       {
         "time": "00:39",
-        "zh": "不是，我问你这么说吧。如果今天我有一个愿意跟我平均分担家里照护义务家务的灵魂伴侣，我过来问您方，请问我是应该跟他进入婚姻呢，还是应该等着一个合适的好朋友出现呢？你会怎么建议我？这个已经不成立，因为他心里已经很有答案了，他都找到了灵魂伴侣进入婚姻了。那这样吧，我说，我跟我方一变是一个灵魂伴侣，我跟我方二变是好朋友。今天我非常疑惑，我应该跟一变进入婚姻，还是跟二变组建家庭？您方是说一定要跟好朋友组建家庭会更好吗？",
+        "zh": "不是，我问你这么说吧。如果今天我有一个愿意跟我平均分担家里照护义务家务的灵魂伴侣，我过来问您方，请问我是应该跟他进入婚姻呢，还是应该等着一个合适的好朋友出现呢？你会怎么建议我？这个已经不成立，因为他心里已经很有答案了，他都找到了灵魂伴侣进入婚姻了。那这样吧，我说，我跟我方一辩是一个灵魂伴侣，我跟我方二辩是好朋友。今天我非常疑惑，我应该跟一变进入婚姻，还是跟二变组建家庭？您方是说一定要跟好朋友组建家庭会更好吗？",
         "en": "No, let me put it this way. If today I have a soulmate who is willing to share household care and chores equally with me, and I come to ask your side: should I enter marriage with him, or should I wait for a suitable good friend to appear? What would you advise me? That's already invalid, because he already has a clear answer in his heart—he's already found a soulmate to marry. Then let's say this: I am a soulmate with my teammate one, and a good friend with my teammate two. Today I am very confused: should I enter marriage with teammate one, or build a family with teammate two? Is your side saying that building a family with a good friend is definitely better?"
       },
       {
         "time": "01:22",
-        "zh": "太好了，发现没有，婚姻是排他的，但是好朋友你们四个人都可以在一起。那我问你，对吧？好，那您方的好朋友是不排斥浪漫关系的是吗？您方可以在外面有浪漫关系啊，难不成信需求就彻底不解决吗？那我可以跟我的浪漫关系晚上两个人住在一个卧室里吗？我没有，您会反对这个吗？因为跟好朋友组建家庭更好，如果您的纠结是告诉我，我也很想跟我的好朋友住在一起，我会告诉你，跟好朋友住在一起会更好。您方要指引性，您方有没有一个统一的指引性？您敢不敢说每一个人与好朋友组建家庭会比婚姻更好？您给方敢不敢认？",
+        "zh": "太好了，发现没有，婚姻是排他的，但是好朋友你们四个人都可以在一起。那我问你，对吧？好，那您方的好朋友是不排斥浪漫关系的是吗？您方可以在外面有浪漫关系啊，难不成性需求就彻底不解决吗？那我可以跟我的浪漫关系晚上两个人住在一个卧室里吗？我没有，您会反对这个吗？因为跟好朋友组建家庭更好，如果您的纠结是告诉我，我也很想跟我的好朋友住在一起，我会告诉你，跟好朋友住在一起会更好。您方要指引性，您方有没有一个统一的指引性？您敢不敢说每一个人与好朋友组建家庭会比婚姻更好？您方敢不敢认？",
         "en": "Great. See that? Marriage is exclusive, but with good friends, all four of you can be together. So let me ask—right? Okay, so your side's good friends do not exclude romantic relationships, right? You can have romantic relationships outside. Surely sexual needs aren't completely ignored? Can I, with my romantic partner, live in one bedroom at night? I didn't—would you oppose that? Because building a family with a good friend is better. If your dilemma is telling me, 'I also really want to live with my good friend,' I would tell you living with a good friend is better. Your side needs guidance—do you have a unified guidance? Do you dare say that for everyone, building a family with a good friend is better than marriage? Does your side dare to admit it?"
       },
       {
         "time": "02:08",
-        "zh": "不，对方同学，主要是语境太奇怪了。因为您一直想把我方归到干涉别人私生活，这个时候这个人已经做出了决定，我晚上就是想跟爱人住在寝室里。如果你就是纠结，不知道是天天跟爱人住一个屋，还是跟好朋友住在一个大和宿，那我告诉你，我方可以推荐你住大和宿，听好的。好，我告诉您，大家听清楚了，我去问对方的建议，对方会根据我的实际情况给出建议，他会听我跟我的好朋友合不合适，我跟我的伴侣合不合适，他会根据我具体的需求给出指引。所以你看到没，就算是他方也不敢用一个和好朋友组建的家庭一对，会比婚姻更好。下面我问你一个问题，你有没有买过理财产品，或者是保险之类的东西？",
+        "zh": "不，对方同学，主要是语境太奇怪了。因为您一直想把我方归到干涉别人私生活，这个时候这个人已经做出了决定，我晚上就是想跟爱人住在寝室里。如果你就是纠结，不知道是天天跟爱人住一个屋，还是跟好朋友住在一个大合宿，那我告诉你，我方可以推荐你住大合宿，挺好的。好，我告诉您，大家听清楚了，我去问对方的建议，对方会根据我的实际情况给出建议，他会听我跟我的好朋友合不合适，我跟我的伴侣合不合适，他会根据我具体的需求给出指引。所以你看到没，就算是他方也不敢用一个和好朋友组建的家庭一对，会比婚姻更好。下面我问你一个问题，你有没有买过理财产品，或者是保险之类的东西？",
         "en": "No, opposing student, the context is just too strange. Because you keep trying to categorize our side as interfering in others' private lives. At this point the person has already made a decision: tonight I just want to live in the dorm with my lover. If you are simply torn, not knowing whether to live every day with your lover in one room or with good friends in a big shared dorm, then I tell you, our side can recommend you live in the big shared dorm—that sounds good. Okay, I tell you, everyone listen clearly: I go ask the opposing side for advice, and they will give advice based on my actual situation. They will consider whether I'm compatible with my good friend, whether I'm compatible with my partner, and they will guide me based on my specific needs. So you see, even their side does not dare to claim that a family built with a good friend is universally better than marriage. Now let me ask you a question: have you ever bought financial products or insurance?"
       },
       {
         "time": "03:00",
-        "zh": "那可能那你买过，你有那个定期存款存过吗？主要是存不下来。好，存不下来。那我给你解释一下吧。一般你买这种理财产品的时候，你都需要在流动性和回报率之间选择你最好的配套，对吧？如果说这个钱得锁在里面十年，你的回报率就更高；如果你需要这个钱比较灵活，你的回报率就比较低。所以这两个价值是没有办法同时达到的，我们要根据自己的情况选择一个适合我们的比例，是吧？不，我认为很多时候婚姻没有高的回报率，反而很多人在婚姻当中他失去了退出的权利。在保险的这个——在理财产品的这个例子里，你承不承认这两个东西我不能同时都要最高？我要选择一个适合自己的配套。我切断的是宁芳的类比，因为我觉得宁芳保险的类比无法对应到婚姻关系当中，因为在婚姻当中我们往往是要在退出的时候要否认的，比如说这个离婚冷静期。",
+        "zh": "那可能那你买过，你有那个定期存款存过吗？主要是存不下来。好，存不下来。那我给你解释一下吧。一般你买这种理财产品的时候，你都需要在流动性和回报率之间选择你最好的配套，对吧？如果说这个钱得锁在里面十年，你的回报率就更高；如果你需要这个钱比较灵活，你的回报率就比较低。所以这两个价值是没有办法同时达到的，我们要根据自己的情况选择一个适合我们的比例，是吧？不，我认为很多时候婚姻没有高的回报率，反而很多人在婚姻当中他失去了退出的权利。在保险的这个——在理财产品的这个例子里，你承不承认这两个东西我不能同时都要最高？我要选择一个适合自己的配套。我切断的是您方的类比，因为我觉得您方保险的类比无法对应到婚姻关系当中，因为在婚姻当中我们往往是要在退出的时候要否认的，比如说这个离婚冷静期。",
         "en": "Maybe you have bought some—have you ever had a fixed-term deposit? Mainly I can't save up. Okay, can't save up. Then let me explain. Generally, when you buy this kind of financial product, you need to choose your best combination between liquidity and rate of return, right? If the money has to be locked in for ten years, your return is higher; if you need the money to be flexible, your return is lower. So these two values cannot be achieved at the same time; we need to choose a ratio that suits our situation, right? No, I think many times marriage does not have a high return; instead, many people lose the right to exit in marriage. In the insurance—in the financial product example, do you admit that I cannot have both at their highest? I need to choose a combination that suits me. What I'm cutting off is Ning Fang's analogy, because I think Ning Fang's insurance analogy cannot correspond to marriage, because in marriage we often have to deny exit, for example the divorce cooling-off period."
       },
       {
@@ -4417,7 +4417,7 @@ export const pangYingTranscripts: DebateTranscript[] = [
       },
       {
         "time": "01:42",
-        "zh": "我进入婚姻有没有可能是我自己想要一个孩子呢？我自己想要一个最坚韧的与我血缘联系、与我最爱的人血缘联系的这样一种我生命的延续，我最坚持的盟友呢？为什么选择结婚的人就一定是没有主体性、一定是为了别人的呢？民方其实仍然在污名化，在现在每年有几百万自愿选择进入婚姻的人。",
+        "zh": "我进入婚姻有没有可能是我自己想要一个孩子呢？我自己想要一个最坚韧的与我血缘联系、与我最爱的人血缘联系的这样一种我生命的延续，我最坚持的盟友呢？为什么选择结婚的人就一定是没有主体性、一定是为了别人的呢？您方其实仍然在污名化，在现在每年有几百万自愿选择进入婚姻的人。",
         "en": "Could it be that I enter marriage because I myself want a child? I want a most resilient bloodline connection, a continuation of my life linked by blood to the person I love most, my most steadfast ally? Why must those who choose marriage lack subjectivity and be doing it for others? Your side is still stigmatizing the millions who voluntarily choose marriage each year."
       },
       {
@@ -4538,8 +4538,8 @@ export const pangYingTranscripts: DebateTranscript[] = [
       },
       {
         "time": "00:30",
-        "zh": "我方不是 situationship 这个词的粉丝，但是我方明确一下，这个词的学理定义只有一条：不官宣、不公开、不做长期承诺。宁方今天是把不做长期承诺的背景、动机、背景做了宁方的诠释。你说为什么她不做长期承诺呢？一定是因为她们不愿意跨情境地去爱。为什么她们不愿意跨情境地去爱呢？这些爱呢，一定是因为他们不够爱。这是宁方诠释出来的。",
-        "en": "We are not fans of the term situationship, but let us clarify: its academic definition has only one clause—no official announcement, no public disclosure, no long-term commitment. Your side today has interpreted the background and motive for not making a long-term commitment in your own way. You ask: why does she not make a long-term commitment? Surely because they are unwilling to love across situations. Why are they unwilling to love across situations? These loves must be because they do not love enough. That is what your side has interpreted."
+        "zh": "我方不是 situationship 这个词的粉丝，但是我方明确一下，这个词的学理定义只有一条：不官宣、不公开、不做长期承诺。你方今天是把不做长期承诺的背景、动机做了宁方的诠释。你说为什么她不做长期承诺呢？一定是因为她们不愿意跨情境地去爱。为什么她们不愿意跨情境地去爱呢？这些爱呢，一定是因为他们不够爱。这是宁方诠释出来的。",
+        "en": "We are not fans of the term situationship, but let us clarify: its academic definition has only one clause—no official announcement, no public disclosure, no long-term commitment. Your side today has interpreted the background and motive for not making a long-term commitment in your own way. You ask: why does she not make a long-term commitment? Surely because they are unwilling to love across situations. Why are they unwilling to love across situations? This must be because they do not love enough. That is what your side has interpreted."
       },
       {
         "time": "01:02",
@@ -4569,7 +4569,7 @@ export const pangYingTranscripts: DebateTranscript[] = [
       {
         "time": "03:23",
         "zh": "你要知道，在人类的历史上，真爱和长期承诺绑定，这种深度绑定本来也是人的建构，它不是真爱的本质。在中世纪的爱情法庭，那个香槟伯爵夫人判决，他就说了，中世纪的人就认为婚姻当中是不可能有真爱的，因为婚姻的夫妻之间是义务的约束，而爱必须是自由的给予。我们今天所熟知的浪漫爱这个概念，不过是18世纪兴起的，而那个时候和浪漫小说一起兴起，他还被认为是在平静的家庭之外的幻想，直到19世纪他被和婚姻绑定在一起。",
-        "en": "You should know that in human history, the deep binding of true love with long-term commitment is itself a human construct; it is not the essence of true love. In the medieval courts of love, the Countess of Champagne ruled—he said—medieval people believed that true love was impossible in marriage, because between husband and wife there is the constraint of duty, whereas love must be freely given. The concept of romantic love we know today arose only in the 18th century, rising together with romantic novels, and was then regarded as a fantasy outside the calm family, until in the 19th century it was bound together with marriage."
+        "en": "You should know that in human history, the deep binding of true love with long-term commitment is itself a human construct; it is not the essence of true love. In the medieval courts of love, the Countess of Champagne ruled—she said—medieval people believed that true love was impossible in marriage, because between husband and wife there is the constraint of duty, whereas love must be freely given. The concept of romantic love we know today arose only in the 18th century, rising together with romantic novels, and was then regarded as a fantasy outside the calm family, until in the 19th century it was bound together with marriage."
       },
       {
         "time": "03:58",
@@ -4579,7 +4579,7 @@ export const pangYingTranscripts: DebateTranscript[] = [
       {
         "time": "04:28",
         "zh": "我们今天不再相信爱是丘比特的剑，相信他是一个人理性的选择。我既可以带着理性的选择，而不是直觉地沉沦，去选择跟谁相爱，我也可以带着理性的选择，去选择我们用什么形式相爱。上个世纪，当性多元主义出现的时候，杰弗里·维克斯说，终于在无序杂乱的小岛周围，不再是一个巨大的震荡的大陆，相反现在我们可以目击到一片片岛屿。这就是今天我们看到了更多各种各样的爱。谢谢。",
-        "en": "Today we no longer believe love is Cupid’s arrow; we believe it is a person’s rational choice. I can choose whom to love with rational choice rather than intuitive sinking, and I can also choose with rational choice in what form we love. Last century, when sexual pluralism emerged, Jeffrey Weeks said that finally around the disordered, messy islands there is no longer a single vast,震荡 continent; instead we can now witness island after island. This is how today we see more and more varied kinds of love. Thank you."
+        "en": "Today we no longer believe love is Cupid’s arrow; we believe it is a person’s rational choice. I can choose whom to love with rational choice rather than intuitive sinking, and I can also choose with rational choice in what form we love. Last century, when sexual pluralism emerged, Jeffrey Weeks said that finally around the disordered, messy islands there is no longer a single vast, turbulent continent; instead we can now witness island after island. This is how today we see more and more varied kinds of love. Thank you."
       }
     ],
     "notes": [

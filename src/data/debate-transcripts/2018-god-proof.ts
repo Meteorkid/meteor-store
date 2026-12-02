@@ -79,7 +79,7 @@ export const godProof2018: DebateTranscript = {
     },
     {
       time: '06:00',
-      zh: `我帮全部的论述，只想跟大家讲一件其实蛮吊诡的事情：我们仿佛以为神在决定我们的命运，是一种束缚；可是你仔细想就会发现，一个完全没有神的世界，也是一个完全没有自由的世界。我们人就是在这样一种可知与不可知的平衡中，找到自己的。谢谢。`,
+      zh: `我把全部的论述，只想跟大家讲一件其实蛮吊诡的事情：我们仿佛以为神在决定我们的命运，是一种束缚；可是你仔细想就会发现，一个完全没有神的世界，也是一个完全没有自由的世界。我们人就是在这样一种可知与不可知的平衡中，找到自己的。谢谢。`,
       en: `The whole argument comes down to one paradoxical thing: we assume that a God who decides our fate is a constraint. But look closely: a world with absolutely no God is also a world with absolutely no freedom. Human beings find themselves in the balance between the knowable and the unknowable. Thank you.`,
     },
   ],
