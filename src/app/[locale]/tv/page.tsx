@@ -1,3 +1,5 @@
+import { tvFilms } from '@/data/tv-films';
+import { buildTvSearchPhonetics } from '@/lib/tv/search-phonetics';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
@@ -81,10 +83,13 @@ export default async function MeteorTvPage({ params }: { params: Promise<{ local
     episode: /^feng-([123])$/.exec(item.id)?.[1],
   }));
 
+  const directFilms = loadDirectMovies();
+  const searchPhonetics = buildTvSearchPhonetics([...tvFilms, ...directFilms]);
+
   return (
     <div className="min-h-screen bg-black text-white">
       <main>
-        <MeteorTv locale={locale} previews={previews} directFilms={loadDirectMovies()} />
+        <MeteorTv locale={locale} previews={previews} directFilms={directFilms} searchPhonetics={searchPhonetics} />
       </main>
     </div>
   );

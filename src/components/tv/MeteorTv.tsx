@@ -40,6 +40,7 @@ import {
   type TvWatchData,
 } from '@/lib/tv/watch-state';
 import type { DirectMovieSource, DirectPlayFilm } from '@/lib/tv-direct-movies';
+import { matchesTvFilm, normalizeTvQuery, type TvSearchPhonetics } from './film-search';
 import { qualityChoices, type QualityChoice } from './playback-quality';
 import { tvText } from './text';
 import { SEEK_REPEAT_MS, seekStepForHold, seekTarget, stepVolume } from './playback-time';
@@ -49,13 +50,14 @@ import styles from './MeteorTv.module.css';
 type FilmProgress = TvProgressEntry;
 type HistoryEntry = TvHistoryEntry;
 type ProgressMap = Record<string, FilmProgress>;
-type Filter = TvFilmCollection | 'all';
+type Filter = TvFilmCollection | 'all' | 'direct';
 type Tab = 'watch' | 'channels' | 'library' | 'history' | 'search';
 type RandomMode = 'all' | 'unwatched' | 'short';
 type PlaybackContext =
   | { kind: 'vod' }
   | { kind: 'channel'; channelId: TvChannelId; channelName: string; offsetSeconds: number };
 
+const MAX_QUERY_LENGTH = 160;
 const STORAGE_KEY = 'meteor-tv-progress-v1';
 /** 观看历史单独存：看完了也要留在“最近播放”里，进度那份会归零。 */
 const HISTORY_KEY = 'meteor-tv-history-v1';
@@ -459,10 +461,11 @@ type PreviewFilm = Pick<TvFilm, 'id' | 'title'> & {
 };
 type PlayerFilm = TvFilm | PreviewFilm;
 
-export default function MeteorTv({ locale: rawLocale, previews = [], directFilms = [] }: {
+export default function MeteorTv({ locale: rawLocale, previews = [], directFilms = [], searchPhonetics }: {
   locale: string;
   previews?: PreviewFilm[];
   directFilms?: DirectPlayFilm[];
+  searchPhonetics?: TvSearchPhonetics;
 }) {
   const locale: 'zh' | 'en' = rawLocale === 'en' ? 'en' : 'zh';
   const copy = tvText[locale];
@@ -767,7 +770,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     document.querySelector<HTMLElement>(`[data-tv-card="hero-dot-${index}"]`)?.focus();
   }, [heroIndex, heroSlides.length]);
 
-  const normalizedQuery = query.trim().toLowerCase();
+  const normalizedQuery = normalizeTvQuery(query);
   const decadeOptions = useMemo(() => {
     const counts = new Map<number, number>();
     for (const film of tvFilms) {
@@ -779,23 +782,25 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
       .map(([value, count]) => ({ value, count }));
   }, []);
 
-  const filteredFilms = useMemo(() => {
-    return tvFilms.filter(film => {
-      if (filter !== 'all' && film.collection !== filter) return false;
-      if (decade !== null && Math.floor(film.year / 10) * 10 !== decade) return false;
-      if (!normalizedQuery) return true;
-      const haystack = [
-        film.title.zh,
-        film.title.en,
-        film.originalTitle,
-        film.director,
-        ...film.cast,
+  const filteredFilms = useMemo(() => tvFilms.filter(film => (
+    (filter === 'all' || film.collection === filter)
+    && (decade === null || Math.floor(film.year / 10) * 10 === decade)
+  )), [decade, filter]);
+
+  const searchResults = useMemo(() => {
+    const films = [...directFilms, ...tvFilms];
+    return films.filter(film => {
+      const titles = [film.title.zh, film.title.en];
+      const fields = 'previewType' in film ? titles : [
+        ...titles, film.originalTitle, film.director, ...film.cast,
         ...film.genres.flatMap(genre => [genre.zh, genre.en]),
         tvFilmCollectionLabel(film.collection, locale),
-      ].join(' ').toLowerCase();
-      return haystack.includes(normalizedQuery);
+      ];
+      return matchesTvFilm(normalizedQuery, fields, searchPhonetics?.[film.id]);
     });
-  }, [decade, filter, locale, normalizedQuery]);
+  }, [directFilms, locale, normalizedQuery, searchPhonetics]);
+  const showDirectInLibrary = directFilms.length > 0
+    && (filter === 'direct' || (filter === 'all' && decade === null));
 
   const playbackById = useMemo(() => {
     const catalog = new Map<string, PlayerFilm>();
@@ -896,12 +901,12 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
 
   const isSearching = Boolean(normalizedQuery);
   const resultRows = useMemo(() => {
-    const rows: TvFilm[][] = [];
-    for (let index = 0; index < filteredFilms.length; index += 6) {
-      rows.push(filteredFilms.slice(index, index + 6));
+    const rows: PlayerFilm[][] = [];
+    for (let index = 0; index < searchResults.length; index += 6) {
+      rows.push(searchResults.slice(index, index + 6));
     }
     return rows;
-  }, [filteredFilms]);
+  }, [searchResults]);
   const activeProgress = activeFilm ? progress[activeFilm.id] : undefined;
   const ambientFilm = (ambientId && tvFilms.find(film => film.id === ambientId)) || featured;
 
@@ -1423,7 +1428,6 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     saveTabMemory();
     setTab(next);
     setClearConfirm(false);
-    setQuery('');
     setKeyboardOpen(true);
     if (next === 'channels') setChannelNow(nowMs());
     const memory = tabMemory.current[next];
@@ -1441,6 +1445,21 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
       else document.querySelector<HTMLElement>('[data-tv-rail="quick"] [data-tv-card]')?.focus();
     }, 160);
   };
+
+  useEffect(() => {
+    if (tab !== 'search' || playingFilm || activeFilm || screensaver) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return;
+      const target = event.target;
+      if (target instanceof HTMLElement && target.closest('input,textarea,select,[contenteditable]')) return;
+      const { key } = event;
+      if (key !== 'Backspace' && !/^[a-z0-9]$/i.test(key)) return;
+      event.preventDefault();
+      setQuery(current => key === 'Backspace' ? current.slice(0, -1) : (current + key).slice(0, MAX_QUERY_LENGTH));
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [tab, playingFilm, activeFilm, screensaver]);
 
   useEffect(() => {
     if (!playingFilm || ended) return;
@@ -1890,6 +1909,22 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     return () => window.removeEventListener('keydown', handleCardKeyNav);
   });
 
+  const directFilmShelf = directFilms.length > 0 && (
+    <section className={styles.section} aria-labelledby="meteor-tv-direct-title">
+      <SectionHead
+        id="meteor-tv-direct-title"
+        title={tab === 'library' ? copy.directCollectionTitle : copy.directFilmsTitle}
+        blurb={copy.filmCount(directFilms.length)}
+      />
+      <div className={styles.rail} data-tv-rail="direct-films">
+        {directFilms.map(film => (
+          <FilmCard key={film.id} film={film} locale={locale} copy={copy}
+            progress={progress[film.id]} onOpen={openWatchedFilm} />
+        ))}
+      </div>
+    </section>
+  );
+
   return (
     <div className={styles.tv} id="top" onFocusCapture={handleFocusCapture}>
       <div className={styles.atmosphere} aria-hidden="true" />
@@ -2130,44 +2165,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
         )}
 
         <div className={`${styles.body} ${tab !== 'watch' ? styles.bodyPaged : ''}`}>
-          {(tab === 'watch' || tab === 'library') && directFilms.length > 0 && (
-            <section className={styles.section} aria-labelledby="meteor-tv-direct-title">
-              <div className={styles.sectionHead}>
-                <h2 id="meteor-tv-direct-title" className={styles.sectionTitle}>{copy.directFilmsTitle}</h2>
-              </div>
-              <div className={styles.rail} data-tv-rail="direct-films">
-                {directFilms.map(film => {
-                  const percent = progressPercent(progress[film.id]);
-                  const title = film.title[locale];
-                  return (
-                    <button
-                      key={film.id}
-                      type="button"
-                      className={styles.card}
-                      data-tv-card={film.id}
-                      aria-label={`${percent ? copy.resume : copy.play}: ${title}`}
-                      onClick={event => {
-                        detailTriggerRef.current = event.currentTarget;
-                        startFilm(film);
-                      }}
-                    >
-                      <span className={styles.posterWrap}>
-                        <img className={styles.poster} src={film.posterUrl} alt="" loading="lazy" decoding="async" />
-                        <span className={styles.posterShade} aria-hidden="true" />
-                        <span className={styles.cardPlay} aria-hidden="true"><PlayGlyph /></span>
-                        {percent > 0 && (
-                          <span className={styles.cardProgressTrack} aria-hidden="true">
-                            <span className={styles.cardProgressBar} style={{ width: `${percent}%` }} />
-                          </span>
-                        )}
-                      </span>
-                      <span className={styles.cardText}><strong>{title}</strong></span>
-                    </button>
-                  );
-                })}
-              </div>
-            </section>
-          )}
+          {tab === 'watch' && directFilmShelf}
           {tab === 'watch' && (
             <>
               {continueWatching.length > 0 && (
@@ -2398,7 +2396,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                     aria-pressed={decade === null}
                   >
                     <strong>{copy.decadeAll}</strong>
-                    <span>{copy.decadeCount(tvFilms.length)}</span>
+                    <span>{copy.decadeCount(tvFilms.length + directFilms.length)}</span>
                   </button>
                   {decadeOptions.map(option => (
                     <button
@@ -2406,7 +2404,10 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                       type="button"
                       data-tv-card={`decade-${option.value}`}
                       className={`${styles.decadeCard} ${decade === option.value ? styles.decadeCardActive : ''}`}
-                      onClick={() => setDecade(decade === option.value ? null : option.value)}
+                      onClick={() => {
+                        setDecade(decade === option.value ? null : option.value);
+                        if (filter === 'direct') setFilter('all');
+                      }}
                       aria-pressed={decade === option.value}
                     >
                       <strong>{copy.decadeLabel(option.value)}</strong>
@@ -2421,11 +2422,22 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                   type="button"
                   data-tv-card="filter-all"
                   className={`${styles.filterChip} ${filter === 'all' ? styles.filterActive : ''}`}
-                  onClick={() => setFilter('all')}
+                  onClick={() => { setFilter('all'); setDecade(null); }}
                   aria-pressed={filter === 'all'}
                 >
                   {copy.all}
                 </button>
+                {directFilms.length > 0 && (
+                  <button
+                    type="button"
+                    data-tv-card="filter-direct"
+                    className={`${styles.filterChip} ${filter === 'direct' ? styles.filterActive : ''}`}
+                    onClick={() => { setFilter('direct'); setDecade(null); }}
+                    aria-pressed={filter === 'direct'}
+                  >
+                    {copy.directCollectionTitle}
+                  </button>
+                )}
                 {tvFilmCollections.map(collection => (
                   <button
                     key={collection.id}
@@ -2440,6 +2452,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                 ))}
               </div>
 
+              {showDirectInLibrary && directFilmShelf}
               {collectionFilms.map(collection => (
                 <section key={collection.id} className={styles.section} aria-labelledby={`meteor-tv-${collection.id}-title`}>
                   <SectionHead
@@ -2462,7 +2475,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                 </section>
               ))}
 
-              {collectionFilms.length === 0 && (
+              {!showDirectInLibrary && collectionFilms.length === 0 && (
                 <p className={styles.emptyNote}>{copy.resultsEmpty}</p>
               )}
             </>
@@ -2604,10 +2617,17 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
               <div className={styles.controls}>
                 <div className={styles.searchField} role="search" aria-label={copy.searchLabel}>
                   <span className={styles.searchIcon} aria-hidden="true"><SearchGlyph /></span>
-                  <span className={query ? styles.searchValue : styles.searchPlaceholder}>
-                    {query || copy.searchPlaceholder}
-                  </span>
-                  {query && <span className={styles.searchCount}>{copy.filmCount(filteredFilms.length)}</span>}
+                  <input
+                    type="search"
+                    className={styles.searchInput}
+                    value={query}
+                    onChange={event => setQuery(event.currentTarget.value)}
+                    aria-label={copy.searchLabel}
+                    placeholder={copy.searchPlaceholder}
+                    autoComplete="off"
+                    maxLength={MAX_QUERY_LENGTH}
+                  />
+                  {query && <span className={styles.searchCount} role="status">{copy.filmCount(searchResults.length)}</span>}
                 </div>
               </div>
 
@@ -2623,7 +2643,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                     className={`${styles.filterChip} ${normalizedQuery === term.toLowerCase() ? styles.filterActive : ''}`}
                     aria-pressed={normalizedQuery === term.toLowerCase()}
                     onClick={() => {
-                      const active = query.trim().toLowerCase() === term.toLowerCase();
+                      const active = normalizedQuery === term.toLowerCase();
                       setQuery(active ? '' : term);
                       setKeyboardOpen(false);
                     }}
@@ -2674,7 +2694,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                         data-tv-card={`key-${label}`}
                         className={styles.key}
                         onClick={() => {
-                          if (label === copy.keySpace) setQuery(current => `${current} `);
+                          if (label === copy.keySpace) setQuery(current => (current + ' ').slice(0, MAX_QUERY_LENGTH));
                           else if (label === copy.keyDelete) setQuery(current => current.slice(0, -1));
                           else if (label === copy.keyDone) {
                             setKeyboardOpen(false);
@@ -2683,7 +2703,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                                 ?? document.querySelector<HTMLElement>('[data-tv-card="quick-clear"]');
                               next?.focus();
                             }, 160);
-                          } else setQuery(current => `${current}${label.toLowerCase()}`);
+                          } else setQuery(current => (current + label.toLowerCase()).slice(0, MAX_QUERY_LENGTH));
                         }}
                       >
                         {label}
@@ -2698,7 +2718,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                 <SectionHead
                   id="meteor-tv-results-title"
                   title={isSearching ? copy.resultsTitle : copy.all}
-                  blurb={copy.filmCount(filteredFilms.length)}
+                  blurb={copy.filmCount(searchResults.length)}
                 />
                 {resultRows.map((row, index) => (
                   <div key={`results-${index}`} className={styles.rail} data-tv-rail={`results-${index}`}>
@@ -2709,12 +2729,12 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                         locale={locale}
                         copy={copy}
                         progress={progress[film.id]}
-                        onOpen={openFilm}
+                        onOpen={openWatchedFilm}
                       />
                     ))}
                   </div>
                 ))}
-                {filteredFilms.length === 0 && (
+                {searchResults.length === 0 && (
                   <p className={styles.emptyNote}>{copy.resultsEmpty}</p>
                 )}
               </section>

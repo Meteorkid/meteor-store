@@ -703,24 +703,29 @@
   color: rgb(255 255 255 / .5);
 }
 
-.searchValue {
-  min-width: 0;
-  overflow: hidden;
-  color: #fff;
-  font-size: clamp(18px, 1.5vw, 23px);
-  font-weight: 550;
-  letter-spacing: -.015em;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.searchField:focus-within {
+  outline: 2px solid rgb(255 255 255 / .72);
+  outline-offset: 2px;
 }
 
-.searchPlaceholder {
+.searchInput {
+  width: 100%;
   min-width: 0;
-  overflow: hidden;
-  color: rgb(255 255 255 / .4);
-  font-size: clamp(16px, 1.25vw, 19px);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  flex: 1 1 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: clamp(16px, 1.5vw, 23px);
+  font-weight: 550;
+  letter-spacing: -.015em;
+}
+
+.searchInput::placeholder {
+  color: rgb(255 255 255 / .44);
+  opacity: 1;
 }
 
 .searchCount {
@@ -731,7 +736,7 @@
   letter-spacing: .01em;
 }
 
-/* 搜索页自己画的键盘：遥控器可达，且不会弹出手机版输入法。 */
+/* 屏幕键盘保留独立焦点轨道，遥控器可以直接选字母。 */
 .quickRow {
   display: flex;
   align-items: center;
