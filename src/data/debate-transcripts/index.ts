@@ -47,6 +47,7 @@ import { huangChihChungTranscripts } from './huang-chih-chung';
 import { xiRuiTranscripts } from './xi-rui';
 import { xiongHaoTranscripts } from './xiong-hao';
 import { pangYingTranscripts } from './pang-ying';
+import { xiaoXiaoTranscripts } from './xiao-xiao';
 
 /**
  * 随代码上线的辩论双语文稿。
@@ -107,4 +108,5 @@ export const debateTranscripts: DebateTranscript[] = [
   ...xiRuiTranscripts,
   ...xiongHaoTranscripts,
   ...pangYingTranscripts,
+  ...xiaoXiaoTranscripts,
 ];
