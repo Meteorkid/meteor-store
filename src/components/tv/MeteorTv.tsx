@@ -18,6 +18,7 @@ import {
   tvChannels,
   tvLiveChannels,
   tvLiveGroupLabels,
+  type TvChannel,
   type TvChannelId,
 } from '@/data/tv-channels';
 import {
@@ -25,6 +26,7 @@ import {
   formatChannelTime,
   getChannelById,
   nextChannelFilm,
+  type TvChannelSchedule,
 } from '@/lib/tv/channel-schedule';
 import {
   emptyTvWatchData,
@@ -55,6 +57,8 @@ const STORAGE_KEY = 'meteor-tv-progress-v1';
 const HISTORY_KEY = 'meteor-tv-history-v1';
 /** 清空/单条移除的墓碑；存在这里，跨端拉取后旧记录才不会复活。 */
 const HISTORY_META_KEY = 'meteor-tv-history-meta-v1';
+/** 电影台是直播，不写点播进度；单独记最近打开的频道，用于首页主视觉。 */
+const RECENT_CHANNEL_KEY = 'meteor-tv-recent-channel-v1';
 const HERO_ROTATE_MS = 9000;
 const AMBIENT_IDLE_MS = 120_000;
 
@@ -71,6 +75,24 @@ type HistoryMap = Record<string, HistoryEntry>;
 type HistoryMeta = { clearedAt: number; removed: Record<string, number> };
 type SyncStatus = 'checking' | 'synced' | 'local';
 type HistoryItem = { film: TvFilm; value: HistoryEntry; progress: FilmProgress | undefined };
+type RecentChannel = { channelId: TvChannelId; lastWatchedAt: number };
+
+type HeroFilmSlide = {
+  kind: 'film';
+  film: TvFilm;
+  lastWatchedAt: number;
+  source: 'recent' | 'recommend';
+  progress?: FilmProgress;
+};
+
+type HeroChannelSlide = {
+  kind: 'channel';
+  channel: TvChannel;
+  lastWatchedAt: number;
+  schedule: TvChannelSchedule;
+};
+
+type HeroSlide = HeroFilmSlide | HeroChannelSlide;
 
 function readHistory(): HistoryMap {
   try {
@@ -163,6 +185,30 @@ function saveHistoryMeta(value: HistoryMeta) {
     window.localStorage.setItem(HISTORY_META_KEY, JSON.stringify(value));
   } catch {
     // 墓碑丢不起，但存储失败也不能阻塞播放；下一次同步会从服务端补回来。
+  }
+}
+
+function readRecentChannel(): RecentChannel | null {
+  try {
+    const raw = window.localStorage.getItem(RECENT_CHANNEL_KEY);
+    if (!raw) return null;
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
+    const entry = parsed as Partial<RecentChannel>;
+    if (typeof entry.channelId !== 'string' || !tvChannels.some(channel => channel.id === entry.channelId)) return null;
+    if (typeof entry.lastWatchedAt !== 'number' || !Number.isFinite(entry.lastWatchedAt) || entry.lastWatchedAt <= 0) return null;
+    return { channelId: entry.channelId as TvChannelId, lastWatchedAt: entry.lastWatchedAt };
+  } catch {
+    return null;
+  }
+}
+
+function saveRecentChannel(value: RecentChannel | null) {
+  try {
+    if (value) window.localStorage.setItem(RECENT_CHANNEL_KEY, JSON.stringify(value));
+    else window.localStorage.removeItem(RECENT_CHANNEL_KEY);
+  } catch {
+    // 只影响首页最近记录，不影响播放。
   }
 }
 
@@ -438,6 +484,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
   const [playingFilm, setPlayingFilm] = useState<PlayerFilm | null>(null);
   const [progress, setProgress] = useState<ProgressMap>({});
   const [history, setHistory] = useState<HistoryMap>({});
+  const [recentChannel, setRecentChannel] = useState<RecentChannel | null>(null);
   const [progressReady, setProgressReady] = useState(false);
   const [playbackError, setPlaybackError] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -555,6 +602,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
       watchRef.current = local;
       setProgress(local.progress);
       setHistory(local.history);
+      setRecentChannel(readRecentChannel());
       setProgressReady(true);
       void syncFromServer();
     }, 0);
@@ -601,18 +649,81 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
       .sort((a, b) => (a.featuredOrder ?? 99) - (b.featuredOrder ?? 99));
     return (editorial.length ? editorial : tvFilms.slice(0, 1)).slice(0, 4);
   }, []);
-  const featured = heroFilms[heroIndex] ?? heroFilms[0] ?? tvFilms[0];
+  const featured = heroFilms[0] ?? tvFilms[0];
   const activeChannel = getChannelById(activeChannelId);
   const channelSchedule = useMemo(
     () => buildChannelSchedule(activeChannel, channelNow),
     [activeChannel, channelNow],
   );
 
+  const recentHeroSlides = useMemo<HeroSlide[]>(() => {
+    if (!progressReady) return [];
+    const slides: HeroSlide[] = [];
+    if (recentChannel) {
+      const channel = getChannelById(recentChannel.channelId);
+      slides.push({
+        kind: 'channel',
+        channel,
+        lastWatchedAt: recentChannel.lastWatchedAt,
+        schedule: buildChannelSchedule(channel, channelNow),
+      });
+    }
+    for (const [id, value] of Object.entries(history)) {
+      const film = tvFilms.find(item => item.id === id);
+      if (!film) continue;
+      slides.push({
+        kind: 'film',
+        film,
+        lastWatchedAt: value.lastWatchedAt,
+        source: 'recent',
+        progress: progress[id],
+      });
+    }
+    return slides.sort((a, b) => b.lastWatchedAt - a.lastWatchedAt).slice(0, 4);
+  }, [channelNow, history, progress, progressReady, recentChannel]);
+
+  const heroSlides = useMemo<HeroSlide[]>(() => {
+    if (recentHeroSlides.length > 0) return recentHeroSlides;
+    return heroFilms.map(film => ({
+      kind: 'film',
+      film,
+      lastWatchedAt: 0,
+      source: 'recommend',
+      progress: progress[film.id],
+    }));
+  }, [heroFilms, progress, recentHeroSlides]);
+
+  const hasRecentHero = recentHeroSlides.length > 0;
+  const heroSlide = heroSlides[heroIndex % Math.max(1, heroSlides.length)]
+    ?? heroSlides[0]
+    ?? { kind: 'film', film: featured, lastWatchedAt: 0, source: 'recommend' as const };
+  const heroAccent = heroSlide.kind === 'channel' ? heroSlide.channel.accent : heroSlide.film.accent;
+  const heroCopyKey = heroSlide.kind === 'channel'
+    ? `channel-${heroSlide.channel.id}-${heroSlide.schedule.current.film.id}`
+    : `${heroSlide.source}-${heroSlide.film.id}`;
+
+  const heroRecommendations = useMemo(() => {
+    if (!hasRecentHero) return [];
+    const recentFilmIds = new Set<string>();
+    for (const slide of recentHeroSlides) {
+      if (slide.kind === 'film') recentFilmIds.add(slide.film.id);
+      else recentFilmIds.add(slide.schedule.current.film.id);
+    }
+    const picks: TvFilm[] = [];
+    const pool = [...heroFilms, ...tvFilms];
+    for (const film of pool) {
+      if (picks.length >= 3) break;
+      if (recentFilmIds.has(film.id) || picks.some(pick => pick.id === film.id)) continue;
+      picks.push(film);
+    }
+    return picks;
+  }, [hasRecentHero, heroFilms, recentHeroSlides]);
+
   useEffect(() => {
-    if (tab !== 'channels') return;
+    // 首页主视觉也会显示电影台当前场，不能只在电视台 tab 刷新。
     const timer = window.setInterval(() => setChannelNow(nowMs()), 30_000);
     return () => window.clearInterval(timer);
-  }, [tab]);
+  }, []);
 
   useEffect(() => {
     const sync = () => setHeroVisible(document.visibilityState !== 'hidden');
@@ -622,20 +733,21 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
   }, []);
 
   useEffect(() => {
-    if (heroFilms.length < 2 || tab !== 'watch' || activeFilm || playingFilm || heroHovered || heroPagerFocused || !heroVisible) return;
+    if (heroSlides.length < 2 || tab !== 'watch' || activeFilm || playingFilm || heroHovered || heroPagerFocused || !heroVisible) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const timer = window.setTimeout(() => {
-      setHeroIndex(previous => (previous + 1) % heroFilms.length);
+      setHeroIndex(previous => (previous + 1) % heroSlides.length);
     }, HERO_ROTATE_MS);
     return () => window.clearTimeout(timer);
-  }, [activeFilm, heroFilms.length, heroHovered, heroIndex, heroPagerFocused, heroVisible, playingFilm, tab]);
+  }, [activeFilm, heroSlides.length, heroHovered, heroIndex, heroPagerFocused, heroVisible, playingFilm, tab]);
 
   useEffect(() => {
     // 遥控器停在分页圆点上时，自动轮播也跟着把焦点交给新的圆点。
     const active = document.activeElement;
     if (!(active instanceof HTMLElement) || !active.closest('[data-tv-rail="hero-pager"]')) return;
-    document.querySelector<HTMLElement>(`[data-tv-card="hero-dot-${heroIndex}"]`)?.focus();
-  }, [heroIndex]);
+    const index = heroIndex % Math.max(1, heroSlides.length);
+    document.querySelector<HTMLElement>(`[data-tv-card="hero-dot-${index}"]`)?.focus();
+  }, [heroIndex, heroSlides.length]);
 
   const normalizedQuery = query.trim().toLowerCase();
   const decadeOptions = useMemo(() => {
@@ -790,20 +902,40 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
     setPlayingFilm(film);
   };
 
-  const startActiveChannel = () => {
-    const schedule = buildChannelSchedule(activeChannel, nowMs());
+  const markChannelRecent = useCallback((channel: TvChannel) => {
+    const entry: RecentChannel = { channelId: channel.id, lastWatchedAt: nowMs() };
+    setRecentChannel(entry);
+    saveRecentChannel(entry);
+  }, []);
+
+  const clearRecentChannel = () => {
+    setRecentChannel(null);
+    saveRecentChannel(null);
+  };
+
+  const startChannel = (channel: TvChannel) => {
+    const startedAt = nowMs();
+    const schedule = buildChannelSchedule(channel, startedAt);
     const program = schedule.current;
+    markChannelRecent(channel);
+    setActiveChannelId(channel.id);
+    setChannelNow(startedAt);
     startFilm(program.film, {
       kind: 'channel',
-      channelId: activeChannel.id,
-      channelName: activeChannel.name[locale],
+      channelId: channel.id,
+      channelName: channel.name[locale],
       offsetSeconds: program.elapsedSeconds,
     });
+  };
+
+  const startActiveChannel = () => {
+    startChannel(activeChannel);
   };
 
   const startUpNext = () => {
     if (!upNextFilm) return;
     if (playbackChannel) {
+      markChannelRecent(playbackChannel);
       startFilm(upNextFilm, {
         kind: 'channel',
         channelId: playbackChannel.id,
@@ -1045,6 +1177,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
       historyClearedAt: Date.now(),
       historyRemoved: {},
     }));
+    clearRecentChannel();
     setClearConfirm(false);
     window.setTimeout(() => {
       document.querySelector<HTMLElement>('[data-tv-rail="history-empty"] [data-tv-card]')?.focus();
@@ -1278,11 +1411,15 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
   }, [ended, upNextFilm]);
 
   const closePlayer = () => {
+    const context = playbackContextRef.current;
     if (playingFilm && videoRef.current) rememberProgress(playingFilm, videoRef.current, true);
+    if (context.kind === 'channel') markChannelRecent(getChannelById(context.channelId));
     if (playerRef.current && document.fullscreenElement === playerRef.current) void document.exitFullscreen().catch(() => {});
     setPlaybackError(false);
     setEnded(false);
     setPlayingFilm(null);
+    // 回到首页时从最新一条最近播放看起，而不是沿用上一轮的轮播位置。
+    setHeroIndex(0);
   };
 
   useEffect(() => {
@@ -1466,6 +1603,42 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
       : [current];
     const rect = current.getBoundingClientRect();
     const horizontal = key === 'ArrowLeft' || key === 'ArrowRight';
+    const currentRailName = currentRail?.getAttribute('data-tv-rail') ?? '';
+
+    // 推荐列是竖向 rail：上下在 3 张卡之间走，左键回主视觉 CTA。
+    if (currentRailName === 'hero-side') {
+      const index = railCards.indexOf(current);
+      if (key === 'ArrowLeft') {
+        event.preventDefault();
+        document.querySelector<HTMLElement>('[data-tv-card="hero-play"]')?.focus();
+        return;
+      }
+      if (key === 'ArrowUp' && index <= 0) {
+        event.preventDefault();
+        document.querySelector<HTMLElement>('[data-tv-card="hero-play"]')?.focus();
+        return;
+      }
+      if (key === 'ArrowUp' || key === 'ArrowDown') {
+        const next = railCards[index + (key === 'ArrowDown' ? 1 : -1)];
+        if (next) {
+          event.preventDefault();
+          next.focus();
+          return;
+        }
+        // 最后一张继续按向下键，交给通用逻辑去下一排。
+        if (key === 'ArrowUp') return;
+      }
+    }
+
+    // 主视觉按钮走到最右后，右键进入旁边的推荐列。
+    if (currentRailName === 'hero' && key === 'ArrowRight' && railCards[railCards.length - 1] === current) {
+      const firstSide = document.querySelector<HTMLElement>('[data-tv-rail="hero-side"] [data-tv-card]');
+      if (firstSide) {
+        event.preventDefault();
+        firstSide.focus();
+        return;
+      }
+    }
 
     // 左右只在本 row 内走（Norigin/LRUD 的做法：同一条轨道不跨行），到边就停住。
     if (horizontal) {
@@ -1513,7 +1686,12 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
     event.preventDefault();
     const direction = key === 'ArrowDown' ? 1 : -1;
     const rows = Array.from(document.querySelectorAll<HTMLElement>('[data-tv-rail]'))
-      .filter(rail => rail !== currentRail && rail.offsetParent !== null)
+      .filter(rail => {
+        if (rail === currentRail || rail.offsetParent === null) return false;
+        // 侧栏最后一张往下是下一排内容，不能横跳回同一块主视觉里的按钮。
+        if (currentRailName === 'hero-side' && key === 'ArrowDown' && rail.getAttribute('data-tv-rail') === 'hero') return false;
+        return true;
+      })
       .map(rail => ({ rail, box: rail.getBoundingClientRect() }))
       .filter(({ box }) => direction === 1
         ? box.top >= rect.bottom - 8
@@ -1660,78 +1838,189 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
         )}
         {tab === 'watch' && (
         <section
-          className={styles.hero}
-          style={accents(featured)}
+          className={`${styles.hero} ${hasRecentHero ? styles.heroSplit : ''}`}
+          style={{ '--film-accent': heroAccent } as CSSProperties}
           aria-labelledby="meteor-tv-featured-title"
           onMouseEnter={() => setHeroHovered(true)}
           onMouseLeave={() => setHeroHovered(false)}
         >
-          <div className={styles.heroMedia} aria-hidden="true">
-            {heroFilms.map((film, index) => (
-              <img
-                key={film.id}
-                src={tvFilmHeroUrl(film)}
-                alt=""
-                className={`${styles.heroImage} ${index === heroIndex ? styles.heroImageActive : ''}`}
-                style={{ '--hero-position': heroPosition(film) } as CSSProperties}
-                fetchPriority={index === 0 ? 'high' : 'auto'}
-                decoding="async"
-              />
-            ))}
-          </div>
-          <div className={styles.heroShade} aria-hidden="true" />
-          <div className={styles.heroInner}>
-            <div className={styles.heroContent}>
-              <div key={featured.id} className={styles.heroCopyText}>
-                <p className={styles.heroKicker}>{copy.featuredEyebrow}</p>
-                <h1 id="meteor-tv-featured-title" className={styles.heroTitle}>
-                  {featured.title[locale]}
-                </h1>
-                <p className={styles.heroMetaSolid}>
-                  {featured.originalTitle} · {featured.year} · {copy.runtime(featured.runtimeMinutes)} · {featured.genres.map(genre => genre[locale]).join(' / ')}
-                </p>
-                <p className={styles.heroSummary}>{featured.summary[locale]}</p>
-              </div>
-              <div className={styles.heroActions} data-tv-rail="hero">
-                <button type="button" data-tv-card="hero-play" className={styles.primaryButton} onClick={() => startFilm(featured)}>
-                  <span aria-hidden="true"><PlayGlyph /></span>
-                  {progress[featured.id] && isStarted(progress[featured.id]) ? copy.resume : copy.play}
-                </button>
-                <button type="button" data-tv-card="hero-detail" className={styles.secondaryButton} onClick={() => openFilm(featured)}>
-                  {copy.details}
-                </button>
-                <button type="button" data-tv-card="hero-random" className={styles.secondaryButton} onClick={openRandom}>
-                  <span aria-hidden="true"><ShuffleGlyph /></span>
-                  {copy.randomButton}
-                </button>
+          <div className={styles.heroStage}>
+            <div className={styles.heroMedia} aria-hidden="true">
+              {heroSlides.map((slide, index) => {
+                const film = slide.kind === 'channel' ? slide.schedule.current.film : slide.film;
+                const slideKey = slide.kind === 'channel' ? `channel-${slide.channel.id}` : `${slide.source}-${slide.film.id}`;
+                return (
+                  <img
+                    key={slideKey}
+                    src={tvFilmHeroUrl(film)}
+                    alt=""
+                    className={`${styles.heroImage} ${index === heroIndex % Math.max(1, heroSlides.length) ? styles.heroImageActive : ''}`}
+                    style={{ '--hero-position': heroPosition(film) } as CSSProperties}
+                    fetchPriority={index === 0 ? 'high' : 'auto'}
+                    decoding="async"
+                  />
+                );
+              })}
+            </div>
+            <div className={styles.heroShade} aria-hidden="true" />
+            <div className={styles.heroInner}>
+              <div className={styles.heroContent}>
+                <div key={heroCopyKey} className={styles.heroCopyText}>
+                  {heroSlide.kind === 'channel' ? (
+                    <>
+                      <p className={styles.heroKicker}>
+                        <span className={styles.liveDot} aria-hidden="true" />
+                        {copy.channelEyebrow} · CH.{heroSlide.channel.number}
+                      </p>
+                      <h1 id="meteor-tv-featured-title" className={styles.heroTitle}>
+                        {heroSlide.channel.name[locale]}
+                      </h1>
+                      <p className={styles.heroMetaSolid}>{heroSlide.channel.tagline[locale]}</p>
+                      <div className={styles.heroNowLine}>
+                        <span className={styles.heroNowLabel}>{copy.channelLive}</span>
+                        <strong className={styles.heroNowTitle}>{heroSlide.schedule.current.film.title[locale]}</strong>
+                        <span className={styles.heroNowTime}>
+                          {formatChannelTime(heroSlide.schedule.current.startAt, locale)}–{formatChannelTime(heroSlide.schedule.current.endAt, locale)}
+                        </span>
+                      </div>
+                      <p className={styles.heroSummary}>{heroSlide.channel.description[locale]}</p>
+                      <div className={styles.heroChannelProgress}>
+                        <div className={styles.channelProgress}>
+                          <span
+                            style={{
+                              width: `${Math.min(100, Math.max(0, (heroSlide.schedule.offsetSeconds / Math.max(1, heroSlide.schedule.current.film.runtimeMinutes * 60)) * 100))}%`,
+                            }}
+                          />
+                        </div>
+                        <p className={styles.channelNextLine}>
+                          <span>{formatClock(heroSlide.schedule.offsetSeconds)} / {formatClock(heroSlide.schedule.current.film.runtimeMinutes * 60)}</span>
+                          <span>·</span>
+                          <span>{copy.channelNext} {formatChannelTime(heroSlide.schedule.next.startAt, locale)} 《{heroSlide.schedule.next.film.title[locale]}》</span>
+                        </p>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <p className={styles.heroKicker}>
+                        {heroSlide.source === 'recent' ? copy.heroRecentKicker : copy.featuredEyebrow}
+                      </p>
+                      <h1 id="meteor-tv-featured-title" className={styles.heroTitle}>
+                        {heroSlide.film.title[locale]}
+                      </h1>
+                      <p className={styles.heroMetaSolid}>
+                        {heroSlide.film.originalTitle} · {heroSlide.film.year} · {copy.runtime(heroSlide.film.runtimeMinutes)} · {heroSlide.film.genres.map(genre => genre[locale]).join(' / ')}
+                      </p>
+                      <p className={styles.heroSummary}>{heroSlide.film.summary[locale]}</p>
+                      {heroSlide.progress && isStarted(heroSlide.progress) && (
+                        <div className={styles.heroRecentProgress}>
+                          <div className={styles.heroRecentTrack} aria-hidden="true">
+                            <span style={{ width: `${progressPercent(heroSlide.progress)}%` }} />
+                          </div>
+                          <p>{copy.historyProgress(formatClock(heroSlide.progress.current), formatClock(heroSlide.progress.duration), Math.round(progressPercent(heroSlide.progress)))}</p>
+                        </div>
+                      )}
+                    </>
+                  )}
+                </div>
+                <div className={styles.heroActions} data-tv-rail="hero">
+                  {heroSlide.kind === 'channel' ? (
+                    <>
+                      <button type="button" data-tv-card="hero-play" className={styles.primaryButton} onClick={() => startChannel(heroSlide.channel)}>
+                        <span aria-hidden="true"><PlayGlyph /></span>
+                        {copy.channelJoin}
+                      </button>
+                      <button
+                        type="button"
+                        data-tv-card="hero-detail"
+                        className={styles.secondaryButton}
+                        onClick={() => {
+                          setActiveChannelId(heroSlide.channel.id);
+                          setChannelNow(nowMs());
+                          switchTab('channels');
+                        }}
+                      >
+                        {copy.heroChannelSchedule}
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <button type="button" data-tv-card="hero-play" className={styles.primaryButton} onClick={() => startFilm(heroSlide.film)}>
+                        <span aria-hidden="true"><PlayGlyph /></span>
+                        {heroSlide.progress && isStarted(heroSlide.progress) ? copy.resume : copy.play}
+                      </button>
+                      <button type="button" data-tv-card="hero-detail" className={styles.secondaryButton} onClick={() => openFilm(heroSlide.film)}>
+                        {copy.details}
+                      </button>
+                      {heroSlide.source === 'recommend' && (
+                        <button type="button" data-tv-card="hero-random" className={styles.secondaryButton} onClick={openRandom}>
+                          <span aria-hidden="true"><ShuffleGlyph /></span>
+                          {copy.randomButton}
+                        </button>
+                      )}
+                    </>
+                  )}
+                </div>
               </div>
             </div>
+            {heroSlides.length > 1 && (
+              <div
+                className={styles.heroPager}
+                data-tv-rail="hero-pager"
+                role="group"
+                aria-label={hasRecentHero ? copy.heroRecentPagerAria : copy.heroPagerAria}
+                onFocus={() => setHeroPagerFocused(true)}
+                onBlur={event => {
+                  if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setHeroPagerFocused(false);
+                }}
+              >
+                {heroSlides.map((slide, index) => {
+                  const title = slide.kind === 'channel'
+                    ? `${slide.channel.name[locale]} · ${slide.schedule.current.film.title[locale]}`
+                    : slide.film.title[locale];
+                  return (
+                    <button
+                      key={`${slide.kind}-${slide.kind === 'channel' ? slide.channel.id : slide.film.id}-${index}`}
+                      type="button"
+                      data-tv-card={`hero-dot-${index}`}
+                      className={`${styles.heroDot} ${index === heroIndex % Math.max(1, heroSlides.length) ? styles.heroDotActive : ''}`}
+                      aria-label={copy.heroSlideAria(index + 1, heroSlides.length, title)}
+                      aria-current={index === heroIndex % Math.max(1, heroSlides.length) ? 'true' : undefined}
+                      onClick={() => setHeroIndex(index)}
+                    >
+                      <span className={styles.heroDotCore} aria-hidden="true" />
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
-          {heroFilms.length > 1 && (
-            <div
-              className={styles.heroPager}
-              data-tv-rail="hero-pager"
-              role="group"
-              aria-label={copy.heroPagerAria}
-              onFocus={() => setHeroPagerFocused(true)}
-              onBlur={event => {
-                if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setHeroPagerFocused(false);
-              }}
-            >
-              {heroFilms.map((film, index) => (
-                <button
-                  key={film.id}
-                  type="button"
-                  data-tv-card={`hero-dot-${index}`}
-                  className={`${styles.heroDot} ${index === heroIndex ? styles.heroDotActive : ''}`}
-                  aria-label={copy.heroSlideAria(index + 1, heroFilms.length, film.title[locale])}
-                  aria-current={index === heroIndex ? 'true' : undefined}
-                  onClick={() => setHeroIndex(index)}
-                >
-                  <span className={styles.heroDotCore} aria-hidden="true" />
-                </button>
-              ))}
-            </div>
+          {hasRecentHero && heroRecommendations.length > 0 && (
+            <aside className={styles.heroSide} data-tv-rail="hero-side" aria-labelledby="meteor-tv-hero-side-title">
+              <div className={styles.heroSideHead}>
+                <p className={styles.heroSideKicker}>{copy.heroSideKicker}</p>
+                <h2 id="meteor-tv-hero-side-title" className={styles.heroSideTitle}>{copy.heroSideTitle}</h2>
+              </div>
+              <div className={styles.heroSideList}>
+                {heroRecommendations.map(film => (
+                  <button
+                    key={film.id}
+                    type="button"
+                    className={styles.heroSideCard}
+                    data-tv-card={`hero-side-${film.id}`}
+                    data-tv-film={film.id}
+                    style={accents(film)}
+                    onClick={() => openFilm(film)}
+                    aria-label={`${copy.details}: ${film.title[locale]}`}
+                  >
+                    <img className={styles.heroSidePoster} src={tvFilmPosterUrl(film)} alt="" loading="lazy" decoding="async" />
+                    <span className={styles.heroSideText}>
+                      <strong>{film.title[locale]}</strong>
+                      <span>{film.year} · {tvFilmRuntime(film)}</span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </aside>
           )}
         </section>
         )}

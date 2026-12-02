@@ -213,6 +213,21 @@
   isolation: isolate;
 }
 
+/* 有最近记录时，主视觉让出右侧一列给推荐；电视台/电影仍然占据主要面积。 */
+.heroSplit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(250px, 21vw, 340px);
+}
+
+.heroStage {
+  position: relative;
+  min-width: 0;
+  min-height: inherit;
+  overflow: hidden;
+  background: #000;
+  isolation: isolate;
+}
+
 .heroMedia {
   position: absolute;
   inset: 0;
@@ -354,6 +369,200 @@
   background: rgb(8 9 12 / .3);
   -webkit-backdrop-filter: blur(18px) saturate(1.5);
   backdrop-filter: blur(18px) saturate(1.5);
+}
+
+/* 主视觉旁的推荐列：和 hero 同高，像电视首页的侧边抽屉。 */
+.heroSide {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  border-left: 1px solid rgb(255 255 255 / .08);
+  padding: clamp(24px, 5vh, 54px) clamp(18px, 2vw, 30px);
+  background:
+    radial-gradient(90% 70% at 100% 0%, rgb(255 255 255 / .07), transparent 60%),
+    linear-gradient(180deg, #0b0c10 0%, #050609 100%);
+}
+
+.heroSideHead {
+  min-width: 0;
+}
+
+.heroSideKicker {
+  margin: 0;
+  color: rgb(255 255 255 / .38);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.heroSideTitle {
+  margin: 7px 0 0;
+  color: #fff;
+  font-size: clamp(18px, 1.55vw, 24px);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -.03em;
+}
+
+.heroSideList {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.heroSideCard {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: clamp(56px, 4vw, 76px) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  border-radius: 16px;
+  padding: 8px;
+  background: rgb(255 255 255 / .055);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06);
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.heroSideCard:hover,
+.heroSideCard:focus-visible {
+  outline: none;
+  background: #fff;
+  color: #000;
+  transform: translateX(-4px);
+}
+
+.heroSidePoster {
+  width: clamp(56px, 4vw, 76px);
+  aspect-ratio: 2 / 3;
+  border-radius: 9px;
+  object-fit: cover;
+  background: rgb(255 255 255 / .08);
+}
+
+.heroSideText {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.heroSideText strong {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: clamp(13px, 1vw, 16px);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -.02em;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.heroSideText span {
+  overflow: hidden;
+  color: rgb(255 255 255 / .52);
+  font-size: clamp(9px, .7vw, 11px);
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.heroSideCard:hover .heroSideText span,
+.heroSideCard:focus-visible .heroSideText span {
+  color: rgb(0 0 0 / .48);
+}
+
+/* 电视台 slide 的“正在放映”行：频道名是标题，当前影片单独占一行。 */
+.heroNowLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 18px;
+  text-shadow: 0 1px 12px rgb(0 0 0 / .8);
+}
+
+.heroNowLabel {
+  color: #ff453a;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.heroNowTitle {
+  color: #fff;
+  font-size: clamp(17px, 1.5vw, 22px);
+  font-weight: 650;
+  letter-spacing: -.02em;
+}
+
+.heroNowTime {
+  color: rgb(255 255 255 / .56);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.heroChannelProgress {
+  width: min(520px, 82%);
+  margin-top: 14px;
+}
+
+.heroChannelProgress .channelProgress {
+  height: 4px;
+  margin-top: 0;
+  background: rgb(255 255 255 / .26);
+}
+
+.heroChannelProgress .channelNextLine {
+  color: rgb(255 255 255 / .8);
+  font-size: 13px;
+  text-shadow: 0 1px 8px rgb(0 0 0 / .9);
+}
+
+.heroChannelProgress .channelNextLine span {
+  opacity: 1;
+}
+
+.heroChannelProgress .channelNextLine span:first-child {
+  color: #fff;
+  font-weight: 600;
+}
+
+.heroRecentProgress {
+  width: min(460px, 74%);
+  margin-top: 14px;
+}
+
+.heroRecentTrack {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(255 255 255 / .24);
+}
+
+.heroRecentTrack > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #fff;
+}
+
+.heroRecentProgress p {
+  margin: 8px 0 0;
+  color: rgb(255 255 255 / .66);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 8px rgb(0 0 0 / .9);
 }
 
 .heroDot {
@@ -1929,6 +2138,45 @@
     margin-top: 20px;
   }
 
+  .heroSide {
+    gap: 12px;
+    padding: 18px 16px;
+  }
+
+  .heroSideTitle {
+    font-size: 17px;
+  }
+
+  .heroSideList {
+    gap: 8px;
+  }
+
+  .heroSideCard {
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 9px;
+    padding: 6px;
+  }
+
+  .heroSidePoster {
+    width: 52px;
+  }
+
+  .heroSideText strong {
+    font-size: 13px;
+  }
+
+  .heroSideText span {
+    font-size: 10px;
+  }
+
+  .heroChannelProgress .channelNextLine {
+    font-size: 12px;
+  }
+
+  .heroRecentProgress p {
+    font-size: 11px;
+  }
+
   .primaryButton,
   .secondaryButton {
     min-height: 48px;
@@ -2021,6 +2269,47 @@
     margin-top: 16px;
   }
 
+  .heroSide {
+    gap: 6px;
+    padding: 12px;
+  }
+
+  .heroSideHead {
+    display: none;
+  }
+
+  .heroSideList {
+    gap: 6px;
+  }
+
+  .heroSideCard {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 8px;
+    padding: 5px;
+  }
+
+  .heroSidePoster {
+    width: 44px;
+  }
+
+  .heroSideCard:nth-child(n + 3) {
+    display: none;
+  }
+
+  .heroNowLine {
+    gap: 7px;
+    margin-top: 10px;
+  }
+
+  .heroNowTitle {
+    font-size: 16px;
+  }
+
+  .heroChannelProgress,
+  .heroRecentProgress {
+    margin-top: 9px;
+  }
+
   .controls {
     align-items: stretch;
     flex-direction: column;
@@ -2108,6 +2397,16 @@
 
   .detailActions {
     margin-top: 12px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .heroSplit {
+    display: block;
+  }
+
+  .heroSide {
+    display: none;
   }
 }
 
