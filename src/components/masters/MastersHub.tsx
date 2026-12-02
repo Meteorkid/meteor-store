@@ -236,8 +236,8 @@ function MastersHubForIdentity({ kind = 'masters', year, nowIso, rounds, userId,
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <label className="min-w-0 flex-1 sm:w-40 sm:flex-none"><span className="sr-only">{copy.region}</span><select className={selectClass} value={filters.region} onChange={event => setFilters(previous => ({ ...previous, region: event.target.value }))}><option value="">{copy.allOption}</option>{mastersRegions.map(region => <option key={region.id} value={region.id}>{region[locale]}</option>)}</select></label>
         <label className="min-w-0 flex-1 sm:w-44 sm:flex-none"><span className="sr-only">{copy.deadlineWindow}</span><select className={selectClass} value={filters.deadlineWindow ?? ''} onChange={event => setFilters(previous => ({ ...previous, deadlineWindow: event.target.value ? Number(event.target.value) as 30 | 60 | 90 : undefined }))}><option value="">{copy.allDates}</option>{([30, 60, 90] as const).map(days => <option key={days} value={days}>{copy.nextDays.replace('{days}', String(days))}</option>)}</select></label>
-        <details className="relative w-full sm:w-auto">
-          <summary className="inline-flex min-h-10 w-full cursor-pointer list-none items-center justify-center gap-1.5 rounded-xl border border-white/12 px-3 text-xs text-white/65 [&::-webkit-details-marker]:hidden sm:w-auto">
+        <details className="relative w-auto">
+          <summary className="inline-flex min-h-10 cursor-pointer list-none items-center justify-center gap-1.5 rounded-xl border border-white/12 px-2.5 text-[11px] text-white/65 [&::-webkit-details-marker]:hidden sm:px-3 sm:text-xs">
             {copy.moreFilters}{[filters.school, filters.subject, filters.intake, filters.studyType].some(Boolean) ? ` · ${copy.filtersActive}` : ''}
             <span aria-hidden className="text-white/35">›</span>
           </summary>
