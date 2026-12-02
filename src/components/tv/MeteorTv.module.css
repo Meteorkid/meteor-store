@@ -2987,8 +2987,8 @@
   grid-template-columns: repeat(2, 1fr);
   grid-template-rows: repeat(2, 1fr);
   gap: 6px;
-  opacity: .68;
-  filter: saturate(.62) brightness(.82) blur(1px);
+  opacity: .8;
+  filter: saturate(.72) brightness(.98) blur(.7px);
   animation: screensaverWallDrift 42s ease-in-out infinite alternate;
 }
 
@@ -3014,8 +3014,8 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(80% 80% at 50% 50%, rgb(0 0 0 / .1) 0%, rgb(0 0 0 / .58) 100%),
-    linear-gradient(0deg, rgb(0 0 0 / .72), transparent 58%);
+    radial-gradient(80% 80% at 50% 45%, rgb(0 0 0 / .02) 0%, rgb(0 0 0 / .38) 100%),
+    linear-gradient(0deg, rgb(0 0 0 / .62), transparent 58%);
 }
 
 .screensaverCopy {

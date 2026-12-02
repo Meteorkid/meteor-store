@@ -2529,7 +2529,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
               <button type="button" className={styles.playerToggle} onClick={togglePlay} aria-label={paused ? '播放' : '暂停'}>
                 {paused ? <PlayGlyph /> : <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>}
               </button>
-              <span className={styles.playerClock}>{formatClock(playhead)}</span>
+              <span className={styles.playerClock}>{Number.isFinite(runtime) && runtime > 0 ? formatClock(playhead) : '--:--'}</span>
               <input type="range" className={styles.playerSeek} min={0}
                 max={Number.isFinite(runtime) && runtime > 0 ? runtime : 1} step="0.1"
                 value={Number.isFinite(runtime) && runtime > 0 ? Math.min(runtime, playhead) : 0}
@@ -2538,7 +2538,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
                 aria-valuetext={formatClock(playhead)}
                 onChange={event => seekTo(event.currentTarget.valueAsNumber)}
               />
-              <span className={styles.playerClock}>{formatClock(runtime)}</span>
+              <span className={styles.playerClock}>{Number.isFinite(runtime) && runtime > 0 ? formatClock(runtime) : '--:--'}</span>
               <button type="button" className={styles.playerAction} onClick={() => seekBy(-SEEK_SECONDS)} aria-label={locale === 'zh' ? '后退 15 秒' : 'Back 15 seconds'}>−15s</button>
               <button type="button" className={styles.playerAction} onClick={() => seekBy(SEEK_SECONDS)} aria-label={locale === 'zh' ? '前进 15 秒' : 'Forward 15 seconds'}>+15s</button>
               {playingPreview?.episode && (
