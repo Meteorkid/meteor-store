@@ -1590,6 +1590,540 @@ export const pangYingTranscripts: DebateTranscript[] = [
     ]
   },
   {
+    "slug": "2023-pang-busy-inquiry",
+    "year": 2023,
+    "title": {
+      "zh": "更应该学会享受忙：质询",
+      "en": "We Should Learn to Enjoy Being Busy: Cross-Examination"
+    },
+    "topic": {
+      "zh": "更应该学会享受忙",
+      "en": "We should learn to enjoy being busy"
+    },
+    "event": {
+      "zh": "华语辩论赛",
+      "en": "Chinese Debate Competition"
+    },
+    "side": {
+      "zh": "质询",
+      "en": "Cross-Examination"
+    },
+    "speaker": {
+      "zh": "庞颖",
+      "en": "Pang Ying"
+    },
+    "duration": "03:13",
+    "videoUrl": "https://www.bilibili.com/video/BV1rK4y177us",
+    "videoLabel": "Bilibili · BV1rK4y177us",
+    "summary": "庞颖通过质询提出学习享受忙的三种方式：选择能令自己享受的专业或工作、培养匠人精神达到心流状态、改善职场文化提升效率与价值感。她强调社会各方应共同创造能享受忙的环境，并反驳对方将享受忙等同于闲下来的观点，以医生为例说明保障支持才能让人专注工作。",
+    "summaryEn": "Pang Ying proposes three ways to learn to enjoy being busy: choosing a major or job that one enjoys, cultivating craftsmanship to achieve flow, and improving workplace culture for efficiency and value. She emphasizes that all sectors of society should create an environment where people can enjoy busyness, refuting the opponent's view that enjoying busyness equals idleness, and uses doctors as an example to show that support enables focused work.",
+    "tags": [
+      "辩论",
+      "庞颖",
+      "双语",
+      "2023",
+      "更应该学会享受忙"
+    ],
+    "segments": [
+      {
+        "time": "00:04",
+        "zh": "学长您好。刚才您方四辩说想让我们提出一种学习忙是怎么学习的，那我给您提出几种。比如说第一种，我学会选择一种专业，学会选择一个工作，即使老师和家长可能让我选择热门的选择、赚钱多的选择、光宗耀祖的，但是我学会选择一个能令我自己享受的，这是不是学习享受忙的一种方式？",
+        "en": "Hello, senior. Just now your fourth debater asked us to propose how one learns to be busy. Let me give you a few ways. For example, first, I learn to choose a major, learn to choose a job. Even if teachers and parents might want me to choose a popular one, a lucrative one, one that brings honor to the family, I learn to choose one that I myself can enjoy. Isn't this a way of learning to enjoy being busy?"
+      },
+      {
+        "time": "00:34",
+        "zh": "是，是非常好。那第二种方式，那我们学会匠人精神。无论是在我忙着工作，还是我忙着做蛋糕的时候，我可以达到一种专注心流的状态。我认为我做的每件事是一种艺术品，我主动地去追求，学会这样的一种匠人精神，是不是也可以让我们更加学会享受忙？",
+        "en": "Yes, very good. Now the second way: we learn the craftsman's spirit. Whether I am busy with work or busy making a cake, I can achieve a state of focused flow. I see everything I do as a work of art, and I actively pursue it. Learning this craftsman's spirit—can't it also help us better learn to enjoy being busy?"
+      },
+      {
+        "time": "00:53",
+        "zh": "是，很好。第三种，我们这个社会，比如说我们的企业，有很多企业文化不好，老板总开一些低效率的会，总在下午六点的时候把工作交给我，让我第二天早上给。如果我们这个社会学会摒弃这样不好的职场文化、职场风气，让我们在工作中可以更平等地与老板相处，更有效率地工作，更追求个人的价值感，这是不是也是一种学会享受忙的方式？",
+        "en": "Yes, good. Third, in our society, for example, our companies, many have poor corporate culture: bosses always hold inefficient meetings, always hand me work at 6 p.m. and ask for it the next morning. If our society learns to abandon such bad workplace culture and atmosphere, allowing us to interact with bosses more equally at work, work more efficiently, and pursue personal value more, isn't this also a way of learning to enjoy being busy?"
+      },
+      {
+        "time": "01:21",
+        "zh": "这里我需要说两句。您刚刚讲的这个社会文化的转变，我觉得它不叫做享受忙，它叫做让大家提高效率不太忙。来，我给你解释。如果我们是这个社会中的每一个人，它包括雇员、包括雇主、包括政策制定者，我们学会如何能让我们当中的每一个人去创造一个他们能够享受忙的环境，这是不是学习的一部分？",
+        "en": "Here I need to say a few words. The social-cultural transformation you just mentioned—I think it's not called enjoying being busy; it's called making everyone more efficient and less busy. Let me explain. If we are every person in this society—including employees, employers, and policymakers—we learn how to enable each of us to create an environment where they can enjoy being busy. Isn't this part of learning?"
+      },
+      {
+        "time": "01:46",
+        "zh": "这里我再说两句。第一个就是说我今天读了两篇文章，跟你们讨论拿到辩题之后。第一个就是说我们之所以会越来越忙，是因为我们资本市场一个大家越来越广、越来越深、质量越来越高，所以它无穷无尽的东西涌进来。对，非常好。对，非常好。资本家总是希望你多忙一点点，非常好。所以我们这个社会应该学习如何限制资本家，不能让资本家无限制地压榨他的雇员、他的年轻人，所以让我们的工作可以享受，不必吃屎，而是让我们把屎升级成巧克力。这是不是我们社会、我们每一个人的一种学习？",
+        "en": "Let me say a couple more things. First, I read two articles today after we got the motion. The first is that the reason we get busier and busier is that our capital market is becoming broader, deeper, and higher in quality, so endless things pour in. Yes, very good. Yes, very good. Capitalists always want you to be a little busier, very good. So our society should learn how to restrict capitalists, not allow them to unlimitedly exploit their employees and young people, so that our work can be enjoyed—not having to eat shit, but upgrading shit into chocolate. Isn't this a kind of learning for our society and for each of us?"
+      },
+      {
+        "time": "02:22",
+        "zh": "您告诉我的是，我们这个社会应该学会让大家闲下来。不是，我们如何学会让大家享受忙？让我们在工作，我给你举个具体的例子吧。医生享受忙碌的救治病人、解决疑难杂症，但是他怕的是什么？我们为什么不想让我们的孩子去做医生？我们怕他们也要照顾病人的情绪，没有专业的心理辅导，所以主治医生也要去管这件事。我们不享受的地方在什么？我不享受的是没有好的保安，我坐在这儿就有个人拿着刀如入无人之境。我们今天学会的就是，我们如何把这些事情保障好，可以让他们专注的、心流的、匠人精神的做他们的专业。这是不是我们整个社会每一个人的学习？",
+        "en": "What you're telling me is that our society should learn to make everyone idle. No—how do we learn to make everyone enjoy being busy? Let's get to work; let me give you a concrete example. Doctors enjoy the busyness of treating patients and solving complex cases, but what are they afraid of? Why don't we want our children to become doctors? We fear they also have to manage patients' emotions without professional psychological support, so attending physicians have to handle that too. Where do we not enjoy? I don't enjoy the lack of good security—I sit here and someone with a knife walks in as if no one's there. What we learn today is how to secure these things so they can focus, achieve flow, and practice their profession with craftsmanship. Isn't this learning for every one of us in society?"
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "心流",
+          "en": "Flow"
+        },
+        "body": "心理学概念，指完全沉浸于某项活动时的专注状态。庞颖用此概念说明匠人精神能让人在忙碌中享受。",
+        "bodyEn": "A psychological concept referring to a state of complete immersion and focus in an activity. Pang Ying uses it to illustrate how craftsmanship can make busyness enjoyable."
+      },
+      {
+        "term": {
+          "zh": "吃屎 vs 巧克力",
+          "en": "Eating shit vs chocolate"
+        },
+        "body": "比喻论证：将糟糕的工作体验比作吃屎，将改善后的体验比作巧克力，强调社会应学习改善工作环境而非单纯减少忙碌。",
+        "bodyEn": "Analogical argument: comparing a terrible work experience to eating shit and an improved one to chocolate, emphasizing that society should learn to improve work environments rather than merely reduce busyness."
+      },
+      {
+        "term": {
+          "zh": "如入无人之境",
+          "en": "As if no one is there"
+        },
+        "body": "成语，形容无人阻挡。此处指医院保安缺失，有人持刀随意进入，说明保障不足影响医生享受工作。",
+        "bodyEn": "An idiom meaning without any obstruction. Here it refers to the lack of hospital security, where someone with a knife can enter freely, illustrating how inadequate support affects doctors' enjoyment of work."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "学会选择一个能令我自己享受的",
+        "en": "Learn to choose one that I myself can enjoy",
+        "note": "强调个人选择在享受忙中的主动性。",
+        "noteEn": "Emphasizes individual agency in choosing to enjoy busyness."
+      },
+      {
+        "zh": "达到一种专注心流的状态",
+        "en": "Achieve a state of focused flow",
+        "note": "引用心流理论，说明匠人精神带来的沉浸体验。",
+        "noteEn": "Cites flow theory to explain the immersive experience brought by craftsmanship."
+      },
+      {
+        "zh": "把屎升级成巧克力",
+        "en": "Upgrade shit into chocolate",
+        "note": "生动比喻，强调改善而非消除忙碌。",
+        "noteEn": "Vivid metaphor emphasizing improvement rather than elimination of busyness."
+      },
+      {
+        "zh": "医生享受忙碌的救治病人解决疑难杂症",
+        "en": "Doctors enjoy the busyness of treating patients and solving complex cases",
+        "note": "具体例证，说明享受忙的可能性。",
+        "noteEn": "Concrete example illustrating the possibility of enjoying busyness."
+      }
+    ],
+    "takeaways": [
+      "学习享受忙可以通过主动选择、培养匠人精神和改善职场文化来实现。",
+      "社会各方应共同创造让人享受忙的环境，而非简单减少忙碌。",
+      "保障性支持（如心理辅导、安保）是让人专注享受工作的前提。"
+    ],
+    "takeawaysEn": [
+      "Learning to enjoy busyness can be achieved through active choice, cultivating craftsmanship, and improving workplace culture.",
+      "All sectors of society should jointly create an environment where people can enjoy busyness, rather than simply reducing busyness.",
+      "Supportive measures (such as psychological counseling and security) are prerequisites for focused enjoyment of work."
+    ]
+  },
+  {
+    "slug": "2023-pang-cabinet",
+    "year": 2023,
+    "title": {
+      "zh": "在高朋满座中踹开柜门",
+      "en": "Kicking Open the Closet Door in a Room Full of Friends"
+    },
+    "topic": {
+      "zh": "选择与大多数人一致的生活方式是省力的人生路径吗",
+      "en": "Is choosing a lifestyle consistent with the majority an easier life path?"
+    },
+    "event": {
+      "zh": "发言",
+      "en": "Speech"
+    },
+    "side": {
+      "zh": "发言",
+      "en": "Speech"
+    },
+    "speaker": {
+      "zh": "庞颖",
+      "en": "Pang Ying"
+    },
+    "duration": "03:57",
+    "videoUrl": "https://www.bilibili.com/video/BV1Q6421Z7nq",
+    "videoLabel": "Bilibili · BV1Q6421Z7nq",
+    "summary": "庞颖在辩论中反驳对方，指出选择与大多数人一致的生活方式未必省力，尤其对LGBTQ群体而言，隐藏真我、形婚骗己骗人反而更费力。她强调人应追求精神独立，不做违背内心的选择。",
+    "summaryEn": "Pang Ying rebuts the opposing side, arguing that conforming to the majority's lifestyle is not necessarily easier, especially for LGBTQ individuals who must hide their true selves or enter sham marriages, which is more exhausting. She emphasizes the pursuit of spiritual independence and not making choices that betray one's heart.",
+    "tags": [
+      "辩论",
+      "庞颖",
+      "双语",
+      "2023"
+    ],
+    "segments": [
+      {
+        "time": "00:08",
+        "zh": "宁芳举的那些例子，叶永志或者我作为一个LGBTQ，我在这样的世界里生存注定不会容易。但是宁芳有没有论证，他只要选择和大多数人一样的生活方式，他就能省力呢？他选择和大多数人一样是怎么样？把自己的取向藏起来，永远不能向别人展示真我，甚至在中国这样的社会，他大概率要选择形婚，骗自己、伤害别人一辈子。他省力了吗？",
+        "en": "The examples Ning Fang cited—Ye Yongzhi, or me as an LGBTQ person—surviving in such a world is bound to be difficult. But has Ning Fang argued that as long as one chooses the same lifestyle as the majority, it will be easier? What does choosing the same as the majority mean? Hiding one's orientation, never being able to show one's true self to others, and even in a society like China, most likely choosing a sham marriage, deceiving oneself and hurting others for a lifetime. Is that easier?"
+      },
+      {
+        "time": "00:32",
+        "zh": "这场辩论的主题是：选择与大多数人一致的生活方式，是省力的人生路径吗？反方大概没有跟对面的拉拉队做过背调，居然摆出出柜足球运动员过得并不幸福的例子。拉拉队员留恋即刻反杀：就是您说的他是一个LGBT群体，如果按大多数来选择，他是不是应该结婚？我们这里说的只是让他不要去违背自己的心，去形婚去一辈子骗自己家人、骗自己，而不是说他一定要站起来对大众说我是LGBT、我厉害、我和大家与众不同。我们只是让大家不要作违背自己内心的选择去骗自己以及骗别人。",
+        "en": "The topic of this debate is: Is choosing a lifestyle consistent with the majority an easier life path? The opposing side probably didn't do background research on the lesbian team opposite them, and actually brought up the example of an out football player who is not happy. The lesbian team member Liu Lian immediately counterattacked: As you said, he is an LGBTQ person. If he chose according to the majority, shouldn't he get married? What we are saying here is simply that he should not go against his heart, enter a sham marriage, and deceive his family and himself for a lifetime—not that he must stand up and tell the public, 'I am LGBTQ, I am awesome, I am different from everyone.' We are just asking people not to make choices that violate their inner selves and deceive themselves and others."
+      },
+      {
+        "time": "01:11",
+        "zh": "拉拉队员庞颖接着二杀：我方说要追求成为一个精神独立的人，为什么您方给我方泼脏水，说我方是为了不一样而不一样的人？",
+        "en": "Lesbian team member Pang Ying followed with a second strike: Our side says we should pursue becoming a spiritually independent person. Why does your side sling mud at us, saying we are people who are different just for the sake of being different?"
+      },
+      {
+        "time": "01:22",
+        "zh": "拉拉队员詹青云结辩，直接一波开大收人头：人不是因为自己特别不平凡才有资格去选自己的路，而是因为我做了选择我才活成了我自己。我前半辈子很努力地活成了一个让我爸爸妈妈骄傲的孩子，可是在有一些重要的事情上，我的身份、我的婚姻，在这些重要的人生选择上，我没有办法再活成那个社会标准人了。我做不到了。我没有办法勉强自己永远这样活着。那么到了我勉强不了的时候就不要勉强。谢谢大力。",
+        "en": "Lesbian team member Zhan Qingyun in her closing statement directly unleashed a big move to finish it off: A person does not have the right to choose their own path because they are extraordinary; rather, because I made a choice, I have lived as myself. For the first half of my life, I worked very hard to live as a child who made my parents proud. But in some important matters—my identity, my marriage—in these important life choices, I can no longer live as that socially standard person. I can't do it anymore. I cannot force myself to live like this forever. So when I can no longer force it, I should not force it. Thank you, Dali."
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "形婚",
+          "en": "sham marriage"
+        },
+        "body": "指同性恋者与异性恋者假结婚以掩饰性取向的婚姻形式。",
+        "bodyEn": "A marriage of convenience between a homosexual and a heterosexual to conceal sexual orientation."
+      },
+      {
+        "term": {
+          "zh": "开大收人头",
+          "en": "unleash a big move to finish it off"
+        },
+        "body": "游戏术语，比喻在辩论中使出关键一击锁定胜局。",
+        "bodyEn": "Gaming term metaphorically used in debate for delivering a decisive blow to secure victory."
+      },
+      {
+        "term": {
+          "zh": "泼脏水",
+          "en": "sling mud"
+        },
+        "body": "比喻污蔑、抹黑。",
+        "bodyEn": "Metaphor for slander or defamation."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "他省力了吗？",
+        "en": "Is that easier?",
+        "note": "反问句，强调对方论证的漏洞。",
+        "noteEn": "Rhetorical question highlighting the flaw in the opponent's argument."
+      },
+      {
+        "zh": "人不是因为自己特别不平凡才有资格去选自己的路，而是因为我做了选择我才活成了我自己。",
+        "en": "A person does not have the right to choose their own path because they are extraordinary; rather, because I made a choice, I have lived as myself.",
+        "note": "詹青云的结辩金句，强调选择与自我塑造的关系。",
+        "noteEn": "Zhan Qingyun's closing punchline, emphasizing the relationship between choice and self-formation."
+      },
+      {
+        "zh": "我们只是让大家不要作违背自己内心的选择去骗自己以及骗别人。",
+        "en": "We are just asking people not to make choices that violate their inner selves and deceive themselves and others.",
+        "note": "明确立场，避免被误解为鼓励出柜。",
+        "noteEn": "Clarifies the stance to avoid being misinterpreted as encouraging coming out."
+      }
+    ],
+    "takeaways": [
+      "学习如何用反问句强化论证力度。",
+      "注意区分“省力”与“逃避”的逻辑差异。",
+      "积累LGBTQ相关议题的英文表达。"
+    ],
+    "takeawaysEn": [
+      "Learn how to use rhetorical questions to strengthen arguments.",
+      "Distinguish between 'easier' and 'evasive' in logical reasoning.",
+      "Accumulate English expressions related to LGBTQ issues."
+    ]
+  },
+  {
+    "slug": "2023-pang-destroy-inquiry",
+    "year": 2023,
+    "title": {
+      "zh": "人类更有可能毁于自己：接质询",
+      "en": "Humanity Is More Likely to Destroy Itself: Cross-Examination"
+    },
+    "topic": {
+      "zh": "人类更有可能毁于自己",
+      "en": "Humanity is more likely to destroy itself"
+    },
+    "event": {
+      "zh": "华语辩论赛",
+      "en": "Chinese Debate Competition"
+    },
+    "side": {
+      "zh": "质询",
+      "en": "Cross-Examination"
+    },
+    "speaker": {
+      "zh": "庞颖",
+      "en": "Pang Ying"
+    },
+    "duration": "03:17",
+    "videoUrl": "https://www.bilibili.com/video/BV1ay4y1B7yo",
+    "videoLabel": "Bilibili · BV1ay4y1B7yo",
+    "summary": "庞颖通过质询对方关于核武器概率的计算，指出对方缺乏明确依据，并对比雷击概率，揭示其论证漏洞。随后转向太阳能量耗尽等科学假设，质疑对方对科学理论确定性的依赖，强调未被证伪不等于必然发生。",
+    "summaryEn": "Pang Ying cross-examines the opponent on the calculation of nuclear war probability, pointing out the lack of clear basis and comparing it to lightning strike probability to reveal argumentative gaps. She then shifts to scientific hypotheses like solar energy depletion, questioning the opponent's reliance on scientific certainty and emphasizing that unfalsified does not mean inevitable.",
+    "tags": [
+      "辩论",
+      "庞颖",
+      "双语",
+      "2023",
+      "人类更有可能毁于自己"
+    ],
+    "segments": [
+      {
+        "time": "00:06",
+        "zh": "你刚才分成了一个是出现这种事件的可能性，以及一旦它现实成功之后的杀伤力，分这两个层面来讨论概率对吧？",
+        "en": "You just divided it into the probability of such an event occurring and the lethality once it actually succeeds, discussing probability on these two levels, right?"
+      },
+      {
+        "time": "00:13",
+        "zh": "好，那我们先来看你所说的核武器。你刚才说我们现在发展了很多核武器，那你知不知道现在全球不扩散核武器条约有190个国家签订，而全面禁止核试验条约有183个国家签订？",
+        "en": "Okay, let's first look at the nuclear weapons you mentioned. You just said we have developed many nuclear weapons now, but do you know that the global Nuclear Non-Proliferation Treaty has been signed by 190 countries, and the Comprehensive Nuclear-Test-Ban Treaty by 183 countries?"
+      },
+      {
+        "time": "00:25",
+        "zh": "条约没有强制力，管不住疯子，管不住谎文字。所以你也知道有核条约对吧？我知道并没有用，所以有也没有用。好，你告诉我，在有制的条约下，发生核战争的几率有多高，你是如何计算的？",
+        "en": "Treaties have no binding force; they can't control madmen, they can't control lies. So you also know about nuclear treaties, right? I know they're useless, so having them is useless. Okay, tell me, under existing treaties, how high is the probability of nuclear war, and how do you calculate it?"
+      },
+      {
+        "time": "00:38",
+        "zh": "我们比那个彗星撞地球且撞死人的这个几率要高。我说三个给你比，第一个被雷劈，第二个单身。被雷劈劈不了全世界。你和你的是，这个概率跟被雷劈来讲这两个谁高谁低？",
+        "en": "We are higher than the probability of a comet hitting Earth and killing people. Let me give you three comparisons: first, being struck by lightning; second, being single. Lightning can't strike the whole world. You and yours, between this probability and being struck by lightning, which is higher or lower?"
+      },
+      {
+        "time": "00:57",
+        "zh": "哪个跟雷劈？劈全世界概率超小，我觉得核武器比较高。你们不用三世界，你一个人被雷劈概率。这个不符合我们两方论证的责任，就算比出来今天论证还有帮助。你告诉我全球发生核武器跟你一个人被雷劈的概率究竟是谁大是小，或者差不多？",
+        "en": "Which one with lightning? The probability of striking the whole world is extremely small; I think nuclear weapons are higher. You don't need three worlds; the probability of one person being struck by lightning. This doesn't fit our burden of proof, and even if compared, it doesn't help today's argument. Tell me, between the global occurrence of nuclear weapons and one person being struck by lightning, which is greater or smaller, or about the same?"
+      },
+      {
+        "time": "01:16",
+        "zh": "我觉得可能是，我觉得人。所以没有你脑中并没有一个对于究竟会发生核武器战争有有有有，因为非让我比一个人这种符合我们今天讨论的范围。如果是全世界我可以明确地告诉你，我刚得起于哪，只是在跟你探讨发生事件概率大小，所以是不可以的。那这也没有关系。",
+        "en": "I think maybe, I think people. So you don't have in your mind a clear idea of whether a nuclear war will actually happen—yes, yes, yes—because forcing me to compare one person fits our discussion scope. If it's the whole world, I can tell you clearly, where I just started, just discussing the probability of events occurring, so it's not possible. That's okay."
+      },
+      {
+        "time": "01:36",
+        "zh": "好，那再来请问，太阳的能量终有一天会耗尽这件事情，五十亿年。没关系，我不管多长时间。科学家有可能出错，科学家有可能出错，不一定。为什么呢，因为科学家有可能出错。我们也可能在五十一年前，宇宙的能量会被耗尽这件事，不是宇宙是太阳。我们有可能在那几前已经逃出了太阳系哦。",
+        "en": "Okay, then let me ask again: the sun's energy will eventually run out, in five billion years. It doesn't matter, I don't care how long. Scientists might be wrong, scientists might be wrong, not necessarily. Why? Because scientists might be wrong. We might also, fifty-one years ago, the universe's energy would be exhausted—not the universe, the sun. We might have already escaped the solar system before then."
+      },
+      {
+        "time": "02:10",
+        "zh": "不要逃，我问你的是，有可能逃，真的有可能逃。没有，整个宇宙的能量被耗尽这件事情一定发生还是不一定发生？不一定。为什么，您方有科学证明一定的我们还没有看到这个科学理论，这最多是一种假想猜想。",
+        "en": "Don't escape; I'm asking you, it's possible to escape, really possible to escape. No, will the entire universe's energy being exhausted definitely happen or not necessarily? Not necessarily. Why? Do you have scientific proof that it's certain? We haven't seen this scientific theory; it's at most a hypothesis or conjecture."
+      },
+      {
+        "time": "02:26",
+        "zh": "有，肯定有，他既然这个假设就是没有被证明，那一个学说破坏了刚才宇宙终有一天会灭亡的假设。您先把您这个假设是谁提出来的，在什么时候提出来，你提出来，我方可以跟您谈论。在证明宇宙在不断的膨胀中，霍金说200年内，AI就会杀死我们。等不到那时候了。",
+        "en": "Yes, definitely yes. Since this hypothesis is unproven, that theory undermines the previous hypothesis that the universe will eventually perish. First tell me who proposed this hypothesis and when; if you propose it, we can discuss it. In proving the universe is constantly expanding, Hawking said that within 200 years, AI will kill us. We can't wait that long."
+      },
+      {
+        "time": "02:48",
+        "zh": "好，庞颖，我举出的理论都是霍金的理论嘛，可以比，没问题。但是前一个最佳的理论被证伪，代表后一个理论会被证伪，这两个两者之间没有，都没证伪，都算是真的，也是我方赢的。庞颖你也承认，宇宙终有一天会灭亡这件事情目前没有被证伪。我不能承认。对方辩友承出证据之间，没一个可能发生的事情，很多事情没有办法被证伪，比如说黑天鹅。谢谢盛方。",
+        "en": "Okay, Pang Ying, the theories I cited are all Hawking's theories, so they can be compared, no problem. But the previous best theory being falsified means the latter theory will be falsified—there's no such relation between the two; neither is falsified, both are considered true, and that's our win. Pang Ying, you also admit that the universe will eventually perish has not been falsified so far. I cannot admit that. Opponent, between the evidence presented, not one possible event—many things cannot be falsified, such as the black swan. Thank you, Sheng Fang."
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "被雷劈",
+          "en": "being struck by lightning"
+        },
+        "body": "庞颖用被雷劈的低概率事件与核战争概率对比，迫使对方承认缺乏量化依据，属于归谬论证。",
+        "bodyEn": "Pang Ying compares the low-probability event of being struck by lightning with nuclear war probability, forcing the opponent to admit a lack of quantitative basis, which is a reductio ad absurdum argument."
+      },
+      {
+        "term": {
+          "zh": "黑天鹅",
+          "en": "black swan"
+        },
+        "body": "指难以预测但影响巨大的稀有事件，此处用来反驳对方以未被证伪作为事件必然发生的依据。",
+        "bodyEn": "Refers to a rare event that is hard to predict but has massive impact, used here to refute the opponent's reliance on unfalsifiability as a basis for inevitability."
+      },
+      {
+        "term": {
+          "zh": "霍金",
+          "en": "Hawking"
+        },
+        "body": "斯蒂芬·霍金曾提出人工智能可能在短期内威胁人类生存，对方引用此观点支持人类毁于自己的论点。",
+        "bodyEn": "Stephen Hawking once suggested that AI could threaten human survival in the near future; the opponent cites this to support the argument that humanity will destroy itself."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "条约没有强制力，管不住疯子，管不住谎文字。",
+        "en": "Treaties have no binding force; they can't control madmen, they can't control lies.",
+        "note": "强调国际条约的局限性，为后续质疑核战争概率做铺垫。",
+        "noteEn": "Highlights the limitations of international treaties, paving the way for questioning nuclear war probability."
+      },
+      {
+        "zh": "这个不符合我们两方论证的责任，就算比出来今天论证还有帮助。",
+        "en": "This doesn't fit our burden of proof, and even if compared, it doesn't help today's argument.",
+        "note": "指出对方比较对象不当，属于论证责任层面的反驳。",
+        "noteEn": "Points out the opponent's inappropriate comparison, a rebuttal at the level of argumentative burden."
+      },
+      {
+        "zh": "科学家有可能出错，不一定。",
+        "en": "Scientists might be wrong, not necessarily.",
+        "note": "质疑科学理论的确定性，削弱对方基于科学预测的论证。",
+        "noteEn": "Questions the certainty of scientific theories, weakening the opponent's argument based on scientific predictions."
+      },
+      {
+        "zh": "很多事情没有办法被证伪，比如说黑天鹅。",
+        "en": "Many things cannot be falsified, such as the black swan.",
+        "note": "用黑天鹅比喻不可预测事件，反驳对方以未被证伪作为论据。",
+        "noteEn": "Uses the black swan metaphor for unpredictable events to refute the opponent's use of unfalsifiability as evidence."
+      }
+    ],
+    "takeaways": [
+      "质询中应抓住对方论证的数据缺失，用类比（如雷击概率）暴露其逻辑漏洞。",
+      "面对科学理论引用，可区分‘未被证伪’与‘必然发生’，削弱对方确定性。",
+      "注意质询节奏，在对方回避问题时及时追问，保持论证压力。"
+    ],
+    "takeawaysEn": [
+      "In cross-examination, seize on the opponent's lack of data and use analogies (like lightning strike probability) to expose logical gaps.",
+      "When scientific theories are cited, distinguish between 'unfalsified' and 'inevitable' to weaken the opponent's certainty.",
+      "Maintain cross-examination rhythm, promptly follow up when the opponent evades, and keep argumentative pressure."
+    ]
+  },
+  {
+    "slug": "2023-pang-free-will-inquiry",
+    "year": 2023,
+    "title": {
+      "zh": "自由意志存不存在：质询",
+      "en": "Does Free Will Exist: Cross-Examination"
+    },
+    "topic": {
+      "zh": "自由意志是否存在",
+      "en": "Does free will exist?"
+    },
+    "event": {
+      "zh": "华语辩论赛",
+      "en": "Chinese Debate Competition"
+    },
+    "side": {
+      "zh": "质询",
+      "en": "Cross-Examination"
+    },
+    "speaker": {
+      "zh": "庞颖",
+      "en": "Pang Ying"
+    },
+    "duration": "02:36",
+    "videoUrl": "https://www.bilibili.com/video/BV1L54y1k7qJ",
+    "videoLabel": "Bilibili · BV1L54y1k7qJ",
+    "summary": "庞颖质询正方一辩，围绕自由意志作为抽象概念与科学事实的区分展开。她追问正方是否论证主观能动性超越客观因素，并指出若不能从科学上区分人脑与电脑，则不能将人脑命名为自由意志。",
+    "summaryEn": "Pang Ying cross-examines the first affirmative speaker, focusing on the distinction between free will as an abstract concept and as a scientific fact. She asks whether the affirmative can prove that subjective agency transcends objective constraints, and argues that without a scientific distinction between the human brain and a computer, one cannot label the human brain as having free will.",
+    "tags": [
+      "辩论",
+      "庞颖",
+      "双语",
+      "2023",
+      "自由意志是否存在"
+    ],
+    "segments": [
+      {
+        "time": "00:10",
+        "zh": "庞颖，您好。我想先确认一下，今天您方说自由意志存在，是说这个东西做一个科学道理，它是存在的，还是说我们应该认为相信它存在，作为一个抽象概念它存在，然后我们也倾向于认为这种价值应该存在，两者都论证？",
+        "en": "Pang Ying: Hello. I'd like to confirm first: when you say free will exists, do you mean it exists as a scientific principle, or that we should believe it exists as an abstract concept, and we also tend to think this value should exist—arguing both?"
+      },
+      {
+        "time": "00:29",
+        "zh": "好，没问题。那对于事实的这个层面，您方论证的是它作为一个抽象的概念存在，对不对？抽象的概念，如果您方要把它全式成事实，OK吧，没关系，可以。",
+        "en": "Okay, no problem. So on the factual level, you argue that it exists as an abstract concept, correct? An abstract concept—if you want to fully turn it into a fact, okay, that's fine, you can."
+      },
+      {
+        "time": "00:41",
+        "zh": "那下面，抽象的概念，您说叫做自由意志。是不是不是所有的东西，我们都能够给它起一个抽象的概念的名字叫做自由意志？我们还是得判断一下这个意志的属性，或者这个东西的属性，才能给它扣这个概念的名字，比如说叫自由或者不自由。",
+        "en": "Next, the abstract concept you call free will. Isn't it true that we can't just give any thing an abstract concept name like 'free will'? We still have to judge the attributes of this will, or of this thing, before we can attach that concept name—for example, whether it is free or not free."
+      },
+      {
+        "time": "01:01",
+        "zh": "我觉得这个判准似乎跟我方的判准不太一样。我方说自由意志作为抽象概念存在，是说它有社会共识，大家认可它使用它，所以共识的时候，我们给这个东西共识起一个名字。我这个自由和不自由不能是随便起的，得根据这个东西本身概念的特性有关。那下面我问一下您这个概念的特性，您今天有没有论证过，人的主体主观能动性能够超越客观因素对我们的制约？您方打算论证这个东西吗？",
+        "en": "I think this criterion seems different from ours. We say free will exists as an abstract concept because there is social consensus—people recognize and use it—so by consensus we give this thing a name. But 'free' or 'not free' cannot be assigned arbitrarily; it must relate to the characteristics of the thing itself. Now let me ask about the characteristics of this concept: have you argued today that human subjective agency can transcend the constraints of objective factors? Do you plan to argue this?"
+      },
+      {
+        "time": "01:31",
+        "zh": "主观能动性超越客观因素，我们人一直在寻求打破必然性的可能。您能从科学道理上，您打算论证人的主观能动性可以超越客观因素对我们的束缚？这个您打算论证吗？",
+        "en": "Subjective agency transcending objective factors—we humans have always sought the possibility of breaking through necessity. Can you, from a scientific principle, do you plan to argue that human subjective agency can transcend the constraints of objective factors on us? Do you plan to argue this?"
+      },
+      {
+        "time": "01:46",
+        "zh": "讲真从科学实验上，我们双方都没有办法论证。所以您方不能论证，没关系。所以从科学层面上，您方先不行。但是概念不是一个科学概念。您看，现在如果您不能论证这个科学上存不存在，您只给这个现象起了一个名字叫做自由。那比如说人脑今天像电脑一样，在您方看来电脑叫做有自由意志吗？",
+        "en": "Honestly, from scientific experiments, neither side can prove it. So you can't prove it—that's fine. So on the scientific level, you fail first. But the concept is not a scientific concept. Look, if you cannot prove whether it exists scientifically, you are just giving this phenomenon a name called 'freedom.' For example, the human brain today is like a computer—in your view, does a computer have free will?"
+      },
+      {
+        "time": "02:09",
+        "zh": "电脑没有，电脑没有，非常好。我方必须要诚信，科学、社会学、语言学是不同的概念。如果今天您不从科学上论证人脑跟电脑不一样，你就不能给人脑起一个名字叫做自由意志。谢谢大家。",
+        "en": "A computer doesn't—a computer doesn't, very good. We must be honest: science, sociology, and linguistics are different concepts. If today you do not scientifically prove that the human brain is different from a computer, then you cannot give the human brain the name 'free will.' Thank you, everyone."
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "质询",
+          "en": "Cross-Examination"
+        },
+        "body": "质询是辩论赛中的盘问环节，质询者通过连续提问迫使对方明确立场、暴露逻辑矛盾。庞颖在此环节中先确认对方定义，再逐步收紧论证义务。",
+        "bodyEn": "Cross-examination is a questioning phase in debate where the questioner forces the opponent to clarify positions and expose logical inconsistencies. Pang Ying first confirms the opponent's definition, then gradually narrows the burden of proof."
+      },
+      {
+        "term": {
+          "zh": "抽象概念",
+          "en": "Abstract Concept"
+        },
+        "body": "正方将自由意志定义为抽象概念，庞颖则区分概念存在与事实存在，指出抽象概念不能替代科学论证，并追问概念命名需基于属性判断。",
+        "bodyEn": "The affirmative defines free will as an abstract concept. Pang Ying distinguishes conceptual existence from factual existence, arguing that an abstract concept cannot replace scientific proof, and asks whether naming a concept requires judging its attributes."
+      },
+      {
+        "term": {
+          "zh": "人脑与电脑",
+          "en": "Human Brain and Computer"
+        },
+        "body": "庞颖用人脑与电脑的类比设置陷阱：若正方承认电脑无自由意志，则必须从科学上论证人脑与电脑的本质区别，否则自由意志的命名缺乏依据。",
+        "bodyEn": "Pang Ying uses the analogy of the human brain and a computer to set a trap: if the affirmative admits computers lack free will, they must scientifically prove the essential difference between the human brain and a computer; otherwise, the label of free will lacks foundation."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "今天您方说自由意志存在，是说这个东西做一个科学道理，它是存在的，还是说我们应该认为相信它存在",
+        "en": "When you say free will exists, do you mean it exists as a scientific principle, or that we should believe it exists?",
+        "note": "质询开场确认对方论证层次，区分科学事实与价值信念。",
+        "noteEn": "Opening question to confirm the opponent's level of argument, distinguishing scientific fact from value belief."
+      },
+      {
+        "zh": "我这个自由和不自由不能是随便起的，得根据这个东西本身概念的特性有关",
+        "en": "'Free' or 'not free' cannot be assigned arbitrarily; it must relate to the characteristics of the thing itself.",
+        "note": "强调概念命名需基于属性判断，为后续追问铺垫。",
+        "noteEn": "Emphasizes that naming a concept must be based on attribute judgment, paving the way for further questioning."
+      },
+      {
+        "zh": "人的主体主观能动性能够超越客观因素对我们的制约",
+        "en": "Human subjective agency can transcend the constraints of objective factors on us.",
+        "note": "自由意志的核心论证义务，庞颖追问正方是否打算论证此点。",
+        "noteEn": "The core burden of proof for free will; Pang Ying asks whether the affirmative plans to argue this."
+      },
+      {
+        "zh": "如果您不能论证这个科学上存不存在，您只给这个现象起了一个名字叫做自由",
+        "en": "If you cannot prove whether it exists scientifically, you are just giving this phenomenon a name called 'freedom.'",
+        "note": "指出对方仅命名未论证，削弱其概念存在的说服力。",
+        "noteEn": "Points out that the opponent has only named it without proving it, weakening the persuasiveness of conceptual existence."
+      },
+      {
+        "zh": "如果今天您不从科学上论证人脑跟电脑不一样，你就不能给人脑起一个名字叫做自由意志",
+        "en": "If today you do not scientifically prove that the human brain is different from a computer, then you cannot give the human brain the name 'free will.'",
+        "note": "质询收束，以类比归谬，要求对方承担科学论证责任。",
+        "noteEn": "Closing the cross-examination with an analogy reductio, demanding the opponent bear the burden of scientific proof."
+      }
+    ],
+    "takeaways": [
+      "质询时先确认对方定义和论证层次，再逐步收紧论证义务。",
+      "善用类比设置逻辑陷阱，迫使对方在类比中暴露矛盾。",
+      "区分概念存在与事实存在，避免对方用抽象命名替代科学论证。"
+    ],
+    "takeawaysEn": [
+      "In cross-examination, first confirm the opponent's definition and level of argument, then gradually narrow the burden of proof.",
+      "Use analogies to set logical traps that force the opponent to expose contradictions.",
+      "Distinguish conceptual existence from factual existence to prevent the opponent from substituting abstract naming for scientific proof."
+    ]
+  },
+  {
     "slug": "2023-pang-inquiry",
     "year": 2023,
     "title": {
@@ -1718,6 +2252,435 @@ export const pangYingTranscripts: DebateTranscript[] = [
       "Note how continuous rhetorical questions control the pace in cross-examination and force responses.",
       "Appreciate the application of 'focus on the matter, not the person' in argumentation, distinguishing criticism from personal attack.",
       "Understand the instrumental use of Maslow's hierarchy of needs in debate."
+    ]
+  },
+  {
+    "slug": "2023-pang-lgbt-1",
+    "year": 2023,
+    "title": {
+      "zh": "遵循内心：三大真姬答辩（一）",
+      "en": "Following Your Heart: The Three Great Truths (Part 1)"
+    },
+    "topic": {
+      "zh": "遵循内心还是跟随多数",
+      "en": "Following Your Heart vs. Following the Majority"
+    },
+    "event": {
+      "zh": "辩坛老友赛",
+      "en": "Debate Veterans Tournament"
+    },
+    "side": {
+      "zh": "发言",
+      "en": "Speech"
+    },
+    "speaker": {
+      "zh": "庞颖",
+      "en": "Pang Ying"
+    },
+    "duration": "04:53",
+    "videoUrl": "https://www.bilibili.com/video/BV1J8etedE9r",
+    "videoLabel": "Bilibili · BV1J8etedE9r",
+    "summary": "庞颖以心流理论论证遵循内心能减少疲劳，反驳对方以世俗成就评判省力与否，并举陈蝶衣、叶永志、法沙努等例说明少数人选择内心之路的艰辛，主张人应先按内心选择再寻找适合自己的圈子。",
+    "summaryEn": "Pang Ying uses flow theory to argue that following one's heart reduces fatigue, rebuts the opponent's use of worldly success to judge effort, and cites examples like Chen Dieyi, Ye Yongzhi, and Fashanu to show the hardship of minority choices, advocating that one should first choose by heart and then find a suitable circle.",
+    "tags": [
+      "辩论",
+      "庞颖",
+      "双语",
+      "2023",
+      "遵循内心还是跟随多数"
+    ],
+    "segments": [
+      {
+        "time": "00:00",
+        "zh": "好，我陪你聊心流。你之所以论述很好讲，是因为你从来都只想多数人。选择多数人的人生很辛苦，可是少数人选择了少数人的路，你从来不交代。心流就是解释这个问题的。因为我们说哪怕这件事不是大多数人都会选择的，只要你热爱，你在做它的时候就更容易进入心流，就会减少疲劳感。所以我们必须要以自己为出发。",
+        "en": "Alright, let me discuss flow with you. Your argument is easy to make because you only ever think about the majority. Choosing the majority's life is hard, but when a minority chooses a minority path, you never address that. Flow theory explains this. Because we say that even if something isn't what most people would choose, as long as you love it, you're more likely to enter flow while doing it, which reduces fatigue. So we must start from ourselves."
+      },
+      {
+        "time": "00:25",
+        "zh": "那我下面问您一个问题。我其实觉得您这种疑惑也很正常，因为我们现代社会在教人找到自己更喜欢做什么事这件事情上，就是缺少教育的。恰恰是不是大多数人认为跟着大多数人就可以了，我们才缺少这方面的教育。",
+        "en": "Now let me ask you a question. I actually think your confusion is quite normal, because our modern society lacks education on teaching people to find what they prefer to do. Isn't it precisely because most people think following the majority is enough that we lack this education?"
+      },
+      {
+        "time": "00:43",
+        "zh": "好，庞老师别急，打到我刚才没说完。我陪你聊心流。《霸王别姬》都看过，陈蝶衣是在唱戏的过程之中最有心流的人，这个世界上没有人比他更爱唱戏，他可以唱三天三夜都不累。告诉我最后陈蝶衣的结局是什么？您还是以您自己在揣测它。省力与否是一个主观判断。今天你觉得我在这打辩论看上去生死历劫非常费力，不代表我自己这么认为。所以这个是主观的判断。您说他怎么样不作数。",
+        "en": "Alright, Teacher Pang, don't rush, let me finish what I was saying. Let me discuss flow with you. Everyone has seen Farewell My Concubine. Chen Dieyi is the person who experiences the most flow in the process of singing opera; no one in the world loves opera more than he does, and he can sing for three days and nights without getting tired. Tell me, what was Chen Dieyi's ending? You're still speculating based on yourself. Whether something is effort-saving is a subjective judgment. Today you think that I'm debating here and it looks like a life-and-death struggle, very laborious, but that doesn't mean I see it that way. So this is a subjective judgment. What you say doesn't count."
+      },
+      {
+        "time": "01:14",
+        "zh": "比如说我前一段时间见到了颜宁老师，我读他的报道，说他每天在研究院做16个小时的工作。然后我问他，我说老师您有想过要躺平吗？您这么辛苦，有想做躺平吗？是我太俗吗？我觉得陈蝶衣当他发现自己爱的人和爱他的事业都没有给他任何的反馈，当他最终在那个舞台中终于醒过来选择结束自己的人生，这还不能论证他的挣扎？我不知道你还要什么样的证据来论述他的挣扎。",
+        "en": "For example, I met Professor Yan Ning a while ago. I read reports saying she works 16 hours a day at the research institute. Then I asked her, 'Teacher, have you ever thought about lying flat? You work so hard, do you want to just lie flat?' Is it just me being too vulgar? I think when Chen Dieyi realized that neither the person he loved nor the career he loved gave him any feedback, and when he finally woke up on that stage and chose to end his life, doesn't that prove his struggle? I don't know what other evidence you need to prove his struggle."
+      },
+      {
+        "time": "01:45",
+        "zh": "玫瑰少年这首歌听过，叶永志的故事。当他在一个性别气质被大家被多数人所打压的情况之下，他最终选择结束自己的生命。还是你要告诉我，他在结束自己生命的那一刻是笑着死的？你看啊，最方便哦，你重复一下他刚才说的话。他说陈蝶衣这个人非常痛苦，是因为他最后没有得到任何东西，没有得到正反馈。他说的正反馈是什么？永远指的是就一个成就，是一个世俗意义上的正反馈。看到没有？他从来在用世俗意义上的正反馈，也就是成就，来评价一个人省力与否。这恰恰是对方自己都被儒家思想打上了一个思想钢印。",
+        "en": "Have you heard the song 'Rose Boy'? The story of Ye Yongzhi. When his gender expression was suppressed by everyone, by the majority, he ultimately chose to end his life. Or are you going to tell me that at the moment he ended his life, he died with a smile? Look, the most convenient thing—repeat what he just said. He said Chen Dieyi was very miserable because in the end he got nothing, no positive feedback. What does he mean by positive feedback? It always refers to an achievement, a positive feedback in the worldly sense. See? He always uses worldly positive feedback, that is, achievement, to evaluate whether someone's life is effort-saving. This is precisely the other side being stamped with an ideological brand by Confucianism."
+      },
+      {
+        "time": "02:30",
+        "zh": "我不是世俗意义上的成就，是他面对到了生命的不可承受之重，连这辈子都活不下去了。我方觉得这就是辛苦的证明。再来，对方辩友，我们知道英国是一个相对LGBT比较友好的圈层，可是依旧有一个很难以攻破的，就是足球和篮球。过去三十年之中，只有两个英国男性足球运动员出过柜，其中一个叫做法沙奴。你知道他的结局又是什么吗？现代一点的例子，您方来举。过去三十年，尤且只有这两个。你告诉我，我告诉你他的结局。",
+        "en": "It's not about worldly success; it's that he faced the unbearable weight of life, to the point where he couldn't live on. We believe this is proof of hardship. Next, my friend, we know that the UK is a relatively LGBT-friendly circle, but there are still hard-to-break areas: football and basketball. In the past thirty years, only two British male football players have come out, and one of them is named Fashanu. Do you know what his ending was? You give a more modern example. In the past thirty years, there are only these two. You tell me, and I'll tell you his ending."
+      },
+      {
+        "time": "03:04",
+        "zh": "他作为在职业最巅峰的时候选择公开自己的取向，之后在十五年间的时间里面被十七家俱乐部当作足球一样踢来踢去。而当他最后三十六岁的最辉煌的人生里面，回首这一辈子的时候，他还要面对无限的捏造和别人的功法。对方辩友，他选择结束自己的人生。你还可以轻松地告诉我，其实他靠着他的心流活得很轻松吗？",
+        "en": "At the peak of his career, he chose to make his orientation public, and then for fifteen years he was kicked around like a football by seventeen clubs. And when he was thirty-six, in the prime of his life, looking back on his whole life, he still had to face endless fabrication and others' attacks. My friend, he chose to end his life. Can you still casually tell me that he lived easily relying on his flow?"
+      },
+      {
+        "time": "03:31",
+        "zh": "张芳芳，我们要换一位。OK，我来回答对方的问题。对方所说的是，这个人一定，我们所说的，不按大家的去选，按自己的去选。就是您说的，他是一个LGBT群体，如果按大多数来选择，他是不是应该结婚？我们这里说的，只是让他不要去违背自己的心去行婚。我们去一辈子骗自己家人，骗自己，而不是说他一定要站起来对大众说我是LGBT，我厉害，我和大家与众不同。我们只是让大家不要作违背自己内心的选择去骗自己以及骗别人。",
+        "en": "Zhang Fangfang, we need to switch to another person. OK, let me answer the opponent's question. What the opponent said is that this person must—what we said is, don't choose according to the majority, choose according to yourself. As you said, he is LGBT; if he chose according to the majority, shouldn't he get married? What we are saying here is just to let him not go against his heart to enter a sham marriage. To spend a lifetime deceiving one's family and oneself, rather than saying he must stand up and tell the public 'I am LGBT, I am awesome, I am different from everyone.' We just want people not to make choices that go against their inner self to deceive themselves and others."
+      },
+      {
+        "time": "04:09",
+        "zh": "所以你知道这个时候，所以我方的建议不是让他装，我方的建议是让他逃。这个世界是很大的。我讲完，在有的地方，公开自己的取向是一种罪孽，可是有的地方相对的包容和接受。在英国的圈层之中，足球和篮球是一个重灾区。对于这样的人，我们鼓励你不要在这一个圈层之中成为他们的少数和他们的敌人。",
+        "en": "So you know at this time, our suggestion is not to let him pretend, our suggestion is to let him escape. The world is big. Let me finish: in some places, making one's orientation public is a sin, but in other places there is relative tolerance and acceptance. In the UK, football and basketball are disaster areas. For such people, we encourage you not to become a minority and their enemy within this circle."
+      },
+      {
+        "time": "04:35",
+        "zh": "好，我同意，咱们对方其实赞同了我方的观点，就是他先认为你应该选择按自己的选择，选择成为那个少数，然后去找属于自己的圈子，对吗？去找一个圈子让自己成为大多数。你是不是先选择了自己想要的，你再去找的这个圈子？",
+        "en": "Alright, I agree. The other side actually agrees with our point: you first think one should choose according to one's own choice, choose to become that minority, and then find a circle that belongs to you, right? To find a circle where you become the majority. Didn't you first choose what you wanted, and then find this circle?"
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "心流",
+          "en": "flow"
+        },
+        "body": "心理学概念，指全神贯注于某项活动时产生的沉浸体验，能降低疲劳感。庞颖以此论证遵循内心能减少辛苦。",
+        "bodyEn": "A psychological concept referring to the immersive experience when fully engaged in an activity, which reduces fatigue. Pang Ying uses it to argue that following one's heart reduces hardship."
+      },
+      {
+        "term": {
+          "zh": "陈蝶衣",
+          "en": "Chen Dieyi"
+        },
+        "body": "电影《霸王别姬》主角，京剧名伶，一生痴迷戏曲，历经情感与事业背叛，最终自刎于舞台。庞颖用以说明即使热爱，也可能因缺乏反馈而痛苦。",
+        "bodyEn": "The protagonist of the film Farewell My Concubine, a famous Peking opera actor who is obsessed with opera, experiences betrayal in love and career, and ultimately commits suicide on stage. Pang Ying uses him to show that even passion can lead to suffering without feedback."
+      },
+      {
+        "term": {
+          "zh": "叶永志",
+          "en": "Ye Yongzhi"
+        },
+        "body": "台湾玫瑰少年事件主角，因性别气质阴柔遭校园霸凌，2000年不幸身亡。庞颖引用以说明少数群体遵循内心的代价。",
+        "bodyEn": "The protagonist of the 'Rose Boy' incident in Taiwan, bullied at school for his feminine gender expression, and died tragically in 2000. Pang Ying cites him to illustrate the cost for minorities following their hearts."
+      },
+      {
+        "term": {
+          "zh": "法沙奴",
+          "en": "Fashanu"
+        },
+        "body": "贾斯汀·法沙努，英国足球运动员，1990年公开同性恋身份，是英国首位出柜的男性职业足球员，后于1998年自杀。庞颖用以论证少数选择在特定圈层中的艰难。",
+        "bodyEn": "Justin Fashanu, a British footballer who came out as gay in 1990, the first male professional footballer in the UK to do so, and later committed suicide in 1998. Pang Ying uses him to argue the difficulty of minority choices in certain circles."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "只要你热爱，你在做它的时候就更容易进入心流，就会减少疲劳感。",
+        "en": "As long as you love it, you're more likely to enter flow while doing it, which reduces fatigue.",
+        "note": "以心流理论支撑遵循内心更省力的论点。",
+        "noteEn": "Uses flow theory to support the argument that following one's heart is less effortful."
+      },
+      {
+        "zh": "省力与否是一个主观判断。",
+        "en": "Whether something is effort-saving is a subjective judgment.",
+        "note": "反驳对方以外部观察评判辛苦程度。",
+        "noteEn": "Rebuts the opponent's external judgment of hardship."
+      },
+      {
+        "zh": "他从来在用世俗意义上的正反馈，也就是成就，来评价一个人省力与否。",
+        "en": "He always uses worldly positive feedback, that is, achievement, to evaluate whether someone's life is effort-saving.",
+        "note": "指出对方评判标准的局限。",
+        "noteEn": "Points out the limitation of the opponent's evaluation standard."
+      },
+      {
+        "zh": "我方的建议不是让他装，我方的建议是让他逃。",
+        "en": "Our suggestion is not to let him pretend, our suggestion is to let him escape.",
+        "note": "提出替代方案：离开不包容的环境。",
+        "noteEn": "Proposes an alternative: leaving an intolerant environment."
+      },
+      {
+        "zh": "你是不是先选择了自己想要的，你再去找的这个圈子？",
+        "en": "Didn't you first choose what you wanted, and then find this circle?",
+        "note": "归谬对方，强调选择内心优先。",
+        "noteEn": "Reductio ad absurdum, emphasizing that inner choice comes first."
+      }
+    ],
+    "takeaways": [
+      "学习如何用心理学概念（心流）支撑价值论点。",
+      "注意归谬技巧：从对方逻辑中推出矛盾。",
+      "积累少数群体权益相关的案例与表达。"
+    ],
+    "takeawaysEn": [
+      "Learn how to use psychological concepts (flow) to support value arguments.",
+      "Pay attention to reductio ad absurdum: deriving contradictions from the opponent's logic.",
+      "Accumulate cases and expressions related to minority rights."
+    ]
+  },
+  {
+    "slug": "2023-pang-lgbt-2",
+    "year": 2023,
+    "title": {
+      "zh": "遵循内心：三大真姬答辩（二）",
+      "en": "Following Your Heart: Three Truths Debate (Part 2)"
+    },
+    "topic": {
+      "zh": "选择做自己与选择折服多数人支持进而轻松活下去是否矛盾",
+      "en": "Whether choosing to be oneself contradicts choosing to yield to majority support for an easier life"
+    },
+    "event": {
+      "zh": "辩坛老友赛",
+      "en": "Debate Veterans Tournament"
+    },
+    "side": {
+      "zh": "反方",
+      "en": "Opposition"
+    },
+    "speaker": {
+      "zh": "庞颖",
+      "en": "Pang Ying"
+    },
+    "duration": "03:56",
+    "videoUrl": "https://www.bilibili.com/video/BV1aWpRexEGr",
+    "videoLabel": "Bilibili · BV1aWpRexEGr",
+    "summary": "庞颖反驳对方将自杀归因于害怕成为大多数的说法，指出教育评价体系单一才是根源，并呼吁社会不要厌弃大多数人的选择，摆脱必须独立做人生选择的执念。",
+    "summaryEn": "Pang Ying rebuts the claim that suicide stems from fear of becoming the majority, arguing that a monolithic educational evaluation system is the root cause. She calls for society not to disdain majority choices and to abandon the obsession with making life choices independently.",
+    "tags": [
+      "辩论",
+      "庞颖",
+      "双语",
+      "2023"
+    ],
+    "segments": [
+      {
+        "time": "00:00",
+        "zh": "准确地说，我方要讲的是，选择做自己和选择折到多数人的支持进而轻松地活下去，从来不矛盾。第三个问题，女方今天展示了很多失败的案例。第一个，像我讲的，你从来没有讲过少数的路径，而更重要的是，你也从来没有讲过其中的代价。《清晨之恋》是阿詹最喜欢看的一本爱情小说。在那样的一个旧社会之中，一个二婚的女性想要靠婚姻改变自己的幸福，她最后也确实成功了，代价却是一座城市为她而倾倒。轻松吗？您方也没有给我方展示，您方按照大多数人选择，她不省力，她有可能会有的很恶劣的结果。",
+        "en": "To be precise, our side argues that choosing to be oneself and choosing to yield to majority support for an easier life are never contradictory. On the third question, the opposing side has presented many cases of failure. First, as I said, you never discussed the minority path, and more importantly, you never discussed its costs. 'Morning Love' is a romance novel A-Zhan loves most. In that old society, a divorced woman wanted to change her happiness through marriage, and she did succeed in the end—but at the cost of a whole city toppling for her. Was it easy? You also haven't shown us that following the majority is effortless, or the potentially severe consequences it may bring."
+      },
+      {
+        "time": "00:45",
+        "zh": "我给您读一个。现在青少年的抑郁率，想必大家有所耳闻，是已经翻了很多倍的。前九就有一个14岁跳楼的女孩，她其实是一个努力去成为大多数家长喜欢的孩子的这么一个女孩。她在自己跳楼的艺术上写着：想想也没什么，其实你们爱的不是我，而是冲进班级前十的我，是考得满分的我。你们心中完美的女儿太优秀了，我达不到呀。你们口中美好的小学、轻松地预备快乐的初一，都是我儿命扛下来的，还有什么魔鬼的出二出三我根本不敢想象。",
+        "en": "Let me read you something. The current adolescent depression rate, as you may have heard, has multiplied many times over. Just before the ninth, there was a 14-year-old girl who jumped to her death. She was actually a girl who tried hard to become the child most parents like. In her suicide note, she wrote: 'On second thought, it's nothing. Actually, you don't love me; you love the me who rushes into the top ten of the class, the me who scores full marks. The perfect daughter in your hearts is too excellent—I can't reach it. The wonderful primary school you speak of, the relaxed preparatory and happy first year of middle school—I endured them all with my life. And the devilish second and third years of middle school, I simply dare not imagine.'"
+      },
+      {
+        "time": "01:26",
+        "zh": "反方，我们换一位。好的，对，那对方辩友，您刚刚讲啊，那个出租生选择自杀，是因为他想要做班级的前一前而做不到，所以这个时候他的死是因为他害怕成为大多数，他对于成为大多数有恐惧，这一点在折磨他，对不对？不是，是这个教育体制的体系只有高分才能被认对是好学生的这个教育体系的价值评价体系，把它变成了这样。所以我们要告诉大家，我还没说完。如果这是一个良好的教育体系是什么？不像对方说的我就是不参加学习，我就是不参加高考，而是我们允许这些孩子有不同的价值评价体系。他要是一个爱学习，正方时间到。",
+        "en": "Opposition, let's switch speakers. Okay, yes. So, opposing debater, you just said that the student who committed suicide did so because he wanted to be at the top of the class and couldn't, so his death was because he feared becoming the majority—he had a fear of becoming the majority, and that tormented him, right? No, it's this educational system where only high scores are recognized as good students—this value evaluation system of education turned him into this. So we want to tell everyone—I haven't finished. What would a good educational system be? Not like the opposing side says, that I just don't study, I just don't take the college entrance exam, but that we allow these children to have different value evaluation systems. If he loves learning—Pro side, time's up."
+      },
+      {
+        "time": "02:16",
+        "zh": "反方还有一分钟，一分十五秒。对，所以在这个地方恰恰是引向了我方的一个价值倡导。如果说要说我方今天在这边有什么呼吁、有什么倡议的话，恰恰是把对方辩友这种优积主义给打败掉。为什么呢？因为我们这个社会往往有一种思维倾向是害怕成为普通的人。对方辩友说你看，就是因为我们现在的教育体系只认可优等生，优等生永远是少数人。而我方恰恰是说，不要害怕成为大多数人。我们这个社会有一种非常浓重的对于大多数人的厌弃跟歧视。比如说大多数人喜欢看的漫画叫什么？民工漫，对吧？大多数人喜欢听的音乐呢？QQ音乐三巨头。这些称呼一旦被提出来，都是带有轻蔑跟贬义在里面的。",
+        "en": "Opposition has one minute left, one minute fifteen seconds. Right, so this is exactly where our value advocacy comes in. If we are to say what our side is calling for or advocating today, it is precisely to defeat the opposing debater's elitism. Why? Because our society often has a tendency to fear becoming ordinary. The opposing debater says, look, it's because our current educational system only recognizes top students, and top students are always a minority. But our side is precisely saying: don't be afraid of becoming the majority. Our society has a very strong disdain and discrimination against the majority. For example, what are the comics most people like called? 'Migrant-worker manga,' right? What about the music most people like? 'The Big Three of QQ Music.' Once these labels are raised, they all carry contempt and derogation."
+      },
+      {
+        "time": "03:00",
+        "zh": "但是我们必须说，不要在意大多数人是不是跟他们相同，大多数人他们并不傻，他们的选择能够给我们提供人生的建议。而在这一点上面，只有我们摆脱了这种对于必须要所谓自己独立做出人生选择、不能借助他们的帮助、不能参考他们的人生经验的这种执念，才能够过好我们自己的人生。说白了，这实际上背后是一种学生思维，认为就像我在打一张人生的考题一样，我只能自己独立完成这张考卷。但这是一场开放的考试，你可以跟别人探讨，你可以跟别人交流，他人的经验，这个世界很大，可以成为你的有效帮助。谢谢。",
+        "en": "But we must say: don't worry about whether you are the same as the majority. The majority are not foolish; their choices can offer us life advice. And on this point, only by shedding the obsession that we must make life choices independently, without others' help or reference to their life experience, can we live our own lives well. To put it plainly, behind this is actually a student mindset—thinking that life is like an exam paper I must complete independently. But this is an open-book exam: you can discuss with others, you can exchange ideas, others' experience—the world is big—can be effective help for you. Thank you."
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "优积主义",
+          "en": "Elitism"
+        },
+        "body": "原文为“优积主义”，结合语境应为“优绩主义”（meritocracy），指社会地位和奖励应基于个人功绩的信念。此处庞颖批判对方将教育评价单一化，故译为elitism以保留批判力度。",
+        "bodyEn": "The original says '优积主义', which in context should be '优绩主义' (meritocracy), the belief that social status and rewards should be based on individual merit. Pang Ying criticizes the opposing side for reducing educational evaluation to a single standard, so 'elitism' is used to preserve the critical force."
+      },
+      {
+        "term": {
+          "zh": "民工漫",
+          "en": "Migrant-worker manga"
+        },
+        "body": "网络流行语，指《海贼王》《火影忍者》等受众极广的日本漫画，带有对大众品味的轻蔑。翻译时直译以保留贬义色彩。",
+        "bodyEn": "An internet slang term referring to widely popular Japanese manga such as One Piece and Naruto, carrying contempt for mass taste. Literal translation is used to preserve the derogatory connotation."
+      },
+      {
+        "term": {
+          "zh": "QQ音乐三巨头",
+          "en": "The Big Three of QQ Music"
+        },
+        "body": "指QQ音乐平台上播放量极高的三位歌手（许嵩、汪苏泷、徐良），常被用来调侃大众音乐品味。翻译时保留文化专有名词。",
+        "bodyEn": "Refers to three singers with extremely high play counts on QQ Music (Xu Song, Wang Sulong, Xu Liang), often used to mock mass music taste. The cultural proper noun is retained in translation."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "选择做自己和选择折到多数人的支持进而轻松地活下去，从来不矛盾",
+        "en": "Choosing to be oneself and choosing to yield to majority support for an easier life are never contradictory",
+        "note": "开篇立论，明确反方核心立场。",
+        "noteEn": "Opening argument, clarifying the opposition's core stance."
+      },
+      {
+        "zh": "不要害怕成为大多数人",
+        "en": "Don't be afraid of becoming the majority",
+        "note": "价值倡导，呼吁摆脱对普通的恐惧。",
+        "noteEn": "Value advocacy, calling for shedding the fear of being ordinary."
+      },
+      {
+        "zh": "这实际上背后是一种学生思维",
+        "en": "Behind this is actually a student mindset",
+        "note": "类比论证，将独立做人生选择比作独立完成考卷。",
+        "noteEn": "Analogical argument, comparing independent life choices to completing an exam alone."
+      },
+      {
+        "zh": "但这是一场开放的考试",
+        "en": "But this is an open-book exam",
+        "note": "比喻升华，强调人生可以借助他人经验。",
+        "noteEn": "Metaphorical elevation, emphasizing that life can draw on others' experience."
+      }
+    ],
+    "takeaways": [
+      "学习如何用具体案例（如自杀女孩的遗书）增强论证的感染力。",
+      "注意识别并反驳对方论证中的因果归因错误（如将自杀归因于害怕成为大多数）。",
+      "积累社会批判类词汇的英文表达，如“厌弃与歧视”“优绩主义”。"
+    ],
+    "takeawaysEn": [
+      "Learn how to use concrete cases (such as the suicide note) to enhance the emotional impact of arguments.",
+      "Pay attention to identifying and rebutting causal attribution errors in the opponent's argument (e.g., attributing suicide to fear of becoming the majority).",
+      "Accumulate English expressions for social critique terms, such as 'disdain and discrimination' and 'meritocracy'."
+    ]
+  },
+  {
+    "slug": "2023-pang-lgbt-3",
+    "year": 2023,
+    "title": {
+      "zh": "遵循内心：三大真姬答辩（三）",
+      "en": "Following Your Heart: The Three True Ji Replies (III)"
+    },
+    "topic": {
+      "zh": "选择与大多数人一样的生活方式是否是省力的人生路径",
+      "en": "Whether choosing a lifestyle like most people is an effortless life path"
+    },
+    "event": {
+      "zh": "辩坛老友赛",
+      "en": "Debate Veterans Tournament"
+    },
+    "side": {
+      "zh": "反方",
+      "en": "Opposition"
+    },
+    "speaker": {
+      "zh": "庞颖",
+      "en": "Pang Ying"
+    },
+    "duration": "10:16",
+    "videoUrl": "https://www.bilibili.com/video/BV1ZPWseSErx",
+    "videoLabel": "Bilibili · BV1ZPWseSErx",
+    "summary": "庞颖反驳正方：竞争制造对手而非敌人，走多数人之路失败代价大；小众之路赢了也可能无用。她指出“一致”是归类问题，幸福源于理解与世界的共同性，而非从众。",
+    "summaryEn": "Pang Ying rebuts the proposition: competition creates rivals, not enemies; the majority path has high failure costs, while minority paths may be useless even if won. She argues 'consistency' is about categorization, and happiness comes from understanding commonality with the world, not conformity.",
+    "tags": [
+      "辩论",
+      "庞颖",
+      "双语",
+      "2023"
+    ],
+    "segments": [
+      {
+        "time": "00:02",
+        "zh": "现在很简单地解决第一个竞争的问题。对方说走多数人的路，人头攒动，天下熙熙皆为利来，很拥堵，他觉得很费力，我都承认。我只想送对方一句话：竞争制造的只是对手，可是如果你和世界站到对立面，你制造的是敌人。你明白吗？你说考公考研很辛苦，可是你和你的那些潜在的竞争对手可以一起共同去复习。我们是这场辩论赛的对手，我们打完这场辩论赛之后完全可以其乐融融，彼此提供情绪价值。可是在我刚刚对面里面所举的叶永志，没有谁跟他竞争，去做性别气质最像自己的人，可是他周围所见所及，他的那些同学都成了他的敌人。所以在这个世界上，有更多的竞争不一定是一件坏事，可是和世界站到对立面，我也不是说这条路不能选，可是你要有足够的心理准备。这是我方要讲的第一件事。",
+        "en": "Now let's simply resolve the first issue of competition. The other side says that walking the majority's path is crowded, with everyone bustling for profit, and they find it exhausting—I acknowledge that. I just want to say one thing to them: competition creates only rivals, but if you stand opposed to the world, you create enemies. Do you understand? You say civil service exams and graduate entrance exams are hard, but you and your potential competitors can review together. We are opponents in this debate, but after it ends, we can happily coexist and provide emotional value to each other. Yet in the example of Ye Yongzhi that the other side just cited, no one competed with him to be the person whose gender expression most matched himself, but everyone around him—his classmates—became his enemies. So in this world, having more competition isn't necessarily bad, but standing against the world—I'm not saying you can't choose that path, but you must be mentally prepared. This is the first point our side wants to make."
+      },
+      {
+        "time": "01:02",
+        "zh": "第二，对方要讲的无非是说在竞争的过程中他怕输，他觉得高考是千军万马独木桥，他觉得考研的岗位只有那么多，可是能考上的人只有那么几个。可是我的问题是：如果你走多数人的道路失败了，又怎样呢？你明白吗？这个就是走多数人的道路，因为正因为这是多数人走的，失败的人也必然很多。所以走多了之后，连失败的路，连败者组本身都会成为一条新的路。就像你考研的时候，难道谁不是做好二手准备，对吗？难道谁不是有预期之后，我考研失败了之后，其实有一万条攻略跟我选择和参考，我万一失败了之后怎么办？可是与之相对的，如果你走了一条小众的路，很不幸在某些情况之下，赢了也没用。所以这就是我方所讲的上官喜爱，他已经在一个全国性的舞台之中爬到了决赛的名次，可是依旧背负八十万的欠款。这就是我方所讲的，选择用体育这样的方式作为自己的竞技的人生，又选择了一个极其小数的行业的张尚武，最终用一百块销售掉了他的这个金牌。赢了也没有用，这是第一个层面竞争的比较。",
+        "en": "Second, the other side is essentially saying they fear losing in competition—they think the college entrance exam is a single-plank bridge with thousands of troops, and that there are only so many graduate positions, with only a few who can get in. But my question is: if you take the majority's path and fail, so what? Do you understand? That's the majority path—precisely because it's the majority's path, many will inevitably fail. So after many have walked it, even the path of failure, even the losers' bracket itself, becomes a new path. Just like when you take the graduate exam, isn't everyone prepared with a backup plan? Isn't everyone expecting that if I fail, there are actually ten thousand guides to choose from and refer to—what to do if I fail? But on the other hand, if you take a minority path, unfortunately in some cases, even winning is useless. That's what our side means by Shangguan Aiai: she climbed to the finals on a national stage but still carries 800,000 in debt. That's what our side means by Zhang Shangwu, who chose sports as his competitive life and then chose an extremely niche industry, ultimately selling his gold medal for 100 yuan. Winning was useless—this is the first level of comparison in competition."
+      },
+      {
+        "time": "02:12",
+        "zh": "可是我知道对方总会讲，那些都是极好极好的、那些安定的人生方式，可是我偏偏不喜欢。你有你喜欢的，你觉得只要顺从着自己喜欢的心意往下走自己的人生，不说一番顺遂，可是我至少一生无悔。可是对方辩友这边最讨巧的地方是什么？因为人生本来挺苦的，所以他方只是不断地勾勒：你看多数人选了多数人的路最后不开心，就理所当然地说，那你不妨看看少数人走的风景。他方从来只跟我们勾勒那拉在他原有的生活房间里面不开心，可是却从来不回答那拉走了之后又怎么办呢？所以他方要么是掩藏了所有失败的案例，要么是春秋笔法了其中的无数的代价。当那些和世界都与众不同的人去坚守着自己的坚持、去走下去的时候，难道你可以轻飘飘说一句“你不过是顺着自己的心意，走了一条简单的人生”吗？这是第二个问题。",
+        "en": "But I know the other side will always say: those are excellent, excellent stable ways of life, but I just don't like them. You have what you like—you think that as long as you follow your heart's desires, even if life isn't smooth, at least you'll have no regrets. But what's the most convenient trick of the other side? Because life is inherently hard, they keep sketching: look, most people choose the majority path and end up unhappy, so naturally you should look at the scenery of the minority path. They only ever sketch how Nala is unhappy in her original room of life, but never answer what happens after Nala leaves. So they either hide all failure cases or use subtle wording to gloss over the countless costs. When those who are different from the world hold onto their persistence and keep going, can you flippantly say, 'You just followed your heart and took an easy life'? This is the second issue."
+      },
+      {
+        "time": "03:12",
+        "zh": "可是更重要的是，我想陪对方聊更后面的问题。对方老师说，我方是儒家，我一点都不喜欢儒家，我从来也没有规劝大家要获得社会的普遍性的道德评价。我觉得这个题最有趣的一个关键词也被忽视了，是什么叫做一致的生活方式？你仔细想想，对方其实今天有很多默认，比如说如果你喜欢的是同性，他喜欢的是异性，你们两个就会被标定成你们是两种不同的生活方式。可是如果两个人都喜欢的是同性，可是我喜欢的性格是比较泼辣的、比较独立的，你喜欢的性格是比较温顺的、比较温柔的，我们通常不会说你们是两种不同的生活方式。换而言之，什么叫生活方式的一致？本质上是个归类问题，或者更进一步讲是你怎么理解你和别人的不同的问题。上野千鹤子在《厌女》里面有一句数据——庞老师喜欢举数据，这个数据我很有感慨——他说人生其实超过90%的DNA都是一致的，可是我们会为了那10%的不一致来标定敌人，你是跟我不一样的对象。所以每一个LGBT在这个社会里面要勇敢地去生存，他意识到自己和这个世界原来是不一样，其实是他辛苦的开始。可是他要往下走，我认同，我觉得他的真心、他自己真实的展现也很重要。可是他什么时候，他的那一番挣扎才真正放下？是意识到这件事情算什么呢？原来这个不同，它只是这一刻的不同，可是在更大意义上，其实我们是一致的。那句话我相信大家都听过：幸福的家庭都是相似的，不幸的家庭各有各的不幸。如果我过度解读一下这句话，我觉得它反过来可能更成立。我觉得不是因为幸福的家庭是有一种共同的范式，而是当一个人在理解自己和世界的距离的时候，他看到原来我们是一致的，你就会有幸福。",
+        "en": "But more importantly, I want to discuss the later issues with the other side. The other teacher said our side is Confucian—I don't like Confucianism at all, and I never advised everyone to seek universal moral approval from society. I think the most interesting keyword in this topic has been overlooked: what is meant by a consistent lifestyle? Think carefully—the other side has many assumptions today. For example, if you like the same sex and he likes the opposite sex, you two will be labeled as two different lifestyles. But if both like the same sex, yet I prefer a fiery, independent personality, and you prefer a gentle, docile personality, we usually don't say you are two different lifestyles. In other words, what is consistency of lifestyle? It's essentially a matter of categorization, or further, how you understand your difference from others. Ueno Chizuko in 'Misogyny' has a statistic—Teacher Pang likes to cite statistics, and this one resonates with me—she says that over 90% of human DNA is actually identical, but we label enemies based on that 10% inconsistency: you are an object different from me. So every LGBT person who bravely survives in this society—realizing they are different from the world—that is actually the beginning of their hardship. But they must go on. I agree that their true heart and authentic self-expression are important. But when does that struggle truly let go? It's when they realize: what does this matter? This difference is only a difference of this moment, but in a larger sense, we are actually consistent. I believe everyone has heard the saying: happy families are all alike; every unhappy family is unhappy in its own way. If I overinterpret it, I think the reverse might be more true. I think it's not that happy families share a common paradigm, but that when a person understands the distance between themselves and the world and sees that we are actually consistent, then you will have happiness."
+      },
+      {
+        "time": "05:24",
+        "zh": "我不得不澄清一下我们双方的论证责任啊。您方的立场是：选择和大多数人一样的生活方式是省力的人生路径。您方要论证，而我方没有一个义务要论证我们鼓励大家永远做逆行者、永远特立独行、永远做这个世界的对立面，甚至跟这个世界做敌人。我方更加不鼓励一个人就算和世界不一样，他也不一定要活成一个莽撞的人，明知会有很严重的后果，非要把自己的立场大声说出来的人。我方不用做这种蠢人吧？他可以有智慧跟这个世界周旋吧？宁方举的那些例子，他在一个社会里无论做什么样的选择都不省力，是不是？但是宁方有没有论证，他只要选择和大多数人一样的生活方式，他就能省力呢？他选择和大多数人一样是怎么样？把自己的取向藏起来，永远不能向别人展示真我，甚至在中国这样的社会，他大概率要选择形婚，骗自己、伤害别人一辈子。他省力了吗？宁方只是告诉我这个世界上有的人注定无法省力，没有告诉我像大多数人一样你就能省力啊。",
+        "en": "I must clarify the burden of proof for both sides. Your stance is: choosing a lifestyle like most people is an effortless life path. You must prove that, and our side has no obligation to prove that we encourage everyone to always be a contrarian, always be a maverick, always oppose the world, or even be enemies with the world. Our side even less encourages that a person, even if different from the world, must not live as a reckless person who, knowing there will be serious consequences, insists on loudly declaring their stance. Our side doesn't need to be that foolish, right? One can have the wisdom to deal with the world, right? The examples cited by the other side—in a society, no matter what choice one makes, it's not effortless, correct? But has the other side proven that as long as one chooses a lifestyle like most people, one can be effortless? What does choosing like most people mean? Hiding one's orientation, never being able to show one's true self to others, and even in a society like China, most likely choosing a sham marriage, deceiving oneself and hurting others for a lifetime. Is that effortless? The other side only tells me that some people in this world are destined to be unable to be effortless; they don't tell me that being like most people makes you effortless."
+      },
+      {
+        "time": "06:32",
+        "zh": "来，我觉得对方一直活得非常的累。他方就是不愿意为自己做任何的选择。他方给我们开出了两条路：第一条是从众，因为有概率你就能选到好的——大众点评也好、微信也好、哔哩哔哩也好，你有概率选到好的。你是有概率啊，可我万一就是不喜欢呢？大家都喜欢刷短视频，我就是喜欢读书了，我为什么非要跟这个概率呢？宁方说有没有人可能我的鞋就是军马，那可以啊，可是你这个时候穿着这双鞋合脚是因为它是你的马，不是因为它是算出来的军马。你不是……对方说的第二种策略是：其实大家不是傻子，大家总有一天会选省力的路的。您看我方向对方提出，今天我们中国人的一般认知还是要结婚生子吧？我做一个女性，我还是要在适当的时候结婚生子吧？对方说时代会改变的，我们可以等，等到有一天大家都觉得“哎呀，生孩子确实很费力啊”，我们这一代人长大了，意识到了，大家都选择了这个省力的生活方式了，我不就变成大多数了吗？这是你的人生啊，你为什么要等呢？你为什么要等到大家都不想生孩子了，你才说“好，我可以不生孩子了”？不是，就算你等到了那一天，不生孩子是大多数人的选择，但是你偏偏想生孩子，你还是应该生啊。",
+        "en": "Now, I think the other side has been living very exhaustedly. They just don't want to make any choices for themselves. They offer us two paths: the first is conformity, because there's a probability you'll choose well—whether it's Dianping, WeChat, or Bilibili, there's a chance you'll pick something good. There is a probability, but what if I just don't like it? Everyone likes scrolling short videos, but I just like reading—why must I follow that probability? The other side says, maybe my shoe is a 'military horse' (a calculated fit), that's fine, but the shoe fits at that moment because it's your horse, not because it's a calculated military horse. You're not... The second strategy the other side mentions is: actually people aren't fools, everyone will eventually choose the effortless path. Look at what our side raised to the other side: today, the general perception among Chinese people is still that one should marry and have children, right? As a woman, I should still marry and have children at the appropriate time, right? The other side says times will change, we can wait until one day everyone feels, 'Oh, having children is indeed exhausting,' and our generation grows up and realizes this, and everyone chooses this effortless lifestyle—then won't I become the majority? This is your life—why do you wait? Why wait until everyone doesn't want children before you say, 'Okay, I can not have children'? No, even if you wait until that day when not having children is the majority's choice, but you happen to want children, you should still have them."
+      },
+      {
+        "time": "08:01",
+        "zh": "我方想告诉大家的事情很简单：路是自己的，人生是自己的，概率是别人的，建议是别人的，经验是别人的，可是最后要承担人生的代价的人是我们自己。就是，宁方很奇怪，宁方说我们大多数人是平凡的人，我大概没有能力去选择那条特立独行的路。不是的，一个人我们可以平凡，但不代表我们没有自我。我们也许没有那个天生的能力，一下子生而变成一个特立独行的人，但是不代表我不可以选到我喜欢的路，对吧？这是有方法论的。你可以找书，这个世界上甚至有一种职业叫coaching，它已经被发展起来，就是帮助大家找到你喜欢的东西。这条路是可以选的，它之所以有一个障碍，这个障碍就在大家的心里，这种障碍只是一种勇气。是您方说的，对于大多数平凡的人来讲，选那个大概率成功的路就稳妥，大部分的人，我们这些人就不要指望自己有什么特别。就像我当年去读大学，我觉得我一个平平凡凡的贵州考生，如果连山东的状元、河南的状元他们都选了经济学，我凭什么学法学？我觉得我没有这个资格，我觉得我不配特立独行。不是的，人不是因为自己特别不平凡才有资格去选自己的路，而是因为我做了选择，我才活成了我自己。",
+        "en": "What our side wants to tell everyone is simple: the path is your own, life is your own; probabilities belong to others, advice belongs to others, experience belongs to others, but the one who ultimately bears the cost of life is ourselves. It's strange—the other side says most of us are ordinary people, and I probably don't have the ability to choose that maverick path. No, we can be ordinary, but that doesn't mean we have no self. We may not have the innate ability to suddenly be born a maverick, but that doesn't mean I can't choose the path I like, right? There is a methodology. You can find books; there's even a profession called coaching that has developed to help people find what they like. This path is selectable. The reason there's an obstacle is that the obstacle is in everyone's heart—that obstacle is just courage. As your side said, for most ordinary people, choosing the path with a high probability of success is safe; most people, we shouldn't expect to be special. Like when I went to college, I thought: I'm an ordinary student from Guizhou; if even the top scorers from Shandong and Henan chose economics, how could I study law? I felt I didn't have the right, I felt I didn't deserve to be a maverick. No—a person doesn't qualify to choose their own path because they are extraordinarily extraordinary; rather, because I made a choice, I became myself."
+      },
+      {
+        "time": "09:30",
+        "zh": "最后我们想说，我们这一方的立场不是要鼓励大家永远碰壁、永远特立独行。其实大部分时候，没错，我们都是军马，人生的大部分时候我们都是军马。我甚至觉得我自己很幸运，我们这一代人对我们的要求是要读书考试，而这恰恰是我喜欢的事。可是人生是有很多阶段的，人生是有很多侧面很多维度的。有一天到了这个年纪，我发现是的，我前半辈子很努力地活成了一个让我爸爸妈妈骄傲的孩子，可是在有一些重要的事情上，我的身份、我的婚姻，在这些重要的人生选择上，我没有办法再活成那个社会标准人了，我做不到了，我没有办法勉强自己永远这样活着。那么到了我勉强不了的时候，就不要勉强。谢谢大家。",
+        "en": "Finally, we want to say that our side's stance is not to encourage everyone to always hit walls or always be a maverick. Actually, most of the time—yes, we are all military horses; most of the time in life we are military horses. I even feel I'm lucky: our generation was required to study and take exams, and that happens to be what I like. But life has many stages, many sides, and many dimensions. One day at this age, I realized: yes, I spent the first half of my life working hard to become a child my parents are proud of, but in some important matters—my identity, my marriage—in these important life choices, I can no longer live as that socially standard person. I can't do it anymore; I can't force myself to live like this forever. So when I can no longer force it, don't force it. Thank you, everyone."
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "军马",
+          "en": "Military horse (calculated fit)"
+        },
+        "body": "庞颖用“军马”比喻根据概率或社会标准计算出的“合脚”选择，强调合脚是因为适合自己，而非因为它是算出来的。",
+        "bodyEn": "Pang Ying uses 'military horse' as a metaphor for a 'fitting' choice calculated by probability or social standards, emphasizing that it fits because it suits you, not because it's calculated."
+      },
+      {
+        "term": {
+          "zh": "春秋笔法",
+          "en": "Subtle wording"
+        },
+        "body": "指用委婉含蓄的方式掩盖或淡化事实，这里指对方隐藏了选择小众路径的代价。",
+        "bodyEn": "Refers to using subtle, indirect language to conceal or downplay facts; here, it means the other side hides the costs of choosing a minority path."
+      },
+      {
+        "term": {
+          "zh": "上野千鹤子",
+          "en": "Ueno Chizuko"
+        },
+        "body": "日本社会学家，庞颖引用其《厌女》中的DNA数据来论证“一致”是归类问题。",
+        "bodyEn": "Japanese sociologist; Pang Ying cites her DNA statistic from 'Misogyny' to argue that 'consistency' is a matter of categorization."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "竞争制造的只是对手，可是如果你和世界站到对立面，你制造的是敌人。",
+        "en": "Competition creates only rivals, but if you stand opposed to the world, you create enemies.",
+        "note": "对比竞争与对立，强调后者代价更高。",
+        "noteEn": "Contrasts competition with opposition, emphasizing the higher cost of the latter."
+      },
+      {
+        "zh": "幸福的家庭都是相似的，不幸的家庭各有各的不幸。",
+        "en": "Happy families are all alike; every unhappy family is unhappy in its own way.",
+        "note": "引用托尔斯泰，庞颖反用其意，论证幸福源于理解一致性。",
+        "noteEn": "Quotes Tolstoy and reverses the meaning to argue that happiness comes from understanding consistency."
+      },
+      {
+        "zh": "路是自己的，人生是自己的，概率是别人的，建议是别人的，经验是别人的，可是最后要承担人生的代价的人是我们自己。",
+        "en": "The path is your own, life is your own; probabilities, advice, and experience belong to others, but the one who ultimately bears the cost of life is ourselves.",
+        "note": "排比强调个人选择与责任。",
+        "noteEn": "Parallel structure emphasizing personal choice and responsibility."
+      },
+      {
+        "zh": "人不是因为自己特别不平凡才有资格去选自己的路，而是因为我做了选择，我才活成了我自己。",
+        "en": "A person doesn't qualify to choose their own path because they are extraordinarily extraordinary; rather, because I made a choice, I became myself.",
+        "note": "核心论点：选择塑造自我，而非资格先行。",
+        "noteEn": "Core argument: choices shape the self, not prior qualifications."
+      }
+    ],
+    "takeaways": [
+      "学习如何通过区分“对手”与“敌人”来削弱对方关于竞争费力的论点。",
+      "注意庞颖如何用具体案例（如叶永志、上官喜爱）增强论证的感染力。",
+      "体会排比句和反问句在辩论中的节奏与说服力。",
+      "理解“一致”作为归类问题的哲学视角，以及如何用于反驳从众的省力论。"
+    ],
+    "takeawaysEn": [
+      "Learn how to weaken the opponent's argument about competition being exhausting by distinguishing 'rivals' from 'enemies'.",
+      "Note how Pang Ying uses concrete cases (e.g., Ye Yongzhi, Shangguan Aiai) to enhance the emotional impact of her argument.",
+      "Appreciate the rhythm and persuasiveness of parallel and rhetorical questions in debate.",
+      "Understand the philosophical perspective of 'consistency' as a categorization issue and how it rebuts the effortlessness of conformity."
     ]
   },
   {
@@ -2003,6 +2966,150 @@ export const pangYingTranscripts: DebateTranscript[] = [
       "Learn how to establish a comparative platform through points of consensus.",
       "Pay attention to clarifying concepts before arguing when rebutting.",
       "Experience using concrete examples (like debate competitions) to enhance persuasiveness."
+    ]
+  },
+  {
+    "slug": "2023-pang-sweat-inquiry",
+    "year": 2023,
+    "title": {
+      "zh": "令人汗流浃背的质询",
+      "en": "A Nerve-Wracking Cross-Examination"
+    },
+    "topic": {
+      "zh": "成长与遗憾的辩论质询",
+      "en": "Cross-Examination on Growth and Regret"
+    },
+    "event": {
+      "zh": "华语辩论赛",
+      "en": "Chinese Debate Competition"
+    },
+    "side": {
+      "zh": "质询",
+      "en": "Cross-Examination"
+    },
+    "speaker": {
+      "zh": "庞颖",
+      "en": "Pang Ying"
+    },
+    "duration": "05:50",
+    "videoUrl": "https://www.bilibili.com/video/BV1P4gy6fESN",
+    "videoLabel": "Bilibili · BV1P4gy6fESN",
+    "summary": "庞颖在质询中围绕“成长与遗憾”展开交锋，通过孔乙己等例子追问对方成长的具体内容，指出对方将成长标准放得过低，并以“冷水”比喻强化论证，最后以幽默回顾收尾。",
+    "summaryEn": "Pang Ying cross-examines the opponent on 'growth and regret,' using examples like Kong Yiji to probe the specific content of growth, arguing that the opponent's standard for growth is too low, and reinforces her point with a 'cold water' metaphor, ending with a humorous reflection.",
+    "tags": [
+      "辩论",
+      "庞颖",
+      "双语",
+      "2023",
+      "成长与遗憾的辩论质询"
+    ],
+    "segments": [
+      {
+        "time": "00:00",
+        "zh": "我说读书短一帮长一帮，再说读书短一帮，我说读书说。齐瑞，我想问你，你认不认同在我方的这个例子里面，小的时候嘲笑孔乙己，长大读懂了孔乙己，这件事情叫做一个遗憾，是人生的遗憾？",
+        "en": "I say reading books, short one gang, long one gang; again, reading books, short one gang; I say reading books. Qirui, I want to ask you: do you agree that in our example, laughing at Kong Yiji when young and understanding him when grown is a regret, a regret in life?"
+      },
+      {
+        "time": "00:21",
+        "zh": "我不认为。好，那你觉得这是成长是吧？对。成长在哪儿？成长的内容是什么？就是你方今天把成长切割了。我问你方，你方是啥？不看消极面？我认为不是。我丢掉了一些东西也可以是成长，因为我丢掉了我才意识到珍惜。很多时候是失去的痛感让我重新做了人生的价值排序。",
+        "en": "I don't think so. Okay, so you think this is growth, right? Yes. Where is the growth? What is the content of growth? It's that your side has cut growth into pieces today. I ask your side: what is your side? Not looking at the negative side? I don't think so. Losing something can also be growth, because only after losing do I realize to cherish. Many times, it is the pain of loss that makes me re-order the values in life."
+      },
+      {
+        "time": "00:43",
+        "zh": "失去了是成长是吧？因为失去了才懂得成长。失去不必然是成长，不必然首先是。但你方的得等也不必然。所以我方的遗憾是不是必然？是。我方的遗憾是必然，他方的成长不是必然。这不是我方的。读懂孔乙己没有失去什么。我先赢了一局。读懂孔乙己失去了什么呢？没失去什么呀。失去了我可以脱下长衫、穿上长衫的自由，失去了我可以不进入窘迫境地的那种幸福。",
+        "en": "Losing is growth, right? Because only after losing do you understand growth. Losing is not necessarily growth, not necessarily first. But your side's 'gaining' is also not necessary. So is our side's regret necessary? Yes. Our side's regret is necessary; their side's growth is not necessary. This is not our side's. Understanding Kong Yiji, what is lost? Nothing is lost. I won a round first. Understanding Kong Yiji, what is lost? Nothing is lost. Lost the freedom to take off the long gown and put it on, lost the happiness of not entering a predicament."
+      },
+      {
+        "time": "01:18",
+        "zh": "那在你方看来，失去了这样的幸福，失去了这样的自由，这也是成长吗？那按照对方这个说法，知识越多你越痛苦。那不一定啊。你要是什么都不读，每天傻乐，那多开心啊，是不是？啥也没失去，没有失去你的天真，没有失去你的混沌。你这个属于扣帽子。我具体问你，我具体问你，我具体问你。你的刚才你说，我问你，你的成长具体的内容是什么？你说因为失去了，懂得珍惜是成长。除了这点之外，你方的成长还有其他的内容吗？就在我孔乙己的例子里，孔乙己的例子里面，有其他内容吗？我问你有吗？有其他成长吗？",
+        "en": "So in your view, losing such happiness, losing such freedom, is this also growth? According to your side's argument, the more knowledge you have, the more pain you feel. Not necessarily. If you read nothing and are happily ignorant every day, how happy that is, right? Nothing lost, you haven't lost your innocence, you haven't lost your chaos. This is labeling. I ask you specifically, I ask you specifically, I ask you specifically. Just now you said, I ask you, what is the specific content of your growth? You said that because of losing, understanding to cherish is growth. Besides this, does your side's growth have other content? In my Kong Yiji example, in the Kong Yiji example, is there other content? I ask you, is there? Is there other growth?"
+      },
+      {
+        "time": "01:56",
+        "zh": "有。还有什么成长？我读懂了一个人在面对时代夹缝里面生存过来的处境。OK，还有吗？然后我明白了在这个过程中的江湖社会里面有短一帮和长一帮的这样的一个斗争。这个文学分析领域，不光是语文水平还有文学分析。还有吗？这不是文学分析。每一个文学分析都是和社会结构相对。你的社会结构从哪里获知的？文学是了解社会结构的一种方式。还有其他的成长吗？这还不够吗？好，可以。",
+        "en": "Yes. What other growth? I understood the situation of a person surviving in the cracks of the times. OK, anything else? Then I understood the struggle between the short gang and the long gang in the jianghu society during this process. This is in the field of literary analysis, not just language proficiency but also literary analysis. Anything else? This is not literary analysis. Every literary analysis corresponds to social structure. Where did you learn about social structure? Literature is a way to understand social structure. Is there other growth? Is this not enough? Okay, fine."
+      },
+      {
+        "time": "02:27",
+        "zh": "所以你看他说的成长只不过第一，失去了好的东西才懂得好的东西好，失去了懂得珍惜；第二个是我进入了一种困难的处境，我对这个处境有更好的理解。这样成长的标准实在太低了。就像今天世界把我抛入了冷水，我的触觉让我知道这个水是冷的，我不知道我为什么进入了冷水，我不知道我要不要跳出这个冷水，我不知道在冷水里怎么生活。一问三不知的时候，我体验到了冷水原来这么冷，我有了更好的感知。这种成长的标准太低了。谢谢大家。",
+        "en": "So you see, the growth he talks about is merely, first, only after losing good things do you understand that good things are good, losing to cherish; second, I entered a difficult situation and I have a better understanding of it. The standard for growth is too low. Just like today the world throws me into cold water, my sense of touch lets me know the water is cold, I don't know why I entered the cold water, I don't know whether I should jump out of the cold water, I don't know how to live in the cold water. When I know nothing, I experience that cold water is indeed cold, I have a better perception. This standard for growth is too low. Thank you, everyone."
+      },
+      {
+        "time": "03:03",
+        "zh": "学姐，我最后再说一句。好。正是因为被丢掉了，丢到了冷水当中去，我才知道世界原来是有冷水的。因为还有一种幸存者偏差，是觉得世界的所有人都在享受冷水。可以，没问题。这个意思就是，基本上你在生活中，每多生活一天，你都有可能经历你以前没有经历过的东西。那每一天自然而然地，在他方的定义下都是成长。仍然这样成长的标准的定义太低了。谢谢大家。",
+        "en": "Senior, let me say one last thing. Okay. It is precisely because I was thrown into the cold water that I know the world has cold water. Because there is also a survivor bias, thinking that everyone in the world is enjoying cold water. Okay, no problem. This means that basically, in life, every extra day you live, you may experience something you have never experienced before. Then every day naturally, under their definition, is growth. Still, the standard for growth is too low. Thank you, everyone."
+      },
+      {
+        "time": "03:32",
+        "zh": "感谢双方辩手。你不是从孔乙己都解读出来的？不是，你们真的很关注。这让现场问我孔乙己能读书是什么，我有一瞬间话一时我在考研究上，下个一道简答题吗？阿庞老师站起来，你说，孔乙己能读书是什么？我说读书短一帮传一帮，再说读书是什么？我都是说，哇，天呐，导师还坐在底下，这好像显得我们那样现在。对，我导师今天来看，突然在本台。真的。我想说，现在我没空宽，你现在突然问我，我也没法跟你说对吧？然后还组织语言。然后呢，讲完之后，你要问我这个问题，我啥也不知道。然后我讲了两个点，他自己站起来的。然后，两个点讲完之后，阿庞老师特别大意给他说，我懂了，不就是我一句分析吗？一生所学，变成了四个字，文学批评。",
+        "en": "Thank you, both debaters. Didn't you interpret all that from Kong Yiji? No, you really pay attention. This made the audience ask me what it means that Kong Yiji can read; for a moment I was like, am I in a postgraduate exam, next a short-answer question? Teacher Pang stood up and said, you say, what does it mean that Kong Yiji can read? I said reading books, short one gang, long one gang; again, what is reading? I was like, wow, my supervisor is sitting down there, this seems to show us now. Yes, my supervisor came today, suddenly on this stage. Really. I wanted to say, I don't have time to relax now, you suddenly ask me, I can't tell you, right? And then organize language. Then, after speaking, you ask me this question, I know nothing. Then I talked about two points, he stood up himself. Then, after the two points, Teacher Pang said to him very casually, I understand, isn't it just a literary analysis? All my life's learning turned into four words: literary criticism."
+      },
+      {
+        "time": "04:30",
+        "zh": "你的人生成长就在文学批评上吗？我许词和他这文学批评也没有做得很好。因为你站起来，诚词讲一大队特别美的诗词歌赋，然后阿庞就对我说，语文进步了。对，听着把这个皈依语文进步，语文进步，语文进步，语文进步了我的专业。现在我都停下了，我在纸上写就是语文进步了。我本来没想这么说，但他这几句话，但他这次在我脑海当中，写书写完了，一定会有一些进步。然后关键是语文进步了，完了最后还说懂了，就是这些文学分析。我有一种感觉，天哪，我当时是很敬佩的，因为你说那两个方我都没懂，我也没懂，我也没听过。",
+        "en": "Is your life's growth just in literary criticism? I, Xu Ci, and he haven't done literary criticism very well either. Because you stood up, Cheng Ci spoke a lot of beautiful poetry, and then Pang said to me, your Chinese has improved. Yes, listening to this, I converted it to 'Chinese improved, Chinese improved, Chinese improved, my major has improved.' Now I even stopped, I wrote on paper 'Chinese improved.' I didn't intend to say this, but these few sentences, but this time in my mind, after writing the book, there will definitely be some progress. And the key is 'Chinese improved,' and at the end he even said 'understood,' just these literary analyses. I had a feeling, oh my, I admired it at the time, because I didn't understand either of the two sides you mentioned, I didn't understand, I had never heard of them."
+      },
+      {
+        "time": "05:12",
+        "zh": "你知道我恨他，他说什么？他下一条叫，请详细论述书不解和三个鲁勋在人生创作当中的关键节点，完成这道简单语文章。这是我当年考研题。还有这种题？上场去听导师三个人。我虽然是保护，但是我们会做很多考研题。真的是这种年少的自然，就是有种被吓到我，有种庞老师现场化身为现在来为止最严厉的老师在问我。不是，你讲的这个太有吸气性了，因为我们也不知道你的导师还在现场。我导师在现场。真不知道，真不知道。你吓死我了。你对一个连高中语文都没有学过的人。庞颖。",
+        "en": "You know I hate him, what did he say? His next line was: please elaborate on the key nodes of 'Shu Bujie' and the three Lu Xun works in life creation, and complete this simple language essay. This was my postgraduate exam question. There are such questions? Go on stage and listen to three supervisors. Although I am protecting, we will do many postgraduate exam questions. Really, this kind of youthful naturalness, it's like being scared, like Teacher Pang on the spot transformed into the strictest teacher so far asking me. No, what you said is too suspenseful, because we didn't know your supervisor was still present. My supervisor is present. Really didn't know, really didn't know. You scared me to death. To someone who hasn't even studied high school Chinese. Pang Ying."
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "孔乙己",
+          "en": "Kong Yiji"
+        },
+        "body": "鲁迅小说《孔乙己》中的主人公，常被用来讨论知识分子的困境与尊严。",
+        "bodyEn": "The protagonist of Lu Xun's short story 'Kong Yiji,' often used to discuss the predicament and dignity of intellectuals."
+      },
+      {
+        "term": {
+          "zh": "短一帮长一帮",
+          "en": "short gang and long gang"
+        },
+        "body": "可能为现场误听或特定语境下的比喻，指社会中的不同群体或势力。",
+        "bodyEn": "Likely a mishearing or metaphor in context, referring to different groups or forces in society."
+      },
+      {
+        "term": {
+          "zh": "冷水比喻",
+          "en": "cold water metaphor"
+        },
+        "body": "庞颖用“被抛入冷水”比喻人突然陷入困境，强调仅感知到痛苦并不等于成长。",
+        "bodyEn": "Pang Ying uses 'being thrown into cold water' as a metaphor for suddenly falling into hardship, emphasizing that merely perceiving pain is not growth."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "失去了是成长是吧？",
+        "en": "Losing is growth, right?",
+        "note": "反问对方，试图将对方观点推向极端。",
+        "noteEn": "A rhetorical question pushing the opponent's view to an extreme."
+      },
+      {
+        "zh": "这样成长的标准实在太低了。",
+        "en": "The standard for growth is too low.",
+        "note": "核心反驳，指出对方定义过于宽泛。",
+        "noteEn": "Core rebuttal, pointing out the opponent's definition is too broad."
+      },
+      {
+        "zh": "一问三不知的时候，我体验到了冷水原来这么冷。",
+        "en": "When I know nothing, I experience that cold water is indeed cold.",
+        "note": "用具体情境讽刺对方所谓的成长只是感知。",
+        "noteEn": "Using a concrete scenario to satirize that the opponent's so-called growth is merely perception."
+      }
+    ],
+    "takeaways": [
+      "质询时通过具体例子追问定义，迫使对方明确标准。",
+      "用比喻（如冷水）形象化反驳，增强说服力。",
+      "注意区分“感知”与“成长”，避免定义过宽。"
+    ],
+    "takeawaysEn": [
+      "In cross-examination, use concrete examples to probe definitions and force the opponent to clarify standards.",
+      "Use metaphors (like cold water) to visualize rebuttals and enhance persuasiveness.",
+      "Distinguish between 'perception' and 'growth' to avoid overly broad definitions."
     ]
   },
   {
@@ -2367,6 +3474,129 @@ export const pangYingTranscripts: DebateTranscript[] = [
     ]
   },
   {
+    "slug": "2023-pang-wife",
+    "year": 2023,
+    "title": {
+      "zh": "我的妻子很好，你知道吗",
+      "en": "My Wife Is Great, You Know?"
+    },
+    "topic": {
+      "zh": "和好朋友组成家庭会不会比婚姻更好",
+      "en": "Is Forming a Family with a Good Friend Better Than Marriage?"
+    },
+    "event": {
+      "zh": "发言",
+      "en": "Speech"
+    },
+    "side": {
+      "zh": "发言",
+      "en": "Speech"
+    },
+    "speaker": {
+      "zh": "庞颖",
+      "en": "Pang Ying"
+    },
+    "duration": "01:27",
+    "videoUrl": "https://www.bilibili.com/video/BV1wt19zXEc2",
+    "videoLabel": "Bilibili · BV1wt19zXEc2",
+    "summary": "庞颖以幽默口吻讲述辩论赛中的趣事，回应他人对真爱的质疑，强调自己拥有真爱，并调侃对方提问的动机，展现亲密关系中的自信与机智。",
+    "summaryEn": "Pang Ying humorously recounts a debate competition anecdote, responding to doubts about true love, emphasizing that she has true love, and teasing the questioner's motives, showcasing confidence and wit in intimate relationships.",
+    "tags": [
+      "辩论",
+      "庞颖",
+      "双语",
+      "2023"
+    ],
+    "segments": [
+      {
+        "time": "00:27",
+        "zh": "其实很容易反驳，但是他内心非常认同这一点。关键詹语卿还在旁边。之前还有一次提到真爱，我说我正在拥有真爱，你怎么反驳我吧？",
+        "en": "Actually, it's easy to refute, but he deeply agrees with this point. The key is that Zhan Yuqing was still nearby. Once, true love was mentioned, and I said I am having true love. How would you refute me?"
+      },
+      {
+        "time": "00:34",
+        "zh": "我怎么反驳你？我会想问一下你：你是哪一刻确定你拥有的这段爱是真爱的？",
+        "en": "How would I refute you? I would want to ask you: at which moment did you become certain that this love you have is true love?"
+      },
+      {
+        "time": "00:39",
+        "zh": "过了没多久又一场辩论赛，等我意识到他在说什么的时候就很难不笑了。当师傅还没有遇到真爱的人，听到别人有真爱的时候，他会问个问题是对方辩友的。",
+        "en": "Not long after, in another debate, when I realized what he was saying, I couldn't help but laugh. When a master who hasn't yet met true love hears that others have true love, he would ask a question—it's the opposing debater's."
+      },
+      {
+        "time": "01:01",
+        "zh": "听别人的故事的时候，就容易产生很多的质疑很多的不理解。他就见读那个上高上线飞飞起来的分子。他当时问我的时候，其实我不是回答不出，然后我脑子里面想的是：我凭什么告诉你啊？",
+        "en": "When listening to others' stories, it's easy to have many doubts and misunderstandings. He just read that high-flying molecule. When he asked me at that time, I actually wasn't unable to answer; what I thought in my mind was: why should I tell you?"
+      },
+      {
+        "time": "01:12",
+        "zh": "你一个答题觉得你凭什么问别人？我凭什么告诉你啊？他凭什么问我啊？我的妻子很好，你知道吗？",
+        "en": "You, as a questioner, think you have the right to ask others? Why should I tell you? Why should he ask me? My wife is great, you know?"
+      },
+      {
+        "time": "01:25",
+        "zh": "知道你就死定了。",
+        "en": "If you know, you're dead."
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "对方辩友",
+          "en": "opposing debater"
+        },
+        "body": "辩论中的常用称呼，ASR误识别为“对方辩论的”，此处修正。",
+        "bodyEn": "A common address in debates, misrecognized by ASR as 'the opposing debate's', corrected here."
+      },
+      {
+        "term": {
+          "zh": "师傅",
+          "en": "master"
+        },
+        "body": "可能指辩论中的前辈或导师，ASR识别为“师傅”，保留原词。",
+        "bodyEn": "Likely refers to a senior or mentor in debate, ASR recognized as 'master', retained."
+      },
+      {
+        "term": {
+          "zh": "上高上线飞飞起来的分子",
+          "en": "high-flying molecule"
+        },
+        "body": "ASR识别不清，可能为比喻性表达，保留原样不编造。",
+        "bodyEn": "ASR unclear, possibly a metaphorical expression, retained as is without fabrication."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "我的妻子很好，你知道吗？",
+        "en": "My wife is great, you know?",
+        "note": "核心调侃句，展现亲密关系中的自信。",
+        "noteEn": "Core teasing phrase, showing confidence in intimate relationship."
+      },
+      {
+        "zh": "我凭什么告诉你啊？",
+        "en": "Why should I tell you?",
+        "note": "反问句，表达对质疑的不屑。",
+        "noteEn": "Rhetorical question, expressing disdain for the doubt."
+      },
+      {
+        "zh": "知道你就死定了。",
+        "en": "If you know, you're dead.",
+        "note": "幽默威胁，强化现场效果。",
+        "noteEn": "Humorous threat, enhancing the live effect."
+      }
+    ],
+    "takeaways": [
+      "学习如何用幽默回应质疑，保持自信。",
+      "注意辩论中称呼的准确翻译，如“对方辩友”。",
+      "理解反问句在口语中的强调作用。"
+    ],
+    "takeawaysEn": [
+      "Learn to respond to doubts with humor and maintain confidence.",
+      "Pay attention to accurate translation of debate terms like 'opposing debater'.",
+      "Understand the emphatic role of rhetorical questions in spoken language."
+    ]
+  },
+  {
     "slug": "2025-pang-duo",
     "year": 2025,
     "title": {
@@ -2496,6 +3726,148 @@ export const pangYingTranscripts: DebateTranscript[] = [
       "Note the concession technique of 'acknowledging differences but denying decisiveness' to appear objective while holding ground.",
       "Accumulate specific cases (like Zhang Guimei Girls' High School) to strengthen argument persuasiveness.",
       "When responding to cross-examination, clearly state rhythm requirements to show familiarity with debate rules."
+    ]
+  },
+  {
+    "slug": "2025-pang-entertainment",
+    "year": 2025,
+    "title": {
+      "zh": "娱乐至上的互联网讨论氛围",
+      "en": "The Entertainment-Obsessed Internet Discussion Atmosphere"
+    },
+    "topic": {
+      "zh": "娱乐至上的互联网讨论氛围",
+      "en": "The Entertainment-Obsessed Internet Discussion Atmosphere"
+    },
+    "event": {
+      "zh": "2025 新国辩",
+      "en": "2025 New National Debate"
+    },
+    "side": {
+      "zh": "发言",
+      "en": "Speech"
+    },
+    "speaker": {
+      "zh": "庞颖",
+      "en": "Pang Ying"
+    },
+    "duration": "02:15",
+    "videoUrl": "https://www.bilibili.com/video/BV1W2cFevEjp",
+    "videoLabel": "Bilibili · BV1W2cFevEjp",
+    "summary": "庞颖指出娱乐至上氛围催生自我膨胀，使人以虚拟身份逃避责任，却对冒犯敏感易怒。她引用戈夫曼前台后台理论，说明娱乐化冒犯激活后台反应，导致自我中心人格，暴躁并未消解反而加剧。",
+    "summaryEn": "Pang Ying argues that an entertainment-obsessed atmosphere fosters self-inflation, allowing people to evade responsibility through virtual identities while remaining sensitive and irritable to offense. Citing Goffman's front-stage/back-stage theory, she explains that entertaining offense activates back-stage reactions, leading to self-centered personalities and intensifying irritability rather than dissolving it.",
+    "tags": [
+      "辩论",
+      "庞颖",
+      "双语",
+      "2025"
+    ],
+    "segments": [
+      {
+        "time": "00:01",
+        "zh": "好，现在我是那个猫，我莫名其妙地成为了别人的电子宠物。每个人自我膨胀，在娱乐至上氛围里不断被浇灌。自我膨胀的这个主体，它没有让人变得更松弛，它让人觉得：我是我果壳宇宙里的王者，所有都该受我掌控。",
+        "en": "Alright, now I am that cat—I inexplicably became someone else's electronic pet. Everyone inflates their ego, constantly nourished in this entertainment-obsessed atmosphere. This self-inflated subject doesn't make people more relaxed; instead, it makes them feel: I am the king of my own nutshell universe, and everything should be under my control."
+      },
+      {
+        "time": "00:21",
+        "zh": "对于娱乐这件事情，说者无心，听者有意。你说的时候你自己当然爽了，娱乐这件事情让我感到了满足。可是当别人说的时候呢？我成了电子宠物，我的主体性受到侵犯了，我的尊严受到侵犯了。怎么可以？不行！惹了我，你算是踢到铁板了。",
+        "en": "When it comes to entertainment, the speaker means no harm, but the listener takes it to heart. Of course, you feel great when you're the one saying it—entertainment satisfies me. But when others say it? I become an electronic pet; my subjectivity is violated, my dignity is violated. How dare you? No way! You've messed with the wrong person—you've kicked an iron plate."
+      },
+      {
+        "time": "00:40",
+        "zh": "你方以为的娱乐至上是每个人在网上装猫，彼此一起喵喵叫；实际上是大家在网上C语言狂飙。社会心理学家Owen Goffman把人的行为分为两类：一类是前台行为，一类是后台行为。前台行为是我自己主动做出的行为。在娱乐至上的这个氛围里，果壳宇宙里的那个王者，他的前台行为是脱离自己的真实社会责任的。",
+        "en": "Your side imagines entertainment-obsessed culture as everyone pretending to be cats online, meowing together; but in reality, it's everyone unleashing a storm of C-language (cursing) online. Social psychologist Erving Goffman divides human behavior into two categories: front-stage behavior and back-stage behavior. Front-stage behavior is what I actively choose to do. In this entertainment-obsessed atmosphere, the king of the nutshell universe—his front-stage behavior is detached from his real social responsibilities."
+      },
+      {
+        "time": "01:03",
+        "zh": "在网上打游戏的时候，骂人的那是我吗？那不是，那是亚瑟。反正你找不到现实中我王春生是谁。做到现实里，我好好交流，我还是一个温暖纯亮的人。可是一旦我被骂了，那生气的是亚瑟吗？他又不会有什么反应。哥们是真舍弃，红温了都，那我一定要骂回去。",
+        "en": "When playing games online, is the one cursing me? No, that's Arthur. Anyway, you can't find who Wang Chunsheng is in reality. In real life, I communicate well and remain a warm and pure person. But once I get cursed at, is it Arthur who gets angry? He wouldn't react. Bro is truly abandoned—even red-hot with rage—so I must curse back."
+      },
+      {
+        "time": "01:20",
+        "zh": "当娱乐至上这种冒犯性的言论或者很多梗出现的时候，我会觉得被冒犯，而后台的行为也因此被激活。我们彼此不断地拿逗猫棒挑逗彼此脆弱的神经的时候，却不允许其他人把逗猫棒举到自己面前。这才是娱乐至上培养成的那种自我中心化人格的取向。",
+        "en": "When offensive remarks or many memes emerge under entertainment-obsessed culture, I feel offended, and back-stage behavior is thus activated. We constantly tease each other's fragile nerves with cat teasers, yet we don't allow others to hold the cat teaser in front of us. This is exactly the self-centered personality orientation cultivated by entertainment-obsessed culture."
+      },
+      {
+        "time": "01:40",
+        "zh": "正常的人，那些需要他这个认可的人，他们只有两条路：一条是离开这个场，另一条是加入这种狂欢，用梗彼此挑逗脆弱的神经。可是轻挑的武器就意味着它一定是一个轻挑的铠甲。你以为自己在娱乐的包裹下无坚不摧，可是那些本能的反应，就像女方在那个二辩陈词的时候突然问我方，女方甚至女的都没上来，是一样的。",
+        "en": "Normal people, those who need his approval, have only two paths: one is to leave this arena, the other is to join the carnival, using memes to tease each other's fragile nerves. But a frivolous weapon means it must also be a frivolous armor. You think you're invulnerable wrapped in entertainment, but those instinctive reactions—just like when the opposing side suddenly asked our side during the second debater's speech, even before the female debater had come up—are the same."
+      },
+      {
+        "time": "02:04",
+        "zh": "你也在用梗回击。暴躁这件事情，从来不会在娱乐至上中消解，而是因为娱乐，把我们的自我培养得更加壮大，而更加地沉沦。谢谢。",
+        "en": "You're also fighting back with memes. Irritability never dissolves in entertainment-obsessed culture; rather, because of entertainment, our ego is cultivated to be even more inflated and further sunk. Thank you."
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "果壳宇宙",
+          "en": "nutshell universe"
+        },
+        "body": "化用莎士比亚《哈姆雷特》中“即使把我关在果壳里，我也会觉得自己是无限空间的之王”，庞颖反用其意，讽刺自我膨胀者将狭小空间误认为无限疆域。",
+        "bodyEn": "An allusion to Shakespeare's Hamlet: 'I could be bounded in a nutshell and count myself a king of infinite space.' Pang Ying inverts it to satirize the self-inflated who mistake a narrow space for an infinite domain."
+      },
+      {
+        "term": {
+          "zh": "前台行为/后台行为",
+          "en": "front-stage/back-stage behavior"
+        },
+        "body": "戈夫曼的拟剧论概念，前台是表演性自我，后台是放松或本能的自我。庞颖用此说明网络娱乐中的责任逃避与情绪失控。",
+        "bodyEn": "Erving Goffman's dramaturgical concepts: front stage is the performed self, back stage is the relaxed or instinctive self. Pang Ying uses this to explain responsibility evasion and emotional outbursts in online entertainment."
+      },
+      {
+        "term": {
+          "zh": "C语言",
+          "en": "C-language"
+        },
+        "body": "网络谐音梗，指用粗口骂人（“C语言”与“草”谐音），翻译时保留字面并加注。",
+        "bodyEn": "Internet homophonic meme referring to cursing (C-language sounds like a profanity in Chinese). The translation keeps the literal term with a gloss."
+      },
+      {
+        "term": {
+          "zh": "逗猫棒",
+          "en": "cat teaser"
+        },
+        "body": "比喻用梗挑逗他人情绪的行为，与开头“电子宠物”意象呼应。",
+        "bodyEn": "A metaphor for teasing others' emotions with memes, echoing the 'electronic pet' imagery at the beginning."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "说者无心，听者有意",
+        "en": "The speaker means no harm, but the listener takes it to heart.",
+        "note": "成语，强调言者无意而听者敏感。",
+        "noteEn": "An idiom highlighting the gap between speaker's intent and listener's sensitivity."
+      },
+      {
+        "zh": "惹了我，你算是踢到铁板了",
+        "en": "You've messed with the wrong person—you've kicked an iron plate.",
+        "note": "口语化威胁，表现被冒犯后的激烈反应。",
+        "noteEn": "Colloquial threat showing intense reaction to offense."
+      },
+      {
+        "zh": "轻挑的武器就意味着它一定是一个轻挑的铠甲",
+        "en": "A frivolous weapon means it must also be a frivolous armor.",
+        "note": "比喻娱乐化攻击与防御的脆弱性。",
+        "noteEn": "Metaphor for the fragility of entertainment-based attack and defense."
+      },
+      {
+        "zh": "暴躁这件事情，从来不会在娱乐至上中消解",
+        "en": "Irritability never dissolves in entertainment-obsessed culture.",
+        "note": "核心论点，反驳娱乐能缓解情绪的观点。",
+        "noteEn": "Core argument refuting the idea that entertainment relieves emotions."
+      }
+    ],
+    "takeaways": [
+      "注意戈夫曼拟剧论在论证中的具体运用：前台责任逃避与后台情绪激活的对比。",
+      "学习如何用比喻（果壳宇宙、逗猫棒、铠甲武器）增强论证的形象性和力度。",
+      "体会口语化表达（如“红温了”“踢到铁板”）在辩论中的现场效果与翻译难点。"
+    ],
+    "takeawaysEn": [
+      "Observe how Goffman's dramaturgical theory is applied: the contrast between front-stage responsibility evasion and back-stage emotional activation.",
+      "Learn how metaphors (nutshell universe, cat teaser, armor and weapon) enhance the vividness and force of argumentation.",
+      "Appreciate the live effect and translation challenges of colloquial expressions (e.g., 'red-hot with rage,' 'kicked an iron plate')."
     ]
   },
   {

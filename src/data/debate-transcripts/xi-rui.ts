@@ -1955,6 +1955,412 @@ export const xiRuiTranscripts: DebateTranscript[] = [
     ]
   },
   {
+    "slug": "2023-xi-best-first",
+    "year": 2023,
+    "title": {
+      "zh": "最强一辩的接质",
+      "en": "The Strongest First Debater's Cross-Examination"
+    },
+    "topic": {
+      "zh": "爱情是否是人类的必需品",
+      "en": "Is love a necessity for humanity?"
+    },
+    "event": {
+      "zh": "2023 新国辩决赛",
+      "en": "2023 New National Debate Championship Final"
+    },
+    "side": {
+      "zh": "质询",
+      "en": "Cross-Examination"
+    },
+    "speaker": {
+      "zh": "席瑞",
+      "en": "Xi Rui"
+    },
+    "duration": "06:07",
+    "videoUrl": "https://www.bilibili.com/video/BV1ET41127E1",
+    "videoLabel": "Bilibili · BV1ET41127E1",
+    "summary": "席瑞在质询中通过类比粮食与爱情，追问对方是否救济没有爱情的人，指出爱情作为概念对人类群体的作用，并反驳对方将爱情视为必需品的论证。",
+    "summaryEn": "Xi Rui cross-examines the opposing debater by comparing food and love, asking whether they would help those without love, and argues that love functions as a concept for humanity, refuting the claim that love is a necessity.",
+    "tags": [
+      "辩论",
+      "席瑞",
+      "双语",
+      "2023"
+    ],
+    "segments": [
+      {
+        "time": "00:00",
+        "zh": "对方辩友，你好，你觉得粮食是人类的必需品吗？粮食吗，我觉得是的。可以，是的。那你怎么看待没有粮食的人呢？没有粮食，没有粮食，你是说粮食，确认一下不是粮食是粮食，吃的那个粮食，对，不是，他是那个人的，他没有他就活不下去，对啊。然后呢，你是说怎么评价吗？没有粮食很惨。那我们怎么做呢？对我们要施予帮助。",
+        "en": "Hello, opposing debater. Do you think food is a necessity for humanity? Food? I think yes. Okay, yes. Then how do you view people without food? Without food, without food—you mean food, confirm it's food, the food you eat, yes. Not that, it's that person's, without it they can't survive, right. And then? You mean how to evaluate? It's miserable without food. So what do we do? We should provide help."
+      },
+      {
+        "time": "00:30",
+        "zh": "那既然爱情也是必需品，那对于没有爱情的人你打算怎么做呢？不一样，我方觉得不同的必需品作用于人类的群体的路径是不一样的。你的那个粮食它是物质上面需求，但我方觉得爱情作用的方式不在于一段又一段的恋爱关系，而在于它为人类群体提供了一种路径，叫证明自己尊严存在的路径。所以作用的方式是不同的。",
+        "en": "Since love is also a necessity, what do you plan to do for people without love? It's different. We believe different necessities act on humanity through different paths. Your food is a material need, but we believe love's way of acting is not through one romantic relationship after another, but that it provides humanity with a path—a path to prove one's dignity exists. So the way it acts is different."
+      },
+      {
+        "time": "00:52",
+        "zh": "我没听懂。所以没有爱情的人到底打算对他怎么办呢？不是，因为我方的视角从来不在于每个个体是不是都拥有爱情，而在于爱情这个概念被建构之后，它这个路径就已经产生，它就已经立在那里。即便有些个体它没有爱情，不妨碍它对人类群体的作用。所以在我也是人类，我没有必需品，你不打算管我对不对？我发现说得非常清楚，因为即便你现在没有走入一段恋爱关系，但你依然相信这个爱情的这个概念，那它就对你产生作用。因为你理解人与人之间是可以产生无条件的情绪，那它就已经成为了你的必需品。",
+        "en": "I don't understand. So what exactly do you plan to do for people without love? No, because our perspective is never about whether every individual possesses love, but that once the concept of love is constructed, this path has already emerged, it's already standing there. Even if some individuals don't have love, it doesn't hinder its effect on humanity. So I am also human, I don't have a necessity, you don't plan to care about me, right? I think I've said it very clearly: even if you haven't entered a romantic relationship now, you still believe in the concept of love, so it has an effect on you. Because you understand that unconditional emotions can arise between people, then it has already become your necessity."
+      },
+      {
+        "time": "01:30",
+        "zh": "所以对方辩友不打算管我，对不对？世界上有哪一个必需品是我们人类的个体有一个没有了，然后其他人是不会去救济它的？能举例吗？都没有。我刚说得非常清楚了，比如说只要你每一个人，大家可能都没有走入一段关系，但每个人对于爱情的那个想象是同样有作用的。这是其一。其二是我们大家都需要哲学，但有没有一些人他就完全不懂呢？这能反证出哲学不是人类的必需品吗？或者是意义，也是人类的必需品，但不是每个人都活得有意义吧。",
+        "en": "So the opposing debater doesn't plan to care about me, right? Is there any necessity in the world where if one individual lacks it, others won't provide relief? Can you give an example? None. I just said it very clearly: for example, as long as every person—everyone may not have entered a relationship, but everyone's imagination of love has the same effect. That's one. Second, we all need philosophy, but are there some people who completely don't understand it? Does that prove philosophy is not a necessity for humanity? Or meaning—it's also a necessity for humanity, but not everyone lives meaningfully, right?"
+      },
+      {
+        "time": "01:59",
+        "zh": "如果大家不懂哲学，你应该会努力去教大家，可是有人如果他不选择爱情，你会努力让他进入爱情吗？都没有。我刚说得非常清楚，我会让你相信爱情这件事情是存在的，但走入这种关系不是我作用的方式。但是你会让他感受爱情吗？你明明那么相信他的存在，那么认可他，可是当别人说我没有爱情的时候，你就说哎呀不用去不用去，你方态度好矛盾哦。我态度是这样的：如果有一个人，他觉得这事实上没有任何一个无条件的情感是存在的，会积极地去告诉他，世间是有温馨的，是存在这种无条件的情感，我会做这个说服的动作。",
+        "en": "If people don't understand philosophy, you should try to teach them, but if someone doesn't choose love, will you try to make them enter love? None. I just said it very clearly: I will make you believe that love exists, but entering such a relationship is not my way of acting. But will you let them feel love? You clearly believe in its existence so much, approve of it so much, but when someone says they don't have love, you say oh no need, no need—your attitude is so contradictory. My attitude is this: if someone thinks that in fact no unconditional emotion exists, I will actively tell them that there is warmth in the world, that such unconditional emotion exists. I will do this persuasive action."
+      },
+      {
+        "time": "02:36",
+        "zh": "那我再问一个问题，你觉得他建立了温馨和尊严，对不对？可是别人的爱情给我的爱情戴了绿帽子，他摧毁了我的尊严。他的那个尊严的来源不来自于你在那个关系当中你感受到了什么，而来自于你相信总有那么一个人，即便你这个关系他给你不好的体验，但你仍然相信你会遇到那么一个人，他越无条件地对你，所以他构建了你对这个世界的认知，构建了你对于人类群体的希望。被戴绿帽的人是被构建了人类群体的希望吗？我觉得他很绝望。你只说明了那个人不是对的人，没说明爱情这个概念对他来说就是完全没作用。",
+        "en": "Let me ask another question. You think it builds warmth and dignity, right? But someone else's love cuckolded my love, it destroyed my dignity. The source of that dignity doesn't come from what you felt in that relationship, but from your belief that there is always someone—even if this relationship gives you a bad experience, you still believe you will meet that someone who treats you more unconditionally. So it constructs your cognition of the world, constructs your hope for humanity. Was the cuckolded person constructed with hope for humanity? I think he is very desperate. You only explained that that person is not the right one, not that the concept of love has no effect on him at all."
+      },
+      {
+        "time": "03:17",
+        "zh": "所以如果有人觉得爱情是绝望的，他如堕冰窟，他这个时候心灰意冷，觉得我搞搞事业就好了，宁方这个时候怎么对他说呢？继续相信爱情没关系的。第一，那个人如果给你戴绿帽，我相信你们之间也没产生什么爱情。第二件事情是，你那一个人跟爱情是完全可以割离开来的，因为他作为那个作用的形式是不同的。所以人类的爱情情感可能会有不接受的群体，而宁方也不打算强迫他接受，所以他不是人类的必需品。",
+        "en": "So if someone feels love is desperate, as if fallen into an ice cave, and at this moment is disheartened and thinks 'I'll just focus on my career,' what does your side say to him? Keep believing in love, it's okay. First, if that person cuckolded you, I believe no love was generated between you. Second, that person and love can be completely separated, because the form of its action is different. So human love emotion may have groups that don't accept it, and your side doesn't plan to force them to accept it, so it is not a necessity for humanity."
+      },
+      {
+        "time": "03:48",
+        "zh": "第二件事情，宁方讲爱情维系共同体讲得太模糊了，具体讲讲吧。因为我方觉得爱情的本质是无条件性，而我们人类往往是什么？是擅长区分跟标签彼此的。所以只有这种无条件性才可以穿越跟突破这一个一个我们人为设置的条件。我方觉得这是根本性力量。还是很抽象。比如说罗密欧与朱丽叶，他们就有那个家族的番礼是在的，他们有这种我们人为去定义的，你就不允许接触。但唯有爱情，他告诉你没有任何东西可以定义，没有任何东西可以阻挡，所以他才有那个勇气去穿透这一切又一切的阻碍。",
+        "en": "Second, your side's claim that love maintains community is too vague. Be specific. Because we believe the essence of love is unconditionality, and what are humans often like? We are good at distinguishing and labeling each other. So only this unconditionality can traverse and break through these man-made conditions one by one. We believe this is a fundamental force. Still very abstract. For example, Romeo and Juliet had that family feud, they had this man-made definition that you are not allowed to contact. But only love tells you that nothing can define, nothing can block, so it gives the courage to penetrate all these obstacles."
+      },
+      {
+        "time": "04:26",
+        "zh": "听起来一点也不像必需品。那再往上讲，就是您方觉得，就是一个东西，它可以不是人人皆有，甚至很少人都有，毕竟您方的爱情标准也蛮高的，对吧？但它也是必需品，哪怕很少人拥有，但它也是必需品，你同意吗？你说的拥有紫色的事情是恋爱关系吗？我方觉得每一个人都会拥有对于爱情这个概念的想象，是如社会建构的，所以他还是每个人都拥有。这是你一方只带那个对象不对。如果你觉得他对人类有价值，那他就是必需品的话，那我问你酒是不是必需品？",
+        "en": "It doesn't sound like a necessity at all. Let's go further: your side believes that something can be not possessed by everyone, even possessed by very few—after all, your standard for love is quite high, right? But it is still a necessity, even if few possess it, it is still a necessity. Do you agree? When you say possessing purple things, do you mean romantic relationships? We believe everyone possesses the imagination of the concept of love, as socially constructed, so it is still possessed by everyone. This is where your side's object is wrong. If you think that as long as it has value for humanity, it is a necessity, then I ask you: is alcohol a necessity?"
+      },
+      {
+        "time": "04:59",
+        "zh": "酒可以确认人类这个群体的存在吗？你这类比不太对吧。哇，多少的先贤从酒中悟到，李白斗酒十百天，他的文化价值，他的心灵价值，酒是不是必需品？不是，你只是说酒这件事情它可以带来那些功利性的事情，但这跟我方所说的那一个，它可以构建你对于人类这个群体的凝聚，可以构建你对人类这个群体的尊严，我方不懂得可类。九文化也可以凝聚人类啊。你说的事情是在那个关系，人与人之间的那个，在具体微观情况当中的那个关系，但我方说的事情是在整体人类群体，在历史脉络洪流当中，我们是怎么确认彼此的存在，这层次应该不一样吧。",
+        "en": "Can alcohol confirm the existence of humanity as a group? Your analogy is not quite right. Wow, how many sages have realized from alcohol—Li Bai with a hundred poems from a gallon of wine—its cultural value, its spiritual value. Is alcohol a necessity? No, you're only saying that alcohol can bring those utilitarian things, but that's not the same as what we're saying: it can construct your cohesion towards humanity, construct your dignity towards humanity. We don't understand the analogy. Wine culture can also unite humanity. What you're talking about is that relationship between people, in specific micro-situations, but what we're talking about is in the overall human group, in the torrent of historical context, how we confirm each other's existence. The levels should be different, right?"
+      },
+      {
+        "time": "05:41",
+        "zh": "可是文化网格它本来就是各个要素紧密相连的，有诗有酒有风有花，请问出什么东西都是人类的必需品吗？我方没有举证这些事情不是必需品啊。如果那个他来到了我方所说的那一种确认人与人间关系的那个维度，那我觉得我方可以坦然承认他也可以是一种必需品。但你方要举证，至少你方所提的那些我方不认为是。你见到了，对方辩友虚无看法论证根本就证不出他是必需品。谢谢各位。",
+        "en": "But the cultural network is inherently closely connected with various elements—poetry, wine, wind, flowers. Are all these things necessities for humanity? We haven't argued that these things are not necessities. If it reaches the dimension we mentioned of confirming human relationships, then I think we can frankly admit it can also be a necessity. But your side must prove it; at least those you mentioned, we don't think so. You see, the opposing debater's nihilistic argument simply cannot prove it is a necessity. Thank you, everyone."
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "接质",
+          "en": "Cross-Examination"
+        },
+        "body": "辩论赛中的质询环节，一方提问，另一方回答。",
+        "bodyEn": "In debate, a cross-examination segment where one side asks questions and the other responds."
+      },
+      {
+        "term": {
+          "zh": "罗密欧与朱丽叶",
+          "en": "Romeo and Juliet"
+        },
+        "body": "莎士比亚悲剧，常被用来象征突破家族等社会障碍的爱情。",
+        "bodyEn": "Shakespeare's tragedy, often used to symbolize love that breaks through social barriers like family feuds."
+      },
+      {
+        "term": {
+          "zh": "李白斗酒十百天",
+          "en": "Li Bai's hundred poems from a gallon of wine"
+        },
+        "body": "化用杜甫《饮中八仙歌》'李白斗酒诗百篇'，指李白饮酒后诗兴大发。",
+        "bodyEn": "An allusion to Du Fu's poem 'Li Bai writes a hundred poems after a gallon of wine,' referring to Li Bai's poetic inspiration after drinking."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "粮食是人类的必需品吗？",
+        "en": "Is food a necessity for humanity?",
+        "note": "类比论证的起点",
+        "noteEn": "Starting point of analogical argument"
+      },
+      {
+        "zh": "爱情的本质是无条件性",
+        "en": "The essence of love is unconditionality",
+        "note": "核心论点",
+        "noteEn": "Core argument"
+      },
+      {
+        "zh": "被戴绿帽的人是被构建了人类群体的希望吗？",
+        "en": "Was the cuckolded person constructed with hope for humanity?",
+        "note": "归谬反问",
+        "noteEn": "Rhetorical question by reductio ad absurdum"
+      },
+      {
+        "zh": "酒是不是必需品？",
+        "en": "Is alcohol a necessity?",
+        "note": "反例质疑",
+        "noteEn": "Counterexample challenge"
+      }
+    ],
+    "takeaways": [
+      "学习如何用类比（粮食）引出对方逻辑矛盾。",
+      "注意质询中追问具体措施（如何帮助没有爱情的人）。",
+      "理解如何用概念建构回应个体缺失的质疑。"
+    ],
+    "takeawaysEn": [
+      "Learn how to use analogies (food) to expose logical contradictions.",
+      "Pay attention to pressing for specific measures (how to help those without love).",
+      "Understand how to respond to the challenge of individual lack with concept construction."
+    ]
+  },
+  {
+    "slug": "2023-xi-gen-z",
+    "year": 2023,
+    "title": {
+      "zh": "00后改变了职场吗",
+      "en": "Have the Post-00s Changed the Workplace?"
+    },
+    "topic": {
+      "zh": "00后是否改变了职场",
+      "en": "Whether the post-00s generation has changed the workplace"
+    },
+    "event": {
+      "zh": "华语辩论赛",
+      "en": "Chinese Debate Competition"
+    },
+    "side": {
+      "zh": "陈词（正方）",
+      "en": "Constructive Speech (Affirmative)"
+    },
+    "speaker": {
+      "zh": "席瑞",
+      "en": "Xi Rui"
+    },
+    "duration": "04:26",
+    "videoUrl": "https://www.bilibili.com/video/BV1vz4y1H7Vb",
+    "videoLabel": "Bilibili · BV1vz4y1H7Vb",
+    "summary": "席瑞作为正方二辩陈词，反驳反方观点，指出00后通过具体事件（如拼多多员工猝死、面试怼HR、离职信）改变了职场规则和行为，强调改变是水滴石穿的渗透，并以历史青年为例论证00后正在改变世界和职场。",
+    "summaryEn": "Xi Rui, as the second affirmative speaker, rebuts the negative side, arguing that the post-00s generation has changed workplace rules and behaviors through specific incidents (e.g., the Pinduoduo employee's death, confronting HR in interviews, resignation letters). He emphasizes that change is a gradual process and cites historical youth examples to argue that the post-00s are changing the world and the workplace.",
+    "tags": [
+      "辩论",
+      "席瑞",
+      "双语",
+      "2023",
+      "00后是否改变了职场"
+    ],
+    "segments": [
+      {
+        "time": "00:23",
+        "zh": "首先，我们想要跟反方说的一件事情是：90后改变职场、80后改变职场和00后改变了职场，并不冲突。我们可以一起改变职场。然后反方一直在强调一件事情是：现在我们要保护00后，他们要保守，然后等他们90后、80后30岁40岁时候再去改变。那不就跟你妈妈这18岁时候不让你出的线，让20岁时候你突然抱孙子，有什么区别呢？这是第一。",
+        "en": "First, we want to say to the negative side: the post-90s changing the workplace, the post-80s changing the workplace, and the post-00s changing the workplace are not in conflict. We can change the workplace together. Then the negative side keeps emphasizing one thing: now we need to protect the post-00s, they should be conservative, and wait until they are post-90s, post-80s, 30 or 40 years old to change. Isn't that like your mother not letting you go out at 18, and then suddenly wanting a grandchild at 20? What's the difference? That's the first point."
+      },
+      {
+        "time": "00:47",
+        "zh": "第二，反方一直在要事实。那好，在这里我要重申一下我方观点：00后改变了职场。那么今天我要讨论的只有三件事：00后改变了职场的什么事实？00后改变了职场的规则。内卷大厂拼多多，最开始是996、007，为什么现在变成了加班需要申请？因为一个22岁的女生死在了凌晨一点下班的路上。二十二岁呀，花儿一样的年纪。没有人愿意加班工作，没有人愿意工作到猝死，甚至这位女生会发朋友圈歌颂公司，她说我未多多守边疆。但是她用她的生命改变了这个职场的规则，这个职场不再因为她而加班了。",
+        "en": "Second, the negative side keeps asking for facts. Alright, here I will reiterate our position: the post-00s have changed the workplace. So today I will discuss only three things: what facts show that the post-00s changed the workplace? The post-00s changed workplace rules. In the involution of big companies like Pinduoduo, initially there was 996 and 007. Why has it now become that overtime requires application? Because a 22-year-old girl died on her way home from work at 1 a.m. Twenty-two years old, a flower-like age. No one is willing to work overtime, no one is willing to work to death, and even this girl would post on WeChat Moments praising the company. She said, 'I guard the frontier for Pinduoduo.' But she used her life to change the rules of this workplace. This workplace no longer requires overtime because of her."
+      },
+      {
+        "time": "01:51",
+        "zh": "这不是个例。字节和心脏只能有一个跳动，这也不只是流传在00后口口相传中的一句口号，它也是我们对于它的一个反抗。有些时候甚至不需要付出生命，用口号也可以改变职场的规则。甚至我们都没有从主观上想要改变，客观上却造成了改变规则的结果。不仅仅改变了规则，实际上还会改变职场的行为。我们都会看见，实际上网上经常流传一些热搜，说00后在面试的时候努力地为自己争取权益，00后在面试的时候去怒怼HR。他作为00后，在面试的时候怼了HR；我作为00后，在面试的时候怼了HR。等你进入职场的时候，你作为00后，HR会不会稍稍地那么和颜悦色一下？他的职场行为被改变了。",
+        "en": "This is not an isolated case. 'ByteDance and your heart can only have one beating' is not just a slogan circulated among the post-00s; it is also our resistance. Sometimes it doesn't even require sacrificing life; slogans can also change workplace rules. Even when we don't subjectively intend to change, objectively it results in changing the rules. Not only rules, but actual workplace behaviors are changed. We all see that trending topics often circulate online about post-00s striving for their rights in interviews, or confronting HR in interviews. He, as a post-00s, confronted HR in an interview; I, as a post-00s, confronted HR in an interview. When you enter the workplace as a post-00s, will HR be a little more amiable? Their workplace behavior has been changed."
+      },
+      {
+        "time": "02:50",
+        "zh": "还有一封离职信特别特别网红，他说老板凶我，我就要辞职。那么试问，这位老板下次再凶别人的时候，会不会想起这位00后的这句话？他的态度会不会和缓一点？甚至他以后就不再凶这个人了。我们要知道，改变从来都不是一蹴而就的巨变，往往也是水滴石穿的渗透。均可见，嘉兴南湖之上，那一艘小小的红船在百年之后已经成长成了微微巨轮改变了世界。红船之上坐的是二十出头的年轻人。均可见天安门广场之上手摇红旗的也是二十岁出头的年轻人，他们拉开了五四运动的帷幕。",
+        "en": "There is also a very viral resignation letter: he said, 'If the boss yells at me, I will resign.' So, will this boss think of this post-00s's words the next time he yells at someone? Will his attitude soften a bit? Or even stop yelling at this person altogether? We must know that change is never a sudden huge transformation; it is often a gradual, water-dripping-through-stone infiltration. It is evident that on the South Lake in Jiaxing, that small red boat has grown into a giant ship over a century and changed the world. On that red boat sat young people in their early twenties. It is also evident that on Tiananmen Square, those waving red flags were also young people in their early twenties; they opened the curtain of the May Fourth Movement."
+      },
+      {
+        "time": "03:40",
+        "zh": "红旗叫我农奴己，黑手高悬霸主编。未有牺牲多壮志，赶叫日月唤新天。唤新天的就是这二十岁出头的00后啊，他们改变了世界。凭什么今天你告诉我，二十出头的00后，反方却看不见他们改变了职场？甚至有些时候，00后改变职场的时候，都不用那一页写满了字的离职信；00后改变职场的时候，往往用一张白纸就够了。",
+        "en": "The red flag calls me to rise as a slave, the black hand hangs high the tyrant's whip. Without sacrifice, there is no great ambition; we dare to call the sun and moon to renew the sky. The ones who renew the sky are these post-00s in their early twenties; they have changed the world. Why then do you tell me today that the negative side cannot see that the post-00s in their early twenties have changed the workplace? Sometimes, when the post-00s change the workplace, they don't even need a resignation letter filled with words; often, a blank sheet of paper is enough."
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "水滴石穿",
+          "en": "Water dripping through stone"
+        },
+        "body": "席瑞用此成语强调改变是渐进渗透的过程，而非一蹴而就，以此反驳反方要求立即巨变的观点。",
+        "bodyEn": "Xi Rui uses this idiom to emphasize that change is a gradual, permeating process rather than an instant transformation, rebutting the negative side's demand for immediate drastic change."
+      },
+      {
+        "term": {
+          "zh": "红船",
+          "en": "Red Boat"
+        },
+        "body": "指中共一大在嘉兴南湖召开的会议，象征中国共产党的诞生，席瑞以此类比00后改变世界的潜力。",
+        "bodyEn": "Refers to the First National Congress of the Chinese Communist Party held on a boat on South Lake in Jiaxing, symbolizing the birth of the Party. Xi Rui uses it as an analogy for the potential of the post-00s to change the world."
+      },
+      {
+        "term": {
+          "zh": "五四运动",
+          "en": "May Fourth Movement"
+        },
+        "body": "1919年由青年学生发起的爱国运动，席瑞引用此历史事件论证青年改变世界的力量。",
+        "bodyEn": "A patriotic movement initiated by young students in 1919. Xi Rui cites this historical event to argue for the power of youth to change the world."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "00后改变了职场",
+        "en": "The post-00s have changed the workplace",
+        "note": "核心论点，反复强调。",
+        "noteEn": "Core argument, repeatedly emphasized."
+      },
+      {
+        "zh": "改变从来都不是一蹴而就的巨变，往往也是水滴石穿的渗透",
+        "en": "Change is never a sudden huge transformation; it is often a gradual, water-dripping-through-stone infiltration",
+        "note": "强调改变的渐进性。",
+        "noteEn": "Emphasizes the gradual nature of change."
+      },
+      {
+        "zh": "用一张白纸就够了",
+        "en": "A blank sheet of paper is enough",
+        "note": "比喻00后改变职场的方式简单而有力。",
+        "noteEn": "Metaphor for the simple yet powerful way the post-00s change the workplace."
+      }
+    ],
+    "takeaways": [
+      "学习如何用具体事例（如拼多多事件）支撑论点。",
+      "注意反驳对方观点时的逻辑衔接（如“并不冲突”）。",
+      "积累历史典故（红船、五四运动）以增强论证力度。"
+    ],
+    "takeawaysEn": [
+      "Learn how to support arguments with specific examples (e.g., the Pinduoduo incident).",
+      "Pay attention to logical transitions when rebutting opposing views (e.g., 'not in conflict').",
+      "Accumulate historical allusions (Red Boat, May Fourth Movement) to strengthen arguments."
+    ]
+  },
+  {
+    "slug": "2023-xi-highlight-6",
+    "year": 2023,
+    "title": {
+      "zh": "席瑞结辩高燃名场面",
+      "en": "Xi Rui's Fiery Closing Statement"
+    },
+    "topic": {
+      "zh": "坚持与放下：进步主义的反思",
+      "en": "Persistence and Letting Go: Reflections on Progressivism"
+    },
+    "event": {
+      "zh": "华语辩论赛",
+      "en": "Chinese Debate Competition"
+    },
+    "side": {
+      "zh": "结辩",
+      "en": "Closing Statement"
+    },
+    "speaker": {
+      "zh": "席瑞",
+      "en": "Xi Rui"
+    },
+    "duration": "03:22",
+    "videoUrl": "https://www.bilibili.com/video/BV157an6PExp",
+    "videoLabel": "Bilibili · BV157an6PExp",
+    "summary": "席瑞在结辩中反思进步主义，认为优秀者更需学习“不坚持”的生活智慧，通过苏轼《赤壁赋》和《桃花源记》的隐喻，倡导从执着追求转向豁然开朗的境界。",
+    "summaryEn": "In his closing statement, Xi Rui reflects on progressivism, arguing that high achievers need to learn the wisdom of 'not persisting.' Using metaphors from Su Shi's 'Red Cliff' and 'Peach Blossom Spring,' he advocates shifting from obsessive pursuit to a state of sudden enlightenment.",
+    "tags": [
+      "辩论",
+      "席瑞",
+      "双语",
+      "2023",
+      "坚持与放下",
+      "进步主义的反思"
+    ],
+    "segments": [
+      {
+        "time": "00:09",
+        "zh": "很潇洒，对不对？这个指在我的辩论生涯里面思过无数次。我没有一次结辩是提前准备的，也没有一次结辩看过自己记录的东西。我不是说我很厉害，是因为我们坚持的东西不同。你以为这个动作对于我来说是放弃吗？我在坚持什么？有人竞技辩论坚持赢，我坚持精彩和内容输出。我们坚持的标准不同，所以不用赞用我很潇洒。我很潇洒，我们都有自己想要的东西，而且我特别清楚我怎么实现我想要的东西，这是我的优点。",
+        "en": "Very cool, right? I've thought about this gesture countless times in my debate career. I've never prepared a closing statement in advance, nor have I ever looked at my notes during one. I'm not saying I'm amazing; it's because what we persist in is different. Do you think this gesture means giving up? What am I persisting in? Some persist in winning competitive debates; I persist in brilliance and content output. Our standards of persistence differ, so you don't need to praise me as cool. I am cool—we all have what we want, and I know exactly how to achieve it. That's my strength."
+      },
+      {
+        "time": "00:31",
+        "zh": "我从小被训练起来的语境就是一种进步主义的观念。我要不断努力。我昨天看到陈静岳说那个话的时候，我也哭啊，对吧？只要我做个努力，我能打断你们所有人。那一年不行两年，两年不行三年。我的焦虑一样的。每年来打表演赛的时候，我在想，我今年能不能比去年更强，比去年更好。熟悉我的朋友一定知道，我是一个特别努力奋进一步步往前走的人。我会为了自己一句话没有说好回去自责很久。",
+        "en": "The context I was trained in from childhood was a progressivist mindset. I must keep striving. When I saw Chen Jingyue's words yesterday, I cried too, right? As long as I make an effort, I can interrupt all of you. If not this year, then two years; if not two years, then three. My anxiety is the same. Every year when I come to exhibition debates, I wonder: can I be stronger this year than last year, better than last year? Friends who know me well must know that I am someone who strives exceptionally hard and moves forward step by step. I would blame myself for a long time if I didn't say a sentence well."
+      },
+      {
+        "time": "01:07",
+        "zh": "可是去年因为一些事情，我的工作出现了一个职业发展的中断。那个时候我非常焦虑。对于这种优绩主义，对于这种更好生活，我焦虑到每天睡不着觉。我要怎么办呢？然后那个时候，我正好刷到一则很火的视频，就是大家看到了那个“一川烟草，满城风絮，梅子黄时雨”。我的朋友发了一封那个微信慰问我说，我想知道那个时候的心机你还有吗？其实那不是去年的辩论，那是19年的辩论，三年前。",
+        "en": "But last year, due to some events, my career development was interrupted. At that time, I was extremely anxious. About this meritocracy, about this better life, I was so anxious that I couldn't sleep every day. What should I do? Then at that time, I happened to come across a very popular video—the one everyone saw, 'a river of tobacco, a city of catkins, plums yellowing in the rain.' A friend sent me a WeChat message asking, 'I want to know, do you still have that drive from back then?' Actually, that wasn't last year's debate; it was the 2019 debate, three years ago."
+      },
+      {
+        "time": "01:41",
+        "zh": "我去年到现在这半年，很多人都没看到我。我在干嘛呢？我回答一个非常荒谬的事情：我在努力地过一种不那么坚持的生活。这个是我要学习的。我觉得很多优秀的人可能要学习的，恰恰不是坚持。那个他太懂了，怎么要通过最小的成本，怎么要通过训练、通过努力，获得一个大的收益，获得更好的名声，获得更好的财富。我要学习的是后者。",
+        "en": "From last year to now, over these six months, many people haven't seen me. What was I doing? I answer with something very absurd: I am striving to live a life that is less about persistence. This is what I need to learn. I think many outstanding people might need to learn precisely not persistence. They understand too well how to use minimal cost, how through training and effort to gain large returns, better reputation, better wealth. What I need to learn is the latter."
+      },
+      {
+        "time": "02:05",
+        "zh": "所以在前面，前不久备课的时候，我觉得我还挺幸运的。我看到了苏轼的《赤壁赋》，里面讲说：“惟江上之清风，与山间之明月，耳得之而为声，目遇之而成色，取之不尽，用之不竭，是造物者之无尽藏也。”我当时看到那个我就在想，我其实很幸运，因为我有很多文学时刻。然后我遇见它的时候，我很早就能记住很多东西。但是我觉得我好遗憾，因为我还是要走好多好多弯路，然后要在痛苦和眼泪当中，最后才能看到风景，最后才能看到风景。",
+        "en": "So earlier, when preparing recently, I felt quite lucky. I saw Su Shi's 'Red Cliff Ode,' which says: 'Only the clear breeze on the river and the bright moon in the mountains—the ear receives them as sound, the eye encounters them as color; they are inexhaustible and inexhaustible, the endless treasure of the Creator.' When I saw that, I thought: I am actually very lucky because I have many literary moments. When I encountered it, I could remember many things early on. But I feel so regretful because I still have to take many, many detours, and only after pain and tears can I finally see the scenery, finally see the scenery."
+      },
+      {
+        "time": "02:42",
+        "zh": "我最后想跟各位分享一下，就是《桃花源记》。每个人都来找自己的桃花源。桃花源里面有两条路。第一条是愚人之路，“望路之远近”，走着走着，进了桃花源，叫“豁然开朗”。还有一条路是他出来之后要“处处志之”，但是第二次进去的时候就是“遂失此路”，进不去，“不复得路”。两条路，一念之间其实是同一条。我觉得对于我经验的成长来说，我要学会怎么从问津者之路走向愚人之路。",
+        "en": "Finally, I want to share with you 'The Peach Blossom Spring.' Everyone seeks their own peach blossom spring. There are two paths in the peach blossom spring. The first is the path of the fool: 'looking at the distance of the road,' walking on, entering the peach blossom spring, called 'suddenly enlightened.' The other path is that after coming out, he 'marked everywhere,' but the second time he entered, 'he lost the path,' couldn't get in, 'could not find the way again.' Two paths, in a single thought, are actually the same. I think for my experiential growth, I need to learn how to move from the path of the seeker to the path of the fool."
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "进步主义",
+          "en": "Progressivism"
+        },
+        "body": "席瑞将进步主义定义为不断努力、追求更好生活的观念，并反思其带来的焦虑。",
+        "bodyEn": "Xi Rui defines progressivism as the mindset of continuous effort and pursuit of a better life, and reflects on the anxiety it brings."
+      },
+      {
+        "term": {
+          "zh": "优绩主义",
+          "en": "Meritocracy"
+        },
+        "body": "指社会根据个人成就分配资源，席瑞对此感到焦虑，认为需要学习“不坚持”。",
+        "bodyEn": "Refers to a society that allocates resources based on individual achievement; Xi Rui feels anxious about it and believes one needs to learn 'not to persist.'"
+      },
+      {
+        "term": {
+          "zh": "赤壁赋",
+          "en": "Red Cliff Ode"
+        },
+        "body": "苏轼的作品，席瑞引用其中句子表达对自然无尽藏的感受，隐喻放下执着。",
+        "bodyEn": "A work by Su Shi; Xi Rui quotes it to express the feeling of nature's endless treasure, metaphorically advocating letting go of obsession."
+      },
+      {
+        "term": {
+          "zh": "桃花源记",
+          "en": "The Peach Blossom Spring"
+        },
+        "body": "陶渊明的作品，席瑞用两条路比喻两种人生态度：愚人之路和问津者之路。",
+        "bodyEn": "A work by Tao Yuanming; Xi Rui uses two paths as metaphors for two attitudes towards life: the path of the fool and the path of the seeker."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "我坚持精彩和内容输出",
+        "en": "I persist in brilliance and content output",
+        "note": "表明席瑞的辩论价值观，强调内容而非胜负。",
+        "noteEn": "Shows Xi Rui's debate values, emphasizing content over winning."
+      },
+      {
+        "zh": "我在努力地过一种不那么坚持的生活",
+        "en": "I am striving to live a life that is less about persistence",
+        "note": "核心论点，反思过度坚持，倡导放下。",
+        "noteEn": "Core argument, reflecting on over-persistence and advocating letting go."
+      },
+      {
+        "zh": "我要学会怎么从问津者之路走向愚人之路",
+        "en": "I need to learn how to move from the path of the seeker to the path of the fool",
+        "note": "总结性隐喻，表达从执着探索到豁然开朗的转变。",
+        "noteEn": "Concluding metaphor, expressing the shift from obsessive seeking to sudden enlightenment."
+      }
+    ],
+    "takeaways": [
+      "学习重点：理解“进步主义”与“优绩主义”在语境中的含义。",
+      "表达技巧：使用文学典故增强说服力，如《赤壁赋》《桃花源记》。",
+      "论证结构：通过个人经历引出反思，层层递进到哲理总结。"
+    ],
+    "takeawaysEn": [
+      "Learning point: Understand the meanings of 'progressivism' and 'meritocracy' in context.",
+      "Expression technique: Use literary allusions to enhance persuasiveness, such as 'Red Cliff Ode' and 'The Peach Blossom Spring.'",
+      "Argument structure: Lead from personal experience to reflection, progressively building to a philosophical conclusion."
+    ]
+  },
+  {
     "slug": "2023-xi-highlights-1",
     "year": 2023,
     "title": {
@@ -2719,6 +3125,497 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       "Note how personal experience is combined with macro-institutional analysis in a closing statement to enhance persuasiveness.",
       "Appreciate the use of rhetorical questions and live tone in debate, such as 'Who dares?' and 'Right?'.",
       "Accumulate English expressions for social phenomena (involution, distribution system)."
+    ]
+  },
+  {
+    "slug": "2023-xi-judge-1",
+    "year": 2023,
+    "title": {
+      "zh": "2023 新国辩资格赛赛评（一）",
+      "en": "2023 New National Debate Qualification Tournament Commentary (1)"
+    },
+    "topic": {
+      "zh": "成为山还是找到海",
+      "en": "Becoming a Mountain or Finding the Sea"
+    },
+    "event": {
+      "zh": "2023 新国辩资格赛",
+      "en": "2023 New National Debate Qualification Tournament"
+    },
+    "side": {
+      "zh": "评委点评",
+      "en": "Judge's Commentary"
+    },
+    "speaker": {
+      "zh": "席瑞",
+      "en": "Xi Rui"
+    },
+    "duration": "09:32",
+    "videoUrl": "https://www.bilibili.com/video/BV1M34y1c7mA",
+    "videoLabel": "Bilibili · BV1M34y1c7mA",
+    "summary": "席瑞评委认为本场辩论不够精彩，交锋不足。正方将山与海拉平，反方虽做了比较但粗糙。他重点从生命美学角度阐释“成为山”与“找到海”的差异，指出成为山有社会标准但失败概率大，找到海无形而需偶然悟性。他赞赏正方三辩和反方三辩的诠释与比较。",
+    "summaryEn": "Judge Xi Rui finds the debate unexciting due to insufficient clash. The affirmative flattens the distinction between mountain and sea, while the negative makes a rough comparison. He elaborates on the aesthetic difference between 'becoming a mountain' and 'finding the sea': becoming a mountain has social standards but high failure rates, while finding the sea is formless and requires偶然 insight. He praises the third debaters of both sides for their interpretations and comparisons.",
+    "tags": [
+      "辩论",
+      "席瑞",
+      "双语",
+      "2023",
+      "成为山还是找到海"
+    ],
+    "segments": [
+      {
+        "time": "00:01",
+        "zh": "我的绝大多数看法和前面两位评委是一样的。我认为我在这场比赛的唯一不同点是我认为这场比赛并不够精彩。那么我认为不够精彩不是因为不符合我的审美判断，是我认为就一场辩论赛而言它就是正常交锋，它也没交锋起来，我认为这是不应该的。我先说一下我觉得这个题很好，因为我觉得好的题目是往上打和往下打都有空间。这个题第一它是一个诠释题，这是爱吃的请求，这是各种各道理性的，证则 Podcast 传统数学都要做的。",
+        "en": "Most of my views align with the previous two judges. My only difference is that I don't think this match was exciting enough. I don't say this because it fails my aesthetic judgment, but because as a debate, it should have had proper clash, yet it didn't—and that shouldn't happen. Let me first say I think this topic is great, because a good topic allows space for both upward and downward arguments. First, it's an interpretive topic; this is the request of 'love to eat,' and it's what various rationalities, evidence, podcasts, and traditional mathematics all need to do."
+      },
+      {
+        "time": "00:53",
+        "zh": "比较学的本质就是在都是好的价值观里面怎么找到那个更好的，那个才能逼到语言的极限或者是思维的极限，而不是在纯粹对立当中去做一个选择。所以我个人非常喜欢这个题目。那么我们先来说一说正方打了什么呢？我如果正方今天听下来就是一句话：落后了就要挨打，成为更好的自己，你若盛开清风自来，大概就这个意思吧。然后我就感觉正方打完了这个之后，反方打了个什么呢？反方打了一个就是：你要更包容、更多元、多学习，看到世界更多不同的可能性，大概就这个意思。就两句话打了整场。",
+        "en": "The essence of comparative studies is how to find the better among good values—that's what pushes language or thought to its limits, rather than choosing between pure opposites. So I personally really like this topic. Now let's talk about what the affirmative did. If I listen to the affirmative today, it's just one sentence: 'Fall behind, and you'll be beaten; become a better self; if you bloom, the breeze will come.' That's roughly the idea. After the affirmative finished, what did the negative do? The negative argued: 'You need to be more inclusive, more diverse, learn more, and see more possibilities in the world.' That's roughly it. Two sentences carried the whole match."
+      },
+      {
+        "time": "01:33",
+        "zh": "我之所以说这样比赛不够精彩，是我先说一下正方。我说正方采取了一个策略，我不知道是你们有意还是无意之间，正方间所有的策略都是拉平，山和海基本没有区别。你说还有什么？我山就可以有什么，为什么没有呢？山也可以有，横看成岭侧成峰，山也可以多元，山也有经验。不是说了不脏我们吗？那所以重点就落到哪呢？落到了成为和找到上面。所以就变成了正方到最后其实跟山和海无关，所以才会变成了我要成为更好的自己。当然在国家层面上就是我这个国家要自强，自强了之后才能有别人，那个不能指望外界的帮助，基本就是这样的一套论证。",
+        "en": "Why do I say the match wasn't exciting? Let me start with the affirmative. The affirmative adopted a strategy—I don't know if it was intentional or not—but all their strategies were to flatten: mountain and sea are basically no different. What do you say the sea has? The mountain can have it too. Why not? The mountain can also be diverse; 'from the side, a range; from the front, a peak'—the mountain can be diverse and experienced. Didn't they say it doesn't dirty us? So where does the focus fall? It falls on 'becoming' and 'finding.' So it turns out the affirmative ultimately has nothing to do with mountain and sea; that's why it became 'I want to become a better self.' Of course, at the national level, it means my country must become strong, and only after becoming strong can we have others—you can't rely on external help. That's basically the argument."
+      },
+      {
+        "time": "02:14",
+        "zh": "那反方今天对于这件事情，我为什么会落在反方？其实原因很简单，是因为在正方那边，他没有区分山和海，反方是有比较的。虽然这个比较做得不好，而这个比较做得很粗糙，但是他做了比较，他做了区分。不然这道题我听什么呢？这是我的一个朴素的疑惑。所以我觉得我会跟正方商榷这种形式，对不对？能不能够把成为和找到拆和山和海的宾语拆开？就是把动宾结构拆开这么来去分别？我觉得是不对的，我觉得是不对的，因为这个动宾必须连在一起。我有时候会说我的看法。然后第二件事情是我觉得我为什么说反方做得不好呢？正方有一个论点，说我们这个时代还查了个调研数据，大家都很不坚忍，但是大家都很包容。这个点你就不准备反驳了吗？",
+        "en": "As for the negative today, why did I side with the negative? The reason is simple: the affirmative didn't distinguish between mountain and sea, while the negative did make a comparison. Although the comparison was poorly done and rough, they did compare and distinguish. Otherwise, what would I be listening to in this debate? That's my simple confusion. So I would question the affirmative's approach: can you separate 'becoming' and 'finding' from the objects 'mountain' and 'sea'? That is, can you split the verb-object structure to differentiate? I think that's wrong, I think that's wrong, because the verb and object must be connected. Sometimes I'll share my views. The second thing is why I say the negative didn't do well: the affirmative had an argument, citing survey data that in our era people are not very persevering but very tolerant. Aren't you going to rebut this point?"
+      },
+      {
+        "time": "03:07",
+        "zh": "就是你哪怕做到纯辩论在的社会语境里面，我能想到老代里面起码有一百种反驳方式的例子。今天的网络极化，弹幕区里面都可以吵起来，对不对？当然我们弹幕起来算好的，你看一看那种极化的那个状态，互联网的那种撕裂、举报，然后再加上这个地缘政治，你们都这么喜欢探讨国际关系，地缘政治当中的相互撕裂、对立、冲突，哪一点能证明这个世界更包容了？就是都不给经验叙述的，就是都不给经验叙述的。所以我觉得就算是纯辩论的角度，我认为反方今天做的，就是去倾听对方的论和跟对方去交锋的状态也是不对的。",
+        "en": "Even in the social context of pure debate, I can think of at least a hundred examples of rebuttal. Today's online polarization—people argue even in comment sections, right? Of course, our comment sections are relatively mild; look at the extreme polarization, the tearing apart and reporting on the internet, plus geopolitics—you all love discussing international relations. With mutual tearing, opposition, and conflict in geopolitics, what proves the world is more tolerant? None of it provides empirical narrative, none of it. So even from a pure debate perspective, I think the negative's approach today—listening to the opponent's arguments and engaging with them—was also wrong."
+      },
+      {
+        "time": "03:50",
+        "zh": "然后我觉得最最诡异的一件地方，跟我预设的完全相反是：为什么成为山是成为自己？找到海是依靠外界？这个确实是，我不知道是我知识水平有限还是怎么样，我还是喜欢把它谈，我觉得这是一个很好的提示，因为它是一个美学问题，这个美学问题其实是一个生命美学的问题。最终它在比的是某种生命境界，哪种生命境界更开阔，哪种生命境界更高。其实老实说，起码在我的认知里面，找到海还真是一个不能拆掉的东西，就是不能拆开来看的东西。因为找到海，如果按照正方这个理论，反方应该第一个有一个疑惑：为什么我不能成为海？我要找到海？山海的区别到底是什么？",
+        "en": "Then the strangest thing, completely opposite to my assumption, is: why is becoming a mountain becoming oneself, and finding the sea relying on the external? This is indeed—I don't know if it's my limited knowledge or what—I still like to discuss it. I think this is a great prompt because it's an aesthetic issue, and this aesthetic issue is actually about life aesthetics. Ultimately, it compares certain states of life: which state is more open, which is higher. Honestly, at least in my understanding, 'finding the sea' is really something that cannot be dismantled, cannot be viewed separately. Because if we follow the affirmative's theory, the negative should first have a doubt: why can't I become the sea? Why must I find the sea? What exactly is the difference between mountain and sea?"
+      },
+      {
+        "time": "04:40",
+        "zh": "山海都是好的价值观，山可以是仁者要山，可以是坚忍，可以是克制，可以是自持，可以是恒定；水可以是灵动，可以是智慧，可以是流变。但是最后那个本质在哪里？水是无形的，所以你没办法成为海。水是无形的，大象无形，大音希声，你只能找到海，因为每个人的海不一样，都在找海，每个人海不一样。那句小舟从此逝，江海寄余生，但要达到这个境界是很难的。正因为它不一样，它无形，所以怎么办呢？又要回到《桃花源记》那个故事，这个桃花源的源就是一个三点水的源，要缘溪行，然后找桃花源。可是怎么找？陶渊明没给。陶渊明说你要忘记，通过忘记来寻找桃花源，而不是通过记忆。所以找到海，它是一个无法可循的事情，它才是成为自己。",
+        "en": "Mountain and sea are both good values. The mountain can be the benevolent one's joy, can be perseverance, restraint, self-possession, constancy; water can be agility, wisdom, flux. But where is the ultimate essence? Water is formless, so you cannot become the sea. Water is formless—'the great image has no form, the great sound is barely audible'—you can only find the sea, because everyone's sea is different; everyone is finding the sea, and each person's sea is different. The line 'a small boat from now on drifts, entrusting the rest of life to rivers and seas'—but reaching this state is very difficult. Precisely because it's different and formless, what do you do? We return to the story of 'The Peach Blossom Spring.' The 'spring' in Peach Blossom Spring has the water radical; you must follow the stream to find it. But how to find? Tao Yuanming didn't say. Tao Yuanming said you must forget, and through forgetting find the Peach Blossom Spring, not through memory. So finding the sea is something without a method; that is becoming oneself."
+      },
+      {
+        "time": "05:51",
+        "zh": "但要成为，或者说成为自己太烂俗了，它才是要回归一种我觉得更本真的生命境界。可是要在这种回归当中，它要依靠某一些偶然，要依靠某一些悟性。所以很多诗人和词人在诗词里面勾勒出那个水的意境的时候，它是很难再复刻的，它是那种必须此时此地在天地人的合一下，才偶尔能够触碰和达到这样的境地。它自身都没有办法重返两次桃花源的。那么成为山是什么呢？我觉得成为山反而是一个社会很高的标准。它并不是说每个人的山不同，当然有横看成岭侧成峰在里面，但那个是山的内部的观知。所有的诗人你会发现都很喜欢写山，因为那是所有诗人都有一种征服这个名山的欲望在里面。杜甫写望岳的时候二十四岁，叫会当凌绝顶，一览众山小。其实不只是杜甫，好多人都写，包括这个不畏浮云遮望眼，只缘身在最高层。所有的古典诗词和古代诗人的时候，在年轻的时候都是游历名山，很容易游历大疆，都是游历名山，都渴望站到那个最高之巅，都渴望去爬山。",
+        "en": "But 'becoming'—or 'becoming oneself'—is too clichéd; it's about returning to a more authentic state of life. Yet in this return, it relies on certain contingencies and certain insights. So when many poets and lyricists sketch the imagery of water in their poetry, it's hard to replicate; it's the kind that must be at this very moment, under the harmony of heaven, earth, and humanity, to occasionally touch and reach such a state. Even they themselves cannot return to the Peach Blossom Spring twice. Then what is becoming a mountain? I think becoming a mountain is actually a very high social standard. It's not that everyone's mountain is different—of course, 'from the side a range, from the front a peak' is in there, but that's the internal perception of the mountain. You'll find all poets love to write about mountains, because all poets have a desire to conquer famous mountains. Du Fu wrote 'Gazing at the Mountain' at twenty-four: 'When I reach the summit, all other mountains will appear small.' Actually, not just Du Fu—many wrote, including 'not fearing floating clouds that obscure the view, only because I am at the highest level.' In classical poetry and among ancient poets, when young, they all traveled famous mountains—easily traveled great expanses—all traveled famous mountains, all longing to stand at the highest peak, all longing to climb."
+      },
+      {
+        "time": "07:14",
+        "zh": "但是你想一想杜甫在56岁，我如果没记错，56岁的时候，在写登高的时候，他的登山的感觉是完全不一样的。那个叫万里悲秋常做客，百年多病独登台，叫艰难苦恨繁霜鬓，潦倒新停浊酒杯。那么在这个时候，你会发现每个人都想登山，二十多岁的人都在登山，但是最后能登上山顶的人是很少的。陆游这一辈子最后没有办法登上山，所以晚年的时候只能还要说，王室北定中原，日加继无望告乃梦，对吧？还要说此生谁料，心在天山，身老沧州。这个心在哪？心还在山上。但登上山是很少的人。登不上怎么办呢？登不上怎么办呢？怎么成为？怎么成为山？成为山是一个有方法论，对吧？有这个社会标准，有可以比水更直观地比较标准在里面，但是它的失败概率是很大的。但没有人告诉你在成为山失败之后，你还能干什么。于是有些人选择是在痛苦中沉沦，有些人是选择在临死之前也放不下心头的那个虚心积极放明山的那种执念。我觉得应该是这两种生命境界的比较。",
+        "en": "But think about Du Fu at fifty-six—if I remember correctly, at fifty-six, when writing 'Climbing High,' his feeling of climbing was completely different. It goes: 'Ten thousand miles of sad autumn, always a guest; a hundred years of illness, alone on the terrace; hardship and bitter regret, frost on my temples; frustrated, I newly stop the muddy wine cup.' At this time, you realize everyone wants to climb, people in their twenties are climbing, but those who finally reach the summit are very few. Lu You could never climb the mountain in his life, so in his later years he could only say, 'The royal house has not yet pacified the Central Plains; as days pass, I despair of reporting to my dreams,' right? He also said, 'Who would have expected in this life, my heart is at Tianshan, while my body ages in Cangzhou.' Where is the heart? The heart is still on the mountain. But few climb the mountain. What if you can't climb? What if you can't climb? How to become? How to become a mountain? Becoming a mountain has a methodology, right? There are social standards, more intuitive comparative standards than water, but the probability of failure is high. Yet no one tells you what you can do after failing to become a mountain. So some choose to sink in pain, some choose before death not to let go of the obsession with the mountain. I think it should be a comparison of these two states of life."
+      },
+      {
+        "time": "08:39",
+        "zh": "这都是我的建议，这都是我的建议。因为我只能说是临时想了一些，但是我觉得它需要用一些比较的标准去看。但这个我不是说大家一定要打成这样，纯粹是我个人审美。但是我只是觉得这是一点我奇怪的地方。所以我说一下这个比赛，我觉得两个让我眼前一亮的环节：一个是正方三辩，是吧？对，三辩，然后大量的诠释环节，用了很多诗词。我当然不是说诗词很好，而是说在语言评级的时候，诗词真的是最好能够让你的语言依美的状态。然后第二个部分是反方三辩，反方三辩是最先踏入到比较的。如果没有反方三辩，我说这场比赛就没有比较了。所以我觉得这是两个我认为很好的环节。",
+        "en": "These are all my suggestions, all my suggestions. I can only say I came up with some on the spot, but I think it needs to be viewed with some comparative standards. I'm not saying everyone must debate it this way; it's purely my personal aesthetic. But I just think this is a strange point. So let me talk about the match: I think there were two highlights. One was the affirmative's third debater, right? Yes, the third debater, with a lot of interpretation and many poems. Of course, I'm not saying poems are great, but in language evaluation, poetry is really the best way to make your language beautiful. The second part was the negative's third debater; the negative's third debater was the first to step into comparison. Without the negative's third debater, I'd say there was no comparison in this match. So I think these are two very good segments."
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "成为山与找到海",
+          "en": "Becoming a Mountain vs. Finding the Sea"
+        },
+        "body": "席瑞将辩题从抽象论证拉回生命美学，用杜甫、陆游等诗人的人生轨迹说明“成为山”是社会标准下的攀登，而“找到海”是无形、偶然的悟道。",
+        "bodyEn": "Xi Rui pulls the debate from abstract argument back to life aesthetics, using the life trajectories of poets like Du Fu and Lu You to illustrate that 'becoming a mountain' is a climb under social standards, while 'finding the sea' is a formless, contingent enlightenment."
+      },
+      {
+        "term": {
+          "zh": "动宾结构",
+          "en": "Verb-object structure"
+        },
+        "body": "席瑞批评正方将“成为”与“山”、“找到”与“海”拆开，认为动宾必须连在一起，否则会丢失“成为山”与“找到海”的完整意涵。",
+        "bodyEn": "Xi Rui criticizes the affirmative for separating 'becoming' from 'mountain' and 'finding' from 'sea,' arguing that the verb-object must stay connected; otherwise, the full meaning of 'becoming a mountain' and 'finding the sea' is lost."
+      },
+      {
+        "term": {
+          "zh": "桃花源记",
+          "en": "The Peach Blossom Spring"
+        },
+        "body": "席瑞引用《桃花源记》中“缘溪行”与“忘路之远近”，说明“找到海”无法可循，需通过忘记而非记忆来抵达。",
+        "bodyEn": "Xi Rui cites 'following the stream' and 'forgetting the distance of the road' from 'The Peach Blossom Spring' to show that 'finding the sea' has no method and requires forgetting rather than memory."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "落后了就要挨打，成为更好的自己，你若盛开清风自来",
+        "en": "Fall behind and you'll be beaten; become a better self; if you bloom, the breeze will come.",
+        "note": "概括正方核心论证，带有口语化排比。",
+        "noteEn": "Summarizes the affirmative's core argument with colloquial parallelism."
+      },
+      {
+        "zh": "横看成岭侧成峰",
+        "en": "From the side, a range; from the front, a peak.",
+        "note": "苏轼诗句，席瑞用来证明山也可以多元。",
+        "noteEn": "A line from Su Shi, used by Xi Rui to argue that mountains can also be diverse."
+      },
+      {
+        "zh": "大象无形，大音希声",
+        "en": "The great image has no form; the great sound is barely audible.",
+        "note": "老子语，席瑞借以说明海的无形与不可成为。",
+        "noteEn": "From Laozi, used by Xi Rui to explain the formlessness of the sea and why one cannot 'become' it."
+      },
+      {
+        "zh": "会当凌绝顶，一览众山小",
+        "en": "When I reach the summit, all other mountains will appear small.",
+        "note": "杜甫《望岳》名句，代表年轻时的攀登抱负。",
+        "noteEn": "A famous line from Du Fu's 'Gazing at the Mountain,' representing youthful ambition to climb."
+      },
+      {
+        "zh": "心在天山，身老沧州",
+        "en": "My heart is at Tianshan, while my body ages in Cangzhou.",
+        "note": "陆游词句，席瑞用以说明登山失败后的执念。",
+        "noteEn": "A line from Lu You, used by Xi Rui to illustrate the obsession after failing to climb."
+      }
+    ],
+    "takeaways": [
+      "辩论中的比较标准应清晰区分概念，避免将不同价值观拉平。",
+      "诠释题需要从美学、生命境界等深层角度展开，而非仅停留在口号。",
+      "诗词引用能增强语言美感，但需服务于论证而非堆砌。",
+      "评委点评注重交锋质量，双方应积极回应对方论点。"
+    ],
+    "takeawaysEn": [
+      "Comparative standards in debate should clearly distinguish concepts and avoid flattening different values.",
+      "Interpretive topics require deeper exploration from aesthetic and life-state perspectives, not just slogans.",
+      "Poetic citations enhance linguistic beauty but must serve the argument rather than be piled up.",
+      "Judges focus on the quality of clash; both sides should actively respond to each other's arguments."
+    ]
+  },
+  {
+    "slug": "2023-xi-judge-2",
+    "year": 2023,
+    "title": {
+      "zh": "2023 新国辩资格赛赛评（二）",
+      "en": "2023 New National Debate Qualification Tournament Commentary (II)"
+    },
+    "topic": {
+      "zh": "自我评价与社会评价何者更重要",
+      "en": "Which matters more: self-evaluation or social evaluation?"
+    },
+    "event": {
+      "zh": "2023 新国辩资格赛",
+      "en": "2023 New National Debate Qualification Tournament"
+    },
+    "side": {
+      "zh": "评委点评",
+      "en": "Judge's commentary"
+    },
+    "speaker": {
+      "zh": "席瑞",
+      "en": "Xi Rui"
+    },
+    "duration": "14:42",
+    "videoUrl": "https://www.bilibili.com/video/BV1M34y1c7mA?p=2",
+    "videoLabel": "Bilibili · BV1M34y1c7mA P2",
+    "summary": "席瑞点评2023新国辩资格赛，指出双方在个人与社会层面交锋精彩，但理论表达臃肿、社会语境建构破碎，自由辩后推进停滞。正方论点简单却用复杂理论包装，反方未充分诠释自我稳定性与快乐论证，最终票落正方。",
+    "summaryEn": "Xi Rui comments on the 2023 New National Debate Qualification Tournament, noting that both sides had engaging clashes on personal and social levels, but their theoretical expressions were bloated, the construction of social context fragmented, and advancement stalled after the free debate. The affirmative's case was simple yet wrapped in complex theory, while the negative failed to fully justify self-stability and the happiness argument; the ballot ultimately went to the affirmative.",
+    "tags": [
+      "辩论",
+      "席瑞",
+      "双语",
+      "2023"
+    ],
+    "segments": [
+      {
+        "time": "00:00",
+        "zh": "高处不胜寒，我坐这儿我才感觉到好冷，比线下还冷，下面还冷。我先说两个观感层面的事情。我觉得这场比赛有推进、有对话，而且现场都是基于双方开出的例子在做全试与反全试，这是优点，所以听起来让人感觉很好，有对话感。但是会发现这个辩题到教练指导了、完了之后的一轮发言还有推进，到自由辩和结辩基本就属于重复了。这个推进的不靠前，就是没有办法往下推进是一个遗憾。就是我认为双方辩手的素养是完全足够的，那只能证明一件事情：就是要么在理论层面上出现了停滞，要么在经验层面上不够了。",
+        "en": "It's cold at the top—only sitting here do I feel how cold it is, colder than offline, even colder below. Let me first talk about two observations. I think this match had advancement and dialogue, and the现场 was all based on examples offered by both sides, doing full-testing and counter-testing—that's a strength, so it sounded good and felt dialogic. But you'll notice that after the coach's guidance and the first round of speeches, there was still advancement; by the free debate and closing statements, it was basically repetition. The advancement didn't come early enough—the inability to push further is a pity. I think the debaters' competence on both sides is fully sufficient, so that can only prove one thing: either there was stagnation at the theoretical level, or there was insufficient experience."
+      },
+      {
+        "time": "00:43",
+        "zh": "那么经验层面上的不够反映到理论上的问题，尤其是正方要注意：这个论不能这么写。我说了不能这么写不是说论点的问题，是表达方式的问题。你不能用极其复杂的理论去阐明一个非常简单的事实。你们的论点相当之简单，两句话就能说完，然后你们用了赛利格曼、用了斯金娜，用了一堆东西，谁也没吓唬住，只会感觉臃肿，这是实话怎么样，而听起来很无聊。就是因为你们第一是不介入经验性的叙述，第二个部分就是你们居然最后都同意要打社会语境，为什么不在论里面把这个东西展现出来呢？",
+        "en": "The lack of experience reflected in theoretical problems—especially the affirmative should note: the case cannot be written this way. When I say it cannot be written this way, I don't mean the arguments are wrong; it's the mode of expression. You cannot use extremely complex theories to explain a very simple fact. Your arguments are quite simple—two sentences would suffice—yet you used Seligman, used Skinner, used a bunch of things, and intimidated no one; it only felt bloated, to be honest, and sounded boring. That's because, first, you don't engage in experiential narrative; second, you actually all agreed in the end to discuss the social context—so why not present that in the case?"
+      },
+      {
+        "time": "01:20",
+        "zh": "其实这个题目双方在前半场基本属于是一个纯粹思辨的讨论，但是你们打到后面都有一个共识，也就是我们还是要看当代社会发生了什么，对不对？是到底对于一个人太过于自我的不满，还是对于一个人没有跟人做出连结的空虚？既然如此，为什么论里面不对这个语境做一些开辟和探究呢？这因为你们在立论里面没有做出这样的一个部分的补权，导致你们后面对于社会语境的建构也是破碎的。你们回去可以看录像，是破碎的。最后双方都没有完全对社会语境应该有的一个矩阵和诠释，这是遗憾，这是一个很大的遗憾。但有以正方为主，因为正方的理论里面太奇怪了，这么写东西，理解了吧？这不是写论文，写论文也不能这么写。所以这是第一个部分。",
+        "en": "Actually, in the first half, both sides basically engaged in a purely speculative discussion, but later you all reached a consensus: we still need to look at what's happening in contemporary society, right? Is it dissatisfaction with someone being too self-centered, or emptiness from someone not connecting with others? Given that, why not open up and explore this context in the case? Because you didn't supplement this part in your constructive arguments, your later construction of the social context was fragmented. You can watch the recording—it was fragmented. In the end, neither side fully provided the matrix and interpretation that the social context should have. That's a pity, a great pity. But mainly the affirmative, because the affirmative's theory was too strange—writing things this way, understand? This isn't writing a paper; even writing a paper you can't do it this way. So that's the first part."
+      },
+      {
+        "time": "02:10",
+        "zh": "我先说一个直接的观感，但是好的部分也很好。然后我们比较一下，其实正方跟反方有很多理论上是直接对上了东西。正方第一个论点其实就是讲有认可才有动力，有动力就有认可，所以可以不断前进，在这个过程中有不断满足的快乐。反方对于这个部分有几重挑战。第一个挑战就是陈颖用这个澳门赌博21点的例子，虽然我没玩过，但我大概能猜到。然后正方呢，就是回应是陈颖是陈颖的问题，极端是极端的问题，不是我这件事情本身的问题。那反方在这一点上有没有给出更详尽的挑战呢？有的。他说我们现在就是要比较，谁更能够带来一个人深陷其中的问题，即便是极端的问题，那么到底何者更容易促进极端？比如说我追求完谢宇学长的卡片，我追不追求职中学长的卡片？追求完职中的还有其他人的。我认为这个是说服了我的。正方没打了，这个是很明显的一个攻防，后面没推进下去了，我不知道原因何在，还是你们只准备用切割这种方式来完成这一部分的防守。",
+        "en": "Let me give a direct observation, but the good parts were also very good. Then let's compare: actually, the affirmative and negative had many theoretical points that directly clashed. The affirmative's first argument was essentially that recognition brings motivation, motivation brings recognition, so one can keep advancing, and in this process there is the joy of continuous satisfaction. The negative had several challenges to this. The first challenge was Chen Ying's example of Macau gambling at 21 points—though I haven't played, I can roughly guess. The affirmative responded that Chen Ying's issue is Chen Ying's problem, extremity is extremity's problem, not the problem of the thing itself. Did the negative give a more detailed challenge on this point? Yes. He said we now need to compare who is more likely to bring about a person's deep immersion, even extreme problems—so which is more likely to promote extremity? For example, after I pursue Senior Xie Yu's card, do I pursue Senior Zhi Zhong's card? After Zhi Zhong's, there are others'. I think this persuaded me. The affirmative didn't fight back; this was an obvious attack and defense, and it wasn't pushed further. I don't know why—or did you only prepare to use切割 (cutting) to complete this part of the defense?"
+      },
+      {
+        "time": "03:12",
+        "zh": "那么第二个部分就是否定，就是反方很敏锐地说，你举的都是好例子，但是不是所有人都像谢宇一样是个好人，对吧？我们的裁判标准里面有很多，有很多奇奇怪怪的标准，有发色的标准、有着装的标准，那怎么办呢？你没被打击过，对吧？你要被打击过怎么办？好，那这个问题回应了之后，郑芳的二辩的回应是，所以我们号召大家都要成为善良的人。这个回应是不成立的，这个回应是不成立的。这个回应不成立第一来源于它不可行，第二件事情来源于就是这也不应该是郑芳的价值立场。因为说白了，其实正方在这个时候恰恰应该把社会面给凸显出来，就是要有好的有坏的都有评价，社会评价才有意义。如果社会评价单一化是件多么恐怖的事情。社会评价至于自我评价的一个最大不同就在于你能听到相反的声音。尽管这里面一定会有鱼龙混杂的，一定会有这个不好的声音，但是社会评价的要义就在于它要让你在不停地遇到好人和坏人当中去磨砺。所以他跟你的三辩的论才能对上。",
+        "en": "The second part is negation: the negative keenly pointed out that all your examples are good ones, but not everyone is a good person like Xie Yu, right? Our judging criteria include many strange standards—hair color standards, dress code standards—so what then? You haven't been struck down, right? What if you have been? Well, after this question was addressed, the affirmative's second debater responded: so we call on everyone to become kind people. This response doesn't hold; it doesn't hold. It fails first because it's unfeasible, and second because it shouldn't be the affirmative's value stance. To put it plainly, the affirmative at this moment should precisely highlight the social dimension—there must be both good and bad evaluations for social evaluation to be meaningful. How terrifying it would be if social evaluation were monolithic. The biggest difference between social evaluation and self-evaluation is that you can hear opposing voices. Although there will surely be a mix of good and bad, surely there will be unpleasant voices, the essence of social evaluation is that it makes you temper yourself by constantly encountering good and bad people. Only then does it connect with your third debater's argument."
+      },
+      {
+        "time": "04:25",
+        "zh": "自我为什么不空洞？就是因为你好的坏的都吸纳过。英雄在找到自我的这个旅程当中，当然不是只有好的，一路遇贵人，你的自我也没有成长起来。那是贵人帮助人，那是你命运好、运气好，不是你的自我够强大。英雄要成为英雄，一定有一个反派，一定要遇到很多很多不好的评委，才能珍惜打到国际赛的机会，对不对？这是一个跟你二三辩完全连起来的一个叙事方式，但是你们没做。所以再有了第三重一个延伸的小工坊正方延伸的关于消解。如果所有人都像就退一步讲，如果所有人都像谢宇学长一样，都写好的那怎么办呢？那也消解了好与坏的意义。然后正方二辩的最后回应还是落到了不会它会量身定制、因材施教。但如果因材施教都是好的，说明还是回到了第二重工坊的问题。那么这个部分我认为正方是有欠缺的。",
+        "en": "Why isn't the self empty? Because you've absorbed both good and bad. In the hero's journey to find the self, of course it's not only good—meeting benefactors all the way, your self wouldn't grow either. That's benefactors helping you; that's your good fate, your good luck, not your self being strong enough. For a hero to become a hero, there must be a villain; you must encounter many, many bad judges to cherish the chance to compete internationally, right? This is a narrative that fully connects with your second and third debaters, but you didn't do it. So there was a third extension—a small workshop the affirmative extended about dissolution. If everyone, just hypothetically, if everyone were like Senior Xie Yu and wrote good comments, what then? That would also dissolve the meaning of good and bad. Then the affirmative's second debater's final response still landed on: no, it will be tailored and individualized. But if individualized teaching is all good, that returns to the second workshop's problem. So in this part I think the affirmative was lacking."
+      },
+      {
+        "time": "05:21",
+        "zh": "但为什么我做票落到正方？是因为在个人层面上的比较我认为打平，因为反方也有一个很大的欠缺。反方说的是不稳定，这个相当有意思。到底是人的自我更不稳定，还是源于外部的社会评价更不稳定？这种不稳定性的诠释是由反方开出的立论，但我认为反方没有做到很好的诠释。这个是一个，因为这是一个很有趣值得琢磨的问题。郑芳也非常大胆地在前半场就给予了挑战，就是人会自我怀疑，人不光还自我怀疑，还会自我变动，还会自我矛盾，这就是双标的来源，对吧？人是一个特别复杂的过程。外界的标准里面，他一定遵从着某种社会范式，就是底下坐着三位评委，不是完全依照自我来的，他们至少要符合一下辩论裁判的一些基本规范和标准。但是自我是一个很晦暗的东西，有时候你自己做出抉择也不见得。当然这部分我并不认为正方诠释得很好，但是是因为这个论点是反方开的，那这个论点是你反方该有的论证义务。所以双方在这个地方的争议是一个我觉得比较有意思的问题。那么我认为反方在这一部分关于稳定的叙述上面并没有足够达成。",
+        "en": "But why did my ballot go to the affirmative? Because on the personal level, I think the comparison was a tie, since the negative also had a big deficiency. The negative talked about instability—this is quite interesting. Is it the person's self that is more unstable, or is it the external social evaluation that is more unstable? This interpretation of instability was opened by the negative's case, but I think the negative didn't interpret it well. This is one—because it's a very interesting question worth pondering. The affirmative also boldly challenged in the first half: people self-doubt; not only do they self-doubt, they also self-change and self-contradict—that's the source of double standards, right? A person is a very complex process. External standards must follow some social paradigm—the three judges sitting below aren't acting entirely on their own; they must at least conform to some basic norms and standards of debate judging. But the self is a very obscure thing; sometimes even your own choices aren't reliable. Of course, I don't think the affirmative interpreted this part very well, but because this argument was opened by the negative, it's the negative's burden of proof. So the dispute here is a rather interesting question, I think. And I believe the negative did not sufficiently achieve the narrative about stability in this part."
+      },
+      {
+        "time": "06:36",
+        "zh": "那当然了，正方还给出了第二重，当然也是质询前半段打的，就是稳定不代表快乐，有时候不稳定也意味着惊喜。这当然只是某一个环节的发挥，但是就止不于此了。所以这场比赛有很多可以延伸的东西。个人层面就到这了。其实我认为这个地方有一个很深度的探讨，就是关于你认为何者能体现出来的控制性强，并不代表自我对自我享有着绝对控制。你想反方今天有一句攻防说，我可以控制我自己的热爱。既然是热爱它怎么有可能得到控制呢？对吧？一定冲破了理性。那第二件事情就是我认为今天我叛这场比赛的核心是关于社会层面的争议上面。社会层面的争议上面的探讨非常精彩，它有来有回，我认为它至少有两步。郑芳今天说的是社会邻居共识，有了各种各样的价值理念，反方说的是我自身要有创造和满足。那么这个时候的郑芳其实率先挑战了一下反方，他说的话意思挑扩的不是很明确在前半场，但大概有了这个意思，意思是你自我的评价从何而来的？就是从何而来的。当然他前面扣了一顶帽子，这里我也想说一下下。",
+        "en": "Of course, the affirmative also offered a second layer, also from the first half of the cross-examination: stability doesn't mean happiness; sometimes instability also means surprise. This was of course just a play in one segment, but it stopped there. So this match had many things that could be extended. The personal level ends here. Actually, I think there's a deep discussion here: about which you think shows stronger control—but that doesn't mean the self has absolute control over itself. Consider the negative's attack today: I can control my own passion. But if it's passion, how can it be controlled? Right? It must break through rationality. The second thing is that I think the core of my ballot in this match is about the dispute at the social level. The discussion at the social level was very exciting, with back-and-forth. I think it had at least two steps. The affirmative today talked about social neighbor consensus, with various value concepts; the negative talked about having one's own creation and satisfaction. At this time, the affirmative actually took the lead in challenging the negative—his words weren't very clear in the first half, but roughly had this meaning: where does your self-evaluation come from? Just where does it come from? Of course, he put a label on it earlier, and I want to mention this too."
+      },
+      {
+        "time": "07:51",
+        "zh": "关于双方辩手都有这样的素养的情况下，在诠释上面要做到细致。比如你为什么会给人感觉是扣帽子？因为反方从来没有说过他们是麻木的、虚无的和空心的。反方很核心告诉你，他有自我评价，他已经来到了后一步，他不是迷惘的那个自我、迷茫的自我，他是来到一个超人的自我。那你们要听啊，不是说你们这个准备好论点不能打，而是你至少多加一句话：在你那个超人的自我实现之前，大多数人还在迷茫和寻找自我的阶段。你看，这就是我说实话，说服到了最后是一句话的问题、细节的问题。不然你打到现在就很像你在跟对方扣帽子。因为我说实话，在反方言里面我只是听到没有解决方案，但我从来不认为反方勾勒了一个迷茫的自我。但你要打迷茫的自我不是说这个点不能打，你至少要拉回来，而不是说你是麻木的、你是迷茫的，这很奇怪，因为你们说的不是一个东西。那么我认为这是一个阶段不同的理解。",
+        "en": "Given that both debaters have such competence, they need to be meticulous in interpretation. For example, why do you give the impression of labeling? Because the negative never said they are numb, nihilistic, and hollow. The negative's core message is that he has self-evaluation; he has already reached the next step—he is not the lost self, the confused self; he has reached a superhuman self. So you need to listen—it's not that your prepared argument can't be used, but you should at least add one sentence: before your superhuman self-realization, most people are still in the stage of confusion and searching for self. You see, this is—to be honest, persuasion in the end is a matter of one sentence, a matter of detail. Otherwise, up to now it looks like you're just labeling the other side. Because frankly, in the negative's words I only heard 'no solution,' but I never thought the negative outlined a confused self. But if you want to attack the confused self, it's not that this point can't be attacked; you should at least pull it back, rather than saying you are numb, you are confused—that's strange, because you're not talking about the same thing. So I think this is an understanding of different stages."
+      },
+      {
+        "time": "08:51",
+        "zh": "阶段不同的理解，我们先把你这个正方矩阵的迷茫的自我先摁住不谈，那么反方就提到了一个关于自我怎么形成的问题。那么当正方回应了反方自我怎么形成的问题，说你这个自我里面的标准是哪来的？然后战术暂停了，教练上来了。我本来以为这个论推进不下去，然后反方开出了关于两种路径的诠释。一种路径是你们所谓的孟子的人之心有四端，然后说我可以从我的内心去看。第二件事情是什么呢？是你们开出了陶渊明这样一个去山水自然当中寻找自我的方式，或者自我和解的方式。这两条路都很好，这也是我认为这场比赛可惜的地方，就是后面没探讨了。因为正方仍然失之以跟反方对话的方式是：你的自我是缺失的，或者你的自我是不可达成的，是不可达成的。其实这两条线里面，我认为它这个自我就不空洞了，就不空洞了。就是这个自我有没有吸纳社会的部分？肯定有，因为你的自我不是空洞的。而所谓的自我评价，本质上是把自我的主体性的优先级放置在了社会之前，或者这个自我足够包容和敞开，能够容纳社会的不同评价，再整合成为一套自我饭吃。因为人不是真空的。我认为反方今天有没有把这个话说清楚呢？欠一点，但我可以给到他说清楚了，我给到他说清楚了。",
+        "en": "Understanding of different stages—let's first set aside the affirmative's matrix of the confused self and not discuss it. Then the negative raised the question of how the self is formed. When the affirmative responded to the negative's question of how the self is formed, asking where the standards within your self come from, then there was a tactical pause and the coach came up. I originally thought this argument couldn't be advanced, but then the negative opened up interpretations of two paths. One path is your so-called Mencius's 'four beginnings of the heart,' saying I can look from within my heart. What's the second thing? You opened up Tao Yuanming's way of seeking the self in mountains and waters, or reconciling with the self. Both paths are good, and this is where I think this match was a pity—there was no further discussion. Because the affirmative still failed to engage the negative in dialogue, saying your self is missing, or your self is unattainable—unattainable. Actually, in these two lines, I think the self is not empty—not empty. Does this self absorb parts of society? Definitely, because your self is not empty. And so-called self-evaluation essentially places the priority of the self's subjectivity before society, or the self is sufficiently inclusive and open to accommodate different social evaluations and then integrate them into a set of self-sustaining meals. Because people are not in a vacuum. Do I think the negative made this clear today? A bit lacking, but I can give it to him as clear—I give it to him as clear."
+      },
+      {
+        "time": "10:22",
+        "zh": "那么就接下来是围绕这两重方式的讨论。两重方式的讨论上面，我认为反方有没有完成快乐的论证、更不快乐的论证呢？没有。这就是最后票没落下的原因。因为主要就在讨论反方的第一个部分。我们先说一下，如果你要让自我的优先性高于社会评价，能够整合诸种社会评价，这个时候用的最好的例子不是孟子，因为用到孟子你们后面很难再说，因为说下去你会发现孟子那一套非常社会化，非常社会化。其实应该用王阳明，其实应该用王阳明心学当中的部分。这个心就是你们不停在想：我今天能不能说出一句话，为什么不经由别人的反馈，我仍然能够知道良知何在？我仍然能够知道善与恶的标准何在？这是一个过程的叙述。我认为反旁之间吃亏就吃亏在这个过程没有诠释出来。它诠释一个结果就是我知道。其实说白了怎么知道？你打得多了就知道。还是一个阶段的问题。就是我只要能够在这个辩论赛上打得足够多，见识到不同的评判标准足够多，我到了最后我就可以随心所欲不欲举了，我就可以知道我想说的话是不是符合这道辩题的。有这个历练的过程，但有一个开悟的过程。但可惜这个过程当中的节点和经验性的诠释都没诠释出来，留下的是一个很奇怪的结果。因为心学的诠释来源于过程性的思考、突破、动物，它一定不来源于结果性的呈现。",
+        "en": "Next is the discussion around these two approaches. On the discussion of the two approaches, do I think the negative completed the argument for happiness—or for greater unhappiness? No. That's why the final ballot didn't fall that way. Because the main discussion was on the negative's first part. Let's first say: if you want the priority of the self to be higher than social evaluation and able to integrate various social evaluations, the best example to use here is not Mencius, because once you use Mencius, it's hard to say more later—as you go on, you'll find Mencius's framework is very socialized, very socialized. Actually, you should use Wang Yangming—actually, you should use parts of Wang Yangming's School of Mind. This heart is what you keep thinking about: can I say a sentence today—why, without others' feedback, can I still know where conscience lies? I still know where the standard of good and evil lies? This is a narrative of process. I think the negative's disadvantage was precisely that this process wasn't interpreted. It interpreted a result: I know. To put it plainly, how do you know? You know after playing enough. It's still a matter of stages. That is, as long as I play enough in this debate tournament and see enough different judging standards, in the end I can follow my heart's desires without overstepping the rules, and I can know whether what I want to say fits this motion. There is a process of experience, but also a process of enlightenment. Unfortunately, the nodes and experiential interpretations in this process weren't interpreted; what was left was a very strange result. Because the interpretation of the School of Mind comes from process-oriented thinking, breakthroughs, and actions—it definitely does not come from result-oriented presentation."
+      },
+      {
+        "time": "12:01",
+        "zh": "那么第二种关于这个自然观，为什么听起来、听感上面这个例子评委都听到了，但认为不合于精呢？我是这么猜的，你再想一想。你给到第二种自然观当中的天人合一，它本质上不是自我评价，它是无我评价。它恰恰不是你要有自我，它是需要你把这个自我放掉，然后回归到一个更大的事欲当中，变成一种无我的评价。所以这种评价也是构成了反方后半段疯狂矩阵，因为说白了那个关于什么新不新的问题不好诠释，但是陶渊明是一个相对好诠释的例子我猜的，所以你们后半段会主打陶渊明。但是陶渊明这个群体越大，我且不说在理论上它切合不切合，在听感上它就跟你们越来越势之交比，且在可行性上很难。因为那个可行性恰恰不是构建自我的方法，是一个要丢掉自我回到无我的方法。而回到无我的方法，你今天不说讲不讲得出来，就算讲得出来，他也跟你今天的论证的开辟的论点，是违背的，是冲突的，是内在有矛盾的。所以听起来这口气是不顺遂的。",
+        "en": "Then the second type, about this view of nature—why does it sound, in terms of listening, that the judges all heard this example but considered it not fitting the essence? I guess it's like this—think again. The second view of nature, the unity of heaven and humanity, is essentially not self-evaluation; it is no-self evaluation. It is precisely not that you need to have a self; it requires you to let go of the self and return to a larger cause, becoming a kind of no-self evaluation. So this evaluation also constituted the negative's frantic matrix in the second half, because frankly that question about whether it's new or not is hard to interpret, but Tao Yuanming is a relatively easier example to interpret, I guess, so you focused on Tao Yuanming in the second half. But the larger the Tao Yuanming group, not to mention whether it fits theoretically, in terms of listening it increasingly conflicts with your position, and in terms of feasibility it's very difficult. Because that feasibility is precisely not a method of constructing the self; it's a method of discarding the self and returning to no-self. And returning to no-self—today, whether or not you can articulate it, even if you can, it contradicts, conflicts with, and is internally contradictory to the arguments you opened today. So it sounds discordant."
+      },
+      {
+        "time": "13:18",
+        "zh": "那最后最后给到正方的原因，就是因为正方把这个部分有所挑战。在那个情况下，那么他用了一个社会范式的问题，他认为这个社会范式，你在自我当中其实只是不同的犹疑。我听到一点，其实这个点也是可以深挖。就是你会发现，你逃脱了这个所谓的父母之后，你要找朋友，或者说反方最后说人应该凭着爱好，但是你会发现这个爱好本质上也是一个共同体的标准。就是这个最后的自我的主体性，这个超人要怎么诞生？或者这个心学当中的这颗心，你要怎么去找寻？我认为反方应该讲一个属于自己的故事。在正方那个谢宇学长写纸条的故事全部消解掉之后，反方应该有一个华丽的叙事，但是反方没有，所以显得有点空洞。因为反方是一个反而是一个英雄母题的电影和文艺作品必要准备的故事要开展的，最后的这个回归，但反方没有，缺了这么一点点。所以我以上给的例子就在这儿，双方都要在叙事层面上去做那个。但因为西南大学现在应该是票数比较多的情况下，目前看起来，所以你们的论后面真的不能再这么写了，不然很吃亏，少说废话。本来就是个自由分配事件，不是论非得说三分钟。这是我给的建议。",
+        "en": "The final reason for giving it to the affirmative is that the affirmative challenged this part. In that situation, he used the issue of social paradigm, arguing that this social paradigm within the self is actually just different hesitations. I heard a bit of that—this point could also be deepened. You'll find that after you escape the so-called parents, you need to find friends, or as the negative finally said, people should rely on hobbies—but you'll find this hobby is essentially also a standard of a community. So how is this final self's subjectivity, this superman, to be born? Or this heart in the School of Mind—how do you find it? I think the negative should tell a story of its own. After the affirmative's story of Senior Xie Yu writing notes is completely dissolved, the negative should have a magnificent narrative, but the negative didn't, so it seemed a bit empty. Because the negative is actually a hero-motif story necessary for films and literary works—the final return—but the negative didn't have it; it lacked just a little bit. So the examples I gave above are here: both sides need to do that at the narrative level. But since Southwest University now probably has more votes, currently it seems, so your case really can't be written this way later, otherwise you'll suffer; say less nonsense. It's originally a free allocation event; the case doesn't have to take three minutes. This is my suggestion."
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "赛利格曼、斯金娜",
+          "en": "Seligman, Skinner"
+        },
+        "body": "指积极心理学之父马丁·塞利格曼（Martin Seligman）与行为主义心理学家斯金纳（B.F. Skinner）。席瑞批评正方滥用学术理论包装简单论点。",
+        "bodyEn": "Refers to Martin Seligman, father of positive psychology, and behaviorist B.F. Skinner. Xi Rui criticizes the affirmative for overusing academic theories to dress up simple arguments."
+      },
+      {
+        "term": {
+          "zh": "孟子的人之心有四端",
+          "en": "Mencius's four beginnings of the heart"
+        },
+        "body": "孟子认为人心有恻隐、羞恶、辞让、是非四端，是仁义礼智的萌芽。反方以此论证自我评价的内在来源。",
+        "bodyEn": "Mencius held that the heart has four beginnings—commiseration, shame, modesty, and right/wrong—which are the sprouts of benevolence, righteousness, propriety, and wisdom. The negative used this to argue for an internal source of self-evaluation."
+      },
+      {
+        "term": {
+          "zh": "王阳明心学",
+          "en": "Wang Yangming's School of Mind"
+        },
+        "body": "王阳明主张“致良知”“知行合一”，良知内在于心，不假外求。席瑞认为这比孟子更贴合反方“自我评价优先”的立场。",
+        "bodyEn": "Wang Yangming advocated 'extending innate knowledge' and 'unity of knowledge and action,' holding that conscience is inherent in the heart and need not be sought externally. Xi Rui thinks this fits the negative's stance of 'self-evaluation priority' better than Mencius."
+      },
+      {
+        "term": {
+          "zh": "天人合一",
+          "en": "Unity of heaven and humanity"
+        },
+        "body": "中国哲学中人与自然和谐统一的观念。席瑞指出其本质是“无我评价”，与反方强调自我主体性相矛盾。",
+        "bodyEn": "A Chinese philosophical concept of harmony between humanity and nature. Xi Rui points out that it is essentially 'no-self evaluation,' contradicting the negative's emphasis on self-subjectivity."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "你不能用极其复杂的理论去阐明一个非常简单的事实",
+        "en": "You cannot use extremely complex theories to explain a very simple fact",
+        "note": "批评正方表达臃肿，理论包装过度。",
+        "noteEn": "Criticizes the affirmative's bloated expression and over-theorization."
+      },
+      {
+        "zh": "英雄要成为英雄，一定有一个反派",
+        "en": "For a hero to become a hero, there must be a villain",
+        "note": "比喻自我成长需要负面评价的磨砺。",
+        "noteEn": "Metaphor for how self-growth requires the tempering of negative evaluations."
+      },
+      {
+        "zh": "社会评价的要义就在于它要让你在不停地遇到好人和坏人当中去磨砺",
+        "en": "The essence of social evaluation is that it makes you temper yourself by constantly encountering good and bad people",
+        "note": "强调社会评价的多元磨砺价值。",
+        "noteEn": "Emphasizes the pluralistic tempering value of social evaluation."
+      },
+      {
+        "zh": "说服到了最后是一句话的问题、细节的问题",
+        "en": "Persuasion in the end is a matter of one sentence, a matter of detail",
+        "note": "指出辩论中细节表达的决定性作用。",
+        "noteEn": "Points out the decisive role of detailed expression in debate."
+      },
+      {
+        "zh": "心学的诠释来源于过程性的思考、突破、动物",
+        "en": "The interpretation of the School of Mind comes from process-oriented thinking, breakthroughs, and actions",
+        "note": "“动物”疑为“行动”之误，保留原样。",
+        "noteEn": "'动物' (animals) is likely a misrecognition of '行动' (actions); retained as is."
+      }
+    ],
+    "takeaways": [
+      "理论表达应简洁有力，避免用复杂术语包装简单论点。",
+      "立论需提前建构社会语境，为后续攻防提供连贯框架。",
+      "例证选择要贴合论点本质，如心学宜用王阳明而非孟子。",
+      "叙事层面要讲好英雄旅程，展现自我成长的完整过程。"
+    ],
+    "takeawaysEn": [
+      "Theoretical expression should be concise and powerful; avoid wrapping simple arguments in complex jargon.",
+      "Constructive cases should build the social context in advance to provide a coherent framework for later clashes.",
+      "Choose examples that fit the essence of the argument—e.g., for the School of Mind, use Wang Yangming rather than Mencius.",
+      "At the narrative level, tell the hero's journey well and show the complete process of self-growth."
+    ]
+  },
+  {
+    "slug": "2023-xi-judge-3",
+    "year": 2023,
+    "title": {
+      "zh": "2023 新国辩资格赛赛评（三）",
+      "en": "2023 New National Debate Qualification Tournament Commentary (III)"
+    },
+    "topic": {
+      "zh": "评委点评：认可与自我",
+      "en": "Judge's Commentary: Recognition and Self"
+    },
+    "event": {
+      "zh": "2023 新国辩资格赛",
+      "en": "2023 New National Debate Qualification Tournament"
+    },
+    "side": {
+      "zh": "评委点评",
+      "en": "Judge's Commentary"
+    },
+    "speaker": {
+      "zh": "席瑞",
+      "en": "Xi Rui"
+    },
+    "duration": "11:28",
+    "videoUrl": "https://www.bilibili.com/video/BV1M34y1c7mA?p=3",
+    "videoLabel": "Bilibili · BV1M34y1c7mA P3",
+    "summary": "席瑞点评比赛，认为反方在立论和攻防策略上失误，建议攻防要递进并补强，而非平行拉平；正方在自我概念上需给出方法论。最后肯定正方四辩和反方一辩的天赋。",
+    "summaryEn": "Xi Rui comments on the debate, noting the opposition's mistakes in argumentation and strategy, suggesting progressive rather than parallel attacks, and pointing out the government's need for methodology on the self. He ends by praising the fourth speaker of the government and the first speaker of the opposition for their talents.",
+    "tags": [
+      "辩论",
+      "席瑞",
+      "双语",
+      "2023",
+      "评委点评",
+      "认可与自我"
+    ],
+    "segments": [
+      {
+        "time": "00:00",
+        "zh": "我赞同剑苗学长的观点。我认为这场比赛双方辩手由于在表述上面的很多留白，必须给到评委以自己对于内容介入的空间，不然纯凭场上的内容和局面没有办法做出评判。第二件事情是我说一下我评这场比赛的纠结度非常之低。我之所以评这场比赛不怎么纠结的原因，绝对不是因为反方的技术不如正方，而是因为反方在立论上面出现了我认为很大的一个失误点，以及在攻防策略上的失误点。而这种失误点据我所揣测，我会认为跟你们的攻防策略的选取有很大关系，可能是因为你们在模辩赛当中形成的思维惯性，导致你们对正方的立论设定的倾听不足而导致的。因为我现在看大家的比赛看得少，因为坦白来讲就是各位年纪都已经年轻我太多了，所以我现在只能通过这一场比赛来给出建议。",
+        "en": "I agree with Senior Jianmiao's point. I think in this debate, because both sides left much blank in their expressions, the judges must be given room to intervene with their own understanding; otherwise, it's impossible to judge purely based on the content and situation on stage. Second, I want to say that my difficulty in judging this debate is very low. The reason I don't struggle much is definitely not that the opposition's skills are inferior to the government's, but that the opposition made, in my view, a major mistake in their argumentation and in their attack-and-defense strategy. And this mistake, I suspect, is closely related to your choice of attack-and-defense strategy—perhaps due to the惯性 formed in practice debates, which led to insufficient listening to the government's argumentation setup. Because I watch fewer debates now—frankly, all of you are much younger than me—so I can only give advice based on this one debate."
+      },
+      {
+        "time": "00:58",
+        "zh": "我今天也会给反方着重提两个建议，因为我认为六强都是会进入总决赛的，所以这个胜负可能不是那么的关键。我会真心实意想给国官提两个建议，一会儿我会在那个里面去说。今天正方这个论开出来的第一个设定，第一个他认为认可不是对于所有人的追求与认可，所以他首先做了一轮保护性的设定，这个设定是说我追求特定对象的认可。这个在语境说服的程度上足不足呢？我可以说我是全部接收的。那么所以针对于反方的攻防，我举一个最简单的例子，这个时候你应该怎么打？你应该还是继续重申教，我会追求所有人的设定吗？这个人也要这样，这个人也要这样，所以我会矛盾，我会失去自我吗？我认为这个攻防不是说不能打，而是它绝对不是百分之百切题的，起码在这个场上的形式上。那真正我觉得有意义的攻防在哪里了？是，你恰恰你认可的人，他不认可你给你造成的绝大的打击，那是更惨重的，因为那是你自己所选取的认可对象，这是单恋啊，对吧？这是你的不稳定性啊。这个部分反方打没打？打了。够不够？不够。",
+        "en": "Today I will also give two key suggestions to the opposition, because I think all top six will enter the finals, so winning or losing may not be that critical. I sincerely want to give two suggestions to the national team, and I will mention them later. Today, the first setting the government opened with—first, they believe recognition is not the pursuit and recognition of everyone, so they first made a protective setting: I pursue the recognition of specific people. Is this sufficient in terms of contextual persuasion? I can say I fully accept it. So regarding the opposition's attack and defense, let me give a simplest example: how should you attack at this point? You should still continue to reiterate: would I pursue everyone's setting? This person too, that person too, so would I be contradictory, would I lose myself? I think this attack is not that it can't be made, but it's definitely not 100% on point, at least in the form on this stage. Then where is the truly meaningful attack? It's that the very person you recognize does not recognize you, causing you a huge blow—that's even more severe, because that's the recognition object you chose yourself. This is unrequited love, right? This is your instability. Did the opposition attack this part? Yes. Was it enough? Not enough."
+      },
+      {
+        "time": "02:08",
+        "zh": "因为你是这样的啊，就是当场上是这样的，我们叫递进攻防和平行攻防。递进攻防是我一个攻防沿下去能打几层，这叫递进攻防，递进攻防越多越好。平行攻防不是越多越好的，因为你要听正方论的设定啊，不然最后就会变成天女散花，每个攻防都是平均用力的时候，你最有力的那个反驳点在哪里呢？那我认为正方起码今天他讲述了，起码在他的论证上面，他有很大的一层的阻拦，就是我只针对特定的人，而且说的确实也对。你想正方二辩都不惜一茂，弹幕之大不韪，敢跟弹幕这么对话的情况下，那反方是不是得做出更多的回应呢？我认为这个部分反方我没有听到更有力的续致的表述。",
+        "en": "Because you are like this—on stage it's like this—we call it progressive attack and parallel attack. Progressive attack means one attack can penetrate several layers; the more layers, the better. Parallel attack is not the more the better, because you need to listen to the government's argumentation setup; otherwise, it will end up like scattered flowers, and when every attack uses equal force, where is your most powerful refutation point? I think the government at least today explained—at least in their argumentation, they had a big layer of defense: I only target specific people, and that's indeed correct. Think about it: the government's second speaker even risked public disapproval, daring to talk to the bullet comments like that—shouldn't the opposition respond more? I think in this part, I didn't hear a more powerful and continuous statement from the opposition."
+      },
+      {
+        "time": "02:50",
+        "zh": "第二个点是什么呢？就是如果我认可的对象，对吧，他不认可我怎么办？其实，对不起正方，正方今天论一开出来，我就觉得有点不妙了，我就替反方捏一把汗。因为在正方这个语境的塑造里面，你看他非常鸡贼，如果你认可我我会快乐，如果你不认可我，因为你是我选择的人，所以我会改变。改变这件事情，包装在，我完全可以理解。其实正方今天举的所有例子我都不满意，因为都不逃脱于辩论，但是生活不止于辩论。但为什么要讲辩论的例子？因为这个语感上听起来好听啊。你辩论下要不要改变吗？我要不要变得更强嘛，对不对？我要不要接受多种评判标准嘛。改变这件事情，接下来扔给反方，反方要告诉我改变的坏处在哪里，而不是我要变，我要变本身不是坏处。",
+        "en": "What's the second point? It's: if the person I recognize, right, doesn't recognize me, what then? Actually, sorry government, when the government's argument opened today, I felt something was off, and I sweated for the opposition. Because in the government's contextual shaping, see how cunning they are: if you recognize me, I'll be happy; if you don't recognize me, because you're the person I chose, I will change. This matter of change, packaged in—I can fully understand. Actually, all the examples the government gave today I'm not satisfied with, because they don't escape debate, but life is more than debate. But why talk about debate examples? Because it sounds nice in terms of language sense. In debate, do you want to change? Do I want to become stronger? Right? Do I want to accept multiple judging standards? The matter of change is then thrown to the opposition: the opposition must tell me where the harm of change lies, not that I want to change—wanting to change itself is not a harm."
+      },
+      {
+        "time": "03:47",
+        "zh": "这里就涉及到第一个建议，我认为反方今天的很多攻防欠一口气。欠哪一口气？我举两个例子。一个是反方四辩的第一轮挑战，反方四辩第一轮挑战是啥？我记了，在哪儿呢？反方四辩第一轮挑战，对吧，说你关注外界，我关注自我，我能不能自己对自己有要求？你怎么论证出关注外界动力更大？以及你论证连接，我有没有一种可能是我恰好喜欢辩论，我不是因为喜欢辩论队而来到你这儿同时获得了归属感和爱？我记得还是比较仔细的吧。这两种质询，有没有道理？有道理。这个叫拉平，对不对？这个叫拉平。拉平有没有用？有用，因为是正方举的例子，它的论证义务更大，你做到拉平。但是你的拉平仅仅指出了逻辑上面的两重可能的对抗，在听感与叙述上面，我没有办法通过这一层逻辑上面的举证直接给到你分。我不知道你能不能理解我的意思，就是这个地方重量感不够。你点抓到重量感不够，因为就像正方可以不断地跟你说，那你给我举一个例子，对吧，有多少人呢？或者为什么你一定是因为喜欢辩论而来？就是你为什么喜欢辩论呢？所以这就是属于不够欠缺的部分。",
+        "en": "This brings me to the first suggestion: I think many of the opposition's attacks today lack a final push. Which push? Let me give two examples. One is the opposition fourth speaker's first round of challenges. What was the opposition fourth speaker's first challenge? I noted it, where is it? The opposition fourth speaker's first challenge, right, said: you focus on the external, I focus on the self; can't I have demands on myself? How do you prove that focusing on the external gives greater motivation? And your argument about connection—isn't it possible that I just happen to like debate, and it's not because I like the debate team that I came to you and simultaneously gained belonging and love? I remember quite carefully, right? These two questions—are they reasonable? Yes. This is called leveling, right? This is leveling. Is leveling useful? Yes, because it's the government's example, their burden of proof is greater, and you achieved leveling. But your leveling only pointed out two possible logical confrontations; in terms of listening and narration, I cannot directly give you points through this layer of logical demonstration. I don't know if you can understand what I mean—the sense of weight here is insufficient. You pointed out the lack of weight, because the government can keep telling you: then give me an example, right, how many people? Or why must you come because you like debate? Why do you like debate? So this is the part that is insufficient."
+      },
+      {
+        "time": "05:06",
+        "zh": "这是我非常真心想给反方建议，就是你的攻防每次缺最后一口气。这口气的本质在哪？这口气的本质最后是，我们在论证拉平过程中最好刚开场不要直接打拉平，打一个补强。我给我这儿的方法比你更好在哪？这个后面就有的退，有的争。哪怕我争不赢，我的方法比你更好，起码拉平，也是你正方论点不成立。如果我一来就给你争拉平，拉平又没争到位，这个时候就很危险了。尤其你打得更偏向于反驳口径的时候，这是一个很直接的观感问题。到后面三至二的时候，也会有这个问题。因为你要叙述改变的问题在哪，改变为什么是个灾难，或者说失去自我为什么是一个灾难。因为双方其实是一个，我不知道我讲这么复杂我能不能表达清楚啊，就是说双方其实真的是一个修辞性的定语，就是正方的所有诠释都叫改变，改变是一个中性词，甚至是一个偏积极向的词；反方所有叫丧失，那这种人我丧失我自我。那问题不在于这个语词本身怎么诠释，而在于后果是什么。如果真的有一个辩手随着A评委的判准去变，随着B评委的判准去变，随着C评委的判准去变，它的后果是什么？为什么你会认为这样不好、这样不快乐？要不你勾勒心路历程，要不你勾勒它的结局。你懂我的意思吗？如果这两个都不勾勒，这个是没有办法做出诠释的。",
+        "en": "This is my very sincere advice to the opposition: your attacks always lack the final push. Where does the essence of this push lie? The essence is that in the process of arguing leveling, it's best not to directly attack leveling at the beginning, but to reinforce. Where is my method better than yours? Then you have room to retreat and to fight. Even if I can't win, my method is better than yours; at least leveling means your government's argument doesn't hold. If I directly fight for leveling from the start, and leveling isn't achieved, then it's very dangerous. Especially when you lean more towards refutation, this is a direct impression problem. Later, in the third to second speaker, this problem will also appear. Because you need to narrate where the problem of change lies, why change is a disaster, or why losing oneself is a disaster. Because both sides are actually—I don't know if I can express this clearly—both sides are really using a rhetorical modifier: all the government's interpretations are called change, and change is a neutral word, even a positive word; all the opposition's are called loss—this person loses himself. The problem is not how to interpret the word itself, but what the consequences are. If there really is a debater who changes according to Judge A's criteria, changes according to Judge B's criteria, changes according to Judge C's criteria, what are the consequences? Why do you think this is bad, this is unhappy? Either outline the psychological journey or outline the ending. Do you understand what I mean? If neither is outlined, there's no way to make an interpretation."
+      },
+      {
+        "time": "06:28",
+        "zh": "好，那么正方的前半场集中在回答一个概念，叫做自我这个概念是从何而来的，对吧？你去讲泰勒，你去讲自我，其实就是身份政治那一排的东西，就是我自我不能来源于社群的、他者的定义，不能来源于社群的多离，不能来源于共同体的丧失，都OK。那么其实这个时候的正方，我就很期待他怎么去回应这个问题，这是第二重问题，反方的回应。但是后半场听起来越来越走向极端了。我举一个最简单这个辩论队的例子，你觉得我最终是想说我想打我打的东西，还是我见过千山归来人是见山是山、看水是水？这是有区别的。我认为我期待的反方，是你应该打到第三层，叫看山还是山、看水还是水。但是我越来越听起来，反方最后的观感是没有还这个字，是我就在这个逻辑起点上给你打，我要见山是山，我要见水是水。我表达清楚了吗？这个观感是有问题的呀，这多危险啊，对不，这多危险啊。那按照这个道理来说，所有人上台来只讲自己想讲的内容不就好了吗？就会出现到最后反方，我不认为反方这个部分的反应很快，坦白讲你们反应非常后头，就是你们到了自由辩才开始处理这个问题。那你跟你队友都搞不好这个关系，你辩论队怎么筛选？其实这个例子到后面听起来纯粹是正方我认为，他对于自我这个概念的理解出现了问题。",
+        "en": "Okay, so the government's first half focused on answering a concept: where does the concept of self come from, right? You talk about Taylor, you talk about self—actually it's the stuff of identity politics: my self cannot come from the community's or the other's definition, cannot come from the community's fragmentation, cannot come from the loss of community—all OK. So at this time, I was very eager to see how the government would respond to this question; this is the second layer, the opposition's response. But the second half sounded increasingly extreme. Let me give the simplest example of a debate team: do you think I ultimately want to say I want to debate what I want to debate, or that after seeing a thousand mountains, I return and see mountains are still mountains, water is still water? There's a difference. I think what I expected from the opposition is that you should reach the third layer: see mountains are still mountains, see water is still water. But increasingly I hear that the opposition's final impression lacks the word 'still'; it's just that I fight you from this logical starting point: I want to see mountains as mountains, I want to see water as water. Did I express myself clearly? This impression is problematic—how dangerous, right? How dangerous. By this logic, wouldn't everyone just come on stage and talk about what they want to talk about? In the end, the opposition—I don't think the opposition's reaction in this part was fast; frankly, your reaction was very slow, you only started dealing with this issue in the free debate. If you can't even handle this relationship with your teammates, how do you screen for the debate team? Actually, this example later sounds purely like the government—I think—had a problem with their understanding of the concept of self."
+      },
+      {
+        "time": "08:00",
+        "zh": "就是为什么呢？因为自我绝对不是排除掉他人。如果你要打一个高端的自我，你应该打的是自我的主体性能够把他者包容进去，这是一个更强大的自我观，而不是拒斥一个他者观。因为如果拒斥他者观听起来就会越来越变成一个自我是一个口号式的问题了，就会变成拒绝改变、拒绝进步、拒绝外界反馈，但这个是危险的。我举一个最简单的例子，这是正方今天比较客气，就我们所有大一的辩手都会想我要一个舞台，说自己想说的话呀，对吧，就这么简单的一个事情啊。那干嘛还要筛选呢？那干嘛还需要辩论队的组件呢？那直接去讲脱口秀不就好了吗？对吧，我没有其他的意思，脱口秀也是一种好的艺术形式。我的意思是说，反方今天打的这个自我是可以去更强大一点，把它给包容进去的，而不是说去打一个拒斥他者的自我。",
+        "en": "Why? Because the self absolutely does not exclude others. If you want to argue a high-end self, you should argue that the subjectivity of the self can include the other—this is a stronger view of self, rather than rejecting the other. Because if it sounds like rejecting the other, it will increasingly become a slogan-like issue of self, turning into rejecting change, rejecting progress, rejecting external feedback—but this is dangerous. Let me give the simplest example; the government was quite polite today: all our freshman debaters think, I want a stage to say what I want to say, right? Such a simple thing. Then why screen? Why need the debate team structure? Why not just go do stand-up comedy? Right, I don't mean anything else—stand-up is also a good art form. I mean that the self the opposition argued today could be stronger and include the other, rather than arguing a self that rejects the other."
+      },
+      {
+        "time": "08:57",
+        "zh": "但是我对正方这里是有不满的。正方到最后他其实打的这个东西就是反方应该讲的东西，就是我主动筛选社会标准。你想当反方给你扣了一个例子，叫我的民法老师和我的刑法老师对于法律和个案的观点不同的时候，我应该怎么办的时候，这不就正好对应了你的主人道德吗？你可以选择。当反方有一个例子告诉你，那群在婚姻当中以丈夫为天的那群女性过得有多不快乐的时候，你就会告诉她，这个世界上的婚姻观不是一种只有夫为其纲，还有很多像死了老公一样很美的女人出现，它也是代表一种婚姻观，取决于你怎么选。好，坦白讲这一点我认为是反方应该打的，正方把它抢过来，把它挪用过来了。可是正方你是要负担一个论证义务的，你至少要给大家，你为什么在自己做选择的过程中不会选择那个偏封建的吧？你至少要给我积极一点的方法论，而不是只给我一个哲学观念吧。这个部分你也没有方法论。其实严格来讲，你都打到这一点上了，你为什么不往下推一层呢？你到四辩位的时候，最后的结辩有两分多钟，你完全是没有触碰这个方法论的问题的呀。我知道很难，但是你不能不触碰啊。到那个部分你只是满足于重复，我觉得就没太大必要了，对不对？这是给你们的建议。",
+        "en": "But I am dissatisfied with the government here. In the end, what the government argued is actually what the opposition should have argued: I actively screen social standards. Think about when the opposition gave you an example: when my civil law teacher and my criminal law teacher have different views on law and individual cases, what should I do? Doesn't this exactly correspond to your master morality? You can choose. When the opposition gave an example telling you how unhappy those women in marriage who take their husbands as heaven are, you would tell her: the marriage views in this world are not only one where the husband is the guide; there are also many beautiful women who appear like widows—it also represents a marriage view, depending on how you choose. Okay, frankly, I think this is what the opposition should have argued; the government snatched it and appropriated it. But the government has a burden of proof: you at least need to give everyone why, in your own choice process, you wouldn't choose the more feudal one, right? You at least need to give me a more proactive methodology, not just a philosophical concept. In this part, you also don't have methodology. Strictly speaking, since you've reached this point, why not push one layer further? When you were the fourth speaker, the final summary had over two minutes, and you completely didn't touch on this methodology issue. I know it's hard, but you can't not touch it. At that part, you were just satisfied with repetition, which I think is unnecessary, right? This is my advice to you."
+      },
+      {
+        "time": "10:17",
+        "zh": "所以综上我给两重建议，一个是针对反方今天的立论和攻防上面的建议，一个是针对正方今天关于这个论思考上面的建议。如果我没有表达清楚，我欢迎大家下来再跟我进行交流和讨论。但是最后我想说一下下两个题外话，不涉及到胜负评定。正方的四辩，我觉得很好。我觉得在读书和辩论的转化过程中，一定有一个很长的路途要走，但这个路途尽管你今天走得很青涩，有很多意犹未尽和表意不清的地方，或者没办法塞入到一个短的时间里去陈述，但沿着这个路线走下去，我觉得是一个好事。第二件事情我认为反方一辩，你有一种天赋，我不知道你自己意识到没有，这种天赋绝对不只是在辩论上，它会帮助你做很多事情，所以你需要对自我有所了解。OK，好，正方一辩有一种天赋我很难有语言描述出来，是一种讨人喜欢的天赋。",
+        "en": "So in summary, I give two sets of suggestions: one for the opposition's argumentation and attack-defense today, and one for the government's thinking on this argument today. If I haven't expressed myself clearly, I welcome you to come down and exchange and discuss with me. But finally, I want to say two off-topic things not related to the win-loss judgment. The government's fourth speaker, I think, is very good. I think in the transformation from reading to debate, there is definitely a long road to walk. Although you walked it very immaturely today, with many unfinished feelings and unclear expressions, or things that couldn't fit into a short time to state, but following this route, I think it's a good thing. Second, I think the opposition's first speaker, you have a talent—I don't know if you realize it yourself—this talent is definitely not just in debate; it will help you do many things, so you need to understand yourself. OK, good. The government's first speaker has a talent that I find hard to describe in words—it's a likable talent."
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "递进攻防与平行攻防",
+          "en": "Progressive vs. Parallel Attack"
+        },
+        "body": "席瑞用军事比喻区分两种辩论攻防策略：递进式层层深入，平行式多点开花。他建议反方采用递进式，避免平均用力。",
+        "bodyEn": "Xi Rui uses a military metaphor to distinguish two debate strategies: progressive (layered penetration) and parallel (scattered attacks). He advises the opposition to use progressive attacks rather than spreading force evenly."
+      },
+      {
+        "term": {
+          "zh": "看山还是山",
+          "en": "See mountains are still mountains"
+        },
+        "body": "禅宗三重境界：见山是山，见山不是山，见山还是山。席瑞借此说明反方应达到第三层，即包容他者后的自我，而非停留在第一层。",
+        "bodyEn": "A Zen metaphor of three levels of enlightenment: seeing mountains as mountains, seeing mountains as not mountains, and seeing mountains as still mountains. Xi Rui uses it to argue the opposition should reach the third level—a self that includes the other—rather than staying at the first."
+      },
+      {
+        "term": {
+          "zh": "主人道德",
+          "en": "Master morality"
+        },
+        "body": "尼采哲学概念，指强者自主创造价值，而非遵从外部规范。席瑞指出正方挪用此概念却未提供方法论。",
+        "bodyEn": "A Nietzschean concept referring to the strong creating their own values rather than following external norms. Xi Rui points out the government appropriated this concept without offering a methodology."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "你的攻防每次缺最后一口气",
+        "en": "Your attacks always lack the final push",
+        "note": "比喻攻防不够彻底，未能形成决定性打击。",
+        "noteEn": "Metaphor for attacks that are not thorough enough to deliver a decisive blow."
+      },
+      {
+        "zh": "看山还是山，看水还是水",
+        "en": "See mountains are still mountains, see water is still water",
+        "note": "禅宗语，指超越否定后的肯定境界。",
+        "noteEn": "Zen phrase referring to the stage of affirmation after negation."
+      },
+      {
+        "zh": "天女散花",
+        "en": "scattered flowers",
+        "note": "比喻攻防分散，缺乏重点。",
+        "noteEn": "Metaphor for scattered attacks lacking focus."
+      },
+      {
+        "zh": "讨人喜欢的天赋",
+        "en": "a likable talent",
+        "note": "席瑞对正方一辩的称赞，指其亲和力。",
+        "noteEn": "Xi Rui's praise for the government's first speaker, referring to her affability."
+      }
+    ],
+    "takeaways": [
+      "攻防要递进深入，避免平行分散；先补强再拉平，留有余地。",
+      "论证改变之害需勾勒后果或心路历程，而非仅重复语词。",
+      "自我概念应包容他者，而非拒斥，否则易流于口号。",
+      "结辩应推进方法论，而非满足于重复。"
+    ],
+    "takeawaysEn": [
+      "Attacks should be progressive and deep, not parallel and scattered; reinforce before leveling to leave room.",
+      "To argue the harm of change, outline consequences or psychological journey, not just repeat words.",
+      "The concept of self should include the other, not reject it, or it becomes a slogan.",
+      "Final summaries should advance methodology, not just repeat."
     ]
   },
   {
@@ -4113,6 +5010,547 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       "Distinguish between 'effort-saving' and 'low risk' in argumentation.",
       "For metaphor-based topics, clarify the correspondence between tenor and vehicle first.",
       "In closing statements, literary allusions can enhance persuasiveness and emotional impact."
+    ]
+  },
+  {
+    "slug": "2024-xi-culture",
+    "year": 2024,
+    "title": {
+      "zh": "中华文化的民族性与世界性",
+      "en": "The National Character and Global Relevance of Chinese Culture"
+    },
+    "topic": {
+      "zh": "中华文化如何转化为世界可接受的形式",
+      "en": "How Chinese culture can be transformed into a globally acceptable form"
+    },
+    "event": {
+      "zh": "发言",
+      "en": "Speech"
+    },
+    "side": {
+      "zh": "发言",
+      "en": "Speech"
+    },
+    "speaker": {
+      "zh": "席瑞",
+      "en": "Xi Rui"
+    },
+    "duration": "02:35",
+    "videoUrl": "https://www.bilibili.com/video/BV1QA4m157tu",
+    "videoLabel": "Bilibili · BV1QA4m157tu",
+    "summary": "席瑞指出中华文化走向世界不能简单二分内核与形式，形式改变即本质改变。他以冯友兰写中国哲学史和“天下观”为例，说明用西方框架整理会丢失中国哲学的内在体验，而“天下兴亡匹夫有责”超越民族国家，西方难以理解。他强调要挖掘文化本质性的根，而非饮食生活细节。",
+    "summaryEn": "Xi Rui argues that Chinese culture's global acceptance cannot be achieved by separating essence from form, as changing form alters essence. Using Feng Youlan's history of Chinese philosophy and the concept of 'all under heaven' as examples, he shows that Western frameworks erase inner experience and that the tianxia worldview transcends nation-states, which the West struggles to understand. He stresses uncovering the essential roots of culture, not superficial details.",
+    "tags": [
+      "辩论",
+      "席瑞",
+      "双语",
+      "2024"
+    ],
+    "segments": [
+      {
+        "time": "00:00",
+        "zh": "你们最后要想的一个问题就是，中华文化的本质如果要变成世界文化可以接收的形式，它一定不是一个内核和形式二分法的问题。因为一旦形式改变，它就必然不是中华文化。你最后就要论到这个份上。而这个语境我给你施举两例啊，但这个问题你必须把中华文化的根理解得很深。",
+        "en": "The ultimate question you need to consider is this: if the essence of Chinese culture is to be transformed into a form acceptable to world culture, it is definitely not a matter of a dichotomy between core and form. Because once the form changes, it is necessarily no longer Chinese culture. You have to argue to this extent. In this context, let me give you two examples, but for this question you must understand the roots of Chinese culture very deeply."
+      },
+      {
+        "time": "00:19",
+        "zh": "一个是冯友兰先生在做中国哲学史的写作当中，曾经处理过一个非常麻烦的问题。因为黑格尔曾经评判说中国没有哲学，那个哲学的标准是按西方的形而上学的认知来进行的，那要符合它的本体论认识论的传统。可是问题来到了冯友兰这边，如果在中国早年间要建立学科中国哲学的时候，要怎么写作？因为中国的哲学不是按概念化，更不是按认识论、实践论这样的眼睛方式进行的。所以它特别痛苦，因为气是什么，道是什么，胃是什么，对吧，没办法解释这个事情。去是什么，没办法。",
+        "en": "One example is that Mr. Feng Youlan, in writing his history of Chinese philosophy, dealt with a very troublesome problem. Hegel once judged that China had no philosophy, and that standard of philosophy was based on Western metaphysical cognition, requiring conformity to its ontological and epistemological traditions. But the problem came to Feng Youlan: if in early years China wanted to establish the discipline of Chinese philosophy, how should it be written? Because Chinese philosophy does not proceed by conceptualization, nor by epistemological or practical approaches. So it was extremely painful, because what is qi, what is dao, what is wei, right? There's no way to explain this. What is qu? No way."
+      },
+      {
+        "time": "00:50",
+        "zh": "所以中国哲学如果按照西方哲学的逻辑形式进行演绎，它可以成为一个学科，但是他几乎抹杀了所有中国哲学内在的体验和超演习。那你说我建设中国哲学，然后按照西方式学科来进行整理，写一本中国哲学史，第一章宇宙论，第二章什么论，本体论，第三章什么论，认识论，把气拿来，这就完全不是中国哲学了。所以当时冯友兰先生写完了中国哲学史，对这个中国哲学史非常不满意的。他认为这个部分改造完了整个的中国历史。",
+        "en": "So if Chinese philosophy is deduced according to the logical form of Western philosophy, it can become a discipline, but it almost erases all the inner experience and transcendence of Chinese philosophy. If you say I will build Chinese philosophy and organize it according to Western disciplines, writing a history of Chinese philosophy: Chapter 1 Cosmology, Chapter 2 What? Ontology, Chapter 3 What? Epistemology, bring in qi—then this is completely not Chinese philosophy. Therefore, when Mr. Feng Youlan finished writing the history of Chinese philosophy, he was very dissatisfied with it. He believed that this part had transformed the entire Chinese history."
+      },
+      {
+        "time": "01:18",
+        "zh": "第二个事情，我再说一个比较有意思的事情。比如你传播中华文化，你们讲一带一路以后为贵。可是你知道，这个问题你来不得简化的一个原因是因为在中国人的认知体系里面，国家并不是最高位置的单位，中国人是有天下观的，匹夫有责，天下兴亡匹夫有责，对吧，这个天下观是超越民族国家。但西方在近代历史上面建立民族国家，国家就是它的最终单位，所以为什么西方不可能理解这个思维，因为民族国家单位势必会导致征战与纷争。",
+        "en": "The second thing, let me mention something more interesting. For example, when you spread Chinese culture, you talk about 'peace is precious' after the Belt and Road. But you know, one reason this cannot be simplified is that in the Chinese cognitive system, the state is not the highest unit. Chinese people have the tianxia worldview: every common man has a responsibility, 'the rise and fall of all under heaven is the responsibility of every common man,' right? This tianxia worldview transcends the nation-state. But the West established nation-states in modern history, and the state is its ultimate unit. That's why the West cannot understand this thinking, because the nation-state unit inevitably leads to wars and disputes."
+      },
+      {
+        "time": "01:51",
+        "zh": "但是天下是超越的。所以在中国人的现代表述当中，这个天下观就是人类命运共同体，做了转化。但西方人听不懂，西方人听不懂。所以你看你怎么去解释这个事情，怎么对于和平的向往就是所有人的追求呢？我认为反方，我当然我这只事举两例，你们要挖掘的其实是中华文化内在的某一些本质性的根。而这个根，它如果以西方现代话语作为转化，基本不可能按照反方的理解去进行。",
+        "en": "But tianxia is transcendent. So in modern Chinese expression, this tianxia worldview has been transformed into the community with a shared future for mankind. But Westerners don't understand it, they don't understand it. So you see how you explain this, how the yearning for peace is everyone's pursuit? I think the opposition—of course I'm just giving two examples here—what you need to excavate are actually some essential roots inherent in Chinese culture. And if these roots are transformed using modern Western discourse, it is basically impossible to proceed according to the opposition's understanding."
+      },
+      {
+        "time": "02:18",
+        "zh": "这就是你说的入门篇了，后面就全篇了。他不是在饮食生活的细节上，而在关于这个世界最根本问题的回应上，这两种文化采取的回应方式是不同的，而那个部分才是。",
+        "en": "This is what you call the introductory part; later comes the whole picture. It is not about the details of food and daily life, but about the response to the most fundamental questions of this world. The two cultures adopt different ways of responding, and that part is what matters."
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "冯友兰",
+          "en": "Feng Youlan"
+        },
+        "body": "冯友兰是中国现代哲学家，其《中国哲学史》以西方哲学框架整理中国思想，引发关于学科化与本土体验的争议。",
+        "bodyEn": "Feng Youlan was a modern Chinese philosopher whose History of Chinese Philosophy organized Chinese thought using Western philosophical frameworks, sparking debate about disciplinary standardization versus indigenous experience."
+      },
+      {
+        "term": {
+          "zh": "天下兴亡匹夫有责",
+          "en": "The rise and fall of all under heaven is the responsibility of every common man"
+        },
+        "body": "此句出自顾炎武，强调超越国家的天下关怀，席瑞以此说明中国人的天下观超越民族国家。",
+        "bodyEn": "This phrase from Gu Yanwu emphasizes a concern for all under heaven that transcends the state; Xi Rui uses it to illustrate that the Chinese tianxia worldview goes beyond the nation-state."
+      },
+      {
+        "term": {
+          "zh": "人类命运共同体",
+          "en": "Community with a shared future for mankind"
+        },
+        "body": "这是中国官方提出的全球治理理念，席瑞将其视为传统天下观的现代转化。",
+        "bodyEn": "This is an official Chinese concept for global governance; Xi Rui presents it as a modern transformation of the traditional tianxia worldview."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "它一定不是一个内核和形式二分法的问题",
+        "en": "It is definitely not a matter of a dichotomy between core and form",
+        "note": "强调形式与内核不可分割，形式改变即本质改变。",
+        "noteEn": "Emphasizes that form and core are inseparable; changing form changes essence."
+      },
+      {
+        "zh": "这就完全不是中国哲学了",
+        "en": "Then this is completely not Chinese philosophy",
+        "note": "用极端例子说明西方框架会抹杀中国哲学特质。",
+        "noteEn": "Uses an extreme example to show that Western frameworks erase the distinctiveness of Chinese philosophy."
+      },
+      {
+        "zh": "天下兴亡匹夫有责",
+        "en": "The rise and fall of all under heaven is the responsibility of every common man",
+        "note": "引用典故说明中国人的天下观超越国家。",
+        "noteEn": "An allusion illustrating that the Chinese tianxia worldview transcends the state."
+      },
+      {
+        "zh": "西方人听不懂",
+        "en": "Westerners don't understand it",
+        "note": "重复强调文化隔阂，增强论证力度。",
+        "noteEn": "Repetition emphasizes cultural barriers and strengthens the argument."
+      }
+    ],
+    "takeaways": [
+      "文化传播不能简单二分内核与形式，形式改变可能意味着本质改变。",
+      "用西方学科框架整理中国文化可能丢失其内在体验。",
+      "理解中国概念如“天下观”需要深入其认知体系，而非简化翻译。"
+    ],
+    "takeawaysEn": [
+      "Cultural transmission cannot simply separate core from form; changing form may change essence.",
+      "Organizing Chinese culture with Western disciplinary frameworks may lose its inner experience.",
+      "Understanding Chinese concepts like tianxia requires deep engagement with its cognitive system, not simplified translation."
+    ]
+  },
+  {
+    "slug": "2024-xi-label",
+    "year": 2024,
+    "title": {
+      "zh": "不该用标签抹杀个体的痛苦",
+      "en": "Don't Erase Individual Pain with Labels"
+    },
+    "topic": {
+      "zh": "代际标签与个体困境",
+      "en": "Generational Labels and Individual Predicaments"
+    },
+    "event": {
+      "zh": "发言",
+      "en": "Speech"
+    },
+    "side": {
+      "zh": "发言",
+      "en": "Speech"
+    },
+    "speaker": {
+      "zh": "席瑞",
+      "en": "Xi Rui"
+    },
+    "duration": "02:49",
+    "videoUrl": "https://www.bilibili.com/video/BV1Ps4y1R76Z",
+    "videoLabel": "Bilibili · BV1Ps4y1R76Z",
+    "summary": "席瑞反思用“00后”等代际标签概括群体的做法，指出标签既制造代际内部焦虑，又掩盖个体差异与结构性困境，呼吁关注具体痛苦而非抹杀。",
+    "summaryEn": "Xi Rui critiques generational labels like \"post-00s\" for creating anxiety within generations and obscuring individual differences and structural predicaments, calling for attention to concrete pain rather than erasure.",
+    "tags": [
+      "辩论",
+      "席瑞",
+      "双语",
+      "2024",
+      "代际标签与个体困境"
+    ],
+    "segments": [
+      {
+        "time": "00:00",
+        "zh": "当我们在谈00后改变职场的时候，我们在谈什么呢？我们今天其实都抓住了这个视角，就是代际，对不对？你们会发现我们好像很喜欢用一代人来区分。我们在70后我们会说他们是改开的一代，80后我们会说是垮掉的一代，90后就会说他们是怎么的一代，然后接下来00后我们又好像要对这每一代人进行一个不同的命名。",
+        "en": "When we talk about post-00s changing the workplace, what are we really talking about? Today we've all grasped this perspective: generations, right? You'll notice we seem to love dividing people by generation. For the post-70s, we say they're the reform-and-opening generation; for the post-80s, we say they're the lost generation; for the post-90s, we say they're such-and-such a generation; and then for the post-00s, we seem to want to give each generation a different name."
+      },
+      {
+        "time": "00:22",
+        "zh": "今天大家说的很对，我们对00后好像都是一个外部视角。一方面是源于我们可能今天场上没有00后，但另一方面又或许其实还有一个缺位，就是00后并不只是一种外部认知的视角，它也是一种自我的定位。这是以一个必然的身份的焦虑，它是处在历史节点的这一代人如何理解自身。",
+        "en": "What everyone said today is quite right: our view of the post-00s seems to be an external perspective. On the one hand, that's because there may be no post-00s on this stage today; but on the other hand, perhaps there's another absence—the post-00s is not just an external cognitive perspective, it's also a self-positioning. This is an inevitable identity anxiety: how this generation at a historical juncture understands itself."
+      },
+      {
+        "time": "00:46",
+        "zh": "你会发现当我们每次理解一代人的时候，总会发生一个矛盾，就是上一代人对下一代人总有一些偏见，而下一代人又总想突破上一代人的认知，去开拓一些边界。可是为什么在这个时代，00后的边界是由职场所定义的呢？我觉得这是一个非常有意思的问题。",
+        "en": "You'll find that whenever we try to understand a generation, a contradiction always arises: the older generation always has some prejudice against the younger, while the younger generation always wants to break through the older generation's cognition and expand some boundaries. But why in this era are the boundaries of the post-00s defined by the workplace? I think this is a very interesting question."
+      },
+      {
+        "time": "01:06",
+        "zh": "第二件事情就是，当我们在谈00后改变职场的时候，其实也发现了一个问题：00后是站在一个起点上面再去做选择的，可是今天00后站到的起点是一致的吗？在今天这个时代，或许人与人之间的个体差异早就大过了用代际去统称的这种支撑。",
+        "en": "The second thing is that when we talk about post-00s changing the workplace, we actually discover a problem: the post-00s make choices from a starting point, but is the starting point they stand on today the same? In today's era, perhaps individual differences between people have long surpassed the support for generalizing by generation."
+      },
+      {
+        "time": "01:27",
+        "zh": "这也是为什么只要用00后这样的一种称谓，它其实同时制造了代际内部的焦虑感。我们为什么会出现说同样为90后00后，看到别人怎么样过生活的时候，我会那么焦虑？因为当你打开所有的社交平台的时候都会说00后整顿职场，那如果我没那么酷呢？如果我真的很在意职场上这份薪水呢？如果我真的很听老板的话，是不是我就不是一个典型的00后？是不是我就慢于了我的同代人？是不是我就不酷呢？",
+        "en": "That's also why using a term like post-00s simultaneously creates anxiety within the generation. Why is it that when we see how others live, we post-90s and post-00s feel so anxious? Because when you open any social platform, it says post-00s are reforming the workplace. But what if I'm not that cool? What if I really care about this salary at work? What if I really listen to my boss? Does that mean I'm not a typical post-00s? Does that mean I'm lagging behind my peers? Does that mean I'm not cool?"
+      },
+      {
+        "time": "01:59",
+        "zh": "这种历史的身份的焦虑的意识，反映在各个层面。比如说90后会说我们快30岁了，我们没有买房子，我是不是失败？我是不是一个失败者呢？比如说今天90后，我的存款没有10万，我是不是就是一个，我就是一个在大城市里面留不下的人呢？",
+        "en": "This historical identity anxiety is reflected at all levels. For example, post-90s say we're almost 30 and haven't bought a house—am I a failure? Am I a loser? For example, today's post-90s: if my savings aren't 100,000, am I just someone who can't make it in the big city?"
+      },
+      {
+        "time": "02:14",
+        "zh": "所以我们看到啊，今天的新国变在整个负债阶段，命了好多当代年轻人的各种精神焦虑的困难。而我们怎么理解00后这种自我的定位，也同样反映在了生活的各种细节之上。",
+        "en": "So we see that today's new national changes, throughout the debt stage, have captured many contemporary young people's various mental anxieties and difficulties. And how we understand the post-00s' self-positioning is likewise reflected in all the details of life."
+      },
+      {
+        "time": "02:29",
+        "zh": "我最后只想说一句话：在今天这个课题差异必然大于代际划分的年代，当我们在用一个代际直成一群人的时候，我希望我们更多看到的是普遍的结构性的困境，而不是用一种标签去抹杀着个体来自生活不同的痛苦。",
+        "en": "I just want to say one last thing: in this era where thematic differences inevitably outweigh generational divisions, when we use a generation to directly represent a group of people, I hope we see more of the universal structural predicaments, rather than using a label to erase the different pains individuals experience in life."
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "代际标签",
+          "en": "Generational Labels"
+        },
+        "body": "席瑞将“00后”等代际称谓视为一种标签，指出其简化个体差异并制造焦虑。",
+        "bodyEn": "Xi Rui treats generational terms like \"post-00s\" as labels that simplify individual differences and create anxiety."
+      },
+      {
+        "term": {
+          "zh": "结构性困境",
+          "en": "Structural Predicaments"
+        },
+        "body": "指社会结构层面的普遍问题，如就业、房价等，而非个体失败。",
+        "bodyEn": "Refers to widespread problems at the social structural level, such as employment and housing prices, rather than individual failure."
+      },
+      {
+        "term": {
+          "zh": "整顿职场",
+          "en": "Reform the Workplace"
+        },
+        "body": "网络流行语，指00后以鲜明态度改变职场规则，席瑞借此说明标签带来的压力。",
+        "bodyEn": "An internet slang term referring to post-00s changing workplace rules with a bold attitude; Xi Rui uses it to illustrate the pressure brought by labels."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "00后并不只是一种外部认知的视角，它也是一种自我的定位。",
+        "en": "The post-00s is not just an external cognitive perspective; it's also a self-positioning.",
+        "note": "强调代际标签的内化作用。",
+        "noteEn": "Emphasizes the internalization of generational labels."
+      },
+      {
+        "zh": "00后是站在一个起点上面再去做选择的，可是今天00后站到的起点是一致的吗？",
+        "en": "The post-00s make choices from a starting point, but is the starting point they stand on today the same?",
+        "note": "反问句，质疑代际起点的同一性。",
+        "noteEn": "A rhetorical question challenging the uniformity of generational starting points."
+      },
+      {
+        "zh": "是不是我就不是一个典型的00后？是不是我就慢于了我的同代人？是不是我就不酷呢？",
+        "en": "Does that mean I'm not a typical post-00s? Does that mean I'm lagging behind my peers? Does that mean I'm not cool?",
+        "note": "排比反问，展现标签引发的身份焦虑。",
+        "noteEn": "Parallel rhetorical questions revealing identity anxiety caused by labels."
+      },
+      {
+        "zh": "我希望我们更多看到的是普遍的结构性的困境，而不是用一种标签去抹杀着个体来自生活不同的痛苦。",
+        "en": "I hope we see more of the universal structural predicaments, rather than using a label to erase the different pains individuals experience in life.",
+        "note": "核心呼吁，对比结构困境与个体痛苦。",
+        "noteEn": "Core appeal contrasting structural predicaments with individual pain."
+      }
+    ],
+    "takeaways": [
+      "注意代际标签如何同时作为外部认知和内部自我定位。",
+      "学习用反问句增强论证力度和情感共鸣。",
+      "区分结构性困境与个体失败，避免简化归因。"
+    ],
+    "takeawaysEn": [
+      "Notice how generational labels function both as external cognition and internal self-positioning.",
+      "Learn to use rhetorical questions to strengthen argumentation and emotional resonance.",
+      "Distinguish structural predicaments from individual failure to avoid simplistic attribution."
+    ]
+  },
+  {
+    "slug": "2024-xi-reconcile",
+    "year": 2024,
+    "title": {
+      "zh": "自我对抗不如自我和解",
+      "en": "Self-Confrontation Is Inferior to Self-Reconciliation"
+    },
+    "topic": {
+      "zh": "自我对抗与自我和解",
+      "en": "Self-Confrontation and Self-Reconciliation"
+    },
+    "event": {
+      "zh": "2024 华语辩论世界杯",
+      "en": "2024 Chinese Debate World Cup"
+    },
+    "side": {
+      "zh": "发言",
+      "en": "Speech"
+    },
+    "speaker": {
+      "zh": "席瑞",
+      "en": "Xi Rui"
+    },
+    "duration": "02:04",
+    "videoUrl": "https://www.bilibili.com/video/BV1yrmiYqEzN",
+    "videoLabel": "Bilibili · BV1yrmiYqEzN",
+    "summary": "席瑞以《西游记》真假美猴王为例，指出自我是流动的过程，战胜自我是虚妄的，真正的境界是与自我和解。",
+    "summaryEn": "Xi Rui uses the story of the real and fake Monkey King in Journey to the West to argue that the self is a fluid process, that conquering the self is an illusion, and that true attainment lies in self-reconciliation.",
+    "tags": [
+      "辩论",
+      "席瑞",
+      "双语",
+      "2024",
+      "自我对抗与自我和解"
+    ],
+    "segments": [
+      {
+        "time": "00:00",
+        "zh": "现在流行一种思潮叫做自己做自己，每个人要做自己，然后超越自己超越自己。我问你自己是什么呢？在西游记第58回里面有个非常经典的故事，叫真假美猴王。真假美猴王的那个假猴王，六耳猕猴，所有的本领跟孙悟空几乎一模一样。你拿照妖镜照，照不出他的来路；生死簿上不曾记载过他的名字。我问你他是谁？佛祖说了一句说：一体两心。那只猴子就是孙悟空的心。",
+        "en": "There is a popular trend now called 'being yourself'—everyone wants to be themselves and then transcend themselves. I ask you: what is the self? In Chapter 58 of Journey to the West, there is a classic story called 'The Real and Fake Monkey King.' The fake Monkey King, the Six-Eared Macaque, has powers almost identical to Sun Wukong. If you use the demon-revealing mirror, you cannot see his origin; his name is not recorded in the Book of Life and Death. I ask you, who is he? The Buddha said: 'One body, two minds.' That monkey is Sun Wukong's mind."
+      },
+      {
+        "time": "00:29",
+        "zh": "在西游记第58回之前的两回，因为唐三藏误解了孙悟空，念了好多紧箍咒，师徒之间产生了嫌隙。这股嫌隙的力量没法排除，外化成了孙悟空的对手。所以自那以后，把假悟空打死，心猿化解，一体修成，师徒之间毅然地合起。",
+        "en": "In the two chapters before Chapter 58 of Journey to the West, because Tang Sanzang misunderstood Sun Wukong and recited the Tightening-Fillet Spell many times, a rift arose between master and disciple. This rift could not be dispelled and externalized into Sun Wukong's opponent. So after that, when the fake Wukong was killed, the mind-monkey was resolved, the one body was cultivated, and master and disciple firmly reunited."
+      },
+      {
+        "time": "00:49",
+        "zh": "我当然在想啊，为什么吴承恩在写的时候要设计一体两心呢？我想原因很简单：其实自我啊，是一个很包傲的词。世界上压根无所谓自我。现在流行一种思潮叫做自己做自己，每个人要做自己，然后超越自己超越自己。不过你自己是什么呢？自己有你过去读过的书，有你走过的路，有你遇到过的对手，有你经历的事。自我从来都是一个不断被书写、不断敞开、不断变化的流动的过程。",
+        "en": "I naturally wonder: why did Wu Cheng'en design 'one body, two minds' when he wrote this? I think the reason is simple: the self is actually a very arrogant word. There is no such thing as the self in the world. There is a popular trend now called 'being yourself'—everyone wants to be themselves and then transcend themselves. But what is yourself? Yourself includes the books you have read, the roads you have walked, the opponents you have met, the things you have experienced. The self has always been a fluid process of constant writing, constant opening, and constant change."
+      },
+      {
+        "time": "01:21",
+        "zh": "而永远不是一个中，一个认为可以战胜自我的人，他的视野里面容纳不了这个世界的变化。一个认为可以无限战胜自我的人，他的高傲让他觉得自我永无止境。所以在西游记里藏着一个最美好的彩蛋，他告诉你：其实如果你不以异己的方式，不以跳脱出来、把自己当对手的方式看待自己，你也压根不能修心修成毕体。",
+        "en": "It is never a fixed center. A person who believes they can conquer the self cannot accommodate the changes of this world in their vision. A person who believes they can infinitely conquer the self, their arrogance makes them feel the self is endless. So there is a most beautiful Easter egg hidden in Journey to the West: it tells you that if you do not view yourself in an alienated way, if you do not jump out and treat yourself as an opponent, you cannot cultivate the mind and achieve perfection at all."
+      },
+      {
+        "time": "01:51",
+        "zh": "江山代有才人出，各领风骚数百年。观看今朝，人生的境界恐怕也从来不是战胜自己，而是和自我和解。可是没有赢过的人不配谈自我和解。谢谢。",
+        "en": "Every generation has its talents, each leading the trend for hundreds of years. Looking at today, the realm of life is probably never about conquering oneself, but about reconciling with oneself. However, those who have never won do not deserve to talk about self-reconciliation. Thank you."
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "一体两心",
+          "en": "One body, two minds"
+        },
+        "body": "佛教典故，指真假美猴王实为一体，假猴王是孙悟空心魔的化身。席瑞借此论证自我是流动的，不能以对抗方式对待。",
+        "bodyEn": "A Buddhist allusion indicating that the real and fake Monkey Kings are one entity, with the fake being an embodiment of Sun Wukong's inner demon. Xi Rui uses this to argue that the self is fluid and should not be treated confrontationally."
+      },
+      {
+        "term": {
+          "zh": "紧箍咒",
+          "en": "Tightening-Fillet Spell"
+        },
+        "body": "观音菩萨传授给唐僧的咒语，用于约束孙悟空。此处指唐僧误解孙悟空时念咒惩罚，导致师徒嫌隙。",
+        "bodyEn": "A spell taught by Guanyin to Tang Sanzang to control Sun Wukong. Here it refers to Tang Sanzang reciting the spell to punish Sun Wukong when misunderstanding him, causing a rift between master and disciple."
+      },
+      {
+        "term": {
+          "zh": "江山代有才人出，各领风骚数百年",
+          "en": "Every generation has its talents, each leading the trend for hundreds of years"
+        },
+        "body": "出自清代赵翼《论诗》，席瑞引用此句强调时代变迁，自我也应随之流动变化，而非固守战胜自我的观念。",
+        "bodyEn": "From Zhao Yi's 'On Poetry' (Qing Dynasty). Xi Rui quotes this to emphasize that times change and the self should flow accordingly, rather than clinging to the idea of conquering the self."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "自我从来都是一个不断被书写、不断敞开、不断变化的流动的过程",
+        "en": "The self has always been a fluid process of constant writing, constant opening, and constant change",
+        "note": "用排比强调自我的动态性，翻译时保留三个'不断'的节奏。",
+        "noteEn": "The parallelism emphasizes the dynamic nature of the self; the translation preserves the rhythm of the three 'constant' phrases."
+      },
+      {
+        "zh": "一个认为可以战胜自我的人，他的视野里面容纳不了这个世界的变化",
+        "en": "A person who believes they can conquer the self cannot accommodate the changes of this world in their vision",
+        "note": "批判'战胜自我'的狭隘性，'容纳不了'译为'cannot accommodate'保留否定力度。",
+        "noteEn": "Criticizes the narrowness of 'conquering the self'; 'cannot accommodate' preserves the negative force."
+      },
+      {
+        "zh": "人生的境界恐怕也从来不是战胜自己，而是和自我和解",
+        "en": "The realm of life is probably never about conquering oneself, but about reconciling with oneself",
+        "note": "核心论点，用'恐怕'缓和语气，翻译时保留'probably'以体现或然性。",
+        "noteEn": "The core argument; '恐怕' softens the tone, and 'probably' is used to reflect this uncertainty."
+      },
+      {
+        "zh": "可是没有赢过的人不配谈自我和解",
+        "en": "However, those who have never won do not deserve to talk about self-reconciliation",
+        "note": "转折句，强调自我和解的前提是曾经赢过，翻译时保留'don't deserve'的强硬语气。",
+        "noteEn": "A turning point emphasizing that self-reconciliation presupposes having won; the strong tone of 'do not deserve' is preserved."
+      }
+    ],
+    "takeaways": [
+      "学习席瑞如何用经典文学典故（真假美猴王）形象化地论证抽象哲学概念（自我是流动的）。",
+      "注意排比句式的运用，如'不断被书写、不断敞开、不断变化'，增强语言节奏和说服力。",
+      "体会转折词'可是'在结尾处的运用，先立论后转折，强化论点张力。"
+    ],
+    "takeawaysEn": [
+      "Learn how Xi Rui uses a classic literary allusion (the real and fake Monkey King) to vividly argue an abstract philosophical concept (the self as fluid).",
+      "Note the use of parallelism, such as 'constant writing, constant opening, and constant change,' to enhance rhythm and persuasiveness.",
+      "Observe the use of the转折 word 'however' at the end, first establishing then转折 to strengthen the argument's tension."
+    ]
+  },
+  {
+    "slug": "2024-xi-yang-duel",
+    "year": 2024,
+    "title": {
+      "zh": "杨汇 VS 席瑞结辩对战",
+      "en": "Yang Hui vs. Xi Rui Closing Statements"
+    },
+    "topic": {
+      "zh": "打卡式旅游是否可取",
+      "en": "Is check-in tourism desirable?"
+    },
+    "event": {
+      "zh": "华语辩论赛",
+      "en": "Chinese Debate Competition"
+    },
+    "side": {
+      "zh": "结辩",
+      "en": "Closing Statement"
+    },
+    "speaker": {
+      "zh": "席瑞",
+      "en": "Xi Rui"
+    },
+    "duration": "07:41",
+    "videoUrl": "https://www.bilibili.com/video/BV1GrULBnErQ",
+    "videoLabel": "Bilibili · BV1GrULBnErQ",
+    "summary": "席瑞在结辩中回应反方对打卡式旅游的批评，指出旅游不是上课，打卡与分享是普通人对抗碎片化生活、寻求归属与连结的方式，并强调旅游体验的快乐与时间长短、认识多少人无关，而在于瞬间感受的浓缩与分享。",
+    "summaryEn": "In his closing statement, Xi Rui responds to the opposition's criticism of check-in tourism, arguing that tourism is not a class, and that checking in and sharing are ways for ordinary people to cope with a fragmented life and seek belonging and connection. He emphasizes that the joy of travel is unrelated to duration or the number of people met, but lies in the condensation and sharing of momentary feelings.",
+    "tags": [
+      "辩论",
+      "席瑞",
+      "双语",
+      "2024",
+      "打卡式旅游是否可取"
+    ],
+    "segments": [
+      {
+        "time": "00:09",
+        "zh": "主持人说了半天，我说不交换，就当打了自卡。大概是小的时候兴趣班上多了，所以现在没有兴趣上班。我们也不想把旅游去当作上班，因为有这个打卡，我们还是想活在自己的情绪。如果我们感觉到孤独，就到人多的地方去走走；如果我们失恋了，我们想自己冷静一下，就尽量不要去人多比较炸堆的地方。这个就是我们认为的沉浸式旅游，而不在于说真正获得了多少多少高深的文化，只要有获得有关于自己的满足就可以了。",
+        "en": "The host talked for a long time, and I said no exchange—just treat it as a self-check-in. Probably because I attended too many hobby classes as a child, I have no interest in working now. We don't want to treat travel as work either, because with this check-in, we still want to live in our own emotions. If we feel lonely, we go to crowded places; if we are heartbroken and want to calm down, we try to avoid crowded, bustling places. This is what we consider immersive travel—not about how much profound culture you truly acquire, but as long as you gain satisfaction related to yourself, that's enough."
+      },
+      {
+        "time": "00:47",
+        "zh": "那么跟对方辩友的分歧主要是来自于三个可。第一个可叫可以。而对方辩友问我这样不行吗？这样不可以吗？这样难道我就不能获得快乐吗？这当然是。你们刚刚所说的席瑞的这种拍照修图的这种快乐，这种成就感，其实是经营自己的成就感，其实是一种社交的成就感，但并非是旅游的成就感。可能在席瑞的眼里，他的工作和生活已经分不开了，工作的时候生活，生活的时候工作，但是对于我们普通人而言不直接。",
+        "en": "The disagreement with the opposing debater mainly comes from three 'ke's. The first 'ke' is 'can.' The opposing debater asks me: Is this not okay? Is this not allowed? Can't I gain happiness this way? Of course you can. The joy of taking photos and editing them that you just mentioned, Xi Rui, that sense of achievement, is actually the achievement of managing yourself, a social achievement, but not the achievement of travel. Perhaps in Xi Rui's eyes, work and life are already inseparable—working while living, living while working—but for ordinary people like us, it's not that direct."
+      },
+      {
+        "time": "01:25",
+        "zh": "第二个可叫可怜。刚刚对方一遍说了，我们很多朋友他没时间去旅游啊，他就只能打卡。对，但是我们要说，这就是一种可怜。那个有个词叫什么苦中作乐，苦中作乐本质是苦还是乐？这点请大家审慈。最后我们就要说可悲了。今天是我第二次来进，我第一次来竞云的时候是七年前，我就在大桥旁边吃了烧饼和馄饨；我第二次来竞云的时候还是吃了烧饼和馄饨，没有吃爽面和挑肉羹。为什么？因为在别的人眼里烧饼是竞云的符号和标志。我回去以后我就害怕，这次你去竞云你吃烧饼了没有？我害怕我说回答出来说没有，他会说啊那你白去了。所以我就被规训的要去必须要吃烧饼。",
+        "en": "The second 'ke' is 'pitiful.' The opposing side just said that many of our friends don't have time to travel, so they can only check in. Right, but we say this is a kind of pitifulness. There's a phrase—what is it—'finding joy in suffering.' Is the essence of finding joy in suffering joy or suffering? Please consider this. Finally, we come to 'tragic.' Today is my second time coming to Jinyun. The first time was seven years ago, and I ate shaobing and wontons by the bridge. The second time I came to Jinyun, I still ate shaobing and wontons, and didn't try the cool noodles or meat soup. Why? Because in others' eyes, shaobing is the symbol and icon of Jinyun. After I go back, I'm afraid—this time you went to Jinyun, did you eat shaobing? I'm afraid to answer no, because he'll say, 'Ah, then you wasted your trip.' So I was disciplined into having to eat shaobing."
+      },
+      {
+        "time": "02:25",
+        "zh": "不这样，朋友们我就白来了。包括我妈妈跟我一起去旅游的时候，她就一定要拍照片，而且不能拍风景照，必须得拍人物照，因为不拍照她就白来了。所以那些阿姨的人在景区拍照，她就这样，如果不做这样的动作，他们就白来了。可是我们想这是真正的放松自己、逃避自己反抗的一种旅游吗？是。所以我们想为什么李白关于这个孟浩然的，李白的黄鹤楼为什么会输顶崔翰的黄鹤楼？因为李白打了一个崔翰的卡，他有后发优势，但仍然写不过崔翰。为什么？围剑长江天气流就是，就是打不过日暮相关何处是烟墨江上使人虫。他打的是崔翰的卡，他们的异想过于雷同，因此李白输了。李白应该是什么？张爱萍老师知道，叫天圣恶才必游庸，前进三金缓复来，这才是李白嘛，对不对？所以他一大卡，虽然有后发优势，输了。",
+        "en": "If not, friends, then I've wasted my trip. Including when my mom travels with me, she must take photos—and not scenery photos, but photos of people, because without photos she's wasted her trip. So those aunties taking photos at scenic spots, they do this—if they don't do this, they've wasted their trip. But we ask: Is this truly a kind of travel that relaxes oneself, escapes oneself, resists? Yes. So we wonder why Li Bai's poem about Yellow Crane Tower, about Meng Haoran, why did Li Bai's Yellow Crane Tower lose to Cui Hao's Yellow Crane Tower? Because Li Bai checked in at Cui Hao's spot; he had the advantage of coming later, but still couldn't outwrite Cui Hao. Why? 'The sword surrounds the Yangtze, the weather flows'—it just can't beat 'Where is my hometown at dusk? The misty waves on the river sadden the traveler.' He was checking in at Cui Hao's spot, their imaginations were too similar, so Li Bai lost. What should Li Bai be? Teacher Zhang Aiping knows: 'Heavenly born talent must be useful, a thousand pieces of gold scattered will come back'—that's Li Bai, right? So when he checked in, despite the latecomer advantage, he lost."
+      },
+      {
+        "time": "03:38",
+        "zh": "其实我想告诉大家的是，每个人都有自己的台阶，台阶上总有人在俯视你，总有人在仰视你，但唯独平视自己的时候，才能找到真正的自己。我们的辩论结束了，但是思考才刚刚开始。感谢杨慧先生，不愧是我们辩论界最能打的律师，结辩成词也能夹带一些肢体语言这种思惑。那么我们接下来同样有请正方思安辩做出总结诚词，计时开始。",
+        "en": "Actually, what I want to tell everyone is that everyone has their own step. On the step, there are always people looking down on you, and always people looking up at you, but only when you look level at yourself can you find your true self. Our debate is over, but thinking has just begun. Thank you, Mr. Yang Hui, truly the most capable lawyer in our debate circle—even in closing statements you can slip in some body language and such charm. Next, let's invite the affirmative's fourth debater to make the closing statement. Timing starts now."
+      },
+      {
+        "time": "04:08",
+        "zh": "谢谢各位。旅游当然不是上班，但旅游更不可以是上课。你想到的是你的妈妈，我想到的是我小时候的老师。到了一个景点立马布置一篇，回去写一篇读课感哦，刚才老师讲了一个什么知识点。现在到了动物园，我们还能看到有些妈妈对着自己孩子说猴子猴子英文是什么Monkey，吓死人了吓死人干嘛呀，好不容易出来玩一趟非要弄得大家都不开心。这就是对方辩友。对方辩友说旅游嘛你那个叫社交，社交从来都是旅游当中的一环。山水田园诗到了唐代还有一种写法叫故人具鸡黍，邀我至田家，开轩面场圃，把酒话桑麻。社交从来都是旅游当中。对方辩友总要说旅游是深度是面向自我的过程，和当地人交流的过程。我说不是。",
+        "en": "Thank you everyone. Travel is certainly not work, but travel even more cannot be a class. You thought of your mom; I thought of my childhood teacher. Arriving at a scenic spot, immediately assigning an essay—go back and write a reading reflection—oh, what knowledge point did the teacher just mention? Now at the zoo, we can still see some moms saying to their kids, 'Monkey, monkey, what's monkey in English? Monkey!' It's killing me—killing me, why? Finally out for fun, and you have to make everyone unhappy. That's the opposing debater. The opposing debater says travel—that's called socializing. Socializing has always been a part of travel. Pastoral poetry in the Tang Dynasty had another style: 'An old friend brings chicken and millet, invites me to his farmhouse; opening the window facing the fields, we drink wine and talk of mulberries.' Socializing has always been part of travel. The opposing debater always says travel is deep, a process facing oneself, a process of communicating with locals. I say no."
+      },
+      {
+        "time": "04:54",
+        "zh": "我妈去年退休了，我一直在让她到处玩。你以为对于她来说，她记下来的是她到过的三亚、到过了杭州的什么历史典故、神话传说吗？不是，就是一张照片回去讲故事：我儿子带我出去玩了。因为在他们那一代人意里面，有一个最根本的恐惧，落伍的恐惧。地方的文旅需要神话，需要文学，需要传说；人需要认同，人需要连结，人需要归属。所以对方拼命想要证明我跟你不一样，我是深度的。我说不，等你活到一定年龄，你会发现我们都一样，而且越来越想要活成都一样。因为对于他那个年代的人来说，很害怕自己落伍，很害怕自己掉队了。旅游从来就是可以被分享的，不是吗？没有谁是顾方自上，如果有顾方自上，你有什么不去打座呢？我一直在想，你有什么不去冥想呢？你有什么要旅游呢？旅游不就是让你融入到更大的世界当中吗？而更大的世界也应该包含你回来之后分享给你的那群亲人和朋友啊。",
+        "en": "My mom retired last year, and I've been encouraging her to travel everywhere. Do you think what she remembers is the Sanya she visited, or the historical allusions and myths of Hangzhou? No, it's just a photo to go back and tell a story: 'My son took me out to travel.' Because in their generation's minds, there is a fundamental fear—the fear of falling behind. Local cultural tourism needs myths, needs literature, needs legends; people need identity, people need connection, people need belonging. So the opposing side desperately wants to prove 'I am different from you, I am deep.' I say no—when you reach a certain age, you'll find we are all the same, and increasingly want to live the same. Because for people of that era, they are very afraid of falling behind, very afraid of being left out. Travel has always been shareable, hasn't it? No one is a solitary person. If there were solitary people, why wouldn't you go meditate? I've always wondered, why wouldn't you go meditate? Why travel? Isn't travel about integrating yourself into a larger world? And the larger world should also include the relatives and friends you share with after you return."
+      },
+      {
+        "time": "05:50",
+        "zh": "所以第一个旅游的目的是什么，我们要搞清楚。打卡式旅游确确实实伴随着是旅游生活方式的变化。我承认旅游文化不是我们去到一个有文化的地方，然后吸收它的文化；旅游文化是在探究旅行这种形式在今天发生了什么样新的改变。这个改变是什么？我可以毫不讳言，那就是它越来越少地注重实践价值。随着商业化带来的同质化改变，越来越多的旅行总区从外貌上看几乎毫无区别，虽然历史故事各不一样，但是还有什么是不一样的？是展示的功能。越来越多的人需要发朋友圈，在这个自媒体时代，还要发小红书，还要P图。这种展示的功能在帮助我们自我理解自己的身份，为什么就不可以？而为什么会导致这种改变？我方说宽容一点，多元一点，很简单，因为女方不敢聊真问题。真问题是什么？是我们就活在这样的碎片化社会当中。不是因为我是席瑞和普通人不一样，是因为今天的一个普通人生活和工作就是分不开的呀。生活碎片化了，所以社交要搭字化，所以没有办法有亲密关系，所以没办法长期稳定投入在一个大部头的作品里面。三分钟看完一本书，一分钟看完一部电影，碎片化是潮流和趋势，我们没办法抵抗。你方怎么改变？旅游只是生活系统当中的一个子系统而已，如果生活不改变，我拿什么改变我的旅行方式？",
+        "en": "So first, what is the purpose of travel? We need to be clear. Check-in tourism is indeed accompanied by changes in the travel lifestyle. I admit that travel culture is not about going to a cultured place and absorbing its culture; travel culture is about exploring what new changes have occurred in the form of travel today. What is this change? I can say without hesitation: it increasingly focuses less on practical value. With commercialization bringing homogenization, more and more tourist areas look almost indistinguishable in appearance, though their historical stories differ. But what else is different? The function of display. More and more people need to post on WeChat Moments; in this self-media era, they also post on Xiaohongshu and edit photos. This display function helps us understand our own identity—why is that not allowed? And why does this change happen? Our side says: be more tolerant, more pluralistic. It's simple, because the opposing side dares not discuss the real problem. What is the real problem? It's that we live in such a fragmented society. It's not because I, Xi Rui, am different from ordinary people; it's because for an ordinary person today, life and work are inseparable. Life is fragmented, so socializing becomes tag-based, so there's no way to have intimate relationships, so there's no way to invest long-term stably in a big work. Finish a book in three minutes, finish a movie in one minute—fragmentation is the trend, we cannot resist. How can your side change it? Travel is just a subsystem within the life system. If life doesn't change, with what can I change my way of traveling?"
+      },
+      {
+        "time": "07:11",
+        "zh": "最后一件事情，旅行的体验感觉快乐，与你带的时间无关，与你认识多少人无关。谢灵云的山水师，灵鹤脸无色，云霞收西飞。什么是好的诗歌？诗歌是把最为瞬间的感受浓缩在诗句的虎祸当中流传千古。而他也依然是他开场，因为其实真正的诗句都是瞬间的动法，大概是能够依然能收工。",
+        "en": "One last thing: the joy of travel experience has nothing to do with the time you bring, and nothing to do with how many people you know. Xie Lingyun's landscape poetry: 'The spirit crane's face colorless, clouds and rosy hues gather and fly west.' What is good poetry? Poetry condenses the most momentary feelings into the tiger's den of verses and passes them down through the ages. And he is still his opening, because truly, poetic lines are all momentary movements, probably still able to wrap up."
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "三个可",
+          "en": "Three 'ke's"
+        },
+        "body": "席瑞用“可以”“可怜”“可悲”三个带“可”字的词层层递进，反驳对方对打卡式旅游的批评，构成结辩的论证骨架。",
+        "bodyEn": "Xi Rui uses three words with 'ke'—'can,' 'pitiful,' and 'tragic'—to build a progressive rebuttal against the opposition's criticism of check-in tourism, forming the argumentative skeleton of his closing."
+      },
+      {
+        "term": {
+          "zh": "李白黄鹤楼",
+          "en": "Li Bai's Yellow Crane Tower"
+        },
+        "body": "席瑞引用李白与崔颢《黄鹤楼》的典故，说明李白因“打卡”崔颢的题材而难以超越，类比打卡式旅游缺乏独创性。",
+        "bodyEn": "Xi Rui alludes to the story of Li Bai and Cui Hao's 'Yellow Crane Tower' to illustrate that Li Bai, by 'checking in' on Cui Hao's theme, could not surpass it, analogizing the lack of originality in check-in tourism."
+      },
+      {
+        "term": {
+          "zh": "故人具鸡黍",
+          "en": "An old friend brings chicken and millet"
+        },
+        "body": "席瑞引用孟浩然《过故人庄》诗句，论证社交与分享自古就是旅游的一部分，反驳对方将旅游视为纯粹面向自我的深度体验。",
+        "bodyEn": "Xi Rui quotes Meng Haoran's poem 'Visiting an Old Friend's Farm' to argue that socializing and sharing have always been part of travel, rebutting the opposition's view of travel as a purely self-oriented deep experience."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "旅游当然不是上班，但旅游更不可以是上课。",
+        "en": "Travel is certainly not work, but travel even more cannot be a class.",
+        "note": "用对比句式反驳对方将旅游比作上班，同时指出对方将旅游变成上课。",
+        "noteEn": "Uses a contrastive structure to rebut the analogy of travel to work while pointing out the opposition turns travel into a class."
+      },
+      {
+        "zh": "每个人都有自己的台阶，台阶上总有人在俯视你，总有人在仰视你，但唯独平视自己的时候，才能找到真正的自己。",
+        "en": "Everyone has their own step. On the step, there are always people looking down on you, and always people looking up at you,",
+        "note": "以台阶为喻，强调平视自我、接纳平凡的价值。",
+        "noteEn": "Uses the metaphor of a step to emphasize the value of looking level at oneself and accepting ordinariness."
+      },
+      {
+        "zh": "旅游从来就是可以被分享的，不是吗？",
+        "en": "Travel has always been shareable, hasn't it?",
+        "note": "反问句强调分享是旅游的固有属性，回应对方对打卡分享的贬低。",
+        "noteEn": "A rhetorical question emphasizing that sharing is inherent to travel, responding to the opposition's denigration of check-in sharing."
+      },
+      {
+        "zh": "碎片化是潮流和趋势，我们没办法抵抗。",
+        "en": "Fragmentation is the trend, we cannot resist.",
+        "note": "将打卡式旅游归因于社会碎片化，提升论证层次。",
+        "noteEn": "Attributes check-in tourism to social fragmentation, elevating the level of argument."
+      }
+    ],
+    "takeaways": [
+      "学习用“三个可”这类关键词构建递进式反驳框架。",
+      "引用诗歌典故时需确保与论点紧密关联，避免掉书袋。",
+      "结辩中可适当使用肢体语言和现场互动增强感染力。",
+      "将具体现象归因于宏观社会趋势，能有效提升论证深度。"
+    ],
+    "takeawaysEn": [
+      "Learn to build a progressive rebuttal framework using keywords like the 'three ke's.'",
+      "When citing poetic allusions, ensure they are closely tied to the argument to avoid pedantry.",
+      "In closing statements, appropriate body language and audience interaction can enhance persuasiveness.",
+      "Attributing specific phenomena to macro social trends can effectively deepen the argument."
     ]
   },
   {

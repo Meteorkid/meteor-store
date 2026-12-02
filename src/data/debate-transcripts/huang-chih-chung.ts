@@ -3003,5 +3003,2850 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       "Pay attention to logical reversal techniques in closing statements, such as redefining causal relationships.",
       "Accumulate variant expressions of common proverbs to strengthen arguments."
     ]
+  },
+  {
+    "slug": "2023-huang-absurdity",
+    "year": 2023,
+    "title": {
+      "zh": "直面生命的荒谬",
+      "en": "Facing the Absurdity of Life"
+    },
+    "topic": {
+      "zh": "面对生命的荒谬，我们应该坦然接受还是抗争到底？",
+      "en": "Should we calmly accept or resolutely resist the absurdity of life?"
+    },
+    "event": {
+      "zh": "华语辩论赛",
+      "en": "Chinese Debate Competition"
+    },
+    "side": {
+      "zh": "结辩",
+      "en": "Closing Statement"
+    },
+    "speaker": {
+      "zh": "黄执中",
+      "en": "Huang Chih-chung"
+    },
+    "duration": "04:04",
+    "videoUrl": "https://www.bilibili.com/video/BV1Eh4y117Ne",
+    "videoLabel": "Bilibili · BV1Eh4y117Ne",
+    "summary": "黄执中在结辩中区分“不如意”与“荒谬”，指出坦然接受荒谬等于放弃人之为人的尊严。他主张外在抗争或受制于条件，但内在抗争不可放弃，并以苏武牧羊为例，强调面对荒谬必须坚守立场，否则活着便无意义。",
+    "summaryEn": "In his closing statement, Huang Chih-Chung distinguishes between 'misfortune' and 'absurdity,' arguing that calmly accepting absurdity amounts to abandoning human dignity. He contends that while external resistance may be constrained, inner resistance must never be surrendered. Using Su Wu herding sheep as an example, he stresses that one must hold one's ground against absurdity, or else life loses its meaning.",
+    "tags": [
+      "辩论",
+      "黄执中",
+      "双语",
+      "2023",
+      "面对生命的荒谬"
+    ],
+    "segments": [
+      {
+        "time": "00:00",
+        "zh": "什么叫坦然？大家在脑筋里头浮现坦这个字，那个太阳是升起的地方，那条线是地平线。基本上在心中没有起伏，没有疙瘩，心中是安详的，叫坦然。心中充满了怨念，充满了不平，可是因为打不过体制，打不过士兵跟警察，以至于不得不委屈求全，这绝对就不叫坦然。",
+        "en": "What does 'calm acceptance' mean? When you think of the character 'tan' (calm), you picture the sun rising over the horizon. Basically, it means no ups and downs in the heart, no knots—a serene mind. That is calm acceptance. But if your heart is full of resentment and injustice, and you have to compromise because you cannot fight the system, the soldiers, or the police—that is absolutely not calm acceptance."
+      },
+      {
+        "time": "00:27",
+        "zh": "今天我们争两个部分。第一个部分我们讲的是荒谬。生命中的荒谬不是前面已经都讲了很多了，不是意外，意外不荒谬。人有旦夕祸福，意外不荒谬；不如意不荒谬，人都有不如意。合理的情况下，每个人不如意是十有八九，没有不如意才叫不合理。所以遇到不如意，可以坦然接受，对不对？有人生来金汤匙，嘴巴含着，我也可以坦然接受，因为这没有荒谬。什么叫做荒谬？",
+        "en": "Today we are debating two parts. The first part is about absurdity. The absurdity in life is not—as has been discussed a lot earlier—not an accident. Accidents are not absurd. People have sudden fortunes and misfortunes; accidents are not absurd. Misfortune is not absurd; everyone has misfortunes. Under reasonable circumstances, everyone has eight or nine out of ten misfortunes; it would be unreasonable to have no misfortune. So when facing misfortune, one can calmly accept it, right? Some are born with a silver spoon in their mouth; I can calmly accept that too, because there is no absurdity. What is absurdity?"
+      },
+      {
+        "time": "01:03",
+        "zh": "今天法官判你有没有死刑，是任硬币决定。你没有罪，人家可以荒谬地指控你有罪，而法官也荒谬地同意，这叫荒谬。这种时候照对方的说法——你看对方在讲到辩论赛的时候说，我可以抗议裁判，可是如果裁判真的不愿意跟我辩论，我只好接受了，因为这像理性屈服。胡说！这叫做非理性屈服。怎么叫做向理性屈服？你想想看，对辩论赛他们讲得这么轻巧，如果今天不是辩论赛的胜负靠硬币决定，是一个人有没有罪、有没有杀人靠硬币决定的时候，他还能讲得这么理直气壮吗？他还可以说这时候就努力往生命的下一阶段，下一个阶段是死刑啊！不是那么轻巧的。",
+        "en": "Today, whether a judge sentences you to death is decided by a coin toss. You are innocent, but someone can absurdly accuse you of guilt, and the judge absurdly agrees—that is absurdity. At such a time, according to the other side—you see, when they talked about debate competitions, they said, 'I can protest to the judge, but if the judge really refuses to debate with me, I have to accept it, because this is rational submission.' Nonsense! This is irrational submission. How is it submission to reason? Think about it—they speak so lightly of debate competitions. If today it were not a debate competition's victory decided by a coin toss, but a person's guilt or whether they killed someone decided by a coin toss, could they still speak so righteously? Could they still say, 'At this time, just strive toward the next stage of life'—the next stage is death penalty! It is not that light."
+      },
+      {
+        "time": "01:46",
+        "zh": "这个时候当然要抗争啊！不能抗争怎么样？不能抗争怎么办？冤案，求家属继续要帮我抗争，十年八年，总希望沉冤得雪。就算没有沉冤得雪的一日，子孙也不要忘记这件事，就是你祖父当年没杀人，不要坦然觉得他真杀人了，他没有。所以我的意思就是，我们今天的意思很简单：一个所谓的抗争，包含了外部你的行为。外部的行为受限于主客观条件，有时候真的没有办法，你力气打不过人家，那时候我们可以体谅。可是这时候你还有一个战场，你还有一个战场，就是内在的抗争。",
+        "en": "At such a time, of course one must resist! What if you cannot resist? What then? For a wrongful conviction, beg your family to continue fighting for you—ten years, eight years—always hoping to clear your name. Even if the day of vindication never comes, your descendants should not forget this: your grandfather did not kill anyone. Do not calmly accept that he really did—he did not. So my point is, our point today is simple: so-called resistance includes your external actions. External actions are limited by subjective and objective conditions; sometimes there is truly no way—you are not strong enough to beat them—and we can understand that. But at this time you still have a battlefield, you still have a battlefield: inner resistance."
+      },
+      {
+        "time": "02:27",
+        "zh": "我那天想外在，我打不赢元朝人，那我没办法；我关在牢里，我逃不出来，那我也没办法。我还有一个战场，这都誓死不屈，我可不坦然面对。苏武牧羊，他坦然什么？他如果真坦然了，他就不用牧羊了，早投降了。牧羊不能回去，就要打死就觉得自己还是汉人，还带着皇帝给他的这个印记，那是他的坚持。",
+        "en": "The other day I thought: externally, I cannot defeat the Yuan people—there is nothing I can do; I am locked in prison and cannot escape—there is nothing I can do. But I still have a battlefield: to swear never to submit. I will not calmly accept it. Su Wu herding sheep—what was he calm about? If he had truly been calm, he would not have herded sheep; he would have surrendered long ago. Herding sheep, unable to return, he would rather die than not consider himself a Han Chinese, still bearing the mark the emperor gave him—that was his perseverance."
+      },
+      {
+        "time": "02:58",
+        "zh": "我们今天在辩论这件事情，重点是：我们并没有反对坦然面对的重要。人生的起起落落，很多事情可以坦然的，不要纠缠，不要给自己找麻烦。可是今天的关键在于荒谬，它不是一个不如意的事，是一个荒谬的不如意。荒谬就等于是，如果我对这件事情都能投降，那我还做什么人呢？如果我能够承认裁判比赛输赢可以今天平脸、明天看，明天看你的衣服好不好，后天看他长得顺不顺眼，那我们还打什么辩论？如果今天国家今天要收多少税，明天多少岁，看早上国王起来的心情而定，我们还当顺民，那我们是人还是畜生？",
+        "en": "The key point in our debate today is this: we are not opposing the importance of calm acceptance. In life's ups and downs, many things can be calmly accepted—do not get entangled, do not make trouble for yourself. But the key today is absurdity. It is not a matter of misfortune; it is an absurd misfortune. Absurdity means: if I can surrender even to this, what kind of person am I? If I can accept that a debate competition's outcome can be decided today by a coin toss, tomorrow by looking at your clothes, the day after by whether the judge finds your face pleasing—then why are we even debating? If today the state decides how much tax to collect, or at what age, based on the king's mood when he wakes up, and we still act as obedient subjects—are we humans or beasts?"
+      },
+      {
+        "time": "03:44",
+        "zh": "如果这一切都能坦然面对，人还活着干嘛？你眼前一切有意义的世界，在你面前，就像我们二边所讲的，土崩瓦解。活着干嘛？快乐猪？没有快乐，只有猪。谢谢大家。",
+        "en": "If one can calmly accept all of this, why live at all? The entire meaningful world before your eyes—as both sides have said—crumbles to dust. Why live? Happy pig? There is no happiness, only pig. Thank you, everyone."
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "苏武牧羊",
+          "en": "Su Wu herding sheep"
+        },
+        "body": "苏武是汉代使臣，出使匈奴被扣留，在北海牧羊十九年持节不屈。黄执中借此说明外在行动受限时，内在抗争（坚守汉节）才是关键，坦然接受则意味着投降。",
+        "bodyEn": "Su Wu was a Han dynasty envoy detained by the Xiongnu and forced to herd sheep by the North Sea for nineteen years, yet he never surrendered his imperial tally. Huang Chih-Chung uses this to illustrate that when external action is constrained, inner resistance (holding fast to one's Han identity) is crucial; calm acceptance would mean surrender."
+      },
+      {
+        "term": {
+          "zh": "快乐猪",
+          "en": "Happy pig"
+        },
+        "body": "化用“宁做痛苦的苏格拉底，不做快乐的猪”这一典故，黄执中反讽对方：若连荒谬都能坦然接受，便只剩猪的快乐，而那种快乐并非真正快乐。",
+        "bodyEn": "Alluding to the saying 'Better to be a suffering Socrates than a happy pig,' Huang Chih-Chung ironically counters the other side: if one can calmly accept even absurdity, only a pig's happiness remains—and that is no true happiness."
+      },
+      {
+        "term": {
+          "zh": "内在的抗争",
+          "en": "Inner resistance"
+        },
+        "body": "黄执中区分外在行为与内在抗争：外在抗争受制于客观条件，但内在抗争是人的尊严所在，不可放弃。这是其论证的核心动作。",
+        "bodyEn": "Huang Chih-Chung distinguishes external actions from inner resistance: external resistance is constrained by objective conditions, but inner resistance is where human dignity lies and must not be abandoned. This is the core argumentative move."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "心中充满了怨念，充满了不平，可是因为打不过体制，打不过士兵跟警察，以至于不得不委屈求全，这绝对就不叫坦然。",
+        "en": "If your heart is full of resentment and injustice, and you have to compromise because you cannot fight the system, the soldiers,",
+        "note": "用排比和对比定义“坦然”，强调被迫接受不等于坦然。",
+        "noteEn": "Uses parallelism and contrast to define 'calm acceptance,' stressing that forced acceptance is not calm acceptance."
+      },
+      {
+        "zh": "你还有一个战场，就是内在的抗争。",
+        "en": "You still have a battlefield: inner resistance.",
+        "note": "比喻外在抗争受限时，内在抗争是最后的阵地。",
+        "noteEn": "Metaphor: when external resistance is constrained, inner resistance is the last battleground."
+      },
+      {
+        "zh": "如果这一切都能坦然面对，人还活着干嘛？",
+        "en": "If one can calmly accept all of this, why live at all?",
+        "note": "反问句强化荒谬不可接受的论点。",
+        "noteEn": "Rhetorical question reinforces the argument that absurdity is unacceptable."
+      },
+      {
+        "zh": "没有快乐，只有猪。",
+        "en": "There is no happiness, only pig.",
+        "note": "反讽对方“快乐猪”的说法，指出接受荒谬后连快乐都丧失。",
+        "noteEn": "Ironically reverses the other side's 'happy pig,' pointing out that accepting absurdity loses even happiness."
+      }
+    ],
+    "takeaways": [
+      "区分“不如意”与“荒谬”：前者可坦然，后者不可接受。",
+      "外在抗争受制于条件，但内在抗争是人的尊严底线。",
+      "用苏武牧羊等典故增强论证的历史厚重感。",
+      "反问和对比是增强论证力度的有效修辞手段。"
+    ],
+    "takeawaysEn": [
+      "Distinguish 'misfortune' from 'absurdity': the former can be accepted calmly, the latter cannot.",
+      "External resistance is constrained by conditions, but inner resistance is the baseline of human dignity.",
+      "Use allusions like Su Wu herding sheep to add historical weight to arguments.",
+      "Rhetorical questions and contrasts are effective tools to strengthen argumentation."
+    ]
+  },
+  {
+    "slug": "2023-huang-ai-memory",
+    "year": 2023,
+    "title": {
+      "zh": "爱人离世，要不要把记忆交给AI",
+      "en": "Should We Entrust Our Deceased Loved One's Memories to AI?"
+    },
+    "topic": {
+      "zh": "爱人离世，要不要把记忆交给AI",
+      "en": "Should We Entrust Our Deceased Loved One's Memories to AI?"
+    },
+    "event": {
+      "zh": "华语辩论赛",
+      "en": "Chinese Debate Competition"
+    },
+    "side": {
+      "zh": "结辩",
+      "en": "Closing Statement"
+    },
+    "speaker": {
+      "zh": "黄执中",
+      "en": "Huang Chih-chung"
+    },
+    "duration": "10:17",
+    "videoUrl": "https://www.bilibili.com/video/BV1VduYz4EWm",
+    "videoLabel": "Bilibili · BV1VduYz4EWm",
+    "summary": "黄执中在结辩中主张将逝去爱人的记忆交给AI。他以星辰为喻，强调每个平凡生命都值得被记录，记忆是存在的证据。他反驳对方将记忆视为私有财产的观点，指出记忆应属于人类共同的历史，让后世孤独者获得共鸣。",
+    "summaryEn": "In his closing statement, Huang Chih-Chung argues for entrusting a deceased loved one's memories to AI. Using the metaphor of stars, he emphasizes that every ordinary life deserves to be recorded, as memory is evidence of existence. He rebuts the opposing view that memories are private property, arguing that memories belong to humanity's shared history, offering resonance to future lonely souls.",
+    "tags": [
+      "辩论",
+      "黄执中",
+      "双语",
+      "2023",
+      "爱人离世",
+      "要不要把记忆交给AI"
+    ],
+    "segments": [
+      {
+        "time": "00:00",
+        "zh": "天上有这么多颗星星啊，我们会不会说哪颗星星比较暗淡，就不值得挂在天上啊？我们会不会说只要最亮的那几颗，咱们来欣赏就可以了？不会的。因为我们相信，它的记忆不是留给现在的这个人而已，甚至不是留给现在这几年的人而已。历史长河漫漫，天上星星无数，无论如何每一个星星都应该拥有同等的机会，等待一双眼睛不是吗？而终究会有眼睛看上他的，终究会有人探索的，终究会有人好奇的。",
+        "en": "There are so many stars in the sky. Would we say that a dim star doesn't deserve to hang in the sky? Would we say that only the brightest few are worth admiring? No. Because we believe its memory is not just for the present person, not even just for the people of these few years. History is long, and the sky has countless stars. No matter what, every star should have an equal chance to wait for a pair of eyes, shouldn't it? And eventually, someone will look at it, someone will explore it, someone will be curious."
+      },
+      {
+        "time": "00:42",
+        "zh": "我记了一下对方在前面提到过什么，很有意思，又有一个词重复的出现。从胡老师开始，他说为什么不要留下他的记忆，因为这会让我们陷入往事里，会使我们感到依赖。他强调逝者是在我们的记忆里活着。斯恒说他的记忆对我们来讲重要吗？如果有机会他要告诉对方，就让我们终结就到这边就为止吧。有一个词一直都在重复，有没有发现？我们把自己看得好重要对不对？要不要留下对方的记忆？一个人的记忆该不该存在？我的爱人是凭着我的爱而活着吗？他的记忆有没有留下来的价值，不想看他对我的生活有没有改善，或者是对我的生活有没有妨碍吗？",
+        "en": "I noted what the opposing side mentioned earlier. It's interesting that a word keeps repeating. Starting with Mr. Hu, he said why we shouldn't keep their memories—because it would trap us in the past and make us dependent. He emphasized that the deceased live on in our memories. Siheng asked: is his memory important to us? If given the chance, he would tell the other side: let's end it here. One word keeps repeating—have you noticed? We see ourselves as so important, right? Whether to keep the other's memory—should a person's memory exist? Does my loved one live on only through my love? Does his memory have value to be kept? Is it about whether it improves my life or hinders my life?"
+      },
+      {
+        "time": "02:05",
+        "zh": "你知道在以前啊，只有帝王将相、才子佳人才有专记，只有他们的人生才被觉得值得记录的那么认真。你知道一个大将军统兵百万，你完全可以想象在历史上有这么多的纸跟笔，有这么多的访谈，有这么多关切，你的人生起伏，你的喜怒哀乐，你的感慨领悟，记下来啊，留下来啊。为什么？因为记忆就是一个人活着的证据，就是他活在这个世间留下的痕迹。而这个大将军手下的百万雄兵呢？诗人很浪漫啊，叫做谈笑间强弩灰飞烟灭。这一百万个人谁没有人生起伏啊？谁没有自己的心得感悟啊？谁没有自己生命中的拨刀汹涌啊？谁没自己想要留下来的故事？谁不想为这世界留下点痕迹啊？可是呢，灰飞烟灭啊，什么都没有留下来啊。",
+        "en": "You know, in the past, only emperors, generals, and talented scholars had biographies. Only their lives were deemed worthy of such careful recording. You know, a great general commands a million soldiers. You can imagine that in history there were so many pens and papers, so many interviews, so much attention—your life's ups and downs, your joys and sorrows, your reflections and insights—recorded and kept. Why? Because memory is the evidence that a person lived, the trace they left in this world. But what about the million soldiers under that general? The poet was romantic: 'Laughing and chatting, the mighty foes are reduced to ashes.' Did none of these million people have life's ups and downs? Did none have their own insights? Did none have their own turbulent waves in life? Who didn't have a story they wanted to leave behind? Who didn't want to leave a mark on this world? But no—reduced to ashes, nothing left behind."
+      },
+      {
+        "time": "03:22",
+        "zh": "你说这只有以前是这样吗？不是的。美国华盛顿二战纪念碑里头，它里头有四千颗星星，记录着二战阵亡的将士。四千颗星星，他们说每一颗星星代表着一百个人，一百个人就挤在一颗星星里，名字都没有。这以前曾经是人类最可惜最可惜的事情。而你知道吗？如果今天这个题目我们只是在谈，我还不爱你，你还不爱我，我还不爱让你留下来，那是一件更可惜更可惜的事情。你要知道，这个题目在谈的是试图解决一个我们从来没想象过的一个大遗憾：你的生命过去了以后，你会留下些什么？我们想不想告诉大家我存在过？",
+        "en": "Do you think this only happened in the past? No. The World War II Memorial in Washington, USA, has four thousand stars commemorating the soldiers who died in WWII. Four thousand stars—they say each star represents a hundred people. A hundred people squeezed into one star, without even names. This was once one of the most regrettable things for humanity. And you know what? If today we are only debating 'I don't love you yet, you don't love me yet, I don't love you enough to let you stay,' that would be even more regrettable. You should know that this topic is trying to solve a great regret we've never imagined: after your life passes, what will you leave behind? Do we want to tell everyone that we existed?"
+      },
+      {
+        "time": "04:27",
+        "zh": "想到这里会有人说，留下有什么用？没人看的对不对？那又怎么样？天上有这么多颗星星啊，我们会不会说哪颗星星比较暗淡，就不值得挂在天上啊？我们会不会说只要最亮的这几颗咱们来欣赏就可以了？不会的。因为我们相信它的记忆不是留给现在的这个人而已，甚至不是留给现在这几年的人而已。历史长河漫漫，天上星星无数，无论如何每一个星星都应该拥有同等的机会，等待一双眼睛不是吗？而终究会有眼睛看上他的，终究会有人探索的，终究会有人好奇的。再平凡的人，你人生中的每一刻都在做记录，你记录了你的时代，你记录了你的周遭，你有各自独有的心得跟感悟。你人活在这个世界上，这是你为这个世界所留下的最美好的礼物，这才是你独一无二的东西。",
+        "en": "Thinking of this, some may say: what's the use of keeping it? No one will see it, right? So what? There are so many stars in the sky. Would we say a dim star doesn't deserve to hang in the sky? Would we say only the brightest few are worth admiring? No. Because we believe its memory is not just for the present person, not even just for the people of these few years. History is long, and the sky has countless stars. No matter what, every star should have an equal chance to wait for a pair of eyes, shouldn't it? And eventually, someone will look at it, someone will explore it, someone will be curious. No matter how ordinary, every moment of your life is recording—you record your era, your surroundings, your unique insights and feelings. You living in this world is the most beautiful gift you leave to the world; this is what makes you unique."
+      },
+      {
+        "time": "05:45",
+        "zh": "而我们以前最可惜的就是，这玩意留不住。对方很浪漫，说你可以借由我的爱留住。他还看得起自己了。我也会死，我也会老。所以你知道吗？即使是再黯淡的星星，他们串成一片，就是星座。星座指引方向。这世界上不是只有最光亮的星星才值得挂在天上。而在我的想象里，也许在之后，很遥远的未来后，有一个小女孩，她觉得自己孤单而不被理解，她无法从那些有名的名人英雄的传记当中获得共鸣或启发，也许她觉得那个太遥远。而这时候，如果有一个AI他告诉你，他说你知道吗？七十年前有另外一个女孩叫杨格丽，你经历的东西在她的生命中是经历过的。你要不要听听看她当时的回忆？",
+        "en": "And what was most regrettable in the past is that this thing couldn't be kept. The opposing side is romantic, saying you can keep it through my love. They think too highly of themselves. I will die too; I will grow old. So you know, even the dimmest stars, when connected, form constellations. Constellations guide direction. Not only the brightest stars deserve to hang in the sky. In my imagination, perhaps later, in a distant future, there is a little girl who feels lonely and misunderstood. She cannot find resonance or inspiration in the biographies of famous heroes; perhaps she finds them too distant. At that moment, if an AI tells her: 'You know, seventy years ago there was another girl named Yang Geli. What you are experiencing, she experienced in her life. Would you like to hear her memories?'"
+      },
+      {
+        "time": "07:06",
+        "zh": "我爱的人独立而独特，她有自己的人生的经历。穿越多少年，他不是只会让我喜欢他，他有能力，用他的能力，让别人再次爱上他。他的记忆不是为我服务的。他的存在，不能只有由我来证明。我并不需要要告诉他说，我是个伟大的黄执中，而我爱的人叫杨可丽，请你们记得他。没有这种事。我留下他的记忆，而不留下我对他的爱的原因，就是因为他可以凭他自己，让下一个小男孩或小女孩，再次怀念那里有一颗星星。",
+        "en": "The person I love is independent and unique; she has her own life experiences. Across the years, she doesn't just make me love her—she has the ability to make others fall in love with her again. Her memory does not serve me. Her existence cannot be proven only by me. I don't need to tell people: I am the great Huang Chih-Chung, and the one I love is Yang Keli—please remember her. No such thing. The reason I keep her memory but not my love for her is that she, by herself, can make the next little boy or girl once again cherish that there was a star."
+      },
+      {
+        "time": "08:08",
+        "zh": "我回去如果见到我女朋友，我跟她说我爱你。她说我知道我知道你爱我。我说你不懂。我们俩在一起这么久了，你不懂。我的意思是，我爱你。我们常常听过有一句话叫做，听了那么多道理，还是过不好这一生。为什么？因为很多时候，你听懂了，你没真的懂。你的那个意思跟我那个意思，你就你没真的懂我懂的那个是什么。关卡不在我这边，关卡在你们这边。即便我今天刚才举了一个我爱你的例子，举了一个情人补卓的例子，台下各位观众，直播前的各位观众，哎呀想就是要告诉我们说，个人要有人生经验要有体悟吗？要有那种触动的心情吗？那样比较重要？真不是。",
+        "en": "If I go back and see my girlfriend, I tell her I love her. She says, I know, I know you love me. I say, you don't understand. We've been together so long, you don't understand. What I mean is, I love you. We often hear a saying: 'Having heard so many truths, yet still failing to live a good life.' Why? Because often you hear it and understand it, but you don't truly get it. Your meaning and my meaning—you don't really understand what I understand. The barrier is not on my side; the barrier is on your side. Even though I just gave an example of 'I love you,' gave an example of 'love can compensate for the clumsy,' the audience below, the audience watching the live stream—oh, they might think it's telling us that personal experience and realization are important, that having that touching feeling is more important? Not at all."
+      },
+      {
+        "time": "09:00",
+        "zh": "就是你不自己走一轮哦，你感受不到。你不是那个，你知道，情能补着的时候啊，如果你是那个着的人，你真感受不到这句话。如果你感受不到，如果你是那个巧的人，而你又一直在领先，你也感受不到这句话。你是那个巧的人，又明明看这些家伙执着的，可是你感受到，不要再你妈的了，就是直播呢。就是有些东西，让人肃然起劲的时候，我说，我对这句话有全然不同的理解啦。这句话，再也不只是影响我的认知，它可以影响我的情绪，影响我的行为，影响我对世界的态度。它再也不是只是眼前的那一句话啦。以前听了，只是为了要答题得分，写下情能补着，写下注释。现在不是啦，这句话对我意思不一样啦。然后现在如果我遇到一个年纪很轻的，就像在座各位的，我说你把你刚才的那个感触跟大家分享分享，我分享不出来啦。",
+        "en": "It's that unless you go through it yourself, you can't feel it. You're not that—you know, when it comes to 'love can compensate for the clumsy,' if you are the clumsy one, you truly can't feel this sentence. If you can't feel it, if you are the clever one and always ahead, you also can't feel this sentence. You are the clever one, and you clearly see these guys being clumsy, but you feel—oh, stop it, this is live. Some things, when they make you feel awe, I say, I have a completely different understanding of this sentence. This sentence no longer just affects my cognition; it can affect my emotions, my behavior, my attitude toward the world. It's no longer just that sentence in front of me. In the past, I listened just to answer questions and score points, wrote down 'love can compensate for the clumsy,' wrote annotations. Now it's different; this sentence means something different to me. And now if I meet a young person, like everyone here, and I say, share your feeling just now with everyone, I can't share it."
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "情能补拙",
+          "en": "Love compensates for clumsiness"
+        },
+        "body": "黄执中引用此成语，但语音识别为“情能补着”，此处保留原意。他通过个人经历说明，真正的理解需要亲身经历，而非仅仅听过道理。",
+        "bodyEn": "Huang quotes this idiom, but the ASR misrecognized it as '情能补着'. He uses personal experience to illustrate that true understanding requires lived experience, not just hearing truths."
+      },
+      {
+        "term": {
+          "zh": "谈笑间强弩灰飞烟灭",
+          "en": "Laughing and chatting, the mighty foes are reduced to ashes"
+        },
+        "body": "引用苏轼《念奴娇·赤壁怀古》词句，原为“樯橹灰飞烟灭”，语音识别为“强弩”。黄执中用以对比将军的显赫与士兵的湮没无闻。",
+        "bodyEn": "Quoting Su Shi's poem 'Nian Nu Jiao: Memories of the Past at Red Cliff', originally '樯橹灰飞烟灭' (masts and oars reduced to ashes), misrecognized as '强弩'. Huang contrasts the general's fame with the soldiers' anonymity."
+      },
+      {
+        "term": {
+          "zh": "杨格丽/杨可丽",
+          "en": "Yang Geli / Yang Keli"
+        },
+        "body": "黄执中虚构的人物名字，语音识别不一致。他以此为例说明平凡人的记忆也能给后世带来共鸣。",
+        "bodyEn": "Fictional names used by Huang, with inconsistent ASR. He uses this example to show that ordinary people's memories can resonate with future generations."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "记忆就是一个人活着的证据",
+        "en": "Memory is the evidence that a person lived",
+        "note": "核心论点，强调记忆对存在证明的重要性。",
+        "noteEn": "Core argument emphasizing memory as proof of existence."
+      },
+      {
+        "zh": "每一个星星都应该拥有同等的机会，等待一双眼睛",
+        "en": "Every star should have an equal chance to wait for a pair of eyes",
+        "note": "比喻每个生命都值得被看见和铭记。",
+        "noteEn": "Metaphor that every life deserves to be seen and remembered."
+      },
+      {
+        "zh": "他的记忆不是为我服务的",
+        "en": "Her memory does not serve me",
+        "note": "反驳对方将记忆视为私有财产的观点。",
+        "noteEn": "Rebuts the opposing view that memory is private property."
+      },
+      {
+        "zh": "关卡不在我这边，关卡在你们这边",
+        "en": "The barrier is not on my side; the barrier is on your side",
+        "note": "指出理解障碍在于听众自身经验不足。",
+        "noteEn": "Points out that the barrier to understanding lies in the audience's lack of experience."
+      }
+    ],
+    "takeaways": [
+      "学习黄执中如何用星辰比喻构建情感共鸣，将抽象论点具象化。",
+      "注意他如何通过反问和重复强化论点，如'对不对？'、'不是吗？'。",
+      "体会他如何将个人经历融入论证，增强说服力和感染力。"
+    ],
+    "takeawaysEn": [
+      "Learn how Huang uses the star metaphor to build emotional resonance and concretize abstract arguments.",
+      "Note how he reinforces points through rhetorical questions and repetition, such as 'right?' and 'isn't it?'.",
+      "Appreciate how he integrates personal experience into arguments to enhance persuasiveness and emotional impact."
+    ]
+  },
+  {
+    "slug": "2023-huang-apology",
+    "year": 2023,
+    "title": {
+      "zh": "道歉不是只说对不起",
+      "en": "Apology Is Not Just Saying Sorry"
+    },
+    "topic": {
+      "zh": "道歉失败的原因与情绪沟通",
+      "en": "Why Apologies Fail and Emotional Communication"
+    },
+    "event": {
+      "zh": "发言",
+      "en": "Speech"
+    },
+    "side": {
+      "zh": "发言",
+      "en": "Speech"
+    },
+    "speaker": {
+      "zh": "黄执中",
+      "en": "Huang Chih-chung"
+    },
+    "duration": "01:20",
+    "videoUrl": "https://www.bilibili.com/video/BV1BxdNYdEC1",
+    "videoLabel": "Bilibili · BV1BxdNYdEC1",
+    "summary": "黄执中剖析道歉失败的共同特征：急于让对方别生气，实则是拒绝承担对方情绪。他指出道歉的核心是承担情绪，并介绍情绪沟通课以帮助解决内耗问题。",
+    "summaryEn": "Huang Chih-Chung analyzes the common trait of failed apologies: rushing to tell the other person not to be angry, which actually refuses to bear their emotions. He points out that the core of apology is bearing emotions and introduces an emotional communication course to help resolve internal friction.",
+    "tags": [
+      "辩论",
+      "黄执中",
+      "双语",
+      "2023"
+    ],
+    "segments": [
+      {
+        "time": "00:00",
+        "zh": "你有没有想过道歉这种东西为什么会失败？不都是道歉吗？不就是说对不起吗？为什么有人会失败？来，我跟最后一报告。",
+        "en": "Have you ever wondered why apologies fail? Isn't it all just apologizing? Isn't it just saying sorry? Why do some people fail? Let me give you a final report."
+      },
+      {
+        "time": "00:07",
+        "zh": "我所见过那些道歉失败的人几乎都有共同的特征。道歉的人最有力犯的一个错叫做什么？急着让对方别生气。",
+        "en": "Almost all the people I've seen who fail at apologizing share a common trait. What is the most powerful mistake an apologizer makes? Rushing to make the other person stop being angry."
+      },
+      {
+        "time": "00:15",
+        "zh": "对不起，对不起，你别生气了，别生气了，啊，都是我的错，都是我的错，您别生气了，别生气了，你要知道，你别生气吧，翻译成白话就叫做你闭嘴吧，对不对？哎呀，老婆，你别生气了，你别生气了，啊，对不起，对不起，都是我们的错，哎呀，客人。",
+        "en": "Sorry, sorry, don't be angry, don't be angry, ah, it's all my fault, all my fault, please don't be angry, don't be angry, you know, don't be angry, translated into plain language it means shut up, right? Oh, honey, don't be angry, don't be angry, ah, sorry, sorry, it's all our fault, oh, guest."
+      },
+      {
+        "time": "00:29",
+        "zh": "您别生气了。所以这句话就是你闭嘴啦，你闭嘴啦，我都已经道歉啦，你还想要怎么样啦，别再说了啦，对不对？别生气就是闭嘴。",
+        "en": "Please don't be angry. So this sentence means shut up, shut up, I've already apologized, what more do you want, stop talking, right? Don't be angry means shut up."
+      },
+      {
+        "time": "00:39",
+        "zh": "可是你要知道什么叫生气？生气就是发吹你的情绪，就是把情绪发出去。叫人家别生气，意思就是我不打算承担你的情绪。我道歉完了，希望这件事情就了了，你不要再把情绪扔给我了。那就是道歉一定会失败。",
+        "en": "But you need to know what being angry means. Being angry is venting your emotions, letting emotions out. Telling someone not to be angry means I don't plan to bear your emotions. I've finished apologizing, I hope this matter is over, don't throw your emotions at me anymore. That means the apology is bound to fail."
+      },
+      {
+        "time": "00:55",
+        "zh": "我说我因为道歉最重要是什么？承担情绪。拒绝承担情绪，不可能成功。",
+        "en": "I say, what is the most important thing about apologizing? Bearing emotions. Refusing to bear emotions, it's impossible to succeed."
+      },
+      {
+        "time": "01:00",
+        "zh": "而类似这些思考问题的方式，解决情绪的观念与自我对话的方法，我都把它们总结成为一套叫情绪沟通课，放在这个视频的下面。",
+        "en": "And similar ways of thinking about problems, concepts for resolving emotions, and methods of self-dialogue, I've summarized them into a set called Emotional Communication Course, placed below this video."
+      },
+      {
+        "time": "01:09",
+        "zh": "而如果你也有这些所谓小小的心魔，那么你可以来试试看，听我们这套课程。希望我能够帮助你解决那些内耗的一系列问题，因为只有招准问题，我们才能够对症下药。",
+        "en": "And if you also have these so-called little inner demons, then you can try listening to our course. I hope I can help you solve those series of problems of internal friction, because only by identifying the problem accurately can we prescribe the right remedy."
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "别生气就是闭嘴",
+          "en": "Don't be angry means shut up"
+        },
+        "body": "黄执中通过极端化翻译，揭示“别生气”背后的潜台词是拒绝接收对方情绪，从而论证道歉失败的原因。",
+        "bodyEn": "Huang Chih-Chung uses extreme translation to reveal that the subtext of 'don't be angry' is a refusal to receive the other's emotions, thus arguing the reason apologies fail."
+      },
+      {
+        "term": {
+          "zh": "承担情绪",
+          "en": "Bearing emotions"
+        },
+        "body": "指在道歉中接纳并处理对方的情绪反应，而非急于平息事态。这是黄执中情绪沟通理论的核心概念。",
+        "bodyEn": "Refers to accepting and addressing the other person's emotional response in an apology, rather than rushing to smooth things over. This is a core concept in Huang's emotional communication theory."
+      },
+      {
+        "term": {
+          "zh": "心魔",
+          "en": "Inner demons"
+        },
+        "body": "比喻内心阻碍沟通的负面思维模式或情绪习惯，此处指导致道歉失败的心理障碍。",
+        "bodyEn": "A metaphor for negative thinking patterns or emotional habits that hinder communication, here referring to psychological barriers that cause apologies to fail."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "急着让对方别生气",
+        "en": "Rushing to make the other person stop being angry",
+        "note": "指出道歉失败者的共同特征。",
+        "noteEn": "Points out the common trait of failed apologizers."
+      },
+      {
+        "zh": "别生气就是闭嘴",
+        "en": "Don't be angry means shut up",
+        "note": "用极端化翻译揭示潜台词。",
+        "noteEn": "Uses extreme translation to reveal the subtext."
+      },
+      {
+        "zh": "承担情绪",
+        "en": "Bearing emotions",
+        "note": "道歉的核心动作。",
+        "noteEn": "The core action of apology."
+      },
+      {
+        "zh": "拒绝承担情绪，不可能成功",
+        "en": "Refusing to bear emotions, it's impossible to succeed",
+        "note": "强调承担情绪的必要性。",
+        "noteEn": "Emphasizes the necessity of bearing emotions."
+      },
+      {
+        "zh": "招准问题，对症下药",
+        "en": "Identify the problem accurately and prescribe the right remedy",
+        "note": "比喻解决问题需先准确定位。",
+        "noteEn": "Metaphor for the need to accurately locate the problem before solving it."
+      }
+    ],
+    "takeaways": [
+      "道歉时急于让对方别生气，实则是拒绝承担对方情绪，这会导致道歉失败。",
+      "有效的道歉需要先接纳对方的情绪，而非急于平息事态。",
+      "识别沟通中的“心魔”有助于解决内耗问题。"
+    ],
+    "takeawaysEn": [
+      "Rushing to tell the other person not to be angry during an apology actually refuses to bear their emotions, leading to failure.",
+      "Effective apologies require accepting the other person's emotions first, rather than rushing to smooth things over.",
+      "Identifying 'inner demons' in communication helps resolve internal friction."
+    ]
+  },
+  {
+    "slug": "2023-huang-clarify",
+    "year": 2023,
+    "title": {
+      "zh": "被人误解要不要澄清",
+      "en": "Should One Clarify When Misunderstood?"
+    },
+    "topic": {
+      "zh": "被人误解要不要澄清",
+      "en": "Whether to clarify when misunderstood"
+    },
+    "event": {
+      "zh": "发言",
+      "en": "Speech"
+    },
+    "side": {
+      "zh": "发言",
+      "en": "Speech"
+    },
+    "speaker": {
+      "zh": "黄执中",
+      "en": "Huang Chih-chung"
+    },
+    "duration": "03:00",
+    "videoUrl": "https://www.bilibili.com/video/BV1gt4y1v76H",
+    "videoLabel": "Bilibili · BV1gt4y1v76H",
+    "summary": "黄执中通过《神雕侠侣》中小龙女被冤枉的情节和“告地状”的习俗，说明澄清不是为了争真假，而是为了争一口气，让内心得到慰藉。",
+    "summaryEn": "Huang Chih-Chung uses the scene of Xiaolongnü being wronged in The Return of the Condor Heroes and the custom of 'public complaint' to explain that clarification is not about proving truth but about standing up for oneself and finding inner peace.",
+    "tags": [
+      "辩论",
+      "黄执中",
+      "双语",
+      "2023",
+      "被人误解要不要澄清"
+    ],
+    "segments": [
+      {
+        "time": "00:00",
+        "zh": "如果运气很好，哪一天我们也成爷了，人家不敢在我们眼前说什么。在那天之前呢？对不对？搞不好没有那一天呢。我们有没有被冤枉过？你没有被冤枉过？说你坏话跟说你谣言感觉是不一样的。说你坏话也会生气，说你谣言，闷，那感觉真的不一样。那时候你不说话，憋屈。你为什么要澄清？你为什么要解释？金标说，我们都是为了变真假。不是，我们不是为了变真假。当然有些人是，可是我给你聊另一种心情。",
+        "en": "If we're very lucky, one day we might become big shots, and people won't dare say anything in front of us. But before that day? Right? Maybe that day never comes. Have we ever been wronged? Haven't you been wronged? Being spoken ill of and being rumored about feel different. Being spoken ill of makes you angry, but being rumored about—that's suffocating. The feeling is truly different. At that time, if you don't speak up, you feel pent-up. Why do you clarify? Why do you explain? Jinbiao says we do it to establish truth. No, we're not doing it to establish truth. Of course, some people are, but let me talk about another state of mind."
+      },
+      {
+        "time": "00:30",
+        "zh": "我不知道你们有没有冤枉过。我小时候看小说，小说上的主角，我印象很深刻，《神雕侠侣》。然后我跟小龙女，碍时去练了个玉女心经，隔着一个花丛，她两个衣服要解开，手掌贴着，练了玉女心经，干干净净。练到一半，全能叫两个道士闯进来，她觉得你们两个没干好事。好，书上怎么说？她说啊，赵志敬哈哈一笑，说都说古墓派是个姑娘派，哥哥冰清玉洁，没想到暗里龌龊无比，收藏少年，木天洗地的干着吊吊。然后呢，想说怎么说？听完之后，心目焦急，胸口郁闷无比。小龙女只变出三个字到一胡说。啪，一口血。",
+        "en": "I don't know if you've ever been wronged. When I was a kid reading novels, the protagonist left a deep impression on me—The Return of the Condor Heroes. And I with Xiaolongnü, we practiced the Jade Maiden Heart Sutra, separated by a flower bush, clothes had to be undone, palms touching, practicing the Jade Maiden Heart Sutra, pure and clean. Halfway through, two Taoist priests barged in, thinking you two were up to no good. Well, what does the book say? She said, Zhao Zhijing laughed heartily, saying everyone knows the Ancient Tomb Sect is a sect of maidens, pure as ice and jade, but unexpectedly they're secretly filthy, keeping young men, doing unspeakable things. And then? What did she say? After hearing this, her heart was anxious, her chest extremely depressed. Xiaolongnü could only utter three words: 'Nonsense!' Then, she spat out a mouthful of blood."
+      },
+      {
+        "time": "01:06",
+        "zh": "我小时候看的时候看的也是激动无比。我没有经历过大冤枉，这是我所见过的大冤枉。我小时候看第一次看小说，都是我所经历的大冤枉。而跟我之后的经历很像。你们被冤枉的时候，应该也有同样的感觉，叫做好像胸口上有吐血的感觉。那什么意思？咽不下这口气。人争一口气，佛争一炷香。我小时候看这段的时候，我们都以为什么叫人争一口气？我们天天向上要努力，要争气。不是的，实际上有些事情就不能验下去，佛都验不下去。",
+        "en": "When I read this as a kid, I was extremely thrilled. I hadn't experienced any great injustice; this was the greatest injustice I had ever seen. The first time I read a novel as a kid, it was the greatest injustice I had experienced. And it was very similar to my later experiences. When you're wronged, you probably feel the same way—like you want to spit blood from your chest. What does that mean? You can't swallow this insult. A person fights for dignity, a Buddha fights for a stick of incense. When I read this passage as a kid, we all thought, what does 'a person fights for dignity' mean? We strive upward every day, we must win honor. No, actually some things you just can't swallow, even Buddha can't swallow them."
+      },
+      {
+        "time": "01:34",
+        "zh": "为一种景象，那种觉得要受冤屈的、受无诽谤的、无处申诉的人，拿个大纸板，把他受的冤枉写上去，密密麻麻的写。大概就是什么，江南皮革厂倒闭啦，老板黄鹤都带着小姨子逃跑啦之类的。放上去，那不是乞讨哦。来看，路边看啊。这玩意儿还有个名号，叫告地状。什么意思？我没办法跟人告状，老天你开开眼，我不要你们吃好，你看一看。你是陌生人，你也看一看。人争一口气，当然不够地壮。",
+        "en": "There's a scene: people who feel wronged, slandered, with nowhere to appeal, take a big cardboard and write down their grievances densely. Something like 'The Jiangnan Leather Factory has gone bankrupt, boss Huang He ran away with his sister-in-law' and such. They put it up—that's not begging. Come look, look by the roadside. This thing even has a name: 'public complaint'. What does it mean? I can't complain to anyone, so Heaven, open your eyes. I don't want you to eat well, just look. You're a stranger, just look. A person fights for dignity—of course it's not enough to be strong."
+      },
+      {
+        "time": "02:04",
+        "zh": "现在怎么做？我发帖。当我发帖在网上的时候，我不吃了求那些侮辱我的人能看到，我也不吃了求他们都会同意。我没有那么在意的是真相，我把人事要讲出来。佛都争一出香，斗鹅冤，要斗冤了吧。人世间解不了你的冤，斗鹅怎么说？也是老天爷你开开眼呢。老天爷能改变的人世间的一切，不行。我给你下一首六月学吧，我给你下一场六月雪吧。",
+        "en": "What do we do now? I post online. When I post online, I don't beg those who insulted me to see it, nor do I beg them to agree. I don't care that much about the truth; I want to speak out about human affairs. Even Buddha fights for a stick of incense—fight the injustice, you have to fight the injustice. The human world can't resolve your grievance. What does fighting mean? It's also 'Heaven, open your eyes.' Heaven can change everything in the human world—no. I'll send you a 'June snow', I'll send you a snowfall in June."
+      },
+      {
+        "time": "02:29",
+        "zh": "什么是六月雪？人生在世，拖淘难定，有口难言，清白难生。可是你说出来，给你下一场洁白的雪，把你心里的崎岖暂时遮住。有没有用？前提是说出来。说出来，有时候不甘心，你说出来，是不是都会听？不知道。可是呢，你心里下过一场雪。",
+        "en": "What is June snow? In this life, fate is hard to determine, it's hard to speak out, innocence is hard to prove. But if you speak out, a pure white snow will fall for you, temporarily covering the ruggedness in your heart. Is it useful? The premise is to speak out. Speak out—sometimes you're unwilling to give up. If you speak out, will everyone listen? I don't know. But, a snow has fallen in your heart."
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "告地状",
+          "en": "public complaint"
+        },
+        "body": "旧时民间向天地神灵申诉冤屈的一种方式，将冤情写在纸上铺于地上，希望路人或上天看到。",
+        "bodyEn": "An old folk way of appealing to heaven and earth by writing one's grievances on paper and laying it on the ground, hoping passersby or heaven would see it."
+      },
+      {
+        "term": {
+          "zh": "六月雪",
+          "en": "June snow"
+        },
+        "body": "源自关汉卿《窦娥冤》，窦娥临刑前发下三桩誓愿，其中之一是六月降雪，以证其冤。后用以比喻冤屈得以昭雪。",
+        "bodyEn": "Originates from Guan Hanqing's play The Injustice to Dou E, where Dou E makes three vows before execution, one being snow in June to prove her innocence. Later used as a metaphor for vindication."
+      },
+      {
+        "term": {
+          "zh": "人争一口气，佛争一炷香",
+          "en": "A person fights for dignity, a Buddha fights for a stick of incense"
+        },
+        "body": "民间俗语，意为人活着要争气，维护尊严；佛前香火象征尊严与供奉。黄执中借此说明澄清是为了争一口气，而非争真假。",
+        "bodyEn": "A folk saying meaning one should strive for dignity and uphold honor; incense before Buddha symbolizes respect and offering. Huang uses it to explain that clarification is about standing up for oneself, not about proving truth."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "人争一口气，佛争一炷香",
+        "en": "A person fights for dignity, a Buddha fights for a stick of incense",
+        "note": "民间俗语，强调尊严的重要性。",
+        "noteEn": "A folk saying emphasizing the importance of dignity."
+      },
+      {
+        "zh": "咽不下这口气",
+        "en": "can't swallow this insult",
+        "note": "形容无法忍受委屈。",
+        "noteEn": "Describes being unable to endure an insult."
+      },
+      {
+        "zh": "六月雪",
+        "en": "June snow",
+        "note": "象征冤屈昭雪。",
+        "noteEn": "Symbolizes vindication of injustice."
+      },
+      {
+        "zh": "你心里下过一场雪",
+        "en": "a snow has fallen in your heart",
+        "note": "比喻澄清后内心的慰藉。",
+        "noteEn": "Metaphor for inner comfort after clarification."
+      }
+    ],
+    "takeaways": [
+      "澄清的目的不一定是为了争真假，有时是为了争一口气，让内心得到慰藉。",
+      "被冤枉时，人们需要表达和申诉，即使无法改变他人的看法，也能让自己心里下一场雪。",
+      "通过文学作品和民间习俗，可以理解澄清行为背后的心理需求。"
+    ],
+    "takeawaysEn": [
+      "The purpose of clarification is not always to prove truth, but sometimes to stand up for oneself and find inner peace.",
+      "When wronged, people need to express and appeal, even if they can't change others' views, they can still let a snow fall in their heart.",
+      "Through literature and folk customs, we can understand the psychological needs behind clarification."
+    ]
+  },
+  {
+    "slug": "2023-huang-confrontation",
+    "year": 2023,
+    "title": {
+      "zh": "三人对质名场面",
+      "en": "Famous Three-Person Confrontation Scene"
+    },
+    "topic": {
+      "zh": "责任、道歉与和解",
+      "en": "Responsibility, Apology, and Reconciliation"
+    },
+    "event": {
+      "zh": "发言",
+      "en": "Speech"
+    },
+    "side": {
+      "zh": "发言",
+      "en": "Speech"
+    },
+    "speaker": {
+      "zh": "黄执中",
+      "en": "Huang Chih-chung"
+    },
+    "duration": "01:56",
+    "videoUrl": "https://www.bilibili.com/video/BV1kk1TzdELW",
+    "videoLabel": "Bilibili · BV1kk1TzdELW",
+    "summary": "黄执中探讨怨恨、道歉与和解，强调责任担当，批评以保密为借口的不负责行为，指出坏事被冠以好事之名的荒谬。",
+    "summaryEn": "Huang Chih-Chung explores resentment, apology, and reconciliation, emphasizing responsibility and criticizing irresponsible behavior under the guise of confidentiality, pointing out the absurdity of bad deeds being labeled as good.",
+    "tags": [
+      "辩论",
+      "黄执中",
+      "双语",
+      "2023",
+      "责任",
+      "道歉与和解"
+    ],
+    "segments": [
+      {
+        "time": "00:00",
+        "zh": "我一直不想把过去对你所有的埋怨、所有的恨，这么恨他，你不爽他，所有的愤怒在这段旅程中展现出来。也许你之后发现当年讨厌错人了，你就欠他一个道歉。要快乐勇敢地向亲走，我今天做到了我想要的那个我，跟自己许到大和解。",
+        "en": "I have always been unwilling to show all the resentment and hatred I had for you in the past—hating him so much, you not liking him—all the anger during this journey. Maybe later you'll find that you hated the wrong person back then, and you owe him an apology. Move forward happily and bravely. Today I have become the me I wanted to be, and I have achieved a great reconciliation with myself."
+      },
+      {
+        "time": "00:21",
+        "zh": "你以为在完事了，人家是不是很倒霉？这个停滞期的开始是和你有关。文字某个抱怨，我在旁边跟他吹嘴低语的时候，我们讨厌不会伤人吗？我世界很完整吗？你说我还是讨厌错。",
+        "en": "You think it's over? Isn't that person very unlucky? The beginning of this stagnation period is related to you. Some complaint in the text—when I was whispering to him beside, doesn't our hatred hurt people? Is my world very complete? You say I still hate the wrong person."
+      },
+      {
+        "time": "00:37",
+        "zh": "为什么世界坏事来，我就要找到我自己了？他呢？我退让的东西是绝对不会退让的，我所坚定的东西，当年没有错。是我讨厌错了，尤其你跟自己取得了大和解，他呢？他在等着心一刃的张老师去讨厌他。",
+        "en": "Why is it that when bad things happen in the world, I have to find myself? What about him? The things I compromise on are absolutely not to be compromised. The things I firmly believe in—there was no mistake back then. It was me who hated the wrong person. Especially when you have achieved a great reconciliation with yourself—what about him? He is waiting for Teacher Zhang Xinyiren to hate him."
+      },
+      {
+        "time": "00:51",
+        "zh": "不能把这件事情说清楚，而是在我不信任你的情况下，你在这说我们这个有问题、那个有问题，我不能去背叛好心提醒我的这个人。我说你信息来源，你说保密，这不是耍流氓吗？",
+        "en": "You can't explain this matter clearly, but when I don't trust you, you say here that this is problematic and that is problematic. I cannot betray the person who kindly reminded me. I ask for your information source, and you say it's confidential—isn't that acting like a hooligan?"
+      },
+      {
+        "time": "01:04",
+        "zh": "说过，我不会因为要自证什么。你点起码的责任担当没有吗？然后来好心去背叛，好心去提醒我。我可以说昨天晚上我见过你六个私生子，然后你说你这个有什么证据，我说我要保密，这不就是赤裸裸的耍流氓吗？怎么可以这样呢？",
+        "en": "I've said, I won't prove anything for the sake of it. Don't you have at least a bit of responsibility? Then you kindly betray, kindly remind me. I could say that last night I saw your six illegitimate children, and then you ask what evidence I have, and I say I need to keep it confidential—isn't that blatant hooliganism? How can you do that?"
+      },
+      {
+        "time": "01:25",
+        "zh": "你感受到的是被宣判，那我的定期损失呢？要是胆敢对公众讲这个话，你就要透露信息来源。在你心里你知道吗？答案在你我心中，那也造成了，对不对？那你有一件事情可以做，就是认知到这是一件坏事。我已经给了你答案了，只是这不是你想要的答案。",
+        "en": "What you feel is being judged, but what about my fixed losses? If you dare to say this to the public, you must disclose the information source. Do you know in your heart? The answer is in your and my hearts, and it has also caused—right? Then there is one thing you can do: recognize that this is a bad thing. I have already given you the answer, it's just not the answer you want."
+      },
+      {
+        "time": "01:44",
+        "zh": "你说我没有，谁说谁举证吗？是你还没有跳出这个视角来看待我和你之间。高高的，不是这件坏事被做成了，而且它居然取得了好事的名义。",
+        "en": "You say I don't have it—whoever says it, let them prove it? It's that you haven't jumped out of this perspective to look at between you and me. High above, it's not that this bad thing was done, but that it actually gained the name of a good thing."
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "耍流氓",
+          "en": "acting like a hooligan"
+        },
+        "body": "口语表达，指无理取闹、不负责任的行为。",
+        "bodyEn": "Colloquial expression referring to unreasonable and irresponsible behavior."
+      },
+      {
+        "term": {
+          "zh": "谁主张谁举证",
+          "en": "whoever asserts must prove"
+        },
+        "body": "法律术语，原意为提出主张的人需要提供证据。此处黄执中引用以强调责任。",
+        "bodyEn": "Legal term meaning the one who makes a claim must provide evidence. Huang Chih-Chung cites it to emphasize responsibility."
+      },
+      {
+        "term": {
+          "zh": "大和解",
+          "en": "great reconciliation"
+        },
+        "body": "指与自己和他人达成深层次的和解，放下怨恨。",
+        "bodyEn": "Refers to achieving deep reconciliation with oneself and others, letting go of resentment."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "你就欠他一个道歉",
+        "en": "you owe him an apology",
+        "note": "强调责任与道歉的必要性。",
+        "noteEn": "Emphasizes the necessity of responsibility and apology."
+      },
+      {
+        "zh": "这不是耍流氓吗",
+        "en": "isn't that acting like a hooligan?",
+        "note": "反问句，批评对方不负责任的行为。",
+        "noteEn": "Rhetorical question criticizing the other party's irresponsible behavior."
+      },
+      {
+        "zh": "答案在你我心中",
+        "en": "the answer is in your and my hearts",
+        "note": "暗示双方心知肚明，无需多言。",
+        "noteEn": "Implies both parties know the truth without needing to say more."
+      },
+      {
+        "zh": "它居然取得了好事的名义",
+        "en": "it actually gained the name of a good thing",
+        "note": "讽刺坏事被冠以美名。",
+        "noteEn": "Satirizes bad deeds being labeled as good."
+      }
+    ],
+    "takeaways": [
+      "学习如何用反问句增强论证力度。",
+      "注意口语表达与书面语的差异，如“耍流氓”的翻译。",
+      "理解法律术语在辩论中的引用效果。"
+    ],
+    "takeawaysEn": [
+      "Learn how to use rhetorical questions to strengthen arguments.",
+      "Note the difference between colloquial and written language, e.g., the translation of '耍流氓'.",
+      "Understand the effect of citing legal terms in debate."
+    ]
+  },
+  {
+    "slug": "2023-huang-death-time",
+    "year": 2023,
+    "title": {
+      "zh": "如果能看见别人的死亡时间",
+      "en": "If You Could See Others' Time of Death"
+    },
+    "topic": {
+      "zh": "如果能看见别人的死亡时间",
+      "en": "If You Could See Others' Time of Death"
+    },
+    "event": {
+      "zh": "华语辩论赛",
+      "en": "Chinese Debate Competition"
+    },
+    "side": {
+      "zh": "结辩",
+      "en": "Closing Statement"
+    },
+    "speaker": {
+      "zh": "黄执中",
+      "en": "Huang Chih-chung"
+    },
+    "duration": "11:40",
+    "videoUrl": "https://www.bilibili.com/video/BV1cdDLYEEfz",
+    "videoLabel": "Bilibili · BV1cdDLYEEfz",
+    "summary": "黄执中在结辩中探讨看见他人死亡时间的后果。他指出，若数字可变，则因蝴蝶效应而无法言说；若数字不变，则陷入宿命论，自由意志荡然无存。他引用《黑暗骑士》说明有时真相不够好，人们值得更好的事物，因此选择沉默。最后以女友的纪念日和WiFi密码为例，强调重要的数字由自己定义，而非死亡时间。",
+    "summaryEn": "In his closing statement, Huang Chih-Chung explores the consequences of seeing others' time of death. He argues that if the number is changeable, it becomes unspeakable due to the butterfly effect; if it is fixed, it leads to fatalism and the denial of free will. Citing The Dark Knight, he suggests that sometimes truth isn't good enough and people deserve better, hence the choice of silence. He concludes with examples of his girlfriend's anniversary and his WiFi password to emphasize that important numbers are self-defined, not the time of death.",
+    "tags": [
+      "辩论",
+      "黄执中",
+      "双语",
+      "2023"
+    ],
+    "segments": [
+      {
+        "time": "00:00",
+        "zh": "阎王要你三更死，谁能活到五更天呢？这是什么世界啊？太恐怖了。就像刚刚崇宅讲的，他希望我们在听你讲个人经验的时候，依然要笑着听；听到你的笑话的时候，我们也应该要以正面的态度去笑。我在想，是什么力量支撑我，听你讲笑话的时候还能笑呢？一定不是你个人独特的幽默感，而是因为，我有一丝希望。我相信你面对的，不是一个必然到来的数字，你会战胜病魔，你的一切改变都是有意义的，没有什么注定的。你的改变会推迟它、击败它，或者有可能让它消失。你只是跟死亡打过一个照面而已。",
+        "en": "If the King of Hell wants you dead at the third watch, who can live until the fifth? What kind of world is this? It's terrifying. As Chongzhai just said, he hopes that when we listen to your personal experiences, we still smile; when we hear your jokes, we should also laugh with a positive attitude. I wonder, what force supports me to still smile when listening to your jokes? It must not be your unique sense of humor, but because I have a glimmer of hope. I believe that what you face is not an inevitable number; you will overcome the illness, and all your changes are meaningful—nothing is predestined. Your changes will delay it, defeat it, or possibly make it disappear. You've only had a brush with death."
+      },
+      {
+        "time": "01:24",
+        "zh": "我们今天打的是一个脑洞题，脑洞题的意思是，这件事也许根本不会发生。可是为什么我们要讨论一件根本不会发生的事情呢？是因为我们想要用不同的角度，来重新理解一次我们所熟悉的现实。今天大家一直都在聊死亡的时间，好像有一件事情我们没有聊到，就是大家有没有想过这个时间是以什么方式呈现出来的？它会不会变动？你要知道，因为真实的世界是由一连串随机、混沌、细小的决策，以及漫长的因果链所组成的。蝴蝶效应，一个蝴蝶扇动翅膀，可以在远方引起风暴。",
+        "en": "Today we are debating a hypothetical question. A hypothetical question means this might never happen. But why do we discuss something that will never happen? Because we want to use a different perspective to re-understand the reality we are familiar with. Today everyone has been talking about the time of death, but it seems we haven't discussed one thing: have you ever thought about how this time is presented? Will it change? You should know that the real world is composed of a series of random, chaotic, tiny decisions and long causal chains. The butterfly effect: a butterfly flapping its wings can cause a storm far away."
+      },
+      {
+        "time": "02:20",
+        "zh": "所以你看到这个人的时间，他头顶上有一个数字，你转头，数字怎么少一半了？因为刚才在那一念之间，他想，本来明天安排的体检，算了吧，懒得去了。你再转头，数字怎么又加回来了？因为可能在远方某一个实验室里，他们正在欢欣鼓舞，一款新药刚刚通过了实验，半年后上市。再回头，为什么这数字变成个位数了？因为可能在这个城市的另一端，今天晚上，有一个人醉醺醺地离开了餐厅之后决定，我可以自己开车回家。也就是说，其实你要知道，在正常情况下，你们每个头上的数字，它会像风扇一样哗哗哗哗哗一直转变。每一个起心，每一个动念，每一个小小的改变，它都会转。所以我说不说？我说不出来啊。我看得到，我说不出。",
+        "en": "So you see this person's time, there's a number above his head. You turn your head, why has the number halved? Because in that moment, he thought, the medical checkup scheduled for tomorrow—forget it, I can't be bothered to go. You turn again, why has the number increased back? Because perhaps in a distant laboratory, they are rejoicing: a new drug has just passed trials and will be on the market in half a year. Turn back again, why has the number become a single digit? Because perhaps on the other side of the city tonight, someone left a restaurant drunk and decided, I can drive myself home. That is to say, you should know that under normal circumstances, the number above each of your heads would spin like a fan, whirring continuously. Every thought, every intention, every tiny change, it would spin. So do I tell? I can't say it. I can see it, but I can't say it."
+      },
+      {
+        "time": "03:43",
+        "zh": "可是也许有人不服气，说你讲了这个不对，不是今天的辩题。今天的辩题是这个数字不能动，它不能变。那就更可怕了。你知道它是什么意思吗？宿命论。一切都是命中注定。阎王要你三更死，谁能活到五更天？也就是说，所有的锻炼、良好的心态、正常的作息，数字不会加一秒；所有的重情深色、糟蹋身体，数字不会减一分；所有科学家的才华、实验室里的雀跃，所有工程师努力建造安全的桥梁、稳固的大楼，数字都不变。这是吓死人的世界。你走在路上，无数的人迎面而来，他头顶上冒的数字，无数的因果，无数的决策，无数的想法，而数字一个变化都没有。阎王要你三更死，谁能活到五更天呢？这是什么世界啊？这世界太恐怖了。我们的自由意志所做的一切决定、一切想法，不改变任何事情的呀。甚至还有自由意志可言吗？也许我们都是某种被丝线吊着的木偶。",
+        "en": "But perhaps someone is unconvinced and says what you said is wrong, it's not today's topic. Today's topic is that this number cannot move, it cannot change. Then it's even more terrifying. Do you know what it means? Fatalism. Everything is predestined. If the King of Hell wants you dead at the third watch, who can live until the fifth? That is to say, all exercise, good mindset, regular routine—the number won't add a second; all indulgence, ruining your health—the number won't subtract a point; all the talent of scientists, the joy in laboratories, all the efforts of engineers building safe bridges and sturdy buildings—the number doesn't change. This is a terrifying world. You walk on the street, countless people come towards you, the numbers above their heads, countless causes and effects, countless decisions, countless thoughts, and the number doesn't change at all. If the King of Hell wants you dead at the third watch, who can live until the fifth? What kind of world is this? This world is too terrifying. All decisions and thoughts made by our free will do not change anything. Is there even free will? Perhaps we are all puppets controlled by strings."
+      },
+      {
+        "time": "05:26",
+        "zh": "这个秘密泄露出来大家怎么活？这个不能让人知道。我喜欢一部电影《蝙蝠侠：黑暗骑士》，它里头有一段台词很棒。那段台词的背景是，充满正义感的白骑士因为受到小丑的影响堕落成为双面人。蝙蝠侠打倒他以后说，不行，他不能以这样的形式倒下，他是所有人正义的希望。他告诉我们人还是有善良的，还是有人会坚持对抗黑帮的，他不能以这种形式倒下。所以都是我做的，所有的恶名由我承担。你们会放狗追我，你们会派人来逮捕我，让我来承担这一切。人家说你为什么要这样做？那段台词我特别喜欢，也完全用在今天这个场合。他说，因为有时候真相还不够好，因为有时候人们值得得到更好的事物，因为有时候人们的信念值得得到回报。所以你会决定把这个秘密封起来。",
+        "en": "If this secret leaks out, how can people live? This cannot be known. I like a movie, The Dark Knight, and there's a great line in it. The background is that the white knight full of justice is corrupted by the Joker and becomes Two-Face. After Batman defeats him, he says, no, he cannot fall in this way. He is the hope of justice for everyone. He tells us that people are still good, that someone will still persist in fighting the mob. He cannot fall in this way. So I did it, all the evil is on me. You will hunt me with dogs, you will send people to arrest me, let me bear it all. People ask why you do this? I really like that line, and it applies perfectly to today's occasion. He says, because sometimes the truth isn't good enough, because sometimes people deserve more, because sometimes people's faith deserves to be rewarded. So you decide to seal this secret."
+      },
+      {
+        "time": "07:07",
+        "zh": "我要跟它同归于尽。你走在路上，日复一日看到同样的数字流过的时候，你守口如瓶，可是心中默默祈祷，也许哪一天呢？也许哪一个时刻呢？也许哪一个数字突然动了一下呢？那多好啊。在还没有动之前，我不能把这样的世界告诉他。于是我一路往前，看着不变的数字，当作自己什么都没看到。而有时候你也会想，也许我不是唯一的那一个呢？也许这是一个千百年来的接力赛，在我之前也有人拥有过这个能力，他们也看到过别人的数字，可是他们一样聪明，他们能想象到这个不变的数字代表的意义，他们通通选择不说。一代接一代的秘密，没有人说。他们跟我一样走过了人世间，看到了所有固定不变的数字，然后决定不说，并期待着下一次，也许下一代，也许下一个二十年、一百年，哪个数字会动一下。那时候也许丝线断了，对不对？我们不再是木偶。",
+        "en": "I will go down with it. You walk on the road, day after day seeing the same numbers flow by, you keep your mouth shut, but silently pray, maybe one day? Maybe at some moment? Maybe some number will suddenly move a little? How wonderful that would be. Before it moves, I cannot tell them such a world. So I walk forward, looking at the unchanging numbers, pretending I saw nothing. And sometimes you think, maybe I am not the only one? Maybe this is a relay race over thousands of years. Before me, others had this ability, they also saw others' numbers, but they were equally smart, they could imagine what this unchanging number means, and they all chose not to speak. A secret passed down from generation to generation, no one speaks. They, like me, walked through the world, saw all the fixed unchanging numbers, and decided not to speak, hoping for the next time, maybe the next generation, maybe the next twenty or a hundred years, some number will move a little. Then perhaps the strings will break, right? We are no longer puppets."
+      },
+      {
+        "time": "08:32",
+        "zh": "所以你看，如果这个数字会变，我们说不出；如果这个数字不变，我们不能说。而在这个时候，如今会来念我，她说，学校你为什么打所有题目都这么沉重？所以也许我最后聊个轻松的。我的女朋友叫葛丽，她的笔记本上，在很多的纪念日——女生都喜欢这个——在纪念日上做了很多的记号。我看过她的笔记本，其中一个日子，她做了特别明确的记号。那不是我们的纪念日，不是她生日，也不是我生日。我说这是什么日子？她说，这是她第一次邀我去看电影的日子。我说你记这个日子干什么？有历史个动漫斋，脑子在喜欢天马行空，胡思乱想。她是认真的想过，万一哪一天，她一觉醒来穿越了呢？她回到人生再活一次呢？她说如果真的遇到这种情况，其他的就算了，可是他一定要记得在这一个日子里头要黄执中去看电影，不然也许我们就不会在一起了。那是她最重要的日子。",
+        "en": "So you see, if the number changes, we cannot say it; if the number doesn't change, we must not say it. And at this moment, Rujin would come to nag me, she said, 'Xuexiao, why do you debate all topics so heavily?' So maybe I'll end with something light. My girlfriend is Ge Li. In her notebook, on many anniversaries—girls like this—she made many marks on anniversaries. I've seen her notebook. One date she marked very clearly. It wasn't our anniversary, not her birthday, not my birthday. I asked, what day is this? She said, this is the day she first invited me to a movie. I asked, why do you remember this day? She has a historical anime otaku brain that likes to let her imagination run wild. She seriously thought, what if one day she wakes up and time-travels? She returns to life and lives again? She said if that really happens, forget the rest, but she must remember to ask Huang Chih-Chung to go to the movies on this day, otherwise maybe we wouldn't be together. That is her most important day."
+      },
+      {
+        "time": "09:55",
+        "zh": "这就是你说的那个轻松的故事？我有没有？还没有。那不相对嘛，那相对嘛。那我有没有我觉得重要的日子呢？我有啊。1982 0624，这是我觉得重要的数字，这是我的生日。没错，这是虫仔的生日。你有病吗？因为它同时是我们家WiFi的密码。对我而言，我也在想过啊，哪天我大限已到的时候，告诉我什么时候死，跟告诉我WiFi的密码，后者重要多了。死不可怕，死前不能上网太可怕了。所以你知道吗，我们都有我们自己重要的数字。那个数字甚至不用别人来告诉我们。你有多少人爱你，这是一个数字；你这辈子最喜欢的地方去过几次，这是一个数字；你在看电影的时候，每个电影院的海报都会告诉你一个数字，叫做本片全长120分钟。重要吗？不重要。你不会看完了本片全长120分钟跟150分钟之后，你这片就说好，那我不看了。没有，电影的内容重要。本片全长不重要。虫仔是一个很好的人，很重要。如果要有人爱你的话，数字里头会加一个是我。至于你的电影全长不重要，跟你的身高一样不重要。",
+        "en": "Is this the light story you mentioned? Do I have one? Not yet. Isn't that relative? That's relative. Do I have a day I consider important? I do. 1982 0624, this is an important number to me. This is my birthday. That's right, this is Chongzai's birthday. Are you sick? Because it's also our home WiFi password. For me, I've also thought, when my time comes, telling me when I'll die versus telling me the WiFi password—the latter is much more important. Death is not scary; not being able to go online before death is terrifying. So you know, we all have our own important numbers. That number doesn't even need others to tell us. How many people love you—that's a number; how many times you've been to your favorite place in life—that's a number; when you watch a movie, every cinema poster tells you a number: 'This film is 120 minutes long.' Is it important? Not important. You won't finish watching a 120-minute film and a 150-minute film and then say, 'Okay, I won't watch it.' No, the content of the film is important. The film length is not important. Chongzai is a good person, that's important. If someone is to love you, the number will add one—me. As for your film length, it's not important, just like your height is not important."
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "脑洞题",
+          "en": "Hypothetical Question"
+        },
+        "body": "指基于假设性情境的辩题，通常探讨不可能发生但具有思考价值的情况。黄执中借此强调辩论的意义在于重新理解现实。",
+        "bodyEn": "Refers to a debate topic based on a hypothetical scenario, often exploring impossible but thought-provoking situations. Huang uses it to emphasize that the value of debate lies in re-understanding reality."
+      },
+      {
+        "term": {
+          "zh": "蝴蝶效应",
+          "en": "Butterfly Effect"
+        },
+        "body": "混沌理论中的概念，指微小变化可能引起巨大连锁反应。黄执中用来说明死亡时间数字会因无数随机决策而不断变动。",
+        "bodyEn": "A concept in chaos theory where small changes can cause large chain reactions. Huang uses it to illustrate that the death time number would constantly change due to countless random decisions."
+      },
+      {
+        "term": {
+          "zh": "黑暗骑士",
+          "en": "The Dark Knight"
+        },
+        "body": "蝙蝠侠电影，黄执中引用其中台词“有时候真相不够好，人们值得得到更好的事物”来论证有时隐瞒真相是必要的。",
+        "bodyEn": "A Batman film. Huang quotes the line 'sometimes the truth isn't good enough, people deserve better' to argue that concealing the truth is sometimes necessary."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "阎王要你三更死，谁能活到五更天",
+        "en": "If the King of Hell wants you dead at the third watch, who can live until the fifth?",
+        "note": "俗语，强调命运不可违抗。黄执中反复引用以渲染宿命论的恐怖。",
+        "noteEn": "A proverb emphasizing the inevitability of fate. Huang repeatedly quotes it to highlight the terror of fatalism."
+      },
+      {
+        "zh": "有时候真相还不够好，因为有时候人们值得得到更好的事物",
+        "en": "Sometimes the truth isn't good enough, because sometimes people deserve better.",
+        "note": "引自《黑暗骑士》，黄执中用以论证隐瞒死亡时间的道德合理性。",
+        "noteEn": "Quoted from The Dark Knight; Huang uses it to justify the morality of concealing death time."
+      },
+      {
+        "zh": "死不可怕，死前不能上网太可怕了",
+        "en": "Death is not scary; not being able to go online before death is terrifying.",
+        "note": "幽默表达，以轻松方式消解死亡话题的沉重感，体现黄执中的现场风格。",
+        "noteEn": "A humorous expression that lightens the heavy topic of death, showcasing Huang's on-stage style."
+      },
+      {
+        "zh": "我们都有我们自己重要的数字",
+        "en": "We all have our own important numbers.",
+        "note": "总结性论点，强调个人赋予数字意义，而非死亡时间决定人生。",
+        "noteEn": "A concluding argument emphasizing that individuals assign meaning to numbers, rather than death time determining life."
+      }
+    ],
+    "takeaways": [
+      "学习如何用假设性情境（脑洞题）引发对现实问题的深层思考。",
+      "注意黄执中如何通过引用电影台词和 personal anecdote 来增强论证的感染力。",
+      "体会口语化表达与逻辑推进的结合，如反复使用“阎王要你三更死”来强化论点。"
+    ],
+    "takeawaysEn": [
+      "Learn how to use hypothetical scenarios to provoke deep thinking about real-world issues.",
+      "Notice how Huang enhances persuasiveness by quoting movie lines and personal anecdotes.",
+      "Appreciate the combination of colloquial expression and logical progression, such as repeating the proverb to reinforce the argument."
+    ]
+  },
+  {
+    "slug": "2023-huang-good-bad",
+    "year": 2023,
+    "title": {
+      "zh": "好人难做还是坏人难做",
+      "en": "Is It Harder to Be a Good Person or a Bad Person?"
+    },
+    "topic": {
+      "zh": "好人难做还是坏人难做",
+      "en": "Is It Harder to Be a Good Person or a Bad Person?"
+    },
+    "event": {
+      "zh": "华语辩论赛",
+      "en": "Chinese Debate Competition"
+    },
+    "side": {
+      "zh": "结辩",
+      "en": "Closing Statement"
+    },
+    "speaker": {
+      "zh": "黄执中",
+      "en": "Huang Chih-chung"
+    },
+    "duration": "04:22",
+    "videoUrl": "https://www.bilibili.com/video/BV1ah411F75A",
+    "videoLabel": "Bilibili · BV1ah411F75A",
+    "summary": "黄执中在结辩中指出，好人难做在于好人难以自我认定，其形象取决于社会舆论。舆论偏爱渲染负面，好人需对抗这种幸灾乐祸的倾向，因而更难。",
+    "summaryEn": "In his closing statement, Huang Chih-Chung argues that it is harder to be a good person because goodness is not self-determined but judged by public opinion, which tends to relish negativity. Good people must fight this schadenfreude, making it harder.",
+    "tags": [
+      "辩论",
+      "黄执中",
+      "双语",
+      "2023",
+      "好人难做还是坏人难做"
+    ],
+    "segments": [
+      {
+        "time": "00:00",
+        "zh": "好人最大的难题是，他自己都不知道自己好不好。学校问一百年来出了几个我的警察局长，我要问警察局长有几个好人。大家背诺什么？",
+        "en": "The biggest challenge for a good person is that they themselves don't know whether they are good or not. The school asks how many police chiefs have come out of it in a hundred years; I want to ask the police chief how many good people there are. What does everyone promise?"
+      },
+      {
+        "time": "00:14",
+        "zh": "这场比赛我们要强调，一开始就说得很明白，我们不是在讨论一个伦理学的争议。今天这个辩题是一个传播学的问题。为什么？因为一个人是好人是坏人，不是自己认定的。好人、坏人是活在社会的舆论中的。我再强调一遍，好人、坏人是活在社会的舆论中的。",
+        "en": "In this debate, we want to emphasize, as we made clear from the start, that we are not discussing an ethical controversy. Today's motion is a question of communication studies. Why? Because whether a person is good or bad is not determined by themselves. Good and bad people live in public opinion. Let me emphasize again: good and bad people live in public opinion."
+      },
+      {
+        "time": "00:38",
+        "zh": "是幸灾乐祸的。什么叫做好事不出门，坏事传千里？都是围在一起喜欢说人家不堪的那一面。因为人是很悲哀的，不要没有，人是很悲哀的。我们喜欢看到美好的事物，三少奇英雄变成个笑话。跟别人结婚，你知道吗？",
+        "en": "It is schadenfreude. What does it mean that good deeds don't leave the door, but bad deeds spread a thousand miles? People gather together and love to talk about the unsavory side of others. Because people are very sad—don't, no—people are very sad. We like to see beautiful things, but heroes become jokes. Getting married to someone else, you know?"
+      },
+      {
+        "time": "01:34",
+        "zh": "你看他在口罩，他们更可以关。在非洲收藏多儿。同一天你被老婆出轨，你觉得哪里会上头脚新闻？如果你是个明星，你觉得我们茶叶番后更关心一千万？可是呢，在哪一点里面是世界的贪婪的喜欢观看，强调破大，而且渲染别人不堪的那一面。因为只有这样的时候，当我们回来看我们自己的时候，我会觉得 feel good。",
+        "en": "You see him in a mask, they can close it even more. Collecting treasures in Africa. The same day your wife cheats on you, where do you think it will make headline news? If you are a celebrity, do you think we care more about a ten-million deal? But at what point is it the world's greedy love of watching, emphasizing the breaking news and exaggerating the unsavory side of others? Because only then, when we look back at ourselves, I will feel good."
+      },
+      {
+        "time": "02:45",
+        "zh": "在我们的舆论里面，你上微博去看，你上网站去看，上个论坛去。现在想到这件事情，你内会有谁？你会有谁代言？你说的好事，真相。",
+        "en": "In our public opinion, you go on Weibo, you go on websites, you go on forums. Now when you think of this matter, who will be in your mind? Who will you have to speak for you? The good things you mention, the truth."
+      },
+      {
+        "time": "03:23",
+        "zh": "那个真相，不要影响。就不用打。",
+        "en": "That truth, don't affect it. Then there's no need to fight."
+      },
+      {
+        "time": "03:58",
+        "zh": "好人不只是在那个社会网上掉的力量，不只是要对抗所有事情，眼睛跟耳朵是坚持。谢谢。",
+        "en": "A good person is not just a force that drops on the social network, not just having to fight everything; eyes and ears are persistence. Thank you."
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "传播学的问题",
+          "en": "a question of communication studies"
+        },
+        "body": "黄执中把辩题从伦理学争议转向传播学，强调好坏人是由社会舆论建构的，而非自我认定。",
+        "bodyEn": "Huang shifts the debate from an ethical controversy to communication studies, emphasizing that good and bad are constructed by public opinion, not self-determined."
+      },
+      {
+        "term": {
+          "zh": "好事不出门，坏事传千里",
+          "en": "Good deeds don't leave the door, but bad deeds spread a thousand miles"
+        },
+        "body": "引用俗语说明舆论偏爱传播负面信息，好人难做在于需对抗这种倾向。",
+        "bodyEn": "Cites a proverb to show that public opinion prefers spreading negative information, making it hard for good people to counter this tendency."
+      },
+      {
+        "term": {
+          "zh": "feel good",
+          "en": "feel good"
+        },
+        "body": "英文插入，指人们通过观看他人不堪获得自我感觉良好，体现舆论的幸灾乐祸。",
+        "bodyEn": "English insertion meaning people feel good about themselves by watching others' misfortunes, reflecting schadenfreude in public opinion."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "好人、坏人是活在社会的舆论中的。",
+        "en": "Good and bad people live in public opinion.",
+        "note": "核心论点，强调舆论建构好人坏人。",
+        "noteEn": "Core argument emphasizing that public opinion constructs good and bad people."
+      },
+      {
+        "zh": "好事不出门，坏事传千里",
+        "en": "Good deeds don't leave the door, but bad deeds spread a thousand miles",
+        "note": "俗语，说明舆论偏爱负面。",
+        "noteEn": "Proverb showing public opinion favors negativity."
+      },
+      {
+        "zh": "我们喜欢看到美好的事物，三少奇英雄变成个笑话。",
+        "en": "We like to see beautiful things, but heroes become jokes.",
+        "note": "对比美好与笑话，揭示舆论的讽刺。",
+        "noteEn": "Contrasts beauty with jokes, revealing the irony of public opinion."
+      },
+      {
+        "zh": "强调破大，而且渲染别人不堪的那一面。",
+        "en": "Emphasizing the breaking news and exaggerating the unsavory side of others.",
+        "note": "描述舆论渲染负面。",
+        "noteEn": "Describes public opinion exaggerating negativity."
+      }
+    ],
+    "takeaways": [
+      "好人难做在于社会舆论的建构，而非自我认定。",
+      "舆论偏爱负面信息，好人需对抗幸灾乐祸的倾向。",
+      "黄执中运用传播学视角，将辩题从伦理学转向舆论分析。"
+    ],
+    "takeawaysEn": [
+      "The difficulty of being good lies in the construction of public opinion, not self-determination.",
+      "Public opinion favors negative information, and good people must counter schadenfreude.",
+      "Huang uses a communication studies perspective, shifting the debate from ethics to public opinion analysis."
+    ]
+  },
+  {
+    "slug": "2023-huang-highlight-1",
+    "year": 2023,
+    "title": {
+      "zh": "结辩高能名场面（上）",
+      "en": "High-Energy Closing Speech (Part 1)"
+    },
+    "topic": {
+      "zh": "面对极端仇恨言论，应以悲悯还是拉黑应对？",
+      "en": "Responding to Extreme Hate Speech: Compassion or Blocking?"
+    },
+    "event": {
+      "zh": "华语辩论赛",
+      "en": "Chinese Debate Competition"
+    },
+    "side": {
+      "zh": "结辩",
+      "en": "Closing Statement"
+    },
+    "speaker": {
+      "zh": "黄执中",
+      "en": "Huang Chih-chung"
+    },
+    "duration": "03:08",
+    "videoUrl": "https://www.bilibili.com/video/BV1zhUKBKEnK",
+    "videoLabel": "Bilibili · BV1zhUKBKEnK",
+    "summary": "黄执中反驳对方以悲悯对待极端者的主张，指出极端有市场、会塑造极端，温和声音无力对抗；法律应保护脆弱者，拉黑正是本方立场。",
+    "summaryEn": "Huang Chih-Chung rebuts the call for compassion toward extremists, arguing that extremism has appeal and breeds extremism, while moderate voices are powerless. Law should protect the vulnerable, and blocking is precisely his side's stance.",
+    "tags": [
+      "辩论",
+      "黄执中",
+      "双语",
+      "2023",
+      "面对极端仇恨言论",
+      "应以悲悯还是拉黑应对"
+    ],
+    "segments": [
+      {
+        "time": "00:00",
+        "zh": "周席刚刚说Lenny B，就是如果你遇到这些极端的仇恨的王八蛋的时候，没关系，用悲悯的角度去看他。这个说法是有人是这么讲的。对人性抱持最大善意、最大期待，跟最乐观看法的人的确都是这么说的。直到那些人真的遇到那种极端分子，你们有没有跟那种人对话过？",
+        "en": "Zhou Xi just said about Lenny B: if you encounter these extreme, hateful bastards, it's okay—look at them with compassion. Some people do say this. Those who hold the greatest goodwill, highest expectations, and most optimistic views of human nature indeed say this—until they actually meet such extremists. Have you ever talked with such people?"
+      },
+      {
+        "time": "00:30",
+        "zh": "这个经验，你有真的去跟竹州老师、跟他的徒子徒孙，跟他倡导说，其实你是内心缺爱啊，缺买？你们没有这种经验吗？你们没有那种接触完之后才惊讶地发现到，原来极端居然是有市场的？原来极端的魅力是比那些所谓的温和的、善良的、中庸的声音更强大的？有时候极端是会盖过他们的嗓音的。",
+        "en": "Have you really had the experience of talking to Teacher Zhuzhou and his followers, advocating to them, 'Actually, you just lack love inside, you lack...'? Haven't you had this experience? Haven't you been surprised after contact to discover that extremism actually has a market? That the charm of extremism is more powerful than those so-called moderate, kind, and centrist voices? Sometimes extremism drowns out their voices."
+      },
+      {
+        "time": "01:06",
+        "zh": "而当你很惊讶地发现这一点，发觉天上的圣母不能保护你的时候，你就觉得我这个家伙怎么跟他对抗啊？你弹着弹着，越来越气，越来越气，最后你指着主席老师说，我也……就是这样，极端引发极端，极端塑造极端。当一方骂对方持男癌的时候，另外一方就骂你田园女权。没见过这种人吗？极端塑造极端。",
+        "en": "When you discover this with surprise and realize that the heavenly圣母 cannot protect you, you wonder: how do I fight this guy? As you go on, you get angrier and angrier, until you point at the chair and say, 'I also...' That's it—extremism triggers extremism, extremism shapes extremism. When one side curses the other as male chauvinist pigs, the other side curses you as rural feminists. Haven't you seen such people? Extremism shapes extremism."
+      },
+      {
+        "time": "01:35",
+        "zh": "从来不是中庸弥平极端，你会发觉只有极端的，就跟宗教战争一样，只有这边的极端能够让我泄出心头之火来教训你那边的极端。没有什么叫做单纯只是说出来的，说出来的声音太弱了。他们每天都在跟他们的教主祷告的时候，你只是温和而核心地说出来，你有没有看这个世界啊？你有没有看这个世界真实的变化啊？你有没有真实地跟他们接触过啊？不是每个人都那么温和的。",
+        "en": "It is never the moderate that smooths out the extreme. You will find that only the extreme—just like religious wars—only extremism on this side can vent my anger to teach your extremism a lesson. There is no such thing as merely speaking out; the spoken voice is too weak. While they pray to their cult leader every day, you merely speak out gently and centrally: 'Have you looked at this world? Have you seen the real changes in this world? Have you truly engaged with them?' Not everyone is that gentle."
+      },
+      {
+        "time": "02:08",
+        "zh": "而且更重要的是，就算我退一万步讲，周帅是一个很强大的人，可是我们法律本来就不是保护像周帅这样的人，我们是保护脆弱的、残缺的、不自信的人。我们在保护下一个逐轴老师，不要被这个诅咒老师带偏的人。我们在保护同样内心有过空洞，可是不要在这边找到同好，而且以为自己可以取暖的人。我们在保护的是这样的人。",
+        "en": "And more importantly, even if I concede ten thousand steps and say Zhou Shuai is a very strong person, our law was never meant to protect people like Zhou Shuai. We protect the fragile, the incomplete, the insecure. We protect the next Teacher Zhuzhou from being led astray by this cursed teacher. We protect those who also have had voids in their hearts but should not find like-minded people here and think they can warm themselves. We protect these people."
+      },
+      {
+        "time": "02:34",
+        "zh": "我们为了这样的人，所以我们建立孤儿院，是因为不希望他们重新回到街头，而不是说Lenny B。我们都知道，光是温和的声音是没有力量的。周帅最后也讲了，你说这种人怎么办？拉黑他。拉黑他不就是今天我方的立场吗？只是广泛的拉黑跟小区域的拉黑，只是全面性的拉黑跟战士的拉黑，不就同一个意思吗？是不是你逼到最后孔子也得骂你一声，拉黑他意思就是这个意思啊。",
+        "en": "For such people, we build orphanages because we don't want them back on the streets—not to say Lenny B. We all know that gentle voices alone are powerless. Zhou Shuai also said in the end: what to do with such people? Block them. Isn't blocking them exactly our side's stance today? Broad blocking versus small-scale blocking, comprehensive blocking versus warrior's blocking—aren't they the same meaning? If you push it to the end, even Confucius would curse you: block him—that's exactly what it means."
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "Lenny B",
+          "en": "Lenny B"
+        },
+        "body": "指对方辩友提到的某个案例或人物，具体所指不明，保留原音。",
+        "bodyEn": "Refers to a case or person mentioned by the opposing debater; specific reference unclear, kept as heard."
+      },
+      {
+        "term": {
+          "zh": "竹州老师/逐轴老师/诅咒老师",
+          "en": "Teacher Zhuzhou / Teacher Zhuzhou / cursed teacher"
+        },
+        "body": "语音识别可能混淆，指代对方引用的某位极端思想代表人物，保留原样。",
+        "bodyEn": "Likely confused by ASR, referring to a representative figure of extreme thought cited by the opponent; kept as is."
+      },
+      {
+        "term": {
+          "zh": "拉黑",
+          "en": "block"
+        },
+        "body": "网络用语，指在社交媒体上屏蔽某人。黄执中以此类比法律隔离极端者。",
+        "bodyEn": "Internet slang for blocking someone on social media. Huang uses it as an analogy for legally isolating extremists."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "极端引发极端，极端塑造极端",
+        "en": "Extremism triggers extremism, extremism shapes extremism",
+        "note": "核心论点，强调极端言论的恶性循环。",
+        "noteEn": "Core argument emphasizing the vicious cycle of extreme speech."
+      },
+      {
+        "zh": "从来不是中庸弥平极端",
+        "en": "It is never the moderate that smooths out the extreme",
+        "note": "反驳对方认为温和可以化解极端的观点。",
+        "noteEn": "Rebuts the opponent's view that moderation can dissolve extremism."
+      },
+      {
+        "zh": "光是温和的声音是没有力量的",
+        "en": "Gentle voices alone are powerless",
+        "note": "强调温和手段的局限性。",
+        "noteEn": "Highlights the limitations of gentle means."
+      },
+      {
+        "zh": "我们法律本来就不是保护像周帅这样的人",
+        "en": "Our law was never meant to protect people like Zhou Shuai",
+        "note": "将法律定位为保护弱者，而非强者。",
+        "noteEn": "Positions law as protecting the weak, not the strong."
+      },
+      {
+        "zh": "拉黑他不就是今天我方的立场吗",
+        "en": "Isn't blocking them exactly our side's stance today?",
+        "note": "巧妙将对方建议的“拉黑”归入本方立场。",
+        "noteEn": "Cleverly co-opts the opponent's suggestion of 'blocking' into his own stance."
+      }
+    ],
+    "takeaways": [
+      "学习如何用具体经验（如与极端者对话）增强论证说服力。",
+      "注意黄执中如何将对方观点（拉黑）转化为己方立场，体现辩论中的“借力打力”。",
+      "体会口语中反问和重复的修辞效果，如“极端塑造极端”的反复强调。"
+    ],
+    "takeawaysEn": [
+      "Learn how to use concrete experiences (e.g., talking to extremists) to strengthen arguments.",
+      "Note how Huang co-opts the opponent's point (blocking) into his own stance, demonstrating debate jujitsu.",
+      "Appreciate the rhetorical effect of rhetorical questions and repetition in spoken language, such as the repeated 'extremism shapes extremism'."
+    ]
+  },
+  {
+    "slug": "2023-huang-love-brain",
+    "year": 2023,
+    "title": {
+      "zh": "黄执中：恋爱脑的科普",
+      "en": "Huang Chih-Chung: A Reality Check on 'Love-Struck' Thinking"
+    },
+    "topic": {
+      "zh": "恋爱脑与真爱的条件",
+      "en": "Love-Struck Thinking and the Conditions of True Love"
+    },
+    "event": {
+      "zh": "发言",
+      "en": "Speech"
+    },
+    "side": {
+      "zh": "发言",
+      "en": "Speech"
+    },
+    "speaker": {
+      "zh": "黄执中",
+      "en": "Huang Chih-chung"
+    },
+    "duration": "05:51",
+    "videoUrl": "https://www.bilibili.com/video/BV1co4y1P71K",
+    "videoLabel": "Bilibili · BV1co4y1P71K",
+    "summary": "黄执中从年长者的视角，对比赛中年轻人鼓掌的两种爱情观进行“科普”：为对方终身不婚只是自恋式自我感动，没有任何受益者的牺牲不值得感动；真爱并非无条件、不讲道理，任何亲密关系都有条件，所谓不讲道理只是不懂其中的道理。他提醒不要将爱情神话，否则只能在宗教中寻找无条件的爱。",
+    "summaryEn": "From an older perspective, Huang Chih-Chung offers a reality check on two romantic ideals applauded by young audience members: lifelong celibacy for someone is merely narcissistic self-moved sacrifice with no beneficiary, and true love is not unconditional or beyond reason—all intimate relationships have conditions, and what seems unreasonable is simply a reason one fails to understand. He warns against mythologizing love, lest one seek unconditional love only in religion.",
+    "tags": [
+      "辩论",
+      "黄执中",
+      "双语",
+      "2023",
+      "恋爱脑与真爱的条件"
+    ],
+    "segments": [
+      {
+        "time": "00:00",
+        "zh": "我发觉有很多我在年轻时会讲的话，那种斩钉截铁、热血蜂拥的话，年过四十以后基本上对他的评价就会不太一样。那我今天在场上听到的很多年轻充满冲动的话，在现场是会得到掌声的。我就觉得我等一下如果有机会点评，我一定要稍微做一点科普，趁这个机会做一点科普。首先第一个，我先讲这个跟胜负无关，我要讲这两个真的是纯科普。",
+        "en": "I've found that many things I said when I was young—those categorical, hot-blooded words—after turning forty, my assessment of them is basically different. Today in this venue I heard many youthful, impulsive words that get applause live. So I thought if I get a chance to comment later, I must do a little reality check, take this chance to do a little reality check. First of all, let me say this has nothing to do with winning or losing; these two points are purely educational."
+      },
+      {
+        "time": "00:28",
+        "zh": "第一个是我在场上那时候有一段我听到的，叫做“哎呀单身对不对，不代表没有爱情，虽然我是单身，可是我内心由衷的爱对方，为了对方一辈子不找对象，一辈子单身，这也是真爱啊”。我看到后面有些同学就开始鼓掌了，真的是年轻啊。来，我跟大家稍微科普一件事情，这个无关胜败，讲给眼前的观众跟未来可能会为这个点鼓掌的观众。也不是说讲这点不对，我只是说因为这是比赛。那当然不是爱情，那当然不是爱情。",
+        "en": "The first point: at one moment I heard someone say, “Hey, being single doesn't mean there's no love. Even though I'm single, I love the other person from the bottom of my heart. For their sake I'll never look for anyone else, I'll stay single for life—that's also true love.” I saw some students in the back start applauding—ah, youth. Let me give everyone a little reality check; this has nothing to do with winning or losing, it's for the audience here and those who might applaud this point in the future. I'm not saying this point is wrong; I'm just saying because this is a competition. Of course that's not love—of course that's not love."
+      },
+      {
+        "time": "01:02",
+        "zh": "我跟各位讲，当你说什么“我这个为了喜欢对方，对不对，一辈子我要为他单身”，这玩意叫自恋，懂吗？叫自我感动，懂吗？从某种角度来说，你爱的其实不是他，你爱的是爱上他的那个你自己。我不让你们听得懂，听不懂？叫做“我真是伟大呀，我为了你牺牲了这么多，我为了你一辈子不娶，为了你一辈子不嫁，我为了你一辈子没找过别的人，我这种牺牲、这种崇高、这种真诚、这种奉献，我好棒啊”——你这是自恋。",
+        "en": "Let me tell you: when you say, “For the sake of loving this person, right, I'll stay single for them for life,” that thing is called narcissism, understand? It's called being moved by yourself, understand? From a certain angle, what you love isn't actually them; you love the you who loves them. I won't let you understand—you don't understand? It's “I'm so great! I sacrificed so much for you, I never married for you, I never looked at anyone else for you, this sacrifice, this nobility, this sincerity, this dedication—I'm so awesome.” That's narcissism."
+      },
+      {
+        "time": "01:33",
+        "zh": "这世界上有一种东西，叫做没有任何受益者的牺牲。什么意思？就是我们一般而言，我们付出一定会有人受益嘛，对不对？有一些东西叫做没有任何受益者的付出，没有任何受益者的牺牲。比如说，你生病了，“哎呀大哥，我为你担心得要死啊”——没有任何受益者，大哥平白欠了我情，对不对？因为我为他担心得要死这些事情，对他有什么帮助呢？对不对，我只是满足了我的情嘛。",
+        "en": "There is a thing in this world called sacrifice with no beneficiary. What does that mean? Generally speaking, when we give, someone must benefit, right? But some things are giving with no beneficiary, sacrifice with no beneficiary. For example, you get sick: “Oh brother, I'm worried sick about you”—there's no beneficiary; brother just owes me a favor for nothing, right? Because all my worrying sick about him—how does that help him? Right, I'm just satisfying my own feelings."
+      },
+      {
+        "time": "01:57",
+        "zh": "所以很多年轻人打电话跟爸妈讲电话的时候喜欢报喜不报忧，因为老人家有一个坏毛病，叫做你跟他讲了坏事以后他就跟你讲：“哎呀你昨天那件事我跟你爸一个晚上睡不着啊，你爸吃也吃不下，哎呀你妈这个两三天已经没上厕所了，对不对，都急便秘了。”那你没事那种问题，你妈三天不上厕所急便秘了，对我这个问题有任何帮助吗？没有。可是爸妈觉得他为你付出很多，他觉得我真是一个尽责的认真的父母，对不对，听到的小孩子的难处连睡都睡不着。不要养成这种习惯，懂吗？要付出就要有受益者。凡是没有受益者的付出，那感动的都是自己。亲情如此，友情如此，爱情亦如此。",
+        "en": "So many young people, when calling their parents, like to report good news and not bad, because old folks have a bad habit: after you tell them something bad, they say, “Oh, about that thing yesterday, your dad and I couldn't sleep all night, your dad couldn't eat, your mom hasn't been to the toilet for two or three days—she's so anxious she's constipated.” But your mom being constipated for three days—does that help my problem at all? No. But parents feel they've sacrificed a lot for you; they feel they're truly responsible, serious parents—hearing their child's difficulty, they can't even sleep. Don't develop this habit, understand? If you give, there must be a beneficiary. Any giving with no beneficiary only moves yourself. This is true of family love, friendship, and romantic love alike."
+      },
+      {
+        "time": "02:40",
+        "zh": "所以我能够理解，我若年轻，我也会为了这句话鼓掌。可是因为我现在年纪大了，我想要跟大家科普一个观念，对，就是刚才这一点。我们来聊第二个观念。第二个观念是我在这个比赛中也听到了：什么是爱呢？什么是真爱呢？不问原因，不设条件，真爱是不讲道理的。好多同学鼓掌啊，你们如果不鼓掌，我就不讲这一段——我不是说现在，我说当时。我当时一听就说，那我等一下如果有机会点评，我也要稍微科普一下。当然我这个科普，是个40多岁的人的科普，你们可以不听，可以不用信，可是呢，听一听，总是有帮助。我跟你讲，那个根本就不是爱，而且是世间不存在这种爱，听得懂吗？不设任何条件，",
+        "en": "So I can understand: if I were young, I'd applaud that too. But because I'm older now, I want to give everyone a reality check on this very point. Let's talk about the second idea. The second idea I also heard in this competition: What is love? What is true love? Not asking why, setting no conditions—true love is unreasonable. Many students applauded—if you hadn't applauded, I wouldn't talk about this part; I don't mean now, I mean back then. When I heard it, I said, if I get a chance to comment later, I'll also do a little reality check. Of course my reality check is that of a man in his forties; you can choose not to listen, not to believe, but listening always helps. Let me tell you, that is fundamentally not love, and such love does not exist in this world—understand? Setting no conditions,"
+      },
+      {
+        "time": "03:26",
+        "zh": "这个原因，我就爱你，听起来好像很了不起，那个一定要去看医生的，我跟你讲。这个不正常啊。任何的关系，亲密关系，都要有条件的。一旦这个条件消失了，我就不应该再继续爱这个人啊。那个条件当然可以很俗的是财富——对财富的真爱也是爱哦，听个懂我的意思啊——可以是外貌，可以是他的才华，可以是他的个性，可以是他的温柔，可以是他对待我的方式，都可以。可是你不能告诉我说一切都消失了我还要再爱他，这才叫真爱。没有这种东西，懂了吗？没有这种东西。",
+        "en": "“For this reason, I just love you”—it sounds impressive, but that person definitely needs to see a doctor, I tell you. That's abnormal. Any relationship, any intimate relationship, must have conditions. Once the condition disappears, I shouldn't continue to love that person. The condition can of course be something vulgar like wealth—true love for wealth is also love, understand what I mean—it can be appearance, talent, personality, gentleness, the way they treat me, anything. But you can't tell me that after everything disappears I still have to love them, and only that counts as true love. There's no such thing, understand? There's no such thing."
+      },
+      {
+        "time": "04:02",
+        "zh": "如果你现在在座的各位，你相信有这种东西，你这辈子就要追寻的是这种东西，如果你是15岁我可以接受，如果你是20岁我略微惋惜，如果你是30岁还相信这句话，而且由衷的鼓掌，一定要看医生。我以前他们常会问我一个问题，就只中学校好多人我恋爱脑该怎么办。我以前不知道什么叫恋爱脑，这玩意儿不是一个专有名词。好，我跟你讲，刚才那个就是最典型的恋爱脑，就是相信爱就是无条件的、不问理由的、爱就是不讲道理的。不是说爱是最讲道理的——爱是最讲道理的。人跟人怎么互出、怎么对待、怎么收获，是很讲道理的。你所谓的不讲道理，只是因为你听不懂那个道理。",
+        "en": "If any of you sitting here believe such a thing exists and that your life's quest is to find it: if you're 15, I can accept it; if you're 20, I feel a little regret; if you're 30 and still believe this and applaud sincerely, you definitely need to see a doctor. People used to ask me a question—many in middle school: “I'm love-struck, what should I do?” I didn't know what love-struck meant; it's not a technical term. Well, let me tell you, what I just described is the most typical love-struck thinking: believing love is unconditional, asking no reason, that love is unreasonable. It's not that love is the most reasonable—love is the most reasonable. How people give to each other, treat each other, and reap from each other is very much a matter of reason. What you call unreasonable is just because you don't understand that reason."
+      },
+      {
+        "time": "04:50",
+        "zh": "就像是一个人，如果没有学过万有引力，他说笔会掉下来，这是不讲道理的，因为他没念书，他当然觉得不讲道理。那你念了书就知道引力，你就知道这玩意是讲道理的。所以跟各位讲，不要太过神话这个东西。尤其是正因为这种想象，在真实世界中难以存在、难以寻觅，这就是为什么人类要发明上帝。因为只有上帝才是不问条件、不设原因、无条件地爱你。那是因为我们想象出有一个人，那个人看不见摸不着，可是只要你信他他就爱你。神爱世人，佛度众生，那是我们因为这个爱的想象而创造出的东西。世间没有人爱我，终有个上帝爱我，他不会问任何条件，他都爱我。所以已经进到宗教层次，宗教就是因为你找不到世俗的对应物而创造的。而能做到这一点基本上是上帝，你要在俗世找上帝，你毕竟失望，三岁还要找上帝，一定看病。",
+        "en": "It's like a person who has never learned about gravity saying a pen falling is unreasonable—because he hasn't studied, of course he finds it unreasonable. But once you've studied, you know gravity, and you know this thing is reasonable. So let me tell you, don't overly mythologize this. Especially because this kind of imagination is hard to exist and hard to find in the real world—that's why humans invented God. Because only God loves you without asking conditions, without setting reasons, unconditionally. That's because we imagined a being who is invisible and intangible, but as long as you believe in him, he loves you. “God loves the world, Buddha saves all beings”—that's something we created out of this imagination of love. “No one in the world loves me, but at least God loves me; he asks no conditions, he loves me.” So it has already entered the religious level; religion is created because you can't find a worldly counterpart. And being able to do this is basically God. If you seek God in the secular world, you'll inevitably be disappointed; if you're still seeking God at three, you definitely need a doctor."
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "恋爱脑",
+          "en": "love-struck thinking"
+        },
+        "body": "黄执中将其定义为相信爱无条件、不问理由、不讲道理，是一种自我感动而非真正利他的爱情观。",
+        "bodyEn": "Huang defines it as believing love is unconditional, asks no reason, and is unreasonable—a self-moved rather than truly altruistic view of love."
+      },
+      {
+        "term": {
+          "zh": "没有任何受益者的牺牲",
+          "en": "sacrifice with no beneficiary"
+        },
+        "body": "核心论证概念：付出若无人实际受益，只是满足自己的情感，感动的是自己，不构成真正的牺牲。",
+        "bodyEn": "A core argumentative concept: if giving benefits no one in reality and only satisfies one's own emotions, it moves only oneself and does not count as true sacrifice."
+      },
+      {
+        "term": {
+          "zh": "神爱世人，佛度众生",
+          "en": "God loves the world, Buddha saves all beings"
+        },
+        "body": "借用宗教典故说明无条件的爱在世俗中找不到对应物，只能投射到神佛身上。",
+        "bodyEn": "A religious allusion used to show that unconditional love has no secular counterpart and can only be projected onto gods and Buddhas."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "你爱的其实不是他，你爱的是爱上他的那个你自己",
+        "en": "What you love isn't actually them; you love the you who loves them.",
+        "note": "点明自恋式爱情的本质。",
+        "noteEn": "Captures the essence of narcissistic love."
+      },
+      {
+        "zh": "凡是没有受益者的付出，那感动的都是自己",
+        "en": "Any giving with no beneficiary only moves yourself.",
+        "note": "核心论点，适用于亲情、友情、爱情。",
+        "noteEn": "Core argument, applicable to family, friendship, and love."
+      },
+      {
+        "zh": "爱是最讲道理的",
+        "en": "Love is the most reasonable.",
+        "note": "反转“爱不讲道理”的流行说法。",
+        "noteEn": "Reverses the popular saying that love is unreasonable."
+      },
+      {
+        "zh": "你所谓的不讲道理，只是因为你听不懂那个道理",
+        "en": "What you call unreasonable is just because you don't understand that reason.",
+        "note": "用万有引力类比，强调认知局限。",
+        "noteEn": "Uses gravity as an analogy to highlight cognitive limits."
+      }
+    ],
+    "takeaways": [
+      "付出若无人受益，只是自我感动，不构成真正的牺牲。",
+      "亲密关系都有条件，条件消失后爱可以停止，这并非不真爱。",
+      "无条件的爱在世俗中不存在，将其神话只会导致失望。",
+      "所谓“爱不讲道理”往往只是不懂其中的道理。"
+    ],
+    "takeawaysEn": [
+      "Giving with no beneficiary is merely self-moved and does not count as true sacrifice.",
+      "Intimate relationships all have conditions; love can stop when they disappear, and that is not untrue love.",
+      "Unconditional love does not exist in the secular world; mythologizing it only leads to disappointment.",
+      "What is called 'love being unreasonable' is often just failing to understand its reasons."
+    ]
+  },
+  {
+    "slug": "2023-huang-love-imprint",
+    "year": 2023,
+    "title": {
+      "zh": "要不要打上思想钢印",
+      "en": "Should We Imprint Ideological Stamps?"
+    },
+    "topic": {
+      "zh": "要不要打上思想钢印",
+      "en": "Whether to Imprint Ideological Stamps"
+    },
+    "event": {
+      "zh": "华语辩论赛",
+      "en": "Chinese Debate Competition"
+    },
+    "side": {
+      "zh": "结辩",
+      "en": "Closing Statement"
+    },
+    "speaker": {
+      "zh": "黄执中",
+      "en": "Huang Chih-chung"
+    },
+    "duration": "06:58",
+    "videoUrl": "https://www.bilibili.com/video/BV1D24y1A7hs",
+    "videoLabel": "Bilibili · BV1D24y1A7hs",
+    "summary": "黄执中在结辩中论证思想钢印本质是意志力托管，通过放弃部分自由来获得更大自由。他以C罗自律、奥德修斯等例说明，在爱情中人们常困于猜疑，思想钢印能帮助建立信念，抵达更深层关系。",
+    "summaryEn": "In his closing statement, Huang Chih-Chung argues that ideological stamps are essentially a delegation of willpower, gaining greater freedom by giving up some. Using examples like Ronaldo's self-discipline and Odysseus, he shows that people often trapped in suspicion in love; ideological stamps can help build faith and reach deeper relationships.",
+    "tags": [
+      "辩论",
+      "黄执中",
+      "双语",
+      "2023",
+      "要不要打上思想钢印"
+    ],
+    "segments": [
+      {
+        "time": "00:00",
+        "zh": "刚才反方提到剥夺感受，他提到另一个词，叫我们的感受被奴役了。这很有趣啊，因为我之前在我们的健身房那边看过一个海报，上面写了一句话叫做“自律让人自由”。这句话特别有意思，自律让人自由。什么叫自律？自律的本质其实就是刚硬，翻译成白话，叫做我选择让我在这一点没选择。有点绕口，我选择让我没选择。",
+        "en": "Just now the opposition mentioned depriving feelings, and they used another term: our feelings are enslaved. That's interesting, because I once saw a poster in our gym with the line \"Self-discipline leads to freedom.\" That's fascinating: self-discipline leads to freedom. What is self-discipline? Its essence is actually rigidity—in plain terms, it means I choose to have no choice on this point. A bit of a tongue-twister: I choose to have no choice."
+      },
+      {
+        "time": "00:33",
+        "zh": "前阵子不是世界杯吗？大家都看那个梅西、C罗，对不对？那你知道吗，有好多的报道在介绍C罗，是吧？我不知道，因为我不太看足球，我是听他们讲的。我看到好多报道在报道那个C罗的时候，还是梅西的时候，不要管我，因为我不知道细节。他们有一个都在讲到，他们对饮食上面，他们说像那个，我看到的那一篇他是在讲C罗，他说C罗几十年来，从他年轻的时候开始，就已经不碰任何含糖的食物跟饮料了。他说他的饮食甚至不能用自律来形容，那叫自虐，几乎每一餐都是鸡胸肉与西兰花，持续了非常非常久。很多他的队员都在讲，C罗家里开party绝对不要去，为什么？因为太无聊了。",
+        "en": "The World Cup was on recently, right? Everyone was watching Messi and Ronaldo, right? You know, there were lots of reports introducing Ronaldo, right? I don't know, because I don't watch football much; I heard it from others. I saw many reports about Ronaldo, or Messi—never mind, because I don't know the details. They all mentioned his diet. The one I saw was about Ronaldo: he said Ronaldo for decades, since he was young, has not touched any sugary food or drinks. He said his diet can't even be described as self-discipline; it's self-torture. Almost every meal is chicken breast and broccoli, sustained for a very, very long time. Many of his teammates say, never go to Ronaldo's house party—why? Because it's too boring."
+      },
+      {
+        "time": "01:29",
+        "zh": "OK这很有趣。他为什么极度自虐？因为他想要放弃他饮食上的自由，换得他在球场上的自由。我跟各位讲，人生就是这个样子的。如果一个全然自由的人生，我跟你讲他反而不自由，因为你每一个貌似自由的选择，其实都在消耗一个人的意志力。带着有看过脑科学都知道，意志力是一个很宝贵的资源，它是一个会被消耗的资源，我们的意志力是有限的。如果你人生当中面对的所有选择，它都有妥协的空间，都要靠你重新去思考利弊得失，人会累死，人会累死。",
+        "en": "OK, that's interesting. Why is he extremely self-torturing? Because he wants to give up his freedom in diet in exchange for his freedom on the field. Let me tell you, life is like this. If a life is completely free, I tell you, it's actually not free, because every seemingly free choice is actually consuming a person's willpower. Anyone who has read brain science knows that willpower is a precious resource; it's a resource that gets depleted. Our willpower is limited. If every choice in your life has room for compromise, and you have to rethink the pros and cons each time, you'll be exhausted to death, exhausted to death."
+      },
+      {
+        "time": "02:08",
+        "zh": "所以什么叫做思想钢印？就是我们刚刚前面讲的，有另外一个名词，刚才熊浩也提到过了，它其实就叫做意志力托管。我听到这个词，是从我年轻时候读到的一本书，书名蛮不正经的，叫做《苹果橘子经济学》，它是一本贤书。他那个作者，芝加哥大学经济学教授史蒂芬·里维特，他提了一个观念，什么叫做——我猜这也不是他创的观念，可是至少是我看到他讲的观念——什么叫做意志力托管？就是你去找个教练逼你去健身，这时候你是选择了一个让你没选择的选择，他就让你在这个地方不要用到你的意志力了。你去把你的冰箱上了锁，只有在某个时间内才能打开，国外有卖这种冰箱，他就是选择让你没选择，在这一刻就不要用你的意志力了，用不到你的意志力了。",
+        "en": "So what is an ideological stamp? As we just mentioned, there's another term, which Xiong Hao also mentioned earlier: it's actually called willpower delegation. I heard this term from a book I read when I was young, with a rather informal title, \"Freakonomics\"—it's a good book. The author, Steven Levitt, an economics professor at the University of Chicago, proposed a concept—I guess he didn't invent it, but at least I saw it from him—what is willpower delegation? It's when you hire a coach to force you to work out; then you've chosen a choice that leaves you no choice, so you don't need to use your willpower in this area. You put a lock on your fridge that only opens at certain times—they sell such fridges abroad—that's choosing to leave you no choice, so at that moment you don't need to use your willpower, you can't use your willpower."
+      },
+      {
+        "time": "02:56",
+        "zh": "同样的，熊浩跟我，我们都有在大学上课的经验。大学老师如果有一个女学生进到你的研究室里头，你会选择怎么样？把门打开，不关上，这就是选择让你没选择，你就不需要耗到你的意志力了。你不用说我要克制对他的想法，没有，门开的，这就叫做意志力托管，这就是一种刚硬。而我跟各位讲，如果是世间真有这种刚硬，只要不要是两亿五千元打一次，我老实说我是会愿意打的。我是讲真话，不是因为站在正方，当然也不是因为我老婆好，主要的原因是，我不想花那么大的力气，在处理关系当中那些所谓的猜疑、嫉妒、互相索取安全、赶婚、对抗诱惑这些层次的问题上。",
+        "en": "Similarly, Xiong Hao and I both have experience teaching at university. If a female student enters your office, what would you choose? Open the door and not close it—that's choosing to leave you no choice, so you don't need to expend willpower. You don't have to say, \"I must restrain my thoughts about her.\" No, the door is open. That's willpower delegation; that's a kind of rigidity. And let me tell you, if such rigidity really existed in the world, as long as it's not 250 million yuan per shot, honestly, I'd be willing to take it. I'm telling the truth, not because I'm on the affirmative side, and certainly not because my wife is great. The main reason is that I don't want to spend so much effort dealing with those issues in relationships—suspicion, jealousy, mutual demands for security, rushing into marriage, resisting temptations, and so on."
+      },
+      {
+        "time": "03:44",
+        "zh": "因为我跟各位报告，在爱情当中有好多更有价值的面向。“我爱你，你爱我”，这看起来是浪漫的，对很多的小年轻而言，这已经是爱情跟亲密关系中的终点。不是的，那是起点，那是起点。在这个基础之上，我们也许才能够谈到所谓的更深度的自我揭露，我们会谈到相互之间的启发，会谈到所谓高度被理解之后的那种亲密感与认同感，那个是更高层次，或更让你觉得宝贵的东西。可是很可惜的事，我跟你讲真的很可惜，我录过一个节目叫《再见爱人》，我在里头看到太多的人，好多的伴侣，终其一生都卡在那个潜水区，互相在问你爱不爱我、我爱不爱你、你昨天说爱我、今天是否依然爱我、明天会不会变得更爱我。他在这个地方充满了各种猜忌跟不安全，永远就卡在这一区，他一辈子到不了深水区。",
+        "en": "Because let me tell you, in love there are many more valuable aspects. \"I love you, you love me\"—this seems romantic, and for many young people, it's already the endpoint of love and intimacy. No, that's the starting point, the starting point. On this foundation, perhaps we can then talk about deeper self-disclosure, mutual inspiration, and the intimacy and sense of identity that come from being highly understood—that's a higher level, or something you find more precious. But unfortunately—I tell you, it's really a pity—I recorded a show called \"See You Again, Lover,\" and I saw too many people there, many couples, who spend their whole lives stuck in the shallow zone, asking each other, \"Do you love me? Do I love you? You said you loved me yesterday; do you still love me today? Will you love me more tomorrow?\" They're filled with suspicion and insecurity here, forever stuck in this zone, and they can never reach the deep zone in their lifetime."
+      },
+      {
+        "time": "04:39",
+        "zh": "你问说你为什么不去深水区？因为有些人他比较特殊，他的过往让他无法产生对爱的信念。他也许是破碎的童年，也许是不好的曾经，也许是一个曾经让他印象深刻的创伤，他没有办法产生信念。我也知道不能一直卡在这里，我一直问你爱不爱我、你爱不爱我是很无聊的事情，可是他没办法。尤其更倒霉的是，爱这种东西是看不到的，你知道吗？是看不到的。他不像太阳从东边升起来，也就是说他一辈子就会困在这里了。而如果有人能够帮助他，有任何一个能力能够帮助他说，让我能够对这里产生哪怕一点点信念，让我不要再为了这件事情挣扎，让我相信我的老公是爱我的，那他就可以进到下一个阶段。",
+        "en": "You ask, why don't they go to the deep zone? Because some people are special; their past prevents them from developing faith in love. Perhaps it's a broken childhood, perhaps a bad past, perhaps a trauma that left a deep impression—they cannot generate faith. I also know you can't stay stuck here forever; constantly asking \"Do you love me? Do you love me?\" is boring, but they can't help it. Especially unlucky is that love is invisible, you know? Invisible. It's not like the sun rising in the east, so they'll be trapped here for life. But if someone could help him, if any ability could help him say, \"Let me have even a little faith in this, let me stop struggling over this, let me believe my husband loves me,\" then he could move to the next stage."
+      },
+      {
+        "time": "05:32",
+        "zh": "人是很可惜的，人也是很可怕的。我跟各位报告一件事，在人生的海洋里头，我们都是奥德修斯，我们都有一个想要抵达的家乡，我们都有一个属于我们心目中的那个伊萨卡。而在这漫长的旅程当中，有些人的期待是说他会祈祷：请让我这一路上让我克服一切的诱惑。这个太狂妄。有些人的期待是他会祈祷：求求你，求求你，请让我这一路上不要碰上任何的诱惑。哪有人那么幸运呢？而这也就是为什么，有些人会选择把自己绑在桅杆上，还有些人会选择天天吃鸡胸肉与西兰花。他们会选择借由外来的信念，在某些领域当中选择让自己没选择，好帮助我自己横渡那充满女妖的海洋。因为我跟各位报告，被绑在桅杆上不可怕，天天吃鸡胸肉与西兰花也不可怕，这世界上最可怕的是，你发觉你终其一生，抵达不了你的伊萨卡。",
+        "en": "People are pitiful, and people are also terrifying. Let me tell you something: in the ocean of life, we are all Odysseus. We all have a homeland we want to reach, we all have our own Ithaca. And on this long journey, some people's expectation is that they will pray: \"Please let me overcome all temptations along the way.\" That's too arrogant. Some people's expectation is that they will pray: \"Please, please, let me not encounter any temptations along the way.\" Who is that lucky? And that's why some people choose to tie themselves to the mast, and some choose to eat chicken breast and broccoli every day. They choose, through external faith, to have no choice in certain areas, to help themselves cross the sea full of sirens. Because let me tell you, being tied to the mast is not scary, eating chicken breast and broccoli every day is not scary; the scariest thing in the world is realizing that you can never reach your Ithaca in your entire life."
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "思想钢印",
+          "en": "ideological stamp"
+        },
+        "body": "科幻概念，指通过技术手段将某种信念强制植入大脑，使其不可动摇。黄执中将其类比为“意志力托管”，即通过外部约束减少内心挣扎。",
+        "bodyEn": "A sci-fi concept referring to forcibly implanting a belief into the brain via technology, making it unshakable. Huang Chih-Chung analogizes it to 'willpower delegation,' reducing inner struggle through external constraints."
+      },
+      {
+        "term": {
+          "zh": "奥德修斯与伊萨卡",
+          "en": "Odysseus and Ithaca"
+        },
+        "body": "典出荷马史诗《奥德赛》。奥德修斯在返乡途中被女妖塞壬的歌声诱惑，他让水手把自己绑在桅杆上以抵御诱惑。伊萨卡是他的故乡，象征人生目标。",
+        "bodyEn": "From Homer's Odyssey. Odysseus, returning home, was tempted by the Sirens' song; he had sailors tie him to the mast to resist. Ithaca is his homeland, symbolizing life's goal."
+      },
+      {
+        "term": {
+          "zh": "意志力托管",
+          "en": "willpower delegation"
+        },
+        "body": "经济学概念，指主动放弃某些选择权，将意志力消耗降至最低，以集中精力于更重要的事。黄执中以此论证思想钢印的合理性。",
+        "bodyEn": "An economic concept referring to voluntarily giving up certain choices to minimize willpower consumption and focus on more important matters. Huang uses this to argue for the rationality of ideological stamps."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "自律让人自由",
+        "en": "Self-discipline leads to freedom",
+        "note": "核心论点，引出思想钢印的积极意义。",
+        "noteEn": "Core argument, introducing the positive meaning of ideological stamps."
+      },
+      {
+        "zh": "我选择让我没选择",
+        "en": "I choose to have no choice",
+        "note": "对自律和思想钢印的通俗解释。",
+        "noteEn": "A plain explanation of self-discipline and ideological stamps."
+      },
+      {
+        "zh": "被绑在桅杆上不可怕，天天吃鸡胸肉与西兰花也不可怕，这世界上最可怕的是，你发觉你终其一生，抵达不了你的伊萨卡",
+        "en": "Being tied to the mast is not scary, eating chicken breast and broccoli every day is not scary; the scariest thing in the world is realizing that you can never…",
+        "note": "总结性金句，强调思想钢印帮助实现人生目标。",
+        "noteEn": "Concluding punchline, emphasizing that ideological stamps help achieve life goals."
+      }
+    ],
+    "takeaways": [
+      "学习如何用具体事例（如C罗自律）解释抽象概念（思想钢印）。",
+      "注意辩论中如何将对手观点（感受被奴役）转化为己方论点（意志力托管）。",
+      "积累文学典故（奥德修斯）以增强论证的感染力。"
+    ],
+    "takeawaysEn": [
+      "Learn how to explain abstract concepts (ideological stamps) with concrete examples (Ronaldo's self-discipline).",
+      "Note how to transform the opponent's point (feelings enslaved) into one's own argument (willpower delegation).",
+      "Accumulate literary allusions (Odysseus) to enhance the persuasiveness of arguments."
+    ]
+  },
+  {
+    "slug": "2023-huang-material",
+    "year": 2023,
+    "title": {
+      "zh": "高尚物品背后的物质",
+      "en": "The Material Behind Noble Things"
+    },
+    "topic": {
+      "zh": "金钱能否买到高尚事物",
+      "en": "Can Money Buy Noble Things?"
+    },
+    "event": {
+      "zh": "华语辩论赛",
+      "en": "Chinese Debate Competition"
+    },
+    "side": {
+      "zh": "结辩",
+      "en": "Closing Statement"
+    },
+    "speaker": {
+      "zh": "黄执中",
+      "en": "Huang Chih-chung"
+    },
+    "duration": "10:37",
+    "videoUrl": "https://www.bilibili.com/video/BV1dT421Y7Zx",
+    "videoLabel": "Bilibili · BV1dT421Y7Zx",
+    "summary": "黄执中在结辩中论证金钱能买到安心、道德与自由，指出一切高尚事物背后都有物质支撑。他反驳对方以庄子、老子为例的“不可言说”论，认为对方所举境界无人能及，且穷人仇富心理导致虚构不可得境界。",
+    "summaryEn": "In his closing statement, Huang Chih-Chung argues that money can buy peace of mind, morality, and freedom, and that all noble things are underpinned by material support. He rebuts the opposing side's 'ineffable' argument using Zhuangzi and Laozi, claiming their examples are unattainable and stem from poor people's envy of the rich.",
+    "tags": [
+      "辩论",
+      "黄执中",
+      "双语",
+      "2023",
+      "金钱能否买到高尚事物"
+    ],
+    "segments": [
+      {
+        "time": "00:00",
+        "zh": "没有一个女生会说我爱上这个男的是为他的钱，我都是爱上他个性大方。为什么个性大方？我爱上的是这个男的见多识广。是啊，他去过欧洲啊。我爱上的是这个男的愿意照顾我。他拿什么照顾你？对不对？当别人说不好意思喝热水的时候，不好意思，我的男朋友从欧洲买了机票来，到我门口给热水，或者是我们直接把我接到欧洲去。你的照顾脱离了物质，只有晚上打电话跟你说多喝热水，女人就会说你那什么直男癌。我再说一次，没有人会承认我是直接被钱买，可是我告诉你，买你的那一切背后都是钱。",
+        "en": "No girl would say she loves a man for his money; she'd say she loves his generosity. Why generous? She loves that he is knowledgeable and well-traveled. Yes, he's been to Europe. She loves that he is willing to take care of her. But with what can he take care of you? Right? When someone says 'sorry, just drink hot water,' she can say, 'Sorry, my boyfriend bought a ticket from Europe, came to my door to give me hot water, or even took me to Europe directly.' Your care without material support is just a phone call at night telling her to drink hot water—women would call you a sexist jerk. Let me say again: no one admits to being bought directly by money, but I tell you, everything that buys you is backed by money."
+      },
+      {
+        "time": "00:45",
+        "zh": "你能买到的是那个人，你买不到的是一种感觉。说难听一点，其实你买不到一种直傲。我们说比如说你读《倚天屠龙记》里面，蛛儿他一生最爱的是什么？很微妙，他爱的不是张无忌，他爱的是当年那个张无忌。哪怕之后曾阿牛对他特别好，哪怕最后张无忌真的出现在面前，那一张魂的名字叫什么？不识蟑螂，试蟑螂，虽然是一模一样的人，但是他说我偏偏不喜欢。这个是人心中难以解释的一个东西。我方觉得这些东西没有方法，没有办法去执行。因此前他纵然有滔天的魔力，可以帮助我们去解决很多东西，但是他不能买来这种无条件的爱。",
+        "en": "What you can buy is the person, but what you cannot buy is a feeling. To put it bluntly, you cannot buy a kind of pride. For example, in The Heaven Sword and Dragon Saber, what did Zhu'er love most in her life? It's subtle: she didn't love Zhang Wuji; she loved the Zhang Wuji of that time. Even though later Zeng Aniu treated her especially well, even when the real Zhang Wuji appeared before her, that name—what was it? 'Unrecognized cockroach, test cockroach'—although it was the same person, she said, 'I just don't like him.' This is something inexplicable in the human heart. Our side believes these things have no method, no way to be executed. Therefore, even if money has immense magic power and can help us solve many things, it cannot buy this unconditional love."
+      },
+      {
+        "time": "01:25",
+        "zh": "东方同学他们开了一个商店，这个商店里面有很多很多东西，很多很多我们能想要懂的东西，比如说音乐比如说浪漫比如说酒，比如说很多很多东西。这个商店对很多很多人来讲它足够了，因为他们的世界不需要别的东西，他也看不到这个商店不卖的东西。可是我方认为今天这个辩题的意义，就是这个商店是不是对我们在座的每一个人，每一个你我他都是足够了的？我方不这么认为。我方认为这个世界上有一些人，他们很痛苦。对，有的人的痛苦，他是执着于口腹之欲的，他是执着于生存的问题的，这些人在宁芳的商店里面可能能够得到很大的满足。可是还有一些人，他执着的东西是道，是人生的意义，是我是谁，我要去哪我从哪里来。这些人他想去商店买到东西，是我人生的意义是什么？这个东西宁芳买不到。",
+        "en": "Our opponents opened a shop filled with many things, many things we desire and understand—music, romance, wine, and so on. For many people, this shop is enough because their world needs nothing else, and they cannot see what the shop does not sell. But our side believes the meaning of today's debate is whether this shop is enough for every one of us here, for every you, me, and him. We do not think so. We believe there are people in this world who suffer greatly. Yes, some people's suffering comes from clinging to appetites, to survival issues; these people may find great satisfaction in the opponents' shop. But there are others who cling to the Dao, to the meaning of life, to 'who am I, where am I going, where do I come from?' These people want to buy from the shop the answer to 'what is the meaning of my life?'—and this the opponents cannot sell."
+      },
+      {
+        "time": "02:16",
+        "zh": "还有一些人他执着的是智慧，是道德，就是我要怎么样才能够成为一个康德式道德的人？我要怎么样才能够成为一个有尊严有道德的人？这件事情明方同样买不到。还有一些人他执着于情爱，我就觉得是我要怎么样才能够得到爱？我要拥有什么样的才能，我才能给别人爱？我什么时候才能有一个爱人？这个东西明方的商店也买不到。人之所以痛苦是因为你有执念，你有欲望，你有求。有求你才有痛苦。可是你要怎么样解脱呢？很简单，放下嘛。你什么都不要你就不痛苦了。可是钱是什么？钱是一个不断用钱不断地换来不断地得到得到的越来越多的这么一个过程。所以您放在世界中的人是不断地通过获得身外之物求得的人生解脱。可是我方跟你讲这样您换不来真正的人生解脱，因为这样的您只会去帮自己的人生的意义依靠于外面的那些事物中。",
+        "en": "There are also those who cling to wisdom and morality—how can I become a Kantian moral person? How can I become a person with dignity and morality? This, too, the opponents cannot sell. And there are those who cling to love—how can I obtain love? What abilities must I possess to give love to others? When will I have a lover? This the opponents' shop also cannot sell. People suffer because they have obsessions, desires, and demands. With demands comes suffering. But how do you find liberation? Simple: let go. If you want nothing, you suffer no more. But what is money? Money is a process of constantly using money to exchange for and obtain more and more. So the person in your world seeks life's liberation through acquiring external things. But our side tells you that this cannot bring true liberation, because such a person only makes the meaning of life depend on external things."
+      },
+      {
+        "time": "03:12",
+        "zh": "你说钱买不到放下？错。我现在手机如果摔了心疼得要死的其中一个理由，舍不得那个钱。很有钱了以后手机摔了无所谓，这就是钱买到的一种方向。你懂吗？事实上跟你们想象的刚好相反，钱是能够让人安心的。你说钱买不到道德？饥寒起道心，你的道德需要靠钱来维系。钱买不到功德？救人一命的时候，如果你在意的，比如说你在意的救人一命的时候，说不好意思我爸要开刀，我缺20万我为什么不能够救他？不是因为我没这个心我没这个钱。就算我有这个钱如果我只有20万我舍不得。可是如果我有20亿我舍得。我跟你讲钱能够让人安心宽心。",
+        "en": "You say money can't buy letting go? Wrong. If I drop my phone now, one reason I'd be heartbroken is that I can't bear to lose the money. When I'm rich, dropping my phone doesn't matter—that's a direction money can buy. You understand? In fact, it's the opposite of what you imagine: money can make people feel secure. You say money can't buy morality? 'When cold and hungry, moral thoughts arise'—your morality needs money to sustain it. Money can't buy merit? When saving a life, if you care—for example, when saving a life, you say, 'Sorry, my dad needs surgery, I'm short 200,000, why can't I save him?' It's not that I lack the heart or the money. Even if I had the money, if I only had 200,000 I might be reluctant. But if I had 2 billion, I'd be willing. I tell you, money can make people feel secure and at ease."
+      },
+      {
+        "time": "04:08",
+        "zh": "你们之所以一直讲说没有钱没有钱钱买不到，因为你太年轻，你看不到在一切高尚事物背后的物质力量。你不了解一旦缺乏这些你习以为常的物质力量，所有的高尚都会崩塌。一个人心中没有挂岸，断绝一切欲念是一种方法，满足一切欲念也是一种方法。后者买得到，前者呢有钱人不需要，懂吗？你说一个人可以放下可以放宽心，你知不知道真正的有钱人其实比穷人更宽心呢？你懂吗？手机摔了，笑一笑，没事没事，大家再买，人没事吧？人没事就好。财富、资源能够让你宽心，能够让你放下，能够让你跟人家擦撞的时候，先问人有没有事。那我要陪你车，不用不用不用不用，先走先走先走。让你变得和蔼可亲而慈悲。佛要搞一辈子做到的事情，有钱人今天下午就可以做得到。",
+        "en": "The reason you keep saying 'no money, no money, money can't buy' is that you are too young. You cannot see the material force behind all noble things. You do not understand that once these material forces you take for granted are lacking, all nobility collapses. Having no attachments in one's heart and cutting off all desires is one method; satisfying all desires is another. The latter can be bought; the former, rich people don't need it—understand? You say a person can let go and be at ease—do you know that truly rich people are actually more at ease than the poor? You understand? Phone drops, laugh it off, 'No problem, no problem, everyone buy another one, are you okay? As long as you're okay.' Wealth and resources can make you feel at ease, can make you let go, can make you, when you bump into someone, first ask if they are okay. 'I should pay for your car.' 'No, no, no, no, go ahead, go ahead.' They make you kind, amiable, and compassionate. What the Buddha spent a lifetime achieving, a rich person can do this afternoon."
+      },
+      {
+        "time": "05:18",
+        "zh": "所以我的意思，我当然没有否认你们讲的是对的。你们讲的是一个没有钱的时候，我要怎么样让我晚上睡得着觉？断绝一切欲念，而且要在脑中幻想。我跟你讲，真正的心安有钱也没用的废话，因为你没钱。可是有钱的人怎么晚上睡得着觉？因为他知道他想要的东西都在他的射程范围内。他知道他的能力与资源匹配得上他的野心。在座的各位，你们在寻求自己人生的幸福的时候，多半都是走这条路，所以你们要上班，要努力挣钱，因为钱能换来财富自由。你看，财富自由其实就是自由，只是你为了要让它染上你的铜色味加一个财富，其实财富自由就是心灵自由，就是我不用出卖我自己，懂我意思吧？",
+        "en": "So my point is, of course I don't deny that what you say is right. You are talking about how, when you have no money, you can sleep at night—cut off all desires and fantasize in your mind. I tell you, true peace of mind is useless even with money—nonsense, because you have no money. But how do rich people sleep at night? Because they know that what they want is within their range. They know their abilities and resources match their ambitions. Everyone here, when seeking your own happiness in life, mostly take this path—so you work, you strive to earn money, because money can buy financial freedom. You see, financial freedom is actually freedom; you just add 'financial' to give it your copper smell. Actually, financial freedom is spiritual freedom—it means I don't have to sell myself. Understand what I mean?"
+      },
+      {
+        "time": "06:12",
+        "zh": "正方的世界之中，他方之所以认为钱无所不能，我们明确了今天反方要买的其实是一道药方，是治天下人每一个人的执着，每一个人的不甘，每一个人的遗憾的药方。正方打包票，他方说，他方能够提供。而我方觉得这个问题背后的真正的问题其实是：这一切世界上的问题的方法是不是都是可言说、可复刻、可执行的？但我方觉得这个世界上不是一切都是有方法来的。来，梁武帝的例子，对方说梁武帝他是钱没有用好方向，他为什么不去开舟正仓？为什么不去政绩灾民？为什么不去做更多的好人好事？他买到的那个东西是慈悲来的。而事实上如果梁武帝这么做真的能够帮他得到修宪，他是会这么做的。但问题是承博得到这件事情真的是这么简单的一件事情吗？",
+        "en": "In the affirmative's world, the reason the other side believes money is omnipotent—we have clarified that what the negative side wants to buy today is actually a prescription, a prescription to cure everyone's obsessions, everyone's unwillingness, everyone's regrets. The affirmative guarantees that the other side can provide it. But our side believes the real question behind this is: are all the methods to solve the world's problems speakable, replicable, and executable? Our side thinks not everything in this world comes with a method. Take the example of Emperor Wu of Liang. The other side says Emperor Wu didn't use his money in the right direction—why didn't he open granaries? Why didn't he relieve the disaster victims? Why didn't he do more good deeds? What he bought was compassion. In fact, if Emperor Wu doing so could truly help him attain enlightenment, he would have done it. But the question is, is attaining enlightenment really such a simple thing?"
+      },
+      {
+        "time": "07:05",
+        "zh": "庄子这本书路边上随便都可以买得到的，你读完那七篇，读完三十三篇，你能不能够得到其中的智慧？这件事情有受看缘分，有受看慧根。所以不是一切东西都是可言说的，这个是反方真正的意思。庄子第二篇齐物论，整一篇要告诉你的道理是什么？就是庄子这本书的道理是不可言说的，所以叫做齐物论。为什么老子他说，唯学日进，唯道日损？他说如果你追求的是一般的知识，你想学物理，想学化学，想学生物，这些东西你学了就是你的，你在不断地努力，你可以不断地获得。但是为道这件事情不好意思，没方法。你不断地去追求这件事情，反而离它渐行渐远。因此我方今天想要告诉大家的是，对方你开出的药方对很多人都有用，对于梁武帝来讲，他买一个新单，他想做一个好人，他想做一个梁大善人，OK，但是他如果想买到这种没方法、不可言说之事，我方才说买不到。",
+        "en": "You can buy Zhuangzi's book anywhere on the roadside. After reading those seven chapters, those thirty-three chapters, can you attain its wisdom? This depends on fate, on innate understanding. So not everything is speakable—this is the true meaning of the negative side. The second chapter of Zhuangzi, 'On the Equality of Things,' what is the whole chapter trying to tell you? That the truth in Zhuangzi's book is ineffable, hence 'On the Equality of Things.' Why did Laozi say, 'In pursuit of learning, one gains daily; in pursuit of the Dao, one loses daily'? He said if you pursue ordinary knowledge—you want to learn physics, chemistry, biology—these things, once learned, are yours; through constant effort, you can continually gain. But as for the Dao, sorry, there is no method. The more you pursue it, the further away you drift. Therefore, what our side wants to tell you today is: the prescription your side offers is useful for many people. For Emperor Wu of Liang, he buys a new bill, he wants to be a good person, he wants to be a great philanthropist—OK. But if he wants to buy this methodless, ineffable thing, our side says it cannot be bought."
+      },
+      {
+        "time": "08:03",
+        "zh": "因此我方在这边全部地说服只是：这世界上不是一切都有方法。怎么叫做真正的逍遥？真正的逍遥的概念叫做无待。庄子他讲了一个列子的故事，列子的能力超级强盛，他能够乘虚御风遨游于天地之间。但是在庄子的视野中他真正逍遥吗？不对，因为他乘虚御风，他还有介于风这个事物，没有风就没有逍遥。而钱去购买一个境界，他的潜台词是什么？是有钱你就有这个境界，没钱就没这个境界。你们刚刚讲的好多东西，不是说我不知道从哪得到，这玩意没人拥有啊。你看你说真正的逍遥是很神秘的，一个人居然乘着风能飞，他都不是真逍遥，没人拥有啊，你懂吗？",
+        "en": "Therefore, our side's entire persuasion here is just this: not everything in this world has a method. What is true freedom? The concept of true freedom is 'non-dependence.' Zhuangzi told the story of Liezi, whose ability was super strong—he could ride the wind and roam between heaven and earth. But in Zhuangzi's view, was he truly free? No, because he rode the wind; he still depended on the wind. Without wind, there is no freedom. And when money buys a state of being, what is the subtext? It's that if you have money, you have this state; if not, you don't. Many things you just mentioned—it's not that I don't know where to get them; no one possesses them! You see, you say true freedom is very mysterious—a person who can fly on the wind is still not truly free—no one possesses it! You understand?"
+      },
+      {
+        "time": "08:51",
+        "zh": "所以我跟你讲，你们讲的那些老子佛教有个特色，他们都穷人，穷人仇富。他们很多的世界上的东西他得不到，他幻想出一种境界叫做没人能得到。所以你别看着有钱人那么开心，我跟你讲，我以下讲的三样东西，他们一辈子也不会游。第一种，逍遥。他们居然能坐飞机不是真逍遥，因为他们还要游个机可以置物，他得自个儿飞。你信这个？让我认为只有钱有什么了不起，我内心深处可以找到自由。你们有见过这种人吗？第二个，这种人他就算真的得到了，难道另一条路径得不到吗？第三个，这种人得到的其中一个原因是什么你知道吗？他还没有享受过财富的滋味，所以他放弃比较容易，懂吗？一个乞丐说我安平乐道，让你过好日子过三天，再把好日子抽走的时候，你痛苦得要死。",
+        "en": "So I tell you, the Laozi and Buddhism you talk about have a characteristic: they were all poor people, and poor people resent the rich. Many things in the world they couldn't get, so they fantasized a state that no one can attain. So don't look at rich people as so happy—I tell you, the following three things, they will never have in their lifetime. First, freedom. The fact that they can take airplanes is not true freedom, because they still depend on the plane as an object; they'd have to fly themselves. You believe that? Let me think only money is no big deal—I can find freedom deep in my heart. Have you ever met such a person? Second, even if such a person truly attained it, couldn't it be attained through another path? Third, do you know one reason such people attain it? They haven't yet tasted wealth, so it's easier for them to give up—understand? A beggar says he is content with poverty. Let him live a good life for three days, then take it away, and he'll be in agony."
+      },
+      {
+        "time": "09:56",
+        "zh": "再讲，就算你能安平乐道，一箪食一瓢饮，人不堪其忧，回不改其乐。那一箪食一瓢饮哪来的？天上掉下来的？要有钱在背后撑着。唐三藏取经大功德，取经路上要不要有人？那么一天到晚说师父我们去化缘吧，化缘给你的人，他就是送你钱。无数有钱的人在捐给唐三藏，这个师父让你化缘，师父让你给我来我家住，师父来我送你一层。他们在背后，你不觉得他们有功德？你觉得就唐三藏有功德？这准备。",
+        "en": "Furthermore, even if you can be content with poverty—a bamboo dish of rice, a gourd of drink, others cannot bear the hardship, yet Hui does not change his joy. Where did that dish of rice and gourd of drink come from? Fall from the sky? It must be supported by money behind it. Tang Sanzang's great merit in fetching the scriptures—on the journey, didn't he need people? People who constantly said, 'Master, let's go beg for alms.' Those who gave alms were giving you money. Countless rich people donated to Tang Sanzang: 'Master, let me beg for you,' 'Master, come stay at my house,' 'Master, come, I'll give you a floor.' They were behind him. Don't you think they have merit? You think only Tang Sanzang has merit? This preparation."
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "无待",
+          "en": "Non-dependence"
+        },
+        "body": "庄子哲学概念，指不依赖任何外在条件的绝对自由。黄执中引用列子御风的典故，说明真正的逍遥不需要凭借外物，以此反驳金钱能买到自由境界。",
+        "bodyEn": "A Zhuangzi philosophical concept referring to absolute freedom that depends on no external conditions. Huang cites the story of Liezi riding the wind to argue that true freedom requires no external support, rebutting the idea that money can buy a state of freedom."
+      },
+      {
+        "term": {
+          "zh": "梁武帝",
+          "en": "Emperor Wu of Liang"
+        },
+        "body": "南朝梁武帝萧衍，历史上以崇佛著称，曾多次舍身同泰寺。对方辩友以他为例说明钱用对方向可买功德，黄执中则反驳功德并非简单用钱可得。",
+        "bodyEn": "Emperor Wu of Liang, Xiao Yan, is known for his devotion to Buddhism and repeatedly donated himself to Tongtai Temple. The opposing side used him to argue that money used correctly can buy merit, while Huang rebuts that merit is not simply purchasable."
+      },
+      {
+        "term": {
+          "zh": "一箪食一瓢饮",
+          "en": "A bamboo dish of rice, a gourd of drink"
+        },
+        "body": "出自《论语·雍也》，形容颜回安贫乐道的生活。黄执中借此说明即使安贫乐道也需要基本的物质支撑。",
+        "bodyEn": "From the Analects, describing Yan Hui's simple life. Huang uses this to argue that even a life of contentment in poverty requires basic material support."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "买你的那一切背后都是钱",
+        "en": "Everything that buys you is backed by money",
+        "note": "强调物质基础的决定性作用",
+        "noteEn": "Emphasizes the decisive role of material foundation"
+      },
+      {
+        "zh": "钱是能够让人安心的",
+        "en": "Money can make people feel secure",
+        "note": "核心论点：金钱带来心理安全感",
+        "noteEn": "Core argument: money brings psychological security"
+      },
+      {
+        "zh": "一切高尚事物背后的物质力量",
+        "en": "The material force behind all noble things",
+        "note": "点明高尚与物质的依存关系",
+        "noteEn": "Highlights the dependence of nobility on material"
+      },
+      {
+        "zh": "真正的逍遥的概念叫做无待",
+        "en": "The concept of true freedom is 'non-dependence'",
+        "note": "引用庄子哲学反驳金钱万能",
+        "noteEn": "Cites Zhuangzi's philosophy to rebut the omnipotence of money"
+      }
+    ],
+    "takeaways": [
+      "学习如何用具体生活例子（如手机摔了）来阐释抽象论点。",
+      "注意辩论中如何引用经典（庄子、论语）并赋予新解。",
+      "体会结辩中层层递进、先破后立的论证结构。"
+    ],
+    "takeawaysEn": [
+      "Learn how to use concrete life examples (like dropping a phone) to illustrate abstract arguments.",
+      "Note how to cite classics (Zhuangzi, Analects) and give them new interpretations in debate.",
+      "Experience the progressive, rebut-then-establish argumentative structure in a closing statement."
+    ]
+  },
+  {
+    "slug": "2023-huang-misunderstood",
+    "year": 2023,
+    "title": {
+      "zh": "被误解是不是表达者的宿命",
+      "en": "Is Being Misunderstood the Fate of Expressers?"
+    },
+    "topic": {
+      "zh": "被误解是不是表达者的宿命",
+      "en": "Is being misunderstood the fate of expressers?"
+    },
+    "event": {
+      "zh": "华语辩论赛",
+      "en": "Chinese Debate Competition"
+    },
+    "side": {
+      "zh": "结辩",
+      "en": "Closing Statement"
+    },
+    "speaker": {
+      "zh": "黄执中",
+      "en": "Huang Chih-chung"
+    },
+    "duration": "07:27",
+    "videoUrl": "https://www.bilibili.com/video/BV1wV4y1z7Q4",
+    "videoLabel": "Bilibili · BV1wV4y1z7Q4",
+    "summary": "黄执中在结辩中回应周帅，认为误解如同生物变异，既是创意与幽默的来源，也可能造成伤害而被淘汰。他强调误解必然发生，受时间、压力等因素影响，并呼吁以平常心看待，而非过度反应。最后他分享辩论的珍贵体验，认为这是心灵绿洲。",
+    "summaryEn": "In his closing statement, Huang Chih-Chung responds to Zhou Shuai, arguing that misunderstanding is like biological mutation: it is a source of creativity and humor, but can also cause harm and be eliminated. He emphasizes that misunderstanding is inevitable due to factors like time and pressure, and calls for a balanced perspective rather than overreaction. He ends by sharing the rare joy of debate, calling it an oasis for the soul.",
+    "tags": [
+      "辩论",
+      "黄执中",
+      "双语",
+      "2023"
+    ],
+    "segments": [
+      {
+        "time": "00:00",
+        "zh": "我来解释一下刚才周帅提过的问题。首先第一个我们来聊聊艺术表达这一块。其实周帅刚才讲得很好了，只是有一个地方我觉得跟他的理解不一样。他说其实很多时候我们在乎的是共鸣，在乎的是启迪，我们不要老是觉得那是误解。可是他可能没有理解到，这两件事情是同一件事情，同一件事情。误解，我先从一个最善意的角度来讲，或者是最正能量的角度来讲：误解本身就是启迪、创意、不一样的来源，幽默感的来源。因为你想嘛，就跟生物演化一样，演化来自于什么？突变，对不对？如果每一个生物的DNA都百分百复制到它的子代，就是它的下一代，就不会有演化了，就是通通都一样，要灭绝一起灭绝。",
+        "en": "Let me explain the issue Zhou Shuai just raised. First, let's talk about artistic expression. Actually, Zhou Shuai spoke very well just now, but there's one point where I think his understanding differs. He said that often we care about resonance, about inspiration, and we shouldn't always see that as misunderstanding. But he may not realize that these two things are the same thing, the same thing. Misunderstanding—let me start from the most charitable angle, or the most positive angle: misunderstanding itself is a source of inspiration, creativity, difference, and humor. Think about it: just like biological evolution, evolution comes from what? Mutation, right? If every organism's DNA were copied 100% to its offspring, to the next generation, there would be no evolution—everything would be identical, and they'd go extinct together."
+      },
+      {
+        "time": "00:52",
+        "zh": "如果我们每一个人的想法都百分百的复制到另外一个人脑子里，当然这也许是一个不会有误解的年代，也是一个不会有误解的沟通，可是那也就不会有额外的新奇的不一样的理解跟想法，就没有人会再看到一日千里的时候哈哈大笑了，对不对？因为在那个时候我发觉我原来日有这个意思的时候，哇，幽默。幽默是什么？幽默是创意的来源，幽默是创意的一种。所以误解它是一种变异。我们说误解是表达者的宿命，被误解是表达者的宿命，这句话就有点像是变异是生物一代一代繁殖当中演化的必然现象，因此才会有多种多样的生物。每一个生物青代子代一代分歧的时候，就是来自于某个突变。有些变异很受欢迎，于是它留存下来了。",
+        "en": "If every person's thoughts were copied 100% into another person's brain, of course that might be an era without misunderstanding, a communication without misunderstanding, but then there would be no extra novel and different understandings and ideas. No one would laugh out loud when they see 'a thousand miles a day' anymore, right? Because at that moment I realize that '日' originally has this meaning—wow, humor. What is humor? Humor is the source of creativity; humor is a kind of creativity. So misunderstanding is a kind of mutation. We say misunderstanding is the fate of expressers, being misunderstood is the fate of expressers. This sentence is somewhat like saying mutation is an inevitable phenomenon in the evolution of organisms through generations, which is why there are diverse organisms. Every time there is a divergence between parent and offspring, it comes from some mutation. Some mutations are very popular, so they survive."
+      },
+      {
+        "time": "01:43",
+        "zh": "我们现在的好多对于古人的理解，子不与怪力乱生，它原本是什么意思，对不对？孔子说唯女子与小人难养也，它原本是什么意思？不重要。我们后面有好多变异的解法，每一个解法搞不好都比原始的版本更精彩。所以这就是这个意思。当然你如果说坏的角度来看，说这个变异如果造成了破坏，造成了伤害，造成了仇视，造成了沟通的不顺畅，那这个变异也是要被怎么样？也是要被淘汰的。我不要说是用消灭，就是被自然淘汰的。所以对误解，你要有一个比较正常的心态来看待。你不用像周帅一样，要不然就是故意特意抬举它，要不然就特意跟你讲说，哎呀这个东西，不要把它当成是一个会发生的，那都是属于过度反应。",
+        "en": "Many of our current understandings of the ancients—'The Master did not speak of prodigies, feats of strength, disorder, or spirits'—what did it originally mean, right? Confucius said, 'Only women and petty people are hard to deal with.' What did it originally mean? It doesn't matter. We have many mutated interpretations later, and each one might be more brilliant than the original version. So that's the meaning. Of course, from a bad angle, if this mutation causes destruction, harm, hatred, or poor communication, then this mutation should also be—what? Also eliminated. I don't want to say 'destroyed,' but naturally eliminated. So you should have a more normal mindset toward misunderstanding. You don't need to be like Zhou Shuai, either deliberately elevating it, or specifically telling you, 'Oh, this thing, don't treat it as something that will happen'—those are overreactions."
+      },
+      {
+        "time": "02:28",
+        "zh": "试想一下刚才周帅讲到阅读理解，他的反应就叫做过度反应。他说你看阅读理解伤害我们好多小孩子，你让他去写那个作家到底什么意思，作家自己都写不出来。的确有些情况下我承认是这样。可是各位当你们在微博上看到那些争论，或看到人家发帖，人家说文长不看，或者是作者明明都已经写得很清楚了，他说你为什么这样，是不是有一个人说圆帖看都不看就在评论。阅读理解对我们现代的人社会还是很重要的呀，对不对？你还是得具备这个能力呀。也许解释为什么作者写一张蓝色的窗帘，这种艺术形式的理解不需要去训练，不需要规定标准答案。可是作者提到反基因——不不不，这个什么——转基因目前没有明确证据造成伤害的这句话，如果你完全都看不懂，或者是把它误解成别的意思，对你实际生活是有伤害的。",
+        "en": "Think about Zhou Shuai's point on reading comprehension—his reaction is what I call overreaction. He said reading comprehension harms many children: you make them write about what the author really meant, and even the author couldn't write it. I admit that in some cases it's true. But when you see arguments on Weibo, or see people posting, saying 'TL;DR' (too long; didn't read), or when the author has clearly written something and someone says 'Why did you do this?'—isn't there someone commenting without even reading the original post? Reading comprehension is still very important for modern society, right? You still need that ability. Maybe interpreting why the author wrote about a blue curtain—that kind of artistic understanding doesn't need training or standard answers. But when the author mentions anti-GMO—no, no, what is it—'currently there is no clear evidence that GMOs cause harm'—if you completely fail to understand that, or misunderstand it as something else, it can harm your real life."
+      },
+      {
+        "time": "03:24",
+        "zh": "所以就像刚才讲的，阅读理解重不重要？重要，在一定的程度上让所有的误解保持被淘汰的机制重要，重要，我们要不要面对误解是很有可能发生的事？事实上我们要理解误解是一定会发生的，是一定会发生的。只要你传播的够久远，只要你复制的清代子这个代数够多，它就一定会发生的。因为像我们前面所讲的就是在所有复制的过程当中它有高度不确定性，它有自身的不确定性，言者的不确定性，听者的不确定性。而且事实上我给你们讲一件重要的事，你们如果到时候看这段的直播，你倒数到我们中间那个六分钟的时候，周帅前面在反驳我会不会飞的那一段，是他听错了我的意思。",
+        "en": "So as I just said, is reading comprehension important? Yes, to a certain extent, it's important to maintain a mechanism where misunderstandings are eliminated. Should we face the fact that misunderstanding is very likely to happen? In fact, we must understand that misunderstanding will definitely happen—definitely. As long as your dissemination lasts long enough, as long as the number of generations copied is large enough, it will definitely happen. Because, as we said earlier, in all copying processes there is high uncertainty: uncertainty from the speaker, uncertainty from the listener. And actually, let me tell you something important: if you watch the livestream of this later, count back to the six-minute mark—Zhou Shuai's earlier rebuttal about whether I can fly—that was him mishearing my meaning."
+      },
+      {
+        "time": "04:05",
+        "zh": "现在因为时间紧急，所以你们一时看不懂，你只觉得周帅好好笑，什么关门的姿势是不是误解，好好笑。可是你仔细去看周帅那时候反驳的点，跟我讲的点不是同一件事。这就是什么？时间也是造成——时间与压力是造成误解的原因之一。周帅是非常棒的表达者，他是个头脑非常清楚的老师，可是呢，时间与压力会让我们做出不一样的判断。所以我们为什么要回避这件事呢？我们为什么要告诉大家说，误解不是表达者的宿命呢？当然，如果最后你要揪字词，叫做什么是宿命，宿命它基本上——我们现在在揪这个字眼就没有太大的意思。",
+        "en": "Now, because time is tight, you might not understand at first; you just find Zhou Shuai hilarious—what about the posture of closing the door, is that misunderstanding? So funny. But if you look closely at what Zhou Shuai was rebutting, it's not the same point I was making. What is this? Time also causes—time and pressure are one of the causes of misunderstanding. Zhou Shuai is an excellent expresser, a very clear-headed teacher, but time and pressure can lead us to make different judgments. So why should we avoid this? Why should we tell everyone that misunderstanding is not the fate of expressers? Of course, if in the end you quibble over the word 'fate'—what is fate? Basically, quibbling over this word now is meaningless."
+      },
+      {
+        "time": "04:47",
+        "zh": "周帅说最后要上价值，可是偏偏是我这场不想做的事情。什么意思？我们今天再聊一个，聊的是我们的语言它本身会面临什么样的挑战。至于这个挑战要赋予什么样的意义，如果我一旦做了就超出我一个做语言，或者是我们在教授语言的过程当中，身为老师的职责了。就像是一个化学老师，如果教了你化学反应式之后，讲完了方程式你懂了，来，老师现在来上个价值，太奇怪。偏偏我觉得这场我不上价值，因为我要告诉各位的一件事就是，你看像刚才周帅所说的，即便是所谓的告诉我，这个所有的——还有30秒。每次都这样。30秒我就不用了，因为我甚至最后的时间跟大家聊一聊。",
+        "en": "Zhou Shuai said he wanted to add value at the end, but that's exactly what I don't want to do in this round. What do I mean? Today we're talking about what challenges our language itself faces. As for what meaning to assign to this challenge, if I did that, it would go beyond my role as someone who works with language, or as a teacher teaching language. It's like a chemistry teacher: after teaching you chemical equations, explaining the formulas and you understand, then saying, 'Now, teacher will add some value'—that's too weird. I think I won't add value in this round, because the one thing I want to tell you is—as Zhou Shuai just said, even so-called tell me, all this—30 seconds left. It's always like this. I won't use the 30 seconds, because I want to use the final time to chat with you."
+      },
+      {
+        "time": "05:42",
+        "zh": "这场比赛让我觉得很愉快，是因为我很久没有机会就是只是聊我自己想讲的东西。然后你要知道我们刚刚录完奇葩说，那非常痛苦，然后我要想办法去煽动观众，要想办法要好像炒热气氛。去过奇葩说都知道，那是一件很辛苦的事情。那能够有今天看到一群冷漠的观众，我相当开心，因为有这个机会能跟大家聊两句。这已经不是在讲论点，所以多给我十秒钟可以吗？就是对我而言，这里便是一个很难得的机会。",
+        "en": "This match makes me very happy because I haven't had the chance to just talk about what I want to talk about for a long time. You should know we just finished recording 'I Can I BB' (Qipa Shuo), which was very painful—I had to find ways to incite the audience, to heat up the atmosphere. Anyone who's been on Qipa Shuo knows it's hard work. So to see a group of indifferent audience members today makes me quite happy, because I have this chance to chat with you. This is no longer about arguments, so can you give me ten more seconds? For me, this is a rare opportunity."
+      },
+      {
+        "time": "06:22",
+        "zh": "那各位对你们而来说，可能你们眼中看了叫做，有一个所谓的大神，什么执中跟周帅在辩论。没有，对我们而言，对老人家而言是心灵的绿洲。因为真的很难有这个机会，有一个长段的时间表达你的看法，你的对手不是刻意要曲解你的意思，然后你们彼此之间有一个善良的默契，很多的内容都可以来得及去解释跟澄清。这是一个非常非常奢侈的场合。这次来参加新国变的这么多支队伍，我相信绝大多数的队伍都得不到这样的机会，因为你们在场上争分夺秒，在场上杀得眼红。",
+        "en": "For you, perhaps what you see is 'a so-called great master, Chih-Chung and Zhou Shuai debating.' No—for us, for old folks, it's an oasis of the soul. Because it's really hard to have this opportunity: a long stretch of time to express your views, your opponent not deliberately distorting your meaning, and a kind mutual understanding between you, so that many things can be explained and clarified in time. This is a very, very luxurious occasion. Among the many teams participating in the New National Debate this time, I believe the vast majority won't get such an opportunity, because you fight for every second on stage, you fight fiercely."
+      },
+      {
+        "time": "07:02",
+        "zh": "我看到有很多的队伍，因为我在看直播也好，或者是现场在评的时候也好，我看到你们那么年轻的面孔，我都觉得，哇，因为对你们而言胜负是那么的重要，所以我不会judge这件事情。我就说，哇，好难得。可是你们年纪大一点以后就会发觉，哇塞，这里面才是最舒服的场合。谢谢大家，我就讲这个。",
+        "en": "I saw many teams—whether watching the livestream or judging on site—I saw your young faces and thought, wow, because winning and losing are so important to you, I won't judge that. I just say, wow, how rare. But when you get a bit older, you'll realize, wow, this is the most comfortable occasion. Thank you, everyone. That's all I have to say."
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "子不与怪力乱生",
+          "en": "The Master did not speak of prodigies, feats of strength, disorder, or spirits"
+        },
+        "body": "原文为“子不语怪力乱神”，出自《论语·述而》，意为孔子不谈论怪异、勇力、叛乱、鬼神之事。此处ASR识别为“子不与怪力乱生”，已按常见误识别修正。黄执中以此说明对古人原意的理解并不重要，后人的变异解读可能更精彩。",
+        "bodyEn": "The original phrase is 'The Master did not speak of prodigies, feats of strength, disorder, or spirits' from the Analects. The ASR misrecognized it; it has been corrected. Huang uses it to argue that the original meaning of ancient texts is not important—later mutated interpretations can be more brilliant."
+      },
+      {
+        "term": {
+          "zh": "唯女子与小人难养也",
+          "en": "Only women and petty people are hard to deal with"
+        },
+        "body": "出自《论语·阳货》，原文“唯女子与小人为难养也，近之则不孙，远之则怨”。黄执中以此为例，说明后人对此句有诸多变异解读，原意并不重要。",
+        "bodyEn": "From the Analects, 'Only women and petty people are hard to deal with; if you are close, they become insolent; if you are distant, they resent you.' Huang uses this as an example of how later generations have produced many mutated interpretations, and the original meaning does not matter."
+      },
+      {
+        "term": {
+          "zh": "奇葩说",
+          "en": "I Can I BB (Qipa Shuo)"
+        },
+        "body": "中国知名辩论类综艺节目，黄执中曾参与。此处他提到录制该节目需要煽动观众、炒热气氛，与本次辩论的纯粹表达形成对比。",
+        "bodyEn": "A famous Chinese debate-themed variety show in which Huang Chih-Chung participated. He mentions that recording it required inciting the audience and heating up the atmosphere, contrasting with the pure expression in this debate."
+      },
+      {
+        "term": {
+          "zh": "新国变",
+          "en": "New National Debate"
+        },
+        "body": "指“新国辩”华语辩论赛，即本次赛事。黄执中以此说明多数参赛队伍因赛制压力无法享受充分表达和澄清的奢侈场合。",
+        "bodyEn": "Refers to the 'New National Debate' Chinese debate competition, i.e., this event. Huang uses it to explain that most teams, due to competitive pressure, cannot enjoy the luxurious occasion of full expression and clarification."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "误解本身就是启迪 创意 不一样的来源 幽默感的来源",
+        "en": "Misunderstanding itself is a source of inspiration, creativity, difference, and humor",
+        "note": "将误解正面化，类比为生物变异，为后续论证铺垫。",
+        "noteEn": "Frames misunderstanding positively, analogizing it to biological mutation, setting up the subsequent argument."
+      },
+      {
+        "zh": "被误解是表达者的宿命",
+        "en": "Being misunderstood is the fate of expressers",
+        "note": "辩题核心句，黄执中以此类比变异是演化的必然现象。",
+        "noteEn": "The core motion sentence; Huang analogizes it to mutation being an inevitable phenomenon of evolution."
+      },
+      {
+        "zh": "时间与压力是造成误解的原因之一",
+        "en": "Time and pressure are one of the causes of misunderstanding",
+        "note": "引入外部因素解释误解的必然性，增强论证的现实感。",
+        "noteEn": "Introduces external factors to explain the inevitability of misunderstanding, enhancing the argument's realism."
+      },
+      {
+        "zh": "对我们而言 对老人家而言是心灵的绿洲",
+        "en": "For us, for old folks, it's an oasis of the soul",
+        "note": "用比喻收束，将辩论场合升华为情感寄托，打动听众。",
+        "noteEn": "Concludes with a metaphor, elevating the debate occasion into an emotional haven to move the audience."
+      }
+    ],
+    "takeaways": [
+      "学习黄执中如何用类比（生物变异）将抽象辩题具象化，增强说服力。",
+      "注意他如何回应对方观点：先承认合理处，再指出理解偏差，体现辩论中的包容与反击。",
+      "体会结辩中从逻辑论证转向情感共鸣的技巧，如“心灵的绿洲”这一比喻的收尾作用。"
+    ],
+    "takeawaysEn": [
+      "Learn how Huang Chih-Chung uses analogy (biological mutation) to concretize an abstract motion and enhance persuasiveness.",
+      "Note how he responds to the opponent: first acknowledging valid points, then pointing out misunderstandings, showing inclusiveness and counterattack in debate.",
+      "Appreciate the technique of shifting from logical argument to emotional resonance in a closing statement, such as the metaphor 'oasis of the soul' at the end."
+    ]
+  },
+  {
+    "slug": "2023-huang-money-everything",
+    "year": 2023,
+    "title": {
+      "zh": "足够的钱能否买到一切",
+      "en": "Can Enough Money Buy Everything?"
+    },
+    "topic": {
+      "zh": "足够的钱能否买到一切",
+      "en": "Can Enough Money Buy Everything?"
+    },
+    "event": {
+      "zh": "华语辩论赛",
+      "en": "Chinese Debate Competition"
+    },
+    "side": {
+      "zh": "结辩",
+      "en": "Closing Statement"
+    },
+    "speaker": {
+      "zh": "黄执中",
+      "en": "Huang Chih-chung"
+    },
+    "duration": "04:58",
+    "videoUrl": "https://www.bilibili.com/video/BV17N411y78j",
+    "videoLabel": "Bilibili · BV17N411y78j",
+    "summary": "黄执中在结辩中论证足够的钱可以买到一切。他首先澄清讨论前提：只有存在且有人拥有的东西才值得讨论能否买到。接着他反驳对方举出的逍遥、心安等境界，指出这些要么无人拥有，要么有钱人更容易达到。最后他强调财富自由即心灵自由，并引用孔子和唐三藏的例子说明资源支撑的重要性。",
+    "summaryEn": "In his closing statement, Huang Chih-Chung argues that enough money can buy everything. He first clarifies the premise: only things that exist and are owned by someone are worth discussing. He then refutes the opponent's examples of states like freedom and peace of mind, pointing out that either no one possesses them or the wealthy can achieve them more easily. Finally, he emphasizes that financial freedom is spiritual freedom, citing Confucius and Tang Sanzang to illustrate the importance of resource support.",
+    "tags": [
+      "辩论",
+      "黄执中",
+      "双语",
+      "2023",
+      "足够的钱能否买到一切"
+    ],
+    "segments": [
+      {
+        "time": "00:00",
+        "zh": "不是我们告诉大家一切都有方法，而是有方法可以得到的东西我们才会去讨论买不买得到。一个没有方法可以得到的东西，如果我们要讨论金钱能不能买得到，没有意义。你也不用讲什么境界逍遥，金钱买不到粉红色的独角马，买不到绿色的独角马，也买不到金色的独角马，现在就可以讲三样东西。所以我说了，第一个，这玩意也存在；第二个，要有人拥有。什么叫拥有？你们刚刚讲的好多东西，不是说我不知道从哪得到，这玩意没人拥有啊。",
+        "en": "It's not that we tell everyone everything has a method, but only things that can be obtained through some method are worth discussing whether they can be bought. If something cannot be obtained by any method, discussing whether money can buy it is meaningless. You don't need to talk about realms like freedom; money can't buy a pink unicorn, a green unicorn, or a golden unicorn—that's three things right there. So I said, first, this thing must exist; second, someone must possess it. What does possession mean? Many things you just mentioned—it's not that I don't know where to get them, but no one possesses them."
+      },
+      {
+        "time": "00:39",
+        "zh": "你看，你说真正的逍遥，是很神秘的，一个人居然沉着风，他们能飞，他都不是真逍遥，没人拥有啊，你懂吗？所以我跟你讲，你们讲的那些老子佛教有个特色，他们都穷人。穷人仇富，他们很多的世界上的东西他得不到，他幻想出一种境界，叫做没人能得到。所以你别看着有钱人那么开心，我跟你讲，我以下讲了三样东西，他们一辈子也不会有。第一种，逍遥，他们就算能坐飞机不是真逍遥，因为他们还要有个机可以置于物，他得自个儿飞。",
+        "en": "You see, you talk about true freedom—it's very mysterious. A person who can ride the wind and fly—that's not true freedom either. No one possesses it, you know? So I tell you, the Laozi and Buddhism you talk about have a characteristic: they were all poor people. Poor people are jealous of the rich; they can't get many things in the world, so they fantasize about a realm that no one can attain. So don't look at rich people as so happy—I'll tell you three things they will never have in their lifetime. The first is freedom: even if they can take a plane, it's not true freedom, because they still need a machine to rely on; they have to fly by themselves."
+      },
+      {
+        "time": "01:27",
+        "zh": "来，我跟你讲一下，一个人心中没有挂碍，断绝一切欲念是一种方法，满足一切欲念也是一种方法。后者买得到，前者呢？有钱人不需要，懂吗？你说一个人可以放下，可以放宽心，你知不知道真正的有钱人其实比穷人更宽心的？你懂吗？手机摔了，笑一笑，没事没事，大不了再买，人没事吧？人没事就好。孔子看到马就一烧，先问有没有人烧了人啊？是不问马烧了多少匹。为什么？因为一，马都是自个儿的；二，他那时候当官还有点钱。如果他是攒了所有家当就买了一匹马，马上烧了的时候先问马有没有事。",
+        "en": "Let me tell you, a person having no worries and cutting off all desires is one method; satisfying all desires is another method. The latter can be bought. The former? Rich people don't need it, you know? You say a person can let go and relax—do you know that truly rich people are actually more relaxed than poor people? You know? If their phone drops, they laugh, 'No problem, no problem, at worst buy another one. Are you okay? As long as you're okay.' When Confucius saw a horse burn, he first asked if anyone was burned, not how many horses burned. Why? Because first, the horses were his own; second, he was an official and had some money then. If he had saved all his assets to buy one horse, and the horse burned, he would first ask if the horse was okay."
+      },
+      {
+        "time": "02:16",
+        "zh": "财富、资源能够让你宽心，能够让你放下，能够让你跟人家擦撞的时候先问人有没有事。那我要陪你车，不用不用不用，先走先走先走。让你变得可爱可亲而慈悲。佛要搞一辈子做到的事情，有钱人今天下午就可以做得到。所以我的意思，我当然没有否认你们讲的是对的，你们讲的是一个没有钱的时候，我要怎么样让我晚上睡得着觉，断绝一切欲念，而且要在脑中幻想。我跟你讲真正的心安，有钱也没用的，废话，因为你没钱。",
+        "en": "Wealth and resources can make you relaxed, can make you let go, can make you ask if the person is okay first when you have a collision. 'I'll pay for your car.' 'No, no, no, just go, just go.' It makes you lovable, amiable, and compassionate. What Buddhism takes a lifetime to achieve, a rich person can do this afternoon. So I mean, of course I don't deny what you say is right—you're talking about how to make myself sleep at night when I have no money, cutting off all desires, and fantasizing in my mind. I tell you, true peace of mind—money can't buy it—nonsense, because you have no money."
+      },
+      {
+        "time": "02:54",
+        "zh": "可是有钱的人怎么晚上睡得着觉？因为他知道他想要的东西都在他的设成范围内，他知道他的能力与资源匹配得上他的野心。在座的各位，你们在寻求自己人生的幸福的时候，多半都是走这条路，所以你们要上班要努力挣钱。因为钱能换来财富自由，你看财富自由其实就是自由，只是你为了要让他染上你的铜色味加一个财富，其实财富自由就是心灵自由，就是我不用出卖我自己，懂我意思吧？但我必须，由于财富不自由，我必须要为一个我讨厌的人打工的时候，我的心灵就不自由。财富自由就是心灵自由。",
+        "en": "But how do rich people sleep at night? Because they know what they want is within their reach; they know their abilities and resources match their ambitions. Everyone here, when seeking happiness in life, mostly take this path, so you have to work and earn money. Because money can buy financial freedom—you see, financial freedom is actually freedom, but you add 'financial' to give it your money-colored tint. Actually, financial freedom is spiritual freedom: it means I don't have to sell myself, you know what I mean? But I must—because of financial unfreedom, when I have to work for someone I hate, my spirit is not free. Financial freedom is spiritual freedom."
+      },
+      {
+        "time": "03:41",
+        "zh": "那种认为只有钱有什么了不起，我内心深处可以找到自由，你们第一个，你们有见过这种人吗？第二个，这种人他就算真的得到了，难道另一条路径得不到吗？第三个，这种人得到的其中一个原因是什么，你知道吗？他还没有享受过财富的滋味，所以他放弃比较容易，懂吗？一个乞丐，你说我安平乐道，让你过好日子过三天，再把好日子抽走的时候，你痛苦得要死。",
+        "en": "Those who think 'money is no big deal, I can find freedom deep in my heart'—first, have you ever met such a person? Second, even if such a person truly achieves it, can't the other path achieve it too? Third, do you know one reason such a person achieves it? He hasn't yet tasted wealth, so it's easier for him to give up, you know? A beggar—you say I'm content with poverty—let him live a good life for three days, then take it away, and he'll be in agony."
+      },
+      {
+        "time": "04:15",
+        "zh": "再讲，就算你能安平乐道，一单食一瓢饮，人不堪其忧，回不改其乐，那一单食一瓢饮哪来的？天上掉下来的？要有钱在背后撑着。唐三藏取经，大功德，取经路上要不要有人那么一天到晚说师父我们去化园吧，化园给你的人，他就是送你钱。无数有钱的人在捐给唐三藏，这个师父让你化园，师父让你来我家住，师父来我送你一层。他们在背后，你不觉得他们有功德？你觉得唐三藏有功德？神经病。以上。",
+        "en": "Furthermore, even if you can be content with poverty—a single dish of food, a single gourd of drink, others cannot bear the hardship, but Hui doesn't change his joy—where does that single dish and gourd come from? Fall from the sky? There must be money supporting it behind the scenes. Tang Sanzang's journey for scriptures was a great merit—didn't he need someone on the road to say 'Master, let's go beg for alms'? Those who gave him alms were giving him money. Countless rich people donated to Tang Sanzang: 'Master, let me give you alms,' 'Master, come stay at my home,' 'Master, I'll give you a floor.' They were behind him—don't you think they have merit? You think Tang Sanzang has merit? Crazy. That's all."
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "逍遥",
+          "en": "free and unfettered"
+        },
+        "body": "庄子哲学中的理想境界，指超越一切束缚、绝对自由的状态。黄执中以此为例，指出这种境界无人能真正拥有，因此不在讨论范围内。",
+        "bodyEn": "An ideal state in Zhuangzi's philosophy, referring to absolute freedom beyond all constraints. Huang uses it as an example to argue that since no one truly possesses this state, it is outside the scope of discussion."
+      },
+      {
+        "term": {
+          "zh": "一单食一瓢饮",
+          "en": "a single dish of food, a single gourd of drink"
+        },
+        "body": "出自《论语·雍也》，形容颜回安贫乐道的生活。黄执中借此反问：这种简朴生活也需要物质基础，并非纯粹的精神境界。",
+        "bodyEn": "From The Analects, describing Yan Hui's contentment in poverty. Huang uses it to ask rhetorically: even such a simple life requires material support, not purely a spiritual state."
+      },
+      {
+        "term": {
+          "zh": "化园",
+          "en": "to beg for alms"
+        },
+        "body": "佛教用语，指僧人乞食。黄执中以此说明唐三藏取经路上需要有人供养，背后是财富的支持。",
+        "bodyEn": "A Buddhist term for monks begging for food. Huang uses it to illustrate that Tang Sanzang's journey required support from donors, backed by wealth."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "有方法可以得到的东西我们才会去讨论买不买得到",
+        "en": "Only things that can be obtained through some method are worth discussing whether they can be bought.",
+        "note": "澄清讨论前提，将对方举例排除在讨论范围之外。",
+        "noteEn": "Clarifies the premise of discussion, excluding the opponent's examples from the scope."
+      },
+      {
+        "zh": "财富自由就是心灵自由",
+        "en": "Financial freedom is spiritual freedom.",
+        "note": "核心论点，将财富与心灵自由直接等同。",
+        "noteEn": "Core argument, directly equating financial freedom with spiritual freedom."
+      },
+      {
+        "zh": "佛要搞一辈子做到的事情，有钱人今天下午就可以做得到",
+        "en": "What Buddhism takes a lifetime to achieve, a rich person can do this afternoon.",
+        "note": "用夸张对比强调财富能加速达到精神境界。",
+        "noteEn": "Uses exaggerated contrast to emphasize that wealth can accelerate achieving spiritual states."
+      },
+      {
+        "zh": "一个乞丐，你说我安平乐道，让你过好日子过三天，再把好日子抽走的时候，你痛苦得要死",
+        "en": "A beggar—you say I'm content with poverty—let him live a good life for three days, then take it away, and he'll be in agony.",
+        "note": "通过思想实验反驳安贫乐道的纯粹性。",
+        "noteEn": "Refutes the purity of contentment in poverty through a thought experiment."
+      }
+    ],
+    "takeaways": [
+      "学习如何通过澄清前提来限定讨论范围，有效反驳对方举例。",
+      "注意黄执中如何用生活化例子（手机摔了、擦撞）将抽象论点具体化。",
+      "体会反问句和现场语气在结辩中的论证力度。"
+    ],
+    "takeawaysEn": [
+      "Learn how to clarify premises to limit the scope of discussion and effectively refute the opponent's examples.",
+      "Notice how Huang uses everyday examples (dropping a phone, a collision) to concretize abstract arguments.",
+      "Appreciate the argumentative force of rhetorical questions and live tone in a closing statement."
+    ]
+  },
+  {
+    "slug": "2023-huang-obsession",
+    "year": 2023,
+    "title": {
+      "zh": "这三种人执念太深",
+      "en": "These Three Types of People Are Too Attached"
+    },
+    "topic": {
+      "zh": "苦的根源与解脱之道",
+      "en": "The Root of Suffering and the Path to Liberation"
+    },
+    "event": {
+      "zh": "发言",
+      "en": "Speech"
+    },
+    "side": {
+      "zh": "发言",
+      "en": "Speech"
+    },
+    "speaker": {
+      "zh": "黄执中",
+      "en": "Huang Chih-chung"
+    },
+    "duration": "02:25",
+    "videoUrl": "https://www.bilibili.com/video/BV1NsQaYBEkT",
+    "videoLabel": "Bilibili · BV1NsQaYBEkT",
+    "summary": "黄执中探讨苦的根源，指出苦来自自身的贪嗔痴，而非外境。佛陀以智慧揭示万物无自性，众生皆因果傀儡，从而放下仇恨，自救解脱。",
+    "summaryEn": "Huang Chih-Chung explores the root of suffering, pointing out that suffering comes from one's own greed, anger, and ignorance, not from external circumstances. The Buddha reveals through wisdom that all things lack self-nature and sentient beings are puppets of causality, thereby letting go of hatred and liberating oneself.",
+    "tags": [
+      "辩论",
+      "黄执中",
+      "双语",
+      "2023",
+      "苦的根源与解脱之道"
+    ],
+    "segments": [
+      {
+        "time": "00:00",
+        "zh": "世间万象都不足以让你苦，生老病死都不足以让你苦，只有你自己才能折磨你自己。你喜欢一个女孩，你追不到，你说我好痛苦。是她让你痛苦吗？不，是你让你自己痛苦。你说你想求长生，因为药还没发明出来，我说我好苦。你的苦是因为那个药没发明出来吗？你的苦是让你自己苦。在座各位，这才是最核心的苦，而且这是佛陀要解的苦。",
+        "en": "Nothing in the world is enough to make you suffer—not birth, aging, sickness, or death. Only you can torment yourself. You like a girl and can't win her over; you say, \"I'm so miserable.\" Is it she who makes you suffer? No, you make yourself suffer. You say you seek immortality because the elixir hasn't been invented yet; you say, \"I'm so miserable.\" Is your suffering because the elixir hasn't been invented? Your suffering is you making yourself suffer. Everyone here, this is the core of suffering, and this is the suffering the Buddha wants to resolve."
+      },
+      {
+        "time": "00:27",
+        "zh": "佛陀知道你们这些王八蛋欲望无穷，就算我佛陀发了大怨心，给你长生药，你还要发财药；给你发财药，你还要爱情药；给你爱情药，你还要权利药；给你权利药，让你就像这个印度王子一样拥有一切，他他妈的还是苦嘛。佛陀知道，要救你们这些王八蛋不是用这种方法。所以你知道吗，解众生苦的方法，不是满足众生的贪，不是去研发什么长生药给你。贪嗔痴才是让你哭。",
+        "en": "The Buddha knows that you bastards have endless desires. Even if I, the Buddha, with great resolve, give you the elixir of immortality, you'll still want the elixir of wealth; give you the elixir of wealth, you'll want the elixir of love; give you the elixir of love, you'll want the elixir of power; give you the elixir of power, letting you possess everything like this Indian prince—he'd still be miserable as hell. The Buddha knows that saving you bastards isn't done this way. So you see, the method to relieve the suffering of sentient beings is not to satisfy their greed, not to develop some elixir of immortality for you. Greed, anger, and ignorance are what make you cry."
+      },
+      {
+        "time": "01:00",
+        "zh": "这是最简单的道理，这才是你们要关心的就是，我的贪嗔痴怎么解啊？魔不能解，佛能解。佛怎么解来？佛有个概念，他有智慧，万物皆无自信。自是自己的自，信是信德的信。什么意思？今天有一个人拿刀宰了我家人，你说你恨，你恨什么？我说我恨那个人。佛陀问，你为什么不恨那把刀？我说我怎么会恨那把刀呢？那把刀给我什么事情？恨，当然是恨那个人，是那个人杀的啊。",
+        "en": "This is the simplest truth. This is what you should care about: how do I resolve my greed, anger, and ignorance? Demons cannot resolve it; the Buddha can. How does the Buddha resolve it? The Buddha has a concept—he has wisdom: all things lack self-nature. 'Self' as in one's own self, 'nature' as in the nature of virtue. What does that mean? Today someone takes a knife and kills my family member. You say you hate—what do you hate? I say I hate that person. The Buddha asks, why don't you hate the knife? I say, how could I hate the knife? What did the knife do to me? Hate, of course I hate the person—it was the person who killed!"
+      },
+      {
+        "time": "01:29",
+        "zh": "对你的，我所讲，你为什么不恨那个刀？因为刀无自信。什么叫自信？就是我刚刚讲的，就是刀本身是被摆布的，是被左右的，刀只是傀儡拿在人手上，所以你不会恨啊，你恨人。可是来众生啊，我们都是傀儡，都是一连串因果恋下的傀儡。我为什么今天会站在这一边？多少因果我站在这里。你们为什么会坐在下面？多少因果你们坐在下面。我们在这个洪流般的因果当中，多少自己能决定？众生都没办法决定，我们都是供业所起，供业所消。",
+        "en": "Exactly. As I said, why don't you hate the knife? Because the knife lacks self-nature. What is self-nature? As I just said, the knife itself is manipulated, controlled; the knife is just a puppet in someone's hand, so you don't hate it—you hate the person. But come, sentient beings, we are all puppets, puppets under a chain of causality. Why am I standing on this side today? How much causality brought me here. Why are you sitting below? How much causality brought you here. In this torrent of causality, how much can we decide? Sentient beings cannot decide; we are all arisen from collective karma and dissolved by collective karma."
+      },
+      {
+        "time": "02:01",
+        "zh": "所以呢，那个人跟那把刀本质是一样的啊。可怜的孩子，当你想通这一点，你就不会恨了，你就不会恨了。你可以救你自己。佛要不要能够惩罚他？那也许有警察，也许有法律，佛不干这件事。可是来，我能救你，救你自己。不敢给你答案，只是聊聊看法。",
+        "en": "So that person and that knife are essentially the same. Poor child, when you understand this, you won't hate anymore, you won't hate anymore. You can save yourself. Does the Buddha need to punish him? Maybe there are police, maybe there are laws—the Buddha doesn't do that. But come, I can save you, save yourself. I dare not give you answers, just sharing some views."
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "无自性",
+          "en": "lack of self-nature"
+        },
+        "body": "佛教概念，指事物没有独立、恒常的本体，皆因缘和合而生。黄执中借此说明刀与人皆受因果支配，本质相同。",
+        "bodyEn": "A Buddhist concept meaning things lack independent, permanent essence and arise from causes and conditions. Huang uses it to show that knife and person are both governed by causality and essentially the same."
+      },
+      {
+        "term": {
+          "zh": "贪嗔痴",
+          "en": "greed, anger, and ignorance"
+        },
+        "body": "佛教三毒，指贪欲、嗔恨、愚痴，是众生受苦的根源。黄执中强调解脱需从断除三毒入手。",
+        "bodyEn": "The three poisons in Buddhism: greed, hatred, and delusion, considered the root of suffering. Huang emphasizes liberation starts with eliminating these three."
+      },
+      {
+        "term": {
+          "zh": "共业",
+          "en": "collective karma"
+        },
+        "body": "佛教指众生共同造作、共同承受的业力。黄执中用此说明个体在因果洪流中的无力感。",
+        "bodyEn": "In Buddhism, karma created and experienced collectively by sentient beings. Huang uses it to illustrate individual powerlessness in the torrent of causality."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "只有你自己才能折磨你自己",
+        "en": "Only you can torment yourself",
+        "note": "强调苦的主观根源，否定外境决定论。",
+        "noteEn": "Emphasizes the subjective root of suffering, denying external determinism."
+      },
+      {
+        "zh": "贪嗔痴才是让你哭",
+        "en": "Greed, anger, and ignorance are what make you cry",
+        "note": "点明三毒是苦因，呼应佛教核心教义。",
+        "noteEn": "Identifies the three poisons as the cause of suffering, echoing core Buddhist teachings."
+      },
+      {
+        "zh": "万物皆无自信",
+        "en": "All things lack self-nature",
+        "note": "此处“自信”为“自性”的谐音误读，实际指无自性。",
+        "noteEn": "Here 'self-confidence' is a homophonic misreading of 'self-nature'; actually refers to lack of self-nature."
+      },
+      {
+        "zh": "我们都是傀儡，都是一连串因果恋下的傀儡",
+        "en": "We are all puppets, puppets under a chain of causality",
+        "note": "比喻众生受因果支配，无自主性。",
+        "noteEn": "Metaphor for sentient beings being governed by causality without autonomy."
+      }
+    ],
+    "takeaways": [
+      "苦的根源在于自身的贪嗔痴，而非外境。",
+      "理解万物无自性，可放下仇恨，实现自救。",
+      "佛教智慧强调因果，但不否定世间法律与惩罚。"
+    ],
+    "takeawaysEn": [
+      "The root of suffering lies in one's own greed, anger, and ignorance, not external circumstances.",
+      "Understanding that all things lack self-nature helps let go of hatred and achieve self-liberation.",
+      "Buddhist wisdom emphasizes causality but does not deny worldly law and punishment."
+    ]
+  },
+  {
+    "slug": "2023-huang-poor-family",
+    "year": 2023,
+    "title": {
+      "zh": "家里不富裕，要不要告诉孩子",
+      "en": "Should Parents Tell Their Children When the Family Is Not Well-Off?"
+    },
+    "topic": {
+      "zh": "家庭经济状况的沟通与亲子关系",
+      "en": "Communication about family financial status and parent-child relationships"
+    },
+    "event": {
+      "zh": "华语辩论赛",
+      "en": "Chinese Debate Competition"
+    },
+    "side": {
+      "zh": "结辩",
+      "en": "Closing Statement"
+    },
+    "speaker": {
+      "zh": "黄执中",
+      "en": "Huang Chih-chung"
+    },
+    "duration": "21:53",
+    "videoUrl": "https://www.bilibili.com/video/BV1t5thzHEsY",
+    "videoLabel": "Bilibili · BV1t5thzHEsY",
+    "summary": "黄执中在结辩中主张，家里不富裕应当告诉孩子。他认为隐瞒会造成亲子隔阂与孩子的亏欠感，而坦诚沟通是父母教育孩子理解世界、建立信任的关键。他结合个人经历与心理学观点，强调回避关键话题反而会伤害亲子关系。",
+    "summaryEn": "In his closing statement, Huang Chih-Chung argues that parents should tell their children when the family is not well-off. He contends that concealment creates parent-child barriers and a sense of indebtedness, while honest communication is key for parents to help children understand the world and build trust. Drawing on personal experience and psychological insights, he emphasizes that avoiding key topics harms parent-child relationships.",
+    "tags": [
+      "辩论",
+      "黄执中",
+      "双语",
+      "2023"
+    ],
+    "segments": [
+      {
+        "time": "00:01",
+        "zh": "看到一句话我特别印象深，他说我们中国人的家庭关系最里巴的一点，就叫做当面拒绝沟通，背后默默奉献，然后把这种一方被瞒在鼓里的情况当作感动。小时候父母不告诉孩子家里穷，好感动；长大后孩子对父母报喜不报忧，好感动；小时候父母生病不让孩子知道，好感动；长大后孩子知道父母得绝症，不跟父母讲也好感动。有毛病啊！为什么我们的师父要穿完这么多的谎言，然后大家都觉得很感动？",
+        "en": "I saw a saying that struck me deeply: the most tangled aspect of Chinese family relationships is refusing to communicate face-to-face while silently sacrificing behind the scenes, and then treating the situation where one party is kept in the dark as moving. When parents don't tell their children the family is poor, how moving; when children grow up and report only good news to parents, how moving; when parents hide their illness from children, how moving; when children learn a parent has a terminal illness and don't tell them, also how moving. What's wrong with us? Why do we have to weave so many lies and everyone finds it moving?"
+      },
+      {
+        "time": "00:46",
+        "zh": "林清玄在一篇散文里面说过，他说家里没盐的时候菜最咸。刚才首二姐讲的所有的问题，其实都不是真问题。一个真正家里不富裕的人看到这道题，他笑不出来，因为他在首二姐的理得不到他应有的回答。我今天跟对方绝大部分其实立场是相同的，我觉得要教育孩子节俭，要教育孩子不要超前消费，要教育孩子爱与陪伴。可是我的疑惑是，为什么一定在教育孩子这件事情之前，要加一个家里不富裕？",
+        "en": "Lin Qingxuan once said in an essay that when there's no salt at home, the dishes are the saltiest. All the issues Sister Shou'er just raised are not real problems. Someone who truly comes from a not well-off family cannot laugh at this topic, because they don't get the answer they deserve from Sister Shou'er's reasoning. Actually, I share most of the opposing side's stance: we should teach children frugality, not to overspend, and to value love and companionship. But my confusion is: why must we add 'the family is not well-off' before educating children?"
+      },
+      {
+        "time": "01:23",
+        "zh": "今天刚才刘洋讲的所有的故事，之所以听起来那么的感人，之所以让你的父亲觉得那么的伟大，就是因为——我没有觉得那是一个爱和温馨的故事，我觉得那是一个非常懂事的孩子。可是我们家长们如此努力地奋斗，不就是为了让孩子可以慢慢长大，不要急于那么让人心疼的懂事吗？我也理解爸妈挣钱不容易，父母挣钱很难，供你吃供你穿，爸妈什么都舍不得。很多时候家里不富裕，也不过是一句抱怨。可是这些抱怨说得多了，孩子听到的是什么？他会觉得自己是导致父母不富裕的原因。",
+        "en": "All the stories Liu Yang just told sound so moving and make your father seem so great, but I don't see them as stories of love and warmth; I see a very sensible child. But aren't parents working so hard precisely so that children can grow up slowly and not rush to be so heartbreakingly sensible? I also understand that it's not easy for parents to earn money, that they struggle to provide food and clothing and deny themselves everything. Often, saying 'the family is not well-off' is just a complaint. But when these complaints are repeated, what do children hear? They feel they are the reason their parents are not well-off."
+      },
+      {
+        "time": "02:13",
+        "zh": "你知道这些在你眼里的抱怨，在孩子眼里就理解成了还不清的债、报不完的恩。这句抱怨最大的问题是，它无意间让孩子在亲情里面充满了亏欠感。而一个有亏欠的孩子，不然就是对家庭越来越抗拒、越来越逃避，不然呢，就是努力去证明自己。是的，他也可能会成功，但是他都在想尽办法偿还你。但是这一来二去，亲情里面没有了亲密，留下的都是计算的压力。你只有停止住这些抱怨，才能让孩子理解什么叫做亲情是纯粹的爱，才能让他懂得重要的从来不是父母为我买过什么东西，而是有一群人会为我的获得暂时放下他们的享受，会为我的快乐暂时延迟他们的满足。",
+        "en": "You know, what you see as complaints, children interpret as an unpayable debt and an endless debt of gratitude. The biggest problem with this complaint is that it inadvertently fills children with a sense of indebtedness in family bonds. A child with such indebtedness will either become increasingly resistant and avoidant toward the family, or strive to prove themselves. Yes, they may succeed, but they are always trying to repay you. And in this back-and-forth, intimacy disappears from family bonds, leaving only the pressure of calculation. Only by stopping these complaints can you help children understand that family love is pure love, and that what matters is never what parents bought for me, but that there are people who temporarily set aside their own enjoyment for my gains and delay their own satisfaction for my happiness."
+      },
+      {
+        "time": "03:14",
+        "zh": "我觉得比起提醒孩子看到自己的付出，发现孩子会主动地去体谅别人，才是更好的教育。我和十二姐一样也在单亲家庭长大，我听到最多的一句话就是：家里没钱，你妈一个人养你不容易。我小的时候跟大人逛超市，总是不敢抬头，总是看着地板，因为我很担心看到自己想要的零食。可是我知道家里不富裕。有一次我盯着一个展架面前的那个橘子罐头看了很久，但是没忍住摸了一下，被我姥姥发现了。她过来犹豫了一会儿，还是买下了。我到现在都还记得那个罐头的价格七块九，因为回去了路上她跟我说，这顿罐头的钱可以抵我们吃一顿饭了。我当然知道她毫无恶意，可是你知道我不知道为什么，那天晚上我吃到了我觉得我这辈子最苦的罐头。",
+        "en": "I think rather than reminding children of our sacrifices, discovering that children spontaneously empathize with others is better education. Like Sister Twelve, I grew up in a single-parent family. The phrase I heard most was: 'We have no money at home; it's not easy for your mom to raise you alone.' When I was little and went to the supermarket with adults, I never dared to look up, always staring at the floor, because I was afraid of seeing snacks I wanted. But I knew the family was not well-off. Once I stared at a can of oranges on a shelf for a long time, but couldn't resist touching it, and my grandmother noticed. She came over, hesitated, and still bought it. I still remember the price: seven yuan and ninety cents. Because on the way home she told me, 'This can of oranges costs as much as a meal for us.' Of course I knew she meant no harm, but I don't know why—that night I ate what I think was the bitterest can of oranges in my life."
+      },
+      {
+        "time": "04:11",
+        "zh": "随着时间的推移，也许我们也通过自己的努力可以改变不富裕，但是我没有改变对于窘迫感的恐惧。这种不富裕最终成了我的一个习惯。直到今天我到一个消费场所还是会感觉到害怕，手上如果不带到要买的东西三倍以上的钱就会感觉到不安，甚至我只要病得不严重就不敢去医院。面对着别人对我的好，甚至命运对我的好，我的第一反应不是欣慰，而是觉得我不配。我觉得正常的人应当是有欲望但是没有亏欠感，我不知道为什么，我从来不敢有欲望，还充满了亏欠感。有一本书叫《贫穷的本质》，它说贫穷最可怕的地方是，它除了带给你习惯，它会带给你一种贫穷的思维方式。贫穷的人会倾向于把资源花在及时满足上，而忽略了长远的发展。",
+        "en": "As time passed, perhaps through our own efforts we can change being not well-off, but I haven't changed my fear of inadequacy. This not-being-well-off eventually became a habit for me. Even today, when I enter a place of consumption, I still feel afraid; if I don't carry at least three times the money needed for what I want to buy, I feel uneasy. I even avoid going to the hospital unless I'm seriously ill. When facing kindness from others, or even from fate, my first reaction is not gratitude but a feeling that I don't deserve it. I think normal people should have desires without a sense of indebtedness. I don't know why, but I never dared to have desires, and I'm full of a sense of indebtedness. There's a book called 'Poor Economics' that says the most terrible thing about poverty is that, besides giving you habits, it gives you a poverty mindset. Poor people tend to spend resources on immediate gratification and neglect long-term development."
+      },
+      {
+        "time": "05:17",
+        "zh": "告诉孩子家里不富裕并没有让他更努力，只会让他更没底气，因为这是在缩限他的视野，过早给孩子设定人生的景观。他们还没有跨越山河大海，甚至根本无法想象山河大海，在二十岁的年纪就把平凡当成了自己人生唯一的答案。其最后问的是对孩子的想象和期待。我觉得孩子不是永远只在期待获得，我们也不是在家庭不富裕的时候只能被选择，我们还可以去选择。每个孩子都有自己不同的活法，但最终他们都能找到令自己快乐的方法。而我觉得这才是我们应该对孩子实现最好的。",
+        "en": "Telling children the family is not well-off doesn't make them work harder; it only makes them less confident, because it narrows their horizons and prematurely sets the landscape of their lives. They haven't yet crossed mountains and seas, or even imagined them, and by twenty they treat ordinariness as the only answer in life. Ultimately, the question is about our imagination and expectations for children. I think children are not always just expecting to receive, and we are not merely chosen for when the family is not well-off; we can also choose. Every child has their own way of living, but ultimately they can all find ways to be happy. And I think that's the best we can do for our children."
+      },
+      {
+        "time": "06:14",
+        "zh": "谁会不在意孩子呢？可是我刚才在听对方在说的时候，我个性一直有一个困惑，就是如果我们这么的担心孩子崩溃，那如果我身为一个父亲，我是个环卫工人，我该不该告诉他我的职业呢？所以各位理解吗？这个题目里头所阻挡的事情，不是只有不富裕的。在家庭当中呢有一种话题叫做关键话题，这种关键话题有个共通的特色，叫做它很难开口。因此有些父母在面对的时候呢，往往会选择回避或隐瞒。好比说我要怎么跟我的孩子解释爸妈决定要分居了，好比说我要怎么去解释奶奶的病情怎么了，又好比像今天的辩题，我该不该跟他聊咱们家里不富裕。而在这种话题里头各位要了解，选择回避的那个人往往不是因为这个话题真的不该聊，而是因为他不知道怎么说。好难开口啊。",
+        "en": "Who wouldn't care about their children? But when I was listening to the opposing side, I always had a confusion: if we are so worried about children collapsing, then if I were a father and a sanitation worker, should I tell my child my profession? So you understand? What this topic blocks is not only being not well-off. In families, there is a kind of topic called 'key topics.' These key topics share a common feature: they are hard to bring up. Therefore, some parents often choose to avoid or conceal when facing them. For example, how do I explain to my child that mom and dad have decided to separate? How do I explain grandma's condition? And like today's debate topic: should I talk to him about our family not being well-off? In such topics, you must understand that the person who chooses to avoid often does so not because the topic truly shouldn't be discussed, but because they don't know how to say it. It's so hard to bring up."
+      },
+      {
+        "time": "07:17",
+        "zh": "如果在座恰好是那些在遇到关键话题的时候，会愿意坐下来认真跟孩子讨论这个关键话题的父母，那太恭喜你们了。因为不管表达的好或不好那都可以练，可是至少你走在一个很正确的方向上。你在做一件很难得却又很宝贵的事情，叫做你在认真地跟孩子解释这个世界。而这是所有父母其实最重要的最重要的一件事。因为在跟他解释咱们家不富裕的同时，你绝对不是只解释这件事情，你同时也在跟他解释，比如说什么叫做金钱，比如说贫穷难道真的一定是一件丢脸的事情吗？你也在跟他解释，关于我们要怎么面对人生当中那些想要又得不到的事。这些话题重不重要？重要，可是这些话题如果你不跟孩子说，谁跟孩子说呢？期待孩子的同学跟他聊这个话题吗？还是期待亲戚里的七大姑八大姨来代替你做这件事？所以你要知道，在这些关键话题的面前，如果你缺席了，如果你回避了，那就等于是把你的孩子怎么样？丢出去，让他抱着疑惑跌跌撞撞的，花不知道多久的时间从外人口中去找答案。而外人口中给孩子的答案，往往是偏激的，可能是愤怒的，甚至有时候是有恶意的。所以不要缺席。",
+        "en": "If there are parents here who, when facing key topics, are willing to sit down and seriously discuss them with their children, then congratulations. Because whether you express it well or not, it can be practiced, but at least you are on the right path. You are doing something rare and precious: you are seriously explaining the world to your child. And this is actually the most important thing for all parents. Because while explaining that our family is not well-off, you are definitely not just explaining that one thing; you are also explaining, for example, what money is, and whether poverty is really necessarily shameful. You are also explaining how to face things we want but cannot get in life. Are these topics important? Yes, but if you don't talk to your child about them, who will? Do you expect your child's classmates to discuss this? Or expect relatives to do it for you? So you must know: when facing these key topics, if you are absent, if you avoid them, then what are you doing to your child? You throw them out, letting them stumble with doubts, spending who knows how long seeking answers from outsiders. And the answers outsiders give children are often extreme, possibly angry, and sometimes even malicious. So don't be absent."
+      },
+      {
+        "time": "08:58",
+        "zh": "而且每一个愿意跟孩子好好坐下来谈关键话题的家长，他都会发现，这个过程本身对他自己也是有好处的。建标曾经跟我说过，他有一个朋友，孩子很小，孩子的奶奶过世的时候，小孩子感觉到气氛不对劲，他问说：爸，奶奶怎么了？这时候他的朋友有两个选择：第一个选择是哄他，奶奶出远门了，奶奶去旅游了；第二个选择是他坐下来，认真的，尽可能用孩子能够听得懂的语言，坦诚地跟他解释生死是怎么回事。他这个朋友呢，选择了第二种。而他发现一件事你知道吗？就是谈着谈着的时候，他自己也解脱了。是啊，就像我跟孩子解释的一样啊，其实人生就是这样啊。他自己的心头也放下了。所以不要回避。很多时候你回避的时候，不只是回避那个孩子，你也在回避你自己。你仔细想想是谁不能接受家里不富裕？你为什么要藏着掖着瞒着？因为你觉得这件事情丢脸啊。所以不要回避答案，在给予别人答案的同时，我们自己也在找到答案。",
+        "en": "Moreover, every parent willing to sit down and talk about key topics with their child will find that the process itself benefits them. Jianbiao once told me about a friend whose child was very young. When the child's grandmother passed away, the child sensed something was wrong and asked, 'Dad, what happened to Grandma?' The friend had two choices: the first was to coax him, saying Grandma went on a trip; the second was to sit down and honestly explain, as much as possible in language the child could understand, what life and death are. The friend chose the second. And do you know what he discovered? As they talked, he himself found relief. Yes, just as I explained to the child, life is like that. His own heart was put at ease. So don't avoid. Many times when you avoid, you are not just avoiding the child; you are avoiding yourself. Think carefully: who cannot accept that the family is not well-off? Why do you hide and conceal it? Because you think it's shameful. So don't avoid the answer; while giving others answers, we are also finding answers ourselves."
+      },
+      {
+        "time": "10:31",
+        "zh": "当然，对方会说另外一种，就是他们今天最常讲的，叫做可是我这是在保护孩子，我在保护他们。我在网络上看到一句话，我特别印象深，他说我们中国人的家庭有多拎不清啊，我们中国人的家庭关系最尼玛的一点，就是要做当面拒绝沟通，背后默默奉献，然后把这种一方被瞒在鼓里的情况呢，当作感动。小时候父母不告诉孩子家里穷，哦好感动；长大后孩子对父母报喜不报忧，好感动；小时候父母生病不让孩子知道，好感动；长大后孩子知道父母得绝症，不跟父母讲也好感动。有毛病啊！要穿完这么多的谎言，然后大家都觉得很感动。",
+        "en": "Of course, the opposing side will say something else, which they often say today: 'But I'm protecting the child, I'm protecting them.' I saw a saying online that struck me deeply: how muddled Chinese families are; the most messed-up thing about Chinese family relationships is refusing to communicate face-to-face while silently sacrificing behind the scenes, and then treating the situation where one party is kept in the dark as moving. When parents don't tell children the family is poor, oh how moving; when children grow up and report only good news, how moving; when parents hide illness from children, how moving; when children learn a parent has a terminal illness and don't tell them, also how moving. What's wrong with us! Weaving so many lies and everyone finds it moving."
+      },
+      {
+        "time": "11:26",
+        "zh": "为了这个辩题，我们去请教过一个关系心理学家胡慎之老师。他说其实当父母在对孩子隐瞒家里的状况的时候，他其实就在进入了一个剧本，这个剧本叫做《我爱你》，我为你默默奉献的剧本。在这个剧本里他自我感动，觉得自己特别了不起，我为孩子做出很多。可是，可是，这个行为其实不是爱，甚至不是保护，这种行为其实是一种攻击行为。怎么会是一种攻击行为呢？不是在保护它吗？他说是这样的，当你在对孩子做隐瞒的时候，其实你在传递一个讯息，叫做不接纳、不亲密、不信任。在座各位我们换位思考一下，假如你是一个母亲，今天看到孩子从学校回来身上带着伤，你说：哎，怎么了？没事，妈，没事，伤不关你的事，没事，都没事，真没事，把门关上。请问在这个过程当中，你会因此觉得放心了，没事？你会这样吗？不会。你会不会同时感受到不接纳、不亲密、不信任？如果你会这样感受，那你为什么要对孩子做同样的事呢？这也就是为什么人家还说过一句话，叫做中国的父母一辈子都在等着子女感激，而中国的子女呢，一辈子都在等着父母道歉。",
+        "en": "For this debate, we consulted a relationship psychologist, Teacher Hu Shenzhi. He said that when parents conceal family conditions from their children, they are actually entering a script called 'I Love You,' a script of silent sacrifice for you. In this script, they are moved by themselves, feeling extraordinary, thinking they have done so much for the child. But, but, this behavior is not love, not even protection; it is actually an act of aggression. How can it be aggression? Isn't it protection? He said: when you conceal from your child, you are actually sending a message: non-acceptance, non-intimacy, non-trust. Let's put ourselves in others' shoes: suppose you are a mother, and your child comes home from school with injuries. You say, 'Hey, what happened?' 'Nothing, Mom, nothing. The injury is none of your business. Nothing, all fine, really nothing.' And closes the door. In this process, would you feel relieved and think it's fine? Would you? No. Would you also feel non-acceptance, non-intimacy, non-trust? If you would feel that way, why do the same to your child? That's why people say: Chinese parents spend their whole lives waiting for their children's gratitude, while Chinese children spend their whole lives waiting for their parents' apology."
+      },
+      {
+        "time": "13:05",
+        "zh": "保护是公子。什么样的人才会在家庭里头有安全感？感觉到自己被信任才会有安全感。不是告诉你没问题叫做有安全感。请各位理解一件事，我们这个题目不只是在讨论要不要告诉他不富裕，也是在讨论我们要怎么样重新理解我们的亲子关系。如果今天孩子想要买一个玩具，而家里不富裕，又不能告诉他的时候，你知道很多父母会用什么方法来拒绝吗？第一种叫做你不该想要：妈，我要买玩具。一天到晚就只知道玩，不是才买过吗？你看这叫做你不该有这样的想法。第二种呢，叫做你不够好，不配得到：妈，我要买玩具。考几分啊？还买啊？我看你像个玩具。你看，这叫做你不配得到。可是这两个是不是真正的答案啊？不是的，他配得到，他也该想要。明明答案只是因为我们没钱嘛，对不对？",
+        "en": "Protection is bullshit. What kind of person feels secure in a family? Only when they feel trusted do they feel secure. It's not telling them 'no problem' that gives security. Please understand: this topic is not just about whether to tell them we're not well-off; it's also about how we re-understand our parent-child relationship. If a child wants to buy a toy and the family is not well-off and can't tell them, do you know how many parents refuse? The first type is 'you shouldn't want it': 'Mom, I want to buy a toy.' 'All you think about is playing all day. Didn't we just buy one?' See, this is 'you shouldn't have such thoughts.' The second type is 'you're not good enough, you don't deserve it': 'Mom, I want to buy a toy.' 'What were your grades? Still buying? You look like a toy.' See, this is 'you don't deserve it.' But are these the real answers? No, he deserves it, and he should want it. The real answer is simply that we don't have money, right?"
+      },
+      {
+        "time": "14:17",
+        "zh": "第三种答案，叫做：爸爸我好想买玩具。是啊，我跟你讲，爸爸还想买电吉他呢，对不对？你很想要对不对？对，爸爸那时候也很想要电吉他。我跟你讲，爸爸那时候在橱窗外看这家看半天。来，爸爸陪你一起看这个手办。我跟你讲，爸爸的经验是，手办看久了，感觉就是自己的，挺好的。很实而坦然地告诉他，我身为大人也有自己的窘迫，可是窘迫不丢脸，咱们想办法变得去满足它。当你发觉有欲望不丢脸，你想买玩具，爸爸也有想要的，我们每个人都有想要而得不到的，这是很正常的，不丢脸。这样的时候，亲子叫做同频，你知道吗？同一个频率。对一个家庭而言，最惨的一件事叫做亲子不同频。什么叫做不同频？如果你不告诉他家里不富裕，就会变成叫做孩子认为的正常花费，爸妈心疼，觉得这叫浪费。孩子去看电影，买了个爆米花，爸妈咬咬牙也给你买了，然后呢，甚至我们亲子不能以同样的心情吃完一个爆米花，因为我都觉得好难过好难过，然后你很正常在吃，这是不对的。亲子同频同悲喜。",
+        "en": "The third answer is: 'Dad, I really want to buy a toy.' 'Yeah, let me tell you, Dad also wants to buy an electric guitar, right? You really want it, right? Yeah, Dad wanted an electric guitar back then too. I tell you, Dad stood outside the shop window looking for a long time. Come, Dad will look at this figurine with you. I tell you, Dad's experience is that after looking at a figurine for a long time, it feels like it's yours. Not bad.' Honestly and calmly tell them: as an adult, I also have my own embarrassments, but being embarrassed is not shameful; let's find a way to satisfy it. When you realize having desires is not shameful—you want to buy a toy, Dad also has things he wants—everyone has things they want but can't get; it's normal, not shameful. At such times, parent and child are on the same frequency, you know? The same frequency. For a family, the worst thing is being on different frequencies. What does that mean? If you don't tell them the family is not well-off, then what the child considers normal spending, the parents feel pained and see as waste. The child goes to a movie and buys popcorn; the parents grit their teeth and buy it for you, and then we can't even eat the popcorn with the same mood, because I feel so sad, while you eat normally. That's wrong. Parent and child should share the same frequency and emotions."
+      },
+      {
+        "time": "15:41",
+        "zh": "所以你仔细想想，如果真的一个家庭因为不富裕而造成痛苦的时候，那个痛苦到底是从哪里来的？是因为谎言造成的，是因为不同频造成的，是因为你的回避跟拒绝接纳与亲密造成的。其实仔细想都不是不富裕造成的。",
+        "en": "So think carefully: if a family truly suffers because of not being well-off, where does that pain come from? It comes from lies, from being on different frequencies, from your avoidance and refusal of acceptance and intimacy. Actually, on reflection, it's not caused by being not well-off."
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "关键话题",
+          "en": "Key topics"
+        },
+        "body": "黄执中引用心理学概念，指家庭中难以开口讨论的重要话题，如经济状况、生死、分居等。他强调回避这些话题会阻碍亲子沟通。",
+        "bodyEn": "Huang Chih-Chung references a psychological concept referring to important family topics that are hard to bring up, such as financial status, life and death, separation, etc. He emphasizes that avoiding these topics hinders parent-child communication."
+      },
+      {
+        "term": {
+          "zh": "同频",
+          "en": "Same frequency"
+        },
+        "body": "比喻亲子之间在情感和理解上保持一致，能够共同感受和面对家庭状况。黄执中认为隐瞒会导致亲子不同频，产生隔阂。",
+        "bodyEn": "A metaphor for parent and child being aligned in emotion and understanding, able to feel and face family situations together. Huang argues that concealment leads to different frequencies and creates barriers."
+      },
+      {
+        "term": {
+          "zh": "《贫穷的本质》",
+          "en": "Poor Economics"
+        },
+        "body": "指阿比吉特·班纳吉与埃斯特·迪弗洛所著经济学著作，探讨贫穷的深层原因。黄执中引用其观点说明贫穷思维方式的危害。",
+        "bodyEn": "Refers to the economics book by Abhijit Banerjee and Esther Duflo exploring the deep causes of poverty. Huang cites its view to illustrate the harm of a poverty mindset."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "当面拒绝沟通，背后默默奉献",
+        "en": "Refusing to communicate face-to-face while silently sacrificing behind the scenes",
+        "note": "概括中国家庭中常见的沟通模式，黄执中批评这种模式造成隔阂。",
+        "noteEn": "Summarizes a common communication pattern in Chinese families; Huang criticizes it for creating barriers."
+      },
+      {
+        "zh": "亲情是纯粹的爱",
+        "en": "Family love is pure love",
+        "note": "黄执中认为停止抱怨才能让孩子理解亲情的本质。",
+        "noteEn": "Huang believes that only by stopping complaints can children understand the essence of family love."
+      },
+      {
+        "zh": "中国的父母一辈子都在等着子女感激，而中国的子女呢，一辈子都在等着父母道歉",
+        "en": "Chinese parents spend their whole lives waiting for their children's gratitude, while Chinese children spend their whole lives waiting for their parents' apolo…",
+        "note": "引用流行说法，揭示代际沟通中的期待错位。",
+        "noteEn": "Quotes a popular saying that reveals the mismatch of expectations in intergenerational communication."
+      },
+      {
+        "zh": "亲子同频同悲喜",
+        "en": "Parent and child on the same frequency, sharing joys and sorrows",
+        "note": "强调亲子间情感共鸣的重要性。",
+        "noteEn": "Emphasizes the importance of emotional resonance between parent and child."
+      }
+    ],
+    "takeaways": [
+      "隐瞒家庭经济状况可能造成孩子的亏欠感和亲子隔阂。",
+      "坦诚沟通关键话题有助于建立信任和亲密关系。",
+      "父母应避免将经济压力转化为对孩子的抱怨或攻击。",
+      "培养孩子的安全感比保护他们免受现实冲击更重要。"
+    ],
+    "takeawaysEn": [
+      "Concealing family financial status may create a sense of indebtedness and parent-child barriers.",
+      "Honest communication about key topics helps build trust and intimacy.",
+      "Parents should avoid turning financial pressure into complaints or aggression toward children.",
+      "Fostering a child's sense of security is more important than shielding them from reality."
+    ]
+  },
+  {
+    "slug": "2023-huang-rescue",
+    "year": 2023,
+    "title": {
+      "zh": "博物馆失火，救画还是救猫",
+      "en": "Fire in the Museum: Save the Painting or the Cat?"
+    },
+    "topic": {
+      "zh": "博物馆失火，救画还是救猫",
+      "en": "Fire in the Museum: Save the Painting or the Cat?"
+    },
+    "event": {
+      "zh": "华语辩论赛",
+      "en": "Chinese Debate Competition"
+    },
+    "side": {
+      "zh": "结辩",
+      "en": "Closing Statement"
+    },
+    "speaker": {
+      "zh": "黄执中",
+      "en": "Huang Chih-chung"
+    },
+    "duration": "19:45",
+    "videoUrl": "https://www.bilibili.com/video/BV1sgbyzxECu",
+    "videoLabel": "Bilibili · BV1sgbyzxECu",
+    "summary": "黄执中在结辩中回应对方观点，指出猫并非最弱，画才是最弱且无法呼救。他通过小学课文《背影》的例子说明人的同理心范围与对世界认知的高低相关，认知越高听到的哭声越遥远。他论证救画并非冷血，而是对世界理解层次更高的体现。",
+    "summaryEn": "In his closing statement, Huang Chih-Chung responds to the opposing side, arguing that the cat is not the weakest; the painting is, as it cannot cry for help. Using the example of the elementary school text 'Back View,' he explains that the scope of empathy is related to one's understanding of the world—the higher the understanding, the more distant the cries one can hear. He argues that saving the painting is not cold-blooded but reflects a higher level of understanding of the world.",
+    "tags": [
+      "辩论",
+      "黄执中",
+      "双语",
+      "2023",
+      "博物馆失火",
+      "救画还是救猫"
+    ],
+    "segments": [
+      {
+        "time": "00:00",
+        "zh": "不是因为我冷血，是因为随着你对世界的认识越高，你听到的哭声越遥远。对方告诉我们，这只猫很可怜，这只猫很脆弱，它会发出呼喊跟哀嚎。可是我不知道大家有没有意识到，在今天这个题目里头，猫不是最弱的，那幅画才是最弱的。那幅画不会呼号，那幅画不会求救，那幅画不会移动，那幅画没有办法喊help。",
+        "en": "It's not because I'm cold-blooded, but because the higher your understanding of the world, the more distant the cries you hear. The opposing side tells us that this cat is pitiful, this cat is fragile, it will cry out and wail. But I wonder if everyone realizes that in today's topic, the cat is not the weakest—the painting is the weakest. The painting cannot cry out, the painting cannot ask for help, the painting cannot move, the painting cannot shout 'help.'"
+      },
+      {
+        "time": "00:39",
+        "zh": "对方辩友意识到了，那只猫很可怜。他说万一你是那只猫呢？万一你是那幅画呢？今天这道题，不是猫在面临考验，也不是画在面临考验，这今天这道题考验的是另一个层次的东西，恰恰是对方前面都提过的几个字。他希望为人类的爱尽一份力，他也提到了同理心跟不忍心。我们来聊聊同理心跟不忍心。",
+        "en": "The opposing debater realized that the cat is pitiful. He said, what if you were that cat? What if you were that painting? Today's topic is not about the cat facing a test, nor the painting facing a test; today's topic tests something at another level—precisely the few words the opposing side mentioned earlier. He hopes to contribute to human love, and he also mentioned empathy and compassion. Let's talk about empathy and compassion."
+      },
+      {
+        "time": "01:19",
+        "zh": "各位要了解，人的同理心跟不忍心，它是有范围的。而它范围的大小，跟你对这个世界的认识的高低，很有关系。我们听过一个在学校小学教语文的朋友跟我们分享，他在小学里头教小孩子课文里念到朱自清的那篇著名的文章叫《背影》，里头提到因为父亲是个胖子，当他弯下腰去捡橘子的时候，全部好多同学哈哈大笑，胖子捡橘子。他一开始很错愕，他转念也就懂了，不是这些小孩冷血，是因为他不太年轻了，他不太可能去理解他对这个世界的认识很有限，他没有办法理解到就是那一段背影里面所提到的伤感。所以他们的同理心范围很窄的，不是冷血，是因为他们听不到更遥远的哭声。",
+        "en": "Everyone should understand that human empathy and compassion have a scope. And the size of that scope is closely related to the level of your understanding of the world. We heard a friend who teaches Chinese in an elementary school share with us that when he taught children the famous essay by Zhu Ziqing called 'Back View,' which mentions that because the father was fat, when he bent down to pick up oranges, many classmates laughed out loud—'fat man picking oranges.' He was initially stunned, but then he understood: it's not that these children are cold-blooded, but that they are too young; it's unlikely they can understand—their understanding of the world is very limited. They cannot comprehend the sadness mentioned in that passage of 'Back View.' So their empathy has a narrow scope. It's not cold-bloodedness; it's because they cannot hear more distant cries."
+      },
+      {
+        "time": "02:23",
+        "zh": "同样的道理，这世界上你知道，我们的同情心是跟你这个世界的认知，刚刚说过，相关。亲人的离去你会难过，隔壁村的死活关我屁事，不好意思，关我屁事。对对对，对，你看你们还笑，就是什么听不到遥远的哭声，对不对？而一个人如果能够做到叫人饥几饥，人溺几溺，我说这个人了不起哦，对不对？因为他对这个世界的认识不在周遭而已。",
+        "en": "By the same logic, you know, our compassion is related to our understanding of the world, as just said. You feel sad when a relative passes away, but the life and death of the next village—what does it have to do with me? Sorry, what does it have to do with me? Right, right, right—see, you're still laughing—that's what it means to not hear distant cries, right? And if a person can achieve 'when others are hungry, I am hungry; when others drown, I drown,' I say that person is remarkable, right? Because their understanding of the world is not limited to their surroundings."
+      },
+      {
+        "time": "03:04",
+        "zh": "猫的叫声跟婴儿是很像的，他是很触及心灵的，他挑动的都是人间最本能的反应啊。看到一只猫被烧死，我好难过，光想就不敢想象啊。至于这幅画，啥？八大山人？没听过。人名还山名啊？烧得怎么样呢？不是八个人吗？另外七个再画一幅吗？他没感觉，不是因为他冷血，他听不到遥远的哭声。",
+        "en": "A cat's cry is very similar to a baby's; it touches the soul deeply, stirring the most instinctive human reactions. Seeing a cat burned to death—I feel so sad, I can't even imagine it. As for this painting—what? Badashanren? Never heard of it. Is that a person's name or a mountain's name? How did it burn? Isn't it eight people? Can the other seven paint another one? He feels nothing—not because he's cold-blooded, but because he cannot hear distant cries."
+      },
+      {
+        "time": "03:39",
+        "zh": "今天这道题是一个对我们的考验，猫跟画都是个想象概念，他考验的是你期待自己对这个世界的理解到什么层次。在那一刻你期待你只能听得懂猫叫，看不懂八大山人就去救猫；在那一刻你期待我是看得懂这幅画的价值，我是知道它并不是只是叫我们珍惜生命而已，我看懂这一切我就会去救它。不是因为我冷血，是因为随着你对世界的认识越高，你听到的哭声越遥远。",
+        "en": "Today's topic is a test for us. The cat and the painting are both imagined concepts; it tests what level you expect your understanding of the world to reach. At that moment, if you expect that you can only understand a cat's cry and cannot understand Badashanren, then you save the cat. At that moment, if you expect that I can understand the value of this painting, that I know it's not just about cherishing life—if I understand all this, I will save it. Not because I'm cold-blooded, but because the higher your understanding of the world, the more distant the cries you hear."
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "八大山人",
+          "en": "Badashanren"
+        },
+        "body": "指明末清初画家朱耷，号八大山人，其作品在艺术史上价值极高。此处黄执中用以代表需要较高艺术认知才能理解其价值的画作。",
+        "bodyEn": "Refers to Zhu Da, a painter of the late Ming and early Qing dynasties, also known as Badashanren. His works are highly valued in art history. Huang uses this to represent a painting whose value requires a higher level of artistic understanding to appreciate."
+      },
+      {
+        "term": {
+          "zh": "背影",
+          "en": "Back View"
+        },
+        "body": "朱自清的名篇，描写父亲送别时翻越月台买橘子的场景，情感含蓄深沉。黄执中以此说明小学生因认知有限而无法体会其中的伤感。",
+        "bodyEn": "A famous essay by Zhu Ziqing describing a father buying oranges for his son at a train station, with subtle and deep emotion. Huang uses it to illustrate that elementary school students cannot grasp the sadness due to limited understanding."
+      },
+      {
+        "term": {
+          "zh": "人饥几饥，人溺几溺",
+          "en": "When others are hungry, I am hungry; when others drown, I drown"
+        },
+        "body": "化用自孟子“禹思天下有溺者，由己溺之也；稷思天下有饥者，由己饥之也”，意指对他人苦难的深切共情。黄执中用以说明认知范围超越周遭的人能听到更遥远的哭声。",
+        "bodyEn": "Adapted from Mencius: 'Yu thought that if anyone in the world was drowning, it was as if he himself had drowned them; Ji thought that if anyone was hungry, it was as if he himself had starved them.' It means deep empathy for others' suffering. Huang uses it to show that those whose understanding extends beyond their surroundings can hear more distant cries."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "随着你对世界的认识越高，你听到的哭声越遥远",
+        "en": "The higher your understanding of the world, the more distant the cries you hear",
+        "note": "核心论点，强调认知层次与同理心范围的关系。",
+        "noteEn": "Core argument emphasizing the relationship between cognitive level and the scope of empathy."
+      },
+      {
+        "zh": "猫不是最弱的，那幅画才是最弱的",
+        "en": "The cat is not the weakest; the painting is the weakest",
+        "note": "反转对方关于猫脆弱的论点，指出画无法发声求救。",
+        "noteEn": "Reverses the opponent's argument about the cat's vulnerability by pointing out the painting cannot cry for help."
+      },
+      {
+        "zh": "不是因为这些小孩冷血，是因为他们听不到更遥远的哭声",
+        "en": "Not because these children are cold-blooded, but because they cannot hear more distant cries",
+        "note": "用《背影》例子类比，说明同理心范围与认知相关。",
+        "noteEn": "Uses the 'Back View' example as an analogy to show that the scope of empathy is related to cognition."
+      }
+    ],
+    "takeaways": [
+      "学习如何通过具体例子（如《背影》）来阐释抽象概念（同理心的范围）。",
+      "注意辩论中如何反转对方论点（猫不是最弱，画才是最弱）。",
+      "体会如何用层层递进的方式强化核心观点（认知越高，哭声越遥远）。"
+    ],
+    "takeawaysEn": [
+      "Learn how to use concrete examples (like 'Back View') to illustrate abstract concepts (the scope of empathy).",
+      "Notice how to reverse the opponent's argument (the cat is not the weakest; the painting is).",
+      "Observe how to reinforce the core point through progressive layers (the higher the understanding, the more distant the cries)."
+    ]
+  },
+  {
+    "slug": "2023-huang-terminal",
+    "year": 2023,
+    "title": {
+      "zh": "绝症病人想放弃生命，要不要鼓励",
+      "en": "Should We Encourage Terminally Ill Patients Who Want to Give Up on Life?"
+    },
+    "topic": {
+      "zh": "绝症病人想放弃生命，要不要鼓励",
+      "en": "Whether to encourage terminally ill patients who want to give up their lives"
+    },
+    "event": {
+      "zh": "华语辩论赛",
+      "en": "Chinese Debate Competition"
+    },
+    "side": {
+      "zh": "结辩",
+      "en": "Closing Statement"
+    },
+    "speaker": {
+      "zh": "黄执中",
+      "en": "Huang Chih-chung"
+    },
+    "duration": "19:22",
+    "videoUrl": "https://www.bilibili.com/video/BV1WvzZYkEGb",
+    "videoLabel": "Bilibili · BV1WvzZYkEGb",
+    "summary": "黄执中在结辩中通过医院走访和妻子分娩的亲身经历，指出绝症病人求死多因疼痛而非理性决定，疼痛缓解后常生悔意。他主张鼓励只是提供选项，并非爱的绑架，并批判对方将“思想刚硬”污名化，认为其本质是“信念”，鼓励能帮助病人撑到医学进步带来转机。",
+    "summaryEn": "In his closing statement, Huang Chih-Chung draws on hospital visits and his wife's childbirth experience to argue that terminally ill patients' desire to die often stems from pain rather than rational decision, and they often regret it once pain subsides. He contends that encouragement merely offers an option, not emotional kidnapping, and criticizes the opposing side's stigmatization of 'ideological rigidity,' which he reframes as 'belief.' Encouragement, he argues, can help patients hold on until medical advances bring a turnaround.",
+    "tags": [
+      "辩论",
+      "黄执中",
+      "双语",
+      "2023",
+      "绝症病人想放弃生命",
+      "要不要鼓励"
+    ],
+    "segments": [
+      {
+        "time": "00:00",
+        "zh": "但是当这一阵过去，情况稍微缓解，他们都会含着眼泪跟医生说：还有可能吗？再试试。这就是绝症病人，没有那么坚定的。人性在最后那个时刻就是那么脆弱，就是那么摇摆的。一边就是疼——我疼得受不了了，哪条路能不疼？我走哪条路。死多大个事，只要死了不疼，你就把我管子拔了。可是一旦他没那么疼，他都会跟医生说：再试一下。那是另外一种本能。",
+        "en": "But once the episode passes and the situation eases a bit, they all say to the doctor with tears in their eyes: 'Is there still a chance? Let's try again.' That is the terminally ill—not so resolute. Human nature at that final moment is just that fragile, just that wavering. On one side is pain—I can't bear the pain anymore; which path leads to no pain? I'll take that path. Death is no big deal; as long as dying stops the pain, just pull my tube. But once the pain subsides, they all tell the doctor: 'Let's try again.' That is another instinct."
+      },
+      {
+        "time": "00:30",
+        "zh": "黄执中的本能，哪个人不愿意活下去啊？你老是说人不是中彩票，每一个绝症病人，不好，是说人不是中彩票，每一个绝症病人都希望自己是中彩票的那一个啊。而且我们就那么不相信今天的科技吗？有多少病在五年前是绝症，今天可以治好；有多少病在十年前必死无疑，今天可以。二十年前你跟一个人说了癌症就是宣判死刑，现在有多少癌症早期和中期的病人康复了？",
+        "en": "Huang Chih-Chung's instinct—who doesn't want to live? You keep saying people aren't winning the lottery; every terminally ill patient—no, you say people aren't winning the lottery—every terminally ill patient hopes to be the one who wins the lottery. And are we really that distrustful of today's technology? How many diseases were terminal five years ago and are curable today? How many diseases were certain death ten years ago and are treatable today? Twenty years ago, telling someone they had cancer was a death sentence; now how many early- and mid-stage cancer patients have recovered?"
+      },
+      {
+        "time": "06:07",
+        "zh": "如果五年前的那些病人撑过了这五年，现在是不是有可能救活呢？有没有可能呢？我方的建议是：鼓励他一句，哪怕轻轻的，也许推他往前走了一步，也许推他走了几年，也许就等到了他生命重新绽放的那个春天。谢谢。",
+        "en": "If those patients from five years ago had held on through these five years, might they be saved now? Is it possible? Our suggestion is: give them a word of encouragement, even a gentle one. Perhaps it pushes them forward one step, perhaps a few years, perhaps until the spring when their life blooms again. Thank you."
+      },
+      {
+        "time": "07:23",
+        "zh": "你要知道，一个绝症的患者，他不是第一次听到鼓励。事实上他从得病的第一天开始，他就一直在听到鼓励，他一直都在听到鼓励的话，他是听到今天的。什么样鼓励的话呢？你们都探过病，我们怎么鼓励病人？‘你今天看起来气色好多了’，‘加油，没事的’，‘医生说这个药有效’，‘下周出来了，我们一起去旅游吧’。他听太多了，他听太多了。现在他是绝症，你要知道，对我而言，我不想听这个。我不想听你一直告诉我，你有多舍不得我。我想听的是，你会多么怀念我。我想听的，不是你不断告诉我，我还有什么事情还没做，你可不可以告诉我，我这辈子已经完成了什么？我想听这个。",
+        "en": "You must understand: a terminally ill patient has not heard encouragement for the first time. In fact, from the first day of illness, he has been hearing encouragement constantly, hearing encouraging words all along, right up to today. What kind of encouragement? You've all visited patients—how do we encourage them? 'You look much better today,' 'Hang in there, it's fine,' 'The doctor says this drug works,' 'Next week when you're out, let's go traveling together.' He's heard too much, far too much. Now he's terminally ill. You must know, for me, I don't want to hear this. I don't want to hear you keep telling me how much you can't bear to lose me. What I want to hear is how much you will miss me. What I want to hear is not you constantly telling me what I haven't done yet—can you tell me what I have accomplished in this life? I want to hear that."
+      },
+      {
+        "time": "08:26",
+        "zh": "不要告诉我说没有我你们都不行，告诉我就算我走了你们依然会好好过。不要告诉我说你看孩子还没结婚啊，你怎么忍心走啊，他们没有你不行啊，他们没有你日子怎么过，这个家不能没有你啊。不，请让我安心。宝贝，没事的，人都会死的，不在今天也在某一天，没事的。你要知道，鼓励的话其实是非常带有社交色彩的。一旦你说出了鼓励的话，很多真心话你就说不出来了。我知道你来见我，很有可能这是我们最后一面了。我知道你有很多话想跟我说，可是你说出口的是‘没事的，等出院了，我们再去干嘛干嘛’。可是这句话一出口之后，你原本在心里的话，你就说不出来了。你知道吗？因为你总觉得会再见，这些话堵住了你的嘴，很多话你就不会说。而这些话也堵住了我的嘴，因为你不说那些话，有些话我也不能说。",
+        "en": "Don't tell me that without me you all can't go on; tell me that even if I leave, you will still live well. Don't tell me, 'Look, your child isn't married yet—how can you bear to go? They can't do without you. How will they live without you? This family can't be without you.' No—please let me be at peace. 'Darling, it's fine. Everyone dies, if not today then someday. It's fine.' You must know that words of encouragement are actually very social in nature. Once you say encouraging words, many heartfelt words you can no longer say. I know you came to see me, and very likely this is our last meeting. I know you have many things to say to me, but what you say is, 'It's fine, when you're out of the hospital, we'll go do this and that.' But once those words are out, the words originally in your heart, you can't say them. Do you know? Because you always think there will be a next time, these words block your mouth, and many things you won't say. And these words also block my mouth, because if you don't say those things, some things I can't say either."
+      },
+      {
+        "time": "10:29",
+        "zh": "当你走的时候，我会希望你要自己也知道，这就是我们最后一面。请你把它当成我们最后一面的时候，对我说，趁我还能听，趁我还能回应。有多少人所谓的最后一面，是看到弥留之际的亲人说：‘哇，其实我有很多话……’为什么憋到最后一刻说？你之前说了什么？鼓励的话。怕走的，你懂吗？不要再鼓励我说你要有勇气，你要有勇气。我去的地方不需要勇气，你们才需要勇气。",
+        "en": "When you leave, I hope you will know for yourself that this is our last meeting. Please, when you treat it as our last meeting, say to me—while I can still hear, while I can still respond. How many people's so-called last meeting is seeing a dying relative and saying, 'Wow, actually I have so much to say...' Why hold it until the last moment? What did you say before? Words of encouragement. Afraid of letting go, you understand? Don't encourage me anymore by saying you must have courage, you must have courage. The place I'm going doesn't need courage; you are the ones who need courage."
+      },
+      {
+        "time": "11:20",
+        "zh": "熊浩刚才说，爱是责任，责任无法外加。他坚定地相信，只要没有刚硬，就算离开也是个体面的离开。刚才的每一句话，都是熊浩的刚硬。你要知道人就是这样，人的思维里天生带刚硬。我跟各位报告，他所相信的这一切，难道不是另一种刚硬吗？你的三观，所谓世界观、价值观、善恶观，你的审美，你的口味跟偏好，难道是你出于自行选择的结果吗？没有。我跟各位讲，那就是刚硬，来自于你成长的环境，来自于你过去的经历，一切的逃缩所产生的刚硬。",
+        "en": "Xiong Hao just said love is responsibility, and responsibility cannot be imposed from outside. He firmly believes that as long as there is no rigidity, even leaving is a dignified departure. Every word just now was Xiong Hao's rigidity. You must know that this is how people are—human thinking is innately rigid. Let me tell you, isn't everything he believes another kind of rigidity? Your worldview, your values, your sense of good and evil, your aesthetics, your tastes and preferences—are they the result of your own choice? No. I tell you, that is rigidity, coming from the environment you grew up in, from your past experiences, the rigidity produced by all your evasions."
+      },
+      {
+        "time": "12:04",
+        "zh": "讲个最简单的问题。来，我问一下大家，熊浩跟陈明谁长得帅？觉得陈明长得帅的举手。我没有让你们真举手，我是举例，没这个时间。我说你觉得陈明帅的举手，你会有一群人举手；熊浩帅的举手，会有另一群人举手。来，我问你，你举的那个手的那一刹那是什么原因？就是我觉得他帅嘛，他符合我的审美嘛，对不对？这时候严格而言，你是被你那个审美的刚硬怎么样？所驱动。因为那个审美的标准不是你的选择啊，那不是你能选择的。可能有人觉得陈明帅，是因为我过去看到的丑人实在太多了，一看到陈明觉得这就该帅的。那有人觉得陈明帅，是因为我前两任男友长得跟熊浩一样，吃喝嫖赌，对不对？对于这个长相我已经PTSD了，我已经创伤症候群了，对不对？所以无论如何不能觉得他帅。所以看看陈明这样，觉得是嫖不动了，所以就觉得帅。这是他们的选择吗？不是，这是他们过往经历带来的刚硬。",
+        "en": "Let me ask the simplest question. Come, let me ask everyone: who is more handsome, Xiong Hao or Chen Ming? Raise your hand if you think Chen Ming is handsome. I'm not asking you to actually raise hands—I'm giving an example, no time for that. I say raise your hand if you think Chen Ming is handsome—a group will raise hands; raise if Xiong Hao is handsome—another group will raise hands. Now I ask you: at the moment you raised your hand, what was the reason? 'I just think he's handsome, he fits my aesthetics,' right? At that moment, strictly speaking, you are driven by what? By the rigidity of your aesthetics. Because that standard of beauty is not your choice—it's not something you can choose. Maybe someone thinks Chen Ming is handsome because I've seen too many ugly people in the past, and when I see Chen Ming I think this should be considered handsome. Or someone thinks Chen Ming is handsome because my last two boyfriends looked like Xiong Hao—drinking, whoring, gambling, right? I already have PTSD from that look, I already have trauma syndrome, right? So no matter what, I can't think he's handsome. So looking at Chen Ming like this, I feel he's not worth whoring for, so I think he's handsome. Is that their choice? No, it's the rigidity brought by their past experiences."
+      },
+      {
+        "time": "13:22",
+        "zh": "我跟各位报告，不但我们每个人身上带着刚硬，而且大多时候我们身上的刚硬是闲不察、视而不见、无从选择。你身上在国族的思想下、家族的思想下，你的道德标准从哪里来？绝对不是你选择而来的。你的刚硬不是菜单。所以很妙耶，当你身上带了一堆刚硬的时候，你说：哎呀，那个人可不能打思想刚硬。这就像是一个人，左边刺头龙，右边刺个虎，头发染了五颜六色叼着烟说：哎呦，你看那小妞定个耳洞，我才真是不正经啊，正经女孩哪有人打耳洞的，像话吗？对不对？所以尤其是你的刚硬是无所觉而得到的，人家至少是深刻思考之后，清楚明白其后果而打上的。从某种角度，人家还比你清醒一点。人家的刚硬，好歹是知道了我是打这个刚硬的；你是不知道的。人生不是在刚硬有无之间做选择，是在不同的刚硬当中做选择。",
+        "en": "Let me tell you, not only does each of us carry rigidity, but most of the time our rigidity is unexamined, overlooked, and not chosen. Under national and familial ideology, where do your moral standards come from? Absolutely not from your own choice. Your rigidity is not a menu. So it's funny: when you carry a bunch of rigidity yourself, you say, 'Oh, that person must not be implanted with ideological rigidity.' It's like a person with a dragon tattooed on the left and a tiger on the right, hair dyed in five colors, cigarette in mouth, saying, 'Oh look at that girl with an ear piercing—I'm truly improper. What proper girl gets an ear piercing? Is that acceptable?' Right? Especially when your rigidity is acquired unconsciously, while others at least pierced after deep thought, clearly understanding the consequences. From a certain angle, they are more clear-headed than you. Their rigidity, at least, they know they chose it; you don't. Life is not a choice between having rigidity and not having it; it's a choice among different rigidities."
+      },
+      {
+        "time": "14:29",
+        "zh": "而讲到这里，我要再推到第四层。我要跟大家介绍一个东西，叫命名策略。什么叫命名策略？同一种东西，换了不同的名字，人就会有不同的感受，它会影响听众的判断。就像我举个例子，在座的各位应该听过有个产品叫空气炸锅吧？对不对？来，我跟各位报告，空气炸锅根本就不是炸锅，它的专有的名词叫做对流式恒温烤箱，它是个烤锅，借由空气刷刷刷热空气来把它烤熟的。可是你为什么厂商叫它空气炸锅呢？因为这个不用那么快来，我等一下才给大家的，这个先回去回去。为什么厂商叫它空气炸锅呢？因为这样比较有卖点。你看卖空气烤锅没卖点嘛，卖空气炸锅会有两个效益：第一是人们都喜欢吃炸的，第二个空气能炸具有新鲜感，又满足了人们想吃炸的东西，又可以欺骗自己的那种感受。所以它叫炸锅，可是它事实上是烤锅。",
+        "en": "And speaking of this, I want to push to the fourth layer. I want to introduce something called naming strategy. What is naming strategy? The same thing, given a different name, will make people feel differently; it affects the audience's judgment. For example, everyone here has probably heard of a product called an air fryer, right? Let me tell you, an air fryer is not a fryer at all. Its proper name is convection constant-temperature oven—it's a roasting oven, using air to blow hot air and roast the food. But why do manufacturers call it an air fryer? Because this doesn't need to come so fast—I'll give it to you later, put this back, back. Why do manufacturers call it an air fryer? Because it sells better. Selling an air oven has no selling point; selling an air fryer has two benefits: first, people love fried food; second, 'air can fry' has novelty, satisfying people's desire to eat fried food while deceiving themselves. So it's called a fryer, but it's actually a roasting oven."
+      },
+      {
+        "time": "15:37",
+        "zh": "而这点不是我胡说的。来，现在才该上投影片。你看，因为你对消费者可以胡说八道，你对国家申请产品名称不能胡说八道。你看这个大厂牌，我要找的是大厂牌九样，因为三无响响上他叫能源和炉烤炉都随便他叫。你看他这个叫什么？产品名称叫电烤炉。这个产品名称是必须以你产品实际功能去申请的，他不能乱讲的。后面刮号，他才刮胡他讲空气炸锅，那是他的绰号。这个电烤炉绰号叫空气炸锅。所以来，我跟各位讲，可以了。",
+        "en": "And I'm not making this up. Now it's time for the slide. You see, because you can talk nonsense to consumers, but you cannot talk nonsense when applying for a product name with the state. Look at this big brand—I wanted a big brand, nine samples—because for no-name brands they can call it an energy stove or oven whatever they like. Look at what this one is called: product name 'electric roasting oven.' This product name must be applied based on the actual function of the product; it cannot be arbitrary. In parentheses, they add 'air fryer'—that's its nickname. This electric roasting oven's nickname is air fryer. So, let me tell you, that's enough."
+      },
+      {
+        "time": "16:21",
+        "zh": "今天这个辩题是一个科幻小说家的作品。他在卖什么？他在卖观念。卖观念这种东西，一样，产品的包装要吸引人，因为要标新立异，非标新不足以立异。所以他今天卖了一个东西叫什么？叫做思想刚硬。它创造一个词，听起来好有怎么样？好有科幻感啊，听起来很恐怖。可是我跟你讲，思想刚硬有另外一个名称，这玩意儿叫信念，Believe。再说一次，Believe。没有要你们说，我的意思，信念就一点都不稀奇，就非常的正常。你去查词典，什么叫信念？信念的词典解释叫做：自己认为正确并坚信不疑的观点。这是我们所有人从小最熟悉的东西。",
+        "en": "Today's debate topic is the work of a science fiction writer. What is he selling? He's selling ideas. Selling ideas is the same—the product packaging must be attractive, because it needs to be novel and different; without novelty it cannot be different. So what did he sell today? Something called 'ideological rigidity.' He created a term that sounds so—what? So science-fiction-like, sounds terrifying. But I tell you, ideological rigidity has another name. This thing is called belief—Believe. Again, Believe. I'm not asking you to say it; I mean, belief is nothing rare, it's very normal. Look it up in the dictionary—what is belief? The dictionary definition of belief is: a view one considers correct and firmly holds. This is what all of us have been most familiar with since childhood."
+      },
+      {
+        "time": "17:13",
+        "zh": "你说相爱的情侣该不该打上思想刚硬？哇塞，好恐怖。相爱的情侣该不该对爱有信念？超正常。你说军人该不该打上思想刚硬？好恐怖哦。军人该不该有信念？废话，当然要有信念，信念不强还不行，对不对？你看这是什么？命名策略。这是个命名策略。当然我知道这里有时候会有人问，就像刚才陈明慧问的一样，他说主持人问说，可是这跟一般的信念不一样啊，这个刚硬打上去了之后就不会消失耶。来，我告诉你，这就是优点啊。一个打上去就不会消失的刚硬，翻译成白话叫什么？叫坚定的信念。",
+        "en": "You say, should loving couples be implanted with ideological rigidity? Wow, so terrifying. Should loving couples have belief in love? Totally normal. You say, should soldiers be implanted with ideological rigidity? So terrifying. Should soldiers have belief? Of course they should have belief—weak belief won't even do, right? You see what this is? Naming strategy. This is a naming strategy. Of course I know someone might ask here, like Chen Minghui just asked—he said the host asked, but this is different from ordinary belief; once this rigidity is implanted, it won't disappear. Let me tell you, that's the advantage. A rigidity that won't disappear once implanted—what is that in plain language? It's called firm belief."
+      },
+      {
+        "time": "18:05",
+        "zh": "在日常生活中，不管是军人、警察、医生、老师、伴侣，信念不坚定是缺点，信念坚定的是优点。事实上我们在生活中，我们会花很大的力气，甚至去考核、去评估，看他们的信念有没有被腐蚀。如果他们的信念稍有动摇，我们还要再花大成本，想办法去坚定他们的信念，加强他们的信念。这不是很正常的一件事情吗？怎么一遇到刚硬，你们就慌了手脚，觉得哇塞，这样破坏人世间的美好，太奇怪了。熊浩老师也在学校里头，老师是要有信念的。你不能说这个信念松绑了，人就自由了。没有，我们最害怕给一个松了绑信念的人怎么样？上课。所以请大家了解，看一个辩题很有趣，我们每一个人在辩题当中，我完全同意熊浩前面讲的，我们每一个人在辩题当中，都是对于我们周遭世界的解读。我们今天辩论这么久，讨论是思想刚硬吗？绝对不是。讨论的是什么？讨论的是一个东西，熟悉不过的东西，换了个名词。如果就让你觉得正方难打，你的信念有问题。",
+        "en": "In daily life, whether soldiers, police, doctors, teachers, or partners, weak belief is a flaw, and firm belief is a virtue. In fact, in life we spend great effort, even assess and evaluate, to see whether their belief has been eroded. If their belief wavers slightly, we spend heavily to find ways to firm up their belief, strengthen their belief. Isn't this a very normal thing? How is it that when you encounter 'rigidity,' you panic and think, wow, this destroys the beauty of the world—how strange. Teacher Xiong Hao is also at school; teachers must have belief. You can't say that once this belief is loosened, people become free. No—what we fear most is giving a person with loosened belief... what? A class. So please understand, looking at a debate topic is interesting. Each of us in the debate—I completely agree with what Xiong Hao said earlier—each of us in the debate is interpreting the world around us. We've debated so long today; is the discussion about ideological rigidity? Absolutely not. What is it about? It's about something utterly familiar, given a new name. If that alone makes you think the affirmative is hard to argue, there's something wrong with your belief."
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "思想刚硬",
+          "en": "ideological rigidity"
+        },
+        "body": "黄执中在结辩中将其重新定义为“信念”，指出这是科幻小说家创造的营销词汇，本质是每个人都有的坚定观点。",
+        "bodyEn": "Huang Chih-Chung redefines it as 'belief,' arguing it is a marketing term coined by a science fiction writer and essentially refers to firm convictions everyone holds."
+      },
+      {
+        "term": {
+          "zh": "命名策略",
+          "en": "naming strategy"
+        },
+        "body": "黄执中借用“空气炸锅”实为“电烤炉”的例子，说明同一事物换名会改变人的感受和判断，以此揭示对方对“思想刚硬”的污名化。",
+        "bodyEn": "Huang uses the example of 'air fryer' actually being an 'electric roasting oven' to show that renaming a thing changes perception and judgment, exposing the opposing side's stigmatization of 'ideological rigidity.'"
+      },
+      {
+        "term": {
+          "zh": "中彩票",
+          "en": "winning the lottery"
+        },
+        "body": "比喻绝症病人希望自己成为极少数被治愈的幸运者，黄执中以此论证求生本能和对医学进步的期待。",
+        "bodyEn": "A metaphor for terminally ill patients hoping to be the rare lucky ones cured; Huang uses it to argue for the survival instinct and hope in medical progress."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "人性在最后那个时刻就是那么脆弱，就是那么摇摆的。",
+        "en": "Human nature at that final moment is just that fragile, just that wavering.",
+        "note": "强调绝症病人的决定受疼痛左右，并非坚定理性。",
+        "noteEn": "Emphasizes that terminally ill patients' decisions are swayed by pain, not firm rationality."
+      },
+      {
+        "zh": "鼓励他一句，哪怕轻轻的，也许推他往前走了一步，也许推他走了几年，也许就等到了他生命重新绽放的那个春天。",
+        "en": "Give them a word of encouragement, even a gentle one—perhaps it pushes them forward one step, perhaps a few years,",
+        "note": "用排比和比喻增强感染力，将鼓励视为延续生命的可能。",
+        "noteEn": "Uses parallelism and metaphor to enhance emotional appeal, framing encouragement as a chance to prolong life."
+      },
+      {
+        "zh": "我去的地方不需要勇气，你们才需要勇气。",
+        "en": "The place I'm going doesn't need courage; you are the ones who need courage.",
+        "note": "反转常规安慰话语，指出面对死亡的是留下的人。",
+        "noteEn": "Reverses conventional comforting words, pointing out that it is the living who face death."
+      },
+      {
+        "zh": "人生不是在刚硬有无之间做选择，是在不同的刚硬当中做选择。",
+        "en": "Life is not a choice between having rigidity and not having it; it's a choice among different rigidities.",
+        "note": "核心论点之一，消解对方对“思想刚硬”的绝对否定。",
+        "noteEn": "One of the core arguments, dissolving the opposing side's absolute rejection of 'ideological rigidity.'"
+      }
+    ],
+    "takeaways": [
+      "学习如何用具体案例（如妻子分娩）支撑抽象论点，增强说服力。",
+      "注意结辩中的层次推进：从事实到价值再到元辩论（命名策略）。",
+      "积累反驳技巧：通过重新定义关键词（思想刚硬=信念）扭转局势。"
+    ],
+    "takeawaysEn": [
+      "Learn how to use concrete cases (e.g., wife's childbirth) to support abstract arguments and enhance persuasiveness.",
+      "Note the layered progression in closing statements: from facts to values to meta-debate (naming strategy).",
+      "Accumulate rebuttal techniques: shift the situation by redefining key terms (ideological rigidity = belief)."
+    ]
+  },
+  {
+    "slug": "2023-huang-truth-world",
+    "year": 2023,
+    "title": {
+      "zh": "只有真话没有谎言的世界",
+      "en": "A World Without Lies"
+    },
+    "topic": {
+      "zh": "只有真话没有谎言的世界",
+      "en": "A World Without Lies"
+    },
+    "event": {
+      "zh": "华语辩论赛",
+      "en": "Chinese Debate Competition"
+    },
+    "side": {
+      "zh": "结辩",
+      "en": "Closing Statement"
+    },
+    "speaker": {
+      "zh": "黄执中",
+      "en": "Huang Chih-chung"
+    },
+    "duration": "05:17",
+    "videoUrl": "https://www.bilibili.com/video/BV13o4y157rP",
+    "videoLabel": "Bilibili · BV13o4y157rP",
+    "summary": "黄执中在结辩中反驳对方关于无谎言则无犯罪的观点，指出谎言是犯罪手段而非动机，人性中的嫉妒、愤怒等不会因无谎言而消失。他进一步论证谎言在审美、自我欺骗和希望建构中的积极作用，认为希望是世界上最大的谎言，失去希望的世界比充满罪恶的世界更难以忍受。",
+    "summaryEn": "In his closing statement, Huang Chih-Chung refutes the opposing side's claim that a world without lies would be crime-free, arguing that lies are means, not motives, and that human passions like jealousy and anger persist. He further contends that lies play a positive role in aesthetics, self-deception, and the construction of hope, concluding that hope is the greatest lie and a world without hope is more unbearable than a sinful one.",
+    "tags": [
+      "辩论",
+      "黄执中",
+      "双语",
+      "2023"
+    ],
+    "segments": [
+      {
+        "time": "00:00",
+        "zh": "你可以在充满罪恶的世间中活，可是你没有办法在失去希望的世间中哪怕多活一天。希望是什么？希望是世界上最大的谎言。好，我们先来聊全场一直对方很在意的一件事情：犯罪。没有谎言恐怕就会没有犯罪。可是请大家了解一件事：谎言是犯罪的手段，谎言不是犯罪的动机。",
+        "en": "You can live in a world full of sin, but you cannot live even one more day in a world devoid of hope. What is hope? Hope is the greatest lie in the world. Let's first discuss something the opposing side has been fixated on: crime. Without lies, perhaps there would be no crime. But please understand one thing: lies are the means of crime, not the motive."
+      },
+      {
+        "time": "00:29",
+        "zh": "一个没有谎言的世界里，人跟人会不会有差距？还是会有差距。会不会有匮乏？匮乏不是没有谎言就可以消失的。会不会有嫉妒？人会不会愤怒？会不会有仇恨？这些都是消除不了的。的确我承认，在不能说谎了之后，巧取难，那可是没有办法。人要达成欲望、发泄仇恨、消弥嫉妒，不能巧取那就豪夺。",
+        "en": "In a world without lies, will there still be gaps between people? There will still be gaps. Will there be scarcity? Scarcity won't disappear just because there are no lies. Will there be jealousy? Will people get angry? Will there be hatred? These cannot be eliminated. I admit that when lying is impossible, trickery becomes difficult, but there's no way around it. To fulfill desires, vent hatred, or dissolve jealousy, if you can't use trickery, you'll resort to force."
+      },
+      {
+        "time": "01:04",
+        "zh": "我当然很难想象，说哎呀都不能说谎了，人还能怎么犯罪？我们之所以不能想象，是因为我们一直生活在一个有谎言的世界里，所以更新的、更不一样的犯罪形式，我们现在本来就想象不出来。可是我对人类非常有信心，我认为罪恶永远会自行找到出路。你只要仍然会愤怒、仍然会嫉妒、仍然想要不属于你的东西，不能说谎，你一定能够想到方法去得到。",
+        "en": "Of course it's hard for me to imagine—oh, if no one can lie, how else could people commit crimes? The reason we can't imagine is that we've always lived in a world with lies, so newer, different forms of crime are beyond our current imagination. But I have great confidence in humanity: I believe sin will always find its own way out. As long as you still get angry, still feel jealous, still want things that don't belong to you, even without lies, you will surely find a way to get them."
+      },
+      {
+        "time": "01:37",
+        "zh": "再来，对方说我们在讲犯罪啊，你们在讲批图、在讲小说。不，你知道我们在讲什么吗？我们在讲美。我问你，批图是不是撒谎？对方说是。其实不只是批图，拍照的时候取景其实也是撒谎。不同的取景就是对现实的某些挑选。我可以把一个大厅拍起来很广大，可以把一个男的拍起来比较高，侧个脸让女朋友看起来脸小一点，这都是取景。可不可以剪辑？你拍一部电影几十个小时，播放出来挑选觉得好的部分结在一起，上瘾的时候120分钟，这些都是某种程度的说谎，这都是每一种程度的美化。",
+        "en": "Next, the opposing side says we're talking about crime, while you're talking about photo editing and novels. No—do you know what we're talking about? We're talking about beauty. I ask you: is photo editing lying? The opposing side says yes. Actually, it's not just photo editing; framing a shot is also lying. Different framing is a selection of reality. I can make a hall look vast, make a man look taller, turn his face to make his girlfriend's face look smaller—all this is framing. What about editing? You shoot a film for dozens of hours, then select the good parts and piece them together, making it 120 minutes when it's released. These are all forms of lying to some degree, all forms of beautification to some degree."
+      },
+      {
+        "time": "02:36",
+        "zh": "他说没有什么了不起。来，我跟各位报告：这世界上罪恶从来不会消失，你我都要习惯与罪恶共处。可是就算它是个罪恶的世界，它好歹得是个漂亮的世界。你懂吗？它好歹得是个漂亮的世界。我们生活在今天，你们现在坐在这个场上，全世界每一刻都有偷窃、性骚扰，都有人在殴打老婆，在这个霸凌同学，没有人能够消除他们。我不认为没有了谎言，这些东西都会消失。可是能说谎、能选择、能对真相进行筛选，它让我们认为活下来这件事情保持信心。",
+        "en": "He says it's no big deal. Let me report to you all: sin in this world will never disappear; you and I must learn to coexist with sin. But even if it's a sinful world, at least it should be a beautiful world. You understand? At least it should be a beautiful world. We live today—you sitting here in this venue—every moment around the world there is theft, sexual harassment, someone beating his wife, bullying classmates here; no one can eliminate these. I don't think they'll disappear without lies. But being able to lie, to choose, to filter the truth—it keeps us confident in the idea of survival."
+      },
+      {
+        "time": "03:23",
+        "zh": "你们为什么还觉得这辈子值得活？是因为你在你眼前所能接受的现实当中，挑选了你认为值得的部分。你懂吧？如果让你看尽这个世间所有丑恶的部分，你会想要跳楼；如果让你挑选你觉得值得奋斗的部分，你会觉得我要改进。而大多数人都在中间挑一半挑一半，你选择出构筑你想要的世界。在这个场子里面的几百个人的脑袋里，你们的世界编辑的结果都是你挑选的结果，都是你选择看什么跟不看什么的结果。你挑选了一个让你拥有求生意志的世界，懂吗？你并不是什么都接收的。",
+        "en": "Why do you still feel this life is worth living? Because from the reality before you that you can accept, you've selected the parts you deem worthwhile. You understand? If you were made to see all the ugly parts of this world, you'd want to jump off a building; if you were to pick the parts you think are worth striving for, you'd feel you want to improve. Most people pick half and half in between, and you choose to construct the world you want. In the minds of the hundreds of people in this venue, the edited result of your world is the result of your selections, the result of your choosing what to see and what not to see. You've chosen a world that gives you the will to survive, understand? You don't accept everything."
+      },
+      {
+        "time": "04:11",
+        "zh": "人最擅长的是什么你知道吗？骗自己。什么叫做自我感觉良好？什么叫做自我感觉良好？你们在座的每一个人都觉得自己这辈子还有点机会，我还有点旧，我还可以再抢救一下。即便我现在数学不好，学校没考好也找不到对象，我认为我人生还有希望。你那些希望从哪里来的？因为在你挑选的那些片段当中，你选择了能够让你今天晚上睡得着觉的片段，能让你能活。",
+        "en": "Do you know what people are best at? Lying to themselves. What does 'feeling good about oneself' mean? What does it mean? Every one of you sitting here feels you still have a chance in this life—I still have some old stuff, I can still be saved. Even if my math is bad now, I didn't do well in school, and I can't find a partner, I believe my life still has hope. Where does that hope come from? Because among the fragments you've selected, you chose the ones that let you sleep at night, that let you live."
+      },
+      {
+        "time": "04:46",
+        "zh": "你可以在充满罪恶的世间中活，可是你没有办法在失去希望的世间中哪怕多活一天。希望是什么？希望是世界上最大的谎言。你懂吧？那是我们最擅长的部分。你说当我讲人皆生而平等，对方一直都觉得这不是谎言，这不是谎言。是的，因为我们从来没有意识到这是个谎言，它没有真的发生过。时间到。",
+        "en": "You can live in a world full of sin, but you cannot live even one more day in a world devoid of hope. What is hope? Hope is the greatest lie in the world. You understand? That's what we're best at. You say, when I say all men are created equal, the opposing side keeps thinking it's not a lie, it's not a lie. Yes, because we've never realized it is a lie—it has never really happened. Time's up."
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "巧取豪夺",
+          "en": "trickery vs. force"
+        },
+        "body": "黄执中拆解“巧取豪夺”为“巧取”与“豪夺”，论证谎言只是犯罪手段之一，消除谎言后犯罪动机会转向暴力。",
+        "bodyEn": "Huang Chih-Chung breaks down the idiom 'qiao qu hao duo' (trickery and force) into 'trickery' and 'force,' arguing that lies are merely one means of crime; eliminating lies would redirect criminal motives toward violence."
+      },
+      {
+        "term": {
+          "zh": "批图",
+          "en": "photo editing"
+        },
+        "body": "指用软件修图。黄执中以此为例，将“撒谎”扩展至审美选择，论证谎言在美化世界中的作用。",
+        "bodyEn": "Refers to photo editing with software. Huang uses it as an example to extend 'lying' to aesthetic selection, arguing for the role of lies in beautifying the world."
+      },
+      {
+        "term": {
+          "zh": "人皆生而平等",
+          "en": "all men are created equal"
+        },
+        "body": "引自《独立宣言》。黄执中以此说明某些理想本身从未完全实现，因而在某种意义上也是“谎言”，但正是这种谎言支撑希望。",
+        "bodyEn": "Quoted from the Declaration of Independence. Huang uses it to illustrate that certain ideals have never been fully realized and are thus in a sense 'lies,' yet such lies sustain hope."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "希望是世界上最大的谎言",
+        "en": "Hope is the greatest lie in the world",
+        "note": "核心论点，将希望定义为谎言，反转对方立场。",
+        "noteEn": "Core argument, defining hope as a lie to reverse the opposing stance."
+      },
+      {
+        "zh": "谎言是犯罪的手段，谎言不是犯罪的动机",
+        "en": "Lies are the means of crime, not the motive",
+        "note": "直接反驳对方“无谎言则无犯罪”的因果链。",
+        "noteEn": "Directly refutes the opposing side's causal chain that no lies means no crime."
+      },
+      {
+        "zh": "它好歹得是个漂亮的世界",
+        "en": "At least it should be a beautiful world",
+        "note": "强调谎言在审美层面的积极价值。",
+        "noteEn": "Emphasizes the positive value of lies at the aesthetic level."
+      },
+      {
+        "zh": "人最擅长的是什么你知道吗？骗自己",
+        "en": "Do you know what people are best at? Lying to themselves",
+        "note": "将谎言内化为自我欺骗，论证其生存必要性。",
+        "noteEn": "Internalizes lying as self-deception, arguing its necessity for survival."
+      }
+    ],
+    "takeaways": [
+      "学习如何拆解对方因果链：区分手段与动机。",
+      "注意黄执中如何将具体例子（批图、取景）上升为价值论证（美、希望）。",
+      "体会结辩中反复呼告“你懂吗”的现场感染力与逻辑推进。"
+    ],
+    "takeawaysEn": [
+      "Learn how to dismantle the opponent's causal chain by distinguishing means from motive.",
+      "Observe how Huang elevates concrete examples (photo editing, framing) to value arguments (beauty, hope).",
+      "Appreciate the rhetorical force and logical progression of repeated appeals like 'you understand?' in a closing statement."
+    ]
+  },
+  {
+    "slug": "2023-huang-ubiquitous",
+    "year": 2023,
+    "title": {
+      "zh": "辩论无处不在",
+      "en": "Debate Is Everywhere"
+    },
+    "topic": {
+      "zh": "辩论的日常价值：从犹豫不决到问题分析",
+      "en": "The Everyday Value of Debate: From Indecision to Problem Analysis"
+    },
+    "event": {
+      "zh": "我是演说家",
+      "en": "I Am a Speaker"
+    },
+    "side": {
+      "zh": "演讲",
+      "en": "Speech"
+    },
+    "speaker": {
+      "zh": "黄执中",
+      "en": "Huang Chih-chung"
+    },
+    "duration": "05:19",
+    "videoUrl": "https://www.bilibili.com/video/BV1dt411Z7Ek",
+    "videoLabel": "Bilibili · BV1dt411Z7Ek",
+    "summary": "黄执中通过犹豫不决的漫画场景和衣服、男朋友的提问实验，说明问题不是客观存在而是期待与现实的落差，辩论是分析问题的思维方式，能帮人想得更清楚，即使人生许多问题没有答案。",
+    "summaryEn": "Huang Chih-Chung uses the comic scene of indecision and questioning experiments about clothes and boyfriends to show that problems are not objective entities but gaps between expectation and reality. Debate is a way of thinking that helps people think more clearly, even when many of life's problems have no answers.",
+    "tags": [
+      "辩论",
+      "黄执中",
+      "双语",
+      "2023",
+      "辩论的日常价值",
+      "从犹豫不决到问题分析"
+    ],
+    "segments": [
+      {
+        "time": "00:00",
+        "zh": "辩论对我有什么好处？如果我并没有特别想要跟人发生冲突，我也不想在唇枪舌剑当中获得什么了不起的优势，我有必要学辩论吗？辩论对我有帮助吗？基本上像这样的问题我能理解。我举个例子，大家都有过犹豫不决的经验吧？大家都知道什么叫做举棋不定吧？你对一件事情举棋不定、左右为难的时候，你是怎么样？你的状况是怎么样？看过漫画跟卡通里头他怎么表现的？这边一个小天使，这边一个小恶魔，小天使说做这个做这个做这个，小恶魔说不要做不要做不要做，OK，然后你在中间左右为难。这个就是一个最典型的辩论。",
+        "en": "What good does debate do for me? If I don't particularly want to get into conflicts with people, and I don't want to gain some remarkable advantage in a war of words, do I need to learn debate? Does debate help me? I can understand questions like this. Let me give an example. Everyone has had the experience of being indecisive, right? Everyone knows what it means to be hesitant, right? When you're hesitant and torn about something, what are you like? What's your situation? How do they show it in comics and cartoons? Here's a little angel, and here's a little demon. The angel says do this, do this, do this. The demon says don't do it, don't do it, don't do it. OK, and you're torn in the middle. This is the most typical debate."
+      },
+      {
+        "time": "00:43",
+        "zh": "而这个过程当中，请问口若悬河重不重要？不重要。是不是一定要唇枪舌剑也不重要。我们常常讲问题，什么叫做问题？你说问题还不简单？问题就是出毛病了吗？这不叫问题。问题是一个人期待跟现实之间的落差。比如说在座的各位，如果我问你们，你现在身上穿的这件衣服有没有问题？你看一看你可能会说，没问题啊，好端端的。是，可是如果我换一种方式，我问，你觉得你现在穿的这件衣服，是你所能想象最好的衣服吗？你可能就不会答事了，对不对？",
+        "en": "In this process, is eloquence important? No, it's not. Is it necessary to have a war of words? Also not important. We often talk about problems. What is a problem? You might say, isn't it simple? A problem is when something goes wrong, right? That's not what a problem is. A problem is the gap between a person's expectations and reality. For example, if I ask you here, does the clothes you're wearing right now have any problems? You look and might say, no problem, it's perfectly fine. Yes, but if I ask in another way: do you think the clothes you're wearing are the best clothes you can imagine? You might not be so sure, right?"
+      },
+      {
+        "time": "01:26",
+        "zh": "或许你会觉得也许质料可以再好一点，也许剪裁可以再合身一点，也许款式可以再满意一点，甚至也许价格可以再便宜一点。因为到处都是问题。为什么你会前面的时候你会回答没有问题呢？原因在于我第一次问大家的时候，你没有额外的期待。可是当我在问，这是你所能想象最好的衣服的时候，你的期待整个起来了，你回头看自己的衣服就会觉得到处都不满意。而且老实说我是比较客气所以我才问衣服。你知道比较伤感情的是问一个女孩，你觉得你的男朋友有没有问题？都没问题很好。他是你所能想象到最好的男朋友吗？就这个意思。",
+        "en": "Maybe you'd think the material could be a bit better, the cut could fit better, the style could be more satisfying, or even the price could be cheaper. Because there are problems everywhere. Why did you answer 'no problem' earlier? The reason is that when I first asked, you had no extra expectations. But when I ask, 'Is this the best clothes you can imagine?' your expectations rise entirely, and when you look back at your clothes, you feel dissatisfied everywhere. And honestly, I was being polite, which is why I asked about clothes. You know what's more hurtful is asking a girl, 'Do you think your boyfriend has any problems?' 'No problem, he's great.' 'Is he the best boyfriend you can imagine?' That's the meaning."
+      },
+      {
+        "time": "02:12",
+        "zh": "所以各位懂吗？所谓问题不是一个客观存在的事物，它是一个可以被人创造的。我们常常会听到老师跟他的学生说，你是个问题学生，王小明你有问题。当他说这句话的时候，他真正要表达的意思是什么？王小明你的表现我都满意？你的行为没有达到我的标准，你的态度我不接受。也就是当他说这句话的时候，他其实说的都是我我我。那是王小明的现实跟你自己心中的期待的落差。",
+        "en": "So do you understand? A so-called problem is not an objectively existing thing; it can be created by people. We often hear teachers say to students, 'You are a problem student. Wang Xiaoming, you have problems.' When he says this, what does he really mean? 'Wang Xiaoming, I'm satisfied with your performance? Your behavior hasn't met my standards, your attitude is unacceptable to me.' That is, when he says this, he's actually saying 'I, I, I.' It's the gap between Wang Xiaoming's reality and your own expectations."
+      },
+      {
+        "time": "02:52",
+        "zh": "辩论是一套分析问题的思维方式。我们在学辩论的过程当中，并不是只想要透过辩论找到答案，因为坦白说人生太多的问题本质上是没有答案的。可是辩论有什么好处呢？它可以帮助你想得更清楚。而事实上大多数的时候，遇到人生的困难，只要想得够清楚，那其实就够了。",
+        "en": "Debate is a way of thinking for analyzing problems. In the process of learning debate, we don't just want to find answers through debate, because frankly, many problems in life essentially have no answers. But what's the benefit of debate? It can help you think more clearly. And in fact, most of the time, when encountering life's difficulties, as long as you think clearly enough, that's actually enough."
+      },
+      {
+        "time": "03:20",
+        "zh": "在这样的舞台上，我必须要客观地讲，今天你讲这一番理论，我必须要特别专注地去听。如果错过某一个环节的话，我真的后边就可能会有点糊涂。因为你要知道我是一个非常抗拒别人跟我讲道理、分析一个事的人。而到目前为止，在我是演说家的舞台上，你是唯一的一个只跟我讲了一个道理、一个理论体系，但我居然没有排斥。但我不知道你愿不愿意在你的理论体系内加入一些其他的元素？这个我们可以探讨跟切磋。所以我拍下了这个按钮。这是我刚才想法。谢谢。",
+        "en": "On this stage, I must say objectively, today you presented this theory, and I had to listen with special focus. If I missed a certain part, I might really get a bit confused later. Because you should know that I am someone who strongly resists others lecturing me or analyzing things for me. And so far, on the stage of I Am a Speaker, you are the only one who has told me just one principle, one theoretical system, and yet I didn't resist. But I don't know if you're willing to add some other elements to your theoretical system? We can discuss and exchange ideas. So I pressed this button. That was my thought just now. Thank you."
+      },
+      {
+        "time": "04:11",
+        "zh": "之中，我非常非常的喜欢你。我喜欢你对事物有不同角度的探讨跟研究。我不是一个粗色的变手，而且我今天坐在这个位置上，我只有一次爆灯的机会。我爆完灯之后我就下面没有机会了。你准备拿爆灯的权利来向他表示出来，他对你有多么的重视。他是一个辩论高手，他永远都是逆向思维的。我这么说好了，我能够了解佳玲老师您的意思。可是如果我说，我是因为您爆灯，我就一定会选你，反正对您太不好。没错。所以我要说的是，其实我在这边之前，我如果四个老师要我选的话，其实我本来就是想要选你。只是因为你是大X老师，那就代表了。嘉玲你小心啊。嘉玲你小心啊。",
+        "en": "Among them, I really, really like you. I like how you explore and study things from different angles. I'm not a rough debater, and sitting in this position today, I only have one chance to hit the button. After I hit it, I won't have another chance. You're ready to use the right to hit the button to show him how much you value him. He is a debate expert, always thinking in reverse. Let me put it this way: I can understand what Teacher Jialing means. But if I said that because you hit the button, I would definitely choose you, that would actually be too unfair to you. Exactly. So what I want to say is, actually, before I came here, if I had to choose among the four teachers, I originally wanted to choose you. Just because you are Teacher Da X, that represents... Jialing, be careful. Jialing, be careful."
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "小天使与小恶魔",
+          "en": "Little Angel and Little Demon"
+        },
+        "body": "西方漫画和卡通中表现内心挣扎的经典意象，代表相互冲突的念头。黄执中用它说明辩论的本质是内心不同声音的交锋，而非外在的唇枪舌剑。",
+        "bodyEn": "A classic image in Western comics and cartoons representing inner conflict, symbolizing conflicting thoughts. Huang uses it to illustrate that debate is essentially a clash of inner voices, not an external war of words."
+      },
+      {
+        "term": {
+          "zh": "问题学生",
+          "en": "Problem Student"
+        },
+        "body": "老师常用来标签行为不符合标准的学生。黄执中借此揭示“问题”一词背后隐藏的期待落差：所谓问题，其实是说话者自己的标准与现实之间的差距。",
+        "bodyEn": "A label teachers often use for students whose behavior doesn't meet standards. Huang uses it to reveal the hidden gap of expectations behind the word 'problem': a so-called problem is actually the gap between the speaker's own standards and reality."
+      },
+      {
+        "term": {
+          "zh": "爆灯",
+          "en": "Hit the Button"
+        },
+        "body": "节目环节中导师按下按钮表示选择或支持选手，通常每人只有一次机会。此处乐嘉用爆灯表达对黄执中的高度认可。",
+        "bodyEn": "In the show, mentors press a button to select or support a contestant, usually with only one chance per person. Here, Le Jia uses hitting the button to express high recognition of Huang Chih-Chung."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "问题是一个人期待跟现实之间的落差",
+        "en": "A problem is the gap between a person's expectations and reality",
+        "note": "核心定义句，将“问题”从客观故障重新定义为主观期待落差，是整段演讲的论证基石。",
+        "noteEn": "The core definition sentence redefines 'problem' from an objective malfunction to a subjective gap in expectations, serving as the argumentative foundation of the entire speech."
+      },
+      {
+        "zh": "辩论是一套分析问题的思维方式",
+        "en": "Debate is a way of thinking for analyzing problems",
+        "note": "点明辩论的工具性价值，回应开场“辩论对我有什么好处”的疑问。",
+        "noteEn": "Clarifies the instrumental value of debate, answering the opening question 'What good does debate do for me?'"
+      },
+      {
+        "zh": "只要想得够清楚，那其实就够了",
+        "en": "As long as you think clearly enough, that's actually enough",
+        "note": "强调辩论的终极目的不是找答案，而是理清思路，带有务实而温和的劝服力。",
+        "noteEn": "Emphasizes that the ultimate goal of debate is not to find answers but to clarify thinking, carrying a pragmatic and gentle persuasive force."
+      },
+      {
+        "zh": "他永远都是逆向思维的",
+        "en": "He always thinks in reverse",
+        "note": "乐嘉对黄执中辩论风格的概括，突出其反常识、反直觉的论证特点。",
+        "noteEn": "Le Jia's summary of Huang's debating style, highlighting his counter-intuitive and anti-common-sense argumentation."
+      }
+    ],
+    "takeaways": [
+      "辩论的核心不是口才或冲突，而是分析问题的思维方式。",
+      "“问题”往往不是客观故障，而是期待与现实的落差，学会识别期待就能更清楚地看问题。",
+      "学习辩论可以帮助人想得更清楚，即使面对没有答案的人生难题。"
+    ],
+    "takeawaysEn": [
+      "The core of debate is not eloquence or conflict, but a way of thinking for analyzing problems.",
+      "'Problems' are often not objective malfunctions but gaps between expectations and reality; learning to identify expectations helps one see problems more clearly.",
+      "Learning debate helps people think more clearly, even when facing life's unanswerable questions."
+    ]
+  },
+  {
+    "slug": "2023-huang-young",
+    "year": 2023,
+    "title": {
+      "zh": "在座各位还是太年轻",
+      "en": "You Are Still Too Young"
+    },
+    "topic": {
+      "zh": "钱能否买到一切",
+      "en": "Can Money Buy Everything?"
+    },
+    "event": {
+      "zh": "演讲",
+      "en": "Speech"
+    },
+    "side": {
+      "zh": "演讲",
+      "en": "Speech"
+    },
+    "speaker": {
+      "zh": "黄执中",
+      "en": "Huang Chih-chung"
+    },
+    "duration": "03:02",
+    "videoUrl": "https://www.bilibili.com/video/BV1Po1BzmEwg",
+    "videoLabel": "Bilibili · BV1Po1BzmEwg",
+    "summary": "黄执中通过生活细节论证物质基础决定上层建筑，指出人们否认被钱收买却忽视背后物质力量，并引用老子、佛教说明精神高贵可能源于物质匮乏，最终引发对金钱与生存空间的反思。",
+    "summaryEn": "Huang Chih-Chung argues through everyday details that economic foundation determines the superstructure. He points out that people deny being bought by money yet overlook the material forces behind, cites Laozi and Buddhism to suggest spiritual nobility may stem from material scarcity, and ultimately prompts reflection on money and survival space.",
+    "tags": [
+      "辩论",
+      "黄执中",
+      "双语",
+      "2023",
+      "钱能否买到一切"
+    ],
+    "segments": [
+      {
+        "time": "00:00",
+        "zh": "句句不识钱，字字都是钱。经济基础决定上层建筑这句话，适配度居然如此广泛。没有一个女生会说我爱上这个男的是为他的钱，我都是爱上他个性大方。为什么个性大方？我爱上的是这个男的见多识广。是啊，他去过欧洲啊。我爱上的是这个男的愿意照顾我。他拿什么照顾你？当别人说不好意思喝热水的时候，不好意思，我的男朋友从欧洲买的机票来，到我门口给热水。",
+        "en": "Every sentence seems to know nothing of money, yet every word is about money. The saying 'the economic base determines the superstructure' turns out to be so widely applicable. No girl would say she loves a man for his money; she loves his generosity. Why generosity? She loves that he is well-informed—yes, he's been to Europe. She loves that he is willing to take care of her. But with what does he take care of you? When others say 'sorry, just drink hot water,' she says, 'Sorry, my boyfriend bought a ticket from Europe, came to my door to give me hot water.'"
+      },
+      {
+        "time": "00:24",
+        "zh": "没有人会承认我是直接被钱买的，可是我告诉你，买你的那一切背后都是钱。",
+        "en": "No one admits to being directly bought by money, but I tell you, everything that buys you is money behind it."
+      },
+      {
+        "time": "00:45",
+        "zh": "你们刚刚讲了很多东西，你说感觉没有钱，那是因为你忘记钱在背后。当别人说不好意思喝热水的时候，不好意思，我的男朋友从欧洲买了机票来，到我门口给热水，或者是直接把我接到欧洲去。你的照顾脱离了物质，只有晚上打电话跟你说多喝热水，女的就会说你那什么直男癌。我再说一次，没有人会承认我是直接被钱买的，可是我告诉你，买你的那一切背后都是钱。你以为的无瑕之物，其背后恰恰是由物质堆砌出来的。",
+        "en": "You just said a lot of things, saying you feel there's no money—that's because you forget money is behind it. When others say 'sorry, just drink hot water,' she says, 'Sorry, my boyfriend bought a ticket from Europe, came to my door to give me hot water, or directly took me to Europe.' Your care divorced from materiality is just a phone call at night telling her to drink hot water; the girl would call you a sexist jerk. I say again, no one admits to being directly bought by money, but I tell you, everything that buys you is money behind it. The flawless things you imagine are precisely built on materiality."
+      },
+      {
+        "time": "01:14",
+        "zh": "谈到逍遥这种冲向概念更是聚集奸选。你看你说真正的逍遥是很神秘的，一个人居然沉着风他妈能飞，他都不是真逍遥，没人拥有啊，你懂吗？所以我跟你讲，你们讲的那些老子啊，佛教有个特色，他们都穷人，穷人仇富。他们很多的世界上的东西他得不到，他幻想出一种境界叫做没人能得到。",
+        "en": "When it comes to concepts like 'free wandering,' it's even more revealing. You say true free wandering is mysterious—a person riding the wind, flying—that's not true free wandering, no one possesses it, you know? So I tell you, those Laozi and Buddhism you talk about have a characteristic: they were poor, and the poor resent the rich. They couldn't get many things in the world, so they imagined a realm that no one can attain."
+      },
+      {
+        "time": "01:38",
+        "zh": "所以有了物质基础变定，人心才会更加宽厚，损失可以坦然接受，帮助可以大方其余。坏掉的手机会说再买一个就好，需要阶级的困难也能大手一会。比如说你在一个救人一命的时候，说不好意思，我爸要开刀，缺二十万，我为什么不能够救他？不是因为我没这个心，我没这个钱。就算我有这个钱，如果我只有二十万，我舍不得；可是如果我有二十亿，我舍得。反之生活拮据会使人的心胸变得狭隘，因为自己的生活已然一地鸡毛，拿了多余的宽厚去反补世界。",
+        "en": "So with a material foundation, people become more generous; losses can be accepted calmly, help can be given freely. A broken phone—just buy another; a difficult situation—can be handled with a wave of the hand. For example, when saving a life, someone says, 'Sorry, my dad needs surgery, short of 200,000, why can't I save him?' Not because I lack the heart, but I lack the money. Even if I had the money, if I only had 200,000, I'd be reluctant; but if I had 2 billion, I'd be willing. Conversely, a tight life makes people narrow-minded, because their own life is already a mess, and they have no extra generosity to give back to the world."
+      },
+      {
+        "time": "02:06",
+        "zh": "黄执中是在一步一步的逼大家承认，你所以为的精神高贵，可能是因为你还没有经历过物质匮乏对底线的挤压。你们之所以一直讲，说没有钱没有钱，钱买不到，因为你太年轻，你看不到在一切高尚事物背后的物质力量。你不了解一旦缺乏这些你习以为常的物质力量，所有的高尚都会崩塌。",
+        "en": "Huang Chih-Chung is step by step forcing everyone to admit that the spiritual nobility you imagine may be because you haven't experienced how material scarcity squeezes the bottom line. The reason you keep saying 'no money, no money, money can't buy' is that you are too young; you can't see the material forces behind all noble things. You don't understand that once these material forces you take for granted are lacking, all nobility will collapse."
+      },
+      {
+        "time": "02:27",
+        "zh": "钱不是万能的，但足够多的钱能买到你想要的99%，包括你以为买不到的东西。但更深的是这场辩论之后，听众对观点的延伸。按照正方的逻辑等，如果钱能买到的东西越多，就意味着普通人的生存空间越逼色。世界90%的财富赚在1%的人手里，如果公司可以买走你的下班时，建议的朋友圈你的隐私，甚至你的价值观，那么当所有东西都可以拿来售卖，表面看起来这应该是我们最值钱的时刻，实际上却是我们最不值钱的时刻。当思考跳脱于具体的事物之外时，这场辩论便不再只是辩题，而是对现实的一次扣问。",
+        "en": "Money isn't omnipotent, but enough money can buy 99% of what you want, including things you think can't be bought. But deeper is the audience's extension of the argument after this debate. According to the affirmative logic, the more money can buy, the more the survival space of ordinary people is squeezed. 90% of the world's wealth is in the hands of 1%. If companies can buy your off-hours, your friends circle, your privacy, even your values, then when everything can be sold, on the surface this should be our most valuable moment, but in fact it is our most worthless moment. When thinking goes beyond concrete things, this debate is no longer just a topic, but a questioning of reality."
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "经济基础决定上层建筑",
+          "en": "The economic base determines the superstructure"
+        },
+        "body": "马克思主义哲学命题，黄执中借用此语将物质条件与精神追求挂钩，论证金钱的隐性作用。",
+        "bodyEn": "A Marxist philosophical proposition; Huang Chih-Chung uses it to link material conditions with spiritual pursuits, arguing for the hidden role of money."
+      },
+      {
+        "term": {
+          "zh": "逍遥",
+          "en": "Free wandering"
+        },
+        "body": "庄子哲学概念，指超越束缚的精神自由。黄执中将其解构为穷人因物质匮乏而幻想的境界。",
+        "bodyEn": "A Zhuangzi philosophical concept of spiritual freedom beyond constraints. Huang deconstructs it as a realm imagined by the poor due to material scarcity."
+      },
+      {
+        "term": {
+          "zh": "直男癌",
+          "en": "Sexist jerk"
+        },
+        "body": "网络贬义词，指男性自以为是、缺乏共情。此处黄执中用其讽刺仅口头关心而无物质行动的行为。",
+        "bodyEn": "An internet derogatory term for men who are self-righteous and lack empathy. Huang uses it to satirize mere verbal care without material action."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "句句不识钱，字字都是钱",
+        "en": "Every sentence seems to know nothing of money, yet every word is about money",
+        "note": "对仗句式，强调金钱的隐性渗透。",
+        "noteEn": "Antithetical structure emphasizing the hidden penetration of money."
+      },
+      {
+        "zh": "买你的那一切背后都是钱",
+        "en": "Everything that buys you is money behind it",
+        "note": "核心论点，揭示物质基础的决定性。",
+        "noteEn": "Core argument revealing the determinative role of material foundation."
+      },
+      {
+        "zh": "你所以为的精神高贵，可能是因为你还没有经历过物质匮乏对底线的挤压",
+        "en": "The spiritual nobility you imagine may be because you haven't experienced how material scarcity squeezes the bottom line",
+        "note": "归谬法，将对方观点归因于缺乏物质考验。",
+        "noteEn": "Reductio ad absurdum, attributing the opponent's view to lack of material test."
+      },
+      {
+        "zh": "钱不是万能的，但足够多的钱能买到你想要的99%",
+        "en": "Money isn't omnipotent, but enough money can buy 99% of what you want",
+        "note": "让步后强化，量化论证增强说服力。",
+        "noteEn": "Concession then reinforcement, quantitative argument enhances persuasiveness."
+      }
+    ],
+    "takeaways": [
+      "学习如何用生活细节（如送热水）将抽象辩题具象化。",
+      "注意让步句式（“钱不是万能的，但……”）在论证中的缓冲与强化作用。",
+      "体会归谬法：将对方观点归因于其自身处境的局限。"
+    ],
+    "takeawaysEn": [
+      "Learn how to concretize abstract debate topics with everyday details (e.g., delivering hot water).",
+      "Note the buffering and reinforcing effect of concessive structures ('Money isn't omnipotent, but...') in argumentation.",
+      "Appreciate reductio ad absurdum: attributing the opponent's view to the limitations of their own circumstances."
+    ]
   }
 ];
