@@ -1234,12 +1234,12 @@ export const xiaoXiaoTranscripts: DebateTranscript[] = [
     "slug": "2018-xiao-roast",
     "year": 2018,
     "title": {
-      "zh": "要做最有气质的娘炮",
-      "en": "Be the Most Elegant Sissy"
+      "zh": "吐槽大会：肖骁的娱乐圈观察",
+      "en": "Roast! Season 2: Xiao Xiao on the Entertainment Industry"
     },
     "topic": {
-      "zh": "吐槽大会第二季：肖骁吐槽嘉宾",
-      "en": "Roast of the Guests on Roast! Season 2"
+      "zh": "吐槽大会第二季：肖骁的圈内观察",
+      "en": "Roast! Season 2: Xiao Xiao on the Entertainment Industry"
     },
     "event": {
       "zh": "吐槽大会 第二季",
@@ -1264,7 +1264,7 @@ export const xiaoXiaoTranscripts: DebateTranscript[] = [
       "双语",
       "2018",
       "吐槽大会第二季",
-      "肖骁吐槽嘉宾"
+      "肖骁的圈内观察"
     ],
     "segments": [
       {
@@ -1746,12 +1746,12 @@ export const xiaoXiaoTranscripts: DebateTranscript[] = [
     "slug": "2019-xiao-roast-audience",
     "year": 2019,
     "title": {
-      "zh": "肖骁怼观众",
-      "en": "Xiao Xiao Roasts the Audience"
+      "zh": "肖骁答观众问",
+      "en": "Xiao Xiao Takes Questions from the Audience"
     },
     "topic": {
       "zh": "奇葩说相关话题访谈",
-      "en": "Interview on Topics Related to 'I Can I BB'"
+      "en": "Interview on Topics Related to I Can I BB"
     },
     "event": {
       "zh": "奇葩说 · 偶像请回答",
