@@ -2594,6 +2594,11 @@
   cursor: pointer;
 }
 
+.playerSeekButton {
+  touch-action: none;
+  user-select: none;
+}
+
 .playerAction:focus-visible,
 .playerSeek:focus-visible {
   outline: 2px solid #fff;

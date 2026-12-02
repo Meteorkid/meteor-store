@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- 本地剧照走 public/tv/posters 的动态路径，使用原生 img 即可。 */
 'use client';
 
+import type Hls from 'hls.js';
 import type { CSSProperties, SyntheticEvent } from 'react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -38,9 +39,11 @@ import {
   type TvProgressEntry,
   type TvWatchData,
 } from '@/lib/tv/watch-state';
-import type { DirectPlayFilm } from '@/lib/tv-direct-movies';
+import type { DirectMovieSource, DirectPlayFilm } from '@/lib/tv-direct-movies';
+import { qualityChoices, type QualityChoice } from './playback-quality';
 import { tvText } from './text';
-import { SEEK_SECONDS, seekTarget, stepVolume } from './playback-time';
+import { SEEK_REPEAT_MS, seekStepForHold, seekTarget, stepVolume } from './playback-time';
+import SeekButton from './SeekButton';
 import styles from './MeteorTv.module.css';
 
 type FilmProgress = TvProgressEntry;
@@ -75,7 +78,7 @@ function randomIndex(length: number) {
 type HistoryMap = Record<string, HistoryEntry>;
 type HistoryMeta = { clearedAt: number; removed: Record<string, number> };
 type SyncStatus = 'checking' | 'synced' | 'local';
-type HistoryItem = { film: TvFilm; value: HistoryEntry; progress: FilmProgress | undefined };
+type HistoryItem = { film: PlayerFilm; value: HistoryEntry; progress: FilmProgress | undefined };
 type RecentChannel = { channelId: TvChannelId; lastWatchedAt: number };
 
 type HeroFilmSlide = {
@@ -365,7 +368,7 @@ function CloseGlyph() {
   );
 }
 
-function FilmCard({
+function FilmCard<T extends PlayerFilm>({
   film,
   locale,
   copy,
@@ -374,35 +377,35 @@ function FilmCard({
   wide,
   onOpen,
 }: {
-  film: TvFilm;
+  film: T;
   locale: 'zh' | 'en';
   copy: (typeof tvText)['zh' | 'en'];
   progress?: FilmProgress;
   finished?: boolean;
   wide?: boolean;
-  onOpen: (film: TvFilm) => void;
+  onOpen: (film: T, trigger: HTMLButtonElement) => void;
 }) {
   const percent = progressPercent(progress);
   const title = film.title[locale];
+  const isPreview = 'previewType' in film;
+  const poster = isPreview ? film.posterUrl : wide ? tvFilmHeroUrl(film) : tvFilmPosterUrl(film);
+  const action = isPreview ? (isStarted(progress) ? copy.resume : copy.play) : copy.details;
   return (
     <button
       type="button"
       className={`${styles.card} ${wide ? styles.cardWide : ''}`}
       data-tv-card={film.id}
-      data-tv-film={film.id}
-      style={accents(film)}
-      onClick={() => onOpen(film)}
-      aria-label={`${copy.details}: ${title}`}
+      data-tv-film={isPreview ? undefined : film.id}
+      style={isPreview ? undefined : accents(film)}
+      onClick={event => onOpen(film, event.currentTarget)}
+      aria-label={`${action}: ${title}`}
     >
       <span className={styles.posterWrap}>
         {/* 每部片的 2:3 剧照来自片源抽帧，保存在 public/tv/posters。 */}
-        <img
-          className={styles.poster}
-          src={wide ? tvFilmHeroUrl(film) : tvFilmPosterUrl(film)}
-          alt=""
-          loading="eager"
-          decoding="async"
-        />
+        {poster && (
+          <img className={styles.poster} src={poster} alt=""
+            loading={isPreview ? 'lazy' : 'eager'} decoding="async" />
+        )}
         <span className={styles.posterShade} aria-hidden="true" />
         <span className={styles.cardPlay} aria-hidden="true"><PlayGlyph /></span>
         {finished && <span className={styles.finishedBadge}>{copy.finishedLabel}</span>}
@@ -414,9 +417,11 @@ function FilmCard({
       </span>
       <span className={styles.cardText}>
         <strong>{title}</strong>
-        <span className={styles.cardMeta}>
-          {film.year} · {tvFilmRuntime(film)} · {film.genres[0]?.[locale] ?? film.collection}
-        </span>
+        {!isPreview && (
+          <span className={styles.cardMeta}>
+            {film.year} · {tvFilmRuntime(film)} · {film.genres[0]?.[locale] ?? film.collection}
+          </span>
+        )}
       </span>
     </button>
   );
@@ -450,6 +455,7 @@ type PreviewFilm = Pick<TvFilm, 'id' | 'title'> & {
   posterUrl?: string;
   episode?: string;
   direct?: true;
+  sources?: DirectMovieSource[];
 };
 type PlayerFilm = TvFilm | PreviewFilm;
 
@@ -503,6 +509,12 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
   const [fullscreen, setFullscreen] = useState(false);
   const [fullscreenError, setFullscreenError] = useState(false);
   const playingPreview = playingFilm && 'previewType' in playingFilm ? playingFilm : null;
+  const [sourceIndex, setSourceIndex] = useState(0);
+  const [availableQualities, setAvailableQualities] = useState<QualityChoice[]>([]);
+  const [selectedQuality, setSelectedQuality] = useState(-1);
+  const hlsRef = useRef<Hls | null>(null);
+  const sourceResumeRef = useRef<{ time: number; paused: boolean } | null>(null);
+  const sourceUrl = playingPreview?.sources?.[sourceIndex]?.url ?? playingPreview?.previewUrl;
   const chromeTimer = useRef<number | null>(null);
   const volume = useRef(1);
   const volumeTimer = useRef<number | null>(null);
@@ -785,21 +797,27 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     });
   }, [decade, filter, locale, normalizedQuery]);
 
+  const playbackById = useMemo(() => {
+    const catalog = new Map<string, PlayerFilm>();
+    for (const film of [...tvFilms, ...previews, ...directFilms]) catalog.set(film.id, film);
+    return catalog;
+  }, [previews, directFilms]);
+
   const continueWatching = useMemo(() => {
     if (!progressReady) return [];
     return Object.entries(progress)
       .flatMap(([id, value]) => {
-        const film = tvFilms.find(item => item.id === id);
+        const film = playbackById.get(id);
         return film && isStarted(value) ? [{ film, value }] : [];
       })
       .sort((a, b) => b.value.updatedAt - a.value.updatedAt);
-  }, [progress, progressReady]);
+  }, [playbackById, progress, progressReady]);
 
   const recentPlays = useMemo(() => {
     if (!progressReady) return [];
     return Object.entries(history)
       .flatMap(([id, value]) => {
-        const film = tvFilms.find(item => item.id === id);
+        const film = playbackById.get(id);
         if (!film) return [];
         // 已经在「继续观看」里的不重复出现，两排各自有明确含义。
         const live = progress[id];
@@ -808,17 +826,17 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
       })
       .sort((a, b) => b.value.lastWatchedAt - a.value.lastWatchedAt)
       .slice(0, 10);
-  }, [history, progress, progressReady]);
+  }, [history, playbackById, progress, progressReady]);
 
   const historyItems = useMemo<HistoryItem[]>(() => {
     if (!progressReady) return [];
     return Object.entries(history)
       .flatMap(([id, value]) => {
-        const film = tvFilms.find(item => item.id === id);
+        const film = playbackById.get(id);
         return film ? [{ film, value, progress: progress[id] }] : [];
       })
       .sort((a, b) => b.value.lastWatchedAt - a.value.lastWatchedAt);
-  }, [history, progress, progressReady]);
+  }, [history, playbackById, progress, progressReady]);
 
   const historyGroups = useMemo(() => {
     const buckets: Record<HistoryBucket, HistoryItem[]> = {
@@ -894,6 +912,10 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
 
   const startFilm = (film: PlayerFilm, context: PlaybackContext = { kind: 'vod' }) => {
     if (playingFilm && videoRef.current) rememberProgress(playingFilm, videoRef.current, true);
+    sourceResumeRef.current = null;
+    setSourceIndex(0);
+    setAvailableQualities([]);
+    setSelectedQuality(-1);
     playbackContextRef.current = context;
     setPlaybackContext(context);
     lastSavedAt.current = 0;
@@ -906,6 +928,15 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     setEnded(false);
     setActiveFilm(null);
     setPlayingFilm(film);
+  };
+
+  const openWatchedFilm = (film: PlayerFilm, trigger: HTMLButtonElement) => {
+    if ('previewType' in film) {
+      detailTriggerRef.current = trigger;
+      startFilm(film);
+    } else {
+      openFilm(film);
+    }
   };
 
   const markChannelRecent = useCallback((channel: TvChannel) => {
@@ -988,6 +1019,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
   };
 
   const rememberProgress = (film: PlayerFilm, video: HTMLVideoElement, force = false) => {
+    if (sourceResumeRef.current) return;
     // 电影台是“直播”，不写入点播进度；否则下次从片库打开会从半场开始。
     if (playbackContextRef.current.kind === 'channel') return;
     if (!force && Date.now() - lastSavedAt.current < 4000) return;
@@ -1072,14 +1104,15 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || playingPreview?.previewType !== 'hls') return;
-    const url = playingPreview.previewUrl;
+    if (!video || !sourceUrl || playingPreview?.previewType !== 'hls') return;
     const canPlayNative = Boolean(video.canPlayType('application/vnd.apple.mpegurl'));
     let active = true;
     let destroy: (() => void) | undefined;
     const playNative = () => {
-      video.src = url;
-      void video.play().catch(() => { if (active) setChromeOn(true); });
+      video.src = sourceUrl;
+      if (!sourceResumeRef.current) {
+        void video.play().catch(() => { if (active) setChromeOn(true); });
+      }
     };
     if (!playingPreview.direct && canPlayNative) {
       playNative();
@@ -1099,26 +1132,71 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
         return;
       }
       const hls = new Hls({ enableWorker: false });
-      destroy = () => hls.destroy();
+      hlsRef.current = hls;
+      destroy = () => {
+        if (hlsRef.current === hls) hlsRef.current = null;
+        hls.destroy();
+      };
       hls.on(Hls.Events.ERROR, (_, data) => { if (active && data.fatal) setPlaybackError(true); });
       hls.on(Hls.Events.MANIFEST_PARSED, () => {
-        if (active) void video.play().catch(() => setChromeOn(true));
+        if (!active) return;
+        setAvailableQualities(qualityChoices(hls.levels));
+        if (!sourceResumeRef.current) void video.play().catch(() => { if (active) setChromeOn(true); });
       });
       hls.attachMedia(video);
-      hls.loadSource(url);
+      hls.loadSource(sourceUrl);
     }).catch(fallbackToNative);
     return () => { active = false; destroy?.(); };
-  }, [playingPreview]);
+  }, [playingPreview, sourceUrl]);
+
+  const switchSource = (index: number) => {
+    if (!playingPreview?.sources?.[index] || index === sourceIndex) return;
+    const video = videoRef.current;
+    if (video && !sourceResumeRef.current) rememberProgress(playingPreview, video, true);
+    const resume = sourceResumeRef.current ?? { time: video?.currentTime ?? playhead, paused: video?.paused ?? paused };
+    sourceResumeRef.current = resume;
+    setPlayhead(resume.time);
+    setPaused(resume.paused);
+    setRuntime(0);
+    setEnded(false);
+    setPlaybackError(false);
+    setAvailableQualities([]);
+    setSelectedQuality(-1);
+    setSourceIndex(index);
+    revealChrome();
+  };
+
+  const selectQuality = (index: number) => {
+    const hls = hlsRef.current;
+    if (!hls || (index !== -1 && !availableQualities.some(choice => choice.index === index))) return;
+    hls.nextLevel = index;
+    setSelectedQuality(index);
+    revealChrome();
+  };
+
+  const restoreSourcePlayback = (video: HTMLVideoElement) => {
+    const resume = sourceResumeRef.current;
+    if (!resume) return false;
+    if (!Number.isFinite(video.duration) || video.duration <= 0) return true;
+    const position = seekTarget(Math.max(0, video.duration - 2), resume.time) ?? 0;
+    video.currentTime = position;
+    setPlayhead(position);
+    sourceResumeRef.current = null;
+    if (resume.paused) video.pause();
+    else void video.play().catch(() => { setPaused(true); revealChrome(false); });
+    return true;
+  };
 
   const handleTimeUpdate = (event: SyntheticEvent<HTMLVideoElement>) => {
     const video = event.currentTarget;
+    if (sourceResumeRef.current) return;
     setPlayhead(video.currentTime);
     if (playingFilm) rememberProgress(playingFilm, video);
   };
 
   const handleLoadedMetadata = (event: SyntheticEvent<HTMLVideoElement>) => {
     setRuntime(event.currentTarget.duration || 0);
-    if (!playingFilm) return;
+    if (restoreSourcePlayback(event.currentTarget) || !playingFilm) return;
     const duration = event.currentTarget.duration;
     if (!Number.isFinite(duration) || duration <= 0) return;
     const context = playbackContextRef.current;
@@ -1367,6 +1445,9 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
   useEffect(() => {
     if (!playingFilm || ended) return;
     const firstHide = window.setTimeout(() => setChromeOn(false), 3800);
+    const seekKeys = new Map<string, { startedAt: number; lastAt: number }>();
+    const onKeyUp = (event: KeyboardEvent) => seekKeys.delete(event.key);
+    const releaseKeys = () => seekKeys.clear();
     const onKey = (event: KeyboardEvent) => {
       const target = event.target instanceof HTMLElement ? event.target : null;
       if (target?.closest('select,textarea,[contenteditable]')) return;
@@ -1387,12 +1468,14 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
         void toggleFullscreen();
         return;
       }
-      if (event.key === 'ArrowLeft') {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
         event.preventDefault();
-        seekBy(-SEEK_SECONDS);
-      } else if (event.key === 'ArrowRight') {
-        event.preventDefault();
-        seekBy(SEEK_SECONDS);
+        const now = performance.now();
+        const previous = event.repeat ? seekKeys.get(event.key) : undefined;
+        if (previous && now - previous.lastAt < SEEK_REPEAT_MS) return;
+        const startedAt = previous?.startedAt ?? now;
+        seekKeys.set(event.key, { startedAt, lastAt: now });
+        seekBy((event.key === 'ArrowLeft' ? -1 : 1) * seekStepForHold(now - startedAt));
       } else if (event.key === 'Enter' || event.key === ' ') {
         if (target?.closest('button,a')) return;
         event.preventDefault();
@@ -1400,8 +1483,12 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
       }
     };
     window.addEventListener('keydown', onKey);
+    window.addEventListener('keyup', onKeyUp);
+    window.addEventListener('blur', releaseKeys);
     return () => {
       window.removeEventListener('keydown', onKey);
+      window.removeEventListener('keyup', onKeyUp);
+      window.removeEventListener('blur', releaseKeys);
       window.clearTimeout(firstHide);
       if (chromeTimer.current) window.clearTimeout(chromeTimer.current);
       if (volumeTimer.current !== null) window.clearTimeout(volumeTimer.current);
@@ -2100,7 +2187,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                           copy={copy}
                           progress={value}
                           wide
-                          onOpen={openFilm}
+                          onOpen={openWatchedFilm}
                         />
                         <span className={styles.continueTime}>
                           {formatClock(value.current)} / {formatClock(value.duration)} · {Math.round(progressPercent(value))}%
@@ -2128,7 +2215,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                           copy={copy}
                           progress={progress[film.id]}
                           finished={value.finished}
-                          onOpen={openFilm}
+                          onOpen={openWatchedFilm}
                         />
                         <span className={styles.recentStamp}>{formatHistoryStamp(value.lastWatchedAt, locale)}</span>
                       </div>
@@ -2476,7 +2563,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                               progress={itemProgress}
                               finished={value.finished}
                               wide
-                              onOpen={openFilm}
+                              onOpen={openWatchedFilm}
                             />
                             <div className={styles.historyMeta}>
                               <span className={styles.historyStamp}>{formatHistoryStamp(value.lastWatchedAt, locale)}</span>
@@ -2806,14 +2893,14 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
       {playingFilm && (
         <div ref={playerRef} className={styles.playerBackdrop} role="dialog" aria-modal="true" tabIndex={-1} aria-label={playingFilm.title[locale]} onPointerMove={() => revealChrome()}>
           <video
-            key={playingFilm.id}
+            key={`${playingFilm.id}-${sourceIndex}`}
             className={styles.playerVideo}
             src={'previewType' in playingFilm
               ? playingFilm.previewType === 'mp4' ? playingFilm.previewUrl : undefined
               : tvFilmPlaybackUrl(playingFilm)}
             poster={'previewType' in playingFilm ? (playingFilm.direct ? playingFilm.posterUrl : undefined) : tvFilmHeroUrl(playingFilm)}
             ref={videoRef}
-            autoPlay
+            autoPlay={(playingPreview?.sources?.length ?? 0) < 2}
             playsInline
             preload="metadata"
             onTimeUpdate={handleTimeUpdate}
@@ -2822,6 +2909,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
               handleLoadedMetadata(event);
             }}
             onDurationChange={event => setRuntime(event.currentTarget.duration || 0)}
+            onCanPlay={event => restoreSourcePlayback(event.currentTarget)}
             onPlay={() => { setPaused(false); revealChrome(); }}
             onPause={event => {
               setPaused(true);
@@ -2883,8 +2971,39 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                 onChange={event => seekTo(event.currentTarget.valueAsNumber)}
               />
               <span className={styles.playerClock}>{Number.isFinite(runtime) && runtime > 0 ? formatClock(runtime) : '--:--'}</span>
-              <button type="button" className={styles.playerAction} onClick={() => seekBy(-SEEK_SECONDS)} aria-label={locale === 'zh' ? '后退 15 秒' : 'Back 15 seconds'}>−15s</button>
-              <button type="button" className={styles.playerAction} onClick={() => seekBy(SEEK_SECONDS)} aria-label={locale === 'zh' ? '前进 15 秒' : 'Forward 15 seconds'}>+15s</button>
+              <SeekButton key={playingFilm.id + '-back'} direction={-1}
+                className={`${styles.playerAction} ${styles.playerSeekButton}`}
+                disabled={!Number.isFinite(runtime) || runtime <= 0}
+                label={locale === 'zh' ? '后退 15 秒' : 'Back 15 seconds'} onSeek={seekBy}
+              />
+              <SeekButton key={playingFilm.id + '-forward'} direction={1}
+                className={`${styles.playerAction} ${styles.playerSeekButton}`}
+                disabled={!Number.isFinite(runtime) || runtime <= 0}
+                label={locale === 'zh' ? '前进 15 秒' : 'Forward 15 seconds'} onSeek={seekBy}
+              />
+              {playingPreview?.sources && playingPreview.sources.length > 1 && (
+                <select
+                  className={styles.playerAction}
+                  aria-label={copy.playbackSource}
+                  value={sourceIndex}
+                  onChange={event => switchSource(Number(event.currentTarget.value))}
+                >
+                  {playingPreview.sources.map(({ label, url }, index) => (
+                    <option key={url} value={index}>{label[locale]}</option>
+                  ))}
+                </select>
+              )}
+              {availableQualities.length > 1 && (
+                <select
+                  className={styles.playerAction}
+                  aria-label={copy.playbackQuality}
+                  value={selectedQuality}
+                  onChange={event => selectQuality(Number(event.currentTarget.value))}
+                >
+                  <option value={-1}>{copy.playbackQualityAuto}</option>
+                  {availableQualities.map(({ index, label }) => <option key={index} value={index}>{label}</option>)}
+                </select>
+              )}
               {playingPreview?.episode && (
                 <select className={styles.playerAction} aria-label={locale === 'zh' ? '选集' : 'Episodes'}
                   value={playingPreview.id} onChange={event => {

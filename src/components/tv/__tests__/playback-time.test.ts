@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SEEK_SECONDS, seekTarget, stepVolume } from '../playback-time';
+import { SEEK_SECONDS, seekStepForHold, seekTarget, stepVolume } from '../playback-time';
 
 describe('web TV seeking', () => {
   it('seeks fifteen seconds in either direction and clamps at both ends', () => {
@@ -15,6 +15,11 @@ describe('web TV seeking', () => {
     expect(seekTarget(0, 15)).toBeNull();
     expect(seekTarget(Infinity, 15)).toBeNull();
     expect(seekTarget(120, NaN)).toBeNull();
+  });
+
+  it('increases the seek distance from 15 to 30 to 60 seconds during a hold', () => {
+    expect([0, 999, 1000, 2199, 2200, 60_000].map(seekStepForHold))
+      .toEqual([15, 15, 30, 30, 60, 60]);
   });
 });
 
