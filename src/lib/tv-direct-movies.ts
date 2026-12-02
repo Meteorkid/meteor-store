@@ -24,12 +24,12 @@ export function parseDirectMovieSources(
   if (!value || typeof value !== 'object' || Array.isArray(value)) return [];
 
   const sources = value as Record<string, unknown>;
-  return movies.flatMap(({ id, title, posterUrl, sourceOrigin }) => {
-    if (!Object.hasOwn(sources, id)) return [];
-    const raw = sources[id];
+  return movies.flatMap(({ sourceOrigin, ...movie }) => {
+    if (!Object.hasOwn(sources, movie.id)) return [];
+    const raw = sources[movie.id];
     if (typeof raw === 'string') {
       const previewUrl = validatedSource(raw, origins, sourceOrigin);
-      return previewUrl ? [{ id, title, posterUrl, previewType: 'hls', previewUrl, direct: true }] : [];
+      return previewUrl ? [{ ...movie, previewType: 'hls', previewUrl, direct: true }] : [];
     }
 
     if (!Array.isArray(raw) || raw.length === 0) return [];
@@ -44,7 +44,7 @@ export function parseDirectMovieSources(
       lines.push(line);
     }
     return [{
-      id, title, posterUrl, previewType: 'hls', previewUrl: lines[0].url, direct: true,
+      ...movie, previewType: 'hls', previewUrl: lines[0].url, direct: true,
       ...(lines.length > 1 ? { sources: lines } : {}),
     }];
   });

@@ -8,6 +8,9 @@ const movie: DirectMovie = {
   title: { zh: '样片', en: 'Example' },
   posterUrl: '/tv/posters/direct-exemplar.webp',
   sourceOrigin: origin,
+  year: 2024,
+  genres: [{ zh: '科幻', en: 'Sci-Fi' }],
+  tags: [{ zh: '太空旅行', en: 'Space travel' }],
 };
 
 describe('direct movie sources', () => {
@@ -17,6 +20,9 @@ describe('direct movie sources', () => {
       id: movie.id,
       title: movie.title,
       posterUrl: movie.posterUrl,
+      year: movie.year,
+      genres: movie.genres,
+      tags: movie.tags,
       previewType: 'hls',
       previewUrl: source,
       direct: true,
@@ -55,9 +61,13 @@ describe('direct movie sources', () => {
     };
     expect(parseDirectMovieSources(data, [movie], [origin, alternativeOrigin])[0]).toMatchObject({
       previewUrl: primary.url,
+      year: movie.year,
+      genres: movie.genres,
+      tags: movie.tags,
       sources: [primary, { ...alternative, label: { zh: '备用', en: 'Alternate' } }],
     });
     expect(parseDirectMovieSources(data, [movie], [origin])[0]).not.toHaveProperty('sources');
+    expect(parseDirectMovieSources(data, [movie], [origin, alternativeOrigin])[0]).not.toHaveProperty('sourceOrigin');
   });
 
   it('does not replace an invalid primary with a different allowed origin', () => {

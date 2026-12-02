@@ -1124,7 +1124,8 @@
   transition: color 160ms ease;
 }
 
-.cardMeta {
+.cardMeta,
+.cardTags {
   display: block;
   overflow: hidden;
   margin-top: 4px;
@@ -1133,6 +1134,10 @@
   letter-spacing: .01em;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.cardTags {
+  color: rgb(255 255 255 / .54);
 }
 
 .continueItem {
@@ -3069,6 +3074,16 @@
 
 .decadeBlock {
   margin-top: clamp(8px, 2vh, 18px);
+}
+
+.libraryFacet {
+  margin-top: 10px;
+}
+
+.libraryFacet h2 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .decadeHead {
