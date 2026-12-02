@@ -3625,153 +3625,6 @@ export const xiRuiTranscripts: DebateTranscript[] = [
     ]
   },
   {
-    "slug": "2024-final-summary",
-    "year": 2024,
-    "title": {
-      "zh": "席瑞四辩总结",
-      "en": "Xi Rui's Fourth Speaker Summary"
-    },
-    "topic": {
-      "zh": "超人是否有利于人类社会发展",
-      "en": "Whether Superman Benefits Human Society"
-    },
-    "event": {
-      "zh": "华语辩论赛",
-      "en": "Chinese Debate Competition"
-    },
-    "side": {
-      "zh": "结辩",
-      "en": "Closing Statement"
-    },
-    "speaker": {
-      "zh": "席瑞",
-      "en": "Xi Rui"
-    },
-    "duration": "05:06",
-    "videoUrl": "https://www.bilibili.com/video/BV1DG4y1x79q",
-    "videoLabel": "Bilibili · BV1DG4y1x79q",
-    "summary": "席瑞在结辩中反驳对方四个错误：研究超人导致同质化、科学限制的软弱、人类中心主义、物种多样性谬误。他提出能力、道德、智慧均衡的三角形模型，强调极端危险。最后指出平凡生活的可贵，超人无法解决复杂社会问题，反而忽视平凡人的力量。",
-    "summaryEn": "In his closing statement, Xi Rui refutes the opposing side's four errors: studying Superman leads to homogenization, the weakness of scientific limits, anthropocentrism, and the fallacy of biodiversity. He proposes a balanced triangle model of ability, morality, and wisdom, emphasizing the danger of extremes. Finally, he points out the value of ordinary life, arguing that Superman cannot solve complex social problems and instead overlooks the power of ordinary people.",
-    "tags": [
-      "辩论",
-      "席瑞",
-      "双语",
-      "2024"
-    ],
-    "segments": [
-      {
-        "time": "00:00",
-        "zh": "不解，就是不是只有罗淼可以一打四，我的对面也可以一打四。所以我跟你讲，没有必要研究罗淼，是因为研究了罗淼，我们所有人都变成了罗淼；但因为不研究罗淼，我才会成为席瑞。而我相信罗淼乐于看到席瑞有自己的风格，在这个舞台上，这才叫物种多样性。",
-        "en": "I don't understand—it's not just Miao Ge who can type; my opponent can also type. So I tell you, there's no need to study Miao Ge, because if we study Miao Ge, we all become Luo Miao; but because we don't study Luo Miao, I become Xi Rui. And I believe Luo Miao would be happy to see Xi Rui have his own style on this stage—that's what we call biodiversity."
-      },
-      {
-        "time": "00:19",
-        "zh": "来，第二点。他们告诉我们什么呢？他们告诉我，今天我们是在科学的范围内探讨，所有的超人也得有一个限度。限度是什么呢？就是你通通要有为人类做贡献的决心，而且你不能违背物理规律。我就奇怪了，我们拍超人电影的时候，这件事情不违背物理规律？人类经常搞出一些自己都控制不了的事情，这件事情很难理解嘛？如果人类什么时候都能够自己控制，我们的社会还会出现这么多问题吗？我们的问题从何而来？就在说我们拍自己呢。我们的所有的东西，我们都可以把它限制住，而为什么对方今天加这么多限制，我们才会没有？因为他们也意识到，如果超人没有限制，这个世界会变成一个危机。所以他方不停要跟我们争夺定义，有更多限制，而我方今天恰恰暴露了我方的软弱，就是他们不敢有更近一度的想象力：当超人能力更大的时候，我们会怎么样？",
-        "en": "Now, the second point. What do they tell us? They tell us that today we are discussing within the scope of science, and all supermen must have limits. What are the limits? You must have the determination to contribute to humanity, and you cannot violate physical laws. I find it strange: when we make Superman movies, doesn't that violate physical laws? Humans often create things they can't control—is that hard to understand? If humans could always control everything, would our society still have so many problems? Where do our problems come from? They come from ourselves. We can limit everything of ours, but why does the opposing side add so many limits today so that we have none? Because they also realize that if Superman has no limits, the world will become a crisis. So they keep fighting with us over definitions, adding more limits, and today they have exactly exposed their weakness: they dare not imagine further—what if Superman's abilities were greater?"
-      },
-      {
-        "time": "01:05",
-        "zh": "我方谈科学研究，我不知道为什么，我听到这个词特别不舒服。有什么东西生来就是用来人类研究的吗？今天我们有一个超人，他诞生的意义不是为了维持正义，这已经是我想的最拥有的论点，对方不谈，对方跟我谈的是科学研究。我听起来什么叫科学研究？我告诉你，研究就有主体，就有科技。当我主体在研究科技的时候，这件事情本身就不公平。因为我记得曾经有一位武大的辩手说过，人是目的不是工具。可是当你在把别人放到研究视野的时候，你再把它当工具，你并不是真的在希望这个世界变得更美好，而是在满足人类自己的资源。到底谁才是人类的中心中央？这是对方今天犯的第三个错误。",
-        "en": "The opposing side talks about scientific research. I don't know why, but I feel very uncomfortable hearing that term. Is there anything that is born to be studied by humans? Today we have a Superman, and the meaning of his birth is not to maintain justice—that's the argument I most wanted to make. The opposing side doesn't discuss that; they talk about collaborative scientific research. What do I hear when they say scientific research? I tell you, research implies a subject and technology. When I as a subject study technology, this itself is unfair. Because I remember a debater from Wuhan University once said, 'Man is an end, not fairness.' But when you put others into the research perspective and treat them as tools, you are not really hoping to make the world a better place; you are satisfying human selfish desires. Who is the center of humanity? This is the third mistake the opposing side has made today."
-      },
-      {
-        "time": "01:44",
-        "zh": "第四个错误是什么呢？对方错误好多。对方第四个错误就是告诉我们说，物种多样性的问题。他们说研究带来物种多样性，我觉得研究差点是抹杀了物种多样性。什么叫超级水道？超级水道的诞生让水道结构更加单一，让其他水道的生存空间近乎没有，这难道是真正的叫做激发了生物的多样性吗？好，对方点讲完了。",
-        "en": "What is the fourth mistake? The opposing side has so many mistakes. Their fourth mistake is telling us about the issue of biodiversity. They say research brings biodiversity, but I think research almost erases biodiversity. What is a super waterway? The birth of a super waterway makes the waterway structure more uniform and leaves almost no living space for other waterways. Is that truly stimulating biodiversity? Okay, I've finished with their points."
-      },
-      {
-        "time": "02:04",
-        "zh": "我方点特别简单，我不想说赘述，我就只想说一个，就是我觉得吧，人应该是一个均衡的三角形。我刚才提出来了，这个三角形，我给各位提一个模型，叫做什么呢？叫做能力，叫做道德，还要有智慧。你光有能力，光有道德，有可能好心办坏事，没智慧也不行。而你知道什么叫观念的水位？就是当你赋予一个人能力越强的时候，他必须同时抬高他道德的要求和他智慧的要求。而这三者只要缺一个，这个三角形就是不完整的，而这个世界就会发生危险。这个危险不来源于道德的好坏，它来源于极端，它来源于极端。如果你们想象不出一个超人可以在所有方面齐头并且，那么这个社会就会出现一个极端的人，这不叫超人，这会很可怕。",
-        "en": "Our point is very simple; I don't want to elaborate. I just want to say one thing: I think a person should be a balanced triangle. I just proposed this triangle—let me give you a model: it's called ability, morality, and also wisdom. If you only have ability and morality, you might do bad things with good intentions; without wisdom, it won't work either. Do you know what the water level of ideas is? It means that the stronger the ability you give a person, the more you must simultaneously raise the requirements for their morality and wisdom. If any one of these three is missing, the triangle is incomplete, and the world will be in danger. This danger does not come from good or bad morality; it comes from extremes, it comes from extremes. If you cannot imagine a Superman who advances on all fronts simultaneously, then society will produce an extreme person—that's not a Superman, that would be terrifying."
-      },
-      {
-        "time": "02:45",
-        "zh": "最后我想说一个问题，就是我知道周老师的意思，我大概率昨天也想了一想。周老师觉得我们现代人太无聊了，所以他要找一点资质，叫做超人为我们这个无聊的世界打开了可能性。可是我就在想一个问题，就是我研究文学的，我们那个时候超人这个词最早出现在哪里？我觉得最早出现在英雄的史诗和传说里面。而为什么在现代没有英雄史诗和传说了？是因为只有乱世才渴求英雄，和平的盛世不需要英雄。而你知不知道，我们现在觉得无聊，后领的这些平凡，这些索罪，这些日常，是我们换了多少年努力得来的东西？这是因为我们生在平凡中，我们才不知道平凡的可贵，我们才觉得平凡不幸福。而是你方非要打破这个幸福的局面，告诉我说让人类迎接新的挑战。我问你，人类现在缺少挑战吗？在整个21世纪人类缺少挑战吗？人们有没有面对发展的问题？有没有面对资源不平等的问题？有没有面对生态的问题？有没有面对信仰、多元、文化差异的争斗问题？都有。而这都不是超人可以解决的。",
-        "en": "Finally, I want to address one issue. I know what Professor Zhou means; I probably thought about it yesterday too. Professor Zhou thinks we modern people are too bored, so he wants to find some excitement, saying that Superman opens up possibilities for our boring world. But I'm thinking about one question: I study literature, and where did the word 'Superman' first appear? I think it first appeared in heroic epics and legends. And why are there no heroic epics and legends in modern times? Because only in troubled times do people yearn for heroes; peaceful prosperous times do not need heroes. Do you know that the boredom we feel now, the ordinariness, the triviality, the daily routine—these are things we have gained through how many years of effort? It is because we are born in ordinariness that we don't know its value, that we think ordinariness is not happiness. But your side insists on breaking this happy situation, telling me to let humanity face new challenges. I ask you: does humanity lack challenges now? In the entire 21st century, does humanity lack challenges? Do people face development issues? Do they face resource inequality? Do they face ecological problems? Do they face conflicts over beliefs, pluralism, and cultural differences? Yes, all of them. And none of these can be solved by Superman."
-      },
-      {
-        "time": "03:47",
-        "zh": "你知道超人的所有的漫画和她的影视剧织，有个非常幼稚的观念，叫做什么？叫做有超人就有敌人。可是现代社会，你知道最荒谬的在哪里？就是我问你，当你们每个人都在反抗，想要做超人的时候，敌人在哪里？敌人在哪里？邪恶是一个概念，它是一个抽象的概念。当它被写进文学作品的时候，它可以具体到一个人，可是世界不是这么简单的，世界不是这么简单的。生活是复杂的，你没有办法找到一个邪恶的本源，然后你自己声称，我就是一个正义的人，我们去打败邪恶，这个世界就会迎来胜利。我们已经过了那个年代的想象了。因为对我们来说，世界是人与人之间的关系。我们刚才所提到的发展问题，所提到的环境问题，所提到的信仰问题、文化问题，哪一个不都是人与人之间的关系问题？而不是简单地把一个邪恶的事物给打败了，我们就最终迎来了胜利。",
-        "en": "You know, all Superman comics and their film and television adaptations have a very naive concept: what is it? It's 'where there is Superman, there is an enemy.' But in modern society, do you know what's most absurd? I ask you: when each of you is resisting and wanting to be Superman, where is the enemy? Where is the enemy? Evil is a concept, an abstract concept. When it is written into literary works, it can be concretized into a person, but the world is not that simple—the world is not that simple. Life is complex; you cannot find a source of evil and then claim, 'I am a righteous person, we will defeat evil, and the world will achieve victory.' We have passed that era of imagination. Because for us, the world is about relationships between people. The development issues, environmental issues, belief issues, and cultural issues we just mentioned—aren't they all issues of relationships between people? Rather than simply defeating an evil thing and finally achieving victory."
-      },
-      {
-        "time": "04:38",
-        "zh": "最后我讲一个点，叫做超人恰恰不是人类私心的来源，恰恰是对人力量的投资。因为当这个社会有超人的时候，我们忽略了，我们真是身边的平凡人，每个平凡人也有自己的闪光点。对不起，我平凡人，因为我们发现人终其一身努力，也没有办法打破自己的上限。那个时候超人一下子可以解救海袖，解救地震，可是武警部队、消防官兵，我们忽略了。而恰恰是平凡人，让我们看到了人身为人的本质性力量。谢谢。",
-        "en": "Finally, I want to make one point: Superman is precisely not the source of human selfishness, but rather an investment in human power. Because when society has Superman, we ignore the ordinary people around us; every ordinary person has their own shining points. Sorry, I mean ordinary people, because we find that despite a lifetime of effort, people cannot break their own limits. At that time, Superman can instantly rescue floods and earthquakes, but we ignore the armed police and firefighters. And it is precisely ordinary people who show us the essential power of being human. Thank you."
-      }
-    ],
-    "notes": [
-      {
-        "term": {
-          "zh": "观念的水位",
-          "en": "Water Level of Ideas"
-        },
-        "body": "比喻概念：指社会观念的水平或标准，此处席瑞用以说明能力提升需同步提高道德与智慧的要求。",
-        "bodyEn": "A metaphorical concept referring to the level or standard of social ideas; Xi Rui uses it to argue that increased ability must be accompanied by higher moral and intellectual demands."
-      },
-      {
-        "term": {
-          "zh": "人是目的不是公平",
-          "en": "Man is an end, not fairness"
-        },
-        "body": "引用康德哲学命题'人是目的'，原文误作'公平'，此处保留原样以存真。",
-        "bodyEn": "A reference to Kant's philosophical proposition 'Man is an end,' misquoted as 'fairness' in the original; retained as is for authenticity."
-      },
-      {
-        "term": {
-          "zh": "物种多样性",
-          "en": "Biodiversity"
-        },
-        "body": "生物学概念，此处被双方借喻文化或能力多样性，席瑞反驳对方误用。",
-        "bodyEn": "A biological concept, used metaphorically by both sides for cultural or ability diversity; Xi Rui refutes the opposing side's misuse."
-      }
-    ],
-    "keyPhrases": [
-      {
-        "zh": "因为不研究罗苗，我才会成为席瑞",
-        "en": "Because we don't study Luo Miao, I become Xi Rui",
-        "note": "强调个体独特性，反对同质化研究。",
-        "noteEn": "Emphasizes individual uniqueness and opposes homogenizing research."
-      },
-      {
-        "zh": "人是目的不是公平",
-        "en": "Man is an end, not fairness",
-        "note": "引用哲学命题，虽误但保留，论证工具化他人的不公。",
-        "noteEn": "Quotes a philosophical proposition, though misquoted, to argue against treating others as tools."
-      },
-      {
-        "zh": "能力、道德、智慧",
-        "en": "Ability, morality, wisdom",
-        "note": "提出均衡三角形模型，强调三者缺一不可。",
-        "noteEn": "Proposes a balanced triangle model, stressing that all three are indispensable."
-      },
-      {
-        "zh": "只有乱世才渴求英雄，和平的盛世不需要英雄",
-        "en": "Only in troubled times do people yearn for heroes; peaceful prosperous times do not need heroes",
-        "note": "对比乱世与盛世，论证平凡生活的可贵。",
-        "noteEn": "Contrasts troubled times with prosperous times to argue for the value of ordinary life."
-      },
-      {
-        "zh": "敌人在哪里？",
-        "en": "Where is the enemy?",
-        "note": "反问句式，强调邪恶概念的抽象性。",
-        "noteEn": "A rhetorical question emphasizing the abstract nature of evil."
-      }
-    ],
-    "takeaways": [
-      "学习如何通过反驳对方论点来构建自己的论证体系。",
-      "注意比喻和模型在辩论中的运用，如三角形模型和观念的水位。",
-      "体会反问句和排比句在增强论证力度上的作用。",
-      "理解如何将抽象概念（如邪恶）具体化并批判其简化性。"
-    ],
-    "takeawaysEn": [
-      "Learn how to build one's argument by refuting the opponent's points.",
-      "Pay attention to the use of metaphors and models in debate, such as the triangle model and the water level of ideas.",
-      "Appreciate the role of rhetorical questions and parallelism in strengthening arguments.",
-      "Understand how to concretize abstract concepts (like evil) and critique their simplification."
-    ]
-  },
-  {
     "slug": "2024-laoyou-xi-1",
     "year": 2024,
     "title": {
@@ -4876,134 +4729,273 @@ export const xiRuiTranscripts: DebateTranscript[] = [
     ]
   },
   {
-    "slug": "2026-sports",
-    "year": 2026,
+    "slug": "2025-xi-stand",
+    "year": 2025,
     "title": {
-      "zh": "竞技体育的最高追求是战胜自己还是战胜对手",
-      "en": "Is the Highest Pursuit of Competitive Sports to Defeat Oneself or to Defeat One's Opponent?"
+      "zh": "应该让更多人看到",
+      "en": "It Should Be Seen by More People"
     },
     "topic": {
-      "zh": "竞技体育的最高追求是战胜自己还是战胜对手",
-      "en": "Is the highest pursuit of competitive sports to defeat oneself or to defeat one's opponent?"
+      "zh": "抽象文化对理性话语的影响",
+      "en": "The Impact of Abstract Culture on Rational Discourse"
     },
     "event": {
-      "zh": "华语辩论世界杯明星表演赛",
-      "en": "Chinese Debate World Cup Celebrity Exhibition Match"
+      "zh": "发言",
+      "en": "Speech"
     },
     "side": {
-      "zh": "结辩",
-      "en": "Closing Statement"
+      "zh": "发言",
+      "en": "Speech"
     },
     "speaker": {
       "zh": "席瑞",
       "en": "Xi Rui"
     },
-    "duration": "06:59",
-    "videoUrl": "https://www.bilibili.com/video/BV1QEdSYuETP",
-    "videoLabel": "Bilibili · BV1QEdSYuETP",
-    "summary": "席瑞在结辩中主张竞技体育的最高追求是战胜对手。他首先指出战胜自己缺乏客观标准，容易两极分化；其次通过《西游记》真假美猴王的故事说明自我是流动的，需要以对手为镜；最后强调竞技精神在于传承，没有赢过的人不配谈自我和解。",
-    "summaryEn": "In his closing statement, Xi Rui argues that the highest pursuit of competitive sports is to defeat one's opponent. He first points out that defeating oneself lacks objective standards and can lead to polarization; then uses the story of the real and fake Monkey King in Journey to the West to illustrate that the self is fluid and requires an opponent as a mirror; finally emphasizes that the spirit of competition lies in its transmission, and those who have never won are not qualified to speak of self-reconciliation.",
+    "duration": "03:24",
+    "videoUrl": "https://www.bilibili.com/video/BV1Am1az8EZv",
+    "videoLabel": "Bilibili · BV1Am1az8EZv",
+    "summary": "席瑞以亲身经历揭示抽象文化如何侵蚀理性话语：综艺节目为流量牺牲逻辑，弹幕文化消解严肃讨论，资本与媒介机制助推情绪煽动。他警告，若放任此趋势，理性将愈发稀缺，而抽象并非解药，只是麻药。",
+    "summaryEn": "Xi Rui draws on personal experience to reveal how abstract culture erodes rational discourse: variety shows sacrifice logic for traffic, bullet-screen culture dissolves serious discussion, and capital and media mechanisms fuel emotional manipulation. He warns that if this trend continues, rationality will become increasingly scarce, and abstraction is not a cure but an anesthetic.",
     "tags": [
       "辩论",
       "席瑞",
       "双语",
-      "2026"
+      "2025"
     ],
     "segments": [
       {
-        "time": "00:31",
-        "zh": "漂亮的陈词，只有詹青云能说出来的陈词，也就只有詹青云能做到。我跟各位说一下，不是我方非要跟你比较说战胜对手要求很高，战胜自己要求很低，是战胜对手好歹有客观标准，战胜自己两极分化很严重。一个人他当然可以对世界宣称我战胜了自己，因为你只能问他的心。如果他恰好是像詹青云一样优秀的辩手，恰好是像我们今天在座的运动员一样，那太好了。可是人会有惰性的，人会有惰性的。人在遇到困难的时候有没有想过要放弃？有没有想过要退缩？都有。好多人走到竞技，所有的竞技活动走到半路上，有好多人放弃的，好多人退出的。",
-        "en": "A beautiful statement, one that only Zhan Qingyun could deliver, and only Zhan Qingyun could achieve. Let me tell you, it's not that our side insists on comparing and saying that defeating an opponent is very demanding while defeating oneself is very easy. It's that defeating an opponent at least has objective standards, while defeating oneself is highly polarized. A person can certainly declare to the world that he has defeated himself, because you can only ask his heart. If he happens to be an excellent debater like Zhan Qingyun, or an athlete like those present here today, then great. But people have inertia, people have inertia. When facing difficulties, have they ever thought of giving up? Have they ever thought of retreating? Everyone has. Many people step into competition, and halfway through any competitive activity, many give up, many drop out."
+        "time": "00:00",
+        "zh": "你知道我在哪个场合当中是最深刻地感受到抽象文化吗？对我来说是独要般的存在，就是陆琴帆说的时候。陆琴帆说的时候大家知道，我喜欢讲道理，我这个人吧，就因为所以喜欢讲道理。那琴帆说我也喜欢讲道理，有时候讲一些长一点的道理。导演跟我们进行开录之前的应前会，录前会第一天真实告诉我们：道理要多，逻辑长一步，观众少一半。我如果用三部逻辑，因为所以所以，因此我方便及得正，只能放到最后三遍、四遍收尾的时候讲。因为放到前面讲，那一天好累好累我还跟你讲啊算了我就换台了。",
+        "en": "Do you know on what occasion I most deeply felt abstract culture? For me, it's a unique existence—it was when Lu Qinfan spoke. When Lu Qinfan spoke, everyone knew I like to reason. I'm the kind of person who, because of that, likes to reason. Qinfan said he also likes to reason, sometimes giving longer reasoning. The director held a pre-recording meeting with us before recording. On the first day of the pre-recording meeting, they told us truthfully: more reasoning, logic extends one step, audience halves. If I use three-step logic—because, therefore, therefore, thus I can just get it right—I can only put it at the end, in the last three or four rounds for the closing. Because if I put it earlier, that day I'm so tired, so tired, and I'm still reasoning to you—forget it, I'll just change the channel."
       },
       {
-        "time": "01:24",
-        "zh": "所以对方论了什么呢？对方无非论了一个：对自我要求很高的人，他最终的境界战胜自我，会给他带来更高的成就。可是人是被逼出来的。竞技，你知道竞技里面，不是输家天然被苛责，是菜的人被苛责。一个人怎么不菜？只有在输赢当中才能学会练习，不是嘻嘻哈哈的练，不是在这里我们在这里做朋友，请客吃饭的脸。所有的竞技体育和竞技辩论都很像，当教练的时候我们都超严肃。为什么？因为你要渴望进步，就得有输赢，就得在规定时间内比拼效率，就得在规定时间内比拼你训练的质量和你潜能的开发。你告诉我怎么得到？是在输赢当中学会的。一个人最终他要收获的是自我成长，我们在这一点上毫无分歧。我们今天比较的是，一个人的成长选择哪种路径更可靠。",
-        "en": "So what did the opposing side argue? They merely argued that for a person with high self-demands, the ultimate realm of defeating oneself will bring higher achievements. But people are forced to grow. In competition, you know, it's not that losers are naturally criticized; it's the incompetent who are criticized. How does one avoid being incompetent? Only through winning and losing can one learn to practice, not through casual laughter, not through being friends here, treating each other to meals. All competitive sports are very similar to competitive debate. When we coach, we are extremely serious. Why? Because if you desire progress, you must have wins and losses, you must compete for efficiency within a set time, you must compete over the quality of your training and the development of your potential within a set time. Tell me how to achieve that? It's learned through winning and losing. Ultimately, what a person gains is self-growth, and we have no disagreement on this point. What we are comparing today is which path to personal growth is more reliable."
+        "time": "00:30",
+        "zh": "所以讲三部逻辑的辩手很快讲两部，讲两部逻辑的辩手讲一部，讲一部逻辑的辩手发现，那为什么还要有这一部呢？其实不需要有逻辑的，只需要情景，只需要场景，只需要身份，只需要情绪，只需要卷入，只需要讲一个特别跟你们生活接的情景，把你带入到一个角色当中，正比高呼情绪一煽动，如果最后还有一个金句再加一个暴梗，啪啪啪，全场哈哈一路啪就全部了。逻辑逻辑在这个时代显得很狗笑，很苍白，很老等。算了。",
+        "en": "So debaters who use three-step logic quickly switch to two-step; those who use two-step switch to one-step; and those who use one-step logic discover—why even have this one step? Actually, you don't need logic at all; you just need scenarios, settings, identities, emotions, involvement. Just tell a scenario that closely connects to your life, bring you into a role, and with a wave of emotional agitation—if there's a punchline at the end plus a viral meme, bang bang bang, the whole audience laughs and it's all over. Logic, logic seems so ridiculous, so pale, so old-fashioned in this era. Forget it."
       },
       {
-        "time": "02:27",
-        "zh": "我再跟你讲第二个事情。我是一个文学老师，在《西游记》第58回里面，有个非常经典的故事叫真假美猴王。真假美猴王的那个假猴王，六耳猕猴，出来的时候，你不觉得很奇怪吗？他所有的本领跟孙悟空几乎一模一样。如果你细读文本，他说出的台词跟孙悟空也基本上一模一样。你拿照妖镜照，照不出他的来路；生死簿上不曾记载过他的名字。我问你他是谁？他是谁？这个突然冒出来的孙悟空的对手，他是谁？找到地藏王菩萨旁边有一只谛听，里面写了四个字，叫看破不说。没办法，没办法。找到了佛祖，佛祖说了一句，说一体两心。一体两心。什么叫一体两心？那只猴子就是孙悟空的心猿。",
-        "en": "Let me tell you a second thing. I am a literature teacher. In Chapter 58 of Journey to the West, there is a very classic story called 'The Real and Fake Monkey King.' The fake Monkey King, the six-eared macaque, when he appears, don't you find it strange? All his abilities are almost identical to Sun Wukong's. If you read the text carefully, his lines are basically the same as Sun Wukong's. You use the demon-revealing mirror, but it cannot reveal his origin; his name is not recorded in the book of life and death. I ask you, who is he? Who is he? This opponent of Sun Wukong who suddenly appears, who is he? They found that beside Ksitigarbha Bodhisattva there is a beast called Diting, and it wrote four words: 'See through but do not speak.' No way, no way. They found the Buddha, and the Buddha said one sentence: 'One body, two minds.' One body, two minds. What does 'one body, two minds' mean? That monkey is Sun Wukong's mind-monkey."
+        "time": "00:58",
+        "zh": "于是奇葩说从第一季到第七季，大家看到逻辑越来越多，讲逻辑的人越来越少，到最后奇葩说就没有了。大家看脱口秀大会，不需要逻辑了。我在录的时候，三部改两部，两部改一部。刚才两位评论都问我，什么叫卷入机制，什么叫做驱离特性，这就是在公众话语场当中的一次真实的驱离实践。你们现在还能在哪个综艺节目当中看到两部到三部以上的逻辑的延展？人是懒的，流量是至上的，哪一种方式会成为获取你们眼睛和鼓掌和点赞的最快速的方式，它很快就会成为唯一的方式。",
+        "en": "So from season one to season seven of *Qipa Shuo*, you see more and more logic, fewer and fewer people reasoning, and in the end *Qipa Shuo* was gone. Watch *Rock & Roast*—no logic needed. When I was recording, three steps changed to two, two changed to one. Both commentators just asked me, what is the involvement mechanism, what is the expulsion characteristic—this is a real practice of expulsion in the public discourse arena. In which variety show can you still see logical extension of two or three steps or more? People are lazy, traffic is supreme. Whichever method becomes the fastest way to get your eyes, applause, and likes will soon become the only way."
       },
       {
-        "time": "03:20",
-        "zh": "在《西游记》第58回之前的两回，因为唐三藏误解了孙悟空，念了好多紧箍咒，师徒之间产生了嫌隙。这股嫌隙的力量没法排除，外化成了孙悟空的对手。所以自那以后，把假悟空打死，心猿化解，一体修成，《西游记》在师徒之间毅然地和谐。我当然在想啊，为什么吴承恩在写的时候，要设计一体两心呢？明明不就是孙悟空外化出来的心猿，为什么哪里来的什么六耳猕猴，被如来佛祖说成这世上还有四种灵猴，另外这四种灵猴怎么怎么样，编造一个故事呢？我想原因很简单，其实自我啊，是一个很高傲的词，世界上压根无所谓自我这个词。",
-        "en": "In the two chapters before Chapter 58 of Journey to the West, because Tang Sanzang misunderstood Sun Wukong and recited the tight-headband spell many times, a rift arose between master and disciple. The power of this rift could not be dispelled and was externalized into Sun Wukong's opponent. So after that, the fake Wukong was killed, the mind-monkey was resolved, and the one body was cultivated. Journey to the West resolutely harmonized the relationship between master and disciple. I naturally wonder, why did Wu Cheng'en design 'one body, two minds' when writing? Wasn't it clearly the mind-monkey externalized by Sun Wukong? Why bring in a six-eared macaque, and have Tathagata Buddha say there are four kinds of divine monkeys in this world, and describe these four kinds of monkeys, fabricating a story? I think the reason is simple: the self is actually a very arrogant word. In this world, there is no such thing as the self."
+        "time": "01:32",
+        "zh": "即便我要跟大家讲这个道理，我刚才都列举了一个奇葩说的例子，那是我的个人叙事，那是一个场景，一个情绪，一次把大家引入进来，一次正比高呼，一次情绪换来大家一次掌声，以换来你们觉得我们这个论点更对的一次倾向的投票。这很忧伤的。我也很希望在最后有五分钟的时间跟大家展开一下，讲讲基礼，讲讲毒药。我们刚才提到的这些基礼，这基礼枯燥，这基礼无趣，这远远没有比我给大家举一个大家感兴趣的我的人生的过往，拿一个例子，拿一个情境，然后大家感觉站到这边，然后煽动了情绪的票数来得快。",
+        "en": "Even when I want to explain this principle to you, I just used an example from *Qipa Shuo*—that's my personal narrative, a scenario, an emotion, bringing everyone in, a wave of emotional agitation, an emotion exchanged for applause, exchanged for a vote leaning toward thinking our argument is more correct. This is very sad. I also really wish I had five minutes at the end to expand for you, to talk about discipline, to talk about poison. These disciplines we just mentioned—this discipline is dry, this discipline is boring. It's far less effective than me giving you an interesting example from my past, a situation, making you feel you stand on this side, and then the votes swayed by emotion come faster."
       },
       {
-        "time": "04:12",
-        "zh": "我们这个世界上现在流行一种思潮，叫做自己做自己，每个人要做自己，然后超越自己超越自己。我问你自己是什么呢？自己有你过去读过的书，有你走过的路，有你遇到过的对手，有你经历的事。自我从来都是一个不断被行诉、不断敞开、不断变化的流动的过程，而永远不是一个终点。一个认为可以战胜自我的人，他的视野里面容纳不了这个世界的变化；一个认为可以无限战胜自我的人，他的高傲让他觉得自我永无止境。所以在《西游记》里藏着一个最美好的彩蛋，他告诉你，其实如果你不以异己的方式，不以跳脱出来、把自己当对手的方式看待自己，你也压根不能修心修成一体。",
-        "en": "There is a trend of thought popular in our world today called 'being yourself.' Everyone wants to be themselves, and then transcend themselves, transcend themselves. I ask you, what is the self? The self includes the books you have read, the roads you have walked, the opponents you have encountered, the things you have experienced. The self is always a flowing process that is constantly being shaped, constantly opening up, constantly changing, and never an endpoint. A person who believes he can defeat himself cannot accommodate the changes of this world in his vision; a person who believes he can infinitely defeat himself, his arrogance makes him feel that the self is endless. So in Journey to the West there is a most beautiful Easter egg. It tells you that if you do not view yourself in an alienated way, if you do not jump out and treat yourself as an opponent, you simply cannot cultivate your mind and achieve oneness."
+        "time": "02:01",
+        "zh": "可是只要这个公众舆论场当中抽象文化一介入，理性就消散。今天我们这场老友赛在B站上是有弹幕的，只要有一个人在看起来弹幕里玩抽象，所有的弹幕就会形成一个抽象的曲阵。任何一个人在其中进行理性的深刻的稍微有价值或观点类的发言，别人就咦咦在干嘛，然后他就走了，他就注销账号了。过去十年有多少微博账号注销了？你们所关注的那些看得见的那些真正的有价值的观点的展开是在变多还是在变少？",
+        "en": "But as soon as abstract culture intervenes in the public opinion arena, rationality dissipates. Today's friendly match has bullet comments on Bilibili. As long as one person plays with abstraction in the bullet comments, all the bullet comments will form an abstract array. Anyone who makes a rational, profound, slightly valuable or opinion-based statement in it—others go 'huh, what are they doing'—and then they leave, they delete their account. How many Weibo accounts have been deleted in the past decade? The visible, truly valuable expansions of viewpoints that you follow—are they increasing or decreasing?"
       },
       {
-        "time": "05:05",
-        "zh": "最后我想说一说，所有的竞技活动，竞技是最高追求，不是说在一场比赛里面的竞技是最高追求，是这种竞技的精神要一直传递下去。这就是为什么江山代有才人出。我们得承认总有人英雄迟暮，总有人会退役，总有人会有自己的巅峰时刻，但总有人随着身体机能和随着各种各样原因而慢慢地暗淡下去。可是竞技的精神不变。江山代有才人出，属风流人物，环看今朝。最后我想说，人生的境界恐怕也从来不是战胜自己，而是和自我和解。可是没有赢过的人不配谈自我和解。谢谢。",
-        "en": "Finally, I want to say that in all competitive activities, competition is the highest pursuit. It's not that competition within a single match is the highest pursuit; it's that this spirit of competition must be passed on continuously. That is why 'each generation produces its talents.' We must admit that some heroes grow old, some will retire, some will have their peak moments, but some will slowly fade due to physical decline and various reasons. Yet the spirit of competition remains unchanged. 'Each generation produces its talents; the truly great figures are seen in the present.' Finally, I want to say that the realm of life is probably never about defeating oneself, but about reconciling with oneself. However, those who have never won are not qualified to speak of self-reconciliation. Thank you."
+        "time": "02:25",
+        "zh": "对方刚才提到说就算要看毒药和解药也要看环境，要看长期。今天对方回头看一看，中国的、中国互联网还是英国的还是整个世界的年轻人的互联网，到底是理性至上的那一块铁板需要你的一个抽象的滴滋留地来完全解构，还是早已陷入一场解构的狂欢？理性还是当中珍惜珍贵但是不断抽离，现在你们能碰到一点已经很珍贵很珍贵。我告诉他也撑不了多久了，撑不了了，因为流量在召唤。这个世界就是按这个规律来玩的。如果我给大家不断地煽动情绪，我就能不断地获得流量，我就不断地出现在大家的视野里，我就不断地玩抽象，这就是它的卷入机制。这个卷入机制是资本的，是媒介的，背后是整个媒介环境学无可替代的时候的大论。",
+        "en": "The opposing side just mentioned that even to look at poison and antidote, we must consider the environment and the long term. Today, let the opposing side look back: China's internet, or Britain's, or the entire world's youth internet—is it really that iron plate of rationality supreme that needs your abstract little free zone to completely deconstruct, or has it long since fallen into a carnival of deconstruction? Rationality is still precious and rare but constantly withdrawing. Being able to encounter a bit of it now is already very precious. I tell him it won't last long—it can't, because traffic is calling. The world plays by this rule. If I constantly incite emotions, I can constantly gain traffic, constantly appear in everyone's view, constantly play with abstraction—this is its involvement mechanism. This involvement mechanism is capital's, media's, backed by the entire media ecology's irreplaceable grand theory."
+      },
+      {
+        "time": "03:00",
+        "zh": "然后对方还说是个解药，为什么？对方归根到底就有句话，我相信对方接了还有五分钟时间，对方还有五分钟时间，又会给大家举很多例子，那个写的论文，然后说我真的好累我真的好累。他累是因为什么？是因为他论文难呢？解药是什么？是认认真真写呀。他玩一下抽象这种麻药的方式，对方还说那是解药，荒不荒谬啊？这是我听到的最抽象的例子。而对方竟然打了一整整。谢谢。",
+        "en": "Then the opposing side says it's an antidote—why? Ultimately, the opposing side has a line: I believe the opposing side will continue, has five more minutes, will give many examples again, that paper writing, and say I'm really tired, I'm really tired. Why is he tired? Is it because his paper is difficult? What is the antidote? It's writing earnestly. He plays with abstraction as a form of anesthetic, and the opposing side says that's an antidote—isn't that absurd? This is the most abstract example I've ever heard. And the opposing side actually argued it for a whole—thank you."
       }
     ],
     "notes": [
       {
         "term": {
-          "zh": "真假美猴王",
-          "en": "The Real and Fake Monkey King"
+          "zh": "抽象文化",
+          "en": "Abstract Culture"
         },
-        "body": "《西游记》第五十八回故事，六耳猕猴化作孙悟空模样，与真悟空争斗，最终被如来识破。席瑞借此论证对手是自我的外化，战胜对手即战胜心魔。",
-        "bodyEn": "A story from Chapter 58 of Journey to the West, where the six-eared macaque transforms into Sun Wukong and fights the real one, eventually exposed by the Buddha. Xi Rui uses this to argue that the opponent is an externalization of the self, and defeating the opponent is defeating one's inner demon."
+        "body": "指网络中以荒诞、解构、无厘头方式表达的文化现象，常消解严肃讨论。",
+        "bodyEn": "Refers to the internet cultural phenomenon of expression through absurdity, deconstruction, and nonsense, often dissolving serious discussion."
       },
       {
         "term": {
-          "zh": "一体两心",
-          "en": "One body, two minds"
+          "zh": "卷入机制",
+          "en": "Involvement Mechanism"
         },
-        "body": "如来佛祖对真假美猴王事件的评语，意指孙悟空与六耳猕猴本是一体，因心念分裂而化为二心。席瑞引用此语说明自我与对手的辩证关系。",
-        "bodyEn": "The Buddha's comment on the real and fake Monkey King incident, meaning that Sun Wukong and the six-eared macaque are essentially one body, split into two minds due to divided thoughts. Xi Rui cites this to illustrate the dialectical relationship between self and opponent."
+        "body": "席瑞用以描述媒介通过情绪煽动和场景代入吸引受众注意力的运作方式。",
+        "bodyEn": "Xi Rui uses this term to describe how media attracts audience attention through emotional manipulation and scenario immersion."
       },
       {
         "term": {
-          "zh": "江山代有才人出",
-          "en": "Each generation produces its talents"
+          "zh": "奇葩说",
+          "en": "Qipa Shuo"
         },
-        "body": "出自清代赵翼《论诗》，席瑞引用以说明竞技体育中人才辈出、精神传承的道理。",
-        "bodyEn": "From Zhao Yi's poem 'On Poetry' in the Qing Dynasty. Xi Rui quotes it to illustrate the continuous emergence of talents and the transmission of spirit in competitive sports."
+        "body": "中国知名辩论综艺节目，席瑞曾参与，此处作为逻辑减少的例证。",
+        "bodyEn": "A well-known Chinese debate variety show that Xi Rui participated in, used here as an example of diminishing logic."
       }
     ],
     "keyPhrases": [
       {
-        "zh": "战胜对手好歹有客观标准，战胜自己两极分化很严重。",
-        "en": "Defeating an opponent at least has objective standards, while defeating oneself is highly polarized.",
-        "note": "对比论证，强调战胜自己的主观性和不确定性。",
-        "noteEn": "Comparative argument highlighting the subjectivity and uncertainty of defeating oneself."
+        "zh": "道理要多，逻辑长一步，观众少一半",
+        "en": "More reasoning, logic extends one step, audience halves",
+        "note": "导演的告诫，揭示流量逻辑对理性的挤压。",
+        "noteEn": "The director's warning reveals how traffic logic squeezes out rationality."
       },
       {
-        "zh": "人是被逼出来的。",
-        "en": "People are forced to grow.",
-        "note": "口语化表达，强调外部压力对成长的作用。",
-        "noteEn": "Colloquial expression emphasizing the role of external pressure in growth."
+        "zh": "逻辑逻辑在这个时代显得很狗笑",
+        "en": "Logic, logic seems so ridiculous in this era",
+        "note": "口语化表达，强调逻辑在当下被轻视。",
+        "noteEn": "Colloquial expression emphasizing that logic is belittled today."
       },
       {
-        "zh": "自我从来都是一个不断被行诉、不断敞开、不断变化的流动的过程，而永远不是一个终点。",
-        "en": "The self is always a flowing process that is constantly being shaped, constantly opening up, constantly changing, and never an endpoint.",
-        "note": "哲学化表述，定义自我为动态过程，反驳战胜自我的可能性。",
-        "noteEn": "Philosophical statement defining the self as a dynamic process, refuting the possibility of defeating oneself."
+        "zh": "理性就消散",
+        "en": "rationality dissipates",
+        "note": "核心论点：抽象文化侵蚀理性。",
+        "noteEn": "Core argument: abstract culture erodes rationality."
       },
       {
-        "zh": "没有赢过的人不配谈自我和解。",
-        "en": "Those who have never won are not qualified to speak of self-reconciliation.",
-        "note": "结辩金句，强调胜利是自我和解的前提。",
-        "noteEn": "Closing punchline emphasizing that victory is a prerequisite for self-reconciliation."
+        "zh": "解药是什么？是认认真真写呀",
+        "en": "What is the antidote? It's writing earnestly",
+        "note": "反驳对方，强调认真才是解药。",
+        "noteEn": "Rebuts the opponent, stressing earnestness as the antidote."
+      },
+      {
+        "zh": "这是我听到的最抽象的例子",
+        "en": "This is the most abstract example I've ever heard",
+        "note": "双关，既指例子荒诞，又呼应抽象文化主题。",
+        "noteEn": "Pun: refers to the absurdity of the example and echoes the theme of abstract culture."
       }
     ],
     "takeaways": [
-      "学习如何用文学典故（如《西游记》）来支撑辩论论点，增强说服力。",
-      "注意对比论证的结构：先指出对方标准的模糊性，再提出己方标准的客观性。",
-      "积累口语化表达与哲学化表述的转换技巧，如“人是被逼出来的”与“自我是流动的过程”。",
-      "结辩时用金句收尾，如“没有赢过的人不配谈自我和解”，强化立场。"
+      "抽象文化通过情绪煽动和场景代入消解理性讨论。",
+      "流量至上的媒介环境使逻辑表达日益边缘化。",
+      "抽象并非解药，而是麻药，认真写作才是应对之道。"
     ],
     "takeawaysEn": [
-      "Learn how to use literary allusions (e.g., Journey to the West) to support debate arguments and enhance persuasiveness.",
-      "Note the structure of comparative argument: first point out the ambiguity of the opponent's standard, then propose the objectivity of one's own standard.",
-      "Accumulate techniques for switching between colloquial expressions and philosophical statements, such as 'People are forced to grow' and 'The self is a flowing process.'",
-      "End closing statements with punchlines, such as 'Those who have never won are not qualified to speak of self-reconciliation,' to reinforce the stance."
+      "Abstract culture dissolves rational discussion through emotional manipulation and scenario immersion.",
+      "The traffic-supreme media environment increasingly marginalizes logical expression.",
+      "Abstraction is not an antidote but an anesthetic; earnest writing is the way to cope."
+    ]
+  },
+  {
+    "slug": "2025-xi-women",
+    "year": 2025,
+    "title": {
+      "zh": "席瑞谈女性独立",
+      "en": "Xi Rui on Women's Independence"
+    },
+    "topic": {
+      "zh": "女性独立与选择自由",
+      "en": "Women's Independence and Freedom of Choice"
+    },
+    "event": {
+      "zh": "发言",
+      "en": "Speech"
+    },
+    "side": {
+      "zh": "发言",
+      "en": "Speech"
+    },
+    "speaker": {
+      "zh": "席瑞",
+      "en": "Xi Rui"
+    },
+    "duration": "01:35",
+    "videoUrl": "https://www.bilibili.com/video/BV17o4y1J7D1",
+    "videoLabel": "Bilibili · BV17o4y1J7D1",
+    "summary": "席瑞指出，社会对女性独立的种种要求，本质上仍是规训，忽略选择自由。真正的独立是“我愿意”而非“我必要”。他批评辩题以男性目光设陷，要求女性额外自证，一旦接受设定便必输无疑。",
+    "summaryEn": "Xi Rui argues that societal demands for women's independence are still a form of discipline, ignoring freedom of choice. True independence means \"I am willing\" rather than \"I must.\" He criticizes the debate topic for setting a trap through the male gaze, demanding women to prove themselves extra, and warns that accepting this framing means certain defeat.",
+    "tags": [
+      "辩论",
+      "席瑞",
+      "双语",
+      "2025",
+      "女性独立与选择自由"
+    ],
+    "segments": [
+      {
+        "time": "00:00",
+        "zh": "以前贤妻良母要求你三从四德、相夫教子，现在独立女性要求你必须事业有成、叱咤风云。没发现吗？她们本质上还都是在告诉你：什么人就应该做什么事。",
+        "en": "In the past, the virtuous wife and good mother demanded you follow the three obediences and four virtues, and support your husband and educate your children. Now, the independent woman demands you must be successful in your career and command the winds and clouds. Haven't you noticed? They are essentially still telling you: a certain kind of person should do certain things."
+      },
+      {
+        "time": "00:14",
+        "zh": "对，凡是关于独立女性应该如何如何的论调，都是在忽略一个重要的问题：那就是真正的独立，应该是选择自由的权利。",
+        "en": "Yes, any argument about how independent women should be is ignoring an important question: that true independence should be the right to freedom of choice."
+      },
+      {
+        "time": "00:26",
+        "zh": "所以你知道吗？当今天一个女性如果成为家庭主妇的时候，不应该以一刀切的视角去判断，而主要看她是不是我愿意，而不是我必要。",
+        "en": "So you know what? When a woman today becomes a housewife, we shouldn't judge with a one-size-fits-all perspective. The main thing is to see whether it's \"I am willing\" rather than \"I must.\""
+      },
+      {
+        "time": "00:35",
+        "zh": "这让我生气的是，这道题里面，为什么男性的独立就可以被理解成天经地义，而一个女人想要独立，就要去证明自己？这道题真正的问题是她的自为模式，她在要求女性，在一个即便是社会常识的情况下，都要给出比男性更多的证明。",
+        "en": "What makes me angry is: in this topic, why can men's independence be understood as a matter of course, while a woman who wants to be independent has to prove herself? The real problem with this topic is its mode of self-justification—it demands that women, even in cases of social common sense, provide more proof than men."
+      },
+      {
+        "time": "00:55",
+        "zh": "这道题的狡猾之处在哪里？它表面上好像在谈女性，可是它的背后处处都是男性的目光、男性的规训。它把独立女性当成了一种角色、一种人设，它挖了一个坑等着你往里面跳，等着你给它来一出演出呢。",
+        "en": "Where is the cunning of this topic? On the surface, it seems to be about women, but behind it, everywhere is the male gaze and male discipline. It treats the independent woman as a role, a persona. It digs a pit and waits for you to jump in, waits for you to put on a performance for it."
+      },
+      {
+        "time": "01:11",
+        "zh": "这道题从一开始就是男性跟女性设的猫鼠游戏，而一旦你开始接受这个设定，一旦你开始想要通过不收彩礼证明你独立，那就必输无疑。因为独立的水坝还能不断注高，而这一切只是一个开始而已。",
+        "en": "This topic is from the very beginning a cat-and-mouse game set by men for women. Once you start accepting this setting, once you start trying to prove your independence by not accepting bride price, then you are bound to lose. Because the dam of independence can always be raised higher, and all of this is just the beginning."
+      }
+    ],
+    "notes": [
+      {
+        "term": {
+          "zh": "三从四德",
+          "en": "Three Obediences and Four Virtues"
+        },
+        "body": "传统儒家对女性的道德规范，指未嫁从父、既嫁从夫、夫死从子，以及妇德、妇言、妇容、妇功。席瑞以此对比古今对女性的规训。",
+        "bodyEn": "Traditional Confucian moral codes for women: obey father before marriage, husband after marriage, and son after husband's death, along with four virtues of morality, speech, appearance, and work. Xi Rui uses this to contrast ancient and modern discipline of women."
+      },
+      {
+        "term": {
+          "zh": "自为模式",
+          "en": "Mode of self-justification"
+        },
+        "body": "指辩题预设的论证结构，要求女性主动为自己的独立提供证明，而男性则无需自证。",
+        "bodyEn": "Refers to the argumentative structure presupposed by the topic, requiring women to actively provide proof for their independence, while men need not justify themselves."
+      },
+      {
+        "term": {
+          "zh": "猫鼠游戏",
+          "en": "Cat-and-mouse game"
+        },
+        "body": "比喻辩题是男性为女性设置的陷阱，女性一旦接受设定便陷入被动追逐。",
+        "bodyEn": "Metaphor for the topic being a trap set by men for women; once women accept the setting, they fall into a passive chase."
+      }
+    ],
+    "keyPhrases": [
+      {
+        "zh": "真正的独立，应该是选择自由的权利",
+        "en": "True independence should be the right to freedom of choice",
+        "note": "核心论点，强调独立本质是自由选择而非符合某种标准。",
+        "noteEn": "Core argument emphasizing that independence is essentially free choice, not conforming to a standard."
+      },
+      {
+        "zh": "是我愿意，而不是我必要",
+        "en": "It's \"I am willing,\" not \"I must\"",
+        "note": "区分内在意愿与外在强制，突出选择自由。",
+        "noteEn": "Distinguishes inner willingness from external coercion, highlighting freedom of choice."
+      },
+      {
+        "zh": "它挖了一个坑等着你往里面跳",
+        "en": "It digs a pit and waits for you to jump in",
+        "note": "形象比喻辩题的陷阱性质。",
+        "noteEn": "Vivid metaphor for the trap nature of the topic."
+      },
+      {
+        "zh": "独立的水坝还能不断注高",
+        "en": "The dam of independence can always be raised higher",
+        "note": "比喻社会对女性独立的要求会不断加码，没有终点。",
+        "noteEn": "Metaphor that societal demands for women's independence will keep escalating without end."
+      }
+    ],
+    "takeaways": [
+      "注意区分“独立”作为选择自由与作为社会角色要求的不同。",
+      "学习用对比（古今、男女）揭示论证中的双重标准。",
+      "比喻（坑、猫鼠游戏、水坝）能增强论证的形象性和说服力。"
+    ],
+    "takeawaysEn": [
+      "Distinguish between independence as freedom of choice and as a societal role requirement.",
+      "Learn to use contrasts (past vs. present, men vs. women) to reveal double standards in arguments.",
+      "Metaphors (pit, cat-and-mouse game, dam) can enhance the vividness and persuasiveness of arguments."
     ]
   },
   {
