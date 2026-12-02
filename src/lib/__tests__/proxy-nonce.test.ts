@@ -6,6 +6,10 @@ vi.mock('next-intl/middleware', () => ({
     NextResponse.next({ request: { headers: request.headers } }),
 }));
 
+vi.mock('@/data/tv-direct-movies', () => ({
+  directMovieOrigins: ['https://media.example.test'],
+}));
+
 import { proxy } from '@/proxy';
 
 describe('proxy CSP nonce 传播', () => {
@@ -30,5 +34,18 @@ describe('proxy CSP nonce 传播', () => {
   it('现有 trial 页面继续允许被同源产品页嵌入', () => {
     const response = proxy(new NextRequest('https://imagentx.top/zh/apps/tollow/trial'));
     expect(response.headers.get('content-security-policy')).toContain("frame-ancestors 'self'");
+  });
+
+  it('仅在私人影院的媒体和连接策略中加入已验证的直连来源', () => {
+    for (const path of ['/zh/tv', '/en/tv']) {
+      const csp = proxy(new NextRequest(`https://imagentx.top${path}`)).headers.get('content-security-policy');
+      expect(csp).toMatch(/connect-src [^;]*https:\/\/media\.example\.test/);
+      expect(csp).toMatch(/media-src [^;]*https:\/\/media\.example\.test/);
+    }
+
+    for (const path of ['/zh', '/zh/products/statux', '/zh/tv-lite']) {
+      const csp = proxy(new NextRequest(`https://imagentx.top${path}`)).headers.get('content-security-policy');
+      expect(csp).not.toContain('https://media.example.test');
+    }
   });
 });

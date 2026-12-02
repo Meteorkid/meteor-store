@@ -38,6 +38,7 @@ import {
   type TvProgressEntry,
   type TvWatchData,
 } from '@/lib/tv/watch-state';
+import type { DirectPlayFilm } from '@/lib/tv-direct-movies';
 import { tvText } from './text';
 import { SEEK_SECONDS, seekTarget, stepVolume } from './playback-time';
 import styles from './MeteorTv.module.css';
@@ -448,10 +449,15 @@ type PreviewFilm = Pick<TvFilm, 'id' | 'title'> & {
   previewUrl: string;
   posterUrl?: string;
   episode?: string;
+  direct?: true;
 };
 type PlayerFilm = TvFilm | PreviewFilm;
 
-export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale: string; previews?: PreviewFilm[] }) {
+export default function MeteorTv({ locale: rawLocale, previews = [], directFilms = [] }: {
+  locale: string;
+  previews?: PreviewFilm[];
+  directFilms?: DirectPlayFilm[];
+}) {
   const locale: 'zh' | 'en' = rawLocale === 'en' ? 'en' : 'zh';
   const copy = tvText[locale];
   const [query, setQuery] = useState('');
@@ -1068,17 +1074,28 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
     const video = videoRef.current;
     if (!video || playingPreview?.previewType !== 'hls') return;
     const url = playingPreview.previewUrl;
-    if (video.canPlayType('application/vnd.apple.mpegurl')) {
-      video.src = url;
-      void video.play().catch(() => setChromeOn(true));
-      return;
-    }
+    const canPlayNative = Boolean(video.canPlayType('application/vnd.apple.mpegurl'));
     let active = true;
     let destroy: (() => void) | undefined;
+    const playNative = () => {
+      video.src = url;
+      void video.play().catch(() => { if (active) setChromeOn(true); });
+    };
+    if (!playingPreview.direct && canPlayNative) {
+      playNative();
+      return () => { active = false; };
+    }
+    const fallbackToNative = () => {
+      if (!active) return;
+      destroy?.();
+      destroy = undefined;
+      if (canPlayNative) playNative();
+      else setPlaybackError(true);
+    };
     void import('hls.js').then(({ default: Hls }) => {
       if (!active) return;
       if (!Hls.isSupported()) {
-        setPlaybackError(true);
+        fallbackToNative();
         return;
       }
       const hls = new Hls({ enableWorker: false });
@@ -1089,7 +1106,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
       });
       hls.attachMedia(video);
       hls.loadSource(url);
-    }).catch(() => { if (active) setPlaybackError(true); });
+    }).catch(fallbackToNative);
     return () => { active = false; destroy?.(); };
   }, [playingPreview]);
 
@@ -2026,6 +2043,44 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
         )}
 
         <div className={`${styles.body} ${tab !== 'watch' ? styles.bodyPaged : ''}`}>
+          {(tab === 'watch' || tab === 'library') && directFilms.length > 0 && (
+            <section className={styles.section} aria-labelledby="meteor-tv-direct-title">
+              <div className={styles.sectionHead}>
+                <h2 id="meteor-tv-direct-title" className={styles.sectionTitle}>{copy.directFilmsTitle}</h2>
+              </div>
+              <div className={styles.rail} data-tv-rail="direct-films">
+                {directFilms.map(film => {
+                  const percent = progressPercent(progress[film.id]);
+                  const title = film.title[locale];
+                  return (
+                    <button
+                      key={film.id}
+                      type="button"
+                      className={styles.card}
+                      data-tv-card={film.id}
+                      aria-label={`${percent ? copy.resume : copy.play}: ${title}`}
+                      onClick={event => {
+                        detailTriggerRef.current = event.currentTarget;
+                        startFilm(film);
+                      }}
+                    >
+                      <span className={styles.posterWrap}>
+                        <img className={styles.poster} src={film.posterUrl} alt="" loading="lazy" decoding="async" />
+                        <span className={styles.posterShade} aria-hidden="true" />
+                        <span className={styles.cardPlay} aria-hidden="true"><PlayGlyph /></span>
+                        {percent > 0 && (
+                          <span className={styles.cardProgressTrack} aria-hidden="true">
+                            <span className={styles.cardProgressBar} style={{ width: `${percent}%` }} />
+                          </span>
+                        )}
+                      </span>
+                      <span className={styles.cardText}><strong>{title}</strong></span>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+          )}
           {tab === 'watch' && (
             <>
               {continueWatching.length > 0 && (
@@ -2756,7 +2811,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
             src={'previewType' in playingFilm
               ? playingFilm.previewType === 'mp4' ? playingFilm.previewUrl : undefined
               : tvFilmPlaybackUrl(playingFilm)}
-            poster={'previewType' in playingFilm ? undefined : tvFilmHeroUrl(playingFilm)}
+            poster={'previewType' in playingFilm ? (playingFilm.direct ? playingFilm.posterUrl : undefined) : tvFilmHeroUrl(playingFilm)}
             ref={videoRef}
             autoPlay
             playsInline
@@ -2795,7 +2850,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
                     LIVE · CH.{getChannelById(playbackContext.channelId).number} {playbackContext.channelName}
                   </span>
                 ) : 'previewType' in playingFilm ? (
-                  <span>{locale === 'zh' ? '试播' : 'Preview'}</span>
+                  <span>{playingFilm.direct ? copy.play : (locale === 'zh' ? '试播' : 'Preview')}</span>
                 ) : (
                   <span>{playingFilm.year} · {playingFilm.originalTitle}</span>
                 )}
@@ -2883,7 +2938,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [] }: { locale:
           )}
           {playbackError && (
             <div className={styles.playerError} role="alert">
-              <p>{copy.playError}</p>
+              <p>{playingPreview?.direct ? copy.directPlayError : copy.playError}</p>
 
             </div>
           )}

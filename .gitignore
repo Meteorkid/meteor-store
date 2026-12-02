@@ -101,3 +101,4 @@ promo/
 
 # 私人影院的本机试播地址
 /.tv-preview.json
+/.tv-direct-movies.json

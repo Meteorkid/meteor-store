@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
 import MeteorTv from '@/components/tv/MeteorTv';
 import { tvText } from '@/components/tv/text';
+import { loadDirectMovies } from '@/lib/tv-direct-movies';
 import { loadPreviewSource, previewItems } from '@/lib/tv-preview';
 import { canAccessTv, getTvPageSession } from '@/lib/tv-access';
 import { buildLoginHref } from '@/lib/login-return';
@@ -40,7 +41,7 @@ export default async function MeteorTvPage({ params }: { params: Promise<{ local
         eyebrow: 'METEOR TV · PRIVATE SCREENING ROOM',
         title: 'Meteor TV',
         body: 'A private screening room for the owner and the TV account. Sign in to continue.',
-        features: ['Public-domain films', 'No ads, no autoplay feed', 'Watch progress is remembered'],
+        features: ['Curated films', 'No autoplay feed', 'Watch progress is remembered'],
         login: 'Sign in',
         back: 'Back to home',
       }
@@ -48,7 +49,7 @@ export default async function MeteorTvPage({ params }: { params: Promise<{ local
         eyebrow: 'METEOR TV · 私人放映室',
         title: 'Meteor TV',
         body: '这是店主与电视账号专用的私人放映室，登录后继续。',
-        features: ['公版电影片库', '没有片头广告与推荐流', '记住每一部看到哪里'],
+        features: ['精选电影片库', '没有自动播放推荐流', '记住每一部看到哪里'],
         login: '登录',
         back: '返回首页',
       };
@@ -83,7 +84,7 @@ export default async function MeteorTvPage({ params }: { params: Promise<{ local
   return (
     <div className="min-h-screen bg-black text-white">
       <main>
-        <MeteorTv locale={locale} previews={previews} />
+        <MeteorTv locale={locale} previews={previews} directFilms={loadDirectMovies()} />
       </main>
     </div>
   );
