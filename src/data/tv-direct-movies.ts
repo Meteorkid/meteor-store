@@ -12,6 +12,2894 @@ export type DirectMovie = {
 
 export const directMovies: readonly DirectMovie[] = [
   {
+    "id": "nunu-202524821",
+    "title": {
+      "zh": "黑色电话2",
+      "en": "Black Phone 2"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202524821.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      },
+      {
+        "zh": "加拿大",
+        "en": "Canada"
+      }
+    ],
+    "sourceOrigin": "https://v14.rstu6.com"
+  },
+  {
+    "id": "nunu-202561517",
+    "title": {
+      "zh": "战犬帮",
+      "en": "War Dawgz"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202561517.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "动作",
+        "en": "Action"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://svip.feifei-play.com"
+  },
+  {
+    "id": "nunu-202595547",
+    "title": {
+      "zh": "炼狱之地",
+      "en": "A Town Called Purgatory"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202595547.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      },
+      {
+        "zh": "西部",
+        "en": "Western"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://svip.feifei-play.com"
+  },
+  {
+    "id": "nunu-202317563",
+    "title": {
+      "zh": "不亲密朋友",
+      "en": "เพื่อน (ไม่) สนิท"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202317563.webp",
+    "year": 2023,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "泰国",
+        "en": "Thailand"
+      }
+    ],
+    "sourceOrigin": "https://v.lz15uu.com"
+  },
+  {
+    "id": "nunu-20233614",
+    "title": {
+      "zh": "寻她",
+      "en": "寻她"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-20233614.webp",
+    "year": 2023,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "sourceOrigin": "https://v.lzcdn31.com"
+  },
+  {
+    "id": "nunu-202457323",
+    "title": {
+      "zh": "阳光俱乐部",
+      "en": "阳光俱乐部"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202457323.webp",
+    "year": 2024,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      }
+    ],
+    "sourceOrigin": "https://v14.rstu6.com"
+  },
+  {
+    "id": "nunu-202500037",
+    "title": {
+      "zh": "即兴谋杀",
+      "en": "即兴谋杀"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202500037.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "悬疑",
+        "en": "Mystery"
+      },
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      },
+      {
+        "zh": "犯罪",
+        "en": "Crime"
+      }
+    ],
+    "sourceOrigin": "https://v.lz15uu.com"
+  },
+  {
+    "id": "nunu-202502751",
+    "title": {
+      "zh": "蛇溪",
+      "en": "Snake Creek"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202502751.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://v11.ppqrrs.com"
+  },
+  {
+    "id": "nunu-202502922",
+    "title": {
+      "zh": "为你遗憾",
+      "en": "Regretting You"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202502922.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "德国",
+        "en": "Germany"
+      },
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://svip.feifei-play.com"
+  },
+  {
+    "id": "nunu-202510188",
+    "title": {
+      "zh": "震耳欲聋",
+      "en": "震耳欲聋"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202510188.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "犯罪",
+        "en": "Crime"
+      }
+    ],
+    "sourceOrigin": "https://svip.feifei-play.com"
+  },
+  {
+    "id": "nunu-202510457",
+    "title": {
+      "zh": "左撇子女孩",
+      "en": "左撇子女孩"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202510457.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      },
+      {
+        "zh": "英国",
+        "en": "United Kingdom"
+      },
+      {
+        "zh": "法国",
+        "en": "France"
+      }
+    ],
+    "sourceOrigin": "https://v.fengbao8.com"
+  },
+  {
+    "id": "nunu-202510459",
+    "title": {
+      "zh": "爱情咖啡师",
+      "en": "드림즈 오브 유"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202510459.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      },
+      {
+        "zh": "爱情",
+        "en": "Romance"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "韩国",
+        "en": "South Korea"
+      },
+      {
+        "zh": "越南",
+        "en": "Vietnam"
+      }
+    ],
+    "sourceOrigin": "https://vip.ffzy-online3.com"
+  },
+  {
+    "id": "nunu-202510604",
+    "title": {
+      "zh": "摸金玦之天星陵",
+      "en": "摸金玦之天星陵"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202510604.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "冒险",
+        "en": "Adventure"
+      }
+    ],
+    "sourceOrigin": "https://svip.feifei-play.com"
+  },
+  {
+    "id": "nunu-202512077",
+    "title": {
+      "zh": "空航疑案",
+      "en": "Tukar Takdir"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202512077.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "印度尼西亚",
+        "en": "Indonesia"
+      }
+    ],
+    "sourceOrigin": "https://svip.feifei-play.com"
+  },
+  {
+    "id": "nunu-202513871",
+    "title": {
+      "zh": "河鳗",
+      "en": "河鳗"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202513871.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "sourceOrigin": "https://vip.ffzy-plays.com"
+  },
+  {
+    "id": "nunu-202514844",
+    "title": {
+      "zh": "周年纪念日",
+      "en": "Anniversary"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202514844.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://v.lzcdn31.com"
+  },
+  {
+    "id": "nunu-202515607",
+    "title": {
+      "zh": "爱上平行时空的你",
+      "en": "Сводишь с ума"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202515607.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      },
+      {
+        "zh": "爱情",
+        "en": "Romance"
+      },
+      {
+        "zh": "奇幻",
+        "en": "Fantasy"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "俄罗斯",
+        "en": "Russia"
+      }
+    ],
+    "sourceOrigin": "https://v.lzcdn31.com"
+  },
+  {
+    "id": "nunu-202516229",
+    "title": {
+      "zh": "东京出租车",
+      "en": "TOKYOタクシー"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202516229.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "日本",
+        "en": "Japan"
+      }
+    ],
+    "sourceOrigin": "https://svip.feifei-play.com"
+  },
+  {
+    "id": "nunu-202516329",
+    "title": {
+      "zh": "濒死体验",
+      "en": "Near Death"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202516329.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      },
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "菲律宾",
+        "en": "Philippines"
+      }
+    ],
+    "sourceOrigin": "https://v12.ppqrrs.com"
+  },
+  {
+    "id": "nunu-202516809",
+    "title": {
+      "zh": "猎魔人：老鼠盗贼团",
+      "en": "The Rats: A Witcher Tale"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202516809.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "奇幻",
+        "en": "Fantasy"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://v.lzcdn27.com"
+  },
+  {
+    "id": "nunu-202518138",
+    "title": {
+      "zh": "极度吞噬",
+      "en": "Devour"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202518138.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      },
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://vod.ffzy-bofang.com"
+  },
+  {
+    "id": "nunu-202518178",
+    "title": {
+      "zh": "可拉米洛",
+      "en": "Caramelo"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202518178.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      },
+      {
+        "zh": "家庭",
+        "en": "Family"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "巴西",
+        "en": "Brazil"
+      }
+    ],
+    "sourceOrigin": "https://v14.rstu6.com"
+  },
+  {
+    "id": "nunu-202522200",
+    "title": {
+      "zh": "蒙特利尔，我的美人",
+      "en": "Montréal, ma belle"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202522200.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "同性",
+        "en": "LGBTQ"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "加拿大",
+        "en": "Canada"
+      }
+    ],
+    "sourceOrigin": "https://v.lzcdn31.com"
+  },
+  {
+    "id": "nunu-202522833",
+    "title": {
+      "zh": "世界毁灭者",
+      "en": "Worldbreaker"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202522833.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "动作",
+        "en": "Action"
+      },
+      {
+        "zh": "科幻",
+        "en": "Sci-Fi"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://v11.ppqrrs.com"
+  },
+  {
+    "id": "nunu-202523979",
+    "title": {
+      "zh": "似火",
+      "en": "Soul On Fire"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202523979.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "传记",
+        "en": "Biography"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://v.lzcdn27.com"
+  },
+  {
+    "id": "nunu-202524658",
+    "title": {
+      "zh": "性爱之旅",
+      "en": "Sex Trip"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202524658.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "菲律宾",
+        "en": "Philippines"
+      }
+    ],
+    "sourceOrigin": "https://v.lfthirtytwo.com"
+  },
+  {
+    "id": "nunu-202525297",
+    "title": {
+      "zh": "丹墨向阳",
+      "en": "丹墨向阳"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202525297.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "sourceOrigin": "https://svip.feifei-play.com"
+  },
+  {
+    "id": "nunu-202525440",
+    "title": {
+      "zh": "家有万圣喜",
+      "en": "Haul Out the Halloween"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202525440.webp",
+    "year": 2025,
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://v12.ppqrrs.com"
+  },
+  {
+    "id": "nunu-202525735",
+    "title": {
+      "zh": "半个老爸",
+      "en": "半个老爸"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202525735.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      },
+      {
+        "zh": "音乐",
+        "en": "Music"
+      }
+    ],
+    "sourceOrigin": "https://v14.rstu6.com"
+  },
+  {
+    "id": "nunu-202526094",
+    "title": {
+      "zh": "追凶",
+      "en": "追凶"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202526094.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "动作",
+        "en": "Action"
+      }
+    ],
+    "sourceOrigin": "https://v14.rstu6.com"
+  },
+  {
+    "id": "nunu-202526373",
+    "title": {
+      "zh": "平妖传之使命召唤",
+      "en": "平妖传之使命召唤"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202526373.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "悬疑",
+        "en": "Mystery"
+      },
+      {
+        "zh": "冒险",
+        "en": "Adventure"
+      }
+    ],
+    "sourceOrigin": "https://svip.feifei-play.com"
+  },
+  {
+    "id": "nunu-202529661",
+    "title": {
+      "zh": "埋罪",
+      "en": "Qifarah"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202529661.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "马来西亚",
+        "en": "Malaysia"
+      }
+    ],
+    "sourceOrigin": "https://v6.ppqrrs.com"
+  },
+  {
+    "id": "nunu-202530534",
+    "title": {
+      "zh": "这不是演习",
+      "en": "This Is Not a Test"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202530534.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      },
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "加拿大",
+        "en": "Canada"
+      }
+    ],
+    "sourceOrigin": "https://v7.ppqrrs.com"
+  },
+  {
+    "id": "nunu-202530908",
+    "title": {
+      "zh": "长生血战",
+      "en": "Abadi Nan Jaya"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202530908.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      },
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "印度尼西亚",
+        "en": "Indonesia"
+      }
+    ],
+    "sourceOrigin": "https://v13.rstu6.com"
+  },
+  {
+    "id": "nunu-202531125",
+    "title": {
+      "zh": "虎克船长：诅咒潮汐",
+      "en": "Captain Hook: The Cursed Tides"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202531125.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "动作",
+        "en": "Action"
+      },
+      {
+        "zh": "冒险",
+        "en": "Adventure"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://v.fengbao10.com"
+  },
+  {
+    "id": "nunu-202531487",
+    "title": {
+      "zh": "交换男友",
+      "en": "Sunny Sanskari Ki Tulsi Kumari"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202531487.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "爱情",
+        "en": "Romance"
+      },
+      {
+        "zh": "家庭",
+        "en": "Family"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "印度",
+        "en": "India"
+      }
+    ],
+    "sourceOrigin": "https://bfikuncdn.com"
+  },
+  {
+    "id": "nunu-202532451",
+    "title": {
+      "zh": "莫斯与弗洛伊德",
+      "en": "Moss & Freud"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202532451.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "传记",
+        "en": "Biography"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "英国",
+        "en": "United Kingdom"
+      },
+      {
+        "zh": "新西兰",
+        "en": "New Zealand"
+      }
+    ],
+    "sourceOrigin": "https://v4.ppqrrs.com"
+  },
+  {
+    "id": "nunu-202533937",
+    "title": {
+      "zh": "荣耀嘻哈",
+      "en": "Badak"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202533937.webp",
+    "year": 2025,
+    "tags": [
+      {
+        "zh": "新加坡",
+        "en": "Singapore"
+      },
+      {
+        "zh": "马来西亚",
+        "en": "Malaysia"
+      },
+      {
+        "zh": "印度尼西亚",
+        "en": "Indonesia"
+      }
+    ],
+    "sourceOrigin": "https://play.modujx11.com"
+  },
+  {
+    "id": "nunu-202533986",
+    "title": {
+      "zh": "恐惧夜话",
+      "en": "Gaua"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202533986.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      },
+      {
+        "zh": "奇幻",
+        "en": "Fantasy"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "西班牙",
+        "en": "Spain"
+      }
+    ],
+    "sourceOrigin": "https://svip.feifei-play.com"
+  },
+  {
+    "id": "nunu-202534262",
+    "title": {
+      "zh": "门禁",
+      "en": "Stay"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202534262.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://v12.ppqrrs.com"
+  },
+  {
+    "id": "nunu-20253430",
+    "title": {
+      "zh": "卡美洛特：第二章",
+      "en": "Kaamelott 2"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-20253430.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      },
+      {
+        "zh": "动作",
+        "en": "Action"
+      },
+      {
+        "zh": "奇幻",
+        "en": "Fantasy"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "法国",
+        "en": "France"
+      }
+    ],
+    "sourceOrigin": "https://v.fengbao10.com"
+  },
+  {
+    "id": "nunu-202537557",
+    "title": {
+      "zh": "巫咒",
+      "en": "巫咒"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202537557.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      },
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      }
+    ],
+    "sourceOrigin": "https://v.lzcdn31.com"
+  },
+  {
+    "id": "nunu-20253880",
+    "title": {
+      "zh": "恶枭霸主",
+      "en": "Dehşet Bey"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-20253880.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "动作",
+        "en": "Action"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "土耳其",
+        "en": "Türkiye"
+      }
+    ],
+    "sourceOrigin": "https://v8.ppqrrs.com"
+  },
+  {
+    "id": "nunu-202538849",
+    "title": {
+      "zh": "爱情保险公司",
+      "en": "LIK: Love Insurance Kompany"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202538849.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      },
+      {
+        "zh": "爱情",
+        "en": "Romance"
+      },
+      {
+        "zh": "科幻",
+        "en": "Sci-Fi"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "印度",
+        "en": "India"
+      }
+    ],
+    "sourceOrigin": "https://v.lz15uu.com"
+  },
+  {
+    "id": "nunu-202540119",
+    "title": {
+      "zh": "旷野",
+      "en": "The Wilderness"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202540119.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://v3.ppqrrs.com"
+  },
+  {
+    "id": "nunu-202540244",
+    "title": {
+      "zh": "坏人必须流血",
+      "en": "Bad Men Must Bleed"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202540244.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "西部",
+        "en": "Western"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://v.fengbao10.com"
+  },
+  {
+    "id": "nunu-202544135",
+    "title": {
+      "zh": "危信猎杀",
+      "en": "Pursued"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202544135.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://v14.rstu6.com"
+  },
+  {
+    "id": "nunu-202544362",
+    "title": {
+      "zh": "理想之魂",
+      "en": "L’Ame Idéale"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202544362.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      },
+      {
+        "zh": "爱情",
+        "en": "Romance"
+      },
+      {
+        "zh": "奇幻",
+        "en": "Fantasy"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "法国",
+        "en": "France"
+      }
+    ],
+    "sourceOrigin": "https://v.fengbao10.com"
+  },
+  {
+    "id": "nunu-202546010",
+    "title": {
+      "zh": "再度竞选",
+      "en": "Re-Election"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202546010.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://svip.feifei-play.com"
+  },
+  {
+    "id": "nunu-202546866",
+    "title": {
+      "zh": "暑假",
+      "en": "Sem Break"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202546866.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "菲律宾",
+        "en": "Philippines"
+      }
+    ],
+    "sourceOrigin": "https://v.lzcdn27.com"
+  },
+  {
+    "id": "nunu-202549239",
+    "title": {
+      "zh": "开麦了吗？",
+      "en": "Is This Thing On?"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202549239.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://v7.ppqrrs.com"
+  },
+  {
+    "id": "nunu-202549316",
+    "title": {
+      "zh": "巨人",
+      "en": "Giant"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202549316.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "运动",
+        "en": "Sports"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "英国",
+        "en": "United Kingdom"
+      }
+    ],
+    "sourceOrigin": "https://v.lfthirtytwo.com"
+  },
+  {
+    "id": "nunu-202550385",
+    "title": {
+      "zh": "盗亦有道",
+      "en": "Play Dirty"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202550385.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "犯罪",
+        "en": "Crime"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "澳大利亚",
+        "en": "Australia"
+      },
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://v14.rstu6.com"
+  },
+  {
+    "id": "nunu-202550618",
+    "title": {
+      "zh": "火柴人",
+      "en": "Match"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202550618.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "南非",
+        "en": "South Africa"
+      }
+    ],
+    "sourceOrigin": "https://v12.ppqrrs.com"
+  },
+  {
+    "id": "nunu-202550789",
+    "title": {
+      "zh": "醉刀客",
+      "en": "醉刀客"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202550789.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "动作",
+        "en": "Action"
+      },
+      {
+        "zh": "古装",
+        "en": "Period drama"
+      }
+    ],
+    "sourceOrigin": "https://v.lz15uu.com"
+  },
+  {
+    "id": "nunu-202551175",
+    "title": {
+      "zh": "庆州纪行",
+      "en": "경주기행"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202551175.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "悬疑",
+        "en": "Mystery"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "韩国",
+        "en": "South Korea"
+      }
+    ],
+    "sourceOrigin": "https://fengbao13.com"
+  },
+  {
+    "id": "nunu-20255142",
+    "title": {
+      "zh": "毕正明的证明",
+      "en": "毕正明的证明"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-20255142.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "犯罪",
+        "en": "Crime"
+      }
+    ],
+    "sourceOrigin": "https://v.lzcdn27.com"
+  },
+  {
+    "id": "nunu-202552219",
+    "title": {
+      "zh": "红色瘟疫",
+      "en": "Red Plague"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202552219.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      },
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://v2.ppqrrs.com"
+  },
+  {
+    "id": "nunu-202552303",
+    "title": {
+      "zh": "朤月东方滴水邀月夜",
+      "en": "朤月东方滴水邀月夜"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202552303.webp",
+    "year": 2025,
+    "sourceOrigin": "https://vip.ffzy-online1.com"
+  },
+  {
+    "id": "nunu-202553904",
+    "title": {
+      "zh": "一线希望",
+      "en": "Not Without Hope"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202553904.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://svip.feifei-play.com"
+  },
+  {
+    "id": "nunu-202554289",
+    "title": {
+      "zh": "人体模型",
+      "en": "The Mannequin"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202554289.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "悬疑",
+        "en": "Mystery"
+      },
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      },
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      },
+      {
+        "zh": "犯罪",
+        "en": "Crime"
+      },
+      {
+        "zh": "奇幻",
+        "en": "Fantasy"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://v12.ppqrrs.com"
+  },
+  {
+    "id": "nunu-202554989",
+    "title": {
+      "zh": "风林火山",
+      "en": "风林火山"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202554989.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "犯罪",
+        "en": "Crime"
+      }
+    ],
+    "sourceOrigin": "https://v.lzcdn31.com"
+  },
+  {
+    "id": "nunu-202555386",
+    "title": {
+      "zh": "教堂实录",
+      "en": "The Hem"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202555386.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://v14.rstu6.com"
+  },
+  {
+    "id": "nunu-202555491",
+    "title": {
+      "zh": "冥界桥",
+      "en": "Jembatan Shiratal Mustaqim"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202555491.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      },
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "印度尼西亚",
+        "en": "Indonesia"
+      }
+    ],
+    "sourceOrigin": "https://v1.ppqrrs.com"
+  },
+  {
+    "id": "nunu-202556110",
+    "title": {
+      "zh": "下一个台风",
+      "en": "下一个台风"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202556110.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "sourceOrigin": "https://v.lz15uu.com"
+  },
+  {
+    "id": "nunu-202557685",
+    "title": {
+      "zh": "突击忍者2：入侵美国",
+      "en": "Commando Ninja 2: Invasion America"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202557685.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "动作",
+        "en": "Action"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "法国",
+        "en": "France"
+      }
+    ],
+    "sourceOrigin": "https://v.lfthirtytwo.com"
+  },
+  {
+    "id": "nunu-202558021",
+    "title": {
+      "zh": "小山河",
+      "en": "小山河"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202558021.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "sourceOrigin": "https://v.lz15uu.com"
+  },
+  {
+    "id": "nunu-202558792",
+    "title": {
+      "zh": "推动摇篮的手",
+      "en": "The Hand That Rocks the Cradle"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202558792.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      },
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://svip.feifei-play.com"
+  },
+  {
+    "id": "nunu-202559418",
+    "title": {
+      "zh": "需要维护的爱",
+      "en": "Maintenance Required"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202559418.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      },
+      {
+        "zh": "爱情",
+        "en": "Romance"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "英国",
+        "en": "United Kingdom"
+      }
+    ],
+    "sourceOrigin": "https://v.lzcdn27.com"
+  },
+  {
+    "id": "nunu-202559548",
+    "title": {
+      "zh": "三首神秘曲",
+      "en": "3つのグノシエンヌ"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202559548.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "日本",
+        "en": "Japan"
+      }
+    ],
+    "sourceOrigin": "https://v.lzcdn31.com"
+  },
+  {
+    "id": "nunu-202560040",
+    "title": {
+      "zh": "向光花盛开",
+      "en": "向光花盛开"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202560040.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "sourceOrigin": "https://svip.feifei-play.com"
+  },
+  {
+    "id": "nunu-202560662",
+    "title": {
+      "zh": "宿主",
+      "en": "แม่ซื้อ"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202560662.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      },
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "泰国",
+        "en": "Thailand"
+      }
+    ],
+    "sourceOrigin": "https://v.lz15uu.com"
+  },
+  {
+    "id": "nunu-202560809",
+    "title": {
+      "zh": "人间除恶",
+      "en": "人间除恶"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202560809.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "动作",
+        "en": "Action"
+      },
+      {
+        "zh": "犯罪",
+        "en": "Crime"
+      }
+    ],
+    "sourceOrigin": "https://v.lzcdn27.com"
+  },
+  {
+    "id": "nunu-202560929",
+    "title": {
+      "zh": "后浪·热血兄弟",
+      "en": "后浪·热血兄弟"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202560929.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      }
+    ],
+    "sourceOrigin": "https://v.lzcdn27.com"
+  },
+  {
+    "id": "nunu-202561379",
+    "title": {
+      "zh": "南瓜头怪",
+      "en": "R.L. Stine’s Pumpkinhead"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202561379.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://v.lzcdn27.com"
+  },
+  {
+    "id": "nunu-202562469",
+    "title": {
+      "zh": "死后人人爱",
+      "en": "ลักกันวันตาย"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202562469.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      },
+      {
+        "zh": "犯罪",
+        "en": "Crime"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "泰国",
+        "en": "Thailand"
+      }
+    ],
+    "sourceOrigin": "https://v14.rstu6.com"
+  },
+  {
+    "id": "nunu-202562554",
+    "title": {
+      "zh": "季风与海洋之声",
+      "en": "季风与海洋之声"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202562554.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "sourceOrigin": "https://v.lzcdn27.com"
+  },
+  {
+    "id": "nunu-202563275",
+    "title": {
+      "zh": "鬼影",
+      "en": "Shutter"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202563275.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "悬疑",
+        "en": "Mystery"
+      },
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      },
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "印度尼西亚",
+        "en": "Indonesia"
+      }
+    ],
+    "sourceOrigin": "https://v11.ppqrrs.com"
+  },
+  {
+    "id": "nunu-202563557",
+    "title": {
+      "zh": "荒土战境",
+      "en": "荒土战境"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202563557.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "动作",
+        "en": "Action"
+      },
+      {
+        "zh": "科幻",
+        "en": "Sci-Fi"
+      }
+    ],
+    "sourceOrigin": "https://v.lzcdn27.com"
+  },
+  {
+    "id": "nunu-202563662",
+    "title": {
+      "zh": "黑蛇",
+      "en": "검은뱀"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202563662.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "动作",
+        "en": "Action"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "韩国",
+        "en": "South Korea"
+      }
+    ],
+    "sourceOrigin": "https://svip.feifei-play.com"
+  },
+  {
+    "id": "nunu-202564293",
+    "title": {
+      "zh": "余光珍爱",
+      "en": "The Time that Remains"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202564293.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "爱情",
+        "en": "Romance"
+      },
+      {
+        "zh": "奇幻",
+        "en": "Fantasy"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "菲律宾",
+        "en": "Philippines"
+      }
+    ],
+    "sourceOrigin": "https://v.lzcdn27.com"
+  },
+  {
+    "id": "nunu-202565023",
+    "title": {
+      "zh": "最后的啤金酒",
+      "en": "The Last Beergin"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202565023.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "菲律宾",
+        "en": "Philippines"
+      }
+    ],
+    "sourceOrigin": "https://v4.ppqrrs.com"
+  },
+  {
+    "id": "nunu-202565411",
+    "title": {
+      "zh": "黑金村传说",
+      "en": "黑金村传说"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202565411.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      },
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      },
+      {
+        "zh": "冒险",
+        "en": "Adventure"
+      }
+    ],
+    "sourceOrigin": "https://v.lz15uu.com"
+  },
+  {
+    "id": "nunu-202565718",
+    "title": {
+      "zh": "奥斯卡：猛犸象归来",
+      "en": "Oscar: The Return of the Mammoth"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202565718.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      },
+      {
+        "zh": "动作",
+        "en": "Action"
+      },
+      {
+        "zh": "科幻",
+        "en": "Sci-Fi"
+      },
+      {
+        "zh": "冒险",
+        "en": "Adventure"
+      }
+    ],
+    "sourceOrigin": "https://svip.feifei-play.com"
+  },
+  {
+    "id": "nunu-202565723",
+    "title": {
+      "zh": "旅人",
+      "en": "The Travellers"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202565723.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "澳大利亚",
+        "en": "Australia"
+      }
+    ],
+    "sourceOrigin": "https://v.lzcdn31.com"
+  },
+  {
+    "id": "nunu-202565793",
+    "title": {
+      "zh": "麦克马伦一家",
+      "en": "The Family McMullen"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202565793.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      },
+      {
+        "zh": "爱情",
+        "en": "Romance"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://vip.ffzy-online3.com"
+  },
+  {
+    "id": "nunu-202565989",
+    "title": {
+      "zh": "正在缩小的男人",
+      "en": "L’homme qui rétrécit"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202565989.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "科幻",
+        "en": "Sci-Fi"
+      },
+      {
+        "zh": "冒险",
+        "en": "Adventure"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "法国",
+        "en": "France"
+      },
+      {
+        "zh": "比利时",
+        "en": "Belgium"
+      }
+    ],
+    "sourceOrigin": "https://svip.feifei-play.com"
+  },
+  {
+    "id": "nunu-202566207",
+    "title": {
+      "zh": "暗杠",
+      "en": "暗杠"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202566207.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "悬疑",
+        "en": "Mystery"
+      }
+    ],
+    "sourceOrigin": "https://play.modujx11.com"
+  },
+  {
+    "id": "nunu-202567308",
+    "title": {
+      "zh": "虫",
+      "en": "虫"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202567308.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "日本",
+        "en": "Japan"
+      }
+    ],
+    "sourceOrigin": "https://v.lzcdn31.com"
+  },
+  {
+    "id": "nunu-20256814",
+    "title": {
+      "zh": "血浓于水",
+      "en": "After All"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-20256814.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "家庭",
+        "en": "Family"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://v10.ppqrrs.com"
+  },
+  {
+    "id": "nunu-20256873",
+    "title": {
+      "zh": "金银决",
+      "en": "金银决"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-20256873.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "动作",
+        "en": "Action"
+      },
+      {
+        "zh": "悬疑",
+        "en": "Mystery"
+      },
+      {
+        "zh": "武侠",
+        "en": "Wuxia"
+      },
+      {
+        "zh": "古装",
+        "en": "Period drama"
+      }
+    ],
+    "sourceOrigin": "https://svip.feifei-play.com"
+  },
+  {
+    "id": "nunu-202569636",
+    "title": {
+      "zh": "织夜列车",
+      "en": "Le train"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202569636.webp",
+    "year": 2025,
+    "tags": [
+      {
+        "zh": "加拿大",
+        "en": "Canada"
+      }
+    ],
+    "sourceOrigin": "https://svip.feifei-play.com"
+  },
+  {
+    "id": "nunu-202569847",
+    "title": {
+      "zh": "幽冥花开",
+      "en": "幽冥花开"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202569847.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "动作",
+        "en": "Action"
+      },
+      {
+        "zh": "悬疑",
+        "en": "Mystery"
+      },
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      }
+    ],
+    "sourceOrigin": "https://svip.feifei-play.com"
+  },
+  {
+    "id": "nunu-202569855",
+    "title": {
+      "zh": "命运中转栈",
+      "en": "命运中转栈"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202569855.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      },
+      {
+        "zh": "爱情",
+        "en": "Romance"
+      }
+    ],
+    "sourceOrigin": "https://svip.feifei-play.com"
+  },
+  {
+    "id": "nunu-202571155",
+    "title": {
+      "zh": "我们的错误",
+      "en": "Culpa Nuestra"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202571155.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "爱情",
+        "en": "Romance"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "西班牙",
+        "en": "Spain"
+      }
+    ],
+    "sourceOrigin": "https://v14.rstu6.com"
+  },
+  {
+    "id": "nunu-202571376",
+    "title": {
+      "zh": "苦涩之味",
+      "en": "The Bitter Taste"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202571376.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "德国",
+        "en": "Germany"
+      }
+    ],
+    "sourceOrigin": "https://v11.ppqrrs.com"
+  },
+  {
+    "id": "nunu-202573547",
+    "title": {
+      "zh": "吃了食火鸡",
+      "en": "吃了食火鸡"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202573547.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "悬疑",
+        "en": "Mystery"
+      },
+      {
+        "zh": "奇幻",
+        "en": "Fantasy"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "日本",
+        "en": "Japan"
+      }
+    ],
+    "sourceOrigin": "https://v.lzcdn27.com"
+  },
+  {
+    "id": "nunu-202574711",
+    "title": {
+      "zh": "谁想当老大",
+      "en": "보스"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202574711.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      },
+      {
+        "zh": "动作",
+        "en": "Action"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "韩国",
+        "en": "South Korea"
+      }
+    ],
+    "sourceOrigin": "https://v.lzcdn27.com"
+  },
+  {
+    "id": "nunu-202575432",
+    "title": {
+      "zh": "冰湖行动",
+      "en": "Ice Fall"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202575432.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      },
+      {
+        "zh": "犯罪",
+        "en": "Crime"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://svip.feifei-play.com"
+  },
+  {
+    "id": "nunu-202577143",
+    "title": {
+      "zh": "泥娃娃",
+      "en": "泥娃娃"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202577143.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      },
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      }
+    ],
+    "sourceOrigin": "https://svip.feifei-play.com"
+  },
+  {
+    "id": "nunu-202578090",
+    "title": {
+      "zh": "梦想之地",
+      "en": "梦想之地"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202578090.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      }
+    ],
+    "sourceOrigin": "https://v10.ppqrrs.com"
+  },
+  {
+    "id": "nunu-202582296",
+    "title": {
+      "zh": "偷天盗日",
+      "en": "Caught Stealing"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202582296.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      },
+      {
+        "zh": "犯罪",
+        "en": "Crime"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://v.lzcdn27.com"
+  },
+  {
+    "id": "nunu-202582833",
+    "title": {
+      "zh": "千万不要跟着我",
+      "en": "No me sigas"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202582833.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "墨西哥",
+        "en": "Mexico"
+      },
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://v.lzcdn31.com"
+  },
+  {
+    "id": "nunu-202583975",
+    "title": {
+      "zh": "中间界",
+      "en": "중간계"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202583975.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "动作",
+        "en": "Action"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "韩国",
+        "en": "South Korea"
+      }
+    ],
+    "sourceOrigin": "https://svip.feifei-play.com"
+  },
+  {
+    "id": "nunu-202585506",
+    "title": {
+      "zh": "刺杀小说家2",
+      "en": "刺杀小说家2"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202585506.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "动作",
+        "en": "Action"
+      },
+      {
+        "zh": "奇幻",
+        "en": "Fantasy"
+      }
+    ],
+    "sourceOrigin": "https://svip.feifei-play.com"
+  },
+  {
+    "id": "nunu-202585625",
+    "title": {
+      "zh": "狂女弗兰基",
+      "en": "Frankie Maniac Woman"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202585625.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      },
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://vip.ffzy-plays.com"
+  },
+  {
+    "id": "nunu-202586183",
+    "title": {
+      "zh": "木匠之子",
+      "en": "The Carpenter’s Son"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202586183.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "英国",
+        "en": "United Kingdom"
+      },
+      {
+        "zh": "法国",
+        "en": "France"
+      }
+    ],
+    "sourceOrigin": "https://vip.ffzy-plays.com"
+  },
+  {
+    "id": "nunu-202587700",
+    "title": {
+      "zh": "重返虎穴2",
+      "en": "Druga Furioza"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202587700.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "动作",
+        "en": "Action"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "波兰",
+        "en": "Poland"
+      }
+    ],
+    "sourceOrigin": "https://v14.rstu6.com"
+  },
+  {
+    "id": "nunu-20258786",
+    "title": {
+      "zh": "记忆奇旅2：最后上传",
+      "en": "记忆奇旅2：最后上传"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-20258786.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "科幻",
+        "en": "Sci-Fi"
+      },
+      {
+        "zh": "短片",
+        "en": "Short"
+      }
+    ],
+    "sourceOrigin": "https://v10.ppqrrs.com"
+  },
+  {
+    "id": "nunu-202590403",
+    "title": {
+      "zh": "派克河之殇",
+      "en": "Pike River"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202590403.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      },
+      {
+        "zh": "传记",
+        "en": "Biography"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "新西兰",
+        "en": "New Zealand"
+      }
+    ],
+    "sourceOrigin": "https://v8.ppqrrs.com"
+  },
+  {
+    "id": "nunu-202592389",
+    "title": {
+      "zh": "他人之眼",
+      "en": "Gli occhi degli altri"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202592389.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "悬疑",
+        "en": "Mystery"
+      },
+      {
+        "zh": "犯罪",
+        "en": "Crime"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "意大利",
+        "en": "Italy"
+      },
+      {
+        "zh": "比利时",
+        "en": "Belgium"
+      }
+    ],
+    "sourceOrigin": "https://v10.ppqrrs.com"
+  },
+  {
+    "id": "nunu-202592772",
+    "title": {
+      "zh": "遇见世界",
+      "en": "ミーツ・ザ・ワールド"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202592772.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "日本",
+        "en": "Japan"
+      }
+    ],
+    "sourceOrigin": "https://v.lz15uu.com"
+  },
+  {
+    "id": "nunu-202593097",
+    "title": {
+      "zh": "致命录像带：万圣节",
+      "en": "V/H/S/Halloween"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202593097.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://v11.ppqrrs.com"
+  },
+  {
+    "id": "nunu-202593871",
+    "title": {
+      "zh": "神秘森林传说: 第一章",
+      "en": "Kantara A Legend: Chapter 1"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202593871.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "动作",
+        "en": "Action"
+      },
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "印度",
+        "en": "India"
+      }
+    ],
+    "sourceOrigin": "https://v.lzcdn31.com"
+  },
+  {
+    "id": "nunu-202597893",
+    "title": {
+      "zh": "桑拿夜",
+      "en": "Spa Night"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202597893.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      },
+      {
+        "zh": "短片",
+        "en": "Short"
+      },
+      {
+        "zh": "同性",
+        "en": "LGBTQ"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://vip.ffzy-plays.com"
+  },
+  {
+    "id": "nunu-202598012",
+    "title": {
+      "zh": "10号舱房的女人",
+      "en": "The Woman in Cabin 10"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202598012.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "悬疑",
+        "en": "Mystery"
+      },
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      },
+      {
+        "zh": "英国",
+        "en": "United Kingdom"
+      }
+    ],
+    "sourceOrigin": "https://v14.rstu6.com"
+  },
+  {
+    "id": "nunu-202598284",
+    "title": {
+      "zh": "画骨女仵作",
+      "en": "画骨女仵作"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202598284.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "动作",
+        "en": "Action"
+      },
+      {
+        "zh": "悬疑",
+        "en": "Mystery"
+      },
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      }
+    ],
+    "sourceOrigin": "https://svip.feifei-play.com"
+  },
+  {
+    "id": "nunu-20259891",
+    "title": {
+      "zh": "家中怪物：史黛西·可拿南的故事",
+      "en": "Monster in the Family: The Stacey Kananen Story"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-20259891.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://v8.ppqrrs.com"
+  },
+  {
+    "id": "nunu-202599442",
+    "title": {
+      "zh": "喂，应为",
+      "en": "喂，应为"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202599442.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "传记",
+        "en": "Biography"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "日本",
+        "en": "Japan"
+      }
+    ],
+    "sourceOrigin": "https://v.lzcdn31.com"
+  },
+  {
     "id": "nunu-202614572",
     "title": {
       "zh": "我看见两朵一样的云",
@@ -20,8 +2908,30 @@ export const directMovies: readonly DirectMovie[] = [
     "posterUrl": "/tv/posters/direct-nunu-202614572.webp",
     "sourceOrigin": "https://play.modujx17.com",
     "year": 2026,
-    "genres": [ {"zh": "爱情", "en": "Romance"}, {"zh": "科幻", "en": "Sci-Fi"} ],
-    "tags": [ {"zh": "虚拟世界", "en": "Simulated reality"}, {"zh": "孤独", "en": "Loneliness"}, {"zh": "青春", "en": "Youth"} ]
+    "genres": [
+      {
+        "zh": "爱情",
+        "en": "Romance"
+      },
+      {
+        "zh": "科幻",
+        "en": "Sci-Fi"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "虚拟世界",
+        "en": "Simulated reality"
+      },
+      {
+        "zh": "孤独",
+        "en": "Loneliness"
+      },
+      {
+        "zh": "青春",
+        "en": "Youth"
+      }
+    ]
   },
   {
     "id": "nunu-202618233",
@@ -32,8 +2942,26 @@ export const directMovies: readonly DirectMovie[] = [
     "posterUrl": "/tv/posters/direct-nunu-202618233.webp",
     "sourceOrigin": "https://play.modujx17.com",
     "year": 2026,
-    "genres": [ {"zh": "剧情", "en": "Drama"} ],
-    "tags": [ {"zh": "交通事故", "en": "Traffic accident"}, {"zh": "宽恕", "en": "Forgiveness"}, {"zh": "悲伤", "en": "Grief"} ]
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "交通事故",
+        "en": "Traffic accident"
+      },
+      {
+        "zh": "宽恕",
+        "en": "Forgiveness"
+      },
+      {
+        "zh": "悲伤",
+        "en": "Grief"
+      }
+    ]
   },
   {
     "id": "nunu-202611645",
@@ -44,8 +2972,30 @@ export const directMovies: readonly DirectMovie[] = [
     "posterUrl": "/tv/posters/direct-nunu-202611645.webp",
     "sourceOrigin": "https://bfikuncdn.com",
     "year": 2026,
-    "genres": [ {"zh": "剧情", "en": "Drama"}, {"zh": "运动", "en": "Sports"} ],
-    "tags": [ {"zh": "魔方竞技", "en": "Speedcubing"}, {"zh": "老年成长", "en": "Later-life growth"}, {"zh": "忘年之交", "en": "Intergenerational friendship"} ]
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "运动",
+        "en": "Sports"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "魔方竞技",
+        "en": "Speedcubing"
+      },
+      {
+        "zh": "老年成长",
+        "en": "Later-life growth"
+      },
+      {
+        "zh": "忘年之交",
+        "en": "Intergenerational friendship"
+      }
+    ]
   },
   {
     "id": "nunu-202527014",
@@ -56,8 +3006,34 @@ export const directMovies: readonly DirectMovie[] = [
     "posterUrl": "/tv/posters/direct-nunu-202527014.webp",
     "sourceOrigin": "https://play.modujx17.com",
     "year": 2025,
-    "genres": [ {"zh": "剧情", "en": "Drama"}, {"zh": "喜剧", "en": "Comedy"}, {"zh": "奇幻", "en": "Fantasy"} ],
-    "tags": [ {"zh": "时空穿越", "en": "Time travel"}, {"zh": "父子亲情", "en": "Father-son relationship"}, {"zh": "返乡", "en": "Homecoming"} ]
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      },
+      {
+        "zh": "奇幻",
+        "en": "Fantasy"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "时空穿越",
+        "en": "Time travel"
+      },
+      {
+        "zh": "父子亲情",
+        "en": "Father-son relationship"
+      },
+      {
+        "zh": "返乡",
+        "en": "Homecoming"
+      }
+    ]
   },
   {
     "id": "nunu-202619132",
@@ -68,8 +3044,34 @@ export const directMovies: readonly DirectMovie[] = [
     "posterUrl": "/tv/posters/direct-nunu-202619132.webp",
     "sourceOrigin": "https://vip.ffzy-play9.com",
     "year": 2026,
-    "genres": [ {"zh": "传记", "en": "Biography"}, {"zh": "喜剧", "en": "Comedy"}, {"zh": "剧情", "en": "Drama"} ],
-    "tags": [ {"zh": "特技驾驶", "en": "Stunt driving"}, {"zh": "火箭车", "en": "Rocket cars"}, {"zh": "真实故事", "en": "True story"} ]
+    "genres": [
+      {
+        "zh": "传记",
+        "en": "Biography"
+      },
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      },
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "特技驾驶",
+        "en": "Stunt driving"
+      },
+      {
+        "zh": "火箭车",
+        "en": "Rocket cars"
+      },
+      {
+        "zh": "真实故事",
+        "en": "True story"
+      }
+    ]
   },
   {
     "id": "nunu-202613196",
@@ -80,8 +3082,30 @@ export const directMovies: readonly DirectMovie[] = [
     "posterUrl": "/tv/posters/direct-nunu-202613196.webp",
     "sourceOrigin": "https://play.modujx17.com",
     "year": 2026,
-    "genres": [ {"zh": "动作", "en": "Action"}, {"zh": "犯罪", "en": "Crime"} ],
-    "tags": [ {"zh": "警校", "en": "Police academy"}, {"zh": "射击训练", "en": "Marksmanship training"}, {"zh": "团队协作", "en": "Teamwork"} ]
+    "genres": [
+      {
+        "zh": "动作",
+        "en": "Action"
+      },
+      {
+        "zh": "犯罪",
+        "en": "Crime"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "警校",
+        "en": "Police academy"
+      },
+      {
+        "zh": "射击训练",
+        "en": "Marksmanship training"
+      },
+      {
+        "zh": "团队协作",
+        "en": "Teamwork"
+      }
+    ]
   },
   {
     "id": "nunu-202680215",
@@ -92,8 +3116,26 @@ export const directMovies: readonly DirectMovie[] = [
     "posterUrl": "/tv/posters/direct-nunu-202680215.webp",
     "sourceOrigin": "https://bfikuncdn.com",
     "year": 2026,
-    "genres": [ {"zh": "剧情", "en": "Drama"} ],
-    "tags": [ {"zh": "校园欺凌", "en": "School bullying"}, {"zh": "少年成长", "en": "Coming of age"}, {"zh": "海豹突击队", "en": "Navy SEALs"} ]
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "校园欺凌",
+        "en": "School bullying"
+      },
+      {
+        "zh": "少年成长",
+        "en": "Coming of age"
+      },
+      {
+        "zh": "海豹突击队",
+        "en": "Navy SEALs"
+      }
+    ]
   },
   {
     "id": "nunu-202615328",
@@ -104,8 +3146,34 @@ export const directMovies: readonly DirectMovie[] = [
     "posterUrl": "/tv/posters/direct-nunu-202615328.webp",
     "sourceOrigin": "https://play.modujx17.com",
     "year": 2026,
-    "genres": [ {"zh": "动作", "en": "Action"}, {"zh": "喜剧", "en": "Comedy"}, {"zh": "奇幻", "en": "Fantasy"} ],
-    "tags": [ {"zh": "古装", "en": "Period costume"}, {"zh": "仙侠", "en": "Xianxia"}, {"zh": "小说改编", "en": "Based on a novel"} ]
+    "genres": [
+      {
+        "zh": "动作",
+        "en": "Action"
+      },
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      },
+      {
+        "zh": "奇幻",
+        "en": "Fantasy"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "古装",
+        "en": "Period costume"
+      },
+      {
+        "zh": "仙侠",
+        "en": "Xianxia"
+      },
+      {
+        "zh": "小说改编",
+        "en": "Based on a novel"
+      }
+    ]
   },
   {
     "id": "nunu-202615378",
@@ -116,8 +3184,26 @@ export const directMovies: readonly DirectMovie[] = [
     "posterUrl": "/tv/posters/direct-nunu-202615378.webp",
     "sourceOrigin": "https://play.modujx17.com",
     "year": 2026,
-    "genres": [ {"zh": "剧情", "en": "Drama"} ],
-    "tags": [ {"zh": "大学校园", "en": "University campus"}, {"zh": "死亡调查", "en": "Death investigation"}, {"zh": "小说改编", "en": "Based on a novel"} ]
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "大学校园",
+        "en": "University campus"
+      },
+      {
+        "zh": "死亡调查",
+        "en": "Death investigation"
+      },
+      {
+        "zh": "小说改编",
+        "en": "Based on a novel"
+      }
+    ]
   },
   {
     "id": "nunu-202600417",
@@ -128,8 +3214,34 @@ export const directMovies: readonly DirectMovie[] = [
     "posterUrl": "/tv/posters/direct-nunu-202600417.webp",
     "sourceOrigin": "https://bfikuncdn.com",
     "year": 2026,
-    "genres": [ {"zh": "剧情", "en": "Drama"}, {"zh": "儿童", "en": "Children"}, {"zh": "运动", "en": "Sports"} ],
-    "tags": [ {"zh": "赛马", "en": "Horse racing"}, {"zh": "藏族文化", "en": "Tibetan culture"}, {"zh": "少女成长", "en": "Coming of age"} ]
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "儿童",
+        "en": "Children"
+      },
+      {
+        "zh": "运动",
+        "en": "Sports"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "赛马",
+        "en": "Horse racing"
+      },
+      {
+        "zh": "藏族文化",
+        "en": "Tibetan culture"
+      },
+      {
+        "zh": "少女成长",
+        "en": "Coming of age"
+      }
+    ]
   },
   {
     "id": "nunu-202619125",
@@ -140,8 +3252,34 @@ export const directMovies: readonly DirectMovie[] = [
     "posterUrl": "/tv/posters/direct-nunu-202619125.webp",
     "sourceOrigin": "https://bfikuncdn.com",
     "year": 2026,
-    "genres": [ {"zh": "剧情", "en": "Drama"}, {"zh": "历史", "en": "History"}, {"zh": "战争", "en": "War"} ],
-    "tags": [ {"zh": "第二次世界大战", "en": "World War II"}, {"zh": "诺曼底登陆", "en": "D-Day"}, {"zh": "气象预报", "en": "Weather forecasting"} ]
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "历史",
+        "en": "History"
+      },
+      {
+        "zh": "战争",
+        "en": "War"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "第二次世界大战",
+        "en": "World War II"
+      },
+      {
+        "zh": "诺曼底登陆",
+        "en": "D-Day"
+      },
+      {
+        "zh": "气象预报",
+        "en": "Weather forecasting"
+      }
+    ]
   },
   {
     "id": "nunu-202616004",
@@ -152,8 +3290,30 @@ export const directMovies: readonly DirectMovie[] = [
     "posterUrl": "/tv/posters/direct-nunu-202616004.webp",
     "sourceOrigin": "https://bfikuncdn.com",
     "year": 2026,
-    "genres": [ {"zh": "剧情", "en": "Drama"}, {"zh": "历史", "en": "History"} ],
-    "tags": [ {"zh": "反特", "en": "Counterespionage"}, {"zh": "北京胡同", "en": "Beijing hutongs"}, {"zh": "小说改编", "en": "Based on a novel"} ]
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "历史",
+        "en": "History"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "反特",
+        "en": "Counterespionage"
+      },
+      {
+        "zh": "北京胡同",
+        "en": "Beijing hutongs"
+      },
+      {
+        "zh": "小说改编",
+        "en": "Based on a novel"
+      }
+    ]
   },
   {
     "id": "nunu-202617987",
@@ -164,8 +3324,26 @@ export const directMovies: readonly DirectMovie[] = [
     "posterUrl": "/tv/posters/direct-nunu-202617987.webp",
     "sourceOrigin": "https://bfikuncdn.com",
     "year": 2026,
-    "genres": [ {"zh": "喜剧", "en": "Comedy"} ],
-    "tags": [ {"zh": "生日聚会", "en": "Birthday party"}, {"zh": "黑色幽默", "en": "Dark comedy"}, {"zh": "老友重聚", "en": "Friends reunited"} ]
+    "genres": [
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "生日聚会",
+        "en": "Birthday party"
+      },
+      {
+        "zh": "黑色幽默",
+        "en": "Dark comedy"
+      },
+      {
+        "zh": "老友重聚",
+        "en": "Friends reunited"
+      }
+    ]
   },
   {
     "id": "handidq-115844",
@@ -176,8 +3354,34 @@ export const directMovies: readonly DirectMovie[] = [
     "posterUrl": "/tv/posters/direct-handidq-115844.webp",
     "sourceOrigin": "https://v1.gghijk.com",
     "year": 2016,
-    "genres": [ {"zh": "动作", "en": "Action"}, {"zh": "科幻", "en": "Sci-Fi"}, {"zh": "恐怖", "en": "Horror"} ],
-    "tags": [ {"zh": "丧尸", "en": "Zombies"}, {"zh": "末日求生", "en": "Post-apocalyptic survival"}, {"zh": "游戏改编", "en": "Based on a video game"} ]
+    "genres": [
+      {
+        "zh": "动作",
+        "en": "Action"
+      },
+      {
+        "zh": "科幻",
+        "en": "Sci-Fi"
+      },
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "丧尸",
+        "en": "Zombies"
+      },
+      {
+        "zh": "末日求生",
+        "en": "Post-apocalyptic survival"
+      },
+      {
+        "zh": "游戏改编",
+        "en": "Based on a video game"
+      }
+    ]
   },
   {
     "id": "handidq-140619",
@@ -188,8 +3392,34 @@ export const directMovies: readonly DirectMovie[] = [
     "posterUrl": "/tv/posters/direct-handidq-140619.webp",
     "sourceOrigin": "https://v12.gghijk.com",
     "year": 2024,
-    "genres": [ {"zh": "剧情", "en": "Drama"}, {"zh": "喜剧", "en": "Comedy"}, {"zh": "家庭", "en": "Family"} ],
-    "tags": [ {"zh": "返乡", "en": "Homecoming"}, {"zh": "家庭关系", "en": "Family relationships"}, {"zh": "拍电影", "en": "Filmmaking"} ]
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      },
+      {
+        "zh": "家庭",
+        "en": "Family"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "返乡",
+        "en": "Homecoming"
+      },
+      {
+        "zh": "家庭关系",
+        "en": "Family relationships"
+      },
+      {
+        "zh": "拍电影",
+        "en": "Filmmaking"
+      }
+    ]
   },
   {
     "id": "handidq-74695",
@@ -200,8 +3430,30 @@ export const directMovies: readonly DirectMovie[] = [
     "posterUrl": "/tv/posters/direct-handidq-74695.webp",
     "sourceOrigin": "https://v8.gghijk.com",
     "year": 2007,
-    "genres": [ {"zh": "动作", "en": "Action"}, {"zh": "恐怖", "en": "Horror"} ],
-    "tags": [ {"zh": "丧尸", "en": "Zombies"}, {"zh": "生化泄漏", "en": "Biological outbreak"}, {"zh": "磨坊电影", "en": "Grindhouse"} ]
+    "genres": [
+      {
+        "zh": "动作",
+        "en": "Action"
+      },
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "丧尸",
+        "en": "Zombies"
+      },
+      {
+        "zh": "生化泄漏",
+        "en": "Biological outbreak"
+      },
+      {
+        "zh": "磨坊电影",
+        "en": "Grindhouse"
+      }
+    ]
   },
   {
     "id": "handidq-31272",
@@ -212,8 +3464,34 @@ export const directMovies: readonly DirectMovie[] = [
     "posterUrl": "/tv/posters/direct-handidq-31272.webp",
     "sourceOrigin": "https://v1.gghijk.com",
     "year": 2020,
-    "genres": [ {"zh": "动作", "en": "Action"}, {"zh": "犯罪", "en": "Crime"}, {"zh": "惊悚", "en": "Thriller"} ],
-    "tags": [ {"zh": "职业杀手", "en": "Hitmen"}, {"zh": "复仇", "en": "Revenge"}, {"zh": "跨境追踪", "en": "Cross-border pursuit"} ]
+    "genres": [
+      {
+        "zh": "动作",
+        "en": "Action"
+      },
+      {
+        "zh": "犯罪",
+        "en": "Crime"
+      },
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "职业杀手",
+        "en": "Hitmen"
+      },
+      {
+        "zh": "复仇",
+        "en": "Revenge"
+      },
+      {
+        "zh": "跨境追踪",
+        "en": "Cross-border pursuit"
+      }
+    ]
   },
   {
     "id": "handidq-8764",
@@ -224,8 +3502,34 @@ export const directMovies: readonly DirectMovie[] = [
     "posterUrl": "/tv/posters/direct-handidq-8764.webp",
     "sourceOrigin": "https://v1.gghijk.com",
     "year": 2010,
-    "genres": [ {"zh": "动作", "en": "Action"}, {"zh": "科幻", "en": "Sci-Fi"}, {"zh": "恐怖", "en": "Horror"} ],
-    "tags": [ {"zh": "丧尸", "en": "Zombies"}, {"zh": "末日求生", "en": "Post-apocalyptic survival"}, {"zh": "游戏改编", "en": "Based on a video game"} ]
+    "genres": [
+      {
+        "zh": "动作",
+        "en": "Action"
+      },
+      {
+        "zh": "科幻",
+        "en": "Sci-Fi"
+      },
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "丧尸",
+        "en": "Zombies"
+      },
+      {
+        "zh": "末日求生",
+        "en": "Post-apocalyptic survival"
+      },
+      {
+        "zh": "游戏改编",
+        "en": "Based on a video game"
+      }
+    ]
   },
   {
     "id": "handidq-139255",
@@ -236,8 +3540,30 @@ export const directMovies: readonly DirectMovie[] = [
     "posterUrl": "/tv/posters/direct-handidq-139255.webp",
     "sourceOrigin": "https://v9.ppqrrs.com",
     "year": 2024,
-    "genres": [ {"zh": "动作", "en": "Action"}, {"zh": "犯罪", "en": "Crime"} ],
-    "tags": [ {"zh": "九龙城寨", "en": "Kowloon Walled City"}, {"zh": "香港黑帮", "en": "Hong Kong triads"}, {"zh": "武打", "en": "Martial arts"} ]
+    "genres": [
+      {
+        "zh": "动作",
+        "en": "Action"
+      },
+      {
+        "zh": "犯罪",
+        "en": "Crime"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "九龙城寨",
+        "en": "Kowloon Walled City"
+      },
+      {
+        "zh": "香港黑帮",
+        "en": "Hong Kong triads"
+      },
+      {
+        "zh": "武打",
+        "en": "Martial arts"
+      }
+    ]
   },
   {
     "id": "handidq-138810",
@@ -248,8 +3574,26 @@ export const directMovies: readonly DirectMovie[] = [
     "posterUrl": "/tv/posters/direct-handidq-138810.webp",
     "sourceOrigin": "https://v1.ppqrrs.com",
     "year": 2023,
-    "genres": [ {"zh": "剧情", "en": "Drama"} ],
-    "tags": [ {"zh": "山村", "en": "Mountain village"}, {"zh": "生态保护", "en": "Conservation"}, {"zh": "露营地开发", "en": "Glamping development"} ]
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "山村",
+        "en": "Mountain village"
+      },
+      {
+        "zh": "生态保护",
+        "en": "Conservation"
+      },
+      {
+        "zh": "露营地开发",
+        "en": "Glamping development"
+      }
+    ]
   },
   {
     "id": "handidq-582",
@@ -260,8 +3604,34 @@ export const directMovies: readonly DirectMovie[] = [
     "posterUrl": "/tv/posters/direct-handidq-582.webp",
     "sourceOrigin": "https://v12.zuidazym3u8.com",
     "year": 2016,
-    "genres": [ {"zh": "动作", "en": "Action"}, {"zh": "惊悚", "en": "Thriller"}, {"zh": "恐怖", "en": "Horror"} ],
-    "tags": [ {"zh": "丧尸", "en": "Zombies"}, {"zh": "列车求生", "en": "Train survival"}, {"zh": "父女关系", "en": "Father-daughter relationship"} ]
+    "genres": [
+      {
+        "zh": "动作",
+        "en": "Action"
+      },
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      },
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "丧尸",
+        "en": "Zombies"
+      },
+      {
+        "zh": "列车求生",
+        "en": "Train survival"
+      },
+      {
+        "zh": "父女关系",
+        "en": "Father-daughter relationship"
+      }
+    ]
   },
   {
     "id": "handidq-96578",
@@ -272,8 +3642,30 @@ export const directMovies: readonly DirectMovie[] = [
     "posterUrl": "/tv/posters/direct-handidq-96578.webp",
     "sourceOrigin": "https://v1.gghijk.com",
     "year": 2015,
-    "genres": [ {"zh": "动作", "en": "Action"}, {"zh": "惊悚", "en": "Thriller"} ],
-    "tags": [ {"zh": "使馆", "en": "Embassy"}, {"zh": "反恐", "en": "Counterterrorism"}, {"zh": "逃亡", "en": "Fugitive"} ]
+    "genres": [
+      {
+        "zh": "动作",
+        "en": "Action"
+      },
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "使馆",
+        "en": "Embassy"
+      },
+      {
+        "zh": "反恐",
+        "en": "Counterterrorism"
+      },
+      {
+        "zh": "逃亡",
+        "en": "Fugitive"
+      }
+    ]
   },
   {
     "id": "handidq-13436",
@@ -284,8 +3676,34 @@ export const directMovies: readonly DirectMovie[] = [
     "posterUrl": "/tv/posters/direct-handidq-13436.webp",
     "sourceOrigin": "https://v1.gghijk.com",
     "year": 2019,
-    "genres": [ {"zh": "动画", "en": "Animation"}, {"zh": "奇幻", "en": "Fantasy"}, {"zh": "喜剧", "en": "Comedy"} ],
-    "tags": [ {"zh": "中国神话", "en": "Chinese mythology"}, {"zh": "哪吒", "en": "Nezha"}, {"zh": "命运", "en": "Fate"} ]
+    "genres": [
+      {
+        "zh": "动画",
+        "en": "Animation"
+      },
+      {
+        "zh": "奇幻",
+        "en": "Fantasy"
+      },
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "中国神话",
+        "en": "Chinese mythology"
+      },
+      {
+        "zh": "哪吒",
+        "en": "Nezha"
+      },
+      {
+        "zh": "命运",
+        "en": "Fate"
+      }
+    ]
   },
   {
     "id": "handidq-98671",
@@ -296,8 +3714,34 @@ export const directMovies: readonly DirectMovie[] = [
     "posterUrl": "/tv/posters/direct-handidq-98671.webp",
     "sourceOrigin": "https://v1.gghijk.com",
     "year": 2012,
-    "genres": [ {"zh": "动作", "en": "Action"}, {"zh": "犯罪", "en": "Crime"}, {"zh": "惊悚", "en": "Thriller"} ],
-    "tags": [ {"zh": "职业杀手", "en": "Hitmen"}, {"zh": "公司", "en": "Corporate life"}, {"zh": "追杀", "en": "Manhunt"} ]
+    "genres": [
+      {
+        "zh": "动作",
+        "en": "Action"
+      },
+      {
+        "zh": "犯罪",
+        "en": "Crime"
+      },
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "职业杀手",
+        "en": "Hitmen"
+      },
+      {
+        "zh": "公司",
+        "en": "Corporate life"
+      },
+      {
+        "zh": "追杀",
+        "en": "Manhunt"
+      }
+    ]
   },
   {
     "id": "handidq-9036",
@@ -308,8 +3752,34 @@ export const directMovies: readonly DirectMovie[] = [
     "posterUrl": "/tv/posters/direct-handidq-9036.webp",
     "sourceOrigin": "https://v1.gghijk.com",
     "year": 2012,
-    "genres": [ {"zh": "动作", "en": "Action"}, {"zh": "科幻", "en": "Sci-Fi"}, {"zh": "恐怖", "en": "Horror"} ],
-    "tags": [ {"zh": "丧尸", "en": "Zombies"}, {"zh": "末日求生", "en": "Post-apocalyptic survival"}, {"zh": "游戏改编", "en": "Based on a video game"} ]
+    "genres": [
+      {
+        "zh": "动作",
+        "en": "Action"
+      },
+      {
+        "zh": "科幻",
+        "en": "Sci-Fi"
+      },
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "丧尸",
+        "en": "Zombies"
+      },
+      {
+        "zh": "末日求生",
+        "en": "Post-apocalyptic survival"
+      },
+      {
+        "zh": "游戏改编",
+        "en": "Based on a video game"
+      }
+    ]
   },
   {
     "id": "handidq-30847",
@@ -320,8 +3790,34 @@ export const directMovies: readonly DirectMovie[] = [
     "posterUrl": "/tv/posters/direct-handidq-30847.webp",
     "sourceOrigin": "https://v6.gghijk.com",
     "year": 2017,
-    "genres": [ {"zh": "动作", "en": "Action"}, {"zh": "历史", "en": "History"}, {"zh": "战争", "en": "War"} ],
-    "tags": [ {"zh": "明朝", "en": "Ming dynasty"}, {"zh": "戚继光", "en": "Qi Jiguang"}, {"zh": "抗倭", "en": "Coastal defense"} ]
+    "genres": [
+      {
+        "zh": "动作",
+        "en": "Action"
+      },
+      {
+        "zh": "历史",
+        "en": "History"
+      },
+      {
+        "zh": "战争",
+        "en": "War"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "明朝",
+        "en": "Ming dynasty"
+      },
+      {
+        "zh": "戚继光",
+        "en": "Qi Jiguang"
+      },
+      {
+        "zh": "抗倭",
+        "en": "Coastal defense"
+      }
+    ]
   },
   {
     "id": "nunu-201401256",
@@ -332,8 +3828,34 @@ export const directMovies: readonly DirectMovie[] = [
     "posterUrl": "/tv/posters/direct-nunu-201401256.webp",
     "sourceOrigin": "https://play.modujx16.com",
     "year": 2014,
-    "genres": [ {"zh": "动作", "en": "Action"}, {"zh": "惊悚", "en": "Thriller"}, {"zh": "犯罪", "en": "Crime"} ],
-    "tags": [ {"zh": "职业杀手", "en": "Hitmen"}, {"zh": "复仇", "en": "Revenge"}, {"zh": "黑帮", "en": "Organized crime"} ]
+    "genres": [
+      {
+        "zh": "动作",
+        "en": "Action"
+      },
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      },
+      {
+        "zh": "犯罪",
+        "en": "Crime"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "职业杀手",
+        "en": "Hitmen"
+      },
+      {
+        "zh": "复仇",
+        "en": "Revenge"
+      },
+      {
+        "zh": "黑帮",
+        "en": "Organized crime"
+      }
+    ]
   },
   {
     "id": "nunu-202416804",
@@ -344,45 +3866,117 @@ export const directMovies: readonly DirectMovie[] = [
     "posterUrl": "/tv/posters/direct-nunu-202416804.webp",
     "sourceOrigin": "https://v.lzcdn24.com",
     "year": 2024,
-    "genres": [ {"zh": "剧情", "en": "Drama"}, {"zh": "爱情", "en": "Romance"} ],
-    "tags": [ {"zh": "伴侣关系", "en": "Couples"}, {"zh": "疾病", "en": "Illness"}, {"zh": "非线性叙事", "en": "Nonlinear narrative"} ]
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "爱情",
+        "en": "Romance"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "伴侣关系",
+        "en": "Couples"
+      },
+      {
+        "zh": "疾病",
+        "en": "Illness"
+      },
+      {
+        "zh": "非线性叙事",
+        "en": "Nonlinear narrative"
+      }
+    ]
   }
 ];
 
 // 仅允许已验证的 HTTPS 播放清单与分片来源。
 export const directMovieOrigins: readonly string[] = [
+  "https://bf.modujx11.com",
+  "https://bf.modujx15.com",
   "https://bf.modujx17.com",
   "https://bfikuncdn.com",
+  "https://fengbao13.com",
+  "https://hey11.cjkypo.com",
   "https://kkzycdn.com:65",
+  "https://lzcdnv35.com",
+  "https://play.modujx11.com",
   "https://play.modujx16.com",
   "https://play.modujx17.com",
   "https://snv1.tscjzy.com",
+  "https://snv13.tscjzy.com",
+  "https://snv14.tscjzy.com",
   "https://snv2.tscjzy.com",
   "https://snv6.tscjzy.com",
+  "https://sod12.xmyysw.com",
+  "https://super.ffzy-online6.com",
+  "https://svip.feifei-play.com",
+  "https://ts1.yhzybf.com",
   "https://ukzyvod3.ukubf5.com",
+  "https://v.fengbao10.com",
+  "https://v.fengbao8.com",
+  "https://v.lfthirtytwo.com",
+  "https://v.lz15uu.com",
   "https://v.lzcdn24.com",
   "https://v.lzcdn27.com",
+  "https://v.lzcdn31.com",
   "https://v1.adfg8.vip",
   "https://v1.gghijk.com",
   "https://v1.ppqrrs.com",
+  "https://v1.rstu6.com",
   "https://v1.wujinwsym3u8.com",
   "https://v1.wujinwsyts.com",
   "https://v1.zuidazym3u8.com",
+  "https://v10.adfg8.vip",
   "https://v10.gghijk.com",
+  "https://v10.ppqrrs.com",
+  "https://v11.adfg8.vip",
+  "https://v11.ppqrrs.com",
   "https://v12.adfg8.vip",
   "https://v12.gghijk.com",
   "https://v12.ppqrrs.com",
   "https://v12.zuidazym3u8.com",
+  "https://v13.rstu6.com",
+  "https://v14.rstu6.com",
+  "https://v2.adfg8.vip",
+  "https://v2.ppqrrs.com",
+  "https://v3.adfg8.vip",
+  "https://v3.ppqrrs.com",
+  "https://v4.adfg8.vip",
+  "https://v4.ppqrrs.com",
   "https://v5.adfg8.vip",
   "https://v5.ppqrrs.com",
+  "https://v6.adfg8.vip",
   "https://v6.gghijk.com",
+  "https://v6.ppqrrs.com",
   "https://v6.wujinwsym3u8.com",
   "https://v6.wujinwsyts.com",
+  "https://v7.adfg8.vip",
+  "https://v7.ppqrrs.com",
+  "https://v8.adfg8.vip",
   "https://v8.gghijk.com",
+  "https://v8.ppqrrs.com",
   "https://v9.adfg8.vip",
   "https://v9.ppqrrs.com",
+  "https://vip.ffzy-online1.com",
+  "https://vip.ffzy-online3.com",
   "https://vip.ffzy-play1.com",
   "https://vip.ffzy-play9.com",
+  "https://vip.ffzy-plays.com",
+  "https://vod.feifei-kan.com",
+  "https://vod.ffzy-bofang.com",
+  "https://vod12.wgslsw.com",
+  "https://wjtsv1.wsyzyts.vip",
+  "https://wjtsv10.wsyzyts.vip",
+  "https://wjtsv2.wsyzyts.vip",
+  "https://wjtsv3.wsyzyts.vip",
+  "https://wjtsv4.wsyzyts.vip",
+  "https://wjtsv5.wsyzyts.vip",
+  "https://wjtsv6.wsyzyts.vip",
+  "https://wjtsv8.wsyzyts.vip",
   "https://yyv1.qwe132456.cc",
   "https://yyv2.qwe132456.cc",
   "https://yyv4.qwe132456.cc",

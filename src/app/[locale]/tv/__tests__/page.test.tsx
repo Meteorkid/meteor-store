@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { getTvPageSession } from '@/lib/tv-access';
 import { loadDirectMovies } from '@/lib/tv-direct-movies';
+import { loadDirectSeries } from '@/lib/tv-direct-series';
 import MeteorTvPage from '../page';
 
 vi.mock('next-intl/server', () => ({ setRequestLocale: vi.fn() }));
@@ -21,10 +22,14 @@ vi.mock('@/lib/tv-preview', () => ({
 vi.mock('@/lib/tv-direct-movies', () => ({
   loadDirectMovies: vi.fn(),
 }));
+vi.mock('@/lib/tv-direct-series', () => ({ loadDirectSeries: vi.fn() }));
 vi.mock('@/i18n/navigation', () => ({ Link: 'a' }));
 vi.mock('@/components/tv/MeteorTv', () => ({
-  default: ({ directFilms }: { directFilms: { previewUrl: string }[] }) => (
-    <p>{directFilms.map(film => film.previewUrl).join(' ')}</p>
+  default: ({ directFilms, directSeries }: {
+    directFilms: { previewUrl: string }[];
+    directSeries: { episodes: { previewUrl: string }[] }[];
+  }) => (
+    <p>{[...directFilms, ...directSeries.flatMap(series => series.episodes)].map(film => film.previewUrl).join(' ')}</p>
   ),
 }));
 
@@ -39,6 +44,7 @@ describe('Meteor TV direct film authorization', () => {
 
     expect(html).toContain('登录');
     expect(loadDirectMovies).not.toHaveBeenCalled();
+    expect(loadDirectSeries).not.toHaveBeenCalled();
   });
 
   it('keeps private movie sources out of unauthorized sessions', async () => {
@@ -47,6 +53,7 @@ describe('Meteor TV direct film authorization', () => {
     });
     await expect(MeteorTvPage({ params })).rejects.toThrow('not found');
     expect(loadDirectMovies).not.toHaveBeenCalled();
+    expect(loadDirectSeries).not.toHaveBeenCalled();
   });
 
   it('loads direct sources only after allowing a private session', async () => {
@@ -58,6 +65,18 @@ describe('Meteor TV direct film authorization', () => {
       id: 'direct-example', title: { zh: '样片', en: 'Example' },
       posterUrl: '/tv/posters/direct-example.webp', previewType: 'hls', previewUrl, direct: true,
     }]);
-    expect(renderToStaticMarkup(await MeteorTvPage({ params }))).toContain(previewUrl);
+    const episodeUrl = 'https://media.example.test/episode.m3u8';
+    const title = { zh: '样片', en: 'Example' };
+    const posterUrl = '/tv/posters/series-example.webp';
+    vi.mocked(loadDirectSeries).mockReturnValue([{
+      id: 'series-example', title, posterUrl,
+      episodes: [{
+        id: 'series-example-ep-1', title, posterUrl, previewType: 'hls', previewUrl: episodeUrl, direct: true,
+        seriesId: 'series-example', episode: '1', episodeNumber: 1,
+      }],
+    }]);
+    const html = renderToStaticMarkup(await MeteorTvPage({ params }));
+    expect(html).toContain(previewUrl);
+    expect(html).toContain(episodeUrl);
   });
 });
