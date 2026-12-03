@@ -49,7 +49,15 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://vip.ffzy-play1.com"
       },
       {
+        "number": 2,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
         "number": 3,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 4,
         "sourceOrigin": "https://vip.ffzy-play1.com"
       },
       {
@@ -65,12 +73,20 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://vip.ffzy-play1.com"
       },
       {
+        "number": 8,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
         "number": 9,
         "sourceOrigin": "https://vip.ffzy-play1.com"
       },
       {
         "number": 10,
         "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://bfikuncdn.com"
       },
       {
         "number": 12,

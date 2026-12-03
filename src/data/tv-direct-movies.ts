@@ -12,6 +12,84 @@ export type DirectMovie = {
 
 export const directMovies: readonly DirectMovie[] = [
   {
+    "id": "nunu-202524821",
+    "title": {
+      "zh": "黑色电话2",
+      "en": "Black Phone 2"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202524821.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      },
+      {
+        "zh": "加拿大",
+        "en": "Canada"
+      }
+    ],
+    "sourceOrigin": "https://v14.rstu6.com"
+  },
+  {
+    "id": "nunu-202561517",
+    "title": {
+      "zh": "战犬帮",
+      "en": "War Dawgz"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202561517.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "动作",
+        "en": "Action"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://svip.feifei-play.com"
+  },
+  {
+    "id": "nunu-202595547",
+    "title": {
+      "zh": "炼狱之地",
+      "en": "A Town Called Purgatory"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202595547.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      },
+      {
+        "zh": "西部",
+        "en": "Western"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://svip.feifei-play.com"
+  },
+  {
     "id": "nunu-202317563",
     "title": {
       "zh": "不亲密朋友",
