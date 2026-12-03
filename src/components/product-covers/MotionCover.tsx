@@ -34,12 +34,13 @@ function OperationMovie({ src }: { src: string }) {
 }
 
 /** 仅可见时挂载短片，离屏即释放；静态首图始终保留，播放失败也不留空白。 */
-export default function MotionCover({ productId, priority = false, animate = false }: {
+export default function MotionCover({ productId, fallbackPoster, priority = false, animate = false }: {
   productId: string;
+  fallbackPoster?: string;
   priority?: boolean;
   animate?: boolean;
 }) {
-  const source = getProductCoverSource(productId);
+  const source = getProductCoverSource(productId, fallbackPoster);
   return (
     <div className={styles.stage} aria-hidden="true">
       <Image
@@ -51,6 +52,7 @@ export default function MotionCover({ productId, priority = false, animate = fal
         preload={priority}
         sizes="(min-width: 1024px) 50vw, 100vw"
         className={styles.poster}
+        style={source.video ? undefined : { objectFit: 'contain' }}
       />
       {animate && source.video && <OperationMovie key={source.video} src={source.video} />}
     </div>

@@ -3,7 +3,7 @@ import path from 'node:path';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import { products, localizeProduct } from '@/data/products';
-import { productCoverSources } from '@/data/product-cover-sources';
+import { getProductCoverSource, productCoverSources } from '@/data/product-cover-sources';
 import ProductVisual from '@/components/ProductVisual';
 
 vi.mock('next-intl', () => ({
@@ -12,12 +12,16 @@ vi.mock('next-intl', () => ({
 }));
 
 describe('产品封面真实素材契约', () => {
-  it('每款产品均有新制作短片与静态回退', () => {
-    expect(Object.keys(productCoverSources).sort()).toEqual(products.map((p) => p.id).sort());
+  it('未登记独立动画的两款产品直接使用产品封面', () => {
+    const staticProducts = products.filter((product) => !productCoverSources[product.id]);
+    expect(staticProducts.map((product) => product.id).sort()).toEqual(['maclike', 'selection-translator']);
+    for (const product of staticProducts) {
+      expect(getProductCoverSource(product.id, product.media?.cover)).toEqual({ poster: product.media?.cover });
+    }
   });
 
-  it.each(products)('$id 服务端保留回退图，不提前下载12段短片', (product) => {
-    const source = productCoverSources[product.id];
+  it.each(products)('$id 服务端保留封面，不提前下载短片', (product) => {
+    const source = getProductCoverSource(product.id, product.media?.cover);
     for (const file of [source.poster, source.video].filter((p): p is string => Boolean(p))) {
       expect(file).toMatch(/^\/products\/[^/]+\/[^/]+\.(webp|mp4)$/);
       expect(existsSync(path.join(process.cwd(), 'public', file))).toBe(true);

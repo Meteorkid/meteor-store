@@ -1182,8 +1182,16 @@ export const products: Product[] = [
     gradient: 'from-blue-500 to-cyan-500',
     platforms: ['Windows'],
     media: {
-      cover: '/products/maclike/cover-v2.webp',
-      screenshots: [{ src: '/products/maclike/screenshot-1-v2.webp', alt: { zh: 'MacLike 概览界面', en: 'MacLike overview screen' } }],
+      cover: '/products/maclike/cover-v3.webp',
+      demo: '/products/maclike/demo-v3.mp4',
+      demoWebm: '/products/maclike/demo-v3.webm',
+      demoPoster: '/products/maclike/demo-poster-v3.webp',
+      screenshots: [
+        { src: '/products/maclike/screenshot-1-v3.webp', alt: { zh: '主题设置：调整强调色', en: 'Theme settings: changing the accent color' } },
+        { src: '/products/maclike/screenshot-2-v3.webp', alt: { zh: '组件页：查看 AltSnap 的运行状态', en: 'Components: checking whether AltSnap is running' } },
+        { src: '/products/maclike/screenshot-3-v3.webp', alt: { zh: '体检结果与待处理建议', en: 'Health check results and suggested actions' } },
+        { src: '/products/maclike/screenshot-4-v3.webp', alt: { zh: '保存和恢复主题快照', en: 'Saving and restoring theme snapshots' } },
+      ],
     },
   },
   {
@@ -1217,8 +1225,17 @@ export const products: Product[] = [
     gradient: 'from-teal-500 to-emerald-500',
     platforms: ['macOS', 'Apple Silicon'],
     media: {
-      cover: '/products/selection-translator/cover-v2.webp',
-      screenshots: [{ src: '/products/selection-translator/screenshot-1-v2.webp', alt: { zh: 'SelectionTranslator 上下文翻译设置', en: 'SelectionTranslator context settings' } }],
+      cover: '/products/selection-translator/cover-v3.webp',
+      demo: '/products/selection-translator/demo-v3.mp4',
+      demoWebm: '/products/selection-translator/demo-v3.webm',
+      demoPoster: '/products/selection-translator/demo-poster-v3.webp',
+      screenshots: [
+        { src: '/products/selection-translator/cover-v3.webp', alt: { zh: '选中 river bank，浮窗按语境显示「河岸」', en: 'Selecting river bank shows its meaning in context in the translation panel' } },
+        { src: '/products/selection-translator/screenshot-2-v3.webp', alt: { zh: '截图 OCR：原始英文表格与识别结果', en: 'Screenshot OCR: the original English table and its recognized text' } },
+        { src: '/products/selection-translator/screenshot-3-v3.webp', alt: { zh: '生词本里已收藏的 river bank 与释义「河岸」', en: 'Saved river bank entry and its meaning in the vocabulary list' } },
+        { src: '/products/selection-translator/screenshot-4-native-v3.webp', alt: { zh: '原生主题的翻译浮窗', en: 'Translation panel in the native theme' } },
+        { src: '/products/selection-translator/screenshot-4-liquid-v3.webp', alt: { zh: '液态玻璃主题的翻译浮窗', en: 'Translation panel in the Liquid Glass theme' } },
+      ],
     },
   },
 ];

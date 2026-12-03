@@ -17,6 +17,6 @@ export const productCoverSources: Record<string, ProductCoverSource> = Object.fr
   }]),
 );
 
-export function getProductCoverSource(id: string): ProductCoverSource {
-  return productCoverSources[id] ?? { poster: `/products/${id}/cover.webp` };
+export function getProductCoverSource(id: string, fallbackPoster?: string): ProductCoverSource {
+  return productCoverSources[id] ?? { poster: fallbackPoster ?? `/products/${id}/cover.webp` };
 }

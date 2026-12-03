@@ -58,7 +58,7 @@ export default function ProductVisual({
       className={`${styles.cover} relative aspect-[16/10] overflow-hidden rounded-[1.4rem] border border-white/10 bg-[#0a0e17] ${className}`}
       style={transitionName ? { viewTransitionName: transitionName } : undefined}
     >
-      <MotionCover productId={product.id} priority={priority} animate={active && showDemo && !reducedMotion} />
+      <MotionCover productId={product.id} fallbackPoster={product.media?.cover} priority={priority} animate={active && showDemo && !reducedMotion} />
     </div>
   );
 }
