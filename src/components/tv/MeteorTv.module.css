@@ -3416,6 +3416,21 @@
   font-size: 14px;
 }
 
+.screensaverTitle {
+  margin: 5px 0 0;
+  color: #fff;
+  font-size: clamp(24px, 4vw, 52px);
+  font-weight: 650;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.screensaverProgress {
+  margin: 8px 0 0;
+  color: rgb(255 255 255 / .78);
+  font-size: 14px;
+}
+
 .screensaverHint {
   margin: 12px 0 0;
   color: rgb(255 255 255 / .46);
