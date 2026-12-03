@@ -12,6 +12,892 @@ export type DirectSeriesDefinition = {
 
 export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
   {
+    "id": "97dytt-149052",
+    "title": {
+      "zh": "南少林",
+      "en": "南少林"
+    },
+    "posterUrl": "/tv/posters/direct-97dytt-149052.webp",
+    "year": 2003,
+    "episodes": [
+      {
+        "number": 4,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 18,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 20,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 23,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 24,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 25,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 29,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 31,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      }
+    ]
+  },
+  {
+    "id": "97dytt-150019",
+    "title": {
+      "zh": "爱就爱到底",
+      "en": "爱就爱到底"
+    },
+    "posterUrl": "/tv/posters/direct-97dytt-150019.webp",
+    "year": 2010,
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 18,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 19,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 21,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 22,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 23,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 24,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 25,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 26,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      }
+    ]
+  },
+  {
+    "id": "97dytt-195965",
+    "title": {
+      "zh": "我们愉快的好日子",
+      "en": "我们愉快的好日子"
+    },
+    "posterUrl": "/tv/posters/direct-97dytt-195965.webp",
+    "year": 2026,
+    "tags": [
+      {
+        "zh": "韩国",
+        "en": "South Korea"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 2,
+        "sourceOrigin": "https://v13.rstu6.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://v14.rstu6.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://vip.ffzy-online3.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://v13.rstu6.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://v14.rstu6.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://v14.rstu6.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://v14.rstu6.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://v13.rstu6.com"
+      },
+      {
+        "number": 16,
+        "sourceOrigin": "https://vip.ffzy-online3.com"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://v13.rstu6.com"
+      },
+      {
+        "number": 18,
+        "sourceOrigin": "https://vip.ffzy-online3.com"
+      },
+      {
+        "number": 20,
+        "sourceOrigin": "https://v14.rstu6.com"
+      },
+      {
+        "number": 21,
+        "sourceOrigin": "https://v13.rstu6.com"
+      },
+      {
+        "number": 22,
+        "sourceOrigin": "https://vip.ffzy-online3.com"
+      },
+      {
+        "number": 23,
+        "sourceOrigin": "https://vip.ffzy-online3.com"
+      },
+      {
+        "number": 25,
+        "sourceOrigin": "https://vip.ffzy-online3.com"
+      },
+      {
+        "number": 27,
+        "sourceOrigin": "https://vip.ffzy-online3.com"
+      },
+      {
+        "number": 28,
+        "sourceOrigin": "https://vip.ffzy-online3.com"
+      },
+      {
+        "number": 30,
+        "sourceOrigin": "https://v14.rstu6.com"
+      },
+      {
+        "number": 31,
+        "sourceOrigin": "https://v13.rstu6.com"
+      },
+      {
+        "number": 33,
+        "sourceOrigin": "https://vip.ffzy-online3.com"
+      },
+      {
+        "number": 34,
+        "sourceOrigin": "https://v13.rstu6.com"
+      },
+      {
+        "number": 35,
+        "sourceOrigin": "https://v13.rstu6.com"
+      },
+      {
+        "number": 36,
+        "sourceOrigin": "https://v13.rstu6.com"
+      },
+      {
+        "number": 37,
+        "sourceOrigin": "https://v14.rstu6.com"
+      },
+      {
+        "number": 38,
+        "sourceOrigin": "https://v14.rstu6.com"
+      },
+      {
+        "number": 39,
+        "sourceOrigin": "https://v13.rstu6.com"
+      },
+      {
+        "number": 40,
+        "sourceOrigin": "https://v14.rstu6.com"
+      },
+      {
+        "number": 41,
+        "sourceOrigin": "https://vip.ffzy-online3.com"
+      },
+      {
+        "number": 43,
+        "sourceOrigin": "https://v13.rstu6.com"
+      },
+      {
+        "number": 44,
+        "sourceOrigin": "https://v13.rstu6.com"
+      },
+      {
+        "number": 45,
+        "sourceOrigin": "https://v13.rstu6.com"
+      },
+      {
+        "number": 47,
+        "sourceOrigin": "https://vip.ffzy-online3.com"
+      },
+      {
+        "number": 48,
+        "sourceOrigin": "https://vip.ffzy-online3.com"
+      },
+      {
+        "number": 49,
+        "sourceOrigin": "https://v14.rstu6.com"
+      },
+      {
+        "number": 50,
+        "sourceOrigin": "https://vip.ffzy-online3.com"
+      },
+      {
+        "number": 51,
+        "sourceOrigin": "https://vip.ffzy-online3.com"
+      },
+      {
+        "number": 52,
+        "sourceOrigin": "https://v13.rstu6.com"
+      },
+      {
+        "number": 53,
+        "sourceOrigin": "https://vip.ffzy-online3.com"
+      },
+      {
+        "number": 54,
+        "sourceOrigin": "https://v13.rstu6.com"
+      },
+      {
+        "number": 55,
+        "sourceOrigin": "https://vip.ffzy-online3.com"
+      },
+      {
+        "number": 56,
+        "sourceOrigin": "https://vip.ffzy-online3.com"
+      },
+      {
+        "number": 57,
+        "sourceOrigin": "https://vip.ffzy-online3.com"
+      },
+      {
+        "number": 59,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 60,
+        "sourceOrigin": "https://v14.rstu6.com"
+      },
+      {
+        "number": 61,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 62,
+        "sourceOrigin": "https://v14.rstu6.com"
+      },
+      {
+        "number": 63,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 72,
+        "sourceOrigin": "https://v14.rstu6.com"
+      },
+      {
+        "number": 87,
+        "sourceOrigin": "https://vip.ffzy-plays.com"
+      },
+      {
+        "number": 101,
+        "sourceOrigin": "https://v14.rstu6.com"
+      },
+      {
+        "number": 104,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 106,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 107,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 108,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 110,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 112,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 113,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 114,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 115,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 116,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 117,
+        "sourceOrigin": "https://v14.rstu6.com"
+      }
+    ]
+  },
+  {
+    "id": "97dytt-205135",
+    "title": {
+      "zh": "夫妇与16岁～疯狂的邻居～",
+      "en": "夫妇与16岁～疯狂的邻居～"
+    },
+    "posterUrl": "/tv/posters/direct-97dytt-205135.webp",
+    "year": 2026,
+    "tags": [
+      {
+        "zh": "日本",
+        "en": "Japan"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 2,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      }
+    ]
+  },
+  {
+    "id": "97dytt-205275",
+    "title": {
+      "zh": "一次元的扦插",
+      "en": "一次元的扦插"
+    },
+    "posterUrl": "/tv/posters/direct-97dytt-205275.webp",
+    "year": 2026,
+    "tags": [
+      {
+        "zh": "日本",
+        "en": "Japan"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 7,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      }
+    ]
+  },
+  {
+    "id": "97dytt-206509",
+    "title": {
+      "zh": "律政节拍：逆转法庭",
+      "en": "律政节拍：逆转法庭"
+    },
+    "posterUrl": "/tv/posters/direct-97dytt-206509.webp",
+    "year": 2026,
+    "tags": [
+      {
+        "zh": "日本",
+        "en": "Japan"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 2,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      }
+    ]
+  },
+  {
+    "id": "97dytt-206932",
+    "title": {
+      "zh": "杀手妈咪",
+      "en": "杀手妈咪"
+    },
+    "posterUrl": "/tv/posters/direct-97dytt-206932.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      },
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "韩国",
+        "en": "South Korea"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 3,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      }
+    ]
+  },
+  {
+    "id": "97dytt-207377",
+    "title": {
+      "zh": "林间鸽踪",
+      "en": "林间鸽踪"
+    },
+    "posterUrl": "/tv/posters/direct-97dytt-207377.webp",
+    "year": 2026,
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 6,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      }
+    ]
+  },
+  {
+    "id": "97dytt-207386",
+    "title": {
+      "zh": "指尖浪漫第二季",
+      "en": "指尖浪漫第二季"
+    },
+    "posterUrl": "/tv/posters/direct-97dytt-207386.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "爱情",
+        "en": "Romance"
+      },
+      {
+        "zh": "同性",
+        "en": "LGBTQ"
+      },
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "泰国",
+        "en": "Thailand"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      }
+    ]
+  },
+  {
+    "id": "97dytt-208253",
+    "title": {
+      "zh": "驸马小仵作",
+      "en": "驸马小仵作"
+    },
+    "posterUrl": "/tv/posters/direct-97dytt-208253.webp",
+    "year": 2026,
+    "episodes": [
+      {
+        "number": 11,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      }
+    ]
+  },
+  {
+    "id": "97dytt-208793",
+    "title": {
+      "zh": "思想验证区域第二季",
+      "en": "思想验证区域第二季"
+    },
+    "posterUrl": "/tv/posters/direct-97dytt-208793.webp",
+    "year": 2026,
+    "tags": [
+      {
+        "zh": "韩国",
+        "en": "South Korea"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      }
+    ]
+  },
+  {
+    "id": "97dytt-209116",
+    "title": {
+      "zh": "冬城猎凶",
+      "en": "冬城猎凶"
+    },
+    "posterUrl": "/tv/posters/direct-97dytt-209116.webp",
+    "year": 2026,
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://vip.ffzy-plays.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://vip.ffzy-plays.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://vip.ffzy-plays.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://vip.ffzy-plays.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://vip.ffzy-plays.com"
+      }
+    ]
+  },
+  {
+    "id": "handidq-234407",
+    "title": {
+      "zh": "莫离",
+      "en": "莫离"
+    },
+    "posterUrl": "/tv/posters/direct-handidq-234407.webp",
+    "year": 2026,
+    "tags": [
+      {
+        "zh": "中国大陆",
+        "en": "Mainland China"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://v1.gghijk.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://v9.ppqrrs.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://v5.ppqrrs.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://v9.ppqrrs.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://v6.wujinwsym3u8.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://v9.ppqrrs.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://v1.wujinwsym3u8.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://v6.gghijk.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://v6.ppqrrs.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://v5.ppqrrs.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://v1.gghijk.com"
+      },
+      {
+        "number": 16,
+        "sourceOrigin": "https://v7.ppqrrs.com"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
+        "number": 19,
+        "sourceOrigin": "https://v3.ppqrrs.com"
+      },
+      {
+        "number": 23,
+        "sourceOrigin": "https://v1.gghijk.com"
+      },
+      {
+        "number": 24,
+        "sourceOrigin": "https://v7.ppqrrs.com"
+      },
+      {
+        "number": 26,
+        "sourceOrigin": "https://v6.wujinwsym3u8.com"
+      },
+      {
+        "number": 27,
+        "sourceOrigin": "https://v1.gghijk.com"
+      },
+      {
+        "number": 28,
+        "sourceOrigin": "https://v10.ppqrrs.com"
+      },
+      {
+        "number": 29,
+        "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
+        "number": 31,
+        "sourceOrigin": "https://v5.ppqrrs.com"
+      },
+      {
+        "number": 34,
+        "sourceOrigin": "https://v8.ppqrrs.com"
+      },
+      {
+        "number": 38,
+        "sourceOrigin": "https://v6.gghijk.com"
+      },
+      {
+        "number": 40,
+        "sourceOrigin": "https://v8.ppqrrs.com"
+      }
+    ]
+  },
+  {
+    "id": "handidq-235559",
+    "title": {
+      "zh": "爱情有烟火",
+      "en": "爱情有烟火"
+    },
+    "posterUrl": "/tv/posters/direct-handidq-235559.webp",
+    "year": 2026,
+    "tags": [
+      {
+        "zh": "中国大陆",
+        "en": "Mainland China"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://v12.ppqrrs.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://v10.ppqrrs.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://v10.ppqrrs.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://v1.wujinwsym3u8.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://v6.ppqrrs.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://v6.wujinwsym3u8.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://v9.ppqrrs.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://v6.ppqrrs.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://v8.ppqrrs.com"
+      },
+      {
+        "number": 16,
+        "sourceOrigin": "https://v1.wujinwsym3u8.com"
+      },
+      {
+        "number": 18,
+        "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
+        "number": 22,
+        "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
+        "number": 23,
+        "sourceOrigin": "https://v9.ppqrrs.com"
+      },
+      {
+        "number": 24,
+        "sourceOrigin": "https://v9.ppqrrs.com"
+      },
+      {
+        "number": 26,
+        "sourceOrigin": "https://v6.gghijk.com"
+      },
+      {
+        "number": 27,
+        "sourceOrigin": "https://v12.ppqrrs.com"
+      },
+      {
+        "number": 28,
+        "sourceOrigin": "https://v7.ppqrrs.com"
+      },
+      {
+        "number": 29,
+        "sourceOrigin": "https://v12.ppqrrs.com"
+      },
+      {
+        "number": 30,
+        "sourceOrigin": "https://v1.wujinwsym3u8.com"
+      },
+      {
+        "number": 31,
+        "sourceOrigin": "https://v1.wujinwsym3u8.com"
+      },
+      {
+        "number": 33,
+        "sourceOrigin": "https://v6.wujinwsym3u8.com"
+      },
+      {
+        "number": 34,
+        "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
+        "number": 35,
+        "sourceOrigin": "https://v8.ppqrrs.com"
+      },
+      {
+        "number": 36,
+        "sourceOrigin": "https://v9.ppqrrs.com"
+      }
+    ]
+  },
+  {
     "id": "97dytt-135002",
     "title": {
       "zh": "刘海砍樵",
