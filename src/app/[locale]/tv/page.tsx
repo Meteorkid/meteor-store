@@ -6,6 +6,7 @@ import { setRequestLocale } from 'next-intl/server';
 import MeteorTv from '@/components/tv/MeteorTv';
 import { tvText } from '@/components/tv/text';
 import { loadDirectMovies } from '@/lib/tv-direct-movies';
+import { loadDirectSeries } from '@/lib/tv-direct-series';
 import { loadPreviewSource, previewItems } from '@/lib/tv-preview';
 import { canAccessTv, getTvPageSession } from '@/lib/tv-access';
 import { buildLoginHref } from '@/lib/login-return';
@@ -84,12 +85,13 @@ export default async function MeteorTvPage({ params }: { params: Promise<{ local
   }));
 
   const directFilms = loadDirectMovies();
-  const searchPhonetics = buildTvSearchPhonetics([...tvFilms, ...directFilms]);
+  const directSeries = loadDirectSeries();
+  const searchPhonetics = buildTvSearchPhonetics([...tvFilms, ...directFilms, ...directSeries]);
 
   return (
     <div className="min-h-screen bg-black text-white">
       <main>
-        <MeteorTv locale={locale} previews={previews} directFilms={directFilms} searchPhonetics={searchPhonetics} />
+        <MeteorTv locale={locale} previews={previews} directFilms={directFilms} directSeries={directSeries} searchPhonetics={searchPhonetics} />
       </main>
     </div>
   );
