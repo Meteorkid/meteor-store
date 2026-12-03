@@ -8,6 +8,7 @@ import { listCatalogItems } from '@/lib/pathfinder/catalog';
 import { listIeltsPairs } from '@/lib/ielts/catalog';
 import { listListeningLessons } from '@/lib/ielts-listening/catalog';
 import { listDebateTranscripts } from '@/lib/debate-transcripts/catalog';
+import { listClassicDebates } from '@/lib/debate-classics/catalog';
 import { listTem8Papers } from '@/lib/tem8/catalog';
 import { CHANGELOG_PRODUCT_IDS } from '@/data/product-changelog';
 import { alternativeDetails } from '@/data/xisland-alternative-details';
@@ -66,6 +67,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/competitions`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.7 },
     { url: `${BASE_URL}/study/ielts`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.7 },
     { url: `${BASE_URL}/study/debate`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.7 },
+    { url: `${BASE_URL}/study/debate/classics`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.65 },
     { url: `${BASE_URL}/study/ielts/listening`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.7 },
     { url: `${BASE_URL}/study/tem8`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.7 },
     { url: `${BASE_URL}/pathfinder/opportunities`, lastModified: now, changeFrequency: 'daily' as const, priority: 0.7 },
@@ -219,6 +221,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }))
   );
 
+  // 经典辩题完整全场：四场按赛制重写的完整示范，单独收录详情页。
+  const classicDebatePages = listClassicDebates().flatMap((entry) =>
+    LOCALES.map((locale) => ({
+      url: `${BASE_URL}/${locale}/study/debate/classics/${entry.slug}`,
+      lastModified: now,
+      changeFrequency: 'yearly' as const,
+      priority: 0.6,
+      alternates: {
+        languages: {
+          zh: `${BASE_URL}/zh/study/debate/classics/${entry.slug}`,
+          en: `${BASE_URL}/en/study/debate/classics/${entry.slug}`,
+        },
+      },
+    }))
+  );
+
   // 雅思听力：每个 Part 是独立的原创练习单元（原文、答案与讲解都在这一页），
   // 可以单独被搜到；题库总览在 staticPages 里。录音与分数因人而异，不进 sitemap。
   const listeningPages = listListeningLessons().flatMap((lesson) =>
@@ -358,6 +376,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...tem8Pages,
     ...ieltsPairPages,
     ...debatePages,
+    ...classicDebatePages,
     ...pathfinderItemPages,
     ...blogSectionPages,
     ...blogPostPages,

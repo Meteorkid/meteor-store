@@ -1,8 +1,12 @@
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
+import { Link } from '@/i18n/navigation';
 import { listDebateTranscripts } from '@/lib/debate-transcripts/catalog';
 import { debateCopy } from '@/components/debate-transcripts/debate-text';
 import DebateLibrary, { type DebateLibraryItem } from '@/components/debate-transcripts/DebateLibrary';
+import { listClassicDebates } from '@/lib/debate-classics/catalog';
+import { classicReadingMinutes } from '@/lib/debate-classics/types';
+import { classicCopy } from '@/components/debate-classics/classic-text';
 import { SITE_URL } from '@/lib/constants';
 import { safeJsonLd } from '@/lib/seo';
 import { buildBreadcrumbSchema } from '@/lib/structured-data';
@@ -42,6 +46,8 @@ export default async function DebateLibraryPage({ params }: { params: Promise<{ 
   const copy = debateCopy(locale);
 
   const transcripts = listDebateTranscripts();
+  const classics = listClassicDebates();
+  const classic = classicCopy(locale);
   const pageUrl = `${SITE_URL}/${typedLocale}/study/debate`;
   const homeLabel = typedLocale === 'en' ? 'Home' : '首页';
   const workbenchLabel = typedLocale === 'en' ? 'Workbench' : '学习工作台';
@@ -93,6 +99,47 @@ export default async function DebateLibraryPage({ params }: { params: Promise<{ 
           {copy.libraryCount(items.length)} · {copy.collectionNote}
         </p>
       </header>
+
+      <section
+        className="mb-8 rounded-2xl border border-violet-400/25 bg-violet-400/[0.07] p-5"
+        aria-labelledby="classic-debate-entry"
+      >
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="t-eyebrow text-violet-200">{classic.eyebrow}</p>
+            <h2 id="classic-debate-entry" className="mt-1 t-title-3 text-white">
+              {classic.title}
+            </h2>
+          </div>
+          <span className="t-footnote text-white/50">{classic.count(classics.length)}</span>
+        </div>
+        <p className="mt-2 max-w-3xl t-footnote leading-6 text-white/60">{classic.description}</p>
+
+        <div className="mt-4 grid gap-2 sm:grid-cols-2">
+          {classics.map(entry => (
+            <Link
+              key={entry.slug}
+              href={`/study/debate/classics/${entry.slug}`}
+              className="flex min-h-16 items-center gap-3 rounded-xl border border-white/10 bg-black/10 px-3 py-2.5 transition-colors hover:border-violet-400/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300"
+            >
+              <span className="shrink-0 rounded-full border border-white/12 bg-white/5 px-2 py-0.5 text-[11px] tabular-nums text-white/55">{entry.year}</span>
+              <span className="min-w-0">
+                <span className="block truncate t-footnote text-white/85">{entry.title[typedLocale]}</span>
+                <span className="block truncate text-[11px] text-white/45">{entry.motion[typedLocale]}</span>
+              </span>
+              <span className="ml-auto shrink-0 text-[11px] text-white/40">{classic.minutes(classicReadingMinutes(entry))}</span>
+            </Link>
+          ))}
+        </div>
+
+        <Link
+          href="/study/debate/classics"
+          className="mt-4 inline-flex min-h-11 items-center t-footnote text-violet-200 transition-colors hover:text-white"
+        >
+          {classic.enterClassics} →
+        </Link>
+      </section>
+
       <DebateLibrary locale={typedLocale} items={items} />
     </div>
   );
