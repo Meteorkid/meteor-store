@@ -88,7 +88,7 @@ type RecentChannel = { channelId: TvChannelId; lastWatchedAt: number };
 
 type HeroFilmSlide = {
   kind: 'film';
-  film: TvFilm;
+  film: PlayerFilm;
   lastWatchedAt: number;
   source: 'recent' | 'recommend';
   progress?: FilmProgress;
@@ -698,6 +698,47 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     [activeChannel, channelNow],
   );
 
+  const libraryFilms = useMemo(() => [...directFilms, ...directSeries, ...tvFilms], [directFilms, directSeries]);
+
+  const seriesPlayback = useMemo(() => new Map(directSeries.map(series => {
+    let last: DirectSeriesEpisode | undefined;
+    let latest = 0;
+    for (const episode of series.episodes) {
+      const entry = history[episode.id];
+      const position = progress[episode.id];
+      if (!entry?.finished && !isStarted(position)) continue;
+      const updatedAt = Math.max(entry?.lastWatchedAt ?? 0, position?.updatedAt ?? 0);
+      if (updatedAt <= latest) continue;
+      latest = updatedAt;
+      last = episode;
+    }
+    const next = last && history[last.id]?.finished
+      ? series.episodes.find(episode => episode.episodeNumber > last.episodeNumber)
+      : null;
+    return [series.id, { last, resume: next ?? last ?? series.episodes[0], episodes: series.episodes }] as const;
+  })), [directSeries, history, progress]);
+
+  const recommendations = useMemo(() => {
+    if (!progressReady) return [];
+    const groupHistory = { ...history };
+    const groupProgress = { ...progress };
+    for (const [id, { last }] of seriesPlayback) {
+      if (!last) continue;
+      if (history[last.id]) groupHistory[id] = history[last.id];
+      if (progress[last.id]) groupProgress[id] = progress[last.id];
+    }
+    return rankTvRecommendations(libraryFilms, groupHistory, groupProgress, channelNow).slice(0, 9);
+  }, [channelNow, history, libraryFilms, progress, progressReady, seriesPlayback]);
+
+  const playbackById = useMemo(() => {
+    const catalog = new Map<string, PlayerFilm>();
+    for (const film of [...tvFilms, ...previews, ...directFilms]) catalog.set(film.id, film);
+    for (const { episodes } of directSeries) {
+      for (const episode of episodes) catalog.set(episode.id, episode);
+    }
+    return catalog;
+  }, [previews, directFilms, directSeries]);
+
   const recentHeroSlides = useMemo<HeroSlide[]>(() => {
     if (!progressReady) return [];
     const slides: HeroSlide[] = [];
@@ -711,7 +752,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
       });
     }
     for (const [id, value] of Object.entries(history)) {
-      const film = tvFilms.find(item => item.id === id);
+      const film = playbackById.get(id);
       if (!film) continue;
       slides.push({
         kind: 'film',
@@ -722,7 +763,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
       });
     }
     return slides.sort((a, b) => b.lastWatchedAt - a.lastWatchedAt).slice(0, 4);
-  }, [channelNow, history, progress, progressReady, recentChannel]);
+  }, [channelNow, history, playbackById, progress, progressReady, recentChannel]);
 
   const heroSlides = useMemo<HeroSlide[]>(() => {
     if (recentHeroSlides.length > 0) return recentHeroSlides;
@@ -739,27 +780,39 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
   const heroSlide = heroSlides[heroIndex % Math.max(1, heroSlides.length)]
     ?? heroSlides[0]
     ?? { kind: 'film', film: featured, lastWatchedAt: 0, source: 'recommend' as const };
-  const heroAccent = heroSlide.kind === 'channel' ? heroSlide.channel.accent : heroSlide.film.accent;
+  const heroFilm = heroSlide.kind === 'film' ? heroSlide.film : null;
+  const heroArchive = heroFilm && !('previewType' in heroFilm) ? heroFilm : null;
+  const heroAccent = heroSlide.kind === 'channel' ? heroSlide.channel.accent : heroArchive?.accent;
+  const heroFilmMetadata = heroFilm && [
+    heroArchive?.originalTitle,
+    heroFilm.year,
+    heroArchive ? copy.runtime(heroArchive.runtimeMinutes) : undefined,
+    heroFilm.genres?.map(genre => genre[locale]).join(' / '),
+  ].filter(Boolean).join(' · ');
   const heroCopyKey = heroSlide.kind === 'channel'
     ? `channel-${heroSlide.channel.id}-${heroSlide.schedule.current.film.id}`
     : `${heroSlide.source}-${heroSlide.film.id}`;
 
   const heroRecommendations = useMemo(() => {
     if (!hasRecentHero) return [];
-    const recentFilmIds = new Set<string>();
-    for (const slide of recentHeroSlides) {
-      if (slide.kind === 'film') recentFilmIds.add(slide.film.id);
-      else recentFilmIds.add(slide.schedule.current.film.id);
+    const recentIds = new Set(recentHeroSlides.map(slide => {
+      if (slide.kind === 'channel') return slide.schedule.current.film.id;
+      return 'previewType' in slide.film ? slide.film.seriesId ?? slide.film.id : slide.film.id;
+    }));
+    const unseen = (film: LibraryFilm) => !recentIds.has(film.id)
+      && !history[film.id]?.finished && !isStarted(progress[film.id])
+      && !seriesPlayback.get(film.id)?.last;
+    const picks = new Map(recommendations.filter(unseen).slice(0, 3).map(film => [film.id, film]));
+    // 偏好不足时，优先从还没看过的点播电影、剧集和公版电影各挑一部。
+    const pools = [directFilms, directSeries, [...heroFilms, ...tvFilms]].map(pool => pool.filter(unseen));
+    for (let index = 0; index < Math.max(...pools.map(pool => pool.length)) && picks.size < 3; index += 1) {
+      for (const pool of pools) {
+        const film = pool[index];
+        if (film && picks.size < 3 && !picks.has(film.id)) picks.set(film.id, film);
+      }
     }
-    const picks: TvFilm[] = [];
-    const pool = [...heroFilms, ...tvFilms];
-    for (const film of pool) {
-      if (picks.length >= 3) break;
-      if (recentFilmIds.has(film.id) || picks.some(pick => pick.id === film.id)) continue;
-      picks.push(film);
-    }
-    return picks;
-  }, [hasRecentHero, heroFilms, recentHeroSlides]);
+    return [...picks.values()];
+  }, [directFilms, directSeries, hasRecentHero, heroFilms, history, progress, recentHeroSlides, recommendations, seriesPlayback]);
 
   useEffect(() => {
     // 首页主视觉也会显示电影台当前场，不能只在电视台 tab 刷新。
@@ -792,7 +845,6 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
   }, [heroIndex, heroSlides.length]);
 
   const normalizedQuery = normalizeTvQuery(query);
-  const libraryFilms = useMemo(() => [...directFilms, ...directSeries, ...tvFilms], [directFilms, directSeries]);
 
   const { decadeOptions, yearOptions, genreOptions, tagOptions } = useMemo(() => {
     const decadeCounts = new Map<number, number>();
@@ -844,45 +896,6 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     }
     return matchesTvFilm(normalizedQuery, fields, searchPhonetics?.[film.id]);
   }), [libraryFilms, locale, normalizedQuery, searchPhonetics]);
-
-  const seriesPlayback = useMemo(() => new Map(directSeries.map(series => {
-    let last: DirectSeriesEpisode | undefined;
-    let latest = 0;
-    for (const episode of series.episodes) {
-      const entry = history[episode.id];
-      const position = progress[episode.id];
-      if (!entry?.finished && !isStarted(position)) continue;
-      const updatedAt = Math.max(entry?.lastWatchedAt ?? 0, position?.updatedAt ?? 0);
-      if (updatedAt <= latest) continue;
-      latest = updatedAt;
-      last = episode;
-    }
-    const next = last && history[last.id]?.finished
-      ? series.episodes.find(episode => episode.episodeNumber > last.episodeNumber)
-      : null;
-    return [series.id, { last, resume: next ?? last ?? series.episodes[0], episodes: series.episodes }] as const;
-  })), [directSeries, history, progress]);
-
-  const recommendations = useMemo(() => {
-    if (!progressReady) return [];
-    const groupHistory = { ...history };
-    const groupProgress = { ...progress };
-    for (const [id, { last }] of seriesPlayback) {
-      if (!last) continue;
-      if (history[last.id]) groupHistory[id] = history[last.id];
-      if (progress[last.id]) groupProgress[id] = progress[last.id];
-    }
-    return rankTvRecommendations(libraryFilms, groupHistory, groupProgress, channelNow).slice(0, 9);
-  }, [channelNow, history, libraryFilms, progress, progressReady, seriesPlayback]);
-
-  const playbackById = useMemo(() => {
-    const catalog = new Map<string, PlayerFilm>();
-    for (const film of [...tvFilms, ...previews, ...directFilms]) catalog.set(film.id, film);
-    for (const { episodes } of directSeries) {
-      for (const episode of episodes) catalog.set(episode.id, episode);
-    }
-    return catalog;
-  }, [previews, directFilms, directSeries]);
 
   const continueWatching = useMemo(() => {
     if (!progressReady) return [];
@@ -1114,10 +1127,10 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     if (sourceResumeRef.current) return;
     // 电影台是“直播”，不写入点播进度；否则下次从片库打开会从半场开始。
     if (playbackContextRef.current.kind === 'channel') return;
-    if (!force && Date.now() - lastSavedAt.current < 4000) return;
     if (!Number.isFinite(video.duration) || video.duration <= 0) return;
-    lastSavedAt.current = Date.now();
-    const watchedAt = Date.now();
+    const watchedAt = nowMs();
+    if (!force && watchedAt - lastSavedAt.current < 4000) return;
+    lastSavedAt.current = watchedAt;
     updateLocalWatch(current => {
       const previousHistory = current.history[film.id];
       const nextFinished = previousHistory?.finished === true && video.currentTime >= video.duration - 8;
@@ -1516,6 +1529,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     setTab(next);
     setClearConfirm(false);
     setKeyboardOpen(true);
+    if (next === 'watch') setHeroIndex(0);
     if (next === 'channels') setChannelNow(nowMs());
     const memory = tabMemory.current[next];
     window.scrollTo({ top: memory?.scrollY ?? 0, behavior: 'auto' });
@@ -2090,24 +2104,27 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
         )}
         {tab === 'watch' && (
         <section
-          className={`${styles.hero} ${hasRecentHero ? styles.heroSplit : ''}`}
+          className={`${styles.hero} ${heroRecommendations.length > 0 ? styles.heroSplit : ''}`}
           style={{ '--film-accent': heroAccent } as CSSProperties}
           aria-labelledby="meteor-tv-featured-title"
           onMouseEnter={() => setHeroHovered(true)}
           onMouseLeave={() => setHeroHovered(false)}
         >
-          <div className={styles.heroStage}>
+          <div className={`${styles.heroStage} ${heroFilm && !heroArchive ? styles.heroPortraitStage : ''}`}>
             <div className={styles.heroMedia} aria-hidden="true">
               {heroSlides.map((slide, index) => {
                 const film = slide.kind === 'channel' ? slide.schedule.current.film : slide.film;
                 const slideKey = slide.kind === 'channel' ? `channel-${slide.channel.id}` : `${slide.source}-${slide.film.id}`;
+                const portrait = 'previewType' in film;
+                const art = portrait ? film.posterUrl : tvFilmHeroUrl(film);
+                if (!art) return null;
                 return (
                   <img
                     key={slideKey}
-                    src={tvFilmHeroUrl(film)}
+                    src={art}
                     alt=""
-                    className={`${styles.heroImage} ${index === heroIndex % Math.max(1, heroSlides.length) ? styles.heroImageActive : ''}`}
-                    style={{ '--hero-position': heroPosition(film) } as CSSProperties}
+                    className={`${styles.heroImage} ${index === heroIndex % Math.max(1, heroSlides.length) ? styles.heroImageActive : ''} ${portrait ? styles.heroPoster : ''}`}
+                    style={portrait ? undefined : { '--hero-position': heroPosition(film) } as CSSProperties}
                     fetchPriority={index === 0 ? 'high' : 'auto'}
                     decoding="async"
                   />
@@ -2159,10 +2176,8 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                       <h1 id="meteor-tv-featured-title" className={styles.heroTitle}>
                         {heroSlide.film.title[locale]}
                       </h1>
-                      <p className={styles.heroMetaSolid}>
-                        {heroSlide.film.originalTitle} · {heroSlide.film.year} · {copy.runtime(heroSlide.film.runtimeMinutes)} · {heroSlide.film.genres.map(genre => genre[locale]).join(' / ')}
-                      </p>
-                      <p className={styles.heroSummary}>{heroSlide.film.summary[locale]}</p>
+                      {heroFilmMetadata && <p className={styles.heroMetaSolid}>{heroFilmMetadata}</p>}
+                      {heroArchive && <p className={styles.heroSummary}>{heroArchive.summary[locale]}</p>}
                       {heroSlide.progress && isStarted(heroSlide.progress) && (
                         <div className={styles.heroRecentProgress}>
                           <div className={styles.heroRecentTrack} aria-hidden="true">
@@ -2177,7 +2192,10 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                 <div className={styles.heroActions} data-tv-rail="hero">
                   {heroSlide.kind === 'channel' ? (
                     <>
-                      <button type="button" data-tv-card="hero-play" className={styles.primaryButton} onClick={() => startChannel(heroSlide.channel)}>
+                      <button type="button" data-tv-card="hero-play" className={styles.primaryButton} onClick={event => {
+                        detailTriggerRef.current = event.currentTarget;
+                        startChannel(heroSlide.channel);
+                      }}>
                         <span aria-hidden="true"><PlayGlyph /></span>
                         {copy.channelJoin}
                       </button>
@@ -2196,13 +2214,18 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                     </>
                   ) : (
                     <>
-                      <button type="button" data-tv-card="hero-play" className={styles.primaryButton} onClick={() => startFilm(heroSlide.film)}>
+                      <button type="button" data-tv-card="hero-play" className={styles.primaryButton} onClick={event => {
+                        detailTriggerRef.current = event.currentTarget;
+                        startFilm(heroSlide.film);
+                      }}>
                         <span aria-hidden="true"><PlayGlyph /></span>
                         {heroSlide.progress && isStarted(heroSlide.progress) ? copy.resume : copy.play}
                       </button>
-                      <button type="button" data-tv-card="hero-detail" className={styles.secondaryButton} onClick={() => openFilm(heroSlide.film)}>
-                        {copy.details}
-                      </button>
+                      {heroArchive && (
+                        <button type="button" data-tv-card="hero-detail" className={styles.secondaryButton} onClick={() => openFilm(heroArchive)}>
+                          {copy.details}
+                        </button>
+                      )}
                       {heroSlide.source === 'recommend' && (
                         <button type="button" data-tv-card="hero-random" className={styles.secondaryButton} onClick={openRandom}>
                           <span aria-hidden="true"><ShuffleGlyph /></span>
@@ -2249,28 +2272,38 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
           {hasRecentHero && heroRecommendations.length > 0 && (
             <aside className={styles.heroSide} data-tv-rail="hero-side" aria-labelledby="meteor-tv-hero-side-title">
               <div className={styles.heroSideHead}>
-                <p className={styles.heroSideKicker}>{copy.heroSideKicker}</p>
+                <p className={styles.heroSideKicker}>{recommendations.length > 0 ? copy.heroSidePersonalizedKicker : copy.heroSideKicker}</p>
                 <h2 id="meteor-tv-hero-side-title" className={styles.heroSideTitle}>{copy.heroSideTitle}</h2>
               </div>
               <div className={styles.heroSideList}>
-                {heroRecommendations.map(film => (
-                  <button
-                    key={film.id}
-                    type="button"
-                    className={styles.heroSideCard}
-                    data-tv-card={`hero-side-${film.id}`}
-                    data-tv-film={film.id}
-                    style={accents(film)}
-                    onClick={() => openFilm(film)}
-                    aria-label={`${copy.details}: ${film.title[locale]}`}
-                  >
-                    <img className={styles.heroSidePoster} src={tvFilmPosterUrl(film)} alt="" loading="lazy" decoding="async" />
-                    <span className={styles.heroSideText}>
-                      <strong>{film.title[locale]}</strong>
-                      <span>{film.year} · {tvFilmRuntime(film)}</span>
-                    </span>
-                  </button>
-                ))}
+                {heroRecommendations.map(film => {
+                  const series = 'episodes' in film;
+                  const direct = series || 'previewType' in film;
+                  const poster = direct ? film.posterUrl : tvFilmPosterUrl(film);
+                  const metadata = [
+                    film.year,
+                    series ? copy.episodeCount(film.episodes.length)
+                      : direct ? film.genres?.[0]?.[locale] : tvFilmRuntime(film),
+                  ].filter(Boolean).join(' · ');
+                  return (
+                    <button
+                      key={film.id}
+                      type="button"
+                      className={styles.heroSideCard}
+                      data-tv-card={`hero-side-${film.id}`}
+                      data-tv-film={direct ? undefined : film.id}
+                      style={direct ? undefined : accents(film)}
+                      onClick={event => openWatchedFilm(film, event.currentTarget)}
+                      aria-label={`${direct ? copy.play : copy.details}: ${film.title[locale]}`}
+                    >
+                      {poster && <img className={styles.heroSidePoster} src={poster} alt="" loading="lazy" decoding="async" />}
+                      <span className={styles.heroSideText}>
+                        <strong>{film.title[locale]}</strong>
+                        {metadata && <span>{metadata}</span>}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </aside>
           )}
@@ -2278,8 +2311,6 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
         )}
 
         <div className={`${styles.body} ${tab !== 'watch' ? styles.bodyPaged : ''}`}>
-          {tab === 'watch' && directFilmShelf}
-          {tab === 'watch' && directSeriesShelf}
           {tab === 'watch' && (
             <>
               {continueWatching.length > 0 && (
@@ -2356,6 +2387,9 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                   ))}
                 </div>
               </section>
+
+              {directFilmShelf}
+              {directSeriesShelf}
             </>
           )}
 
