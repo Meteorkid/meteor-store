@@ -24,6 +24,7 @@ export default function ClassicDebateReader({ locale, entry }: Props) {
 
   const primary: 'zh' | 'en' = locale === 'en' ? 'en' : 'zh';
   const secondary: 'zh' | 'en' = primary === 'zh' ? 'en' : 'zh';
+  const contentLocale: ClassicLocale = mode === 'bilingual' ? locale : mode;
   const showPrimary = mode === 'bilingual' || mode === primary;
   const showSecondary = mode === 'bilingual' || mode === secondary;
 
@@ -64,7 +65,7 @@ export default function ClassicDebateReader({ locale, entry }: Props) {
                 className="min-h-11 shrink-0 rounded-xl border border-white/10 px-3 py-2 t-footnote text-white/60 transition-colors hover:border-violet-400/40 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300 lg:shrink"
               >
                 <span className="mr-2 tabular-nums text-white/35">{String(index + 1).padStart(2, '0')}</span>
-                {stage.label[locale]}
+                {stage.label[contentLocale]}
               </a>
             ))}
           </nav>
@@ -81,12 +82,12 @@ export default function ClassicDebateReader({ locale, entry }: Props) {
                 <span className="rounded-full border border-violet-400/30 bg-violet-400/10 px-2 py-0.5 text-[11px] text-violet-200">
                   {String(index + 1).padStart(2, '0')}
                 </span>
-                <span className="t-footnote text-white/65">{stage.label[locale]}</span>
+                <span className="t-footnote text-white/65">{stage.label[contentLocale]}</span>
                 <span className="t-footnote text-white/40">·</span>
                 <span className="t-footnote tabular-nums text-white/45">{stage.duration}</span>
               </div>
 
-              <h2 className="mt-2 t-title-3 text-white">{stage.title[locale]}</h2>
+              <h2 className="mt-2 t-title-3 text-white">{stage.title[contentLocale]}</h2>
 
               <ol className="mt-5 space-y-5">
                 {stage.turns.map((turn, turnIndex) => (
