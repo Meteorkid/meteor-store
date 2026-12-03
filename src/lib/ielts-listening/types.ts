@@ -211,9 +211,16 @@ export const ListeningTipSchema = z.object({
 }).strict();
 export type ListeningTip = z.infer<typeof ListeningTipSchema>;
 
+/**
+ * 音频对象 key：既支持旧的 edge 合成产物，也支持平台 B 的 1.3x 成片。
+ * 两者都落在公开 R2 bucket，由 R2_PUBLIC_BASE 拼出最终地址。
+ */
+export const listeningAudioKeyPattern =
+  /^(?:ielts-listening\/test-\d{2}-part-[1-4]\/[a-f0-9]{16}(?:-[a-f0-9]{8})?\.mp3|ielts-listening-preview\/b\/test-\d{2}-part-[1-4]-B-1\.3x\.mp3)$/;
+
 /** 音频清单里的一条：对象 key、时长与逐句时间，由离线合成脚本写入。 */
 export const ListeningAudioSchema = z.object({
-  key: z.string().regex(/^ielts-listening\/test-\d{2}-part-[1-4]\/[a-f0-9]{16}(-[a-f0-9]{8})?\.mp3$/),
+  key: z.string().regex(listeningAudioKeyPattern),
   durationSec: z.number().positive().max(60 * 60),
   /** 原文指纹；与当前原文不一致的音频视为过期，页面改用朗读而不是播放旧录音。 */
   transcriptHash: z.string().regex(/^[a-f0-9]{16}$/),

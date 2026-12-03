@@ -3,6 +3,7 @@ import { listeningLessons } from '@/data/ielts-listening';
 import audioManifest from '@/data/ielts-listening/audio-manifest.json';
 import { getListeningLesson, listListeningTests } from '@/lib/ielts-listening/catalog';
 import { listeningTranscriptHash } from '@/lib/ielts-listening/transcript-hash';
+import { listeningAudioKeyPattern } from '@/lib/ielts-listening/types';
 
 /**
  * 音频清单的离线回归：不访问 R2，只保证仓库里的清单与当前原文、句子数、
@@ -37,9 +38,7 @@ describe('雅思听力音频清单', () => {
       expect(entry.transcriptHash, lesson.slug).toBe(
         listeningTranscriptHash(lesson.transcript.map(utterance => utterance.text)),
       );
-      expect(entry.key, lesson.slug).toMatch(
-        new RegExp(`^ielts-listening/${lesson.slug}/[a-f0-9]{16}(-[a-f0-9]{8})?\\.mp3$`),
-      );
+      expect(entry.key, lesson.slug).toMatch(listeningAudioKeyPattern);
       expect(entry.durationSec, lesson.slug).toBeGreaterThan(0);
     }
   });
