@@ -36,8 +36,8 @@ import { loveBrainFull, xuanxueFull, trueLoveFull, aiSoulmateFull, cyberbullying
 import { careerManFull, faceSocietyFull, noLoveDivorceFull, friendLoverFull, marriagePressureFull } from './batch3-qipa-a';
 import { dyingEncourageFull, singleNobleFull, marriageWanderingFull, refinedPoorFull, partnerCityFull } from './batch3-qipa-b';
 import { cannabisFull, enterWorldFull, civilViolenceFull } from './batch4-xin-a';
-import { ethicsMarketFull, gunControlFull, rightsNatureFull } from './batch4-xin-b';
-import { perfectPartnerFull, moonAloneFull, virtualStoryFull, mountainSeaFull } from './batch4-xin-c';
+import { ethicsMarketFull, gunControlFull, rightsNatureFull, eiPersonalityFull } from './batch4-xin-b';
+import { perfectPartnerFull, moonAloneFull, virtualStoryFull } from './batch4-xin-c';
 import { secondLoveFull, poorChildrenFull, exWeddingFull, wifeIncomeFull, singleMotherFull } from './batch4-qipa-a';
 import { houseNameFull, otherPursuerFull, loveClassFull, overtime996Full, dogFull } from './batch4-qipa-b';
 
@@ -135,10 +135,10 @@ export const debateFullTranscripts: DebateTranscript[] = [
   ethicsMarketFull,
   gunControlFull,
   rightsNatureFull,
+  eiPersonalityFull,
   perfectPartnerFull,
   moonAloneFull,
   virtualStoryFull,
-  mountainSeaFull,
   secondLoveFull,
   poorChildrenFull,
   exWeddingFull,
