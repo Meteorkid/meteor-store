@@ -12,6 +12,78 @@ export type DirectMovie = {
 
 export const directMovies: readonly DirectMovie[] = [
   {
+    "id": "tvnew-4bda4c09b98830b9",
+    "title": {
+      "zh": "侦战",
+      "en": "侦战"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-4bda4c09b98830b9.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "动作",
+        "en": "Action"
+      },
+      {
+        "zh": "悬疑",
+        "en": "Mystery"
+      },
+      {
+        "zh": "犯罪",
+        "en": "Crime"
+      }
+    ],
+    "sourceOrigin": "https://player.yzzy37-play.vip"
+  },
+  {
+    "id": "tvnew-5d48b0e931bd138d",
+    "title": {
+      "zh": "时空渡",
+      "en": "时空渡"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-5d48b0e931bd138d.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "悬疑",
+        "en": "Mystery"
+      },
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      }
+    ],
+    "sourceOrigin": "https://player.yzzyvip-35.com"
+  },
+  {
+    "id": "tvnew-b910ee9cffbf0b9f",
+    "title": {
+      "zh": "乌尔扎纳",
+      "en": "乌尔扎纳"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-b910ee9cffbf0b9f.webp",
+    "year": 1974,
+    "sourceOrigin": "https://cdn.yzzy30-play.com"
+  },
+  {
+    "id": "tvnew-cfbeca6657a2a603",
+    "title": {
+      "zh": "热带情蛊",
+      "en": "热带情蛊"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-cfbeca6657a2a603.webp",
+    "year": 2026,
+    "sourceOrigin": "https://cdn.yzzy30-play.com"
+  },
+  {
     "id": "nunu-202347424",
     "title": {
       "zh": "再无可失",
@@ -8460,7 +8532,14 @@ export const directMovieOrigins: readonly string[] = [
   "https://bfikuncdn.com",
   "https://c1.ddbbffcdn.com",
   "https://cdn.ryplay10.com",
+  "https://cdn.ryplay11.com",
   "https://cdn.ryplay12.com",
+  "https://cdn.vvvip-plays33.cc",
+  "https://cdn.yzzy28-play.com",
+  "https://cdn.yzzy30-play.com",
+  "https://cdn.yzzy31-play.com",
+  "https://cdn.yzzy32-play.com",
+  "https://cdn.yzzyvip-29.com",
   "https://fengbao13.com",
   "https://hey11.cjkypo.com",
   "https://kkzycdn.com:65",
@@ -8479,9 +8558,12 @@ export const directMovieOrigins: readonly string[] = [
   "https://sod12.xmyysw.com",
   "https://super.ffzy-online6.com",
   "https://svip.feifei-play.com",
+  "https://svip.ryiplay18.com",
+  "https://svip.ryplay14.com",
   "https://svip.yzzy33-play.vip",
   "https://ts1.yhzybf.com",
   "https://ukzyvod3.ukubf5.com",
+  "https://v.baofeng11.com",
   "https://v.fengbao10.com",
   "https://v.fengbao14.com",
   "https://v.fengbao8.com",
@@ -8537,6 +8619,7 @@ export const directMovieOrigins: readonly string[] = [
   "https://vip.ffzy-plays.com",
   "https://vip1.lz-cdn5.com",
   "https://vod.feifei-kan.com",
+  "https://vod.feifei-video.com",
   "https://vod.ffzy-bofang.com",
   "https://vod.ffzy-plays50.com",
   "https://vod12.wgslsw.com",
