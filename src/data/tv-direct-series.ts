@@ -31,12 +31,44 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
     ],
     "episodes": [
       {
+        "number": 1,
+        "sourceOrigin": "https://c1.ddbbffcdn.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://c1.ddbbffcdn.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://c1.ddbbffcdn.com"
+      },
+      {
         "number": 16,
         "sourceOrigin": "https://c1.ddbbffcdn.com"
       },
       {
+        "number": 24,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
         "number": 26,
         "sourceOrigin": "https://c1.ddbbffcdn.com"
+      },
+      {
+        "number": 27,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 29,
+        "sourceOrigin": "https://v.fengbao14.com"
       },
       {
         "number": 45,
