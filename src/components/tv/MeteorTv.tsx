@@ -2,7 +2,7 @@
 'use client';
 
 import type Hls from 'hls.js';
-import type { CSSProperties, SyntheticEvent } from 'react';
+import type { CSSProperties, PointerEvent as ReactPointerEvent, SyntheticEvent } from 'react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   tvFilms,
@@ -46,6 +46,12 @@ import { rankTvRecommendations } from './tv-recommendations';
 import { qualityChoices, type QualityChoice } from './playback-quality';
 import { tvText } from './text';
 import { SEEK_REPEAT_MS, seekStepForHold, seekTarget, stepVolume } from './playback-time';
+import {
+  isPlayerDoubleTap,
+  playerSwipePreview,
+  type PlayerSwipePreview,
+  type PlayerTap,
+} from './player-gestures';
 import SeekButton from './SeekButton';
 import LiveChannelDialog from './LiveChannelDialog';
 import styles from './MeteorTv.module.css';
@@ -59,6 +65,13 @@ type RandomMode = 'all' | 'unwatched' | 'short';
 type PlaybackContext =
   | { kind: 'vod' }
   | { kind: 'channel'; channelId: TvChannelId; channelName: string; offsetSeconds: number };
+type PlayerGestureStart = {
+  pointerId: number;
+  startX: number;
+  startY: number;
+  preview: PlayerSwipePreview | null;
+};
+type PlayerTapWithPointer = PlayerTap & { pointerType: string };
 
 const MAX_QUERY_LENGTH = 160;
 const STORAGE_KEY = 'meteor-tv-progress-v1';
@@ -531,7 +544,11 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const playerRef = useRef<HTMLDivElement>(null);
   const [fullscreen, setFullscreen] = useState(false);
-  const [fullscreenError, setFullscreenError] = useState(false);
+  const nativeFullscreenRef = useRef(false);
+  const [gestureNotice, setGestureNotice] = useState<PlayerSwipePreview | null>(null);
+  const gestureNoticeTimer = useRef<number | null>(null);
+  const gestureStartRef = useRef<PlayerGestureStart | null>(null);
+  const lastTapRef = useRef<PlayerTapWithPointer | null>(null);
   const playingPreview = playingFilm && 'previewType' in playingFilm ? playingFilm : null;
   const [sourceIndex, setSourceIndex] = useState(0);
   const [availableQualities, setAvailableQualities] = useState<QualityChoice[]>([]);
@@ -1000,7 +1017,9 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     lastSavedAt.current = 0;
     setPlayhead(0);
     setRuntime(0);
-    setFullscreenError(false);
+    setGestureNotice(null);
+    gestureStartRef.current = null;
+    lastTapRef.current = null;
     setVolumeNotice(null);
     revealChrome();
     setPlaybackError(false);
@@ -1143,6 +1162,16 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     chromeTimer.current = window.setTimeout(() => setChromeOn(false), 3800);
   };
 
+  const toggleChrome = () => {
+    if (chromeOn) {
+      if (chromeTimer.current) window.clearTimeout(chromeTimer.current);
+      chromeTimer.current = null;
+      setChromeOn(false);
+      return;
+    }
+    revealChrome();
+  };
+
   const togglePlay = () => {
     const video = videoRef.current;
     if (!video) return;
@@ -1169,26 +1198,181 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     if (videoRef.current) seekTo(videoRef.current.currentTime + delta);
   };
 
+  const flashGestureNotice = (preview: PlayerSwipePreview) => {
+    setGestureNotice(preview);
+    if (gestureNoticeTimer.current) window.clearTimeout(gestureNoticeTimer.current);
+    gestureNoticeTimer.current = window.setTimeout(() => setGestureNotice(null), 760);
+  };
+
+  const handleVideoTap = (event: ReactPointerEvent<HTMLVideoElement>) => {
+    const pointerType = event.pointerType || 'mouse';
+    const nextTap: PlayerTapWithPointer = {
+      at: event.timeStamp,
+      x: event.clientX,
+      y: event.clientY,
+      pointerType,
+    };
+
+    if (isPlayerDoubleTap(lastTapRef.current, nextTap)) {
+      lastTapRef.current = null;
+      // 鼠标第一下已经切换过播放状态；第二下只用来确认双击，不能再切一次。
+      if (pointerType !== 'mouse') togglePlay();
+      return;
+    }
+
+    lastTapRef.current = nextTap;
+    if (pointerType === 'mouse') togglePlay();
+    else toggleChrome();
+  };
+
+  const handleVideoPointerDown = (event: ReactPointerEvent<HTMLVideoElement>) => {
+    if (!event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) return;
+    gestureStartRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      preview: null,
+    };
+    try {
+      event.currentTarget.setPointerCapture(event.pointerId);
+    } catch {
+      // 某些 iOS 版本会在指针已经抬起时抛错；不影响后续的点击判定。
+    }
+  };
+
+  const handleVideoPointerMove = (event: ReactPointerEvent<HTMLVideoElement>) => {
+    const gesture = gestureStartRef.current;
+    if (!gesture || gesture.pointerId !== event.pointerId) return;
+
+    const preview = playerSwipePreview(
+      event.clientX - gesture.startX,
+      event.clientY - gesture.startY,
+    );
+    if (!preview) {
+      if (gesture.preview) {
+        gesture.preview = null;
+        setGestureNotice(null);
+      }
+      return;
+    }
+
+    gesture.preview = preview;
+    setGestureNotice(current => (
+      current?.direction === preview.direction && current.seconds === preview.seconds
+        ? current
+        : preview
+    ));
+  };
+
+  const endVideoGesture = (event: ReactPointerEvent<HTMLVideoElement>) => {
+    const gesture = gestureStartRef.current;
+    if (!gesture || gesture.pointerId !== event.pointerId) return;
+    gestureStartRef.current = null;
+    try {
+      if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+        event.currentTarget.releasePointerCapture(event.pointerId);
+      }
+    } catch {
+      // 指针已经被系统回收时无需再释放。
+    }
+    return event;
+  };
+
+  const handleVideoPointerUp = (event: ReactPointerEvent<HTMLVideoElement>) => {
+    const gesture = gestureStartRef.current;
+    if (!gesture || gesture.pointerId !== event.pointerId) return;
+
+    const dx = event.clientX - gesture.startX;
+    const dy = event.clientY - gesture.startY;
+    const preview = playerSwipePreview(dx, dy);
+    endVideoGesture(event);
+
+    if (preview) {
+      lastTapRef.current = null;
+      if (Number.isFinite(runtime) && runtime > 0) {
+        seekBy(preview.direction === 'back' ? -preview.seconds : preview.seconds);
+        flashGestureNotice(preview);
+      } else {
+        setGestureNotice(null);
+      }
+      return;
+    }
+
+    // 手指拖了一段但没到快进/后退阈值：只当一次被取消的拖动，不触发暂停。
+    if (Math.hypot(dx, dy) > 18) {
+      lastTapRef.current = null;
+      return;
+    }
+
+    handleVideoTap(event);
+  };
+
+  const handleVideoPointerCancel = (event: ReactPointerEvent<HTMLVideoElement>) => {
+    const gesture = gestureStartRef.current;
+    if (!gesture || gesture.pointerId !== event.pointerId) return;
+    endVideoGesture(event);
+    setGestureNotice(null);
+  };
+
   const toggleFullscreen = async () => {
     const player = playerRef.current;
     if (!player) return;
-    setFullscreenError(false);
-    try {
+
+    if (document.fullscreenElement === player || nativeFullscreenRef.current) {
       if (document.fullscreenElement === player) {
-        await document.exitFullscreen();
-      } else {
-        await player.requestFullscreen();
+        try {
+          await document.exitFullscreen();
+        } catch {
+          // 浏览器已经被系统手势退出时，exitFullscreen 可能直接拒绝。
+        }
       }
-    } catch {
-      setFullscreenError(true);
+      nativeFullscreenRef.current = false;
+      setFullscreen(false);
+      revealChrome();
+      return;
     }
+
+    // iPhone Safari 不支持对普通 div 调标准 Fullscreen API；此时用固定全视口兜底。
+    if (fullscreen) {
+      setFullscreen(false);
+      revealChrome();
+      return;
+    }
+
+    if (typeof player.requestFullscreen === 'function') {
+      try {
+        await player.requestFullscreen();
+        nativeFullscreenRef.current = true;
+        setFullscreen(true);
+        revealChrome();
+        return;
+      } catch {
+        nativeFullscreenRef.current = false;
+      }
+    }
+
+    nativeFullscreenRef.current = false;
+    setFullscreen(true);
     revealChrome();
   };
 
   useEffect(() => {
-    const sync = () => setFullscreen(Boolean(playerRef.current && document.fullscreenElement === playerRef.current));
+    const sync = () => {
+      const native = Boolean(playerRef.current && document.fullscreenElement === playerRef.current);
+      if (native) {
+        nativeFullscreenRef.current = true;
+        setFullscreen(true);
+      } else if (nativeFullscreenRef.current) {
+        nativeFullscreenRef.current = false;
+        setFullscreen(false);
+      }
+    };
     document.addEventListener('fullscreenchange', sync);
     return () => document.removeEventListener('fullscreenchange', sync);
+  }, []);
+
+  useEffect(() => () => {
+    if (gestureNoticeTimer.current) window.clearTimeout(gestureNoticeTimer.current);
   }, []);
 
   useEffect(() => {
@@ -1566,11 +1750,6 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
         return;
       }
       if (target?.closest('input')) return;
-      if (event.key.toLowerCase() === 'f' && !event.repeat) {
-        event.preventDefault();
-        void toggleFullscreen();
-        return;
-      }
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
         event.preventDefault();
         const now = performance.now();
@@ -1621,7 +1800,15 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     const context = playbackContextRef.current;
     if (playingFilm && videoRef.current) rememberProgress(playingFilm, videoRef.current, true);
     if (context.kind === 'channel') markChannelRecent(getChannelById(context.channelId));
-    if (playerRef.current && document.fullscreenElement === playerRef.current) void document.exitFullscreen().catch(() => {});
+    if (playerRef.current && document.fullscreenElement === playerRef.current) {
+      void document.exitFullscreen().catch(() => {});
+    }
+    nativeFullscreenRef.current = false;
+    setFullscreen(false);
+    setGestureNotice(null);
+    gestureStartRef.current = null;
+    lastTapRef.current = null;
+    if (gestureNoticeTimer.current) window.clearTimeout(gestureNoticeTimer.current);
     setPlaybackError(false);
     setEnded(false);
     setPlayingFilm(null);
@@ -1633,7 +1820,9 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     if (!activeFilm && !playingFilm) return;
     document.body.style.overflow = 'hidden';
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape' || (playerRef.current && document.fullscreenElement === playerRef.current)) return;
+      if (event.key !== 'Escape') return;
+      // 原生全屏的 Escape 由浏览器接管；CSS 伪全屏下也不把 Escape 当成关闭播放器。
+      if (document.fullscreenElement === playerRef.current || fullscreen) return;
       if (playingFilm) closePlayer();
       else setActiveFilm(null);
     };
@@ -1648,7 +1837,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
       window.clearTimeout(focusTimer);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeFilm, playingFilm]);
+  }, [activeFilm, playingFilm, fullscreen]);
 
   useEffect(() => {
     if (playingFilm || activeFilm || liveChannel) return;
@@ -3077,7 +3266,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
       )}
 
       {playingFilm && (
-        <div ref={playerRef} className={styles.playerBackdrop} role="dialog" aria-modal="true" tabIndex={-1} aria-label={playingFilm.title[locale]} onPointerMove={() => revealChrome()}>
+        <div ref={playerRef} className={`${styles.playerBackdrop} ${fullscreen ? styles.playerFullscreen : ''}`} role="dialog" aria-modal="true" tabIndex={-1} aria-label={playingFilm.title[locale]} onPointerMove={() => revealChrome()}>
           <video
             key={`${playingFilm.id}-${sourceIndex}`}
             className={styles.playerVideo}
@@ -3089,6 +3278,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
             autoPlay={(playingPreview?.sources?.length ?? 0) < 2}
             playsInline
             preload="metadata"
+            draggable={false}
             onTimeUpdate={handleTimeUpdate}
             onLoadedMetadata={event => {
               event.currentTarget.volume = volume.current;
@@ -3104,8 +3294,10 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
             }}
             onEnded={handleEnded}
             onError={() => setPlaybackError(true)}
-            onClick={togglePlay}
-            onDoubleClick={() => void toggleFullscreen()}
+            onPointerDown={handleVideoPointerDown}
+            onPointerMove={handleVideoPointerMove}
+            onPointerUp={handleVideoPointerUp}
+            onPointerCancel={handleVideoPointerCancel}
           />
           {playbackContext.kind === 'channel' && !runtime && !playbackError && (
             <div className={styles.channelLoading} aria-live="polite">
@@ -3143,6 +3335,39 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                 <svg viewBox="0 0 24 24" width="86" height="86" fill="currentColor"><path d="M8 5h3v14H8zM13 5h3v14h-3z" /></svg>
               </span>
             )}
+            {gestureNotice && !ended && (
+              <div className={styles.playerGesture} role="status" aria-live="polite">
+                <span className={styles.playerGestureCard}>
+                  <span className={styles.playerGestureArrow} aria-hidden="true">
+                    {gestureNotice.direction === 'back' ? (
+                      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M9 6 3 12l6 6" />
+                        <path d="M3 12h12a6 6 0 0 1 0 12" />
+                      </svg>
+                    ) : (
+                      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="m15 6 6 6-6 6" />
+                        <path d="M21 12H9a6 6 0 0 0 0 12" />
+                      </svg>
+                    )}
+                  </span>
+                  <strong>
+                    {gestureNotice.direction === 'back'
+                      ? (locale === 'zh' ? '后退' : 'Rewind')
+                      : (locale === 'zh' ? '快进' : 'Forward')}{' '}
+                    {gestureNotice.seconds}s
+                  </strong>
+                  {Number.isFinite(runtime) && runtime > 0 && (
+                    <span>
+                      {formatClock(Math.max(0, Math.min(
+                        runtime,
+                        playhead + (gestureNotice.direction === 'back' ? -gestureNotice.seconds : gestureNotice.seconds),
+                      )))}
+                    </span>
+                  )}
+                </span>
+              </div>
+            )}
             <div className={styles.playerBar}>
               <button type="button" className={styles.playerToggle} onClick={togglePlay} aria-label={paused ? '播放' : '暂停'}>
                 {paused ? <PlayGlyph /> : <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>}
@@ -3157,6 +3382,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                 onChange={event => seekTo(event.currentTarget.valueAsNumber)}
               />
               <span className={styles.playerClock}>{Number.isFinite(runtime) && runtime > 0 ? formatClock(runtime) : '--:--'}</span>
+              <span className={styles.playerBarBreak} aria-hidden="true" />
               <SeekButton key={playingFilm.id + '-back'} direction={-1}
                 className={`${styles.playerAction} ${styles.playerSeekButton}`}
                 disabled={!Number.isFinite(runtime) || runtime <= 0}
@@ -3201,10 +3427,9 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                   ))}
                 </select>
               )}
-              <button type="button" className={styles.playerAction} onClick={() => void toggleFullscreen()}>
+              <button type="button" className={`${styles.playerAction} ${styles.playerFullscreenButton}`} onClick={() => void toggleFullscreen()}>
                 {fullscreen ? (locale === 'zh' ? '退出全屏' : 'Exit fullscreen') : (locale === 'zh' ? '全屏' : 'Fullscreen')}
               </button>
-              {fullscreenError && <span role="status">{locale === 'zh' ? '浏览器未能进入全屏' : 'Fullscreen unavailable'}</span>}
             </div>
           </div>
           {!ended && volumeNotice !== null && (
