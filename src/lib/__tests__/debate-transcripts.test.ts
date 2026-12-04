@@ -106,9 +106,9 @@ describe('辩论双语文稿库', () => {
     }
   });
 
-  it('完整全场固定 40 场，七段齐全且正反双方都在场', () => {
+  it('完整全场固定 60 场，七段齐全且正反双方都在场', () => {
     const full = debateTranscripts.filter(entry => entry.format === 'full');
-    expect(full).toHaveLength(40);
+    expect(full).toHaveLength(60);
 
     for (const entry of full) {
       expect(entry.stages, entry.slug).toHaveLength(7);

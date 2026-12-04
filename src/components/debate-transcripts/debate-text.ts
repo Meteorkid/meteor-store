@@ -11,14 +11,14 @@ export const debateText = {
   zh: {
     metaTitle: '辩论双语文稿 · 完整全场与名场面',
     metaDescription:
-      '收录华语辩论世界杯、新国辩与《奇葩说》的完整全场和名场面，按公开视频逐回合整理并译成英文，附译注、重点表达与学习提示；40 场完整全场从立论、质询、自由辩论到双方结辩，其余片段明确标注“节选”。',
+      '收录华语辩论世界杯、新国辩与《奇葩说》的完整全场和名场面，按公开视频逐回合整理并译成英文，附译注、重点表达与学习提示；60 场完整全场从立论、质询、自由辩论到双方结辩，其余片段明确标注“节选”。',
     eyebrow: 'BILINGUAL DEBATE TRANSCRIPTS',
     title: '辩论双语文稿',
     description:
-      '收录詹青云、席瑞、熊浩、庞颖、黄执中、肖骁的结辩与完整单段发言，以及新国辩和《奇葩说》的 40 场完整全场与名场面节选。完整全场按正反方回合展开，从立论、质询、自由辩论到双方结辩；节选保留原发言的完整论证链。中文按公开视频与字幕校订，英文逐段意译，典故与译法另附说明。',
+      '收录詹青云、席瑞、熊浩、庞颖、黄执中、肖骁的结辩与完整单段发言，以及新国辩和《奇葩说》的 60 场完整全场与名场面节选。完整全场按正反方回合展开，从立论、质询、自由辩论到双方结辩；节选保留原发言的完整论证链。中文按公开视频与字幕校订，英文逐段意译，典故与译法另附说明。',
     library: '文稿库',
     libraryCount: (count: number) => `${count} 篇 · 按年份升序`,
-    collectionNote: '按辩手与场次收录 2014–2026 的完整全场、结辩与综艺名场面，覆盖华语辩论世界杯、华语辩坛老友赛、国际华语辩论邀请赛与《奇葩说》；40 场完整全场含正反双方全部环节，可按系列、辩手、年份筛选，也可搜索标题、辩题与赛事。',
+    collectionNote: '按辩手与场次收录 2014–2026 的完整全场、结辩与综艺名场面，覆盖华语辩论世界杯、华语辩坛老友赛、国际华语辩论邀请赛与《奇葩说》；60 场完整全场含正反双方全部环节，可按系列、辩手、年份筛选，也可搜索标题、辩题与赛事。',
     excerptBadge: '名场面节选',
     fullBadge: '完整全场',
     filterSeries: '系列',
@@ -80,7 +80,7 @@ export const debateText = {
     eyebrow: 'BILINGUAL DEBATE TRANSCRIPTS',
     title: 'Bilingual Debate Transcripts',
     description:
-      'Closing speeches and complete single speeches by Zhan Qingyun, Xi Rui, Xiong Hao, Pang Ying, Huang Zhizhong and Xiao Xiao, plus forty full debates and selected iconic moments from New Guobian and I Can I BB. Full debates follow both sides through opening, cross-examination, free debate and closing; excerpts keep a complete argumentative arc. The Chinese is checked against public recordings and subtitles; the English translates for sense, with notes on allusions and phrasing.',
+      'Closing speeches and complete single speeches by Zhan Qingyun, Xi Rui, Xiong Hao, Pang Ying, Huang Zhizhong and Xiao Xiao, plus sixty full debates and selected iconic moments from New Guobian and I Can I BB. Full debates follow both sides through opening, cross-examination, free debate and closing; excerpts keep a complete argumentative arc. The Chinese is checked against public recordings and subtitles; the English translates for sense, with notes on allusions and phrasing.',
     library: 'Library',
     libraryCount: (count: number) => `${count} speeches · chronological`,
     collectionNote: 'Full debates, closings and iconic variety-show moments from 2014 to 2026, drawn from the Chinese Debate World Cup, the Chinese Debate Friends Tournament, the International Chinese Debate Invitational and I Can I BB. Twenty full debates include every stage for both sides. Filter by series, speaker or year, or search by title, motion and tournament.',

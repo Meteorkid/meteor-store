@@ -31,9 +31,13 @@ import { slowDownFull, emotionalValueFull, escapeCityFull } from './batch2-xin-d
 import { divorceDutyFull, loveMemoryFull, fatalismFull } from './batch2-xin-e';
 import { momFanFull, exReviewFull, workMessageFull, parentGroupFull, bridePriceFull } from './batch2-qipa-a';
 import { fullTimeDadFull, notRichFull, lifeTimeFull, fearMarriageFull, ordinaryLifeFull } from './batch2-qipa-b';
+import { cynicismFull, loveHateFull, involutionFull } from './batch3-xin-a';
+import { loveBrainFull, xuanxueFull, trueLoveFull, aiSoulmateFull, cyberbullyingFull, hogwartsFull, beautyFreedomFull } from './batch3-xin-b';
+import { careerManFull, faceSocietyFull, noLoveDivorceFull, friendLoverFull, marriagePressureFull } from './batch3-qipa-a';
+import { dyingEncourageFull, singleNobleFull, marriageWanderingFull, refinedPoorFull, partnerCityFull } from './batch3-qipa-b';
 
 /**
- * 新增的 20 场“完整全场”与旧 20 篇“名场面节选”的合并层。
+ * 新增的 60 场“完整全场”与旧“名场面节选”的合并层。
  *
  * 旧文件仍保留，作为元数据、金句和 segments 的基底；这里只把
  * 对应 slug 的正文替换为完整七个阶段。爱情决赛原来的正反两篇
@@ -100,4 +104,24 @@ export const debateFullTranscripts: DebateTranscript[] = [
   lifeTimeFull,
   fearMarriageFull,
   ordinaryLifeFull,
+  cynicismFull,
+  loveHateFull,
+  involutionFull,
+  loveBrainFull,
+  xuanxueFull,
+  trueLoveFull,
+  aiSoulmateFull,
+  cyberbullyingFull,
+  hogwartsFull,
+  beautyFreedomFull,
+  careerManFull,
+  faceSocietyFull,
+  noLoveDivorceFull,
+  friendLoverFull,
+  marriagePressureFull,
+  dyingEncourageFull,
+  singleNobleFull,
+  marriageWanderingFull,
+  refinedPoorFull,
+  partnerCityFull,
 ];
