@@ -72,6 +72,12 @@ type PlayerGestureStart = {
   preview: PlayerSwipePreview | null;
 };
 type PlayerTapWithPointer = PlayerTap & { pointerType: string };
+type PlayerHoldStart = { pointerId: number; x: number; y: number };
+type WebkitVideo = HTMLVideoElement & {
+  webkitSupportsPresentationMode?: (mode: string) => boolean;
+  webkitSetPresentationMode?: (mode: string) => void;
+  webkitPresentationMode?: string;
+};
 
 const MAX_QUERY_LENGTH = 160;
 const STORAGE_KEY = 'meteor-tv-progress-v1';
@@ -549,7 +555,21 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
   const gestureNoticeTimer = useRef<number | null>(null);
   const gestureStartRef = useRef<PlayerGestureStart | null>(null);
   const lastTapRef = useRef<PlayerTapWithPointer | null>(null);
+  const holdTimerRef = useRef<number | null>(null);
+  const holdStartRef = useRef<PlayerHoldStart | null>(null);
+  const boostActiveRef = useRef(false);
+  const boostRateRef = useRef(1);
+  const pointersRef = useRef<Map<number, { x: number; y: number }>>(new Map());
+  const pinchRef = useRef<{ distance: number; startZoom: number } | null>(null);
+  const videoZoomRef = useRef(1);
+  const playerHintTimer = useRef<number | null>(null);
+  const [speedBoost, setSpeedBoost] = useState(false);
+  const [videoZoom, setVideoZoom] = useState(1);
+  const [audioOnly, setAudioOnly] = useState(false);
+  const [miniMode, setMiniMode] = useState(false);
+  const [playerHint, setPlayerHint] = useState<string | null>(null);
   const playingPreview = playingFilm && 'previewType' in playingFilm ? playingFilm : null;
+  const playerPoster = playingFilm && !('previewType' in playingFilm) ? tvFilmHeroUrl(playingFilm) : undefined;
   const [sourceIndex, setSourceIndex] = useState(0);
   const [availableQualities, setAvailableQualities] = useState<QualityChoice[]>([]);
   const [selectedQuality, setSelectedQuality] = useState(-1);
@@ -1020,6 +1040,14 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     setGestureNotice(null);
     gestureStartRef.current = null;
     lastTapRef.current = null;
+    restorePlaybackRate();
+    clearHoldTimer();
+    pointersRef.current.clear();
+    pinchRef.current = null;
+    applyVideoZoom(1);
+    setAudioOnly(false);
+    setMiniMode(false);
+    setPlayerHint(null);
     setVolumeNotice(null);
     revealChrome();
     setPlaybackError(false);
@@ -1204,6 +1232,108 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     gestureNoticeTimer.current = window.setTimeout(() => setGestureNotice(null), 760);
   };
 
+  const flashPlayerHint = (message: string) => {
+    setPlayerHint(message);
+    if (playerHintTimer.current) window.clearTimeout(playerHintTimer.current);
+    playerHintTimer.current = window.setTimeout(() => setPlayerHint(null), 1800);
+  };
+
+  const clearHoldTimer = () => {
+    if (holdTimerRef.current) window.clearTimeout(holdTimerRef.current);
+    holdTimerRef.current = null;
+    holdStartRef.current = null;
+  };
+
+  const restorePlaybackRate = () => {
+    if (!boostActiveRef.current) return;
+    boostActiveRef.current = false;
+    setSpeedBoost(false);
+    if (videoRef.current) videoRef.current.playbackRate = boostRateRef.current || 1;
+  };
+
+  const applyVideoZoom = (value: number) => {
+    const next = Math.min(2.5, Math.max(1, value));
+    videoZoomRef.current = next;
+    setVideoZoom(next);
+  };
+
+  const cycleVideoZoom = () => {
+    const current = videoZoomRef.current;
+    const next = current < 1.25 ? 1.5 : current < 1.75 ? 2 : 1;
+    applyVideoZoom(next);
+    flashPlayerHint(next === 1 ? '画面已恢复原始大小' : `画面放大 ${next}×`);
+  };
+
+  const toggleAudioOnly = () => {
+    const next = !audioOnly;
+    setAudioOnly(next);
+    flashPlayerHint(next ? '已切到只听音频' : '已恢复视频画面');
+  };
+
+  const toggleMiniPlayer = async () => {
+    const video = videoRef.current as WebkitVideo | null;
+    if (!video) return;
+    if (document.pictureInPictureElement === video) {
+      try {
+        await document.exitPictureInPicture();
+      } catch {
+        // 浏览器已经开始退出小窗。
+      }
+      return;
+    }
+    if (video.webkitPresentationMode === 'picture-in-picture') {
+      video.webkitSetPresentationMode?.('inline');
+      return;
+    }
+
+    if (document.fullscreenElement === playerRef.current) {
+      try {
+        await document.exitFullscreen();
+      } catch {
+        // 系统已经退出全屏。
+      }
+      nativeFullscreenRef.current = false;
+      setFullscreen(false);
+    }
+
+    try {
+      if (document.pictureInPictureEnabled && typeof video.requestPictureInPicture === 'function') {
+        await video.requestPictureInPicture();
+        setMiniMode(true);
+        return;
+      }
+      if (video.webkitSupportsPresentationMode?.('picture-in-picture')) {
+        video.webkitSetPresentationMode?.('picture-in-picture');
+        setMiniMode(true);
+        return;
+      }
+      flashPlayerHint('当前浏览器不支持小窗');
+    } catch {
+      flashPlayerHint('小窗打开失败');
+    }
+  };
+
+  const startHoldTimer = (event: ReactPointerEvent<HTMLVideoElement>) => {
+    clearHoldTimer();
+    holdStartRef.current = {
+      pointerId: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+    };
+    const pointerId = event.pointerId;
+    holdTimerRef.current = window.setTimeout(() => {
+      holdTimerRef.current = null;
+      const gesture = gestureStartRef.current;
+      const video = videoRef.current;
+      if (!gesture || gesture.pointerId !== pointerId || !video || video.paused || pinchRef.current) return;
+      boostRateRef.current = video.playbackRate || 1;
+      video.playbackRate = Math.max(2, boostRateRef.current);
+      boostActiveRef.current = true;
+      setSpeedBoost(true);
+      lastTapRef.current = null;
+    }, 480);
+  };
+
   const handleVideoTap = (event: ReactPointerEvent<HTMLVideoElement>) => {
     const pointerType = event.pointerType || 'mouse';
     const nextTap: PlayerTapWithPointer = {
@@ -1226,13 +1356,32 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
   };
 
   const handleVideoPointerDown = (event: ReactPointerEvent<HTMLVideoElement>) => {
-    if (!event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) return;
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    pointersRef.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+
+    if (pointersRef.current.size >= 2) {
+      clearHoldTimer();
+      gestureStartRef.current = null;
+      setGestureNotice(null);
+      restorePlaybackRate();
+      const points = Array.from(pointersRef.current.values());
+      if (points.length === 2) {
+        pinchRef.current = {
+          distance: Math.max(1, Math.hypot(points[0].x - points[1].x, points[0].y - points[1].y)),
+          startZoom: videoZoomRef.current,
+        };
+      }
+      return;
+    }
+
+    if (!event.isPrimary) return;
     gestureStartRef.current = {
       pointerId: event.pointerId,
       startX: event.clientX,
       startY: event.clientY,
       preview: null,
     };
+    startHoldTimer(event);
     try {
       event.currentTarget.setPointerCapture(event.pointerId);
     } catch {
@@ -1241,6 +1390,21 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
   };
 
   const handleVideoPointerMove = (event: ReactPointerEvent<HTMLVideoElement>) => {
+    if (pointersRef.current.has(event.pointerId)) {
+      pointersRef.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    }
+
+    const pinch = pinchRef.current;
+    if (pinch && pointersRef.current.size >= 2) {
+      const points = Array.from(pointersRef.current.values());
+      const distance = Math.max(1, Math.hypot(points[0].x - points[1].x, points[0].y - points[1].y));
+      applyVideoZoom(pinch.startZoom * (distance / pinch.distance));
+      return;
+    }
+
+    const hold = holdStartRef.current;
+    if (hold && Math.hypot(event.clientX - hold.x, event.clientY - hold.y) > 12) clearHoldTimer();
+
     const gesture = gestureStartRef.current;
     if (!gesture || gesture.pointerId !== event.pointerId) return;
 
@@ -1265,6 +1429,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
   };
 
   const endVideoGesture = (event: ReactPointerEvent<HTMLVideoElement>) => {
+    clearHoldTimer();
     const gesture = gestureStartRef.current;
     if (!gesture || gesture.pointerId !== event.pointerId) return;
     gestureStartRef.current = null;
@@ -1279,6 +1444,24 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
   };
 
   const handleVideoPointerUp = (event: ReactPointerEvent<HTMLVideoElement>) => {
+    pointersRef.current.delete(event.pointerId);
+
+    if (pinchRef.current) {
+      if (pointersRef.current.size < 2) {
+        pinchRef.current = null;
+        gestureStartRef.current = null;
+        if (videoZoomRef.current < 1.05) applyVideoZoom(1);
+      }
+      return;
+    }
+
+    if (boostActiveRef.current) {
+      restorePlaybackRate();
+      gestureStartRef.current = null;
+      clearHoldTimer();
+      return;
+    }
+
     const gesture = gestureStartRef.current;
     if (!gesture || gesture.pointerId !== event.pointerId) return;
 
@@ -1308,6 +1491,13 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
   };
 
   const handleVideoPointerCancel = (event: ReactPointerEvent<HTMLVideoElement>) => {
+    pointersRef.current.delete(event.pointerId);
+    restorePlaybackRate();
+    clearHoldTimer();
+    if (pinchRef.current) {
+      pinchRef.current = null;
+      if (videoZoomRef.current < 1.05) applyVideoZoom(1);
+    }
     const gesture = gestureStartRef.current;
     if (!gesture || gesture.pointerId !== event.pointerId) return;
     endVideoGesture(event);
@@ -1373,7 +1563,29 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
 
   useEffect(() => () => {
     if (gestureNoticeTimer.current) window.clearTimeout(gestureNoticeTimer.current);
+    if (playerHintTimer.current) window.clearTimeout(playerHintTimer.current);
   }, []);
+
+  useEffect(() => {
+    const video = videoRef.current as WebkitVideo | null;
+    if (!video) return;
+    const enter = () => setMiniMode(true);
+    const leave = () => {
+      setMiniMode(false);
+      revealChrome();
+    };
+    const webkitMode = () => {
+      setMiniMode(video.webkitPresentationMode === 'picture-in-picture');
+    };
+    video.addEventListener('enterpictureinpicture', enter);
+    video.addEventListener('leavepictureinpicture', leave);
+    video.addEventListener('webkitpresentationmodechanged', webkitMode);
+    return () => {
+      video.removeEventListener('enterpictureinpicture', enter);
+      video.removeEventListener('leavepictureinpicture', leave);
+      video.removeEventListener('webkitpresentationmodechanged', webkitMode);
+    };
+  }, [playingFilm, sourceIndex]);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -1803,12 +2015,28 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     if (playerRef.current && document.fullscreenElement === playerRef.current) {
       void document.exitFullscreen().catch(() => {});
     }
+    const video = videoRef.current as WebkitVideo | null;
+    if (video && document.pictureInPictureElement === video) {
+      void document.exitPictureInPicture().catch(() => {});
+    }
+    if (video?.webkitPresentationMode === 'picture-in-picture') {
+      video.webkitSetPresentationMode?.('inline');
+    }
     nativeFullscreenRef.current = false;
     setFullscreen(false);
     setGestureNotice(null);
     gestureStartRef.current = null;
     lastTapRef.current = null;
+    restorePlaybackRate();
+    clearHoldTimer();
+    pointersRef.current.clear();
+    pinchRef.current = null;
+    applyVideoZoom(1);
+    setAudioOnly(false);
+    setMiniMode(false);
+    setPlayerHint(null);
     if (gestureNoticeTimer.current) window.clearTimeout(gestureNoticeTimer.current);
+    if (playerHintTimer.current) window.clearTimeout(playerHintTimer.current);
     setPlaybackError(false);
     setEnded(false);
     setPlayingFilm(null);
@@ -1818,7 +2046,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
 
   useEffect(() => {
     if (!activeFilm && !playingFilm) return;
-    document.body.style.overflow = 'hidden';
+    document.body.style.overflow = miniMode ? '' : 'hidden';
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
       // 原生全屏的 Escape 由浏览器接管；CSS 伪全屏下也不把 Escape 当成关闭播放器。
@@ -1837,7 +2065,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
       window.clearTimeout(focusTimer);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeFilm, playingFilm, fullscreen]);
+  }, [activeFilm, playingFilm, fullscreen, miniMode]);
 
   useEffect(() => {
     if (playingFilm || activeFilm || liveChannel) return;
@@ -3266,10 +3494,33 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
       )}
 
       {playingFilm && (
-        <div ref={playerRef} className={`${styles.playerBackdrop} ${fullscreen ? styles.playerFullscreen : ''}`} role="dialog" aria-modal="true" tabIndex={-1} aria-label={playingFilm.title[locale]} onPointerMove={() => revealChrome()}>
+        <div
+          ref={playerRef}
+          className={`${styles.playerBackdrop} ${fullscreen ? styles.playerFullscreen : ''} ${audioOnly ? styles.playerAudioOnly : ''} ${miniMode ? styles.playerMini : ''}`}
+          role="dialog"
+          aria-modal={miniMode ? undefined : true}
+          aria-hidden={miniMode || undefined}
+          tabIndex={-1}
+          aria-label={playingFilm.title[locale]}
+          onPointerMove={() => revealChrome()}
+        >
+          {audioOnly && (
+            <div
+              className={styles.playerAudioArt}
+              style={playerPoster ? { backgroundImage: `url("${playerPoster}")` } : undefined}
+              aria-hidden="true"
+            >
+              <span className={styles.playerAudioShade} />
+              <span className={styles.playerAudioCopy}>
+                <span>{locale === 'zh' ? '正在播放 · 只听音频' : 'Audio only'}</span>
+                <strong>{playingFilm.title[locale]}</strong>
+              </span>
+            </div>
+          )}
           <video
             key={`${playingFilm.id}-${sourceIndex}`}
-            className={styles.playerVideo}
+            className={`${styles.playerVideo} ${videoZoom > 1 ? styles.playerVideoZoomed : ''}`}
+            style={videoZoom > 1 ? { transform: `scale(${videoZoom})` } : undefined}
             src={'previewType' in playingFilm
               ? playingFilm.previewType === 'mp4' ? playingFilm.previewUrl : undefined
               : tvFilmPlaybackUrl(playingFilm)}
@@ -3279,6 +3530,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
             playsInline
             preload="metadata"
             draggable={false}
+            onContextMenu={event => event.preventDefault()}
             onTimeUpdate={handleTimeUpdate}
             onLoadedMetadata={event => {
               event.currentTarget.volume = volume.current;
@@ -3306,6 +3558,17 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
               <span>{formatClock(playbackContext.offsetSeconds)} · {copy.channelLive}</span>
             </div>
           )}
+          {speedBoost && (
+            <div className={styles.playerSpeedBadge} role="status">
+              <strong>2×</strong>
+              <span>{locale === 'zh' ? '倍速播放中' : 'Speed boost'}</span>
+            </div>
+          )}
+          {playerHint && (
+            <div className={styles.playerHint} role="status" aria-live="polite">
+              {playerHint}
+            </div>
+          )}
           <div className={`${styles.playerChrome} ${(!ended && (chromeOn || paused || playbackError) || ended && Boolean(playingPreview)) ? styles.playerChromeOn : ''}`}>
             <div className={styles.playerChromeTop}>
               <div>
@@ -3320,6 +3583,24 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                 ) : (
                   <span>{playingFilm.year} · {playingFilm.originalTitle}</span>
                 )}
+                <div className={styles.playerTools}>
+                  <button
+                    type="button"
+                    className={styles.playerTool}
+                    aria-pressed={audioOnly}
+                    onClick={toggleAudioOnly}
+                  >
+                    {audioOnly
+                      ? (locale === 'zh' ? '显示画面' : 'Show video')
+                      : (locale === 'zh' ? '只听音频' : 'Audio only')}
+                  </button>
+                  <button type="button" className={styles.playerTool} onClick={() => void toggleMiniPlayer()}>
+                    {locale === 'zh' ? '小窗' : 'Mini player'}
+                  </button>
+                  <button type="button" className={styles.playerTool} onClick={cycleVideoZoom}>
+                    {locale === 'zh' ? '缩放' : 'Zoom'} {videoZoom.toFixed(1)}×
+                  </button>
+                </div>
               </div>
               <button
                 type="button"

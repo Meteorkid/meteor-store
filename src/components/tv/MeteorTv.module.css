@@ -1451,8 +1451,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   background: #000;
   overscroll-behavior: none;
+}
+
+/* 系统小窗接管画面后，站内浮层退到幕后并让页面恢复滚动；退出小窗会重新出现。 */
+.playerMini {
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* iPhone Safari 不支持普通 div 的标准全屏接口时的兜底：至少铺满动态视口。 */
@@ -1470,6 +1477,145 @@
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transform-origin: center;
+  transition: transform 180ms cubic-bezier(.2, .7, .2, 1), opacity 180ms ease;
+}
+
+.playerVideoZoomed {
+  transition: none;
+}
+
+.playerAudioOnly .playerVideo {
+  opacity: 0;
+}
+
+.playerAudioArt {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 20%, #26262b 0%, #0b0b0d 58%, #000 100%) center / cover no-repeat;
+}
+
+.playerAudioShade {
+  position: absolute;
+  inset: -6%;
+  background:
+    radial-gradient(circle at 50% 38%, rgb(0 0 0 / .18), rgb(0 0 0 / .72) 72%),
+    linear-gradient(180deg, rgb(0 0 0 / .24), rgb(0 0 0 / .82));
+  -webkit-backdrop-filter: blur(26px) saturate(.8);
+  backdrop-filter: blur(26px) saturate(.8);
+}
+
+.playerAudioCopy {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  width: min(640px, 82%);
+  transform: translate(-50%, -50%);
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+  text-shadow: 0 2px 24px rgb(0 0 0 / .6);
+}
+
+.playerAudioCopy span {
+  color: rgb(255 255 255 / .58);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.playerAudioCopy strong {
+  font-size: clamp(28px, 5vw, 54px);
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1.08;
+}
+
+.playerTools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.playerTool {
+  min-height: 34px;
+  padding: 0 14px;
+  border: 1px solid rgb(255 255 255 / .16);
+  border-radius: 999px;
+  background: rgb(255 255 255 / .09);
+  color: rgb(255 255 255 / .92);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -.005em;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.playerTool[aria-pressed="true"] {
+  background: #fff;
+  color: #000;
+}
+
+.playerSpeedBadge {
+  position: absolute;
+  bottom: clamp(210px, 28vh, 300px);
+  left: 50%;
+  z-index: 5;
+  display: flex;
+  transform: translateX(-50%);
+  align-items: baseline;
+  gap: 7px;
+  padding: 8px 14px;
+  border: 1px solid rgb(255 255 255 / .14);
+  border-radius: 999px;
+  background: rgb(16 16 19 / .66);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  backdrop-filter: blur(20px) saturate(1.5);
+  color: #fff;
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.playerSpeedBadge strong {
+  font-size: 18px;
+  font-weight: 750;
+}
+
+.playerHint {
+  position: absolute;
+  bottom: clamp(112px, 18vh, 170px);
+  left: 50%;
+  z-index: 5;
+  max-width: min(520px, 82%);
+  transform: translateX(-50%);
+  padding: 9px 16px;
+  border: 1px solid rgb(255 255 255 / .12);
+  border-radius: 999px;
+  background: rgb(16 16 19 / .7);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  backdrop-filter: blur(20px) saturate(1.5);
+  color: rgb(255 255 255 / .9);
+  font-size: 12px;
+  text-align: center;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .playerTool:hover {
+    background: rgb(255 255 255 / .2);
+  }
+
+  .playerTool[aria-pressed="true"]:hover {
+    background: #fff;
+  }
 }
 
 .playerTop {
@@ -2806,6 +2952,21 @@
 
   .playerChromeTop span {
     font-size: 11px;
+  }
+
+  .playerTools {
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .playerTool {
+    min-height: 32px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .playerAudioCopy strong {
+    font-size: 26px;
   }
 
   .playerBar {
