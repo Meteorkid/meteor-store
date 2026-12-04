@@ -29,6 +29,7 @@ vi.mock('@/i18n/navigation', () => ({ Link: 'a', useRouter: () => navigation }))
 vi.mock('../refresh', () => ({ subscribeDailyDate: () => () => {}, subscribeDailyRefresh: () => () => {}, fetchDailyEditions: vi.fn() }));
 vi.mock('../entry-navigation', () => ({ useDailyEntryNavigation: () => {} }));
 import DailyHub from '../DailyHub';
+import DailyChannelNav from '../DailyChannelNav';
 type Node = ReactElement<Record<string, unknown>>;
 function findAll(node: unknown, predicate: (node: Node) => boolean): Node[] {
   if (Array.isArray(node)) return node.flatMap(child => findAll(child, predicate));
@@ -60,6 +61,32 @@ beforeEach(() => {
   vi.stubGlobal('window', Object.assign(new EventTarget(), { localStorage: { getItem: () => null, setItem: vi.fn() }, location: { search: '', reload: vi.fn() } }));
 });
 afterEach(() => { unmount(); vi.unstubAllGlobals(); });
+
+describe('日刊期次切换', () => {
+  it('上一期、下一期和日历都保留正在读的栏目与全部视图', () => {
+    const previous = { ...props, date: '2026-10-23', viewAll: true };
+    const nav = findAll(render(previous), node => node.type === DailyChannelNav)[0];
+    (nav.props.onNavigate as (channel: string) => void)('english');
+    const tree = render(previous);
+    click(ariaButton(tree, '上一期'));
+    click(ariaButton(tree, '下一期'));
+    const picker = findAll(tree, node => node.type === 'input' && node.props.type === 'date')[0];
+    const selectDate = (value: string) => (picker.props.onChange as (event: unknown) => void)({ target: { value } });
+    selectDate('2026-10-15');
+    selectDate('2026-10-23');
+    selectDate('2026-10-25');
+    expect(navigation.push.mock.calls).toEqual([
+      ['/daily?date=2026-10-22&view=all#english'],
+      ['/daily?date=2026-10-24&view=all#english'],
+      ['/daily?date=2026-10-15&view=all#english'],
+    ]);
+  });
+
+  it('在日期范围两端禁用对应按钮', () => {
+    expect(ariaButton(render(), '下一期').props.disabled).toBe(true);
+    expect(ariaButton(render({ ...props, date: '2026-09-25' }), '上一期').props.disabled).toBe(true);
+  });
+});
 
 describe('日刊关注版本与编辑草稿', () => {
   it('保存携带编辑开始的owner和revision，后续RSC版本变化不替换本次版本', async () => {

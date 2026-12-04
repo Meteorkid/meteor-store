@@ -249,9 +249,6 @@ function DailyHubForIdentity({ date, today: initialToday, editions: initialEditi
 
   const previousDate = shiftDailyDate(date, -1);
   const nextDate = shiftDailyDate(date, 1);
-  const changeDate = (value: string) => {
-    if (isDailyHistoryDate(value, today)) router.push(`/daily?date=${value}${viewAll ? '&view=all' : ''}`);
-  };
   // 整个日期控件都要能点开日历，而不是只有右侧那个小图标。
   const openDatePicker = (input: HTMLInputElement) => {
     const picker = input as HTMLInputElement & { showPicker?: () => void };
@@ -263,7 +260,6 @@ function DailyHubForIdentity({ date, today: initialToday, editions: initialEditi
     }
   };
   const buttonClass = 'inline-flex min-h-11 items-center justify-center rounded-xl border border-white/15 px-4 py-2 text-sm font-medium text-white disabled:opacity-40';
-  const compactControl = 'inline-flex h-10 items-center justify-center rounded-xl border border-white/15 px-3 text-sm font-medium text-white disabled:opacity-40';
   const readingLinkClass = 'inline-flex min-h-11 items-center text-sm font-medium daily-accent-soft underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 daily-accent-focus';
   const backToOverview = date === today ? copy.backToTodayOverview : copy.backToEditionOverview;
   const nextCalendar = selectedChannels.includes('masters') ? dailyChannels.find(channel => channel.id === 'masters') : undefined;
@@ -272,6 +268,11 @@ function DailyHubForIdentity({ date, today: initialToday, editions: initialEditi
   const sectionKey = sectionIds.join('|');
   const showSubnav = !loadFailed && selectedChannels.length > 0;
   const [activeSection, setActiveSection] = useState('daily-overview');
+  const editionHref = (value: string) => dailyReadingReturn(value, viewAll || chosenView === 'all',
+    showSubnav && sectionIds.includes(activeSection) ? `#${activeSection}` : '');
+  const changeDate = (value: string) => {
+    if (value !== date && isDailyHistoryDate(value, today)) router.push(editionHref(value));
+  };
 
   useEffect(() => {
     const ids = sectionKey ? sectionKey.split('|') : [];
@@ -319,6 +320,26 @@ function DailyHubForIdentity({ date, today: initialToday, editions: initialEditi
     };
   }, [sectionKey]);
 
+  const editionButton = 'inline-flex h-11 shrink-0 items-center justify-center rounded-lg border border-white/15 text-sm font-medium text-white hover:bg-white/10 disabled:opacity-40 disabled:hover:bg-transparent focus-visible:outline-2 daily-accent-focus';
+  const editionControls = <div role="group" aria-label={copy.editionNav}
+    className="flex shrink-0 items-center gap-1 lg:grid lg:grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] lg:border-t lg:border-white/10 lg:pt-3">
+    <button type="button" disabled={!isDailyHistoryDate(previousDate, today)} onClick={() => changeDate(previousDate)}
+      aria-label={copy.previous} title={copy.previous} className={`${editionButton} w-11`}>←</button>
+    <div className="relative inline-flex h-11 min-w-0 flex-1 items-center justify-center gap-1 rounded-lg border border-white/15 bg-background px-1.5 text-sm text-white focus-within:outline-2 daily-accent-focus hover:border-white/30">
+      <span aria-hidden="true" className="tabular-nums">{date.replaceAll('-', '/')}</span>
+      <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-4 w-4 shrink-0 text-white/65">
+        <rect x="3.25" y="4.5" width="13.5" height="12" rx="2.25" />
+        <path d="M3.25 8.5h13.5M7 3v3M13 3v3" strokeLinecap="round" />
+      </svg>
+      <input type="date" value={date} min={shiftDailyDate(today, -29)} max={today} aria-label={copy.dateLabel}
+        onChange={event => changeDate(event.target.value)} onMouseDown={event => event.preventDefault()}
+        onClick={event => openDatePicker(event.currentTarget)} className="absolute inset-0 h-full w-full cursor-pointer opacity-0" />
+    </div>
+    <button type="button" disabled={!isDailyHistoryDate(nextDate, today)} onClick={() => changeDate(nextDate)}
+      aria-label={copy.next} title={copy.next} className={`${editionButton} w-11`}>→</button>
+    {date !== today && <Link href={editionHref(today)} className={`${editionButton} px-2.5 lg:col-span-3 lg:justify-self-end`}>{copy.today}</Link>}
+  </div>;
+
   return (
     <div className="mx-auto max-w-6xl">
       <header className="border-b border-white/10 pb-4">
@@ -334,29 +355,6 @@ function DailyHubForIdentity({ date, today: initialToday, editions: initialEditi
               {' · '}{copy.historyShort}
               {date === today && <> · <Link href={`/daily?date=${previousDate}${viewAll ? '&view=all' : ''}`} className="daily-accent-soft underline underline-offset-4">{copy.previousEdition} →</Link></>}
             </p>
-          </div>
-          <div className="flex shrink-0 flex-wrap items-center gap-2 self-end sm:self-auto">
-            <button type="button" disabled={!isDailyHistoryDate(previousDate, today)} onClick={() => changeDate(previousDate)} aria-label={copy.previous} className={`${compactControl} w-10 px-0`}>←</button>
-            <div className="relative inline-flex h-10 items-center gap-2 rounded-xl border border-white/15 bg-background px-3 text-sm text-white transition-colors focus-within:border-white/30 hover:border-white/25">
-              <span aria-hidden="true" className="tabular-nums">{date.replaceAll('-', '/')}</span>
-              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-4 w-4 text-white/55">
-                <rect x="3.25" y="4.5" width="13.5" height="12" rx="2.25" />
-                <path d="M3.25 8.5h13.5M7 3v3M13 3v3" strokeLinecap="round" />
-              </svg>
-              <input
-                type="date"
-                value={date}
-                min={shiftDailyDate(today, -29)}
-                max={today}
-                aria-label={copy.dateLabel}
-                onChange={event => changeDate(event.target.value)}
-                onMouseDown={event => event.preventDefault()}
-                onClick={event => openDatePicker(event.currentTarget)}
-                className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
-              />
-            </div>
-            <button type="button" disabled={date === today} onClick={() => changeDate(nextDate)} aria-label={copy.next} className={`${compactControl} w-10 px-0`}>→</button>
-            {date !== today && <Link href={viewAll ? '/daily?view=all' : '/daily'} className={compactControl}>{copy.today}</Link>}
           </div>
         </div>
         {today !== initialToday && date < today && <p className="mt-2 t-footnote daily-accent-soft" role="status">
@@ -387,6 +385,8 @@ function DailyHubForIdentity({ date, today: initialToday, editions: initialEditi
           onNavigate={setActiveSection}
         /></div>}
 
+      <div className="sticky top-16 z-30 mt-2 rounded-xl bg-background px-1 py-0.5 ring-1 ring-white/10 lg:hidden [html[data-theme=nebula]_&]:top-[var(--home-header-height,76px)]">{editionControls}</div>
+
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 lg:mt-5 lg:justify-end">
         <div role="group" aria-label={locale === 'zh' ? '栏目视图' : 'Channel view'} className="inline-flex rounded-xl border border-white/10 bg-white/[0.03] p-1">
           {(['all', 'following'] as const).map(value => <button key={value} type="button" aria-pressed={view === value} onClick={() => changeView(value)}
@@ -395,16 +395,21 @@ function DailyHubForIdentity({ date, today: initialToday, editions: initialEditi
         <button type="button" className="inline-flex h-9 items-center rounded-xl border border-white/15 px-3.5 text-[13px] font-medium text-white disabled:opacity-40" onClick={() => editing ? setEditing(false) : openSettings()} disabled={preferenceStatus !== 'ready' || saving} aria-expanded={editing} aria-controls="daily-settings">{copy.manage}</button>
       </div>
 
-      <div className={`mt-4 grid gap-6 lg:mt-5 ${showSubnav ? 'lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-10' : ''}`}>
-        {showSubnav && <DailyChannelNav
-          entries={editionEntries}
-          showMasters={selectedChannels.includes('masters')}
-          activeId={activeSection}
-          onNavigate={setActiveSection}
-          locale={locale}
-          copy={copy}
-          overviewLabel={date === today ? copy.overviewToday : copy.overviewEdition}
-        />}
+      <div className="mt-4 grid gap-6 lg:mt-5 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-10">
+        <aside className="hidden min-w-0 lg:block">
+          <div className="sticky top-24 flex max-h-[calc(100dvh-7rem)] flex-col gap-3">
+            {showSubnav && <DailyChannelNav
+              entries={editionEntries}
+              showMasters={selectedChannels.includes('masters')}
+              activeId={activeSection}
+              onNavigate={setActiveSection}
+              locale={locale}
+              copy={copy}
+              overviewLabel={date === today ? copy.overviewToday : copy.overviewEdition}
+            />}
+            {editionControls}
+          </div>
+        </aside>
         <div className="min-w-0">
 
       {preferenceStatus !== 'ready' && <div className="mb-5 rounded-xl border border-amber-300/20 px-4 py-3" role="status">
@@ -501,7 +506,7 @@ function DailyHubForIdentity({ date, today: initialToday, editions: initialEditi
               const nextChannel = editionEntries.slice(index + 1).find(entry => entry.status === 'published')?.channel ?? nextCalendar;
               const statusLabel = status === 'published' ? copy.statusPublished : status === 'empty' ? copy.statusEmpty : status === 'failed' ? copy.statusFailed : copy.statusUnpublished;
               const statusTone = status === 'failed' ? 'border-amber-300/25 text-amber-200' : status === 'published' ? 'border-emerald-300/25 text-emerald-200' : 'border-white/15 text-white/55';
-              return <article key={channel.id} id={channel.id} tabIndex={-1} className="scroll-mt-28 overflow-hidden rounded-2xl border border-white/12 bg-white/[0.025]" aria-labelledby={`daily-${channel.id}-title`}>
+              return <article key={channel.id} id={channel.id} tabIndex={-1} className="scroll-mt-32 overflow-hidden rounded-2xl border border-white/12 bg-white/[0.025] lg:scroll-mt-28" aria-labelledby={`daily-${channel.id}-title`}>
                 <header className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-white/12 bg-white/[0.035] px-5 py-3.5 sm:px-7">
                   <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border daily-accent-border daily-accent-surface font-mono text-[11px] font-semibold daily-accent-soft">{String(index + 1).padStart(2, '0')}</span>
                   <div className="min-w-0">

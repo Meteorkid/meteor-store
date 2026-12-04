@@ -12,7 +12,7 @@ type NavItem = {
   isRead: boolean;
 };
 
-/** 桌面端常驻的左侧栏目栏：滚到正文深处也一直吸附在页头下方。 */
+/** 左栏空间不足时只滚动栏目列表，日期切换保持可见。 */
 export default function DailyChannelNav({ entries, showMasters, activeId, onNavigate, locale, copy, overviewLabel }: {
   entries: DailyEditionEntry[];
   showMasters: boolean;
@@ -35,8 +35,8 @@ export default function DailyChannelNav({ entries, showMasters, activeId, onNavi
   ];
   if (items.length === 0) return null;
 
-  return <aside className="hidden min-w-0 lg:block">
-    <nav aria-label={copy.channelNav} className="sticky top-24">
+  return (
+    <nav aria-label={copy.channelNav} className="min-h-0 overflow-y-auto">
       <div className="mb-2 flex items-baseline justify-between gap-3 border-b border-white/10 pb-2">
         <p className="t-eyebrow text-white/45">{copy.channelNav}</p>
         <span className="t-footnote tabular-nums text-white/35">{items.length}</span>
@@ -61,7 +61,7 @@ export default function DailyChannelNav({ entries, showMasters, activeId, onNavi
         })}
       </ul>
     </nav>
-  </aside>;
+  );
 }
 
 function statusDot(status: NavItem['status']) {

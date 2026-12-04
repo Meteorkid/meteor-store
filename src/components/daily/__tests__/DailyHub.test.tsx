@@ -49,7 +49,7 @@ describe('日刊栏目深链', () => {
     const html = renderToStaticMarkup(<DailyHub {...baseProps} initialPreferences={preferences} viewAll />);
     for (const channel of DAILY_EDITION_CHANNEL_IDS) expect(html).toContain(`id="${channel}"`);
     expect(preferences).toEqual({ channels: [], reminders: false });
-    expect(html).toContain('href="/daily?view=all"');
+    expect(html).toContain('href="/daily?date=2026-10-16&amp;view=all"');
   });
 
   it('普通访问仍尊重账号的空选或单栏目选择', () => {
@@ -68,6 +68,15 @@ describe('日刊栏目深链', () => {
     expect(html).toContain('href="#ai"');
     expect(html).not.toContain('href="#english"');
     expect(html).toContain('value="2026-10-15"');
+  });
+
+  it('桌面期次选择位于左侧栏目导航下方，加载失败也保留入口', () => {
+    const html = renderToStaticMarkup(<DailyHub {...baseProps} viewAll />);
+    const sidebar = html.split('<aside')[1].split('</aside>')[0];
+    expect(sidebar).toMatch(/<nav.+<\/nav><div role="group" aria-label="切换期次"/);
+    expect(sidebar).toContain('type="date"');
+    const failed = renderToStaticMarkup(<DailyHub {...baseProps} viewAll loadFailed />);
+    expect(failed.split('<aside')[1].split('</aside>')[0]).toContain('aria-label="切换期次"');
   });
 
   it('读取失败不渲染概览中的空计数和不存在的正文锚点', () => {
