@@ -2,6 +2,20 @@ import type { ClassicStage, ClassicTurn } from '@/lib/debate-classics/types';
 
 type Side = 'aff' | 'neg';
 
+/** 新批次允许用 [中文, 英文, 中文, 英文…] 的扁平写法，按顺序交替正反方。 */
+type TurnInput = ClassicTurn[] | string[];
+
+function normalizeTurns(input: TurnInput, first: Side = 'aff'): ClassicTurn[] {
+  if (input.length === 0 || typeof input[0] !== 'string') return input as ClassicTurn[];
+  const flat = input as string[];
+  const turns: ClassicTurn[] = [];
+  for (let i = 0; i < flat.length; i += 2) {
+    const side: Side = i % 4 === 0 ? first : first === 'aff' ? 'neg' : 'aff';
+    turns.push(turn(side, flat[i], flat[i + 1] ?? ''));
+  }
+  return turns;
+}
+
 /** 一个发言回合。side 只标正反方，具体是谁在说写在 stage 标题里。 */
 export function turn(side: Side, zh: string, en: string): ClassicTurn {
   return { side, zh, en };
@@ -32,9 +46,9 @@ export function stage(
 export function xinStages(args: {
   affOpening: [string, string];
   negOpening: [string, string];
-  affCross: ClassicTurn[];
-  negCross: ClassicTurn[];
-  free: ClassicTurn[];
+  affCross: TurnInput;
+  negCross: TurnInput;
+  free: TurnInput;
   negClosing: [string, string];
   affClosing: [string, string];
   affOpeningTitle?: [string, string];
@@ -74,7 +88,7 @@ export function xinStages(args: {
       args.affCrossTitle?.[0] ?? '正方二辩质询 · 反方三辩应答',
       args.affCrossTitle?.[1] ?? 'Affirmative second speaker questions the negative third',
       '2:30',
-      args.affCross,
+      normalizeTurns(normalizeTurns(args.affCross)),
     ),
     stage(
       'cross-neg',
@@ -84,7 +98,7 @@ export function xinStages(args: {
       args.negCrossTitle?.[0] ?? '反方二辩质询 · 正方三辩应答',
       args.negCrossTitle?.[1] ?? 'Negative second speaker questions the affirmative third',
       '2:30',
-      args.negCross,
+      normalizeTurns(args.negCross, 'neg'),
     ),
     stage(
       'free-debate',
@@ -94,7 +108,7 @@ export function xinStages(args: {
       args.freeTitle?.[0] ?? '自由辩论',
       args.freeTitle?.[1] ?? 'Free debate',
       '4:00',
-      args.free,
+      normalizeTurns(normalizeTurns(args.free)),
     ),
     stage(
       'closing-neg',
@@ -123,9 +137,9 @@ export function xinStages(args: {
 export function openStages(args: {
   affOpening: [string, string];
   negOpening: [string, string];
-  affCross: ClassicTurn[];
-  negCross: ClassicTurn[];
-  free: ClassicTurn[];
+  affCross: TurnInput;
+  negCross: TurnInput;
+  free: TurnInput;
   negClosing: [string, string];
   affClosing: [string, string];
   affOpeningTitle?: [string, string];
@@ -139,9 +153,9 @@ export function openStages(args: {
   return [
     stage('opening-aff', 'opening', '正方立论', 'Affirmative opening', args.affOpeningTitle?.[0] ?? '正方立论', args.affOpeningTitle?.[1] ?? 'Affirmative opening', '3:00', [turn('aff', args.affOpening[0], args.affOpening[1])]),
     stage('opening-neg', 'opening', '反方立论', 'Negative opening', args.negOpeningTitle?.[0] ?? '反方立论', args.negOpeningTitle?.[1] ?? 'Negative opening', '3:00', [turn('neg', args.negOpening[0], args.negOpening[1])]),
-    stage('cross-aff', 'cross', '正方开杠', 'Affirmative cross', args.affCrossTitle?.[0] ?? '正方开杠 / 质询', args.affCrossTitle?.[1] ?? 'Affirmative cross-examination', '2:30', args.affCross),
-    stage('cross-neg', 'cross', '反方开杠', 'Negative cross', args.negCrossTitle?.[0] ?? '反方开杠 / 质询', args.negCrossTitle?.[1] ?? 'Negative cross-examination', '2:30', args.negCross),
-    stage('free-debate', 'free', '自由辩论', 'Free debate', args.freeTitle?.[0] ?? '自由辩论 / 奇袭', args.freeTitle?.[1] ?? 'Free debate / surprise challenge', '4:00', args.free),
+    stage('cross-aff', 'cross', '正方开杠', 'Affirmative cross', args.affCrossTitle?.[0] ?? '正方开杠 / 质询', args.affCrossTitle?.[1] ?? 'Affirmative cross-examination', '2:30', normalizeTurns(args.affCross)),
+    stage('cross-neg', 'cross', '反方开杠', 'Negative cross', args.negCrossTitle?.[0] ?? '反方开杠 / 质询', args.negCrossTitle?.[1] ?? 'Negative cross-examination', '2:30', normalizeTurns(args.negCross, 'neg')),
+    stage('free-debate', 'free', '自由辩论', 'Free debate', args.freeTitle?.[0] ?? '自由辩论 / 奇袭', args.freeTitle?.[1] ?? 'Free debate / surprise challenge', '4:00', normalizeTurns(args.free)),
     stage('closing-neg', 'closing', '反方结辩', 'Negative closing', args.negClosingTitle?.[0] ?? '反方结辩', args.negClosingTitle?.[1] ?? 'Negative closing', '3:00', [turn('neg', args.negClosing[0], args.negClosing[1])]),
     stage('closing-aff', 'closing', '正方结辩', 'Affirmative closing', args.affClosingTitle?.[0] ?? '正方结辩', args.affClosingTitle?.[1] ?? 'Affirmative closing', '3:00', [turn('aff', args.affClosing[0], args.affClosing[1])]),
   ];

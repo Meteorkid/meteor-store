@@ -24,6 +24,13 @@ import { aiArtFull } from './2023-ai-art';
 import { loveNecessityFull } from './2023-love-full';
 import { traffickingFull } from './2023-trafficking';
 import { trackWildernessFull } from './2025-track-wilderness';
+import { beliefProofFull } from './batch2-xin-a';
+import { justiceInterestFull } from './batch2-xin-b';
+import { empathyFull, futileEffortFull } from './batch2-xin-c';
+import { slowDownFull, emotionalValueFull, escapeCityFull } from './batch2-xin-d';
+import { divorceDutyFull, loveMemoryFull, fatalismFull } from './batch2-xin-e';
+import { momFanFull, exReviewFull, workMessageFull, parentGroupFull, bridePriceFull } from './batch2-qipa-a';
+import { fullTimeDadFull, notRichFull, lifeTimeFull, fearMarriageFull, ordinaryLifeFull } from './batch2-qipa-b';
 
 /**
  * 新增的 20 场“完整全场”与旧 20 篇“名场面节选”的合并层。
@@ -73,4 +80,24 @@ export const debateFullTranscripts: DebateTranscript[] = [
   ...base,
   loveNecessityFull,
   freeWillFull,
+  beliefProofFull,
+  justiceInterestFull,
+  empathyFull,
+  futileEffortFull,
+  slowDownFull,
+  emotionalValueFull,
+  escapeCityFull,
+  divorceDutyFull,
+  loveMemoryFull,
+  fatalismFull,
+  momFanFull,
+  exReviewFull,
+  workMessageFull,
+  parentGroupFull,
+  bridePriceFull,
+  fullTimeDadFull,
+  notRichFull,
+  lifeTimeFull,
+  fearMarriageFull,
+  ordinaryLifeFull,
 ];

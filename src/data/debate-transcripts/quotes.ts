@@ -1,5 +1,6 @@
 import type { DebateQuote } from '@/lib/debate-transcripts/types';
 import { additionalDebateQuotes } from './quotes-new';
+import { batch2DebateQuotes } from './quotes-batch2';
 
 /**
  * 每篇辩论稿末尾的「金句赏析」。
@@ -3888,4 +3889,5 @@ export const debateQuotes: Record<string, DebateQuote[]> = {
     },
   ],
   ...additionalDebateQuotes,
+  ...batch2DebateQuotes,
 };

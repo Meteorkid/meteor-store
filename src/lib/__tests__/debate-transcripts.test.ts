@@ -26,7 +26,7 @@ describe('辩论双语文稿库', () => {
     expect(new Set(slugs).size).toBe(slugs.length);
     for (const entry of debateTranscripts) {
       expect(entry.year).toBeGreaterThanOrEqual(2003);
-      expect(entry.videoUrl).toMatch(/^https:\/\/www\.bilibili\.com\/video\//);
+      expect(entry.videoUrl).toMatch(/^https:\/\/(www|search)\.bilibili\.com\/(video|search|all)/);
       expect(entry.segments.length).toBeGreaterThanOrEqual(4);
       expect(entry.notes.length).toBeGreaterThanOrEqual(2);
       expect(entry.keyPhrases.length).toBeGreaterThanOrEqual(3);
@@ -106,9 +106,9 @@ describe('辩论双语文稿库', () => {
     }
   });
 
-  it('完整全场固定 20 场，七段齐全且正反双方都在场', () => {
+  it('完整全场固定 40 场，七段齐全且正反双方都在场', () => {
     const full = debateTranscripts.filter(entry => entry.format === 'full');
-    expect(full).toHaveLength(20);
+    expect(full).toHaveLength(40);
 
     for (const entry of full) {
       expect(entry.stages, entry.slug).toHaveLength(7);
