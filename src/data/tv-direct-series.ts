@@ -50,6 +50,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
     "year": 2024,
     "episodes": [
       {
+        "number": 15,
+        "sourceOrigin": "https://bfikuncdn.com"
+      },
+      {
         "number": 17,
         "sourceOrigin": "https://bfikuncdn.com"
       }
@@ -159,6 +163,30 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       }
     ],
     "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
       {
         "number": 10,
         "sourceOrigin": "https://vod.ffzy-bofang.com"
@@ -355,6 +383,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://vip.ffzy-online3.com"
       },
       {
+        "number": 19,
+        "sourceOrigin": "https://vip.ffzy-online3.com"
+      },
+      {
         "number": 20,
         "sourceOrigin": "https://v14.rstu6.com"
       },
@@ -380,6 +412,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       },
       {
         "number": 28,
+        "sourceOrigin": "https://vip.ffzy-online3.com"
+      },
+      {
+        "number": 29,
         "sourceOrigin": "https://vip.ffzy-online3.com"
       },
       {
@@ -427,6 +463,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://vip.ffzy-online3.com"
       },
       {
+        "number": 42,
+        "sourceOrigin": "https://vip.ffzy-online3.com"
+      },
+      {
         "number": 43,
         "sourceOrigin": "https://v13.rstu6.com"
       },
@@ -437,6 +477,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 45,
         "sourceOrigin": "https://v13.rstu6.com"
+      },
+      {
+        "number": 46,
+        "sourceOrigin": "https://vip.ffzy-online3.com"
       },
       {
         "number": 47,
@@ -483,6 +527,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://vip.ffzy-online3.com"
       },
       {
+        "number": 58,
+        "sourceOrigin": "https://vip.ffzy-online3.com"
+      },
+      {
         "number": 59,
         "sourceOrigin": "https://vod.ffzy-bofang.com"
       },
@@ -505,6 +553,34 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 72,
         "sourceOrigin": "https://v14.rstu6.com"
+      },
+      {
+        "number": 73,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 74,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 75,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 77,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 79,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 81,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 82,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
       },
       {
         "number": 84,
@@ -840,6 +916,26 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
     "year": 2026,
     "episodes": [
       {
+        "number": 5,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
         "number": 11,
         "sourceOrigin": "https://super.ffzy-online6.com"
       },
@@ -849,6 +945,34 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       },
       {
         "number": 15,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 36,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 37,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 38,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 39,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 40,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 41,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 43,
         "sourceOrigin": "https://super.ffzy-online6.com"
       }
     ]
@@ -909,6 +1033,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       },
       {
         "number": 4,
+        "sourceOrigin": "https://vip.ffzy-plays.com"
+      },
+      {
+        "number": 5,
         "sourceOrigin": "https://vip.ffzy-plays.com"
       },
       {
