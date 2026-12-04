@@ -35,8 +35,44 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://c1.ddbbffcdn.com"
       },
       {
+        "number": 2,
+        "sourceOrigin": "https://vip.ffzy-play2.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://vip.ffzy-play2.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://vip.ffzy-play2.com"
+      },
+      {
         "number": 5,
         "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://vip.ffzy-play2.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://vip.ffzy-play2.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://vip.ffzy-play2.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://vip.ffzy-play2.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://vip.ffzy-play2.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://vip.ffzy-play2.com"
       },
       {
         "number": 12,
@@ -51,12 +87,48 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://c1.ddbbffcdn.com"
       },
       {
+        "number": 15,
+        "sourceOrigin": "https://vip.ffzy-play2.com"
+      },
+      {
         "number": 16,
         "sourceOrigin": "https://c1.ddbbffcdn.com"
       },
       {
+        "number": 17,
+        "sourceOrigin": "https://vip.ffzy-play2.com"
+      },
+      {
+        "number": 18,
+        "sourceOrigin": "https://vip.ffzy-play2.com"
+      },
+      {
+        "number": 19,
+        "sourceOrigin": "https://vip.ffzy-play2.com"
+      },
+      {
+        "number": 20,
+        "sourceOrigin": "https://vip.ffzy-play2.com"
+      },
+      {
+        "number": 21,
+        "sourceOrigin": "https://vip.ffzy-play2.com"
+      },
+      {
+        "number": 22,
+        "sourceOrigin": "https://vip.ffzy-play2.com"
+      },
+      {
+        "number": 23,
+        "sourceOrigin": "https://vip.ffzy-play2.com"
+      },
+      {
         "number": 24,
         "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 25,
+        "sourceOrigin": "https://vip.ffzy-play2.com"
       },
       {
         "number": 26,
@@ -67,12 +139,80 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://vip1.lz-cdn5.com"
       },
       {
+        "number": 28,
+        "sourceOrigin": "https://vip.ffzy-play2.com"
+      },
+      {
         "number": 29,
         "sourceOrigin": "https://v.fengbao14.com"
       },
       {
+        "number": 30,
+        "sourceOrigin": "https://vod.ffzy-plays50.com"
+      },
+      {
+        "number": 31,
+        "sourceOrigin": "https://vod.ffzy-plays50.com"
+      },
+      {
+        "number": 32,
+        "sourceOrigin": "https://vod.ffzy-plays50.com"
+      },
+      {
+        "number": 33,
+        "sourceOrigin": "https://vod.ffzy-plays50.com"
+      },
+      {
+        "number": 34,
+        "sourceOrigin": "https://vod.ffzy-plays50.com"
+      },
+      {
+        "number": 35,
+        "sourceOrigin": "https://vod.ffzy-plays50.com"
+      },
+      {
+        "number": 36,
+        "sourceOrigin": "https://vod.ffzy-plays50.com"
+      },
+      {
+        "number": 37,
+        "sourceOrigin": "https://vod.ffzy-plays50.com"
+      },
+      {
+        "number": 38,
+        "sourceOrigin": "https://vod.ffzy-plays50.com"
+      },
+      {
+        "number": 39,
+        "sourceOrigin": "https://vod.ffzy-plays50.com"
+      },
+      {
+        "number": 40,
+        "sourceOrigin": "https://vod.ffzy-plays50.com"
+      },
+      {
+        "number": 41,
+        "sourceOrigin": "https://svip.feifei-play.com"
+      },
+      {
+        "number": 42,
+        "sourceOrigin": "https://svip.feifei-play.com"
+      },
+      {
+        "number": 43,
+        "sourceOrigin": "https://svip.feifei-play.com"
+      },
+      {
+        "number": 44,
+        "sourceOrigin": "https://svip.feifei-play.com"
+      },
+      {
         "number": 45,
         "sourceOrigin": "https://v.fengbao14.com"
+      },
+      {
+        "number": 46,
+        "sourceOrigin": "https://svip.feifei-play.com"
       }
     ]
   },
