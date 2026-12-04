@@ -12,6 +12,168 @@ export type DirectSeriesDefinition = {
 
 export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
   {
+    "id": "97dytt-9899",
+    "title": {
+      "zh": "民国奇探之奇缘侦探",
+      "en": "民国奇探之奇缘侦探"
+    },
+    "posterUrl": "/tv/posters/direct-97dytt-9899.webp",
+    "year": 2025,
+    "tags": [
+      {
+        "zh": "中国大陆",
+        "en": "Mainland China"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://bfikuncdn.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://bfikuncdn.com"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://bfikuncdn.com"
+      }
+    ]
+  },
+  {
+    "id": "97dytt-45078",
+    "title": {
+      "zh": "我的神使大人",
+      "en": "我的神使大人"
+    },
+    "posterUrl": "/tv/posters/direct-97dytt-45078.webp",
+    "year": 2024,
+    "episodes": [
+      {
+        "number": 17,
+        "sourceOrigin": "https://bfikuncdn.com"
+      }
+    ]
+  },
+  {
+    "id": "97dytt-114677",
+    "title": {
+      "zh": "云中谁寄锦书来",
+      "en": "The Letter from the Cloud"
+    },
+    "posterUrl": "/tv/posters/direct-97dytt-114677.webp",
+    "year": 2022,
+    "genres": [
+      {
+        "zh": "古装",
+        "en": "Period drama"
+      },
+      {
+        "zh": "爱情",
+        "en": "Romance"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "中国大陆",
+        "en": "Mainland China"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://bfikuncdn.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://bfikuncdn.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://bfikuncdn.com"
+      }
+    ]
+  },
+  {
+    "id": "handidq-235259",
+    "title": {
+      "zh": "南部档案",
+      "en": "南部档案"
+    },
+    "posterUrl": "/tv/posters/direct-handidq-235259.webp",
+    "year": 2026,
+    "tags": [
+      {
+        "zh": "中国大陆",
+        "en": "Mainland China"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 15,
+        "sourceOrigin": "https://v6.wujinwsym3u8.com"
+      },
+      {
+        "number": 18,
+        "sourceOrigin": "https://v6.wujinwsym3u8.com"
+      }
+    ]
+  },
+  {
+    "id": "97dytt-208976",
+    "title": {
+      "zh": "死有对证粤语",
+      "en": "死有对证粤语"
+    },
+    "posterUrl": "/tv/posters/direct-97dytt-208976.webp",
+    "year": 2026,
+    "tags": [
+      {
+        "zh": "中国香港",
+        "en": "Hong Kong"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 4,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      }
+    ]
+  },
+  {
+    "id": "97dytt-207316",
+    "title": {
+      "zh": "财阀X刑警第二季",
+      "en": "Flex X Cop Season 2"
+    },
+    "posterUrl": "/tv/posters/direct-97dytt-207316.webp",
+    "year": 2026,
+    "tags": [
+      {
+        "zh": "韩国",
+        "en": "South Korea"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 10,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      }
+    ]
+  },
+  {
     "id": "97dytt-149052",
     "title": {
       "zh": "南少林",
@@ -345,8 +507,64 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://v14.rstu6.com"
       },
       {
+        "number": 84,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 85,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 86,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
         "number": 87,
         "sourceOrigin": "https://vip.ffzy-plays.com"
+      },
+      {
+        "number": 88,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 89,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 90,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 91,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 92,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 93,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 95,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 96,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 97,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 98,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 99,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
       },
       {
         "number": 101,
@@ -373,6 +591,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://vod.ffzy-bofang.com"
       },
       {
+        "number": 111,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
         "number": 112,
         "sourceOrigin": "https://vod.ffzy-bofang.com"
       },
@@ -395,6 +617,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 117,
         "sourceOrigin": "https://v14.rstu6.com"
+      },
+      {
+        "number": 118,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
       }
     ]
   },
@@ -503,7 +729,19 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
     ],
     "episodes": [
       {
+        "number": 1,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
         "number": 3,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 4,
         "sourceOrigin": "https://vod.ffzy-bofang.com"
       },
       {
@@ -523,7 +761,15 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://vod.ffzy-bofang.com"
       },
       {
+        "number": 9,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
         "number": 10,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 11,
         "sourceOrigin": "https://vod.ffzy-bofang.com"
       }
     ]
@@ -625,6 +871,18 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 1,
         "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
       }
     ]
   },
@@ -646,12 +904,20 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://vip.ffzy-plays.com"
       },
       {
+        "number": 3,
+        "sourceOrigin": "https://bfikuncdn.com"
+      },
+      {
         "number": 4,
         "sourceOrigin": "https://vip.ffzy-plays.com"
       },
       {
         "number": 6,
         "sourceOrigin": "https://vip.ffzy-plays.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://bfikuncdn.com"
       },
       {
         "number": 8,
@@ -731,6 +997,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://v2.ppqrrs.com"
       },
       {
+        "number": 18,
+        "sourceOrigin": "https://v1.wujinwsym3u8.com"
+      },
+      {
         "number": 19,
         "sourceOrigin": "https://v3.ppqrrs.com"
       },
@@ -761,6 +1031,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 31,
         "sourceOrigin": "https://v5.ppqrrs.com"
+      },
+      {
+        "number": 32,
+        "sourceOrigin": "https://v6.wujinwsym3u8.com"
       },
       {
         "number": 34,
@@ -804,6 +1078,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://v10.ppqrrs.com"
       },
       {
+        "number": 4,
+        "sourceOrigin": "https://v1.wujinwsym3u8.com"
+      },
+      {
         "number": 5,
         "sourceOrigin": "https://v2.ppqrrs.com"
       },
@@ -842,6 +1120,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 18,
         "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
+        "number": 20,
+        "sourceOrigin": "https://v1.wujinwsym3u8.com"
       },
       {
         "number": 22,

@@ -12,6 +12,1032 @@ export type DirectMovie = {
 
 export const directMovies: readonly DirectMovie[] = [
   {
+    "id": "nunu-202490252",
+    "title": {
+      "zh": "好孩子",
+      "en": "Good One"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202490252.webp",
+    "year": 2024,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://play.modujx11.com"
+  },
+  {
+    "id": "nunu-202494414",
+    "title": {
+      "zh": "空气",
+      "en": "Aire, Just Breathe"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202494414.webp",
+    "year": 2024,
+    "genres": [
+      {
+        "zh": "爱情",
+        "en": "Romance"
+      },
+      {
+        "zh": "科幻",
+        "en": "Sci-Fi"
+      },
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "西班牙",
+        "en": "Spain"
+      }
+    ],
+    "sourceOrigin": "https://play.modujx11.com"
+  },
+  {
+    "id": "nunu-202492882",
+    "title": {
+      "zh": "博莱罗",
+      "en": "Boléro"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202492882.webp",
+    "year": 2024,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "音乐",
+        "en": "Music"
+      },
+      {
+        "zh": "传记",
+        "en": "Biography"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "法国",
+        "en": "France"
+      },
+      {
+        "zh": "比利时",
+        "en": "Belgium"
+      }
+    ],
+    "sourceOrigin": "https://play.modujx11.com"
+  },
+  {
+    "id": "nunu-202593197",
+    "title": {
+      "zh": "把哥哥变成可以携带的尺寸",
+      "en": "把哥哥变成可以携带的尺寸"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202593197.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "日本",
+        "en": "Japan"
+      }
+    ],
+    "sourceOrigin": "https://bfikuncdn.com"
+  },
+  {
+    "id": "nunu-202589729",
+    "title": {
+      "zh": "影星杰·凯利",
+      "en": "Jay Kelly"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202589729.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      },
+      {
+        "zh": "英国",
+        "en": "United Kingdom"
+      },
+      {
+        "zh": "意大利",
+        "en": "Italy"
+      }
+    ],
+    "sourceOrigin": "https://bfikuncdn.com"
+  },
+  {
+    "id": "nunu-202500020",
+    "title": {
+      "zh": "生还",
+      "en": "生还"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202500020.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "战争",
+        "en": "War"
+      }
+    ],
+    "sourceOrigin": "https://bfikuncdn.com"
+  },
+  {
+    "id": "nunu-202483920",
+    "title": {
+      "zh": "赎梦",
+      "en": "赎梦"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202483920.webp",
+    "year": 2024,
+    "genres": [
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      },
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      },
+      {
+        "zh": "犯罪",
+        "en": "Crime"
+      }
+    ],
+    "sourceOrigin": "https://bfikuncdn.com"
+  },
+  {
+    "id": "nunu-202652260",
+    "title": {
+      "zh": "碟仙怪谈",
+      "en": "碟仙怪谈"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202652260.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "悬疑",
+        "en": "Mystery"
+      },
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      }
+    ],
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "nunu-202672488",
+    "title": {
+      "zh": "哀牢山",
+      "en": "哀牢山"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202672488.webp",
+    "sourceOrigin": "https://play.modujx11.com"
+  },
+  {
+    "id": "nunu-202651430",
+    "title": {
+      "zh": "救赎",
+      "en": "Kurtuluş"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202651430.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "土耳其",
+        "en": "Türkiye"
+      },
+      {
+        "zh": "法国",
+        "en": "France"
+      },
+      {
+        "zh": "荷兰",
+        "en": "Netherlands"
+      },
+      {
+        "zh": "瑞典",
+        "en": "Sweden"
+      }
+    ],
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "nunu-202651366",
+    "title": {
+      "zh": "懦夫",
+      "en": "Coward"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202651366.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "同性",
+        "en": "LGBTQ"
+      },
+      {
+        "zh": "战争",
+        "en": "War"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "比利时",
+        "en": "Belgium"
+      },
+      {
+        "zh": "法国",
+        "en": "France"
+      },
+      {
+        "zh": "荷兰",
+        "en": "Netherlands"
+      }
+    ],
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "nunu-202671693",
+    "title": {
+      "zh": "我当你兄弟",
+      "en": "Mike & Nick & Nick & Alice"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202671693.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      },
+      {
+        "zh": "动作",
+        "en": "Action"
+      },
+      {
+        "zh": "犯罪",
+        "en": "Crime"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://play.modujx11.com"
+  },
+  {
+    "id": "nunu-202649422",
+    "title": {
+      "zh": "逃出布迪秀",
+      "en": "Buddy"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202649422.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      },
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      },
+      {
+        "zh": "奇幻",
+        "en": "Fantasy"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "nunu-202649239",
+    "title": {
+      "zh": "牢笼鬼魂",
+      "en": "Ghost in the Cell"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202649239.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      },
+      {
+        "zh": "动作",
+        "en": "Action"
+      },
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      },
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "印度尼西亚",
+        "en": "Indonesia"
+      },
+      {
+        "zh": "韩国",
+        "en": "South Korea"
+      }
+    ],
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "nunu-202668214",
+    "title": {
+      "zh": "重返寂静岭",
+      "en": "Return to Silent Hill"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202668214.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "悬疑",
+        "en": "Mystery"
+      },
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      },
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "法国",
+        "en": "France"
+      },
+      {
+        "zh": "美国",
+        "en": "United States"
+      },
+      {
+        "zh": "英国",
+        "en": "United Kingdom"
+      },
+      {
+        "zh": "德国",
+        "en": "Germany"
+      },
+      {
+        "zh": "日本",
+        "en": "Japan"
+      }
+    ],
+    "sourceOrigin": "https://play.modujx11.com"
+  },
+  {
+    "id": "nunu-202648761",
+    "title": {
+      "zh": "菲律宾女孩",
+      "en": "Filipiñana"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202648761.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "菲律宾",
+        "en": "Philippines"
+      },
+      {
+        "zh": "新加坡",
+        "en": "Singapore"
+      },
+      {
+        "zh": "英国",
+        "en": "United Kingdom"
+      },
+      {
+        "zh": "荷兰",
+        "en": "Netherlands"
+      },
+      {
+        "zh": "法国",
+        "en": "France"
+      }
+    ],
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "nunu-202646350",
+    "title": {
+      "zh": "开棺2：恶魔附身",
+      "en": "Quỷ Nhập Tràng 2"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202646350.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "恐怖",
+        "en": "Horror"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "越南",
+        "en": "Vietnam"
+      }
+    ],
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "nunu-202645877",
+    "title": {
+      "zh": "苍蝇",
+      "en": "苍蝇"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202645877.webp",
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "nunu-202645820",
+    "title": {
+      "zh": "战邮1942",
+      "en": "战邮1942"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202645820.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      },
+      {
+        "zh": "战争",
+        "en": "War"
+      }
+    ],
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "nunu-202666132",
+    "title": {
+      "zh": "猎局反转",
+      "en": "Misdirection"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202666132.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://play.modujx11.com"
+  },
+  {
+    "id": "nunu-20264521",
+    "title": {
+      "zh": "致命潮汐",
+      "en": "致命潮汐"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-20264521.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "动作",
+        "en": "Action"
+      },
+      {
+        "zh": "犯罪",
+        "en": "Crime"
+      }
+    ],
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "nunu-20266540",
+    "title": {
+      "zh": "再一英里",
+      "en": "再一英里"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-20266540.webp",
+    "sourceOrigin": "https://play.modujx11.com"
+  },
+  {
+    "id": "nunu-202644240",
+    "title": {
+      "zh": "未来",
+      "en": "未来"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202644240.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "日本",
+        "en": "Japan"
+      }
+    ],
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "nunu-20266532",
+    "title": {
+      "zh": "一英里",
+      "en": "One Mile: Chapter One"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-20266532.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://play.modujx11.com"
+  },
+  {
+    "id": "nunu-20264251",
+    "title": {
+      "zh": "激情邀约",
+      "en": "The Invite"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-20264251.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      },
+      {
+        "zh": "爱情",
+        "en": "Romance"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "nunu-202663484",
+    "title": {
+      "zh": "杰夫·罗斯：带蕉上路",
+      "en": "Jeff Ross: Take A Banana For The Ride"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202663484.webp",
+    "year": 2026,
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://play.modujx11.com"
+  },
+  {
+    "id": "nunu-202639841",
+    "title": {
+      "zh": "野兽赛跑",
+      "en": "野兽赛跑"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202639841.webp",
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "nunu-202662283",
+    "title": {
+      "zh": "村民总动员",
+      "en": "Podlasie"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202662283.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "波兰",
+        "en": "Poland"
+      }
+    ],
+    "sourceOrigin": "https://play.modujx11.com"
+  },
+  {
+    "id": "nunu-202637785",
+    "title": {
+      "zh": "门牙",
+      "en": "门牙"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202637785.webp",
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "nunu-202636900",
+    "title": {
+      "zh": "炎上",
+      "en": "炎上"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202636900.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "日本",
+        "en": "Japan"
+      }
+    ],
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "nunu-202636750",
+    "title": {
+      "zh": "坂本日常 真人版",
+      "en": "坂本日常 真人版"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202636750.webp",
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "nunu-202659678",
+    "title": {
+      "zh": "国家韦恩：念旧",
+      "en": "Kountry Wayne: Nostalgia"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202659678.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://play.modujx11.com"
+  },
+  {
+    "id": "nunu-202630670",
+    "title": {
+      "zh": "欲海暗涌",
+      "en": "Deseo"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202630670.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "墨西哥",
+        "en": "Mexico"
+      },
+      {
+        "zh": "西班牙",
+        "en": "Spain"
+      }
+    ],
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "nunu-202629838",
+    "title": {
+      "zh": "小春，屁股摇起来！",
+      "en": "Ha-Chan, Shake Your Booty!"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202629838.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      },
+      {
+        "zh": "爱情",
+        "en": "Romance"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "nunu-202629295",
+    "title": {
+      "zh": "90米",
+      "en": "90メートル"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202629295.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "家庭",
+        "en": "Family"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "日本",
+        "en": "Japan"
+      }
+    ],
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "nunu-202626612",
+    "title": {
+      "zh": "道格拉斯爵士的陨落",
+      "en": "The Fall of Sir Douglas Weatherford"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202626612.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "英国",
+        "en": "United Kingdom"
+      }
+    ],
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "nunu-202635909",
+    "title": {
+      "zh": "我，许可",
+      "en": "我，许可"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202635909.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      }
+    ],
+    "sourceOrigin": "https://play.modujx11.com"
+  },
+  {
+    "id": "nunu-202619817",
+    "title": {
+      "zh": "眨眼之间",
+      "en": "In the Blink of an Eye"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202619817.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "科幻",
+        "en": "Sci-Fi"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://play.modujx11.com"
+  },
+  {
+    "id": "nunu-202616671",
+    "title": {
+      "zh": "歌手们",
+      "en": "The Singers"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202616671.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      },
+      {
+        "zh": "短片",
+        "en": "Short"
+      },
+      {
+        "zh": "音乐",
+        "en": "Music"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://play.modujx11.com"
+  },
+  {
+    "id": "nunu-202615262",
+    "title": {
+      "zh": "擂台兄弟",
+      "en": "Chatha Pacha: The Ring of Rowdies"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202615262.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      },
+      {
+        "zh": "动作",
+        "en": "Action"
+      },
+      {
+        "zh": "运动",
+        "en": "Sports"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "印度",
+        "en": "India"
+      }
+    ],
+    "sourceOrigin": "https://play.modujx11.com"
+  },
+  {
+    "id": "nunu-202551214",
+    "title": {
+      "zh": "阿凡达：火与烬",
+      "en": "Avatar: Fire and Ash"
+    },
+    "posterUrl": "/tv/posters/direct-nunu-202551214.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "动作",
+        "en": "Action"
+      },
+      {
+        "zh": "科幻",
+        "en": "Sci-Fi"
+      },
+      {
+        "zh": "惊悚",
+        "en": "Thriller"
+      },
+      {
+        "zh": "奇幻",
+        "en": "Fantasy"
+      },
+      {
+        "zh": "冒险",
+        "en": "Adventure"
+      }
+    ],
+    "tags": [
+      {
+        "zh": "美国",
+        "en": "United States"
+      }
+    ],
+    "sourceOrigin": "https://play.modujx11.com"
+  },
+  {
     "id": "nunu-202599648",
     "title": {
       "zh": "临时决斗",
