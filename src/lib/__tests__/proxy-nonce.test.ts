@@ -22,7 +22,7 @@ describe('proxy CSP nonce 传播', () => {
     expect(response.headers.get('x-middleware-request-x-nonce')).toBe(nonce);
   });
 
-  it('所有商城页面只允许加载同源 iframe，且普通页面禁止被嵌入', () => {
+  it('普通商城页面只允许加载同源 iframe，且禁止被嵌入', () => {
     const response = proxy(new NextRequest('https://imagentx.top/zh/apps/ex-memory'));
     const csp = response.headers.get('content-security-policy');
 
@@ -34,6 +34,18 @@ describe('proxy CSP nonce 传播', () => {
   it('现有 trial 页面继续允许被同源产品页嵌入', () => {
     const response = proxy(new NextRequest('https://imagentx.top/zh/apps/tollow/trial'));
     expect(response.headers.get('content-security-policy')).toContain("frame-ancestors 'self'");
+  });
+
+  it('仅在网页版私人放映室允许官方直播 iframe', () => {
+    for (const path of ['/zh/tv', '/en/tv']) {
+      const csp = proxy(new NextRequest(`https://imagentx.top${path}`)).headers.get('content-security-policy');
+      expect(csp).toContain("frame-src 'self' https://www.youtube-nocookie.com;");
+      expect(csp).toContain("frame-ancestors 'none'");
+    }
+    for (const path of ['/zh', '/zh/tv-lite', '/zh/apps/tollow/trial']) {
+      const csp = proxy(new NextRequest(`https://imagentx.top${path}`)).headers.get('content-security-policy');
+      expect(csp).not.toContain('youtube-nocookie.com');
+    }
   });
 
   it('仅在私人影院的媒体和连接策略中加入已验证的直连来源', () => {

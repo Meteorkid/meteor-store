@@ -19,6 +19,7 @@ import {
   tvLiveGroupLabels,
   type TvChannel,
   type TvChannelId,
+  type TvLiveChannel,
 } from '@/data/tv-channels';
 import {
   buildChannelSchedule,
@@ -46,6 +47,7 @@ import { qualityChoices, type QualityChoice } from './playback-quality';
 import { tvText } from './text';
 import { SEEK_REPEAT_MS, seekStepForHold, seekTarget, stepVolume } from './playback-time';
 import SeekButton from './SeekButton';
+import LiveChannelDialog from './LiveChannelDialog';
 import styles from './MeteorTv.module.css';
 
 type FilmProgress = TvProgressEntry;
@@ -497,6 +499,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
   const [releaseYear, setReleaseYear] = useState<string | null>(null);
   const [libraryTags, setLibraryTags] = useState<string[]>([]);
   const [activeFilm, setActiveFilm] = useState<TvFilm | null>(null);
+  const [liveChannel, setLiveChannel] = useState<TvLiveChannel | null>(null);
   const [tab, setTab] = useState<Tab>('watch');
   const [clearConfirm, setClearConfirm] = useState(false);
   const [randomOpen, setRandomOpen] = useState(false);
@@ -1398,7 +1401,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
 
   useEffect(() => {
     // 浏览时才进入待机，播放、详情和随机弹层都不触发。
-    if (playingFilm || activeFilm || randomOpen || screensaver) return;
+    if (playingFilm || activeFilm || liveChannel || randomOpen || screensaver) return;
     let timer: number | undefined;
     const arm = () => {
       window.clearTimeout(timer);
@@ -1420,7 +1423,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
       for (const name of events) window.removeEventListener(name, arm, true);
       document.removeEventListener('visibilitychange', arm);
     };
-  }, [activeFilm, playingFilm, randomOpen, screensaver]);
+  }, [activeFilm, playingFilm, liveChannel, randomOpen, screensaver]);
 
   useEffect(() => {
     // /tv?ambient=1 直接打开待机画面，方便电视上验收屏保构图。
@@ -1648,7 +1651,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
   }, [activeFilm, playingFilm]);
 
   useEffect(() => {
-    if (playingFilm || activeFilm) return;
+    if (playingFilm || activeFilm || liveChannel) return;
     const onKey = (event: KeyboardEvent) => {
       if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter'].includes(event.key)) return;
       const active = document.activeElement;
@@ -1660,13 +1663,13 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [playingFilm, activeFilm]);
+  }, [playingFilm, activeFilm, liveChannel]);
 
   const handleCardKeyNav = (event: KeyboardEvent) => {
     const key = event.key;
     if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(key)) return;
     // 播放器自己处理方向键；详情浮层里只在浮层按钮之间走，不能穿透到背后的卡片。
-    if (playingFilm) return;
+    if (playingFilm || liveChannel) return;
     if (activeFilm) {
       const dialog = document.querySelector<HTMLElement>('[role="dialog"][aria-modal="true"]');
       const items = dialog
@@ -2489,22 +2492,22 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                       <span>{tvLiveChannels.filter(channel => channel.group === group).length}</span>
                     </div>
                     <div className={styles.liveRail} data-tv-rail={`live-${group}`}>
-                      {tvLiveChannels.filter(channel => channel.group === group).map(channel => (
-                        <a
-                          key={channel.id}
-                          data-tv-card={`live-${channel.id}`}
-                          className={styles.liveCard}
-                          href={channel.officialUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          style={{ '--live-accent': channel.accent } as CSSProperties}
-                        >
+                      {tvLiveChannels.filter(channel => channel.group === group).map(channel => {
+                        const cardProps = {
+                          'data-tv-card': `live-${channel.id}`,
+                          className: styles.liveCard,
+                          style: { '--live-accent': channel.accent } as CSSProperties,
+                        };
+                        const content = <>
                           <span className={styles.liveCardMark}>{channel.shortName}</span>
                           <strong>{channel.name[locale]}</strong>
                           <span className={styles.liveCardNote}>{channel.note[locale]}</span>
-                          <span className={styles.liveCardAction}>{copy.liveOfficial}</span>
-                        </a>
-                      ))}
+                          <span className={styles.liveCardAction}>{channel.youtubeLiveId ? copy.liveInApp : copy.liveOfficial}</span>
+                        </>;
+                        return channel.youtubeLiveId
+                          ? <button key={channel.id} {...cardProps} type="button" onClick={() => setLiveChannel(channel)}>{content}</button>
+                          : <a key={channel.id} {...cardProps} href={channel.officialUrl} target="_blank" rel="noreferrer">{content}</a>;
+                      })}
                     </div>
                   </div>
                 ))}
@@ -3064,6 +3067,13 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
             </div>
           </div>
         </div>
+      )}
+
+      {liveChannel && (
+        <LiveChannelDialog channel={liveChannel} locale={locale} onClose={() => {
+          setLiveChannel(null);
+          cardById(`live-${liveChannel.id}`)?.focus({ preventScroll: true });
+        }} />
       )}
 
       {playingFilm && (

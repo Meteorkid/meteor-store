@@ -1,4 +1,5 @@
 import { directMovieOrigins } from '@/data/tv-direct-movies';
+import { TV_LIVE_EMBED_ORIGIN } from '@/data/tv-channels';
 import { previewMp4Origins } from '@/data/tv-preview-origins';
 import { NextRequest } from 'next/server';
 import createMiddleware from 'next-intl/middleware';
@@ -100,8 +101,8 @@ function buildCsp(nonce: string, isTrial = false, isTv = false): string {
     // 雅思听力录音放在私有 R2 bucket，下载接口 302 到预签名地址；media-src 需放行 R2 域名，
     // 否则 default-src 'self' 会把 <audio> 拦掉。未配置 R2 时不注入该来源。
     `media-src 'self' ${archiveOrigins}${r2Origin ? ` ${r2Origin}` : ''}${isTv ? ' blob: ' + previewMp4Origins.join(' ') : ''}${directSources}`,
-    // 在线体验与现有 trial 均为同源 iframe；显式声明，避免未来扩大 default-src 时连带放宽。
-    "frame-src 'self'",
+    // 仅私人放映室加载试点直播的官方播放器，其余页面的 iframe 策略保持同源。
+    `frame-src 'self'${isTv ? ' ' + TV_LIVE_EMBED_ORIGIN : ''}`,
     // trial 路由允许同源 iframe 内嵌；其余页面禁止被嵌入（防点击劫持）
     `frame-ancestors ${isTrial ? "'self'" : "'none'"}`,
     "upgrade-insecure-requests",

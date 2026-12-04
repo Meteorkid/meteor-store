@@ -3,8 +3,7 @@ import type { LocalizedText } from './blog-sections';
 /**
  * Meteor TV 的“电影台”与“电视直播”目录。
  *
- * 电影台只在本地片库里做线性排片，不转播任何外部频道；电视直播只提供
- * 各台官方页面的入口，不在站内抓流、转码或嵌入来源不明的 IPTV。
+ * 电影台按站内片库线性排片。电视直播使用电视台官方入口，支持的频道可嵌入官方播放器。
  */
 
 export type TvChannelId = 'classics' | 'noir' | 'silent';
@@ -74,6 +73,7 @@ export const tvChannels: TvChannel[] = [
 ];
 
 export type TvLiveGroup = 'cctv' | 'satellite';
+export const TV_LIVE_EMBED_ORIGIN = 'https://www.youtube-nocookie.com';
 
 export type TvLiveChannel = {
   id: string;
@@ -82,6 +82,7 @@ export type TvLiveChannel = {
   shortName: string;
   name: LocalizedText;
   officialUrl: string;
+  youtubeLiveId?: string;
   accent: string;
   note: LocalizedText;
 };
@@ -167,6 +168,17 @@ export const tvLiveChannels: TvLiveChannel[] = [
     officialUrl: 'https://tv.cctv.com/live/cctv17/',
     accent: '#5b8a4a',
     note: cctvNote,
+  },
+  {
+    id: 'cgtn-english',
+    group: 'cctv',
+    shortName: 'CGTN',
+    name: { zh: 'CGTN 英语频道', en: 'CGTN English' },
+    officialUrl: 'https://www.cgtn.com/tv',
+    // 由 CGTN 官方频道发布，通过 YouTube 的公开嵌入功能播放。
+    youtubeLiveId: '0i7n3r01L2U',
+    accent: '#397bb9',
+    note: { zh: '官方 24 小时直播 · YouTube 播放器', en: 'Official 24/7 live stream · YouTube player' },
   },
   {
     id: 'hunan',
