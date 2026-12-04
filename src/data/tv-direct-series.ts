@@ -12,6 +12,562 @@ export type DirectSeriesDefinition = {
 
 export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
   {
+    "id": "tvnew-4fab2418209f31cb",
+    "title": {
+      "zh": "嗜血法医：杀魔复生 第二季",
+      "en": "嗜血法医：杀魔复生 第二季"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-4fab2418209f31cb.webp",
+    "year": 2026,
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://v.fengbao14.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://v.fengbao14.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://v.fengbao14.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://v.fengbao14.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://v.fengbao14.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://v.fengbao14.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-db4d634cac743801",
+    "title": {
+      "zh": "好老板",
+      "en": "好老板"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-db4d634cac743801.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-86920df3fab1d63c",
+    "title": {
+      "zh": "保卫国土",
+      "en": "保卫国土"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-86920df3fab1d63c.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "动作",
+        "en": "Action"
+      },
+      {
+        "zh": "爱情",
+        "en": "Romance"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://play.modujx17.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-5f10cd1988ef9bab",
+    "title": {
+      "zh": "神的测验",
+      "en": "神的测验"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-5f10cd1988ef9bab.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "悬疑",
+        "en": "Mystery"
+      },
+      {
+        "zh": "犯罪",
+        "en": "Crime"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://cdn.yzzy32-play.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://cdn.yzzy32-play.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://cdn.yzzy32-play.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://cdn.yzzy32-play.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://cdn.yzzy32-play.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://cdn.yzzy32-play.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://cdn.yzzy32-play.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-13ef432617444d3a",
+    "title": {
+      "zh": "相遇骤雨中：温柔的细雨",
+      "en": "相遇骤雨中：温柔的细雨"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-13ef432617444d3a.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "爱情",
+        "en": "Romance"
+      },
+      {
+        "zh": "同性",
+        "en": "LGBTQ"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://player.yzzyvip-35.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://play.modujx17.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-fe0fcb2b50724a07",
+    "title": {
+      "zh": "欲望的陷阱",
+      "en": "欲望的陷阱"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-fe0fcb2b50724a07.webp",
+    "year": 2024,
+    "genres": [
+      {
+        "zh": "短剧",
+        "en": "Short series"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 16,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 18,
+        "sourceOrigin": "https://svip.ryplay14.com"
+      },
+      {
+        "number": 19,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 20,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 21,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 22,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 23,
+        "sourceOrigin": "https://svip.ryplay14.com"
+      },
+      {
+        "number": 24,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 25,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 26,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 27,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 28,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 29,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 30,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 31,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 32,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 33,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 34,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 35,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 36,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 37,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 38,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 39,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 40,
+        "sourceOrigin": "https://player.yzzy37-play.vip"
+      },
+      {
+        "number": 41,
+        "sourceOrigin": "https://player.yzzyvip-35.com"
+      },
+      {
+        "number": 42,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 43,
+        "sourceOrigin": "https://player.yzzyvip-35.com"
+      },
+      {
+        "number": 44,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 45,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 46,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 47,
+        "sourceOrigin": "https://player.yzzyvip-35.com"
+      },
+      {
+        "number": 48,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 49,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 50,
+        "sourceOrigin": "https://player.yzzyvip-35.com"
+      },
+      {
+        "number": 51,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 52,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 53,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 54,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 55,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 56,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 57,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 58,
+        "sourceOrigin": "https://player.yzzyvip-35.com"
+      },
+      {
+        "number": 59,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 60,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 61,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 62,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 63,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 64,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 65,
+        "sourceOrigin": "https://fengbao13.com"
+      },
+      {
+        "number": 66,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 67,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 68,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 69,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 70,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 71,
+        "sourceOrigin": "https://svip.ryplay14.com"
+      }
+    ]
+  },
+  {
     "id": "tvnew-268f1407f497a171",
     "title": {
       "zh": "好搭档2",
@@ -27,6 +583,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 2,
         "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://svip.yzzy33-play.vip"
       },
       {
         "number": 4,
@@ -81,6 +641,26 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
     "year": 2026,
     "episodes": [
       {
+        "number": 1,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
         "number": 12,
         "sourceOrigin": "https://v.lzcdn27.com"
       },
@@ -123,6 +703,42 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       },
       {
         "number": 2,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 74,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 75,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 76,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 77,
         "sourceOrigin": "https://v.lzcdn27.com"
       },
       {
@@ -244,6 +860,22 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://v.lzcdn27.com"
       },
       {
+        "number": 3,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://v.fengbao14.com"
+      },
+      {
         "number": 7,
         "sourceOrigin": "https://v.lzcdn27.com"
       },
@@ -328,12 +960,28 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
     "year": 2026,
     "episodes": [
       {
+        "number": 7,
+        "sourceOrigin": "https://v.lfthirtytwo.com"
+      },
+      {
         "number": 8,
         "sourceOrigin": "https://v.lfthirtytwo.com"
       },
       {
+        "number": 9,
+        "sourceOrigin": "https://v.lfthirtytwo.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://v.fengbao14.com"
+      },
+      {
         "number": 11,
         "sourceOrigin": "https://v.lfthirtytwo.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://v.fengbao14.com"
       },
       {
         "number": 13,
@@ -357,6 +1005,42 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 2,
         "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://player.yzzyvip-35.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://player.yzzyvip-35.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 32,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 33,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 34,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 35,
+        "sourceOrigin": "https://v.fengbao14.com"
       },
       {
         "number": 36,
@@ -429,6 +1113,14 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://cdn.yzzy31-play.com"
       },
       {
+        "number": 3,
+        "sourceOrigin": "https://v.fengbao14.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://v.fengbao14.com"
+      },
+      {
         "number": 5,
         "sourceOrigin": "https://v.fengbao14.com"
       }
@@ -476,6 +1168,26 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
     "posterUrl": "/tv/posters/direct-tvnew-7ef91b6779c62507.webp",
     "year": 2026,
     "episodes": [
+      {
+        "number": 3,
+        "sourceOrigin": "https://v.fengbao14.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://v.fengbao14.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://v.fengbao14.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://v.fengbao14.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://v.fengbao14.com"
+      },
       {
         "number": 8,
         "sourceOrigin": "https://v.fengbao14.com"
@@ -732,6 +1444,26 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
     "year": 2026,
     "episodes": [
       {
+        "number": 5,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
         "number": 10,
         "sourceOrigin": "https://super.ffzy-online6.com"
       }
@@ -841,6 +1573,42 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
     "year": 2026,
     "episodes": [
       {
+        "number": 1,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
         "number": 12,
         "sourceOrigin": "https://v.lzcdn27.com"
       },
@@ -898,6 +1666,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://cdn.yzzy31-play.com"
       },
       {
+        "number": 7,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
         "number": 8,
         "sourceOrigin": "https://cdn.yzzy31-play.com"
       },
@@ -932,6 +1704,14 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 16,
         "sourceOrigin": "https://svip.yzzy33-play.vip"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 18,
+        "sourceOrigin": "https://play.modujx17.com"
       }
     ]
   },
@@ -1011,6 +1791,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://player.yzzyvip-35.com"
       },
       {
+        "number": 15,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
         "number": 16,
         "sourceOrigin": "https://player.yzzyvip-35.com"
       }
@@ -1025,6 +1809,34 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
     "posterUrl": "/tv/posters/direct-tvnew-19ce1f831033e706.webp",
     "year": 2026,
     "episodes": [
+      {
+        "number": 3,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 20,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 21,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 22,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 23,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
       {
         "number": 24,
         "sourceOrigin": "https://cdn.yzzy30-play.com"
@@ -1055,6 +1867,26 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 2,
         "sourceOrigin": "https://player.yzzyvip-35.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://player.yzzyvip-35.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://player.yzzy37-play.vip"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://player.yzzyvip-35.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
       },
       {
         "number": 8,
@@ -1109,6 +1941,42 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://v.lzcdn27.com"
       },
       {
+        "number": 3,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 79,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 80,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 81,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 82,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
         "number": 83,
         "sourceOrigin": "https://v.lzcdn27.com"
       }
@@ -1149,6 +2017,26 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 2,
         "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://super.ffzy-online6.com"
       },
       {
         "number": 8,
@@ -1666,12 +2554,28 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
     ],
     "episodes": [
       {
+        "number": 1,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
         "number": 4,
         "sourceOrigin": "https://vod.ffzy-bofang.com"
       },
       {
         "number": 5,
         "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://v.lzcdn27.com"
       },
       {
         "number": 21,
@@ -2707,6 +3611,30 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://vip.ffzy-plays.com"
       },
       {
+        "number": 9,
+        "sourceOrigin": "https://cdn.vvvip-plays33.cc"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
         "number": 17,
         "sourceOrigin": "https://v.lzcdn27.com"
       },
@@ -2979,6 +3907,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 31,
         "sourceOrigin": "https://v1.wujinwsym3u8.com"
+      },
+      {
+        "number": 32,
+        "sourceOrigin": "https://svip.feifei-play.com"
       },
       {
         "number": 33,

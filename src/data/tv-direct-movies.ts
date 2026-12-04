@@ -12,6 +12,66 @@ export type DirectMovie = {
 
 export const directMovies: readonly DirectMovie[] = [
   {
+    "id": "tvnew-5b4d0bcae43f639c",
+    "title": {
+      "zh": "盛唐无邪",
+      "en": "盛唐无邪"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-5b4d0bcae43f639c.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "动作",
+        "en": "Action"
+      }
+    ],
+    "sourceOrigin": "https://player.yzzyvip-35.com"
+  },
+  {
+    "id": "tvnew-40bd2cf096306c63",
+    "title": {
+      "zh": "案发现场",
+      "en": "案发现场"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-40bd2cf096306c63.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      },
+      {
+        "zh": "犯罪",
+        "en": "Crime"
+      }
+    ],
+    "sourceOrigin": "https://player.yzzyvip-35.com"
+  },
+  {
+    "id": "tvnew-a90cdf2bd8f7cccb",
+    "title": {
+      "zh": "画廊主",
+      "en": "画廊主"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-a90cdf2bd8f7cccb.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      },
+      {
+        "zh": "悬疑",
+        "en": "Mystery"
+      }
+    ],
+    "sourceOrigin": "https://svip.feifei-play.com"
+  },
+  {
     "id": "tvnew-4bda4c09b98830b9",
     "title": {
       "zh": "侦战",
