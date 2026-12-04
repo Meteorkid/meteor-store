@@ -226,8 +226,8 @@ export const qiPaShuoA: DebateTranscript[] = [
       en: 'If a technology could let all humanity share knowledge, should we support it?',
     },
     event: {
-      zh: '《奇葩说》第四季',
-      en: 'I Can I BB, Season 4',
+      zh: '《奇葩说》第五季第 17 期',
+      en: 'I Can I BB, Season 5, Episode 17',
     },
     side: {
       zh: '正方 · 支持知识共享',
@@ -330,8 +330,8 @@ export const qiPaShuoA: DebateTranscript[] = [
       en: 'If a technology could let all humanity share knowledge, should we support it?',
     },
     event: {
-      zh: '《奇葩说》第四季',
-      en: 'I Can I BB, Season 4',
+      zh: '《奇葩说》第五季第 17 期',
+      en: 'I Can I BB, Season 5, Episode 17',
     },
     side: {
       zh: '反方 · 不支持知识共享',
