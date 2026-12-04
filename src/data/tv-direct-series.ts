@@ -12,6 +12,2043 @@ export type DirectSeriesDefinition = {
 
 export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
   {
+    "id": "tvnew-4fab2418209f31cb",
+    "title": {
+      "zh": "嗜血法医：杀魔复生 第二季",
+      "en": "嗜血法医：杀魔复生 第二季"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-4fab2418209f31cb.webp",
+    "year": 2026,
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://v.fengbao14.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://v.fengbao14.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://v.fengbao14.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://v.fengbao14.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://v.fengbao14.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://v.fengbao14.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-db4d634cac743801",
+    "title": {
+      "zh": "好老板",
+      "en": "好老板"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-db4d634cac743801.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-86920df3fab1d63c",
+    "title": {
+      "zh": "保卫国土",
+      "en": "保卫国土"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-86920df3fab1d63c.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "动作",
+        "en": "Action"
+      },
+      {
+        "zh": "爱情",
+        "en": "Romance"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://play.modujx17.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-5f10cd1988ef9bab",
+    "title": {
+      "zh": "神的测验",
+      "en": "神的测验"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-5f10cd1988ef9bab.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "悬疑",
+        "en": "Mystery"
+      },
+      {
+        "zh": "犯罪",
+        "en": "Crime"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://cdn.yzzy32-play.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://cdn.yzzy32-play.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://cdn.yzzy32-play.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://cdn.yzzy32-play.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://cdn.yzzy32-play.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://cdn.yzzy32-play.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://cdn.yzzy32-play.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-13ef432617444d3a",
+    "title": {
+      "zh": "相遇骤雨中：温柔的细雨",
+      "en": "相遇骤雨中：温柔的细雨"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-13ef432617444d3a.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "爱情",
+        "en": "Romance"
+      },
+      {
+        "zh": "同性",
+        "en": "LGBTQ"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://player.yzzyvip-35.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://play.modujx17.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-fe0fcb2b50724a07",
+    "title": {
+      "zh": "欲望的陷阱",
+      "en": "欲望的陷阱"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-fe0fcb2b50724a07.webp",
+    "year": 2024,
+    "genres": [
+      {
+        "zh": "短剧",
+        "en": "Short series"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 16,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 18,
+        "sourceOrigin": "https://svip.ryplay14.com"
+      },
+      {
+        "number": 19,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 20,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 21,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 22,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 23,
+        "sourceOrigin": "https://svip.ryplay14.com"
+      },
+      {
+        "number": 24,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 25,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 26,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 27,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 28,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 29,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 30,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 31,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 32,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 33,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 34,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 35,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 36,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 37,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 38,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 39,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 40,
+        "sourceOrigin": "https://player.yzzy37-play.vip"
+      },
+      {
+        "number": 41,
+        "sourceOrigin": "https://player.yzzyvip-35.com"
+      },
+      {
+        "number": 42,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 43,
+        "sourceOrigin": "https://player.yzzyvip-35.com"
+      },
+      {
+        "number": 44,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 45,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 46,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 47,
+        "sourceOrigin": "https://player.yzzyvip-35.com"
+      },
+      {
+        "number": 48,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 49,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 50,
+        "sourceOrigin": "https://player.yzzyvip-35.com"
+      },
+      {
+        "number": 51,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 52,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 53,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 54,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 55,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 56,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 57,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 58,
+        "sourceOrigin": "https://player.yzzyvip-35.com"
+      },
+      {
+        "number": 59,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 60,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 61,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 62,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 63,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 64,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 65,
+        "sourceOrigin": "https://fengbao13.com"
+      },
+      {
+        "number": 66,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 67,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 68,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 69,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 70,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 71,
+        "sourceOrigin": "https://svip.ryplay14.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-268f1407f497a171",
+    "title": {
+      "zh": "好搭档2",
+      "en": "好搭档2"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-268f1407f497a171.webp",
+    "year": 2026,
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://svip.yzzy33-play.vip"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://svip.yzzy33-play.vip"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-99181adfcf7b946f",
+    "title": {
+      "zh": "疾风劲草",
+      "en": "疾风劲草"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-99181adfcf7b946f.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "悬疑",
+        "en": "Mystery"
+      },
+      {
+        "zh": "犯罪",
+        "en": "Crime"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-c240b2e1792bf5ce",
+    "title": {
+      "zh": "不为人知的故事",
+      "en": "不为人知的故事"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-c240b2e1792bf5ce.webp",
+    "year": 2026,
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-2e454bca6151dbc7",
+    "title": {
+      "zh": "爱·回家之三代同糖国语",
+      "en": "爱·回家之三代同糖国语"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-2e454bca6151dbc7.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "家庭",
+        "en": "Family"
+      },
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      },
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 74,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 75,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 76,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 77,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 78,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 79,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 80,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 81,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 82,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 83,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-b61f88954f1e48d3",
+    "title": {
+      "zh": "偶然回来的一天",
+      "en": "偶然回来的一天"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-b61f88954f1e48d3.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "爱情",
+        "en": "Romance"
+      },
+      {
+        "zh": "奇幻",
+        "en": "Fantasy"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://play.modujx17.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-d8768aa9e151a805",
+    "title": {
+      "zh": "妈祖在人间",
+      "en": "妈祖在人间"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-d8768aa9e151a805.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "奇幻",
+        "en": "Fantasy"
+      },
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://v.fengbao14.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-a572c02e9a933079",
+    "title": {
+      "zh": "分手代理",
+      "en": "分手代理"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-a572c02e9a933079.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "同性",
+        "en": "LGBTQ"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-e400940c031abe64",
+    "title": {
+      "zh": "影子姐妹2026",
+      "en": "影子姐妹2026"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-e400940c031abe64.webp",
+    "year": 2026,
+    "episodes": [
+      {
+        "number": 7,
+        "sourceOrigin": "https://v.lfthirtytwo.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://v.lfthirtytwo.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://v.lfthirtytwo.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://v.fengbao14.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://v.lfthirtytwo.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://v.fengbao14.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://v.fengbao14.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-3adea1f7dcb76072",
+    "title": {
+      "zh": "文成传奇",
+      "en": "文成传奇"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-3adea1f7dcb76072.webp",
+    "year": 2012,
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://player.yzzyvip-35.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://player.yzzyvip-35.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 32,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 33,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 34,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 35,
+        "sourceOrigin": "https://v.fengbao14.com"
+      },
+      {
+        "number": 36,
+        "sourceOrigin": "https://svip.yzzy33-play.vip"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-2f7503a7bcc41c54",
+    "title": {
+      "zh": "人生交换",
+      "en": "人生交换"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-2f7503a7bcc41c54.webp",
+    "year": 2026,
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://play.modujx17.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-d5a42f34237addcf",
+    "title": {
+      "zh": "槲寄生谋杀案 第三季",
+      "en": "槲寄生谋杀案 第三季"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-d5a42f34237addcf.webp",
+    "year": 2026,
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://player.yzzyvip-35.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://v.fengbao14.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://v.fengbao14.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://v.fengbao14.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-c0381d27e9870cfc",
+    "title": {
+      "zh": "朝九晚六",
+      "en": "朝九晚六"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-c0381d27e9870cfc.webp",
+    "year": 2024,
+    "genres": [
+      {
+        "zh": "短剧",
+        "en": "Short series"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://play.modujx17.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-7ef91b6779c62507",
+    "title": {
+      "zh": "十二月风起时",
+      "en": "十二月风起时"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-7ef91b6779c62507.webp",
+    "year": 2026,
+    "episodes": [
+      {
+        "number": 3,
+        "sourceOrigin": "https://v.fengbao14.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://v.fengbao14.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://v.fengbao14.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://v.fengbao14.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://v.fengbao14.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://v.fengbao14.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-0e50b8c04742ccee",
+    "title": {
+      "zh": "不夜港",
+      "en": "不夜港"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-0e50b8c04742ccee.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "动作",
+        "en": "Action"
+      },
+      {
+        "zh": "爱情",
+        "en": "Romance"
+      },
+      {
+        "zh": "犯罪",
+        "en": "Crime"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://play.modujx17.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-a394fb15c966e030",
+    "title": {
+      "zh": "诸神黄昏",
+      "en": "诸神黄昏"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-a394fb15c966e030.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "动作",
+        "en": "Action"
+      },
+      {
+        "zh": "奇幻",
+        "en": "Fantasy"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 16,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-dc90f48a542f2805",
+    "title": {
+      "zh": "此刻的生活",
+      "en": "此刻的生活"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-dc90f48a542f2805.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://svip.yzzy33-play.vip"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://svip.yzzy33-play.vip"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://svip.feifei-play.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-2b924f10b3fa81b1",
+    "title": {
+      "zh": "你好，我是警察",
+      "en": "你好，我是警察"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-2b924f10b3fa81b1.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://play.modujx17.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-99ea75d13208c113",
+    "title": {
+      "zh": "深夜加班 ~肉食后辈的暗恋实习~",
+      "en": "深夜加班 ~肉食后辈的暗恋实习~"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-99ea75d13208c113.webp",
+    "year": 2026,
+    "episodes": [
+      {
+        "number": 5,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-a1e6d10440318466",
+    "title": {
+      "zh": "第五名发家",
+      "en": "第五名发家"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-a1e6d10440318466.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://play.modujx17.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-13203b0a12798750",
+    "title": {
+      "zh": "脱衣舞俱乐部第三季",
+      "en": "脱衣舞俱乐部第三季"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-13203b0a12798750.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "爱情",
+        "en": "Romance"
+      },
+      {
+        "zh": "犯罪",
+        "en": "Crime"
+      },
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://player.yzzy37-play.vip"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://player.yzzy37-play.vip"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-405c051e0f6ad7cc",
+    "title": {
+      "zh": "古乐风华录",
+      "en": "古乐风华录"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-405c051e0f6ad7cc.webp",
+    "year": 2026,
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://player.yzzyvip-35.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-15846f1e17446650",
+    "title": {
+      "zh": "反诈对决",
+      "en": "反诈对决"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-15846f1e17446650.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      },
+      {
+        "zh": "犯罪",
+        "en": "Crime"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://player.yzzyvip-35.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://player.yzzyvip-35.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://svip.yzzy33-play.vip"
+      },
+      {
+        "number": 16,
+        "sourceOrigin": "https://svip.yzzy33-play.vip"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 18,
+        "sourceOrigin": "https://play.modujx17.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-806e6103e8971370",
+    "title": {
+      "zh": "谜局鉴宝",
+      "en": "谜局鉴宝"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-806e6103e8971370.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "悬疑",
+        "en": "Mystery"
+      },
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://player.yzzyvip-35.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://player.yzzyvip-35.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://player.yzzyvip-35.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://player.yzzyvip-35.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://player.yzzyvip-35.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://player.yzzyvip-35.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://player.yzzyvip-35.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://player.yzzyvip-35.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://player.yzzyvip-35.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://player.yzzyvip-35.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 16,
+        "sourceOrigin": "https://player.yzzyvip-35.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-19ce1f831033e706",
+    "title": {
+      "zh": "多喜一家人",
+      "en": "多喜一家人"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-19ce1f831033e706.webp",
+    "year": 2026,
+    "episodes": [
+      {
+        "number": 3,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 20,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 21,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 22,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 23,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 24,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 25,
+        "sourceOrigin": "https://player.yzzyvip-35.com"
+      },
+      {
+        "number": 26,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-b6e55bd8cd4bfef3",
+    "title": {
+      "zh": "永属于你第一季",
+      "en": "永属于你第一季"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-b6e55bd8cd4bfef3.webp",
+    "year": 2026,
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://player.yzzyvip-35.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://player.yzzyvip-35.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://player.yzzy37-play.vip"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://player.yzzyvip-35.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://player.yzzy37-play.vip"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-f11c5ad2b00d5ee5",
+    "title": {
+      "zh": "寂夜",
+      "en": "寂夜"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-f11c5ad2b00d5ee5.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "剧情",
+        "en": "Drama"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://v.lfthirtytwo.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://v.lfthirtytwo.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://v.lfthirtytwo.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-39d5ed64e06883d4",
+    "title": {
+      "zh": "爱·回家之三代同糖粤语",
+      "en": "爱·回家之三代同糖粤语"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-39d5ed64e06883d4.webp",
+    "year": 2026,
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 79,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 80,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 81,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 82,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 83,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-93b408e735870d32",
+    "title": {
+      "zh": "风生水起",
+      "en": "风生水起"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-93b408e735870d32.webp",
+    "year": 2026,
+    "episodes": [
+      {
+        "number": 23,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 24,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-1c1a8ee7e82fe393",
+    "title": {
+      "zh": "对家和我",
+      "en": "对家和我"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-1c1a8ee7e82fe393.webp",
+    "year": 2026,
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      }
+    ]
+  },
+  {
     "id": "luoxiaohei-tv-2011",
     "title": {
       "zh": "罗小黑战记",
@@ -517,12 +2554,40 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
     ],
     "episodes": [
       {
+        "number": 1,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
         "number": 4,
         "sourceOrigin": "https://vod.ffzy-bofang.com"
       },
       {
         "number": 5,
         "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 21,
+        "sourceOrigin": "https://cdn.vvvip-plays33.cc"
+      },
+      {
+        "number": 22,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 23,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
       }
     ]
   },
@@ -1544,6 +3609,38 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 8,
         "sourceOrigin": "https://vip.ffzy-plays.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://cdn.vvvip-plays33.cc"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://cdn.yzzy31-play.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 18,
+        "sourceOrigin": "https://player.yzzyvip-35.com"
       }
     ]
   },
@@ -1712,8 +3809,16 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://v1.wujinwsym3u8.com"
       },
       {
+        "number": 7,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
         "number": 8,
         "sourceOrigin": "https://v6.ppqrrs.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://cdn.ryplay11.com"
       },
       {
         "number": 10,
@@ -1728,6 +3833,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://v9.ppqrrs.com"
       },
       {
+        "number": 13,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
         "number": 14,
         "sourceOrigin": "https://v6.ppqrrs.com"
       },
@@ -1740,12 +3849,24 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://v1.wujinwsym3u8.com"
       },
       {
+        "number": 17,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
         "number": 18,
         "sourceOrigin": "https://v2.ppqrrs.com"
       },
       {
+        "number": 19,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
         "number": 20,
         "sourceOrigin": "https://v1.wujinwsym3u8.com"
+      },
+      {
+        "number": 21,
+        "sourceOrigin": "https://cdn.ryplay11.com"
       },
       {
         "number": 22,
@@ -1758,6 +3879,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 24,
         "sourceOrigin": "https://v9.ppqrrs.com"
+      },
+      {
+        "number": 25,
+        "sourceOrigin": "https://cdn.ryplay11.com"
       },
       {
         "number": 26,
@@ -1782,6 +3907,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 31,
         "sourceOrigin": "https://v1.wujinwsym3u8.com"
+      },
+      {
+        "number": 32,
+        "sourceOrigin": "https://svip.feifei-play.com"
       },
       {
         "number": 33,

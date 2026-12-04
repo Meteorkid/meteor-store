@@ -3085,16 +3085,61 @@
 
 .liveDialog::backdrop { background: rgb(0 0 0 / .85); }
 
+.liveDialogHeader {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .5rem clamp(.625rem, 2vw, 1rem);
+  border-bottom: 1px solid rgb(255 255 255 / .1);
+  background: #0c0d11;
+}
+
 .liveDialogTitle {
-  padding: .75rem 1rem;
+  min-width: 0;
   font-size: clamp(1rem, 2vw, 1.4rem);
   font-weight: 600;
+}
+
+.liveDialogActions {
+  display: flex;
+  flex-shrink: 0;
+  gap: .375rem;
+}
+
+.liveDialogAction {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: .375rem;
+  padding: 0 .625rem;
+  border: 1px solid rgb(255 255 255 / .2);
+  border-radius: .75rem;
+  color: #fff;
+  font-size: .875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.liveDialogClose { background: rgb(255 255 255 / .14); }
+.liveDialogClose .closeGlyph { width: 18px; height: 18px; }
+.liveDialogAction:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .liveDialogAction:hover { background: rgb(255 255 255 / .24); }
 }
 
 .liveFrame {
   display: block;
   width: 100%;
   min-height: 200px;
+  max-height: max(200px, calc(100dvh - 9.5rem));
   aspect-ratio: 16 / 9;
   border: 0;
   background: #000;
@@ -3122,6 +3167,7 @@
 .liveStage:fullscreen .liveFrame {
   height: 100%;
   min-height: 0;
+  max-height: none;
   aspect-ratio: auto;
 }
 
