@@ -2,7 +2,7 @@ export const dailyText = {
   zh: {
     newDay: '新的一天到了，当前阅读和作答已保留。', openToday: '查看今日内容', recentEditionNotice: '所选栏目当前暂无可读内容，可以先阅读最近一期。',
     title: '每日一新', description: '英语、论文、AI 圈内大事、活动、开源、竞赛、实习与应届机会、申请日历，挑选今天需要的内容。',
-    editionNav: '切换期次', dateLabel: '阅读日期', previous: '上一期', next: '下一期', today: '今天', history: '北京时间 · 可回看最近 30 天', historyShort: '可回看最近 30 天',
+    editionNav: '切换期次', dateLabel: '阅读日期', previous: '上一期', next: '下一期', history: '北京时间 · 可回看最近 30 天', historyShort: '可回看最近 30 天',
     updated: '本期内容更新于', beijingTime: '北京时间', firstEdition: '每天 08:40（北京时间）开始首次出刊，随后陆续补齐。', previousEdition: '阅读上一期',
     latestPublished: '阅读最近有内容的一期', noPreviousPublished: '可回看范围内没有更早的已发布期次。', previousPublishedFailed: '历史期次暂时无法读取。',
     sourceCoverage: '当前来源覆盖',
@@ -52,7 +52,7 @@ export const dailyText = {
   en: {
     newDay: 'A new day has started. Your reading and answers are kept.', openToday: 'Open today’s edition', recentEditionNotice: 'Your selected channels have no readable content yet. The latest available edition is below.',
     title: 'A little new, every day', description: 'English, papers, the daily AI briefing, events, open source, contests, internship and graduate roles, and admissions. Choose what matters today.',
-    editionNav: 'Change edition', dateLabel: 'Reading date', previous: 'Previous edition', next: 'Next edition', today: 'Today', history: 'Beijing time · Last 30 days', historyShort: 'Last 30 days',
+    editionNav: 'Change edition', dateLabel: 'Reading date', previous: 'Previous edition', next: 'Next edition', history: 'Beijing time · Last 30 days', historyShort: 'Last 30 days',
     updated: 'This edition updated', beijingTime: 'Beijing time', firstEdition: 'First publication starts at 08:40 Beijing time, with more content added later.', previousEdition: 'Read the previous edition',
     latestPublished: 'Read the latest available edition', noPreviousPublished: 'No earlier published edition is available in the reading window.', previousPublishedFailed: 'Earlier editions could not be loaded.',
     sourceCoverage: 'Current source coverage',

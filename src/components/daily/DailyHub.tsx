@@ -337,7 +337,6 @@ function DailyHubForIdentity({ date, today: initialToday, editions: initialEditi
     </div>
     <button type="button" disabled={!isDailyHistoryDate(nextDate, today)} onClick={() => changeDate(nextDate)}
       aria-label={copy.next} title={copy.next} className={`${editionButton} w-11`}>→</button>
-    {date !== today && <Link href={editionHref(today)} className={`${editionButton} px-2.5 lg:col-span-3 lg:justify-self-end`}>{copy.today}</Link>}
   </div>;
 
   return (
