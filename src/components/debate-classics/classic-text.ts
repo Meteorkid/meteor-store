@@ -15,7 +15,7 @@ export const classicText = {
     eyebrow: 'CLASSIC MOTIONS · FULL DEBATES',
     title: '经典辩题完整全场',
     description:
-      '四道经典辩题，按立论、质询、自由辩论、结辩完整展开。正反双方都给出最强版本，中英逐回合对照；不是金句切片，而是一场可以从头读到尾的比赛。',
+      '四道经典辩题，正反双方从立论到结辩完整展开，中英逐回合对照。',
     count: (count: number) => `${count} 场完整比赛`,
     note: '题目取自经典赛事；辩词为按赛制重写的完整示范，不是赛事逐字记录，也不代表原参赛队观点。',
     shortNote: '经典赛制重写的完整示范 · 非赛事逐字记录',
@@ -57,7 +57,7 @@ export const classicText = {
     eyebrow: 'CLASSIC MOTIONS · FULL DEBATES',
     title: 'Classic Motions, Full Debates',
     description:
-      'Four classic motions, argued from opening to closing: openings, cross-examination, free debate and final rebuttals. Both sides get their strongest case, with every turn in Chinese and English. Not a highlight reel—a debate you can read end to end.',
+      'Four classic motions, argued in full from opening to closing, with both sides in Chinese and English.',
     count: (count: number) => `${count} complete debates`,
     note: 'The motions are drawn from classic tournaments. The speeches are complete demonstration rewrites for the classic format, not verbatim records, and do not represent the views of the original teams.',
     shortNote: 'A complete demonstration rewrite for the classic format, not a verbatim record',

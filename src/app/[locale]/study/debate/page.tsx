@@ -47,6 +47,7 @@ export default async function DebateLibraryPage({ params }: { params: Promise<{ 
   const copy = debateCopy(locale);
 
   const transcripts = listDebateTranscripts();
+  const fullCount = transcripts.filter(entry => entry.format === 'full').length;
   const classics = listClassicDebates();
   const classic = classicCopy(locale);
   const pageUrl = `${SITE_URL}/${typedLocale}/study/debate`;
@@ -100,8 +101,15 @@ export default async function DebateLibraryPage({ params }: { params: Promise<{ 
         <p className="t-eyebrow text-violet-300">{copy.eyebrow}</p>
         <h1 className="mt-2 t-title-2 text-white">{copy.title}</h1>
         <p className="mt-2 max-w-3xl t-body text-white/65">{copy.description}</p>
-        <p className="mt-2 t-footnote text-white/45">
-          {copy.libraryCount(items.length)} · {copy.collectionNote}
+        <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 t-footnote text-white/45">
+          <span>{copy.libraryCount(items.length)} · {copy.fullCount(fullCount)}</span>
+          <span aria-hidden>·</span>
+          <Link
+            href="/docs/debate-library-guide"
+            className="text-violet-200 underline-offset-4 transition-colors hover:text-white hover:underline"
+          >
+            {copy.guideLink} →
+          </Link>
         </p>
       </header>
 
