@@ -132,7 +132,7 @@ export const xinGuobianA: DebateTranscript[] = [
     summary:
       '林圣伟先打完定义战：老子说“道可道，非常道”，针对的是帝王垄断知识，不是禁止一切表达。若“道”包含言说、实践、绘画、影像与音乐，那么反方根本无法证明它全然不可道。真正的应然价值是：掌握知识的人必须把道传出去，人类思维的边界才会被拓展。',
     summaryEn:
-      'Lin Shengwei first fights over definition: Laozi’s “the Dao that can be spoken is not the eternal Dao” was addressed to rulers monopolizing knowledge, not a ban on all expression. If “Dao” includes speech, practice, painting, film and music, the opposition cannot prove it is wholly inexpressible. The real ought is this: those who hold knowledge must pass it on, or the boundaries of human thought never expand.',
+      'Lin Shengwei first fights over definition: Laozi’s “the Dao that can be spoken is not the eternal Dao” was addressed to rulers monopolizing knowledge, not a ban on all expression. If “Dao” includes speech, practice, painting, film and music, the opposition cannot prove it is wholly inexpressible. The ought is this: those who hold knowledge must pass it on.',
     tags: ['辩论', '新国辩', '林圣伟', '2019', '老子', '节选'],
     segments: [
       {

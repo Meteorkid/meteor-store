@@ -20,6 +20,8 @@ export interface DebateLibraryItem {
   speaker: string;
   duration: string;
   excerpt?: boolean;
+  full?: boolean;
+  stageCount?: number;
   series?: 'xin' | 'qipa' | null;
   summary: string;
   segments: number;
@@ -137,6 +139,9 @@ export default function DebateLibrary({ locale, items }: Props) {
                   {item.excerpt && (
                     <span className="rounded-full border border-amber-300/30 bg-amber-300/10 px-2 py-0.5 text-[11px] text-amber-100">{copy.excerptBadge}</span>
                   )}
+                  {item.full && (
+                    <span className="rounded-full border border-emerald-300/30 bg-emerald-300/10 px-2 py-0.5 text-[11px] text-emerald-100">{copy.fullBadge}</span>
+                  )}
                   <span className="min-w-0 truncate t-footnote text-white/60">{item.event}</span>
                   <span className="ml-auto shrink-0 t-footnote text-white/45">{copy.minutes(item.duration)}</span>
                 </div>
@@ -146,7 +151,7 @@ export default function DebateLibrary({ locale, items }: Props) {
                 <div className="mt-auto flex items-center gap-3 pt-4 t-footnote text-white/45">
                   <span>{item.side}</span>
                   <span aria-hidden="true" className="h-3 w-px bg-white/15" />
-                  <span>{copy.segments(item.segments)}</span>
+                  <span>{item.full ? copy.stageCount(item.stageCount ?? 0) : copy.segments(item.segments)}</span>
                   <span className="ml-auto text-violet-300">{copy.open} →</span>
                 </div>
               </Link>

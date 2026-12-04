@@ -105,4 +105,21 @@ describe('辩论双语文稿库', () => {
       }
     }
   });
+
+  it('完整全场固定 20 场，七段齐全且正反双方都在场', () => {
+    const full = debateTranscripts.filter(entry => entry.format === 'full');
+    expect(full).toHaveLength(20);
+
+    for (const entry of full) {
+      expect(entry.stages, entry.slug).toHaveLength(7);
+      expect(entry.affirmative?.zh, entry.slug).toBeTruthy();
+      expect(entry.negative?.zh, entry.slug).toBeTruthy();
+      expect(entry.formatLabel?.zh, entry.slug).toBeTruthy();
+      expect(entry.sourceNote?.zh, entry.slug).toContain('整理');
+      expect(entry.stages?.[0]?.turns.some(turn => turn.side === 'aff'), entry.slug).toBe(true);
+      expect(entry.stages?.[1]?.turns.some(turn => turn.side === 'neg'), entry.slug).toBe(true);
+      expect(entry.stages?.[5]?.turns.some(turn => turn.side === 'neg'), entry.slug).toBe(true);
+      expect(entry.stages?.[6]?.turns.some(turn => turn.side === 'aff'), entry.slug).toBe(true);
+    }
+  });
 });

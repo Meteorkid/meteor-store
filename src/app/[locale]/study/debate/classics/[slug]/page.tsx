@@ -120,7 +120,7 @@ export default async function ClassicDebatePage({ params }: { params: Promise<{ 
       </header>
 
       <div className="mt-7">
-        <ClassicDebateReader locale={typedLocale} entry={entry} />
+        <ClassicDebateReader locale={typedLocale} stages={entry.stages} />
       </div>
 
       <section className="mt-12 border-t border-white/10 pt-8" aria-labelledby="classic-clashes">

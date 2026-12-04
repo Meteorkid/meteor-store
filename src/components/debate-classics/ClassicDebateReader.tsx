@@ -1,24 +1,25 @@
 'use client';
 
 import { useState } from 'react';
-import type { ClassicDebate } from '@/lib/debate-classics/types';
+import type { ClassicStage } from '@/lib/debate-classics/types';
 import { classicCopy, type ClassicLocale } from './classic-text';
 
 /**
- * 经典全场的双语阅读器。
+ * 完整全场的双语阅读器。
  *
  * 与单篇发言的 DebateReader 不同：这里以 stage 为章节、以 turn 为回合，
  * 质询和自由辩论必须保留「谁问谁答」的交替，不能把整场压成一篇长文。
+ * 经典赛制与新国辩/奇葩说全场共用这一套读法，只传入各自的 stages。
  */
 
 type Mode = 'bilingual' | 'zh' | 'en';
 
 interface Props {
   locale: ClassicLocale;
-  entry: ClassicDebate;
+  stages: ClassicStage[];
 }
 
-export default function ClassicDebateReader({ locale, entry }: Props) {
+export default function ClassicDebateReader({ locale, stages }: Props) {
   const copy = classicCopy(locale);
   const [mode, setMode] = useState<Mode>('bilingual');
 
@@ -58,7 +59,7 @@ export default function ClassicDebateReader({ locale, entry }: Props) {
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <p className="t-eyebrow text-white/45">{copy.stageNav}</p>
           <nav aria-label={copy.stageNav} className="mt-3 flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0">
-            {entry.stages.map((stage, index) => (
+            {stages.map((stage, index) => (
               <a
                 key={stage.id}
                 href={`#stage-${stage.id}`}
@@ -72,7 +73,7 @@ export default function ClassicDebateReader({ locale, entry }: Props) {
         </aside>
 
         <div>
-          {entry.stages.map((stage, index) => (
+          {stages.map((stage, index) => (
             <section
               key={stage.id}
               id={`stage-${stage.id}`}

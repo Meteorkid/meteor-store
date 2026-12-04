@@ -145,7 +145,7 @@ export const additionalDebateQuotes: Record<string, DebateQuote[]> = {
       noteEn: 'The pause closes the speech and makes the ineffable itself part of the argument.',
     },
   ],
-  '2023-love-necessity-pro': [
+  '2023-love-necessity': [
     {
       zh: '那傻子呢？那精神病呢？那植物人呢？',
       en: 'What about the fool? The mentally ill? The comatose?',
@@ -159,30 +159,10 @@ export const additionalDebateQuotes: Record<string, DebateQuote[]> = {
       noteEn: 'Reason depends on education and environment and is not equally distributed. It returns the “pull yourself up” narrative to unequal resources.',
     },
     {
-      zh: '爱情是我们在走这条道路的力量',
-      en: 'Love is the strength with which we walk the road.',
-      noteZh: '把爱情从“人生目标”改成“行走的力量”，既保留价值，又不把它变成唯一终点。',
-      noteEn: 'It changes love from “life’s goal” to “the strength of walking,” preserving value without making it the only destination.',
-    },
-  ],
-  '2023-love-necessity-con': [
-    {
-      zh: '这是爱的权利，不是爱情',
-      en: 'That is the right to love, not love itself.',
-      noteZh: '把对方混用的两个概念切开：人有追求爱的权利，不等于爱是每个人的必需品。',
-      noteEn: 'It separates two conflated ideas: people have the right to pursue love, but that does not make love a necessity for everyone.',
-    },
-    {
-      zh: '爱情永远都是跟多元站在一起的',
-      en: 'Love always stands with plurality.',
-      noteZh: '爱肯定人生的多种可能，而不是把所有人推向同一种“必须幸福”的模板。',
-      noteEn: 'Love affirms the many possibilities of life rather than pushing everyone into one template of “must be happy.”',
-    },
-    {
-      zh: '它不是我们人生最终的祭坛',
-      en: 'It is not the final altar of our lives.',
-      noteZh: '爱可以停留，但不必献祭一切。这个比喻把“重要”与“唯一”清楚分开。',
-      noteEn: 'Love is a place to stop, not a demand to sacrifice everything. The image separates “important” from “only.”',
+      zh: '爱不讲条件，所以它最强',
+      en: 'Love asks no conditions, and that is why it is strongest.',
+      noteZh: '把爱情的强度放在“无条件”上：它不靠血缘、契约或共同利益，仍然选择把对方当成目的。',
+      noteEn: 'It locates love’s strength in unconditionality: it relies on no blood tie, contract or shared interest, and still chooses the other as an end.',
     },
   ],
   '2025-track-wilderness': [
@@ -403,6 +383,26 @@ export const additionalDebateQuotes: Record<string, DebateQuote[]> = {
       en: 'I want to be someone who is needed.',
       noteZh: '“被需要”不是被动等待挑选，而是因能力与价值被别人寻找。',
       noteEn: 'To be needed is not to wait passively to be selected, but to be sought for one’s ability and value.',
+    },
+  ],
+  '2016-free-will': [
+    {
+      zh: '自由意志是人类挑战必然性的可能',
+      en: 'Free will is the human possibility of challenging necessity.',
+      noteZh: '把自由从“没有原因”改写成“面对原因仍能判断、拒绝、改写”，避开灵魂小人的争论。',
+      noteEn: 'It rewrites freedom from “having no cause” to “being able to judge, refuse and rewrite in the face of causes,” avoiding the little-person-in-the-soul debate.',
+    },
+    {
+      zh: '你以为你在决定，其实你在旁观一个已经开始的决定',
+      en: 'You think you are deciding; in fact you are watching a decision that has already begun.',
+      noteZh: '反方用准备电位攻击“意识在先”的直觉：决定可能早于“我决定”的感受。',
+      noteEn: 'The negative uses the readiness potential to attack the intuition that consciousness comes first: the decision may precede the feeling “I decide.”',
+    },
+    {
+      zh: '自由意志就像“父亲”这个角色',
+      en: 'Free will is like the role of “father.”',
+      noteZh: '正方用角色说明“不是实体也能真实”：自由意志存在于关系与实践，而不是一颗可以放在桌上的分子。',
+      noteEn: 'The affirmative uses a role to show that “not an object” can still be real: free will exists in relations and practices, not as a molecule on a table.',
     },
   ],
 };

@@ -216,7 +216,7 @@ export type ListeningTip = z.infer<typeof ListeningTipSchema>;
  * 两者都落在公开 R2 bucket，由 R2_PUBLIC_BASE 拼出最终地址。
  */
 export const listeningAudioKeyPattern =
-  /^(?:ielts-listening\/test-\d{2}-part-[1-4]\/[a-f0-9]{16}(?:-[a-f0-9]{8})?\.mp3|ielts-listening-preview\/b\/test-\d{2}-part-[1-4]-B-1\.3x\.mp3)$/;
+  /^(?:ielts-listening\/test-\d{2}-part-[1-4]\/[a-f0-9]{16}(?:-[a-f0-9]{8})?\.mp3|ielts-listening-preview\/b\/test-\d{2}-part-[1-4]-B-(?:1\.3x|v2)\.mp3)$/;
 
 /** 音频清单里的一条：对象 key、时长与逐句时间，由离线合成脚本写入。 */
 export const ListeningAudioSchema = z.object({

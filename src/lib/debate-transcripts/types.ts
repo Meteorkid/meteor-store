@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { ClassicStageSchema, type ClassicStage } from '@/lib/debate-classics/types';
 
 /**
  * 辩论双语文稿的内容协议。
@@ -60,6 +61,17 @@ export const DebateTranscriptSchema = z.object({
   duration: z.string().trim().regex(/^\d{1,2}:\d{2}$/),
   /** 综艺或名场面只收了其中一段，页面上要明确标注“节选” */
   excerpt: z.boolean().optional(),
+  /** full 表示这场按正反方完整回合展开；旧数据不带这个字段，按节选处理 */
+  format: z.enum(['excerpt', 'full']).optional(),
+  /** 完整全场的双方站位；只有 format=full 时写入 */
+  affirmative: LocalizedTextSchema.optional(),
+  negative: LocalizedTextSchema.optional(),
+  /** 例如“新国辩 4v4 · 完整全场”“《奇葩说》完整节目流程” */
+  formatLabel: LocalizedTextSchema.optional(),
+  /** 这份全场稿的依据与改动边界，不能把整理稿冒充逐字听写 */
+  sourceNote: LocalizedTextSchema.optional(),
+  /** 完整全场的七个阶段；旧的单篇发言没有这个字段 */
+  stages: z.array(ClassicStageSchema).length(7).optional(),
   videoUrl: z.string().trim().url(),
   videoLabel: z.string().trim().min(1).max(80),
   summary: z.string().trim().min(1).max(500),
@@ -70,8 +82,30 @@ export const DebateTranscriptSchema = z.object({
   keyPhrases: z.array(DebateKeyPhraseSchema).min(3).max(8),
   takeaways: z.array(z.string().trim().min(1).max(200)).min(2).max(4),
   takeawaysEn: z.array(z.string().trim().min(1).max(300)).min(2).max(4),
-}).strict();
+}).strict().superRefine((entry, ctx) => {
+  if (entry.format === 'full') {
+    if (!entry.stages) {
+      ctx.addIssue({ code: 'custom', path: ['stages'], message: '完整全场缺少 stages' });
+    }
+    if (!entry.affirmative) {
+      ctx.addIssue({ code: 'custom', path: ['affirmative'], message: '完整全场缺少正方站位' });
+    }
+    if (!entry.negative) {
+      ctx.addIssue({ code: 'custom', path: ['negative'], message: '完整全场缺少反方站位' });
+    }
+    if (!entry.formatLabel) {
+      ctx.addIssue({ code: 'custom', path: ['formatLabel'], message: '完整全场缺少赛制标签' });
+    }
+    if (!entry.sourceNote) {
+      ctx.addIssue({ code: 'custom', path: ['sourceNote'], message: '完整全场缺少来源说明' });
+    }
+  }
+  if (entry.stages && entry.format !== 'full') {
+    ctx.addIssue({ code: 'custom', path: ['format'], message: '带 stages 的条目必须标为 full' });
+  }
+});
 export type DebateTranscript = z.infer<typeof DebateTranscriptSchema>;
+export type DebateFullStage = ClassicStage;
 
 /** 按年份升序，同年有确切日期的排在无日期之前，再按 slug 稳定排序。 */
 export function compareDebateTranscripts(a: DebateTranscript, b: DebateTranscript): number {

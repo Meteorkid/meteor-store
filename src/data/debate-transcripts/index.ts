@@ -48,17 +48,14 @@ import { xiRuiTranscripts } from './xi-rui';
 import { xiongHaoTranscripts } from './xiong-hao';
 import { pangYingTranscripts } from './pang-ying';
 import { xiaoXiaoTranscripts } from './xiao-xiao';
-import { xinGuobianA } from './xin-guobian-a';
-import { xinGuobianB } from './xin-guobian-b';
-import { qiPaShuoA } from './qi-pa-shuo-a';
-import { qiPaShuoB } from './qi-pa-shuo-b';
+import { debateFullTranscripts } from '@/data/debate-full';
 
 /**
  * 随代码上线的辩论双语文稿。
  *
- * 收录标准：有公开视频、能核对原声的结辩、决赛发言或综艺名场面；议题适合
- * 公开学习，中文与英文都能逐段对照。电视综艺只收有完整论证链的段落，并在
- * 页面标注“名场面节选”，不把剪辑当成整场逐字记录。
+ * 收录标准：有公开视频、能核对原声的完整全场、结辩或综艺名场面；议题适合
+ * 公开学习，中文与英文都能逐段对照。20 场完整全场按正反方七段展开，其余
+ * 单篇发言标注“名场面节选”，不把整理稿冒充逐字听写。
  *
  * 排序不在这里做：`lib/debate-transcripts/catalog.ts` 统一按年份升序，
  * 列表、上一篇/下一篇、sitemap 都用同一顺序。
@@ -113,8 +110,5 @@ export const debateTranscripts: DebateTranscript[] = [
   ...xiongHaoTranscripts,
   ...pangYingTranscripts,
   ...xiaoXiaoTranscripts,
-  ...xinGuobianA,
-  ...xinGuobianB,
-  ...qiPaShuoA,
-  ...qiPaShuoB,
+  ...debateFullTranscripts,
 ];

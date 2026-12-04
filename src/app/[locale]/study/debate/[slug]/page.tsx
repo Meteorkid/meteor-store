@@ -5,6 +5,7 @@ import { Link } from '@/i18n/navigation';
 import { debateNeighbors, getDebateTranscript } from '@/lib/debate-transcripts/catalog';
 import { debateCopy } from '@/components/debate-transcripts/debate-text';
 import DebateReader from '@/components/debate-transcripts/DebateReader';
+import ClassicDebateReader from '@/components/debate-classics/ClassicDebateReader';
 import DebateStudyNotes from '@/components/debate-transcripts/DebateStudyNotes';
 import DebateGoldenLines from '@/components/debate-transcripts/DebateGoldenLines';
 import { debateQuotes } from '@/data/debate-transcripts/quotes';
@@ -55,6 +56,7 @@ export default async function DebateTranscriptPage({ params }: { params: Promise
 
   const { previous, next } = debateNeighbors(slug);
   const takeaways = typedLocale === 'en' ? entry.takeawaysEn : entry.takeaways;
+  const isFull = Boolean(entry.stages?.length);
 
   const pageUrl = `${SITE_URL}/${typedLocale}/study/debate/${entry.slug}`;
   const homeLabel = typedLocale === 'en' ? 'Home' : '首页';
@@ -100,25 +102,43 @@ export default async function DebateTranscriptPage({ params }: { params: Promise
           {entry.excerpt && (
             <span className="rounded-full border border-amber-300/30 bg-amber-300/10 px-2.5 py-0.5 text-[11px] text-amber-100">{copy.excerptBadge}</span>
           )}
+          {isFull && entry.formatLabel && (
+            <span className="rounded-full border border-emerald-300/30 bg-emerald-300/10 px-2.5 py-0.5 text-[11px] text-emerald-100">
+              {entry.formatLabel[typedLocale]}
+            </span>
+          )}
         </div>
         <h1 className="mt-4 t-title-1 text-white">{entry.title[typedLocale]}</h1>
         <p className="mt-3 max-w-3xl t-body text-white/70">{typedLocale === 'en' ? entry.summaryEn : entry.summary}</p>
 
         <dl className="mt-5 grid gap-x-8 gap-y-3 rounded-2xl border border-white/10 bg-white/5 p-4 sm:grid-cols-2">
-          <div>
+          <div className="sm:col-span-2">
             <dt className="t-eyebrow text-white/45">{copy.infoTopic}</dt>
             <dd className="mt-1 t-body text-white/85">{entry.topic[typedLocale]}</dd>
           </div>
+          {isFull ? (
+            <>
+              <div>
+                <dt className="t-eyebrow text-white/45">{copy.infoAff}</dt>
+                <dd className="mt-1 t-body text-white/85">{entry.affirmative?.[typedLocale]}</dd>
+              </div>
+              <div>
+                <dt className="t-eyebrow text-white/45">{copy.infoNeg}</dt>
+                <dd className="mt-1 t-body text-white/85">{entry.negative?.[typedLocale]}</dd>
+              </div>
+            </>
+          ) : (
+            <div>
+              <dt className="t-eyebrow text-white/45">{copy.infoSpeaker}</dt>
+              <dd className="mt-1 t-body text-white/85">
+                {entry.speaker[typedLocale]}
+                {entry.team && <span className="text-white/55"> · {entry.team[typedLocale]}</span>}
+              </dd>
+            </div>
+          )}
           <div>
             <dt className="t-eyebrow text-white/45">{copy.infoEvent}</dt>
             <dd className="mt-1 t-body text-white/85">{entry.event[typedLocale]}</dd>
-          </div>
-          <div>
-            <dt className="t-eyebrow text-white/45">{copy.infoSpeaker}</dt>
-            <dd className="mt-1 t-body text-white/85">
-              {entry.speaker[typedLocale]}
-              {entry.team && <span className="text-white/55"> · {entry.team[typedLocale]}</span>}
-            </dd>
           </div>
           <div>
             <dt className="t-eyebrow text-white/45">{copy.infoDuration}</dt>
@@ -136,14 +156,18 @@ export default async function DebateTranscriptPage({ params }: { params: Promise
           </div>
         </dl>
 
-        <p className="mt-3 t-footnote text-white/45">
+        <p className="mt-3 t-footnote leading-6 text-white/45">
           <span className="text-white/65">{copy.transcriptTitle}：</span>
-          {copy.transcriptNote}
+          {isFull ? entry.sourceNote?.[typedLocale] : copy.transcriptNote}
         </p>
       </header>
 
       <div className="mt-6">
-        <DebateReader locale={typedLocale} slug={entry.slug} segments={entry.segments} videoUrl={entry.videoUrl} />
+        {isFull && entry.stages ? (
+          <ClassicDebateReader locale={typedLocale} stages={entry.stages} />
+        ) : (
+          <DebateReader locale={typedLocale} slug={entry.slug} segments={entry.segments} videoUrl={entry.videoUrl} />
+        )}
       </div>
 
       <div className="mt-12">
