@@ -567,6 +567,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
   const [videoZoom, setVideoZoom] = useState(1);
   const [audioOnly, setAudioOnly] = useState(false);
   const [miniMode, setMiniMode] = useState(false);
+  const [floatingMini, setFloatingMini] = useState(false);
   const [playerHint, setPlayerHint] = useState<string | null>(null);
   const playingPreview = playingFilm && 'previewType' in playingFilm ? playingFilm : null;
   const playerPoster = playingFilm && !('previewType' in playingFilm) ? tvFilmHeroUrl(playingFilm) : undefined;
@@ -1047,6 +1048,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     applyVideoZoom(1);
     setAudioOnly(false);
     setMiniMode(false);
+    setFloatingMini(false);
     setPlayerHint(null);
     setVolumeNotice(null);
     revealChrome();
@@ -1273,6 +1275,11 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
   const toggleMiniPlayer = async () => {
     const video = videoRef.current as WebkitVideo | null;
     if (!video) return;
+    if (floatingMini) {
+      setFloatingMini(false);
+      revealChrome();
+      return;
+    }
     if (document.pictureInPictureElement === video) {
       try {
         await document.exitPictureInPicture();
@@ -1300,16 +1307,25 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
       if (document.pictureInPictureEnabled && typeof video.requestPictureInPicture === 'function') {
         await video.requestPictureInPicture();
         setMiniMode(true);
+        setFloatingMini(false);
         return;
       }
       if (video.webkitSupportsPresentationMode?.('picture-in-picture')) {
         video.webkitSetPresentationMode?.('picture-in-picture');
         setMiniMode(true);
+        setFloatingMini(false);
         return;
       }
-      flashPlayerHint('当前浏览器不支持小窗');
+      // 没有系统级画中画时退到站内浮动窗，至少能在当前页面继续看。
+      setAudioOnly(false);
+      setFloatingMini(true);
+      setMiniMode(false);
+      flashPlayerHint('已切到站内小窗');
     } catch {
-      flashPlayerHint('小窗打开失败');
+      setAudioOnly(false);
+      setFloatingMini(true);
+      setMiniMode(false);
+      flashPlayerHint('已切到站内小窗');
     }
   };
 
@@ -2034,6 +2050,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     applyVideoZoom(1);
     setAudioOnly(false);
     setMiniMode(false);
+    setFloatingMini(false);
     setPlayerHint(null);
     if (gestureNoticeTimer.current) window.clearTimeout(gestureNoticeTimer.current);
     if (playerHintTimer.current) window.clearTimeout(playerHintTimer.current);
@@ -2046,7 +2063,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
 
   useEffect(() => {
     if (!activeFilm && !playingFilm) return;
-    document.body.style.overflow = miniMode ? '' : 'hidden';
+    document.body.style.overflow = miniMode || floatingMini ? '' : 'hidden';
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
       // 原生全屏的 Escape 由浏览器接管；CSS 伪全屏下也不把 Escape 当成关闭播放器。
@@ -2065,7 +2082,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
       window.clearTimeout(focusTimer);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeFilm, playingFilm, fullscreen, miniMode]);
+  }, [activeFilm, playingFilm, fullscreen, miniMode, floatingMini]);
 
   useEffect(() => {
     if (playingFilm || activeFilm || liveChannel) return;
@@ -3496,14 +3513,25 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
       {playingFilm && (
         <div
           ref={playerRef}
-          className={`${styles.playerBackdrop} ${fullscreen ? styles.playerFullscreen : ''} ${audioOnly ? styles.playerAudioOnly : ''} ${miniMode ? styles.playerMini : ''}`}
+          className={`${styles.playerBackdrop} ${fullscreen ? styles.playerFullscreen : ''} ${audioOnly ? styles.playerAudioOnly : ''} ${miniMode ? styles.playerMini : ''} ${floatingMini ? styles.playerFloating : ''}`}
           role="dialog"
-          aria-modal={miniMode ? undefined : true}
+          aria-modal={miniMode || floatingMini ? undefined : true}
           aria-hidden={miniMode || undefined}
           tabIndex={-1}
           aria-label={playingFilm.title[locale]}
           onPointerMove={() => revealChrome()}
         >
+          {floatingMini && (
+            <div className={styles.playerFloatingBar}>
+              <span>{playingFilm.title[locale]}</span>
+              <button type="button" onClick={() => { setFloatingMini(false); revealChrome(); }}>
+                {locale === 'zh' ? '还原' : 'Expand'}
+              </button>
+              <button type="button" className={styles.playerFloatingClose} onClick={closePlayer} aria-label={copy.close}>
+                <CloseGlyph />
+              </button>
+            </div>
+          )}
           {audioOnly && (
             <div
               className={styles.playerAudioArt}
