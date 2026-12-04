@@ -9,16 +9,21 @@ export type DebateLocale = 'zh' | 'en';
 
 export const debateText = {
   zh: {
-    metaTitle: '辩论双语文稿 · 华语辩手完整发言',
+    metaTitle: '辩论双语文稿 · 华语辩手发言与名场面',
     metaDescription:
-      '收录詹青云、席瑞、熊浩、庞颖、黄执中、肖骁的辩论结辩、决赛发言与完整单段发言，按现场视频逐句校订并逐段译成英文，附译注、重点表达与学习提示。',
+      '收录华语辩论世界杯、新国辩与《奇葩说》的结辩、决赛发言和名场面，按现场视频逐段校订并译成英文，附译注、重点表达与学习提示；综艺片段明确标注“节选”。',
     eyebrow: 'BILINGUAL DEBATE TRANSCRIPTS',
     title: '辩论双语文稿',
     description:
-      '收录詹青云、席瑞、熊浩、庞颖、黄执中、肖骁的辩论结辩、决赛发言与完整单段发言，按现场视频逐句校订，再逐段译成英文。删去口头填充与重复，保留论证原意与语气；中文以画面字幕校对，英文以意译为主，典故与译法另附说明。',
+      '收录詹青云、席瑞、熊浩、庞颖、黄执中、肖骁的辩论结辩、决赛发言与完整单段发言，以及新国辩和《奇葩说》的名场面节选。按现场视频逐段校订，再逐段译成英文；删去口头填充与重复，保留论证原意与语气。中文以画面字幕校对，英文以意译为主，典故与译法另附说明。',
     library: '文稿库',
     libraryCount: (count: number) => `${count} 篇 · 按年份升序`,
-    collectionNote: '按辩手收录 2014–2026 完整发言，覆盖华语辩论世界杯、华语辩坛老友赛、国际华语辩论邀请赛与《奇葩说》；可按辩手、年份筛选，也可搜索标题、辩题与赛事。',
+    collectionNote: '按辩手收录 2014–2026 的结辩、决赛发言与综艺名场面，覆盖华语辩论世界杯、华语辩坛老友赛、国际华语辩论邀请赛与《奇葩说》；可按系列、辩手、年份筛选，也可搜索标题、辩题与赛事。',
+    excerptBadge: '名场面节选',
+    filterSeries: '系列',
+    allSeries: '全部',
+    seriesXin: '新国辩',
+    seriesQipa: '奇葩说',
     filterSpeaker: '辩手',
     allSpeakers: '全部辩手',
     filterYear: '年份',
@@ -65,16 +70,21 @@ export const debateText = {
       '文本据公开视频校订整理，仅供学习与研究；著作权归原作者及赛事主办方所有。',
   },
   en: {
-    metaTitle: 'Bilingual Debate Transcripts · Complete Speeches by Chinese Debaters',
+    metaTitle: 'Bilingual Debate Transcripts · Speeches and Iconic Moments',
     metaDescription:
-      'Complete closing and final-round speeches by Zhan Qingyun, Xi Rui, Xiong Hao, Pang Ying, Huang Zhizhong and Xiao Xiao, edited from the recordings and translated paragraph by paragraph into English, with notes on allusions, key phrases and rhetorical moves.',
+      'Closing and final-round speeches from the Chinese Debate World Cup, New Guobian and I Can I BB, edited from the recordings and translated paragraph by paragraph into English, with notes on allusions, key phrases and rhetorical moves. Variety-show excerpts are labelled as selections.',
     eyebrow: 'BILINGUAL DEBATE TRANSCRIPTS',
     title: 'Bilingual Debate Transcripts',
     description:
-      'Complete closing and final-round speeches by Zhan Qingyun, Xi Rui, Xiong Hao, Pang Ying, Huang Zhizhong and Xiao Xiao, edited from the recordings and translated paragraph by paragraph into English. Verbal fillers and repetitions are removed; the argument and tone are kept. The Chinese is checked against the broadcast subtitles; the English translates for sense, with notes on allusions and phrasing.',
+      'Closing and final-round speeches by Zhan Qingyun, Xi Rui, Xiong Hao, Pang Ying, Huang Zhizhong and Xiao Xiao, plus selected iconic moments from New Guobian and I Can I BB. The Chinese is edited from the recordings paragraph by paragraph, verbal fillers and repetitions removed; the English translates for sense, with notes on allusions and phrasing. Variety-show excerpts are labelled as selections.',
     library: 'Library',
     libraryCount: (count: number) => `${count} speeches · chronological`,
-    collectionNote: 'Complete speeches from 2014 to 2026, organized by speaker and drawn from the Chinese Debate World Cup, the Chinese Debate Friends Tournament, the International Chinese Debate Invitational and I Can I BB. Filter by speaker or year, or search by title, motion and tournament.',
+    collectionNote: 'Closing and final-round speeches from 2014 to 2026, drawn from the Chinese Debate World Cup, the Chinese Debate Friends Tournament, the International Chinese Debate Invitational and I Can I BB. Filter by series, speaker or year, or search by title, motion and tournament.',
+    excerptBadge: 'Excerpt',
+    filterSeries: 'Series',
+    allSeries: 'All',
+    seriesXin: 'New Guobian',
+    seriesQipa: 'I Can I BB',
     filterSpeaker: 'Speaker',
     allSpeakers: 'All speakers',
     filterYear: 'Year',

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { listDebateTranscripts } from '@/lib/debate-transcripts/catalog';
+import { debateSeries } from '@/lib/debate-transcripts/types';
 import { debateCopy } from '@/components/debate-transcripts/debate-text';
 import DebateLibrary, { type DebateLibraryItem } from '@/components/debate-transcripts/DebateLibrary';
 import { listClassicDebates } from '@/lib/debate-classics/catalog';
@@ -81,6 +82,8 @@ export default async function DebateLibraryPage({ params }: { params: Promise<{ 
     side: entry.side[typedLocale],
     speaker: entry.speaker[typedLocale],
     duration: entry.duration,
+    excerpt: entry.excerpt,
+    series: debateSeries(entry),
     summary: typedLocale === 'en' ? entry.summaryEn : entry.summary,
     segments: entry.segments.length,
   }));

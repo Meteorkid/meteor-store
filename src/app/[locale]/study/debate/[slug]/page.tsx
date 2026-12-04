@@ -97,6 +97,9 @@ export default async function DebateTranscriptPage({ params }: { params: Promise
           <span className="rounded-full border border-violet-400/30 bg-violet-400/10 px-2.5 py-0.5 text-[11px] text-violet-200">{entry.year}</span>
           <span className="rounded-full border border-white/12 bg-white/5 px-2.5 py-0.5 text-[11px] text-white/70">{entry.event[typedLocale]}</span>
           <span className="rounded-full border border-white/12 bg-white/5 px-2.5 py-0.5 text-[11px] text-white/70">{entry.side[typedLocale]}</span>
+          {entry.excerpt && (
+            <span className="rounded-full border border-amber-300/30 bg-amber-300/10 px-2.5 py-0.5 text-[11px] text-amber-100">{copy.excerptBadge}</span>
+          )}
         </div>
         <h1 className="mt-4 t-title-1 text-white">{entry.title[typedLocale]}</h1>
         <p className="mt-3 max-w-3xl t-body text-white/70">{typedLocale === 'en' ? entry.summaryEn : entry.summary}</p>

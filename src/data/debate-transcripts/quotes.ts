@@ -1,4 +1,5 @@
 import type { DebateQuote } from '@/lib/debate-transcripts/types';
+import { additionalDebateQuotes } from './quotes-new';
 
 /**
  * 每篇辩论稿末尾的「金句赏析」。
@@ -3886,4 +3887,5 @@ export const debateQuotes: Record<string, DebateQuote[]> = {
       noteEn: "The opposition's core claim, emphasizing that fictional stories should be free from utilitarian pursuits.",
     },
   ],
+  ...additionalDebateQuotes,
 };

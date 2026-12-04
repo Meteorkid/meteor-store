@@ -19,6 +19,8 @@ export interface DebateLibraryItem {
   side: string;
   speaker: string;
   duration: string;
+  excerpt?: boolean;
+  series?: 'xin' | 'qipa' | null;
   summary: string;
   segments: number;
 }
@@ -30,6 +32,7 @@ interface Props {
 
 export default function DebateLibrary({ locale, items }: Props) {
   const copy = debateCopy(locale);
+  const [series, setSeries] = useState<'all' | 'xin' | 'qipa'>('all');
   const [speaker, setSpeaker] = useState<'all' | string>('all');
   const [year, setYear] = useState<'all' | number>('all');
   const [query, setQuery] = useState('');
@@ -45,12 +48,14 @@ export default function DebateLibrary({ locale, items }: Props) {
   const filtered = useMemo(() => {
     const search = query.trim().toLowerCase().replace(/\s+/g, ' ');
     return items.filter(item => {
+      if (series === 'xin' && item.series !== 'xin') return false;
+      if (series === 'qipa' && item.series !== 'qipa') return false;
       if (speaker !== 'all' && item.speaker !== speaker) return false;
       if (year !== 'all' && item.year !== year) return false;
       const text = `${item.title} ${item.topic} ${item.event} ${item.side} ${item.speaker}`;
       return !search || text.toLowerCase().replace(/\s+/g, ' ').includes(search);
     });
-  }, [items, speaker, year, query]);
+  }, [items, series, speaker, year, query]);
 
   const chipClass = (active: boolean) =>
     `min-h-11 min-w-11 shrink-0 rounded-full border px-3 text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300 ${
@@ -70,6 +75,18 @@ export default function DebateLibrary({ locale, items }: Props) {
             className="mt-2 min-h-11 w-full rounded-xl border border-white/15 bg-white/5 px-3 text-base text-white placeholder:text-white/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300"
           />
         </label>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="t-footnote w-12 text-white/60">{copy.filterSeries}</span>
+          <button type="button" onClick={() => setSeries('all')} aria-pressed={series === 'all'} className={chipClass(series === 'all')}>
+            {copy.allSeries}
+          </button>
+          <button type="button" onClick={() => setSeries('xin')} aria-pressed={series === 'xin'} className={chipClass(series === 'xin')}>
+            {copy.seriesXin}
+          </button>
+          <button type="button" onClick={() => setSeries('qipa')} aria-pressed={series === 'qipa'} className={chipClass(series === 'qipa')}>
+            {copy.seriesQipa}
+          </button>
+        </div>
         <div className="flex flex-wrap items-center gap-2">
           <span className="t-footnote w-12 text-white/60">{copy.filterSpeaker}</span>
           <button type="button" onClick={() => setSpeaker('all')} aria-pressed={speaker === 'all'} className={chipClass(speaker === 'all')}>
@@ -117,6 +134,9 @@ export default function DebateLibrary({ locale, items }: Props) {
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="rounded-full border border-violet-400/30 bg-violet-400/10 px-2 py-0.5 text-[11px] text-violet-200">{item.year}</span>
                   <span className="rounded-full border border-white/15 bg-white/5 px-2 py-0.5 text-[11px] text-white/70">{item.speaker}</span>
+                  {item.excerpt && (
+                    <span className="rounded-full border border-amber-300/30 bg-amber-300/10 px-2 py-0.5 text-[11px] text-amber-100">{copy.excerptBadge}</span>
+                  )}
                   <span className="min-w-0 truncate t-footnote text-white/60">{item.event}</span>
                   <span className="ml-auto shrink-0 t-footnote text-white/45">{copy.minutes(item.duration)}</span>
                 </div>

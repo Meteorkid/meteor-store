@@ -58,6 +58,8 @@ export const DebateTranscriptSchema = z.object({
   team: LocalizedTextSchema.optional(),
   speaker: LocalizedTextSchema,
   duration: z.string().trim().regex(/^\d{1,2}:\d{2}$/),
+  /** 综艺或名场面只收了其中一段，页面上要明确标注“节选” */
+  excerpt: z.boolean().optional(),
   videoUrl: z.string().trim().url(),
   videoLabel: z.string().trim().min(1).max(80),
   summary: z.string().trim().min(1).max(500),
@@ -90,4 +92,11 @@ export function debateTitle(entry: DebateTranscript, locale: 'zh' | 'en'): strin
 
 export function debateSummary(entry: DebateTranscript, locale: 'zh' | 'en'): string {
   return locale === 'en' ? entry.summaryEn : entry.summary;
+}
+
+/** 用中文赛事名判断栏目系列，避免英文页因本地化后的赛事名不同而漏筛。 */
+export function debateSeries(entry: DebateTranscript): 'xin' | 'qipa' | null {
+  if (entry.event.zh.includes('新国辩') || entry.event.zh.includes('国际华语辩论邀请赛')) return 'xin';
+  if (entry.event.zh.includes('奇葩说')) return 'qipa';
+  return null;
 }
