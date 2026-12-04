@@ -12,6 +12,39 @@ export type DirectSeriesDefinition = {
 
 export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
   {
+    "id": "luoxiaohei-tv-2011",
+    "title": {
+      "zh": "罗小黑战记",
+      "en": "The Legend of Luo Xiaohei"
+    },
+    "posterUrl": "/tv/posters/direct-luoxiaohei-tv-2011.webp",
+    "year": 2011,
+    "genres": [
+      {
+        "zh": "动画",
+        "en": "Animation"
+      },
+      {
+        "zh": "奇幻",
+        "en": "Fantasy"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 16,
+        "sourceOrigin": "https://c1.ddbbffcdn.com"
+      },
+      {
+        "number": 26,
+        "sourceOrigin": "https://c1.ddbbffcdn.com"
+      },
+      {
+        "number": 45,
+        "sourceOrigin": "https://v.fengbao14.com"
+      }
+    ]
+  },
+  {
     "id": "97dytt-32532",
     "title": {
       "zh": "黄河英雄",
