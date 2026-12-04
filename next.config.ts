@@ -160,6 +160,16 @@ const nextConfig: NextConfig = {
     const redirects = [
       { source: '/playground', destination: '/products', permanent: true },
       { source: '/:locale(zh|en)/playground', destination: '/:locale/products', permanent: true },
+      {
+        source: '/:locale(zh|en)/study/debate/2023-love-necessity-pro',
+        destination: '/:locale/study/debate/2023-love-necessity',
+        permanent: true,
+      },
+      {
+        source: '/:locale(zh|en)/study/debate/2023-love-necessity-con',
+        destination: '/:locale/study/debate/2023-love-necessity',
+        permanent: true,
+      },
     ];
     for (const [slug, id] of Object.entries(slugs)) {
       redirects.push({
