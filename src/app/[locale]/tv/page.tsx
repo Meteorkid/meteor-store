@@ -9,9 +9,8 @@ import { loadDirectMovies } from '@/lib/tv-direct-movies';
 import { loadDirectSeries } from '@/lib/tv-direct-series';
 import { loadPreviewSource, previewItems } from '@/lib/tv-preview';
 import { canAccessTv, getTvPageSession } from '@/lib/tv-access';
-import { buildLoginHref } from '@/lib/login-return';
+import { buildLocalizedLoginHref } from '@/lib/login-return';
 import { notFoundTitle } from '@/lib/seo';
-import { Link } from '@/i18n/navigation';
 
 export const dynamic = 'force-dynamic';
 
@@ -67,8 +66,8 @@ export default async function MeteorTvPage({ params }: { params: Promise<{ local
             {gateCopy.features.map(feature => <li key={feature} className="rounded-full border border-white/10 px-2.5 py-1">{feature}</li>)}
           </ul>
           <div className="mt-6 flex flex-col items-center gap-3">
-            <Link href={buildLoginHref('/tv')} className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-white px-6 text-sm font-semibold text-black transition-colors hover:bg-gray-200">{gateCopy.login}</Link>
-            <Link href="/" className="inline-flex min-h-10 items-center text-xs text-white/50 underline underline-offset-4 hover:text-white/80">{gateCopy.back}</Link>
+            <a href={buildLocalizedLoginHref('/tv', locale)} className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-white px-6 text-sm font-semibold text-black transition-colors hover:bg-gray-200">{gateCopy.login}</a>
+            <a href={`/${locale}`} className="inline-flex min-h-10 items-center text-xs text-white/50 underline underline-offset-4 hover:text-white/80">{gateCopy.back}</a>
           </div>
         </div>
       </div>

@@ -92,6 +92,16 @@ export default function AuthForm({
   const [captchaAttempt, setCaptchaAttempt] = useState(0);
   const { login, register, resendVerification, verifyMfa, user } = useAuth();
   const router = useRouter();
+  const isTv = next === '/tv';
+  const tvHref = `/${locale}/tv`;
+  const continueAfterLogin = () => {
+    if (isTv) {
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- 电视页需要新文档响应上的 iframe 策略。
+      window.location.assign(tvHref);
+    } else {
+      router.push(next);
+    }
+  };
 
   const handleCaptchaVerify = useCallback((data: { token: string }) => {
     setCaptcha(data.token ? data : null);
@@ -127,21 +137,22 @@ export default function AuthForm({
     setPendingMfa(null);
     setMfaCode('');
     setPassword('');
-    router.push(next);
+    continueAfterLogin();
   };
 
   if (user) {
+    const ContinueLink = isTv ? 'a' : Link;
     return (
       <div className="w-full max-w-sm text-center">
         <span className="mb-4 inline-block text-4xl">👋</span>
         <p className="mb-2 text-lg font-semibold">{t('loggedInAs', { name: user.name || user.email })}</p>
         <p className="mb-6 text-sm text-gray-400">{t('loggedInHint')}</p>
-        <Link
-          href={next}
+        <ContinueLink
+          href={isTv ? tvHref : next}
           className="inline-block rounded-xl bg-violet-600 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-violet-500"
         >
           {appName ? t('continueApp', { name: appName }) : t(next === '/' ? 'backHome' : 'continue')}
-        </Link>
+        </ContinueLink>
       </div>
     );
   }
@@ -298,11 +309,10 @@ export default function AuthForm({
         setCaptchaAttempt(attempt => attempt + 1);
       }
     } else {
-      router.push(next);
+      continueAfterLogin();
     }
   };
 
-  const isTv = next === '/tv';
   const inputClass = isTv
     ? 'w-full rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4 text-lg text-white placeholder-gray-600 outline-none transition-colors focus:border-violet-500/50'
     : 'w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder-gray-600 outline-none transition-colors focus:border-violet-500/50';

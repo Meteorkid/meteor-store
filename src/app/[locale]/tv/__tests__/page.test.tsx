@@ -23,7 +23,6 @@ vi.mock('@/lib/tv-direct-movies', () => ({
   loadDirectMovies: vi.fn(),
 }));
 vi.mock('@/lib/tv-direct-series', () => ({ loadDirectSeries: vi.fn() }));
-vi.mock('@/i18n/navigation', () => ({ Link: 'a' }));
 vi.mock('@/components/tv/MeteorTv', () => ({
   default: ({ directFilms, directSeries }: {
     directFilms: { previewUrl: string }[];
@@ -43,6 +42,7 @@ describe('Meteor TV direct film authorization', () => {
     const html = renderToStaticMarkup(await MeteorTvPage({ params }));
 
     expect(html).toContain('登录');
+    expect(html).toContain('href="/zh/login?next=%2Ftv"');
     expect(loadDirectMovies).not.toHaveBeenCalled();
     expect(loadDirectSeries).not.toHaveBeenCalled();
   });

@@ -106,10 +106,12 @@ export default function AdminNav({ counts }: { counts?: AdminBadgeCounts }) {
           <ul className="mt-2 space-y-0.5">
             {group.items.map((item) => {
               const active = isActive(item.href);
+              // 进入电视页时重新加载文档，浏览器才能采用电视页的播放器策略。
+              const ItemLink = item.href === '/tv' ? 'a' : Link;
               return (
                 <li key={item.href}>
-                  <Link
-                    href={item.href}
+                  <ItemLink
+                    href={item.href === '/tv' ? `/${locale}/tv` : item.href}
                     aria-current={active ? 'page' : undefined}
                     onClick={() => setOpen(false)}
                     className={`flex min-h-11 items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors ${
@@ -124,7 +126,7 @@ export default function AdminNav({ counts }: { counts?: AdminBadgeCounts }) {
                         {item.badge}
                       </span>
                     )}
-                  </Link>
+                  </ItemLink>
                 </li>
               );
             })}
