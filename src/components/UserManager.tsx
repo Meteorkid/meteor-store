@@ -36,6 +36,7 @@ type UserWrite =
 
 const formInput = 'min-h-11 w-full min-w-0 rounded-xl border border-white/15 bg-background px-3 py-2 text-base text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300 sm:text-sm';
 const actionButton = 'min-h-11 rounded-lg border border-white/15 px-3 py-2 text-sm text-white transition-colors hover:bg-white/[0.06] disabled:opacity-50';
+const rowActionButton = 'rounded-lg border border-white/15 px-3 py-1.5 text-xs text-white transition-colors hover:bg-white/[0.06] disabled:opacity-50';
 const submitButton = 'min-h-11 rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-violet-500 disabled:opacity-50';
 
 async function postUserWrite<T>(ownerId: string, input: UserWrite, fallback: string): Promise<T> {
@@ -653,7 +654,7 @@ function UserRow({
             aria-expanded={membershipOpen}
             aria-controls={`membership-gift-${user.id}`}
             disabled={membershipBusy}
-            className={actionButton}
+            className={rowActionButton}
             onClick={() => { setMembershipOpen((value) => !value); setMembershipError(''); }}
           >
             {t('giftMembership')}
@@ -669,7 +670,7 @@ function UserRow({
               onNotice(t('revoked', { version: data.tokenVersion ?? '' }));
             });
           }}
-          className="rounded-lg border border-white/15 px-3 py-1.5 text-xs text-white transition-colors hover:bg-white/[0.06] disabled:opacity-50"
+          className={rowActionButton}
         >
           {t('actionRevoke')}
         </button>
