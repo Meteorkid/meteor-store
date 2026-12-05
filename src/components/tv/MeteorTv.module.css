@@ -1611,33 +1611,6 @@
   line-height: 1.08;
 }
 
-.playerTools {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 14px;
-}
-
-.playerTool {
-  min-height: 34px;
-  padding: 0 14px;
-  border: 1px solid rgb(255 255 255 / .16);
-  border-radius: 999px;
-  background: rgb(255 255 255 / .09);
-  color: rgb(255 255 255 / .92);
-  font: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: -.005em;
-  cursor: pointer;
-  pointer-events: auto;
-}
-
-.playerTool[aria-pressed="true"] {
-  background: #fff;
-  color: #000;
-}
-
 .playerSpeedBadge {
   position: absolute;
   bottom: clamp(210px, 28vh, 300px);
@@ -1682,16 +1655,6 @@
   pointer-events: none;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .playerTool:hover {
-    background: rgb(255 255 255 / .2);
-  }
-
-  .playerTool[aria-pressed="true"]:hover {
-    background: #fff;
-  }
-}
-
 .playerTop {
   position: absolute;
   top: 0;
@@ -1733,6 +1696,7 @@
   flex-direction: column;
   justify-content: space-between;
   padding: clamp(28px, 4vw, 56px);
+  padding-bottom: clamp(10px, 1.2vw, 16px);
   background: linear-gradient(180deg, rgb(0 0 0 / .62) 0%, rgb(0 0 0 / 0) 22%, rgb(0 0 0 / 0) 62%, rgb(0 0 0 / .78) 100%);
   opacity: 0;
   pointer-events: none;
@@ -2838,7 +2802,7 @@
   }
 
   .playerChrome {
-    padding: calc(16px + env(safe-area-inset-top)) 18px calc(16px + env(safe-area-inset-bottom));
+    padding: calc(16px + env(safe-area-inset-top)) 18px calc(8px + env(safe-area-inset-bottom));
   }
 
   .playerChromeTop {
@@ -3017,7 +2981,7 @@
   }
 
   .playerChrome {
-    padding: calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));
+    padding: calc(12px + env(safe-area-inset-top)) 12px calc(6px + env(safe-area-inset-bottom));
   }
 
   .playerChromeTop strong {
@@ -3026,17 +2990,6 @@
 
   .playerChromeTop span {
     font-size: 11px;
-  }
-
-  .playerTools {
-    gap: 6px;
-    margin-top: 10px;
-  }
-
-  .playerTool {
-    min-height: 32px;
-    padding: 0 10px;
-    font-size: 12px;
   }
 
   .playerAudioCopy strong {
@@ -3059,7 +3012,7 @@
     font-size: 13px;
   }
 
-  .playerSeekButton,
+  .playerUtilityAction,
   .playerFullscreenButton {
     flex: 1 1 0;
   }
@@ -3114,9 +3067,14 @@
   cursor: pointer;
 }
 
-.playerSeekButton {
-  touch-action: none;
-  user-select: none;
+.playerUtilityAction {
+  white-space: nowrap;
+}
+
+.playerAction[aria-pressed="true"] {
+  border-color: #fff;
+  background: #fff;
+  color: #000;
 }
 
 .playerAction:focus-visible,
@@ -4234,7 +4192,7 @@
     font-size: 13px;
   }
 
-  .playerSeekButton {
+  .playerUtilityAction {
     flex: 1 1 0;
   }
 }

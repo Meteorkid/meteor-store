@@ -54,7 +54,6 @@ import {
   type PlayerTap,
   type PlayerVolumePreview,
 } from './player-gestures';
-import SeekButton from './SeekButton';
 import LiveChannelDialog from './LiveChannelDialog';
 import styles from './MeteorTv.module.css';
 
@@ -77,6 +76,7 @@ type PlayerGestureStart = {
 };
 type PlayerTapWithPointer = PlayerTap & { pointerType: string };
 type PlayerHoldStart = { pointerId: number; x: number; y: number };
+const PLAYBACK_RATES = [1, 1.25, 1.5, 2] as const;
 /** 触屏设备一律用站内全屏，避免浏览器把下滑手势当成退出原生全屏。 */
 function shouldUseCssFullscreen(): boolean {
   if (typeof window === 'undefined') return false;
@@ -578,6 +578,8 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
   const volumeHintedRef = useRef(false);
   const [speedBoost, setSpeedBoost] = useState(false);
   const [videoZoom, setVideoZoom] = useState(1);
+  const playbackRateRef = useRef(1);
+  const [playbackRate, setPlaybackRate] = useState(1);
   const [audioOnly, setAudioOnly] = useState(false);
   const [miniMode, setMiniMode] = useState(false);
   const [floatingMini, setFloatingMini] = useState(false);
@@ -1297,7 +1299,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     if (!boostActiveRef.current) return;
     boostActiveRef.current = false;
     setSpeedBoost(false);
-    if (videoRef.current) videoRef.current.playbackRate = boostRateRef.current || 1;
+    if (videoRef.current) videoRef.current.playbackRate = playbackRateRef.current;
   };
 
   const applyVideoZoom = (value: number) => {
@@ -1306,11 +1308,20 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     setVideoZoom(next);
   };
 
-  const cycleVideoZoom = () => {
-    const current = videoZoomRef.current;
-    const next = current < 1.25 ? 1.5 : current < 1.75 ? 2 : 1;
-    applyVideoZoom(next);
-    flashPlayerHint(next === 1 ? '画面已恢复原始大小' : `画面放大 ${next}×`);
+  const applyPlaybackRate = (rate: number) => {
+    playbackRateRef.current = rate;
+    setPlaybackRate(rate);
+    if (boostActiveRef.current) boostRateRef.current = rate;
+    else if (videoRef.current) videoRef.current.playbackRate = rate;
+  };
+
+  const cyclePlaybackRate = () => {
+    const currentIndex = PLAYBACK_RATES.indexOf(playbackRateRef.current as typeof PLAYBACK_RATES[number]);
+    const next = PLAYBACK_RATES[(currentIndex + 1) % PLAYBACK_RATES.length] ?? 1;
+    applyPlaybackRate(next);
+    flashPlayerHint(locale === 'zh'
+      ? `倍速 ${next === 1 ? '1.0' : next}×`
+      : `Speed ${next === 1 ? '1.0' : next}×`);
   };
 
   const toggleAudioOnly = () => {
@@ -1389,8 +1400,8 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
       const gesture = gestureStartRef.current;
       const video = videoRef.current;
       if (!gesture || gesture.pointerId !== pointerId || !video || video.paused || pinchRef.current) return;
-      boostRateRef.current = video.playbackRate || 1;
-      video.playbackRate = Math.max(2, boostRateRef.current);
+      boostRateRef.current = video.playbackRate || playbackRateRef.current;
+      video.playbackRate = Math.max(2, playbackRateRef.current);
       boostActiveRef.current = true;
       setSpeedBoost(true);
       lastTapRef.current = null;
@@ -2120,6 +2131,9 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     }
     nativeFullscreenRef.current = false;
     setFullscreen(false);
+    boostActiveRef.current = false;
+    playbackRateRef.current = 1;
+    setPlaybackRate(1);
     setGestureNotice(null);
     gestureStartRef.current = null;
     lastTapRef.current = null;
@@ -3642,6 +3656,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
             onTimeUpdate={handleTimeUpdate}
             onLoadedMetadata={event => {
               event.currentTarget.volume = volume.current;
+              event.currentTarget.playbackRate = playbackRateRef.current;
               handleLoadedMetadata(event);
             }}
             onDurationChange={event => setRuntime(event.currentTarget.duration || 0)}
@@ -3691,24 +3706,6 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                 ) : (
                   <span>{playingFilm.year} · {playingFilm.originalTitle}</span>
                 )}
-                <div className={styles.playerTools}>
-                  <button
-                    type="button"
-                    className={styles.playerTool}
-                    aria-pressed={audioOnly}
-                    onClick={toggleAudioOnly}
-                  >
-                    {audioOnly
-                      ? (locale === 'zh' ? '显示画面' : 'Show video')
-                      : (locale === 'zh' ? '只听音频' : 'Audio only')}
-                  </button>
-                  <button type="button" className={styles.playerTool} onClick={() => void toggleMiniPlayer()}>
-                    {locale === 'zh' ? '小窗' : 'Mini player'}
-                  </button>
-                  <button type="button" className={styles.playerTool} onClick={cycleVideoZoom}>
-                    {locale === 'zh' ? '缩放' : 'Zoom'} {videoZoom.toFixed(1)}×
-                  </button>
-                </div>
               </div>
               <button
                 type="button"
@@ -3772,16 +3769,30 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
               />
               <span className={styles.playerClock}>{Number.isFinite(runtime) && runtime > 0 ? formatClock(runtime) : '--:--'}</span>
               <span className={styles.playerBarBreak} aria-hidden="true" />
-              <SeekButton key={playingFilm.id + '-back'} direction={-1}
-                className={`${styles.playerAction} ${styles.playerSeekButton}`}
-                disabled={!Number.isFinite(runtime) || runtime <= 0}
-                label={locale === 'zh' ? '后退 15 秒' : 'Back 15 seconds'} onSeek={seekBy}
-              />
-              <SeekButton key={playingFilm.id + '-forward'} direction={1}
-                className={`${styles.playerAction} ${styles.playerSeekButton}`}
-                disabled={!Number.isFinite(runtime) || runtime <= 0}
-                label={locale === 'zh' ? '前进 15 秒' : 'Forward 15 seconds'} onSeek={seekBy}
-              />
+              <button
+                type="button"
+                className={`${styles.playerAction} ${styles.playerUtilityAction}`}
+                aria-pressed={audioOnly}
+                onClick={toggleAudioOnly}
+              >
+                {audioOnly
+                  ? (locale === 'zh' ? '显示画面' : 'Show video')
+                  : (locale === 'zh' ? '只听音频' : 'Audio only')}
+              </button>
+              <button
+                type="button"
+                className={`${styles.playerAction} ${styles.playerUtilityAction}`}
+                onClick={() => void toggleMiniPlayer()}
+              >
+                {locale === 'zh' ? '小窗' : 'Mini player'}
+              </button>
+              <button
+                type="button"
+                className={`${styles.playerAction} ${styles.playerUtilityAction}`}
+                onClick={cyclePlaybackRate}
+              >
+                {locale === 'zh' ? '倍速' : 'Speed'} {playbackRate === 1 ? '1.0' : playbackRate}×
+              </button>
               {playingPreview?.sources && playingPreview.sources.length > 1 && (
                 <select
                   className={styles.playerAction}
@@ -3816,7 +3827,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                   ))}
                 </select>
               )}
-              <button type="button" className={`${styles.playerAction} ${styles.playerFullscreenButton}`} onClick={() => void toggleFullscreen()}>
+              <button type="button" className={`${styles.playerAction} ${styles.playerUtilityAction} ${styles.playerFullscreenButton}`} onClick={() => void toggleFullscreen()}>
                 {fullscreen ? (locale === 'zh' ? '退出全屏' : 'Exit fullscreen') : (locale === 'zh' ? '全屏' : 'Fullscreen')}
               </button>
             </div>
