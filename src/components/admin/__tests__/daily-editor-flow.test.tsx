@@ -2,7 +2,7 @@ import { isValidElement, type ReactElement } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { DailyEdition } from '@/lib/daily/types';
 const hooks=vi.hoisted(()=>({states:[] as unknown[],index:0}));
-vi.mock('react',async original=>({...await original<typeof import('react')>(),useState:(initial:unknown)=>{const i=hooks.index++;if(!(i in hooks.states))hooks.states[i]=typeof initial==='function'?initial():initial;return [hooks.states[i],(next:unknown)=>{hooks.states[i]=typeof next==='function'?next(hooks.states[i]):next;}];},useRef:()=>({current:null}),useEffect:vi.fn()}));
+vi.mock('react',async original=>({...await original<typeof import('react')>(),useState:(initial:unknown)=>{const i=hooks.index++;if(!(i in hooks.states))hooks.states[i]=typeof initial==='function'?initial():initial;return [hooks.states[i],(next:unknown)=>{hooks.states[i]=typeof next==='function'?next(hooks.states[i]):next;}];},useRef:()=>({current:null}),useEffect:vi.fn(),useCallback:(fn:unknown)=>fn,useSyncExternalStore:(_subscribe:unknown,getSnapshot:()=>unknown)=>getSnapshot()}));
 vi.mock('next-intl',()=>({useLocale:()=> 'zh'}));
 import DailyManager from '../DailyManager';
 const edition={id:'2026-10-31:english',date:'2026-10-31',channel:'english',status:'draft',title:'原始标题',summary:'摘要',updatedAt:'2026-10-31T00:00:00Z',content:{kind:'english',vocabulary:[{term:'test',meaning:'测试',example:'A test.',translation:'测试。'}],passage:'A local test.',questions:[{question:'What?',options:['Test','Other'],answerIndex:0,explanation:'Test.'}]}} as DailyEdition;

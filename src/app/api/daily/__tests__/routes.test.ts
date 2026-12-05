@@ -305,7 +305,7 @@ describe('日刊cron API', () => {
       { channel: 'english', status: 'published' }, { channel: 'papers', status: 'published' }, { channel: 'ai', status: 'published' }, { channel: 'events', status: 'empty' },
       ...['open-source', 'competitions', 'internships'].map(channel => ({ channel, status: 'empty' })),
     ] });
-    expect(mocks.generateDailyEditions).toHaveBeenCalledWith(TODAY);
+    expect(mocks.generateDailyEditions).toHaveBeenCalledWith(TODAY, undefined, undefined, ['english']);
     expect(mocks.freezeDailyReminder).not.toHaveBeenCalled();
     expect(mocks.revalidatePath).toHaveBeenCalledWith('/[locale]/daily', 'page');
   });
