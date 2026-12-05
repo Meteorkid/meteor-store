@@ -32,6 +32,7 @@ The reading interface for one debate. The top carries the motion, tournament, si
 Three reading aids sit alongside the text:
 
 - **Word lookup**: select any word in the English text to see its UK and US phonetics, two contextual meanings and an English definition; sign in to save it to your vocabulary.
+- **Bring your own model**: open **Model settings** at the bottom of the lookup panel and enter your own API key (DeepSeek, OpenAI, Moonshot, Zhipu, SiliconFlow, or OpenRouter). The key stays in this browser, is never written to the site database, and does not spend the site owner’s DeepSeek quota.
 - **Timecodes**: the timecode at the start of a section jumps back to that moment in the source video, so you can check tone and audience reaction.
 - **Lines and notes**: the quoted lines are continuous passages from the transcript, and the notes explain allusions, terms and difficult phrasing.
 

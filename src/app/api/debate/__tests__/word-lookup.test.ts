@@ -46,6 +46,12 @@ describe('/api/debate/word-lookup', () => {
     expect(mock.limit).toHaveBeenCalledWith('debate-word:test-ip', 30, 60_000, { fallback: 'memory', failClosed: true });
   });
 
+  it('把用户模型配置原样交给服务，路由层不读取站点密钥', async () => {
+    const ai = { provider: 'deepseek', model: 'deepseek-flash', apiKey: 'sk-user-owned-key' };
+    await POST(request({ ...input, ai }));
+    expect(mock.lookup).toHaveBeenCalledWith({ ...input, ai });
+  });
+
   it('跨站 403 且不调用服务或预算', async () => {
     const response = await POST(request(input, { Origin: 'https://evil.example.com' }));
     expect(response.status).toBe(403);
@@ -71,6 +77,9 @@ describe('/api/debate/word-lookup', () => {
     { ...input, word: 'two words' },
     { ...input, word: '2020' },
     { ...input, slug: '../private' },
+    { ...input, ai: { provider: 'unknown', model: 'x', apiKey: 'sk-12345678' } },
+    { ...input, ai: { provider: 'deepseek', model: 'deepseek-flash', apiKey: 'short' } },
+    { ...input, ai: { provider: 'deepseek', model: 'deepseek-flash', apiKey: 'sk-12345678', baseUrl: 'https://evil.example.com' } },
     { ...input, extra: true },
   ])('strict 协议拒绝非法请求 %j', async payload => {
     const response = await POST(request(payload));
@@ -104,6 +113,7 @@ describe('/api/debate/word-lookup', () => {
 
   it.each([
     ['invalid', 400], ['not_found', 404], ['rate_limited', 429], ['unavailable', 503], ['timeout', 504],
+    ['config_required', 400], ['auth', 401], ['provider_error', 400],
   ] as const)('服务错误 %s 映射为 %s', async (code, status) => {
     mock.lookup.mockRejectedValueOnce(new WordLookupError(code, code === 'rate_limited' ? 2 : undefined));
     const response = await POST(request());

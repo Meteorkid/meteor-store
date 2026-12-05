@@ -47,7 +47,7 @@ describe('辩论查词服务', () => {
     const result = await lookupDebateWord({ slug: '2014-civil-violence', segmentIndex: 0, word: 'swapping' });
     expect(result.saveToken).toBe('signed.receipt');
     expect(mock.meaning).toHaveBeenCalledWith(
-      expect.stringContaining('"debate"'), 'swapping', expect.stringContaining('swapping'),
+      expect.stringContaining('"debate"'), 'swapping', expect.stringContaining('swapping'), undefined,
     );
     expect(mock.receipt).toHaveBeenCalledWith(expect.objectContaining({
       word: 'swapping', source: 'ai', sentence: expect.stringContaining('swapping'),

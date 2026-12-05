@@ -71,7 +71,7 @@ describe('lookupListeningWord', () => {
     mock.meaning.mockResolvedValue({ source: 'ai', entry: { word: 'popular', lemma: 'popular', partOfSpeech: 'adj.', meaningZh: '受欢迎的', usageZh: '' } });
     const result = await lookupListeningWord({ slug: 'test-01-part-1', sentenceIndex: 2, word: 'Popular' });
     expect(result).toMatchObject({ source: 'ai', entry: { word: 'popular', meaningZh: '受欢迎的' } });
-    expect(mock.meaning).toHaveBeenCalledWith(JSON.stringify(['listening', 'popular', part1.transcript[2].text]), 'popular', part1.transcript[2].text);
+    expect(mock.meaning).toHaveBeenCalledWith(JSON.stringify(['listening', 'popular', part1.transcript[2].text]), 'popular', part1.transcript[2].text, undefined);
     expect(verifyVocabularyReceipt(result.saveToken!)?.snapshot).toMatchObject({ word: 'popular', listeningSlug: 'test-01-part-1', sentenceIndex: 2 });
   });
 

@@ -40,11 +40,11 @@ export async function lookupListeningWord(input: unknown): Promise<WordLookupRes
     if (result.success) {
       return addSaveReceipt(await requestLessonEnrichmentCached(
         JSON.stringify(['listening-lesson', request.word, sentence, result.data.entry.meaningZh]),
-        request.word, sentence, result.data.entry,
+        request.word, sentence, result.data.entry, request.ai,
       ));
     }
   }
   return addSaveReceipt(await requestMeaningCached(
-    JSON.stringify(['listening', request.word, sentence]), request.word, sentence,
+    JSON.stringify(['listening', request.word, sentence]), request.word, sentence, request.ai,
   ));
 }

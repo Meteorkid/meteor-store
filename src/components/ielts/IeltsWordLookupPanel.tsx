@@ -4,6 +4,9 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from
 import { createPortal } from 'react-dom';
 import { WordLookupResultSchema, type WordLookupResult } from '@/lib/ielts/word-lookup';
 import VocabularySaveAction from '@/components/study/VocabularySaveAction';
+import type { WordLookupAiConfig } from '@/lib/ielts/word-lookup-config';
+import { readWordLookupConfig } from '@/lib/ielts/word-lookup-config-storage';
+import WordLookupSettings from './WordLookupSettings';
 import styles from './IeltsWordLookupPanel.module.css';
 
 /** 被点词来自哪里：雅思写作对照句、听力原文，或辩论文稿的某一段。 */
@@ -20,7 +23,8 @@ interface Props {
   onClose: () => void;
 }
 
-type LookupError = 'invalid' | 'not_found' | 'rate_limited' | 'unavailable' | 'timeout';
+type LookupError = 'invalid' | 'not_found' | 'rate_limited' | 'unavailable' | 'timeout'
+  | 'config_required' | 'auth' | 'provider_error';
 type LookupState = { key: string } & ({ status: 'success'; result: WordLookupResult } | { status: 'error'; error: LookupError });
 type SpeechStatus = 'speaking' | 'done' | 'unsupported' | 'no_voice' | 'error';
 const REQUEST_TIMEOUT_MS = 12_500;
@@ -29,13 +33,18 @@ const copy = {
     title: '词语释义', close: '关闭词语释义', loading: '正在查询当前句中的意思…', retry: '重试 / Retry',
     pronunciation: '发音', uk: '英', us: '美', lemma: '原形', partOfSpeech: '词性',
     meaning: '语境义', definition: '英文释义', usage: '用法',
-    lesson: '本文词汇', ai: 'AI 语境释义', speak: '朗读 / Listen',
+    lesson: '本文词汇', ai: 'AI 语境释义', speak: '朗读 / Listen', settings: '模型设置',
+    openSettings: '配置自己的模型', fixSettings: '检查模型设置', completeWithKey: '配置自己的 API Key，补全音标和英文释义',
+    incomplete: '模型未返回完整信息，打开模型设置',
     errors: {
       invalid: '这个词暂时无法查询，请重新点选正文中的英文词。',
       not_found: '当前内容暂不可查词，仍可阅读已有的学习笔记。',
       rate_limited: '查询较频繁，请稍后重试。',
       unavailable: '释义暂时不可用，请稍后重试。',
       timeout: '查询超时，请重试。',
+      config_required: '请先配置自己的 API Key 和模型，再查词。',
+      auth: 'API Key 无效、已过期或余额不足，请检查模型设置。',
+      provider_error: '模型名或接口不兼容，请检查模型设置。',
     },
     speech: {
       speaking: '正在朗读…', done: '朗读结束', unsupported: '当前浏览器不支持朗读。',
@@ -47,13 +56,18 @@ const copy = {
     title: 'Word meaning', close: 'Close word meaning', loading: 'Looking up the meaning in this sentence…', retry: 'Retry',
     pronunciation: 'Pronunciation', uk: 'UK', us: 'US', lemma: 'Base form',
     partOfSpeech: 'Part of speech', meaning: 'Contextual meanings', definition: 'English definition', usage: 'Usage',
-    lesson: 'Lesson vocabulary', ai: 'AI contextual meaning', speak: 'Read aloud',
+    lesson: 'Lesson vocabulary', ai: 'AI contextual meaning', speak: 'Read aloud', settings: 'Model settings',
+    openSettings: 'Set up your own model', fixSettings: 'Check model settings', completeWithKey: 'Add your own API key to complete phonetics and the English definition',
+    incomplete: 'The model returned incomplete details. Open model settings.',
     errors: {
       invalid: 'This word cannot be looked up. Select an English word in the text again.',
       not_found: 'Word lookup is unavailable for this content. Existing study notes remain readable.',
       rate_limited: 'Too many lookups. Please try again shortly.',
       unavailable: 'Word meanings are temporarily unavailable. Please try again.',
       timeout: 'The lookup timed out. Please try again.',
+      config_required: 'Set up your own API key and model before looking up words.',
+      auth: 'The API key is invalid, expired, or out of credit. Check the model settings.',
+      provider_error: 'The model name or endpoint is incompatible. Check the model settings.',
     },
     speech: {
       speaking: 'Reading aloud…', done: 'Finished reading', unsupported: 'This browser does not support speech playback.',
@@ -73,8 +87,10 @@ function formatPhonetic(value?: string): string | null {
 
 function responseError(body: unknown, status: number): LookupError {
   const code = body && typeof body === 'object' && 'error' in body ? body.error : undefined;
-  if (code === 'invalid' || code === 'not_found' || code === 'rate_limited' || code === 'unavailable' || code === 'timeout') return code;
+  if (code === 'invalid' || code === 'not_found' || code === 'rate_limited' || code === 'unavailable' || code === 'timeout'
+    || code === 'config_required' || code === 'auth' || code === 'provider_error') return code;
   if (status === 400 || status === 403) return 'invalid';
+  if (status === 401) return 'auth';
   if (status === 404) return 'not_found';
   if (status === 429) return 'rate_limited';
   if (status === 408 || status === 504) return 'timeout';
@@ -93,14 +109,19 @@ export default function IeltsWordLookupPanel({ target, word, locale, anchor, onC
   const [attempt, setAttempt] = useState(0);
   const [lookup, setLookup] = useState<LookupState | null>(null);
   const [speech, setSpeech] = useState<{ key: string; status: SpeechStatus } | null>(null);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [aiConfig, setAiConfig] = useState<WordLookupAiConfig | null>(() => readWordLookupConfig());
   const endpoint = target.kind === 'writing'
     ? '/api/ielts/word-lookup'
     : target.kind === 'listening' ? '/api/ielts/listening/word-lookup' : '/api/debate/word-lookup';
-  const body = JSON.stringify(target.kind === 'writing'
-    ? { slug: target.slug, segmentIndex: target.segmentIndex, side: target.side, word }
-    : target.kind === 'listening'
-      ? { slug: target.slug, sentenceIndex: target.sentenceIndex, word }
-      : { slug: target.slug, segmentIndex: target.segmentIndex, word });
+  const body = JSON.stringify({
+    ...(target.kind === 'writing'
+      ? { slug: target.slug, segmentIndex: target.segmentIndex, side: target.side, word }
+      : target.kind === 'listening'
+        ? { slug: target.slug, sentenceIndex: target.sentenceIndex, word }
+        : { slug: target.slug, segmentIndex: target.segmentIndex, word }),
+    ...(aiConfig ? { ai: aiConfig } : {}),
+  });
   const returnTo = target.kind === 'writing'
     ? `/study/ielts/${target.slug}`
     : target.kind === 'listening'
@@ -213,7 +234,7 @@ export default function IeltsWordLookupPanel({ target, word, locale, anchor, onC
       closePanel();
     };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return;
+      if (event.key !== 'Escape' || settingsOpen) return;
       event.preventDefault();
       closePanel();
     };
@@ -236,7 +257,7 @@ export default function IeltsWordLookupPanel({ target, word, locale, anchor, onC
       window.removeEventListener('resize', onResize);
       window.removeEventListener('spotlight:open', onSearchOpen, true);
     };
-  }, [closePanel, positionPanel]);
+  }, [closePanel, positionPanel, settingsOpen]);
 
   function readAloud() {
     if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
@@ -287,7 +308,11 @@ export default function IeltsWordLookupPanel({ target, word, locale, anchor, onC
       {!state && <p role="status" className={styles.status}>{text.loading}</p>}
       {state?.status === 'error' && <div>
         <p role="alert" className={styles.status}>{text.errors[state.error]}</p>
-        <button type="button" className={styles.actionButton} onClick={() => { setLookup(null); setAttempt(value => value + 1); }}>{text.retry}</button>
+        <div className={styles.footerActions}>
+          <button type="button" className={styles.actionButton} onClick={() => { setLookup(null); setAttempt(value => value + 1); }}>{text.retry}</button>
+          {(state.error === 'config_required' || state.error === 'auth' || state.error === 'provider_error') &&
+            <button type="button" className={styles.actionButton} onClick={() => setSettingsOpen(true)}>{state.error === 'config_required' ? text.openSettings : text.fixSettings}</button>}
+        </div>
       </div>}
       {result && <>
         <span className={styles.source}>{text[result.source]}</span>
@@ -313,16 +338,32 @@ export default function IeltsWordLookupPanel({ target, word, locale, anchor, onC
           {result.entry.definitionEn && <div><dt>{text.definition}</dt><dd lang="en">{result.entry.definitionEn}</dd></div>}
           {result.entry.usageZh && <div><dt>{text.usage}</dt><dd lang="zh">{result.entry.usageZh}</dd></div>}
         </dl>
+        {!result.entry.phoneticUk && <button type="button" className={styles.configHint} onClick={() => setSettingsOpen(true)}>
+          {aiConfig ? text.incomplete : text.completeWithKey}
+        </button>}
         <VocabularySaveAction saveToken={result.saveToken} sourceKey={result.sourceKey} returnTo={returnTo} locale={locale} bilingual={locale === 'zh'} />
       </>}
     </div>
     <footer className={styles.footer}>
-      <button type="button" className={styles.actionButton} onClick={readAloud}>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5ZM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" /></svg>
-        {text.speak}
-      </button>
+      <div className={styles.footerActions}>
+        <button type="button" className={styles.actionButton} onClick={readAloud}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5ZM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" /></svg>
+          {text.speak}
+        </button>
+        <button type="button" className={styles.actionButton} onClick={() => setSettingsOpen(true)}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.56 1.7 1.7 0 0 0 1.88-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.14.6.7 1 1.56 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z" /></svg>
+          {text.settings}
+        </button>
+      </div>
       <p role="status" className={styles.speechStatus}>{speech?.key === requestKey ? text.speech[speech.status] : ''}</p>
     </footer>
+    {settingsOpen && <WordLookupSettings
+      locale={locale}
+      initial={aiConfig}
+      onClose={() => setSettingsOpen(false)}
+      onSaved={config => { setAiConfig(config); setLookup(null); setAttempt(value => value + 1); }}
+      onCleared={() => { setAiConfig(null); setLookup(null); setAttempt(value => value + 1); }}
+    />}
   </div>;
 
   return typeof document === 'undefined' ? panel : createPortal(panel, document.body);

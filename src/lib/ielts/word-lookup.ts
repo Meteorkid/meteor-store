@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { IeltsPairSlugSchema, type IeltsPairContent } from './types';
+import { WordLookupAiConfigSchema } from './word-lookup-config';
 
 const WORD_PATTERN = /^\p{Script=Latin}+(?:['’-]\p{Script=Latin}+)*$/u;
 export function normalizeLookupWord(word: string): string {
@@ -15,6 +16,7 @@ export const WordLookupRequestSchema = z.object({
   segmentIndex: z.number().int().min(0).max(29),
   side: z.enum(['low', 'high']),
   word: LookupWordSchema,
+  ai: WordLookupAiConfigSchema.optional(),
 }).strict();
 export type WordLookupRequest = z.infer<typeof WordLookupRequestSchema>;
 
@@ -44,7 +46,7 @@ export const WordMeaningSchema = z.object({
   meaningZh: z.string().trim().min(1).max(400).regex(/[\p{Script=Han}]/u),
   meaningZh2: optionalChinese,
   definitionEn: optionalEnglish,
-  usageZh: z.string().trim().max(800),
+  usageZh: z.string().trim().max(800).default(''),
 }).strict();
 export type WordMeaning = z.infer<typeof WordMeaningSchema>;
 export const WordLookupResultSchema = z.object({

@@ -3,6 +3,7 @@ import {
   lookupWordTokens, normalizeLookupWord,
   LookupWordSchema, type WordLookupResult,
 } from '@/lib/ielts/word-lookup';
+import { WordLookupAiConfigSchema } from '@/lib/ielts/word-lookup-config';
 import {
   ListeningLessonSlugSchema, ListeningSentenceIndexSchema, type ListeningLesson,
 } from './types';
@@ -18,6 +19,7 @@ export const ListeningWordLookupRequestSchema = z.object({
   slug: ListeningLessonSlugSchema,
   sentenceIndex: ListeningSentenceIndexSchema,
   word: LookupWordSchema,
+  ai: WordLookupAiConfigSchema.optional(),
 }).strict();
 export type ListeningWordLookupRequest = z.infer<typeof ListeningWordLookupRequestSchema>;
 

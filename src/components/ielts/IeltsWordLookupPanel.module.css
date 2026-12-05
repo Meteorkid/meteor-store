@@ -34,6 +34,8 @@
 .senses li + li { margin-top: 0.25rem; }
 .panel .status { margin-bottom: 0.75rem; color: rgb(255 255 255 / 80%); font-size: 0.875rem; line-height: 1.75; }
 .footer { margin-top: 1rem; padding-top: 0.85rem; border-top: 1px solid rgb(255 255 255 / 13%); }
+.footerActions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.configHint { display: block; width: 100%; min-height: 44px; margin-top: 0.85rem; padding: 0.6rem 0.75rem; border: 1px dashed rgb(196 181 253 / 38%); border-radius: 0.6rem; background: rgb(139 92 246 / 8%); color: #ddd6fe; font-size: 0.8125rem; line-height: 1.6; text-align: left; cursor: pointer; }
 .panel .speechStatus { margin-top: 0.5rem; color: rgb(255 255 255 / 70%); font-size: 0.8125rem; line-height: 1.6; }
 .speechStatus:empty { display: none; }
 .panel button:focus-visible { outline: 2px solid #c4b5fd; outline-offset: 3px; }
@@ -42,6 +44,7 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .closeButton:hover, .actionButton:hover { color: #fff; background: rgb(255 255 255 / 12%); }
+  .configHint:hover { border-color: rgb(196 181 253 / 70%); background: rgb(139 92 246 / 14%); }
 }
 @media (prefers-reduced-motion: reduce) {
   .panel, .panel button { transition: none; transform: none; }

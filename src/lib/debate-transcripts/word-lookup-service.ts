@@ -67,7 +67,7 @@ export async function lookupDebateWord(input: unknown): Promise<WordLookupResult
   if (!sentence) throw new WordLookupError('invalid');
 
   const result = await requestMeaningCached(
-    JSON.stringify(['debate', request.word, sentence]), request.word, sentence,
+    JSON.stringify(['debate', request.word, sentence]), request.word, sentence, request.ai,
   );
   const signed = issueVocabularyReceipt({
     ...result.entry, source: result.source,

@@ -1,15 +1,22 @@
 import { z } from 'zod';
 import { getIeltsPair } from './catalog';
-import { rateLimit } from '@/lib/rate-limit';
 import { issueVocabularyReceipt } from './vocabulary-receipt';
 import {
   findLessonWordMeaning, normalizeLookupWord, sentenceContainsWord,
   WordLookupRequestSchema, WordLookupResultSchema, WordMeaningSchema,
   type WordLookupRequest, type WordLookupResult, type WordMeaning,
 } from './word-lookup';
+import {
+  wordLookupBaseUrl, type WordLookupAiConfig,
+} from './word-lookup-config';
 
-type LookupErrorCode = 'invalid' | 'not_found' | 'rate_limited' | 'unavailable' | 'timeout';
-const errorStatus = { invalid: 400, not_found: 404, rate_limited: 429, unavailable: 503, timeout: 504 } as const;
+type LookupErrorCode =
+  | 'invalid' | 'not_found' | 'rate_limited' | 'unavailable' | 'timeout'
+  | 'config_required' | 'auth' | 'provider_error';
+const errorStatus = {
+  invalid: 400, not_found: 404, rate_limited: 429, unavailable: 503, timeout: 504,
+  config_required: 400, auth: 401, provider_error: 400,
+} as const;
 
 export class WordLookupError extends Error {
   readonly status: number;
@@ -24,8 +31,13 @@ const CACHE_TTL = 60 * 60_000;
 const cache = new Map<string, { result: WordLookupResult; expiresAt: number }>();
 const pending = new Map<string, Promise<WordLookupResult>>();
 const completionSchema = z.object({ choices: z.array(z.object({
-  finish_reason: z.literal('stop'),
-  message: z.object({ content: z.string().trim().min(1) }),
+  finish_reason: z.string().nullable().optional(),
+  message: z.object({
+    content: z.union([
+      z.string(),
+      z.array(z.object({ text: z.string().optional() })),
+    ]),
+  }),
 })).min(1) });
 
 const SYSTEM_PROMPT = `你是英文精读词典助手。根据单词和所在句子，返回这个词在本句中的读音、语境释义和英文定义。
@@ -72,6 +84,14 @@ async function readCompletion(response: Response): Promise<unknown> {
   }
 }
 
+function parseModelJson(content: string): unknown {
+  const trimmed = content.trim();
+  const withoutFence = trimmed.startsWith('```')
+    ? trimmed.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '')
+    : trimmed;
+  return JSON.parse(withoutFence) as unknown;
+}
+
 export interface MeaningReference {
   lemma?: string;
   partOfSpeech?: string;
@@ -79,70 +99,97 @@ export interface MeaningReference {
 }
 
 /**
- * 带缓存与并发合并的模型查词，写作库和听力库共用同一份日预算与并发上限。
- * 缓存只存释义；来源凭据必须由调用方在核实公开来源后再签，不能跨来源串用。
+ * 带缓存与并发合并的模型查词。写作、听力和辩论文稿共用并发上限，
+ * 但缓存按「服务商 + 模型」隔离，避免换模型后读到另一套释义。
+ *
+ * 模型凭据由用户随请求传入，服务端不再读取站点 DEEPSEEK_API_KEY。
+ * 没有配置时，纯 AI 词直接返回 config_required；课内词卡由
+ * requestLessonEnrichmentCached 回退为原词卡。
  */
 export async function requestMeaningCached(
-  key: string, word: string, sentence: string, reference?: MeaningReference,
+  key: string, word: string, sentence: string,
+  ai: WordLookupAiConfig | undefined, reference?: MeaningReference,
 ): Promise<WordLookupResult> {
-  const saved = cache.get(key);
+  if (!ai) throw new WordLookupError('config_required');
+  const scopedKey = `${key}\0${ai.provider}\0${ai.model}`;
+  const saved = cache.get(scopedKey);
   if (saved && saved.expiresAt > Date.now()) return saved.result;
-  if (saved) cache.delete(key);
-  const running = pending.get(key);
+  if (saved) cache.delete(scopedKey);
+  const running = pending.get(scopedKey);
   if (running) return running;
-  const apiKey = process.env.DEEPSEEK_API_KEY?.trim();
-  if (!apiKey) throw new WordLookupError('unavailable');
   if (pending.size >= 8) throw new WordLookupError('rate_limited', 2);
 
-  const work = requestMeaning(word, sentence, apiKey, reference).then(result => {
+  const work = requestMeaning(word, sentence, ai, reference).then(result => {
     // 只存成功结果；淘汰最早插入项，限制长期进程的内存占用。
     if (cache.size >= 512) cache.delete(cache.keys().next().value!);
-    cache.set(key, { result, expiresAt: Date.now() + CACHE_TTL });
+    cache.set(scopedKey, { result, expiresAt: Date.now() + CACHE_TTL });
     return result;
   }).catch(error => {
     if (error instanceof WordLookupError) throw error;
     throw new WordLookupError('unavailable');
-  }).finally(() => pending.delete(key));
-  pending.set(key, work);
+  }).finally(() => pending.delete(scopedKey));
+  pending.set(scopedKey, work);
   return work;
 }
 
 async function requestMeaning(
-  word: string, sentence: string, apiKey: string, reference?: MeaningReference,
+  word: string, sentence: string, ai: WordLookupAiConfig, reference?: MeaningReference,
 ): Promise<WordLookupResult> {
-  // 预算只在缓存未命中且取得并发槽后计入，同词等待者不重复消耗。
-  const budget = await rateLimit('ielts-word-model', 500, 24 * 60 * 60_000, { fallback: 'memory', failClosed: true });
-  if (budget.limited) {
-    throw new WordLookupError('rate_limited', Math.max(1, Math.ceil((budget.resetAt - Date.now()) / 1000)));
-  }
+  const apiKey = ai.apiKey.trim();
+  const url = `${wordLookupBaseUrl(ai.provider)}/chat/completions`;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 12_000);
+
+  const callProvider = (jsonMode: boolean) => fetch(url, {
+    method: 'POST', signal: controller.signal,
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
+    body: JSON.stringify({
+      model: ai.model,
+      ...(ai.provider === 'deepseek' ? { thinking: { type: 'disabled' } } : {}),
+      ...(ai.provider === 'openai' ? { max_completion_tokens: 900 } : { max_tokens: 900 }),
+      ...(jsonMode ? { response_format: { type: 'json_object' } } : {}),
+      messages: [
+        { role: 'system', content: SYSTEM_PROMPT },
+        { role: 'user', content: JSON.stringify(reference ? { word, sentence, reference } : { word, sentence }) },
+      ],
+    }),
+  });
+
   try {
-    const response = await fetch('https://api.deepseek.com/chat/completions', {
-      method: 'POST', signal: controller.signal,
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-      body: JSON.stringify({
-        model: 'deepseek-flash', thinking: { type: 'disabled' }, max_tokens: 900,
-        response_format: { type: 'json_object' },
-        messages: [
-          { role: 'system', content: SYSTEM_PROMPT },
-          { role: 'user', content: JSON.stringify(reference ? { word, sentence, reference } : { word, sentence }) },
-        ],
-      }),
-    });
-    if (!response.ok) {
+    let response = await callProvider(true);
+    // 部分 OpenAI 兼容服务不接受 response_format；仅对非 DeepSeek 服务重试一次。
+    if (response.status === 400 && ai.provider !== 'deepseek') {
       void response.body?.cancel().catch(() => undefined);
+      response = await callProvider(false);
+    }
+    if (!response.ok) {
+      const status = response.status;
+      const retryAfter = Number(response.headers.get('retry-after'));
+      void response.body?.cancel().catch(() => undefined);
+      if (status === 401 || status === 403) throw new WordLookupError('auth');
+      if (status === 429) {
+        throw new WordLookupError(
+          'rate_limited',
+          Number.isFinite(retryAfter) && retryAfter > 0 ? Math.ceil(retryAfter) : 30,
+        );
+      }
+      if (status === 400 || status === 404 || status === 422) throw new WordLookupError('provider_error');
       throw new WordLookupError('unavailable');
     }
     const completion = completionSchema.parse(await readCompletion(response));
-    const entry = WordMeaningSchema.parse(JSON.parse(completion.choices[0].message.content));
+    const rawContent = completion.choices[0].message.content;
+    const content = Array.isArray(rawContent)
+      ? rawContent.map(part => part.text ?? '').join('')
+      : rawContent;
+    const entry = WordMeaningSchema.parse(parseModelJson(content));
     if (normalizeLookupWord(entry.word) !== word) throw new WordLookupError('unavailable');
     // 四个展示字段缺一不可；教学词卡的补齐调用失败时会回退到原词卡，不受这里影响。
     if (!entry.phoneticUk || !entry.phoneticUs || !entry.meaningZh2 || !entry.definitionEn) {
       throw new WordLookupError('unavailable');
     }
     return WordLookupResultSchema.parse({ entry: { ...entry, word }, source: 'ai' });
-  } catch {
+  } catch (error) {
+    if (error instanceof WordLookupError) throw error;
     throw new WordLookupError(controller.signal.aborted ? 'timeout' : 'unavailable');
   } finally {
     clearTimeout(timer);
@@ -156,9 +203,10 @@ async function requestMeaning(
  */
 export async function requestLessonEnrichmentCached(
   key: string, word: string, sentence: string, base: WordMeaning,
+  ai: WordLookupAiConfig | undefined,
 ): Promise<WordLookupResult> {
   try {
-    const details = await requestMeaningCached(key, word, sentence, {
+    const details = await requestMeaningCached(key, word, sentence, ai, {
       lemma: base.lemma, partOfSpeech: base.partOfSpeech, meaningZh: base.meaningZh,
     });
     return { source: 'lesson', entry: {
@@ -204,13 +252,14 @@ export async function lookupIeltsWord(input: WordLookupRequest): Promise<WordLoo
     if (result.success) {
       return addSaveReceipt(await requestLessonEnrichmentCached(
         JSON.stringify(['writing-lesson', request.word, request.side, sentence, result.data.entry.meaningZh]),
-        request.word, sentence, result.data.entry,
+        request.word, sentence, result.data.entry, request.ai,
       ));
     }
   }
 
   const meaning = await requestMeaningCached(
     JSON.stringify(['writing', request.word, request.side, sentence]), request.word, sentence,
+    request.ai,
   );
   return addSaveReceipt(meaning);
 }

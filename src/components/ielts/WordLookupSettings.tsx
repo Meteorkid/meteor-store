@@ -1,0 +1,227 @@
+'use client';
+
+import { useEffect, useId, useRef, useState } from 'react';
+import {
+  WORD_LOOKUP_PROVIDERS, WordLookupAiConfigSchema, wordLookupDefaultModel,
+  type WordLookupAiConfig, type WordLookupProvider,
+} from '@/lib/ielts/word-lookup-config';
+import {
+  clearWordLookupConfig, saveWordLookupConfig,
+} from '@/lib/ielts/word-lookup-config-storage';
+
+interface Props {
+  locale: 'zh' | 'en';
+  initial: WordLookupAiConfig | null;
+  onClose: () => void;
+  onSaved: (config: WordLookupAiConfig) => void;
+  onCleared: () => void;
+}
+
+const copy = {
+  zh: {
+    title: '查词模型设置',
+    close: '关闭模型设置',
+    intro: '查词需要调用大模型。模型由你自己提供，不再消耗站长的 DeepSeek 额度。',
+    provider: '服务商',
+    model: '模型名',
+    modelHint: '可填写该服务商当前可用的任意模型名。',
+    apiKey: 'API Key',
+    keyPlaceholder: 'sk-...',
+    keySaved: '已保存',
+    keyKeep: '留空表示继续使用已保存的 Key；更换服务商时必须重新填写。',
+    keyHint: '在服务商控制台创建，通常以 sk- 开头；只保存在本浏览器。',
+    keyRequired: '请填写 API Key。',
+    providerKeyRequired: '更换服务商后，请填写对应服务商的新 API Key。',
+    invalid: '配置不完整或格式不正确，请检查服务商、模型名和 Key。',
+    storageFailed: '浏览器拒绝保存本地配置，请检查隐私/存储设置后重试。',
+    save: '保存并使用',
+    clear: '清除本机配置',
+    cancel: '取消',
+    security: 'Key 只保存在当前浏览器的 localStorage，不写入数据库。查词时它会随请求发到本站服务器，再由服务器调用你选择的模型；请勿在公共电脑保存。',
+  },
+  en: {
+    title: 'Lookup model settings',
+    close: 'Close model settings',
+    intro: 'Word lookup calls a language model. Bring your own model so lookups no longer spend the site owner’s DeepSeek quota.',
+    provider: 'Provider',
+    model: 'Model',
+    modelHint: 'Enter any model name currently available from this provider.',
+    apiKey: 'API key',
+    keyPlaceholder: 'sk-...',
+    keySaved: 'Saved',
+    keyKeep: 'Leave blank to keep the saved key. Changing the provider requires a new key.',
+    keyHint: 'Create one in the provider’s console, usually starting with sk-. It stays in this browser.',
+    keyRequired: 'Enter an API key.',
+    providerKeyRequired: 'Enter a new API key for the selected provider.',
+    invalid: 'The configuration is incomplete or invalid. Check the provider, model, and key.',
+    storageFailed: 'The browser refused to save the local configuration. Check privacy/storage settings and try again.',
+    save: 'Save and use',
+    clear: 'Clear this browser',
+    cancel: 'Cancel',
+    security: 'The key is stored only in this browser’s localStorage, never in the database. It is sent with lookup requests to this site’s server, which then calls your chosen model. Do not save it on a shared computer.',
+  },
+};
+
+const providerLabels: Record<WordLookupProvider, string> = {
+  deepseek: 'DeepSeek',
+  openai: 'OpenAI',
+  moonshot: 'Moonshot / Kimi',
+  zhipu: '智谱 GLM / Zhipu',
+  siliconflow: '硅基流动 / SiliconFlow',
+  openrouter: 'OpenRouter',
+};
+
+export default function WordLookupSettings({ locale, initial, onClose, onSaved, onCleared }: Props) {
+  const text = copy[locale];
+  const titleId = useId();
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const closingRef = useRef(false);
+  const [provider, setProvider] = useState<WordLookupProvider>(initial?.provider ?? 'deepseek');
+  const [model, setModel] = useState(initial?.model ?? wordLookupDefaultModel('deepseek'));
+  const [keyDraft, setKeyDraft] = useState('');
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (dialog && !dialog.open) dialog.showModal();
+    return () => {
+      closingRef.current = true;
+      if (dialog?.open) dialog.close();
+    };
+  }, []);
+
+  function requestClose() {
+    if (closingRef.current) return;
+    closingRef.current = true;
+    if (dialogRef.current?.open) dialogRef.current.close();
+    onClose();
+  }
+
+  function changeProvider(next: WordLookupProvider) {
+    setProvider(next);
+    setModel(wordLookupDefaultModel(next));
+    setError('');
+  }
+
+  function submit(event: React.FormEvent) {
+    event.preventDefault();
+    const key = keyDraft.trim() || initial?.apiKey || '';
+    if (!key) {
+      setError(text.keyRequired);
+      return;
+    }
+    if (initial && provider !== initial.provider && !keyDraft.trim()) {
+      setError(text.providerKeyRequired);
+      return;
+    }
+    const parsed = WordLookupAiConfigSchema.safeParse({ provider, model: model.trim(), apiKey: key });
+    if (!parsed.success) {
+      setError(text.invalid);
+      return;
+    }
+    try {
+      saveWordLookupConfig(parsed.data);
+    } catch {
+      setError(text.storageFailed);
+      return;
+    }
+    onSaved(parsed.data);
+    requestClose();
+  }
+
+  function clear() {
+    try {
+      clearWordLookupConfig();
+    } catch {
+      setError(text.storageFailed);
+      return;
+    }
+    onCleared();
+    requestClose();
+  }
+
+  const savedTail = initial ? initial.apiKey.slice(-4) : '';
+
+  return <dialog
+    ref={dialogRef}
+    aria-labelledby={titleId}
+    aria-modal="true"
+    className="fixed inset-0 m-auto max-h-[88vh] w-[min(92vw,30rem)] overflow-y-auto rounded-3xl border border-white/10 bg-[var(--site-modal-bg)] p-0 text-white shadow-2xl backdrop:bg-black/75 backdrop:backdrop-blur-sm"
+    onClick={event => { if (event.target === dialogRef.current) requestClose(); }}
+    onCancel={event => { event.preventDefault(); requestClose(); }}
+    onClose={() => { if (!closingRef.current) { closingRef.current = true; onClose(); } }}
+    onKeyDown={event => { if (event.key === 'Escape') event.stopPropagation(); }}
+  >
+    <div className="p-6">
+      <div className="mb-2 flex items-start justify-between gap-4">
+        <h2 id={titleId} className="t-title-3 text-white">{text.title}</h2>
+        <button
+          type="button"
+          onClick={requestClose}
+          aria-label={text.close}
+          className="-mr-2 -mt-1 rounded-lg p-2 text-white/45 transition-colors hover:bg-white/5 hover:text-white/80"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <p className="t-footnote mb-5 text-white/55">{text.intro}</p>
+
+      <form onSubmit={submit}>
+        <label className="t-footnote mb-1.5 block text-white/60" htmlFor="lookup-model-provider">{text.provider}</label>
+        <select
+          id="lookup-model-provider"
+          value={provider}
+          onChange={event => changeProvider(event.target.value as WordLookupProvider)}
+          autoFocus
+          className="mb-4 w-full rounded-xl border border-white/10 bg-black/30 px-3 py-2.5 text-base text-white outline-none focus:border-violet-400/60 sm:text-sm"
+        >
+          {(Object.keys(WORD_LOOKUP_PROVIDERS) as WordLookupProvider[]).map(id => (
+            <option key={id} value={id} className="bg-[#17171d]">{providerLabels[id]}</option>
+          ))}
+        </select>
+
+        <label className="t-footnote mb-1.5 block text-white/60" htmlFor="lookup-model-name">{text.model}</label>
+        <input
+          id="lookup-model-name"
+          value={model}
+          onChange={event => { setModel(event.target.value); setError(''); }}
+          maxLength={120}
+          autoComplete="off"
+          spellCheck={false}
+          className="w-full rounded-xl border border-white/10 bg-black/30 px-3 py-2.5 text-base text-white outline-none focus:border-violet-400/60 sm:text-sm"
+        />
+        <p className="t-footnote mt-1.5 text-white/40">{text.modelHint}</p>
+
+        <label className="t-footnote mb-1.5 mt-4 block text-white/60" htmlFor="lookup-model-key">{text.apiKey}</label>
+        <input
+          id="lookup-model-key"
+          type="password"
+          value={keyDraft}
+          onChange={event => { setKeyDraft(event.target.value); setError(''); }}
+          maxLength={300}
+          autoComplete="off"
+          spellCheck={false}
+          placeholder={initial ? `${text.keySaved} ••••${savedTail}` : text.keyPlaceholder}
+          className="w-full rounded-xl border border-white/10 bg-black/30 px-3 py-2.5 text-base text-white outline-none placeholder:text-white/30 focus:border-violet-400/60 sm:text-sm"
+        />
+        <p className="t-footnote mt-1.5 text-white/40">{initial ? text.keyKeep : text.keyHint}</p>
+
+        {error && <p role="alert" className="t-footnote mt-3 rounded-xl border border-rose-400/25 bg-rose-500/10 px-3 py-2 text-rose-200">{error}</p>}
+
+        <div className="mt-5 flex flex-wrap gap-2">
+          <button type="submit" className="rounded-full bg-violet-500 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-violet-400">
+            {text.save}
+          </button>
+          <button type="button" onClick={requestClose} className="rounded-full border border-white/10 px-4 py-2.5 text-sm text-white/70 transition-colors hover:bg-white/5 hover:text-white">
+            {text.cancel}
+          </button>
+          {initial && <button type="button" onClick={clear} className="ml-auto rounded-full px-3 py-2.5 text-sm text-rose-200/80 transition-colors hover:bg-rose-500/10 hover:text-rose-200">
+            {text.clear}
+          </button>}
+        </div>
+      </form>
+
+      <p className="t-footnote mt-4 border-t border-white/[0.07] pt-3 text-white/40">{text.security}</p>
+    </div>
+  </dialog>;
+}

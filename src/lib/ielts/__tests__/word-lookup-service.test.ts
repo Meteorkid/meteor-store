@@ -1,14 +1,19 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { curatedIeltsPairs } from '@/data/ielts';
 import type { IeltsPairRecord } from '../catalog';
+import type { WordLookupAiConfig } from '../word-lookup-config';
 import type { WordLookupRequest } from '../word-lookup';
 
-const mock = vi.hoisted(() => ({ pair: vi.fn(), limit: vi.fn(), fetch: vi.fn() }));
+const mock = vi.hoisted(() => ({ pair: vi.fn(), fetch: vi.fn() }));
 vi.mock('../catalog', () => ({ getIeltsPair: mock.pair }));
-vi.mock('@/lib/rate-limit', () => ({ rateLimit: mock.limit }));
 
 let lookup: typeof import('../word-lookup-service').lookupIeltsWord;
-const input: WordLookupRequest = { slug: 'pair-a', segmentIndex: 0, side: 'high', word: 'bank' };
+const ai: WordLookupAiConfig = {
+  provider: 'deepseek', model: 'deepseek-flash', apiKey: 'sk-user-owned-test-key',
+};
+const input: WordLookupRequest = {
+  slug: 'pair-a', segmentIndex: 0, side: 'high', word: 'bank', ai,
+};
 const entry = (word = 'bank', meaningZh = '银行') => ({
   word, lemma: word, partOfSpeech: 'noun',
   phoneticUk: '/bæŋk/', phoneticUs: '/bæŋk/',
@@ -29,14 +34,60 @@ function pair(sentence = 'The bank offers loans.'): IeltsPairRecord {
 beforeEach(async () => {
   vi.resetModules();
   vi.resetAllMocks();
-  vi.stubEnv('DEEPSEEK_API_KEY', 'test-only-key');
   vi.stubGlobal('fetch', mock.fetch);
   mock.pair.mockResolvedValue(pair());
-  mock.limit.mockResolvedValue({ limited: false, resetAt: Date.now() + 60_000 });
   mock.fetch.mockImplementation(async () => completion());
   lookup = (await import('../word-lookup-service')).lookupIeltsWord;
 });
 afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
+
+describe('用户自带模型凭据', () => {
+  it('只使用请求里的用户 Key，站点环境变量不再是凭据', async () => {
+    vi.stubEnv('DEEPSEEK_API_KEY', 'site-owner-key-must-not-be-used');
+    const result = await lookup({ ...input, word: 'Bank' });
+    expect(result).toEqual({ source: 'ai', entry: entry() });
+    const [url, init] = mock.fetch.mock.calls[0];
+    expect(url).toBe('https://api.deepseek.com/chat/completions');
+    expect(init.headers.Authorization).toBe(`Bearer ${ai.apiKey}`);
+    const request = JSON.parse(init.body);
+    expect(request).toMatchObject({
+      model: 'deepseek-flash', thinking: { type: 'disabled' }, max_tokens: 900,
+      response_format: { type: 'json_object' },
+    });
+    expect(request.messages[0].content).toContain('phoneticUk');
+    expect(request.messages[0].content).toContain('meaningZh2');
+    expect(request.messages[0].content).toContain('definitionEn');
+    expect(JSON.parse(request.messages[1].content)).toEqual({ word: 'bank', sentence: 'The bank offers loans.' });
+  });
+
+  it('没有用户配置时纯 AI 词返回 config_required，且绝不回退站点 Key', async () => {
+    vi.stubEnv('DEEPSEEK_API_KEY', 'site-owner-key-must-not-be-used');
+    await expect(lookup({ ...input, ai: undefined })).rejects.toMatchObject({ code: 'config_required', status: 400 });
+    expect(mock.fetch).not.toHaveBeenCalled();
+  });
+
+  it('OpenAI 兼容服务拒绝 response_format 时去掉它重试一次，且不发送 DeepSeek 的 thinking', async () => {
+    const openai: WordLookupAiConfig = { provider: 'openai', model: 'gpt-4.1-mini', apiKey: 'sk-openai-user-key' };
+    mock.fetch.mockResolvedValueOnce(new Response('', { status: 400 })).mockResolvedValueOnce(completion());
+    await lookup({ ...input, ai: openai });
+    expect(mock.fetch).toHaveBeenCalledTimes(2);
+    expect(mock.fetch.mock.calls[0][0]).toBe('https://api.openai.com/v1/chat/completions');
+    const first = JSON.parse(mock.fetch.mock.calls[0][1].body);
+    const second = JSON.parse(mock.fetch.mock.calls[1][1].body);
+    expect(first.response_format).toEqual({ type: 'json_object' });
+    expect(first.max_completion_tokens).toBe(900);
+    expect(first.max_tokens).toBeUndefined();
+    expect(first.thinking).toBeUndefined();
+    expect(second.response_format).toBeUndefined();
+    expect(second.thinking).toBeUndefined();
+  });
+
+  it('不同模型使用各自的缓存，不会把另一套释义串过来', async () => {
+    await lookup(input);
+    await lookup({ ...input, ai: { ...ai, model: 'deepseek-reasoner' } });
+    expect(mock.fetch).toHaveBeenCalledTimes(2);
+  });
+});
 
 describe('公开原句与模型调用边界', () => {
   it('签名保存本次显示的快照，缓存不会串文章来源', async () => {
@@ -62,33 +113,18 @@ describe('公开原句与模型调用边界', () => {
   ])('拒绝不在原句中的完整词或非法位置 %j', async change => {
     await expect(lookup({ ...input, ...change } as WordLookupRequest)).rejects.toMatchObject({ code: 'invalid' });
     expect(mock.fetch).not.toHaveBeenCalled();
-    expect(mock.limit).not.toHaveBeenCalled();
   });
 
-  it('只发送服务端原句与规范词，禁用思考并限制输出', async () => {
-    const result = await lookup({ ...input, word: 'Bank' });
-    expect(result).toEqual({ source: 'ai', entry: entry() });
-    const request = JSON.parse(mock.fetch.mock.calls[0][1].body);
-    expect(request).toMatchObject({ model: 'deepseek-flash', thinking: { type: 'disabled' }, max_tokens: 900, response_format: { type: 'json_object' } });
-    expect(request.messages[0].content).toContain('phoneticUk');
-    expect(request.messages[0].content).toContain('meaningZh2');
-    expect(request.messages[0].content).toContain('definitionEn');
-    expect(JSON.parse(request.messages[1].content)).toEqual({ word: 'bank', sentence: 'The bank offers loans.' });
-    expect(mock.limit).toHaveBeenCalledWith('ielts-word-model', 500, 86_400_000, { fallback: 'memory', failClosed: true });
-  });
-
-  it('缺密钥仍可读取精确匹配的高分版教学词卡', async () => {
+  it('未配置用户 Key 时仍可读取精确匹配的高分版教学词卡', async () => {
     const record = pair();
     record.content.learning = structuredClone(curatedIeltsPairs[0].content.learning!);
     record.content.learning.vocabulary = [{ ...record.content.learning.vocabulary[0], term: 'bank', segmentIndex: 0,
       meaning: { zh: '银行', en: 'bank' }, usage: { zh: '本文指金融机构。', en: 'A financial institution.' },
     }];
     mock.pair.mockResolvedValue(record);
-    vi.stubEnv('DEEPSEEK_API_KEY', '');
-    expect(await lookup(input)).toMatchObject({ source: 'lesson', entry: { word: 'bank', meaningZh: '银行' } });
-    await expect(lookup({ ...input, side: 'low' })).rejects.toMatchObject({ code: 'unavailable' });
+    expect(await lookup({ ...input, ai: undefined })).toMatchObject({ source: 'lesson', entry: { word: 'bank', meaningZh: '银行' } });
+    await expect(lookup({ ...input, side: 'low', ai: undefined })).rejects.toMatchObject({ code: 'config_required' });
     expect(mock.fetch).not.toHaveBeenCalled();
-    expect(mock.limit).not.toHaveBeenCalled();
   });
 
   it('课内词卡保留原义，并把音标、第二语境义和英文定义补齐', async () => {
@@ -115,21 +151,19 @@ describe('公开原句与模型调用边界', () => {
     expect(mock.fetch).not.toHaveBeenCalled();
   });
 
-  it('目录读取失败和缺密钥均不调用模型', async () => {
+  it('目录读取失败与缺少用户配置都不会调用模型', async () => {
     mock.pair.mockRejectedValueOnce(new Error('database down'));
     await expect(lookup(input)).rejects.toMatchObject({ code: 'unavailable' });
-    vi.stubEnv('DEEPSEEK_API_KEY', '');
-    await expect(lookup(input)).rejects.toMatchObject({ code: 'unavailable' });
+    await expect(lookup({ ...input, ai: undefined })).rejects.toMatchObject({ code: 'config_required' });
     expect(mock.fetch).not.toHaveBeenCalled();
   });
 });
 
 describe('成功缓存与请求去重', () => {
-  it('相同语境命中缓存不再扣预算，内容变更或另一侧使用不同缓存', async () => {
+  it('相同语境命中缓存不再调用模型，内容变更或另一侧使用不同缓存', async () => {
     await lookup(input);
     await lookup(input);
     expect(mock.fetch).toHaveBeenCalledTimes(1);
-    expect(mock.limit).toHaveBeenCalledTimes(1);
     await lookup({ ...input, side: 'low' });
     mock.pair.mockResolvedValue(pair('They sat on the river bank.'));
     mock.fetch.mockResolvedValueOnce(completion(entry('bank', '河岸')));
@@ -162,7 +196,7 @@ describe('成功缓存与请求去重', () => {
     expect(mock.fetch).toHaveBeenCalledTimes(514);
   });
 
-  it('相同未完成请求只调用一次模型、只扣一次预算', async () => {
+  it('相同未完成请求只调用一次模型', async () => {
     let resolve!: (response: Response) => void;
     mock.fetch.mockImplementationOnce(() => new Promise<Response>(done => { resolve = done; }));
     const first = lookup(input);
@@ -170,7 +204,6 @@ describe('成功缓存与请求去重', () => {
     await vi.waitFor(() => expect(mock.fetch).toHaveBeenCalledTimes(1));
     resolve(completion());
     expect(await first).toEqual(await second);
-    expect(mock.limit).toHaveBeenCalledTimes(1);
     expect(mock.pair).toHaveBeenCalledTimes(2);
   });
 
@@ -188,15 +221,7 @@ describe('成功缓存与请求去重', () => {
     const duplicate = lookup({ ...input, word: words[0] });
     resolvers.forEach(resolve => resolve());
     await Promise.all([...active, duplicate]);
-    expect(mock.limit).toHaveBeenCalledTimes(8);
-  });
-
-  it('模型预算耗尽返回重试时间，不调用fetch且不缓存失败', async () => {
-    mock.limit.mockResolvedValueOnce({ limited: true, resetAt: Date.now() + 60_000 });
-    await expect(lookup(input)).rejects.toMatchObject({ code: 'rate_limited', retryAfter: 60 });
-    expect(mock.fetch).not.toHaveBeenCalled();
-    await lookup(input);
-    expect(mock.fetch).toHaveBeenCalledTimes(1);
+    expect(mock.fetch).toHaveBeenCalledTimes(8);
   });
 });
 
@@ -204,13 +229,12 @@ describe('供应商失败不产生伪释义', () => {
   it.each([
     ['错误词', () => completion(entry('loans'))],
     ['纯英文释义', () => completion(entry('bank', 'a financial institution'))],
-    ['截断输出', () => completion(entry(), 'length')],
+    ['截断输出', () => new Response(JSON.stringify({ choices: [{ finish_reason: 'length', message: { content: '{"word":"bank"' } }] }))],
     ['缺字段', () => completion({ word: 'bank' })],
     ['缺英文定义', () => completion({ ...entry(), definitionEn: undefined })],
     ['额外字段', () => completion({ ...entry(), arbitrary: true })],
     ['空白JSON', () => new Response(JSON.stringify({ choices: [{ finish_reason: 'stop', message: { content: '   ' } }] }))],
     ['无效JSON', () => new Response('{')],
-    ['上游限流', () => new Response('', { status: 429 })],
     ['上游故障', () => new Response('', { status: 500 })],
   ])('%s返回unavailable，单次请求不自动重试', async (_name, response) => {
     mock.fetch.mockResolvedValueOnce(response());
@@ -218,6 +242,23 @@ describe('供应商失败不产生伪释义', () => {
     expect(mock.fetch).toHaveBeenCalledTimes(1);
     await lookup(input);
     expect(mock.fetch).toHaveBeenCalledTimes(2);
+  });
+
+  it.each([401, 403])('上游 %i 表示用户 Key 无效或额度不足，返回 auth', async status => {
+    mock.fetch.mockResolvedValueOnce(new Response('', { status }));
+    await expect(lookup(input)).rejects.toMatchObject({ code: 'auth', status: 401 });
+    expect(mock.fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([400, 404, 422])('上游 %i 表示模型名或接口不兼容，返回 provider_error', async status => {
+    mock.fetch.mockResolvedValueOnce(new Response('', { status }));
+    await expect(lookup(input)).rejects.toMatchObject({ code: 'provider_error', status: 400 });
+    expect(mock.fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('上游 429 把 Retry-After 交给客户端', async () => {
+    mock.fetch.mockResolvedValueOnce(new Response('', { status: 429, headers: { 'retry-after': '7' } }));
+    await expect(lookup(input)).rejects.toMatchObject({ code: 'rate_limited', status: 429, retryAfter: 7 });
   });
 
   it('网络异常返回unavailable', async () => {
