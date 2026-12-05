@@ -8612,6 +8612,7 @@ export const directMovies: readonly DirectMovie[] = [
 
 // 仅允许已验证的 HTTPS 播放清单与分片来源。
 export const directMovieOrigins: readonly string[] = [
+  "https://sd2.taopianplay1.com:43333",
   "https://bf.modujx11.com",
   "https://bf.modujx15.com",
   "https://bf.modujx17.com",

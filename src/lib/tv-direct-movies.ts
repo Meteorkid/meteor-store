@@ -36,7 +36,7 @@ export function parseDirectMovieSources(
     const lines: DirectMovieSource[] = [];
     const seen = new Set<string>();
     for (const [index, value] of raw.entries()) {
-      const line = parseLine(value, origins, index === 0 ? sourceOrigin : undefined);
+      const line = parseLine(value, origins, index === 0 ? sourceOrigin : undefined, movie.id);
       // 主线路仍须与原片源配置一致，备用线路只能来自播放器的已验证来源。
       if (index === 0 && !line) return [];
       if (!line || seen.has(line.url)) continue;
@@ -64,14 +64,15 @@ function validatedSource(value: unknown, origins: readonly string[], expectedOri
   }
 }
 
-function parseLine(value: unknown, origins: readonly string[], expectedOrigin?: string): DirectMovieSource | null {
+function parseLine(value: unknown, origins: readonly string[], expectedOrigin: string | undefined, id: string): DirectMovieSource | null {
   if (!value || typeof value !== 'object' || !('url' in value) || !('label' in value)) return null;
   const { label } = value;
   if (!label || typeof label !== 'object' || !('zh' in label) || !('en' in label)) return null;
   if (typeof label.zh !== 'string' || typeof label.en !== 'string') return null;
   const zh = label.zh.trim();
   const en = label.en.trim();
-  const url = validatedSource(value.url, origins, expectedOrigin);
+  const clip = `/api/tv/clip?id=${id}`;
+  const url = expectedOrigin === undefined && value.url === clip ? clip : validatedSource(value.url, origins, expectedOrigin);
   return zh && en && url ? { label: { zh, en }, url } : null;
 }
 
