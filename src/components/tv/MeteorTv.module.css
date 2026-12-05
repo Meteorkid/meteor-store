@@ -1695,8 +1695,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: clamp(28px, 4vw, 56px);
-  padding-bottom: clamp(10px, 1.2vw, 16px);
+  padding: 10px clamp(14px, 1.2vw, 18px) clamp(10px, 1.2vw, 16px);
   background: linear-gradient(180deg, rgb(0 0 0 / .58) 0%, rgb(0 0 0 / 0) 24%, rgb(0 0 0 / 0) 58%, rgb(0 0 0 / .88) 100%);
   opacity: 0;
   pointer-events: none;
@@ -1850,25 +1849,35 @@
 
 .playerChromeTop {
   display: flex;
+  min-width: 0;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 24px;
+  gap: 12px;
+}
+
+.playerChromeTop > div {
+  min-width: 0;
 }
 
 .playerClose {
   display: inline-flex;
-  width: 46px;
-  height: 46px;
+  width: 32px;
+  height: 32px;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
   border: 0;
   border-radius: 50%;
-  background: rgb(255 255 255 / .14);
+  background: rgb(255 255 255 / .12);
   color: #fff;
   pointer-events: auto;
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
+}
+
+.playerClose svg {
+  width: 17px;
+  height: 17px;
 }
 
 .playerClose:focus-visible {
@@ -1879,16 +1888,20 @@
 
 .playerChromeTop strong {
   display: block;
-  font-size: clamp(24px, 2.4vw, 34px);
-  font-weight: 650;
-  letter-spacing: -.02em;
+  overflow: hidden;
+  font-size: clamp(16px, 1.25vw, 20px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -.015em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .playerChromeTop span {
   display: block;
-  margin-top: 6px;
+  margin-top: 3px;
   color: rgb(255 255 255 / .55);
-  font-size: 14px;
+  font-size: 11px;
 }
 
 .playerPauseGlyph {
@@ -2802,24 +2815,29 @@
   }
 
   .playerChrome {
-    padding: calc(16px + env(safe-area-inset-top)) 18px calc(8px + env(safe-area-inset-bottom));
+    padding: calc(8px + env(safe-area-inset-top)) 12px calc(8px + env(safe-area-inset-bottom));
   }
 
   .playerChromeTop {
-    gap: 16px;
+    gap: 10px;
   }
 
   .playerChromeTop strong {
-    font-size: clamp(22px, 4.4vw, 30px);
+    font-size: clamp(15px, 2.4vw, 18px);
   }
 
   .playerChromeTop span {
-    font-size: 12px;
+    font-size: 10px;
   }
 
   .playerClose {
-    width: 44px;
-    height: 44px;
+    width: 30px;
+    height: 30px;
+  }
+
+  .playerClose svg {
+    width: 16px;
+    height: 16px;
   }
 
   .playerBar {
@@ -2981,15 +2999,15 @@
   }
 
   .playerChrome {
-    padding: calc(12px + env(safe-area-inset-top)) 12px calc(6px + env(safe-area-inset-bottom));
+    padding: calc(6px + env(safe-area-inset-top)) 10px calc(6px + env(safe-area-inset-bottom));
   }
 
   .playerChromeTop strong {
-    font-size: 22px;
+    font-size: 16px;
   }
 
   .playerChromeTop span {
-    font-size: 11px;
+    font-size: 10px;
   }
 
   .playerAudioCopy strong {
