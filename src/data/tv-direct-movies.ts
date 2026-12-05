@@ -12,6 +12,32 @@ export type DirectMovie = {
 
 export const directMovies: readonly DirectMovie[] = [
   {
+    "id": "tvnew-719e7cd48ed3891a",
+    "title": {
+      "zh": "男左女右",
+      "en": "男左女右"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-719e7cd48ed3891a.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      }
+    ],
+    "sourceOrigin": "https://cdn.yzzy31-play.com"
+  },
+  {
+    "id": "tvnew-807e737e0f388f64",
+    "title": {
+      "zh": "女人心计",
+      "en": "女人心计"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-807e737e0f388f64.webp",
+    "year": 2026,
+    "sourceOrigin": "https://player.yzzy37-play.vip"
+  },
+  {
     "id": "tvnew-5b4d0bcae43f639c",
     "title": {
       "zh": "盛唐无邪",
@@ -8695,5 +8721,6 @@ export const directMovieOrigins: readonly string[] = [
   "https://yyv2.qwe132456.cc",
   "https://yyv4.qwe132456.cc",
   "https://yyv6.qwe132456.cc",
+  "https://yzzy.play-cdn18.com",
   "https://yzzy.play-cdn7.com"
 ];
