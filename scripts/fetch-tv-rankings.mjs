@@ -188,7 +188,7 @@ async function main() {
   }
 
   await mkdir(POSTER_DIR, { recursive: true });
-  for (const item of [...weekly.items, ...hot.items, ...top.slice(0, 20)]) {
+  for (const item of [...weekly.items, ...hot.items, ...top]) {
     await cachePoster(item);
     await sleep(120);
   }
@@ -213,6 +213,8 @@ async function main() {
   const weeklyLabel = dateLabel(weekly.updatedAt);
   const hotLabel = dateLabel(hot.updatedAt);
   const checked = checkedLabel(now);
+  const [, month, day] = today.split('-').map(Number);
+  const snapshot = { zh: `${month}月${day}日抓取`, en: `Snapshotted ${month}/${day}` };
   const data = {
     generatedAt: now.toISOString(),
     sources: {
@@ -238,13 +240,13 @@ async function main() {
         name: { zh: '豆瓣电影 Top 250', en: 'Douban Top 250' },
         url: 'https://movie.douban.com/top250',
         updatedAt: today,
-        updatedLabel: { zh: 'Top 250 实时', en: 'Top 250 live' },
+        updatedLabel: snapshot,
       },
     },
     week: weekly.items,
     month: hot.items,
     classics,
-    all: top.slice(0, 20),
+    all: top,
   };
 
   await writeFile(OUT, `${JSON.stringify(data, null, 2)}\n`, 'utf8');

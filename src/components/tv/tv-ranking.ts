@@ -28,7 +28,8 @@ export type RankingEntry = {
   film: RankingFilm | null;
 };
 
-export const TV_RANKING_LIMIT = 20;
+/** 总排行最多展示 250 条；周榜、月榜、经典榜由数据长度自然更短。 */
+export const TV_RANKING_LIMIT = 250;
 
 function normalizeTitle(value: string): string {
   return value
