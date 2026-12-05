@@ -43,6 +43,7 @@ import type { DirectSeries, DirectSeriesEpisode } from '@/lib/tv-direct-series';
 import { matchesTvFilm, normalizeTvQuery, type TvSearchPhonetics } from './film-search';
 import { getTvLibraryKind, getTvLibraryTags, matchesTvLibraryFilters, tvLibraryKinds, tvLibraryTagKey, type TvLibraryKind } from './library-filters';
 import { rankTvRecommendations } from './tv-recommendations';
+import { buildTvRanking, type RankingEntry, type RankingFilm, type RankingPeriod } from './tv-ranking';
 import { qualityChoices, type QualityChoice } from './playback-quality';
 import { tvText } from './text';
 import { SEEK_REPEAT_MS, seekStepForHold, seekTarget, stepVolume } from './playback-time';
@@ -61,7 +62,7 @@ type FilmProgress = TvProgressEntry;
 type HistoryEntry = TvHistoryEntry;
 type ProgressMap = Record<string, FilmProgress>;
 type FilmLabel = TvFilm['genres'][number];
-type Tab = 'watch' | 'channels' | 'library' | 'history' | 'search';
+type Tab = 'watch' | 'channels' | 'library' | 'ranking' | 'history' | 'search';
 type RandomMode = 'all' | 'unwatched' | 'short';
 type PlaybackContext =
   | { kind: 'vod' }
@@ -471,6 +472,76 @@ function FilmCard<T extends LibraryFilm>({
   );
 }
 
+function RankingCard({
+  entry,
+  locale,
+  copy,
+  onOpen,
+}: {
+  entry: RankingEntry;
+  locale: 'zh' | 'en';
+  copy: (typeof tvText)['zh' | 'en'];
+  onOpen: (film: LibraryFilm, trigger: HTMLButtonElement) => void;
+}) {
+  const film = entry.film;
+  const title = film.title[locale];
+  const isSeries = 'episodes' in film;
+  const isDirect = 'previewType' in film;
+  const poster = isSeries || isDirect ? film.posterUrl : tvFilmPosterUrl(film);
+  const genreLabels = (film.genres ?? []).slice(0, 2).map(genre => genre[locale]);
+  const meta = [
+    typeof film.year === 'number' ? film.year : null,
+    isSeries ? copy.libraryKind.series : copy.libraryKind.movie,
+    ...genreLabels,
+  ].filter(value => value != null).join(' · ');
+  const summary = 'summary' in film
+    ? film.summary[locale]
+    : isSeries
+      ? copy.rankingSeriesBlurb(film.episodes.length)
+      : copy.rankingDirectBlurb;
+  const credit = 'cast' in film
+    ? film.cast.slice(0, 4).join(' / ')
+    : [...('tags' in film ? film.tags ?? [] : []), ...(film.genres ?? [])]
+      .slice(0, 3).map(label => label[locale]).join(' / ');
+  const badge = isSeries
+    ? copy.episodeCount(film.episodes.length)
+    : 'collection' in film
+      ? copy.licenseLabel(film.license)
+      : copy.libraryKind.movie;
+  const accent = 'accent' in film ? film.accent : undefined;
+
+  return (
+    <button
+      type="button"
+      className={styles.rankingCard}
+      style={accent ? { '--ranking-accent': accent } as CSSProperties : undefined}
+      data-tv-card={`ranking-${film.id}`}
+      data-tv-ranking-card
+      aria-label={`${copy.play}: ${title}`}
+      onClick={event => onOpen(film, event.currentTarget)}
+    >
+      <span className={styles.rankingNumber} aria-hidden="true">{String(entry.rank).padStart(2, '0')}</span>
+      <span className={styles.rankingPoster}>
+        {poster && <img src={poster} alt="" loading="lazy" decoding="async" />}
+        <span className={styles.rankingBadge}>{badge}</span>
+      </span>
+      <span className={styles.rankingBody}>
+        <strong className={styles.rankingCardTitle}>{title}</strong>
+        <span className={styles.rankingMeta}>{meta}</span>
+        <span className={styles.rankingSummary}>{summary}</span>
+        {(credit || entry.watchCount > 0) && (
+          <span className={styles.rankingFooter}>
+            {credit && <span className={styles.rankingCredit}>{credit}</span>}
+            {entry.watchCount > 0 && (
+              <span className={styles.rankingWatch}>{copy.rankingWatchCount(entry.watchCount)}</span>
+            )}
+          </span>
+        )}
+      </span>
+    </button>
+  );
+}
+
 function SectionHead({
   id,
   eyebrow,
@@ -531,6 +602,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
   const [activeFilm, setActiveFilm] = useState<TvFilm | null>(null);
   const [liveChannel, setLiveChannel] = useState<TvLiveChannel | null>(null);
   const [tab, setTab] = useState<Tab>('watch');
+  const [rankingMode, setRankingMode] = useState<RankingPeriod>('week');
   const [clearConfirm, setClearConfirm] = useState(false);
   const [randomOpen, setRandomOpen] = useState(false);
   const [randomFilm, setRandomFilm] = useState<TvFilm | null>(null);
@@ -751,7 +823,11 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     [activeChannel, channelNow],
   );
 
-  const libraryFilms = useMemo(() => [...directFilms, ...directSeries, ...tvFilms], [directFilms, directSeries]);
+  const libraryFilms = useMemo<RankingFilm[]>(() => [...directFilms, ...directSeries, ...tvFilms], [directFilms, directSeries]);
+  const rankingEntries = useMemo(
+    () => buildTvRanking(libraryFilms, history, rankingMode, channelNow),
+    [channelNow, history, libraryFilms, rankingMode],
+  );
 
   const seriesPlayback = useMemo(() => new Map(directSeries.map(series => {
     let last: DirectSeriesEpisode | undefined;
@@ -2028,6 +2104,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
       if (next === 'watch') document.querySelector<HTMLElement>('[data-tv-card="hero-play"]')?.focus();
       else if (next === 'channels') document.querySelector<HTMLElement>('[data-tv-rail="channel-picker"] [data-tv-card]')?.focus();
       else if (next === 'library') document.querySelector<HTMLElement>('[data-tv-rail="filters"] [data-tv-card]')?.focus();
+      else if (next === 'ranking') document.querySelector<HTMLElement>('[data-tv-rail="ranking-filters"] [data-tv-card][aria-pressed="true"]')?.focus();
       else if (next === 'history') document.querySelector<HTMLElement>('[data-tv-rail^="history-"] [data-tv-card]')?.focus();
       else document.querySelector<HTMLElement>('[data-tv-rail="quick"] [data-tv-card]')?.focus();
     }, 160);
@@ -2484,6 +2561,14 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
       tabMemory.current[tab] = { cardId, scrollY: window.scrollY };
     }
     setAmbientId(card.getAttribute('data-tv-film'));
+    // 排行榜是竖向列表，焦点移动时把整张卡留在顶栏下方，而不是让卡片停在屏幕外。
+    if (card.hasAttribute('data-tv-ranking-card')) {
+      const rect = card.getBoundingClientRect();
+      if (rect.top < 104 || rect.bottom > window.innerHeight - 24) {
+        card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }
+      return;
+    }
     // scrollIntoView 会被 rail 的横向滚动容器截住（overflow-x:auto 时另一轴也变成 auto），
     // 电视上表现为焦点移走了、画面却停在原地。这里显式算页面与 rail 的滚动量。
     if (card.hasAttribute('data-tv-film')) {
@@ -2583,6 +2668,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
             ['watch', copy.navWatch],
             ['channels', copy.navChannels],
             ['library', copy.navLibrary],
+            ['ranking', copy.navRanking],
             ['history', copy.navHistory],
             ['search', copy.navSearch],
           ] as const).map(([id, label]) => (
@@ -3159,6 +3245,65 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
               })}
 
               {filteredFilms.length === 0 && (
+                <p className={styles.emptyNote}>{copy.collectionEmpty}</p>
+              )}
+            </>
+          )}
+
+          {tab === 'ranking' && (
+            <>
+              <header className={styles.rankingHeader}>
+                <div className={styles.rankingHeadline}>
+                  <div>
+                    <p className={styles.rankingKicker}>{copy.rankingKicker}</p>
+                    <h1 id="meteor-tv-ranking-title" className={styles.rankingTitle}>{copy.rankingTitle}</h1>
+                    <p className={styles.rankingBlurb}>
+                      {rankingMode === 'classics' ? copy.rankingClassicBlurb : copy.rankingBlurb}
+                    </p>
+                  </div>
+                  <span className={styles.rankingCount}>
+                    {copy.rankingCount(rankingEntries.length, libraryFilms.length)}
+                  </span>
+                </div>
+                <div
+                  className={styles.rankingTabs}
+                  role="group"
+                  aria-label={copy.rankingTitle}
+                  data-tv-rail="ranking-filters"
+                >
+                  {([
+                    ['week', copy.rankingWeek],
+                    ['month', copy.rankingMonth],
+                    ['classics', copy.rankingClassics],
+                    ['all', copy.rankingAll],
+                  ] as const).map(([id, label]) => (
+                    <button
+                      key={id}
+                      type="button"
+                      data-tv-card={`ranking-tab-${id}`}
+                      className={`${styles.rankingTab} ${rankingMode === id ? styles.rankingTabActive : ''}`}
+                      aria-pressed={rankingMode === id}
+                      onClick={() => setRankingMode(id)}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </header>
+              {rankingEntries.length > 0 ? (
+                <div className={styles.rankingList} aria-labelledby="meteor-tv-ranking-title">
+                  {rankingEntries.map(entry => (
+                    <div key={entry.film.id} className={styles.rankingRow} data-tv-rail={`ranking-item-${entry.rank}`}>
+                      <RankingCard
+                        entry={entry}
+                        locale={locale}
+                        copy={copy}
+                        onOpen={openWatchedFilm}
+                      />
+                    </div>
+                  ))}
+                </div>
+              ) : (
                 <p className={styles.emptyNote}>{copy.collectionEmpty}</p>
               )}
             </>
