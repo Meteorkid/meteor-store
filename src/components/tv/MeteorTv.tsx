@@ -44,6 +44,7 @@ import { matchesTvFilm, normalizeTvQuery, type TvSearchPhonetics } from './film-
 import { getTvLibraryKind, getTvLibraryTags, matchesTvLibraryFilters, tvLibraryKinds, tvLibraryTagKey, type TvLibraryKind } from './library-filters';
 import { rankTvRecommendations } from './tv-recommendations';
 import { buildTvRanking, type RankingEntry, type RankingFilm, type RankingPeriod } from './tv-ranking';
+import type { TvRankingData } from '@/data/tv-rankings';
 import { qualityChoices, type QualityChoice } from './playback-quality';
 import { tvText } from './text';
 import { SEEK_REPEAT_MS, seekStepForHold, seekTarget, stepVolume } from './playback-time';
@@ -484,59 +485,82 @@ function RankingCard({
   onOpen: (film: LibraryFilm, trigger: HTMLButtonElement) => void;
 }) {
   const film = entry.film;
-  const title = film.title[locale];
-  const isSeries = 'episodes' in film;
-  const isDirect = 'previewType' in film;
-  const poster = isSeries || isDirect ? film.posterUrl : tvFilmPosterUrl(film);
-  const genreLabels = (film.genres ?? []).slice(0, 2).map(genre => genre[locale]);
-  const meta = [
-    typeof film.year === 'number' ? film.year : null,
-    isSeries ? copy.libraryKind.series : copy.libraryKind.movie,
-    ...genreLabels,
-  ].filter(value => value != null).join(' · ');
-  const summary = 'summary' in film
+  const title = entry.title[locale];
+  const kindLabel = entry.kind === 'series'
+    ? copy.rankingKindSeries
+    : entry.kind === 'variety'
+      ? copy.rankingKindVariety
+      : copy.rankingKindMovie;
+  const meta = film
+    ? [
+        typeof film.year === 'number' ? film.year : entry.year,
+        kindLabel,
+        ...(('genres' in film ? film.genres ?? [] : []).slice(0, 2).map(genre => genre[locale])),
+      ].filter(value => value != null).join(' · ')
+    : entry.meta;
+  const summary = film && 'summary' in film
     ? film.summary[locale]
-    : isSeries
+    : film && 'episodes' in film
       ? copy.rankingSeriesBlurb(film.episodes.length)
-      : copy.rankingDirectBlurb;
-  const credit = 'cast' in film
+      : entry.summary || (film ? copy.rankingDirectBlurb : copy.rankingExternalBlurb);
+  const credit = film && 'cast' in film
     ? film.cast.slice(0, 4).join(' / ')
-    : [...('tags' in film ? film.tags ?? [] : []), ...(film.genres ?? [])]
-      .slice(0, 3).map(label => label[locale]).join(' / ');
-  const badge = isSeries
-    ? copy.episodeCount(film.episodes.length)
-    : 'collection' in film
-      ? copy.licenseLabel(film.license)
-      : copy.libraryKind.movie;
-  const accent = 'accent' in film ? film.accent : undefined;
+    : film
+      ? [...('tags' in film ? film.tags ?? [] : []), ...(film.genres ?? [])]
+        .slice(0, 3).map(label => label[locale]).join(' / ')
+      : '';
+  const badge = film
+    ? 'episodes' in film
+      ? copy.episodeCount(film.episodes.length)
+      : 'collection' in film
+        ? copy.licenseLabel(film.license)
+        : copy.rankingPlayable
+    : copy.rankingExternal;
+  const accent = film && 'accent' in film ? film.accent : undefined;
 
   return (
     <button
       type="button"
       className={styles.rankingCard}
       style={accent ? { '--ranking-accent': accent } as CSSProperties : undefined}
-      data-tv-card={`ranking-${film.id}`}
+      data-tv-card={`ranking-${entry.id}`}
       data-tv-ranking-card
-      aria-label={`${copy.play}: ${title}`}
-      onClick={event => onOpen(film, event.currentTarget)}
+      aria-label={film ? `${copy.play}: ${title}` : copy.rankingDoubanAria(title)}
+      onClick={event => {
+        if (film) {
+          onOpen(film, event.currentTarget);
+          return;
+        }
+        window.open(entry.url, '_blank', 'noopener,noreferrer');
+      }}
     >
       <span className={styles.rankingNumber} aria-hidden="true">{String(entry.rank).padStart(2, '0')}</span>
       <span className={styles.rankingPoster}>
-        {poster && <img src={poster} alt="" loading="lazy" decoding="async" />}
+        {entry.poster && (
+          <img src={entry.poster} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
+        )}
         <span className={styles.rankingBadge}>{badge}</span>
       </span>
       <span className={styles.rankingBody}>
         <strong className={styles.rankingCardTitle}>{title}</strong>
         <span className={styles.rankingMeta}>{meta}</span>
         <span className={styles.rankingSummary}>{summary}</span>
-        {(credit || entry.watchCount > 0) && (
-          <span className={styles.rankingFooter}>
-            {credit && <span className={styles.rankingCredit}>{credit}</span>}
-            {entry.watchCount > 0 && (
-              <span className={styles.rankingWatch}>{copy.rankingWatchCount(entry.watchCount)}</span>
-            )}
-          </span>
-        )}
+        <span className={styles.rankingFooter}>
+          {credit && <span className={styles.rankingCredit}>{credit}</span>}
+          {entry.score != null ? (
+            <span className={styles.rankingRating}>
+              <span className={styles.rankingScore}>
+                <strong>{entry.score.toFixed(1)}</strong>
+                <span>{copy.rankingScoreLabel}</span>
+              </span>
+              {entry.scoreCount > 0 && (
+                <span className={styles.rankingScoreCount}>{copy.rankingScoreCount(entry.scoreCount)}</span>
+              )}
+            </span>
+          ) : (
+            <span className={styles.rankingNoScore}>{copy.rankingNoScore}</span>
+          )}
+        </span>
       </span>
     </button>
   );
@@ -579,12 +603,13 @@ type PreviewFilm = Pick<TvFilm, 'id' | 'title'> & {
 type PlayerFilm = TvFilm | PreviewFilm;
 type LibraryFilm = PlayerFilm | DirectSeries;
 
-export default function MeteorTv({ locale: rawLocale, previews = [], directFilms = [], directSeries = [], searchPhonetics }: {
+export default function MeteorTv({ locale: rawLocale, previews = [], directFilms = [], directSeries = [], searchPhonetics, rankingData }: {
   locale: string;
   previews?: PreviewFilm[];
   directFilms?: DirectPlayFilm[];
   directSeries?: DirectSeries[];
   searchPhonetics?: TvSearchPhonetics;
+  rankingData: TvRankingData;
 }) {
   const locale: 'zh' | 'en' = rawLocale === 'en' ? 'en' : 'zh';
   const copy = tvText[locale];
@@ -825,9 +850,10 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
 
   const libraryFilms = useMemo<RankingFilm[]>(() => [...directFilms, ...directSeries, ...tvFilms], [directFilms, directSeries]);
   const rankingEntries = useMemo(
-    () => buildTvRanking(libraryFilms, history, rankingMode, channelNow),
-    [channelNow, history, libraryFilms, rankingMode],
+    () => buildTvRanking(rankingData, libraryFilms, rankingMode),
+    [libraryFilms, rankingData, rankingMode],
   );
+  const rankingSource = rankingData.sources[rankingMode];
 
   const seriesPlayback = useMemo(() => new Map(directSeries.map(series => {
     let last: DirectSeriesEpisode | undefined;
@@ -3260,9 +3286,12 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                     <p className={styles.rankingBlurb}>
                       {rankingMode === 'classics' ? copy.rankingClassicBlurb : copy.rankingBlurb}
                     </p>
+                    <p className={styles.rankingSource}>
+                      {copy.rankingSource(rankingSource.name[locale], rankingSource.updatedLabel[locale])}
+                    </p>
                   </div>
                   <span className={styles.rankingCount}>
-                    {copy.rankingCount(rankingEntries.length, libraryFilms.length)}
+                    {copy.rankingCount(rankingEntries.length)}
                   </span>
                 </div>
                 <div
@@ -3293,7 +3322,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
               {rankingEntries.length > 0 ? (
                 <div className={styles.rankingList} aria-labelledby="meteor-tv-ranking-title">
                   {rankingEntries.map(entry => (
-                    <div key={entry.film.id} className={styles.rankingRow} data-tv-rail={`ranking-item-${entry.rank}`}>
+                    <div key={entry.id} className={styles.rankingRow} data-tv-rail={`ranking-item-${entry.rank}`}>
                       <RankingCard
                         entry={entry}
                         locale={locale}

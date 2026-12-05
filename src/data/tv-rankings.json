@@ -1,0 +1,795 @@
+{
+  "generatedAt": "2026-12-05T11:24:27.553Z",
+  "sources": {
+    "week": {
+      "name": {
+        "zh": "豆瓣一周口碑电影榜",
+        "en": "Douban Weekly"
+      },
+      "url": "https://movie.douban.com/subject_collection/movie_weekly_best/",
+      "updatedAt": "2026-12-04 16:30:06",
+      "updatedLabel": {
+        "zh": "12月4日更新",
+        "en": "Updated 12/04"
+      }
+    },
+    "month": {
+      "name": {
+        "zh": "豆瓣实时热门",
+        "en": "Douban Real-time Hot"
+      },
+      "url": "https://movie.douban.com/subject_collection/subject_real_time_hotest/",
+      "updatedAt": "2026-12-05 13:25:30",
+      "updatedLabel": {
+        "zh": "12月5日更新",
+        "en": "Updated 12/05"
+      }
+    },
+    "classics": {
+      "name": {
+        "zh": "豆瓣评分",
+        "en": "Douban Ratings"
+      },
+      "url": "https://movie.douban.com/",
+      "updatedAt": "2026-12-05",
+      "updatedLabel": {
+        "zh": "12月5日核对",
+        "en": "Checked 12/5"
+      }
+    },
+    "all": {
+      "name": {
+        "zh": "豆瓣电影 Top 250",
+        "en": "Douban Top 250"
+      },
+      "url": "https://movie.douban.com/top250",
+      "updatedAt": "2026-12-05",
+      "updatedLabel": {
+        "zh": "Top 250 实时",
+        "en": "Top 250 live"
+      }
+    }
+  },
+  "week": [
+    {
+      "id": "douban-38643086",
+      "title": "一切如你所见",
+      "originalTitle": "",
+      "year": 2026,
+      "poster": "/tv/rankings/douban-38643086.jpg",
+      "score": 8.5,
+      "scoreCount": 34336,
+      "meta": "2026 / 美国 / 纪录片 犯罪 / 内森·菲尔德 兰斯·奥本海姆 / 伊丽莎白·霍姆斯 内森·菲尔德",
+      "summary": "距离入狱服刑还有34天，血液检测公司Theranos创始人伊丽莎白·霍姆斯邀请摄制组走进自己的生活，允许他们记录她的一举一动。",
+      "url": "https://movie.douban.com/subject/38643086/",
+      "kind": "movie"
+    },
+    {
+      "id": "douban-37168181",
+      "title": "峡湾",
+      "originalTitle": "",
+      "year": 2026,
+      "poster": "/tv/rankings/douban-37168181.jpg",
+      "score": 8,
+      "scoreCount": 16450,
+      "meta": "2026 / 罗马尼亚 法国 挪威 丹麦 芬兰 瑞典 / 剧情 惊悚 / 克里斯蒂安·蒙吉 / 塞巴斯蒂安·斯坦 雷娜特·赖因斯夫",
+      "summary": "故事聚焦于格奥尔基一家，讲述这家人从罗马尼亚搬迁至挪威一座偏远小村庄后，本与邻居相处融洽，却意外陷入一桩令人不安的指控。",
+      "url": "https://movie.douban.com/subject/37168181/",
+      "kind": "movie"
+    },
+    {
+      "id": "douban-37487816",
+      "title": "故土",
+      "originalTitle": "",
+      "year": 2026,
+      "poster": "/tv/rankings/douban-37487816.jpg",
+      "score": 7.6,
+      "scoreCount": 7067,
+      "meta": "2026 / 波兰 德国 意大利 法国 / 剧情 传记 / 帕维乌·帕夫利科夫斯基 / 桑德拉·惠勒 汉斯·齐施勒",
+      "summary": "1949年夏天，正值冷战高峰期，父女俩驾驶着一辆黑色别克车，从美国控制的法兰克福出发，穿越满目疮痍的德国，前往苏联控制的魏玛。",
+      "url": "https://movie.douban.com/subject/37487816/",
+      "kind": "movie"
+    },
+    {
+      "id": "douban-37383586",
+      "title": "童话继姐妹",
+      "originalTitle": "",
+      "year": 2026,
+      "poster": "/tv/rankings/douban-37383586.jpg",
+      "score": 7.7,
+      "scoreCount": 4849,
+      "meta": "2026 / 美国 / 喜剧 动画 奇幻 冒险 / 约翰·瑞帕 祖小云 / 黄阿丽 阿曼达·塞弗里德",
+      "summary": "因被指责在皇家舞会上制造了魔法恶作剧，继姐莉莉丝将亲姐姐变成了青蛙。她必须与灰姑娘和一只巨魔联手，拯救王国，并证明反派也值得拥有幸福的结局。",
+      "url": "https://movie.douban.com/subject/37383586/",
+      "kind": "movie"
+    },
+    {
+      "id": "douban-38586131",
+      "title": "多萝西",
+      "originalTitle": "",
+      "year": 2026,
+      "poster": "/tv/rankings/douban-38586131.jpg",
+      "score": 8,
+      "scoreCount": 1030,
+      "meta": "2026 / 印度 / 剧情 动作 爱情 犯罪 冒险 / 卡尔蒂克·苏巴拉杰 / 萨南斯 里希坎斯",
+      "summary": "在一个由种姓制度、暴力和有毒的男性气概所塑造的世界里，两位好友在泰米尔纳德邦的乡村中形影不离地长大，多萝西的到来彻底改变了他们的人生。",
+      "url": "https://movie.douban.com/subject/38586131/",
+      "kind": "movie"
+    },
+    {
+      "id": "douban-36618556",
+      "title": "编个丈夫",
+      "originalTitle": "",
+      "year": 2026,
+      "poster": "/tv/rankings/douban-36618556.jpg",
+      "score": 7.4,
+      "scoreCount": 5328,
+      "meta": "2026 / 美国 英国 / 剧情 爱情 奇幻 / 埃莉诺·威尔逊 亚历克斯·休斯顿·费希尔 / 奥利维娅·科尔曼 亚历山大·斯卡斯加德",
+      "summary": "海边小镇上的一个打渔女委托篮匠大师用柳条编了一个丈夫，这段离经叛道的爱情在保守的小镇里引起了怒火、嫉妒和轩然大波。",
+      "url": "https://movie.douban.com/subject/36618556/",
+      "kind": "movie"
+    },
+    {
+      "id": "douban-37305697",
+      "title": "蚊子杯：最后一役",
+      "originalTitle": "",
+      "year": 2026,
+      "poster": "/tv/rankings/douban-37305697.jpg",
+      "score": 7.3,
+      "scoreCount": 4006,
+      "meta": "2026 / 美国 / 剧情 历史 战争 / 彼得·博格 / 尼古拉斯·加利齐纳 比尔·斯卡斯加德",
+      "summary": "珍珠港事件后，四名大学橄榄球明星加入了海军陆战队。在出征冲绳之前，他们与传奇球员们共同参加了一场历史性的比赛——对许多人来说，这是他们最后一场比赛。",
+      "url": "https://movie.douban.com/subject/37305697/",
+      "kind": "movie"
+    },
+    {
+      "id": "douban-36404279",
+      "title": "马斯克",
+      "originalTitle": "",
+      "year": 2026,
+      "poster": "/tv/rankings/douban-36404279.jpg",
+      "score": 7,
+      "scoreCount": 314,
+      "meta": "2026 / 美国 / 纪录片 传记 历史 / 亚历克斯·吉布尼 / 伊隆·马斯克 贾斯汀·威尔逊",
+      "summary": "梳理埃隆·马斯克数十年的人生轨迹，从早年创业碰壁到打造特斯拉、SpaceX 两大商业帝国，再到收购推特引发的行业震荡。",
+      "url": "https://movie.douban.com/subject/36404279/",
+      "kind": "movie"
+    },
+    {
+      "id": "douban-36950814",
+      "title": "我的妻子哭了",
+      "originalTitle": "",
+      "year": 2026,
+      "poster": "/tv/rankings/douban-36950814.jpg",
+      "score": 6.7,
+      "scoreCount": 607,
+      "meta": "2026 / 德国 法国 / 剧情 / 安格拉·夏娜莱克 / 弗拉基米尔·武列维奇 阿加特·博尼策",
+      "summary": "一名男子得知妻子长期拥有一位情人，而这位情人如今已在意外中离世。两人的婚姻濒临破碎。在城郊一栋僻静的空置平房里，他们试图通过对话向彼此敞开心扉。",
+      "url": "https://movie.douban.com/subject/36950814/",
+      "kind": "movie"
+    },
+    {
+      "id": "douban-37811556",
+      "title": "狗狗的完美圣诞节",
+      "originalTitle": "",
+      "year": 2026,
+      "poster": "/tv/rankings/douban-37811556.jpg",
+      "score": 6.7,
+      "scoreCount": 1050,
+      "meta": "2026 / 加拿大 / 剧情 / 凯瑟琳·迈克 / 丹尼斯·奎德 米洛·文堤米利亚",
+      "summary": "讲述了一个陷入危机的家庭，他们忠诚的巴吉度猎犬在圣诞节期间努力维持家庭的和睦。",
+      "url": "https://movie.douban.com/subject/37811556/",
+      "kind": "movie"
+    }
+  ],
+  "month": [
+    {
+      "id": "douban-37100984",
+      "title": "后会友期",
+      "originalTitle": "",
+      "year": 2026,
+      "poster": "/tv/rankings/douban-37100984.jpg",
+      "score": 8.7,
+      "scoreCount": 74361,
+      "meta": "2026 / 中国大陆 / 真人秀 / 赵文海 / 李维嘉 张泉灵",
+      "summary": "",
+      "url": "https://movie.douban.com/subject/37100984/",
+      "kind": "variety"
+    },
+    {
+      "id": "douban-36778103",
+      "title": "悲惨世界",
+      "originalTitle": "",
+      "year": 2026,
+      "poster": "/tv/rankings/douban-36778103.jpg",
+      "score": 8.3,
+      "scoreCount": 7313,
+      "meta": "2026 / 法国 / 剧情 历史 / 弗雷德·卡瓦耶 / 文森特·林顿 塔哈·拉希姆",
+      "summary": "",
+      "url": "https://movie.douban.com/subject/36778103/",
+      "kind": "movie"
+    },
+    {
+      "id": "douban-37154591",
+      "title": "泥面人",
+      "originalTitle": "",
+      "year": 2026,
+      "poster": "/tv/rankings/douban-37154591.jpg",
+      "score": 7.6,
+      "scoreCount": 67751,
+      "meta": "2026 / 美国 / 科幻 惊悚 恐怖 犯罪 / 詹姆斯·瓦特金斯 / 汤姆·里斯·哈里斯 娜奥米·阿基",
+      "summary": "",
+      "url": "https://movie.douban.com/subject/37154591/",
+      "kind": "movie"
+    },
+    {
+      "id": "douban-35235320",
+      "title": "两京十五日",
+      "originalTitle": "",
+      "year": 2026,
+      "poster": "/tv/rankings/douban-35235320.jpg",
+      "score": 6.6,
+      "scoreCount": 257325,
+      "meta": "2026 / 中国大陆 / 剧情 古装 / 张黎 / 成毅 林更新",
+      "summary": "",
+      "url": "https://movie.douban.com/subject/35235320/",
+      "kind": "series"
+    },
+    {
+      "id": "douban-36449466",
+      "title": "此刻的生活",
+      "originalTitle": "",
+      "year": 2026,
+      "poster": "/tv/rankings/douban-36449466.jpg",
+      "score": null,
+      "scoreCount": 0,
+      "meta": "2026 / 中国大陆 / 剧情 / 胡坤 温若寒 于小忱 / 唐嫣 俞飞鸿",
+      "summary": "",
+      "url": "https://movie.douban.com/subject/36449466/",
+      "kind": "series"
+    },
+    {
+      "id": "douban-37463990",
+      "title": "疾风劲草",
+      "originalTitle": "",
+      "year": 2026,
+      "poster": "/tv/rankings/douban-37463990.jpg",
+      "score": null,
+      "scoreCount": 0,
+      "meta": "2026 / 中国大陆 / 剧情 悬疑 犯罪 / 郑晓龙 金晔 / 郭京飞 宋茜",
+      "summary": "",
+      "url": "https://movie.douban.com/subject/37463990/",
+      "kind": "series"
+    },
+    {
+      "id": "douban-36963105",
+      "title": "目击者约瑟芬",
+      "originalTitle": "",
+      "year": 2026,
+      "poster": "/tv/rankings/douban-36963105.jpg",
+      "score": 8.3,
+      "scoreCount": 3820,
+      "meta": "2026 / 美国 / 剧情 惊悚 犯罪 / 贝丝·德阿拉霍 / 查宁·塔图姆 陈静",
+      "summary": "",
+      "url": "https://movie.douban.com/subject/36963105/",
+      "kind": "movie"
+    },
+    {
+      "id": "douban-35115882",
+      "title": "请不走的门神",
+      "originalTitle": "",
+      "year": 2026,
+      "poster": "/tv/rankings/douban-35115882.jpg",
+      "score": null,
+      "scoreCount": 0,
+      "meta": "2026 / 中国大陆 中国香港 / 剧情 家庭 / 张忠华 / 郭富城 赵轩瑩",
+      "summary": "",
+      "url": "https://movie.douban.com/subject/35115882/",
+      "kind": "movie"
+    },
+    {
+      "id": "douban-35811064",
+      "title": "欢迎来龙餐馆",
+      "originalTitle": "",
+      "year": 2026,
+      "poster": "/tv/rankings/douban-35811064.jpg",
+      "score": 8.7,
+      "scoreCount": 866790,
+      "meta": "2026 / 中国大陆 / 剧情 战争 / 文牧野 / 沈腾 蒋奇明",
+      "summary": "",
+      "url": "https://movie.douban.com/subject/35811064/",
+      "kind": "movie"
+    },
+    {
+      "id": "douban-36618556",
+      "title": "编个丈夫",
+      "originalTitle": "",
+      "year": 2026,
+      "poster": "/tv/rankings/douban-36618556.jpg",
+      "score": 7.4,
+      "scoreCount": 5328,
+      "meta": "2026 / 美国 英国 / 剧情 爱情 奇幻 / 埃莉诺·威尔逊 亚历克斯·休斯顿·费希尔 / 奥利维娅·科尔曼 亚历山大·斯卡斯加德",
+      "summary": "",
+      "url": "https://movie.douban.com/subject/36618556/",
+      "kind": "movie"
+    },
+    {
+      "id": "douban-36689621",
+      "title": "今天是太阳雨",
+      "originalTitle": "",
+      "year": 2026,
+      "poster": "/tv/rankings/douban-36689621.jpg",
+      "score": 7.9,
+      "scoreCount": 119009,
+      "meta": "2026 / 中国大陆 / 剧情 爱情 / 猫的树 / 杨超越 董思成",
+      "summary": "",
+      "url": "https://movie.douban.com/subject/36689621/",
+      "kind": "series"
+    },
+    {
+      "id": "douban-38643086",
+      "title": "一切如你所见",
+      "originalTitle": "",
+      "year": 2026,
+      "poster": "/tv/rankings/douban-38643086.jpg",
+      "score": 8.5,
+      "scoreCount": 34336,
+      "meta": "2026 / 美国 / 纪录片 犯罪 / 内森·菲尔德 兰斯·奥本海姆 / 伊丽莎白·霍姆斯 内森·菲尔德",
+      "summary": "",
+      "url": "https://movie.douban.com/subject/38643086/",
+      "kind": "movie"
+    },
+    {
+      "id": "douban-27296651",
+      "title": "不为人知的故事",
+      "originalTitle": "",
+      "year": 2026,
+      "poster": "/tv/rankings/douban-27296651.jpg",
+      "score": null,
+      "scoreCount": 0,
+      "meta": "2026 / 中国大陆 / 爱情 犯罪 / 连奕琦 高炳权 / 黄轩 金晨",
+      "summary": "",
+      "url": "https://movie.douban.com/subject/27296651/",
+      "kind": "series"
+    },
+    {
+      "id": "douban-36915988",
+      "title": "饥饿游戏：收获日出",
+      "originalTitle": "",
+      "year": 2026,
+      "poster": "/tv/rankings/douban-36915988.jpg",
+      "score": 6.3,
+      "scoreCount": 45463,
+      "meta": "2026 / 美国 / 动作 科幻 冒险 / 弗朗西斯·劳伦斯 / 约瑟夫·扎达 杰西·普莱蒙",
+      "summary": "",
+      "url": "https://movie.douban.com/subject/36915988/",
+      "kind": "movie"
+    },
+    {
+      "id": "douban-36011202",
+      "title": "复仇者联盟5",
+      "originalTitle": "",
+      "year": 2026,
+      "poster": "/tv/rankings/douban-36011202.jpg",
+      "score": null,
+      "scoreCount": 0,
+      "meta": "2026 / 美国 / 动作 科幻 冒险 / 安东尼·罗素 乔·罗素 / 小罗伯特·唐尼 克里斯·埃文斯",
+      "summary": "",
+      "url": "https://movie.douban.com/subject/36011202/",
+      "kind": "movie"
+    },
+    {
+      "id": "douban-37806882",
+      "title": "我的有罪之人",
+      "originalTitle": "",
+      "year": 2026,
+      "poster": "/tv/rankings/douban-37806882.jpg",
+      "score": 8.4,
+      "scoreCount": 79986,
+      "meta": "2026 / 韩国 / 剧情 喜剧 爱情 / 朴丹熙 / 任时完 薛仁雅",
+      "summary": "",
+      "url": "https://movie.douban.com/subject/37806882/",
+      "kind": "series"
+    },
+    {
+      "id": "douban-36847425",
+      "title": "可能的爱",
+      "originalTitle": "",
+      "year": 2026,
+      "poster": "/tv/rankings/douban-36847425.jpg",
+      "score": 8.6,
+      "scoreCount": 101673,
+      "meta": "2026 / 韩国 / 剧情 爱情 / 李沧东 / 全度妍 薛景求",
+      "summary": "",
+      "url": "https://movie.douban.com/subject/36847425/",
+      "kind": "movie"
+    },
+    {
+      "id": "douban-36787273",
+      "title": "沙丘3",
+      "originalTitle": "",
+      "year": 2026,
+      "poster": "/tv/rankings/douban-36787273.jpg",
+      "score": null,
+      "scoreCount": 0,
+      "meta": "2026 / 美国 / 剧情 动作 科幻 冒险 / 丹尼斯·维伦纽瓦 / 提莫西·查拉梅 赞达亚",
+      "summary": "",
+      "url": "https://movie.douban.com/subject/36787273/",
+      "kind": "movie"
+    },
+    {
+      "id": "douban-38356260",
+      "title": "宝珠",
+      "originalTitle": "",
+      "year": 2026,
+      "poster": "/tv/rankings/douban-38356260.jpg",
+      "score": null,
+      "scoreCount": 0,
+      "meta": "2026 / 中国大陆 / 爱情 古装 / 郭锋 刘峥 / 代露娃 赖伟明",
+      "summary": "",
+      "url": "https://movie.douban.com/subject/38356260/",
+      "kind": "series"
+    },
+    {
+      "id": "douban-35235327",
+      "title": "古乐风华录",
+      "originalTitle": "",
+      "year": 2026,
+      "poster": "/tv/rankings/douban-35235327.jpg",
+      "score": null,
+      "scoreCount": 0,
+      "meta": "2026 / 中国大陆 / 奇幻 古装 / 赵一龙 / 李一桐 陈鑫海",
+      "summary": "",
+      "url": "https://movie.douban.com/subject/35235327/",
+      "kind": "series"
+    }
+  ],
+  "classics": [
+    {
+      "libraryId": "metropolis",
+      "score": 9,
+      "scoreCount": 63738,
+      "url": "https://movie.douban.com/subject/1298107/"
+    },
+    {
+      "libraryId": "the-general",
+      "score": 9,
+      "scoreCount": 38708,
+      "url": "https://movie.douban.com/subject/1292778/"
+    },
+    {
+      "libraryId": "nosferatu",
+      "score": 8.1,
+      "scoreCount": 22603,
+      "url": "https://movie.douban.com/subject/1296791/"
+    },
+    {
+      "libraryId": "scarlet-street",
+      "score": 7.9,
+      "scoreCount": 3338,
+      "url": "https://movie.douban.com/subject/1303953/"
+    },
+    {
+      "libraryId": "carnival-of-souls",
+      "score": 7.6,
+      "scoreCount": 2916,
+      "url": "https://movie.douban.com/subject/1447032/"
+    },
+    {
+      "libraryId": "night-of-the-living-dead",
+      "score": 7.4,
+      "scoreCount": 12117,
+      "url": "https://movie.douban.com/subject/1297996/"
+    },
+    {
+      "libraryId": "detour",
+      "score": 7.4,
+      "scoreCount": 2044,
+      "url": "https://movie.douban.com/subject/1296600/"
+    },
+    {
+      "libraryId": "d-o-a",
+      "score": 7.3,
+      "scoreCount": 409,
+      "url": "https://movie.douban.com/subject/1294758/"
+    },
+    {
+      "libraryId": "the-last-man-on-earth",
+      "score": 7.1,
+      "scoreCount": 792,
+      "url": "https://movie.douban.com/subject/1950253/"
+    },
+    {
+      "libraryId": "the-hitch-hiker",
+      "score": 7,
+      "scoreCount": 525,
+      "url": "https://movie.douban.com/subject/1772129/"
+    },
+    {
+      "libraryId": "the-stranger",
+      "score": 6.8,
+      "scoreCount": 1010,
+      "url": "https://movie.douban.com/subject/1296497/"
+    },
+    {
+      "libraryId": "beat-the-devil",
+      "score": 6.1,
+      "scoreCount": 200,
+      "url": "https://movie.douban.com/subject/1297377/"
+    },
+    {
+      "libraryId": "dementia-13",
+      "score": 6,
+      "scoreCount": 256,
+      "url": "https://movie.douban.com/subject/1297916/"
+    },
+    {
+      "libraryId": "plan-9-from-outer-space",
+      "score": 5.8,
+      "scoreCount": 2440,
+      "url": "https://movie.douban.com/subject/1401335/"
+    }
+  ],
+  "all": [
+    {
+      "id": "douban-1292052",
+      "title": "肖申克的救赎",
+      "originalTitle": "The Shawshank Redemption",
+      "year": 1994,
+      "poster": "/tv/rankings/douban-1292052.jpg",
+      "score": 9.7,
+      "scoreCount": 3370845,
+      "meta": "1994 / 美国 / 犯罪 剧情",
+      "summary": "希望让人自由。",
+      "url": "https://movie.douban.com/subject/1292052/",
+      "kind": "movie"
+    },
+    {
+      "id": "douban-1291546",
+      "title": "霸王别姬",
+      "originalTitle": "",
+      "year": 1993,
+      "poster": "/tv/rankings/douban-1291546.jpg",
+      "score": 9.6,
+      "scoreCount": 2470195,
+      "meta": "1993 / 中国大陆 中国香港 / 剧情 爱情 同性",
+      "summary": "风华绝代。",
+      "url": "https://movie.douban.com/subject/1291546/",
+      "kind": "movie"
+    },
+    {
+      "id": "douban-1292722",
+      "title": "泰坦尼克号",
+      "originalTitle": "Titanic",
+      "year": 1997,
+      "poster": "/tv/rankings/douban-1292722.jpg",
+      "score": 9.5,
+      "scoreCount": 2547643,
+      "meta": "1997 / 美国 / 剧情 爱情 灾难",
+      "summary": "失去的才是永恒的。",
+      "url": "https://movie.douban.com/subject/1292722/",
+      "kind": "movie"
+    },
+    {
+      "id": "douban-1292720",
+      "title": "阿甘正传",
+      "originalTitle": "Forrest Gump",
+      "year": 1994,
+      "poster": "/tv/rankings/douban-1292720.jpg",
+      "score": 9.5,
+      "scoreCount": 2472659,
+      "meta": "1994 / 美国 / 剧情 爱情",
+      "summary": "一部美国近现代史。",
+      "url": "https://movie.douban.com/subject/1292720/",
+      "kind": "movie"
+    },
+    {
+      "id": "douban-1291561",
+      "title": "千与千寻",
+      "originalTitle": "千と千尋の神隠し",
+      "year": 2001,
+      "poster": "/tv/rankings/douban-1291561.jpg",
+      "score": 9.4,
+      "scoreCount": 2586203,
+      "meta": "2001 / 日本 / 剧情 动画 奇幻",
+      "summary": "最好的宫崎骏，最好的久石让。",
+      "url": "https://movie.douban.com/subject/1291561/",
+      "kind": "movie"
+    },
+    {
+      "id": "douban-1889243",
+      "title": "星际穿越",
+      "originalTitle": "Interstellar",
+      "year": 2014,
+      "poster": "/tv/rankings/douban-1889243.jpg",
+      "score": 9.4,
+      "scoreCount": 2245660,
+      "meta": "2014 / 美国 英国 加拿大 / 剧情 科幻 冒险",
+      "summary": "爱是一种力量，让我们超越时空感知它的存在。",
+      "url": "https://movie.douban.com/subject/1889243/",
+      "kind": "movie"
+    },
+    {
+      "id": "douban-1292063",
+      "title": "美丽人生",
+      "originalTitle": "La vita è bella",
+      "year": 1997,
+      "poster": "/tv/rankings/douban-1292063.jpg",
+      "score": 9.5,
+      "scoreCount": 1507730,
+      "meta": "1997 / 意大利 / 剧情 喜剧 爱情 战争",
+      "summary": "最美的谎言。",
+      "url": "https://movie.douban.com/subject/1292063/",
+      "kind": "movie"
+    },
+    {
+      "id": "douban-1295644",
+      "title": "这个杀手不太冷",
+      "originalTitle": "Léon",
+      "year": 1994,
+      "poster": "/tv/rankings/douban-1295644.jpg",
+      "score": 9.4,
+      "scoreCount": 2590634,
+      "meta": "1994 / 法国 美国 / 剧情 动作 犯罪",
+      "summary": "怪蜀黍和小萝莉不得不说的故事。",
+      "url": "https://movie.douban.com/subject/1295644/",
+      "kind": "movie"
+    },
+    {
+      "id": "douban-3541415",
+      "title": "盗梦空间",
+      "originalTitle": "Inception",
+      "year": 2010,
+      "poster": "/tv/rankings/douban-3541415.jpg",
+      "score": 9.4,
+      "scoreCount": 2372503,
+      "meta": "2010 / 美国 英国 / 剧情 科幻 悬疑 冒险",
+      "summary": "诺兰给了我们一场无法盗取的梦。",
+      "url": "https://movie.douban.com/subject/3541415/",
+      "kind": "movie"
+    },
+    {
+      "id": "douban-1292064",
+      "title": "楚门的世界",
+      "originalTitle": "The Truman Show",
+      "year": 1998,
+      "poster": "/tv/rankings/douban-1292064.jpg",
+      "score": 9.4,
+      "scoreCount": 2067796,
+      "meta": "1998 / 美国 / 剧情 科幻",
+      "summary": "如果再也不能见到你，祝你早安，午安，晚安。",
+      "url": "https://movie.douban.com/subject/1292064/",
+      "kind": "movie"
+    },
+    {
+      "id": "douban-1295124",
+      "title": "辛德勒的名单",
+      "originalTitle": "Schindler's List",
+      "year": 1993,
+      "poster": "/tv/rankings/douban-1295124.jpg",
+      "score": 9.5,
+      "scoreCount": 1267879,
+      "meta": "1993 / 美国 / 剧情 历史 战争",
+      "summary": "拯救一个人，就是拯救整个世界。",
+      "url": "https://movie.douban.com/subject/1295124/",
+      "kind": "movie"
+    },
+    {
+      "id": "douban-3011091",
+      "title": "忠犬八公的故事",
+      "originalTitle": "Hachi: A Dog's Tale",
+      "year": 2009,
+      "poster": "/tv/rankings/douban-3011091.jpg",
+      "score": 9.4,
+      "scoreCount": 1567155,
+      "meta": "2009 / 美国 英国 / 剧情",
+      "summary": "永远都不能忘记你所爱的人。",
+      "url": "https://movie.douban.com/subject/3011091/",
+      "kind": "movie"
+    },
+    {
+      "id": "douban-1292001",
+      "title": "海上钢琴师",
+      "originalTitle": "La leggenda del pianista sull'oceano",
+      "year": 1998,
+      "poster": "/tv/rankings/douban-1292001.jpg",
+      "score": 9.3,
+      "scoreCount": 1916960,
+      "meta": "1998 / 意大利 / 剧情 音乐",
+      "summary": "每个人都要走一条自己坚定了的路，就算是粉身碎骨。",
+      "url": "https://movie.douban.com/subject/1292001/",
+      "kind": "movie"
+    },
+    {
+      "id": "douban-25662329",
+      "title": "疯狂动物城",
+      "originalTitle": "Zootopia",
+      "year": 2016,
+      "poster": "/tv/rankings/douban-25662329.jpg",
+      "score": 9.3,
+      "scoreCount": 2374339,
+      "meta": "2016 / 美国 / 喜剧 动画 冒险",
+      "summary": "迪士尼给我们营造的乌托邦就是这样，永远善良勇敢，永远出乎意料。",
+      "url": "https://movie.douban.com/subject/25662329/",
+      "kind": "movie"
+    },
+    {
+      "id": "douban-3793023",
+      "title": "三傻大闹宝莱坞",
+      "originalTitle": "3 Idiots",
+      "year": 2009,
+      "poster": "/tv/rankings/douban-3793023.jpg",
+      "score": 9.2,
+      "scoreCount": 2114650,
+      "meta": "2009 / 印度 / 剧情 喜剧 爱情 歌舞",
+      "summary": "英俊版憨豆，高情商版谢耳朵。",
+      "url": "https://movie.douban.com/subject/3793023/",
+      "kind": "movie"
+    },
+    {
+      "id": "douban-2131459",
+      "title": "机器人总动员",
+      "originalTitle": "WALL·E",
+      "year": 2008,
+      "poster": "/tv/rankings/douban-2131459.jpg",
+      "score": 9.3,
+      "scoreCount": 1534433,
+      "meta": "2008 / 美国 / 科幻 动画 冒险",
+      "summary": "小瓦力，大人生。",
+      "url": "https://movie.douban.com/subject/2131459/",
+      "kind": "movie"
+    },
+    {
+      "id": "douban-1291549",
+      "title": "放牛班的春天",
+      "originalTitle": "Les choristes",
+      "year": 2004,
+      "poster": "/tv/rankings/douban-1291549.jpg",
+      "score": 9.3,
+      "scoreCount": 1500218,
+      "meta": "2004 / 法国 瑞士 德国 / 剧情 音乐",
+      "summary": "天籁一般的童声，是最接近上帝的存在。",
+      "url": "https://movie.douban.com/subject/1291549/",
+      "kind": "movie"
+    },
+    {
+      "id": "douban-1307914",
+      "title": "无间道",
+      "originalTitle": "無間道",
+      "year": 2002,
+      "poster": "/tv/rankings/douban-1307914.jpg",
+      "score": 9.3,
+      "scoreCount": 1598334,
+      "meta": "2002 / 中国香港 / 剧情 犯罪 惊悚",
+      "summary": "香港电影史上永不过时的杰作。",
+      "url": "https://movie.douban.com/subject/1307914/",
+      "kind": "movie"
+    },
+    {
+      "id": "douban-1296141",
+      "title": "控方证人",
+      "originalTitle": "Witness for the Prosecution",
+      "year": 1957,
+      "poster": "/tv/rankings/douban-1296141.jpg",
+      "score": 9.6,
+      "scoreCount": 772030,
+      "meta": "1957 / 美国 / 剧情 犯罪 悬疑 惊悚",
+      "summary": "比利·怀德满分作品。",
+      "url": "https://movie.douban.com/subject/1296141/",
+      "kind": "movie"
+    },
+    {
+      "id": "douban-20495023",
+      "title": "寻梦环游记",
+      "originalTitle": "Coco",
+      "year": 2017,
+      "poster": "/tv/rankings/douban-20495023.jpg",
+      "score": 9.1,
+      "scoreCount": 2043809,
+      "meta": "2017 / 美国 / 喜剧 动画 奇幻 音乐",
+      "summary": "死亡不是真的逝去，遗忘才是永恒的消亡。",
+      "url": "https://movie.douban.com/subject/20495023/",
+      "kind": "movie"
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import { tvFilms } from '@/data/tv-films';
+import { tvRankings } from '@/data/tv-rankings';
 import { buildTvSearchPhonetics } from '@/lib/tv/search-phonetics';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -90,7 +91,7 @@ export default async function MeteorTvPage({ params }: { params: Promise<{ local
   return (
     <div className="min-h-screen bg-black text-white">
       <main>
-        <MeteorTv locale={locale} previews={previews} directFilms={directFilms} directSeries={directSeries} searchPhonetics={searchPhonetics} />
+        <MeteorTv locale={locale} previews={previews} directFilms={directFilms} directSeries={directSeries} searchPhonetics={searchPhonetics} rankingData={tvRankings} />
       </main>
     </div>
   );
