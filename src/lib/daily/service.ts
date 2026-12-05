@@ -207,9 +207,7 @@ export async function generateDailyEditions(
       now = revisionAfter(previous?.updatedAt);
       // 不把上游错误原文（可能含请求信息）写入公开或管理页面。
       // 未配置用户模型是预期状态，单独标记，后台可以提示去配置而不是报「来源故障」。
-      const errorCode = error instanceof AiRequestError && error.code === 'config_required'
-        ? 'config_required'
-        : 'content_unavailable';
+      const errorCode = error instanceof AiRequestError ? error.code : 'content_unavailable';
       values = { title: '', summary: '', content: null, status: 'failed', sourceKey: null,
         error: errorCode, publishedAt: null, updatedAt: now };
     }

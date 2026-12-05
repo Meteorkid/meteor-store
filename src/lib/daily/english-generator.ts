@@ -110,10 +110,15 @@ export async function generateDailyEnglish(
     { timeoutMs: 45_000 },
   ).catch((error) => {
     if (error instanceof AiRequestError) {
-      if (error.code === 'rate_limited') throw new Error('英语生成服务返回 429');
-      if (error.code === 'auth') throw new Error('英语生成服务鉴权失败');
-      if (error.code === 'provider_error') throw new Error('英语生成服务返回 400');
-      throw new Error('英语生成请求失败或超时');
+      const message = error.code === 'rate_limited'
+        ? '英语生成服务返回 429'
+        : error.code === 'auth'
+          ? '英语生成服务鉴权失败'
+          : error.code === 'provider_error'
+            ? '英语生成服务返回 400'
+            : '英语生成请求失败或超时';
+      // 保留错误码：日刊记录要区分「来源挂了」和「你的 Key 不对」。
+      throw new AiRequestError(error.code, message);
     }
     throw error;
   });

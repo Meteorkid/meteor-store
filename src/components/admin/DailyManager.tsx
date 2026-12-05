@@ -93,6 +93,10 @@ export default function DailyManager({ initialDate, initialEditions }: { initial
     origin: t('请求来源校验失败，请从本站重新打开后台。', 'Request origin check failed. Reopen the admin page on this site.'),
     generate_unconfigured: t('请先在「模型设置」里配置自己的 API Key。', 'Configure your own API key in Model settings first.'),
     config_required: t('请先在「模型设置」里配置自己的 API Key。', 'Configure your own API key in Model settings first.'),
+    auth: t('API Key 无效、已过期或余额不足，请检查「模型设置」。', 'The API key is invalid, expired or out of credit; check Model settings.'),
+    provider_error: t('模型名或接口不兼容，请检查「模型设置」。', 'The model name or API is incompatible; check Model settings.'),
+    unavailable: t('模型服务暂时不可用，请稍后重试。', 'The model service is temporarily unavailable; try again shortly.'),
+    timeout: t('模型请求超时，请稍后重试。', 'The model request timed out; try again shortly.'),
   }[code] ?? t('操作失败，请稍后重试。未保存的内容仍保留在表单中。', 'The request failed. Please retry; unsaved content remains in the form.'));
 
   async function request(method: 'POST' | 'PATCH', body: unknown): Promise<{ editions?: DailyEdition[]; edition?: DailyEdition }> {
@@ -244,7 +248,16 @@ export default function DailyManager({ initialDate, initialEditions }: { initial
           return <section key={channel.id} className={panelClass}>
             <h2 className="t-title-4">{en ? channel.en : channel.zh}</h2>
             <p className="mt-2 text-sm text-white/70">{date} · {edition ? statuses[edition.status] : t('尚未准备', 'Not prepared')}</p>
-            {edition?.error && <p className="mt-2 break-words text-xs text-red-200">{edition.error === 'content_unavailable' ? t('来源暂时不可用，请稍后重试。', 'The source is temporarily unavailable. Retry later.') : edition.error === 'config_required' ? t('需要先配置自己的模型。', 'Configure your own model first.') : edition.error}</p>}
+            {edition?.error && <p className="mt-2 break-words text-xs text-red-200">{
+                edition.error === 'content_unavailable' ? t('来源暂时不可用，请稍后重试。', 'The source is temporarily unavailable. Retry later.')
+                  : edition.error === 'config_required' ? t('需要先配置自己的模型。', 'Configure your own model first.')
+                    : edition.error === 'auth' ? t('API Key 无效、已过期或余额不足。', 'The API key is invalid, expired or out of credit.')
+                      : edition.error === 'rate_limited' ? t('模型请求过于频繁，请稍后重试。', 'The model is rate-limited; try again shortly.')
+                        : edition.error === 'provider_error' ? t('模型名或接口不兼容。', 'The model name or API is incompatible.')
+                          : edition.error === 'unavailable' ? t('模型服务暂时不可用。', 'The model service is temporarily unavailable.')
+                            : edition.error === 'timeout' ? t('模型请求超时。', 'The model request timed out.')
+                              : edition.error
+              }</p>}
             <div className="mt-4 flex flex-wrap gap-2">
               <button type="button" className={buttonClass} disabled={busy || pending !== null} onClick={() => edit(channel.id)}>{edition?.content ? t('编辑 / 预览', 'Edit / preview') : t('录入内容', 'Create content')}</button>
               {channel.id !== 'events' && (!edition || edition.status === 'failed' || edition.status === 'empty') && <button type="button" className={buttonClass} disabled={busy || pending !== null || date !== dailyDate() || dateInput !== date || (channel.id === 'english' && !ai)} onClick={() => generate(channel.id)}>{edition ? t('重试', 'Retry') : t('生成', 'Generate')}</button>}

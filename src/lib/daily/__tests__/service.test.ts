@@ -1,6 +1,7 @@
 import { PgDialect } from 'drizzle-orm/pg-core';
 import { SQL } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { AiRequestError } from '@/lib/ai/chat';
 import { dailyEditions, dailyPreferences, dailyReminders } from '@/lib/db/schema';
 import type { DailyContent, DailyEdition } from '../types';
 import { englishLessons } from '../english-lessons';
@@ -336,6 +337,14 @@ describe('按日生成与失败重试', () => {
     const write = state.operations.find((operation) => operation.kind === 'insert')!;
     expect(write.values).toMatchObject({ status: 'failed', content: null, sourceKey: null, error: 'content_unavailable' });
     expect(JSON.stringify(write.values)).not.toContain('token');
+  });
+
+  it('模型 Key 错误保留 auth，不伪装成来源故障', async () => {
+    state.responses.push([], [], [], [], []);
+    state.loadContent.mockRejectedValue(new AiRequestError('auth', 'API Key 无效'));
+    await generateDailyEditions(date, 'ai');
+    const write = state.operations.find((operation) => operation.kind === 'insert')!;
+    expect(write.values).toMatchObject({ status: 'failed', error: 'auth' });
   });
 
   it('适配器返回错栏目内容时拒绝发布，保存失败状态', async () => {
