@@ -34,6 +34,22 @@ describe('全站 AI 请求层只使用用户配置', () => {
     });
   });
 
+  it('自定义 OpenAI 兼容接口使用用户地址，并禁止重定向', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response('{}', { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+    const custom = {
+      provider: 'custom' as const, model: 'my-model', apiKey: 'sk-custom-user',
+      baseUrl: 'https://93.184.216.34/v1',
+    };
+
+    await fetchAiChat(custom, { model: custom.model }, { timeoutMs: 1_000 });
+
+    const [url, request] = fetchMock.mock.calls[0];
+    expect(url).toBe('https://93.184.216.34/v1/chat/completions');
+    expect(request.redirect).toBe('error');
+    expect(request.headers.Authorization).toBe('Bearer sk-custom-user');
+  });
+
   it('401/403 归为 Key 无效，429 归为限流', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('', { status: 401 })));
     await expect(fetchAiChat(ai, { model: ai.model }, { timeoutMs: 1_000 }))

@@ -238,7 +238,7 @@ function describeAiError(error: unknown): string {
       config_required: '未配置用户模型',
       auth: 'API Key 无效或已过期',
       rate_limited: '请求过于频繁',
-      provider_error: '模型名或接口不兼容',
+      provider_error: '模型名、接口地址或接口不兼容',
       unavailable: '模型服务暂时不可用',
       timeout: '请求超时',
     }[error.code];

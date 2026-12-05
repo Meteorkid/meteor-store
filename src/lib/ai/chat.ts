@@ -1,4 +1,5 @@
-import { wordLookupBaseUrl, type WordLookupAiConfig } from '@/lib/ielts/word-lookup-config';
+import { checkCustomEndpoint } from '@/lib/ai/endpoint-guard';
+import { WORD_LOOKUP_CUSTOM_PROVIDER, wordLookupBaseUrl, type WordLookupAiConfig } from '@/lib/ielts/word-lookup-config';
 
 /**
  * 全站 AI 生成的共用请求层。
@@ -37,7 +38,7 @@ export function requireAiConfig(
 }
 
 export function aiChatUrl(ai: WordLookupAiConfig): string {
-  return `${wordLookupBaseUrl(ai.provider)}/chat/completions`;
+  return `${wordLookupBaseUrl(ai.provider, ai.baseUrl)}/chat/completions`;
 }
 
 export function aiChatHeaders(ai: WordLookupAiConfig): Record<string, string> {
@@ -99,10 +100,17 @@ export async function fetchAiChat(
   const signal = options.signal
     ?? (options.timeoutMs ? AbortSignal.timeout(options.timeoutMs) : undefined);
 
-  const send = (payload: Record<string, unknown>) => fetch(aiChatUrl(ai), {
+  // 自定义接口先做 DNS 校验；内置服务商直接返回空 url，不做额外解析。
+  const endpoint = await checkCustomEndpoint(ai);
+  if (!endpoint.ok) throw new AiRequestError(endpoint.code, endpoint.message);
+  const url = ai.provider === WORD_LOOKUP_CUSTOM_PROVIDER ? `${endpoint.url}/chat/completions` : aiChatUrl(ai);
+
+  const send = (payload: Record<string, unknown>) => fetch(url, {
     method: 'POST',
     headers: aiChatHeaders(ai),
     cache: 'no-store',
+    // 自定义接口不能靠 302 跳到内网；固定服务商也不需要重定向。
+    redirect: 'error',
     ...(signal ? { signal } : {}),
     body: JSON.stringify(payload),
   });
@@ -144,7 +152,7 @@ export function aiErrorMessage(error: unknown): string {
       config_required: '请先配置自己的模型和 API Key',
       auth: 'API Key 无效、已过期或余额不足',
       rate_limited: '请求过于频繁，请稍后重试',
-      provider_error: '模型名或接口不兼容，请检查模型设置',
+      provider_error: '模型名、接口地址或接口不兼容，请检查模型设置',
       unavailable: '模型服务暂时不可用',
       timeout: '模型请求超时',
     }[error.code];

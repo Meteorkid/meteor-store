@@ -2,8 +2,8 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 import {
-  WORD_LOOKUP_PROVIDERS, WordLookupAiConfigSchema, wordLookupDefaultModel,
-  type WordLookupAiConfig, type WordLookupProvider,
+  WORD_LOOKUP_CUSTOM_PROVIDER, WORD_LOOKUP_PROVIDERS, WordLookupAiConfigSchema,
+  wordLookupDefaultModel, type WordLookupAiConfig, type WordLookupProvider,
 } from '@/lib/ielts/word-lookup-config';
 import {
   clearWordLookupConfig, saveWordLookupConfig,
@@ -25,8 +25,11 @@ const copy = {
     close: '关闭模型设置',
     intro: '查词需要调用大模型。模型由你自己提供，不再消耗站长的 DeepSeek 额度。',
     provider: '服务商',
+    baseUrl: '接口地址（Base URL）',
+    baseUrlPlaceholder: 'https://api.example.com/v1',
+    baseUrlHint: '只填到 /v1 这类根路径，系统会自动追加 /chat/completions。必须是公网 HTTPS 地址。',
     model: '模型名',
-    modelHint: '可填写该服务商当前可用的任意模型名。',
+    modelHint: '可填写该服务商当前可用的任意模型名；自定义服务商请填对方文档里的模型名。',
     apiKey: 'API Key',
     keyPlaceholder: 'sk-...',
     keySaved: '已保存',
@@ -39,11 +42,11 @@ const copy = {
     save: '保存并使用',
     clear: '清除本机配置',
     cancel: '取消',
-    security: 'Key 只保存在当前浏览器的 localStorage，不写入数据库。查词时它会随请求发到本站服务器，再由服务器调用你选择的模型；请勿在公共电脑保存。',
+    security: 'Key 只保存在当前浏览器的 localStorage，不写入数据库。查词时它会随请求发到本站服务器，再由服务器调用你选择的模型；自定义接口必须是公网 HTTPS，本站会拒绝内网/本机地址。请勿在公共电脑保存。',
     site: {
       title: '模型设置',
       intro: '全站 AI 功能使用你自己的模型，不再消耗站长的 DeepSeek 额度。',
-      security: 'Key 只保存在当前浏览器的 localStorage，不写入数据库。查词或后台生成时，它会随请求发到本站服务器，再由服务器调用你选择的模型；请勿在公共电脑保存。',
+      security: 'Key 只保存在当前浏览器的 localStorage，不写入数据库。查词或后台生成时，它会随请求发到本站服务器，再由服务器调用你选择的模型；自定义接口必须是公网 HTTPS，本站会拒绝内网/本机地址。请勿在公共电脑保存。',
     },
   },
   en: {
@@ -51,8 +54,11 @@ const copy = {
     close: 'Close model settings',
     intro: 'Word lookup calls a language model. Bring your own model so lookups no longer spend the site owner’s DeepSeek quota.',
     provider: 'Provider',
+    baseUrl: 'Base URL',
+    baseUrlPlaceholder: 'https://api.example.com/v1',
+    baseUrlHint: 'Enter the root path such as /v1; /chat/completions is appended automatically. It must be a public HTTPS address.',
     model: 'Model',
-    modelHint: 'Enter any model name currently available from this provider.',
+    modelHint: 'Enter any model name currently available from this provider. For a custom provider, use the model name in its docs.',
     apiKey: 'API key',
     keyPlaceholder: 'sk-...',
     keySaved: 'Saved',
@@ -65,11 +71,11 @@ const copy = {
     save: 'Save and use',
     clear: 'Clear this browser',
     cancel: 'Cancel',
-    security: 'The key is stored only in this browser’s localStorage, never in the database. It is sent with lookup requests to this site’s server, which then calls your chosen model. Do not save it on a shared computer.',
+    security: 'The key is stored only in this browser’s localStorage, never in the database. It is sent with lookup requests to this site’s server, which then calls your chosen model. A custom endpoint must be public HTTPS; private and local addresses are rejected. Do not save it on a shared computer.',
     site: {
       title: 'Model settings',
       intro: 'All AI features use your own model. They no longer spend the site owner’s DeepSeek quota.',
-      security: 'The key is stored only in this browser’s localStorage, never in the database. It is sent with lookup or admin-generation requests to this site’s server, which then calls your chosen model. Do not save it on a shared computer.',
+      security: 'The key is stored only in this browser’s localStorage, never in the database. It is sent with lookup or admin-generation requests to this site’s server, which then calls your chosen model. A custom endpoint must be public HTTPS; private and local addresses are rejected. Do not save it on a shared computer.',
     },
   },
 };
@@ -81,7 +87,13 @@ const providerLabels: Record<WordLookupProvider, string> = {
   zhipu: '智谱 GLM / Zhipu',
   siliconflow: '硅基流动 / SiliconFlow',
   openrouter: 'OpenRouter',
+  custom: '自定义（OpenAI 兼容） / Custom',
 };
+
+const providerOptions: WordLookupProvider[] = [
+  ...(Object.keys(WORD_LOOKUP_PROVIDERS) as WordLookupProvider[]),
+  WORD_LOOKUP_CUSTOM_PROVIDER,
+];
 
 export default function WordLookupSettings({ locale, initial, onClose, onSaved, onCleared, scope = 'lookup' }: Props) {
   const base = copy[locale];
@@ -91,6 +103,7 @@ export default function WordLookupSettings({ locale, initial, onClose, onSaved, 
   const closingRef = useRef(false);
   const [provider, setProvider] = useState<WordLookupProvider>(initial?.provider ?? 'deepseek');
   const [model, setModel] = useState(initial?.model ?? wordLookupDefaultModel('deepseek'));
+  const [baseUrl, setBaseUrl] = useState(initial?.baseUrl ?? '');
   const [keyDraft, setKeyDraft] = useState('');
   const [error, setError] = useState('');
 
@@ -112,8 +125,14 @@ export default function WordLookupSettings({ locale, initial, onClose, onSaved, 
 
   function changeProvider(next: WordLookupProvider) {
     setProvider(next);
-    setModel(wordLookupDefaultModel(next));
     setError('');
+    if (next === WORD_LOOKUP_CUSTOM_PROVIDER) {
+      setModel(initial?.provider === WORD_LOOKUP_CUSTOM_PROVIDER ? initial.model : '');
+      setBaseUrl(initial?.provider === WORD_LOOKUP_CUSTOM_PROVIDER ? (initial.baseUrl ?? '') : '');
+      return;
+    }
+    setModel(wordLookupDefaultModel(next));
+    setBaseUrl('');
   }
 
   function submit(event: React.FormEvent) {
@@ -123,11 +142,19 @@ export default function WordLookupSettings({ locale, initial, onClose, onSaved, 
       setError(text.keyRequired);
       return;
     }
-    if (initial && provider !== initial.provider && !keyDraft.trim()) {
+    const baseUrlChanged = provider === WORD_LOOKUP_CUSTOM_PROVIDER
+      && initial?.provider === WORD_LOOKUP_CUSTOM_PROVIDER
+      && baseUrl.trim() !== (initial.baseUrl ?? '');
+    if (initial && (provider !== initial.provider || baseUrlChanged) && !keyDraft.trim()) {
       setError(text.providerKeyRequired);
       return;
     }
-    const parsed = WordLookupAiConfigSchema.safeParse({ provider, model: model.trim(), apiKey: key });
+    const parsed = WordLookupAiConfigSchema.safeParse({
+      provider,
+      model: model.trim(),
+      apiKey: key,
+      ...(provider === WORD_LOOKUP_CUSTOM_PROVIDER ? { baseUrl: baseUrl.trim() } : {}),
+    });
     if (!parsed.success) {
       setError(text.invalid);
       return;
@@ -188,10 +215,25 @@ export default function WordLookupSettings({ locale, initial, onClose, onSaved, 
           autoFocus
           className="mb-4 w-full rounded-xl border border-white/10 bg-black/30 px-3 py-2.5 text-base text-white outline-none focus:border-violet-400/60 sm:text-sm"
         >
-          {(Object.keys(WORD_LOOKUP_PROVIDERS) as WordLookupProvider[]).map(id => (
+          {providerOptions.map(id => (
             <option key={id} value={id} className="bg-[#17171d]">{providerLabels[id]}</option>
           ))}
         </select>
+
+        {provider === WORD_LOOKUP_CUSTOM_PROVIDER && <>
+          <label className="t-footnote mb-1.5 block text-white/60" htmlFor="lookup-model-base-url">{text.baseUrl}</label>
+          <input
+            id="lookup-model-base-url"
+            value={baseUrl}
+            onChange={event => { setBaseUrl(event.target.value); setError(''); }}
+            maxLength={300}
+            autoComplete="off"
+            spellCheck={false}
+            placeholder={text.baseUrlPlaceholder}
+            className="w-full rounded-xl border border-white/10 bg-black/30 px-3 py-2.5 text-base text-white outline-none placeholder:text-white/30 focus:border-violet-400/60 sm:text-sm"
+          />
+          <p className="t-footnote mb-4 mt-1.5 text-white/40">{text.baseUrlHint}</p>
+        </>}
 
         <label className="t-footnote mb-1.5 block text-white/60" htmlFor="lookup-model-name">{text.model}</label>
         <input

@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
+import { checkCustomEndpoint } from '@/lib/ai/endpoint-guard';
 import { getIeltsPair } from './catalog';
 import { issueVocabularyReceipt } from './vocabulary-receipt';
 import {
@@ -8,7 +9,7 @@ import {
   type WordLookupRequest, type WordLookupResult, type WordMeaning,
 } from './word-lookup';
 import {
-  wordLookupBaseUrl, type WordLookupAiConfig,
+  WORD_LOOKUP_CUSTOM_PROVIDER, wordLookupBaseUrl, type WordLookupAiConfig,
 } from './word-lookup-config';
 
 type LookupErrorCode =
@@ -115,7 +116,8 @@ export async function requestMeaningCached(
   // 凭据也进缓存键：不同用户的 Key 不能合并并发请求，也不能读到彼此的
   // 校验结果。只存哈希，内存里不出现明文 Key。
   const credential = createHash('sha256').update(ai.apiKey).digest('base64url').slice(0, 16);
-  const scopedKey = `${key}\0${ai.provider}\0${ai.model}\0${credential}`;
+  const endpointScope = ai.provider === WORD_LOOKUP_CUSTOM_PROVIDER ? (ai.baseUrl ?? '') : '';
+  const scopedKey = `${key}\0${ai.provider}\0${endpointScope}\0${ai.model}\0${credential}`;
   const saved = cache.get(scopedKey);
   if (saved && saved.expiresAt > Date.now()) return saved.result;
   if (saved) cache.delete(scopedKey);
@@ -140,12 +142,17 @@ async function requestMeaning(
   word: string, sentence: string, ai: WordLookupAiConfig, reference?: MeaningReference,
 ): Promise<WordLookupResult> {
   const apiKey = ai.apiKey.trim();
-  const url = `${wordLookupBaseUrl(ai.provider)}/chat/completions`;
+  const endpoint = await checkCustomEndpoint(ai);
+  if (!endpoint.ok) {
+    throw new WordLookupError(endpoint.code, endpoint.code === 'unavailable' ? 30 : undefined);
+  }
+  const baseUrl = ai.provider === WORD_LOOKUP_CUSTOM_PROVIDER ? endpoint.url : wordLookupBaseUrl(ai.provider);
+  const url = `${baseUrl}/chat/completions`;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 12_000);
 
   const callProvider = (jsonMode: boolean) => fetch(url, {
-    method: 'POST', signal: controller.signal,
+    method: 'POST', signal: controller.signal, redirect: 'error',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
     body: JSON.stringify({
       model: ai.model,

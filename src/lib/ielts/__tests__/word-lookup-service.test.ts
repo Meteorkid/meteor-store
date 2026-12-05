@@ -60,6 +60,20 @@ describe('用户自带模型凭据', () => {
     expect(JSON.parse(request.messages[1].content)).toEqual({ word: 'bank', sentence: 'The bank offers loans.' });
   });
 
+  it('自定义 OpenAI 兼容接口使用用户填写的地址，并带上重定向保护', async () => {
+    const custom: WordLookupAiConfig = {
+      provider: 'custom', model: 'custom-model', apiKey: 'sk-custom-user-key',
+      baseUrl: 'https://93.184.216.34/v1',
+    };
+    const result = await lookup({ ...input, ai: custom });
+    expect(result).toEqual({ source: 'ai', entry: entry() });
+    const [url, init] = mock.fetch.mock.calls[0];
+    expect(url).toBe('https://93.184.216.34/v1/chat/completions');
+    expect(init.redirect).toBe('error');
+    expect(init.headers.Authorization).toBe('Bearer sk-custom-user-key');
+    expect(JSON.parse(init.body).model).toBe('custom-model');
+  });
+
   it('没有用户配置时纯 AI 词返回 config_required，且绝不回退站点 Key', async () => {
     vi.stubEnv('DEEPSEEK_API_KEY', 'site-owner-key-must-not-be-used');
     await expect(lookup({ ...input, ai: undefined })).rejects.toMatchObject({ code: 'config_required', status: 400 });

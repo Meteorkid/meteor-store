@@ -94,7 +94,7 @@ export default function DailyManager({ initialDate, initialEditions }: { initial
     generate_unconfigured: t('请先在「模型设置」里配置自己的 API Key。', 'Configure your own API key in Model settings first.'),
     config_required: t('请先在「模型设置」里配置自己的 API Key。', 'Configure your own API key in Model settings first.'),
     auth: t('API Key 无效、已过期或余额不足，请检查「模型设置」。', 'The API key is invalid, expired or out of credit; check Model settings.'),
-    provider_error: t('模型名或接口不兼容，请检查「模型设置」。', 'The model name or API is incompatible; check Model settings.'),
+    provider_error: t('模型名、接口地址或接口不兼容，请检查「模型设置」。', 'The model name or endpoint is incompatible; check Model settings.'),
     unavailable: t('模型服务暂时不可用，请稍后重试。', 'The model service is temporarily unavailable; try again shortly.'),
     timeout: t('模型请求超时，请稍后重试。', 'The model request timed out; try again shortly.'),
   }[code] ?? t('操作失败，请稍后重试。未保存的内容仍保留在表单中。', 'The request failed. Please retry; unsaved content remains in the form.'));

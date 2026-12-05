@@ -44,7 +44,7 @@ const copy = {
       timeout: '查询超时，请重试。',
       config_required: '请先配置自己的 API Key 和模型，再查词。',
       auth: 'API Key 无效、已过期或余额不足，请检查模型设置。',
-      provider_error: '模型名或接口不兼容，请检查模型设置。',
+      provider_error: '模型名、接口地址或接口不兼容，请检查模型设置。',
     },
     speech: {
       speaking: '正在朗读…', done: '朗读结束', unsupported: '当前浏览器不支持朗读。',
