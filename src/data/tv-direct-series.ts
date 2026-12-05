@@ -12,6 +12,660 @@ export type DirectSeriesDefinition = {
 
 export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
   {
+    "id": "tvnew-c442b6042e3513ee",
+    "title": {
+      "zh": "破产姐妹 第一季",
+      "en": "2 Broke Girls · Season 1"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-c442b6042e3513ee.webp",
+    "year": 2011,
+    "genres": [
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 16,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 18,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 19,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 20,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 21,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 22,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 23,
+        "sourceOrigin": "https://c1.rrcdnbf2.com"
+      },
+      {
+        "number": 24,
+        "sourceOrigin": "https://c1.rrcdnbf2.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-213a54b7763e1e32",
+    "title": {
+      "zh": "破产姐妹 第二季",
+      "en": "2 Broke Girls · Season 2"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-213a54b7763e1e32.webp",
+    "year": 2012,
+    "genres": [
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://c1.rrcdnbf2.com"
+      },
+      {
+        "number": 16,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 18,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 19,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 20,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 21,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 22,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 23,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 24,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-a3d5af8189d8e5b5",
+    "title": {
+      "zh": "破产姐妹 第三季",
+      "en": "2 Broke Girls · Season 3"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-a3d5af8189d8e5b5.webp",
+    "year": 2013,
+    "genres": [
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://play.modujx12.com"
+      },
+      {
+        "number": 16,
+        "sourceOrigin": "https://c1.rrcdnbf2.com"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 18,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 19,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 20,
+        "sourceOrigin": "https://c1.rrcdnbf2.com"
+      },
+      {
+        "number": 21,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 22,
+        "sourceOrigin": "https://c1.rrcdnbf2.com"
+      },
+      {
+        "number": 23,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 24,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-faac139939906df0",
+    "title": {
+      "zh": "破产姐妹 第四季",
+      "en": "2 Broke Girls · Season 4"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-faac139939906df0.webp",
+    "year": 2014,
+    "genres": [
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 16,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 18,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 19,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 20,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 21,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 22,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-afcd142b79065f12",
+    "title": {
+      "zh": "破产姐妹 第五季",
+      "en": "2 Broke Girls · Season 5"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-afcd142b79065f12.webp",
+    "year": 2015,
+    "genres": [
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 16,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 18,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 19,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 20,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 21,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 22,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-4a74c04006bf731f",
+    "title": {
+      "zh": "破产姐妹 第六季",
+      "en": "2 Broke Girls · Season 6"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-4a74c04006bf731f.webp",
+    "year": 2016,
+    "genres": [
+      {
+        "zh": "喜剧",
+        "en": "Comedy"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://v2.yzzy5-play.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://v2.yzzy5-play.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 16,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 18,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 19,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 20,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 21,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      },
+      {
+        "number": 22,
+        "sourceOrigin": "https://vip1.lz-cdn5.com"
+      }
+    ]
+  },
+  {
     "id": "tvnew-4f3a644ee449aecc",
     "title": {
       "zh": "欲望的陷阱",
