@@ -355,6 +355,13 @@ function DailyHubForIdentity({ date, today: initialToday, editions: initialEditi
               {date === today && <> · <Link href={`/daily?date=${previousDate}${viewAll ? '&view=all' : ''}`} className="daily-accent-soft underline underline-offset-4">{copy.previousEdition} →</Link></>}
             </p>
           </div>
+          <div className="flex flex-wrap items-center justify-between gap-2 sm:flex-nowrap sm:justify-end">
+            <div role="group" aria-label={locale === 'zh' ? '栏目视图' : 'Channel view'} className="inline-flex rounded-xl border border-white/10 bg-white/[0.03] p-1">
+              {(['all', 'following'] as const).map(value => <button key={value} type="button" aria-pressed={view === value} onClick={() => changeView(value)}
+                className={`min-h-8 rounded-lg px-3 text-[13px] font-medium ${view === value ? 'bg-white/10 text-white' : 'text-white/60'}`}>{copy[value]}</button>)}
+            </div>
+            <button type="button" className="inline-flex h-9 items-center rounded-xl border border-white/15 px-3.5 text-[13px] font-medium text-white disabled:opacity-40" onClick={() => editing ? setEditing(false) : openSettings()} disabled={preferenceStatus !== 'ready' || saving} aria-expanded={editing} aria-controls="daily-settings">{copy.manage}</button>
+          </div>
         </div>
         {today !== initialToday && date < today && <p className="mt-2 t-footnote daily-accent-soft" role="status">
           {copy.newDay} <Link href={view === 'all' ? '/daily?view=all' : '/daily'} className="underline underline-offset-4">{copy.openToday} {today} →</Link>
@@ -385,14 +392,6 @@ function DailyHubForIdentity({ date, today: initialToday, editions: initialEditi
         /></div>}
 
       <div className="sticky top-16 z-30 mt-2 rounded-xl bg-background px-1 py-0.5 ring-1 ring-white/10 lg:hidden [html[data-theme=nebula]_&]:top-[var(--home-header-height,76px)]">{editionControls}</div>
-
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 lg:mt-5 lg:justify-end">
-        <div role="group" aria-label={locale === 'zh' ? '栏目视图' : 'Channel view'} className="inline-flex rounded-xl border border-white/10 bg-white/[0.03] p-1">
-          {(['all', 'following'] as const).map(value => <button key={value} type="button" aria-pressed={view === value} onClick={() => changeView(value)}
-            className={`min-h-8 rounded-lg px-3 text-[13px] font-medium ${view === value ? 'bg-white/10 text-white' : 'text-white/60'}`}>{copy[value]}</button>)}
-        </div>
-        <button type="button" className="inline-flex h-9 items-center rounded-xl border border-white/15 px-3.5 text-[13px] font-medium text-white disabled:opacity-40" onClick={() => editing ? setEditing(false) : openSettings()} disabled={preferenceStatus !== 'ready' || saving} aria-expanded={editing} aria-controls="daily-settings">{copy.manage}</button>
-      </div>
 
       <div className="mt-4 grid gap-6 lg:mt-5 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-10">
         <aside className="hidden min-w-0 lg:block">
