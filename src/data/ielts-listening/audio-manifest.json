@@ -2685,8 +2685,9 @@
   },
   "test-07-part-1": {
     "key": "ielts-listening-preview/b/test-07-part-1-B-v2.mp3",
-    "durationSec": 238.008,
+    "durationSec": 238.658,
     "transcriptHash": "7b7bb83fabf36a51",
+    "generatedAt": "2026-12-05T00:12:50Z",
     "cues": [
       [
         0.033,
@@ -2886,6 +2887,7 @@
     "key": "ielts-listening-preview/b/test-07-part-2-B-v2.mp3",
     "durationSec": 265.113,
     "transcriptHash": "9a93edcc3a863d25",
+    "generatedAt": "2026-12-05T00:12:50Z",
     "cues": [
       [
         0.033,
@@ -3069,6 +3071,7 @@
     "key": "ielts-listening-preview/b/test-07-part-3-B-v2.mp3",
     "durationSec": 369.881,
     "transcriptHash": "47997c866b43cd1b",
+    "generatedAt": "2026-12-05T00:12:50Z",
     "cues": [
       [
         0.027,
@@ -3334,8 +3337,9 @@
   },
   "test-07-part-4": {
     "key": "ielts-listening-preview/b/test-07-part-4-B-v2.mp3",
-    "durationSec": 313.773,
+    "durationSec": 314.423,
     "transcriptHash": "1f67a63ea57bc312",
+    "generatedAt": "2026-12-05T00:12:50Z",
     "cues": [
       [
         0.072,
