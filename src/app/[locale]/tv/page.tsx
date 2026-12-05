@@ -1,5 +1,5 @@
 import { tvFilms } from '@/data/tv-films';
-import { tvRankings } from '@/data/tv-rankings';
+import { loadTvRankings } from '@/lib/tv-rankings';
 import { buildTvSearchPhonetics } from '@/lib/tv/search-phonetics';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -87,11 +87,12 @@ export default async function MeteorTvPage({ params }: { params: Promise<{ local
   const directFilms = loadDirectMovies();
   const directSeries = loadDirectSeries();
   const searchPhonetics = buildTvSearchPhonetics([...tvFilms, ...directFilms, ...directSeries]);
+  const rankingData = await loadTvRankings();
 
   return (
     <div className="min-h-screen bg-black text-white">
       <main>
-        <MeteorTv locale={locale} previews={previews} directFilms={directFilms} directSeries={directSeries} searchPhonetics={searchPhonetics} rankingData={tvRankings} />
+        <MeteorTv locale={locale} previews={previews} directFilms={directFilms} directSeries={directSeries} searchPhonetics={searchPhonetics} rankingData={rankingData} />
       </main>
     </div>
   );

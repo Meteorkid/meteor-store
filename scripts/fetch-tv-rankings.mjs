@@ -4,15 +4,17 @@
  *
  * 使用：
  *   node scripts/fetch-tv-rankings.mjs [输出文件]
+ *   TV_RANKINGS_FILE=... TV_RANKINGS_POSTER_DIR=... node scripts/fetch-tv-rankings.mjs
  *
- * 默认写入 src/data/tv-rankings.json，页面只读这份快照。
+ * 默认写入 src/data/tv-rankings.json；生产定时任务通过环境变量写到
+ * /var/www/meteor-store/data/tv-rankings.json，页面下一次请求直接读取。
  * 豆瓣页面结构变化时优先修这里的解析器，不要在浏览器里直接请求豆瓣。
  */
-import { mkdir, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { access, mkdir, rename, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
 
-const OUT = process.argv[2] || 'src/data/tv-rankings.json';
-const POSTER_DIR = 'public/tv/rankings';
+const OUT = process.argv[2] || process.env.TV_RANKINGS_FILE || 'src/data/tv-rankings.json';
+const POSTER_DIR = process.env.TV_RANKINGS_POSTER_DIR || 'public/tv/rankings';
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -56,17 +58,34 @@ function yearOf(value) {
   return match ? Number(match[0]) : null;
 }
 
+async function writeFileAtomic(path, content) {
+  await mkdir(dirname(path), { recursive: true });
+  const temporary = `${path}.${process.pid}.tmp`;
+  await writeFile(temporary, content);
+  await rename(temporary, path);
+}
+
 async function cachePoster(item) {
   if (!item.poster) return;
   const localPath = `/tv/rankings/${item.id}.jpg`;
   const remote = item.poster.replace('/s_ratio_poster/', '/m/');
+  const target = join(POSTER_DIR, `${item.id}.jpg`);
+  try {
+    await access(target);
+    item.poster = localPath;
+    return;
+  } catch {
+    // 新条目才下载海报；已缓存的每日刷新不重复打豆瓣图片接口。
+  }
   try {
     const response = await fetch(remote, {
       headers: { 'User-Agent': UA, Referer: 'https://movie.douban.com/' },
     });
     const type = response.headers.get('content-type') || '';
     if (!response.ok || !type.startsWith('image/')) throw new Error(`${response.status} ${type}`);
-    await writeFile(join(POSTER_DIR, `${item.id}.jpg`), Buffer.from(await response.arrayBuffer()));
+    const temporary = join(POSTER_DIR, `.${item.id}.${process.pid}.tmp`);
+    await writeFile(temporary, Buffer.from(await response.arrayBuffer()));
+    await rename(temporary, target);
     item.poster = localPath;
   } catch (error) {
     console.warn(`poster failed: ${item.id} (${error.message})`);
@@ -180,12 +199,16 @@ async function main() {
   const weekly = await collection('movie_weekly_best');
   await sleep(350);
   const hot = await collection('subject_real_time_hotest');
+  if (weekly.items.length === 0 || hot.items.length === 0) {
+    throw new Error(`Douban collections empty: week ${weekly.items.length}, hot ${hot.items.length}`);
+  }
   const top = [];
   for (let start = 0; start < 250; start += 25) {
     const html = await fetchText(`https://movie.douban.com/top250?start=${start}`, 'https://movie.douban.com/');
     top.push(...parseTop250(html));
     await sleep(250);
   }
+  if (top.length < 200) throw new Error(`Top250 parse incomplete: ${top.length}`);
 
   await mkdir(POSTER_DIR, { recursive: true });
   for (const item of [...weekly.items, ...hot.items, ...top]) {
@@ -249,7 +272,7 @@ async function main() {
     all: top,
   };
 
-  await writeFile(OUT, `${JSON.stringify(data, null, 2)}\n`, 'utf8');
+  await writeFileAtomic(OUT, `${JSON.stringify(data, null, 2)}\n`);
   console.log(`wrote ${OUT}: week ${data.week.length}, month ${data.month.length}, classics ${data.classics.length}, all ${data.all.length}`);
 }
 
