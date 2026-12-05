@@ -342,7 +342,7 @@ function DailyHubForIdentity({ date, today: initialToday, editions: initialEditi
   return (
     <div className="mx-auto max-w-6xl">
       <header className="border-b border-white/10 pb-4">
-        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between sm:gap-x-8">
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-x-8">
           <div className="min-w-0 sm:flex-1">
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <h1 className="t-title-2 text-white">{copy.title}</h1>
