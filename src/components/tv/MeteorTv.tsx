@@ -3702,7 +3702,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                     LIVE · CH.{getChannelById(playbackContext.channelId).number} {playbackContext.channelName}
                   </span>
                 ) : 'previewType' in playingFilm ? (
-                  <span>{playingFilm.direct ? copy.play : (locale === 'zh' ? '试播' : 'Preview')}</span>
+                  playingFilm.direct ? null : <span>{locale === 'zh' ? '试播' : 'Preview'}</span>
                 ) : (
                   <span>{playingFilm.year} · {playingFilm.originalTitle}</span>
                 )}
