@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { SignJWT } from 'jose';
+import { decodeJwt, SignJWT } from 'jose';
 
 /** 用一个内存 cookie jar 替代 next/headers，能观察写入的属性 */
 const jar = new Map<string, { value: string; options?: Record<string, unknown> }>();
@@ -21,6 +21,7 @@ const dbState = vi.hoisted(() => ({
   user: { tokenVersion: 0, emailVerified: true } as null | {
     tokenVersion: number;
     emailVerified: boolean;
+    tvMembershipGrantedAt?: string | null;
   },
   throws: false,
 }));
@@ -67,6 +68,20 @@ describe('auth session', () => {
 
     const session = await getSession();
     expect(session).toMatchObject({ userId: 'U1', email: 'a@b.com', name: '小明' });
+  });
+
+  it('TV 会员状态以当前数据库为准，不写进 JWT', async () => {
+    const { createSession, getSession } = await importAuth();
+    const owner = { userId: 'U1', email: 'a@b.com', emailVerified: true as const, hasTvMembership: true };
+    const token = await createSession(owner);
+    expect(decodeJwt(token)).not.toHaveProperty('hasTvMembership');
+    await expect(getSession()).resolves.toMatchObject({ hasTvMembership: false });
+
+    dbState.user = { tokenVersion: 0, emailVerified: true, tvMembershipGrantedAt: '2026-12-05T00:00:00Z' };
+    await expect(getSession()).resolves.toMatchObject({ hasTvMembership: true });
+
+    dbState.user.tvMembershipGrantedAt = null;
+    await expect(getSession()).resolves.toMatchObject({ hasTvMembership: false });
   });
 
   it('运行时也拒绝为未验证邮箱签发会话', async () => {

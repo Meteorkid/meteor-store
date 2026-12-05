@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { formatAdminTimestamp } from '@/lib/admin-date';
+import { PASS_GIFT_PAYMENT_METHOD } from '@/data/pass';
 
 interface CommerceOrder {
   id: string;
@@ -10,6 +11,7 @@ interface CommerceOrder {
   planName: string;
   email: string;
   amountCny: number;
+  paymentMethod: string;
   status: string;
   deliveryStatus: string;
   alipayTradeNo: string | null;
@@ -149,9 +151,10 @@ export default function CommerceManager({
         ) : (
           <div className="space-y-3">
             {orders.map((order) => {
+              const isGift = order.paymentMethod === PASS_GIFT_PAYMENT_METHOD;
               const canRetry = order.status === 'paid' && ['pending', 'failed'].includes(order.deliveryStatus);
               const refundPending = unresolvedRefund(order.refundStatus);
-              const canRefund = order.status === 'paid' || refundPending;
+              const canRefund = !isGift && (order.status === 'paid' || refundPending);
               return (
                 <article key={order.id} className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-5">
                   <div className="flex flex-wrap items-start justify-between gap-3">
@@ -160,11 +163,13 @@ export default function CommerceManager({
                       <p className="t-footnote mt-1 break-all sm:truncate text-white/45">{order.email}</p>
                       <p className="t-footnote mt-1 break-all sm:truncate font-mono text-white/30">{order.id}</p>
                     </div>
-                    <span className="font-medium text-white/80">¥{order.amountCny}</span>
+                    <span className="font-medium text-white/80">{isGift ? (locale === 'en' ? 'Staff gift' : '后台赠送') : `¥${order.amountCny}`}</span>
                   </div>
                   <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-white/50">
-                    <span>{t('payment')}: {paymentLabels[order.status] ?? order.status}</span>
-                    <span>{t('delivery')}: {deliveryLabels[order.deliveryStatus] ?? order.deliveryStatus}</span>
+                    {!isGift && <>
+                      <span>{t('payment')}: {paymentLabels[order.status] ?? order.status}</span>
+                      <span>{t('delivery')}: {deliveryLabels[order.deliveryStatus] ?? order.deliveryStatus}</span>
+                    </>}
                     <span>{formatAdminTimestamp(order.createdAt, locale)}</span>
                     {order.refundStatus && <span className="text-amber-200">{t('refundState')}: {refundLabels[order.refundStatus] ?? order.refundStatus}</span>}
                     {order.outRefundNo && <span className="break-all font-mono">{order.outRefundNo}</span>}

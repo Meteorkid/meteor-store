@@ -4,6 +4,7 @@ import { db } from '@/lib/db';
 import { users } from '@/lib/db/schema';
 import { createSession } from '@/lib/auth';
 import { isAdminSession } from '@/lib/admin';
+import { canAccessTv } from '@/lib/tv-access';
 import { createEmailVerificationResendTicket } from '@/lib/email-verification';
 import {
   MFA_CHALLENGE_COOKIE,
@@ -117,6 +118,10 @@ export async function POST(req: NextRequest) {
 
   return NextResponse.json({
     success: true,
-    user: { id: user.id, email: user.email, name: user.name, emailVerified: true, isAdmin: isAdminSession(user) },
+    user: {
+      id: user.id, email: user.email, name: user.name, emailVerified: true,
+      isAdmin: isAdminSession(user),
+      canAccessTv: canAccessTv({ ...user, hasTvMembership: Boolean(user.tvMembershipGrantedAt) }),
+    },
   });
 }

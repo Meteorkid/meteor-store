@@ -7,7 +7,8 @@ import { Pool } from 'pg';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as service from '../service';
 import { redeemInviteCode, revokeInviteCode } from '@/lib/invite';
-import { getUserEntitlements } from '@/lib/entitlements';
+import { getUserEntitlements, getUserEntitlementSummary } from '@/lib/entitlements';
+import { grantAdminPass } from '@/lib/admin-pass-gifts';
 import { fulfillOrder } from '@/lib/order-fulfillment';
 import type { SoftwareLeasePayload } from '../types';
 
@@ -43,7 +44,8 @@ describe.skipIf(process.env.SOFTWARE_LICENSE_INTEGRATION !== '1')('软件授权�
     vi.stubEnv('DATABASE_URL', url);
     vi.stubEnv('SOFTWARE_LICENSE_ENABLED', 'true');
     vi.stubEnv('SOFTWARE_LICENSE_PRIVATE_KEY', keys.privateKey.export({ format: 'pem', type: 'pkcs8' }).toString());
-    await pool.query(`CREATE TABLE license_keys (id text PRIMARY KEY, order_id text NOT NULL UNIQUE, product_id text NOT NULL, plan_name text NOT NULL, email text NOT NULL, key text NOT NULL UNIQUE, status text NOT NULL DEFAULT 'active', created_at text NOT NULL);
+    await pool.query(`CREATE TABLE users (id text PRIMARY KEY, email text NOT NULL UNIQUE, email_verified boolean NOT NULL);
+      CREATE TABLE license_keys (id text PRIMARY KEY, order_id text NOT NULL UNIQUE, product_id text NOT NULL, plan_name text NOT NULL, email text NOT NULL, key text NOT NULL UNIQUE, status text NOT NULL DEFAULT 'active', created_at text NOT NULL);
       CREATE TABLE orders (id text PRIMARY KEY,product_id text NOT NULL,plan_name text NOT NULL,plan_id text,email text NOT NULL,user_id text,amount_cny integer NOT NULL,payment_method text NOT NULL,status text NOT NULL,alipay_trade_no text,paid_at text,billing_period text NOT NULL,delivery_status text NOT NULL,delivery_claimed_at text,access_token text NOT NULL,created_at text NOT NULL);
       CREATE TABLE invite_codes (id text PRIMARY KEY,code text,product_id text,plan_id text,plan_name text,max_uses integer,used_count integer,memo text,expires_at text,created_by text,status text,created_at text);
       CREATE TABLE invite_redemptions (id text PRIMARY KEY,invite_code_id text,user_id text,license_key text,redeemed_at text);`);
@@ -53,7 +55,7 @@ describe.skipIf(process.env.SOFTWARE_LICENSE_INTEGRATION !== '1')('软件授权�
   beforeEach(async () => {
     sendOrder.mockReset();
     sendOrder.mockResolvedValue(undefined);
-    await pool.query('TRUNCATE software_license_devices, software_license_trials, software_license_codes, invite_redemptions, invite_codes, license_keys, orders CASCADE');
+    await pool.query('TRUNCATE software_license_devices, software_license_trials, software_license_codes, invite_redemptions, invite_codes, license_keys, orders, users CASCADE');
   });
   afterAll(async () => {
     await Promise.all(testPools.map(connectionPool => connectionPool.end()));
@@ -68,6 +70,40 @@ describe.skipIf(process.env.SOFTWARE_LICENSE_INTEGRATION !== '1')('软件授权�
     await pool.query(`INSERT INTO orders(id,product_id,plan_name,email,amount_cny,payment_method,status,paid_at,billing_period,delivery_status,access_token,created_at) VALUES ($1,$2,$3,$4,9,'alipay','paid',$5,$3,'pending','test',$5)`, [id, productId, period, email, paidAt]);
     return id;
   }
+
+  it.each(['monthly', 'annual', 'lifetime'] as const)('后台赠送 Pass %s 为真实权益且重试不重复', async (planId) => {
+    const email = 'recipient@example.test';
+    await pool.query('INSERT INTO users VALUES ($1, $2, true)', ['recipient', email]);
+    const input = { userId: 'recipient', planId, requestId: randomUUID() };
+    const results = await Promise.all([grantAdminPass(input), grantAdminPass(input)]);
+    expect(results.map((result) => result.status).sort()).toEqual(['created', 'existing']);
+    expect(await grantAdminPass({ ...input, planId: planId === 'monthly' ? 'annual' : 'monthly' })).toEqual({ status: 'conflict' });
+    const ledger = await pool.query('SELECT payment_method, amount_cny, delivery_status FROM orders');
+    expect(ledger.rows).toEqual([{ payment_method: 'gift', amount_cny: 0, delivery_status: 'not_required' }]);
+
+    const entitlement = await getUserEntitlementSummary('recipient', email);
+    expect(entitlement.activePass).toMatchObject({ planId });
+    expect(entitlement.activePass?.expiresAt === null).toBe(planId === 'lifetime');
+    expect((await service.listSoftwareLicensesByEmail(email)).map((row) => row.productId).sort()).toEqual(['xisland', 'xnook']);
+    expect(sendOrder).not.toHaveBeenCalled();
+  });
+
+  it('礼赠叠加购买期限，同邮箱另建账号只保留购买权益', async () => {
+    const email = 'recipient@example.test';
+    await pool.query('INSERT INTO users VALUES ($1, $2, true)', ['recipient', email]);
+    await order('meteor-pass', 'annual', undefined, email);
+    const before = await getUserEntitlementSummary('recipient', email);
+    expect(before.activePass?.planId).toBe('annual');
+    await grantAdminPass({ userId: 'recipient', planId: 'monthly', requestId: randomUUID() });
+    const extended = await getUserEntitlementSummary('recipient', email);
+    expect(Date.parse(extended.activePass?.expiresAt ?? '')).toBeGreaterThan(Date.parse(before.activePass?.expiresAt ?? ''));
+    expect(await service.listSoftwareLicensesByEmail(email)).toHaveLength(4);
+
+    await pool.query('DELETE FROM users WHERE id = $1', ['recipient']);
+    await pool.query('INSERT INTO users VALUES ($1, $2, true)', ['new-account', email]);
+    expect((await getUserEntitlementSummary('new-account', email)).activePass).toEqual(before.activePass);
+    expect(await service.listSoftwareLicensesByEmail(email)).toHaveLength(2);
+  });
 
   it('Pass 每软件一张码，重复并发交付不多发或重复累计', async () => {
     const id = await order('meteor-pass', 'monthly', '2027-01-31T00:00:00.000Z');

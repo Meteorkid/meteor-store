@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { notFound } from 'next/navigation';
 import { eq } from 'drizzle-orm';
+import { z } from 'zod';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { db } from '@/lib/db';
@@ -10,6 +11,7 @@ import { orders, licenseKeys } from '@/lib/db/schema';
 import { findPurchasable } from '@/lib/products';
 import { getSession } from '@/lib/auth';
 import { getOrderAccess } from '@/lib/order-access';
+import { PASS_GIFT_ORDER_PREFIX, PASS_GIFT_PAYMENT_METHOD } from '@/data/pass';
 import type { Locale } from '@/i18n/routing';
 import SoftwareLicenseList from '@/components/SoftwareLicenseList';
 import { getSoftwareCodesByOrderId } from '@/lib/software-licenses/service';
@@ -23,8 +25,9 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
   const { orderId, locale } = await params;
   const t = await getTranslations({ locale, namespace: 'OrderPage' });
 
-  // 校验 orderId 格式（UUID）
-  const isValidOrderId = orderId && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(orderId);
+  // 普通订单为 UUID，后台礼赠沿用带标识的请求 UUID。
+  const isValidOrderId = orderId && (/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(orderId)
+    || (orderId.startsWith(PASS_GIFT_ORDER_PREFIX) && z.uuid().safeParse(orderId.slice(PASS_GIFT_ORDER_PREFIX.length)).success));
   if (!isValidOrderId) notFound();
 
   // 访问鉴权：两种通道任一即可
@@ -36,13 +39,14 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
     db.select().from(orders).where(eq(orders.id, orderId)).limit(1),
   ]);
   const candidate = rows[0];
-  const allowed = candidate && (
-    (session?.emailVerified && session.email.toLowerCase() === candidate.email.toLowerCase()) ||
-    access?.orderId === candidate.id
-  );
+  const isGift = candidate?.paymentMethod === PASS_GIFT_PAYMENT_METHOD;
+  const allowed = candidate && (isGift
+    ? session?.emailVerified && session.userId === candidate.userId
+    : (session?.emailVerified && session.email.toLowerCase() === candidate.email.toLowerCase()) || access?.orderId === candidate.id);
   const order = allowed ? candidate : null;
 
   if (!order) notFound();
+  const giftLabel = locale === 'en' ? 'Staff gift' : '后台赠送';
 
   const product = findPurchasable(order.productId);
   const [license] = await db.select().from(licenseKeys).where(eq(licenseKeys.orderId, orderId)).limit(1);
@@ -93,19 +97,19 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
               </div>
               <div className="flex justify-between text-sm">
                 <span className="text-gray-400">{t('paymentMethod')}</span>
-                <span className="text-white">{t('alipay')}</span>
+                <span className="text-white">{isGift ? giftLabel : t('alipay')}</span>
               </div>
               <div className="flex justify-between text-sm">
                 <span className="text-gray-400">{t('paymentStatus')}</span>
-                <span className={status.color}>{status.label}</span>
+                <span className={status.color}>{isGift ? giftLabel : status.label}</span>
               </div>
-              <div className="flex justify-between text-sm">
+              {!isGift && <div className="flex justify-between text-sm">
                 <span className="text-gray-400">{t('emailStatus')}</span>
                 <span className={delivery.color}>{delivery.label}</span>
-              </div>
+              </div>}
               {order.paidAt && (
                 <div className="flex justify-between text-sm">
-                  <span className="text-gray-400">{t('paidAt')}</span>
+                  <span className="text-gray-400">{isGift ? (locale === 'en' ? 'Gifted at' : '赠送时间') : t('paidAt')}</span>
                   <span className="text-white">{formatDotDateTime(order.paidAt)}</span>
                 </div>
               )}

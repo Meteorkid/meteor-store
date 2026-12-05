@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import AdminPendingBadge, { AdminPendingCount } from './AdminPendingBadge';
 import LoginCta from './LoginCta';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Link, useRouter } from '@/i18n/navigation';
 import { useAuth } from './AuthProvider';
 import { usePassStatus } from './usePassStatus';
@@ -12,6 +12,7 @@ import PassStatusNotice from './PassStatusNotice';
 
 export default function UserMenu() {
   const t = useTranslations('Header');
+  const locale = useLocale();
   const common = useTranslations('common');
   const router = useRouter();
   const { user, loading, logout } = useAuth();
@@ -113,6 +114,12 @@ export default function UserMenu() {
             >
               {t('account')}
             </Link>
+            {user.canAccessTv && (
+              <a href={`/${locale}/tv`} onClick={() => setOpen(false)}
+                className="block px-4 py-2 text-sm text-gray-400 transition-colors hover:bg-white/5 hover:text-white">
+                Meteor TV
+              </a>
+            )}
             <Link
               href="/blog/submit"
               onClick={() => setOpen(false)}

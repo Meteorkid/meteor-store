@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { eq } from 'drizzle-orm';
 import { getSession } from '@/lib/auth';
 import { isAdminSession } from '@/lib/admin';
+import { canAccessTv } from '@/lib/tv-access';
 import { db } from '@/lib/db';
 import { users } from '@/lib/db/schema';
 
@@ -21,14 +22,16 @@ export async function GET() {
     .where(eq(users.id, session.userId))
     .limit(1);
 
+  const { hasTvMembership, ...account } = session;
   return NextResponse.json({
     user: {
-      ...session,
+      ...account,
       id: session.userId,
       avatarUrl: row?.avatarUrl ?? null,
       bio: row?.bio ?? null,
       isStudent: row?.isStudent ?? false,
       isAdmin: isAdminSession(session),
+      canAccessTv: canAccessTv({ ...account, hasTvMembership }),
     },
   }, { headers: { 'Cache-Control': 'no-store' } });
 }

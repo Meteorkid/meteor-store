@@ -2,6 +2,7 @@ import { eq, inArray, or } from 'drizzle-orm';
 import { isAdminSession } from './admin';
 import { getBlogImageLimitBytes } from './blog-image-quota';
 import { db } from './db';
+import { accountLicenseCondition, accountOrderHistoryCondition } from './order-ownership';
 import {
   blogImages,
   comments,
@@ -79,6 +80,7 @@ export async function exportUserData(userId: string, email: string) {
       isStudent: users.isStudent,
       studentEmail: users.studentEmail,
       studentVerifiedAt: users.studentVerifiedAt,
+      tvMembershipGrantedAt: users.tvMembershipGrantedAt,
       tokenVersion: users.tokenVersion,
       blogImageBytes: users.blogImageBytes,
       createdAt: users.createdAt,
@@ -96,7 +98,7 @@ export async function exportUserData(userId: string, email: string) {
       billingPeriod: orders.billingPeriod,
       deliveryStatus: orders.deliveryStatus,
       createdAt: orders.createdAt,
-    }).from(orders).where(eq(orders.email, normalizedEmail)),
+    }).from(orders).where(accountOrderHistoryCondition(userId, normalizedEmail)),
     db.select({
       orderId: licenseKeys.orderId,
       productId: licenseKeys.productId,
@@ -104,7 +106,7 @@ export async function exportUserData(userId: string, email: string) {
       key: licenseKeys.key,
       status: licenseKeys.status,
       createdAt: licenseKeys.createdAt,
-    }).from(licenseKeys).where(eq(licenseKeys.email, normalizedEmail)),
+    }).from(licenseKeys).where(accountLicenseCondition(userId, normalizedEmail)),
     db.select({
       id: posts.id,
       title: posts.title,
@@ -282,6 +284,7 @@ export async function exportUserData(userId: string, email: string) {
     isStudent: account.isStudent,
     studentEmail: account.studentEmail,
     studentVerifiedAt: account.studentVerifiedAt,
+    tvMembershipGrantedAt: account.tvMembershipGrantedAt,
     createdAt: account.createdAt,
   } : null;
   const software = await exportSoftwareLicenseData(normalizedEmail);

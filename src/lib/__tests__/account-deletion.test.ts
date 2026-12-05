@@ -10,6 +10,7 @@ import {
   mastersNotices,
   mastersRounds,
   mastersWatches,
+  orders,
   phdNotices,
   phdRounds,
   phdWatches,
@@ -103,6 +104,8 @@ describe('账户数据删除顺序', () => {
     });
 
     expect(state.deletedTables.at(-1)).toBe(users);
+    expect(state.deletedConditions.find(item => item.table === users)?.params).toEqual(['U1', 'user@example.com']);
+    expect(state.deletedTables).not.toContain(orders);
     expect(state.deletedTables).toContain(blogImages);
     expect(state.deletedTables).toContain(dailyPreferences);
     expect(state.deletedTables).toContain(mastersNotices);

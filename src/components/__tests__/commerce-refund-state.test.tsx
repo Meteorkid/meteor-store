@@ -7,7 +7,7 @@ vi.mock('react', async () => ({ ...(await vi.importActual<typeof import('react')
 } }));
 vi.mock('next-intl', () => ({ useLocale: () => 'zh', useTranslations: () => (key: string) => key }));
 import CommerceManager from '../CommerceManager';
-const order = { id: 'order', productId: 'xnook', planName: 'Pro', email: 'buyer@example.invalid', amountCny: 39, status: 'paid', deliveryStatus: 'emailed', alipayTradeNo: 'wx-order', paidAt: null, createdAt: '2026-01-01T00:00:00Z' };
+const order = { id: 'order', productId: 'xnook', planName: 'Pro', email: 'buyer@example.invalid', amountCny: 39, paymentMethod: 'wechat', status: 'paid', deliveryStatus: 'emailed', alipayTradeNo: 'wx-order', paidAt: null, createdAt: '2026-01-01T00:00:00Z' };
 const license = { id: 'license', orderId: 'order', productId: 'xnook', planName: 'Pro', email: 'buyer@example.invalid', key: 'MC-TEST', status: 'active', createdAt: order.createdAt };
 function buttons(node: ReactNode): ReactElement<{ children?: ReactNode; onClick?: () => Promise<void> }>[] {
   if (Array.isArray(node)) return node.flatMap(buttons);
@@ -30,5 +30,11 @@ describe('退款未决界面', () => {
     const labels = buttons(tree).map(button => button.props.children);
     expect(labels).toContain('checkRefund');
     expect(labels).not.toContain('refundOrder');
+  });
+  it('后台赠送的 Pass 不走退款和邮件交付', () => {
+    const tree = CommerceManager({ initialOrders: [{ ...order, productId: 'meteor-pass', amountCny: 0, paymentMethod: 'gift', deliveryStatus: 'not_required' }], initialLicenses: [] });
+    const labels = buttons(tree).map(button => button.props.children);
+    expect(labels).not.toContain('refundOrder');
+    expect(labels).not.toContain('retryDelivery');
   });
 });

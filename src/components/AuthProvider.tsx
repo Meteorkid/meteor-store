@@ -12,6 +12,8 @@ interface User {
   isStudent?: boolean;
   /** 只决定要不要显示后台入口；权限本身由服务端每次请求判定 */
   isAdmin?: boolean;
+  /** 只控制电视入口展示，电视页面和接口独立校验权限。 */
+  canAccessTv?: boolean;
 }
 
 interface PendingEmailVerification {

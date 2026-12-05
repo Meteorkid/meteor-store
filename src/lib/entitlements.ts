@@ -11,6 +11,7 @@ import {
 } from '@/data/pass';
 import { findProduct } from './products';
 import { isAdminEmail } from './admin';
+import { purchasedOrderEmailMatch } from './order-ownership';
 import {
   TOLLOW_PRODUCT_ID,
   getTollowPlanRank,
@@ -173,7 +174,7 @@ export async function getUserEntitlementSummary(
       .where(
         and(
           eq(orders.status, 'paid'),
-          or(eq(orders.userId, userId), eq(orders.email, email)),
+          or(eq(orders.userId, userId), purchasedOrderEmailMatch(email)),
         ),
       ),
     db

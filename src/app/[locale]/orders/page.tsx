@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { desc, eq } from 'drizzle-orm';
+import { desc } from 'drizzle-orm';
 import { formatDotDate } from '@/lib/date-format';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Header from '@/components/Header';
@@ -10,6 +10,8 @@ import { buildLoginHref } from '@/lib/login-return';
 import { db } from '@/lib/db';
 import { orders } from '@/lib/db/schema';
 import { findPurchasable } from '@/lib/products';
+import { accountOrderHistoryCondition } from '@/lib/order-ownership';
+import { PASS_GIFT_PAYMENT_METHOD } from '@/data/pass';
 import type { Locale } from '@/i18n/routing';
 
 export const dynamic = 'force-dynamic';
@@ -37,12 +39,13 @@ export default async function OrdersPage({ params }: { params: Promise<{ locale:
       productId: orders.productId,
       planName: orders.planName,
       amountCny: orders.amountCny,
+      paymentMethod: orders.paymentMethod,
       status: orders.status,
       deliveryStatus: orders.deliveryStatus,
       createdAt: orders.createdAt,
     })
     .from(orders)
-    .where(eq(orders.email, session.email))
+    .where(accountOrderHistoryCondition(session.userId, session.email))
     .orderBy(desc(orders.createdAt));
 
   const statusLabels: Record<string, string> = {
@@ -84,6 +87,7 @@ export default async function OrdersPage({ params }: { params: Promise<{ locale:
             <div className="space-y-3">
               {rows.map((order) => {
                 const product = findPurchasable(order.productId);
+                const isGift = order.paymentMethod === PASS_GIFT_PAYMENT_METHOD;
                 return (
                   <Link
                     key={order.id}
@@ -98,11 +102,13 @@ export default async function OrdersPage({ params }: { params: Promise<{ locale:
                         </p>
                         <p className="t-footnote mt-1 truncate font-mono text-white/35">{order.id}</p>
                       </div>
-                      <span className="text-sm font-medium text-white/80">¥{order.amountCny}</span>
+                      <span className="text-sm font-medium text-white/80">{isGift ? (locale === 'en' ? 'Staff gift' : '后台赠送') : `¥${order.amountCny}`}</span>
                     </div>
                     <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-xs text-white/50">
-                      <span>{statusLabels[order.status] ?? order.status}</span>
-                      <span>{t('delivery')}: {deliveryLabels[order.deliveryStatus] ?? order.deliveryStatus}</span>
+                      {!isGift && <>
+                        <span>{statusLabels[order.status] ?? order.status}</span>
+                        <span>{t('delivery')}: {deliveryLabels[order.deliveryStatus] ?? order.deliveryStatus}</span>
+                      </>}
                       <span>{formatDate(order.createdAt)}</span>
                     </div>
                   </Link>

@@ -12,6 +12,7 @@ import {
 import { PASS_PRODUCT_ID } from '@/data/pass';
 import { accumulatePass, type Grant } from './entitlements';
 import { sendPassExpiryReminder } from './email';
+import { activeGiftRecipientConstraint } from './order-ownership';
 
 /**
  * Meteor Pass 到期提醒。
@@ -49,7 +50,7 @@ async function findPendingCandidates(
     })
     .from(orders)
     .leftJoin(licenseKeys, eq(licenseKeys.orderId, orders.id))
-    .where(and(eq(orders.productId, PASS_PRODUCT_ID), eq(orders.status, 'paid')));
+    .where(and(eq(orders.productId, PASS_PRODUCT_ID), eq(orders.status, 'paid'), activeGiftRecipientConstraint()));
 
   // 邀请码兑换的 Pass 不写 orders（orderId 是 INV-{redemptionId}），
   // 只落 license_keys + invite_redemptions。不查这里，兑换的月付/年付 Pass

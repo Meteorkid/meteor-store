@@ -12,7 +12,7 @@ vi.mock('react', async original => ({
   useRef: () => ({ current: null }), useEffect: vi.fn(),
 }));
 vi.mock('@/i18n/navigation', () => ({ Link: 'a', useRouter: () => ({ refresh: mocks.refresh }) }));
-vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
+vi.mock('next-intl', () => ({ useLocale: () => 'zh', useTranslations: () => (key: string) => key }));
 vi.mock('../AuthProvider', () => ({ useAuth: () => ({ user: { id: 'user-a', email: 'fixture@example.test' }, loading: false, logout: mocks.logout }) }));
 
 import UserMenu from '../UserMenu';

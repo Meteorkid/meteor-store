@@ -1,7 +1,8 @@
 import { isValidElement, type ComponentProps, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { NextIntlClientProvider } from 'next-intl';
-import { eq } from 'drizzle-orm';
+import { eq, type SQL } from 'drizzle-orm';
+import { PgDialect } from 'drizzle-orm/pg-core';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { licenseKeys, orders, postFavorites, posts, users } from '@/lib/db/schema';
 
@@ -81,14 +82,29 @@ function renderLocalized(page: ReactNode, locale: string) {
 
 function queryResult(rows: unknown[]) {
   const result = Promise.resolve(rows);
+  const where = vi.fn<(condition: SQL) => object>();
   const query = {
     from: vi.fn(() => query),
-    where: vi.fn(() => query),
+    where,
     orderBy: vi.fn(() => query),
     limit: vi.fn(() => query),
     then: result.then.bind(result),
   };
+  where.mockReturnValue(query);
   return query;
+}
+
+const dialect = new PgDialect();
+function normalizedCondition(condition: SQL) {
+  const { sql, params } = dialect.sqlToQuery(condition);
+  return { sql: sql.replace(/\s+/g, ' ').trim(), params };
+}
+
+function expectOwnedOrderQuery(condition: SQL, userId: string, email: string) {
+  expect(normalizedCondition(condition)).toEqual({
+    sql: '(("orders"."payment_method" <> $1 and "orders"."email" = $2) or ("orders"."payment_method" = $3 and "orders"."user_id" = $4))',
+    params: ['gift', email, 'gift', userId],
+  });
 }
 
 function expectNoPrivateQueries() {
@@ -169,25 +185,31 @@ describe('已登录页面保持原有取数边界', () => {
     queries.forEach((query) => mocks.select.mockReturnValueOnce(query));
     expect(isValidElement(await AccountPage(pageProps(locale)))).toBe(true);
     const tables = [users, licenseKeys, posts, postFavorites, orders, orders];
-    const conditions = [
-      eq(users.id, user.id), eq(licenseKeys.email, user.email), eq(posts.authorId, user.id),
-      eq(postFavorites.userId, user.id), eq(orders.email, user.email), eq(orders.email, user.email),
-    ];
     queries.forEach((query, i) => {
       expect(query.from).toHaveBeenCalledWith(tables[i]);
-      expect(query.where).toHaveBeenCalledWith(conditions[i]);
+      expect(query.where).toHaveBeenCalledTimes(1);
     });
+    expect(queries[0].where).toHaveBeenCalledWith(eq(users.id, user.id));
+    expect(normalizedCondition(queries[1].where.mock.calls[0][0])).toEqual({
+      sql: '("license_keys"."email" = $1 and not exists ( select 1 from "orders" where "orders"."id" = "license_keys"."order_id" and "orders"."payment_method" = $2 and "orders"."user_id" is distinct from $3 ))',
+      params: [user.email, 'gift', user.id],
+    });
+    expect(queries[2].where).toHaveBeenCalledWith(eq(posts.authorId, user.id));
+    expect(queries[3].where).toHaveBeenCalledWith(eq(postFavorites.userId, user.id));
+    expectOwnedOrderQuery(queries[4].where.mock.calls[0][0], user.id, user.email);
+    expectOwnedOrderQuery(queries[5].where.mock.calls[0][0], user.id, user.email);
     expect(mocks.select).toHaveBeenCalledTimes(6);
     expect(mocks.getSession).toHaveBeenCalledTimes(1);
     expect(mocks.redirect).not.toHaveBeenCalled();
   });
 
-  it('订单页只查询当前登录邮箱', async () => {
+  it('订单页的购买记录按登录邮箱查询，礼赠按账号查询', async () => {
     const query = queryResult([]);
     mocks.select.mockReturnValue(query);
     expect(isValidElement(await OrdersPage(pageProps('en')))).toBe(true);
     expect(query.from).toHaveBeenCalledWith(orders);
-    expect(query.where).toHaveBeenCalledWith(eq(orders.email, 'user@example.com'));
+    expect(query.where).toHaveBeenCalledTimes(1);
+    expectOwnedOrderQuery(query.where.mock.calls[0][0], 'user-1', 'user@example.com');
     expect(mocks.select).toHaveBeenCalledTimes(1);
   });
 

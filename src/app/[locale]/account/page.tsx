@@ -16,6 +16,8 @@ import { isAdminSession } from '@/lib/admin';
 import { getSession } from '@/lib/auth';
 import { buildLoginHref } from '@/lib/login-return';
 import { findPurchasable } from '@/lib/products';
+import { accountLicenseCondition, accountOrderHistoryCondition } from '@/lib/order-ownership';
+import { PASS_GIFT_PAYMENT_METHOD } from '@/data/pass';
 import type { Locale } from '@/i18n/routing';
 import SoftwareLicensePanel from '@/components/SoftwareLicensePanel';
 import { isSoftwareLicensingEnabled } from '@/lib/software-licenses/config';
@@ -76,11 +78,11 @@ export default async function AccountPage({
   if (!user) return redirect({ href: buildLoginHref('/account'), locale });
 
   const [keys, userPosts, favRes, ordRes] = await Promise.all([
-    user.emailVerified ? db.select().from(licenseKeys).where(eq(licenseKeys.email, user.email)).orderBy(desc(licenseKeys.createdAt)) : Promise.resolve([]),
+    user.emailVerified ? db.select().from(licenseKeys).where(accountLicenseCondition(user.id, user.email)).orderBy(desc(licenseKeys.createdAt)) : Promise.resolve([]),
     db.select({ id: posts.id, title: posts.title, status: posts.status, createdAt: posts.createdAt, publishedAt: posts.publishedAt, reviewNote: posts.reviewNote })
       .from(posts).where(eq(posts.authorId, user.id)).orderBy(desc(posts.createdAt)),
     db.select({ count: sql<number>`count(*)::int` }).from(postFavorites).where(eq(postFavorites.userId, user.id)),
-    db.select({ count: sql<number>`count(*)::int` }).from(orders).where(eq(orders.email, user.email)),
+    db.select({ count: sql<number>`count(*)::int` }).from(orders).where(accountOrderHistoryCondition(user.id, user.email)),
   ]);
 
   const favCount = favRes[0]?.count ?? 0;
@@ -122,8 +124,8 @@ export default async function AccountPage({
 
   // 活动时间线：投稿 + 订单
   const orderRows = user.emailVerified
-    ? await db.select({ createdAt: orders.createdAt, productId: orders.productId, planName: orders.planName, id: orders.id })
-        .from(orders).where(eq(orders.email, user.email)).orderBy(desc(orders.createdAt)).limit(5)
+    ? await db.select({ createdAt: orders.createdAt, productId: orders.productId, planName: orders.planName, id: orders.id, paymentMethod: orders.paymentMethod })
+        .from(orders).where(accountOrderHistoryCondition(user.id, user.email)).orderBy(desc(orders.createdAt)).limit(5)
     : [];
   const timeline: Array<{ type: 'post' | 'order'; date: string; text: string; href?: string }> = [];
   for (const p of userPosts.slice(0, 5)) {
@@ -131,7 +133,8 @@ export default async function AccountPage({
   }
   for (const o of orderRows) {
     const product = findPurchasable(o.productId);
-    timeline.push({ type: 'order', date: o.createdAt, text: `${t('timelineOrder')} ${product?.name[locale as Locale] ?? o.productId} · ${o.planName}`, href: `/orders/${o.id}` });
+    const activity = o.paymentMethod === PASS_GIFT_PAYMENT_METHOD ? (locale === 'en' ? 'Received a gift' : '获赠') : t('timelineOrder');
+    timeline.push({ type: 'order', date: o.createdAt, text: `${activity} ${product?.name[locale as Locale] ?? o.productId} · ${o.planName}`, href: `/orders/${o.id}` });
   }
   timeline.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 

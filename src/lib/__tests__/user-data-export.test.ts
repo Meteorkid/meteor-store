@@ -7,6 +7,7 @@ import {
   dailyPreferences,
   ieltsListeningAttempts,
   ieltsProgress,
+  licenseKeys,
   mastersWatches,
   phdNotices,
   phdWatches,
@@ -35,6 +36,7 @@ const listeningAttemptRows = [
   { userId: 'U2', lessonSlug: 'test-01-part-1', mode: 'full', answers: { '1': 'other-owner' }, privateDebug: 'not-exported' },
 ];
 let ownedOrderRows: Array<{ id: string }> = [];
+const ownershipQueries: Array<{ table: unknown; sql: string; params: unknown[] }> = [];
 const refundQueries: Array<{ sql: string; params: unknown[] }> = [];
 const phdQueries: Array<{ sql: string; params: unknown[] }> = [];
 const ieltsQueries: Array<{ sql: string; params: unknown[] }> = [];
@@ -70,6 +72,7 @@ let accountRows = [{
   isStudent: false,
   studentEmail: null,
   studentVerifiedAt: null,
+  tvMembershipGrantedAt: null as string | null,
   tokenVersion: 3,
   blogImageBytes: 3072,
   createdAt: '2026-08-10T00:00:00.000Z',
@@ -174,7 +177,10 @@ vi.mock('../db', () => ({
       from: (table: unknown) => ({
         where: async (condition?: SQL) => {
           if (table === users) return accountRows;
-          if (table === orders) return ownedOrderRows;
+          if (table === orders || table === licenseKeys) {
+            ownershipQueries.push({ table, ...new PgDialect().sqlToQuery(condition!) });
+            return table === orders ? ownedOrderRows : [];
+          }
           if (table === paymentRefundAttempts) {
             const query = new PgDialect().sqlToQuery(condition!);
             refundQueries.push(query);
@@ -253,6 +259,7 @@ describe('用户数据导出', () => {
 
   beforeEach(() => {
     ownedOrderRows = [];
+    ownershipQueries.length = 0;
     refundQueries.length = 0;
     phdQueries.length = 0;
     ieltsQueries.length = 0;
@@ -266,6 +273,7 @@ describe('用户数据导出', () => {
       isStudent: false,
       studentEmail: null,
       studentVerifiedAt: null,
+      tvMembershipGrantedAt: null,
       tokenVersion: 3,
       blogImageBytes: 3072,
       createdAt: '2026-08-10T00:00:00.000Z',
@@ -359,6 +367,25 @@ describe('用户数据导出', () => {
     expect(refundQueries[0].params).toEqual(['owned-order']);
     expect(JSON.stringify(exported.commerce.refundAttempts)).not.toContain('other-request');
     expect(JSON.stringify(exported.commerce.refundAttempts)).not.toContain('must-not-export');
+  });
+
+  it('礼赠订单与授权码按原账号限制导出，并包含本人的 TV 赠送时间', async () => {
+    accountRows = [{ ...accountRows[0], tvMembershipGrantedAt: '2026-12-05T05:30:00.000Z' }];
+    const { exportUserData } = await import('../user-data-export');
+    const exported = await exportUserData('U1', 'user@example.com');
+    expect(exported.account?.tvMembershipGrantedAt).toBe('2026-12-05T05:30:00.000Z');
+    expect(ownershipQueries.map(({ table, sql, params }) => ({ table, sql: sql.replace(/\s+/g, ' '), params }))).toEqual([
+      {
+        table: orders,
+        sql: '(("orders"."payment_method" <> $1 and "orders"."email" = $2) or ("orders"."payment_method" = $3 and "orders"."user_id" = $4))',
+        params: ['gift', 'user@example.com', 'gift', 'U1'],
+      },
+      {
+        table: licenseKeys,
+        sql: '("license_keys"."email" = $1 and not exists ( select 1 from "orders" where "orders"."id" = "license_keys"."order_id" and "orders"."payment_method" = $2 and "orders"."user_id" is distinct from $3 ))',
+        params: ['user@example.com', 'gift', 'U1'],
+      },
+    ]);
   });
 
   it('学习数据只导出本人记录，字段白名单不含 userId 与内部字段', async () => {

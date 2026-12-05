@@ -466,6 +466,13 @@ export default function Header({ variant = 'default' }: HeaderProps = {}) {
                 <span>{t('adminDashboard')}</span><span aria-hidden="true">→</span>
               </Link>
             )}
+            {user?.canAccessTv && (
+              <div className={styles.mobileGroup}>
+                <a href={`/${locale}/tv`} className={styles.mobileLink} onClick={closeNavigation}>
+                  <span className="t-title-3">Meteor TV</span>
+                </a>
+              </div>
+            )}
             {navigation.map(group => {
               const expanded = mobileGroup === group.id;
               return (

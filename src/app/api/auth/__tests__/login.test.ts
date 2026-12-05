@@ -103,6 +103,17 @@ describe('POST /api/auth/login', () => {
     expect(state.createdSessions[0]).not.toHaveProperty('isAdmin');
   });
 
+  it.each([true, false])('密码登录按当前 TV 授权展示入口：%s', async hasTv => {
+    vi.stubEnv('ADMIN_EMAILS', '');
+    vi.stubEnv('TV_EMAILS', '');
+    state.user = { ...state.user, emailVerified: true, tvMembershipGrantedAt: hasTv ? '2026-12-05T00:00:00Z' : null };
+    const response = await POST(request());
+    expect(response.status).toBe(200);
+    expect((await response.json()).user.canAccessTv).toBe(hasTv);
+    expect(state.createdSessions[0]).not.toHaveProperty('hasTvMembership');
+    expect(state.createdSessions[0]).not.toHaveProperty('canAccessTv');
+  });
+
   it('密码错误时不泄露账户是否尚未验证', async () => {
     state.passwordMatches = false;
 

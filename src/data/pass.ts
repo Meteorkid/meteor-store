@@ -21,6 +21,8 @@ import type { LocalizedText } from './blog-sections';
  * 会逐页核对的地方，写不实等于给自己挖坑。
  */
 export const PASS_PRODUCT_ID = 'meteor-pass';
+export const PASS_GIFT_PAYMENT_METHOD = 'gift';
+export const PASS_GIFT_ORDER_PREFIX = 'PASS-GIFT-';
 
 export const PASS_NAME: LocalizedText = { zh: 'Meteor Pass', en: 'Meteor Pass' };
 

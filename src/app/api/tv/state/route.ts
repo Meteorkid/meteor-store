@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { getSession } from '@/lib/auth';
 import { assertMatchingOrigin } from '@/lib/csrf';
+import { canAccessTv } from '@/lib/tv-access';
 import { getClientIp, rateLimit } from '@/lib/rate-limit';
 import { getTvWatchState, saveTvWatchState } from '@/lib/tv/watch-store';
 import { TV_WATCH_ENTRY_LIMIT, type TvWatchData } from '@/lib/tv/watch-state';
@@ -37,14 +38,10 @@ const StateSchema = z.object({
     .refine(value => Object.keys(value).length <= TV_WATCH_ENTRY_LIMIT),
 }).strict();
 
-async function requireSession() {
-  const session = await getSession();
-  return session;
-}
-
 export async function GET(req: NextRequest) {
-  const session = await requireSession();
+  const session = await getSession();
   if (!session) return privateJson({ error: '请先登录' }, { status: 401 });
+  if (!canAccessTv(session)) return privateJson({ error: '该账号没有电视权限' }, { status: 403 });
 
   const ip = getClientIp(req);
   const { limited } = await rateLimit(`tv-state-get:${session.userId}:${ip}`, 120, 60_000, {
@@ -61,8 +58,9 @@ export async function GET(req: NextRequest) {
 }
 
 export async function PUT(req: NextRequest) {
-  const session = await requireSession();
+  const session = await getSession();
   if (!session) return privateJson({ error: '请先登录' }, { status: 401 });
+  if (!canAccessTv(session)) return privateJson({ error: '该账号没有电视权限' }, { status: 403 });
 
   const forbidden = assertMatchingOrigin(req);
   if (forbidden) return forbidden;

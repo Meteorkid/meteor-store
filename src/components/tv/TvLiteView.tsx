@@ -15,7 +15,7 @@ import TvStyle from '@/components/tv/TvStyle';
 import { previewItems } from '@/lib/tv-preview';
 
 type Lang = 'zh' | 'en';
-type TvSession = { name?: string | null; email?: string | null; emailVerified?: boolean } | null;
+type TvSession = { name?: string | null; email?: string | null; emailVerified?: boolean; hasTvMembership?: boolean } | null;
 
 const ERROR_TEXT: Record<string, { zh: string; en: string }> = {
   '1': { zh: '邮箱或密码错误', en: 'Wrong email or password' },

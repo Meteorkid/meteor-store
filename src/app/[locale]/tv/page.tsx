@@ -17,8 +17,8 @@ export const dynamic = 'force-dynamic';
 /**
  * Meteor TV 是私用放映室，不是公开内容页。
  *
- * 访问控制放在页面本身：未登录去登录页，登录后只有管理员或 `TV_EMAILS`
- * 里的电视专用账号可以进入，其他人直接 404。
+ * 访问控制放在页面本身：未登录可跳转登录，电视会员、管理员和 `TV_EMAILS`
+ * 中的电视专用账号可以进入，其余账号直接 404。
  * 不要把它加进 Header 的公开导航、搜索索引和 sitemap；后台导航里的入口是给管理员用的。
  */
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {

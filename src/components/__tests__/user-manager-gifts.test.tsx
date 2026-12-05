@@ -10,6 +10,7 @@ import SoftwareLicensePanel from '../SoftwareLicensePanel';
 
 const user: AdminUserSummary = {
   id: 'target', email: 'recipient@example.test', name: '收件用户', emailVerified: false,
+  tvMembershipGrantedAt: null,
   isStudent: false, totpEnabled: false, hasWechat: false, createdAt: '2026-10-26T12:00:00Z',
   isAdmin: false, pass: null, paidOrders: 0, totalSpentCny: 0, postCount: 0, commentCount: 0,
   redemptionCount: 0, activeTokens: 0,
@@ -41,5 +42,24 @@ describe('账号管理的定向赠码入口', () => {
     mocks.locale = 'en';
     const html = renderToStaticMarkup(<UserManager initial={initial} roster={[]} ownerId="operator" softwareLicensingEnabled />);
     expect(html).toContain('Gift activation codes');
+  });
+});
+
+describe('账号管理的创建账号和会员赠送', () => {
+  it('拥有当前管理员标识时显示账号创建和会员赠送入口', () => {
+    const disabled = renderToStaticMarkup(<UserManager initial={initial} roster={[]} />);
+    expect(disabled).not.toContain('admin-create-account');
+    expect(disabled).not.toContain('membership-gift-target');
+    const enabled = renderToStaticMarkup(<UserManager initial={initial} roster={[]} ownerId="operator" />);
+    expect(enabled).toContain('aria-controls="admin-create-account"');
+    expect(enabled).toContain('aria-controls="membership-gift-target"');
+    expect(enabled).not.toContain('赠送激活码');
+  });
+
+  it('独立展示已授予的 TV 会员', () => {
+    const withTv = { ...initial, users: [{ ...user, tvMembershipGrantedAt: '2026-12-05T05:30:00Z' }] };
+    const html = renderToStaticMarkup(<UserManager initial={withTv} roster={[]} ownerId="operator" />);
+    expect(html).toContain('badgeTvMembership');
+    expect(html).toContain('passNone');
   });
 });

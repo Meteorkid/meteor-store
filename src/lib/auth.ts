@@ -30,6 +30,11 @@ export interface SessionPayload {
   tokenVersion?: number;
 }
 
+export type VerifiedSession = SessionPayload & {
+  /** 读取会话时从数据库获取，只用于本次请求，不写入 JWT。 */
+  hasTvMembership?: boolean;
+};
+
 type DecodedSessionPayload = Omit<SessionPayload, 'emailVerified'> & {
   /** 兼容邮箱验证上线前签发的旧会话。 */
   emailVerified?: true;
@@ -48,7 +53,10 @@ export async function signSession(payload: SessionPayload, maxAge: number = MAX_
   }
 
   return new SignJWT({
-    ...payload,
+    userId: payload.userId,
+    email: payload.email,
+    name: payload.name,
+    emailVerified: true,
     tokenVersion: payload.tokenVersion ?? 0,
   })
     .setProtectedHeader({ alg: 'HS256' })
@@ -79,7 +87,7 @@ export async function createSession(payload: SessionPayload): Promise<string> {
  *
  * 数据库不可达时 fail closed，避免已撤销、已删号或已取消验证的会话恢复身份。
  */
-export async function getSession(): Promise<SessionPayload | null> {
+export async function getSession(): Promise<VerifiedSession | null> {
   const jar = await cookies();
   const token = jar.get(COOKIE_NAME)?.value;
   if (!token) return null;
@@ -92,12 +100,18 @@ export async function getSession(): Promise<SessionPayload | null> {
     return null;
   }
 
+  return validateSession(payload);
+}
+
+/** 电视扫码领用也需复核批准后可能变化的账号状态。 */
+export async function validateSession(payload: DecodedSessionPayload): Promise<VerifiedSession | null> {
   // 校验 tokenVersion：与数据库当前值不一致则视为过期
   try {
     const [row] = await db
       .select({
         tokenVersion: users.tokenVersion,
         emailVerified: users.emailVerified,
+        tvMembershipGrantedAt: users.tvMembershipGrantedAt,
       })
       .from(users)
       .where(eq(users.id, payload.userId))
@@ -105,7 +119,7 @@ export async function getSession(): Promise<SessionPayload | null> {
     if (!row) return null;
     if (payload.tokenVersion !== row.tokenVersion) return null;
     if (!row.emailVerified) return null;
-    return { ...payload, emailVerified: true };
+    return { ...payload, emailVerified: true, hasTvMembership: Boolean(row.tvMembershipGrantedAt) };
   } catch {
     // 无法确认当前撤销状态时，JWT 中的旧快照不能恢复正式身份。
     return null;

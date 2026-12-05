@@ -1,0 +1,1 @@
+ALTER TABLE "users" ADD COLUMN "tv_membership_granted_at" text;

@@ -64,7 +64,7 @@ export async function POST(req: NextRequest) {
 
   if (!user.emailVerified) return redirectBack(locale, '3');
   if (user.totpEnabled) return redirectBack(locale, '5');
-  if (!canAccessTv({ email: user.email, emailVerified: true })) return redirectBack(locale, '2');
+  if (!canAccessTv({ ...user, hasTvMembership: Boolean(user.tvMembershipGrantedAt) })) return redirectBack(locale, '2');
 
   const token = await signSession(
     {

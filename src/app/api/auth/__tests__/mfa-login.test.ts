@@ -1,7 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
 const mocks = vi.hoisted(() => ({
-  user: { id: 'U1', email: 'admin@example.test', name: 'Admin', tokenVersion: 0, emailVerified: true, totpEnabled: true },
+  user: {
+    id: 'U1', email: 'admin@example.test', name: 'Admin', tokenVersion: 0, emailVerified: true, totpEnabled: true,
+    tvMembershipGrantedAt: null as string | null,
+  },
   createSession: vi.fn(), verify: vi.fn(),
 }));
 vi.mock('@/lib/db', () => ({ db: { select: () => ({ from: () => ({ where: () => ({ limit: async () => [mocks.user] }) }) }) } }));
@@ -15,7 +18,10 @@ vi.mock('@/lib/trusted-device', () => ({ TRUSTED_DEVICE_COOKIE: 'trusted', creat
 vi.mock('@/lib/rate-limit', () => ({ rateLimit: async () => ({ limited: false }), getClientIp: () => '203.0.113.1' }));
 import { POST } from '../mfa/route';
 function request() { return new NextRequest('http://localhost:3000/api/auth/mfa', { method: 'POST', headers: { Origin: 'http://localhost:3000', 'Content-Type': 'application/json' }, body: JSON.stringify({ mfaTicket: 'fixture', code: '123456' }) }); }
-beforeEach(() => { vi.clearAllMocks(); vi.stubEnv('ADMIN_EMAILS', 'admin@example.test'); mocks.user.totpEnabled = true; mocks.verify.mockResolvedValue(true); });
+beforeEach(() => {
+  vi.clearAllMocks(); vi.stubEnv('ADMIN_EMAILS', 'admin@example.test'); mocks.user.totpEnabled = true;
+  mocks.user.tvMembershipGrantedAt = null; mocks.verify.mockResolvedValue(true);
+});
 afterEach(() => vi.unstubAllEnvs());
 describe('MFA登录后的管理员显示状态', () => {
   it.each([true, false])('成功分支返回当前管理员标记（totpEnabled=%s）', async enabled => {
@@ -28,6 +34,17 @@ describe('MFA登录后的管理员显示状态', () => {
   it('普通用户登录成功也不会得到管理员标记', async () => {
     vi.stubEnv('ADMIN_EMAILS', 'other@example.test');
     expect((await (await POST(request())).json()).user.isAdmin).toBe(false);
+  });
+  it.each([true, false])('MFA 两个成功分支都按当前数据库判定 TV 入口（totpEnabled=%s）', async enabled => {
+    vi.stubEnv('ADMIN_EMAILS', '');
+    vi.stubEnv('TV_EMAILS', '');
+    mocks.user.totpEnabled = enabled;
+    mocks.user.tvMembershipGrantedAt = '2026-12-05T00:00:00Z';
+    const response = await POST(request());
+    expect(response.status).toBe(200);
+    expect((await response.json()).user).toMatchObject({ isAdmin: false, canAccessTv: true });
+    expect(mocks.createSession.mock.calls[0][0]).not.toHaveProperty('hasTvMembership');
+    expect(mocks.createSession.mock.calls[0][0]).not.toHaveProperty('canAccessTv');
   });
   it('第二因子失败时不返回用户或签发会话', async () => {
     mocks.verify.mockResolvedValue(false);

@@ -1,7 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { hash } from 'bcryptjs';
+import { and, eq, isNull } from 'drizzle-orm';
 import { z } from 'zod';
 import { isAdminEmail, isAdminSession } from '@/lib/admin';
 import { logAdminAction } from '@/lib/admin-audit';
+import { grantAdminPass } from '@/lib/admin-pass-gifts';
 import {
   getAdminRoster,
   getAdminUserDetail,
@@ -14,6 +17,8 @@ import {
 } from '@/lib/admin-users';
 import { getSession } from '@/lib/auth';
 import { assertMatchingOrigin } from '@/lib/csrf';
+import { db } from '@/lib/db';
+import { users } from '@/lib/db/schema';
 import { getClientIp, rateLimit } from '@/lib/rate-limit';
 
 const FILTERS = ['all', 'pass', 'pass-expired', 'admin', 'unverified', 'mfa', 'wechat'] as const;
@@ -25,6 +30,21 @@ const ActionSchema = z.discriminatedUnion('action', [
     action: z.literal('set-email-verified'),
     userId: z.string().min(1).max(100),
     verified: z.boolean(),
+  }),
+]);
+
+const CreateOrGiftSchema = z.discriminatedUnion('action', [
+  z.object({
+    action: z.literal('create-user'),
+    email: z.string().trim().toLowerCase().email().max(254),
+    name: z.string().trim().max(30).optional(),
+    password: z.string().min(8).max(72).refine(password => Buffer.byteLength(password, 'utf8') <= 72),
+  }),
+  z.object({
+    action: z.literal('grant-membership'),
+    userId: z.string().min(1).max(100),
+    planId: z.enum(['monthly', 'annual', 'lifetime', 'tv']),
+    requestId: z.string().uuid(),
   }),
 ]);
 
@@ -76,6 +96,73 @@ export async function GET(req: NextRequest) {
     pageSize: Number(params.get('pageSize')) || undefined,
   });
   return privateJson(page);
+}
+
+export async function POST(req: NextRequest) {
+  const originError = assertMatchingOrigin(req);
+  if (originError) return originError;
+
+  const session = await getSession();
+  if (!session || !isAdminSession(session)) return forbidden();
+  if (req.headers.get('X-Admin-User') !== session.userId) {
+    return privateJson({ error: '账号已变化，请刷新后重试', code: 'session_changed' }, { status: 409 });
+  }
+
+  const ip = getClientIp(req);
+  const { limited } = await rateLimit(`admin-users-write:${session.userId}:${ip}`, 15, 60_000, { fallback: 'memory' });
+  if (limited) return privateJson({ error: '请求过于频繁' }, { status: 429 });
+
+  const parsed = CreateOrGiftSchema.safeParse(await req.json().catch(() => null));
+  if (!parsed.success) return privateJson({ error: '参数无效' }, { status: 400 });
+  const input = parsed.data;
+
+  if (input.action === 'create-user') {
+    if (isAdminEmail(input.email)) {
+      return privateJson({ error: '此邮箱为管理员保留邮箱，请使用其他邮箱' }, { status: 403 });
+    }
+    const [created] = await db.insert(users).values({
+      id: `U${crypto.randomUUID()}`,
+      email: input.email,
+      name: input.name || null,
+      passwordHash: await hash(input.password, 12),
+      emailVerified: false,
+      createdAt: new Date().toISOString(),
+    }).onConflictDoNothing({ target: users.email }).returning({ id: users.id, email: users.email });
+    if (!created) return privateJson({ error: '该邮箱已注册' }, { status: 409 });
+    await logAdminAction(session, {
+      action: 'user.create', targetType: 'user', targetId: created.id, detail: { email: created.email }, ip,
+    });
+    return privateJson({ success: true, userId: created.id, email: created.email }, { status: 201 });
+  }
+
+  const { userId, planId, requestId } = input;
+  if (planId === 'tv') {
+    // 条件更新使并发和重复赠送只保留首次开通时间。
+    const [granted] = await db.update(users)
+      .set({ tvMembershipGrantedAt: new Date().toISOString() })
+      .where(and(eq(users.id, userId), isNull(users.tvMembershipGrantedAt)))
+      .returning({ email: users.email });
+    if (!granted) {
+      if (!await getUserEmailById(userId)) return privateJson({ error: '账号不存在' }, { status: 404 });
+      return privateJson({ success: true, alreadyGranted: true });
+    }
+    await logAdminAction(session, {
+      action: 'user.grant-membership', targetType: 'user', targetId: userId,
+      detail: { email: granted.email, planId, requestId }, ip,
+    });
+    return privateJson({ success: true, alreadyGranted: false });
+  }
+
+  const grant = await grantAdminPass({ userId, planId, requestId });
+  if (grant.status === 'not_found') return privateJson({ error: '账号不存在' }, { status: 404 });
+  if (grant.status === 'conflict') return privateJson({ error: '赠送请求与原记录不一致，请刷新后重试' }, { status: 409 });
+  if (grant.status === 'created') {
+    await logAdminAction(session, {
+      action: 'user.grant-membership', targetType: 'user', targetId: userId,
+      detail: { email: grant.email, planId, requestId }, ip,
+    });
+  }
+  return privateJson({ success: true, alreadyGranted: grant.status === 'existing' });
 }
 
 export async function PATCH(req: NextRequest) {

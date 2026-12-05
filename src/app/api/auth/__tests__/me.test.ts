@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
   getSession: vi.fn(),
@@ -27,10 +27,12 @@ const session = {
 describe('当前账号 API', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.stubEnv('TV_EMAILS', '');
     mocks.getSession.mockResolvedValue(session);
     mocks.isAdminSession.mockReturnValue(false);
     mocks.limit.mockResolvedValue([{ avatarUrl: 'https://example.com/avatar.webp', bio: 'Hello', isStudent: true }]);
   });
+  afterEach(() => vi.unstubAllEnvs());
 
   it('刷新后的登录账号同时返回相同id和userId，且不能缓存', async () => {
     const response = await GET();
@@ -44,9 +46,18 @@ describe('当前账号 API', () => {
         bio: 'Hello',
         isStudent: true,
         isAdmin: false,
+        canAccessTv: false,
       },
     });
     expect(mocks.isAdminSession).toHaveBeenCalledWith(session);
+  });
+
+  it('已获赠电视会员的用户刷新后看到入口标记', async () => {
+    mocks.getSession.mockResolvedValue({ ...session, hasTvMembership: true });
+    const response = await GET();
+    const { user } = await response.json();
+    expect(user.canAccessTv).toBe(true);
+    expect(user).not.toHaveProperty('hasTvMembership');
   });
 
   it('游客返回null且不能缓存，不查询账号资料', async () => {

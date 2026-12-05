@@ -4,6 +4,7 @@ import { db } from '@/lib/db';
 import { users } from '@/lib/db/schema';
 import { createSession } from '@/lib/auth';
 import { isAdminSession } from '@/lib/admin';
+import { canAccessTv } from '@/lib/tv-access';
 import {
   MFA_CHALLENGE_COOKIE,
   readMfaChallengeTicket,
@@ -75,6 +76,7 @@ export async function POST(req: NextRequest) {
       tokenVersion: users.tokenVersion,
       emailVerified: users.emailVerified,
       totpEnabled: users.totpEnabled,
+      tvMembershipGrantedAt: users.tvMembershipGrantedAt,
     })
     .from(users)
     .where(eq(users.id, challenge.userId))
@@ -92,6 +94,12 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  const signedInUser = {
+    id: user.id, email: user.email, name: user.name, emailVerified: true,
+    isAdmin: isAdminSession(user),
+    canAccessTv: canAccessTv({ ...user, hasTvMembership: Boolean(user.tvMembershipGrantedAt) }),
+  };
+
   if (!user.totpEnabled) {
     // 挑战窗口内 MFA 被关闭：直接放行签发 session（密码已验证过）
     await createSession({
@@ -103,7 +111,7 @@ export async function POST(req: NextRequest) {
     });
     const res = NextResponse.json({
       success: true,
-      user: { id: user.id, email: user.email, name: user.name, emailVerified: true, isAdmin: isAdminSession(user) },
+      user: signedInUser,
     });
     res.cookies.delete(MFA_CHALLENGE_COOKIE);
     return res;
@@ -131,7 +139,7 @@ export async function POST(req: NextRequest) {
 
   const res = NextResponse.json({
     success: true,
-    user: { id: user.id, email: user.email, name: user.name, emailVerified: true, isAdmin: isAdminSession(user) },
+    user: signedInUser,
   });
   res.cookies.delete(MFA_CHALLENGE_COOKIE);
 

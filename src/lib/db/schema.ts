@@ -197,6 +197,8 @@ export const users = pgTable('users', {
   /** 全站视觉主题；null 表示尚未选择，按当前设备偏好回退。 */
   themePreference: text('theme_preference'),
   emailVerified: boolean('email_verified').default(false).notNull(),
+  /** 独立于 Meteor Pass，记录后台开通 TV 会员的时间。 */
+  tvMembershipGrantedAt: text('tv_membership_granted_at'),
   isStudent: boolean('is_student').default(false).notNull(),
   studentEmail: text('student_email').unique(),
   studentVerifiedAt: text('student_verified_at'),

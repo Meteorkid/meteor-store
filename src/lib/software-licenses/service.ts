@@ -1,8 +1,9 @@
 import { createHash, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
-import { and, eq, inArray, sql } from 'drizzle-orm';
+import { and, eq, inArray, isNull, or, sql } from 'drizzle-orm';
 import { db } from '@/lib/db';
 import { inviteCodes, inviteRedemptions, licenseKeys, orders, softwareLicenseCodes, softwareLicenseDevices, softwareLicenseTrials } from '@/lib/db/schema';
 import { PASS_PRODUCT_ID, findPassPlan } from '@/data/pass';
+import { activeGiftRecipientConstraint } from '@/lib/order-ownership';
 import { isSoftwareLicensingEnabled } from './config';
 import { getSoftwareSigningKey, OFFLINE_LEASE_SECONDS, signSoftwareLease, TRIAL_SECONDS } from './lease';
 import { calculateSoftwareCoverage, requireActiveCoverage, softwareProductName } from './policy';
@@ -37,7 +38,11 @@ async function rowsForOwner(q: QueryDb, email: string, productId?: SoftwareProdu
     .innerJoin(licenseKeys, eq(licenseKeys.id, softwareLicenseCodes.sourceLicenseId))
     .leftJoin(orders, eq(orders.id, licenseKeys.orderId))
     .leftJoin(inviteRedemptions, eq(inviteRedemptions.licenseKey, licenseKeys.key))
-    .where(and(eq(softwareLicenseCodes.email, canonicalEmail(email)), productId ? eq(softwareLicenseCodes.productId, productId) : undefined));
+    .where(and(
+      eq(softwareLicenseCodes.email, canonicalEmail(email)),
+      productId ? eq(softwareLicenseCodes.productId, productId) : undefined,
+      or(isNull(orders.id), activeGiftRecipientConstraint()),
+    ));
 }
 type CodeRow = Awaited<ReturnType<typeof rowsForOwner>>[number];
 
@@ -85,7 +90,7 @@ async function issueOrderCodes(orderId: string): Promise<{ owner: string; source
   let sourceId: string | null = null;
   await db.transaction(async (tx) => {
     await lock(tx, `software-order:${orderId}`);
-    const [order] = await tx.select().from(orders).where(eq(orders.id, orderId)).limit(1);
+    const [order] = await tx.select().from(orders).where(and(eq(orders.id, orderId), activeGiftRecipientConstraint())).limit(1);
     if (!order || order.status !== 'paid' || coveredProducts(order.productId).length === 0) return;
     // 旧单品一直按买断承接，不能把历史 billing_period=monthly 误解为限期。
     const kind = order.productId === PASS_PRODUCT_ID ? findPassPlan(order.billingPeriod)?.id : 'lifetime';
@@ -126,6 +131,7 @@ async function hydrateOwnerSources(email: string) {
   const paidOrders = await db.select({ id: orders.id }).from(orders).where(and(
     sql`lower(${orders.email}) = ${canonicalEmail(email)}`, eq(orders.status, 'paid'),
     inArray(orders.productId, [...SOFTWARE_PRODUCT_IDS, PASS_PRODUCT_ID]),
+    activeGiftRecipientConstraint(),
   ));
   for (const order of paidOrders) {
     try { await issueOrderCodes(order.id); }

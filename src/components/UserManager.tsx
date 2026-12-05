@@ -1,8 +1,11 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent, type RefCallback } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import SoftwareLicensePanel from './SoftwareLicensePanel';
+import mobile from './admin/AdminMobile.module.css';
+import { useAdminEditorFocus } from './admin/useAdminEditorFocus';
+import { PASS_GIFT_PAYMENT_METHOD } from '@/data/pass';
 import { formatAdminDate, formatAdminTimestamp } from '@/lib/admin-date';
 import type {
   AdminRosterEntry,
@@ -21,6 +24,32 @@ const FILTERS: AdminUserFilter[] = [
   'mfa',
   'wechat',
 ];
+
+const PASS_GIFTS = ['monthly', 'annual', 'lifetime'] as const;
+type MembershipGiftPlan = (typeof PASS_GIFTS)[number] | 'tv';
+type UserListQuery = { query: string; filter: AdminUserFilter; page: number };
+type CreatedAccount = { userId: string; email: string };
+type GiftResult = { alreadyGranted: boolean };
+type UserWrite =
+  | { action: 'create-user'; email: string; password: string; name?: string }
+  | { action: 'grant-membership'; userId: string; planId: MembershipGiftPlan; requestId: string };
+
+const formInput = 'min-h-11 w-full min-w-0 rounded-xl border border-white/15 bg-background px-3 py-2 text-base text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300 sm:text-sm';
+const actionButton = 'min-h-11 rounded-lg border border-white/15 px-3 py-2 text-sm text-white transition-colors hover:bg-white/[0.06] disabled:opacity-50';
+const submitButton = 'min-h-11 rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-violet-500 disabled:opacity-50';
+
+async function postUserWrite<T>(ownerId: string, input: UserWrite, fallback: string): Promise<T> {
+  const response = await fetch('/api/admin/users', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Admin-User': ownerId },
+    body: JSON.stringify(input),
+  });
+  const body = await response.json().catch(() => null);
+  if (!response.ok || body?.success !== true) {
+    throw new Error(typeof body?.error === 'string' && body.error ? body.error : fallback);
+  }
+  return body as T;
+}
 
 /*
  * 必须显式传 locale：这些日期在 SSR 阶段就渲染了（首屏数据由服务端给），
@@ -61,6 +90,10 @@ export default function UserManager({
   const [expanded, setExpanded] = useState<string | null>(null);
   const [details, setDetails] = useState<Record<string, AdminUserDetail>>({});
   const [detailErrors, setDetailErrors] = useState<Record<string, string>>({});
+  const latestListQuery = useRef<UserListQuery>({ query: '', filter: 'all', page: 1 });
+  const detailRequestSeq = useRef(new Map<string, number>());
+  const giftRequestIds = useRef(new Map<string, string>());
+  const focusUserId = useRef<string | null>(null);
   // 首屏数据由服务端给了，挂载时不必再打一次接口
   const primed = useRef(false);
   /*
@@ -72,7 +105,8 @@ export default function UserManager({
   const requestSeq = useRef(0);
 
   const load = useCallback(
-    (next: { query: string; filter: AdminUserFilter; page: number }) => {
+    (next: UserListQuery) => {
+      latestListQuery.current = next;
       const seq = ++requestSeq.current;
       setLoading(true);
       setError('');
@@ -116,15 +150,11 @@ export default function UserManager({
     load({ query, filter, page });
   }, [query, filter, page, load]);
 
-  const refresh = () => load({ query, filter, page });
+  const refresh = () => load(latestListQuery.current);
 
-  const toggleDetail = (userId: string) => {
-    if (expanded === userId) {
-      setExpanded(null);
-      return;
-    }
-    setExpanded(userId);
-    if (details[userId]) return;
+  const loadDetail = (userId: string) => {
+    const seq = (detailRequestSeq.current.get(userId) ?? 0) + 1;
+    detailRequestSeq.current.set(userId, seq);
     setDetailErrors((current) => {
       if (!current[userId]) return current;
       const next = { ...current };
@@ -134,10 +164,12 @@ export default function UserManager({
     fetch(`/api/admin/users?userId=${encodeURIComponent(userId)}`)
       .then((res) => res.json().then((body) => ({ ok: res.ok, body })))
       .then(({ ok, body }) => {
+        if (detailRequestSeq.current.get(userId) !== seq) return;
         if (!ok) throw new Error(body?.error || t('operationFailed'));
         setDetails((current) => ({ ...current, [userId]: body.detail as AdminUserDetail }));
       })
       .catch((err: unknown) => {
+        if (detailRequestSeq.current.get(userId) !== seq) return;
         // 只 setError 的话展开区会永远渲染「加载中…」，用户看不出是失败了
         setDetailErrors((current) => ({
           ...current,
@@ -145,6 +177,44 @@ export default function UserManager({
         }));
       });
   };
+
+  const toggleDetail = (userId: string) => {
+    if (expanded === userId) {
+      setExpanded(null);
+      return;
+    }
+    setExpanded(userId);
+    if (!details[userId] || detailErrors[userId]) loadDetail(userId);
+  };
+
+  const focusCreatedRow = useCallback<RefCallback<HTMLLIElement>>((row) => {
+    if (!row || row.dataset.userId !== focusUserId.current) return;
+    focusUserId.current = null;
+    row.scrollIntoView({ block: 'start', behavior: 'instant' });
+    row.focus({ preventScroll: true });
+  }, []);
+
+  function showCreatedAccount(account: CreatedAccount) {
+    focusUserId.current = account.userId;
+    setNotice(t('accountCreated', { email: account.email }));
+    setInput(account.email);
+    setQuery(account.email);
+    setFilter('all');
+    setPage(1);
+    if (query === account.email && filter === 'all' && page === 1) refresh();
+  }
+
+  async function grantMembership(userId: string, planId: MembershipGiftPlan): Promise<GiftResult> {
+    if (!ownerId) throw new Error(t('operationFailed'));
+    const key = `${ownerId}:${userId}:${planId}`;
+    const requestId = giftRequestIds.current.get(key) ?? crypto.randomUUID();
+    giftRequestIds.current.set(key, requestId);
+    const result = await postUserWrite<GiftResult>(ownerId, { action: 'grant-membership', userId, planId, requestId }, t('operationFailed'));
+    giftRequestIds.current.delete(key);
+    refresh();
+    loadDetail(userId);
+    return result;
+  }
 
   const act = async (key: string, body: Record<string, unknown>, onDone?: (data: { tokenVersion?: number }) => void) => {
     setBusy(key);
@@ -171,6 +241,7 @@ export default function UserManager({
 
   return (
     <div className="space-y-8">
+      {ownerId && <CreateAccount ownerId={ownerId} onCreated={showCreatedAccount} />}
       <section className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-5">
         <h2 className="t-title-4">{t('rosterTitle')}</h2>
         <p className="t-footnote mt-1 text-white/50">{t('rosterHint')}</p>
@@ -267,11 +338,14 @@ export default function UserManager({
                 key={user.id}
                 user={user}
                 giftOwnerId={softwareLicensingEnabled ? ownerId : undefined}
+                onGrantMembership={ownerId ? grantMembership : undefined}
+                rowRef={focusCreatedRow}
                 busy={busy}
                 expanded={expanded === user.id}
                 detail={details[user.id]}
                 detailError={detailErrors[user.id]}
                 onToggle={() => toggleDetail(user.id)}
+                onRetryDetail={() => loadDetail(user.id)}
                 onAct={act}
                 onNotice={setNotice}
               />
@@ -307,24 +381,108 @@ export default function UserManager({
   );
 }
 
+function CreateAccount({ ownerId, onCreated }: {
+  ownerId: string;
+  onCreated: (account: CreatedAccount) => void;
+}) {
+  const t = useTranslations('AdminUsersPage');
+  const [open, setOpen] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const submitting = useRef(false);
+  const { editorRef, listRef } = useAdminEditorFocus<HTMLButtonElement>(open);
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (submitting.current) return;
+    const form = new FormData(event.currentTarget);
+    const email = String(form.get('email') ?? '').trim().toLowerCase();
+    const name = String(form.get('name') ?? '').trim();
+    const password = String(form.get('password') ?? '');
+    if (password.length < 8 || new TextEncoder().encode(password).length > 72) {
+      setError(t('passwordLength'));
+      return;
+    }
+    submitting.current = true;
+    setBusy(true);
+    setError('');
+    try {
+      const account = await postUserWrite<CreatedAccount>(ownerId, { action: 'create-user', email, password, name: name || undefined }, t('operationFailed'));
+      setOpen(false);
+      onCreated(account);
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : t('operationFailed'));
+    } finally {
+      submitting.current = false;
+      setBusy(false);
+    }
+  }
+
+  return (
+    <section className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4 sm:p-5">
+      <button
+        ref={listRef}
+        type="button"
+        aria-expanded={open}
+        aria-controls="admin-create-account"
+        disabled={busy}
+        className={actionButton}
+        onClick={() => { setOpen((value) => !value); setError(''); }}
+      >
+        {t('createAccount')}
+      </button>
+      {open && (
+        <form id="admin-create-account" ref={editorRef} tabIndex={-1} aria-label={t('createAccount')} className={`mt-4 ${mobile.editor}`} onSubmit={submit}>
+          <p className="t-footnote mb-4 text-white/65">{t('createAccountHint')}</p>
+          <fieldset disabled={busy} className="grid gap-3 sm:grid-cols-3">
+            <label className="min-w-0 space-y-1.5 text-sm text-white/75">
+              <span>{t('createEmail')}</span>
+              <input className={formInput} type="email" name="email" required maxLength={254} autoComplete="off" />
+            </label>
+            <label className="min-w-0 space-y-1.5 text-sm text-white/75">
+              <span>{t('createName')}</span>
+              <input className={formInput} name="name" maxLength={30} autoComplete="off" />
+            </label>
+            <label className="min-w-0 space-y-1.5 text-sm text-white/75">
+              <span>{t('createPassword')}</span>
+              <input className={formInput} type="password" name="password" required minLength={8} maxLength={72} autoComplete="new-password" />
+            </label>
+          </fieldset>
+          <div className={`mt-4 flex flex-wrap items-center gap-2 ${mobile.editorActions}`}>
+            <button type="submit" disabled={busy} className={submitButton}>{busy ? t('creatingAccount') : t('createAccount')}</button>
+            <button type="button" disabled={busy} className={actionButton} onClick={() => setOpen(false)}>{t('cancel')}</button>
+          </div>
+          {error && <p className="mt-3 text-sm text-red-300" role="alert">{error}</p>}
+        </form>
+      )}
+    </section>
+  );
+}
+
 function UserRow({
   user,
   giftOwnerId,
+  onGrantMembership,
+  rowRef,
   busy,
   expanded,
   detail,
   detailError,
   onToggle,
+  onRetryDetail,
   onAct,
   onNotice,
 }: {
   user: AdminUserSummary;
   giftOwnerId?: string;
+  onGrantMembership?: (userId: string, planId: MembershipGiftPlan) => Promise<GiftResult>;
+  rowRef: RefCallback<HTMLLIElement>;
   busy: string;
   expanded: boolean;
   detail: AdminUserDetail | undefined;
   detailError: string | undefined;
   onToggle: () => void;
+  onRetryDetail: () => void;
   onAct: (
     key: string,
     body: Record<string, unknown>,
@@ -335,7 +493,33 @@ function UserRow({
   const t = useTranslations('AdminUsersPage');
   const locale = useLocale();
   const [giftOpen, setGiftOpen] = useState(false);
+  const [membershipOpen, setMembershipOpen] = useState(false);
+  const [membershipPlan, setMembershipPlan] = useState<MembershipGiftPlan | ''>('');
+  const [membershipBusy, setMembershipBusy] = useState(false);
+  const [membershipError, setMembershipError] = useState('');
+  const membershipSubmitting = useRef(false);
+  const { editorRef: membershipEditorRef, listRef: membershipTriggerRef } =
+    useAdminEditorFocus<HTMLButtonElement>(membershipOpen);
   const pass = user.pass;
+
+  async function submitMembershipGift(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!membershipPlan || !onGrantMembership || membershipSubmitting.current) return;
+    membershipSubmitting.current = true;
+    setMembershipBusy(true);
+    setMembershipError('');
+    try {
+      const result = await onGrantMembership(user.id, membershipPlan);
+      onNotice(t(result.alreadyGranted ? 'membershipAlreadyGranted' : 'membershipGranted', { email: user.email }));
+      setMembershipOpen(false);
+      setMembershipPlan('');
+    } catch (failure) {
+      setMembershipError(failure instanceof Error ? failure.message : t('operationFailed'));
+    } finally {
+      membershipSubmitting.current = false;
+      setMembershipBusy(false);
+    }
+  }
 
   /*
    * 管理员的实际访问权和 Pass 无关：`getUserEntitlementSummary` 对
@@ -375,7 +559,7 @@ function UserRow({
   ];
 
   return (
-    <li className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-5">
+    <li ref={rowRef} data-user-id={user.id} tabIndex={-1} className={`rounded-2xl border border-white/[0.07] bg-white/[0.02] p-5 ${mobile.list}`}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="flex flex-wrap items-center gap-2 font-medium text-white/90">
@@ -403,6 +587,11 @@ function UserRow({
             {user.isStudent && (
               <span className="rounded-full bg-white/10 px-2 py-0.5 text-xs text-white/70">
                 {t('badgeStudent')}
+              </span>
+            )}
+            {user.tvMembershipGrantedAt && (
+              <span title={formatDateTime(user.tvMembershipGrantedAt, locale)} className="rounded-full bg-cyan-400/10 px-2 py-0.5 text-xs font-medium text-cyan-200">
+                {t('badgeTvMembership')}
               </span>
             )}
           </p>
@@ -456,6 +645,20 @@ function UserRow({
         >
           {giftOpen ? (locale === 'en' ? 'Close gift panel' : '关闭赠送面板') : (locale === 'en' ? 'Gift activation codes' : '赠送激活码')}
         </button>}
+
+        {onGrantMembership && (
+          <button
+            ref={membershipTriggerRef}
+            type="button"
+            aria-expanded={membershipOpen}
+            aria-controls={`membership-gift-${user.id}`}
+            disabled={membershipBusy}
+            className={actionButton}
+            onClick={() => { setMembershipOpen((value) => !value); setMembershipError(''); }}
+          >
+            {t('giftMembership')}
+          </button>
+        )}
 
         <button
           type="button"
@@ -531,6 +734,48 @@ function UserRow({
         />
       </div>}
 
+      {membershipOpen && onGrantMembership && (
+        <form
+          id={`membership-gift-${user.id}`}
+          ref={membershipEditorRef}
+          tabIndex={-1}
+          aria-label={t('giftMembership')}
+          className={`mt-5 rounded-xl border border-white/15 p-3 sm:p-4 ${mobile.editor}`}
+          onSubmit={submitMembershipGift}
+        >
+          <p className="mb-3 break-all text-sm text-white/70">{t('giftRecipient', { email: user.email })}</p>
+          <label className="block max-w-sm space-y-1.5 text-sm text-white/75">
+            <span>{t('giftPlan')}</span>
+            <select
+              className={formInput}
+              required
+              disabled={membershipBusy}
+              value={membershipPlan}
+              onChange={(event) => {
+                setMembershipPlan(event.target.value as MembershipGiftPlan | '');
+                setMembershipError('');
+              }}
+            >
+              <option value="" disabled>{t('chooseGiftPlan')}</option>
+              <optgroup label="Meteor Pass">
+                {PASS_GIFTS.map((plan) => <option key={plan} value={plan}>{t(`gift_${plan}`)}</option>)}
+              </optgroup>
+              <option value="tv">{t('gift_tv')}</option>
+            </select>
+          </label>
+          {membershipPlan === 'tv' && <p className="t-footnote mt-2 text-white/65">{t('giftTvHint')}</p>}
+          <div className={`mt-4 flex flex-wrap items-center gap-2 ${mobile.editorActions}`}>
+            <button type="submit" disabled={membershipBusy || !membershipPlan} className={submitButton}>
+              {membershipBusy ? t('grantingMembership') : t('confirmMembershipGift')}
+            </button>
+            <button type="button" disabled={membershipBusy} className={actionButton} onClick={() => setMembershipOpen(false)}>
+              {t('cancel')}
+            </button>
+          </div>
+          {membershipError && <p className="mt-3 text-sm text-red-300" role="alert">{membershipError}</p>}
+        </form>
+      )}
+
       {expanded && (
         <div className="mt-5 space-y-4 border-t border-white/[0.07] pt-4">
           {detailError ? (
@@ -539,8 +784,8 @@ function UserRow({
               {' '}
               <button
                 type="button"
-                onClick={onToggle}
-                className="underline underline-offset-2 hover:text-red-300"
+                onClick={onRetryDetail}
+                className="min-h-11 underline underline-offset-2 hover:text-red-300"
               >
                 {t('detailRetry')}
               </button>
@@ -551,7 +796,7 @@ function UserRow({
             <>
               <DetailBlock title={t('detailOrders')} empty={t('detailEmpty')} rows={detail.orders.map((o) => ({
                 key: o.id,
-                main: `${o.productId} · ${o.planName} · ¥${o.amountCny}`,
+                main: `${o.productId} · ${o.planName} · ${o.paymentMethod === PASS_GIFT_PAYMENT_METHOD ? t('giftOrder') : `¥${o.amountCny}`}`,
                 meta: `${o.status} / ${o.deliveryStatus} · ${formatDateTime(o.paidAt ?? o.createdAt, locale)}`,
               }))} />
               <DetailBlock title={t('detailLicenses')} empty={t('detailEmpty')} rows={detail.licenses.map((l) => ({

@@ -4,7 +4,7 @@ import path from 'node:path';
 import QRCode from 'qrcode';
 import { NextResponse } from 'next/server';
 import { canAccessTv } from '@/lib/tv-access';
-import { getSession, SESSION_COOKIE_NAME, signSession, TV_SESSION_MAX_AGE } from '@/lib/auth';
+import { getSession, SESSION_COOKIE_NAME, signSession, TV_SESSION_MAX_AGE, validateSession } from '@/lib/auth';
 import { getSiteUrl } from '@/lib/constants';
 import TvLiteView from '@/components/tv/TvLiteView';
 import { loadPreviewSource, previewMp4Origins } from '@/lib/tv-preview';
@@ -58,7 +58,11 @@ export async function GET(
   // 先于 getSession 执行，因为电视此时还没有 cookie。
   const approved = takeApprovedTvPairing(pairParam);
   if (approved) {
-    const token = await signSession(approved, TV_SESSION_MAX_AGE);
+    const current = await validateSession(approved);
+    if (!current || !canAccessTv(current)) {
+      return NextResponse.redirect(new URL(`${getSiteUrl()}/${locale}/tv-lite?e=2`), 303);
+    }
+    const token = await signSession(current, TV_SESSION_MAX_AGE);
     const response = NextResponse.redirect(new URL(`${getSiteUrl()}/${locale}/tv-lite`), 303);
     response.cookies.set(SESSION_COOKIE_NAME, token, {
       httpOnly: true,

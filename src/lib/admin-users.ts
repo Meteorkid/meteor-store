@@ -1,9 +1,10 @@
 import { and, asc, desc, eq, ilike, inArray, isNotNull, ne, or, sql, type SQL } from 'drizzle-orm';
 import { db } from './db';
 import { inviteCodes, inviteRedemptions, licenseKeys, orders, users } from './db/schema';
-import { PASS_PRODUCT_ID, type PassPlanId } from '@/data/pass';
+import { PASS_GIFT_PAYMENT_METHOD, PASS_PRODUCT_ID, type PassPlanId } from '@/data/pass';
 import { accumulatePass, type Grant } from './entitlements';
 import { getAdminEmails, isAdminEmail } from './admin';
+import { accountLicenseCondition, purchasedOrderEmailMatch } from './order-ownership';
 
 /**
  * 后台的账号与会员视图。
@@ -48,6 +49,7 @@ export interface AdminUserSummary {
   email: string;
   name: string | null;
   emailVerified: boolean;
+  tvMembershipGrantedAt: string | null;
   isStudent: boolean;
   totpEnabled: boolean;
   hasWechat: boolean;
@@ -77,6 +79,7 @@ export interface AdminUserDetail {
     productId: string;
     planName: string;
     amountCny: number;
+    paymentMethod: string;
     status: string;
     deliveryStatus: string;
     billingPeriod: string;
@@ -150,14 +153,15 @@ const listSelection = {
   email: users.email,
   name: users.name,
   emailVerified: users.emailVerified,
+  tvMembershipGrantedAt: users.tvMembershipGrantedAt,
   isStudent: users.isStudent,
   totpEnabled: users.totpEnabled,
   hasWechat: sql<boolean>`${users.wechatOpenid} is not null`,
   createdAt: users.createdAt,
   // 相关子查询而不是 5 个 leftJoin + group by：join 聚合会互相放大行数，
   // 而每人的订单/文章/评论量都很小，子查询更好读也更好改。
-  paidOrders: sql<number>`(select count(*)::int from orders o where o.status = 'paid' and (o.user_id = ${OUTER_ID} or o.email = ${OUTER_EMAIL}))`,
-  totalSpentCny: sql<number>`(select coalesce(sum(o.amount_cny), 0)::int from orders o where o.status = 'paid' and (o.user_id = ${OUTER_ID} or o.email = ${OUTER_EMAIL}))`,
+  paidOrders: sql<number>`(select count(*)::int from orders o where o.status = 'paid' and o.payment_method <> ${PASS_GIFT_PAYMENT_METHOD} and (o.user_id = ${OUTER_ID} or o.email = ${OUTER_EMAIL}))`,
+  totalSpentCny: sql<number>`(select coalesce(sum(o.amount_cny), 0)::int from orders o where o.status = 'paid' and o.payment_method <> ${PASS_GIFT_PAYMENT_METHOD} and (o.user_id = ${OUTER_ID} or o.email = ${OUTER_EMAIL}))`,
   postCount: sql<number>`(select count(*)::int from posts p where p.author_id = ${OUTER_ID})`,
   commentCount: sql<number>`(select count(*)::int from comments c where c.author_id = ${OUTER_ID})`,
   redemptionCount: sql<number>`(select count(*)::int from invite_redemptions r where r.user_id = ${OUTER_ID})`,
@@ -177,7 +181,7 @@ function hasPassGrantSql(): SQL {
     exists (
       select 1 from orders o
       where o.status = 'paid' and o.product_id = ${PASS_PRODUCT_ID}
-        and (o.user_id = ${users.id} or o.email = ${users.email})
+        and (o.user_id = ${users.id} or (o.payment_method <> ${PASS_GIFT_PAYMENT_METHOD} and o.email = ${users.email}))
     )
     or exists (
       select 1 from invite_redemptions r
@@ -212,6 +216,7 @@ async function computePassMap(
       .select({
         userId: orders.userId,
         email: orders.email,
+        paymentMethod: orders.paymentMethod,
         planName: orders.planName,
         planId: orders.planId,
         billingPeriod: orders.billingPeriod,
@@ -226,7 +231,7 @@ async function computePassMap(
         and(
           eq(orders.status, 'paid'),
           eq(orders.productId, PASS_PRODUCT_ID),
-          or(inArray(orders.userId, ids), inArray(orders.email, emails)),
+          or(inArray(orders.userId, ids), and(ne(orders.paymentMethod, PASS_GIFT_PAYMENT_METHOD), inArray(orders.email, emails))),
         ),
       ),
     db
@@ -264,8 +269,10 @@ async function computePassMap(
       const list = ordersByUserId.get(row.userId);
       if (list) list.push(row); else ordersByUserId.set(row.userId, [row]);
     }
-    const byEmail = ordersByEmail.get(row.email);
-    if (byEmail) byEmail.push(row); else ordersByEmail.set(row.email, [row]);
+    if (row.paymentMethod !== PASS_GIFT_PAYMENT_METHOD) {
+      const byEmail = ordersByEmail.get(row.email);
+      if (byEmail) byEmail.push(row); else ordersByEmail.set(row.email, [row]);
+    }
   }
 
   for (const target of targets) {
@@ -320,6 +327,7 @@ function toSummary(row: ListRow, pass: AdminUserPass | null): AdminUserSummary {
     email: row.email,
     name: row.name,
     emailVerified: row.emailVerified,
+    tvMembershipGrantedAt: row.tvMembershipGrantedAt,
     isStudent: row.isStudent,
     totpEnabled: row.totpEnabled,
     hasWechat: Boolean(row.hasWechat),
@@ -447,6 +455,7 @@ export async function getAdminUserDetail(userId: string): Promise<AdminUserDetai
         productId: orders.productId,
         planName: orders.planName,
         amountCny: orders.amountCny,
+        paymentMethod: orders.paymentMethod,
         status: orders.status,
         deliveryStatus: orders.deliveryStatus,
         billingPeriod: orders.billingPeriod,
@@ -454,7 +463,7 @@ export async function getAdminUserDetail(userId: string): Promise<AdminUserDetai
         createdAt: orders.createdAt,
       })
       .from(orders)
-      .where(or(eq(orders.userId, row.id), eq(orders.email, row.email)))
+      .where(or(eq(orders.userId, row.id), purchasedOrderEmailMatch(row.email)))
       .orderBy(desc(orders.createdAt))
       .limit(100),
     db
@@ -467,7 +476,7 @@ export async function getAdminUserDetail(userId: string): Promise<AdminUserDetai
         createdAt: licenseKeys.createdAt,
       })
       .from(licenseKeys)
-      .where(eq(licenseKeys.email, row.email))
+      .where(accountLicenseCondition(row.id, row.email))
       .orderBy(desc(licenseKeys.createdAt))
       .limit(100),
     db
