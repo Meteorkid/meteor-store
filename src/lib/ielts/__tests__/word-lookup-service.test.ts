@@ -9,7 +9,13 @@ vi.mock('@/lib/rate-limit', () => ({ rateLimit: mock.limit }));
 
 let lookup: typeof import('../word-lookup-service').lookupIeltsWord;
 const input: WordLookupRequest = { slug: 'pair-a', segmentIndex: 0, side: 'high', word: 'bank' };
-const entry = (word = 'bank', meaningZh = '银行') => ({ word, lemma: word, partOfSpeech: 'noun', meaningZh, usageZh: '' });
+const entry = (word = 'bank', meaningZh = '银行') => ({
+  word, lemma: word, partOfSpeech: 'noun',
+  phoneticUk: '/bæŋk/', phoneticUs: '/bæŋk/',
+  meaningZh, meaningZh2: meaningZh === '银行' ? '金融机构' : '另一层语境义',
+  definitionEn: `a concise English definition of ${word}`,
+  usageZh: '',
+});
 const completion = (value: unknown = entry(), finishReason = 'stop') => new Response(JSON.stringify({
   choices: [{ finish_reason: finishReason, message: { content: JSON.stringify(value) } }],
 }));
@@ -63,7 +69,10 @@ describe('公开原句与模型调用边界', () => {
     const result = await lookup({ ...input, word: 'Bank' });
     expect(result).toEqual({ source: 'ai', entry: entry() });
     const request = JSON.parse(mock.fetch.mock.calls[0][1].body);
-    expect(request).toMatchObject({ model: 'deepseek-flash', thinking: { type: 'disabled' }, max_tokens: 500, response_format: { type: 'json_object' } });
+    expect(request).toMatchObject({ model: 'deepseek-flash', thinking: { type: 'disabled' }, max_tokens: 900, response_format: { type: 'json_object' } });
+    expect(request.messages[0].content).toContain('phoneticUk');
+    expect(request.messages[0].content).toContain('meaningZh2');
+    expect(request.messages[0].content).toContain('definitionEn');
     expect(JSON.parse(request.messages[1].content)).toEqual({ word: 'bank', sentence: 'The bank offers loans.' });
     expect(mock.limit).toHaveBeenCalledWith('ielts-word-model', 500, 86_400_000, { fallback: 'memory', failClosed: true });
   });
@@ -80,6 +89,24 @@ describe('公开原句与模型调用边界', () => {
     await expect(lookup({ ...input, side: 'low' })).rejects.toMatchObject({ code: 'unavailable' });
     expect(mock.fetch).not.toHaveBeenCalled();
     expect(mock.limit).not.toHaveBeenCalled();
+  });
+
+  it('课内词卡保留原义，并把音标、第二语境义和英文定义补齐', async () => {
+    const record = pair();
+    record.content.learning = structuredClone(curatedIeltsPairs[0].content.learning!);
+    record.content.learning.vocabulary = [{ ...record.content.learning.vocabulary[0], term: 'bank', segmentIndex: 0,
+      meaning: { zh: '银行', en: 'bank' }, usage: { zh: '本文指金融机构。', en: 'A financial institution.' },
+    }];
+    mock.pair.mockResolvedValue(record);
+    await lookup(input);
+    const request = JSON.parse(mock.fetch.mock.calls[0][1].body);
+    expect(JSON.parse(request.messages[1].content)).toMatchObject({
+      word: 'bank', reference: { lemma: 'bank', partOfSpeech: expect.any(String), meaningZh: '银行' },
+    });
+    const result = await lookup(input);
+    expect(result).toMatchObject({ source: 'lesson', entry: {
+      meaningZh: '银行', meaningZh2: '金融机构', phoneticUk: '/bæŋk/', definitionEn: expect.any(String),
+    } });
   });
 
   it('不存在或未公开的文章不允许生成', async () => {
@@ -179,6 +206,7 @@ describe('供应商失败不产生伪释义', () => {
     ['纯英文释义', () => completion(entry('bank', 'a financial institution'))],
     ['截断输出', () => completion(entry(), 'length')],
     ['缺字段', () => completion({ word: 'bank' })],
+    ['缺英文定义', () => completion({ ...entry(), definitionEn: undefined })],
     ['额外字段', () => completion({ ...entry(), arbitrary: true })],
     ['空白JSON', () => new Response(JSON.stringify({ choices: [{ finish_reason: 'stop', message: { content: '   ' } }] }))],
     ['无效JSON', () => new Response('{')],

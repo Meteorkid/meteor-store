@@ -3,7 +3,7 @@
   z-index: 65;
   top: var(--lookup-top, 12px);
   left: var(--lookup-left, 12px);
-  width: min(320px, calc(100vw - 24px));
+  width: min(360px, calc(100vw - 24px));
   max-height: var(--lookup-max-height, calc(100dvh - 24px));
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -28,6 +28,10 @@
 .meaning > div + div { margin-top: 0.85rem; }
 .meaning dt { margin-bottom: 0.2rem; color: rgb(255 255 255 / 65%); font-size: 0.8125rem; line-height: 1.5; letter-spacing: 0.01em; }
 .meaning dd { margin: 0; overflow-wrap: anywhere; font-size: 1rem; line-height: 1.75; letter-spacing: 0; color: rgb(255 255 255 / 92%); }
+.phonetics { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; font-family: 'Lucida Sans Unicode', 'Arial Unicode MS', sans-serif; }
+.phoneticTag { display: inline-block; margin-right: 0.3rem; color: rgb(255 255 255 / 55%); font-family: system-ui, sans-serif; font-size: 0.75rem; }
+.senses { margin: 0; padding-left: 1.15rem; }
+.senses li + li { margin-top: 0.25rem; }
 .panel .status { margin-bottom: 0.75rem; color: rgb(255 255 255 / 80%); font-size: 0.875rem; line-height: 1.75; }
 .footer { margin-top: 1rem; padding-top: 0.85rem; border-top: 1px solid rgb(255 255 255 / 13%); }
 .panel .speechStatus { margin-top: 0.5rem; color: rgb(255 255 255 / 70%); font-size: 0.8125rem; line-height: 1.6; }

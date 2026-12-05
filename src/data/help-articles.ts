@@ -188,7 +188,7 @@ export const helpArticles: HelpArticleMeta[] = [
     kind: 'how-to',
     order: 60,
     readingMinutes: 5,
-    updatedAt: '2026-12-04',
+    updatedAt: '2026-12-05',
     commercial: false,
     relatedSlugs: ['product-design-story', 'navigate-and-search'],
     title: {

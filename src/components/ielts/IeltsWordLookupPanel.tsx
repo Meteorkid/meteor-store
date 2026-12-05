@@ -27,7 +27,8 @@ const REQUEST_TIMEOUT_MS = 12_500;
 const copy = {
   zh: {
     title: '词语释义', close: '关闭词语释义', loading: '正在查询当前句中的意思…', retry: '重试 / Retry',
-    lemma: '原形', partOfSpeech: '词性', meaning: '中文释义', usage: '用法',
+    pronunciation: '发音', uk: '英', us: '美', lemma: '原形', partOfSpeech: '词性',
+    meaning: '语境义', definition: '英文释义', usage: '用法',
     lesson: '本文词汇', ai: 'AI 语境释义', speak: '朗读 / Listen',
     errors: {
       invalid: '这个词暂时无法查询，请重新点选正文中的英文词。',
@@ -44,7 +45,8 @@ const copy = {
   },
   en: {
     title: 'Word meaning', close: 'Close word meaning', loading: 'Looking up the meaning in this sentence…', retry: 'Retry',
-    lemma: 'Base form', partOfSpeech: 'Part of speech', meaning: 'Chinese meaning', usage: 'Usage',
+    pronunciation: 'Pronunciation', uk: 'UK', us: 'US', lemma: 'Base form',
+    partOfSpeech: 'Part of speech', meaning: 'Contextual meanings', definition: 'English definition', usage: 'Usage',
     lesson: 'Lesson vocabulary', ai: 'AI contextual meaning', speak: 'Read aloud',
     errors: {
       invalid: 'This word cannot be looked up. Select an English word in the text again.',
@@ -60,6 +62,14 @@ const copy = {
     },
   },
 };
+
+/** 模型可能省略斜杠；展示时统一成 /.../，已有方括号音标保持原样。 */
+function formatPhonetic(value?: string): string | null {
+  const trimmed = value?.trim();
+  if (!trimmed) return null;
+  if (/^\/.*\/$/.test(trimmed) || /^\[.*\]$/.test(trimmed)) return trimmed;
+  return `/${trimmed.replace(/^\/|\/$/g, '')}/`;
+}
 
 function responseError(body: unknown, status: number): LookupError {
   const code = body && typeof body === 'object' && 'error' in body ? body.error : undefined;
@@ -282,9 +292,25 @@ export default function IeltsWordLookupPanel({ target, word, locale, anchor, onC
       {result && <>
         <span className={styles.source}>{text[result.source]}</span>
         <dl className={styles.meaning}>
+          {(result.entry.phoneticUk || result.entry.phoneticUs) && <div>
+            <dt>{text.pronunciation}</dt>
+            <dd className={styles.phonetics}>
+              {result.entry.phoneticUk && <span><span className={styles.phoneticTag}>{text.uk}</span>{formatPhonetic(result.entry.phoneticUk)}</span>}
+              {result.entry.phoneticUs && <span><span className={styles.phoneticTag}>{text.us}</span>{formatPhonetic(result.entry.phoneticUs)}</span>}
+            </dd>
+          </div>}
           {result.entry.lemma.toLowerCase() !== word.toLowerCase() && <div><dt>{text.lemma}</dt><dd lang="en">{result.entry.lemma}</dd></div>}
           <div><dt>{text.partOfSpeech}</dt><dd>{result.entry.partOfSpeech}</dd></div>
-          <div><dt>{text.meaning}</dt><dd lang="zh">{result.entry.meaningZh}</dd></div>
+          <div>
+            <dt>{text.meaning}</dt>
+            <dd lang="zh">
+              <ol className={styles.senses}>
+                <li>{result.entry.meaningZh}</li>
+                {result.entry.meaningZh2 && result.entry.meaningZh2 !== result.entry.meaningZh && <li>{result.entry.meaningZh2}</li>}
+              </ol>
+            </dd>
+          </div>
+          {result.entry.definitionEn && <div><dt>{text.definition}</dt><dd lang="en">{result.entry.definitionEn}</dd></div>}
           {result.entry.usageZh && <div><dt>{text.usage}</dt><dd lang="zh">{result.entry.usageZh}</dd></div>}
         </dl>
         <VocabularySaveAction saveToken={result.saveToken} sourceKey={result.sourceKey} returnTo={returnTo} locale={locale} bilingual={locale === 'zh'} />

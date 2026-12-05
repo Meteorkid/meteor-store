@@ -8,7 +8,12 @@ const VocabularySnapshotBaseSchema = z.object({
   word: z.string().trim().min(1).max(64),
   lemma: z.string().trim().min(1).max(80),
   partOfSpeech: z.string().trim().min(1).max(80),
+  /** 新增展示字段；旧快照没有，读取时保持可选，不清空也不迁移。 */
+  phoneticUk: z.string().trim().max(80).optional(),
+  phoneticUs: z.string().trim().max(80).optional(),
   meaningZh: z.string().trim().min(1).max(400).regex(/[\p{Script=Han}]/u),
+  meaningZh2: z.string().trim().max(400).regex(/[\p{Script=Han}]/u).optional(),
+  definitionEn: z.string().trim().max(400).regex(/[\p{Script=Latin}]/u).optional(),
   usageZh: z.string().trim().max(800),
   source: z.enum(['lesson', 'ai']),
   sentence: z.string().min(1).max(600),

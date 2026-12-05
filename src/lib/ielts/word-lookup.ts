@@ -18,11 +18,32 @@ export const WordLookupRequestSchema = z.object({
 }).strict();
 export type WordLookupRequest = z.infer<typeof WordLookupRequestSchema>;
 
+/**
+ * 音标、第二语境义和英文释义是后加的展示字段：旧教学词卡与旧版模型
+ * 返回值可能没有它们，解析时按缺省处理；新模型应尽量返回完整四项。
+ */
+const optionalPhonetic = z.preprocess(
+  value => (typeof value === 'string' && value.trim() ? value.trim() : undefined),
+  z.string().min(2).max(80).optional().catch(undefined),
+);
+const optionalChinese = z.preprocess(
+  value => (typeof value === 'string' && value.trim() ? value.trim() : undefined),
+  z.string().min(1).max(400).regex(/[\p{Script=Han}]/u).optional().catch(undefined),
+);
+const optionalEnglish = z.preprocess(
+  value => (typeof value === 'string' && value.trim() ? value.trim() : undefined),
+  z.string().min(1).max(400).regex(/[\p{Script=Latin}]/u).optional().catch(undefined),
+);
+
 export const WordMeaningSchema = z.object({
   word: z.string().trim().min(1).max(64),
   lemma: z.string().trim().min(1).max(80),
   partOfSpeech: z.string().trim().min(1).max(80),
+  phoneticUk: optionalPhonetic,
+  phoneticUs: optionalPhonetic,
   meaningZh: z.string().trim().min(1).max(400).regex(/[\p{Script=Han}]/u),
+  meaningZh2: optionalChinese,
+  definitionEn: optionalEnglish,
   usageZh: z.string().trim().max(800),
 }).strict();
 export type WordMeaning = z.infer<typeof WordMeaningSchema>;

@@ -2,7 +2,7 @@ import { issueVocabularyReceipt } from '@/lib/ielts/vocabulary-receipt';
 import {
   sentenceContainsWord, WordLookupResultSchema, type WordLookupResult,
 } from '@/lib/ielts/word-lookup';
-import { WordLookupError, requestMeaningCached } from '@/lib/ielts/word-lookup-service';
+import { WordLookupError, requestLessonEnrichmentCached, requestMeaningCached } from '@/lib/ielts/word-lookup-service';
 import { getListeningLesson } from './catalog';
 import { findListeningLessonWordMeaning, ListeningWordLookupRequestSchema } from './word-lookup';
 
@@ -37,7 +37,12 @@ export async function lookupListeningWord(input: unknown): Promise<WordLookupRes
   const card = findListeningLessonWordMeaning(lesson, request);
   if (card) {
     const result = WordLookupResultSchema.safeParse(card);
-    if (result.success) return addSaveReceipt(result.data);
+    if (result.success) {
+      return addSaveReceipt(await requestLessonEnrichmentCached(
+        JSON.stringify(['listening-lesson', request.word, sentence, result.data.entry.meaningZh]),
+        request.word, sentence, result.data.entry,
+      ));
+    }
   }
   return addSaveReceipt(await requestMeaningCached(
     JSON.stringify(['listening', request.word, sentence]), request.word, sentence,
