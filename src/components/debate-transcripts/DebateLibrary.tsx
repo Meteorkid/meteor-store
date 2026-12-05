@@ -77,45 +77,47 @@ export default function DebateLibrary({ locale, items }: Props) {
             className="mt-2 min-h-11 w-full rounded-xl border border-white/15 bg-white/5 px-3 text-base text-white placeholder:text-white/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300"
           />
         </label>
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="t-footnote w-12 text-white/60">{copy.filterSeries}</span>
-          <button type="button" onClick={() => setSeries('all')} aria-pressed={series === 'all'} className={chipClass(series === 'all')}>
-            {copy.allSeries}
-          </button>
-          <button type="button" onClick={() => setSeries('xin')} aria-pressed={series === 'xin'} className={chipClass(series === 'xin')}>
-            {copy.seriesXin}
-          </button>
-          <button type="button" onClick={() => setSeries('qipa')} aria-pressed={series === 'qipa'} className={chipClass(series === 'qipa')}>
-            {copy.seriesQipa}
-          </button>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="t-footnote w-12 text-white/60">{copy.filterSpeaker}</span>
-          <button type="button" onClick={() => setSpeaker('all')} aria-pressed={speaker === 'all'} className={chipClass(speaker === 'all')}>
-            {copy.allSpeakers}
-          </button>
-          {speakers.map(([name, count]) => (
-            <button
-              key={name}
-              type="button"
-              onClick={() => setSpeaker(name)}
-              aria-pressed={speaker === name}
-              className={chipClass(speaker === name)}
+        <div className="grid gap-2 sm:grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)] sm:items-center">
+          <div className="flex min-h-11 items-center gap-2">
+            <span className="t-footnote shrink-0 text-white/60">{copy.filterSeries}</span>
+            <button type="button" onClick={() => setSeries('all')} aria-pressed={series === 'all'} className={chipClass(series === 'all')}>
+              {copy.allSeries}
+            </button>
+            <button type="button" onClick={() => setSeries('xin')} aria-pressed={series === 'xin'} className={chipClass(series === 'xin')}>
+              {copy.seriesXin}
+            </button>
+            <button type="button" onClick={() => setSeries('qipa')} aria-pressed={series === 'qipa'} className={chipClass(series === 'qipa')}>
+              {copy.seriesQipa}
+            </button>
+          </div>
+
+          <label className="flex min-w-0 items-center gap-2">
+            <span className="t-footnote w-10 shrink-0 text-white/60">{copy.filterSpeaker}</span>
+            <select
+              value={speaker}
+              onChange={event => setSpeaker(event.target.value)}
+              className="min-h-11 min-w-0 flex-1 rounded-xl border border-white/15 bg-white/5 px-3 text-sm text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300"
             >
-              {name} <span className="ml-0.5 text-white/40">{count}</span>
-            </button>
-          ))}
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="t-footnote w-12 text-white/60">{copy.filterYear}</span>
-          <button type="button" onClick={() => setYear('all')} aria-pressed={year === 'all'} className={chipClass(year === 'all')}>
-            {copy.allYears}
-          </button>
-          {years.map(value => (
-            <button key={value} type="button" onClick={() => setYear(value)} aria-pressed={year === value} className={chipClass(year === value)}>
-              {value}
-            </button>
-          ))}
+              <option value="all">{copy.allSpeakers}</option>
+              {speakers.map(([name, count]) => (
+                <option key={name} value={name}>{name} · {count}</option>
+              ))}
+            </select>
+          </label>
+
+          <label className="flex min-w-0 items-center gap-2">
+            <span className="t-footnote w-10 shrink-0 text-white/60">{copy.filterYear}</span>
+            <select
+              value={year}
+              onChange={event => setYear(event.target.value === 'all' ? 'all' : Number(event.target.value))}
+              className="min-h-11 min-w-0 flex-1 rounded-xl border border-white/15 bg-white/5 px-3 text-sm text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300"
+            >
+              <option value="all">{copy.allYears}</option>
+              {years.map(value => (
+                <option key={value} value={value}>{value}</option>
+              ))}
+            </select>
+          </label>
         </div>
       </div>
 
