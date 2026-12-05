@@ -321,9 +321,6 @@ export default function IeltsWordLookupPanel({ target, word, locale, anchor, onC
       </div>}
       {result && <>
         <span className={styles.source}>{text[result.source]}</span>
-        {result.source === 'dictionary' && <button type="button" className={styles.configHint} onClick={() => setSettingsOpen(true)}>
-          {aiConfig ? text.contextUnavailable : text.contextWithKey}
-        </button>}
         <dl className={styles.meaning}>
           {(result.entry.phoneticUk || result.entry.phoneticUs) && <div>
             <dt>{text.pronunciation}</dt>
@@ -350,6 +347,9 @@ export default function IeltsWordLookupPanel({ target, word, locale, anchor, onC
           {aiConfig ? text.incomplete : text.completeWithKey}
         </button>}
         <VocabularySaveAction saveToken={result.saveToken} sourceKey={result.sourceKey} returnTo={returnTo} locale={locale} bilingual={locale === 'zh'} />
+        {result.source === 'dictionary' && <button type="button" className={styles.configHint} onClick={() => setSettingsOpen(true)}>
+          {aiConfig ? text.contextUnavailable : text.contextWithKey}
+        </button>}
       </>}
     </div>
     <footer className={styles.footer}>
