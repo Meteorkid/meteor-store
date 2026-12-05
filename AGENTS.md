@@ -1516,6 +1516,8 @@ pg_dump 的版本**必须不低于服务端**，否则直接拒绝连接。装 P
 
 - `/pathfinder/plan` 属于学习工作台：顶部两个模式，「AI 定制」和「按目录匹配」。目录模式仍是 `buildPath` 纯函数，不调用模型；AI 模式只走用户自己的模型配置（BYOK），**不得新增站点 Key 兜底**。
 - AI 面板在 `src/components/pathfinder/AiPlanPanel.tsx`，支持两条路：站内调用 `/api/pathfinder/plan/ai`，或复制提示词到任意 AI 后用「粘贴导入」。两条路都只生成预览，必须由用户在预览区点「一键导入」才写入，导入会替换当前计划并清空完成/锁定状态与旧画像。
+- 计划长度 1–16 周，面板档位是 `1/2/3/4/6/8/12/16`；`PathfinderPlanSchema` 的 `durationWeeks`、`weeks`、`week` 上限同步为 16，目录模式仍由 `PathfinderProfileSchema` 限制 4–8 周。超过 8 周时 `aiPlanMaxTokens` 用 5200（否则 2600），接口超时 75s，Nginx 的 `/api/pathfinder/plan/ai` 单独放宽到 120s。
+- AI 请求可选 `major`（专业/方向，80 字）。提示词必须写明「不要默认计算机专业」，法学、医学、商科、语言、艺术、教育等按该方向真实学习方式安排；未填时由模型从目标判断。目录匹配仍以计算机/技术条目为主，非技术方向应在 UI 明示改用「AI 定制」。
 - AI 接口 `src/lib/pathfinder/plan-ai-api.ts`：Origin 校验、IP 限流 5 次/分钟、请求体 32KB 上限、危机词本地拦截；模型配置用 `WordLookupAiConfigSchema` 的服务商白名单，Key 不落库、不写日志。模型输出先 `normalizeAiPlan` 再走 `PathfinderPlanSchema`，缺字段就降级（少周、少任务、丢日期），完全无任务才失败。
 - AI 任务没有目录背书，统一写 `itemId: 'custom'`，计划视图不得再渲染条目链接；来源存 `plan.source = 'ai'`，重新载入后仍显示「AI 生成」。自定义任务原先会链到 `/pathfinder/items/custom` 的 404，已一并修掉。
 - 任务可有可无 `scheduledDate`（北京时间日历日）。工作台的「今天」由 `planTodayTasks`：有排期只看当天，旧计划或第一周排期用完后回退到当前周待办，不能把周任务伪装成今日任务。AI 的 1 周计划按天排 4–7 个任务，因此每周任务上限从 4 调到 7（确定性生成器仍只产出 1 个/周）。

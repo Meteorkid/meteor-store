@@ -72,6 +72,19 @@ describe('AI 学习计划接口', () => {
     expect(response.headers.get('cache-control')).toBe('no-store');
   });
 
+  it('把专业方向透传给模型提示词', async () => {
+    fetchAiChatMock.mockResolvedValue(aiResponse(JSON.stringify({
+      weeks: [{ tasks: [{ action: '读一个民法案例', minutes: 40, date: '2026-12-05' }] }],
+    })));
+
+    const { POST } = await import('../plan/ai/route');
+    const response = await POST(makeRequest({ ...requestBody, major: '法学' }));
+
+    expect(response.status).toBe(200);
+    const body = fetchAiChatMock.mock.calls[0][1] as { messages?: Array<{ content?: string }> };
+    expect(body.messages?.some((message) => message.content?.includes('法学'))).toBe(true);
+  });
+
   it('危机词在本地拦截，不调用模型', async () => {
     const { POST } = await import('../plan/ai/route');
     const response = await POST(makeRequest({ ...requestBody, goal: '我最近想自杀' }));

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  aiPlanMaxTokens,
   buildAiPlanPrompt,
   normalizeAiPlan,
   parseAiPlanDate,
@@ -171,5 +172,37 @@ describe('AI 计划日期与提示词', () => {
     expect(prompt).toContain('2026-12-05');
     expect(prompt).toContain('2026-12-11');
     expect(prompt).toContain('每个任务都必须带 date');
+  });
+
+  it('支持 12 周长计划，并保留每一周', () => {
+    const result = normalizeAiPlan({
+      weeks: Array.from({ length: 12 }, (_, index) => ({
+        tasks: [{ action: `第 ${index + 1} 周任务`, minutes: 30 }],
+      })),
+    }, { ...input, durationWeeks: 12 });
+
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.plan.durationWeeks).toBe(12);
+    expect(result.plan.weeks).toHaveLength(12);
+    expect(PathfinderPlanSchema.safeParse(result.plan).success).toBe(true);
+  });
+
+  it('把专业方向写进提示词，并明确不默认计算机专业', () => {
+    const prompt = buildAiPlanPrompt({ ...input, durationWeeks: 16, major: '法学' });
+    expect(prompt).toContain('法学');
+    expect(prompt).toContain('不要默认计算机专业');
+    expect(prompt).toContain('1–3 个具体任务');
+  });
+
+  it('未填专业时要求模型从目标判断，不能默认计算机', () => {
+    const prompt = buildAiPlanPrompt({ ...input, major: undefined });
+    expect(prompt).toContain('不要默认用户是计算机专业');
+  });
+
+  it('长计划使用更高 token 上限，短计划保持原上限', () => {
+    expect(aiPlanMaxTokens(8)).toBe(2_600);
+    expect(aiPlanMaxTokens(9)).toBe(5_200);
+    expect(aiPlanMaxTokens(16)).toBe(5_200);
   });
 });

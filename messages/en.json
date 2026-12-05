@@ -2434,7 +2434,7 @@
         "3": "Every task includes evidence of completion and a fallback for tighter constraints."
       },
       "trustTitle": "Explainable and traceable",
-      "trustDescription": "Catalog matching does not call an external AI model; it only recommends verified Pathfinder entries. AI planning uses your own model, and every result is previewed before import.",
+      "trustDescription": "Catalog matching does not call an external AI model; it only recommends verified Pathfinder entries, currently focused on computer science and technology. For other fields, use AI planning, which is not major-specific, previews every result, and imports only on confirmation.",
       "modeLabel": "How to build the plan",
       "modeAi": "AI plan",
       "modeCatalog": "Match catalog",
@@ -2462,9 +2462,12 @@
     "planAi": {
       "eyebrow": "AI · ACTIONABLE PLAN",
       "title": "Let AI turn your goal into daily actions",
-      "description": "Generate with your own model, or copy the prompt into Doubao / ChatGPT and paste the result back. Preview first, then import in one click.",
+      "description": "Any major is welcome: AI schedules around your goal, field, and weekly time. You can also copy the prompt into Doubao / ChatGPT and paste the result back. Preview first, then import in one click.",
       "goalLabel": "Goal and current situation",
-      "goalPlaceholder": "Example: third-year student preparing for spring 2027 internships, about 1.5 hours a day, needs SQL practice, one small project, and a resume rewrite.",
+      "goalPlaceholder": "Example: a third-year law student preparing for the bar exam, or a CS student preparing for spring internships; about 1.5 hours a day, starting with fundamentals, then practice questions or a small project.",
+      "majorLabel": "Major / field (optional)",
+      "majorPlaceholder": "e.g. law, medicine, accounting, literature, computer science. Leave blank and AI will infer it from your goal.",
+      "majorHint": "Not limited to computer science; AI will use the study methods of your field.",
       "durationLabel": "Plan length",
       "hoursLabel": "Weekly time",
       "hoursUnit": "hours",

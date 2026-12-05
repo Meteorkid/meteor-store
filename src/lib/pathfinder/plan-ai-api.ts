@@ -6,11 +6,11 @@ import { dailyDate } from '@/lib/daily/types';
 import { getClientIp, rateLimit } from '@/lib/rate-limit';
 import {
   AI_PLAN_MAX_REQUEST_BYTES,
-  AI_PLAN_MAX_TOKENS,
   AI_PLAN_TIMEOUT_MS,
   AiPlanRequestSchema,
   buildAiPlanMessages,
   extractAiPlanJson,
+  aiPlanMaxTokens,
   normalizeAiPlan,
   type AiPlanInput,
 } from './ai-plan';
@@ -92,9 +92,10 @@ async function readModelText(
   ai: Parameters<typeof fetchAiChat>[0],
   messages: ReturnType<typeof buildAiPlanMessages>,
   signal: AbortSignal,
+  maxTokens: number,
 ): Promise<string> {
   const response = await fetchAiChat(ai, aiChatBody(ai, messages, {
-    maxTokens: AI_PLAN_MAX_TOKENS,
+    maxTokens,
     temperature: 0.4,
     json: true,
     disableThinking: true,
@@ -165,6 +166,7 @@ export async function handleAiPlanPost(request: NextRequest): Promise<NextRespon
 
   const input: AiPlanInput = {
     goal: parsed.data.goal,
+    major: parsed.data.major,
     durationWeeks: parsed.data.durationWeeks,
     weeklyHours: parsed.data.weeklyHours,
     level: parsed.data.level,
@@ -175,7 +177,8 @@ export async function handleAiPlanPost(request: NextRequest): Promise<NextRespon
   const signal = AbortSignal.timeout(AI_PLAN_TIMEOUT_MS);
   try {
     const messages = buildAiPlanMessages(input);
-    let content = await readModelText(parsed.data.ai, messages, signal);
+    const maxTokens = aiPlanMaxTokens(input.durationWeeks);
+    let content = await readModelText(parsed.data.ai, messages, signal, maxTokens);
     let draft = content ? extractAiPlanJson(content) : null;
 
     // 有些模型会先寒暄再给 JSON，或第一次输出被截断；再给它一次机会。
@@ -189,7 +192,7 @@ export async function handleAiPlanPost(request: NextRequest): Promise<NextRespon
             ? '上面的回复无法解析为 JSON。请只输出合法 JSON 对象，结构必须包含 weeks 数组。'
             : 'The previous reply was not valid JSON. Return one valid JSON object containing a weeks array. Only JSON.',
         },
-      ], signal);
+      ], signal, maxTokens);
       draft = content ? extractAiPlanJson(content) : null;
     }
 

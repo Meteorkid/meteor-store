@@ -22,7 +22,13 @@ import {
 
 export const AI_PLAN_MAX_REQUEST_BYTES = 32 * 1024;
 export const AI_PLAN_MAX_TOKENS = 2_600;
-export const AI_PLAN_TIMEOUT_MS = 55_000;
+/** 12–16 周的长计划任务更多，给模型留出足够输出空间。 */
+export const AI_PLAN_LONG_MAX_TOKENS = 5_200;
+export const AI_PLAN_TIMEOUT_MS = 75_000;
+
+export function aiPlanMaxTokens(durationWeeks: number): number {
+  return durationWeeks > 8 ? AI_PLAN_LONG_MAX_TOKENS : AI_PLAN_MAX_TOKENS;
+}
 
 export const AiPlanLevelSchema = z.enum(['beginner', 'intermediate', 'advanced']);
 export type AiPlanLevel = z.infer<typeof AiPlanLevelSchema>;
@@ -30,7 +36,8 @@ export type AiPlanLevel = z.infer<typeof AiPlanLevelSchema>;
 export const AiPlanRequestSchema = z.object({
   ai: WordLookupAiConfigSchema,
   goal: z.string().trim().min(2, '请描述你的目标').max(800, '目标描述不超过 800 字'),
-  durationWeeks: z.number().int().min(1).max(8).default(1),
+  major: z.string().trim().max(80).optional(),
+  durationWeeks: z.number().int().min(1).max(16).default(1),
   weeklyHours: z.number().int().min(1).max(30).default(6),
   level: AiPlanLevelSchema.default('intermediate'),
   startDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine((value) => {
@@ -44,6 +51,8 @@ export type AiPlanRequest = z.infer<typeof AiPlanRequestSchema>;
 
 export interface AiPlanInput {
   goal: string;
+  /** 专业或方向；留空时由模型从目标判断，不能默认计算机专业。 */
+  major?: string;
   durationWeeks: number;
   weeklyHours: number;
   level: AiPlanLevel;
@@ -72,7 +81,20 @@ const PHASES_BY_DURATION: Record<number, readonly PathfinderPlanWeek['phase'][]>
 };
 
 function phasesFor(durationWeeks: number): readonly PathfinderPlanWeek['phase'][] {
-  return PHASES_BY_DURATION[durationWeeks] ?? PHASES_BY_DURATION[6];
+  const exact = PHASES_BY_DURATION[durationWeeks];
+  if (exact) return exact;
+  // 9–16 周没有逐周手写阶段，按「准备 → 练习 → 真实行动 → 交付 → 复盘」
+  // 的比例展开；中段重复，避免长计划落到同一个阶段里。
+  const middle = Math.max(1, durationWeeks - 3);
+  const practiceCount = Math.max(1, Math.round(middle * 0.6));
+  return [
+    'prepare',
+    ...Array.from({ length: middle }, (_, index) => (
+      index < practiceCount ? 'practice' as const : 'real-action' as const
+    )),
+    'deliver',
+    'review',
+  ];
 }
 
 function clip(value: string, max: number): string {
@@ -331,7 +353,7 @@ export function normalizeAiPlan(raw: unknown, input: AiPlanInput & { now?: Date 
   const now = input.now ?? new Date();
   const stamp = now.getTime().toString(36);
   const warnings: string[] = [];
-  const requestedWeeks = Math.min(8, Math.max(1, Math.round(input.durationWeeks)));
+  const requestedWeeks = Math.min(16, Math.max(1, Math.round(input.durationWeeks)));
   const rawWeeks = toRawWeeks(raw);
 
   if (rawWeeks.length === 0) {
@@ -575,14 +597,25 @@ export function buildAiPlanPrompt(input: AiPlanInput): string {
 
   const taskRule = input.durationWeeks === 1
     ? `这一周按天安排 4–${MAX_TASKS_PER_WEEK} 个任务，分散在 4–7 天；不要把所有任务堆在同一天。`
-    : '每周 1–4 个具体任务。';
+    : input.durationWeeks > 8
+      ? '每周 1–3 个具体任务，留出消化和复盘的时间；不要把每周排满。'
+      : '每周 1–4 个具体任务。';
+  const major = input.major?.trim();
+  const majorLine = major
+    ? `专业 / 方向：${major}。`
+    : '专业 / 方向：未填写，请从目标判断；不要默认用户是计算机专业。';
+  const disciplineRule = '不要默认计算机专业。若目标是法学、医学、商科、语言、艺术、教育等方向，按该方向真实的学习方式安排（例如案例阅读、临床轮转、刷题、作品集、口语或教学练习），不要套用编程项目模板。';
 
   if (input.locale === 'en') {
     return [
       'You are a study planner for a university student. Output one JSON object only — no Markdown fence, no explanation.',
       `Goal and current situation: ${input.goal}`,
+      major
+        ? `Major or field: ${major}.`
+        : 'Major or field: not provided. Infer it from the goal; do not assume computer science.',
       `Plan window: ${input.durationWeeks} week(s), starting ${range.start} and ending ${range.end}; about ${input.weeklyHours} hours per week; level: ${LEVEL_LABELS.en[input.level]}.`,
-      `Rules: exactly the requested number of weeks. ${input.durationWeeks === 1 ? `Schedule 4–${MAX_TASKS_PER_WEEK} tasks across 4–7 days this week; do not pile everything on one day.` : 'Use 1–4 concrete tasks per week.'} Each task 15–180 minutes; total minutes per week should be close to the weekly hours; tasks must be specific and checkable; no generic advice.`,
+      `Rules: exactly the requested number of weeks. ${input.durationWeeks === 1 ? `Schedule 4–${MAX_TASKS_PER_WEEK} tasks across 4–7 days this week; do not pile everything on one day.` : input.durationWeeks > 8 ? 'Use 1–3 concrete tasks per week so there is room to digest and review.' : 'Use 1–4 concrete tasks per week.'} Each task 15–180 minutes; total minutes per week should be close to the weekly hours; tasks must be specific and checkable; no generic advice.`,
+      'Do not assume computer science. For law, medicine, business, languages, arts, education, and other fields, use that field’s real study methods (case reading, clinical rotations, problem sets, portfolio work, speaking practice, teaching practice, etc.) instead of programming-project templates.',
       dateRule,
       'Use this JSON shape:',
       schema,
@@ -593,8 +626,10 @@ export function buildAiPlanPrompt(input: AiPlanInput): string {
   return [
     '你是一名大学生的学习计划教练。只输出一个 JSON 对象，不要 Markdown 代码块，不要解释。',
     `目标与现状：${input.goal}`,
+    majorLine,
     `计划范围：${input.durationWeeks} 周，从 ${range.start} 到 ${range.end}；每周大约 ${input.weeklyHours} 小时；当前水平：${LEVEL_LABELS.zh[input.level]}。`,
     `规则：周数必须等于要求；${taskRule}每个任务 15–180 分钟；每周任务总时长接近每周投入；任务要具体、可执行、有完成标准；不要写空泛建议。`,
+    disciplineRule,
     dateRule,
     '请严格按这个 JSON 结构输出：',
     schema,

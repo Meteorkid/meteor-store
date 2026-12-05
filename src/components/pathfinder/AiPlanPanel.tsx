@@ -13,7 +13,7 @@ import {
 } from '@/lib/pathfinder/ai-plan';
 import type { PathfinderPlan, PathfinderSafetyResponse } from '@/lib/pathfinder/schema';
 
-const DURATIONS = [1, 2, 4, 6, 8] as const;
+const DURATIONS = [1, 2, 3, 4, 6, 8, 12, 16] as const;
 
 /**
  * AI 制定计划面板。
@@ -34,6 +34,7 @@ export default function AiPlanPanel({
   const t = useTranslations('PathfinderHub.planAi');
   const { config: ai, setConfig: setAi } = useAiConfig();
   const [goal, setGoal] = useState('');
+  const [major, setMajor] = useState('');
   const [durationWeeks, setDurationWeeks] = useState<number>(1);
   const [weeklyHours, setWeeklyHours] = useState(6);
   const [level, setLevel] = useState<AiPlanLevel>('intermediate');
@@ -48,12 +49,21 @@ export default function AiPlanPanel({
   const canGenerate = normalizedGoal.length >= 2 && !busy && !disabled;
 
   const durationLabel = (weeks: number) => {
-    if (locale === 'en') return weeks === 1 ? '1 week · daily' : `${weeks} weeks`;
-    return weeks === 1 ? '1 周 · 按天' : `${weeks} 周`;
+    if (locale === 'en') {
+      if (weeks === 1) return '1 week · daily';
+      if (weeks === 12) return '12 weeks · quarter';
+      if (weeks === 16) return '16 weeks · semester';
+      return `${weeks} weeks`;
+    }
+    if (weeks === 1) return '1 周 · 按天';
+    if (weeks === 12) return '12 周 · 一季';
+    if (weeks === 16) return '16 周 · 一学期';
+    return `${weeks} 周`;
   };
 
   const input = () => ({
     goal: normalizedGoal,
+    major: major.trim() || undefined,
     durationWeeks,
     weeklyHours,
     level,
@@ -162,6 +172,18 @@ export default function AiPlanPanel({
             className="w-full resize-y rounded-2xl border border-white/10 bg-black/40 px-4 py-3 text-sm leading-6 text-white outline-none placeholder:text-white/35 focus:border-violet-400/60"
           />
           <span className="mt-1 block text-right t-footnote text-white/60">{goal.length}/800</span>
+        </label>
+
+        <label className="sm:col-span-2">
+          <span className="mb-2 block text-sm font-semibold text-white">{t('majorLabel')}</span>
+          <input
+            value={major}
+            onChange={(event) => setMajor(event.target.value)}
+            maxLength={80}
+            placeholder={t('majorPlaceholder')}
+            className="min-h-11 w-full rounded-xl border border-white/10 bg-black/40 px-4 text-sm text-white outline-none placeholder:text-white/35 focus:border-violet-400/60"
+          />
+          <span className="mt-1 block t-footnote text-white/50">{t('majorHint')}</span>
         </label>
 
         <label>

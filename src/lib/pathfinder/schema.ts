@@ -130,7 +130,7 @@ export const PathfinderPlanTaskSchema = z.object({
 export type PathfinderPlanTask = z.infer<typeof PathfinderPlanTaskSchema>;
 
 export const PathfinderPlanWeekSchema = z.object({
-  week: z.number().int().min(1).max(8),
+  week: z.number().int().min(1).max(16),
   phase: z.enum(PATHFINDER_PHASE_VALUES),
   title: z.string().min(1).max(160),
   objective: z.string().min(1).max(500),
@@ -148,12 +148,12 @@ export const PathfinderPlanSchema = z.object({
    * 1 周是为了「每日计划」：AI 可以把 7 天排成一周。
    * 确定性生成器仍然只用 4–8 周（由 PathfinderProfileSchema 限制）。
    */
-  durationWeeks: z.number().int().min(1).max(8),
+  durationWeeks: z.number().int().min(1).max(16),
   /** 生成来源；旧计划没有这个字段，按确定性路径展示。 */
   source: z.enum(['deterministic', 'ai']).optional(),
   generatedAt: z.string().datetime({ offset: true }),
   warnings: z.array(z.string().min(1).max(500)).max(20),
-  weeks: z.array(PathfinderPlanWeekSchema).min(1).max(8),
+  weeks: z.array(PathfinderPlanWeekSchema).min(1).max(16),
 }).superRefine((plan, context) => {
   if (plan.weeks.length !== plan.durationWeeks) {
     context.addIssue({
