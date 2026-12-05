@@ -117,9 +117,9 @@ describe('自定义任务', () => {
     expect(addCustomTask(plan, 2, { action: '   ', estimatedMinutes: 60 }, 'x')).toEqual(plan);
   });
 
-  it('一周已有 4 个任务时不再添加', () => {
-    const full = planWith([[task('a'), task('b'), task('c'), task('d')]]);
-    expect(addCustomTask(full, 1, { action: '第五个', estimatedMinutes: 30 }, 'x')).toEqual(full);
+  it('一周已有 7 个任务时不再添加', () => {
+    const full = planWith([['a', 'b', 'c', 'd', 'e', 'f', 'g'].map((id) => task(id))]);
+    expect(addCustomTask(full, 1, { action: '第八个', estimatedMinutes: 30 }, 'x')).toEqual(full);
   });
 });
 
@@ -131,12 +131,12 @@ describe('按周重生成时保留锁定任务', () => {
     expectValid(plan);
   });
 
-  it('新任务不会挤爆每周 4 个的上限', () => {
-    // 锁 3 条再灌 4 条新的，若简单拼接就会变成 7 条而存不回去
+  it('新任务不会挤爆每周 7 个的上限', () => {
+    // 锁 3 条再灌 4 条新的，正好占满 7 个名额
     const plan = replaceWeekTasks(base(), 1, [task('n1'), task('n2'), task('n3'), task('n4')], ['a', 'b', 'c']);
 
     expect(plan.weeks[0].tasks).toHaveLength(MAX_TASKS_PER_WEEK);
-    expect(plan.weeks[0].tasks.map((t) => t.id)).toEqual(['a', 'b', 'c', 'n1']);
+    expect(plan.weeks[0].tasks.map((t) => t.id)).toEqual(['a', 'b', 'c', 'n1', 'n2', 'n3', 'n4']);
     expectValid(plan);
   });
 

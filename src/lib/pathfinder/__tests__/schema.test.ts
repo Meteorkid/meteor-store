@@ -4,6 +4,7 @@ import {
   buildSafetyResponse,
   looksLikeCrisis,
   PathfinderPlanRequestSchema,
+  PathfinderPlanSchema,
   PathfinderProfileSchema,
 } from '../schema';
 import { profileFixture } from './fixtures';
@@ -33,8 +34,47 @@ describe('PathfinderProfileSchema', () => {
   });
 });
 
-describe('危机保护', () => {
-  it('中英文危机词都在本地命中', () => {
+describe('PathfinderPlanSchema', () => {
+  const task = {
+    id: 'ai-1',
+    action: '背 50 个词',
+    estimatedMinutes: 30,
+    itemId: 'custom',
+    evidence: '默写正确 45 个',
+    alternative: '先背 20 个',
+    scheduledDate: '2026-12-05',
+  };
+  const plan = {
+    version: 2 as const,
+    title: '每日计划',
+    summary: '一周按天安排',
+    durationWeeks: 1,
+    source: 'ai' as const,
+    generatedAt: '2026-12-05T00:00:00.000Z',
+    warnings: [],
+    weeks: [{
+      week: 1,
+      phase: 'practice' as const,
+      title: '第 1 周',
+      objective: '完成每日任务',
+      estimatedMinutes: 30,
+      tasks: [task],
+    }],
+  };
+
+  it('接受 1 周每日计划与按天排期', () => {
+    const parsed = PathfinderPlanSchema.safeParse(plan);
+    expect(parsed.success).toBe(true);
+    if (parsed.success) expect(parsed.data.weeks[0].tasks[0].scheduledDate).toBe('2026-12-05');
+  });
+
+  it('拒绝非法排期日期', () => {
+    const invalid = { ...plan, weeks: [{ ...plan.weeks[0], tasks: [{ ...task, scheduledDate: '2026-13-01' }] }] };
+    expect(PathfinderPlanSchema.safeParse(invalid).success).toBe(false);
+  });
+});
+
+describe('危机保护', () => {  it('中英文危机词都在本地命中', () => {
     expect(looksLikeCrisis('我最近想自杀')).toBe(true);
     expect(looksLikeCrisis('I might hurt myself')).toBe(true);
   });

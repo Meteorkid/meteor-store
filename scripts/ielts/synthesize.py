@@ -42,6 +42,7 @@ SLUG_RE = re.compile(r"^test-\d{2}-part-[1-4]$")
 
 SAME_SILENCE_SEC = 0.12   # 同说话人句间静音
 TURN_SILENCE_SEC = 0.28   # 换说话人轮次间静音
+TAIL_SILENCE_SEC = 1.6    # 整篇结尾静音，保证播放器与测试都有至少 1.5s 收尾
 SAMPLE_RATE = 24000
 BIT_RATE = "48k"
 DURATION_RATE = 8.0       # 极宽松时长下限：每秒至少 8 词，只兜空白/静音输出
@@ -214,7 +215,7 @@ async def synth_sentence(sentence: dict, voice: str, rate: str, out_path: Path, 
 # ---------------------------------------------------------------------------
 
 def concat_article(slug: str, records: list[dict], sentences: list[dict], article_dir: Path,
-                   silence_same: Path, silence_turn: Path, whole_tmp: Path) -> float:
+                   silence_same: Path, silence_turn: Path, silence_tail: Path, whole_tmp: Path) -> float:
     list_file = article_dir / "concat-list.txt"
     lines: list[str] = []
     for index, record in enumerate(records):
@@ -222,6 +223,7 @@ def concat_article(slug: str, records: list[dict], sentences: list[dict], articl
         if index < len(records) - 1:
             gap = silence_turn if sentences[index + 1]["speaker"] != sentences[index]["speaker"] else silence_same
             lines.append(f"file '{escape_concat_path(gap)}'")
+    lines.append(f"file '{escape_concat_path(silence_tail)}'")
     list_file.write_text("\n".join(lines) + "\n")
 
     subprocess.run(
@@ -294,11 +296,13 @@ async def build_article(lesson: dict, workdir: Path, sem: asyncio.Semaphore, rep
             silence_dir = workdir / "_silence"
             silence_same = silence_dir / "same-0.12.mp3"
             silence_turn = silence_dir / "turn-0.28.mp3"
+            silence_tail = silence_dir / "tail-1.6.mp3"
             make_silence(silence_same, SAME_SILENCE_SEC)
             make_silence(silence_turn, TURN_SILENCE_SEC)
+            make_silence(silence_tail, TAIL_SILENCE_SEC)
 
             whole_tmp = article_dir / "whole.tmp.mp3"
-            duration_sec = concat_article(slug, records, sentences, article_dir, silence_same, silence_turn, whole_tmp)
+            duration_sec = concat_article(slug, records, sentences, article_dir, silence_same, silence_turn, silence_tail, whole_tmp)
 
             cues = build_cues(records, sentences)
             if len(cues) != len(sentences):

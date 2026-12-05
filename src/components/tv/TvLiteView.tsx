@@ -96,8 +96,8 @@ export default function TvLiteView({
                   </p>
                   <p className="tv-quick-lede">
                     {lang === 'zh'
-                      ? '用已登录 Meteor 的手机扫码，或在手机打开 imagentx.top/tv-pair 输入下面的代码。'
-                      : 'Scan with a signed-in phone, or open imagentx.top/tv-pair and enter the code below.'}
+                      ? '用已登录 Meteor 的手机扫码，或在手机打开配对页输入下面的代码。'
+                      : 'Scan with a signed-in phone, or open the pairing page and enter the code below.'}
                   </p>
                   <strong className="tv-quick-code">{pairCode}</strong>
                   {pairUrl && <p className="tv-quick-url">{pairUrl.replace(/^https?:\/\//, '')}</p>}

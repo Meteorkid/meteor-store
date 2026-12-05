@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { formatContestStart } from '@/lib/pathfinder/contest-time';
 import { formatDotDate } from '@/lib/date-format';
+import { MAX_TASKS_PER_WEEK } from '@/lib/pathfinder/plan-edit';
 import type { PathfinderApiResponse, PathfinderPlanPhase } from '@/lib/pathfinder/plan-view';
 
 const PHASE_TONES: Record<PathfinderPlanPhase, string> = {
@@ -28,6 +29,7 @@ export default function PathfinderPlanView({
   pinnedTaskIds = [],
   canRegenerate = false,
   busyWeek = null,
+  readOnly = false,
   onToggleTask,
   onTogglePin,
   onMoveTask,
@@ -42,6 +44,8 @@ export default function PathfinderPlanView({
   /** 没有原始画像时无法重跑生成，按钮禁用 */
   canRegenerate?: boolean;
   busyWeek?: number | null;
+  /** AI 预览：只读展示，不显示编辑与重置操作。 */
+  readOnly?: boolean;
   onToggleTask: (taskId: string) => void;
   onTogglePin?: (taskId: string) => void;
   onMoveTask?: (taskId: string, direction: 'up' | 'down') => void;
@@ -80,12 +84,17 @@ export default function PathfinderPlanView({
       <header className="border-b border-white/10 pb-7">
         <div className="flex flex-wrap items-center gap-2">
           <span className="rounded-full border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-200">
-            {t('deterministic')}
+            {t(response.source === 'ai' ? 'aiBadge' : 'deterministic')}
           </span>
           <span className="t-footnote text-white/60">{t('duration', { weeks: response.plan.durationWeeks })}</span>
         </div>
         <h2 className="mt-3 t-title-2 text-white">{response.plan.title}</h2>
         <p className="mt-4 max-w-3xl t-body text-white/60">{response.plan.summary}</p>
+        {response.source === 'ai' && (
+          <p className="mt-3 max-w-3xl rounded-xl border border-amber-300/20 bg-amber-500/[0.08] px-4 py-3 text-sm leading-6 text-amber-100/90">
+            {t('aiNotice')}
+          </p>
+        )}
 
         <div className="mt-6">
           <div className="mb-2 flex items-center justify-between gap-4 t-footnote text-white/60">
@@ -147,7 +156,7 @@ export default function PathfinderPlanView({
                 {onAddCustomTask && (
                   <CustomTaskForm
                     weekNumber={week.week}
-                    disabled={week.tasks.length >= 4}
+                    disabled={week.tasks.length >= MAX_TASKS_PER_WEEK}
                     onAdd={onAddCustomTask}
                     labels={{
                       open: t('addCustom'),
@@ -175,12 +184,13 @@ export default function PathfinderPlanView({
                     : null;
                 return (
                   <li key={task.id} className={`rounded-2xl border p-4 sm:p-5 ${checked ? 'border-emerald-400/20 bg-emerald-500/[0.06]' : 'border-white/10 bg-white/[0.025]'}`}>
-                    <label className="flex cursor-pointer items-start gap-3">
+                    <label className={`flex items-start gap-3 ${readOnly ? 'cursor-default' : 'cursor-pointer'}`}>
                       <input
                         type="checkbox"
                         checked={checked}
+                        disabled={readOnly}
                         onChange={() => onToggleTask(task.id)}
-                        className="mt-1 h-4 w-4 shrink-0 accent-emerald-500"
+                        className="mt-1 h-4 w-4 shrink-0 accent-emerald-500 disabled:opacity-60"
                       />
                       <span className="min-w-0 flex-1">
                         <span className={`block text-sm font-semibold leading-6 ${checked ? 'text-white/60 line-through' : 'text-white'}`}>
@@ -188,6 +198,11 @@ export default function PathfinderPlanView({
                         </span>
                         <span className="mt-1 block t-footnote text-white/60">
                           {t('minutes', { minutes: task.estimatedMinutes })}
+                          {task.scheduledDate && (
+                            <> · <time dateTime={task.scheduledDate}>{t('scheduled', {
+                              date: formatDotDate(new Date(`${task.scheduledDate}T00:00:00Z`)),
+                            })}</time></>
+                          )}
                           {task.startsAt && <> · <time dateTime={task.startsAt}>{t('startsAt', {
                             date: formatContestStart(task.startsAt, locale === 'en' ? 'en' : 'zh'),
                           })}</time></>}
@@ -200,7 +215,7 @@ export default function PathfinderPlanView({
                       </span>
                     </label>
 
-                    {onMoveTask && onRemoveTask && onTogglePin && (
+                    {!readOnly && onMoveTask && onRemoveTask && onTogglePin && (
                       <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-white/[0.06] pt-3">
                         <button
                           type="button"
@@ -255,9 +270,11 @@ export default function PathfinderPlanView({
                         <dd className="mt-1 text-sm leading-6 text-white/70">{task.alternative}</dd>
                       </div>
                     </dl>
-                    <Link href={`/pathfinder/items/${task.itemId}`} className="mt-4 inline-flex text-xs font-semibold text-violet-200 hover:text-violet-100">
-                      {t('viewItem')} →
-                    </Link>
+                    {task.itemId !== 'custom' && (
+                      <Link href={`/pathfinder/items/${task.itemId}`} className="mt-4 inline-flex text-xs font-semibold text-violet-200 hover:text-violet-100">
+                        {t('viewItem')} →
+                      </Link>
+                    )}
                   </li>
                 );
               })}
@@ -266,12 +283,14 @@ export default function PathfinderPlanView({
         ))}
       </div>
 
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-between">
-        <p className="t-footnote text-white/60">{t('savedLocally')}</p>
-        <button type="button" onClick={onReset} className="rounded-xl border border-white/10 px-4 py-2 text-sm text-white/60 hover:border-white/20 hover:text-white/80">
-          {t('reset')}
-        </button>
-      </div>
+      {!readOnly && (
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-between">
+          <p className="t-footnote text-white/60">{t('savedLocally')}</p>
+          <button type="button" onClick={onReset} className="rounded-xl border border-white/10 px-4 py-2 text-sm text-white/60 hover:border-white/20 hover:text-white/80">
+            {t('reset')}
+          </button>
+        </div>
+      )}
     </section>
   );
 }

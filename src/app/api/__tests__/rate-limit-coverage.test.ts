@@ -16,6 +16,8 @@ const API_ROOT = join(process.cwd(), 'src/app/api');
 /** 明确豁免的路由，加入时必须写清楚理由 */
 const EXEMPT: Record<string, string> = {
   'auth/logout/route.ts': '只清除 cookie，无计算成本也无滥用价值',
+  'tv/logout/route.ts': '只清除电视端会话，无计算成本也无滥用价值',
+  'tv/route.ts': 'tv/logout 的历史兼容别名，只清除电视端会话',
   'payment/alipay/notify/route.ts': '支付宝带验签的回调，限流会误伤其失败重试',
   'payment/wechat/notify/route.ts': '微信带验签的回调，限流会误伤其失败重试',
 };

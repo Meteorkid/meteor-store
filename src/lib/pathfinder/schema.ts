@@ -109,7 +109,7 @@ export const PathfinderPlanTaskSchema = z.object({
   id: z.string().min(1).max(240),
   action: z.string().min(1).max(500),
   estimatedMinutes: z.number().int().min(5).max(1_800),
-  /** 必须引用目录中已发布且可学习的条目。 */
+  /** 必须引用目录中已发布且可学习的条目；自定义与 AI 任务用哨兵值 `custom`。 */
   itemId: z.string().min(1).max(160),
   evidence: z.string().min(1).max(300),
   alternative: z.string().min(1).max(500),
@@ -117,6 +117,14 @@ export const PathfinderPlanTaskSchema = z.object({
   dateKind: z.literal('deadline').optional(),
   deadlineAt: z.string().datetime({ offset: true }).optional(),
   deadlineDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  /**
+   * 按天排期用的北京时间日期。旧计划没有这个字段，工作台回退为「本周待办」；
+   * 有日期的计划（AI 生成或粘贴导入）按当天筛选。
+   */
+  scheduledDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine((value) => {
+    const parsed = new Date(`${value}T00:00:00Z`);
+    return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+  }, '排期日期不是合法日历日期').optional(),
 });
 
 export type PathfinderPlanTask = z.infer<typeof PathfinderPlanTaskSchema>;
@@ -127,7 +135,7 @@ export const PathfinderPlanWeekSchema = z.object({
   title: z.string().min(1).max(160),
   objective: z.string().min(1).max(500),
   estimatedMinutes: z.number().int().min(5).max(1_800),
-  tasks: z.array(PathfinderPlanTaskSchema).min(1).max(4),
+  tasks: z.array(PathfinderPlanTaskSchema).min(1).max(7),
 });
 
 export type PathfinderPlanWeek = z.infer<typeof PathfinderPlanWeekSchema>;
@@ -136,10 +144,16 @@ export const PathfinderPlanSchema = z.object({
   version: z.literal(2),
   title: z.string().min(1).max(160),
   summary: z.string().min(1).max(800),
-  durationWeeks: z.number().int().min(4).max(8),
+  /**
+   * 1 周是为了「每日计划」：AI 可以把 7 天排成一周。
+   * 确定性生成器仍然只用 4–8 周（由 PathfinderProfileSchema 限制）。
+   */
+  durationWeeks: z.number().int().min(1).max(8),
+  /** 生成来源；旧计划没有这个字段，按确定性路径展示。 */
+  source: z.enum(['deterministic', 'ai']).optional(),
   generatedAt: z.string().datetime({ offset: true }),
   warnings: z.array(z.string().min(1).max(500)).max(20),
-  weeks: z.array(PathfinderPlanWeekSchema).min(4).max(8),
+  weeks: z.array(PathfinderPlanWeekSchema).min(1).max(8),
 }).superRefine((plan, context) => {
   if (plan.weeks.length !== plan.durationWeeks) {
     context.addIssue({
@@ -177,7 +191,7 @@ export type PathfinderSafetyResponse = z.infer<typeof PathfinderSafetyResponseSc
 
 export const PathfinderPlanResponseSchema = z.object({
   kind: z.literal('plan'),
-  source: z.literal('deterministic'),
+  source: z.enum(['deterministic', 'ai']),
   plan: PathfinderPlanSchema,
 });
 

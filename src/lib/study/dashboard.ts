@@ -12,6 +12,7 @@ import { getPhdRoundsByIds, getPhdWatches } from '@/lib/phd/service';
 import { getDeadlineState } from '@/lib/pathfinder/catalog-view';
 import { getSavedPathfinderItems } from '@/lib/pathfinder/saves';
 import { getUserPlan } from '@/lib/pathfinder/plan-store';
+import { planTodayTasks } from '@/lib/pathfinder/plan-view';
 import { dueReviewProblems } from './review';
 import { listStudyCourses, listStudyDeadlines, listStudyProblems } from './service';
 import { studyDatePart, studyDaysUntil } from './format';
@@ -63,6 +64,14 @@ export interface PlanSection {
   pending: Array<{ id: string; action: string; estimatedMinutes: number }>;
   completedCount: number;
   totalCount: number;
+  /** 今天：有按天排期的计划只看当天，旧计划回退到当前周。 */
+  today: {
+    scheduled: boolean;
+    date: string;
+    tasks: Array<{ id: string; action: string; estimatedMinutes: number; scheduledDate?: string }>;
+    completedCount: number;
+    totalCount: number;
+  };
 }
 
 export interface SavedCounts {
@@ -140,7 +149,7 @@ export async function loadReviewSection(userId: string): Promise<StudyProblem[]>
 }
 
 /** 学习路径的当前周：第一个还有未完成任务的周；全部完成时展示最后一周。 */
-export async function loadPlanSection(userId: string): Promise<PlanSection | null> {
+export async function loadPlanSection(userId: string, today = dailyDate()): Promise<PlanSection | null> {
   const stored = await getUserPlan(userId);
   if (!stored) return null;
   const { plan, completedTaskIds } = stored;
@@ -148,6 +157,7 @@ export async function loadPlanSection(userId: string): Promise<PlanSection | nul
   const week = plan.weeks.find(candidate => candidate.tasks.some(task => !completed.has(task.id)))
     ?? plan.weeks[plan.weeks.length - 1];
   const totalCount = plan.weeks.reduce((sum, candidate) => sum + candidate.tasks.length, 0);
+  const todayView = planTodayTasks(plan, completedTaskIds, today);
   return {
     title: plan.title,
     week: week.week,
@@ -157,6 +167,16 @@ export async function loadPlanSection(userId: string): Promise<PlanSection | nul
       .map(task => ({ id: task.id, action: task.action, estimatedMinutes: task.estimatedMinutes })),
     completedCount: completedTaskIds.length,
     totalCount,
+    today: {
+      scheduled: todayView.scheduled,
+      date: todayView.date,
+      tasks: todayView.tasks.map(task => ({
+        id: task.id, action: task.action, estimatedMinutes: task.estimatedMinutes,
+        ...(task.scheduledDate ? { scheduledDate: task.scheduledDate } : {}),
+      })),
+      completedCount: todayView.completedCount,
+      totalCount: todayView.totalCount,
+    },
   };
 }
 

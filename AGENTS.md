@@ -508,7 +508,7 @@ Footer 和内容列；后台页面**只写自己的正文**，不要再各自套
 - DuoCast为独立免费lab工具，提供 macOS 14.2+ Apple Silicon 和 Windows 10/11 x64 便携版。macOS 包 ad-hoc 签名、未经 Apple 公证；Windows 包链接到官方 GitHub Release。仓库未声明开源许可证，不标 MIT。
 - 下载使用稳定ID`macos-arm64`及私有R2短时签名，无需登录；后台产品更新控制台已登记官方`DuoCast-{version}-macOS-arm64.zip`，同步前会校验单一`DuoCast.app`、Info.plist与内部arm64主程序。安装与权限帮助为`duocast-first-play`。
 - 追加展示顺序不改变首页布局和主线产品顺序；封面基于真实界面做参数操作示意，第三槽始终等待设备，不能伪装实测三台设备同时播放。
-- 运行期Pass当前保留历史12款展开，只排除新增DuoCast；不能借新增产品收回其他历史权益。显式免费入库记录仍保留。
+- 运行期Pass当前保留历史12款展开；新增的独立免费工具 `duocast`、`maclike`、`selection-translator` 在 `entitlements.ts` 的排除表中，不能借新增产品收回其他历史权益。显式免费入库记录仍保留。
 
 ## 商业模式：Meteor Pass + 单品
 
@@ -1511,6 +1511,15 @@ pg_dump 的版本**必须不低于服务端**，否则直接拒绝连接。装 P
 - GPA 只做两件有确定答案的事：加权平均分（Σ学分×分数/Σ学分）与常见 4.0 分档参考换算（`src/lib/study/gpa.ts`）。页面必须保留「按常见 4.0 分档换算，具体以学校规定为准」的说明，未出分课程不计入两个指标。
 - 工作台聚合分区各自 `allSettled` 独立降级：单个来源失败只显示该分区「读取失败」，不能伪装成空数据。铃铛「提醒」标签的学习分区是只读计数（今日复习数 + 7 天内课程截止数），不产生未读状态，与管理员监控分区同一约定。
 - 文案用各页本地 text 模块（`src/components/study/*-text.ts`），不进 messages JSON。
+
+### 学习计划与 AI 排期（2026-12-05）
+
+- `/pathfinder/plan` 属于学习工作台：顶部两个模式，「AI 定制」和「按目录匹配」。目录模式仍是 `buildPath` 纯函数，不调用模型；AI 模式只走用户自己的模型配置（BYOK），**不得新增站点 Key 兜底**。
+- AI 面板在 `src/components/pathfinder/AiPlanPanel.tsx`，支持两条路：站内调用 `/api/pathfinder/plan/ai`，或复制提示词到任意 AI 后用「粘贴导入」。两条路都只生成预览，必须由用户在预览区点「一键导入」才写入，导入会替换当前计划并清空完成/锁定状态与旧画像。
+- AI 接口 `src/lib/pathfinder/plan-ai-api.ts`：Origin 校验、IP 限流 5 次/分钟、请求体 32KB 上限、危机词本地拦截；模型配置用 `WordLookupAiConfigSchema` 的服务商白名单，Key 不落库、不写日志。模型输出先 `normalizeAiPlan` 再走 `PathfinderPlanSchema`，缺字段就降级（少周、少任务、丢日期），完全无任务才失败。
+- AI 任务没有目录背书，统一写 `itemId: 'custom'`，计划视图不得再渲染条目链接；来源存 `plan.source = 'ai'`，重新载入后仍显示「AI 生成」。自定义任务原先会链到 `/pathfinder/items/custom` 的 404，已一并修掉。
+- 任务可有可无 `scheduledDate`（北京时间日历日）。工作台的「今天」由 `planTodayTasks`：有排期只看当天，旧计划或第一周排期用完后回退到当前周待办，不能把周任务伪装成今日任务。AI 的 1 周计划按天排 4–7 个任务，因此每周任务上限从 4 调到 7（确定性生成器仍只产出 1 个/周）。
+- 粘贴解析支持提示词返回的 JSON（含代码块）、`第 N 周 / Week N` 标题和 `- 任务（30 分钟）` 清单；解析出的日期必须落在计划范围内，范围外丢弃而不是改写。提示词与归一化在 `src/lib/pathfinder/ai-plan.ts`，测试在 `ai-plan.test.ts` 与 `ai-route.test.ts`。
 
 ## 雅思写作对照（2026-11-14）
 

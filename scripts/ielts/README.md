@@ -128,6 +128,8 @@ mp3，打印句号与原因，退出码非 0。其它篇目继续。
 - 逐句分片：edge-tts 默认 24kHz / 48kbps / 单声道。
 - 句间静音：同说话人 0.12s，换说话人 0.28s；静音片用
   `anullsrc=r=24000:cl=mono` + `libmp3lame 48k`，与分片同编码参数。
+- 整篇结尾固定追加 1.6s 静音，保证播放器与 `ielts-listening-audio.test.ts` 的
+  1.5s 收尾要求；尾部静音不计入 cues。
 - 整篇：ffmpeg concat demuxer `-c copy` 直拼，不重编码。
 - cues：起点 = 前面所有句时长与静音之和；`cues[-1][1] <= durationSec + 0.5`，
   cues 条数必须等于句数。

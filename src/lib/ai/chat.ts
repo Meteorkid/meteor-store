@@ -1,10 +1,11 @@
 import { checkCustomEndpoint } from '@/lib/ai/endpoint-guard';
+import { getSiteUrl } from '@/lib/constants';
 import { WORD_LOOKUP_CUSTOM_PROVIDER, wordLookupBaseUrl, type WordLookupAiConfig } from '@/lib/ielts/word-lookup-config';
 
 /**
  * 全站 AI 生成的共用请求层。
  *
- * 这里只接受请求里带来的用户配置，**不读任何站点环境变量**。
+ * 这里只接受请求里带来的用户配置，**不读任何站点模型环境变量**。
  * 没有配置就抛 `config_required`，让调用方明确提示用户去设置，
  * 绝不能悄悄回退到站长的 Key——那正是这次改造要消灭的行为。
  *
@@ -47,7 +48,7 @@ export function aiChatHeaders(ai: WordLookupAiConfig): Record<string, string> {
     Authorization: `Bearer ${ai.apiKey}`,
     // OpenRouter 用这两个头做应用归因，不参与鉴权；其它服务商会忽略。
     ...(ai.provider === 'openrouter'
-      ? { 'HTTP-Referer': 'https://www.imagentx.top', 'X-Title': 'Meteor Store' }
+      ? { 'HTTP-Referer': getSiteUrl(), 'X-Title': 'Meteor Store' }
       : {}),
   };
 }

@@ -13,7 +13,7 @@ import {
  * 加自己的任务，以及只重做某一周而不推翻全部。
  *
  * **所有操作都是纯函数**：传入路径、返回新路径，不碰数据库也不碰组件状态。
- * 生成器那边的约束（每周 1–4 个任务、周时长必须等于任务时长之和、
+ * 生成器那边的约束（每周 1–7 个任务、周时长必须等于任务时长之和、
  * 周数必须等于 durationWeeks）在编辑后同样要成立，否则存回去会校验失败——
  * 这些不变量在这里逐条维护，测试也钉在这一层。
  */
@@ -43,8 +43,13 @@ export const EditedPlanSchema = PathfinderPlanSchema;
 
 export type EditedPlanTask = z.infer<typeof EditedPlanTaskSchema>;
 
-/** 一周允许的任务数上限，与生成器 schema 保持一致。 */
-export const MAX_TASKS_PER_WEEK = 4;
+/**
+ * 一周允许的任务数上限，与 schema 保持一致。
+ *
+ * 7 是为了「每日计划」：AI 可以把一周的 7 天各排一个任务；
+ * 确定性生成器仍然每周只产出 1 个任务，不受影响。
+ */
+export const MAX_TASKS_PER_WEEK = 7;
 /** 一周至少要留一个任务，否则这一周在路径里没有意义。 */
 export const MIN_TASKS_PER_WEEK = 1;
 
@@ -171,7 +176,7 @@ export function addCustomTask(
  *
  * 这是「新生成只替换部分路径」的落点：锁定的任务原样留下并排在前面，
  * 剩余名额才由新任务填补。名额算法而不是简单拼接——否则锁 3 条再重生成，
- * 这一周会超过 4 个任务的上限而存不回去。
+ * 这一周会超过 7 个任务的上限而存不回去。
  *
  * 新任务里与保留任务 id 重复的会被跳过，避免重生成命中同一条目时出现两份。
  */

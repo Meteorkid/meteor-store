@@ -92,6 +92,56 @@ describe('学习工作台页', () => {
     expect(dynamic).toBe('force-dynamic');
   });
 
+  it('有按天排期时工作台直接显示今天要做的事', async () => {
+    mocks.loadPlanSection.mockResolvedValue({
+      title: '实习准备',
+      week: 1,
+      totalWeeks: 2,
+      weekTitle: '第 1 周 · 补基础',
+      pending: [],
+      completedCount: 1,
+      totalCount: 5,
+      today: {
+        scheduled: true,
+        date: '2026-12-05',
+        tasks: [{ id: 'ai-1', action: '背 50 个词', estimatedMinutes: 30, scheduledDate: '2026-12-05' }],
+        completedCount: 0,
+        totalCount: 1,
+      },
+    });
+    const html = renderToStaticMarkup(await StudyDashboardPage({ params: Promise.resolve({ locale: 'zh' }) }));
+    expect(html).toContain('背 50 个词');
+    expect(html).toContain(copy.planTodayLabel.replace('{date}', '12-05'));
+    expect(html).toContain(copy.planTodayProgress.replace('{done}', '0').replace('{total}', '1'));
+    expect(html).toContain(copy.planAiCta);
+  });
+
+  it('没有按天排期时按本周待办展示，不把周任务说成今天', async () => {
+    mocks.loadPlanSection.mockResolvedValue({
+      title: '旧计划',
+      week: 1,
+      totalWeeks: 4,
+      weekTitle: '第 1 周 · 准备',
+      pending: [],
+      completedCount: 0,
+      totalCount: 2,
+      today: {
+        scheduled: false,
+        date: '2026-12-05',
+        tasks: [
+          { id: 'week-1', action: '本周任务一', estimatedMinutes: 30 },
+          { id: 'week-2', action: '本周任务二', estimatedMinutes: 45 },
+        ],
+        completedCount: 0,
+        totalCount: 2,
+      },
+    });
+    const html = renderToStaticMarkup(await StudyDashboardPage({ params: Promise.resolve({ locale: 'zh' }) }));
+    expect(html).toContain(copy.planPending);
+    expect(html).toContain(copy.planWeekProgress.replace('{done}', '0').replace('{total}', '2'));
+    expect(html).not.toContain(copy.planTodayProgress.replace('{done}', '0').replace('{total}', '2'));
+  });
+
   it('单分区失败只降级该分区，不伪装成空数据', async () => {
     mocks.loadReviewSection.mockRejectedValue(new Error('offline'));
     mocks.loadDailySection.mockRejectedValue(new Error('offline'));

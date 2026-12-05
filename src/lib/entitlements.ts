@@ -19,6 +19,16 @@ import {
 } from './tollow-plans';
 
 /**
+ * 后加入的独立免费工具不随 Pass 发放；Pass 只保留历史 12 款。
+ * 新增 lab 产品时在这里登记，避免「上架即送会员」。
+ */
+const PASS_EXCLUDED_PRODUCT_IDS = new Set([
+  'duocast',
+  'maclike',
+  'selection-translator',
+]);
+
+/**
  * 付费门控 / 「我的产品」共用：查询某用户已获得访问权的产品列表。
  *
  * 授权有三个来源：
@@ -269,7 +279,7 @@ export async function getUserEntitlementSummary(
   if (pass && passActive) {
     for (const product of products) {
       // 新增独立免费工具不作为 Pass 权益；原有产品继续保留历史授权。
-      if (product.id === 'duocast') continue;
+      if (PASS_EXCLUDED_PRODUCT_IDS.has(product.id)) continue;
       const existing = owned.get(product.id);
       if (existing) {
         const shouldUpgradeTollow = product.id === TOLLOW_PRODUCT_ID

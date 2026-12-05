@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import {
   pathfinderScrollBehavior,
   parseStoredPathfinderPlan,
+  planTodayTasks,
   withToggledTask,
+  type PathfinderGeneratedPlanView,
   type StoredPathfinderPlan,
 } from '../plan-view';
 
@@ -84,5 +86,72 @@ describe('Pathfinder local plan state', () => {
   it('用户偏好减少动态效果时不启用平滑滚动', () => {
     expect(pathfinderScrollBehavior(true)).toBe('auto');
     expect(pathfinderScrollBehavior(false)).toBe('smooth');
+  });
+});
+
+function planWith(tasksByWeek: Array<Array<{ id: string; scheduledDate?: string }>>): PathfinderGeneratedPlanView {
+  return {
+    version: 2,
+    title: '测试计划',
+    summary: '摘要',
+    durationWeeks: tasksByWeek.length,
+    generatedAt: '2026-12-05T00:00:00.000Z',
+    warnings: [],
+    weeks: tasksByWeek.map((tasks, index) => ({
+      week: index + 1,
+      phase: 'practice',
+      title: `第 ${index + 1} 周`,
+      objective: '完成本周任务',
+      estimatedMinutes: tasks.length * 30,
+      tasks: tasks.map((task) => ({
+        id: task.id,
+        action: `任务 ${task.id}`,
+        estimatedMinutes: 30,
+        itemId: 'custom',
+        evidence: '完成记录',
+        alternative: '最小版本',
+        ...(task.scheduledDate ? { scheduledDate: task.scheduledDate } : {}),
+      })),
+    })),
+  };
+}
+
+describe('工作台的今天', () => {
+  it('旧计划没有按天排期时回退到当前周待办', () => {
+    const view = planTodayTasks(planWith([[{ id: 'a' }, { id: 'b' }], [{ id: 'c' }]]), ['a'], '2026-12-05');
+    expect(view.scheduled).toBe(false);
+    expect(view.tasks.map((task) => task.id)).toEqual(['b']);
+    expect(view.completedCount).toBe(1);
+    expect(view.totalCount).toBe(2);
+  });
+
+  it('有排期时只显示今天，不把其他日期混进来', () => {
+    const view = planTodayTasks(planWith([[
+      { id: 'a', scheduledDate: '2026-12-05' },
+      { id: 'b', scheduledDate: '2026-12-06' },
+      { id: 'c', scheduledDate: '2026-12-05' },
+    ]]), ['a'], '2026-12-05');
+    expect(view.scheduled).toBe(true);
+    expect(view.tasks.map((task) => task.id)).toEqual(['a', 'c']);
+    expect(view.completedCount).toBe(1);
+    expect(view.totalCount).toBe(2);
+  });
+
+  it('有排期但今天没有任务时如实返回空列表', () => {
+    const view = planTodayTasks(planWith([[
+      { id: 'a', scheduledDate: '2026-12-08' },
+    ]]), [], '2026-12-05');
+    expect(view.scheduled).toBe(true);
+    expect(view.tasks).toEqual([]);
+    expect(view.totalCount).toBe(0);
+  });
+
+  it('第一周排期用完后回退到本周待办，不让后面几周消失', () => {
+    const view = planTodayTasks(planWith([
+      [{ id: 'a', scheduledDate: '2026-12-05' }],
+      [{ id: 'b' }, { id: 'c' }],
+    ]), [], '2026-12-20');
+    expect(view.scheduled).toBe(false);
+    expect(view.tasks.map((task) => task.id)).toEqual(['b', 'c']);
   });
 });

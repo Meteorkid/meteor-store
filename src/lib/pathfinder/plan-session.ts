@@ -50,8 +50,9 @@ export function parseRemotePlan(value: unknown, userId: string): OwnedPathfinder
   if (value.plan === null) return null;
   if (!value.plan || typeof value.plan !== 'object') throw new Error('Invalid saved plan');
   const remote = value.plan as Record<string, unknown>;
+  const source = remote.source === 'ai' ? 'ai' : 'deterministic';
   const draft = parseOwnedPlan(JSON.stringify({ version: 3, userId, savedAt: remote.updatedAt,
-    response: { kind: 'plan', source: 'deterministic', plan: remote.plan },
+    response: { kind: 'plan', source, plan: remote.plan },
     completedTaskIds: remote.completedTaskIds, pinnedTaskIds: remote.pinnedTaskIds, profile: remote.profile }), userId);
   if (!draft) throw new Error('Invalid saved plan');
   return draft;

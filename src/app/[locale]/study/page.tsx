@@ -47,7 +47,7 @@ export default async function StudyDashboardPage({ params }: { params: Promise<{
     loadSavedDeadlines(userId, typedLocale),
     loadReviewSection(userId),
     loadDailySection(today),
-    loadPlanSection(userId),
+    loadPlanSection(userId, today),
     loadSavedCounts(userId),
     loadVocabularyReviewSection(userId, today),
   ]);
@@ -175,28 +175,59 @@ export default async function StudyDashboardPage({ params }: { params: Promise<{
         <section aria-labelledby="study-plan" className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 sm:p-6">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 id="study-plan" className="t-title-3 text-white">{copy.planTitle}</h2>
-            <Link href="/pathfinder/plan" className="inline-flex min-h-10 items-center t-footnote text-violet-200 underline underline-offset-4">{copy.planOpen} →</Link>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link href="/pathfinder/plan#ai-plan" className="inline-flex min-h-10 items-center t-footnote font-semibold text-violet-200 underline underline-offset-4">{copy.planAiCta}</Link>
+              <Link href="/pathfinder/plan" className="inline-flex min-h-10 items-center t-footnote text-violet-200 underline underline-offset-4">{copy.planOpen} →</Link>
+            </div>
           </div>
           {plan === undefined ? (
             <p role="status" className="mt-4 t-footnote text-amber-200">{copy.loadFailed}</p>
           ) : plan === null ? (
-            <p className="mt-4 t-footnote text-white/60">{copy.planEmpty}</p>
+            <div className="mt-4">
+              <p className="t-footnote text-white/60">{copy.planEmpty}</p>
+              <Link href="/pathfinder/plan#ai-plan" className="mt-3 inline-flex min-h-10 items-center rounded-lg border border-violet-400/30 bg-violet-500/10 px-4 t-footnote font-semibold text-violet-100 hover:bg-violet-500/20">
+                {copy.planAiCta} →
+              </Link>
+            </div>
           ) : (
             <>
-              <p className="mt-4 t-title-4 text-white">{copy.planWeek
-                .replace('{week}', String(plan.week)).replace('{total}', String(plan.totalWeeks)).replace('{title}', plan.weekTitle)}</p>
-              <p className="mt-1 t-footnote text-white/70">{copy.planProgress
-                .replace('{done}', String(plan.completedCount)).replace('{total}', String(plan.totalCount))}</p>
-              {plan.pending.length > 0 && (
-                <ul className="mt-3 space-y-2">
-                  {plan.pending.slice(0, 4).map(task => (
-                    <li key={task.id} className="flex items-baseline justify-between gap-3 border-t border-white/10 pt-2">
-                      <span className="min-w-0 text-sm leading-6 text-white/85">{task.action}</span>
-                      <span className="shrink-0 t-footnote tabular-nums text-white/60">{task.estimatedMinutes} min</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
+              <div className="mt-4">
+                <p className="t-title-4 text-white">
+                  {plan.today.scheduled
+                    ? copy.planTodayLabel.replace('{date}', plan.today.date.slice(5))
+                    : copy.planPending}
+                </p>
+                {(!plan.today.scheduled || plan.today.totalCount > 0) && (
+                  <p className="mt-1 t-footnote text-white/70">{plan.today.scheduled
+                    ? copy.planTodayProgress
+                      .replace('{done}', String(plan.today.completedCount))
+                      .replace('{total}', String(plan.today.totalCount))
+                    : copy.planWeekProgress
+                      .replace('{done}', String(plan.today.completedCount))
+                      .replace('{total}', String(plan.today.totalCount))}</p>
+                )}
+                {plan.today.tasks.length > 0 ? (
+                  <ul className="mt-3 space-y-2">
+                    {plan.today.tasks.slice(0, 5).map(task => (
+                      <li key={task.id} className="flex items-baseline justify-between gap-3 border-t border-white/10 pt-2">
+                        <span className="min-w-0 text-sm leading-6 text-white/85">{task.action}</span>
+                        <span className="shrink-0 t-footnote tabular-nums text-white/60">{task.estimatedMinutes} min</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : plan.today.scheduled ? (
+                  <p className="mt-3 t-footnote text-white/60">{copy.planTodayEmpty}</p>
+                ) : null}
+                <Link href="/pathfinder/plan#pathfinder-result" className="mt-3 inline-flex min-h-10 items-center t-footnote font-semibold text-violet-200 underline underline-offset-4">
+                  {copy.planCheck} →
+                </Link>
+              </div>
+              <div className="mt-5 border-t border-white/10 pt-3">
+                <p className="t-footnote text-white/70">{copy.planWeek
+                  .replace('{week}', String(plan.week)).replace('{total}', String(plan.totalWeeks)).replace('{title}', plan.weekTitle)}</p>
+                <p className="mt-1 t-footnote text-white/60">{copy.planProgress
+                  .replace('{done}', String(plan.completedCount)).replace('{total}', String(plan.totalCount))}</p>
+              </div>
             </>
           )}
         </section>
