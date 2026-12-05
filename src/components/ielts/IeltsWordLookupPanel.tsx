@@ -309,7 +309,8 @@ export default function IeltsWordLookupPanel({ target, word, locale, anchor, onC
       {state?.status === 'error' && <div>
         <p role="alert" className={styles.status}>{text.errors[state.error]}</p>
         <div className={styles.footerActions}>
-          <button type="button" className={styles.actionButton} onClick={() => { setLookup(null); setAttempt(value => value + 1); }}>{text.retry}</button>
+          {state.error !== 'config_required' && state.error !== 'auth' && state.error !== 'provider_error' &&
+            <button type="button" className={styles.actionButton} onClick={() => { setLookup(null); setAttempt(value => value + 1); }}>{text.retry}</button>}
           {(state.error === 'config_required' || state.error === 'auth' || state.error === 'provider_error') &&
             <button type="button" className={styles.actionButton} onClick={() => setSettingsOpen(true)}>{state.error === 'config_required' ? text.openSettings : text.fixSettings}</button>}
         </div>
