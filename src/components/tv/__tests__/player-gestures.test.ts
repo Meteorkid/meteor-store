@@ -5,8 +5,12 @@ import {
   PLAYER_SWIPE_MAX_STEPS,
   PLAYER_SWIPE_MIN_PX,
   PLAYER_SWIPE_STEP_PX,
+  PLAYER_VOLUME_MAX_STEPS,
+  PLAYER_VOLUME_MIN_PX,
+  PLAYER_VOLUME_STEP_PX,
   isPlayerDoubleTap,
   playerSwipePreview,
+  playerVolumePreview,
 } from '../player-gestures';
 
 describe('player swipe gestures', () => {
@@ -35,6 +39,43 @@ describe('player swipe gestures', () => {
     expect(playerSwipePreview(PLAYER_SWIPE_MIN_PX - 1, 0)).toBeNull();
     expect(playerSwipePreview(10, 160)).toBeNull();
     expect(playerSwipePreview(120, 110)).toBeNull();
+  });
+});
+
+describe('player volume gesture', () => {
+  it('swiping up raises the volume in 10% steps', () => {
+    expect(playerVolumePreview(0, -PLAYER_VOLUME_STEP_PX * 2, 0.5)).toEqual({
+      direction: 'up',
+      percent: 70,
+    });
+  });
+
+  it('swiping down lowers the volume', () => {
+    expect(playerVolumePreview(0, PLAYER_VOLUME_STEP_PX, 0.5)).toEqual({
+      direction: 'down',
+      percent: 40,
+    });
+  });
+
+  it('caps one gesture and clamps to the valid volume range', () => {
+    expect(playerVolumePreview(0, -PLAYER_VOLUME_STEP_PX * 20, 0.5)).toEqual({
+      direction: 'up',
+      percent: 90,
+    });
+    expect(playerVolumePreview(0, -PLAYER_VOLUME_STEP_PX * PLAYER_VOLUME_MAX_STEPS, 1)).toEqual({
+      direction: 'up',
+      percent: 100,
+    });
+    expect(playerVolumePreview(0, PLAYER_VOLUME_STEP_PX * PLAYER_VOLUME_MAX_STEPS, 0)).toEqual({
+      direction: 'down',
+      percent: 0,
+    });
+  });
+
+  it('leaves horizontal, diagonal and short movement to other gestures', () => {
+    expect(playerVolumePreview(160, 0, 0.5)).toBeNull();
+    expect(playerVolumePreview(120, 110, 0.5)).toBeNull();
+    expect(playerVolumePreview(0, PLAYER_VOLUME_MIN_PX - 1, 0.5)).toBeNull();
   });
 });
 

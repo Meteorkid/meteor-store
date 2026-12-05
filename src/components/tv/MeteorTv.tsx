@@ -49,8 +49,10 @@ import { SEEK_REPEAT_MS, seekStepForHold, seekTarget, stepVolume } from './playb
 import {
   isPlayerDoubleTap,
   playerSwipePreview,
+  playerVolumePreview,
   type PlayerSwipePreview,
   type PlayerTap,
+  type PlayerVolumePreview,
 } from './player-gestures';
 import SeekButton from './SeekButton';
 import LiveChannelDialog from './LiveChannelDialog';
@@ -69,10 +71,19 @@ type PlayerGestureStart = {
   pointerId: number;
   startX: number;
   startY: number;
+  startVolume: number;
   preview: PlayerSwipePreview | null;
+  volumePreview: PlayerVolumePreview | null;
 };
 type PlayerTapWithPointer = PlayerTap & { pointerType: string };
 type PlayerHoldStart = { pointerId: number; x: number; y: number };
+/** 触屏设备一律用站内全屏，避免浏览器把下滑手势当成退出原生全屏。 */
+function shouldUseCssFullscreen(): boolean {
+  if (typeof window === 'undefined') return false;
+  const coarse = window.matchMedia?.('(hover: none), (pointer: coarse)').matches ?? false;
+  return coarse || (navigator.maxTouchPoints ?? 0) > 0;
+}
+
 type WebkitVideo = HTMLVideoElement & {
   webkitSupportsPresentationMode?: (mode: string) => boolean;
   webkitSetPresentationMode?: (mode: string) => void;
@@ -563,6 +574,8 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
   const pinchRef = useRef<{ distance: number; startZoom: number } | null>(null);
   const videoZoomRef = useRef(1);
   const playerHintTimer = useRef<number | null>(null);
+  const mediaVolumeControllableRef = useRef<boolean | null>(null);
+  const volumeHintedRef = useRef(false);
   const [speedBoost, setSpeedBoost] = useState(false);
   const [videoZoom, setVideoZoom] = useState(1);
   const [audioOnly, setAudioOnly] = useState(false);
@@ -1240,6 +1253,40 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     playerHintTimer.current = window.setTimeout(() => setPlayerHint(null), 1800);
   };
 
+  const flashVolumeNotice = (percent: number) => {
+    setVolumeNotice(percent);
+    if (volumeTimer.current !== null) window.clearTimeout(volumeTimer.current);
+    volumeTimer.current = window.setTimeout(() => setVolumeNotice(null), 1200);
+  };
+
+  const canControlMediaVolume = () => {
+    if (mediaVolumeControllableRef.current !== null) return mediaVolumeControllableRef.current;
+    const probe = document.createElement('video');
+    probe.volume = 0.5;
+    mediaVolumeControllableRef.current = Math.abs(probe.volume - 0.5) < 0.01;
+    return mediaVolumeControllableRef.current;
+  };
+
+  const applyVolumePreview = (preview: PlayerVolumePreview) => {
+    if (!canControlMediaVolume()) {
+      if (!volumeHintedRef.current) {
+        volumeHintedRef.current = true;
+        flashPlayerHint(locale === 'zh'
+          ? '系统限制：请用设备音量键调节'
+          : 'Use your device volume buttons');
+      }
+      return false;
+    }
+    const video = videoRef.current;
+    if (!video) return false;
+    const next = Math.min(1, Math.max(0, preview.percent / 100));
+    video.volume = next;
+    if (next > 0 && video.muted) video.muted = false;
+    volume.current = next;
+    flashVolumeNotice(preview.percent);
+    return true;
+  };
+
   const clearHoldTimer = () => {
     if (holdTimerRef.current) window.clearTimeout(holdTimerRef.current);
     holdTimerRef.current = null;
@@ -1391,11 +1438,14 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     }
 
     if (!event.isPrimary) return;
+    volumeHintedRef.current = false;
     gestureStartRef.current = {
       pointerId: event.pointerId,
       startX: event.clientX,
       startY: event.clientY,
+      startVolume: videoRef.current?.volume ?? volume.current,
       preview: null,
+      volumePreview: null,
     };
     startHoldTimer(event);
     try {
@@ -1424,10 +1474,21 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     const gesture = gestureStartRef.current;
     if (!gesture || gesture.pointerId !== event.pointerId) return;
 
-    const preview = playerSwipePreview(
-      event.clientX - gesture.startX,
-      event.clientY - gesture.startY,
-    );
+    const dx = event.clientX - gesture.startX;
+    const dy = event.clientY - gesture.startY;
+    if (Math.hypot(dx, dy) > 18) clearHoldTimer();
+    const preview = playerSwipePreview(dx, dy);
+    if (!preview && event.pointerType !== 'mouse') {
+      const volumePreview = playerVolumePreview(dx, dy, gesture.startVolume);
+      if (volumePreview) {
+        gesture.preview = null;
+        gesture.volumePreview = applyVolumePreview(volumePreview) ? volumePreview : null;
+        setGestureNotice(null);
+        return;
+      }
+    }
+    if (gesture.volumePreview) gesture.volumePreview = null;
+
     if (!preview) {
       if (gesture.preview) {
         gesture.preview = null;
@@ -1484,7 +1545,18 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     const dx = event.clientX - gesture.startX;
     const dy = event.clientY - gesture.startY;
     const preview = playerSwipePreview(dx, dy);
+    const volumePreview = gesture.volumePreview ?? (
+      event.pointerType !== 'mouse'
+        ? playerVolumePreview(dx, dy, gesture.startVolume)
+        : null
+    );
     endVideoGesture(event);
+
+    if (volumePreview && !preview) {
+      lastTapRef.current = null;
+      applyVolumePreview(volumePreview);
+      return;
+    }
 
     if (preview) {
       lastTapRef.current = null;
@@ -1541,6 +1613,14 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     // iPhone Safari 不支持对普通 div 调标准 Fullscreen API；此时用固定全视口兜底。
     if (fullscreen) {
       setFullscreen(false);
+      revealChrome();
+      return;
+    }
+
+    // 触屏浏览器把下滑当成退出原生全屏；统一用站内全屏，保证只有 X 和退出按钮能离开。
+    if (shouldUseCssFullscreen()) {
+      nativeFullscreenRef.current = false;
+      setFullscreen(true);
       revealChrome();
       return;
     }
