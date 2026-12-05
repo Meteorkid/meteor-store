@@ -12,4 +12,4 @@ if [[ ! -f "$DATA_DIR/tv-rankings.json" ]]; then
 fi
 install -m 644 "$APP_DIR/deploy/tv-rankings.cron" /etc/cron.d/meteor-tv-rankings
 chmod 644 /etc/cron.d/meteor-tv-rankings
-echo "==> 已安装 TV 榜单定时刷新：每 6 小时一次"
+echo "==> 已安装 TV 榜单定时刷新：每天 04:20 一次"

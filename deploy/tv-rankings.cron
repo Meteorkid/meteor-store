@@ -1,4 +1,4 @@
 SHELL=/bin/sh
 PATH=/usr/local/bin:/usr/bin:/bin
-# 每 6 小时抓一次豆瓣榜单。写 data/ 与 public/，不触碰 .next，无需重新部署。
-20 */6 * * * root cd /var/www/meteor-store && TV_RANKINGS_FILE=/var/www/meteor-store/data/tv-rankings.json TV_RANKINGS_POSTER_DIR=/var/www/meteor-store/public/tv/rankings nice -n 10 /usr/local/bin/node scripts/fetch-tv-rankings.mjs >> /var/log/meteor-store/tv-rankings.log 2>&1
+# 每天 04:20 抓一次豆瓣榜单。写 data/ 与 public/，不触碰 .next，无需重新部署。
+20 4 * * * root cd /var/www/meteor-store && TV_RANKINGS_FILE=/var/www/meteor-store/data/tv-rankings.json TV_RANKINGS_POSTER_DIR=/var/www/meteor-store/public/tv/rankings nice -n 10 /usr/local/bin/node scripts/fetch-tv-rankings.mjs >> /var/log/meteor-store/tv-rankings.log 2>&1
