@@ -1,8 +1,9 @@
 import { issueVocabularyReceipt } from '@/lib/ielts/vocabulary-receipt';
+import { lookupBasicDictionary } from '@/lib/ielts/basic-dictionary';
 import {
   sentenceContainsWord, WordLookupResultSchema, type WordLookupResult,
 } from '@/lib/ielts/word-lookup';
-import { WordLookupError, requestLessonEnrichmentCached, requestMeaningCached } from '@/lib/ielts/word-lookup-service';
+import { WordLookupError, requestLessonEnrichmentCached, requestMeaningCached, shouldFallbackToBasicDictionary } from '@/lib/ielts/word-lookup-service';
 import { getListeningLesson } from './catalog';
 import { findListeningLessonWordMeaning, ListeningWordLookupRequestSchema } from './word-lookup';
 
@@ -44,7 +45,13 @@ export async function lookupListeningWord(input: unknown): Promise<WordLookupRes
       ));
     }
   }
-  return addSaveReceipt(await requestMeaningCached(
-    JSON.stringify(['listening', request.word, sentence]), request.word, sentence, request.ai,
-  ));
+  try {
+    return addSaveReceipt(await requestMeaningCached(
+      JSON.stringify(['listening', request.word, sentence]), request.word, sentence, request.ai,
+    ));
+  } catch (error) {
+    const basic = shouldFallbackToBasicDictionary(error) ? lookupBasicDictionary(request.word) : null;
+    if (basic) return addSaveReceipt({ entry: basic, source: 'dictionary' });
+    throw error;
+  }
 }

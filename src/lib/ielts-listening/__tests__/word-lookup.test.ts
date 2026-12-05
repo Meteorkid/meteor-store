@@ -96,7 +96,7 @@ describe('lookupListeningWord', () => {
     expect(mock.meaning).not.toHaveBeenCalled();
   });
 
-  it('课时不存在404、目录故障503，模型错误原样上抛', async () => {
+  it('课时不存在404、目录故障503；模型错误时回退基础词典', async () => {
     mock.lesson.mockReturnValue(null);
     await expect(lookupListeningWord({ slug: 'test-02-part-4', sentenceIndex: 2, word: 'popular' }))
       .rejects.toBeInstanceOf(WordLookupError);
@@ -105,7 +105,7 @@ describe('lookupListeningWord', () => {
       .rejects.toMatchObject({ code: 'unavailable', status: 503 });
     mock.lesson.mockReturnValue(part1);
     mock.meaning.mockRejectedValue(new WordLookupError('timeout'));
-    await expect(lookupListeningWord({ slug: 'test-01-part-1', sentenceIndex: 2, word: 'popular' }))
-      .rejects.toMatchObject({ code: 'timeout', status: 504 });
+    expect(await lookupListeningWord({ slug: 'test-01-part-1', sentenceIndex: 2, word: 'popular' }))
+      .toMatchObject({ source: 'dictionary', entry: { word: 'popular', meaningZh: expect.any(String) } });
   });
 });

@@ -15,7 +15,7 @@ const VocabularySnapshotBaseSchema = z.object({
   meaningZh2: z.string().trim().max(400).regex(/[\p{Script=Han}]/u).optional(),
   definitionEn: z.string().trim().max(400).regex(/[\p{Script=Latin}]/u).optional(),
   usageZh: z.string().trim().max(800),
-  source: z.enum(['lesson', 'ai']),
+  source: z.enum(['lesson', 'dictionary', 'ai']),
   sentence: z.string().min(1).max(600),
   sentenceZh: z.string().max(1200).nullable(),
   titleZh: z.string().trim().min(1).max(400),

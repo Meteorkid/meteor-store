@@ -29,10 +29,10 @@ The speeches here are **complete demonstration rewrites for the classic format**
 
 The reading interface for one debate. The top carries the motion, tournament, sides, speakers and video link; the body runs stage by stage, with bilingual, Chinese-only and English-only modes.
 
-Three reading aids sit alongside the text:
+Four reading aids sit alongside the text:
 
-- **Word lookup**: select any word in the English text to see its UK and US phonetics, two contextual meanings and an English definition; sign in to save it to your vocabulary.
-- **Bring your own model**: word lookup, Pathfinder editorial notes, the daily English lesson, and admin IELTS generation all use the API key you enter in **Model settings** (DeepSeek, OpenAI, Moonshot, Zhipu, SiliconFlow, OpenRouter, or any OpenAI-compatible endpoint). A custom endpoint must be public HTTPS; private, local, and cloud-metadata addresses are rejected. The key stays in this browser, is never written to the site database, and does not spend the site owner’s DeepSeek quota. Scheduled jobs skip AI channels when no browser configuration is available; an admin can generate them manually after configuring a key.
+- **Word lookup**: select any word in the English text to see its UK and US phonetics and meanings; sign in to save it to your vocabulary. With your own model configured, lookup also gives two contextual meanings and an English definition. Without a model, the built-in 20,000-word basic dictionary supplies common Chinese meanings and both phonetics, but it does not read the current sentence; only words outside that list ask you to configure a model.
+- **Bring your own model**: word lookup uses the API key you enter in **Model settings** (DeepSeek, OpenAI, Moonshot, Zhipu, SiliconFlow, OpenRouter, or any OpenAI-compatible endpoint). A custom endpoint must be public HTTPS; private, local, and cloud-metadata addresses are rejected. The key stays in this browser, is never written to the site database, and does not spend the site owner’s DeepSeek quota. Pathfinder editorial notes, the daily English lesson and admin IELTS generation are triggered by an admin or a scheduled job and do not read the browser key.
 - **Timecodes**: the timecode at the start of a section jumps back to that moment in the source video, so you can check tone and audience reaction.
 - **Lines and notes**: the quoted lines are continuous passages from the transcript, and the notes explain allusions, terms and difficult phrasing.
 

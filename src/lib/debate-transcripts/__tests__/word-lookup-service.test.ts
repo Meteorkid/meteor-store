@@ -74,6 +74,13 @@ describe('辩论查词服务', () => {
     expect(mock.meaning).not.toHaveBeenCalled();
   });
 
+  it('模型不可用且词表命中时回退基础词典，仍签发本段收藏凭据', async () => {
+    mock.meaning.mockRejectedValue(new WordLookupError('timeout'));
+    const result = await lookupDebateWord({ slug: '2014-civil-violence', segmentIndex: 0, word: 'swapping' });
+    expect(result).toMatchObject({ source: 'dictionary', entry: { word: 'swapping', lemma: 'swap' } });
+    expect(mock.receipt).toHaveBeenCalledWith(expect.objectContaining({ source: 'dictionary', debateSlug: '2014-civil-violence' }));
+  });
+
   it('凭据签发失败时仍返回释义，只是不可收藏', async () => {
     mock.receipt.mockReturnValue(null);
     const result = await lookupDebateWord({ slug: '2014-civil-violence', segmentIndex: 0, word: 'swapping' });

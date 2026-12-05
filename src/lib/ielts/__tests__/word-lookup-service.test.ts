@@ -74,9 +74,27 @@ describe('用户自带模型凭据', () => {
     expect(JSON.parse(init.body).model).toBe('custom-model');
   });
 
-  it('没有用户配置时纯 AI 词返回 config_required，且绝不回退站点 Key', async () => {
+  it('没有用户配置时，基础词典命中的词直接返回词典释义且不调用模型', async () => {
     vi.stubEnv('DEEPSEEK_API_KEY', 'site-owner-key-must-not-be-used');
-    await expect(lookup({ ...input, ai: undefined })).rejects.toMatchObject({ code: 'config_required', status: 400 });
+    vi.stubEnv('JWT_SECRET', 'basic-dictionary-signing-test-only');
+    const result = await lookup({ ...input, ai: undefined });
+    expect(result).toMatchObject({
+      source: 'dictionary',
+      entry: { word: 'bank', phoneticUk: expect.stringMatching(/^\/.*\/$/), meaningZh: expect.stringContaining('银行') },
+    });
+    expect(result.saveToken).toBeTruthy();
+    const { verifyVocabularyReceipt } = await import('../vocabulary-receipt');
+    expect(verifyVocabularyReceipt(result.saveToken!)?.snapshot).toMatchObject({
+      word: 'bank', source: 'dictionary', sentence: 'The bank offers loans.',
+    });
+    expect(mock.fetch).not.toHaveBeenCalled();
+  });
+
+  it('没有用户配置且基础词典也未收录时，才返回 config_required，且绝不回退站点 Key', async () => {
+    vi.stubEnv('DEEPSEEK_API_KEY', 'site-owner-key-must-not-be-used');
+    mock.pair.mockResolvedValue(pair('The zzzz offers loans.'));
+    await expect(lookup({ ...input, word: 'zzzz', ai: undefined }))
+      .rejects.toMatchObject({ code: 'config_required', status: 400 });
     expect(mock.fetch).not.toHaveBeenCalled();
   });
 
@@ -143,8 +161,12 @@ describe('公开原句与模型调用边界', () => {
       meaning: { zh: '银行', en: 'bank' }, usage: { zh: '本文指金融机构。', en: 'A financial institution.' },
     }];
     mock.pair.mockResolvedValue(record);
-    expect(await lookup({ ...input, ai: undefined })).toMatchObject({ source: 'lesson', entry: { word: 'bank', meaningZh: '银行' } });
-    await expect(lookup({ ...input, side: 'low', ai: undefined })).rejects.toMatchObject({ code: 'config_required' });
+    expect(await lookup({ ...input, ai: undefined })).toMatchObject({
+      source: 'lesson', entry: { word: 'bank', meaningZh: '银行', phoneticUk: expect.stringMatching(/^\/.*\/$/) },
+    });
+    expect(await lookup({ ...input, side: 'low', ai: undefined })).toMatchObject({
+      source: 'dictionary', entry: { word: 'bank', meaningZh: expect.stringContaining('银行') },
+    });
     expect(mock.fetch).not.toHaveBeenCalled();
   });
 
@@ -175,7 +197,8 @@ describe('公开原句与模型调用边界', () => {
   it('目录读取失败与缺少用户配置都不会调用模型', async () => {
     mock.pair.mockRejectedValueOnce(new Error('database down'));
     await expect(lookup(input)).rejects.toMatchObject({ code: 'unavailable' });
-    await expect(lookup({ ...input, ai: undefined })).rejects.toMatchObject({ code: 'config_required' });
+    mock.pair.mockResolvedValue(pair('The zzzz offers loans.'));
+    await expect(lookup({ ...input, word: 'zzzz', ai: undefined })).rejects.toMatchObject({ code: 'config_required' });
     expect(mock.fetch).not.toHaveBeenCalled();
   });
 });
@@ -246,7 +269,7 @@ describe('成功缓存与请求去重', () => {
   });
 });
 
-describe('供应商失败不产生伪释义', () => {
+describe('供应商失败时只回退有来源标记的基础词典', () => {
   it.each([
     ['错误词', () => completion(entry('loans'))],
     ['纯英文释义', () => completion(entry('bank', 'a financial institution'))],
@@ -257,9 +280,9 @@ describe('供应商失败不产生伪释义', () => {
     ['空白JSON', () => new Response(JSON.stringify({ choices: [{ finish_reason: 'stop', message: { content: '   ' } }] }))],
     ['无效JSON', () => new Response('{')],
     ['上游故障', () => new Response('', { status: 500 })],
-  ])('%s返回unavailable，单次请求不自动重试', async (_name, response) => {
+  ])('%s时回退基础词典，单次请求不自动重试', async (_name, response) => {
     mock.fetch.mockResolvedValueOnce(response());
-    await expect(lookup(input)).rejects.toMatchObject({ code: 'unavailable' });
+    expect(await lookup(input)).toMatchObject({ source: 'dictionary', entry: { word: 'bank' } });
     expect(mock.fetch).toHaveBeenCalledTimes(1);
     await lookup(input);
     expect(mock.fetch).toHaveBeenCalledTimes(2);
@@ -282,9 +305,9 @@ describe('供应商失败不产生伪释义', () => {
     await expect(lookup(input)).rejects.toMatchObject({ code: 'rate_limited', status: 429, retryAfter: 7 });
   });
 
-  it('网络异常返回unavailable', async () => {
+  it('网络异常时回退基础词典', async () => {
     mock.fetch.mockRejectedValueOnce(new Error('network failure'));
-    await expect(lookup(input)).rejects.toMatchObject({ code: 'unavailable' });
+    expect(await lookup(input)).toMatchObject({ source: 'dictionary', entry: { word: 'bank' } });
     expect(mock.fetch).toHaveBeenCalledTimes(1);
   });
 
@@ -294,7 +317,7 @@ describe('供应商失败不产生伪释义', () => {
       start(controller) { controller.enqueue(new Uint8Array(16 * 1024 + 1)); }, cancel,
     });
     mock.fetch.mockResolvedValueOnce(new Response(stream, { headers: declared ? { 'content-length': '16385' } : {} }));
-    await expect(lookup(input)).rejects.toMatchObject({ code: 'unavailable' });
+    expect(await lookup(input)).toMatchObject({ source: 'dictionary', entry: { word: 'bank' } });
     expect(cancel).toHaveBeenCalledTimes(1);
   });
 
@@ -304,7 +327,7 @@ describe('供应商失败不产生伪释义', () => {
       start(controller) { init.signal.addEventListener('abort', () => controller.error(new Error('aborted'))); },
     })));
     const result = lookup(input);
-    const assertion = expect(result).rejects.toMatchObject({ code: 'timeout', status: 504 });
+    const assertion = expect(result).resolves.toMatchObject({ source: 'dictionary', entry: { word: 'bank' } });
     await vi.advanceTimersByTimeAsync(12_000);
     await assertion;
     expect(mock.fetch).toHaveBeenCalledTimes(1);

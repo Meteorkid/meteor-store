@@ -1,8 +1,9 @@
 import { issueVocabularyReceipt } from '@/lib/ielts/vocabulary-receipt';
+import { lookupBasicDictionary } from '@/lib/ielts/basic-dictionary';
 import {
   normalizeLookupWord, sentenceContainsWord, type WordLookupResult,
 } from '@/lib/ielts/word-lookup';
-import { WordLookupError, requestMeaningCached } from '@/lib/ielts/word-lookup-service';
+import { WordLookupError, requestMeaningCached, shouldFallbackToBasicDictionary } from '@/lib/ielts/word-lookup-service';
 import { getDebateTranscript } from './catalog';
 import type { DebateTranscript } from './types';
 import { DebateWordLookupRequestSchema } from './word-lookup';
@@ -66,9 +67,16 @@ export async function lookupDebateWord(input: unknown): Promise<WordLookupResult
   const sentence = sentenceContainingWord(segment.en, request.word);
   if (!sentence) throw new WordLookupError('invalid');
 
-  const result = await requestMeaningCached(
-    JSON.stringify(['debate', request.word, sentence]), request.word, sentence, request.ai,
-  );
+  let result: WordLookupResult;
+  try {
+    result = await requestMeaningCached(
+      JSON.stringify(['debate', request.word, sentence]), request.word, sentence, request.ai,
+    );
+  } catch (error) {
+    const basic = shouldFallbackToBasicDictionary(error) ? lookupBasicDictionary(request.word) : null;
+    if (!basic) throw error;
+    result = { entry: basic, source: 'dictionary' };
+  }
   const signed = issueVocabularyReceipt({
     ...result.entry, source: result.source,
     sentence,

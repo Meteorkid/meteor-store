@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import { checkCustomEndpoint } from '@/lib/ai/endpoint-guard';
 import { getIeltsPair } from './catalog';
+import { lookupBasicDictionary } from './basic-dictionary';
 import { issueVocabularyReceipt } from './vocabulary-receipt';
 import {
   findLessonWordMeaning, normalizeLookupWord, sentenceContainsWord,
@@ -19,6 +20,12 @@ const errorStatus = {
   invalid: 400, not_found: 404, rate_limited: 429, unavailable: 503, timeout: 504,
   config_required: 400, auth: 401, provider_error: 400,
 } as const;
+
+/** 只有“配置缺失/上游临时不可用/超时”才回退内置词典；鉴权、限流与接口错误仍提示用户。 */
+export function shouldFallbackToBasicDictionary(error: unknown): boolean {
+  return error instanceof WordLookupError
+    && (error.code === 'config_required' || error.code === 'unavailable' || error.code === 'timeout');
+}
 
 export class WordLookupError extends Error {
   readonly status: number;
@@ -207,10 +214,22 @@ async function requestMeaning(
   }
 }
 
+function fillFromBasicDictionary(entry: WordMeaning): WordMeaning {
+  const basic = lookupBasicDictionary(entry.word);
+  if (!basic) return entry;
+  return {
+    ...entry,
+    ...(!entry.phoneticUk && basic.phoneticUk ? { phoneticUk: basic.phoneticUk } : {}),
+    ...(!entry.phoneticUs && basic.phoneticUs ? { phoneticUs: basic.phoneticUs } : {}),
+    ...(!entry.meaningZh2 && basic.meaningZh2 ? { meaningZh2: basic.meaningZh2 } : {}),
+    ...(!entry.definitionEn && basic.definitionEn ? { definitionEn: basic.definitionEn } : {}),
+  };
+}
+
 /**
  * 教学词卡只提供一条中文释义；补齐音标、第二语境义和英文定义时，
  * 把课内释义作为 reference 交给模型，保留原义为第一条。模型不可用时
- * 仍返回原词卡，查词不因增强字段失败。
+ * 仍返回原词卡的语境义，并用内置基础词典补齐音标等展示字段。
  */
 export async function requestLessonEnrichmentCached(
   key: string, word: string, sentence: string, base: WordMeaning,
@@ -232,7 +251,7 @@ export async function requestLessonEnrichmentCached(
       usageZh: base.usageZh,
     } };
   } catch {
-    return { source: 'lesson', entry: base };
+    return { source: 'lesson', entry: fillFromBasicDictionary(base) };
   }
 }
 
@@ -268,9 +287,17 @@ export async function lookupIeltsWord(input: WordLookupRequest): Promise<WordLoo
     }
   }
 
-  const meaning = await requestMeaningCached(
-    JSON.stringify(['writing', request.word, request.side, sentence]), request.word, sentence,
-    request.ai,
-  );
-  return addSaveReceipt(meaning);
+  try {
+    const meaning = await requestMeaningCached(
+      JSON.stringify(['writing', request.word, request.side, sentence]), request.word, sentence,
+      request.ai,
+    );
+    return addSaveReceipt(meaning);
+  } catch (error) {
+    // 模型未配置、不可用或超时：优先返回内置基础词典的常用义。
+    // 词表未收录或属于鉴权/限流/接口错误时，仍把原错误交给界面。
+    const basic = shouldFallbackToBasicDictionary(error) ? lookupBasicDictionary(request.word) : null;
+    if (basic) return addSaveReceipt({ entry: basic, source: 'dictionary' });
+    throw error;
+  }
 }

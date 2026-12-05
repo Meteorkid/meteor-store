@@ -33,8 +33,10 @@ const copy = {
     title: '词语释义', close: '关闭词语释义', loading: '正在查询当前句中的意思…', retry: '重试 / Retry',
     pronunciation: '发音', uk: '英', us: '美', lemma: '原形', partOfSpeech: '词性',
     meaning: '语境义', definition: '英文释义', usage: '用法',
-    lesson: '本文词汇', ai: 'AI 语境释义', speak: '朗读 / Listen', settings: '模型设置',
+    lesson: '本文词汇', dictionary: '基础词典', ai: 'AI 语境释义', speak: '朗读 / Listen', settings: '模型设置',
     openSettings: '配置自己的模型', fixSettings: '检查模型设置', completeWithKey: '配置自己的 API Key，补全音标和英文释义',
+    contextWithKey: '这是基础词典的常用义；配置自己的模型，可查看这个词在当前句中的语境义。',
+    contextUnavailable: '当前模型未返回结果，这是基础词典的常用义；检查模型设置后可查看当前句中的语境义。',
     incomplete: '模型未返回完整信息，打开模型设置',
     errors: {
       invalid: '这个词暂时无法查询，请重新点选正文中的英文词。',
@@ -56,8 +58,10 @@ const copy = {
     title: 'Word meaning', close: 'Close word meaning', loading: 'Looking up the meaning in this sentence…', retry: 'Retry',
     pronunciation: 'Pronunciation', uk: 'UK', us: 'US', lemma: 'Base form',
     partOfSpeech: 'Part of speech', meaning: 'Contextual meanings', definition: 'English definition', usage: 'Usage',
-    lesson: 'Lesson vocabulary', ai: 'AI contextual meaning', speak: 'Read aloud', settings: 'Model settings',
+    lesson: 'Lesson vocabulary', dictionary: 'Basic dictionary', ai: 'AI contextual meaning', speak: 'Read aloud', settings: 'Model settings',
     openSettings: 'Set up your own model', fixSettings: 'Check model settings', completeWithKey: 'Add your own API key to complete phonetics and the English definition',
+    contextWithKey: 'This is a general dictionary sense. Add your own model to see what it means in this sentence.',
+    contextUnavailable: 'The model returned no result. This is a general dictionary sense; check model settings for the meaning in this sentence.',
     incomplete: 'The model returned incomplete details. Open model settings.',
     errors: {
       invalid: 'This word cannot be looked up. Select an English word in the text again.',
@@ -317,6 +321,9 @@ export default function IeltsWordLookupPanel({ target, word, locale, anchor, onC
       </div>}
       {result && <>
         <span className={styles.source}>{text[result.source]}</span>
+        {result.source === 'dictionary' && <button type="button" className={styles.configHint} onClick={() => setSettingsOpen(true)}>
+          {aiConfig ? text.contextUnavailable : text.contextWithKey}
+        </button>}
         <dl className={styles.meaning}>
           {(result.entry.phoneticUk || result.entry.phoneticUs) && <div>
             <dt>{text.pronunciation}</dt>
