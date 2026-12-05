@@ -29,6 +29,7 @@ import { GET, POST } from '../route';
  */
 
 const session = { userId: 'admin-1', email: 'admin@example.com', emailVerified: true };
+const ai = { provider: 'deepseek' as const, model: 'deepseek-chat', apiKey: 'sk-admin-own-key' };
 const seed = {
   slug: 'task2-opinion-university-education',
   task: 'task2',
@@ -80,7 +81,6 @@ function request(method: 'GET' | 'POST', body?: unknown, headers: Record<string,
 
 beforeEach(() => {
   vi.resetAllMocks();
-  vi.stubEnv('DEEPSEEK_API_KEY', 'test-key');
   mocks.session.mockResolvedValue(session);
   mocks.isAdmin.mockReturnValue(true);
   mocks.rateLimit.mockResolvedValue({ limited: false });
@@ -160,7 +160,7 @@ describe('雅思对照后台接口的读取', () => {
 
 describe('雅思对照的生成', () => {
   it('生成成功写入草稿，排序排在数据库行与文件精选之后', async () => {
-    const response = await POST(request('POST', { action: 'generate', task: 'task2', topic: 'urban', category: 'opinion' }));
+    const response = await POST(request('POST', { action: 'generate', task: 'task2', topic: 'urban', category: 'opinion', ai }));
     expect(response.status).toBe(200);
     expect(response.headers.get('Cache-Control')).toBe('no-store');
     const body = await response.json();
@@ -169,6 +169,10 @@ describe('雅思对照的生成', () => {
       slug: generated.slug, task: 'task2', topic: 'urban', category: 'opinion',
       status: 'draft', source: 'generated', sortOrder: 140, inCurated: false,
     }));
+    expect(mocks.generate).toHaveBeenCalledWith(
+      { task: 'task2', topic: 'urban', category: 'opinion' },
+      ai,
+    );
     expect(mocks.upsert).toHaveBeenCalledWith(expect.objectContaining({
       slug: generated.slug, task: 'task2', topic: 'urban', category: 'opinion',
       status: 'draft', source: 'generated', sortOrder: 140, content: generated.content,
@@ -183,14 +187,14 @@ describe('雅思对照的生成', () => {
   it('文件精选也参与排序最大值，避免新草稿插到精选组中间', async () => {
     mocks.listRows.mockResolvedValue([]);
     mocks.validCurated.mockReturnValue([{ ...seed, sortOrder: 150 }]);
-    const response = await POST(request('POST', { action: 'generate', task: 'task2', topic: 'urban', category: 'opinion' }));
+    const response = await POST(request('POST', { action: 'generate', task: 'task2', topic: 'urban', category: 'opinion', ai }));
     expect(response.status).toBe(200);
     expect(mocks.upsert).toHaveBeenCalledWith(expect.objectContaining({ sortOrder: 160 }));
   });
 
   it('生成器抛错返回 502 与中文原因，不写库也不审计', async () => {
     mocks.generate.mockRejectedValue(new Error('雅思对照生成失败：DeepSeek 返回 429'));
-    const response = await POST(request('POST', { action: 'generate', task: 'task2', topic: 'urban', category: 'opinion' }));
+    const response = await POST(request('POST', { action: 'generate', task: 'task2', topic: 'urban', category: 'opinion', ai }));
     expect(response.status).toBe(502);
     expect(response.headers.get('Cache-Control')).toBe('no-store');
     const body = await response.json();
@@ -200,13 +204,12 @@ describe('雅思对照的生成', () => {
     expect(mocks.audit).not.toHaveBeenCalled();
   });
 
-  it('未配置生成密钥时返回 503 与可读消息，不调用生成器', async () => {
-    vi.stubEnv('DEEPSEEK_API_KEY', '');
+  it('没有用户配置时返回 503 与可读消息，不调用生成器', async () => {
     const response = await POST(request('POST', { action: 'generate', task: 'task2', topic: 'urban', category: 'opinion' }));
     expect(response.status).toBe(503);
     const body = await response.json();
     expect(body.errorCode).toBe('generate_unconfigured');
-    expect(body.error).toContain('未配置生成密钥');
+    expect(body.error).toContain('模型设置');
     expect(mocks.generate).not.toHaveBeenCalled();
     expect(mocks.audit).not.toHaveBeenCalled();
   });
@@ -300,7 +303,7 @@ describe('雅思对照后台接口的校验与限流', () => {
   it('限流命中时生成与管理动作都不执行', async () => {
     mocks.rateLimit.mockResolvedValue({ limited: true });
     const responses = await Promise.all([
-      POST(request('POST', { action: 'generate', task: 'task2', topic: 'urban', category: 'opinion' })),
+      POST(request('POST', { action: 'generate', task: 'task2', topic: 'urban', category: 'opinion', ai })),
       POST(request('POST', { action: 'publish', slug: seed.slug })),
     ]);
     expect(responses.map(response => response.status)).toEqual([429, 429]);
@@ -309,7 +312,7 @@ describe('雅思对照后台接口的校验与限流', () => {
   });
 
   it('生成按 5 次/分钟收紧，管理动作按 30 次/分钟，键带管理员与 IP', async () => {
-    await POST(request('POST', { action: 'generate', task: 'task2', topic: 'urban', category: 'opinion' }));
+    await POST(request('POST', { action: 'generate', task: 'task2', topic: 'urban', category: 'opinion', ai }));
     await POST(request('POST', { action: 'publish', slug: seed.slug }));
     expect(mocks.rateLimit.mock.calls.map(call => call[0])).toEqual([
       'admin-ielts:generate:admin-1:127.0.0.1',

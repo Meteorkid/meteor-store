@@ -6,12 +6,14 @@ import { logAdminAction } from '@/lib/admin-audit';
 import { assertMatchingOrigin } from '@/lib/csrf';
 import { getClientIp, rateLimit } from '@/lib/rate-limit';
 import { DailyEditionChannelSchema, DailyContentSchema, DailyDateSchema, dailyDate } from '@/lib/daily/types';
+import { WordLookupAiConfigSchema } from '@/lib/ielts/word-lookup-config';
 import { generateDailyEditions, listDailyEditions, retireDailyEdition, saveDailyEdition } from '@/lib/daily/service';
 
 const GenerateSchema = z.object({
   action: z.literal('generate'),
   date: DailyDateSchema,
   channel: DailyEditionChannelSchema.optional(),
+  ai: WordLookupAiConfigSchema.optional(),
 }).strict();
 
 function isTimeZone(value: string | undefined): boolean {
@@ -61,8 +63,8 @@ function privateJson(body: unknown, status = 200) {
   return NextResponse.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 }
 
-function failure(code: string, status: number) {
-  return privateJson({ error: code === 'not_found' ? 'Not found' : code, errorCode: code }, status);
+function failure(code: string, status: number, message?: string) {
+  return privateJson({ error: message ?? (code === 'not_found' ? 'Not found' : code), errorCode: code }, status);
 }
 
 /** 同时检查声明长度和实际流量，不能让省略 Content-Length 绕过上限。 */
@@ -117,8 +119,15 @@ export async function POST(request: NextRequest) {
   const parsed = GenerateSchema.safeParse(body.value);
   if (!parsed.success) return failure('invalid', 400);
   if (parsed.data.date !== dailyDate()) return failure('today_only', 400);
+  if (parsed.data.channel === 'english' && !parsed.data.ai) {
+    return failure('generate_unconfigured', 400, '请先在「模型设置」里配置自己的 API Key');
+  }
   try {
-    const editions = await generateDailyEditions(parsed.data.date, parsed.data.channel);
+    const { date, channel, ai } = parsed.data;
+    const editions = ai
+      ? await generateDailyEditions(date, channel, ai)
+      // 没有用户模型时只跑不需要模型的中文栏目，英语留给管理员配置后单独生成。
+      : await generateDailyEditions(date, channel, undefined, channel ? [] : ['english']);
     await logAdminAction(session, {
       action: 'daily.generate', targetType: 'daily-edition',
       detail: { date: parsed.data.date, channel: parsed.data.channel ?? 'all', results: editions.map(item => ({ id: item.id, status: item.status })) },

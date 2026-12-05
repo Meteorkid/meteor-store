@@ -21,10 +21,12 @@ export async function POST(request: NextRequest) {
   if (action !== 'generate' && action !== 'remind') return NextResponse.json({ error: 'Invalid action' }, { status: 400 });
   try {
     if (action === 'remind') return NextResponse.json({ success: true, ...await freezeDailyReminder() });
-    const editions = await generateDailyEditions(dailyDate());
+    // 英语栏目依赖用户自己的模型；cron 没有浏览器配置，跳过它，
+    // 由管理员在后台「模型设置」后手动生成。
+    const editions = await generateDailyEditions(dailyDate(), undefined, undefined, ['english']);
     revalidatePath('/[locale]/daily', 'page');
     // 插入唯一键冲突或不完整任务不能因为「没有 failed 行」就伪装成功。
-    const failed = DAILY_EDITION_CHANNEL_IDS.some(channel => {
+    const failed = DAILY_EDITION_CHANNEL_IDS.filter(channel => channel !== 'english').some(channel => {
       const edition = editions.find(row => row.channel === channel);
       return !edition || edition.status === 'failed' || (edition.status === 'draft' && !edition.automationPaused);
     });

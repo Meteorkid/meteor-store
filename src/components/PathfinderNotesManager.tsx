@@ -1,6 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import AiSettingsButton from '@/components/ai/AiSettingsButton';
+import { useAiConfig } from '@/components/ai/useAiConfig';
 
 /**
  * AI 动态解读的审核台。
@@ -48,7 +50,8 @@ export default function PathfinderNotesManager({
   candidates: Candidate[];
 }) {
   const [notes, setNotes] = useState<Note[]>([]);
-  const [enabled, setEnabled] = useState(true);
+  const { config: ai, loaded: aiLoaded, setConfig: setAi } = useAiConfig();
+  const canGenerate = aiLoaded && Boolean(ai);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [draftEdits, setDraftEdits] = useState<Record<string, Note>>({});
@@ -58,7 +61,6 @@ export default function PathfinderNotesManager({
       .then((response) => response.json())
       .then((data) => {
         setNotes(Array.isArray(data.notes) ? data.notes : []);
-        setEnabled(data.enabled !== false);
       })
       .catch(() => setError(zh ? '加载失败' : 'Failed to load'));
   }, [zh]);
@@ -101,7 +103,7 @@ export default function PathfinderNotesManager({
       const response = await fetch('/api/admin/pathfinder/notes', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'generate-batch', itemIds }),
+        body: JSON.stringify({ action: 'generate-batch', itemIds, ai }),
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
@@ -172,17 +174,20 @@ export default function PathfinderNotesManager({
       <h2 className="t-title-3">{zh ? 'AI 动态解读' : 'Editorial notes'}</h2>
       <p className="mt-2 max-w-3xl text-sm leading-6 text-white/60">
         {zh
-          ? '由 DeepSeek 依据条目自身的来源材料起草，必须逐条人工确认后才会出现在详情页。生成会产生 API 费用。'
-          : 'Drafted by DeepSeek from each item’s own source material. Nothing reaches the public page until a human approves it. Generation incurs API cost.'}
+          ? '由你自己配置的模型依据条目来源材料起草，必须逐条人工确认后才会出现在详情页。生成费用由你的服务商账户承担。'
+          : 'Drafted by the model you configure from each item’s own source material. Nothing reaches the public page until a human approves it. Generation is billed to your provider account.'}
       </p>
 
-      {!enabled && (
-        <p className="mt-4 rounded-xl border border-amber-400/25 bg-amber-500/10 px-4 py-3 text-sm text-amber-100">
-          {zh
-            ? '服务器未配置 DEEPSEEK_API_KEY，生成功能不可用；已有解读仍可审核与发布。'
-            : 'DEEPSEEK_API_KEY is not configured; generation is unavailable. Existing notes can still be reviewed.'}
-        </p>
-      )}
+      <div className="mt-4 flex flex-wrap items-center gap-3">
+        <AiSettingsButton locale={zh ? 'zh' : 'en'} config={ai} onChange={setAi} />
+        {aiLoaded && !ai && (
+          <p className="rounded-xl border border-amber-400/25 bg-amber-500/10 px-4 py-2 text-sm text-amber-100">
+            {zh
+              ? '请先配置自己的模型和 API Key；已有解读仍可审核与发布。'
+              : 'Configure your own model and API key first. Existing notes can still be reviewed.'}
+          </p>
+        )}
+      </div>
       {error && (
         <p className="mt-4 rounded-xl border border-red-400/25 bg-red-500/10 px-4 py-3 text-sm text-red-200">{error}</p>
       )}
@@ -192,7 +197,7 @@ export default function PathfinderNotesManager({
         {pendingCandidates.length > 1 && (
           <button
             type="button"
-            disabled={!enabled || busy !== null}
+            disabled={!canGenerate || busy !== null}
             onClick={() => generateBatch(pendingCandidates.slice(0, BATCH_SIZE).map((c) => c.id))}
             className="rounded-lg border border-violet-400/25 bg-violet-500/10 px-3 py-1.5 text-xs font-semibold text-violet-100 disabled:opacity-50"
           >
@@ -209,8 +214,8 @@ export default function PathfinderNotesManager({
             <span className="t-footnote text-white/60">{candidate.organization}</span>
             <button
               type="button"
-              disabled={!enabled || busy === candidate.id}
-              onClick={() => act(candidate.id, { action: 'generate' })}
+              disabled={!canGenerate || busy === candidate.id}
+              onClick={() => act(candidate.id, { action: 'generate', ai })}
               className="rounded-lg border border-violet-400/25 bg-violet-500/10 px-3 py-1.5 text-xs font-semibold text-violet-100 disabled:opacity-50"
             >
               {busy === candidate.id ? (zh ? '生成中…' : 'Generating…') : (zh ? '生成初稿' : 'Draft')}
@@ -306,8 +311,8 @@ export default function PathfinderNotesManager({
                 </button>
                 <button
                   type="button"
-                  disabled={!enabled || busy === note.itemId}
-                  onClick={() => act(note.itemId, { action: 'generate' })}
+                  disabled={!canGenerate || busy === note.itemId}
+                  onClick={() => act(note.itemId, { action: 'generate', ai })}
                   className="rounded-lg border border-white/10 px-4 py-2 text-xs font-semibold text-white/70 disabled:opacity-50"
                 >
                   {zh ? '重新生成' : 'Regenerate'}

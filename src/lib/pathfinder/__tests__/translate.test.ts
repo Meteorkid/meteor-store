@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { needsTranslation, parseTranslationResponse } from '../translate';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { needsTranslation, parseTranslationResponse, translateAll, translateBatch } from '../translate';
 
 describe('该不该翻', () => {
   it('英文要翻，中文不翻', () => {
@@ -37,5 +37,35 @@ describe('解析模型返回', () => {
     expect(parseTranslationResponse(null)).toEqual([]);
     expect(parseTranslationResponse(JSON.stringify({ items: [{ id: 'a' }] }))).toEqual([]);
     expect(parseTranslationResponse(JSON.stringify({ wrong: [] }))).toEqual([]);
+  });
+});
+
+describe('用户自带模型', () => {
+  afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
+
+  it('没有配置时不发请求，直接降级为英文原文', async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    const result = await translateAll([{ id: 'a', titleEn: 'Title', summaryEn: 'Summary' }]);
+    expect(result.size).toBe(0);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('使用请求里的用户 Key 和模型，不读站点环境变量', async () => {
+    vi.stubEnv('DEEPSEEK_API_KEY', 'site-owner-key-must-not-be-used');
+    const fetchMock = vi.fn().mockResolvedValue(Response.json({
+      choices: [{ message: { content: JSON.stringify({ items: [{ id: 'a', title: '标题', summary: '摘要' }] }) } }],
+    }));
+    vi.stubGlobal('fetch', fetchMock);
+    const ai = { provider: 'deepseek' as const, model: 'deepseek-chat', apiKey: 'sk-user-owned-key' };
+
+    const result = await translateBatch([{ id: 'a', titleEn: 'Title', summaryEn: 'Summary' }], ai);
+
+    expect(result.get('a')).toEqual({ id: 'a', titleZh: '标题', summaryZh: '摘要' });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const [url, request] = fetchMock.mock.calls[0];
+    expect(url).toBe('https://api.deepseek.com/chat/completions');
+    expect(request.headers.Authorization).toBe('Bearer sk-user-owned-key');
+    expect(JSON.parse(request.body).model).toBe('deepseek-chat');
   });
 });

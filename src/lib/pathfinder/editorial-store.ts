@@ -59,6 +59,7 @@ function toNote(row: typeof pathfinderItemNotes.$inferSelect): StoredEditorialNo
 export async function saveEditorialDraft(
   itemId: string,
   note: EditorialNote,
+  model = EDITORIAL_MODEL,
 ): Promise<{ saved: boolean; reason?: 'already-approved' }> {
   const normalized = normalizeEditorialNote(note);
   const now = new Date().toISOString();
@@ -69,7 +70,7 @@ export async function saveEditorialDraft(
     whyItMatters: normalized.whyItMatters,
     skills: JSON.stringify(normalized.skills),
     suggestedAction: normalized.suggestedAction,
-    model: EDITORIAL_MODEL,
+    model,
     promptVersion: EDITORIAL_PROMPT_VERSION,
     generatedAt: now,
     editedByHuman: false,

@@ -1,8 +1,10 @@
 import { z } from 'zod';
+import { AiRequestError, aiChatBody, fetchAiChat, requireAiConfig } from '@/lib/ai/chat';
+import type { WordLookupAiConfig } from '@/lib/ielts/word-lookup-config';
 import { IeltsPairContentSchema, IeltsLearningSchema, IeltsExpressionEditSchema, countWords, type IeltsFocus, type IeltsPairContent, type IeltsTask } from './types';
 
 /**
- * 用 DeepSeek 生成一组新的 5 分 / 8 分对照。
+ * 用用户自己配置的模型生成一组新的 5 分 / 8 分对照。
  *
  * 与每日英语同一条路子（同一个 endpoint、同一把 key、同样按字节数封顶），
  * 区别在于要求模型输出的是「同一篇作文的两个版本」，而且必须逐句对齐：
@@ -12,7 +14,6 @@ import { IeltsPairContentSchema, IeltsLearningSchema, IeltsExpressionEditSchema,
  * 生成出来的内容是草稿：后台点「发布」之后才会出现在公开页。
  */
 
-const DEEPSEEK_ENDPOINT = 'https://api.deepseek.com/chat/completions';
 const MAX_RESPONSE_BYTES = 256 * 1024;
 const ATTEMPTS = 3;
 
@@ -213,23 +214,36 @@ function buildSlug(request: IeltsGenerationRequest): string {
 }
 
 /** 两阶段生成共用一个截止时间，包含正文、笔记及重试，早于反向代理的 60 秒超时。 */
-async function requestModelJson(apiKey: string, system: string, input: string, signal: AbortSignal): Promise<unknown> {
-  const response = await fetch(DEEPSEEK_ENDPOINT, {
-    method: 'POST',
-    signal,
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-    body: JSON.stringify({
-      model: 'deepseek-chat', temperature: 0.8, max_tokens: 8000,
-      response_format: { type: 'json_object' },
-      messages: [{ role: 'system', content: system }, { role: 'user', content: input }],
-    }),
-  });
-  if (!response.ok) {
-    await response.body?.cancel();
-    throw new Error(`DeepSeek 返回 ${response.status}`);
-  }
+async function requestModelJson(
+  ai: WordLookupAiConfig,
+  system: string,
+  input: string,
+  signal: AbortSignal,
+): Promise<unknown> {
+  const response = await fetchAiChat(
+    ai,
+    aiChatBody(ai, [
+      { role: 'system', content: system },
+      { role: 'user', content: input },
+    ], { maxTokens: 8000, temperature: 0.8 }),
+    { signal },
+  );
   const completion = completionSchema.parse(await readCompletion(response));
   return parseModelJson(completion.choices[0].message.content);
+}
+
+function describeAiError(error: unknown): string {
+  if (error instanceof AiRequestError) {
+    return {
+      config_required: '未配置用户模型',
+      auth: 'API Key 无效或已过期',
+      rate_limited: '请求过于频繁',
+      provider_error: '模型名或接口不兼容',
+      unavailable: '模型服务暂时不可用',
+      timeout: '请求超时',
+    }[error.code];
+  }
+  return error instanceof Error ? error.message : String(error);
 }
 
 const LEARNING_PROMPT = `为给出的原创雅思对照写学习笔记与词汇卡，不能改写正文。
@@ -248,15 +262,17 @@ segmentIndex 是 segments 数组的零起始索引，不是段落号。词性准
   "vocabulary": [{"term":"exact phrase", "partOfSpeech":"noun phrase", "meaning":{"zh":"本篇释义","en":"Meaning"}, "usage":{"zh":"搭配与误用","en":"Usage"}, "collocations":["a natural collocation"], "example":{"en":"An original example sentence.","zh":"忠实的中文翻译。"}, "segmentIndex":0}]
 }`;
 
-export async function generateIeltsPair(request: IeltsGenerationRequest): Promise<IeltsGenerationResult> {
-  const apiKey = process.env.DEEPSEEK_API_KEY?.trim();
-  if (!apiKey) throw new Error('DEEPSEEK_API_KEY 未配置');
+export async function generateIeltsPair(
+  request: IeltsGenerationRequest,
+  ai?: WordLookupAiConfig,
+): Promise<IeltsGenerationResult> {
+  const config = requireAiConfig(ai);
   const signal = AbortSignal.timeout(50_000);
   let lastError = '';
   let essay: IeltsPairContent | undefined;
   for (let attempt = 0; attempt < ATTEMPTS; attempt += 1) {
     try {
-      const raw = await requestModelJson(apiKey, systemPrompt(request), attempt === 0
+      const raw = await requestModelJson(config, systemPrompt(request), attempt === 0
         ? '请生成这一组对照。'
         : `上次校验失败：${lastError.slice(0, 800)}。请核对逐句对齐、段落编号与词数。`, signal);
       const parsed = generatedSchema.parse(normalizeModelJson(raw));
@@ -268,7 +284,7 @@ export async function generateIeltsPair(request: IeltsGenerationRequest): Promis
       break;
     } catch (error) {
       if (signal.aborted) throw new Error('雅思对照生成超时，请稍后重试');
-      lastError = error instanceof Error ? error.message : String(error);
+      lastError = describeAiError(error);
     }
   }
   if (!essay) throw new Error(`雅思对照生成失败：${lastError}`);
@@ -281,12 +297,12 @@ export async function generateIeltsPair(request: IeltsGenerationRequest): Promis
         segments: essay.segments.map(({ paragraph, low, high }) => ({ paragraph, low, high })),
         ...(lastError ? { validationError: lastError.slice(0, 800) } : {}),
       });
-      const learning = IeltsLearningSchema.parse(await requestModelJson(apiKey, LEARNING_PROMPT, input, signal));
+      const learning = IeltsLearningSchema.parse(await requestModelJson(config, LEARNING_PROMPT, input, signal));
       const content = IeltsPairContentSchema.parse({ ...essay, learning });
       return { slug: buildSlug(request), content, wordCounts: assertWordCounts(request.task, content) };
     } catch (error) {
       if (signal.aborted) throw new Error('雅思学习笔记生成超时，请稍后重试');
-      lastError = error instanceof Error ? error.message : String(error);
+      lastError = describeAiError(error);
     }
   }
   throw new Error(`雅思学习笔记生成失败：${lastError}`);

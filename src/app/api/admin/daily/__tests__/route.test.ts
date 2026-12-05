@@ -117,10 +117,26 @@ describe('每日一新后台接口', () => {
     expect(response.status).toBe(200);
     expect(response.headers.get('Cache-Control')).toBe('no-store');
     expect((await response.json()).editions[0].status).toBe('failed');
-    expect(mocks.generate).toHaveBeenCalledWith(date, 'papers');
+    expect(mocks.generate).toHaveBeenCalledWith(date, 'papers', undefined, []);
     expect(mocks.audit).toHaveBeenCalledWith(session, expect.objectContaining({
       action: 'daily.generate', detail: { date, channel: 'papers', results: [{ id: failed.id, status: 'failed' }] },
     }));
+  });
+
+
+  it('英语栏目没有用户模型时直接拒绝，不写失败记录', async () => {
+    const response = await POST(request('POST', { action: 'generate', date, channel: 'english' }));
+    expect(response.status).toBe(400);
+    expect((await response.json()).errorCode).toBe('generate_unconfigured');
+    expect(mocks.generate).not.toHaveBeenCalled();
+  });
+
+  it('英语栏目带上用户模型后交给生成器', async () => {
+    const ai = { provider: 'deepseek', model: 'deepseek-flash', apiKey: 'sk-admin-own-key' };
+    mocks.generate.mockResolvedValue([edition]);
+    const response = await POST(request('POST', { action: 'generate', date, channel: 'english', ai }));
+    expect(response.status).toBe(200);
+    expect(mocks.generate).toHaveBeenCalledWith(date, 'english', ai);
   });
 
   it('拒绝畸形 JSON 和未知栏目', async () => {

@@ -1,4 +1,6 @@
 import { z } from 'zod';
+import { aiChatBody, fetchAiChat } from '@/lib/ai/chat';
+import type { WordLookupAiConfig } from '@/lib/ielts/word-lookup-config';
 
 /**
  * 条目标题与摘要的中文化。
@@ -17,15 +19,6 @@ import { z } from 'zod';
  * **失败一律降级为英文原文，不抛错**：翻译不了是「不好看」，抓取整批失败是
  * 「机会库空了」，后者严重得多。所以这里的任何异常都不能冒泡到同步流程。
  */
-
-const DEEPSEEK_ENDPOINT = 'https://api.deepseek.com/chat/completions';
-
-/**
- * 翻译用的模型。
- *
- * 与解读共用 flash 档：翻译是有确定答案的改写任务，更贵的档位不会更准。
- */
-export const TRANSLATION_MODEL = 'deepseek-v4-flash';
 
 /** 一次请求最多翻几条。太大容易触发输出截断，太小则请求数上去了。 */
 export const TRANSLATION_BATCH_SIZE = 10;
@@ -64,8 +57,12 @@ export interface TranslatedItem {
   summaryZh: string;
 }
 
-export function isTranslationEnabled(): boolean {
-  return Boolean(process.env.DEEPSEEK_API_KEY);
+/**
+ * 自动同步没有用户浏览器，拿不到 BYOK 配置，因此默认不做翻译。
+ * 保留这个函数是为了让同步流程显式跳过，而不是留下一段会读站点 Key 的旧代码。
+ */
+export function isTranslationEnabled(ai?: WordLookupAiConfig | null): boolean {
+  return Boolean(ai);
 }
 
 /**
@@ -107,38 +104,29 @@ export function parseTranslationResponse(content: string | null | undefined): Tr
  */
 export async function translateBatch(
   items: readonly TranslatableItem[],
+  ai?: WordLookupAiConfig,
 ): Promise<Map<string, TranslatedItem>> {
   const result = new Map<string, TranslatedItem>();
-  const apiKey = process.env.DEEPSEEK_API_KEY;
-  if (!apiKey || items.length === 0) return result;
+  if (!ai || items.length === 0) return result;
 
   try {
-    const response = await fetch(DEEPSEEK_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-      signal: AbortSignal.timeout(90_000),
-      body: JSON.stringify({
-        model: TRANSLATION_MODEL,
-        max_tokens: MAX_OUTPUT_TOKENS,
-        response_format: { type: 'json_object' },
-        // 与解读同理：翻译不需要推理，而思考 token 按输出计费
-        thinking: { type: 'disabled' },
-        messages: [
-          { role: 'system', content: SYSTEM_PROMPT },
-          {
-            role: 'user',
-            content: JSON.stringify({
-              items: items.map((item) => ({
-                id: item.id,
-                title: item.titleEn,
-                summary: item.summaryEn,
-              })),
-            }),
-          },
-        ],
-      }),
-    });
-    if (!response.ok) return result;
+    const response = await fetchAiChat(
+      ai,
+      aiChatBody(ai, [
+        { role: 'system', content: SYSTEM_PROMPT },
+        {
+          role: 'user',
+          content: JSON.stringify({
+            items: items.map((item) => ({
+              id: item.id,
+              title: item.titleEn,
+              summary: item.summaryEn,
+            })),
+          }),
+        },
+      ], { maxTokens: MAX_OUTPUT_TOKENS }),
+      { timeoutMs: 90_000 },
+    );
 
     const payload = await response.json() as {
       choices?: Array<{ message?: { content?: string } }>;
@@ -162,12 +150,14 @@ export async function translateBatch(
  */
 export async function translateAll(
   items: readonly TranslatableItem[],
+  ai?: WordLookupAiConfig,
   batchSize = TRANSLATION_BATCH_SIZE,
 ): Promise<Map<string, TranslatedItem>> {
   const merged = new Map<string, TranslatedItem>();
+  if (!ai) return merged;
   for (let index = 0; index < items.length; index += batchSize) {
     const batch = items.slice(index, index + batchSize);
-    for (const [id, value] of await translateBatch(batch)) merged.set(id, value);
+    for (const [id, value] of await translateBatch(batch, ai)) merged.set(id, value);
   }
   return merged;
 }

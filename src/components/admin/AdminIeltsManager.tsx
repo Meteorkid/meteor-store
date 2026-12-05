@@ -1,6 +1,8 @@
 'use client';
 
 import { useState, type FormEvent, type ReactNode } from 'react';
+import AiSettingsButton from '@/components/ai/AiSettingsButton';
+import { useAiConfig } from '@/components/ai/useAiConfig';
 import { Link } from '@/i18n/navigation';
 import { formatAdminTimestamp } from '@/lib/admin-date';
 import type { IeltsPairSource, IeltsPairStatus, IeltsTask } from '@/lib/ielts/types';
@@ -128,6 +130,8 @@ export default function AdminIeltsManager({ initialRows, initialPairs, locale }:
   const t = (zh: string, english: string) => (en ? english : zh);
   const [rows, setRows] = useState(initialRows);
   const [pairs, setPairs] = useState(initialPairs);
+  const { config: ai, loaded: aiLoaded, setConfig: setAi } = useAiConfig();
+  const canGenerate = aiLoaded && Boolean(ai);
   const [task, setTask] = useState<IeltsTask>('task2');
   const [topic, setTopic] = useState('');
   const [category, setCategory] = useState('');
@@ -164,7 +168,7 @@ export default function AdminIeltsManager({ initialRows, initialPairs, locale }:
       rate_limited: t('操作过于频繁，请稍后重试。', 'Too many requests. Try again shortly.'),
       invalid: t('请求不完整或格式不对，请检查后重试。', 'The request is incomplete or malformed.'),
       too_large: t('请求体过大。', 'The request body is too large.'),
-      generate_unconfigured: t('未配置生成密钥（DEEPSEEK_API_KEY），无法生成对照。', 'DEEPSEEK_API_KEY is not configured, so generation is unavailable.'),
+      generate_unconfigured: t('请先在「模型设置」里配置自己的 API Key。', 'Configure your own API key in Model settings first.'),
       load_failed: t('读取失败，请刷新页面重试。', 'Loading failed. Refresh the page and retry.'),
     } as Record<string, string>)[result.code] ?? t('操作失败，请稍后重试。', 'The request failed. Try again later.');
   }
@@ -193,10 +197,14 @@ export default function AdminIeltsManager({ initialRows, initialPairs, locale }:
       setError(t('请先填写主题和题型分类。', 'Fill in the topic and category first.'));
       return;
     }
+    if (!ai) {
+      setError(t('请先在「模型设置」里配置自己的模型和 API Key。', 'Configure your own model and API key in Model settings first.'));
+      return;
+    }
     setGenerating(true);
     setError('');
     setNotice('');
-    const result = await postAction({ action: 'generate', task, topic: trimmedTopic, category: trimmedCategory });
+    const result = await postAction({ action: 'generate', task, topic: trimmedTopic, category: trimmedCategory, ai });
     if (result.ok && result.data.row) {
       const row = result.data.row;
       // 新草稿直接插到列表顶部；其余字段以服务端返回为准
@@ -282,11 +290,21 @@ export default function AdminIeltsManager({ initialRows, initialPairs, locale }:
   return (
     <div className="space-y-6">
       <form onSubmit={generate} className={panelClass}>
-        <h2 className="t-title-3">{t('生成新对照', 'Generate a new pair')}</h2>
-        <p className="mt-2 text-sm text-white/60">
-          {t('生成的对照先保存为草稿，检查无误后点「发布」才公开。生成会调用模型，失败时给出具体原因。',
-            'Generated pairs are saved as drafts; publish them after checking. Generation calls the model and reports the reason on failure.')}
-        </p>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 className="t-title-3">{t('生成新对照', 'Generate a new pair')}</h2>
+            <p className="mt-2 text-sm text-white/60">
+              {t('生成的对照先保存为草稿，检查无误后点「发布」才公开。生成使用你自己配置的模型，费用由你的服务商账户承担。',
+                'Generated pairs are saved as drafts; publish them after checking. Generation uses your own model and is billed to your provider account.')}
+            </p>
+          </div>
+          <AiSettingsButton locale={locale} config={ai} onChange={setAi} />
+        </div>
+        {aiLoaded && !ai && (
+          <p className="mt-3 rounded-lg border border-amber-400/25 bg-amber-500/10 px-3 py-2 text-sm text-amber-100">
+            {t('请先配置自己的模型和 API Key，再生成对照。', 'Configure your own model and API key before generating a pair.')}
+          </p>
+        )}
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
           <label className="block space-y-1.5 text-sm text-white/70">
             <span>{t('题型', 'Task')}</span>
@@ -304,7 +322,7 @@ export default function AdminIeltsManager({ initialRows, initialPairs, locale }:
           </label>
         </div>
         <div className="mt-4 flex flex-wrap items-center gap-3">
-          <button type="submit" className={primaryButton} disabled={busy}>
+          <button type="submit" className={primaryButton} disabled={busy || !canGenerate}>
             {generating ? t('生成中…', 'Generating…') : t('生成新对照', 'Generate pair')}
           </button>
           <span className="t-footnote text-white/45">{t('正在生成正文、学习笔记与生词表，通常需要几十秒，请勿重复点击。', 'Generating essays, study notes and vocabulary usually takes several dozen seconds; please do not click twice.')}</span>

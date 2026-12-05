@@ -1,5 +1,8 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { generateDailyEnglish } from '../english-generator';
+
+const ai = { provider: 'deepseek' as const, model: 'deepseek-v4-flash', apiKey: 'test-key-not-a-secret' };
+const generate = (date = '2026-10-15', titles: string[] = []) => generateDailyEnglish(date, titles, ai);
 
 function lesson() {
   return {
@@ -26,9 +29,6 @@ function completion(content: unknown = lesson(), finishReason = 'stop') {
   return Response.json({ choices: [{ message: { content: JSON.stringify(content) }, finish_reason: finishReason }] });
 }
 
-beforeEach(() => {
-  vi.stubEnv('DEEPSEEK_API_KEY', 'test-key-not-a-secret');
-});
 
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -42,7 +42,7 @@ describe('每日英语生成', () => {
     vi.stubGlobal('fetch', fetchMock);
     const timeoutSpy = vi.spyOn(AbortSignal, 'timeout');
 
-    const result = await generateDailyEnglish('2026-10-15', ['向老师请求反馈', '第一次实习面试']);
+    const result = await generate('2026-10-15', ['向老师请求反馈', '第一次实习面试']);
 
     expect(result).toEqual({ ...lesson(), sourceKey: 'english:generated:2026-10-15' });
     expect(fetchMock).toHaveBeenCalledTimes(1);
@@ -104,21 +104,20 @@ describe('每日英语生成', () => {
     }],
   ])('拒绝不完整或不符合约束的课程：%s', async (_label, invalid) => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(completion(invalid())));
-    await expect(generateDailyEnglish('2026-10-15')).rejects.toThrow('英语课程结构无效');
+    await expect(generate('2026-10-15')).rejects.toThrow('英语课程结构无效');
   });
 
   it.each(['2026-02-30', '2026-13-01', '2026-1-15', 'not-a-date'])('非法日期 %s 不发出请求', async date => {
     const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
-    await expect(generateDailyEnglish(date)).rejects.toThrow('无效的课程日期');
+    await expect(generate(date)).rejects.toThrow('无效的课程日期');
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it.each([undefined, '', '  '])('未配置密钥时失败，不发出请求', async key => {
-    vi.stubEnv('DEEPSEEK_API_KEY', key);
+  it('没有用户配置时失败，不发出请求', async () => {
     const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
-    await expect(generateDailyEnglish('2026-10-15')).rejects.toThrow('DEEPSEEK_API_KEY 未配置');
+    await expect(generateDailyEnglish('2026-10-15')).rejects.toThrow('未配置用户模型');
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -126,18 +125,18 @@ describe('每日英语生成', () => {
     const response = new Response('do-not-leak-server-body test-key-not-a-secret', { status: 429 });
     const textSpy = vi.spyOn(response, 'text');
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response));
-    await expect(generateDailyEnglish('2026-10-15')).rejects.toThrow(/^英语生成服务返回 429$/);
+    await expect(generate('2026-10-15')).rejects.toThrow(/^英语生成服务返回 429$/);
     expect(textSpy).not.toHaveBeenCalled();
   });
 
   it('网络失败和超时不泄露底层错误正文', async () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('request failed with test-key-not-a-secret')));
-    await expect(generateDailyEnglish('2026-10-15')).rejects.toThrow(/^英语生成请求失败或超时$/);
+    await expect(generate('2026-10-15')).rejects.toThrow(/^英语生成请求失败或超时$/);
   });
 
   it.each(['length', 'content_filter', 'tool_calls'])('拒绝未完整完成的返回：%s', async reason => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(completion(lesson(), reason)));
-    await expect(generateDailyEnglish('2026-10-15')).rejects.toThrow('英语生成响应不完整或已截断');
+    await expect(generate('2026-10-15')).rejects.toThrow('英语生成响应不完整或已截断');
   });
 
   it.each([
@@ -146,7 +145,7 @@ describe('每日英语生成', () => {
     { choices: [{ message: { content: JSON.stringify(lesson()) } }] },
   ])('拒绝缺失或空的模型响应', async payload => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json(payload)));
-    await expect(generateDailyEnglish('2026-10-15')).rejects.toThrow('英语生成响应不完整或已截断');
+    await expect(generate('2026-10-15')).rejects.toThrow('英语生成响应不完整或已截断');
   });
 
   it.each([
@@ -154,7 +153,7 @@ describe('每日英语生成', () => {
     () => Response.json({ choices: [{ message: { content: '{"title": "truncated' }, finish_reason: 'stop' }] }),
   ])('JSON 被截断时不返回部分课程或回显内容', async response => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response()));
-    await expect(generateDailyEnglish('2026-10-15')).rejects.toThrow(/^英语生成返回非 JSON 内容$/);
+    await expect(generate('2026-10-15')).rejects.toThrow(/^英语生成返回非 JSON 内容$/);
   });
 
   it('无 Content-Length 时仍限制响应体，超过 64 KiB 停止读取', async () => {
@@ -169,7 +168,7 @@ describe('每日英语生成', () => {
       cancel() { cancelled = true; },
     });
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(body)));
-    await expect(generateDailyEnglish('2026-10-15')).rejects.toThrow('英语生成响应过大');
+    await expect(generate('2026-10-15')).rejects.toThrow('英语生成响应过大');
     expect(cancelled).toBe(true);
     expect(chunksRead).toBeLessThanOrEqual(3);
   });
@@ -177,12 +176,12 @@ describe('每日英语生成', () => {
   it('服务器声明的响应体超限时直接拒绝', async () => {
     const response = new Response('ignored', { headers: { 'content-length': '65537' } });
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response));
-    await expect(generateDailyEnglish('2026-10-15')).rejects.toThrow('英语生成响应过大');
+    await expect(generate('2026-10-15')).rejects.toThrow('英语生成响应过大');
   });
 
   it('完整课程的标题与近期标题相同时交由上层重试', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(completion()));
-    await expect(generateDailyEnglish('2026-10-15', [' 和室友商量安静时间 '])).rejects.toThrow('英语课程标题与近期内容重复');
+    await expect(generate('2026-10-15', [' 和室友商量安静时间 '])).rejects.toThrow('英语课程标题与近期内容重复');
   });
 
   it('课程错误最多报告五个字段路径及类别，不泄露输入值、未知键名或密钥', async () => {
@@ -195,7 +194,7 @@ describe('每日英语生成', () => {
       'private-model-key-test-key-not-a-secret': 'do-not-leak',
     };
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(completion(payload)));
-    const error = await generateDailyEnglish('2026-10-15').catch(error => error as Error);
+    const error = await generate('2026-10-15').catch(error => error as Error);
     expect(error).toBeInstanceOf(Error);
     if (!(error instanceof Error)) throw new Error('Expected validation failure');
     expect(error.message).toMatch(/^英语课程结构无效，请重试：/);

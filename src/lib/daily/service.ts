@@ -1,6 +1,8 @@
 import { and, eq, gte, inArray, isNotNull, lt, lte, or, sql } from 'drizzle-orm';
 import { db } from '@/lib/db';
 import { dailyEditions, dailyPreferences, dailyReminders } from '@/lib/db/schema';
+import { AiRequestError } from '@/lib/ai/chat';
+import type { WordLookupAiConfig } from '@/lib/ielts/word-lookup-config';
 import { loadDailyContent } from './content';
 import { filterAvailableDailyOpportunities } from './opportunities';
 import {
@@ -159,16 +161,23 @@ export async function retireDailyEdition(id: string, expectedUpdatedAt: string):
 }
 
 /** 采集只生成今天的内容，历史修订走管理员编辑，不将今天的来源倒填成旧刊。 */
-export async function generateDailyEditions(date: string, channel?: DailyEditionChannelId): Promise<DailyEdition[]> {
+export async function generateDailyEditions(
+  date: string,
+  channel?: DailyEditionChannelId,
+  ai?: WordLookupAiConfig,
+  skipChannels: readonly DailyEditionChannelId[] = [],
+): Promise<DailyEdition[]> {
   DailyDateSchema.parse(date);
   if (date !== dailyDate()) throw new Error('Only today can be generated');
   if (channel) DailyEditionChannelSchema.parse(channel);
+  const skip = new Set(skipChannels);
   const existing = await listDailyEditions(date);
   const sourceRows = await db.select({ sourceKey: dailyEditions.sourceKey }).from(dailyEditions);
   const recentRows = await db.select({ content: dailyEditions.content, title: dailyEditions.title }).from(dailyEditions)
     .where(gte(dailyEditions.date, shiftDailyDate(date, -30)));
   const sourceKeys = sourceRows.flatMap(row => row.sourceKey ? [row.sourceKey] : []);
   for (const id of channel ? [channel] : DAILY_EDITION_CHANNEL_IDS) {
+    if (skip.has(id)) continue;
     const previous = existing.find(row => row.channel === id);
     if (previous && (previous.status === 'published' || previous.automationPaused
       || (previous.status === 'draft' && !previous.sourceKey))) continue;
@@ -179,9 +188,14 @@ export async function generateDailyEditions(date: string, channel?: DailyEdition
     let values: Omit<typeof dailyEditions.$inferInsert, 'id' | 'date' | 'channel' | 'createdAt'>;
     try {
       // 旧的机器草稿原样校验、发布；人工接管的记录由独立标记保护，不能自动复活。
+      const recentEnglishTitles = recentRows
+        .filter(row => row.content?.kind === 'english')
+        .map(row => row.title);
       const result = previous?.status === 'draft'
         ? previous
-        : await loadDailyContent(id, date, usedKeys, recentRows.filter(row => row.content?.kind === 'english').map(row => row.title));
+        : ai
+          ? await loadDailyContent(id, date, usedKeys, recentEnglishTitles, ai)
+          : await loadDailyContent(id, date, usedKeys, recentEnglishTitles);
       const content = result.content ? validatePublication(id, result.title, result.summary, result.content) : null;
       if (result.status !== 'empty' && !content) throw new Error('Generated content missing');
       // 发布时间取采集完成时刻，跨过 09:30 的慢请求不能倒填进晨间提醒。
@@ -189,11 +203,15 @@ export async function generateDailyEditions(date: string, channel?: DailyEdition
       values = { title: result.title, summary: result.summary, content, status: content ? 'published' : 'empty',
         sourceKey: result.sourceKey ?? null, error: null, updatedAt: now,
         automationPaused: false, publishedAt: content ? now : null };
-    } catch {
+    } catch (error) {
       now = revisionAfter(previous?.updatedAt);
       // 不把上游错误原文（可能含请求信息）写入公开或管理页面。
+      // 未配置用户模型是预期状态，单独标记，后台可以提示去配置而不是报「来源故障」。
+      const errorCode = error instanceof AiRequestError && error.code === 'config_required'
+        ? 'config_required'
+        : 'content_unavailable';
       values = { title: '', summary: '', content: null, status: 'failed', sourceKey: null,
-        error: 'content_unavailable', publishedAt: null, updatedAt: now };
+        error: errorCode, publishedAt: null, updatedAt: now };
     }
     if (dailyDate() !== date) throw new Error('Daily generation crossed midnight');
     if (previous) {

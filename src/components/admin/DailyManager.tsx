@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { useLocale } from 'next-intl';
 import mobile from './AdminMobile.module.css';
+import AiSettingsButton from '@/components/ai/AiSettingsButton';
+import { useAiConfig } from '@/components/ai/useAiConfig';
 import { useAdminEditorFocus } from './useAdminEditorFocus';
 import { DailyContentSchema, dailyEditionChannels, dailyDate, type DailyEditionChannelId, type DailyContent, type DailyEdition, type DailyLinkItem, type EnglishContent } from '@/lib/daily/types';
 
@@ -65,6 +67,7 @@ export default function DailyManager({ initialDate, initialEditions }: { initial
   const [date, setDate] = useState(initialDate);
   const [dateInput, setDateInput] = useState(initialDate);
   const [editions, setEditions] = useState(initialEditions);
+  const { config: ai, loaded: aiLoaded, setConfig: setAi } = useAiConfig();
   const [editor, setEditor] = useState<Editor | null>(null);
   const { editorRef, listRef } = useAdminEditorFocus<HTMLDivElement>(editor !== null, editor?.channel);
   const [baseline, setBaseline] = useState('');
@@ -88,6 +91,8 @@ export default function DailyManager({ initialDate, initialEditions }: { initial
     rate_limited: t('操作过于频繁，请稍后重试。', 'Too many requests. Try again shortly.'),
     not_found: t('登录状态或管理权限已失效，请重新登录。', 'Your administrator session has expired. Sign in again.'),
     origin: t('请求来源校验失败，请从本站重新打开后台。', 'Request origin check failed. Reopen the admin page on this site.'),
+    generate_unconfigured: t('请先在「模型设置」里配置自己的 API Key。', 'Configure your own API key in Model settings first.'),
+    config_required: t('请先在「模型设置」里配置自己的 API Key。', 'Configure your own API key in Model settings first.'),
   }[code] ?? t('操作失败，请稍后重试。未保存的内容仍保留在表单中。', 'The request failed. Please retry; unsaved content remains in the form.'));
 
   async function request(method: 'POST' | 'PATCH', body: unknown): Promise<{ editions?: DailyEdition[]; edition?: DailyEdition }> {
@@ -112,15 +117,21 @@ export default function DailyManager({ initialDate, initialEditions }: { initial
   }
 
   async function generate(channel?: DailyEditionChannelId) {
+    if (channel === 'english' && !ai) {
+      setError(errorMessage('generate_unconfigured'));
+      return;
+    }
     setBusy(true); setError(''); setNotice('');
     try {
-      const data = await request('POST', { action: 'generate', date, channel });
+      const data = await request('POST', { action: 'generate', date, channel, ...(ai ? { ai } : {}) });
       if (data.editions) {
         const updates = new Map(data.editions.map(item => [item.channel, item]));
         setEditions(current => [...current.filter(item => !updates.has(item.channel)), ...updates.values()]);
         setNotice(data.editions.some(item => item.status === 'failed')
           ? t('部分栏目采集失败，请查看状态后重试。', 'Some channels failed. Check their status before retrying.')
-          : t('已自动更新并发布通过校验的内容，失败栏目将定时重试。', 'Validated content is published automatically. Failed channels will be retried.'));
+          : !ai && !channel
+            ? t('已生成不需要模型的栏目；英语栏目配置自己的模型后可单独生成。', 'Channels that do not need a model were generated. Configure your own model to generate the English lesson separately.')
+            : t('已自动更新并发布通过校验的内容，失败栏目将定时重试。', 'Validated content is published automatically. Failed channels will be retried.'));
       }
     } catch (failure) { setError(errorMessage(failure instanceof Error ? failure.message : 'failed')); }
     finally { setBusy(false); }
@@ -205,9 +216,17 @@ export default function DailyManager({ initialDate, initialEditions }: { initial
           <label className="space-y-1 text-sm text-white/70"><span className="block">{t('期刊日期 · 北京时间', 'Edition date · Beijing time')}</span><input type="date" required value={dateInput} disabled={busy || pending !== null} onChange={event => setDateInput(event.target.value)} className={inputClass} /></label>
           <button className={buttonClass} disabled={busy || pending !== null}>{t('载入', 'Load')}</button>
         </form>
-        <button className={buttonClass} type="button" disabled={busy || pending !== null || date !== dailyDate() || dateInput !== date} onClick={() => generate()}>{busy ? t('处理中…', 'Working…') : t('生成当天内容', 'Generate editions')}</button>
+        <div className="flex flex-wrap items-center gap-2">
+          <AiSettingsButton locale={en ? 'en' : 'zh'} config={ai} onChange={setAi} />
+          <button className={buttonClass} type="button" disabled={busy || pending !== null || date !== dailyDate() || dateInput !== date} onClick={() => generate()}>{busy ? t('处理中…', 'Working…') : t('生成当天内容', 'Generate editions')}</button>
+        </div>
       </div>
-      <p className="text-sm text-white/60">{t('栏目每天自动采集并发布。人工编辑或下架会暂停该期的自动更新；未确认的活动时间保持待定。', 'Channels are collected and published automatically. Editing or unpublishing pauses automation for that edition. Unconfirmed event times stay unspecified.')}</p>
+      <p className="text-sm text-white/60">{t('栏目每天自动采集并发布；英语栏目使用你自己配置的模型，未配置时不会自动生成。人工编辑或下架会暂停该期的自动更新。', 'Channels are collected and published automatically; the English lesson uses your own model and is skipped until one is configured. Editing or unpublishing pauses automation for that edition.')}</p>
+      {aiLoaded && !ai && (
+        <p className="rounded-lg border border-amber-400/25 bg-amber-500/10 px-3 py-2 text-sm text-amber-100">
+          {t('英语栏目需要先配置自己的模型和 API Key；其余栏目不受影响。', 'The English lesson needs your own model and API key; other channels are unaffected.')}
+        </p>
+      )}
       {dateInput !== date && <p className="text-sm text-white/70">{t('日期已更改，请先载入。下方仍为', 'Date changed. Load it first; the editions below are still for')} {date}。</p>}
       {date !== dailyDate() && <p className="text-sm text-white/60">{t('仅今天支持自动生成，历史和未来期刊可手工编辑。', 'Automatic generation is available only for today. Edit past and future editions manually.')}</p>}
       {!editor && error && <p role="alert" className="rounded-lg border border-red-400/30 p-3 text-sm text-red-200">{error}</p>}
@@ -225,10 +244,10 @@ export default function DailyManager({ initialDate, initialEditions }: { initial
           return <section key={channel.id} className={panelClass}>
             <h2 className="t-title-4">{en ? channel.en : channel.zh}</h2>
             <p className="mt-2 text-sm text-white/70">{date} · {edition ? statuses[edition.status] : t('尚未准备', 'Not prepared')}</p>
-            {edition?.error && <p className="mt-2 break-words text-xs text-red-200">{edition.error === 'content_unavailable' ? t('来源暂时不可用，请稍后重试。', 'The source is temporarily unavailable. Retry later.') : edition.error}</p>}
+            {edition?.error && <p className="mt-2 break-words text-xs text-red-200">{edition.error === 'content_unavailable' ? t('来源暂时不可用，请稍后重试。', 'The source is temporarily unavailable. Retry later.') : edition.error === 'config_required' ? t('需要先配置自己的模型。', 'Configure your own model first.') : edition.error}</p>}
             <div className="mt-4 flex flex-wrap gap-2">
               <button type="button" className={buttonClass} disabled={busy || pending !== null} onClick={() => edit(channel.id)}>{edition?.content ? t('编辑 / 预览', 'Edit / preview') : t('录入内容', 'Create content')}</button>
-              {channel.id !== 'events' && (!edition || edition.status === 'failed' || edition.status === 'empty') && <button type="button" className={buttonClass} disabled={busy || pending !== null || date !== dailyDate() || dateInput !== date} onClick={() => generate(channel.id)}>{edition ? t('重试', 'Retry') : t('生成', 'Generate')}</button>}
+              {channel.id !== 'events' && (!edition || edition.status === 'failed' || edition.status === 'empty') && <button type="button" className={buttonClass} disabled={busy || pending !== null || date !== dailyDate() || dateInput !== date || (channel.id === 'english' && !ai)} onClick={() => generate(channel.id)}>{edition ? t('重试', 'Retry') : t('生成', 'Generate')}</button>}
               {edition?.status === 'published' && <button type="button" className={buttonClass} disabled={busy || pending !== null} onClick={() => setRetiringId(edition.id)}>{t('下架', 'Unpublish')}</button>}
             </div>
             {edition?.status === 'published' && retiringId === edition.id && <div className="mt-4 border-t border-amber-300/30 pt-4" role="alert">

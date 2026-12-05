@@ -1,10 +1,10 @@
 import crypto from 'crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { listCatalogItems } from '@/lib/pathfinder/catalog';
+import { WordLookupAiConfigSchema } from '@/lib/ielts/word-lookup-config';
 import {
   canGenerateEditorialNote,
   generateEditorialNote,
-  isEditorialEnabled,
 } from '@/lib/pathfinder/editorial';
 import { listEditorialNotes, saveEditorialDraft } from '@/lib/pathfinder/editorial-store';
 import { getClientIp, rateLimit } from '@/lib/rate-limit';
@@ -43,13 +43,19 @@ export async function POST(request: NextRequest) {
   });
   if (limited) return NextResponse.json({ error: '请求过于频繁' }, { status: 429 });
 
-  if (!isEditorialEnabled()) {
-    return NextResponse.json({ error: 'DEEPSEEK_API_KEY 未配置' }, { status: 503 });
+  const body = await request.json().catch(() => ({})) as { limit?: unknown; ai?: unknown } | null;
+  const ai = WordLookupAiConfigSchema.safeParse(body?.ai);
+  if (!ai.success) {
+    // 定时任务没有浏览器，拿不到用户自己的 Key。没有配置时直接跳过，
+    // 绝不再读站点 DEEPSEEK_API_KEY 替所有人付钱。
+    return NextResponse.json({
+      generated: 0, failed: 0, remaining: null, skipped: 'config_required',
+      message: '定时任务未配置用户模型；请在后台使用「模型设置」手动生成',
+    });
   }
 
-  const body = await request.json().catch(() => ({}));
   // 单次上限：请求要在函数超时前返回，而每条大约几秒
-  const limit = Math.min(30, Math.max(1, Number((body as { limit?: unknown }).limit) || 10));
+  const limit = Math.min(30, Math.max(1, Number(body?.limit) || 10));
 
   const [items, notes] = await Promise.all([
     listCatalogItems({ type: 'ai-update' }),
@@ -69,8 +75,8 @@ export async function POST(request: NextRequest) {
   // 串行：并发打同一个供应商容易触发限流，一旦限流整批都白花钱
   for (const item of pending) {
     try {
-      const note = await generateEditorialNote(item);
-      const result = await saveEditorialDraft(item.id, note);
+      const note = await generateEditorialNote(item, ai.data);
+      const result = await saveEditorialDraft(item.id, note, ai.data.model);
       if (result.saved) generated += 1;
       else failed += 1;
     } catch (error) {

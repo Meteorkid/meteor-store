@@ -1,12 +1,11 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   buildEditorialPrompt,
   EDITORIAL_MODEL,
   editorialNoteSchema,
   generateEditorialNote,
-  isEditorialEnabled,
   normalizeEditorialNote,
   parseEditorialResponse,
   canGenerateEditorialNote,
@@ -58,7 +57,7 @@ describe('解读只能由人工确认后公开', () => {
 
   it('重新生成不会覆盖已确认的解读', () => {
     const fn = storeSource.slice(storeSource.indexOf('export async function saveEditorialDraft'));
-    expect(fn.slice(0, 900)).toMatch(/where: eq\(pathfinderItemNotes\.status, 'draft'\)/);
+    expect(fn.slice(0, 1200)).toMatch(/where: eq\(pathfinderItemNotes\.status, 'draft'\)/);
   });
 });
 
@@ -166,21 +165,40 @@ describe('输出收紧', () => {
   });
 });
 
-describe('未配置密钥时的行为', () => {
-  it('isEditorialEnabled 反映 DEEPSEEK_API_KEY 是否存在', () => {
-    const original = process.env.DEEPSEEK_API_KEY;
-    try {
-      delete process.env.DEEPSEEK_API_KEY;
-      expect(isEditorialEnabled()).toBe(false);
-      process.env.DEEPSEEK_API_KEY = 'sk-test';
-      expect(isEditorialEnabled()).toBe(true);
-    } finally {
-      if (original === undefined) delete process.env.DEEPSEEK_API_KEY;
-      else process.env.DEEPSEEK_API_KEY = original;
-    }
+describe('用户自带模型', () => {
+  afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
+
+  it('没有请求级配置时拒绝生成，不读站点 Key', async () => {
+    await expect(generateEditorialNote(aiUpdate())).rejects.toThrow('未配置用户模型');
   });
 
-  it('模型 id 固定写进记录，便于日后判断哪批解读该重做', () => {
+  it('使用请求里的用户 Key 和模型，不使用站点环境变量', async () => {
+    vi.stubEnv('DEEPSEEK_API_KEY', 'site-owner-key-must-not-be-used');
+    const fetchMock = vi.fn().mockResolvedValue(Response.json({
+      choices: [{
+        message: {
+          content: JSON.stringify({
+            whatHappened: 'Google 发布了一个新模型。',
+            whyItMatters: '做项目的学生可以评估它是否适合现有任务。',
+            skills: ['PyTorch'],
+            suggestedAction: '本周读一遍官方文档。',
+          }),
+        },
+      }],
+    }));
+    vi.stubGlobal('fetch', fetchMock);
+    const ai = { provider: 'deepseek' as const, model: 'deepseek-chat', apiKey: 'sk-user-owned-key' };
+
+    await generateEditorialNote(aiUpdate(), ai);
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const [url, request] = fetchMock.mock.calls[0];
+    expect(url).toBe('https://api.deepseek.com/chat/completions');
+    expect(request.headers.Authorization).toBe('Bearer sk-user-owned-key');
+    expect(JSON.parse(request.body).model).toBe('deepseek-chat');
+  });
+
+  it('默认模型仍写进旧记录，实际生成会记录用户选择的模型', () => {
     expect(EDITORIAL_MODEL).toBe('deepseek-v4-flash');
   });
 });

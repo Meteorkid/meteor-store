@@ -3,11 +3,12 @@ import { z } from 'zod';
 import { isAdminSession } from '@/lib/admin';
 import { logAdminAction } from '@/lib/admin-audit';
 import { getSession } from '@/lib/auth';
+import { AiRequestError, aiErrorMessage } from '@/lib/ai/chat';
+import { WordLookupAiConfigSchema } from '@/lib/ielts/word-lookup-config';
 import { getCatalogItem } from '@/lib/pathfinder/catalog';
 import {
   editorialNoteSchema,
   generateEditorialNote,
-  isEditorialEnabled,
 } from '@/lib/pathfinder/editorial';
 import {
   approveEditorialNote,
@@ -28,7 +29,11 @@ import { getClientIp, rateLimit } from '@/lib/rate-limit';
 export const dynamic = 'force-dynamic';
 
 const ActionSchema = z.discriminatedUnion('action', [
-  z.object({ action: z.literal('generate'), itemId: z.string().min(1).max(200) }),
+  z.object({
+    action: z.literal('generate'),
+    itemId: z.string().min(1).max(200),
+    ai: WordLookupAiConfigSchema.optional(),
+  }),
   /*
    * 批量生成初稿。
    *
@@ -40,6 +45,7 @@ const ActionSchema = z.discriminatedUnion('action', [
   z.object({
     action: z.literal('generate-batch'),
     itemIds: z.array(z.string().min(1).max(200)).min(1).max(8),
+    ai: WordLookupAiConfigSchema.optional(),
   }),
   z.object({ action: z.literal('approve'), itemId: z.string().min(1).max(200) }),
   /*
@@ -71,7 +77,7 @@ export async function GET(request: NextRequest) {
   const notes = await listEditorialNotes(
     status === 'draft' || status === 'approved' ? status : undefined,
   );
-  return NextResponse.json({ notes, enabled: isEditorialEnabled() });
+  return NextResponse.json({ notes });
 }
 
 export async function POST(request: NextRequest) {
@@ -96,8 +102,12 @@ export async function POST(request: NextRequest) {
 
   switch (action) {
     case 'generate': {
-      if (!isEditorialEnabled()) {
-        return NextResponse.json({ error: '未配置 DEEPSEEK_API_KEY，解读功能未启用' }, { status: 503 });
+      const ai = parsed.data.ai;
+      if (!ai) {
+        return NextResponse.json(
+          { error: '请先配置自己的模型和 API Key', errorCode: 'config_required' },
+          { status: 400 },
+        );
       }
       const item = await getCatalogItem(itemId);
       if (!item) return NextResponse.json({ error: '条目不存在' }, { status: 404 });
@@ -106,8 +116,8 @@ export async function POST(request: NextRequest) {
       }
 
       try {
-        const note = await generateEditorialNote(item);
-        const result = await saveEditorialDraft(itemId, note);
+        const note = await generateEditorialNote(item, ai);
+        const result = await saveEditorialDraft(itemId, note, ai.model);
         if (!result.saved) {
           return NextResponse.json(
             { error: '该条目已有人工确认的解读，请先退回草稿' },
@@ -123,13 +133,21 @@ export async function POST(request: NextRequest) {
         return NextResponse.json({ note });
       } catch (error) {
         console.error('Editorial note generation failed:', error);
-        return NextResponse.json({ error: '生成失败，请稍后重试' }, { status: 502 });
+        const code = error instanceof AiRequestError ? error.code : 'generate_failed';
+        return NextResponse.json(
+          { error: aiErrorMessage(error), errorCode: code },
+          { status: code === 'config_required' ? 400 : code === 'auth' ? 401 : code === 'rate_limited' ? 429 : 502 },
+        );
       }
     }
 
     case 'generate-batch': {
-      if (!isEditorialEnabled()) {
-        return NextResponse.json({ error: '未配置 DEEPSEEK_API_KEY，解读功能未启用' }, { status: 503 });
+      const ai = parsed.data.ai;
+      if (!ai) {
+        return NextResponse.json(
+          { error: '请先配置自己的模型和 API Key', errorCode: 'config_required' },
+          { status: 400 },
+        );
       }
 
       const results: Array<{ itemId: string; ok: boolean; error?: string }> = [];
@@ -141,8 +159,8 @@ export async function POST(request: NextRequest) {
           continue;
         }
         try {
-          const note = await generateEditorialNote(item);
-          const saved = await saveEditorialDraft(id, note);
+          const note = await generateEditorialNote(item, ai);
+          const saved = await saveEditorialDraft(id, note, ai.model);
           if (!saved.saved) {
             results.push({ itemId: id, ok: false, error: '已有人工确认的解读' });
             continue;
@@ -157,7 +175,7 @@ export async function POST(request: NextRequest) {
         } catch (error) {
           // 单条失败不终止整批：一次网络抖动不该让前面几条的花费白付
           console.error('Editorial note generation failed:', id, error);
-          results.push({ itemId: id, ok: false, error: '生成失败' });
+          results.push({ itemId: id, ok: false, error: aiErrorMessage(error) });
         }
       }
       return NextResponse.json({ results });

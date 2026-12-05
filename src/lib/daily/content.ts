@@ -5,6 +5,7 @@ import { pathfinderItems, pathfinderSources } from '@/lib/db/schema';
 import { SITE_URL } from '@/lib/constants';
 import { cleanExternalText, normalizeIngestionUrl, toIsoDate } from '@/lib/pathfinder/ingestion/normalize';
 import { isDigestItem } from '@/lib/pathfinder/catalog-view';
+import type { WordLookupAiConfig } from '@/lib/ielts/word-lookup-config';
 import { generateDailyEnglish } from './english-generator';
 import { loadDailyEvents } from './events';
 import { loadDailyOpenSource } from './open-source';
@@ -38,11 +39,15 @@ export async function loadDailyContent(
   date: string,
   usedSourceKeys: string[] = [],
   recentEnglishTitles: string[] = [],
+  ai?: WordLookupAiConfig,
 ): Promise<DailyContentResult> {
   DailyDateSchema.parse(date);
   const used = new Set(usedSourceKeys);
   if (channel === 'english') {
-    return { status: 'published', ...await generateDailyEnglish(date, recentEnglishTitles) };
+    const lesson = ai
+      ? await generateDailyEnglish(date, recentEnglishTitles, ai)
+      : await generateDailyEnglish(date, recentEnglishTitles);
+    return { status: 'published', ...lesson };
   }
   if (channel === 'events') return loadDailyEvents(date, usedSourceKeys);
   if (channel === 'ai') return loadAiContent(date, used);

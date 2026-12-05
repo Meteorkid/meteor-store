@@ -15,6 +15,8 @@ interface Props {
   onClose: () => void;
   onSaved: (config: WordLookupAiConfig) => void;
   onCleared: () => void;
+  /** lookup = 查词浮层；site = 后台生成。文案不同，存储与校验完全相同。 */
+  scope?: 'lookup' | 'site';
 }
 
 const copy = {
@@ -38,6 +40,11 @@ const copy = {
     clear: '清除本机配置',
     cancel: '取消',
     security: 'Key 只保存在当前浏览器的 localStorage，不写入数据库。查词时它会随请求发到本站服务器，再由服务器调用你选择的模型；请勿在公共电脑保存。',
+    site: {
+      title: '模型设置',
+      intro: '全站 AI 功能使用你自己的模型，不再消耗站长的 DeepSeek 额度。',
+      security: 'Key 只保存在当前浏览器的 localStorage，不写入数据库。查词或后台生成时，它会随请求发到本站服务器，再由服务器调用你选择的模型；请勿在公共电脑保存。',
+    },
   },
   en: {
     title: 'Lookup model settings',
@@ -59,6 +66,11 @@ const copy = {
     clear: 'Clear this browser',
     cancel: 'Cancel',
     security: 'The key is stored only in this browser’s localStorage, never in the database. It is sent with lookup requests to this site’s server, which then calls your chosen model. Do not save it on a shared computer.',
+    site: {
+      title: 'Model settings',
+      intro: 'All AI features use your own model. They no longer spend the site owner’s DeepSeek quota.',
+      security: 'The key is stored only in this browser’s localStorage, never in the database. It is sent with lookup or admin-generation requests to this site’s server, which then calls your chosen model. Do not save it on a shared computer.',
+    },
   },
 };
 
@@ -71,8 +83,9 @@ const providerLabels: Record<WordLookupProvider, string> = {
   openrouter: 'OpenRouter',
 };
 
-export default function WordLookupSettings({ locale, initial, onClose, onSaved, onCleared }: Props) {
-  const text = copy[locale];
+export default function WordLookupSettings({ locale, initial, onClose, onSaved, onCleared, scope = 'lookup' }: Props) {
+  const base = copy[locale];
+  const text = scope === 'site' ? { ...base, ...base.site } : base;
   const titleId = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closingRef = useRef(false);

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
+import { AiRequestError, aiErrorMessage } from '@/lib/ai/chat';
 import { getSession } from '@/lib/auth';
 import { isAdminSession } from '@/lib/admin';
 import { logAdminAction } from '@/lib/admin-audit';
@@ -7,6 +8,7 @@ import { assertMatchingOrigin } from '@/lib/csrf';
 import { getClientIp, rateLimit } from '@/lib/rate-limit';
 import { findIeltsPairRow, listIeltsPairRows, listIeltsPairs, validCuratedPairs, type IeltsPairRow } from '@/lib/ielts/catalog';
 import { generateIeltsPair } from '@/lib/ielts/generator';
+import { WordLookupAiConfigSchema } from '@/lib/ielts/word-lookup-config';
 import { deleteIeltsPairRow, setIeltsPairStatus, upsertIeltsPairRow } from '@/lib/ielts/service';
 import { IeltsPairSlugSchema, IeltsTaskSchema, type IeltsPairSeed } from '@/lib/ielts/types';
 import type { AdminIeltsPair, AdminIeltsRow } from '@/components/admin/AdminIeltsManager';
@@ -27,6 +29,7 @@ const GenerateSchema = z.object({
   task: IeltsTaskSchema,
   topic: z.string().trim().min(1).max(40),
   category: z.string().trim().min(1).max(40),
+  ai: WordLookupAiConfigSchema.optional(),
 }).strict();
 
 const PostSchema = z.discriminatedUnion('action', [
@@ -142,19 +145,21 @@ export async function POST(request: NextRequest) {
 
   try {
     if (parsed.data.action === 'generate') {
-      const { task, topic, category } = parsed.data;
-      if (!process.env.DEEPSEEK_API_KEY?.trim()) {
-        return failure('generate_unconfigured', 503, '未配置生成密钥（DEEPSEEK_API_KEY），无法生成对照');
+      const { task, topic, category, ai } = parsed.data;
+      if (!ai) {
+        return failure('generate_unconfigured', 503, '请先在「模型设置」里配置自己的 API Key');
       }
       // 生成失败（模型报错、词数不达标等）与写库失败要分开报：前者是 502 并带上原因，
       // 后者是服务端问题，混在一起会把数据库故障说成「生成失败」
       let generated: Awaited<ReturnType<typeof generateIeltsPair>>;
       try {
-        generated = await generateIeltsPair({ task, topic, category });
+        generated = await generateIeltsPair({ task, topic, category }, ai);
       } catch (error) {
         console.error('Ielts admin generation failed:', error);
-        const message = error instanceof Error ? error.message : '雅思对照生成失败';
-        return failure('generate_failed', 502, message.slice(0, 300));
+        if (error instanceof AiRequestError && error.code === 'config_required') {
+          return failure('generate_unconfigured', 400, '请先在「模型设置」里配置自己的 API Key');
+        }
+        return failure('generate_failed', 502, aiErrorMessage(error).slice(0, 300));
       }
       // 新草稿排在现有内容之后：最大值同时看数据库行和文件精选，否则会插到精选组中间
       const rows = await listIeltsPairRows();

@@ -1,4 +1,6 @@
 import { z } from 'zod';
+import { aiChatBody, fetchAiChat, requireAiConfig } from '@/lib/ai/chat';
+import type { WordLookupAiConfig } from '@/lib/ielts/word-lookup-config';
 import type { PathfinderCatalogItem } from './catalog-types';
 
 /**
@@ -21,19 +23,12 @@ import type { PathfinderCatalogItem } from './catalog-types';
 export const EDITORIAL_PROMPT_VERSION = 'v2-deepseek-2026-08';
 
 /**
- * 生成用的模型。写进每条记录，便于日后判断哪批解读需要重做。
+ * 默认模型。真实使用的模型会随每条草稿写入数据库，便于判断哪批解读需要重做。
  *
- * 选 DeepSeek 是因为生产服务器在阿里云（中国大陆），实测 api.anthropic.com
- * 对该出口 IP 返回 `forbidden: Request not allowed`——无效 key 都走不到鉴权，
- * 是按来源拒绝，不是密钥问题。国内接口直连、延迟更低、成本低一到两个数量级。
- *
- * flash 而非 pro：材料只有标题加一段摘要，要求也写死成四个字段，
- * 属于按给定材料改写，不是需要推理的任务。
+ * 这是旧版站点 Key 时代的默认值，现在只作为兜底展示；实际请求一律使用
+ * 管理员在「模型设置」里配置的 provider / model。
  */
 export const EDITORIAL_MODEL = 'deepseek-v4-flash';
-
-/** OpenAI 兼容接口。 */
-const DEEPSEEK_ENDPOINT = 'https://api.deepseek.com/chat/completions';
 
 /** 单次生成的输出上限。官方提示要设得足够大，否则 JSON 会被从中间截断。 */
 const MAX_OUTPUT_TOKENS = 2000;
@@ -140,25 +135,20 @@ export function buildEditorialPrompt(item: PathfinderCatalogItem): string {
   ].filter(Boolean).join('\n');
 }
 
-/** 未配置 API key 时，后台应显示「未启用」而不是报错按钮。 */
-export function isEditorialEnabled(): boolean {
-  return Boolean(process.env.DEEPSEEK_API_KEY);
-}
-
 /**
  * 从 `json_object` 模式的返回里取出解读。
  *
- * DeepSeek 只保证输出是合法 JSON，**不保证符合我们的字段结构**（它没有
+ * JSON 模式只保证输出是合法 JSON，**不保证符合我们的字段结构**（它不是
  * json_schema 那样的强约束），所以解析完必须再过一次 zod。少了这一步，
  * 模型少写一个字段就会以 undefined 的形式一路写进数据库。
  *
- * 另外官方明确提示 JSON 模式偶尔会返回空内容，这里当作可重试的失败抛出，
+ * JSON 模式偶尔会返回空内容，这里当作可重试的失败抛出，
  * 而不是让 JSON.parse 抛一个看不懂的语法错误。
  */
 export function parseEditorialResponse(content: string | null | undefined): EditorialNote {
   const text = content?.trim();
   if (!text) {
-    throw new Error('模型返回空内容（DeepSeek JSON 模式的已知问题），请重试');
+    throw new Error('模型返回空内容（JSON 模式的已知问题），请重试');
   }
 
   let payload: unknown;
@@ -183,6 +173,7 @@ export function parseEditorialResponse(content: string | null | undefined): Edit
  */
 export async function generateEditorialNote(
   item: PathfinderCatalogItem,
+  ai?: WordLookupAiConfig,
 ): Promise<EditorialNote> {
   if (item.itemType !== 'ai-update') {
     throw new Error(`只为 AI 动态生成解读，收到 ${item.itemType}`);
@@ -192,35 +183,16 @@ export async function generateEditorialNote(
     throw new Error('来源未提供摘要，材料不足以写出有价值的解读');
   }
 
-  const apiKey = process.env.DEEPSEEK_API_KEY;
-  if (!apiKey) throw new Error('DEEPSEEK_API_KEY 未配置，无法生成解读');
-
-  const response = await fetch(DEEPSEEK_ENDPOINT, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${apiKey}`,
-    },
+  const config = requireAiConfig(ai);
+  const response = await fetchAiChat(
+    config,
+    aiChatBody(config, [
+      { role: 'system', content: SYSTEM_PROMPT },
+      { role: 'user', content: buildEditorialPrompt(item) },
+    ], { maxTokens: MAX_OUTPUT_TOKENS }),
     // 单条生成通常几秒；超时兜底避免后台按钮一直转
-    signal: AbortSignal.timeout(60_000),
-    body: JSON.stringify({
-      model: EDITORIAL_MODEL,
-      max_tokens: MAX_OUTPUT_TOKENS,
-      response_format: { type: 'json_object' },
-      // 思考模式默认开启，且思考 token 按输出计费。这个任务是按给定材料改写、
-      // 字段也写死了，推理带不来质量，只带来成本，所以显式关掉。
-      thinking: { type: 'disabled' },
-      messages: [
-        { role: 'system', content: SYSTEM_PROMPT },
-        { role: 'user', content: buildEditorialPrompt(item) },
-      ],
-    }),
-  });
-
-  if (!response.ok) {
-    const detail = await response.text().catch(() => '');
-    throw new Error(`DeepSeek 返回 ${response.status}：${detail.slice(0, 200)}`);
-  }
+    { timeoutMs: 60_000 },
+  );
 
   const payload = await response.json() as {
     choices?: Array<{ message?: { content?: string } }>;
