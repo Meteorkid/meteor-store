@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import { getIeltsPair } from './catalog';
 import { issueVocabularyReceipt } from './vocabulary-receipt';
@@ -111,7 +112,10 @@ export async function requestMeaningCached(
   ai: WordLookupAiConfig | undefined, reference?: MeaningReference,
 ): Promise<WordLookupResult> {
   if (!ai) throw new WordLookupError('config_required');
-  const scopedKey = `${key}\0${ai.provider}\0${ai.model}`;
+  // 凭据也进缓存键：不同用户的 Key 不能合并并发请求，也不能读到彼此的
+  // 校验结果。只存哈希，内存里不出现明文 Key。
+  const credential = createHash('sha256').update(ai.apiKey).digest('base64url').slice(0, 16);
+  const scopedKey = `${key}\0${ai.provider}\0${ai.model}\0${credential}`;
   const saved = cache.get(scopedKey);
   if (saved && saved.expiresAt > Date.now()) return saved.result;
   if (saved) cache.delete(scopedKey);

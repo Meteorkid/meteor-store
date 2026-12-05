@@ -87,6 +87,13 @@ describe('用户自带模型凭据', () => {
     await lookup({ ...input, ai: { ...ai, model: 'deepseek-reasoner' } });
     expect(mock.fetch).toHaveBeenCalledTimes(2);
   });
+
+  it('不同用户的 Key 不共享缓存或并发结果', async () => {
+    await lookup(input);
+    await lookup({ ...input, ai: { ...ai, apiKey: 'sk-another-user-owned-key' } });
+    expect(mock.fetch).toHaveBeenCalledTimes(2);
+    expect(mock.fetch.mock.calls[1][1].headers.Authorization).toBe('Bearer sk-another-user-owned-key');
+  });
 });
 
 describe('公开原句与模型调用边界', () => {
