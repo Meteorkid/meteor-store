@@ -114,43 +114,36 @@ export default async function DebateLibraryPage({ params }: { params: Promise<{ 
       </header>
 
       <section
-        className="mb-8 rounded-2xl border border-violet-400/25 bg-violet-400/[0.07] p-5"
+        className="mb-6 rounded-2xl border border-violet-400/20 bg-violet-400/[0.05] px-4 py-3"
         aria-labelledby="classic-debate-entry"
       >
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p className="t-eyebrow text-violet-200">{classic.eyebrow}</p>
-            <h2 id="classic-debate-entry" className="mt-1 t-title-3 text-white">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex min-w-0 items-baseline gap-2">
+            <h2 id="classic-debate-entry" className="truncate t-title-4 text-white">
               {classic.title}
             </h2>
+            <span className="shrink-0 text-[11px] text-white/45">{classic.count(classics.length)}</span>
           </div>
-          <span className="t-footnote text-white/50">{classic.count(classics.length)}</span>
+          <Link
+            href="/study/debate/classics"
+            className="shrink-0 text-xs text-violet-200 underline-offset-4 transition-colors hover:text-white hover:underline"
+          >
+            {classic.enterClassics} →
+          </Link>
         </div>
-        <p className="mt-2 max-w-3xl t-footnote leading-6 text-white/60">{classic.description}</p>
 
-        <div className="mt-4 grid gap-2 sm:grid-cols-2">
+        <div className="mt-2 flex gap-1.5 overflow-x-auto pb-0.5">
           {classics.map(entry => (
             <Link
               key={entry.slug}
               href={`/study/debate/classics/${entry.slug}`}
-              className="flex min-h-16 items-center gap-3 rounded-xl border border-white/10 bg-black/10 px-3 py-2.5 transition-colors hover:border-violet-400/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300"
+              className="flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-black/15 px-2.5 text-[12px] text-white/70 transition-colors hover:border-violet-400/40 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300"
             >
-              <span className="shrink-0 rounded-full border border-white/12 bg-white/5 px-2 py-0.5 text-[11px] tabular-nums text-white/55">{entry.year}</span>
-              <span className="min-w-0">
-                <span className="block truncate t-footnote text-white/85">{entry.title[typedLocale]}</span>
-                <span className="block truncate text-[11px] text-white/45">{entry.motion[typedLocale]}</span>
-              </span>
-              <span className="ml-auto shrink-0 text-[11px] text-white/40">{classic.minutes(classicReadingMinutes(entry))}</span>
+              <span className="tabular-nums text-white/35">{entry.year}</span>
+              <span>{entry.title[typedLocale]}</span>
             </Link>
           ))}
         </div>
-
-        <Link
-          href="/study/debate/classics"
-          className="mt-4 inline-flex min-h-11 items-center t-footnote text-violet-200 transition-colors hover:text-white"
-        >
-          {classic.enterClassics} →
-        </Link>
       </section>
 
       <DebateLibrary locale={typedLocale} items={items} />
