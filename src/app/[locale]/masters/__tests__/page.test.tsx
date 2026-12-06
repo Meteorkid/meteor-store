@@ -29,6 +29,17 @@ describe('全年申请日历页面', () => {
     expect(mocks.getMastersWatches).not.toHaveBeenCalled();
   });
 
+  it('默认按学校浏览，我的申请默认按时间，显式 view 优先', async () => {
+    const all = await MastersPage({ params: Promise.resolve({ locale: 'zh' }), searchParams: Promise.resolve({}) });
+    expect(renderToStaticMarkup(all)).toContain('&quot;initialView&quot;:&quot;schools&quot;');
+    const mine = await MastersPage({ params: Promise.resolve({ locale: 'zh' }), searchParams: Promise.resolve({ scope: 'mine' }) });
+    expect(renderToStaticMarkup(mine)).toContain('&quot;initialView&quot;:&quot;time&quot;');
+    const explicit = await MastersPage({ params: Promise.resolve({ locale: 'zh' }), searchParams: Promise.resolve({ view: 'time' }) });
+    expect(renderToStaticMarkup(explicit)).toContain('&quot;initialView&quot;:&quot;time&quot;');
+    const invalid = await MastersPage({ params: Promise.resolve({ locale: 'zh' }), searchParams: Promise.resolve({ view: 'other' }) });
+    expect(renderToStaticMarkup(invalid)).toContain('&quot;initialView&quot;:&quot;schools&quot;');
+  });
+
   it('支持往年入学项目，不受日刊30天窗口限制', async () => {
     await MastersPage({ params: Promise.resolve({ locale: 'en' }), searchParams: Promise.resolve({ year: '2024' }) });
     expect(mocks.listMastersRounds).toHaveBeenCalledWith(2024);

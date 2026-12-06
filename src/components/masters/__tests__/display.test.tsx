@@ -16,12 +16,12 @@ vi.mock('@/components/AuthProvider', () => ({ useAuth: () => ({ user: null, load
 describe('申请日历展示', () => {
   it('博士复用日历和常驻列表，切换学位与卡片登录均保留入学年', () => {
     const base = roundFixture();
-    const html = renderToStaticMarkup(<MastersHub kind="phd" year={2028} nowIso="2026-10-14T04:00:00Z"
+    const html = renderToStaticMarkup(<MastersHub kind="phd" year={2028} initialView="time" nowIso="2026-10-14T04:00:00Z"
       rounds={[roundFixture({ intakeYear: 2028, details: { ...base.details, studyType: 'research', programme: 'PhD Computer Science' } })]}
       userId={null} initialWatches={[]} watchedRounds={[]} />);
-    expect(html).toContain('博士申请日历');
+    expect(html).toContain('博士申请');
     expect(html).toContain('PHD · ADMISSIONS');
-    expect(html).toContain('计算机与人工智能');
+    expect(html).toContain('先定研究方向');
     expect(html).toContain('href="/masters?year=2028"');
     expect(html).toContain('href="/phd?year=2028"');
     expect(html.match(/href="\/login\?next=%2Fphd%3Fyear%3D2028"/g)).toHaveLength(1);
@@ -55,7 +55,7 @@ describe('申请日历展示', () => {
   it('默认展示近期有效轮次，过期轮次仍可展开并保留官方信息', () => {
     const base = roundFixture();
     const past = roundFixture({ id: 'past-round', details: { ...base.details, deadlineOn: '2026-10-01' } });
-    const html = renderToStaticMarkup(<MastersHub year={2027} nowIso="2026-10-14T04:00:00Z" rounds={[past, base]} userId={null} initialWatches={[]} watchedRounds={[]} />);
+    const html = renderToStaticMarkup(<MastersHub year={2027} initialView="time" nowIso="2026-10-14T04:00:00Z" rounds={[past, base]} userId={null} initialWatches={[]} watchedRounds={[]} />);
     expect(html.indexOf(`id="round-${base.id}"`)).toBeLessThan(html.indexOf('id="round-past-round"'));
     const closedDetails = html.match(/<details([^>]*)><summary[^>]*>已过截止或官方关闭的轮次/);
     expect(closedDetails).not.toBeNull();
@@ -69,7 +69,7 @@ describe('申请日历展示', () => {
   it('同项目后续轮次默认折叠，避免挤走其他项目的临近截止', () => {
     const near = roundFixture();
     const later = roundFixture({ id: 'later-round', details: { ...near.details, deadlineOn: '2027-02-01' } });
-    const html = renderToStaticMarkup(<MastersHub year={2027} nowIso="2026-10-14T04:00:00Z" rounds={[later, near]} userId={null} initialWatches={[]} watchedRounds={[]} />);
+    const html = renderToStaticMarkup(<MastersHub year={2027} initialView="time" nowIso="2026-10-14T04:00:00Z" rounds={[later, near]} userId={null} initialWatches={[]} watchedRounds={[]} />);
     const details = html.match(/<details([^>]*)><summary[^>]*>展开同项目其余 1 个轮次/);
     expect(details).not.toBeNull();
     expect(details![1]).not.toContain('open');
@@ -77,8 +77,20 @@ describe('申请日历展示', () => {
     expect(html.indexOf('id="round-later-round"')).toBeGreaterThan(html.indexOf('展开同项目其余 1 个轮次'));
   });
 
-  it('默认月历位于常驻列表上方，日历区只有两个显示方式', () => {
+  it('默认按学校浏览：地区 → 学校 → 专业，专业下再展开轮次', () => {
     const html = renderToStaticMarkup(<MastersHub year={2027} nowIso="2026-10-14T04:00:00Z" rounds={[roundFixture()]} userId={null} initialWatches={[]} watchedRounds={[]} />);
+    expect(html).toContain('aria-label="申请视图"');
+    expect(html).toContain('学校与专业');
+    expect(html).toContain('地区索引');
+    expect(html).toContain('香港');
+    expect(html).toContain('Example University');
+    expect(html).toContain('MSc Computer Science');
+    expect(html).toContain('展开 1 个轮次');
+    expect(html).not.toContain('id="masters-round-list"');
+  });
+
+  it('默认月历位于常驻列表上方，日历区只有两个显示方式', () => {
+    const html = renderToStaticMarkup(<MastersHub year={2027} initialView="time" nowIso="2026-10-14T04:00:00Z" rounds={[roundFixture()]} userId={null} initialWatches={[]} watchedRounds={[]} />);
     expect(html).toContain('aria-label="日历显示"');
     expect(html).toContain('申请日历');
     expect(html).toContain('本月 1 个开放 · 0 个截止');
@@ -303,7 +315,7 @@ describe('申请全年总览', () => {
   });
 
   it('Hub 的视图切换包含全年总览，且可设为初始视图', () => {
-    const html = renderToStaticMarkup(<MastersHub year={2027} nowIso="2026-10-14T04:00:00Z" rounds={[roundFixture()]} userId={null} initialWatches={[]} watchedRounds={[]} initialCalendarMode="timeline" />);
+    const html = renderToStaticMarkup(<MastersHub year={2027} nowIso="2026-10-14T04:00:00Z" rounds={[roundFixture()]} userId={null} initialWatches={[]} watchedRounds={[]} initialView="time" initialCalendarMode="timeline" />);
     expect(html).toContain('全年日历');
     expect(html).toContain('全年申请总览');
     expect(html).toContain('id="masters-round-list"');

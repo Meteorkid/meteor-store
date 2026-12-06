@@ -1,4 +1,5 @@
-import type { MastersRound } from './types';
+import type { MastersRound, MastersRoundDetails } from './types';
+import { programmeKey } from '@/lib/admissions/programme';
 
 /**
  * The admissions database keeps official Chinese source labels for accuracy.
@@ -164,22 +165,29 @@ function englishProgramme(value: string): string {
     .replace(/，/g, ', ');
 }
 
+export function localizeMastersDetails(details: MastersRoundDetails, locale: string): MastersRoundDetails {
+  if (locale !== 'en') return details;
+  return {
+    ...details,
+    university: UNIVERSITY_EN[details.university] ?? details.university,
+    programme: englishProgramme(details.programme),
+    subject: SUBJECT_EN[details.subject] ?? details.subject,
+    intakeLabel: englishIntake(details.intakeLabel),
+    studyMode: STUDY_MODE_EN[details.studyMode] ?? details.studyMode,
+    applicantGroup: APPLICANT_GROUP_EN[details.applicantGroup] ?? details.applicantGroup,
+    openingNote: OPENING_NOTE_EN[details.openingNote] ?? details.openingNote,
+    roundName: englishRoundName(details.roundName),
+    deadlineText: DEADLINE_TEXT_EN[details.deadlineText] ?? details.deadlineText,
+  };
+}
+
 export function localizeMastersRound(round: MastersRound, locale: string): MastersRound {
   if (locale !== 'en') return round;
   return {
     ...round,
-    details: {
-      ...round.details,
-      university: UNIVERSITY_EN[round.details.university] ?? round.details.university,
-      programme: englishProgramme(round.details.programme),
-      subject: SUBJECT_EN[round.details.subject] ?? round.details.subject,
-      intakeLabel: englishIntake(round.details.intakeLabel),
-      studyMode: STUDY_MODE_EN[round.details.studyMode] ?? round.details.studyMode,
-      applicantGroup: APPLICANT_GROUP_EN[round.details.applicantGroup] ?? round.details.applicantGroup,
-      openingNote: OPENING_NOTE_EN[round.details.openingNote] ?? round.details.openingNote,
-      roundName: englishRoundName(round.details.roundName),
-      deadlineText: DEADLINE_TEXT_EN[round.details.deadlineText] ?? round.details.deadlineText,
-    },
+    // 项目键必须由本地化前的官方字段生成，否则中文页加入的选校在英文页会变成另一个项目。
+    programmeKey: programmeKey(round),
+    details: localizeMastersDetails(round.details, locale),
   };
 }
 

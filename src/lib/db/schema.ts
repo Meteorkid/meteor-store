@@ -3,6 +3,16 @@ import { pgTable, text, integer, bigint, boolean, numeric, primaryKey, index, un
 import type { DailyChannelId, DailyEditionChannelId, DailyContent, DailyStatus } from '../daily/types';
 import type { DailyPanelSettings } from '../daily/panel-types';
 import type { MastersRegion, MastersRoundDetails, MastersWatchInput } from '../masters/types';
+import type {
+  AdmissionsApplicationStage,
+  AdmissionsPlanTaskKind,
+  AdmissionsPlanTaskStatus,
+  AdmissionsPriority,
+  AdmissionsProfile,
+  AdmissionsRequirements,
+  AdmissionsSupervisorContactStatus,
+  AdmissionsWorkspaceKind,
+} from '../admissions/workspace-types';
 import type { StudyCourseStatus, StudyDeadlineKind, StudyDeadlineStatus, StudyProblemDifficulty, StudyProblemStatus } from '../study/types';
 import type { IeltsPairContent, IeltsPairSource, IeltsPairStatus, IeltsTask } from '../ielts/types';
 import type { VocabularySnapshot } from '../study/vocabulary-types';
@@ -105,6 +115,141 @@ export const phdNotices = pgTable('phd_notices', {
 }, t => [
   index('phd_notices_user_idx').on(t.userId, t.createdAt),
   check('phd_notices_kind_check', sql`${t.kind} IN ('deadline', 'changed')`),
+]);
+
+/**
+ * 申请工作区（硕士/博士共用）。轮次是时间表，项目才是用户做决定的对象；
+ * 这些表把“选校、匹配、计划、导师联系、申请/offer”从日历里拆出来。
+ */
+export const admissionsProfiles = pgTable('admissions_profiles', {
+  userId: text('user_id').notNull(),
+  kind: text('kind').$type<AdmissionsWorkspaceKind>().notNull(),
+  data: jsonb('data').$type<AdmissionsProfile>().notNull(),
+  updatedAt: text('updated_at').notNull(),
+}, t => [
+  primaryKey({ columns: [t.userId, t.kind] }),
+  check('admissions_profiles_kind_check', sql`${t.kind} IN ('masters', 'phd')`),
+]);
+
+export const admissionsShortlist = pgTable('admissions_shortlist', {
+  userId: text('user_id').notNull(),
+  kind: text('kind').$type<AdmissionsWorkspaceKind>().notNull(),
+  programmeKey: text('programme_key').notNull(),
+  priority: text('priority').$type<AdmissionsPriority | null>(),
+  note: text('note').notNull().default(''),
+  createdAt: text('created_at').notNull(),
+  updatedAt: text('updated_at').notNull(),
+}, t => [
+  primaryKey({ columns: [t.userId, t.kind, t.programmeKey] }),
+  index('admissions_shortlist_user_idx').on(t.userId, t.kind, t.createdAt),
+  check('admissions_shortlist_kind_check', sql`${t.kind} IN ('masters', 'phd')`),
+  check('admissions_shortlist_priority_check', sql`${t.priority} IS NULL OR ${t.priority} IN ('reach', 'match', 'safety')`),
+]);
+
+export const admissionsProgrammes = pgTable('admissions_programmes', {
+  key: text('key').primaryKey(),
+  kind: text('kind').$type<AdmissionsWorkspaceKind>().notNull(),
+  region: text('region').$type<MastersRegion>().notNull(),
+  university: text('university').notNull(),
+  programme: text('programme').notNull(),
+  subject: text('subject').notNull(),
+  studyType: text('study_type').$type<'taught' | 'research'>().notNull(),
+  studyMode: text('study_mode').notNull().default(''),
+  durationMonths: integer('duration_months'),
+  tuitionText: text('tuition_text').notNull().default(''),
+  currency: text('currency').notNull().default(''),
+  requirements: jsonb('requirements').$type<AdmissionsRequirements>().notNull(),
+  officialUrl: text('official_url').notNull(),
+  sourceNote: text('source_note').notNull().default(''),
+  verifiedOn: text('verified_on'),
+  isDemo: boolean('is_demo').notNull().default(false),
+  createdAt: text('created_at').notNull(),
+  updatedAt: text('updated_at').notNull(),
+}, t => [
+  index('admissions_programmes_kind_idx').on(t.kind, t.region, t.university),
+  check('admissions_programmes_kind_check', sql`${t.kind} IN ('masters', 'phd')`),
+  check('admissions_programmes_region_check', sql`${t.region} IN ('hong-kong', 'macau', 'singapore', 'uk', 'australia')`),
+  check('admissions_programmes_study_type_check', sql`${t.studyType} IN ('taught', 'research')`),
+]);
+
+export const admissionsSupervisors = pgTable('admissions_supervisors', {
+  id: text('id').primaryKey(),
+  kind: text('kind').$type<AdmissionsWorkspaceKind>().notNull(),
+  region: text('region').$type<MastersRegion>().notNull(),
+  university: text('university').notNull(),
+  programmeKey: text('programme_key'),
+  name: text('name').notNull(),
+  title: text('title').notNull().default(''),
+  researchAreas: jsonb('research_areas').$type<string[]>().notNull(),
+  recentWork: text('recent_work').notNull().default(''),
+  acceptingStatus: text('accepting_status').$type<'accepting' | 'not_accepting' | 'unknown'>().notNull().default('unknown'),
+  officialUrl: text('official_url').notNull(),
+  contactNote: text('contact_note').notNull().default(''),
+  verifiedOn: text('verified_on'),
+  isDemo: boolean('is_demo').notNull().default(false),
+  status: text('status').$type<'draft' | 'published'>().notNull().default('draft'),
+  createdAt: text('created_at').notNull(),
+  updatedAt: text('updated_at').notNull(),
+}, t => [
+  index('admissions_supervisors_kind_idx').on(t.kind, t.region, t.university),
+  check('admissions_supervisors_kind_check', sql`${t.kind} IN ('masters', 'phd')`),
+  check('admissions_supervisors_region_check', sql`${t.region} IN ('hong-kong', 'macau', 'singapore', 'uk', 'australia')`),
+  check('admissions_supervisors_accepting_check', sql`${t.acceptingStatus} IN ('accepting', 'not_accepting', 'unknown')`),
+  check('admissions_supervisors_status_check', sql`${t.status} IN ('draft', 'published')`),
+]);
+
+export const admissionsSupervisorContacts = pgTable('admissions_supervisor_contacts', {
+  userId: text('user_id').notNull(),
+  kind: text('kind').$type<AdmissionsWorkspaceKind>().notNull(),
+  supervisorId: text('supervisor_id').notNull(),
+  status: text('status').$type<AdmissionsSupervisorContactStatus>().notNull().default('shortlisted'),
+  note: text('note').notNull().default(''),
+  updatedAt: text('updated_at').notNull(),
+}, t => [
+  primaryKey({ columns: [t.userId, t.kind, t.supervisorId] }),
+  check('admissions_supervisor_contacts_kind_check', sql`${t.kind} IN ('masters', 'phd')`),
+  check('admissions_supervisor_contacts_status_check', sql`${t.status} IN ('shortlisted', 'contacted', 'replied', 'closed')`),
+]);
+
+export const admissionsPlanTasks = pgTable('admissions_plan_tasks', {
+  id: text('id').primaryKey(),
+  userId: text('user_id').notNull(),
+  kind: text('kind').$type<AdmissionsWorkspaceKind>().notNull(),
+  programmeKey: text('programme_key'),
+  taskKey: text('task_key').notNull(),
+  title: text('title').notNull(),
+  dueOn: text('due_on'),
+  status: text('status').$type<AdmissionsPlanTaskStatus>().notNull().default('todo'),
+  taskKind: text('task_kind').$type<AdmissionsPlanTaskKind>().notNull().default('other'),
+  createdAt: text('created_at').notNull(),
+  updatedAt: text('updated_at').notNull(),
+}, t => [
+  uniqueIndex('admissions_plan_tasks_unique_idx').on(t.userId, t.kind, t.programmeKey, t.taskKey),
+  index('admissions_plan_tasks_user_idx').on(t.userId, t.kind, t.dueOn),
+  check('admissions_plan_tasks_kind_check', sql`${t.kind} IN ('masters', 'phd')`),
+  check('admissions_plan_tasks_status_check', sql`${t.status} IN ('todo', 'doing', 'done')`),
+  check('admissions_plan_tasks_task_kind_check', sql`${t.taskKind} IN ('profile', 'shortlist', 'test', 'document', 'reference', 'submission', 'interview', 'offer', 'visa', 'other')`),
+]);
+
+export const admissionsApplications = pgTable('admissions_applications', {
+  userId: text('user_id').notNull(),
+  kind: text('kind').$type<AdmissionsWorkspaceKind>().notNull(),
+  programmeKey: text('programme_key').notNull(),
+  roundId: text('round_id'),
+  stage: text('stage').$type<AdmissionsApplicationStage>().notNull().default('preparing'),
+  appliedOn: text('applied_on'),
+  decisionOn: text('decision_on'),
+  offerDeadline: text('offer_deadline'),
+  depositDeadline: text('deposit_deadline'),
+  tuitionText: text('tuition_text').notNull().default(''),
+  scholarshipText: text('scholarship_text').notNull().default(''),
+  notes: text('notes').notNull().default(''),
+  updatedAt: text('updated_at').notNull(),
+}, t => [
+  primaryKey({ columns: [t.userId, t.kind, t.programmeKey] }),
+  index('admissions_applications_user_idx').on(t.userId, t.kind, t.updatedAt),
+  check('admissions_applications_kind_check', sql`${t.kind} IN ('masters', 'phd')`),
+  check('admissions_applications_stage_check', sql`${t.stage} IN ('preparing', 'submitted', 'interview', 'offer', 'waitlisted', 'rejected', 'accepted', 'declined')`),
 ]);
 
 export const dailyEditions = pgTable('daily_editions', {

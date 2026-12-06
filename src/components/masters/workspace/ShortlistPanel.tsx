@@ -1,0 +1,186 @@
+'use client';
+
+import type { AdmissionsPriority, AdmissionsShortlist } from '@/lib/admissions/workspace-types';
+import type { ProgrammeCard } from '@/lib/admissions/programme';
+import { getMastersRoundState } from '@/lib/masters/dates';
+import { Badge, EmptyState, SectionHeading, buttonClass, dangerButtonClass, nextDeadlineLabel, regionName, inputClass, programmeName } from './ui';
+import type { WorkspaceCopy } from './text';
+
+export interface ShortlistEntry {
+  item: AdmissionsShortlist;
+  programme: ProgrammeCard;
+}
+
+interface Props {
+  entries: ShortlistEntry[];
+  selected: string[];
+  copy: WorkspaceCopy;
+  locale: 'zh' | 'en';
+  now: Date;
+  onToggleCompare: (programmeKey: string) => void;
+  onRemove: (programmeKey: string) => void;
+  onPriority: (programmeKey: string, priority: AdmissionsPriority | null) => void;
+  onNote: (programmeKey: string, note: string) => void;
+  onGoDiscover: () => void;
+}
+
+function gpaLabel(programme: ProgrammeCard, copy: WorkspaceCopy): string {
+  const requirements = programme.details?.requirements;
+  if (!requirements || requirements.minimumGpa === null || !requirements.gpaScale) return copy.common.missing;
+  return `${requirements.minimumGpa} / ${requirements.gpaScale}`;
+}
+
+function languageLabel(programme: ProgrammeCard, copy: WorkspaceCopy): string {
+  const requirements = programme.details?.requirements;
+  if (!requirements?.english.length) return copy.common.missing;
+  return requirements.english.map(item => `${item.test.toUpperCase()} ${item.minimum}`).join(' · ');
+}
+
+function tuitionLabel(programme: ProgrammeCard, copy: WorkspaceCopy): string {
+  const details = programme.details;
+  if (!details?.tuitionText) return copy.common.missing;
+  return details.tuitionText;
+}
+
+function typeLabel(programme: ProgrammeCard, copy: WorkspaceCopy): string {
+  const type = programme.studyType === 'research' ? copy.shortlist.typeResearch : copy.shortlist.typeTaught;
+  const months = programme.details?.durationMonths;
+  return months ? `${type} · ${copy.shortlist.duration.replace('{months}', String(months))}` : `${type}${programme.studyMode ? ` · ${programme.studyMode}` : ''}`;
+}
+
+export default function ShortlistPanel({
+  entries, selected, copy, locale, now, onToggleCompare, onRemove, onPriority, onNote, onGoDiscover,
+}: Props) {
+  if (!entries.length) {
+    return <EmptyState
+      title={copy.shortlist.emptyTitle}
+      hint={copy.shortlist.emptyHint}
+      action={<button type="button" onClick={onGoDiscover} className={buttonClass}>{copy.shortlist.discover}</button>}
+    />;
+  }
+
+  const compared = selected
+    .map(key => entries.find(entry => entry.programme.key === key))
+    .filter((entry): entry is ShortlistEntry => Boolean(entry));
+
+  const rows: Array<{ label: string; value: (entry: ShortlistEntry) => string }> = [
+    { label: copy.shortlist.fields.region, value: entry => regionName(entry.programme.region, locale) },
+    { label: copy.shortlist.fields.university, value: entry => entry.programme.university },
+    { label: copy.shortlist.fields.programme, value: entry => programmeName(entry.programme) },
+    { label: copy.shortlist.fields.type, value: entry => typeLabel(entry.programme, copy) },
+    { label: copy.shortlist.fields.tuition, value: entry => tuitionLabel(entry.programme, copy) },
+    { label: copy.shortlist.fields.gpa, value: entry => gpaLabel(entry.programme, copy) },
+    { label: copy.shortlist.fields.language, value: entry => languageLabel(entry.programme, copy) },
+    { label: copy.shortlist.fields.deadline, value: entry => nextDeadlineLabel(entry.programme.nextRound, now, locale, entry.programme.rounds.length > 0) },
+  ];
+
+  return <div className="space-y-8">
+    <section>
+      <SectionHeading
+        title={copy.shortlist.title}
+        hint={copy.shortlist.hint}
+        actions={<>
+          <span className="t-footnote text-white/45">{copy.shortlist.selectedCount.replace('{count}', String(selected.length))}</span>
+          <button type="button" onClick={onGoDiscover} className={buttonClass}>{copy.shortlist.discover}</button>
+        </>}
+      />
+      <div className="mt-4 grid gap-3 lg:grid-cols-2">
+        {entries.map(({ item, programme }) => {
+          const checked = selected.includes(programme.key);
+          const disabled = !checked && selected.length >= 4;
+          const timing = programme.nextRound ? getMastersRoundState(programme.nextRound, now) : null;
+          const urgent = timing?.daysLeft !== null && timing?.daysLeft !== undefined && timing.daysLeft <= 14;
+          return <article key={programme.key} className={`rounded-2xl border p-4 transition-colors ${checked ? 'border-violet-300/35 bg-violet-500/[0.07]' : 'border-white/10 bg-white/[0.02]'}`}>
+            <div className="flex items-start gap-3">
+              <label className="mt-1 inline-flex cursor-pointer items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={checked}
+                  disabled={disabled}
+                  onChange={() => onToggleCompare(programme.key)}
+                  className="h-4 w-4 accent-violet-400"
+                  aria-label={`${copy.shortlist.compareTitle}: ${programmeName(programme)}`}
+                />
+              </label>
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="t-footnote text-white/45">{regionName(programme.region, locale)} · {programme.studyType === 'research' ? copy.shortlist.typeResearch : copy.shortlist.typeTaught}</p>
+                    <h3 className="mt-1 t-title-4 text-white">{programmeName(programme)}</h3>
+                    <p className="mt-0.5 break-words t-footnote text-white/35">{programme.programme}</p>
+                    <p className="mt-0.5 text-sm text-white/60">{programme.university}</p>
+                  </div>
+                  <button type="button" onClick={() => onRemove(programme.key)} className={dangerButtonClass}>{copy.common.remove}</button>
+                </div>
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <Badge tone={urgent ? 'amber' : 'neutral'}>{copy.shortlist.nextDeadline}: {nextDeadlineLabel(programme.nextRound, now, locale, programme.rounds.length > 0)}</Badge>
+                  <Badge tone="neutral">{copy.shortlist.rounds.replace('{count}', String(programme.rounds.length))}</Badge>
+                  {programme.details?.isDemo && <Badge tone="violet">{copy.common.demo}</Badge>}
+                </div>
+                <div className="mt-3 grid gap-2 sm:grid-cols-[9rem_minmax(0,1fr)]">
+                  <label className="block">
+                    <span className="block t-footnote text-white/45">{copy.shortlist.priority}</span>
+                    <select
+                      value={item.priority ?? ''}
+                      onChange={event => onPriority(programme.key, (event.target.value || null) as AdmissionsPriority | null)}
+                      className={`${inputClass} mt-1 min-h-9 text-xs`}
+                    >
+                      <option value="">{copy.shortlist.noPriority}</option>
+                      <option value="reach">{copy.shortlist.priorities.reach}</option>
+                      <option value="match">{copy.shortlist.priorities.match}</option>
+                      <option value="safety">{copy.shortlist.priorities.safety}</option>
+                    </select>
+                  </label>
+                  <label className="block">
+                    <span className="block t-footnote text-white/45">{copy.shortlist.note}</span>
+                    <input
+                      defaultValue={item.note}
+                      onBlur={event => { if (event.target.value !== item.note) onNote(programme.key, event.target.value); }}
+                      placeholder={copy.shortlist.notePlaceholder}
+                      maxLength={500}
+                      className={`${inputClass} mt-1 min-h-9 text-xs`}
+                    />
+                  </label>
+                </div>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {programme.nextRound && <a href={programme.nextRound.details.officialUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-9 items-center rounded-lg border border-white/12 px-2.5 t-footnote text-white/70 hover:bg-white/[0.06]">{copy.common.official} ↗</a>}
+                  {programme.details && <a href={programme.details.officialUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-9 items-center rounded-lg border border-white/12 px-2.5 t-footnote text-white/70 hover:bg-white/[0.06]">{copy.fit.requirementsSource} ↗</a>}
+                </div>
+              </div>
+            </div>
+          </article>;
+        })}
+      </div>
+    </section>
+
+    <section>
+      <SectionHeading title={copy.shortlist.compareTitle} hint={copy.shortlist.compareHint} />
+      {compared.length < 2
+        ? <div className="mt-4 rounded-2xl border border-dashed border-white/15 px-6 py-10 text-center">
+          <p className="t-title-4 text-white">{copy.shortlist.selectToCompare}</p>
+          <p className="mt-2 t-footnote text-white/45">{copy.shortlist.selectedCount.replace('{count}', String(selected.length))}</p>
+        </div>
+        : <div className="mt-4 overflow-x-auto rounded-2xl border border-white/10">
+          <table className="w-full min-w-[760px] border-collapse text-left">
+            <thead>
+              <tr className="border-b border-white/10 bg-white/[0.03]">
+                <th scope="col" className="sticky left-0 z-10 w-40 bg-[#08080a] px-4 py-3 t-footnote font-medium text-white/45">{copy.common.programme}</th>
+                {compared.map(entry => <th key={entry.programme.key} scope="col" className="min-w-44 px-4 py-3 align-top">
+                  <a href={entry.programme.details?.officialUrl ?? entry.programme.nextRound?.details.officialUrl ?? '#'} target="_blank" rel="noreferrer" className="t-title-4 text-white underline decoration-white/20 underline-offset-4 hover:decoration-violet-300">
+                    {programmeName(entry.programme)}
+                  </a>
+                  <p className="mt-1 t-footnote font-normal text-white/45">{entry.programme.university}</p>
+                </th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map(row => <tr key={row.label} className="border-b border-white/5 last:border-0">
+                <th scope="row" className="sticky left-0 z-10 bg-[#08080a] px-4 py-3 t-footnote font-medium text-white/45">{row.label}</th>
+                {compared.map(entry => <td key={entry.programme.key} className="px-4 py-3 text-sm leading-6 text-white/75">{row.value(entry)}</td>)}
+              </tr>)}
+            </tbody>
+          </table>
+        </div>}
+    </section>
+  </div>;
+}

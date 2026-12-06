@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { filterMastersRounds, organizeMastersRounds, unavailableWatches, parseMastersWatches, parseMastersWatch, canExportMastersRound, mastersDeadlineLabel, mastersStateLabel } from '../state';
+import { filterMastersRounds, groupMastersSchools, nextMastersRound, organizeMastersRounds, sortMastersRounds, unavailableWatches, parseMastersWatches, parseMastersWatch, canExportMastersRound, mastersDeadlineLabel, mastersStateLabel } from '../state';
 import { roundFixture, watchFixture } from './fixtures';
 
 const now = new Date('2026-10-14T04:00:00Z');
@@ -80,5 +80,50 @@ describe('申请日历阅读与个人状态边界', () => {
     const unknownOpening = { ...round, details: { ...round.details, opensOn: null, openingState: 'unknown' as const } };
     expect(mastersStateLabel(unknownOpening, now, 'zh')).toBe('开放状态待确认');
     expect(canExportMastersRound(unknownOpening, now)).toBe(true);
+  });
+});
+
+describe('学校目录分组', () => {
+  const base = roundFixture();
+  const round = (id: string, details: Partial<typeof base.details>, region: typeof base.region = 'hong-kong') =>
+    roundFixture({ id, region, details: { ...base.details, ...details } });
+
+  it('地区 → 学校 → 专业逐级分组，学校和专业按最近有效截止排序', () => {
+    const hkuLater = round('hku-later', { university: '香港大学', programme: 'MSc Computer Science', deadlineOn: '2027-02-01' });
+    const hkuNear = round('hku-near', { university: '香港大学', programme: 'MSc Computer Science', deadlineOn: '2026-12-01' });
+    const hkust = round('hkust', { university: '香港科技大学', programme: 'MSc in International Management', subject: '国际管理', deadlineOn: '2026-12-05' });
+    const nus = round('nus', { university: '新加坡国立大学', programme: 'Master of Computing', deadlineOn: '2027-01-31' }, 'singapore');
+
+    const groups = groupMastersSchools([hkuLater, nus, hkust, hkuNear], now);
+    expect(groups.map(group => group.region)).toEqual(['hong-kong', 'singapore']);
+    expect(groups[0].schoolCount).toBe(2);
+    expect(groups[0].programmeCount).toBe(2);
+    expect(groups[0].roundCount).toBe(3);
+    expect(groups[0].schools.map(school => school.university)).toEqual(['香港大学', '香港科技大学']);
+    expect(groups[0].schools[0].programmes[0].rounds.map(item => item.id)).toEqual(['hku-near', 'hku-later']);
+    expect(groups[0].schools[0].programmes[0].nextRound?.id).toBe('hku-near');
+    expect(groups[1].schools[0].programmes[0].nextRound?.id).toBe('nus');
+  });
+
+  it('同校不同专业不合并，同专业不同入学季保留在同一条目并各自列出轮次', () => {
+    const firstIntake = round('cs-1', { programme: 'MSc Computer Science', intakeLabel: '2027 Semester 1', deadlineOn: '2026-11-30' });
+    const secondIntake = round('cs-2', { programme: 'MSc Computer Science', intakeLabel: '2027 Semester 2', deadlineOn: '2027-05-31' });
+    const finance = round('fin', { programme: 'MSc Finance', subject: '金融', deadlineOn: '2027-01-15' });
+
+    const [group] = groupMastersSchools([finance, secondIntake, firstIntake], now);
+    expect(group.schools).toHaveLength(1);
+    expect(group.schools[0].programmes.map(programme => programme.programme)).toEqual(['MSc Computer Science', 'MSc Finance']);
+    expect(group.schools[0].programmes[0].intakeLabels).toEqual(['2027 Semester 1', '2027 Semester 2']);
+    expect(group.schools[0].programmes[0].rounds.map(item => item.id)).toEqual(['cs-1', 'cs-2']);
+  });
+
+  it('全部轮次截止时保留专业，但最近截止为空，不把过期轮次当作可申请', () => {
+    const past = round('past', { deadlineOn: '2026-10-01' });
+    const [group] = groupMastersSchools([past], now);
+    expect(group.schools[0].programmes).toHaveLength(1);
+    expect(group.schools[0].programmes[0].nextRound).toBeNull();
+    expect(group.schools[0].nextRound).toBeNull();
+    expect(nextMastersRound([past], now)).toBeNull();
+    expect(sortMastersRounds([past], now).map(item => item.id)).toEqual(['past']);
   });
 });

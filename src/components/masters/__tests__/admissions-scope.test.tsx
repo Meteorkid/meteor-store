@@ -48,7 +48,7 @@ function nodes(tree: unknown, match: (node: Node) => boolean): Node[] {
 }
 const base = roundFixture();
 function render(kind: AdmissionsKind = 'phd', overrides: Partial<MastersHubProps> = {}) {
-  const wrapper = MastersHub({ kind, year: 2027, nowIso: '2026-10-14T04:00:00Z', rounds: [base],
+  const wrapper = MastersHub({ kind, year: 2027, initialView: 'time', nowIso: '2026-10-14T04:00:00Z', rounds: [base],
     userId: 'user-a', initialWatches: [], watchedRounds: [], ...overrides });
   hooks.key = String(wrapper.key); hooks.stateIndex = hooks.refIndex = hooks.effectIndex = 0;
   const tree = (wrapper.type as (props: unknown) => Node)(wrapper.props);

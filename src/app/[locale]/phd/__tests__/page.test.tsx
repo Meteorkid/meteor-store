@@ -7,7 +7,7 @@ vi.mock('@/lib/phd/service', () => ({ listPhdRounds: mocks.listPhdRounds, getPhd
 vi.mock('next/navigation', () => ({ notFound: () => { throw new Error('NOT_FOUND'); } }));
 vi.mock('next-intl/server', () => ({ setRequestLocale: vi.fn() }));
 vi.mock('@/components/Header', () => ({ default: () => null }));
-vi.mock('@/components/learn/LearnShell', () => ({ default: ({ children }: { children: React.ReactNode }) => <>{children}</> }));
+vi.mock('@/components/learn/LearnSubnav', () => ({ default: () => null }));
 vi.mock('@/components/Footer', () => ({ default: () => null }));
 vi.mock('@/components/masters/MastersHub', () => ({ default: (props: Record<string, unknown>) => <pre>{JSON.stringify(props)}</pre> }));
 
@@ -17,7 +17,7 @@ describe('博士申请日历页面', () => {
   it.each(['zh', 'en'])('%s元数据使用博士标题与独立范围', async locale => {
     const metadata = await generateMetadata({ params: Promise.resolve({ locale }) });
     expect(metadata.title).toContain(locale === 'en' ? 'PhD' : '博士');
-    expect(metadata.description).toContain(locale === 'en' ? 'computer science and AI' : '计算机与人工智能');
+    expect(metadata.description).toContain(locale === 'en' ? 'research direction' : '研究方向');
   });
   beforeEach(() => {
     vi.clearAllMocks(); vi.useFakeTimers(); vi.setSystemTime(new Date('2026-10-14T04:00:00Z'));

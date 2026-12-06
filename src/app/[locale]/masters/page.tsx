@@ -12,6 +12,8 @@ import { getSession } from '@/lib/auth';
 import { localizeMastersRounds } from '@/lib/masters/localize';
 import { defaultMastersYear } from '@/lib/masters/types';
 import { getMastersRoundsByIds, getMastersWatches, listMastersRounds } from '@/lib/masters/service';
+import { getAdmissionsShortlistKeys } from '@/lib/admissions/workspace-service';
+import { mastersCatalogue } from '@/data/masters-catalogue';
 
 export const dynamic = 'force-dynamic';
 
@@ -27,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function MastersPage({ params, searchParams }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ year?: string | string[]; scope?: string | string[] }>;
+  searchParams: Promise<{ year?: string | string[]; scope?: string | string[]; view?: string | string[] }>;
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -38,11 +40,15 @@ export default async function MastersPage({ params, searchParams }: {
   const year = Number(yearText);
   if (year < 2020 || year > 2100) notFound();
   const initialScope = normalizeLearnScope(query.scope);
+  const viewText = Array.isArray(query.view) ? query.view[0] : query.view;
+  const initialView = viewText === 'time' || viewText === 'schools' ? viewText : initialScope === 'mine' ? 'time' : 'schools';
   const session = await getSession();
-  const [roundsResult, watchesResult] = await Promise.allSettled([
+  const [roundsResult, watchesResult, shortlistResult] = await Promise.allSettled([
     listMastersRounds(year), session ? getMastersWatches(session.userId) : Promise.resolve([]),
+    session ? getAdmissionsShortlistKeys('masters', session.userId) : Promise.resolve([]),
   ]);
   const watches = watchesResult.status === 'fulfilled' ? watchesResult.value : [];
+  const initialShortlistKeys = shortlistResult.status === 'fulfilled' ? shortlistResult.value : [];
   const [watchedRoundsResult] = await Promise.allSettled([
     watches.length ? getMastersRoundsByIds(watches.map(watch => watch.roundId)) : Promise.resolve([]),
   ]);
@@ -57,10 +63,12 @@ export default async function MastersPage({ params, searchParams }: {
       <MastersHub
         year={year}
         initialScope={initialScope}
+        initialView={initialView}
         nowIso={now.toISOString()}
         userId={session?.userId ?? null}
         rounds={rounds}
-        initialWatches={watches} watchedRounds={watchedRounds}
+        initialWatches={watches} watchedRounds={watchedRounds} initialShortlistKeys={initialShortlistKeys}
+        catalogue={mastersCatalogue}
         loadFailed={roundsResult.status === 'rejected'} watchesFailed={watchesResult.status === 'rejected' || watchedRoundsResult.status === 'rejected'} />
     </main>
     <Footer />

@@ -1,0 +1,83 @@
+import { describe, expect, it } from 'vitest';
+import { AdmissionsProfileSchema, AdmissionsProgrammeSchema } from '../workspace-types';
+import { evaluateFit } from '../fit';
+
+const profile = AdmissionsProfileSchema.parse({
+  degreeLevel: 'bachelor', institution: 'Example University', degreeField: 'Computer Science',
+  gpa: 3.4, gpaScale: 4, englishTest: 'ielts', englishScore: 6.5, englishValidUntil: '2027-06-30',
+  completedCoursework: 'Data Structures, Algorithms, Databases', researchInterests: 'AI systems',
+  publications: '', workExperience: 'One internship', budgetCny: 300000, targetIntake: '2027 Fall', careerGoal: 'Engineer',
+});
+
+function programme(overrides: Record<string, unknown> = {}) {
+  return AdmissionsProgrammeSchema.parse({
+    key: 'p_hong_kong_demo1', kind: 'masters', region: 'hong-kong', university: 'Example University',
+    programme: 'MSc Computer Science', subject: 'Computer Science', studyType: 'taught', studyMode: 'Full-time',
+    durationMonths: 12, tuitionText: '', currency: '',
+    requirements: {
+      minimumGpa: 3, gpaScale: 4,
+      english: [{ test: 'ielts', minimum: 6.5, note: '' }],
+      requiredBackground: ['Computer Science'], prerequisites: [], experience: '', portfolio: '', other: [],
+      sourceUrl: 'https://example.edu/admissions', sourceNote: 'Official page', verifiedOn: '2026-10-01', isDemo: false,
+    },
+    officialUrl: 'https://example.edu/admissions', sourceNote: '', verifiedOn: '2026-10-01', isDemo: false,
+    ...overrides,
+  });
+}
+
+describe('硬性要求匹配', () => {
+  it('没有个人条件时返回待确认，不猜测', () => {
+    const result = evaluateFit(null, programme());
+    expect(result.status).toBe('unknown');
+    expect(result.checks[0].note).toBe('profile-missing');
+  });
+
+  it('GPA 与语言都达到门槛时返回 meets', () => {
+    const result = evaluateFit(profile, programme());
+    expect(result.status).toBe('meets');
+    expect(result.knownMeets).toBeGreaterThanOrEqual(3);
+    expect(result.checks.find(check => check.key === 'gpa')?.status).toBe('meets');
+  });
+
+  it('低于语言门槛时返回 gap，并保留实际值与要求', () => {
+    const result = evaluateFit({ ...profile, englishScore: 6 }, programme());
+    expect(result.status).toBe('gap');
+    const english = result.checks.find(check => check.key === 'english');
+    expect(english?.status).toBe('gap');
+    expect(english?.actual).toContain('6');
+    expect(english?.required).toContain('6.5');
+  });
+
+  it('语言成绩超过填写的有效期时返回 gap，不把过期分数算作达标', () => {
+    const result = evaluateFit(profile, programme(), new Date('2028-01-01T00:00:00+08:00'));
+    const english = result.checks.find(check => check.key === 'english');
+    expect(english?.status).toBe('gap');
+    expect(english?.note).toBe('english-expired');
+  });
+
+
+  it('只有 other 类要求时也会显示，而不是误报没有要求', () => {
+    const otherOnly = programme({ requirements: {
+      minimumGpa: null, gpaScale: null, english: [], requiredBackground: [], prerequisites: [],
+      experience: '', portfolio: '', other: ['Writing sample'], sourceUrl: 'https://example.edu/admissions',
+      sourceNote: '', verifiedOn: null, isDemo: false,
+    } });
+    const result = evaluateFit(profile, otherOnly);
+    expect(result.status).toBe('unknown');
+    expect(result.checks.some(check => check.required.includes('Writing sample'))).toBe(true);
+  });
+
+  it('GPA 标尺不同或项目没有要求时返回 unknown，不跨标尺比较', () => {
+    const scaleMismatch = evaluateFit({ ...profile, gpaScale: 5 }, programme());
+    expect(scaleMismatch.checks.find(check => check.key === 'gpa')?.status).toBe('unknown');
+    expect(scaleMismatch.status).toBe('unknown');
+
+    const noRequirements = programme({ requirements: {
+      minimumGpa: null, gpaScale: null, english: [], requiredBackground: [], prerequisites: [],
+      experience: '', portfolio: '', other: [], sourceUrl: 'https://example.edu/admissions',
+      sourceNote: '', verifiedOn: null, isDemo: true,
+    } });
+    expect(evaluateFit(profile, noRequirements).status).toBe('unknown');
+    expect(evaluateFit(profile, noRequirements).checks[0].note).toBe('requirements-missing');
+  });
+});

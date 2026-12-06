@@ -93,6 +93,8 @@ export interface MastersRound {
   previousDeadlineText: string | null;
   createdAt: string;
   updatedAt: string;
+  /** 由本地化层附带的项目级稳定键；数据库行没有这个字段。 */
+  programmeKey?: string;
 }
 
 export const MastersWatchInputSchema = z.object({

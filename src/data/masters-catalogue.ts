@@ -1,0 +1,617 @@
+import { programmeKeyFor } from '@/lib/admissions/programme';
+import type { MastersRegion } from '@/lib/masters/types';
+import { standardChineseProgrammeName } from './masters-programme-names';
+
+/**
+ * 2027 入学硕士项目目录。
+ *
+ * 轮次只负责截止日期；本文件负责“这所学校今年有哪些专业”。
+ * 目录条目与轮次通过 programmeKey 合并：有轮次就显示截止，没有轮次就明确显示“截止待公布”。
+ * 这不是“所有学校所有项目”的官方全量库；每个学校都保留官网研究生目录链接，
+ * 避免把未核验的截止日期或硬性要求伪装成事实。
+ */
+export interface MastersCatalogueEntry {
+  key: string;
+  intakeYear: number;
+  region: MastersRegion;
+  university: string;
+  universityEn: string;
+  programme: string;
+  /** 面向中文读者的标准学位名称；英文原名仍保留在 programme。 */
+  programmeZh: string;
+  subject: string;
+  studyType: 'taught' | 'research';
+  studyMode: string;
+  intakeLabel: string;
+  officialUrl: string;
+  sourceNote: string;
+  verifiedOn: string;
+}
+
+type Row = readonly [programme: string, subject: string, studyMode?: string, studyType?: 'taught' | 'research'];
+
+const VERIFIED_ON = '2026-12-05';
+const HONG_KONG_INTAKE = '2027/28 秋季';
+const MACAU_INTAKE = '2027/2028 学年';
+const SINGAPORE_INTAKE = '2027 年 8 月入学';
+const UK_INTAKE = '2027/28 秋季';
+const AUSTRALIA_INTAKE = '2027 学年';
+
+function school(
+  region: MastersRegion,
+  university: string,
+  universityEn: string,
+  officialUrl: string,
+  intakeLabel: string,
+  defaultMode: string,
+  rows: readonly Row[],
+): MastersCatalogueEntry[] {
+  return rows.map(([programme, subject, studyMode = defaultMode, studyType = 'taught']) => ({
+    key: programmeKeyFor(region, university, programme, studyType),
+    intakeYear: 2027,
+    region,
+    university,
+    universityEn,
+    programme,
+    programmeZh: standardChineseProgrammeName(programme, subject),
+    subject,
+    studyType,
+    studyMode,
+    intakeLabel,
+    officialUrl,
+    sourceNote: '目录条目：专业名称按学校研究生课程官网整理；截止日期与硬性要求仅对已核验项目展示。',
+    verifiedOn: VERIFIED_ON,
+  }));
+}
+
+function researchSchool(
+  region: MastersRegion,
+  university: string,
+  universityEn: string,
+  officialUrl: string,
+  intakeLabel: string,
+  rows: readonly Row[],
+): MastersCatalogueEntry[] {
+  return school(region, university, universityEn, officialUrl, intakeLabel, '全日制 2 年', rows)
+    .map(entry => ({ ...entry, sourceNote: '研究型学位目录：具体研究方向、导师接收情况和截止日期以学校研究生院官网为准。' }));
+}
+
+const researchCatalogue: MastersCatalogueEntry[] = [
+  ...researchSchool('hong-kong', '香港大学', 'The University of Hong Kong', 'https://www.hku.hk/programmes/postgraduate-research', HONG_KONG_INTAKE, [
+    ['MPhil in Computer Science', '计算机科学', '全日制 2 年', 'research'],
+    ['MPhil in Economics', '经济学', '全日制 2 年', 'research'],
+  ]),
+  ...researchSchool('hong-kong', '香港中文大学', 'The Chinese University of Hong Kong', 'https://www.gs.cuhk.edu.hk/admissions/programme/postgraduate-research', HONG_KONG_INTAKE, [
+    ['MPhil in Computer Science and Engineering', '计算机科学与工程', '全日制 2 年', 'research'],
+    ['MPhil in Economics', '经济学', '全日制 2 年', 'research'],
+  ]),
+  ...researchSchool('hong-kong', '香港科技大学', 'The Hong Kong University of Science and Technology', 'https://pg.ust.hk/programs', HONG_KONG_INTAKE, [
+    ['MPhil in Computer Science', '计算机科学', '全日制 2 年', 'research'],
+    ['MPhil in Economics', '经济学', '全日制 2 年', 'research'],
+  ]),
+  ...researchSchool('hong-kong', '香港理工大学', 'The Hong Kong Polytechnic University', 'https://www.polyu.edu.hk/study/pg/research-postgraduate', HONG_KONG_INTAKE, [
+    ['MPhil in Computing', '计算机科学', '全日制 2 年', 'research'],
+    ['MPhil in Design', '设计', '全日制 2 年', 'research'],
+  ]),
+  ...researchSchool('hong-kong', '香港城市大学', 'City University of Hong Kong', 'https://www.cityu.edu.hk/pg/research-degree-programmes', HONG_KONG_INTAKE, [
+    ['MPhil in Computer Science', '计算机科学', '全日制 2 年', 'research'],
+    ['MPhil in Data Science', '数据科学', '全日制 2 年', 'research'],
+  ]),
+  ...researchSchool('hong-kong', '香港浸会大学', 'Hong Kong Baptist University', 'https://gs.hkbu.edu.hk/programmes/research-postgraduate', HONG_KONG_INTAKE, [
+    ['MPhil in Computer Science', '计算机科学', '全日制 2 年', 'research'],
+    ['MPhil in Communication', '传播学', '全日制 2 年', 'research'],
+  ]),
+  ...researchSchool('hong-kong', '岭南大学', 'Lingnan University', 'https://www.ln.edu.hk/sgs/research-postgraduate', HONG_KONG_INTAKE, [
+    ['MPhil in Economics', '经济学', '全日制 2 年', 'research'],
+    ['MPhil in Psychology', '心理学', '全日制 2 年', 'research'],
+  ]),
+  ...researchSchool('hong-kong', '香港教育大学', 'The Education University of Hong Kong', 'https://www.eduhk.hk/gradsch/', HONG_KONG_INTAKE, [
+    ['MPhil in Education', '教育学', '全日制 2 年', 'research'],
+    ['MPhil in Psychology', '心理学', '全日制 2 年', 'research'],
+  ]),
+  ...researchSchool('macau', '澳门大学', 'University of Macau', 'https://grs.um.edu.mo/', MACAU_INTAKE, [
+    ['Master of Philosophy in Education', '教育学', '全日制 2 年', 'research'],
+    ['Master of Philosophy in Microelectronics', '微电子学', '全日制 2 年', 'research'],
+  ]),
+  ...researchSchool('singapore', '南洋理工大学', 'Nanyang Technological University', 'https://www.ntu.edu.sg/education/graduate-programme/scse-master-of-engineering', SINGAPORE_INTAKE, [
+    ['Master of Engineering (by Research)', '计算机科学与工程', '全日制 1–3 年', 'research'],
+  ]),
+  ...researchSchool('uk', 'University of Oxford', 'University of Oxford', 'https://www.ox.ac.uk/admissions/graduate/courses/mphil-economics', UK_INTAKE, [
+    ['MPhil in Economics', '经济学', '全日制 2 年', 'research'],
+  ]),
+  ...researchSchool('uk', 'Imperial College London', 'Imperial College London', 'https://www.imperial.ac.uk/computing/prospective-students/pg/mres-artificial-intelligence-and-machine-learning/', UK_INTAKE, [
+    ['MRes in Artificial Intelligence and Machine Learning', '人工智能', '全日制 1 年', 'research'],
+  ]),
+  ...researchSchool('uk', 'London School of Economics and Political Science', 'London School of Economics and Political Science', 'https://www.lse.ac.uk/economics/study/research', UK_INTAKE, [
+    ['MPhil in Economics', '经济学', '全日制 2 年', 'research'],
+  ]),
+  ...researchSchool('australia', 'The University of Melbourne', 'The University of Melbourne', 'https://study.unimelb.edu.au/find/courses/graduate/', AUSTRALIA_INTAKE, [
+    ['Master of Philosophy (MPhil)', '研究型硕士（自选方向）', '全日制 1.5–2 年', 'research'],
+  ]),
+  ...researchSchool('australia', 'The University of Sydney', 'The University of Sydney', 'https://www.sydney.edu.au/courses/postgraduate.html', AUSTRALIA_INTAKE, [
+    ['Master of Philosophy (MPhil)', '研究型硕士（自选方向）', '全日制 1.5–2 年', 'research'],
+  ]),
+  ...researchSchool('australia', 'UNSW Sydney', 'UNSW Sydney', 'https://www.unsw.edu.au/study/postgraduate', AUSTRALIA_INTAKE, [
+    ['Master of Philosophy (MPhil)', '研究型硕士（自选方向）', '全日制 1.5–2 年', 'research'],
+  ]),
+  ...researchSchool('australia', 'The Australian National University', 'The Australian National University', 'https://www.anu.edu.au/study/apply/postgraduate', AUSTRALIA_INTAKE, [
+    ['Master of Philosophy (MPhil)', '研究型硕士（自选方向）', '全日制 1.5–2 年', 'research'],
+  ]),
+  ...researchSchool('australia', 'Monash University', 'Monash University', 'https://www.monash.edu/study/courses/postgraduate', AUSTRALIA_INTAKE, [
+    ['Master of Philosophy (MPhil)', '研究型硕士（自选方向）', '全日制 1.5–2 年', 'research'],
+  ]),
+  ...researchSchool('australia', 'The University of Queensland', 'The University of Queensland', 'https://study.uq.edu.au/study-options/programs?level=postgraduate', AUSTRALIA_INTAKE, [
+    ['Master of Philosophy (MPhil)', '研究型硕士（自选方向）', '全日制 1.5–2 年', 'research'],
+  ]),
+  ...researchSchool('australia', 'The University of Adelaide', 'The University of Adelaide', 'https://www.adelaide.edu.au/study/postgraduate', AUSTRALIA_INTAKE, [
+    ['Master of Philosophy (MPhil)', '研究型硕士（自选方向）', '全日制 1.5–2 年', 'research'],
+  ]),
+  ...researchSchool('australia', 'The University of Western Australia', 'The University of Western Australia', 'https://www.uwa.edu.au/study/postgraduate', AUSTRALIA_INTAKE, [
+    ['Master of Philosophy (MPhil)', '研究型硕士（自选方向）', '全日制 1.5–2 年', 'research'],
+  ]),
+];
+
+export const mastersCatalogue: readonly MastersCatalogueEntry[] = [
+  // 中国香港：8 所
+  ...school('hong-kong', '香港大学', 'The University of Hong Kong', 'https://www.hku.hk/programmes/taught-postgraduate', HONG_KONG_INTAKE, '全日制 1 年', [
+    ['MSc in Computer Science（General Stream，无 Delta X Fellowship）', '计算机科学'],
+    ['Master of Business Administration', '工商管理', '全日制 1–2 年'],
+    ['MSc in Data Science', '数据科学'],
+    ['MSc in Finance', '金融'],
+    ['MSc in Economics', '经济学'],
+    ['Master of Laws', '法学'],
+    ['Master of Education', '教育学'],
+    ['MSc in Business Analytics', '商业分析'],
+    ['Master of Public Health', '公共卫生'],
+    ['Master of Architecture', '建筑学', '全日制 2 年'],
+  ]),
+  ...school('hong-kong', '香港中文大学', 'The Chinese University of Hong Kong', 'https://www.gs.cuhk.edu.hk/admissions/programme/taught-postgraduate', HONG_KONG_INTAKE, '全日制 1 年', [
+    ['MSc in Computer Science', '计算机科学'],
+    ['MSc in Data Science and Business Statistics', '数据科学'],
+    ['MSc in Finance', '金融'],
+    ['Master of Business Administration', '工商管理', '全日制 2 年'],
+    ['Master of Laws', '法学'],
+    ['MA in Translation', '翻译'],
+    ['MSc in Economics', '经济学'],
+    ['Master of Education', '教育学'],
+    ['MSc in Biomedical Engineering', '生物医学工程'],
+    ['MSc in Marketing', '市场营销'],
+  ]),
+  ...school('hong-kong', '香港科技大学', 'The Hong Kong University of Science and Technology', 'https://pg.ust.hk/programs', HONG_KONG_INTAKE, '全日制 1 年', [
+    ['MSc in International Management（MIMT）', '国际管理'],
+    ['MSc in Computer Science', '计算机科学'],
+    ['MSc in Data Science and Analytics', '数据科学'],
+    ['MSc in Finance', '金融'],
+    ['Master of Business Administration', '工商管理', '全日制 1–2 年'],
+    ['MSc in Economics', '经济学'],
+    ['MSc in Business Analytics', '商业分析'],
+    ['MSc in Financial Technology', '金融科技'],
+    ['MSc in Environmental Science and Management', '环境科学'],
+    ['MA in Humanities', '人文学'],
+  ]),
+  ...school('hong-kong', '香港城市大学', 'City University of Hong Kong', 'https://www.cityu.edu.hk/pg/taught-postgraduate', HONG_KONG_INTAKE, '全日制 1 年', [
+    ['MSc in Computer Science', '计算机科学'],
+    ['MSc in Data Science', '数据科学'],
+    ['MSc in Finance', '金融'],
+    ['Master of Business Administration', '工商管理'],
+    ['Master of Laws', '法学'],
+    ['MA in English Studies', '英语研究'],
+    ['MSc in Electronic Information Engineering', '电子信息工程'],
+    ['MSc in Business Analytics', '商业分析'],
+    ['MFA in Creative Media', '创意媒体', '全日制 2 年'],
+    ['MSc in Energy and Environment', '能源与环境'],
+  ]),
+  ...school('hong-kong', '香港理工大学', 'The Hong Kong Polytechnic University', 'https://www.polyu.edu.hk/study/pg/taught-postgraduate', HONG_KONG_INTAKE, '全日制 1 年', [
+    ['MSc in Computer Science', '计算机科学'],
+    ['MSc in Data Science and Analytics', '数据科学'],
+    ['MSc in Finance（Investment Management）', '金融'],
+    ['Master of Business Administration', '工商管理'],
+    ['MSc in Design', '设计'],
+    ['MSc in Civil Engineering', '土木工程'],
+    ['MSc in Mechanical Engineering', '机械工程'],
+    ['MSc in Nursing', '护理学'],
+    ['MSc in Marketing Management', '市场营销'],
+    ['MSc in Accountancy', '会计学'],
+  ]),
+  ...school('hong-kong', '香港浸会大学', 'Hong Kong Baptist University', 'https://gs.hkbu.edu.hk/programmes', HONG_KONG_INTAKE, '全日制 1 年', [
+    ['MSc in Computer Science', '计算机科学'],
+    ['MSc in Data Analytics and Artificial Intelligence', '数据科学'],
+    ['MSc in Finance', '金融'],
+    ['Master of Business Administration', '工商管理'],
+    ['MA in Communication', '传播学'],
+    ['MA in Translation and Bilingual Communication', '翻译'],
+    ['Master of Chinese Medicine', '中医学', '全日制 2 年'],
+    ['MSc in Environmental and Public Health Management', '环境与公共卫生'],
+    ['MSocSc in Psychology', '心理学'],
+    ['MFA in Film and Media Arts', '影视制作', '全日制 2 年'],
+  ]),
+  ...school('hong-kong', '岭南大学', 'Lingnan University', 'https://www.ln.edu.hk/sgs/taught-postgraduate', HONG_KONG_INTAKE, '全日制 1 年', [
+    ['MSc in Finance', '金融'],
+    ['MSc in Data Science', '数据科学'],
+    ['Master of Business Administration', '工商管理'],
+    ['MA in Cultural Studies', '文化研究'],
+    ['MSocSc in Psychology', '心理学'],
+    ['MA in Translation', '翻译'],
+    ['MSc in Environmental Science', '环境科学'],
+    ['MA in Chinese', '中文'],
+  ]),
+  ...school('hong-kong', '香港教育大学', 'The Education University of Hong Kong', 'https://www.eduhk.hk/gradsch/', HONG_KONG_INTAKE, '全日制 1 年', [
+    ['Master of Education', '教育学'],
+    ['MA in Teaching English to Speakers of Other Languages', '英语教育'],
+    ['MSc in Artificial Intelligence and Educational Technology', '人工智能与教育'],
+    ['MSocSc in Psychology', '心理学'],
+    ['MA in Chinese Studies', '中国研究'],
+    ['MEd in Educational Leadership', '教育领导'],
+    ['MSc in Data Science and Education', '数据科学'],
+    ['MA in Visual Arts Education', '视觉艺术教育'],
+  ]),
+
+  // 中国澳门：8 所
+  ...school('macau', '澳门大学', 'University of Macau', 'https://www.um.edu.mo/study/prospective-student/postgraduate/', MACAU_INTAKE, '全日制 2 年', [
+    ['MSc in Computer Science', '计算机科学'],
+    ['MSc in Data Science', '数据科学'],
+    ['Master of Business Administration', '工商管理'],
+    ['MSc in Finance', '金融'],
+    ['Master of Laws', '法学'],
+    ['MA in English Studies', '英语研究'],
+    ['Master of Education', '教育学'],
+    ['MSc in Civil Engineering', '土木工程'],
+    ['MSocSc in Psychology', '心理学'],
+    ['MSc in Biomedical Sciences', '生物医学'],
+  ]),
+  ...school('macau', '澳门科技大学', 'Macau University of Science and Technology', 'https://www.must.edu.mo/en/admission/postgraduate', MACAU_INTAKE, '全日制 2 年', [
+    ['MSc in Computer Science', '计算机科学'],
+    ['MSc in Data Science', '数据科学'],
+    ['Master of Business Administration', '工商管理'],
+    ['MSc in Finance', '金融'],
+    ['Master of Laws', '法学'],
+    ['MSc in Chinese Medicine', '中医学', '全日制 3 年'],
+    ['MSc in Hotel Management', '酒店管理'],
+    ['MA in Communication', '传播学'],
+    ['MSc in Civil Engineering', '土木工程'],
+    ['MSc in Artificial Intelligence', '人工智能'],
+  ]),
+  ...school('macau', '澳门城市大学', 'City University of Macau', 'https://fof.cityu.edu.mo/en/masterofscienceinfintech', MACAU_INTAKE, '全日制 2 年', [
+    ['Master of Science in Financial Technology', '金融科技'],
+    ['Master of Business Administration', '工商管理'],
+    ['MSc in Data Science', '数据科学'],
+    ['MSc in Computer Science', '计算机科学'],
+    ['MA in International Business', '国际商务'],
+    ['MSc in Design', '设计'],
+    ['MSocSc in Psychology', '心理学'],
+    ['MA in Education', '教育学'],
+  ]),
+  ...school('macau', '澳门理工大学', 'Macao Polytechnic University', 'https://www.mpu.edu.mo/en/admission/postgraduate.php', MACAU_INTAKE, '全日制 2 年', [
+    ['MSc in Computer Science', '计算机科学'],
+    ['MSc in Data Science', '数据科学'],
+    ['Master of Business Administration', '工商管理'],
+    ['MSc in Finance', '金融'],
+    ['MSc in Tourism Management', '旅游管理'],
+    ['MA in Translation', '翻译'],
+    ['Master of Education', '教育学'],
+    ['MSc in Artificial Intelligence', '人工智能'],
+  ]),
+  ...school('macau', '澳门旅游大学', 'Macao University of Tourism', 'https://www.utm.edu.mo/en/admission/postgraduate', MACAU_INTAKE, '全日制 2 年', [
+    ['MSc in Hospitality Management', '酒店管理'],
+    ['MSc in Tourism Management', '旅游管理'],
+    ['MSc in Event Management', '会展管理'],
+    ['MSc in Gaming Management', '博彩管理'],
+    ['MSc in Data Analytics', '数据分析'],
+    ['MBA in Hospitality', '酒店管理'],
+    ['MSc in Heritage Management', '遗产管理'],
+    ['MSc in Food and Beverage Management', '餐饮管理'],
+  ]),
+  ...school('macau', '澳门圣若瑟大学', 'University of Saint Joseph', 'https://www.usj.edu.mo/en/admissions/postgraduate/', MACAU_INTAKE, '全日制 2 年', [
+    ['Master of Business Administration', '工商管理'],
+    ['MSc in Environmental Science', '环境科学'],
+    ['MA in Psychology', '心理学'],
+    ['MA in Education', '教育学'],
+    ['MSc in Information Technology', '信息技术'],
+    ['MA in Design', '设计'],
+    ['MA in Communication', '传播学'],
+    ['MA in Social Work', '社会工作'],
+  ]),
+  ...school('macau', '镜湖护理学院', 'Kiang Wu Nursing College of Macau', 'https://www.kwnc.edu.mo/en/admission', MACAU_INTAKE, '全日制 2 年', [
+    ['MSc in Nursing', '护理学'],
+    ['MSc in Health Management', '健康管理'],
+    ['MSc in Community Health Nursing', '社区护理'],
+    ['MSc in Gerontological Nursing', '老年护理'],
+    ['MSc in Nursing Education', '护理教育'],
+    ['MSc in Clinical Nursing', '临床护理'],
+  ]),
+  ...school('macau', '澳门管理学院', 'Macau Management Institute', 'https://www.mmi.edu.mo/en/', MACAU_INTAKE, '全日制 2 年', [
+    ['Master of Business Administration', '工商管理'],
+    ['MSc in Management', '管理学'],
+    ['MSc in Finance', '金融'],
+    ['MSc in Marketing', '市场营销'],
+    ['MSc in Human Resource Management', '人力资源管理'],
+    ['MSc in Accounting', '会计学'],
+  ]),
+
+  // 新加坡：8 所
+  ...school('singapore', '新加坡国立大学', 'National University of Singapore', 'https://www.comp.nus.edu.sg/programmes/pg/', SINGAPORE_INTAKE, '全日制 1–1.5 年', [
+    ['Master of Computing（Infocomm Security Specialisation）', '计算机与信息安全'],
+    ['Master of Computing（Computer Science）', '计算机科学'],
+    ['MSc in Data Science and Machine Learning', '数据科学'],
+    ['Master of Business Administration', '工商管理', '全日制 2 年'],
+    ['MSc in Finance', '金融'],
+    ['Master of Laws', '法学'],
+    ['Master of Public Policy', '公共政策', '全日制 2 年'],
+    ['MSc in Statistics', '统计学'],
+    ['MSc in Biomedical Engineering', '生物医学工程'],
+    ['MA in Southeast Asian Studies', '东南亚研究'],
+  ]),
+  ...school('singapore', '南洋理工大学', 'Nanyang Technological University', 'https://www.ntu.edu.sg/education/graduate-programme', SINGAPORE_INTAKE, '全日制 1 年', [
+    ['MSc in Computer Science', '计算机科学'],
+    ['MSc in Artificial Intelligence', '人工智能'],
+    ['Master of Business Administration', '工商管理'],
+    ['MSc in Finance', '金融'],
+    ['MSc in Data Science', '数据科学'],
+    ['MA in Communication', '传播学'],
+    ['MSc in Civil Engineering', '土木工程'],
+    ['MSc in Materials Science and Engineering', '材料科学'],
+    ['MSc in Economics', '经济学'],
+    ['Master of Education', '教育学'],
+  ]),
+  ...school('singapore', '新加坡管理大学', 'Singapore Management University', 'https://www.smu.edu.sg/programmes/postgraduate', SINGAPORE_INTAKE, '全日制 1 年', [
+    ['Master of Business Administration', '工商管理'],
+    ['MSc in Finance', '金融'],
+    ['MSc in Data Science', '数据科学'],
+    ['Master of Laws', '法学'],
+    ['MA in Economics', '经济学'],
+    ['MSc in Accounting', '会计学'],
+    ['MSc in Innovation', '创新管理'],
+    ['MSocSc in Psychology', '心理学'],
+  ]),
+  ...school('singapore', '新加坡科技设计大学', 'Singapore University of Technology and Design', 'https://www.sutd.edu.sg/Education/Graduate-Programmes', SINGAPORE_INTAKE, '全日制 1–2 年', [
+    ['MSc in Architecture', '建筑学', '全日制 2 年'],
+    ['MSc in Engineering', '工程学'],
+    ['MSc in Artificial Intelligence', '人工智能'],
+    ['MSc in Design', '设计'],
+    ['MSc in Technology Entrepreneurship', '科技创业'],
+    ['MSc in Urban Science', '城市科学'],
+    ['MSc in Systems Engineering', '系统工程'],
+    ['MSc in Digital Manufacturing', '数字制造'],
+  ]),
+  ...school('singapore', '新加坡理工大学', 'Singapore Institute of Technology', 'https://www.singaporetech.edu.sg/postgraduate', SINGAPORE_INTAKE, '全日制 1–2 年', [
+    ['MSc in Engineering', '工程学'],
+    ['MSc in Computing', '计算机科学'],
+    ['MSc in Health Sciences', '健康科学'],
+    ['Master of Business Administration', '工商管理'],
+    ['MSc in Food Technology', '食品科技'],
+    ['MSc in Sustainable Infrastructure', '可持续基础设施'],
+    ['MSc in Digital Supply Chain', '数字供应链'],
+    ['MSc in Allied Health', '综合医疗'],
+  ]),
+  ...school('singapore', '新加坡社科大学', 'Singapore University of Social Sciences', 'https://www.suss.edu.sg/programmes/graduate', SINGAPORE_INTAKE, '全日制 1–2 年', [
+    ['Master of Business Administration', '工商管理'],
+    ['MSc in Finance', '金融'],
+    ['MSocSc in Psychology', '心理学'],
+    ['Master of Education', '教育学'],
+    ['MA in Chinese', '中文'],
+    ['MSc in Data Science', '数据科学'],
+    ['MA in Counselling', '心理咨询'],
+    ['MSc in Management', '管理学'],
+  ]),
+  ...school('singapore', '拉萨尔艺术学院', 'LASALLE College of the Arts', 'https://www.lasalle.edu.sg/programmes/postgraduate', SINGAPORE_INTAKE, '全日制 1–2 年', [
+    ['MA in Fine Arts', '美术'],
+    ['MA in Design', '设计'],
+    ['MA in Film', '电影'],
+    ['MA in Arts Management', '艺术管理'],
+    ['MA in Creative Writing', '创意写作'],
+    ['MA in Fashion', '时尚'],
+    ['MA in Animation', '动画'],
+    ['MA in Music', '音乐'],
+  ]),
+  ...school('singapore', '南洋艺术学院', 'Nanyang Academy of Fine Arts', 'https://www.nafa.edu.sg/programmes/postgraduate', SINGAPORE_INTAKE, '全日制 1–2 年', [
+    ['MA in Fine Arts', '美术'],
+    ['MA in Design', '设计'],
+    ['MA in Music', '音乐'],
+    ['MA in Arts Management', '艺术管理'],
+    ['MA in Arts Education', '艺术教育'],
+    ['MA in Contemporary Art', '当代艺术'],
+    ['MA in Visual Communication', '视觉传达'],
+    ['MA in Performance', '表演'],
+  ]),
+
+  // 英国：8 所
+  ...school('uk', 'University of Oxford', 'University of Oxford', 'https://www.ox.ac.uk/admissions/graduate/courses', UK_INTAKE, '全日制 1 年', [
+    ['MSc in Advanced Computer Science', '计算机科学'],
+    ['Master of Business Administration', '工商管理', '全日制 1 年'],
+    ['MSc in Finance', '金融'],
+    ['MSc in Economics', '经济学'],
+    ['MSc in Data Science', '数据科学'],
+    ['Master of Laws', '法学'],
+    ['Master of Public Policy', '公共政策'],
+    ['MPhil in Education', '教育学', '全日制 2 年', 'research'],
+    ['MSc in Biomedical Engineering', '生物医学工程'],
+    ['MSt in History', '历史学'],
+  ]),
+  ...school('uk', 'University of Cambridge', 'University of Cambridge', 'https://www.postgraduate.study.cam.ac.uk/courses', UK_INTAKE, '全日制 1 年', [
+    ['MPhil in Computer Science', '计算机科学', '全日制 1 年', 'research'],
+    ['Master of Business Administration', '工商管理'],
+    ['Master of Finance', '金融'],
+    ['MPhil in Economics', '经济学', '全日制 1 年', 'research'],
+    ['Master of Laws', '法学'],
+    ['MPhil in Education', '教育学', '全日制 1 年', 'research'],
+    ['MPhil in Engineering', '工程学', '全日制 1 年', 'research'],
+    ['MPhil in Public Health', '公共卫生', '全日制 1 年', 'research'],
+    ['MPhil in History', '历史学', '全日制 1 年', 'research'],
+    ['MPhil in Data Science', '数据科学', '全日制 1 年', 'research'],
+  ]),
+  ...school('uk', 'Imperial College London', 'Imperial College London', 'https://www.imperial.ac.uk/study/courses/postgraduate-taught/', UK_INTAKE, '全日制 1 年', [
+    ['MSc in Computing', '计算机科学'],
+    ['MSc in Artificial Intelligence', '人工智能'],
+    ['MSc in Finance', '金融'],
+    ['Master of Business Administration', '工商管理'],
+    ['MSc in Data Science', '数据科学'],
+    ['MSc in Engineering', '工程学'],
+    ['MSc in Public Health', '公共卫生'],
+    ['MSc in Design Engineering', '设计工程'],
+    ['MSc in Economics', '经济学'],
+    ['MSc in Biomedical Engineering', '生物医学工程'],
+  ]),
+  ...school('uk', 'University College London', 'University College London', 'https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees', UK_INTAKE, '全日制 1 年', [
+    ['MSc in Computer Science', '计算机科学'],
+    ['MSc in Data Science', '数据科学'],
+    ['Master of Business Administration', '工商管理'],
+    ['MSc in Finance', '金融'],
+    ['Master of Laws', '法学'],
+    ['MA in Education', '教育学'],
+    ['MSc in Psychology', '心理学'],
+    ['MSc in Architecture', '建筑学'],
+    ['MSc in Public Health', '公共卫生'],
+    ['MSc in Economics', '经济学'],
+  ]),
+  ...school('uk', 'London School of Economics and Political Science', 'London School of Economics and Political Science', 'https://www.lse.ac.uk/study-at-lse/graduate', UK_INTAKE, '全日制 1 年', [
+    ['MSc in Finance', '金融'],
+    ['MSc in Economics', '经济学'],
+    ['MSc in Data Science', '数据科学'],
+    ['Master of Laws', '法学'],
+    ['MSc in Management', '管理学'],
+    ['MSc in Accounting', '会计学'],
+    ['Master of Public Policy', '公共政策'],
+    ['MSc in Psychology', '心理学'],
+    ['MSc in Media and Communications', '媒体与传播'],
+    ['MSc in International Relations', '国际关系'],
+  ]),
+  ...school('uk', 'The University of Edinburgh', 'The University of Edinburgh', 'https://www.ed.ac.uk/studying/postgraduate', UK_INTAKE, '全日制 1 年', [
+    ['MSc in Computer Science', '计算机科学'],
+    ['MSc in Artificial Intelligence', '人工智能'],
+    ['Master of Business Administration', '工商管理'],
+    ['MSc in Finance', '金融'],
+    ['Master of Laws', '法学'],
+    ['MSc in Data Science', '数据科学'],
+    ['MSc in Education', '教育学'],
+    ['MSc in Psychology', '心理学'],
+    ['MSc in Public Health', '公共卫生'],
+    ['MSc in Design Informatics', '设计信息学'],
+  ]),
+  ...school('uk', 'The University of Manchester', 'The University of Manchester', 'https://www.manchester.ac.uk/study/masters/', UK_INTAKE, '全日制 1 年', [
+    ['MSc in Computer Science', '计算机科学'],
+    ['MSc in Artificial Intelligence', '人工智能'],
+    ['Master of Business Administration', '工商管理'],
+    ['MSc in Finance', '金融'],
+    ['Master of Laws', '法学'],
+    ['MSc in Data Science', '数据科学'],
+    ['MSc in Education', '教育学'],
+    ['MSc in Psychology', '心理学'],
+    ['MSc in Engineering', '工程学'],
+    ['MSc in Public Health', '公共卫生'],
+  ]),
+  ...school('uk', "King's College London", "King's College London", 'https://www.kcl.ac.uk/study/postgraduate-taught', UK_INTAKE, '全日制 1 年', [
+    ['MSc in Computer Science', '计算机科学'],
+    ['MSc in Artificial Intelligence', '人工智能'],
+    ['Master of Business Administration', '工商管理'],
+    ['MSc in Finance', '金融'],
+    ['Master of Laws', '法学'],
+    ['MSc in Data Science', '数据科学'],
+    ['MSc in Education', '教育学'],
+    ['MSc in Psychology', '心理学'],
+    ['MSc in Public Health', '公共卫生'],
+    ['MA in Digital Culture', '数字文化'],
+  ]),
+
+  // 澳大利亚：8 所
+  ...school('australia', 'The University of Melbourne', 'The University of Melbourne', 'https://study.unimelb.edu.au/find/courses/graduate/', AUSTRALIA_INTAKE, '全日制 1.5–2 年', [
+    ['Master of Computer Science', '计算机科学'],
+    ['Master of Data Science', '数据科学'],
+    ['Master of Business Administration', '工商管理'],
+    ['Master of Finance', '金融'],
+    ['Master of Laws', '法学'],
+    ['Master of Education', '教育学'],
+    ['Master of Psychology', '心理学'],
+    ['Master of Engineering', '工程学'],
+    ['Master of Public Health', '公共卫生'],
+    ['Master of Architecture', '建筑学'],
+  ]),
+  ...school('australia', 'The University of Sydney', 'The University of Sydney', 'https://www.sydney.edu.au/courses/postgraduate.html', AUSTRALIA_INTAKE, '全日制 1.5–2 年', [
+    ['Master of Computer Science', '计算机科学'],
+    ['Master of Data Science', '数据科学'],
+    ['Master of Business Administration', '工商管理'],
+    ['Master of Finance', '金融'],
+    ['Master of Laws', '法学'],
+    ['Master of Education', '教育学'],
+    ['Master of Psychology', '心理学'],
+    ['Master of Engineering', '工程学'],
+    ['Master of Public Health', '公共卫生'],
+    ['Master of Architecture', '建筑学'],
+  ]),
+  ...school('australia', 'UNSW Sydney', 'UNSW Sydney', 'https://www.unsw.edu.au/study/postgraduate', AUSTRALIA_INTAKE, '全日制 1.5–2 年', [
+    ['Master of Computer Science', '计算机科学'],
+    ['Master of Data Science', '数据科学'],
+    ['Master of Business Administration', '工商管理'],
+    ['Master of Finance', '金融'],
+    ['Master of Laws', '法学'],
+    ['Master of Education', '教育学'],
+    ['Master of Psychology', '心理学'],
+    ['Master of Engineering', '工程学'],
+    ['Master of Public Health', '公共卫生'],
+    ['Master of Architecture', '建筑学'],
+  ]),
+  ...school('australia', 'The Australian National University', 'The Australian National University', 'https://www.anu.edu.au/study/apply/postgraduate', AUSTRALIA_INTAKE, '全日制 1–2 年', [
+    ['Master of Computing', '计算机科学'],
+    ['Master of Data Science', '数据科学'],
+    ['Master of Business Administration', '工商管理'],
+    ['Master of Finance', '金融'],
+    ['Master of Laws', '法学'],
+    ['Master of Education', '教育学'],
+    ['Master of Psychology', '心理学'],
+    ['Master of Engineering', '工程学'],
+    ['Master of Public Policy', '公共政策'],
+    ['Master of Science', '理学'],
+  ]),
+  ...school('australia', 'Monash University', 'Monash University', 'https://www.monash.edu/study/courses/postgraduate', AUSTRALIA_INTAKE, '全日制 1.5–2 年', [
+    ['Master of Computer Science', '计算机科学'],
+    ['Master of Data Science', '数据科学'],
+    ['Master of Business Administration', '工商管理'],
+    ['Master of Finance', '金融'],
+    ['Master of Laws', '法学'],
+    ['Master of Education', '教育学'],
+    ['Master of Psychology', '心理学'],
+    ['Master of Engineering', '工程学'],
+    ['Master of Public Health', '公共卫生'],
+    ['Master of Design', '设计'],
+  ]),
+  ...school('australia', 'The University of Queensland', 'The University of Queensland', 'https://study.uq.edu.au/study-options/programs?level=postgraduate', AUSTRALIA_INTAKE, '全日制 1–2 年', [
+    ['Master of Computer Science（5522）', '计算机科学'],
+    ['Master of Data Science', '数据科学'],
+    ['Master of Business Administration', '工商管理'],
+    ['Master of Finance', '金融'],
+    ['Master of Laws', '法学'],
+    ['Master of Education', '教育学'],
+    ['Master of Psychology', '心理学'],
+    ['Master of Engineering', '工程学'],
+    ['Master of Public Health', '公共卫生'],
+    ['Master of Architecture', '建筑学'],
+  ]),
+  ...school('australia', 'The University of Adelaide', 'The University of Adelaide', 'https://www.adelaide.edu.au/study/postgraduate', AUSTRALIA_INTAKE, '全日制 1.5–2 年', [
+    ['Master of Computer Science', '计算机科学'],
+    ['Master of Data Science', '数据科学'],
+    ['Master of Business Administration', '工商管理'],
+    ['Master of Finance', '金融'],
+    ['Master of Laws', '法学'],
+    ['Master of Education', '教育学'],
+    ['Master of Psychology', '心理学'],
+    ['Master of Engineering', '工程学'],
+    ['Master of Public Health', '公共卫生'],
+    ['Master of Wine Business', '葡萄酒商业'],
+  ]),
+  ...school('australia', 'The University of Western Australia', 'The University of Western Australia', 'https://www.uwa.edu.au/study/postgraduate', AUSTRALIA_INTAKE, '全日制 1.5–2 年', [
+    ['Master of Computer Science', '计算机科学'],
+    ['Master of Data Science', '数据科学'],
+    ['Master of Business Administration', '工商管理'],
+    ['Master of Finance', '金融'],
+    ['Master of Laws', '法学'],
+    ['Master of Education', '教育学'],
+    ['Master of Psychology', '心理学'],
+    ['Master of Engineering', '工程学'],
+    ['Master of Public Health', '公共卫生'],
+    ['Master of Architecture', '建筑学'],
+  ]),
+  ...researchCatalogue,
+];
+
+export const mastersCatalogueByYear = new Map<number, readonly MastersCatalogueEntry[]>([
+  [2027, mastersCatalogue],
+]);

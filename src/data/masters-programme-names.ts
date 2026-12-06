@@ -1,0 +1,111 @@
+/**
+ * 硕士项目标准中文名。
+ *
+ * 英文项目名保留学校官网写法；这里只负责生成面向中文读者的标准学位名称。
+ * 常见学位用精确映射，带方向的用“基础学位 + 方向”规则；无法判断时回退到
+ * 学科名 + 学位类型，绝不把英文原名直接当中文名展示。
+ */
+const EXACT: Record<string, string> = {
+  'Master of Business Administration': '工商管理硕士（MBA）',
+  'Master of Laws': '法学硕士（LLM）',
+  'Master of Finance': '金融硕士',
+  'Master of Data Science': '数据科学硕士',
+  'Master of Psychology': '心理学硕士',
+  'Master of Engineering': '工程硕士',
+  'Master of Architecture': '建筑学硕士',
+  'Master of Education': '教育学硕士',
+  'Master of Public Health': '公共卫生硕士（MPH）',
+  'Master of Public Policy': '公共政策硕士',
+  'Master of Computer Science': '计算机科学硕士',
+  'Master of Computing': '计算硕士',
+  'Master of Design': '设计硕士',
+  'Master of Science': '理学硕士',
+  'Master of Chinese Medicine': '中医学硕士',
+  'Master of Wine Business': '葡萄酒商业硕士',
+  'Master of Philosophy': '哲学硕士（MPhil）',
+  'Master of Philosophy in Education': '教育学哲学硕士（MPhil）',
+  'Master of Philosophy in Microelectronics': '微电子学哲学硕士（MPhil）',
+  'Master of Engineering (by Research)': '工程硕士（研究型，MEng）',
+  'Master of Philosophy (MPhil)': '哲学硕士（MPhil）',
+  'Master of Science in Financial Technology': '金融科技理学硕士',
+  'Master of Computer Science（5522）': '计算机科学硕士（5522）',
+  'MSc in Computer Science（General Stream，无 Delta X Fellowship）': '计算机科学理学硕士（通用方向）',
+  'MSc in International Management（MIMT）': '国际管理理学硕士（MIMT）',
+  'MSc in Finance（Investment Management）': '金融理学硕士（投资管理）',
+  'Master of Computing（Infocomm Security Specialisation）': '计算硕士（信息通信安全方向）',
+  'Master of Computing（Computer Science）': '计算硕士（计算机科学方向）',
+  'MSt in History': '历史学硕士（MSt）',
+  'MBA in Hospitality': '酒店管理工商管理硕士（MBA）',
+  'MFA in Creative Media': '创意媒体艺术硕士（MFA）',
+  'MFA in Film and Media Arts': '电影与媒体艺术硕士（MFA）',
+  'MEd in Educational Leadership': '教育领导学硕士（MEd）',
+  'MA in Humanities': '人文学硕士',
+  'MA in Teaching English to Speakers of Other Languages': '对外英语教学文学硕士（TESOL）',
+  'MSc in Chinese Medicine': '中医学硕士（MSc）',
+  'MSc in Biomedical Sciences': '生物医学科学理学硕士',
+  'MSc in Data Analytics and Artificial Intelligence': '数据分析与人工智能理学硕士',
+  'MSc in Data Science and Business Statistics': '数据科学与商业统计理学硕士',
+  'MSc in Data Science and Education': '数据科学与教育理学硕士',
+  'MSc in Environmental Science and Management': '环境科学与管理理学硕士',
+  'MSc in Environmental and Public Health Management': '环境与公共卫生管理理学硕士',
+  'MSc in Data Science and Analytics': '数据科学与分析理学硕士',
+  'MSc in Data Science and Machine Learning': '数据科学与机器学习理学硕士',
+  'MSc in Artificial Intelligence and Educational Technology': '人工智能与教育技术理学硕士',
+  'MSc in Translation and Bilingual Communication': '翻译与双语传播理学硕士',
+  'MA in Translation and Bilingual Communication': '翻译与双语传播文学硕士',
+  'MSc in Education': '教育学理学硕士',
+  'MSc in Nursing': '护理学理学硕士',
+  'MSc in Innovation': '创新管理理学硕士',
+  'MSc in Allied Health': '联合健康理学硕士',
+};
+
+const NOTE: Record<string, string> = {
+  MIMT: 'MIMT',
+  '5522': '5522',
+  'Infocomm Security Specialisation': '信息通信安全方向',
+  'Computer Science': '计算机科学方向',
+  'Investment Management': '投资管理',
+  'General Stream，无 Delta X Fellowship': '通用方向，无 Delta X 奖学金',
+};
+
+function translateBase(base: string, subject: string): string {
+  if (base.startsWith('MSc in ')) return `${subject}理学硕士`;
+  if (base.startsWith('MA in ')) return `${subject}文学硕士`;
+  if (base.startsWith('MSocSc in ')) return `${subject}社会科学硕士`;
+  if (base.startsWith('MEd in ')) return `${subject}教育硕士（MEd）`;
+  if (base.startsWith('MFA in ')) return `${subject}艺术硕士（MFA）`;
+  if (base.startsWith('MPhil in ')) return `${subject}哲学硕士（MPhil）`;
+  if (base.startsWith('MRes in ')) return `${subject}研究硕士（MRes）`;
+  if (base.startsWith('MEng in ')) return `${subject}工程硕士（MEng）`;
+  if (base.startsWith('MSt in ')) return `${subject}硕士（MSt）`;
+  if (base.startsWith('MBA in ')) return `${subject}工商管理硕士（MBA）`;
+  if (base.startsWith('PhD in ') || base.startsWith('PhD ')) return `${subject}博士`;
+  if (base.startsWith('DPhil in ') || base.startsWith('DPhil ')) return `${subject}博士（DPhil）`;
+  if (base.startsWith('MSc ')) return `${subject}理学硕士`;
+  if (base.startsWith('MA ')) return `${subject}文学硕士`;
+  if (base.startsWith('Master of Philosophy in ')) return `${subject}哲学硕士（MPhil）`;
+  if (base.startsWith('Master of ')) return `${subject}硕士`;
+  if (base === 'PhD') return '博士';
+  return `${subject}硕士`;
+}
+
+export function standardChineseProgrammeName(programme: string, subject: string): string {
+  const trimmed = programme.trim();
+  const exact = EXACT[trimmed];
+  if (exact) return exact;
+
+  // 带方向的项目名：先翻译括号前的基础学位，再翻译括号里的方向。
+  const parenthetical = trimmed.match(/^(.*?)（([^）]+)）$/);
+  if (parenthetical) {
+    const base = EXACT[parenthetical[1].trim()] ?? translateBase(parenthetical[1].trim(), subject);
+    const note = NOTE[parenthetical[2].trim()] ?? parenthetical[2].trim();
+    return `${base}（${note}）`;
+  }
+
+  // 已经是中文的项目名（例如“校级博士普通申请”）原样保留。
+  if (/[\u3400-\u9fff]/.test(trimmed) && !/^(MSc|MA|MBA|MEd|MFA|MPhil|MRes|MEng|MSt|MSocSc|PhD|DPhil|Master|Postgraduate)\b/.test(trimmed)) {
+    return trimmed;
+  }
+
+  return translateBase(trimmed, subject);
+}

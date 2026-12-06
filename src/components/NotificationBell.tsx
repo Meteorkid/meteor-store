@@ -229,7 +229,7 @@ export default function NotificationBell() {
             <StudyReminderSection userId={userId} active={open && activeTab === 'reminders'} locale={locale === 'en' ? 'en' : 'zh'} />
             <div className="flex flex-wrap gap-x-5 px-4 py-3">
               <Link href="/masters" className="inline-flex min-h-11 items-center t-footnote text-violet-200 underline underline-offset-4">{locale === 'en' ? 'Master’s calendar' : '硕士申请日历'} →</Link>
-              <Link href="/phd" className="inline-flex min-h-11 items-center t-footnote text-violet-200 underline underline-offset-4">{locale === 'en' ? 'PhD calendar' : '博士申请日历'} →</Link>
+              <Link href="/phd" className="inline-flex min-h-11 items-center t-footnote text-violet-200 underline underline-offset-4">{locale === 'en' ? 'PhD applications' : '博士申请'} →</Link>
             </div>
           </div>
           </div>
