@@ -8612,7 +8612,6 @@ export const directMovies: readonly DirectMovie[] = [
 
 // 仅允许已验证的 HTTPS 播放清单与分片来源。
 export const directMovieOrigins: readonly string[] = [
-  "https://sd2.taopianplay1.com:43333",
   "https://bf.modujx11.com",
   "https://bf.modujx15.com",
   "https://bf.modujx17.com",
@@ -8641,6 +8640,7 @@ export const directMovieOrigins: readonly string[] = [
   "https://play.modujx17.com",
   "https://player.yzzy37-play.vip",
   "https://player.yzzyvip-35.com",
+  "https://sd2.taopianplay1.com:43333",
   "https://snv1.tscjzy.com",
   "https://snv13.tscjzy.com",
   "https://snv14.tscjzy.com",
@@ -8714,6 +8714,7 @@ export const directMovieOrigins: readonly string[] = [
   "https://vod.feifei-video.com",
   "https://vod.ffzy-bofang.com",
   "https://vod.ffzy-plays50.com",
+  "https://vod1.maowushi.com",
   "https://vod12.wgslsw.com",
   "https://wjtsv1.wsyzyts.vip",
   "https://wjtsv10.wsyzyts.vip",
