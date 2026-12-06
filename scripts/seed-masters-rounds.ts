@@ -15,6 +15,16 @@ const NEW_SEED_IDS = new Set([
   'imperial-statistics-dsml-2027-round-4',
   'um-computer-science-2027-phase-2',
   'um-data-science-2027-phase-2',
+  'hku-mscba-2027-round-2',
+  'hkust-mscba-2027-full-time',
+  'hkust-mscit-2027-round-1',
+  'hkust-mscit-2027-round-2',
+  'hkust-mscbdt-2027-round-1',
+  'hkust-mscbdt-2027-round-2',
+  'cityu-mscbda-2027',
+  'polyu-mscit-2027-main',
+  'hkbu-mscitm-2027',
+  'cambridge-advanced-cs-2027',
 ]);
 
 async function main() {

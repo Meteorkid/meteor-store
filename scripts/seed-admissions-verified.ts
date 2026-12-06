@@ -5,7 +5,7 @@
  * 只允许写入目录或已发布轮次中存在的 programmeKey，避免把已停招/改名的项目重新写进库。
  * 运行前先确认每条 officialUrl / sourceUrl 仍可访问，且 requirements.sourceNote 已更新。
  */
-import { eq } from 'drizzle-orm';
+import { eq, inArray } from 'drizzle-orm';
 import { db } from '@/lib/db';
 import { admissionsProgrammes, admissionsSupervisors } from '@/lib/db/schema';
 import { AdmissionsProgrammeSchema, AdmissionsSupervisorSchema } from '@/lib/admissions/workspace-types';
@@ -16,6 +16,14 @@ import { mastersCatalogueByYear } from '@/data/masters-catalogue';
 import { verifiedAdmissionsProgrammes, verifiedAdmissionsSupervisors } from '@/data/admissions-verified';
 
 const now = new Date().toISOString();
+
+/**
+ * 已改名或合并的旧 programmeKey。seed 只 upsert，不会自动清理这些键；
+ * 保留显式清单，避免改名后 DB 里留一条旧项目被页面再次展示。
+ */
+const RETIRED_PROGRAMME_KEYS = [
+  'p_uk_1vrgrhz', // Cambridge MPhil Computer Science → MPhil in Advanced Computer Science
+];
 
 async function main() {
   const programmes = verifiedAdmissionsProgrammes.map(row => AdmissionsProgrammeSchema.parse(row));
@@ -38,6 +46,9 @@ async function main() {
 
   await db.delete(admissionsProgrammes).where(eq(admissionsProgrammes.isDemo, true));
   await db.delete(admissionsSupervisors).where(eq(admissionsSupervisors.isDemo, true));
+  if (RETIRED_PROGRAMME_KEYS.length) {
+    await db.delete(admissionsProgrammes).where(inArray(admissionsProgrammes.key, RETIRED_PROGRAMME_KEYS));
+  }
 
   for (const programme of programmes) {
     await db.insert(admissionsProgrammes)
