@@ -1934,14 +1934,16 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
         fallbackToNative();
         return;
       }
-      const hls = new Hls({ enableWorker: false });
+      const hls = new Hls({ enableWorker: false, manifestLoadingMaxRetry: 1, levelLoadingMaxRetry: 1 });
       hlsRef.current = hls;
       destroy = () => {
         if (hlsRef.current === hls) hlsRef.current = null;
         hls.destroy();
       };
       hls.on(Hls.Events.ERROR, (_, data) => {
-        if (!active || !data.fatal) return;
+        const manifestFailed = data.details === Hls.ErrorDetails.MANIFEST_LOAD_ERROR
+          || data.details === Hls.ErrorDetails.MANIFEST_LOAD_TIMEOUT;
+        if (!active || (!data.fatal && !manifestFailed)) return;
         // 直连片源常有多条线路；主线路 403/断流时自动换下一条，避免连播卡在第一部。
         const nextSource = sourceIndex + 1;
         if (nextSource < (playingPreview.sources?.length ?? 0)) {
