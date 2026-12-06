@@ -1,6 +1,6 @@
 import type { ClassicStage, ClassicTurn } from '@/lib/debate-classics/types';
 
-type Side = 'aff' | 'neg';
+type Side = 'aff' | 'neg' | 'host';
 
 /** 新批次允许用 [中文, 英文, 中文, 英文…] 的扁平写法，按顺序交替正反方。 */
 type TurnInput = ClassicTurn[] | string[];

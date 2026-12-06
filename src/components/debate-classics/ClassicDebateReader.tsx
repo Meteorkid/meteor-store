@@ -34,11 +34,14 @@ export default function ClassicDebateReader({ locale, stages }: Props) {
       active ? 'border-violet-400/60 bg-violet-400/15 text-white' : 'border-white/12 text-white/60 hover:text-white/85'
     }`;
 
-  const sideLabel = (side: 'aff' | 'neg') => (side === 'aff' ? copy.turnAff : copy.turnNeg);
-  const sideClass = (side: 'aff' | 'neg') =>
+  const sideLabel = (side: 'aff' | 'neg' | 'host') =>
+    side === 'aff' ? copy.turnAff : side === 'neg' ? copy.turnNeg : copy.turnHost;
+  const sideClass = (side: 'aff' | 'neg' | 'host') =>
     side === 'aff'
       ? 'border-violet-400/30 bg-violet-400/10 text-violet-200'
-      : 'border-amber-400/30 bg-amber-400/10 text-amber-200';
+      : side === 'neg'
+        ? 'border-amber-400/30 bg-amber-400/10 text-amber-200'
+        : 'border-white/15 bg-white/5 text-white/60';
 
   return (
     <div>

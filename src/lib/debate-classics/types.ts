@@ -14,7 +14,7 @@ const LocalizedTextSchema = z.object({
 }).strict();
 
 export const ClassicTurnSchema = z.object({
-  side: z.enum(['aff', 'neg']),
+  side: z.enum(['aff', 'neg', 'host']),
   zh: z.string().trim().min(1).max(4000),
   en: z.string().trim().min(1).max(6000),
 }).strict();
