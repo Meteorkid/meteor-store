@@ -10,6 +10,8 @@ export type TvChannelId = 'classics' | 'noir' | 'silent';
 
 export type TvChannel = {
   id: TvChannelId;
+  /** loop 是按时长循环的旧电影台；queue 是最近上架、播完接着下一部且不循环。 */
+  kind?: 'loop' | 'queue';
   /** 电视遥控器上的频道号，显示为 CH.01。 */
   number: string;
   name: LocalizedText;
@@ -23,27 +25,14 @@ export const tvChannels: TvChannel[] = [
   {
     id: 'classics',
     number: '01',
-    name: { zh: 'Meteor 经典台', en: 'Meteor Classics' },
-    tagline: { zh: '高分经典，24 小时轮播', en: 'High-rated classics, around the clock' },
+    kind: 'queue',
+    name: { zh: 'Meteor 新片台', en: 'Meteor Now' },
+    tagline: { zh: '最近上架，播完接着下一部', en: 'Recently added, one after another' },
     description: {
-      zh: '从片库里挑出的高口碑作品，按片长循环排片。打开就是半场，也可以从下一场开始等。',
-      en: 'The best-reviewed films in the library, looped by runtime. Join mid-film or wait for the next show.',
+      zh: '按最近上架顺序连播电影和剧集，播完一部接下一部，不循环。片源足够多，可以一直往下看。',
+      en: 'Recent films and series play in order, one after another, without looping. There is enough in the library to keep going.',
     },
-    filmIds: [
-      'metropolis',
-      'nosferatu',
-      'the-general',
-      'the-stranger',
-      'scarlet-street',
-      'detour',
-      'd-o-a',
-      'the-hitch-hiker',
-      'night-of-the-living-dead',
-      'carnival-of-souls',
-      'the-last-man-on-earth',
-      'dementia-13',
-      'beat-the-devil',
-    ],
+    filmIds: [],
     accent: '#c8a45c',
   },
   {

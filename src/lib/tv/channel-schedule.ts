@@ -122,3 +122,39 @@ export function formatChannelTime(timestamp: number, locale: 'zh' | 'en'): strin
     hour12: locale !== 'zh',
   }).format(timestamp);
 }
+/**
+ * 最近上架连播台：按调用方给的顺序排，不按时间轴循环。
+ * 当前场次从片头开始；播完由播放器拿下一部，最后一部之后停下。
+ */
+export function buildQueueSchedule(
+  channel: TvChannel,
+  films: TvFilm[],
+  now = Date.now(),
+): TvChannelSchedule {
+  if (films.length === 0) {
+    throw new Error('buildQueueSchedule requires at least one film');
+  }
+  const upcoming: TvChannelProgram[] = films.slice(0, 5).map((film, index) => ({
+    film,
+    startAt: now,
+    endAt: now + Math.max(1, film.runtimeMinutes) * 60 * 1000,
+    elapsedSeconds: 0,
+    index,
+  }));
+  return {
+    channel,
+    films,
+    cycleSeconds: 0,
+    offsetSeconds: 0,
+    current: upcoming[0],
+    next: upcoming[1] ?? upcoming[0],
+    upcoming,
+  };
+}
+
+/** 连播台不循环：到片单末尾返回 null，让播放器停在结束页。 */
+export function nextQueueFilm(films: TvFilm[], filmId: string): TvFilm | null {
+  const index = films.findIndex(film => film.id === filmId);
+  if (index < 0) return films[0] ?? null;
+  return films[index + 1] ?? null;
+}

@@ -23,9 +23,11 @@ import {
 } from '@/data/tv-channels';
 import {
   buildChannelSchedule,
+  buildQueueSchedule,
   formatChannelTime,
   getChannelById,
   nextChannelFilm,
+  nextQueueFilm,
   type TvChannelSchedule,
 } from '@/lib/tv/channel-schedule';
 import {
@@ -616,6 +618,37 @@ type PreviewFilm = Pick<TvFilm, 'id' | 'title'> & {
 };
 type PlayerFilm = TvFilm | PreviewFilm;
 type LibraryFilm = PlayerFilm | DirectSeries;
+/** 连播台把直连电影包成 TvFilm 的形状，播放器仍走 previewUrl。 */
+type ChannelFilm = TvFilm & {
+  previewType: 'hls';
+  previewUrl: string;
+  direct: true;
+  sources?: DirectMovieSource[];
+};
+
+function toChannelFilm(film: DirectPlayFilm, runtimeMinutes: number): ChannelFilm {
+  return {
+    id: film.id,
+    archiveId: '',
+    file: '',
+    title: film.title,
+    originalTitle: film.title.en,
+    year: film.year ?? new Date().getFullYear(),
+    runtimeMinutes,
+    collection: 'scifi',
+    genres: film.genres ? [...film.genres] : [],
+    director: '',
+    cast: [],
+    summary: { zh: '最近上架 · 连播', en: 'Recently added · continuous play' },
+    license: 'cc0',
+    hero: film.posterUrl,
+    accent: '#b58a5a',
+    previewType: 'hls',
+    previewUrl: film.previewUrl,
+    direct: true,
+    ...(film.sources ? { sources: film.sources } : {}),
+  };
+}
 
 export default function MeteorTv({ locale: rawLocale, previews = [], directFilms = [], directSeries = [], searchPhonetics, rankingData }: {
   locale: string;
@@ -678,6 +711,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
   const gestureStartRef = useRef<PlayerGestureStart | null>(null);
   const lastTapRef = useRef<PlayerTapWithPointer | null>(null);
   const holdTimerRef = useRef<number | null>(null);
+  const channelAdvanceTimerRef = useRef<number | null>(null);
   const holdStartRef = useRef<PlayerHoldStart | null>(null);
   const boostActiveRef = useRef(false);
   const boostRateRef = useRef(1);
@@ -856,10 +890,41 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     return (editorial.length ? editorial : tvFilms.slice(0, 1)).slice(0, 4);
   }, []);
   const featured = heroFilms[0] ?? tvFilms[0];
+
+  // 新片台只排最近上架的直连电影和剧集；不接公版 Archive 片单。
+  const channelQueue = useMemo<TvFilm[]>(() => {
+    const rows: { film: TvFilm; year: number; order: number }[] = [];
+    const seenTitles = new Set<string>();
+    let order = 0;
+    const push = (film: TvFilm, year: number) => {
+      // 同一部片可能有多个线路或重复条目；电视连播只保留第一次出现的标题。
+      if (seenTitles.has(film.title.zh)) return;
+      seenTitles.add(film.title.zh);
+      rows.push({ film, year, order: order++ });
+    };
+    for (const film of directFilms) {
+      if (typeof film.year !== 'number' || film.year < 2022) continue;
+      push(toChannelFilm(film, 100), film.year);
+    }
+    for (const series of directSeries) {
+      if (typeof series.year !== 'number' || series.year < 2022) continue;
+      for (const episode of series.episodes) {
+        push(toChannelFilm(episode, 45), series.year);
+      }
+    }
+    return rows
+      .sort((a, b) => b.year - a.year || a.order - b.order)
+      .map(row => row.film);
+  }, [directFilms, directSeries]);
+  const channelPlaylist = channelQueue.length > 0 ? channelQueue : tvFilms;
+
   const activeChannel = getChannelById(activeChannelId);
+  const activeChannelPlaylist = activeChannel.kind === 'queue' ? channelPlaylist : null;
   const channelSchedule = useMemo(
-    () => buildChannelSchedule(activeChannel, channelNow),
-    [activeChannel, channelNow],
+    () => activeChannelPlaylist
+      ? buildQueueSchedule(activeChannel, activeChannelPlaylist, channelNow)
+      : buildChannelSchedule(activeChannel, channelNow),
+    [activeChannel, activeChannelPlaylist, channelNow],
   );
 
   const libraryFilms = useMemo<RankingFilm[]>(() => [...directFilms, ...directSeries, ...tvFilms], [directFilms, directSeries]);
@@ -923,7 +988,9 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
         kind: 'channel',
         channel,
         lastWatchedAt: recentChannel.lastWatchedAt,
-        schedule: buildChannelSchedule(channel, channelNow),
+        schedule: channel.kind === 'queue'
+          ? buildQueueSchedule(channel, channelPlaylist, channelNow)
+          : buildChannelSchedule(channel, channelNow),
       });
     }
     for (const [id, value] of Object.entries(history)) {
@@ -938,7 +1005,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
       });
     }
     return slides.sort((a, b) => b.lastWatchedAt - a.lastWatchedAt).slice(0, 4);
-  }, [channelNow, history, playbackById, progress, progressReady, recentChannel]);
+  }, [channelNow, channelPlaylist, history, playbackById, progress, progressReady, recentChannel]);
 
   const heroSlides = useMemo<HeroSlide[]>(() => {
     if (recentHeroSlides.length > 0) return recentHeroSlides;
@@ -1126,8 +1193,13 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     ? getChannelById(playbackContext.channelId)
     : null;
   const upNextFilm = useMemo(() => {
-    if (!playingFilm || 'previewType' in playingFilm) return null;
-    if (playbackChannel) return nextChannelFilm(playbackChannel, playingFilm.id);
+    if (!playingFilm || ('previewType' in playingFilm && !playingFilm.direct)) return null;
+    if (playbackChannel) {
+      return playbackChannel.kind === 'queue'
+        ? nextQueueFilm(channelPlaylist, playingFilm.id)
+        : nextChannelFilm(playbackChannel, playingFilm.id);
+    }
+    if ('previewType' in playingFilm) return null;
     const remaining = tvFilms.filter(film => {
       if (film.id === playingFilm.id) return false;
       if (history[film.id]?.finished) return false;
@@ -1137,7 +1209,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     // 全部看完时也给一个可播的落点，别把结束页留在纯黑屏。
     const fallback = tvFilms.find(film => film.id !== playingFilm.id) ?? null;
     return sameCollection[0] ?? remaining[0] ?? fallback;
-  }, [history, playbackChannel, playingFilm]);
+  }, [channelPlaylist, history, playbackChannel, playingFilm]);
 
   const randomCandidateCount = useMemo(() => {
     const count = tvFilms.filter(film => {
@@ -1165,6 +1237,10 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
   };
 
   const startFilm = (film: PlayerFilm, context: PlaybackContext = { kind: 'vod' }) => {
+    if (channelAdvanceTimerRef.current) {
+      window.clearTimeout(channelAdvanceTimerRef.current);
+      channelAdvanceTimerRef.current = null;
+    }
     if (playingFilm && videoRef.current) rememberProgress(playingFilm, videoRef.current, true);
     sourceResumeRef.current = null;
     setSourceIndex(0);
@@ -1227,7 +1303,9 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
 
   const startChannel = (channel: TvChannel) => {
     const startedAt = nowMs();
-    const schedule = buildChannelSchedule(channel, startedAt);
+    const schedule = channel.kind === 'queue'
+      ? buildQueueSchedule(channel, channelPlaylist, startedAt)
+      : buildChannelSchedule(channel, startedAt);
     const program = schedule.current;
     markChannelRecent(channel);
     setActiveChannelId(channel.id);
@@ -1939,11 +2017,38 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
   const handleEnded = () => {
     if (!playingFilm) return;
     const film = playingFilm;
+    const context = playbackContextRef.current;
+    if (context.kind === 'channel') {
+      const channel = getChannelById(context.channelId);
+      if (channel.kind === 'queue') {
+        const next = nextQueueFilm(channelPlaylist, film.id);
+        if (next) {
+          // 连播台播完自动接下一部；最后一部才停在结束页。
+          setEnded(false);
+          setPaused(false);
+          setChromeOn(false);
+          markChannelRecent(channel);
+          channelAdvanceTimerRef.current = window.setTimeout(() => {
+            channelAdvanceTimerRef.current = null;
+            startFilm(next, {
+              kind: 'channel',
+              channelId: channel.id,
+              channelName: channel.name[locale],
+              offsetSeconds: 0,
+            });
+          }, 1200);
+          return;
+        }
+      }
+      // 循环台和连播台最后一部都停在结束页，不写观看进度。
+      setEnded(true);
+      setPaused(false);
+      setChromeOn(false);
+      return;
+    }
     setEnded(true);
     setPaused(false);
     setChromeOn(false);
-    // 电影台不写观看进度，只让结束页给出“下一场”。
-    if (playbackContextRef.current.kind === 'channel') return;
     const finishedAt = Date.now();
     updateLocalWatch(current => {
       const entry = current.progress[film.id];
@@ -2250,6 +2355,10 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
   }, [ended, upNextFilm]);
 
   const closePlayer = () => {
+    if (channelAdvanceTimerRef.current) {
+      window.clearTimeout(channelAdvanceTimerRef.current);
+      channelAdvanceTimerRef.current = null;
+    }
     const context = playbackContextRef.current;
     if (playingFilm && videoRef.current) rememberProgress(playingFilm, videoRef.current, true);
     if (context.kind === 'channel') markChannelRecent(getChannelById(context.channelId));
@@ -2807,24 +2916,34 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                         <span className={styles.heroNowLabel}>{copy.channelLive}</span>
                         <strong className={styles.heroNowTitle}>{heroSlide.schedule.current.film.title[locale]}</strong>
                         <span className={styles.heroNowTime}>
-                          {formatChannelTime(heroSlide.schedule.current.startAt, locale)}–{formatChannelTime(heroSlide.schedule.current.endAt, locale)}
+                          {heroSlide.channel.kind === 'queue'
+                            ? copy.channelQueueMeta
+                            : `${formatChannelTime(heroSlide.schedule.current.startAt, locale)}–${formatChannelTime(heroSlide.schedule.current.endAt, locale)}`}
                         </span>
                       </div>
                       <p className={styles.heroSummary}>{heroSlide.channel.description[locale]}</p>
-                      <div className={styles.heroChannelProgress}>
-                        <div className={styles.channelProgress}>
-                          <span
-                            style={{
-                              width: `${Math.min(100, Math.max(0, (heroSlide.schedule.offsetSeconds / Math.max(1, heroSlide.schedule.current.film.runtimeMinutes * 60)) * 100))}%`,
-                            }}
-                          />
-                        </div>
+                      {heroSlide.channel.kind === 'queue' ? (
                         <p className={styles.channelNextLine}>
-                          <span>{formatClock(heroSlide.schedule.offsetSeconds)} / {formatClock(heroSlide.schedule.current.film.runtimeMinutes * 60)}</span>
+                          <span>{copy.channelQueueNext} 《{heroSlide.schedule.next.film.title[locale]}》</span>
                           <span>·</span>
-                          <span>{copy.channelNext} {formatChannelTime(heroSlide.schedule.next.startAt, locale)} 《{heroSlide.schedule.next.film.title[locale]}》</span>
+                          <span>{copy.channelQueueMeta}</span>
                         </p>
-                      </div>
+                      ) : (
+                        <div className={styles.heroChannelProgress}>
+                          <div className={styles.channelProgress}>
+                            <span
+                              style={{
+                                width: `${Math.min(100, Math.max(0, (heroSlide.schedule.offsetSeconds / Math.max(1, heroSlide.schedule.current.film.runtimeMinutes * 60)) * 100))}%`,
+                              }}
+                            />
+                          </div>
+                          <p className={styles.channelNextLine}>
+                            <span>{formatClock(heroSlide.schedule.offsetSeconds)} / {formatClock(heroSlide.schedule.current.film.runtimeMinutes * 60)}</span>
+                            <span>·</span>
+                            <span>{copy.channelNext} {formatChannelTime(heroSlide.schedule.next.startAt, locale)} 《{heroSlide.schedule.next.film.title[locale]}》</span>
+                          </p>
+                        </div>
+                      )}
                     </>
                   ) : (
                     <>
@@ -2855,7 +2974,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                         startChannel(heroSlide.channel);
                       }}>
                         <span aria-hidden="true"><PlayGlyph /></span>
-                        {copy.channelJoin}
+                        {heroSlide.channel.kind === 'queue' ? copy.channelQueueStart : copy.channelJoin}
                       </button>
                       <button
                         type="button"
@@ -3093,21 +3212,33 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                     {channelSchedule.current.film.title[locale]}
                   </h2>
                   <p className={styles.channelHeroMeta}>
-                    {channelSchedule.current.film.originalTitle} · {channelSchedule.current.film.year} · {copy.runtime(channelSchedule.current.film.runtimeMinutes)} ·{' '}
+                    {channelSchedule.current.film.originalTitle} · {channelSchedule.current.film.year} · {activeChannel.kind === 'queue' ? copy.channelQueueMeta : copy.runtime(channelSchedule.current.film.runtimeMinutes)} ·{' '}
                     {channelSchedule.current.film.genres.map(genre => genre[locale]).join(' / ')}
                   </p>
-                  <div className={styles.channelProgress} aria-hidden="true">
-                    <span style={{ width: `${Math.min(100, (channelSchedule.offsetSeconds / Math.max(1, channelSchedule.current.film.runtimeMinutes * 60)) * 100)}%` }} />
-                  </div>
+                  {activeChannel.kind !== 'queue' && (
+                    <div className={styles.channelProgress} aria-hidden="true">
+                      <span style={{ width: `${Math.min(100, (channelSchedule.offsetSeconds / Math.max(1, channelSchedule.current.film.runtimeMinutes * 60)) * 100)}%` }} />
+                    </div>
+                  )}
                   <p className={styles.channelNextLine}>
-                    {formatClock(channelSchedule.offsetSeconds)} / {formatClock(channelSchedule.current.film.runtimeMinutes * 60)}
-                    <span>·</span>
-                    {copy.channelNext} {formatChannelTime(channelSchedule.next.startAt, locale)} 《{channelSchedule.next.film.title[locale]}》
+                    {activeChannel.kind === 'queue' ? (
+                      <>
+                        <span>{copy.channelQueueNext} 《{channelSchedule.next.film.title[locale]}》</span>
+                        <span>·</span>
+                        <span>{copy.channelQueueMeta}</span>
+                      </>
+                    ) : (
+                      <>
+                        {formatClock(channelSchedule.offsetSeconds)} / {formatClock(channelSchedule.current.film.runtimeMinutes * 60)}
+                        <span>·</span>
+                        {copy.channelNext} {formatChannelTime(channelSchedule.next.startAt, locale)} 《{channelSchedule.next.film.title[locale]}》
+                      </>
+                    )}
                   </p>
                   <div className={styles.channelActions} data-tv-rail="channel-actions">
                     <button type="button" data-tv-card="channel-join" className={styles.primaryButton} onClick={startActiveChannel}>
                       <span aria-hidden="true"><PlayGlyph /></span>
-                      {copy.channelJoin}
+                      {activeChannel.kind === 'queue' ? copy.channelQueueStart : copy.channelJoin}
                     </button>
                     <button type="button" data-tv-card="channel-detail" className={styles.secondaryButton} onClick={() => openFilm(channelSchedule.current.film)}>
                       {copy.channelDetail}
@@ -3120,8 +3251,8 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                 <SectionHead
                   id="meteor-tv-channel-schedule"
                   eyebrow={`CH.${activeChannel.number}`}
-                  title={copy.channelScheduleTitle}
-                  blurb={copy.channelScheduleBlurb}
+                  title={activeChannel.kind === 'queue' ? copy.channelQueueTitle : copy.channelScheduleTitle}
+                  blurb={activeChannel.kind === 'queue' ? copy.channelQueueBlurb : copy.channelScheduleBlurb}
                 />
                 <div className={`${styles.rail} ${styles.channelScheduleRail}`} data-tv-rail="channel-schedule">
                   {channelSchedule.upcoming.map((program, index) => (
@@ -3136,14 +3267,18 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                       }}
                     >
                       <span className={styles.channelProgramTime}>
-                        {index === 0 ? copy.channelLive : formatChannelTime(program.startAt, locale)}
+                        {index === 0
+                          ? copy.channelLive
+                          : activeChannel.kind === 'queue'
+                            ? copy.channelQueueNext
+                            : formatChannelTime(program.startAt, locale)}
                       </span>
                       <span className={styles.channelProgramPoster}>
-                        <img src={tvFilmPosterUrl(program.film)} alt="" loading="lazy" decoding="async" />
+                        <img src={program.film.hero ?? tvFilmPosterUrl(program.film)} alt="" loading="lazy" decoding="async" />
                       </span>
                       <strong>{program.film.title[locale]}</strong>
                       <span className={styles.channelProgramMeta}>
-                        {program.film.year} · {copy.runtime(program.film.runtimeMinutes)}
+                        {program.film.year} · {activeChannel.kind === 'queue' ? copy.channelQueueMeta : copy.runtime(program.film.runtimeMinutes)}
                       </span>
                     </button>
                   ))}
@@ -4052,7 +4187,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                 <p className={styles.upNextKicker}>{playbackChannel ? copy.channelUpNext : copy.upNext}</p>
                 <h2 className={styles.upNextTitle}>{upNextFilm.title[locale]}</h2>
                 <p className={styles.upNextMeta}>
-                  {upNextFilm.originalTitle} · {upNextFilm.year} · {copy.runtime(upNextFilm.runtimeMinutes)} ·{' '}
+                  {upNextFilm.originalTitle} · {upNextFilm.year} · {playbackChannel?.kind === 'queue' ? copy.channelQueueMeta : copy.runtime(upNextFilm.runtimeMinutes)} ·{' '}
                   {upNextFilm.genres.map(genre => genre[locale]).join(' / ')}
                 </p>
                 <p className={styles.upNextSummary}>{upNextFilm.summary[locale]}</p>
