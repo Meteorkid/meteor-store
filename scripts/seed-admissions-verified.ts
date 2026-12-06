@@ -1,7 +1,8 @@
 /**
  * 写入官网核验后的申请要求与导师数据。
  *
- * 只覆盖当前已发布轮次对应的项目；先清掉本地演示数据，再 upsert 正式内容。
+ * 覆盖当前已发布轮次与 2027 硕士目录中的项目；先清掉本地演示数据，再 upsert 正式内容。
+ * 只允许写入目录或已发布轮次中存在的 programmeKey，避免把已停招/改名的项目重新写进库。
  * 运行前先确认每条 officialUrl / sourceUrl 仍可访问，且 requirements.sourceNote 已更新。
  */
 import { eq } from 'drizzle-orm';
@@ -11,6 +12,7 @@ import { AdmissionsProgrammeSchema, AdmissionsSupervisorSchema } from '@/lib/adm
 import { buildProgrammeCards } from '@/lib/admissions/programme';
 import { listMastersRounds } from '@/lib/masters/service';
 import { listPhdRounds } from '@/lib/phd/service';
+import { mastersCatalogueByYear } from '@/data/masters-catalogue';
 import { verifiedAdmissionsProgrammes, verifiedAdmissionsSupervisors } from '@/data/admissions-verified';
 
 const now = new Date().toISOString();
@@ -25,7 +27,7 @@ async function main() {
     listPhdRounds(2028),
   ]);
   const cards = [
-    ...buildProgrammeCards(mastersRounds, [], 'masters', new Date(now)),
+    ...buildProgrammeCards(mastersRounds, [], 'masters', new Date(now), mastersCatalogueByYear.get(2027) ?? []),
     ...buildProgrammeCards([...phdRounds2027, ...phdRounds2028], [], 'phd', new Date(now)),
   ];
   const liveKeys = new Set(cards.map(card => card.key));

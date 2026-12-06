@@ -1,4 +1,6 @@
 import type { AdmissionsProgramme, AdmissionsSupervisor } from '@/lib/admissions/workspace-types';
+import { expandedAdmissionsProgrammes } from './admissions-verified-expanded';
+import { researchAdmissionsSupervisors } from './admissions-supervisors-expanded';
 
 /**
  * 已核验的申请要求与导师内容。
@@ -15,7 +17,7 @@ import type { AdmissionsProgramme, AdmissionsSupervisor } from '@/lib/admissions
  */
 export const VERIFIED_ADMISSIONS_ON = '2026-12-06';
 
-export const verifiedAdmissionsProgrammes: AdmissionsProgramme[] = [
+const coreAdmissionsProgrammes: AdmissionsProgramme[] = [
   {
     key: 'p_hong_kong_930lae',
     kind: 'masters',
@@ -374,7 +376,12 @@ export const verifiedAdmissionsProgrammes: AdmissionsProgramme[] = [
   },
 ];
 
-export const verifiedAdmissionsSupervisors: AdmissionsSupervisor[] = [
+export const verifiedAdmissionsProgrammes: AdmissionsProgramme[] = [
+  ...coreAdmissionsProgrammes,
+  ...expandedAdmissionsProgrammes,
+];
+
+const coreAdmissionsSupervisors: AdmissionsSupervisor[] = [
   {
     id: 'hku-cs-reynold-cheng',
     kind: 'phd',
@@ -715,6 +722,11 @@ export const verifiedAdmissionsSupervisors: AdmissionsSupervisor[] = [
     isDemo: false,
     status: 'published',
   },
+];
+
+export const verifiedAdmissionsSupervisors: AdmissionsSupervisor[] = [
+  ...coreAdmissionsSupervisors,
+  ...researchAdmissionsSupervisors,
 ];
 
 export const verifiedAdmissionsSummary = {

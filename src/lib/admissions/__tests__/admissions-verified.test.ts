@@ -8,13 +8,19 @@ import {
 } from '@/data/admissions-verified';
 
 describe('verified admissions content', () => {
-  it('keeps the current published-round coverage explicit', () => {
-    expect(verifiedAdmissionsProgrammes).toHaveLength(9);
-    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(5);
+  it('keeps verified programme and supervisor coverage explicit', () => {
+    expect(verifiedAdmissionsProgrammes).toHaveLength(25);
+    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(21);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(4);
-    expect(verifiedAdmissionsSupervisors).toHaveLength(20);
+    expect(verifiedAdmissionsSupervisors).toHaveLength(35);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(15);
     expect(new Set(verifiedAdmissionsSupervisors.map(item => item.university))).toEqual(new Set([
       '香港大学',
+      '香港中文大学',
+      '香港科技大学',
+      '香港理工大学',
+      '香港城市大学',
+      '香港浸会大学',
       'Singapore Management University',
       '澳门科技大学',
       'Griffith University',
