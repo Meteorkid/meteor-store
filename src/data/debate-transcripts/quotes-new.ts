@@ -7,10 +7,10 @@ import type { DebateQuote } from '@/lib/debate-transcripts/types';
 export const additionalDebateQuotes: Record<string, DebateQuote[]> = {
   '2015-cold-head-warm-heart': [
     {
-      zh: '我们辩论人就是西门吹雪',
-      en: 'We debaters are Ximen Chuixue.',
-      noteZh: '用古龙笔下的冷面剑客自嘲：场上锋利，场下却可能只剩等待。一句话把“冷头脑”变成人物。',
-      noteEn: 'A self-mocking image from Gu Long: sharp on stage, perhaps only waiting off it. One line turns the “cool head” into a character.',
+      zh: '没有什么东西不关你的事',
+      en: 'There is nothing that is not your business.',
+      noteZh: '把“风险社会”翻译成一句日常话：互联不是抽象概念，而是责任范围的扩大。',
+      noteEn: 'It translates “risk society” into an everyday line: interconnection is not an abstraction but an expansion of the scope of responsibility.',
     },
     {
       zh: '一个真正热心肠的人，真热起来的话，他会催生自己的头脑',
