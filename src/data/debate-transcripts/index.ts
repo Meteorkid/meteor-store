@@ -49,6 +49,8 @@ import { xiongHaoTranscripts } from './xiong-hao';
 import { pangYingTranscripts } from './pang-ying';
 import { pangYingThirty } from './pang-ying-30';
 import { zhanQingyunThirty } from './zhan-qingyun-30';
+import { zhanQingyunThirtyRecent } from './zhan-qingyun-30-recent';
+import { pangYingThirtyRecent } from './pang-ying-30-recent';
 import { xiaoXiaoTranscripts } from './xiao-xiao';
 import { debateFullTranscripts } from '@/data/debate-full';
 
@@ -112,7 +114,9 @@ export const debateTranscripts: DebateTranscript[] = [
   ...xiongHaoTranscripts,
   ...pangYingTranscripts,
   ...zhanQingyunThirty,
+  ...zhanQingyunThirtyRecent,
   ...pangYingThirty,
+  ...pangYingThirtyRecent,
   ...xiaoXiaoTranscripts,
   ...debateFullTranscripts,
 ];
