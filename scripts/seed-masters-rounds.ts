@@ -1,0 +1,40 @@
+import { mastersSeeds } from '@/lib/masters/seeds';
+import { saveMastersRound } from '@/lib/masters/service';
+
+/**
+ * 发布本批新增的硕士截止轮次。
+ *
+ * `mastersSeeds` 默认是待审草稿；这里只把 2026-12-06 核验的新批次按已发布写入，
+ * 不改动历史种子。重复执行时已存在的 id 会返回 null，不会覆盖人工修改。
+ */
+const NEW_SEED_IDS = new Set([
+  'oxford-social-data-science-2027-final',
+  'cambridge-data-intensive-science-2027-final',
+  'imperial-statistics-dsml-2027-round-2',
+  'imperial-statistics-dsml-2027-round-3',
+  'imperial-statistics-dsml-2027-round-4',
+  'um-computer-science-2027-phase-2',
+  'um-data-science-2027-phase-2',
+]);
+
+async function main() {
+  let published = 0;
+  let skipped = 0;
+  for (const seed of mastersSeeds) {
+    if (!seed.id || !NEW_SEED_IDS.has(seed.id)) continue;
+    const saved = await saveMastersRound({ ...seed, status: 'published' });
+    if (saved) {
+      published += 1;
+      console.log(`published ${saved.id}`);
+    } else {
+      skipped += 1;
+      console.log(`skipped ${seed.id} (already exists)`);
+    }
+  }
+  console.log(`masters rounds: ${published} published, ${skipped} skipped`);
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

@@ -9,7 +9,7 @@ describe('硕士申请首批官方来源', () => {
     for (const round of mastersSeeds) {
       expect(MastersRoundInputSchema.safeParse(round).success, round.id).toBe(true);
       expect(round.status).toBe('draft');
-      expect(round.verifiedOn).toBe('2026-10-14');
+      expect(['2026-10-14', '2026-12-06']).toContain(round.verifiedOn);
       expect(round.intakeYear).toBe(2027);
       expect(round.id).toBeTruthy();
       expect(round.details.sourceNote).toBeTruthy();
@@ -17,7 +17,7 @@ describe('硕士申请首批官方来源', () => {
   });
 
   it('仅使用已经核实的高校官方项目页面', () => {
-    const hosts = new Set(['master.cds.hku.hk', 'mimt.hkust.edu.hk', 'fof.cityu.edu.mo', 'www.comp.nus.edu.sg', 'www.ox.ac.uk', 'study.uq.edu.au']);
+    const hosts = new Set(['master.cds.hku.hk', 'mimt.hkust.edu.hk', 'fof.cityu.edu.mo', 'www.comp.nus.edu.sg', 'www.ox.ac.uk', 'www.postgraduate.study.cam.ac.uk', 'www.imperial.ac.uk', 'grs.um.edu.mo', 'study.uq.edu.au']);
     expect(mastersSeeds.every((round) => hosts.has(new URL(round.details.officialUrl).hostname))).toBe(true);
   });
 

@@ -7,8 +7,8 @@ const base = {
   rolling: false, mayCloseEarly: false,
 } as const;
 
-function seed(id: string, region: MastersRegion, details: MastersRoundDetails): MastersRoundInput {
-  return { id, region, intakeYear: 2027, status: 'draft', verifiedOn: VERIFIED_ON, details };
+function seed(id: string, region: MastersRegion, details: MastersRoundDetails, verifiedOn = VERIFIED_ON): MastersRoundInput {
+  return { id, region, intakeYear: 2027, status: 'draft', verifiedOn, details };
 }
 
 /** 仅是官方核验后的首批待审数据，不代表五地区全部项目，也不自动沿用到下一入学年。 */
@@ -79,4 +79,71 @@ export const mastersSeeds: MastersRoundInput[] = [
     officialUrl: 'https://study.uq.edu.au/study-options/programs/master-computer-science-5522?year=2027',
     sourceNote: `已核项目2027版原始HTML中data-student-type="international"的Important dates：${term.rule}。页面未公布截止时刻/时区；domestic块另列1月31日/6月30日，不适用于本记录。`,
   })),
+  seed('oxford-social-data-science-2027-final', 'uk', {
+    ...base, university: 'University of Oxford', programme: 'MSc in Social Data Science',
+    subject: '数据科学', studyMode: '全日制 10 个月', intakeLabel: '2027/28 秋季（2027-10-04 开学）',
+    applicantGroup: '该项目 2027/28 入学申请者，含海外申请者', roundName: '最终申请截止',
+    openingState: 'open', openingNote: '2026-12-06 官方课程页显示 Open；未公布具体开放日。',
+    deadlineOn: '2027-01-07', deadlineAt: '2027-01-07T12:00:00Z', deadlineTimeZone: 'Europe/London',
+    deadlineText: '2027-01-07 12:00 英国时间',
+    officialUrl: 'https://www.ox.ac.uk/admissions/graduate/courses/msc-social-data-science',
+    sourceNote: '官方课程页明确 2027-28 最终截止为 2027-01-07 英国时间中午；一月截止同时作为多数 Oxford 奖学金考虑节点。此前 2026-11-13 为较早审理轮，已过期不单列。',
+  }, '2026-12-06'),
+  seed('cambridge-data-intensive-science-2027-final', 'uk', {
+    ...base, university: 'University of Cambridge', programme: 'MPhil in Data Intensive Science',
+    subject: '数据科学', studyMode: '全日制 10 个月', intakeLabel: '2027/28 秋季（2027-10-01 开学）',
+    applicantGroup: '该项目 2027/28 入学申请者，含海外申请者', roundName: '课程申请截止',
+    opensOn: '2026-09-09', openingState: 'open', openingNote: '官方 Requirements 页明确申请开放日 2026-09-09。',
+    deadlineOn: '2027-05-13', deadlineText: '2027-05-13（官方仅列日期）',
+    officialUrl: 'https://www.postgraduate.study.cam.ac.uk/courses/directory/pcphmpdis/requirements',
+    sourceNote: '官方 Requirements 页明确 2027 入学申请开放 2026-09-09、截止 2027-05-13、2027-10-01 开学。页面只给日期，未补时刻或时区；课程可能提前满位。',
+  }, '2026-12-06'),
+  seed('imperial-statistics-dsml-2027-round-2', 'uk', {
+    ...base, university: 'Imperial College London', programme: 'MSc in Statistics (Data Science and Machine Learning)',
+    subject: '数据科学', studyMode: '全日制 1 年', intakeLabel: '2027/28 秋季（2027-10 开学）',
+    applicantGroup: '该项目 2027 入学申请者，含海外申请者', roundName: '第 2 轮',
+    opensOn: '2026-09-30', openingState: 'open', openingNote: '官方 2027 课程页列出第 2 轮开放日 2026-09-30。',
+    deadlineOn: '2027-01-06', deadlineAt: '2027-01-06T23:59:00Z', deadlineTimeZone: 'Europe/London',
+    deadlineText: '2027-01-06 23:59 英国时间',
+    officialUrl: 'https://www.imperial.ac.uk/study/courses/postgraduate-taught/statistics-data-science/',
+    sourceNote: '官方课程页 2027 入学第 2 轮：2026-09-30 开放，2027-01-06 23:59 英国时间截止，2027-03-03 前决定。该日英国使用 GMT。',
+  }, '2026-12-06'),
+  seed('imperial-statistics-dsml-2027-round-3', 'uk', {
+    ...base, university: 'Imperial College London', programme: 'MSc in Statistics (Data Science and Machine Learning)',
+    subject: '数据科学', studyMode: '全日制 1 年', intakeLabel: '2027/28 秋季（2027-10 开学）',
+    applicantGroup: '该项目 2027 入学申请者，含海外申请者', roundName: '第 3 轮',
+    opensOn: '2027-01-07', openingState: 'scheduled', openingNote: '官方课程页列出第 3 轮开放日 2027-01-07。',
+    deadlineOn: '2027-03-10', deadlineAt: '2027-03-10T23:59:00Z', deadlineTimeZone: 'Europe/London',
+    deadlineText: '2027-03-10 23:59 英国时间',
+    officialUrl: 'https://www.imperial.ac.uk/study/courses/postgraduate-taught/statistics-data-science/',
+    sourceNote: '官方课程页 2027 入学第 3 轮：2027-01-07 开放，2027-03-10 23:59 英国时间截止，2027-05-05 前决定。该日英国使用 GMT。',
+  }, '2026-12-06'),
+  seed('imperial-statistics-dsml-2027-round-4', 'uk', {
+    ...base, university: 'Imperial College London', programme: 'MSc in Statistics (Data Science and Machine Learning)',
+    subject: '数据科学', studyMode: '全日制 1 年', intakeLabel: '2027/28 秋季（2027-10 开学）',
+    applicantGroup: '该项目 2027 入学申请者，含海外申请者', roundName: '第 4 轮',
+    opensOn: '2027-03-11', openingState: 'scheduled', openingNote: '官方课程页列出第 4 轮开放日 2027-03-11。',
+    deadlineOn: '2027-04-28', deadlineAt: '2027-04-28T22:59:00Z', deadlineTimeZone: 'Europe/London',
+    deadlineText: '2027-04-28 23:59 英国时间',
+    officialUrl: 'https://www.imperial.ac.uk/study/courses/postgraduate-taught/statistics-data-science/',
+    sourceNote: '官方课程页 2027 入学第 4 轮：2027-03-11 开放，2027-04-28 23:59 英国时间截止，2027-07-01 前决定。该日英国使用 BST（UTC+1）。',
+  }, '2026-12-06'),
+  seed('um-computer-science-2027-phase-2', 'macau', {
+    ...base, university: '澳门大学', programme: 'MSc in Computer Science',
+    subject: '计算机科学', studyMode: '全日制 2 年', intakeLabel: '2027/2028 学年',
+    applicantGroup: '中国内地硕士申请者', roundName: '第二期报名',
+    opensOn: '2026-12-04', openingState: 'open', openingNote: '研究生院 2027/28 内地生章程列出第二期由 2026-12-04 开始。',
+    deadlineOn: '2027-04-30', deadlineText: '2027-04-30（官方仅列日期）',
+    officialUrl: 'https://grs.um.edu.mo/wp-content/uploads/Mainland-Master-Admission-Guidelines-27_28.pdf',
+    sourceNote: '澳门大学研究生院 2027/28 内地生入学章程：报名期 2026-08-03 至 2027-04-30，第二期 2026-12-04 至 2027-04-30。页面只给日期，未补时刻或时区。',
+  }, '2026-12-06'),
+  seed('um-data-science-2027-phase-2', 'macau', {
+    ...base, university: '澳门大学', programme: 'MSc in Data Science',
+    subject: '数据科学', studyMode: '全日制 2 年', intakeLabel: '2027/2028 学年',
+    applicantGroup: '中国内地硕士申请者', roundName: '第二期报名',
+    opensOn: '2026-12-04', openingState: 'open', openingNote: '研究生院 2027/28 内地生章程列出第二期由 2026-12-04 开始。',
+    deadlineOn: '2027-04-30', deadlineText: '2027-04-30（官方仅列日期）',
+    officialUrl: 'https://grs.um.edu.mo/wp-content/uploads/Mainland-Master-Admission-Guidelines-27_28.pdf',
+    sourceNote: '澳门大学研究生院 2027/28 内地生入学章程：报名期 2026-08-03 至 2027-04-30，第二期 2026-12-04 至 2027-04-30。页面只给日期，未补时刻或时区。',
+  }, '2026-12-06'),
 ];
