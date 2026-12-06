@@ -17,21 +17,21 @@ describe('player swipe gestures', () => {
   it('left swipe rewinds one step', () => {
     expect(playerSwipePreview(-PLAYER_SWIPE_MIN_PX, 0)).toEqual({
       direction: 'back',
-      seconds: 15,
+      seconds: 5,
     });
   });
 
   it('right swipe fast-forwards and grows with distance', () => {
     expect(playerSwipePreview(PLAYER_SWIPE_STEP_PX * 2, 0)).toEqual({
       direction: 'forward',
-      seconds: 30,
+      seconds: 10,
     });
   });
 
   it('caps a long swipe so one gesture cannot skip the whole film', () => {
     expect(playerSwipePreview(PLAYER_SWIPE_STEP_PX * 20, 0)).toEqual({
       direction: 'forward',
-      seconds: 15 * PLAYER_SWIPE_MAX_STEPS,
+      seconds: 5 * PLAYER_SWIPE_MAX_STEPS,
     });
   });
 

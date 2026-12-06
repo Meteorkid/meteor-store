@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { SEEK_SECONDS, seekStepForHold, seekTarget, stepVolume } from '../playback-time';
 
 describe('web TV seeking', () => {
-  it('seeks fifteen seconds in either direction and clamps at both ends', () => {
-    expect(SEEK_SECONDS).toBe(15);
-    expect(seekTarget(120, 42 - SEEK_SECONDS)).toBe(27);
-    expect(seekTarget(120, 42 + SEEK_SECONDS)).toBe(57);
+  it('seeks five seconds in either direction and clamps at both ends', () => {
+    expect(SEEK_SECONDS).toBe(5);
+    expect(seekTarget(120, 42 - SEEK_SECONDS)).toBe(37);
+    expect(seekTarget(120, 42 + SEEK_SECONDS)).toBe(47);
     expect(seekTarget(120, 3 - SEEK_SECONDS)).toBe(0);
     expect(seekTarget(120, 119 + SEEK_SECONDS)).toBe(120);
   });
@@ -17,9 +17,9 @@ describe('web TV seeking', () => {
     expect(seekTarget(120, NaN)).toBeNull();
   });
 
-  it('increases the seek distance from 15 to 30 to 60 seconds during a hold', () => {
+  it('increases the seek distance from 5 to 10 to 20 seconds during a hold', () => {
     expect([0, 999, 1000, 2199, 2200, 60_000].map(seekStepForHold))
-      .toEqual([15, 15, 30, 30, 60, 60]);
+      .toEqual([5, 5, 10, 10, 20, 20]);
   });
 });
 

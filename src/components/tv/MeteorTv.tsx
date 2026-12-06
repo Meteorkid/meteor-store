@@ -73,6 +73,8 @@ type PlayerGestureStart = {
   startX: number;
   startY: number;
   startVolume: number;
+  /** 鼠标右键长按也能像触屏长按一样临时倍速，但不触发点击暂停。 */
+  button: number;
   preview: PlayerSwipePreview | null;
   volumePreview: PlayerVolumePreview | null;
 };
@@ -1529,6 +1531,8 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
   };
 
   const handleVideoTap = (event: ReactPointerEvent<HTMLVideoElement>) => {
+    // 右键只用于长按倍速，短按不切换播放状态。
+    if (event.pointerType === 'mouse' && event.button === 2) return;
     const pointerType = event.pointerType || 'mouse';
     const nextTap: PlayerTapWithPointer = {
       at: event.timeStamp,
@@ -1550,7 +1554,9 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
   };
 
   const handleVideoPointerDown = (event: ReactPointerEvent<HTMLVideoElement>) => {
-    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    const secondaryMouse = event.pointerType === 'mouse' && event.button === 2;
+    if (event.pointerType === 'mouse' && event.button !== 0 && !secondaryMouse) return;
+    if (secondaryMouse) event.preventDefault();
     pointersRef.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
 
     if (pointersRef.current.size >= 2) {
@@ -1575,6 +1581,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
       startX: event.clientX,
       startY: event.clientY,
       startVolume: videoRef.current?.volume ?? volume.current,
+      button: event.button,
       preview: null,
       volumePreview: null,
     };
@@ -1604,6 +1611,8 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
 
     const gesture = gestureStartRef.current;
     if (!gesture || gesture.pointerId !== event.pointerId) return;
+    // 右键长按只负责倍速，不参与横向快进/纵向音量手势。
+    if (gesture.button === 2) return;
 
     const dx = event.clientX - gesture.startX;
     const dy = event.clientY - gesture.startY;
@@ -1672,6 +1681,10 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
 
     const gesture = gestureStartRef.current;
     if (!gesture || gesture.pointerId !== event.pointerId) return;
+    if (gesture.button === 2) {
+      endVideoGesture(event);
+      return;
+    }
 
     const dx = event.clientX - gesture.startX;
     const dy = event.clientY - gesture.startY;

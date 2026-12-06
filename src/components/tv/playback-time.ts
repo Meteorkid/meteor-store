@@ -1,4 +1,4 @@
-export const SEEK_SECONDS = 15;
+export const SEEK_SECONDS = 5;
 export const SEEK_HOLD_DELAY_MS = 400;
 export const SEEK_REPEAT_MS = 240;
 

@@ -6,7 +6,7 @@ export const PLAYER_DOUBLE_TAP_MS = 320;
 export const PLAYER_DOUBLE_TAP_SLOP_PX = 46;
 /** 横向滑动超过这个距离才进入快进/后退预览，避免轻点抖动误触。 */
 export const PLAYER_SWIPE_MIN_PX = 44;
-/** 每滑过这么远，进度条跳 15 秒；太灵敏会让一次滑动直接跳过整部片。 */
+/** 每滑过这么远，进度条跳 5 秒；太灵敏会让一次滑动直接跳过整部片。 */
 export const PLAYER_SWIPE_STEP_PX = 88;
 export const PLAYER_SWIPE_MAX_STEPS = 4;
 /** 纵向滑动超过这个距离才进入音量调节，避免误触。 */
