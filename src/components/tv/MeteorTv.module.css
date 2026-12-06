@@ -4386,6 +4386,16 @@
   background: linear-gradient(180deg, rgb(255 255 255 / .11), rgb(255 255 255 / .05));
 }
 
+/* 片库没有的榜单条目只做展示，不伪装成可点击卡片，也不跳转到外部网站。 */
+.rankingCardStatic {
+  cursor: default;
+}
+
+.rankingCardStatic:hover {
+  border-color: rgb(255 255 255 / .045);
+  background: linear-gradient(180deg, rgb(255 255 255 / .07), rgb(255 255 255 / .032));
+}
+
 .rankingCard:focus-visible {
   outline: none;
   border-color: rgb(255 255 255 / .9);

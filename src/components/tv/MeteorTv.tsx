@@ -518,22 +518,8 @@ function RankingCard({
     : copy.rankingExternal;
   const accent = film && 'accent' in film ? film.accent : undefined;
 
-  return (
-    <button
-      type="button"
-      className={styles.rankingCard}
-      style={accent ? { '--ranking-accent': accent } as CSSProperties : undefined}
-      data-tv-card={`ranking-${entry.id}`}
-      data-tv-ranking-card
-      aria-label={film ? `${copy.play}: ${title}` : copy.rankingDoubanAria(title)}
-      onClick={event => {
-        if (film) {
-          onOpen(film, event.currentTarget);
-          return;
-        }
-        window.open(entry.url, '_blank', 'noopener,noreferrer');
-      }}
-    >
+  const content = (
+    <>
       <span className={styles.rankingNumber} aria-hidden="true">{String(entry.rank).padStart(2, '0')}</span>
       <span className={styles.rankingPoster}>
         {entry.poster && (
@@ -562,6 +548,33 @@ function RankingCard({
           )}
         </span>
       </span>
+    </>
+  );
+
+  if (!film) {
+    return (
+      <article
+        className={`${styles.rankingCard} ${styles.rankingCardStatic}`}
+        style={accent ? { '--ranking-accent': accent } as CSSProperties : undefined}
+        data-tv-card={`ranking-${entry.id}`}
+        data-tv-ranking-card
+      >
+        {content}
+      </article>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      className={styles.rankingCard}
+      style={accent ? { '--ranking-accent': accent } as CSSProperties : undefined}
+      data-tv-card={`ranking-${entry.id}`}
+      data-tv-ranking-card
+      aria-label={`${copy.play}: ${title}`}
+      onClick={event => onOpen(film, event.currentTarget)}
+    >
+      {content}
     </button>
   );
 }
