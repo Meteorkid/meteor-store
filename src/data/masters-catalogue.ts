@@ -95,7 +95,8 @@ const researchCatalogue: MastersCatalogueEntry[] = [
   ]),
   ...researchSchool('hong-kong', '香港城市大学', 'City University of Hong Kong', 'https://www.cityu.edu.hk/pg/research-degree-programmes', HONG_KONG_INTAKE, [
     ['MPhil in Computer Science', '计算机科学', '全日制 2 年', 'research'],
-    ['MPhil in Data Science', '数据科学', '全日制 2 年', 'research'],
+    // CityU 数据科学系官方页面明确写“Applications for the MPhil programme are not considered”，
+    // 因此不能保留 MPhil in Data Science；只列计算机系可核验的 MPhil。
   ]),
   ...researchSchool('hong-kong', '香港浸会大学', 'Hong Kong Baptist University', 'https://gs.hkbu.edu.hk/programmes/research-postgraduate', HONG_KONG_INTAKE, [
     ['MPhil in Computer Science', '计算机科学', '全日制 2 年', 'research'],
@@ -455,6 +456,7 @@ export const mastersCatalogue: readonly MastersCatalogueEntry[] = [
   ...school('uk', 'University College London', 'University College London', 'https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees', UK_INTAKE, '全日制 1 年', [
     ['MSc in Computer Science', '计算机科学'],
     ['MSc in Data Science', '数据科学'],
+    ['MSc in Artificial Intelligence and Data Engineering', '人工智能', '全日制 1 年', 'taught', 'https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/artificial-intelligence-and-data-engineering-msc'],
     ['Master of Business Administration', '工商管理'],
     ['MSc in Finance', '金融'],
     ['Master of Laws', '法学'],
@@ -540,7 +542,8 @@ export const mastersCatalogue: readonly MastersCatalogueEntry[] = [
   ]),
   ...school('australia', 'UNSW Sydney', 'UNSW Sydney', 'https://www.unsw.edu.au/study/postgraduate', AUSTRALIA_INTAKE, '全日制 1.5–2 年', [
     ['Master of Information Technology', '信息技术', '全日制 2 年', 'taught', 'https://www.unsw.edu.au/study/postgraduate/master-of-information-technology'],
-    ['Master of Data Science', '数据科学'],
+    ['Master of Data Science', '数据科学', '100% 在线 1.7 年', 'taught', 'https://www.handbook.unsw.edu.au/postgraduate/programs/2027/8646'],
+    ['Master of Data Science and Decisions', '数据科学', '全日制 2 年', 'taught', 'https://www.unsw.edu.au/study/postgraduate/master-of-data-science-and-decisions'],
     ['Master of Business Administration', '工商管理'],
     ['Master of Finance', '金融'],
     ['Master of Laws', '法学'],

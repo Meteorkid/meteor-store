@@ -9,8 +9,8 @@ import {
 
 describe('verified admissions content', () => {
   it('keeps verified programme and supervisor coverage explicit', () => {
-    expect(verifiedAdmissionsProgrammes).toHaveLength(79);
-    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(75);
+    expect(verifiedAdmissionsProgrammes).toHaveLength(82);
+    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(78);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(4);
     expect(verifiedAdmissionsSupervisors).toHaveLength(71);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(15);
@@ -18,6 +18,9 @@ describe('verified admissions content', () => {
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'uk')).toHaveLength(14);
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'australia')).toHaveLength(18);
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'singapore')).toHaveLength(14);
+    expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_australia_13xgocy')).toBe(true);
+    expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_hong_kong_le220l')).toBe(true);
+    expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_singapore_88svtd')).toBe(true);
     expect(new Set(verifiedAdmissionsSupervisors.map(item => item.university))).toEqual(new Set([
       '香港大学',
       '香港中文大学',

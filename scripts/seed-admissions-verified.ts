@@ -24,6 +24,7 @@ const now = new Date().toISOString();
 const RETIRED_PROGRAMME_KEYS = [
   'p_uk_1vrgrhz', // Cambridge MPhil Computer Science（research 旧键）
   'p_uk_1wv758p', // Cambridge MPhil Advanced Computer Science（误按 taught 生成的键）
+  'p_hong_kong_6j95zy', // CityU MPhil Data Science：数据科学系明确不招 MPhil
 ];
 
 async function main() {
