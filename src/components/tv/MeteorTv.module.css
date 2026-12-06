@@ -4291,6 +4291,14 @@
   white-space: nowrap;
 }
 
+.rankingSource {
+  margin: 5px 0 0;
+  color: rgb(255 255 255 / .32);
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: .01em;
+}
+
 .rankingTabs {
   display: flex;
   max-width: 980px;
@@ -4494,14 +4502,55 @@
 }
 
 .rankingCredit {
+  min-width: 0;
+  flex: 1;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.rankingWatch {
+.rankingRating {
+  display: flex;
   flex-shrink: 0;
-  color: rgb(255 255 255 / .5);
+  align-items: baseline;
+  gap: 7px;
+  margin-left: auto;
+}
+
+.rankingScore {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  color: #d8b36a;
+}
+
+.rankingScore strong {
+  font-size: 16px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.02em;
+}
+
+.rankingScore span {
+  color: rgb(216 179 106 / .72);
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: .08em;
+}
+
+.rankingScoreCount {
+  color: rgb(255 255 255 / .32);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rankingNoScore {
+  flex-shrink: 0;
+  margin-left: auto;
+  color: rgb(255 255 255 / .32);
+  font-size: 10px;
+  white-space: nowrap;
 }
 
 @media (max-width: 900px) {
@@ -4563,6 +4612,11 @@
     margin-top: 7px;
     padding: 0;
     font-size: 11px;
+  }
+
+  .rankingSource {
+    margin-top: 4px;
+    font-size: 10.5px;
   }
 
   .rankingTabs {
@@ -4631,8 +4685,12 @@
     font-size: 10px;
   }
 
-  .rankingWatch {
+  .rankingScoreCount {
     display: none;
+  }
+
+  .rankingScore strong {
+    font-size: 14px;
   }
 }
 

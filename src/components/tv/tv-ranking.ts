@@ -1,136 +1,151 @@
-import type { TvFilm } from '@/data/tv-films';
+import { tvFilmPosterUrl, type TvFilm } from '@/data/tv-films';
 import type { DirectPlayFilm } from '@/lib/tv-direct-movies';
 import type { DirectSeries } from '@/lib/tv-direct-series';
+import type {
+  RankingKind,
+  RankingPeriod,
+  TvRankingData,
+  TvRankingExternalItem,
+} from '@/data/tv-rankings';
 
-export type RankingPeriod = 'week' | 'month' | 'classics' | 'all';
+export type { RankingPeriod } from '@/data/tv-rankings';
 export type RankingFilm = TvFilm | DirectPlayFilm | DirectSeries;
 
 export type RankingEntry = {
-  film: RankingFilm;
+  /** 豆瓣条目 id 或片库 id，列表 key 和遥控器定位都用它。 */
+  id: string;
   rank: number;
-  /** 本机观看次数；剧集按集累计。 */
-  watchCount: number;
-  lastWatchedAt: number;
+  title: { zh: string; en: string };
+  year: number | null;
+  poster: string;
+  score: number | null;
+  scoreCount: number;
+  meta: string;
+  summary: string;
+  url: string;
+  kind: RankingKind;
+  /** 片库中能直接播放的条目；null 表示只能去豆瓣看详情。 */
+  film: RankingFilm | null;
 };
 
-type WatchEntry = { lastWatchedAt: number; finished: boolean };
-type WatchHistory = Readonly<Record<string, WatchEntry>>;
+/** 总排行最多展示 250 条；周榜、月榜、经典榜由数据长度自然更短。 */
+export const TV_RANKING_LIMIT = 250;
 
-const DAY = 24 * 60 * 60 * 1000;
-export const TV_RANKING_LIMIT = 20;
-
-function isSeries(film: RankingFilm): film is DirectSeries {
-  return 'episodes' in film;
+function normalizeTitle(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/[（(][^)）]*[)）]/g, '')
+    .replace(/第[一二三四五六七八九十百零\d]+季$/g, '')
+    .replace(/[\s·・:：\-—–_,，.。!?！？'’"“”]/g, '')
+    .trim();
 }
 
-function isClassic(film: RankingFilm): film is TvFilm {
-  return 'collection' in film;
+function titleKeys(title: { zh: string; en: string }, originalTitle?: string): string[] {
+  return [...new Set([title.zh, title.en, originalTitle ?? ''].map(normalizeTitle).filter(Boolean))];
 }
 
-function filmYear(film: RankingFilm): number {
-  return typeof film.year === 'number' && Number.isFinite(film.year) ? film.year : 0;
+function filmYear(film: RankingFilm): number | null {
+  return typeof film.year === 'number' && Number.isFinite(film.year) ? film.year : null;
 }
 
-function watchStats(film: RankingFilm, history: WatchHistory, cutoff: number) {
-  if (isSeries(film)) {
-    let watchCount = 0;
-    let lastWatchedAt = 0;
-    for (const episode of film.episodes) {
-      const entry = history[episode.id];
-      if (!entry || entry.lastWatchedAt < cutoff) continue;
-      watchCount += 1;
-      lastWatchedAt = Math.max(lastWatchedAt, entry.lastWatchedAt);
-    }
-    return { watchCount, lastWatchedAt };
+function filmKind(film: RankingFilm): RankingKind {
+  return 'episodes' in film ? 'series' : 'movie';
+}
+
+function normalizeKind(kind: string): RankingKind {
+  if (kind === 'series' || kind === '剧集' || kind === '电视剧') return 'series';
+  if (kind === 'variety' || kind === '综艺') return 'variety';
+  return 'movie';
+}
+
+function matchFilm(item: TvRankingExternalItem, films: readonly RankingFilm[]): RankingFilm | null {
+  const keys = new Set([
+    normalizeTitle(item.title),
+    normalizeTitle(item.originalTitle),
+  ].filter(Boolean));
+  if (keys.size === 0) return null;
+
+  const candidates = films.filter(film => {
+    const filmKeys = titleKeys(film.title, 'originalTitle' in film ? film.originalTitle : undefined);
+    if (!filmKeys.some(key => keys.has(key))) return false;
+    const year = filmYear(film);
+    // 同名翻拍很多：有年份就要求相差不超过一年；年份缺失时只接受唯一同名结果。
+    return item.year == null || year == null || Math.abs(item.year - year) <= 1;
+  });
+  if (candidates.length === 1) return candidates[0];
+  if (candidates.length > 1 && item.year != null) {
+    return candidates.find(film => filmYear(film) === item.year) ?? null;
   }
-
-  const entry = history[film.id];
-  if (!entry || entry.lastWatchedAt < cutoff) return { watchCount: 0, lastWatchedAt: 0 };
-  return { watchCount: 1, lastWatchedAt: entry.lastWatchedAt };
+  return null;
 }
 
-function classicOrder(film: TvFilm): number {
-  return film.featuredOrder ?? Number.MAX_SAFE_INTEGER;
+function externalEntry(
+  item: TvRankingExternalItem,
+  index: number,
+  films: readonly RankingFilm[],
+): RankingEntry {
+  const film = matchFilm(item, films);
+  return {
+    id: item.id,
+    rank: index + 1,
+    title: film
+      ? film.title
+      : { zh: item.title, en: item.originalTitle || item.title },
+    year: item.year ?? (film ? filmYear(film) : null),
+    poster: item.poster,
+    score: item.score,
+    scoreCount: item.scoreCount,
+    meta: item.meta,
+    summary: item.summary,
+    url: item.url,
+    kind: film ? filmKind(film) : normalizeKind(item.kind),
+    film,
+  };
 }
 
-function editorialOrder(film: RankingFilm): number {
-  if (isSeries(film)) {
-    return 10_000 + Math.min(film.episodes.length, 60) * 10 + filmYear(film);
-  }
-  if (isClassic(film)) {
-    return 20_000 + 100 - Math.min(classicOrder(film), 99);
-  }
-  return 30_000 + filmYear(film);
-}
-
-function byEditorial(a: RankingFilm, b: RankingFilm): number {
-  return editorialOrder(b) - editorialOrder(a)
-    || filmYear(b) - filmYear(a)
-    || a.title.zh.localeCompare(b.title.zh, 'zh');
+function classicEntry(
+  item: TvRankingData['classics'][number],
+  index: number,
+  films: readonly RankingFilm[],
+): RankingEntry | null {
+  const film = films.find(candidate => candidate.id === item.libraryId);
+  if (!film) return null;
+  return {
+    id: film.id,
+    rank: index + 1,
+    title: film.title,
+    year: filmYear(film),
+    poster: 'posterUrl' in film ? film.posterUrl : tvFilmPosterUrl(film),
+    score: item.score,
+    scoreCount: item.scoreCount,
+    meta: '',
+    summary: '',
+    url: item.url,
+    kind: filmKind(film),
+    film,
+  };
 }
 
 /**
- * 排行榜是“本机观看优先”的编辑榜，不是全站播放统计。
- * 周/月榜只把对应时间窗内的观看提到前面；没有记录时用三类片源轮流补位，
- * 避免前二十名被某一类内容占满。经典榜只收公版电影。
+ * 排行榜只使用豆瓣榜单快照，不再统计本机观看记录。
+ * 周榜来自豆瓣一周口碑电影榜，月榜来自豆瓣实时热门，总榜来自豆瓣 Top250，
+ * 经典榜则把片库里的 14 部公版经典按豆瓣评分从高到低排。
  */
 export function buildTvRanking(
+  data: TvRankingData,
   films: readonly RankingFilm[],
-  history: WatchHistory,
   period: RankingPeriod,
-  now: number,
 ): RankingEntry[] {
   if (period === 'classics') {
-    return films.filter(isClassic)
-      .sort((a, b) => classicOrder(a) - classicOrder(b) || filmYear(a) - filmYear(b))
+    return data.classics
+      .map((item, index) => classicEntry(item, index, films))
+      .filter((entry): entry is RankingEntry => entry !== null)
       .slice(0, TV_RANKING_LIMIT)
-      .map((film, index) => ({ film, rank: index + 1, watchCount: 0, lastWatchedAt: 0 }));
+      .map((entry, index) => ({ ...entry, rank: index + 1 }));
   }
 
-  const safeNow = Number.isFinite(now) ? now : 0;
-  const cutoff = period === 'week'
-    ? safeNow - 7 * DAY
-    : period === 'month'
-      ? safeNow - 30 * DAY
-      : 0;
-
-  const watched: RankingEntry[] = [];
-  const seriesPool: RankingFilm[] = [];
-  const classicPool: RankingFilm[] = [];
-  const filmPool: RankingFilm[] = [];
-  const seen = new Set<string>();
-
-  for (const film of films) {
-    if (seen.has(film.id)) continue;
-    seen.add(film.id);
-    const stats = watchStats(film, history, cutoff);
-    if (stats.watchCount > 0) {
-      watched.push({ film, rank: 0, ...stats });
-    } else if (isSeries(film)) {
-      seriesPool.push(film);
-    } else if (isClassic(film)) {
-      classicPool.push(film);
-    } else {
-      filmPool.push(film);
-    }
-  }
-
-  watched.sort((a, b) => b.watchCount - a.watchCount
-    || b.lastWatchedAt - a.lastWatchedAt
-    || byEditorial(a.film, b.film));
-  seriesPool.sort(byEditorial);
-  classicPool.sort(byEditorial);
-  filmPool.sort(byEditorial);
-
-  const selected = watched.slice(0, TV_RANKING_LIMIT);
-  const pools = [seriesPool, classicPool, filmPool];
-  let poolIndex = 0;
-  while (selected.length < TV_RANKING_LIMIT && pools.some(pool => pool.length > 0)) {
-    const pool = pools[poolIndex % pools.length];
-    const film = pool.shift();
-    if (film) selected.push({ film, rank: 0, watchCount: 0, lastWatchedAt: 0 });
-    poolIndex += 1;
-  }
-
-  return selected.map((entry, index) => ({ ...entry, rank: index + 1 }));
+  return data[period]
+    .map((item, index) => externalEntry(item, index, films))
+    .slice(0, TV_RANKING_LIMIT)
+    .map((entry, index) => ({ ...entry, rank: index + 1 }));
 }

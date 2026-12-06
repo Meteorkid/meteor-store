@@ -1,97 +1,100 @@
 import { describe, expect, it } from 'vitest';
 import { tvFilms } from '@/data/tv-films';
-import type { DirectPlayFilm } from '@/lib/tv-direct-movies';
-import type { DirectSeries } from '@/lib/tv-direct-series';
+import { tvRankings } from '@/data/tv-rankings';
+import type { TvRankingData, TvRankingExternalItem } from '@/data/tv-rankings';
 import { buildTvRanking, TV_RANKING_LIMIT } from '../tv-ranking';
 
-const DAY = 24 * 60 * 60 * 1000;
-const now = Date.UTC(2026, 0, 31);
+const source = {
+  name: { zh: '来源', en: 'Source' },
+  url: 'https://example.com',
+  updatedAt: '2026-12-05',
+  updatedLabel: { zh: '12月5日更新', en: 'Updated 12/5' },
+};
 
-function makeSeries(id: string, episodeCount = 2): DirectSeries {
-  const episodes = Array.from({ length: episodeCount }, (_, index) => ({
-    id: `${id}-ep-${index + 1}`,
-    seriesId: id,
-    episode: String(index + 1),
-    episodeNumber: index + 1,
-    title: { zh: `${id} 第 ${index + 1} 集`, en: `${id} episode ${index + 1}` },
-    posterUrl: `/tv/posters/${id}.webp`,
-    previewType: 'hls' as const,
-    previewUrl: 'https://example.com/episode.m3u8',
-    direct: true as const,
-  }));
+const external = (overrides: Partial<TvRankingExternalItem> = {}): TvRankingExternalItem => ({
+  id: 'douban-1',
+  title: '活死人之夜',
+  originalTitle: 'Night of the Living Dead',
+  year: 1968,
+  poster: 'https://img.example.test/poster.jpg',
+  score: 8.8,
+  scoreCount: 1200,
+  meta: '1968 / 美国 / 恐怖',
+  summary: '一部经典。',
+  url: 'https://movie.douban.com/subject/1/',
+  kind: 'movie',
+  ...overrides,
+});
+
+function fixture(overrides: Partial<TvRankingData> = {}): TvRankingData {
   return {
-    id,
-    title: { zh: id, en: id },
-    posterUrl: `/tv/posters/${id}.webp`,
-    year: 2024,
-    genres: [{ zh: '剧情', en: 'Drama' }],
-    episodes,
+    generatedAt: '2026-12-05T12:00:00+08:00',
+    sources: { week: source, month: source, classics: source, all: source },
+    week: [],
+    month: [],
+    classics: [],
+    all: [],
+    ...overrides,
   };
 }
 
-const directFilm: DirectPlayFilm = {
-  id: 'direct-film',
-  title: { zh: '直连电影', en: 'Direct Film' },
-  posterUrl: '/tv/posters/direct-film.webp',
-  year: 2026,
-  genres: [{ zh: '剧情', en: 'Drama' }],
-  previewType: 'hls',
-  previewUrl: 'https://example.com/film.m3u8',
-  direct: true,
-};
-
-const extraFilms = Array.from({ length: 8 }, (_, index) => ({
-  ...directFilm,
-  id: `direct-film-${index + 1}`,
-  title: { zh: `直连电影 ${index + 1}`, en: `Direct Film ${index + 1}` },
-  year: 2026 - index,
-}));
-
-const series = makeSeries('series-a', 3);
-
 describe('buildTvRanking', () => {
-  it('returns unique ranks and a balanced editorial top 20', () => {
-    const ranking = buildTvRanking([...tvFilms, series, directFilm, ...extraFilms], {}, 'all', now);
+  it('uses the Douban weekly order and keeps its scores', () => {
+    const data = fixture({
+      week: [
+        external({ id: 'douban-a', title: '第一部', score: 9.1 }),
+        external({ id: 'douban-b', title: '第二部', score: 8.9 }),
+      ],
+    });
+    const ranking = buildTvRanking(data, tvFilms, 'week');
 
-    expect(ranking).toHaveLength(TV_RANKING_LIMIT);
-    expect(new Set(ranking.map(entry => entry.film.id)).size).toBe(TV_RANKING_LIMIT);
-    expect(ranking.map(entry => entry.rank)).toEqual(
-      Array.from({ length: TV_RANKING_LIMIT }, (_, index) => index + 1),
-    );
-    expect(ranking.some(entry => entry.film.id === series.id)).toBe(true);
-    expect(ranking.some(entry => entry.film.id === directFilm.id)).toBe(true);
-    expect(ranking.some(entry => 'collection' in entry.film)).toBe(true);
+    expect(ranking.map(entry => entry.id)).toEqual(['douban-a', 'douban-b']);
+    expect(ranking.map(entry => entry.rank)).toEqual([1, 2]);
+    expect(ranking.map(entry => entry.score)).toEqual([9.1, 8.9]);
   });
 
-  it('counts watched series episodes and keeps them above unwatched titles', () => {
-    const history = {
-      'series-a-ep-1': { lastWatchedAt: now - DAY, finished: false },
-      'series-a-ep-2': { lastWatchedAt: now - 2 * DAY, finished: true },
-    };
-    const ranking = buildTvRanking([series, directFilm, ...tvFilms], history, 'week', now);
+  it('matches a Douban title to a playable library film by title and year', () => {
+    const data = fixture({ week: [external()] });
+    const ranking = buildTvRanking(data, tvFilms, 'week');
 
-    expect(ranking[0].film.id).toBe('series-a');
-    expect(ranking[0].watchCount).toBe(2);
+    expect(ranking[0].film?.id).toBe('night-of-the-living-dead');
+    expect(ranking[0].title.zh).toBe('活死人之夜');
   });
 
-  it('only ranks history inside the week or month window', () => {
-    const history = {
-      'direct-film': { lastWatchedAt: now - 10 * DAY, finished: true },
-    };
+  it('leaves titles outside the library as external entries', () => {
+    const data = fixture({ week: [external({ title: '片库没有的电影', originalTitle: 'Not In Library', year: 2026 })] });
+    const ranking = buildTvRanking(data, tvFilms, 'week');
 
-    const week = buildTvRanking([directFilm, ...tvFilms], history, 'week', now);
-    const month = buildTvRanking([directFilm, ...tvFilms], history, 'month', now);
-
-    expect(week[0].film.id).not.toBe('direct-film');
-    expect(month[0].film.id).toBe('direct-film');
-    expect(month[0].watchCount).toBe(1);
+    expect(ranking[0].film).toBeNull();
+    expect(ranking[0].title.en).toBe('Not In Library');
   });
 
-  it('classics only contains public-domain films in editorial order', () => {
-    const ranking = buildTvRanking([series, directFilm, ...tvFilms], {}, 'classics', now);
+  it('does not use local watch history to reorder the chart', () => {
+    const data = fixture({
+      month: [
+        external({ id: 'douban-hot', title: '热门新片', year: 2026 }),
+        external({ id: 'douban-old', title: '冷门老片', year: 1968 }),
+      ],
+    });
+    const ranking = buildTvRanking(data, tvFilms, 'month');
 
-    expect(ranking).toHaveLength(tvFilms.length);
-    expect(ranking.every(entry => 'collection' in entry.film)).toBe(true);
-    expect(ranking[0].film.id).toBe(tvFilms.find(film => film.featuredOrder === 1)?.id);
+    expect(ranking.map(entry => entry.id)).toEqual(['douban-hot', 'douban-old']);
+  });
+
+  it('returns the 14 classics in Douban rating order', () => {
+    const ranking = buildTvRanking(tvRankings, tvFilms, 'classics');
+
+    expect(ranking).toHaveLength(14);
+    expect(ranking.every(entry => entry.film !== null)).toBe(true);
+    expect(ranking[0].film?.id).toBe('metropolis');
+    expect(ranking.every((entry, index) => index === 0 || (entry.score ?? 0) <= (ranking[index - 1].score ?? 0))).toBe(true);
+  });
+
+  it('caps the general chart at the ranking limit', () => {
+    const data = fixture({
+      all: Array.from({ length: TV_RANKING_LIMIT + 4 }, (_, index) => external({ id: `douban-${index}` })),
+    });
+
+    expect(buildTvRanking(data, tvFilms, 'all')).toHaveLength(TV_RANKING_LIMIT);
   });
 });
