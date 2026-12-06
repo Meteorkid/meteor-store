@@ -748,6 +748,70 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
     "year": 2026,
     "episodes": [
       {
+        "number": 7,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 22,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 23,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 25,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 26,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 36,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 41,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 42,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 43,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 49,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 59,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 61,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 63,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 69,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
         "number": 72,
         "sourceOrigin": "https://cdn.yzzy30-play.com"
       }
@@ -1512,6 +1576,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://vod1.maowushi.com"
       },
       {
+        "number": 11,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
         "number": 12,
         "sourceOrigin": "https://vod1.maowushi.com"
       },
@@ -1576,7 +1644,31 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://svip.ryiplay18.com"
       },
       {
+        "number": 28,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 29,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 30,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 31,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
         "number": 32,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 33,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 35,
         "sourceOrigin": "https://svip.ryiplay18.com"
       },
       {
@@ -1584,8 +1676,32 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://svip.ryiplay18.com"
       },
       {
+        "number": 37,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 38,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 39,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
         "number": 40,
         "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 41,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 43,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 44,
+        "sourceOrigin": "https://vod1.maowushi.com"
       },
       {
         "number": 45,
@@ -1596,11 +1712,23 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://svip.ryiplay18.com"
       },
       {
+        "number": 47,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 48,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
         "number": 49,
         "sourceOrigin": "https://vod1.maowushi.com"
       },
       {
         "number": 50,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 51,
         "sourceOrigin": "https://svip.ryiplay18.com"
       },
       {
@@ -1620,8 +1748,20 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://svip.ryiplay18.com"
       },
       {
+        "number": 56,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
         "number": 57,
         "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 58,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 59,
+        "sourceOrigin": "https://vod1.maowushi.com"
       },
       {
         "number": 60,
@@ -1633,6 +1773,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       },
       {
         "number": 62,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 63,
         "sourceOrigin": "https://svip.ryiplay18.com"
       },
       {
@@ -1652,8 +1796,24 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://svip.ryiplay18.com"
       },
       {
+        "number": 68,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
         "number": 69,
         "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 70,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 71,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 72,
+        "sourceOrigin": "https://svip.ryiplay18.com"
       },
       {
         "number": 73,
@@ -1909,6 +2069,22 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
     "posterUrl": "/tv/posters/direct-tvnew-e400940c031abe64.webp",
     "year": 2026,
     "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
       {
         "number": 7,
         "sourceOrigin": "https://v.lfthirtytwo.com"
@@ -2326,6 +2502,14 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 14,
         "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 16,
+        "sourceOrigin": "https://svip.ryiplay18.com"
       }
     ]
   },
@@ -2501,6 +2685,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 7,
         "sourceOrigin": "https://player.yzzy37-play.vip"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://svip.ryiplay18.com"
       }
     ]
   },
@@ -2513,6 +2701,18 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
     "posterUrl": "/tv/posters/direct-tvnew-99ea75d13208c113.webp",
     "year": 2026,
     "episodes": [
+      {
+        "number": 2,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
       {
         "number": 5,
         "sourceOrigin": "https://super.ffzy-online6.com"
@@ -2605,6 +2805,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 12,
         "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://svip.ryiplay18.com"
       }
     ]
   },
@@ -2924,6 +3128,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://svip.ryiplay18.com"
       },
       {
+        "number": 2,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
         "number": 3,
         "sourceOrigin": "https://v.lzcdn27.com"
       },
@@ -3018,6 +3226,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 26,
         "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 27,
+        "sourceOrigin": "https://svip.ryiplay18.com"
       }
     ]
   },
@@ -3450,20 +3662,80 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://vod1.maowushi.com"
       },
       {
+        "number": 2,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
         "number": 8,
         "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://svip.ryiplay18.com"
       },
       {
         "number": 10,
         "sourceOrigin": "https://vod1.maowushi.com"
       },
       {
+        "number": 11,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 16,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
         "number": 17,
         "sourceOrigin": "https://vod1.maowushi.com"
       },
       {
+        "number": 18,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
         "number": 19,
         "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 20,
+        "sourceOrigin": "https://svip.ryiplay18.com"
       },
       {
         "number": 21,
@@ -4064,6 +4336,26 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://v.lzcdn27.com"
       },
       {
+        "number": 9,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
         "number": 18,
         "sourceOrigin": "https://vod.ffzy-bofang.com"
       },
@@ -4117,6 +4409,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://vod.ffzy-bofang.com"
       },
       {
+        "number": 6,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
         "number": 7,
         "sourceOrigin": "https://vod.ffzy-bofang.com"
       },
@@ -4138,6 +4434,14 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       },
       {
         "number": 12,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 14,
         "sourceOrigin": "https://vod.ffzy-bofang.com"
       }
     ]
@@ -4652,6 +4956,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://vod.ffzy-bofang.com"
       },
       {
+        "number": 109,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
         "number": 110,
         "sourceOrigin": "https://vod.ffzy-bofang.com"
       },
@@ -4689,6 +4997,18 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       },
       {
         "number": 119,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 120,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 121,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 122,
         "sourceOrigin": "https://vod.ffzy-bofang.com"
       }
     ]
@@ -4851,6 +5171,14 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       },
       {
         "number": 11,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 13,
         "sourceOrigin": "https://vod.ffzy-bofang.com"
       }
     ]
@@ -5079,6 +5407,18 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       },
       {
         "number": 4,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 10,
         "sourceOrigin": "https://vod.ffzy-bofang.com"
       }
     ]
