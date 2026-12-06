@@ -26,8 +26,9 @@ const TEXT = {
     applicationsTitle: '从套磁到 offer',
     applicationsHint: '记录申请、面试、推荐信和 offer，避免只靠邮件和表格。',
     open: '打开',
-    rounds: '{count} 个公开轮次',
-    schools: '{count} 所学校',
+    supervisorMeta: '按方向筛选导师',
+    projectsMeta: '{schools} 所学校 · {rounds} 个轮次',
+    applicationsMeta: '准备 → 提交 → offer',
   },
   en: {
     eyebrow: 'PhD application path',
@@ -43,8 +44,9 @@ const TEXT = {
     applicationsTitle: 'From outreach to offer',
     applicationsHint: 'Track applications, interviews, references and offers without relying on email threads.',
     open: 'Open',
-    rounds: '{count} published rounds',
-    schools: '{count} universities',
+    supervisorMeta: 'Filter by research area',
+    projectsMeta: '{schools} universities · {rounds} rounds',
+    applicationsMeta: 'Prepare → submit → offer',
   },
 } as const;
 
@@ -63,7 +65,7 @@ export default function PhdOverview({ locale, year, workspaceHref, catalogueHref
       href: `${workspaceHref}&tab=supervisors`,
       tone: 'border-amber-300/20 bg-amber-400/[0.055]',
       accent: 'text-amber-200',
-      meta: copy.rounds.replace('{count}', String(roundCount)),
+      meta: copy.supervisorMeta,
     },
     {
       step: '02',
@@ -73,7 +75,7 @@ export default function PhdOverview({ locale, year, workspaceHref, catalogueHref
       href: `${catalogueHref}?year=${year}&view=time`,
       tone: 'border-sky-300/20 bg-sky-400/[0.05]',
       accent: 'text-sky-200',
-      meta: copy.schools.replace('{count}', String(schoolCount)),
+      meta: fill(copy.projectsMeta, { schools: schoolCount, rounds: roundCount }),
     },
     {
       step: '03',
@@ -83,7 +85,7 @@ export default function PhdOverview({ locale, year, workspaceHref, catalogueHref
       href: `${workspaceHref}&tab=applications`,
       tone: 'border-emerald-300/20 bg-emerald-400/[0.05]',
       accent: 'text-emerald-200',
-      meta: copy.rounds.replace('{count}', String(roundCount)),
+      meta: copy.applicationsMeta,
     },
   ] as const;
 

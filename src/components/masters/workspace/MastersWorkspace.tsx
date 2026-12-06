@@ -201,16 +201,16 @@ export default function MastersWorkspace({
       </div>)}
     </section>
 
-    <section className="mt-3 flex flex-col rounded-2xl border border-violet-300/20 bg-violet-500/[0.08] p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+    {userId && <section className="mt-3 flex flex-col rounded-2xl border border-violet-300/20 bg-violet-500/[0.08] p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
       <div className="min-w-0">
         <p className="t-eyebrow text-violet-200/70">{copy.nextAction.title}</p>
         <h2 className="mt-1 t-title-4 text-white">{nextAction.title}</h2>
         <p className="mt-1 t-footnote leading-5 text-white/55">{nextAction.hint}</p>
       </div>
       <button type="button" onClick={nextAction.action} className={`${primaryButtonClass} mt-3 shrink-0 self-end sm:mt-0`}>{nextAction.cta}</button>
-    </section>
+    </section>}
 
-    <div className="mt-5 grid grid-cols-5 gap-1 border-b border-white/10 pb-2 sm:flex sm:gap-1 sm:overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="tablist" aria-label={copy.eyebrow}>
+    {userId && <div className="mt-5 grid grid-cols-5 gap-1 border-b border-white/10 pb-2 sm:flex sm:gap-1 sm:overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="tablist" aria-label={copy.eyebrow}>
       {tabs.map((item, index) => {
         const active = tab === item.id;
         return <button
@@ -226,7 +226,7 @@ export default function MastersWorkspace({
           <span className={`rounded-full px-1.5 py-0.5 t-footnote tabular-nums ${active ? 'bg-violet-400/15 text-violet-100' : 'bg-white/[0.05] text-white/35'}`}>{item.count}</span>
         </button>;
       })}
-    </div>
+    </div>}
 
     <main className="mt-6 pb-12">
       {!userId
