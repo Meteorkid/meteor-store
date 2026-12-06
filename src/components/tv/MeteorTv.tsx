@@ -609,6 +609,7 @@ type PreviewFilm = Pick<TvFilm, 'id' | 'title'> & {
   previewUrl: string;
   posterUrl?: string;
   episode?: string;
+  episodeNumber?: number;
   seriesId?: string;
   direct?: true;
   sources?: DirectMovieSource[];
@@ -624,9 +625,12 @@ type ChannelFilm = TvFilm & {
   previewUrl: string;
   direct: true;
   sources?: DirectMovieSource[];
+  seriesId?: string;
+  episode?: string;
+  episodeNumber?: number;
 };
 
-function toChannelFilm(film: DirectPlayFilm, runtimeMinutes: number): ChannelFilm {
+function toChannelFilm(film: DirectPlayFilm | DirectSeriesEpisode, runtimeMinutes: number): ChannelFilm {
   return {
     id: film.id,
     archiveId: '',
@@ -647,6 +651,7 @@ function toChannelFilm(film: DirectPlayFilm, runtimeMinutes: number): ChannelFil
     previewUrl: film.previewUrl,
     direct: true,
     ...(film.sources ? { sources: film.sources } : {}),
+    ...('seriesId' in film ? { seriesId: film.seriesId, episode: film.episode, episodeNumber: film.episodeNumber } : {}),
   };
 }
 
@@ -1210,6 +1215,29 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     const fallback = tvFilms.find(film => film.id !== playingFilm.id) ?? null;
     return sameCollection[0] ?? remaining[0] ?? fallback;
   }, [channelPlaylist, history, playbackChannel, playingFilm]);
+
+  const nextSeriesEpisode = (film: PlayerFilm): DirectSeriesEpisode | null => {
+    if (!('previewType' in film) || !film.seriesId || typeof film.episodeNumber !== 'number') return null;
+    const series = directSeries.find(item => item.id === film.seriesId);
+    return series?.episodes.find(episode => episode.episodeNumber > film.episodeNumber!) ?? null;
+  };
+
+  const markFilmFinished = (film: PlayerFilm) => {
+    const finishedAt = Date.now();
+    updateLocalWatch(current => {
+      const entry = current.progress[film.id];
+      return {
+        ...current,
+        progress: entry
+          ? { ...current.progress, [film.id]: { ...entry, current: entry.duration, updatedAt: finishedAt } }
+          : current.progress,
+        history: {
+          ...current.history,
+          [film.id]: { lastWatchedAt: finishedAt, finished: true },
+        },
+      };
+    });
+  };
 
   const randomCandidateCount = useMemo(() => {
     const count = tvFilms.filter(film => {
@@ -2061,7 +2089,11 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     if (context.kind === 'channel') {
       const channel = getChannelById(context.channelId);
       if (channel.kind === 'queue') {
-        const next = nextQueueFilm(channelPlaylist, film.id);
+        // 同一部剧优先接下一集；队列里没有被收录时才退回队列顺序。
+        const sameSeries = nextSeriesEpisode(film);
+        const next = sameSeries && channelPlaylist.some(item => item.id === sameSeries.id)
+          ? sameSeries
+          : nextQueueFilm(channelPlaylist, film.id);
         if (next) {
           // 连播台播完自动接下一部；最后一部才停在结束页。
           setEnded(false);
@@ -2086,23 +2118,23 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
       setChromeOn(false);
       return;
     }
+    const nextEpisode = nextSeriesEpisode(film);
+    markFilmFinished(film);
+    if (nextEpisode) {
+      // 点播剧集播完自动接下一集，和电视台连播一样不打断。
+      setEnded(false);
+      setPaused(false);
+      setChromeOn(false);
+      channelAdvanceTimerRef.current = window.setTimeout(() => {
+        channelAdvanceTimerRef.current = null;
+        flashPlayerHint(locale === 'zh' ? '正在播放下一集' : 'Playing the next episode');
+        startFilm(nextEpisode);
+      }, 1200);
+      return;
+    }
     setEnded(true);
     setPaused(false);
     setChromeOn(false);
-    const finishedAt = Date.now();
-    updateLocalWatch(current => {
-      const entry = current.progress[film.id];
-      return {
-        ...current,
-        progress: entry
-          ? { ...current.progress, [film.id]: { ...entry, current: entry.duration, updatedAt: finishedAt } }
-          : current.progress,
-        history: {
-          ...current.history,
-          [film.id]: { lastWatchedAt: finishedAt, finished: true },
-        },
-      };
-    });
   };
 
   const removeHistoryItem = (filmId: string) => {
