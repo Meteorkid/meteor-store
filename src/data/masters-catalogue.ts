@@ -28,7 +28,7 @@ export interface MastersCatalogueEntry {
   verifiedOn: string;
 }
 
-type Row = readonly [programme: string, subject: string, studyMode?: string, studyType?: 'taught' | 'research'];
+type Row = readonly [programme: string, subject: string, studyMode?: string, studyType?: 'taught' | 'research', officialUrl?: string];
 
 const VERIFIED_ON = '2026-12-05';
 const HONG_KONG_INTAKE = '2027/28 秋季';
@@ -46,7 +46,7 @@ function school(
   defaultMode: string,
   rows: readonly Row[],
 ): MastersCatalogueEntry[] {
-  return rows.map(([programme, subject, studyMode = defaultMode, studyType = 'taught']) => ({
+  return rows.map(([programme, subject, studyMode = defaultMode, studyType = 'taught', entryOfficialUrl]) => ({
     key: programmeKeyFor(region, university, programme, studyType),
     intakeYear: 2027,
     region,
@@ -58,7 +58,7 @@ function school(
     studyType,
     studyMode,
     intakeLabel,
-    officialUrl,
+    officialUrl: entryOfficialUrl ?? officialUrl,
     sourceNote: '目录条目：专业名称按学校研究生课程官网整理；截止日期与硬性要求仅对已核验项目展示。',
     verifiedOn: VERIFIED_ON,
   }));
@@ -357,7 +357,7 @@ export const mastersCatalogue: readonly MastersCatalogueEntry[] = [
   ...school('singapore', '新加坡管理大学', 'Singapore Management University', 'https://www.smu.edu.sg/programmes/postgraduate', SINGAPORE_INTAKE, '全日制 1 年', [
     ['Master of Business Administration', '工商管理'],
     ['MSc in Finance', '金融'],
-    ['MSc in Data Science', '数据科学'],
+    ['Master of Science in Computing', '计算机科学', '全日制 1 年', 'taught', 'https://computing.smu.edu.sg/mscomputing'],
     ['Master of Laws', '法学'],
     ['MA in Economics', '经济学'],
     ['MSc in Accounting', '会计学'],
@@ -489,7 +489,7 @@ export const mastersCatalogue: readonly MastersCatalogueEntry[] = [
     ['MSc in Design Informatics', '设计信息学'],
   ]),
   ...school('uk', 'The University of Manchester', 'The University of Manchester', 'https://www.manchester.ac.uk/study/masters/', UK_INTAKE, '全日制 1 年', [
-    ['MSc in Computer Science', '计算机科学'],
+    ['MSc in Advanced Computer Science', '计算机科学', '全日制 1 年', 'taught', 'https://www.manchester.ac.uk/study/masters/courses/list/21573/msc-advanced-computer-science/'],
     ['MSc in Artificial Intelligence', '人工智能'],
     ['Master of Business Administration', '工商管理'],
     ['MSc in Finance', '金融'],
@@ -501,7 +501,7 @@ export const mastersCatalogue: readonly MastersCatalogueEntry[] = [
     ['MSc in Public Health', '公共卫生'],
   ]),
   ...school('uk', "King's College London", "King's College London", 'https://www.kcl.ac.uk/study/postgraduate-taught', UK_INTAKE, '全日制 1 年', [
-    ['MSc in Computer Science', '计算机科学'],
+    ['MSc in Advanced Computing', '计算机科学', '全日制 1 年', 'taught', 'https://www.kcl.ac.uk/study/postgraduate-taught/courses/advanced-computing-msc'],
     ['MSc in Artificial Intelligence', '人工智能'],
     ['Master of Business Administration', '工商管理'],
     ['MSc in Finance', '金融'],
@@ -539,7 +539,7 @@ export const mastersCatalogue: readonly MastersCatalogueEntry[] = [
     ['Master of Architecture', '建筑学'],
   ]),
   ...school('australia', 'UNSW Sydney', 'UNSW Sydney', 'https://www.unsw.edu.au/study/postgraduate', AUSTRALIA_INTAKE, '全日制 1.5–2 年', [
-    ['Master of Computer Science', '计算机科学'],
+    ['Master of Information Technology', '信息技术', '全日制 2 年', 'taught', 'https://www.unsw.edu.au/study/postgraduate/master-of-information-technology'],
     ['Master of Data Science', '数据科学'],
     ['Master of Business Administration', '工商管理'],
     ['Master of Finance', '金融'],
@@ -552,7 +552,7 @@ export const mastersCatalogue: readonly MastersCatalogueEntry[] = [
   ]),
   ...school('australia', 'The Australian National University', 'The Australian National University', 'https://www.anu.edu.au/study/apply/postgraduate', AUSTRALIA_INTAKE, '全日制 1–2 年', [
     ['Master of Computing', '计算机科学'],
-    ['Master of Data Science', '数据科学'],
+    ['Master of Computing (Advanced)', '计算机科学', '全日制 2 年', 'taught', 'https://programsandcourses.anu.edu.au/2027/program/7722XVCOMP'],
     ['Master of Business Administration', '工商管理'],
     ['Master of Finance', '金融'],
     ['Master of Laws', '法学'],
@@ -563,7 +563,7 @@ export const mastersCatalogue: readonly MastersCatalogueEntry[] = [
     ['Master of Science', '理学'],
   ]),
   ...school('australia', 'Monash University', 'Monash University', 'https://www.monash.edu/study/courses/postgraduate', AUSTRALIA_INTAKE, '全日制 1.5–2 年', [
-    ['Master of Computer Science', '计算机科学'],
+    ['Master of Artificial Intelligence', '人工智能', '全日制 1.5–2 年', 'taught', 'https://www.monash.edu/study/courses/find-a-course/artificial-intelligence-c6007'],
     ['Master of Data Science', '数据科学'],
     ['Master of Business Administration', '工商管理'],
     ['Master of Finance', '金融'],
@@ -599,7 +599,7 @@ export const mastersCatalogue: readonly MastersCatalogueEntry[] = [
     ['Master of Wine Business', '葡萄酒商业'],
   ]),
   ...school('australia', 'The University of Western Australia', 'The University of Western Australia', 'https://www.uwa.edu.au/study/postgraduate', AUSTRALIA_INTAKE, '全日制 1.5–2 年', [
-    ['Master of Computer Science', '计算机科学'],
+    ['Master of Information Technology', '信息技术', '全日制 1.5–2 年', 'taught', 'https://www.uwa.edu.au/study/courses/master-of-information-technology'],
     ['Master of Data Science', '数据科学'],
     ['Master of Business Administration', '工商管理'],
     ['Master of Finance', '金融'],

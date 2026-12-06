@@ -26,6 +26,12 @@ const NEW_SEED_IDS = new Set([
   'polyu-mscba-2027-main',
   'hkbu-mscitm-2027',
   'cambridge-advanced-cs-2027',
+  'unsw-mit-2027-term-2',
+  'anu-mcomp-advanced-2027-semester-1',
+  'anu-mcomp-advanced-2027-semester-2',
+  'uwa-mit-2027-semester-1',
+  'uwa-mit-2027-semester-2',
+  'smu-msc-computing-2027-august',
 ]);
 
 async function main() {
