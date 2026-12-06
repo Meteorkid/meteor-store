@@ -12,6 +12,79 @@ export type DirectSeriesDefinition = {
 
 export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
   {
+    "id": "tvnew-74c16371fa02c202",
+    "title": {
+      "zh": "加油吧！中村君！！",
+      "en": "Go For It, Nakamura-kun!!"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-74c16371fa02c202.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "动画",
+        "en": "Animation"
+      },
+      {
+        "zh": "爱情",
+        "en": "Romance"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      }
+    ]
+  },
+  {
     "id": "tvnew-c442b6042e3513ee",
     "title": {
       "zh": "破产姐妹 第一季",
