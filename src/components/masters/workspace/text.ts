@@ -93,7 +93,7 @@ export const workspaceText = {
       status: { meets: '已列硬条件符合', gap: '有差距', unknown: '待确认' },
       checks: {
         profile: '个人条件', gpa: 'GPA', english: '语言成绩', background: '专业背景',
-        prerequisites: '先修课', experience: '经历要求', portfolio: '作品集', requirements: '项目要求',
+        prerequisites: '先修课', experience: '经历要求', portfolio: '作品集', manual: '额外硬性条件', requirements: '项目要求',
       },
       notes: {
         'profile-missing': '还没有填写这项信息',
@@ -286,7 +286,7 @@ export const workspaceText = {
       status: { meets: 'Listed hard requirements met', gap: 'Below a requirement', unknown: 'Needs confirmation' },
       checks: {
         profile: 'Profile', gpa: 'GPA', english: 'English score', background: 'Academic background',
-        prerequisites: 'Prerequisites', experience: 'Experience', portfolio: 'Portfolio', requirements: 'Programme requirements',
+        prerequisites: 'Prerequisites', experience: 'Experience', portfolio: 'Portfolio', manual: 'Additional hard requirements', requirements: 'Programme requirements',
       },
       notes: {
         'profile-missing': 'This item has not been filled in',

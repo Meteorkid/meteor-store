@@ -69,6 +69,20 @@ describe('硬性要求匹配', () => {
     expect(result.checks.find(check => check.key === 'requirements')?.status).toBe('unknown');
   });
 
+  it('官网明确的额外硬条件会阻断“符合”，而不是被忽略', () => {
+    const withManualHard = programme({ requirements: {
+      minimumGpa: 3, gpaScale: 4,
+      english: [{ test: 'ielts', minimum: 6.5, note: '' }],
+      requiredBackground: ['Computer Science'], prerequisites: [],
+      manualHardRequirements: ['GRE 320 或 GMAT 650'], experience: '', portfolio: '',
+      other: [], sourceUrl: 'https://example.edu/admissions',
+      sourceNote: '', verifiedOn: '2026-12-06', isDemo: false,
+    } });
+    const result = evaluateFit(profile, withManualHard);
+    expect(result.status).toBe('unknown');
+    expect(result.checks.find(check => check.key === 'manual')?.status).toBe('unknown');
+  });
+
   it('TOEFL 旧制与新制同时存在时按分数选择正确门槛', () => {
     const toefl = programme({ requirements: {
       minimumGpa: null, gpaScale: null,

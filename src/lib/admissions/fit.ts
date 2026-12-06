@@ -1,7 +1,7 @@
 import type { AdmissionsProfile, AdmissionsProgramme, AdmissionsRequirements } from './workspace-types';
 
 export type FitStatus = 'meets' | 'gap' | 'unknown';
-export type FitCheckKey = 'profile' | 'gpa' | 'english' | 'background' | 'prerequisites' | 'experience' | 'portfolio' | 'requirements';
+export type FitCheckKey = 'profile' | 'gpa' | 'english' | 'background' | 'prerequisites' | 'experience' | 'portfolio' | 'manual' | 'requirements';
 
 export interface FitCheck {
   key: FitCheckKey;
@@ -144,7 +144,8 @@ export function evaluateFit(profile: AdmissionsProfile | null, programme: Admiss
   }
   const requirements = programme?.requirements;
   if (!requirements || (!hasValue(requirements.minimumGpa) && !requirements.english.length && !requirements.requiredBackground.length
-    && !requirements.prerequisites.length && !hasValue(requirements.experience) && !hasValue(requirements.portfolio) && !requirements.other.length)) {
+    && !requirements.prerequisites.length && !requirements.manualHardRequirements?.length
+    && !hasValue(requirements.experience) && !hasValue(requirements.portfolio) && !requirements.other.length)) {
     return {
       status: 'unknown',
       checks: [{ key: 'requirements', status: 'unknown', actual: '', required: '', note: 'requirements-missing' }],
@@ -213,6 +214,11 @@ export function evaluateFit(profile: AdmissionsProfile | null, programme: Admiss
       key: 'portfolio', status: 'unknown', actual: '', required: requirements.portfolio, note: 'verify-manually',
     });
   }
+  if (requirements.manualHardRequirements?.length) {
+    checks.push({
+      key: 'manual', status: 'unknown', actual: '', required: requirements.manualHardRequirements.join(' / '), note: 'verify-manually',
+    });
+  }
   if (requirements.other.length) {
     checks.push({
       key: 'requirements', status: 'unknown', actual: '', required: requirements.other.join(' / '), note: 'verify-manually',
@@ -233,6 +239,7 @@ export function evaluateFit(profile: AdmissionsProfile | null, programme: Admiss
   const status: FitStatus = checks.some(check => check.status === 'gap')
     ? 'gap'
     : machineChecks.length > 0 && machineChecks.every(check => check.status === 'meets')
+      && !requirements.manualHardRequirements?.length
       ? 'meets'
       : 'unknown';
   return {
@@ -244,7 +251,7 @@ export function evaluateFit(profile: AdmissionsProfile | null, programme: Admiss
 }
 
 export function fitStatusLabel(status: FitStatus, locale: 'zh' | 'en'): string {
-  if (status === 'meets') return locale === 'zh' ? '符合硬性要求' : 'Meets hard requirements';
+  if (status === 'meets') return locale === 'zh' ? '已列硬条件符合' : 'Listed hard requirements met';
   if (status === 'gap') return locale === 'zh' ? '有差距' : 'Below a requirement';
   return locale === 'zh' ? '待确认' : 'Needs confirmation';
 }

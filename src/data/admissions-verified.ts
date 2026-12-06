@@ -113,10 +113,12 @@ export const verifiedAdmissionsProgrammes: AdmissionsProgramme[] = [
         '计算机科学、计算机工程、软件工程、信息安全或相关学科',
       ],
       prerequisites: [],
+      manualHardRequirements: [
+        'GRE 320（Verbal + Quantitative）且 Analytical 3.5，或 GMAT 650；官网列为最低',
+      ],
       experience: '',
       portfolio: '',
       other: [
-        'GRE 320（Verbal + Quantitative）且 Analytical 3.5，或 GMAT 650；官网列为最低',
         '学位荣誉等级与“2 年 IT 行业经验”替代路径见官网；系统只核对学科背景，不自动判定荣誉等级',
         '至少 1 封推荐信；需个人陈述与 CV',
         'GRE/GMAT 五年有效，TOEFL/IELTS 两年有效',
@@ -234,10 +236,12 @@ export const verifiedAdmissionsProgrammes: AdmissionsProgramme[] = [
       ],
       requiredBackground: [],
       prerequisites: [],
+      manualHardRequirements: [
+        '3 年制：荣誉学士学位 + 研究型硕士学位；4 年制：荣誉学士 + 授课型硕士，或一等荣誉学士学位',
+      ],
       experience: '',
       portfolio: '',
       other: [
-        '3 年制：荣誉学士学位 + 研究型硕士学位；4 年制：荣誉学士 + 授课型硕士，或一等荣誉学士学位',
         '其他学历可按个案评估；部分项目会安排资格考试或面试',
         'CET-6/TEM-8 不可替代；语言成绩两年内有效',
         '提交研究计划/研究兴趣陈述、两封学术推荐信',
@@ -347,11 +351,13 @@ export const verifiedAdmissionsProgrammes: AdmissionsProgramme[] = [
       ],
       requiredBackground: [],
       prerequisites: [],
+      manualHardRequirements: [
+        '需具备一级或二级甲等荣誉学士学位，或包含重要研究成分的硕士学位',
+        '申请前须先联系并确认至少一位 Griffith 导师同意督导',
+      ],
       experience: '',
       portfolio: '',
       other: [
-        '需具备一级或二级甲等荣誉学士学位，或包含重要研究成分的硕士学位',
-        '申请前须先联系并确认至少一位 Griffith 导师同意督导',
         '提交研究计划、CV、两封学术推荐信',
         '硕士路径通常要求 GPA 5.5/7.0，研究成分 6.0/7.0（已按 7 分制设置门槛）',
         '英语成绩两年内有效；部分学科可能要求更高',

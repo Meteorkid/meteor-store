@@ -36,6 +36,8 @@ export const AdmissionsRequirementsSchema = z.object({
   english: z.array(AdmissionsEnglishRequirementSchema).max(8).default([]),
   requiredBackground: z.array(z.string().trim().min(1).max(120)).max(12).default([]),
   prerequisites: z.array(z.string().trim().min(1).max(180)).max(12).default([]),
+  /** 官网明确列为硬性、但当前个人条件表单没有对应结构化字段的门槛（如 GRE/GMAT、荣誉等级）。 */
+  manualHardRequirements: z.array(z.string().trim().min(1).max(200)).max(8).optional(),
   experience: z.string().trim().max(500).default(''),
   portfolio: z.string().trim().max(500).default(''),
   other: z.array(z.string().trim().min(1).max(200)).max(12).default([]),
