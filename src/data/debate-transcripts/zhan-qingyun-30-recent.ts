@@ -2235,8 +2235,8 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
     "en": "What if you do not take a seat at the table, but flip it instead?"
   },
   "event": {
-    "zh": "2026 爱奇艺 · girlstalk 主题整理",
-    "en": "2026 iQIYI · Girlstalk Study Edit"
+    "zh": "2026 女性成长主题对辩 · 学习整理（题源：girlstalk 话题）",
+    "en": "2026 Women’s Growth Thematic Cross-Side Debate · Study Edit (Topic Source: Girlstalk)"
   },
   "side": {
     "zh": "正方 · 掀桌",
