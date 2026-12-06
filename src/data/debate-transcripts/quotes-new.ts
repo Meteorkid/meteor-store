@@ -33,10 +33,10 @@ export const additionalDebateQuotes: Record<string, DebateQuote[]> = {
       noteEn: 'It concedes that knowledge cannot be owned, while insisting it can spread. The image blocks both “ineffable” and “fully expressible” extremes.',
     },
     {
-      zh: '所有有道的东西，都必须要有办法传达',
-      en: 'Everything that holds the Dao must find a way to be conveyed.',
-      noteZh: '把“道”从私人体悟推回公共传播：不能传达，就无法拓展人类思维的边界。',
-      noteEn: 'It pushes the Dao from private experience back to public transmission: without conveyance, the boundaries of human thought cannot expand.',
+      zh: '道是不可不道的',
+      en: 'The Dao cannot not be expressed.',
+      noteZh: '正方的价值落点：不是“能不能说”，而是“有道者有没有责任说”。',
+      noteEn: 'The affirmative’s value claim: the question is not whether one can speak, but whether those who hold the Dao have a duty to speak.',
     },
     {
       zh: '如果你懂了，那就是道可道',
