@@ -556,7 +556,6 @@ function RankingCard({
       <article
         className={`${styles.rankingCard} ${styles.rankingCardStatic}`}
         style={accent ? { '--ranking-accent': accent } as CSSProperties : undefined}
-        data-tv-card={`ranking-${entry.id}`}
         data-tv-ranking-card
       >
         {content}
