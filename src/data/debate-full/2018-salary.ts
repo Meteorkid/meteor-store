@@ -3,12 +3,13 @@ import { turn, openStages } from './helpers';
 
 /** 《奇葩说》第五季：高薪不喜欢 vs 低薪很喜欢。詹青云持“低薪很喜欢”。 */
 export const salaryFull: Partial<DebateTranscript> = {
-  format: 'full',
-  formatLabel: { zh: '《奇葩说》完整节目流程', en: 'I Can I BB · Full segment' },
-  side: { zh: '完整全场 · 正反双方', en: 'Full segment · both sides' },
+  format: 'study',
+  formatLabel: { zh: '论证复原 · 非现场实录', en: 'Argument reconstruction · not a live transcript' },
+  side: { zh: '主题整理 · 正反双方', en: 'Thematic reconstruction · both sides' },
   speaker: { zh: '詹青云 等', en: 'Zhan Qingyun et al.' },
   duration: '54:00',
-  excerpt: false,
+  excerpt: true,
+  study: true,
   affirmative: {
     zh: '正方 · 选高薪不喜欢',
     en: 'Affirmative · choose the high-paying job you dislike',
@@ -22,10 +23,10 @@ export const salaryFull: Partial<DebateTranscript> = {
   summaryEn:
     'The affirmative says a high salary is not vanity but optionality: it lets you rent near work, pay for your parents’ treatment, and leave when you stop liking it; passion cannot pay the bills. Zhan Qingyun says a high salary buys your time, and time is life; a job you hate will turn you into another person over eight years. Choosing low pay for love is not romance; it is a choice made after pricing your life.',
   sourceNote: {
-    zh: '按《奇葩说》第五季公开视频与节目记录整理。詹青云“钱是人的胆”“高薪买走的是时间”等段落保留原话骨架；正方“选择权”“喜欢不能当饭吃”按现场发言复原。综艺节目没有新国辩式一辩到四辩赛制，这里按立论、开杠、自由辩论、结辩的完整节目流程整理，不是逐字听写。',
-    en: 'Compiled from the public recording and episode record of I Can I BB Season 5. Zhan Qingyun’s “money is courage” and “a high salary buys your time” keep their original outline; the affirmative’s “optionality” and “passion cannot pay the bills” are reconstructed from the live speeches. A variety show has no New Guobian-style first-to-fourth-speaker format; this follows the complete segment flow of opening, cross-examination, free debate and closing, and is not a verbatim stenographic record.',
+    zh: '本场未找到可确认的公开全场视频。本文按公开片段、节目记录与辩题资料整理，复原正反双方的主要论证顺序；它是主题整理稿，不是逐字听写，也不代表现场原话。',
+    en: 'No confirmed full public video was available for this debate. This is a thematic reconstruction compiled from public clips, episode records and debate materials. It reconstructs the main argument order of both sides; it is not a verbatim transcript and does not represent the actual live wording.',
   },
-  tags: ['辩论', '奇葩说', '詹青云', '2018', '职业', '完整全场'],
+  tags: ['辩论', '奇葩说', '詹青云', '2018', '职业', '主题整理'],
   stages: openStages({
     affOpening: [
       '谢谢。我方主张：选高薪不喜欢。先说，高薪不是让你买奢侈品，是让你有选择权。你可以租离公司近的房子，不用每天通勤三小时；你可以给父母挂专家号，不用等排期；你可以在老板无理的时候说“我不干了”，因为你卡里有存款。喜欢很重要，可喜欢不能当饭吃。一个人连饭都吃不上，他的喜欢也会变成怨恨。',

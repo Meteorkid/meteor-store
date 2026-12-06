@@ -11,17 +11,17 @@ export const debateText = {
   zh: {
     metaTitle: '辩论双语文稿 · 完整全场与名场面',
     metaDescription:
-      '收录华语辩论世界杯、新国辩与《奇葩说》的完整全场和名场面，按公开视频逐回合整理并译成英文，附译注、重点表达与学习提示；80 场完整全场从立论、质询、自由辩论到双方结辩，其余片段明确标注“节选”。',
+      '收录华语辩论世界杯、新国辩与《奇葩说》的完整全场、名场面节选与主题整理，按公开视频或公开资料逐回合整理并译成英文，附译注、重点表达与学习提示；完整全场从立论、质询、自由辩论到双方结辩，没有可靠全场源的篇目明确标注“主题整理”，不冒充逐字实录。',
     eyebrow: 'BILINGUAL DEBATE TRANSCRIPTS',
     title: '辩论双语文稿',
     description:
-      '完整全场、名场面节选与主题模拟，正反双方逐回合展开，中英对照。选一场，从立论读到结辩。',
+      '完整全场、名场面节选与主题整理，正反双方逐回合展开，中英对照。选一场，从立论读到结辩。',
     library: '文稿库',
     libraryCount: (count: number) => `${count} 篇`,
     fullCount: (count: number) => `${count} 场完整全场`,
     guideLink: '阅读与整理说明',
     excerptBadge: '名场面节选',
-    studyBadge: '主题模拟',
+    studyBadge: '主题整理',
     fullBadge: '完整全场',
     filterSeries: '系列',
     allSeries: '全部',
@@ -78,17 +78,17 @@ export const debateText = {
   en: {
     metaTitle: 'Bilingual Debate Transcripts · Full Debates and Iconic Moments',
     metaDescription:
-      'Full debates and iconic moments from the Chinese Debate World Cup, New Guobian and I Can I BB, edited from public recordings and translated paragraph by paragraph into English, with notes on allusions, key phrases and rhetorical moves. Eighty full debates run from opening and cross-examination through free debate to both closings; shorter excerpts are labelled as selections.',
+      'Full debates, iconic excerpts and thematic reconstructions from the Chinese Debate World Cup, New Guobian and I Can I BB, edited from public recordings or public materials and translated paragraph by paragraph into English, with notes on allusions, key phrases and rhetorical moves. Full debates run from opening and cross-examination through free debate to both closings; entries without a reliable full recording are clearly labelled as thematic reconstructions, never as verbatim transcripts.',
     eyebrow: 'BILINGUAL DEBATE TRANSCRIPTS',
     title: 'Bilingual Debate Transcripts',
     description:
-      'Full debates, iconic excerpts and thematic studies, both sides turn by turn, with Chinese and English side by side. Pick one and read from opening to closing.',
+      'Full debates, iconic excerpts and thematic reconstructions, both sides turn by turn, with Chinese and English side by side. Pick one and read from opening to closing.',
     library: 'Library',
     libraryCount: (count: number) => `${count} transcripts`,
     fullCount: (count: number) => `${count} full debates`,
     guideLink: 'Reading and editing notes',
     excerptBadge: 'Excerpt',
-    studyBadge: 'Thematic study',
+    studyBadge: 'Thematic reconstruction',
     fullBadge: 'Full debate',
     filterSeries: 'Series',
     allSeries: 'All',

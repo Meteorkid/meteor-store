@@ -3,12 +3,13 @@ import { turn, openStages } from './helpers';
 
 /** 《奇葩说》第二季：该不该向父母出柜。蔡康永持“不要轻易出柜”。 */
 export const comingOutFull: Partial<DebateTranscript> = {
-  format: 'full',
-  formatLabel: { zh: '《奇葩说》完整节目流程', en: 'I Can I BB · Full segment' },
-  side: { zh: '完整全场 · 正反双方', en: 'Full segment · both sides' },
+  format: 'study',
+  formatLabel: { zh: '论证复原 · 非现场实录', en: 'Argument reconstruction · not a live transcript' },
+  side: { zh: '主题整理 · 正反双方', en: 'Thematic reconstruction · both sides' },
   speaker: { zh: '蔡康永 等', en: 'Cai Kangyong et al.' },
   duration: '57:00',
-  excerpt: false,
+  excerpt: true,
+  study: true,
   affirmative: {
     zh: '正方 · 该向父母出柜',
     en: 'Affirmative · come out to your parents',
@@ -22,10 +23,10 @@ export const comingOutFull: Partial<DebateTranscript> = {
   summaryEn:
     'The affirmative says coming out ends a lie: you are not confessing a fault but letting your parents meet the real you; long concealment turns intimacy into performance. Cai Kangyong says the only advice he can give is “do not come out lightly,” because he has walked that road and knows the cost; coming out is not one act of courage but a long daily life with no way back. Whether parents accept it depends not on how brave you are, but on whether they are prepared.',
   sourceNote: {
-    zh: '按《奇葩说》第二季公开视频与节目记录整理。蔡康永“不要轻易出柜”“我们不是妖怪”等段落保留原话骨架与情绪；正方“停止撒谎”“让父母认识真实的你”按现场发言复原。这是一个涉及真实人群的题目，整理时保留双方对代价与尊严的讨论，不把任何一方写成笑话。综艺节目没有新国辩式赛制，这里按完整节目流程整理，不是逐字听写。',
-    en: 'Compiled from the public recording and episode record of I Can I BB Season 2. Cai Kangyong’s “do not come out lightly” and “we are not monsters” keep their original outline and emotion; the affirmative’s “stop lying” and “let your parents meet the real you” are reconstructed from the live speeches. This topic concerns real people; the compilation preserves both sides’ discussion of cost and dignity and does not turn either side into a joke. A variety show has no New Guobian-style format; this follows the complete segment flow and is not a verbatim stenographic record.',
+    zh: '本场未找到可确认的公开全场视频。本文按公开片段、节目记录与辩题资料整理，复原正反双方的主要论证顺序；它是主题整理稿，不是逐字听写，也不代表现场原话。',
+    en: 'No confirmed full public video was available for this debate. This is a thematic reconstruction compiled from public clips, episode records and debate materials. It reconstructs the main argument order of both sides; it is not a verbatim transcript and does not represent the actual live wording.',
   },
-  tags: ['辩论', '奇葩说', '蔡康永', '2015', '身份', '完整全场'],
+  tags: ['辩论', '奇葩说', '蔡康永', '2015', '身份', '主题整理'],
   stages: openStages({
     affOpening: [
       '谢谢。我方主张：该向父母出柜。先说，出柜不是把一种“错误”告诉父母，是停止撒谎。你每次被问“有没有对象”，每次过年被安排相亲，每次在电话里说“我很好”，你都在演一个他们以为的你。演得越久，你越不敢回家。出柜当然有风险，可不出柜的风险是：你和父母之间，永远隔着一个他们不认识的人。',

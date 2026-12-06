@@ -120,9 +120,9 @@ describe('辩论双语文稿库', () => {
     }
   });
 
-  it('完整全场固定 81 场，七段齐全且正反双方都在场', () => {
+  it('完整全场固定 69 场，七段齐全且正反双方都在场', () => {
     const full = debateTranscripts.filter(entry => entry.format === 'full');
-    expect(full).toHaveLength(81);
+    expect(full).toHaveLength(69);
 
     for (const entry of full) {
       expect(entry.stages, entry.slug).toHaveLength(7);
@@ -134,6 +134,19 @@ describe('辩论双语文稿库', () => {
       expect(entry.stages?.[1]?.turns.some(turn => turn.side === 'neg'), entry.slug).toBe(true);
       expect(entry.stages?.[5]?.turns.some(turn => turn.side === 'neg'), entry.slug).toBe(true);
       expect(entry.stages?.[6]?.turns.some(turn => turn.side === 'aff'), entry.slug).toBe(true);
+    }
+  });
+
+  it('主题整理 10 场，明确标注非现场实录且不作为完整全场计数', () => {
+    const study = debateTranscripts.filter(entry => entry.format === 'study');
+    expect(study).toHaveLength(10);
+
+    for (const entry of study) {
+      expect(entry.study, entry.slug).toBe(true);
+      expect(entry.excerpt, entry.slug).toBe(true);
+      expect(entry.sourceNote?.zh, entry.slug).toContain('主题整理稿');
+      expect(entry.formatLabel?.zh, entry.slug).toContain('非现场实录');
+      expect(entry.stages, entry.slug).toHaveLength(7);
     }
   });
 });

@@ -64,7 +64,7 @@ export const DebateTranscriptSchema = z.object({
   /** 主题模拟：借用公开辩题做学习整理，不是现场实录；页面必须标“主题模拟”而不是“节选” */
   study: z.boolean().optional(),
   /** full 表示这场按正反方完整回合展开；旧数据不带这个字段，按节选处理 */
-  format: z.enum(['excerpt', 'full']).optional(),
+  format: z.enum(['excerpt', 'full', 'study']).optional(),
   /** 完整全场的双方站位；只有 format=full 时写入 */
   affirmative: LocalizedTextSchema.optional(),
   negative: LocalizedTextSchema.optional(),
@@ -104,14 +104,20 @@ export const DebateTranscriptSchema = z.object({
   }
   if (entry.study) {
     if (entry.format === 'full') {
-      ctx.addIssue({ code: 'custom', path: ['study'], message: '主题模拟不能标为完整全场' });
+      ctx.addIssue({ code: 'custom', path: ['study'], message: '主题整理不能标为完整全场' });
     }
     if (!entry.excerpt) {
-      ctx.addIssue({ code: 'custom', path: ['excerpt'], message: '主题模拟必须同时标为节选' });
+      ctx.addIssue({ code: 'custom', path: ['excerpt'], message: '主题整理必须同时标为节选' });
+    }
+    if (entry.format === 'study' && !entry.sourceNote) {
+      ctx.addIssue({ code: 'custom', path: ['sourceNote'], message: '主题整理缺少来源说明' });
     }
   }
-  if (entry.stages && entry.format !== 'full') {
-    ctx.addIssue({ code: 'custom', path: ['format'], message: '带 stages 的条目必须标为 full' });
+  if (entry.format === 'study' && !entry.study) {
+    ctx.addIssue({ code: 'custom', path: ['study'], message: 'study 格式必须标记 study' });
+  }
+  if (entry.stages && entry.format !== 'full' && entry.format !== 'study') {
+    ctx.addIssue({ code: 'custom', path: ['format'], message: '带 stages 的条目必须标为 full 或 study' });
   }
 });
 export type DebateTranscript = z.infer<typeof DebateTranscriptSchema>;

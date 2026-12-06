@@ -85,7 +85,7 @@ export default async function DebateLibraryPage({ params }: { params: Promise<{ 
     duration: entry.duration,
     excerpt: entry.excerpt,
     study: entry.study,
-    full: Boolean(entry.stages?.length),
+    full: entry.format === 'full',
     stageCount: entry.stages?.length,
     series: debateSeries(entry),
     summary: typedLocale === 'en' ? entry.summaryEn : entry.summary,

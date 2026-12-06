@@ -12,10 +12,11 @@ The front door to the study section. Debate, IELTS writing, TEM-8 and the other 
 
 The catalogue of every transcript. Filter by series, speaker or year, or search by title, motion or tournament.
 
-The two badges mean different things:
+The three badges mean different things:
 
-- **Full debate**: both sides are present, from the opening speeches through to the closings, in their actual running order.
+- **Full debate**: both sides are present, from the opening speeches through to the closings, in their actual running order, with a full recording that can be checked.
 - **Excerpt**: one speaker's complete speech, kept for close reading of an argument or a closing. It does not pretend to be the whole debate.
+- **Thematic reconstruction**: no confirmed full recording was available. The argument order of both sides is reconstructed from public clips, episode records and debate materials, and the page says plainly that it is not a live transcript.
 
 The year, tournament, side and duration under each title are the four things worth checking before you choose.
 
@@ -42,7 +43,7 @@ Previous/next links follow the chronological order, which makes it easy to read 
 
 The original problem was concrete: good debates sit inside videos tens of minutes long. Finding one line means dragging a progress bar, and there is no text to compare with English. This library turns public recordings and tournament records into searchable, quotable, comparable text.
 
-Only debates that can be checked against a public video or tournament record are included, with priority given to New Guobian, I Can I BB and Chinese-language debate tournaments. If a famous moment has no reliable source, it is left out rather than filled in from imagination.
+Only debates that can be checked against a public video or tournament record are included, with priority given to New Guobian, I Can I BB and Chinese-language debate tournaments. Entries without a reliable full recording are no longer labelled “full debate”; they are downgraded to “thematic reconstruction” with their sources stated. If a famous moment has no reliable source, it is left out rather than filled in from imagination.
 
 ## What “full debate” actually means
 

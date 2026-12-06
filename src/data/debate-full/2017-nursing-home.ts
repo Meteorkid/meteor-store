@@ -3,12 +3,13 @@ import { turn, openStages } from './helpers';
 
 /** 《奇葩说》第四季：父母提出要去养老院，要不要支持。马薇薇持不支持。 */
 export const nursingHomeFull: Partial<DebateTranscript> = {
-  format: 'full',
-  formatLabel: { zh: '《奇葩说》完整节目流程', en: 'I Can I BB · Full segment' },
-  side: { zh: '完整全场 · 正反双方', en: 'Full segment · both sides' },
+  format: 'study',
+  formatLabel: { zh: '论证复原 · 非现场实录', en: 'Argument reconstruction · not a live transcript' },
+  side: { zh: '主题整理 · 正反双方', en: 'Thematic reconstruction · both sides' },
   speaker: { zh: '马薇薇 等', en: 'Ma Weiwei et al.' },
   duration: '54:00',
-  excerpt: false,
+  excerpt: true,
+  study: true,
   affirmative: {
     zh: '正方 · 支持父母去养老院',
     en: 'Affirmative · support the parents’ choice',
@@ -22,10 +23,10 @@ export const nursingHomeFull: Partial<DebateTranscript> = {
   summaryEn:
     'The affirmative reads “support” as respecting the parents’ agency: they are not children and have the right to choose their late life; a nursing home offers professional care and peer company and may be less lonely than an empty nest. Ma Weiwei unmasks “being considerate”: parents may say they want to go only because they fear burdening you; real filial piety is not handing them the choice but letting them know they are still needed. The core is not whether nursing homes are good, but whether “support” means respect or a dignified push away.',
   sourceNote: {
-    zh: '按《奇葩说》第四季公开视频与节目记录整理。马薇薇“父母懂事”“孝顺是顺”等段落保留原话骨架；正方的“主体性”“专业照护”按现场发言复原。综艺节目没有新国辩式一辩到四辩赛制，这里按立论、开杠、自由辩论、结辩的完整节目流程整理，不是逐字听写。',
-    en: 'Compiled from the public recording and episode record of I Can I BB Season 4. Ma Weiwei’s “parents are being considerate” and “filial piety is following” keep their original outline; the affirmative’s “agency” and “professional care” are reconstructed from the live speeches. A variety show has no New Guobian-style first-to-fourth-speaker format; this follows the complete segment flow of opening, cross-examination, free debate and closing, and is not a verbatim stenographic record.',
+    zh: '本场未找到可确认的公开全场视频。本文按公开片段、节目记录与辩题资料整理，复原正反双方的主要论证顺序；它是主题整理稿，不是逐字听写，也不代表现场原话。',
+    en: 'No confirmed full public video was available for this debate. This is a thematic reconstruction compiled from public clips, episode records and debate materials. It reconstructs the main argument order of both sides; it is not a verbatim transcript and does not represent the actual live wording.',
   },
-  tags: ['辩论', '奇葩说', '马薇薇', '2017', '养老', '完整全场'],
+  tags: ['辩论', '奇葩说', '马薇薇', '2017', '养老', '主题整理'],
   stages: openStages({
     affOpening: [
       '谢谢。我方支持父母去养老院。先纠正一个预设：父母不是我们的孩子，他们是有行为能力的大人。他们说想去养老院，我们第一反应不应该是“你是在试探我”，而是“你为什么想去”。也许他们想要同龄人，想要专业照护，想要不用看子女脸色。我们支持，不是把他们推出去，是承认他们有权利安排自己的晚年。',

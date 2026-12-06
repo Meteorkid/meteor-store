@@ -56,7 +56,7 @@ export default async function DebateTranscriptPage({ params }: { params: Promise
 
   const { previous, next } = debateNeighbors(slug);
   const takeaways = typedLocale === 'en' ? entry.takeawaysEn : entry.takeaways;
-  const isFull = Boolean(entry.stages?.length);
+  const hasStages = Boolean(entry.stages?.length);
 
   const pageUrl = `${SITE_URL}/${typedLocale}/study/debate/${entry.slug}`;
   const homeLabel = typedLocale === 'en' ? 'Home' : '首页';
@@ -104,7 +104,7 @@ export default async function DebateTranscriptPage({ params }: { params: Promise
           ) : entry.excerpt && (
             <span className="rounded-full border border-amber-300/30 bg-amber-300/10 px-2.5 py-0.5 text-[11px] text-amber-100">{copy.excerptBadge}</span>
           )}
-          {isFull && entry.formatLabel && (
+          {hasStages && entry.formatLabel && (
             <span className="rounded-full border border-emerald-300/30 bg-emerald-300/10 px-2.5 py-0.5 text-[11px] text-emerald-100">
               {entry.formatLabel[typedLocale]}
             </span>
@@ -118,7 +118,7 @@ export default async function DebateTranscriptPage({ params }: { params: Promise
             <dt className="t-eyebrow text-white/45">{copy.infoTopic}</dt>
             <dd className="mt-1 t-body text-white/85">{entry.topic[typedLocale]}</dd>
           </div>
-          {isFull ? (
+          {hasStages ? (
             <>
               <div>
                 <dt className="t-eyebrow text-white/45">{copy.infoAff}</dt>
@@ -145,7 +145,7 @@ export default async function DebateTranscriptPage({ params }: { params: Promise
           <div>
             <dt className="t-eyebrow text-white/45">{copy.infoDuration}</dt>
             <dd className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 t-body text-white/85">
-              {isFull && <span>{entry.duration}</span>}
+              {hasStages && <span>{entry.duration}</span>}
               <a
                 href={entry.videoUrl}
                 target="_blank"
@@ -165,10 +165,10 @@ export default async function DebateTranscriptPage({ params }: { params: Promise
       </header>
 
       <div className="mt-6">
-        {isFull && entry.stages ? (
+        {hasStages && entry.stages ? (
           <ClassicDebateReader locale={typedLocale} stages={entry.stages} />
         ) : (
-          <DebateReader locale={typedLocale} slug={entry.slug} segments={entry.segments} videoUrl={entry.videoUrl} showTime={isFull} />
+          <DebateReader locale={typedLocale} slug={entry.slug} segments={entry.segments} videoUrl={entry.videoUrl} showTime={hasStages} />
         )}
       </div>
 

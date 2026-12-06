@@ -3,12 +3,13 @@ import { turn, openStages } from './helpers';
 
 /** 《奇葩说》第五季第 17 期：知识共享要不要支持。陈铭持支持。 */
 export const knowledgeChenFull: Partial<DebateTranscript> = {
-  format: 'full',
-  formatLabel: { zh: '《奇葩说》完整节目流程 · 正方主视角', en: 'I Can I BB · Full segment · affirmative focus' },
-  side: { zh: '完整全场 · 正反双方', en: 'Full segment · both sides' },
+  format: 'study',
+  formatLabel: { zh: '论证复原 · 非现场实录', en: 'Argument reconstruction · not a live transcript' },
+  side: { zh: '主题整理 · 正反双方', en: 'Thematic reconstruction · both sides' },
   speaker: { zh: '陈铭 等', en: 'Chen Ming et al.' },
   duration: '55:00',
-  excerpt: false,
+  excerpt: true,
+  study: true,
   affirmative: {
     zh: '正方 · 陈铭 · 支持知识共享',
     en: 'Affirmative · Chen Ming · support knowledge sharing',
@@ -22,10 +23,10 @@ export const knowledgeChenFull: Partial<DebateTranscript> = {
   summaryEn:
     'Chen Ming frames knowledge sharing as a public good: knowledge is not a cake that shrinks when shared; one person learning does not make another know less. What is monopolised is not knowledge but access. Zhan Qingyun warns that knowledge is not data: strip away context, training and judgment, and what is shared may be noise, bias and manipulation. The core question is not “free or paid,” but “who ensures that after sharing, people actually think better.”',
   sourceNote: {
-    zh: '按《奇葩说》第五季第 17 期公开视频与节目记录整理。陈铭“知识不是蛋糕”“入口被垄断”等段落保留原话骨架；詹青云的“知识不是数据”“上下文与判断”按现场发言复原。综艺节目没有新国辩式一辩到四辩赛制，这里按立论、开杠、自由辩论、结辩的完整节目流程整理，不是逐字听写。',
-    en: 'Compiled from the public recording and episode record of I Can I BB Season 5, Episode 17. Chen Ming’s “knowledge is not a cake” and “the entrance is monopolised” keep their original outline; Zhan Qingyun’s “knowledge is not data” and “context and judgment” are reconstructed from the live speeches. A variety show has no New Guobian-style first-to-fourth-speaker format; this follows the complete segment flow of opening, cross-examination, free debate and closing, and is not a verbatim stenographic record.',
+    zh: '本场未找到可确认的公开全场视频。本文按公开片段、节目记录与辩题资料整理，复原正反双方的主要论证顺序；它是主题整理稿，不是逐字听写，也不代表现场原话。',
+    en: 'No confirmed full public video was available for this debate. This is a thematic reconstruction compiled from public clips, episode records and debate materials. It reconstructs the main argument order of both sides; it is not a verbatim transcript and does not represent the actual live wording.',
   },
-  tags: ['辩论', '奇葩说', '陈铭', '2018', '知识', '完整全场'],
+  tags: ['辩论', '奇葩说', '陈铭', '2018', '知识', '主题整理'],
   stages: openStages({
     affOpening: [
       '谢谢。我方支持知识共享。先说一个常识：知识不是蛋糕。一块蛋糕分给你，我就少一块；一首诗你读了，我还能读。知识可以被无限复制，复制得越多，它的价值不会减少，反而会增加。真正被垄断的从来不是知识本身，是入口：学费、户口、图书馆、数据库、名师。共享技术做的，是把入口打开。一个山里的孩子，和城里的孩子，第一次能看到同样的教材，这不是乌托邦，这是把本来就应该属于人的东西还给人。',

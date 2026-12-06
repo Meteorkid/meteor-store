@@ -3,12 +3,13 @@ import { turn, xinStages } from './helpers';
 
 /** 2023 新国辩初赛 B 组第一场：拐卖妇女儿童应不应该“买卖同罪”。武汉大学 vs 北京大学。 */
 export const traffickingFull: Partial<DebateTranscript> = {
-  format: 'full',
-  formatLabel: { zh: '新国辩 4v4 · 完整全场', en: 'New Guobian 4v4 · Full debate' },
-  side: { zh: '完整全场 · 正反双方', en: 'Full debate · both sides' },
+  format: 'study',
+  formatLabel: { zh: '论证复原 · 非现场实录', en: 'Argument reconstruction · not a live transcript' },
+  side: { zh: '主题整理 · 正反双方', en: 'Thematic reconstruction · both sides' },
   speaker: { zh: '张依然 等', en: 'Zhang Yiran et al.' },
   duration: '51:00',
-  excerpt: false,
+  excerpt: true,
+  study: true,
   affirmative: {
     zh: '正方 · 武汉大学 · 应该“买卖同罪”',
     en: 'Affirmative · Wuhan University · buying and selling should carry the same penalty',
@@ -22,10 +23,10 @@ export const traffickingFull: Partial<DebateTranscript> = {
   summaryEn:
     'The affirmative pulls “equal punishment” away from slogan and back to criminal-law structure: the buyer is no passive recipient; the confinement, rape, assault and long-term control after purchase are independent violations. The current crime of buying trafficked persons carries too light a penalty and sends the signal that a person can be bought. The negative does not deny that buyers are culpable, but argues that “equal punishment” flattens differences in conduct, motive and evidence between buyer and seller, making buyers more likely to destroy evidence, control victims and refuse rescue.',
   sourceNote: {
-    zh: '按 2023 新国辩初赛 B 组第一场公开视频与赛事记录整理。正方张依然的“法不溯及既往”“买方市场”“小花梅/孙卓”等段落保留原话骨架；反方的“行为差异”“解救风险”“数罪并罚”按现场立论复原。删去口头重复与抢话，不补造法条与数据。属于完整赛制整理稿，不是逐字听写。',
-    en: 'Compiled from the public recording and tournament record of Match 1, Group B, 2023 New Guobian preliminary. The affirmative’s passages on non-retroactivity, the buyer’s market and the names Xiaohuamei and Sun Zhuo keep their original outline; the negative’s arguments on differences in conduct, rescue risk and cumulative sentencing are reconstructed from the live case. Verbal repetition and crosstalk are removed, and no statutes or data are invented. This is a complete formatted transcript, not a verbatim stenographic record.',
+    zh: '本场未找到可确认的公开全场视频。本文按公开片段、节目记录与辩题资料整理，复原正反双方的主要论证顺序；它是主题整理稿，不是逐字听写，也不代表现场原话。',
+    en: 'No confirmed full public video was available for this debate. This is a thematic reconstruction compiled from public clips, episode records and debate materials. It reconstructs the main argument order of both sides; it is not a verbatim transcript and does not represent the actual live wording.',
   },
-  tags: ['辩论', '新国辩', '张依然', '2023', '法律', '完整全场'],
+  tags: ['辩论', '新国辩', '张依然', '2023', '法律', '主题整理'],
   stages: xinStages({
     affOpening: [
       '谢谢主席。我方主张：当今中国，拐卖妇女儿童应该“买卖同罪”。先定义：我们不是把“买”和“卖”写进同一个罪名，而是主张买方与卖方在刑罚评价上不应出现结构性轻判。对方会说，现行刑法已经有收买罪，也有强奸、拘禁、伤害等罪，可以数罪并罚。可现实是，收买罪本身刑罚很轻，很多买方只要不阻碍解救，甚至可以从轻、减轻或者不追究。法律在这里告诉社会什么？它告诉每一个潜在买家：你可以买，代价不高。',

@@ -188,7 +188,7 @@ export const helpArticles: HelpArticleMeta[] = [
     kind: 'how-to',
     order: 60,
     readingMinutes: 5,
-    updatedAt: '2026-12-05',
+    updatedAt: '2026-12-07',
     commercial: false,
     relatedSlugs: ['product-design-story', 'navigate-and-search'],
     title: {
@@ -196,8 +196,8 @@ export const helpArticles: HelpArticleMeta[] = [
       en: 'Bilingual Debate Transcripts: What Each Page Does and Where the Text Comes From',
     },
     excerpt: {
-      zh: '文稿库、经典全场、单场阅读页各自的作用；80 场完整全场如何整理，为什么不是逐字稿，以及中英对照、查词和视频时间码怎么用。',
-      en: 'What the library, classics and single-debate pages do; how eighty full debates are edited, why they are not verbatim, and how to use bilingual reading, word lookup and video timecodes.',
+      zh: '文稿库、经典全场、单场阅读页各自的作用；完整全场、名场面节选与主题整理如何区分，为什么不是逐字稿，以及中英对照、查词和视频时间码怎么用。',
+      en: 'What the library, classics and single-debate pages do; how full debates, excerpts and thematic reconstructions differ, why they are not verbatim, and how to use bilingual reading, word lookup and video timecodes.',
     },
     keywords: {
       zh: ['辩论', '双语文稿', '新国辩', '奇葩说', '完整全场', '经典辩题', '中英对照', '查词', '时间码', '整理稿'],

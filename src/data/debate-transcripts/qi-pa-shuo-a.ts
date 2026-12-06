@@ -112,22 +112,22 @@ export const qiPaShuoA: DebateTranscript[] = [
   },
   {
     slug: '2019-litan-escape-beijing',
-    year: 2019,
+    year: 2017,
     title: {
       zh: '北上广，爱来不来',
       en: 'Beijing, Shanghai, Guangzhou: Come If You Want',
     },
     topic: {
-      zh: '逃离北上广，是不是更好的选择？',
-      en: 'Is escaping Beijing, Shanghai and Guangzhou the better choice?',
+      zh: '北上广，爱来不来',
+      en: 'Beijing, Shanghai and Guangzhou: come if you want',
     },
     event: {
-      zh: '《奇葩说》第六季',
-      en: 'I Can I BB, Season 6',
+      zh: '《脱口秀大会》第一季 第5期',
+      en: 'Rock & Roast, Season 1, Episode 5',
     },
     side: {
-      zh: '反方 · 不必逃离',
-      en: 'Opposition — no need to escape',
+      zh: '主题演讲 · 非辩论',
+      en: 'Thematic monologue — not a debate',
     },
     speaker: { zh: '李诞', en: 'Li Dan' },
     duration: '12:00',
@@ -138,7 +138,7 @@ export const qiPaShuoA: DebateTranscript[] = [
       '李诞用自己的内蒙古经验拆“田园牧歌”：草原有比麦子还大的蚊子、没有厕所，诗和远方过久了也只是日常。他再拆“逃离”话语：劝你走的人往往自己留在北上广，这更像一场营销阴谋。城市让生活更美好，时代发展得快，才给了你慢下来的权利。',
     summaryEn:
       'Li uses his own Inner Mongolian childhood to dismantle the pastoral idyll: mosquitoes as big as wheat, no toilets, and poetry grows ordinary when you live in it. Then he dismantles the “escape” discourse: those urging you to leave usually stay in the big cities themselves — it looks like a marketing conspiracy. Cities make life better; only because the times move fast do you have the right to slow down.',
-    tags: ['辩论', '奇葩说', '李诞', '2019', '城市', '节选'],
+    tags: ['脱口秀', '李诞', '2017', '城市', '节选'],
     segments: [
       {
         time: '00:00',

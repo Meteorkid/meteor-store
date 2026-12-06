@@ -9,10 +9,8 @@ import { comingOutFull } from './2015-coming-out';
 import { freeWillFull } from './2016-free-will';
 import { nursingHomeFull } from './2017-nursing-home';
 import { knowledgeChenFull } from './2018-knowledge-chen';
-import { knowledgeZhanFull } from './2018-knowledge-zhan';
 import { salaryFull } from './2018-salary';
 import { privacyFull } from './2014-privacy';
-import { escapeBeijingFull } from './2019-escape-beijing';
 import { rescueCatFull } from './2019-rescue-cat';
 import { daoFull } from './2019-dao';
 import { misunderstoodFull } from './2019-misunderstood';
@@ -43,7 +41,7 @@ import { houseNameFull, otherPursuerFull, loveClassFull, overtime996Full, dogFul
 import { worldCupFinalFull } from './2026-world-cup-final';
 
 /**
- * 新增的 81 场“完整全场”与旧“名场面节选”的合并层。
+ * 新增的 69 场“完整全场”与旧“名场面节选”的合并层。
  *
  * 旧文件仍保留，作为元数据、金句和 segments 的基底；这里只把
  * 对应 slug 的正文替换为完整七个阶段。爱情决赛原来的正反两篇
@@ -60,9 +58,7 @@ const overrides: Array<[string, Partial<DebateTranscript>]> = [
   ['2023-ai-art', aiArtFull],
   ['2025-track-wilderness', trackWildernessFull],
   ['2019-litan-rescue-cat', rescueCatFull],
-  ['2019-litan-escape-beijing', escapeBeijingFull],
   ['2018-chen-knowledge', knowledgeChenFull],
-  ['2018-zhan-knowledge', knowledgeZhanFull],
   ['2017-ma-nursing-home', nursingHomeFull],
   ['2021-fu-collapse', collapseFull],
   ['2021-fu-salted-fish', saltedFishFull],
@@ -78,11 +74,12 @@ const base = [...xinGuobianA, ...xinGuobianB, ...qiPaShuoA, ...qiPaShuoB]
   .map((entry) => {
     const full = overrideMap.get(entry.slug);
     if (!full) return entry;
+    const format = full.format === 'study' ? 'study' as const : 'full' as const;
     return {
       ...entry,
       ...full,
-      format: 'full' as const,
-      excerpt: false,
+      format,
+      excerpt: format === 'study',
     };
   });
 

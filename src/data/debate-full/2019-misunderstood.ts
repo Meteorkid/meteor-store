@@ -3,12 +3,13 @@ import { turn, xinStages } from './helpers';
 
 /** 2019 新国辩半决赛：被误解是不是表达者的宿命。东吴大学 vs 武汉大学。 */
 export const misunderstoodFull: Partial<DebateTranscript> = {
-  format: 'full',
-  formatLabel: { zh: '新国辩 4v4 · 完整全场', en: 'New Guobian 4v4 · Full debate' },
-  side: { zh: '完整全场 · 正反双方', en: 'Full debate · both sides' },
+  format: 'study',
+  formatLabel: { zh: '论证复原 · 非现场实录', en: 'Argument reconstruction · not a live transcript' },
+  side: { zh: '主题整理 · 正反双方', en: 'Thematic reconstruction · both sides' },
   speaker: { zh: '林圣伟 等', en: 'Lin Shengwei et al.' },
   duration: '49:00',
-  excerpt: false,
+  excerpt: true,
+  study: true,
   affirmative: {
     zh: '正方 · 东吴大学 · 被误解是表达者的宿命',
     en: 'Affirmative · Soochow University · being misunderstood is the expresser’s fate',
@@ -22,10 +23,10 @@ export const misunderstoodFull: Partial<DebateTranscript> = {
   summaryEn:
     'The affirmative shifts “fate” away from “every sentence will necessarily be misunderstood” toward a structural risk built into being an expresser: whenever you open a space beyond existing understanding, someone will read you through the old frame. The negative insists that fate is an unchangeable necessity, while misunderstanding can be reduced through contracts, law, translation, restatement and feedback. The second half turns from definition to value: does calling misunderstanding fate console the expresser, or excuse the lazy one?',
   sourceNote: {
-    zh: '按 2019 新国辩半决赛公开视频、赛事记录与林圣伟结辩原话整理。正方的“表达悖论”“你会输，但这场仗值得打”等段落保留原话；反方的“宿命不可改变”“合同与法律可降低误解”按现场立论复原。口语重复与抢话已删，不补造数据。属于完整赛制整理稿，不是逐字听写。',
-    en: 'Compiled from the public recording, tournament record and Lin Shengwei’s original closing in the 2019 New Guobian semi-final. The affirmative’s “paradox of expression” and “you will lose, and the fight is still worth it” keep their original lines; the negative’s “fate is unchangeable” and “contract and law can reduce misunderstanding” are reconstructed from the live case. Verbal repetition and crosstalk are removed, and no data is invented. This is a complete formatted transcript, not a verbatim stenographic record.',
+    zh: '本场未找到可确认的公开全场视频。本文按公开片段、节目记录与辩题资料整理，复原正反双方的主要论证顺序；它是主题整理稿，不是逐字听写，也不代表现场原话。',
+    en: 'No confirmed full public video was available for this debate. This is a thematic reconstruction compiled from public clips, episode records and debate materials. It reconstructs the main argument order of both sides; it is not a verbatim transcript and does not represent the actual live wording.',
   },
-  tags: ['辩论', '新国辩', '林圣伟', '2019', '表达', '完整全场'],
+  tags: ['辩论', '新国辩', '林圣伟', '2019', '表达', '主题整理'],
   stages: xinStages({
     affOpening: [
       '谢谢主席。我方主张：被误解是表达者的宿命。先澄清，我方不是说每一句话都一定被误解，也不是说误解的程度不能减轻。我方说的是：只要你是一个表达者，只要你的表达试图在既有的理解之外开辟一点新东西，你就必然要承担被旧框架误读的风险。这不是概率问题，是结构问题。你说得越新，听者越只能用旧词来装你；你说得越深，听者越只能看到自己已经懂的那一层。表达者不是站在传送带末端的人，他是第一个走进雾里的人。',

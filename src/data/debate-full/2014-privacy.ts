@@ -3,12 +3,13 @@ import { turn, openStages } from './helpers';
 
 /** 《奇葩说》第一季：该不该看伴侣手机。马薇薇持“该看”。 */
 export const privacyFull: Partial<DebateTranscript> = {
-  format: 'full',
-  formatLabel: { zh: '《奇葩说》完整节目流程', en: 'I Can I BB · Full segment' },
-  side: { zh: '完整全场 · 正反双方', en: 'Full segment · both sides' },
+  format: 'study',
+  formatLabel: { zh: '论证复原 · 非现场实录', en: 'Argument reconstruction · not a live transcript' },
+  side: { zh: '主题整理 · 正反双方', en: 'Thematic reconstruction · both sides' },
   speaker: { zh: '马薇薇 等', en: 'Ma Weiwei et al.' },
   duration: '50:00',
-  excerpt: false,
+  excerpt: true,
+  study: true,
   affirmative: {
     zh: '正方 · 该看',
     en: 'Affirmative · you may look',
@@ -22,10 +23,10 @@ export const privacyFull: Partial<DebateTranscript> = {
   summaryEn:
     'Ma Weiwei turns “looking at the phone” from a cheating-detector into a right to know within a shared life: two people who decide to live together should be transparent about finances, health and social ties, and the phone is this era’s information entrance. The negative says looking is not knowing but searching; a relationship needs transparency, but also a reserve. What you get is not truth but the power to suspect at any time.',
   sourceNote: {
-    zh: '按《奇葩说》第一季公开视频与节目记录整理。马薇薇“看手机是权利，不是权力”“婚姻是共同体”等段落保留原话骨架；反方“搜查”“保留地”按现场发言复原。综艺节目没有新国辩式一辩到四辩赛制，这里按立论、开杠、自由辩论、结辩的完整节目流程整理，不是逐字听写。',
-    en: 'Compiled from the public recording and episode record of I Can I BB Season 1. Ma Weiwei’s “looking is a right, not a power” and “marriage is a community” keep their original outline; the negative’s “search” and “reserve” are reconstructed from the live speeches. A variety show has no New Guobian-style first-to-fourth-speaker format; this follows the complete segment flow of opening, cross-examination, free debate and closing, and is not a verbatim stenographic record.',
+    zh: '本场未找到可确认的公开全场视频。本文按公开片段、节目记录与辩题资料整理，复原正反双方的主要论证顺序；它是主题整理稿，不是逐字听写，也不代表现场原话。',
+    en: 'No confirmed full public video was available for this debate. This is a thematic reconstruction compiled from public clips, episode records and debate materials. It reconstructs the main argument order of both sides; it is not a verbatim transcript and does not represent the actual live wording.',
   },
-  tags: ['辩论', '奇葩说', '马薇薇', '2014', '亲密关系', '完整全场'],
+  tags: ['辩论', '奇葩说', '马薇薇', '2014', '亲密关系', '主题整理'],
   stages: openStages({
     affOpening: [
       '谢谢。我方主张：该看。先把“看手机”从抓奸里救出来。看手机不是每天翻聊天记录，是关系里的知情权。你们决定一起租房、一起还贷、一起养老，他的财务、健康、社交，你都有权知道。手机只是这个时代把这些信息装在一起的地方。你说不该看，等于说：我们可以共享一张床，但不能共享一个屏幕。这很奇怪。',

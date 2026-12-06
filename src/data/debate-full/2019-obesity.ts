@@ -3,12 +3,13 @@ import { turn, xinStages } from './helpers';
 
 /** 2019 新国辩复赛：发达国家应不应该征收肥胖税。东吴大学 vs 爱丁堡大学。 */
 export const obesityTaxFull: Partial<DebateTranscript> = {
-  format: 'full',
-  formatLabel: { zh: '新国辩 4v4 · 完整全场', en: 'New Guobian 4v4 · Full debate' },
-  side: { zh: '完整全场 · 正反双方', en: 'Full debate · both sides' },
+  format: 'study',
+  formatLabel: { zh: '论证复原 · 非现场实录', en: 'Argument reconstruction · not a live transcript' },
+  side: { zh: '主题整理 · 正反双方', en: 'Thematic reconstruction · both sides' },
   speaker: { zh: '林圣伟 等', en: 'Lin Shengwei et al.' },
   duration: '50:00',
-  excerpt: false,
+  excerpt: true,
+  study: true,
   affirmative: {
     zh: '正方 · 东吴大学 · 应该征收肥胖税',
     en: 'Affirmative · Soochow University · developed countries should levy an obesity tax',
@@ -22,10 +23,10 @@ export const obesityTaxFull: Partial<DebateTranscript> = {
   summaryEn:
     'The affirmative defines an obesity tax as an excise on high-sugar, high-fat, low-nutrient food, arguing that a price signal corrects the public-health externality of “cheap calories” and that revenue should subsidise healthy food and child nutrition. The negative does not deny that obesity is a public problem, but argues that the tax falls on low-income households, that obesity is driven by poverty, stress, food environments and genetics, and that price alone leaves the poor unable to afford healthy food while stigmatising them. The clash centres on personal responsibility, price elasticity, industry manipulation and policy alternatives.',
   sourceNote: {
-    zh: '按 2019 新国辩复赛公开视频与赛事记录整理。正方的价格弹性、公共健康外部性与“税收补贴健康食品”方案，反方的累退性、污名化与食品环境论证，均按现场交锋复原；林圣伟结辩保留原话骨架。删去口头重复与抢话，不补造数据。属于完整赛制整理稿，不是逐字听写。',
-    en: 'Compiled from the public recording and tournament record of the 2019 New Guobian quarter-final. The affirmative’s price elasticity, public-health externality and “tax-and-subsidy” proposal, and the negative’s regressivity, stigma and food-environment arguments, are reconstructed from the live exchanges; Lin Shengwei’s closing keeps its original outline. Verbal repetition and crosstalk are removed, and no data is invented. This is a complete formatted transcript, not a verbatim stenographic record.',
+    zh: '本场未找到可确认的公开全场视频。本文按公开片段、节目记录与辩题资料整理，复原正反双方的主要论证顺序；它是主题整理稿，不是逐字听写，也不代表现场原话。',
+    en: 'No confirmed full public video was available for this debate. This is a thematic reconstruction compiled from public clips, episode records and debate materials. It reconstructs the main argument order of both sides; it is not a verbatim transcript and does not represent the actual live wording.',
   },
-  tags: ['辩论', '新国辩', '林圣伟', '2019', '公共政策', '完整全场'],
+  tags: ['辩论', '新国辩', '林圣伟', '2019', '公共政策', '主题整理'],
   stages: xinStages({
     affOpening: [
       '谢谢主席。我方主张，发达国家应该征收肥胖税。先定义：肥胖税不是按体重向胖子收税，而是对高糖、高脂、低营养密度的加工食品征收消费税。它的目的不是惩罚，而是让价格说真话。今天一包薯片比一颗苹果便宜，一杯含糖饮料比一瓶水便宜，这不是因为薯片更有营养，而是因为它的健康成本没有被算进价格。肥胖带来的糖尿病、心血管病、关节手术和劳动力损失，最后由公共医疗和每一个纳税人承担。这叫外部性。征税，是把这笔账放回它该在的地方。',

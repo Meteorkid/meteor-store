@@ -3,12 +3,13 @@ import { turn, openStages } from './helpers';
 
 /** 《奇葩说》第七季：伴侣想当咸鱼，该不该鞭策。傅首尔持“接受，不鞭策”。 */
 export const saltedFishFull: Partial<DebateTranscript> = {
-  format: 'full',
-  formatLabel: { zh: '《奇葩说》完整节目流程', en: 'I Can I BB · Full segment' },
-  side: { zh: '完整全场 · 正反双方', en: 'Full segment · both sides' },
+  format: 'study',
+  formatLabel: { zh: '论证复原 · 非现场实录', en: 'Argument reconstruction · not a live transcript' },
+  side: { zh: '主题整理 · 正反双方', en: 'Thematic reconstruction · both sides' },
   speaker: { zh: '傅首尔 等', en: 'Fu Shouer et al.' },
   duration: '52:00',
-  excerpt: false,
+  excerpt: true,
+  study: true,
   affirmative: {
     zh: '正方 · 该鞭策',
     en: 'Affirmative · push him',
@@ -22,10 +23,10 @@ export const saltedFishFull: Partial<DebateTranscript> = {
   summaryEn:
     'The affirmative says pushing is not disgust but refusing to watch a partner shrink his life; being a salted fish is not a personality but an escape, and a partner has a duty to pull him back. Fu Shouer says marriage is not a renovation project; you love a person, not an unfinished KPI. His being a salted fish may simply be his way of breathing beside you. Real intimacy is seeing your ordinariness and still not leaving.',
   sourceNote: {
-    zh: '按《奇葩说》第七季公开视频与节目记录整理。傅首尔“婚姻不是改造”“咸鱼也有尊严”等段落保留原话骨架；正方“拉一把”的论证按现场发言复原。综艺节目没有新国辩式一辩到四辩赛制，这里按立论、开杠、自由辩论、结辩的完整节目流程整理，不是逐字听写。',
-    en: 'Compiled from the public recording and episode record of I Can I BB Season 7. Fu Shouer’s “marriage is not renovation” and “a salted fish has dignity” keep their original outline; the affirmative’s “pull him back” argument is reconstructed from the live speeches. A variety show has no New Guobian-style first-to-fourth-speaker format; this follows the complete segment flow of opening, cross-examination, free debate and closing, and is not a verbatim stenographic record.',
+    zh: '本场未找到可确认的公开全场视频。本文按公开片段、节目记录与辩题资料整理，复原正反双方的主要论证顺序；它是主题整理稿，不是逐字听写，也不代表现场原话。',
+    en: 'No confirmed full public video was available for this debate. This is a thematic reconstruction compiled from public clips, episode records and debate materials. It reconstructs the main argument order of both sides; it is not a verbatim transcript and does not represent the actual live wording.',
   },
-  tags: ['辩论', '奇葩说', '傅首尔', '2021', '亲密关系', '完整全场'],
+  tags: ['辩论', '奇葩说', '傅首尔', '2021', '亲密关系', '主题整理'],
   stages: openStages({
     affOpening: [
       '谢谢。我方主张：伴侣想当咸鱼，该鞭策。先定义，鞭策不是辱骂、不是比较、不是天天逼他升职。鞭策是：我看见你本来可以更好，我不忍心看你把自己缩到最小。一个人想当咸鱼，往往不是因为懒，是因为怕。怕努力了也没用，怕失败，怕被看见。伴侣的责任，不是陪他一起躺，是告诉他：你试试，我在。',
