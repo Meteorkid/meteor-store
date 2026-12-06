@@ -27,6 +27,7 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
   },
   "duration": "08:00",
   "excerpt": true,
+  "study": true,
   "format": "excerpt",
   "sourceNote": {
     "zh": "据公开赛事信息、公开视频与报道做主题整理，保留论证骨架，删去重复口语。这是学习整理稿，不是逐字听写；本篇为同题模拟对辩，不代表两位辩手实际同场发言。",
@@ -138,6 +139,7 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
   },
   "duration": "08:00",
   "excerpt": true,
+  "study": true,
   "format": "excerpt",
   "sourceNote": {
     "zh": "据公开赛事信息、公开视频与报道做主题整理，保留论证骨架，删去重复口语。这是学习整理稿，不是逐字听写；本篇为同题模拟对辩，不代表两位辩手实际同场发言。",
@@ -249,6 +251,7 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
   },
   "duration": "08:00",
   "excerpt": true,
+  "study": true,
   "format": "excerpt",
   "sourceNote": {
     "zh": "据公开赛事信息、公开视频与报道做主题整理，保留论证骨架，删去重复口语。这是学习整理稿，不是逐字听写；本篇为同题模拟对辩，不代表两位辩手实际同场发言。",
@@ -360,6 +363,7 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
   },
   "duration": "08:00",
   "excerpt": true,
+  "study": true,
   "format": "excerpt",
   "sourceNote": {
     "zh": "据公开赛事信息、公开视频与报道做主题整理，保留论证骨架，删去重复口语。这是学习整理稿，不是逐字听写；本篇为同题模拟对辩，不代表两位辩手实际同场发言。",
@@ -471,6 +475,7 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
   },
   "duration": "08:00",
   "excerpt": true,
+  "study": true,
   "format": "excerpt",
   "sourceNote": {
     "zh": "据公开赛事信息、公开视频与报道做主题整理，保留论证骨架，删去重复口语。这是学习整理稿，不是逐字听写；本篇为同题模拟对辩，不代表两位辩手实际同场发言。",
@@ -582,6 +587,7 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
   },
   "duration": "08:00",
   "excerpt": true,
+  "study": true,
   "format": "excerpt",
   "sourceNote": {
     "zh": "据公开赛事信息、公开视频与报道做主题整理，保留论证骨架，删去重复口语。这是学习整理稿，不是逐字听写；本篇为同题模拟对辩，不代表两位辩手实际同场发言。",
@@ -693,6 +699,7 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
   },
   "duration": "08:00",
   "excerpt": true,
+  "study": true,
   "format": "excerpt",
   "sourceNote": {
     "zh": "据公开赛事信息、公开视频与报道做主题整理，保留论证骨架，删去重复口语。这是学习整理稿，不是逐字听写；本篇为同题模拟对辩，不代表两位辩手实际同场发言。",
@@ -804,6 +811,7 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
   },
   "duration": "08:00",
   "excerpt": true,
+  "study": true,
   "format": "excerpt",
   "sourceNote": {
     "zh": "据公开赛事信息、公开视频与报道做主题整理，保留论证骨架，删去重复口语。这是学习整理稿，不是逐字听写；本篇为同题模拟对辩，不代表两位辩手实际同场发言。",
@@ -915,6 +923,7 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
   },
   "duration": "08:00",
   "excerpt": true,
+  "study": true,
   "format": "excerpt",
   "sourceNote": {
     "zh": "据公开赛事信息、公开视频与报道做主题整理，保留论证骨架，删去重复口语。这是学习整理稿，不是逐字听写；本篇为同题模拟对辩，不代表两位辩手实际同场发言。",
@@ -1026,6 +1035,7 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
   },
   "duration": "08:00",
   "excerpt": true,
+  "study": true,
   "format": "excerpt",
   "sourceNote": {
     "zh": "据公开赛事信息、公开视频与报道做主题整理，保留论证骨架，删去重复口语。这是学习整理稿，不是逐字听写；本篇为同题模拟对辩，不代表两位辩手实际同场发言。",
@@ -1137,6 +1147,7 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
   },
   "duration": "08:00",
   "excerpt": true,
+  "study": true,
   "format": "excerpt",
   "sourceNote": {
     "zh": "据公开赛事信息、公开视频与报道做主题整理，保留论证骨架，删去重复口语。这是学习整理稿，不是逐字听写；本篇为同题模拟对辩，不代表两位辩手实际同场发言。",
@@ -1248,6 +1259,7 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
   },
   "duration": "08:00",
   "excerpt": true,
+  "study": true,
   "format": "excerpt",
   "sourceNote": {
     "zh": "据公开赛事信息、公开视频与报道做主题整理，保留论证骨架，删去重复口语。这是学习整理稿，不是逐字听写；本篇为同题模拟对辩，不代表两位辩手实际同场发言。",
@@ -1359,6 +1371,7 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
   },
   "duration": "08:00",
   "excerpt": true,
+  "study": true,
   "format": "excerpt",
   "sourceNote": {
     "zh": "据公开赛事信息、公开视频与报道做主题整理，保留论证骨架，删去重复口语。这是学习整理稿，不是逐字听写；本篇为同题模拟对辩，不代表两位辩手实际同场发言。",
@@ -1470,6 +1483,7 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
   },
   "duration": "08:00",
   "excerpt": true,
+  "study": true,
   "format": "excerpt",
   "sourceNote": {
     "zh": "据公开赛事信息、公开视频与报道做主题整理，保留论证骨架，删去重复口语。这是学习整理稿，不是逐字听写；本篇为同题模拟对辩，不代表两位辩手实际同场发言。",
@@ -1581,6 +1595,7 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
   },
   "duration": "08:00",
   "excerpt": true,
+  "study": true,
   "format": "excerpt",
   "sourceNote": {
     "zh": "据公开赛事信息、公开视频与报道做主题整理，保留论证骨架，删去重复口语。这是学习整理稿，不是逐字听写；本篇为同题模拟对辩，不代表两位辩手实际同场发言。",
@@ -1692,6 +1707,7 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
   },
   "duration": "08:00",
   "excerpt": true,
+  "study": true,
   "format": "excerpt",
   "sourceNote": {
     "zh": "据公开赛事信息、公开视频与报道做主题整理，保留论证骨架，删去重复口语。这是学习整理稿，不是逐字听写；本篇为同题模拟对辩，不代表两位辩手实际同场发言。",
@@ -1804,6 +1820,7 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
   },
   "duration": "08:00",
   "excerpt": true,
+  "study": true,
   "format": "excerpt",
   "sourceNote": {
     "zh": "据公开赛事信息、公开视频与报道做主题整理，保留论证骨架，删去重复口语。这是学习整理稿，不是逐字听写；本篇为同题模拟对辩，不代表两位辩手实际同场发言。",
@@ -1915,6 +1932,7 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
   },
   "duration": "08:00",
   "excerpt": true,
+  "study": true,
   "format": "excerpt",
   "sourceNote": {
     "zh": "据公开赛事信息、公开视频与报道做主题整理，保留论证骨架，删去重复口语。这是学习整理稿，不是逐字听写；本篇为同题模拟对辩，不代表两位辩手实际同场发言。",
@@ -2026,6 +2044,7 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
   },
   "duration": "08:00",
   "excerpt": true,
+  "study": true,
   "format": "excerpt",
   "sourceNote": {
     "zh": "据公开赛事信息、公开视频与报道做主题整理，保留论证骨架，删去重复口语。这是学习整理稿，不是逐字听写；本篇为同题模拟对辩，不代表两位辩手实际同场发言。",
@@ -2137,6 +2156,7 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
   },
   "duration": "08:00",
   "excerpt": true,
+  "study": true,
   "format": "excerpt",
   "sourceNote": {
     "zh": "据公开赛事信息、公开视频与报道做主题整理，保留论证骨架，删去重复口语。这是学习整理稿，不是逐字听写；本篇为同题模拟对辩，不代表两位辩手实际同场发言。",
@@ -2248,6 +2268,7 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
   },
   "duration": "08:00",
   "excerpt": true,
+  "study": true,
   "format": "excerpt",
   "sourceNote": {
     "zh": "据公开赛事信息、公开视频与报道做主题整理，保留论证骨架，删去重复口语。这是学习整理稿，不是逐字听写；本篇为同题模拟对辩，不代表两位辩手实际同场发言。",
@@ -2359,6 +2380,7 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
   },
   "duration": "08:00",
   "excerpt": true,
+  "study": true,
   "format": "excerpt",
   "sourceNote": {
     "zh": "据公开赛事信息、公开视频与报道做主题整理，保留论证骨架，删去重复口语。这是学习整理稿，不是逐字听写；本篇为同题模拟对辩，不代表两位辩手实际同场发言。",
@@ -2470,6 +2492,7 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
   },
   "duration": "08:00",
   "excerpt": true,
+  "study": true,
   "format": "excerpt",
   "sourceNote": {
     "zh": "据公开赛事信息、公开视频与报道做主题整理，保留论证骨架，删去重复口语。这是学习整理稿，不是逐字听写；本篇为同题模拟对辩，不代表两位辩手实际同场发言。",
@@ -2581,6 +2604,7 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
   },
   "duration": "08:00",
   "excerpt": true,
+  "study": true,
   "format": "excerpt",
   "sourceNote": {
     "zh": "据公开赛事信息、公开视频与报道做主题整理，保留论证骨架，删去重复口语。这是学习整理稿，不是逐字听写；本篇为同题模拟对辩，不代表两位辩手实际同场发言。",
@@ -2692,6 +2716,7 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
   },
   "duration": "08:00",
   "excerpt": true,
+  "study": true,
   "format": "excerpt",
   "sourceNote": {
     "zh": "据公开赛事信息、公开视频与报道做主题整理，保留论证骨架，删去重复口语。这是学习整理稿，不是逐字听写；本篇为同题模拟对辩，不代表两位辩手实际同场发言。",
@@ -2803,6 +2828,7 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
   },
   "duration": "08:00",
   "excerpt": true,
+  "study": true,
   "format": "excerpt",
   "sourceNote": {
     "zh": "据公开赛事信息、公开视频与报道做主题整理，保留论证骨架，删去重复口语。这是学习整理稿，不是逐字听写；本篇为同题模拟对辩，不代表两位辩手实际同场发言。",
@@ -2914,6 +2940,7 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
   },
   "duration": "08:00",
   "excerpt": true,
+  "study": true,
   "format": "excerpt",
   "sourceNote": {
     "zh": "据公开赛事信息、公开视频与报道做主题整理，保留论证骨架，删去重复口语。这是学习整理稿，不是逐字听写；本篇为同题模拟对辩，不代表两位辩手实际同场发言。",
@@ -3025,6 +3052,7 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
   },
   "duration": "08:00",
   "excerpt": true,
+  "study": true,
   "format": "excerpt",
   "sourceNote": {
     "zh": "据公开赛事信息、公开视频与报道做主题整理，保留论证骨架，删去重复口语。这是学习整理稿，不是逐字听写；本篇为同题模拟对辩，不代表两位辩手实际同场发言。",
@@ -3136,6 +3164,7 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
   },
   "duration": "08:00",
   "excerpt": true,
+  "study": true,
   "format": "excerpt",
   "sourceNote": {
     "zh": "据公开赛事信息、公开视频与报道做主题整理，保留论证骨架，删去重复口语。这是学习整理稿，不是逐字听写；本篇为同题模拟对辩，不代表两位辩手实际同场发言。",

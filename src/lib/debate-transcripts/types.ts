@@ -61,6 +61,8 @@ export const DebateTranscriptSchema = z.object({
   duration: z.string().trim().regex(/^\d{1,2}:\d{2}$/),
   /** 综艺或名场面只收了其中一段，页面上要明确标注“节选” */
   excerpt: z.boolean().optional(),
+  /** 主题模拟：借用公开辩题做学习整理，不是现场实录；页面必须标“主题模拟”而不是“节选” */
+  study: z.boolean().optional(),
   /** full 表示这场按正反方完整回合展开；旧数据不带这个字段，按节选处理 */
   format: z.enum(['excerpt', 'full']).optional(),
   /** 完整全场的双方站位；只有 format=full 时写入 */
@@ -98,6 +100,14 @@ export const DebateTranscriptSchema = z.object({
     }
     if (!entry.sourceNote) {
       ctx.addIssue({ code: 'custom', path: ['sourceNote'], message: '完整全场缺少来源说明' });
+    }
+  }
+  if (entry.study) {
+    if (entry.format === 'full') {
+      ctx.addIssue({ code: 'custom', path: ['study'], message: '主题模拟不能标为完整全场' });
+    }
+    if (!entry.excerpt) {
+      ctx.addIssue({ code: 'custom', path: ['excerpt'], message: '主题模拟必须同时标为节选' });
     }
   }
   if (entry.stages && entry.format !== 'full') {

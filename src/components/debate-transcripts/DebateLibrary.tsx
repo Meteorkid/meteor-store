@@ -20,6 +20,7 @@ export interface DebateLibraryItem {
   speaker: string;
   duration: string;
   excerpt?: boolean;
+  study?: boolean;
   full?: boolean;
   stageCount?: number;
   series?: 'xin' | 'qipa' | null;
@@ -138,7 +139,9 @@ export default function DebateLibrary({ locale, items }: Props) {
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="rounded-full border border-violet-400/30 bg-violet-400/10 px-2 py-0.5 text-[11px] text-violet-200">{item.year}</span>
                   <span className="rounded-full border border-white/15 bg-white/5 px-2 py-0.5 text-[11px] text-white/70">{item.speaker}</span>
-                  {item.excerpt && (
+                  {item.study ? (
+                    <span className="rounded-full border border-sky-300/30 bg-sky-300/10 px-2 py-0.5 text-[11px] text-sky-100">{copy.studyBadge}</span>
+                  ) : item.excerpt && (
                     <span className="rounded-full border border-amber-300/30 bg-amber-300/10 px-2 py-0.5 text-[11px] text-amber-100">{copy.excerptBadge}</span>
                   )}
                   {item.full && (

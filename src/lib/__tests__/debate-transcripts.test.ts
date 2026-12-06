@@ -106,6 +106,20 @@ describe('辩论双语文稿库', () => {
     }
   });
 
+
+  it('近作 58 篇全部标为主题模拟，不再声称是具体场次实录', () => {
+    const recent = debateTranscripts.filter(entry => entry.slug.includes('-recent-'));
+    expect(recent).toHaveLength(58);
+
+    for (const entry of recent) {
+      expect(entry.study, entry.slug).toBe(true);
+      expect(entry.excerpt, entry.slug).toBe(true);
+      expect(entry.format, entry.slug).not.toBe('full');
+      expect(entry.event.zh, entry.slug).toMatch(/学习整理|同题模拟/);
+      expect(entry.event.zh, entry.slug).not.toContain('辩题主题整理');
+    }
+  });
+
   it('完整全场固定 80 场，七段齐全且正反双方都在场', () => {
     const full = debateTranscripts.filter(entry => entry.format === 'full');
     expect(full).toHaveLength(80);
