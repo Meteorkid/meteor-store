@@ -12,8 +12,12 @@ describe('verified admissions content', () => {
     expect(verifiedAdmissionsProgrammes).toHaveLength(79);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(75);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(4);
-    expect(verifiedAdmissionsSupervisors).toHaveLength(51);
+    expect(verifiedAdmissionsSupervisors).toHaveLength(71);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(15);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd')).toHaveLength(56);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'uk')).toHaveLength(14);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'australia')).toHaveLength(18);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'singapore')).toHaveLength(14);
     expect(new Set(verifiedAdmissionsSupervisors.map(item => item.university))).toEqual(new Set([
       '香港大学',
       '香港中文大学',
@@ -37,8 +41,11 @@ describe('verified admissions content', () => {
       'Monash University',
       'Australian National University',
       'The University of Western Australia',
+      'The University of Adelaide',
+      'University of Technology Sydney',
       'National University of Singapore',
       'Nanyang Technological University',
+      'Singapore University of Technology and Design',
     ]));
   });
 
