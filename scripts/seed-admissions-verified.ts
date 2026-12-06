@@ -25,6 +25,9 @@ const RETIRED_PROGRAMME_KEYS = [
   'p_uk_1vrgrhz', // Cambridge MPhil Computer Science（research 旧键）
   'p_uk_1wv758p', // Cambridge MPhil Advanced Computer Science（误按 taught 生成的键）
   'p_hong_kong_6j95zy', // CityU MPhil Data Science：数据科学系明确不招 MPhil
+  'p_macau_1wzncep', // MUST MSc Computer Science：官方硕士列表无此名称，改为 MSc Information Technology
+  'p_macau_hcpnki', // MUST MSc Data Science：官方名称为 MSc Applied Mathematics and Data Science
+  'p_singapore_xylxk3', // SUSS MSc Data Science：2027 官方项目为 MSc Data Analytics and Visualisation
 ];
 
 async function main() {

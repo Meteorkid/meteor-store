@@ -9,7 +9,7 @@ describe('硕士申请首批官方来源', () => {
     for (const round of mastersSeeds) {
       expect(MastersRoundInputSchema.safeParse(round).success, round.id).toBe(true);
       expect(round.status).toBe('draft');
-      expect(['2026-10-14', '2026-12-06']).toContain(round.verifiedOn);
+      expect(['2026-10-14', '2026-12-06', '2026-12-07']).toContain(round.verifiedOn);
       expect(round.intakeYear).toBe(2027);
       expect(round.id).toBeTruthy();
       expect(round.details.sourceNote).toBeTruthy();
@@ -17,7 +17,7 @@ describe('硕士申请首批官方来源', () => {
   });
 
   it('仅使用已经核实的高校官方项目页面', () => {
-    const hosts = new Set(['master.cds.hku.hk', 'mimt.hkust.edu.hk', 'fof.cityu.edu.mo', 'www.comp.nus.edu.sg', 'www.ox.ac.uk', 'www.postgraduate.study.cam.ac.uk', 'www.imperial.ac.uk', 'grs.um.edu.mo', 'study.uq.edu.au', 'portal.hku.hk', 'prog-crs.hkust.edu.hk', 'www.cb.cityu.edu.hk', 'www.polyu.edu.hk', 'ar.hkbu.edu.hk', 'www.unsw.edu.au', 'study.anu.edu.au', 'www.uwa.edu.au', 'computing.smu.edu.sg']);
+    const hosts = new Set(['master.cds.hku.hk', 'mimt.hkust.edu.hk', 'fof.cityu.edu.mo', 'www.comp.nus.edu.sg', 'www.ox.ac.uk', 'www.postgraduate.study.cam.ac.uk', 'www.imperial.ac.uk', 'grs.um.edu.mo', 'study.uq.edu.au', 'portal.hku.hk', 'prog-crs.hkust.edu.hk', 'www.cb.cityu.edu.hk', 'www.polyu.edu.hk', 'ar.hkbu.edu.hk', 'www.unsw.edu.au', 'study.anu.edu.au', 'www.uwa.edu.au', 'computing.smu.edu.sg', 'sgs.must.edu.mo', 'www.suss.edu.sg']);
     expect(mastersSeeds.every((round) => hosts.has(new URL(round.details.officialUrl).hostname))).toBe(true);
   });
 
@@ -53,6 +53,19 @@ describe('硕士申请首批官方来源', () => {
       expect(round.details.applicantGroup).toContain('国际申请者');
       expect(round.details.officialUrl).toContain('year=2027');
       expect(round.details.sourceNote).toContain('data-student-type="international"');
+      expect(round.details.deadlineAt).toBeNull();
+      expect(round.details.deadlineTimeZone).toBeNull();
+    }
+  });
+
+  it('澳科大 2027/28 第二轮与 SUSS 2027 年 7 月入学只写到官方日期', () => {
+    const mustRounds = mastersSeeds.filter((round) => round.id?.startsWith('must-'));
+    expect(mustRounds.map((round) => round.details.deadlineOn)).toEqual(['2027-03-31', '2027-03-31', '2027-03-31']);
+    expect(mustRounds.every((round) => round.details.opensOn === '2026-11-17')).toBe(true);
+    const suss = mastersSeeds.find((round) => round.id === 'suss-msdav-2027-july')!;
+    expect(suss.details.opensOn).toBe('2026-10-16');
+    expect(suss.details.deadlineOn).toBe('2027-04-15');
+    for (const round of [...mustRounds, suss]) {
       expect(round.details.deadlineAt).toBeNull();
       expect(round.details.deadlineTimeZone).toBeNull();
     }

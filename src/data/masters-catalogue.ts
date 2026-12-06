@@ -262,8 +262,8 @@ export const mastersCatalogue: readonly MastersCatalogueEntry[] = [
     ['MSc in Biomedical Sciences', '生物医学'],
   ]),
   ...school('macau', '澳门科技大学', 'Macau University of Science and Technology', 'https://www.must.edu.mo/en/admission/postgraduate', MACAU_INTAKE, '全日制 2 年', [
-    ['MSc in Computer Science', '计算机科学'],
-    ['MSc in Data Science', '数据科学'],
+    ['MSc in Information Technology', '计算机科学', '全日制 2 年', 'taught', 'https://fie.must.edu.mo/id-1439/program/view/id-210.html?locale=zh_CN'],
+    ['MSc in Applied Mathematics and Data Science', '数据科学', '全日制 2 年', 'taught', 'https://fie.must.edu.mo/id-1439/program/view/id-215.html'],
     ['Master of Business Administration', '工商管理'],
     ['MSc in Finance', '金融'],
     ['Master of Laws', '法学'],
@@ -271,7 +271,7 @@ export const mastersCatalogue: readonly MastersCatalogueEntry[] = [
     ['MSc in Hotel Management', '酒店管理'],
     ['MA in Communication', '传播学'],
     ['MSc in Civil Engineering', '土木工程'],
-    ['MSc in Artificial Intelligence', '人工智能'],
+    ['MSc in Artificial Intelligence', '人工智能', '全日制 2 年', 'taught', 'https://fie.must.edu.mo/id-1439/program/view/id-328.html?locale=zh_CN'],
   ]),
   ...school('macau', '澳门城市大学', 'City University of Macau', 'https://fof.cityu.edu.mo/en/masterofscienceinfintech', MACAU_INTAKE, '全日制 2 年', [
     ['Master of Science in Financial Technology', '金融科技'],
@@ -391,7 +391,7 @@ export const mastersCatalogue: readonly MastersCatalogueEntry[] = [
     ['MSocSc in Psychology', '心理学'],
     ['Master of Education', '教育学'],
     ['MA in Chinese', '中文'],
-    ['MSc in Data Science', '数据科学'],
+    ['Master of Science in Data Analytics and Visualisation', '数据科学', '全日制 1 年（最长 1.5 年）', 'taught', 'https://www.suss.edu.sg/programmes/detail/master-of-science-in-data-analytics-and-visualisation-chinese'],
     ['MA in Counselling', '心理咨询'],
     ['MSc in Management', '管理学'],
   ]),

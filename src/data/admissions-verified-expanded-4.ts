@@ -229,11 +229,13 @@ export const expandedAdmissionsProgrammes4: AdmissionsProgramme[] = [
       other: [
         '2 年制，英语授课，36 学分含论文',
         '英语证明可接受 CET / IELTS / TOEFL，官网未设最低分，择优录取',
-        '2026/27 申请截止 2026-07-06；2027/28 轮次尚未公布',
+        '2027/2028 学年秋季入学第二轮：2026-11-17 至 2027-03-31；官方仅列日期',
+        '2026/27 曾于 2026-07-06 截止，该日期不作为 2027/28 截止',
       ],
       sourceUrl: 'https://sgs.must.edu.mo/masters/faculty/view/388.html?locale=en_US',
-      sourceNote: '2026-12-06 核对澳科大 MSc Artificial Intelligence 官方项目页；2027/28 申请轮次未公布，未把 2026/27 截止写成 2027 截止。',
-      verifiedOn: VERIFIED_ON,
+      sourceNote:
+        '2026-12-06 核对澳科大 MSc Artificial Intelligence 官方项目页与研究生院 2027/2028 招生消息：项目 2 年、英语授课、相关定量背景、英语证明不设最低分；2027/2028 秋季第二轮为 2026-11-17 至 2027-03-31。2026/27 截止日期未沿用到本轮。',
+      verifiedOn: '2026-12-06',
       isDemo: false,
     },
     officialUrl: 'https://sgs.must.edu.mo/masters/faculty/view/388.html?locale=en_US',

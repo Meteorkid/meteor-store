@@ -32,6 +32,10 @@ const NEW_SEED_IDS = new Set([
   'uwa-mit-2027-semester-1',
   'uwa-mit-2027-semester-2',
   'smu-msc-computing-2027-august',
+  'must-mscit-2027-round-2',
+  'must-applied-math-ds-2027-round-2',
+  'must-msc-ai-2027-round-2',
+  'suss-msdav-2027-july',
 ]);
 
 async function main() {

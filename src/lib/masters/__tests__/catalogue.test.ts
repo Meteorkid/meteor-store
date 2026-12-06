@@ -45,6 +45,15 @@ describe('2027 硕士目录', () => {
     expect(unswDataScience?.programmeZh).toBe('数据科学与决策硕士');
     expect(mastersCatalogue.some(entry => entry.programme === 'Master of Data Science' && entry.studyMode.includes('在线'))).toBe(true);
   });
+
+  it('澳科大与 SUSS 使用 2027 官方项目名，不保留占位名', () => {
+    expect(mastersCatalogue.some(entry => entry.university === '澳门科技大学' && entry.programme === 'MSc in Computer Science')).toBe(false);
+    expect(mastersCatalogue.some(entry => entry.university === '澳门科技大学' && entry.programme === 'MSc in Data Science')).toBe(false);
+    expect(mastersCatalogue.some(entry => entry.university === '澳门科技大学' && entry.programme === 'MSc in Information Technology')).toBe(true);
+    expect(mastersCatalogue.some(entry => entry.university === '澳门科技大学' && entry.programme === 'MSc in Applied Mathematics and Data Science')).toBe(true);
+    expect(mastersCatalogue.some(entry => entry.university === '新加坡社科大学' && entry.programme === 'MSc in Data Science')).toBe(false);
+    expect(mastersCatalogue.some(entry => entry.programme === 'Master of Science in Data Analytics and Visualisation' && entry.programmeZh === '数据分析与可视化硕士')).toBe(true);
+  });
 });
 
 describe('多级筛选', () => {
