@@ -125,8 +125,8 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
     "en": "If I could raise myself again, should I be my own parent or my own child?"
   },
   "event": {
-    "zh": "第九届华语辩坛老友赛 · 辩题主题整理",
-    "en": "9th Chinese Debate Friends Tournament · Topic Study"
+    "zh": "2026 主题对辩 · 学习整理（题源：第九届老友赛）",
+    "en": "2026 Thematic Cross-Side Debate · Study Edit (Topic Source: 9th Veterans Tournament)"
   },
   "side": {
     "zh": "正方 · 当自己的父母",
@@ -236,8 +236,8 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
     "en": "If AI can write better love letters, should I still write my own?"
   },
   "event": {
-    "zh": "第九届华语辩坛老友赛 · 辩题主题整理",
-    "en": "9th Chinese Debate Friends Tournament · Topic Study"
+    "zh": "2026 主题对辩 · 学习整理（题源：第九届老友赛）",
+    "en": "2026 Thematic Cross-Side Debate · Study Edit (Topic Source: 9th Veterans Tournament)"
   },
   "side": {
     "zh": "正方 · 要自己写",
@@ -347,8 +347,8 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
     "en": "Am I allowed to be less excellent?"
   },
   "event": {
-    "zh": "第九届华语辩坛老友赛 · 辩题主题整理",
-    "en": "9th Chinese Debate Friends Tournament · Topic Study"
+    "zh": "2026 主题对辩 · 学习整理（题源：第九届老友赛）",
+    "en": "2026 Thematic Cross-Side Debate · Study Edit (Topic Source: 9th Veterans Tournament)"
   },
   "side": {
     "zh": "正方 · 可以",
@@ -458,8 +458,8 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
     "en": "Is it okay if I do not get along with someone?"
   },
   "event": {
-    "zh": "第九届华语辩坛老友赛 · 辩题主题整理",
-    "en": "9th Chinese Debate Friends Tournament · Topic Study"
+    "zh": "2026 主题对辩 · 学习整理（题源：第九届老友赛）",
+    "en": "2026 Thematic Cross-Side Debate · Study Edit (Topic Source: 9th Veterans Tournament)"
   },
   "side": {
     "zh": "正方 · 可以",
@@ -569,8 +569,8 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
     "en": "Must a person always be clear about what they want to have agency?"
   },
   "event": {
-    "zh": "第九届华语辩坛老友赛 · 辩题主题整理",
-    "en": "9th Chinese Debate Friends Tournament · Topic Study"
+    "zh": "2026 主题对辩 · 学习整理（题源：第九届老友赛）",
+    "en": "2026 Thematic Cross-Side Debate · Study Edit (Topic Source: 9th Veterans Tournament)"
   },
   "side": {
     "zh": "正方 · 必须",
@@ -680,8 +680,8 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
     "en": "Should a funeral be forgotten and the deceased’s wishes followed directly? Is that the best goodbye?"
   },
   "event": {
-    "zh": "第九届华语辩坛老友赛 · 辩题主题整理",
-    "en": "9th Chinese Debate Friends Tournament · Topic Study"
+    "zh": "2026 主题对辩 · 学习整理（题源：第九届老友赛）",
+    "en": "2026 Thematic Cross-Side Debate · Study Edit (Topic Source: 9th Veterans Tournament)"
   },
   "side": {
     "zh": "正方 · 直接去做",
@@ -791,8 +791,8 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
     "en": "Is reconciliation with parents or rebellion the road to Nezha’s freedom?"
   },
   "event": {
-    "zh": "第八届华语辩坛老友赛 · 辩题主题整理",
-    "en": "8th Chinese Debate Friends Tournament · Topic Study"
+    "zh": "2025 主题对辩 · 学习整理（题源：第八届老友赛）",
+    "en": "2025 Thematic Cross-Side Debate · Study Edit (Topic Source: 8th Veterans Tournament)"
   },
   "side": {
     "zh": "正方 · 和解",
@@ -902,8 +902,8 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
     "en": "On the way to the summit, what is most precious: the top or the scenery?"
   },
   "event": {
-    "zh": "第八届华语辩坛老友赛 · 辩题主题整理",
-    "en": "8th Chinese Debate Friends Tournament · Topic Study"
+    "zh": "2025 主题对辩 · 学习整理（题源：第八届老友赛）",
+    "en": "2025 Thematic Cross-Side Debate · Study Edit (Topic Source: 8th Veterans Tournament)"
   },
   "side": {
     "zh": "正方 · 山顶",
@@ -1013,8 +1013,8 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
     "en": "Does forgiving family harm release the child you were, or betray that child?"
   },
   "event": {
-    "zh": "第八届华语辩坛老友赛 · 辩题主题整理",
-    "en": "8th Chinese Debate Friends Tournament · Topic Study"
+    "zh": "2025 主题对辩 · 学习整理（题源：第八届老友赛）",
+    "en": "2025 Thematic Cross-Side Debate · Study Edit (Topic Source: 8th Veterans Tournament)"
   },
   "side": {
     "zh": "正方 · 放过",
@@ -1124,8 +1124,8 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
     "en": "Is absurdist internet culture medicine or poison for young people today?"
   },
   "event": {
-    "zh": "第八届华语辩坛老友赛 · 辩题主题整理",
-    "en": "8th Chinese Debate Friends Tournament · Topic Study"
+    "zh": "2025 主题对辩 · 学习整理（题源：第八届老友赛）",
+    "en": "2025 Thematic Cross-Side Debate · Study Edit (Topic Source: 8th Veterans Tournament)"
   },
   "side": {
     "zh": "正方 · 解药",
@@ -1235,8 +1235,8 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
     "en": "Will today’s young people become the ‘old fogeys’ they once hated?"
   },
   "event": {
-    "zh": "第八届华语辩坛老友赛 · 辩题主题整理",
-    "en": "8th Chinese Debate Friends Tournament · Topic Study"
+    "zh": "2025 主题对辩 · 学习整理（题源：第八届老友赛）",
+    "en": "2025 Thematic Cross-Side Debate · Study Edit (Topic Source: 8th Veterans Tournament)"
   },
   "side": {
     "zh": "正方 · 会",
@@ -1457,8 +1457,8 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
     "en": "If a button could erase all pain from life, should I accept or refuse?"
   },
   "event": {
-    "zh": "第八届华语辩坛老友赛 · 辩题主题整理",
-    "en": "8th Chinese Debate Friends Tournament · Topic Study"
+    "zh": "2025 主题对辩 · 学习整理（题源：第八届老友赛）",
+    "en": "2025 Thematic Cross-Side Debate · Study Edit (Topic Source: 8th Veterans Tournament)"
   },
   "side": {
     "zh": "正方 · 拒绝",
@@ -1568,8 +1568,8 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
     "en": "Is language a bridge to understanding or a barrier?"
   },
   "event": {
-    "zh": "第八届华语辩坛老友赛 · 辩题主题整理",
-    "en": "8th Chinese Debate Friends Tournament · Topic Study"
+    "zh": "2025 主题对辩 · 学习整理（题源：第八届老友赛）",
+    "en": "2025 Thematic Cross-Side Debate · Study Edit (Topic Source: 8th Veterans Tournament)"
   },
   "side": {
     "zh": "正方 · 桥梁",
@@ -1679,8 +1679,8 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
     "en": "Is anxiety a driving force for progress?"
   },
   "event": {
-    "zh": "第八届华语辩坛老友赛 · 辩题主题整理",
-    "en": "8th Chinese Debate Friends Tournament · Topic Study"
+    "zh": "2025 主题对辩 · 学习整理（题源：第八届老友赛）",
+    "en": "2025 Thematic Cross-Side Debate · Study Edit (Topic Source: 8th Veterans Tournament)"
   },
   "side": {
     "zh": "正方 · 是",
@@ -2568,8 +2568,8 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
     "en": "When life gets stuck, should you adjust daily or tear it down and restart?"
   },
   "event": {
-    "zh": "2025 第八届华语辩坛老友赛 · 结辩主题（整理）",
-    "en": "2025 8th Chinese Debate Friends Tournament · Closing Theme (Study Edit)"
+    "zh": "2025 主题对辩 · 学习整理（题源：第八届老友赛结辩题）",
+    "en": "2025 Thematic Cross-Side Debate · Study Edit (Topic Source: 8th Veterans Tournament Closing Topic)"
   },
   "side": {
     "zh": "正方 · 日常微调",
