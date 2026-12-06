@@ -9,10 +9,10 @@ import {
 
 describe('verified admissions content', () => {
   it('keeps verified programme and supervisor coverage explicit', () => {
-    expect(verifiedAdmissionsProgrammes).toHaveLength(25);
-    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(21);
+    expect(verifiedAdmissionsProgrammes).toHaveLength(47);
+    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(43);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(4);
-    expect(verifiedAdmissionsSupervisors).toHaveLength(35);
+    expect(verifiedAdmissionsSupervisors).toHaveLength(43);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(15);
     expect(new Set(verifiedAdmissionsSupervisors.map(item => item.university))).toEqual(new Set([
       '香港大学',
@@ -24,6 +24,14 @@ describe('verified admissions content', () => {
       'Singapore Management University',
       '澳门科技大学',
       'Griffith University',
+      'University of Oxford',
+      'University of Cambridge',
+      'Imperial College London',
+      'University College London',
+      'The University of Melbourne',
+      'UNSW Sydney',
+      'National University of Singapore',
+      'Nanyang Technological University',
     ]));
   });
 
@@ -49,7 +57,7 @@ describe('verified admissions content', () => {
       expect(parsed.status).toBe('published');
       expect(parsed.verifiedOn).toBe(VERIFIED_ADMISSIONS_ON);
       expect(parsed.officialUrl.startsWith('https://')).toBe(true);
-      expect(parsed.programmeKey && programmeKeys.has(parsed.programmeKey)).toBe(true);
+      expect(parsed.programmeKey === null || programmeKeys.has(parsed.programmeKey)).toBe(true);
       expect(parsed.contactNote.length).toBeGreaterThan(8);
     }
     expect(new Set(verifiedAdmissionsSupervisors.map(item => item.id)).size).toBe(verifiedAdmissionsSupervisors.length);

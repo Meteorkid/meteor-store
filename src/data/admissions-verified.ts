@@ -1,6 +1,8 @@
 import type { AdmissionsProgramme, AdmissionsSupervisor } from '@/lib/admissions/workspace-types';
 import { expandedAdmissionsProgrammes } from './admissions-verified-expanded';
+import { expandedAdmissionsProgrammes2 } from './admissions-verified-expanded-2';
 import { researchAdmissionsSupervisors } from './admissions-supervisors-expanded';
+import { researchAdmissionsSupervisors2 } from './admissions-supervisors-expanded-2';
 
 /**
  * 已核验的申请要求与导师内容。
@@ -379,6 +381,7 @@ const coreAdmissionsProgrammes: AdmissionsProgramme[] = [
 export const verifiedAdmissionsProgrammes: AdmissionsProgramme[] = [
   ...coreAdmissionsProgrammes,
   ...expandedAdmissionsProgrammes,
+  ...expandedAdmissionsProgrammes2,
 ];
 
 const coreAdmissionsSupervisors: AdmissionsSupervisor[] = [
@@ -727,6 +730,7 @@ const coreAdmissionsSupervisors: AdmissionsSupervisor[] = [
 export const verifiedAdmissionsSupervisors: AdmissionsSupervisor[] = [
   ...coreAdmissionsSupervisors,
   ...researchAdmissionsSupervisors,
+  ...researchAdmissionsSupervisors2,
 ];
 
 export const verifiedAdmissionsSummary = {
