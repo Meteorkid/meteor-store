@@ -70,6 +70,12 @@ type RandomMode = 'all' | 'unwatched' | 'short';
 type PlaybackContext =
   | { kind: 'vod' }
   | { kind: 'channel'; channelId: TvChannelId; channelName: string; offsetSeconds: number };
+type StartFilmOptions = {
+  /** 自动接下一集时保留“只听音频”和站内小窗，不把用户拉回普通全屏。 */
+  preservePlayerModes?: boolean;
+  /** startFilm 会重置旧的提示，这里在重置后重新显示。 */
+  hint?: string;
+};
 type PlayerGestureStart = {
   pointerId: number;
   startX: number;
@@ -1216,11 +1222,11 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     return sameCollection[0] ?? remaining[0] ?? fallback;
   }, [channelPlaylist, history, playbackChannel, playingFilm]);
 
-  const nextSeriesEpisode = (film: PlayerFilm): DirectSeriesEpisode | null => {
+  const nextSeriesEpisode = useCallback((film: PlayerFilm): DirectSeriesEpisode | null => {
     if (!('previewType' in film) || !film.seriesId || typeof film.episodeNumber !== 'number') return null;
     const series = directSeries.find(item => item.id === film.seriesId);
     return series?.episodes.find(episode => episode.episodeNumber > film.episodeNumber!) ?? null;
-  };
+  }, [directSeries]);
 
   const markFilmFinished = (film: PlayerFilm) => {
     const finishedAt = Date.now();
@@ -1264,7 +1270,11 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     setActiveFilm(film);
   };
 
-  const startFilm = (film: PlayerFilm, context: PlaybackContext = { kind: 'vod' }) => {
+  const startFilm = (
+    film: PlayerFilm,
+    context: PlaybackContext = { kind: 'vod' },
+    options: StartFilmOptions = {},
+  ) => {
     if (channelAdvanceTimerRef.current) {
       window.clearTimeout(channelAdvanceTimerRef.current);
       channelAdvanceTimerRef.current = null;
@@ -1287,9 +1297,12 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     pointersRef.current.clear();
     pinchRef.current = null;
     applyVideoZoom(1);
-    setAudioOnly(false);
+    if (!options.preservePlayerModes) {
+      setAudioOnly(false);
+      setFloatingMini(false);
+    }
+    // 系统画中画绑定在旧的 video 元素上，换集后必须重新进入，不能假装还在小窗。
     setMiniMode(false);
-    setFloatingMini(false);
     setPlayerHint(null);
     setVolumeNotice(null);
     revealChrome();
@@ -1297,6 +1310,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     setEnded(false);
     setActiveFilm(null);
     setPlayingFilm(film);
+    if (options.hint) flashPlayerHint(options.hint);
   };
 
   const openWatchedFilm = (film: LibraryFilm, trigger: HTMLButtonElement) => {
@@ -2059,20 +2073,32 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
   };
 
   useEffect(() => {
-    if (!playbackError || !playingFilm || playbackContext.kind !== 'channel') return;
-    const channel = getChannelById(playbackContext.channelId);
-    if (channel.kind !== 'queue') return;
-    const next = nextQueueFilm(channelPlaylist, playingFilm.id);
-    if (!next) return;
-    channelAdvanceTimerRef.current = window.setTimeout(() => {
-      channelAdvanceTimerRef.current = null;
-      flashPlayerHint(locale === 'zh' ? '片源不可用，正在播放下一部' : 'Source unavailable, skipping to the next title');
-      startFilm(next, {
+    if (!playbackError || !playingFilm) return;
+    let next: PlayerFilm | null = null;
+    let context: PlaybackContext = { kind: 'vod' };
+    let hint = '';
+
+    if (playbackContext.kind === 'channel') {
+      const channel = getChannelById(playbackContext.channelId);
+      if (channel.kind !== 'queue') return;
+      next = nextQueueFilm(channelPlaylist, playingFilm.id);
+      context = {
         kind: 'channel',
         channelId: channel.id,
         channelName: channel.name[locale],
         offsetSeconds: 0,
-      });
+      };
+      hint = locale === 'zh' ? '片源不可用，正在播放下一部' : 'Source unavailable, skipping to the next title';
+    } else {
+      // 点播剧集和连播台一样：下一集全部线路都失败时，不要停在错误页。
+      next = nextSeriesEpisode(playingFilm);
+      hint = locale === 'zh' ? '下一集片源不可用，正在尝试下一集' : 'Next episode unavailable, trying the following one';
+    }
+
+    if (!next) return;
+    channelAdvanceTimerRef.current = window.setTimeout(() => {
+      channelAdvanceTimerRef.current = null;
+      startFilm(next, context, { preservePlayerModes: true, hint });
     }, 2200);
     return () => {
       if (channelAdvanceTimerRef.current) {
@@ -2080,7 +2106,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
         channelAdvanceTimerRef.current = null;
       }
     };
-  }, [channelPlaylist, locale, playbackContext, playbackError, playingFilm]);
+  }, [channelPlaylist, locale, nextSeriesEpisode, playbackContext, playbackError, playingFilm]);
 
   const handleEnded = () => {
     if (!playingFilm) return;
@@ -2107,6 +2133,11 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
               channelId: channel.id,
               channelName: channel.name[locale],
               offsetSeconds: 0,
+            }, {
+              preservePlayerModes: true,
+              hint: sameSeries
+                ? (locale === 'zh' ? '正在播放下一集' : 'Playing the next episode')
+                : (locale === 'zh' ? '正在播放下一部' : 'Playing the next title'),
             });
           }, 1200);
           return;
@@ -2127,8 +2158,10 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
       setChromeOn(false);
       channelAdvanceTimerRef.current = window.setTimeout(() => {
         channelAdvanceTimerRef.current = null;
-        flashPlayerHint(locale === 'zh' ? '正在播放下一集' : 'Playing the next episode');
-        startFilm(nextEpisode);
+        startFilm(nextEpisode, { kind: 'vod' }, {
+          preservePlayerModes: true,
+          hint: locale === 'zh' ? '正在播放下一集' : 'Playing the next episode',
+        });
       }, 1200);
       return;
     }
