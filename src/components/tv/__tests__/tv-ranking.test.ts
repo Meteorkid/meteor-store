@@ -61,7 +61,7 @@ describe('buildTvRanking', () => {
     expect(ranking[0].title.zh).toBe('活死人之夜');
   });
 
-  it('leaves titles outside the library as external entries', () => {
+  it('marks titles outside the library as display-only entries', () => {
     const data = fixture({ week: [external({ title: '片库没有的电影', originalTitle: 'Not In Library', year: 2026 })] });
     const ranking = buildTvRanking(data, tvFilms, 'week');
 

@@ -22,9 +22,10 @@ export type RankingEntry = {
   scoreCount: number;
   meta: string;
   summary: string;
+  /** 豆瓣条目地址；只作为来源数据保留，页面不再用它打开外部网站。 */
   url: string;
   kind: RankingKind;
-  /** 片库中能直接播放的条目；null 表示只能去豆瓣看详情。 */
+  /** 片库中能直接播放的条目；null 表示片库未收录，卡片只展示评分。 */
   film: RankingFilm | null;
 };
 
