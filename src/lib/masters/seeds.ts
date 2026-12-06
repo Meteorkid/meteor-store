@@ -231,7 +231,7 @@ export const mastersSeeds: MastersRoundInput[] = [
   }, '2026-12-06'),
   seed('cambridge-advanced-cs-2027', 'uk', {
     ...base, university: 'University of Cambridge', programme: 'MPhil in Advanced Computer Science',
-    subject: '计算机科学', studyMode: '全日制 9 个月', intakeLabel: '2027/28 秋季（2027-10-04 开学）',
+    subject: '计算机科学', studyType: 'research', studyMode: '全日制 9 个月', intakeLabel: '2027/28 秋季（2027-10-04 开学）',
     applicantGroup: '该项目 2027 入学申请者，含海外申请者', roundName: '课程申请截止',
     opensOn: '2026-09-09', openingState: 'open', openingNote: '官方 Requirements 页明确申请开放日 2026-09-09。',
     deadlineOn: '2027-02-25', deadlineText: '2027-02-25（官方仅列日期）',

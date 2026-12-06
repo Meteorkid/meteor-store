@@ -22,7 +22,8 @@ const now = new Date().toISOString();
  * 保留显式清单，避免改名后 DB 里留一条旧项目被页面再次展示。
  */
 const RETIRED_PROGRAMME_KEYS = [
-  'p_uk_1vrgrhz', // Cambridge MPhil Computer Science → MPhil in Advanced Computer Science
+  'p_uk_1vrgrhz', // Cambridge MPhil Computer Science（research 旧键）
+  'p_uk_1wv758p', // Cambridge MPhil Advanced Computer Science（误按 taught 生成的键）
 ];
 
 async function main() {
