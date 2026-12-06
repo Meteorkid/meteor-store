@@ -2030,6 +2030,30 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     }
   };
 
+  useEffect(() => {
+    if (!playbackError || !playingFilm || playbackContext.kind !== 'channel') return;
+    const channel = getChannelById(playbackContext.channelId);
+    if (channel.kind !== 'queue') return;
+    const next = nextQueueFilm(channelPlaylist, playingFilm.id);
+    if (!next) return;
+    channelAdvanceTimerRef.current = window.setTimeout(() => {
+      channelAdvanceTimerRef.current = null;
+      flashPlayerHint(locale === 'zh' ? '片源不可用，正在播放下一部' : 'Source unavailable, skipping to the next title');
+      startFilm(next, {
+        kind: 'channel',
+        channelId: channel.id,
+        channelName: channel.name[locale],
+        offsetSeconds: 0,
+      });
+    }, 2200);
+    return () => {
+      if (channelAdvanceTimerRef.current) {
+        window.clearTimeout(channelAdvanceTimerRef.current);
+        channelAdvanceTimerRef.current = null;
+      }
+    };
+  }, [channelPlaylist, locale, playbackContext, playbackError, playingFilm]);
+
   const handleEnded = () => {
     if (!playingFilm) return;
     const film = playingFilm;
