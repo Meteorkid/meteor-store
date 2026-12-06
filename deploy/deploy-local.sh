@@ -173,14 +173,33 @@ rm -f "$TAR"
 #     排除之后服务器冷启动自行从真实库重建，这也正是下面「预热」那步一直假设的状态。
 COPYFILE_DISABLE=1 tar -czf "$TAR" --no-xattrs --exclude='.next/dev' --exclude='.next/cache' -C . .next deploy/preflight-runtime.sh
 echo "   产物 $(du -h "$TAR" | cut -f1)"
+# scp 没有内置完整性校验。2026-12-06 曾在 50MB 产物上传后得到
+# “invalid compressed data / Unexpected EOF”，但外层 `| tee` 掩盖了
+# 远程非零退出码，脚本仍打印成功。上传前记录 sha256，远程先比对再解包。
+LOCAL_SHA=$(shasum -a 256 "$TAR" | awk '{print $1}')
+printf '%s  %s\n' "$LOCAL_SHA" "$(basename "$TAR")" > "$TAR.sha256"
 
 echo "==> 4. 上传 .next 到服务器"
-scp "${SSH_OPTS[@]}" "$TAR" "$SERVER:$APP_DIR/.next.tar.gz"
+scp "${SSH_OPTS[@]}" "$TAR" "$TAR.sha256" "$SERVER:$APP_DIR/"
 
 echo "==> 5. 服务器同步源码 + 替换 .next + 重启 PM2"
 ssh "${SSH_OPTS[@]}" "$SERVER" bash -s <<'REMOTE'
 set -euo pipefail
 cd /var/www/meteor-store
+# 先验证上传包。损坏包不能进入 activate-release：那里会先移走线上 .next。
+# `tar -tzf` 同时验证 gzip 头和完整目录，避免只比对大小漏掉截断。
+EXPECTED_SHA=$(awk '{print $1}' .next.tar.gz.sha256)
+ACTUAL_SHA=$(sha256sum .next.tar.gz | awk '{print $1}')
+if [[ -z "$EXPECTED_SHA" || "$EXPECTED_SHA" != "$ACTUAL_SHA" ]]; then
+  echo "ERROR: 上传包 sha256 不匹配（expected=$EXPECTED_SHA actual=$ACTUAL_SHA）" >&2
+  rm -f .next.tar.gz .next.tar.gz.sha256
+  exit 1
+fi
+if ! tar -tzf .next.tar.gz >/dev/null 2>&1; then
+  echo "ERROR: 上传包无法通过 tar -tzf 完整性检查" >&2
+  rm -f .next.tar.gz .next.tar.gz.sha256
+  exit 1
+fi
 # 从已上传包读取守卫，首次升级也在git pull前保护现有worker；不向工作区写bootstrap。
 PREFLIGHT_SCRIPT=$(tar -xOf .next.tar.gz deploy/preflight-runtime.sh)
 source /dev/stdin <<< "$PREFLIGHT_SCRIPT"
@@ -211,6 +230,7 @@ fi
 pnpm install --frozen-lockfile
 # 与Actions共用激活：私有备份、日志迁移/全局校验、真实Next进程切换及失败回滚。
 bash deploy/activate-release.sh .next.tar.gz
+rm -f .next.tar.gz.sha256
 REMOTE
 
 echo "==> 验证"

@@ -56,6 +56,40 @@ describe('硬性要求匹配', () => {
   });
 
 
+  it('其他要求需要人工确认，但不阻断已满足的 GPA / 语言 / 背景', () => {
+    const withManualNote = programme({ requirements: {
+      minimumGpa: 3, gpaScale: 4,
+      english: [{ test: 'ielts', minimum: 6.5, note: '' }],
+      requiredBackground: ['Computer Science'], prerequisites: [], experience: '', portfolio: '',
+      other: ['可能安排面试', '需提交两封推荐信'], sourceUrl: 'https://example.edu/admissions',
+      sourceNote: '', verifiedOn: '2026-12-06', isDemo: false,
+    } });
+    const result = evaluateFit(profile, withManualNote);
+    expect(result.status).toBe('meets');
+    expect(result.checks.find(check => check.key === 'requirements')?.status).toBe('unknown');
+  });
+
+  it('TOEFL 旧制与新制同时存在时按分数选择正确门槛', () => {
+    const toefl = programme({ requirements: {
+      minimumGpa: null, gpaScale: null,
+      english: [
+        { test: 'toefl', minimum: 90, note: '2026-01-21 前考试' },
+        { test: 'toefl', minimum: 4.5, note: '2026-01-21 起考试（新分制）' },
+      ],
+      requiredBackground: [], prerequisites: [], experience: '', portfolio: '',
+      other: [], sourceUrl: 'https://example.edu/admissions',
+      sourceNote: '', verifiedOn: '2026-12-06', isDemo: false,
+    } });
+    const oldScale = evaluateFit({ ...profile, englishTest: 'toefl', englishScore: 95 }, toefl);
+    expect(oldScale.checks.find(check => check.key === 'english')?.status).toBe('meets');
+    expect(oldScale.checks.find(check => check.key === 'english')?.required).toContain('90');
+    const newScale = evaluateFit({ ...profile, englishTest: 'toefl', englishScore: 5 }, toefl);
+    expect(newScale.checks.find(check => check.key === 'english')?.status).toBe('meets');
+    expect(newScale.checks.find(check => check.key === 'english')?.required).toContain('4.5');
+    const belowNew = evaluateFit({ ...profile, englishTest: 'toefl', englishScore: 4 }, toefl);
+    expect(belowNew.checks.find(check => check.key === 'english')?.status).toBe('gap');
+  });
+
   it('只有 other 类要求时也会显示，而不是误报没有要求', () => {
     const otherOnly = programme({ requirements: {
       minimumGpa: null, gpaScale: null, english: [], requiredBackground: [], prerequisites: [],

@@ -223,6 +223,7 @@ export default function FitPanel({ profile, entries, now, copy, locale, onSave, 
                 </div>
                 : <>
                   {fit.checks.length > 0 && <ul className="mt-3">{fit.checks.map(check => <CheckRow key={`${programme.key}:${check.key}`} check={check} copy={copy} />)}</ul>}
+                  {fit.status === 'meets' && fit.checks.some(check => check.status === 'unknown') && <p className="mt-2 t-footnote text-amber-100/75">{copy.fit.manualPending.replace('{count}', String(fit.checks.filter(check => check.status === 'unknown').length))}</p>}
                   <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-white/5 pt-3">
                     <a href={programme.details.requirements.sourceUrl} target="_blank" rel="noreferrer" className="t-footnote text-violet-200 underline underline-offset-4">{copy.fit.requirementsSource} ↗</a>
                     <span className="t-footnote text-white/35">{programme.details.requirements.verifiedOn ? `${copy.common.verified}: ${programme.details.requirements.verifiedOn}` : copy.common.unknown}</span>

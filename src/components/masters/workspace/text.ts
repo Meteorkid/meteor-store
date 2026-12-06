@@ -90,7 +90,7 @@ export const workspaceText = {
       noRequirements: '这个项目还没有录入结构化的硬性要求。',
       requirementsSource: '要求来源',
       disclaimer: '这是硬性门槛核对，不是录取概率。达到最低要求不等于会被录取，未达到也不代表一定没有机会。',
-      status: { meets: '符合硬性要求', gap: '有差距', unknown: '待确认' },
+      status: { meets: '已列硬条件符合', gap: '有差距', unknown: '待确认' },
       checks: {
         profile: '个人条件', gpa: 'GPA', english: '语言成绩', background: '专业背景',
         prerequisites: '先修课', experience: '经历要求', portfolio: '作品集', requirements: '项目要求',
@@ -107,6 +107,7 @@ export const workspaceText = {
       actual: '你的情况',
       required: '项目要求',
       noProfile: '还没有个人条件',
+      manualPending: '另有 {count} 项需人工确认（面试、材料或项目额外条件）',
     },
     plan: {
       title: '申请计划',
@@ -282,7 +283,7 @@ export const workspaceText = {
       noRequirements: 'No structured hard requirements have been entered for this programme.',
       requirementsSource: 'Requirement source',
       disclaimer: 'This is a minimum-requirement check, not an admission probability. Meeting the minimum does not guarantee an offer; missing it does not always mean rejection.',
-      status: { meets: 'Meets hard requirements', gap: 'Below a requirement', unknown: 'Needs confirmation' },
+      status: { meets: 'Listed hard requirements met', gap: 'Below a requirement', unknown: 'Needs confirmation' },
       checks: {
         profile: 'Profile', gpa: 'GPA', english: 'English score', background: 'Academic background',
         prerequisites: 'Prerequisites', experience: 'Experience', portfolio: 'Portfolio', requirements: 'Programme requirements',
@@ -299,6 +300,7 @@ export const workspaceText = {
       actual: 'Your profile',
       required: 'Requirement',
       noProfile: 'No profile yet',
+      manualPending: '{count} more item(s) need manual confirmation (interview, documents or programme-specific conditions)',
     },
     plan: {
       title: 'Application plan',

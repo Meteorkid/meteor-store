@@ -33,6 +33,7 @@ export const verifiedAdmissionsProgrammes: AdmissionsProgramme[] = [
       gpaScale: null,
       english: [
         { test: 'ielts', minimum: 6, note: '单项不低于 5.5；成绩须在入学年 9 月 1 日前两年内' },
+        { test: 'toefl', minimum: 80, note: '官网当前页面；新版 TOEFL 分数换算以官网为准' },
       ],
       requiredBackground: [],
       prerequisites: [],
@@ -40,7 +41,6 @@ export const verifiedAdmissionsProgrammes: AdmissionsProgramme[] = [
       portfolio: '',
       other: [
         '持有认可大学的本科学位或同等学历；计算机科学或相关背景优先，但官网未列为硬性门槛',
-        'TOEFL iBT 80（官网当前页面）；新版 TOEFL 分数换算以官网为准',
         '可能安排笔试或面试',
       ],
       sourceUrl: 'https://www.msc-cs.hku.hk/Admission/Requirements',
@@ -105,7 +105,9 @@ export const verifiedAdmissionsProgrammes: AdmissionsProgramme[] = [
       minimumGpa: null,
       gpaScale: null,
       english: [
-        { test: 'ielts', minimum: 6, note: '官网最低；TOEFL iBT 90（2026-01-21 前）/4.5（之后）' },
+        { test: 'ielts', minimum: 6, note: '官网最低' },
+        { test: 'toefl', minimum: 90, note: '2026-01-21 前考试' },
+        { test: 'toefl', minimum: 4.5, note: '2026-01-21 起考试（新分制）' },
       ],
       requiredBackground: [
         '计算机科学、计算机工程、软件工程、信息安全或相关学科',
@@ -227,6 +229,8 @@ export const verifiedAdmissionsProgrammes: AdmissionsProgramme[] = [
       gpaScale: null,
       english: [
         { test: 'ielts', minimum: 6.5, note: '单项不低于 6.0；成绩两年内有效' },
+        { test: 'toefl', minimum: 85, note: '2026-01-21 前考试' },
+        { test: 'toefl', minimum: 4.5, note: '2026-01-21 起考试（新分制）' },
       ],
       requiredBackground: [],
       prerequisites: [],
@@ -235,7 +239,7 @@ export const verifiedAdmissionsProgrammes: AdmissionsProgramme[] = [
       other: [
         '3 年制：荣誉学士学位 + 研究型硕士学位；4 年制：荣誉学士 + 授课型硕士，或一等荣誉学士学位',
         '其他学历可按个案评估；部分项目会安排资格考试或面试',
-        'TOEFL iBT 85（2026-01-21 前考试）或 4.5（该日起考试）；CET-6/TEM-8 不可替代',
+        'CET-6/TEM-8 不可替代；语言成绩两年内有效',
         '提交研究计划/研究兴趣陈述、两封学术推荐信',
         '计算机科学系建议申请前明确研究方向并联系潜在导师',
       ],
@@ -338,7 +342,8 @@ export const verifiedAdmissionsProgrammes: AdmissionsProgramme[] = [
       gpaScale: 7,
       english: [
         { test: 'ielts', minimum: 6.5, note: '单项不低于 6.0；成绩两年内有效' },
-        { test: 'toefl', minimum: 79, note: '单项不低于 19（2026-01-21 前考试）；之后新分制 4.0' },
+        { test: 'toefl', minimum: 79, note: '单项不低于 19（2026-01-21 前考试）' },
+        { test: 'toefl', minimum: 4.0, note: '2026-01-21 起考试（新分制）' },
       ],
       requiredBackground: [],
       prerequisites: [],

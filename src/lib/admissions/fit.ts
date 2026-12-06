@@ -89,17 +89,32 @@ function backgroundMatches(profile: AdmissionsProfile, required: string[]): bool
 }
 
 function englishCheck(profile: AdmissionsProfile, requirements: AdmissionsRequirements, now: Date): FitCheck | null {
-  const requirement = requirements.english[0];
-  if (!requirement) return null;
-  const required = `${TEST_LABEL[requirement.test] ?? requirement.test} ${requirement.minimum}${requirement.note ? ` · ${requirement.note}` : ''}`;
+  if (!requirements.english.length) return null;
+  const formatRequirement = (item: AdmissionsRequirements['english'][number]) =>
+    `${TEST_LABEL[item.test] ?? item.test} ${item.minimum}${item.note ? ` · ${item.note}` : ''}`;
   if (!profile.englishTest || profile.englishTest === 'none' || profile.englishScore === null) {
-    return { key: 'english', status: 'unknown', actual: '', required, note: 'profile-missing' };
+    return {
+      key: 'english', status: 'unknown', actual: '',
+      required: requirements.english.map(formatRequirement).join(' / '), note: 'profile-missing',
+    };
   }
-  const exact = requirements.english.find(item => item.test === profile.englishTest);
+  const exacts = requirements.english.filter(item => item.test === profile.englishTest);
+  // TOEFL 在 2026-01-21 改用 1–6 分制，官网会同时给出旧制与新制门槛。
+  // 同一个考试出现两条时，按分数所处的量级选择对应门槛；否则会把
+  // “新制 4.5”误当成旧制 4.5 分，或把旧制 90 分拿去比新制 4.5。
+  const usesNewToeflScale = profile.englishTest === 'toefl' && profile.englishScore <= 10;
+  const exact = exacts.length <= 1
+    ? exacts[0]
+    : exacts.find(item => usesNewToeflScale ? item.minimum <= 10 : item.minimum > 10) ?? exacts[0];
   if (!exact) {
-    return { key: 'english', status: 'unknown', actual: `${TEST_LABEL[profile.englishTest] ?? profile.englishTest} ${profile.englishScore}`, required, note: 'test-not-listed' };
+    return {
+      key: 'english', status: 'unknown',
+      actual: `${TEST_LABEL[profile.englishTest] ?? profile.englishTest} ${profile.englishScore}`,
+      required: requirements.english.map(formatRequirement).join(' / '), note: 'test-not-listed',
+    };
   }
   const actual = `${TEST_LABEL[profile.englishTest] ?? profile.englishTest} ${profile.englishScore}`;
+  const required = formatRequirement(exact);
   if (profile.englishValidUntil) {
     const today = new Date(now).toLocaleDateString('en-CA', { timeZone: 'Asia/Shanghai' });
     if (profile.englishValidUntil < today) {
@@ -209,9 +224,15 @@ export function evaluateFit(profile: AdmissionsProfile | null, programme: Admiss
   }
 
   const known = checks.filter(check => check.status !== 'unknown');
+  // “项目要求 / 经历 / 作品集”里常包含面试、指定材料、CEMS 轨额外条件等
+  // 无法从结构化字段自动判断的内容。它们必须继续显示为待确认，但不能因为
+  // 永远无法自动满足，就把已经满足的 GPA / 语言 / 专业背景一并判成待确认。
+  // 因此总体状态只看可计算的硬条件；只有“other”类要求时仍返回 unknown。
+  const machineChecks = checks.filter(check => check.key === 'gpa' || check.key === 'english'
+    || check.key === 'background' || check.key === 'prerequisites');
   const status: FitStatus = checks.some(check => check.status === 'gap')
     ? 'gap'
-    : checks.length > 0 && checks.every(check => check.status === 'meets')
+    : machineChecks.length > 0 && machineChecks.every(check => check.status === 'meets')
       ? 'meets'
       : 'unknown';
   return {
