@@ -158,7 +158,7 @@ export default async function DebateTranscriptPage({ params }: { params: Promise
 
         <p className="mt-3 t-footnote leading-6 text-white/45">
           <span className="text-white/65">{copy.transcriptTitle}：</span>
-          {isFull ? entry.sourceNote?.[typedLocale] : copy.transcriptNote}
+          {entry.sourceNote?.[typedLocale] ?? copy.transcriptNote}
         </p>
       </header>
 
