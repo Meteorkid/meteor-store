@@ -45,22 +45,22 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
   ],
   "segments": [
     {
-      "time": "00:00",
+      "time": "--:--",
       "zh": "不需要。偶遇很浪漫，但浪漫不能替人承担风险。",
       "en": "No. Serendipity is romantic, but romance cannot bear risk for you."
     },
     {
-      "time": "02:00",
+      "time": "--:--",
       "zh": "算法能减少错配：把价值观、生活节奏、边界感提前说清楚，不是功利，是负责。",
       "en": "Algorithms reduce mismatches. Stating values, pace of life, and boundaries in advance is not utilitarian; it is responsible."
     },
     {
-      "time": "04:10",
+      "time": "--:--",
       "zh": "把幸福交给偶然，才是真正的不负责。",
       "en": "Leaving happiness to chance is the real irresponsibility."
     },
     {
-      "time": "06:20",
+      "time": "--:--",
       "zh": "好的关系需要筛选和经营，不是在转角等一个完美的人。",
       "en": "Good relationships need selection and work, not waiting around a corner for a perfect person."
     }
@@ -156,22 +156,22 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
   ],
   "segments": [
     {
-      "time": "00:00",
+      "time": "--:--",
       "zh": "重新养自己，我更想当自己的小孩：重新允许自己好奇、浪费时间、犯错。",
       "en": "Raising myself again, I would rather be my own child: allowing curiosity, wasted time, and mistakes again."
     },
     {
-      "time": "02:00",
+      "time": "--:--",
       "zh": "很多人已经太会当父母了，会安排、会负责、会自我要求，却不会玩。",
       "en": "Many of us are already too good at being parents—organizing, taking responsibility, demanding of ourselves—but we cannot play."
     },
     {
-      "time": "04:10",
+      "time": "--:--",
       "zh": "重新养一遍不是把自己宠坏，而是补上那些被跳过的童年。",
       "en": "Raising myself again is not spoiling myself. It is filling in the childhood that was skipped."
     },
     {
-      "time": "06:20",
+      "time": "--:--",
       "zh": "先学会当一个快乐的小孩，才有力气当一个不怨的大人。",
       "en": "Learn to be a happy child first; then you have the strength to be an adult without resentment."
     }
@@ -267,22 +267,22 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
   ],
   "segments": [
     {
-      "time": "00:00",
+      "time": "--:--",
       "zh": "如果 AI 写得更好，为什么不用？工具可以帮不善表达的人说出真心。",
       "en": "If AI writes better, why not use it? Tools can help people who are bad at expression say what they truly feel."
     },
     {
-      "time": "02:00",
+      "time": "--:--",
       "zh": "关键不是谁写，而是写的人是否真的在意。",
       "en": "What matters is not who writes it, but whether the person behind it truly cares."
     },
     {
-      "time": "04:10",
+      "time": "--:--",
       "zh": "把精力留给陪伴、倾听和行动，而不是憋一句漂亮话，可能更浪漫。",
       "en": "Saving energy for company, listening, and action may be more romantic than agonizing over a beautiful sentence."
     },
     {
-      "time": "06:20",
+      "time": "--:--",
       "zh": "用 AI 不丢人。丢人的是只用 AI，却不动心。",
       "en": "Using AI is not shameful. What is shameful is using AI without feeling anything."
     }
@@ -378,22 +378,22 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
   ],
   "segments": [
     {
-      "time": "00:00",
+      "time": "--:--",
       "zh": "不可以轻易对自己说‘可以’。现实里资源有限，不优秀会失去选择。",
       "en": "Do not say ‘yes’ too easily. Resources are limited, and not being excellent costs you choices."
     },
     {
-      "time": "02:00",
+      "time": "--:--",
       "zh": "这句话很容易被当成躺平的借口：不是我不能，是我不必。",
       "en": "The sentence easily becomes an excuse for giving up: it is not that I cannot, but that I do not have to."
     },
     {
-      "time": "04:10",
+      "time": "--:--",
       "zh": "真正的接纳，不是放弃努力，而是努力之后允许自己失败。",
       "en": "Real acceptance is not abandoning effort. It is allowing yourself to fail after you have tried."
     },
     {
-      "time": "06:20",
+      "time": "--:--",
       "zh": "先尽人事，再谈接纳；顺序反了，接纳就变成逃避。",
       "en": "Do what you can first, then talk about acceptance. Reverse the order and acceptance becomes escape."
     }
@@ -489,22 +489,22 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
   ],
   "segments": [
     {
-      "time": "00:00",
+      "time": "--:--",
       "zh": "不可以把‘处不好’全当成个性。关系能力是成年人的基本能力。",
       "en": "Do not treat ‘not getting along’ as pure individuality. Relational skill is a basic adult capacity."
     },
     {
-      "time": "02:00",
+      "time": "--:--",
       "zh": "有些处不好，是自己不肯沟通、不肯让步、不肯理解对方的处境。",
       "en": "Some conflict comes from refusing to communicate, to compromise, or to understand the other person’s situation."
     },
     {
-      "time": "04:10",
+      "time": "--:--",
       "zh": "你可以选择少社交，但不能失去修复关系的能力。",
       "en": "You can choose to socialize less, but you cannot lose the ability to repair relationships."
     },
     {
-      "time": "06:20",
+      "time": "--:--",
       "zh": "自由不是孤立。真正成熟的人，既能离开，也能回来。",
       "en": "Freedom is not isolation. A mature person can leave and can also return."
     }
@@ -600,22 +600,22 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
   ],
   "segments": [
     {
-      "time": "00:00",
+      "time": "--:--",
       "zh": "不必。人可以在犹豫、依赖、迷茫里仍然拥有主体性。",
       "en": "No. A person can be uncertain, dependent, and lost and still have agency."
     },
     {
-      "time": "02:00",
+      "time": "--:--",
       "zh": "要求时时明确，是一种新的绩效：连迷茫都要表现得正确。",
       "en": "Demanding constant clarity is a new performance metric: even confusion must be done correctly."
     },
     {
-      "time": "04:10",
+      "time": "--:--",
       "zh": "主体性也包括允许自己不知道，允许自己改变主意。",
       "en": "Agency also includes allowing yourself not to know and allowing yourself to change your mind."
     },
     {
-      "time": "06:20",
+      "time": "--:--",
       "zh": "真正的自由，不是从不犹豫，而是犹豫之后仍然能选择。",
       "en": "Real freedom is not never hesitating. It is still being able to choose after hesitating."
     }
@@ -711,22 +711,22 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
   ],
   "segments": [
     {
-      "time": "00:00",
+      "time": "--:--",
       "zh": "仪式不是多余。它给活着的人一个可以哭、可以停下来的时刻。",
       "en": "Ritual is not superfluous. It gives the living a moment to cry and to stop."
     },
     {
-      "time": "02:00",
+      "time": "--:--",
       "zh": "葬礼让一段关系有一个公开的结束，也让悲伤有地方安放。",
       "en": "A funeral gives a relationship a public ending and gives grief a place to rest."
     },
     {
-      "time": "04:10",
+      "time": "--:--",
       "zh": "直接去做，可能让悲伤没有出口，让一些人连告别的资格都没有。",
       "en": "Doing it directly may leave grief without an outlet and leave some people without even the right to say goodbye."
     },
     {
-      "time": "06:20",
+      "time": "--:--",
       "zh": "好的告别需要形式承载。形式不是虚伪，是让爱有形状。",
       "en": "A good goodbye needs form to carry it. Form is not hypocrisy; it gives love a shape."
     }
@@ -822,22 +822,22 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
   ],
   "segments": [
     {
-      "time": "00:00",
+      "time": "--:--",
       "zh": "反叛才应是自由之路。和解有时是被要求懂事，是把伤害重新吞回去。",
       "en": "Rebellion is the road to freedom. Reconciliation can be a demand to be sensible, swallowing the harm again."
     },
     {
-      "time": "02:00",
+      "time": "--:--",
       "zh": "对伤害说‘不’，是切断代际循环的第一步。",
       "en": "Saying no to harm is the first step in breaking the cycle across generations."
     },
     {
-      "time": "04:10",
+      "time": "--:--",
       "zh": "不是所有父母都值得和解。有些关系，离开才是边界。",
       "en": "Not all parents deserve reconciliation. In some relationships, leaving is the boundary."
     },
     {
-      "time": "06:20",
+      "time": "--:--",
       "zh": "自由先从不再讨好开始。",
       "en": "Freedom begins with no longer trying to please."
     }
@@ -933,22 +933,22 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
   ],
   "segments": [
     {
-      "time": "00:00",
+      "time": "--:--",
       "zh": "风景才是路上真正属于你的。山顶只是一个点，到了就结束。",
       "en": "The scenery is what truly belongs to you on the way. The summit is only a point; once you arrive, it is over."
     },
     {
-      "time": "02:00",
+      "time": "--:--",
       "zh": "如果只盯着山顶，你会错过同行的人、路边的花，还有自己身体里发生的变化。",
       "en": "If you stare only at the summit, you miss the people walking with you, the flowers by the path, and the changes inside your own body."
     },
     {
-      "time": "04:10",
+      "time": "--:--",
       "zh": "人生不是项目管理。不是所有价值都能被‘到达’衡量。",
       "en": "Life is not project management. Not all value can be measured by arrival."
     },
     {
-      "time": "06:20",
+      "time": "--:--",
       "zh": "过程就是生活，不是通往生活的走廊。",
       "en": "The process is life, not a corridor leading to life."
     }
@@ -1044,22 +1044,22 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
   ],
   "segments": [
     {
-      "time": "00:00",
+      "time": "--:--",
       "zh": "轻易原谅是背叛童年的自己。那个孩子需要有人替她生气。",
       "en": "Forgiving too easily betrays the child you were. That child needs someone to be angry for her."
     },
     {
-      "time": "02:00",
+      "time": "--:--",
       "zh": "原谅不能由旁人催，也不能被‘都过去了’打包。",
       "en": "Forgiveness cannot be rushed by others or packaged as ‘it’s all in the past.’"
     },
     {
-      "time": "04:10",
+      "time": "--:--",
       "zh": "先承认伤害，再谈原谅；顺序反了，原谅就是二次伤害。",
       "en": "Acknowledge the harm first, then talk about forgiveness. Reverse the order and forgiveness becomes a second injury."
     },
     {
-      "time": "06:20",
+      "time": "--:--",
       "zh": "不原谅也可以是诚实。忠于那个受伤的孩子，本身就是一种自由。",
       "en": "Not forgiving can also be honest. Loyalty to the wounded child is itself a kind of freedom."
     }
@@ -1155,22 +1155,22 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
   ],
   "segments": [
     {
-      "time": "00:00",
+      "time": "--:--",
       "zh": "抽象文化容易把一切消解成梗。当什么都变成玩笑，严肃思考就消失了。",
       "en": "Absurdist culture easily dissolves everything into memes. When everything becomes a joke, serious thought disappears."
     },
     {
-      "time": "02:00",
+      "time": "--:--",
       "zh": "它让人获得短暂的轻松，却失去改变现实的语言。",
       "en": "It gives brief relief while taking away the language to change reality."
     },
     {
-      "time": "04:10",
+      "time": "--:--",
       "zh": "玩梗很安全，因为它不要求你负责。",
       "en": "Making memes is safe because it does not ask you to be responsible."
     },
     {
-      "time": "06:20",
+      "time": "--:--",
       "zh": "解药过量就是毒药。我们需要笑，但不能只剩下笑。",
       "en": "An overdose of medicine is poison. We need laughter, but we cannot be left with nothing else."
     }
@@ -1266,22 +1266,22 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
   ],
   "segments": [
     {
-      "time": "00:00",
+      "time": "--:--",
       "zh": "不一定会。人可以保持好奇和反省。",
       "en": "Not necessarily. People can stay curious and self-reflective."
     },
     {
-      "time": "02:00",
+      "time": "--:--",
       "zh": "把变老等于变顽固，是给放弃找借口。",
       "en": "Equating aging with rigidity is an excuse for giving up."
     },
     {
-      "time": "04:10",
+      "time": "--:--",
       "zh": "每一代都有老登，也都有不肯老的人。",
       "en": "Every generation has its old fogeys and its people who refuse to grow rigid."
     },
     {
-      "time": "06:20",
+      "time": "--:--",
       "zh": "选择比年龄重要。你可以变老，但不必变成自己讨厌的人。",
       "en": "Choice matters more than age. You can grow older without becoming someone you hate."
     }
@@ -1377,22 +1377,22 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
   ],
   "segments": [
     {
-      "time": "00:00",
+      "time": "--:--",
       "zh": "搭子是社交降级。把关系切成功能模块，最后没人知道完整的你。",
       "en": "Dazi is a social downgrade. When relationships are cut into functional modules, no one knows the whole you."
     },
     {
-      "time": "02:00",
+      "time": "--:--",
       "zh": "饭搭子听不见你半夜的崩溃，运动搭子也不会陪你去医院。",
       "en": "A meal partner does not hear your midnight breakdown; a workout partner will not go to the hospital with you."
     },
     {
-      "time": "04:10",
+      "time": "--:--",
       "zh": "搭子填补时间，不填补孤独。人需要的是能麻烦彼此的关系。",
       "en": "Dazi fills time, not loneliness. People need relationships where they can trouble each other."
     },
     {
-      "time": "06:20",
+      "time": "--:--",
       "zh": "什么都能搭，最后什么都留不下。",
       "en": "If everything can be a dazi arrangement, nothing remains."
     }
@@ -1488,22 +1488,22 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
   ],
   "segments": [
     {
-      "time": "00:00",
+      "time": "--:--",
       "zh": "接受。痛苦本身不值得歌颂。",
       "en": "Accept. Pain itself is not worthy of praise."
     },
     {
-      "time": "02:00",
+      "time": "--:--",
       "zh": "如果能让抑郁症、丧亲之痛、慢性疼痛消失，为什么不？",
       "en": "If depression, grief, and chronic pain could disappear, why not?"
     },
     {
-      "time": "04:10",
+      "time": "--:--",
       "zh": "消除痛苦不等于消除意义。人可以把力气用来生活，而不是忍耐。",
       "en": "Erasing pain does not erase meaning. People could use their strength to live instead of endure."
     },
     {
-      "time": "06:20",
+      "time": "--:--",
       "zh": "我们不需要用受苦来证明自己活过。",
       "en": "We do not need suffering to prove that we have lived."
     }
@@ -1599,22 +1599,22 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
   ],
   "segments": [
     {
-      "time": "00:00",
+      "time": "--:--",
       "zh": "语言也制造阻碍。词不达意、标签、立场先行，让人以为理解了，其实没有。",
       "en": "Language also creates barriers. Words that miss the point, labels, and pre-set positions make people think they understand when they do not."
     },
     {
-      "time": "02:00",
+      "time": "--:--",
       "zh": "有些感受在语言之外，越解释越远。",
       "en": "Some feelings lie beyond language; the more you explain, the farther away they get."
     },
     {
-      "time": "04:10",
+      "time": "--:--",
       "zh": "标签最方便，也最暴力。它把一个人压缩成一个词。",
       "en": "Labels are convenient and violent. They compress a person into one word."
     },
     {
-      "time": "06:20",
+      "time": "--:--",
       "zh": "沉默、陪伴、一个拥抱，有时比语言更接近理解。",
       "en": "Silence, company, an embrace—sometimes these come closer to understanding than words."
     }
@@ -1710,22 +1710,22 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
   ],
   "segments": [
     {
-      "time": "00:00",
+      "time": "--:--",
       "zh": "焦虑不是动力，恐惧才是。焦虑让人反复想，却不行动。",
       "en": "Anxiety is not motivation; fear is. Anxiety makes people ruminate without acting."
     },
     {
-      "time": "02:00",
+      "time": "--:--",
       "zh": "长期焦虑消耗判断力、睡眠和身体，最后连简单的事都做不好。",
       "en": "Chronic anxiety drains judgment, sleep, and the body until even simple things become hard."
     },
     {
-      "time": "04:10",
+      "time": "--:--",
       "zh": "真正的动力来自好奇、目标和意义感，不是‘我不够好’的恐慌。",
       "en": "Real motivation comes from curiosity, goals, and meaning—not the panic of ‘I am not enough.’"
     },
     {
-      "time": "06:20",
+      "time": "--:--",
       "zh": "把焦虑当动力，会让身体替你付账。",
       "en": "Treating anxiety as fuel makes your body pay the bill."
     }
@@ -1822,22 +1822,22 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
   ],
   "segments": [
     {
-      "time": "00:00",
+      "time": "--:--",
       "zh": "是陷阱。这句话只展示享受，不展示代价。",
       "en": "It is a trap. The sentence shows the enjoyment but not the cost."
     },
     {
-      "time": "02:00",
+      "time": "--:--",
       "zh": "勇敢的人也可能先受伤，先被骗，先承担不起的后果。",
       "en": "The brave may also get hurt first, be deceived first, and bear consequences they cannot afford."
     },
     {
-      "time": "04:10",
+      "time": "--:--",
       "zh": "把结构问题说成勇气问题，会责怪那些不敢的人。",
       "en": "Framing structural problems as courage problems blames those who cannot afford to be brave."
     },
     {
-      "time": "06:20",
+      "time": "--:--",
       "zh": "先看清风险，再谈勇敢；不看代价的勇敢，是别人替你买单。",
       "en": "See the risk first, then talk about courage. Courage that ignores cost makes someone else pay."
     }
@@ -1933,22 +1933,22 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
   ],
   "segments": [
     {
-      "time": "00:00",
+      "time": "--:--",
       "zh": "不是。向内求容易把结构问题个人化。",
       "en": "No. Looking inward easily turns structural problems into personal ones."
     },
     {
-      "time": "02:00",
+      "time": "--:--",
       "zh": "有些痛苦来自环境：过劳、贫困、歧视、没有支持，不是心态不够好。",
       "en": "Some pain comes from the environment: overwork, poverty, discrimination, lack of support—not from a bad attitude."
     },
     {
-      "time": "04:10",
+      "time": "--:--",
       "zh": "只向内看，会让人自责：是不是我不够努力、不够想开。",
       "en": "Looking only inward makes people blame themselves: am I not trying hard enough, not thinking positively enough?"
     },
     {
-      "time": "06:20",
+      "time": "--:--",
       "zh": "治愈需要关系、资源和行动，不是一个人的内耗。",
       "en": "Healing needs relationships, resources, and action, not one person’s inner churn."
     }
@@ -2044,22 +2044,22 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
   ],
   "segments": [
     {
-      "time": "00:00",
+      "time": "--:--",
       "zh": "是逃避。把一切转成‘爱自己’，可能回避了与他人的冲突和责任。",
       "en": "It is escape. Turning everything into ‘love yourself’ can avoid conflict and responsibility toward others."
     },
     {
-      "time": "02:00",
+      "time": "--:--",
       "zh": "真正的自爱包括面对问题，而不是把问题包装成‘我需要空间’。",
       "en": "Real self-love includes facing problems, not packaging them as ‘I need space.’"
     },
     {
-      "time": "04:10",
+      "time": "--:--",
       "zh": "有些关系需要修复，有些错误需要道歉，不能都用自爱结案。",
       "en": "Some relationships need repair; some mistakes need apology. Self-love cannot close every case."
     },
     {
-      "time": "06:20",
+      "time": "--:--",
       "zh": "别把退缩包装成自爱。",
       "en": "Do not package withdrawal as self-love."
     }
@@ -2155,22 +2155,22 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
   ],
   "segments": [
     {
-      "time": "00:00",
+      "time": "--:--",
       "zh": "断亲是逃避。离开很容易，修复很难。",
       "en": "Cutting off family is escape. Leaving is easy; repair is hard."
     },
     {
-      "time": "02:00",
+      "time": "--:--",
       "zh": "把结构问题全推给家庭，会失去理解，也会失去改变的可能。",
       "en": "Pushing every structural problem onto family loses understanding and the possibility of change."
     },
     {
-      "time": "04:10",
+      "time": "--:--",
       "zh": "断亲之后，孤独还是要自己面对；切断关系不等于解决自己。",
       "en": "After cutting off, you still face loneliness alone. Severing a relationship is not solving yourself."
     },
     {
-      "time": "06:20",
+      "time": "--:--",
       "zh": "清醒不是一走了之，是知道什么时候该走、什么时候还能谈。",
       "en": "Clarity is not walking away. It is knowing when to leave and when there is still something to talk about."
     }
@@ -2266,22 +2266,22 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
   ],
   "segments": [
     {
-      "time": "00:00",
+      "time": "--:--",
       "zh": "上桌。掀桌很爽，但往往只留下废墟。",
       "en": "Take a seat. Flipping the table feels great, but often leaves only ruins."
     },
     {
-      "time": "02:00",
+      "time": "--:--",
       "zh": "改变规则需要在桌上拿到权力，在外面喊得再响，也进不了决议。",
       "en": "Changing rules requires power at the table. Shouting outside, however loud, does not enter the resolution."
     },
     {
-      "time": "04:10",
+      "time": "--:--",
       "zh": "先上桌，再谈掀桌；你得先有位置，才知道桌子怎么造。",
       "en": "Take a seat first, then talk about flipping it. You need a position before you know how the table is built."
     },
     {
-      "time": "06:20",
+      "time": "--:--",
       "zh": "真正的反抗是建设，不是破坏。",
       "en": "Real resistance is construction, not destruction."
     }
@@ -2377,22 +2377,22 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
   ],
   "segments": [
     {
-      "time": "00:00",
+      "time": "--:--",
       "zh": "不是。真爱不是心跳，是长期选择。",
       "en": "No. True love is not a heartbeat; it is a long-term choice."
     },
     {
-      "time": "02:00",
+      "time": "--:--",
       "zh": "瞬间只是心动，心动会发生在很多人身上。",
       "en": "A moment is only attraction, and attraction can happen with many people."
     },
     {
-      "time": "04:10",
+      "time": "--:--",
       "zh": "把真爱当瞬间，会让人不断追逐新鲜，一平淡就以为不爱了。",
       "en": "Treating true love as a moment makes people chase novelty and assume love is gone when things become ordinary."
     },
     {
-      "time": "06:20",
+      "time": "--:--",
       "zh": "爱是重复、耐心和承担，是在没有感觉的时候仍然选择留下。",
       "en": "Love is repetition, patience, and responsibility: choosing to stay even when the feeling is absent."
     }
@@ -2488,22 +2488,22 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
   ],
   "segments": [
     {
-      "time": "00:00",
+      "time": "--:--",
       "zh": "不是。过度稳定会变成封闭。",
       "en": "No. Excessive stability becomes closure."
     },
     {
-      "time": "02:00",
+      "time": "--:--",
       "zh": "人需要被影响、被改变，需要在关系里流动。",
       "en": "People need to be influenced, changed, and to flow within relationships."
     },
     {
-      "time": "04:10",
+      "time": "--:--",
       "zh": "真正的强大不是不动，是能流动：该硬时硬，该软时软。",
       "en": "Real strength is not being unmoved; it is being able to flow: hard when needed, soft when needed."
     },
     {
-      "time": "06:20",
+      "time": "--:--",
       "zh": "铠甲太重，会压住感受。一个从不受伤的人，可能也从不真正靠近别人。",
       "en": "Armor that is too heavy suppresses feeling. Someone who is never hurt may never truly get close to anyone."
     }
@@ -2599,22 +2599,22 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
   ],
   "segments": [
     {
-      "time": "00:00",
+      "time": "--:--",
       "zh": "重启。有些时候就是需要重启。",
       "en": "Restart. Sometimes a restart is exactly what is needed."
     },
     {
-      "time": "02:00",
+      "time": "--:--",
       "zh": "在错误的结构里微调，只是延长痛苦。",
       "en": "Tinkering inside a wrong structure only prolongs pain."
     },
     {
-      "time": "04:10",
+      "time": "--:--",
       "zh": "重启需要勇气，也需要承认：这条路不适合我。",
       "en": "Restarting takes courage and the admission: this path is not for me."
     },
     {
-      "time": "06:20",
+      "time": "--:--",
       "zh": "不是所有坚持都值得。有时候，离开才是对的选择。",
       "en": "Not all persistence is worthwhile. Sometimes leaving is the right choice."
     }
@@ -2710,22 +2710,22 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
   ],
   "segments": [
     {
-      "time": "00:00",
+      "time": "--:--",
       "zh": "不是表演。松弛是能力，是知道自己要什么，也知道什么可以不要。",
       "en": "No. Relaxation is a capacity: knowing what you want and what you can let go."
     },
     {
-      "time": "02:00",
+      "time": "--:--",
       "zh": "有人分享松弛，只是在记录生活，不必因为别人不紧绷就怀疑。",
       "en": "When people share relaxation, they may simply be recording life. You do not have to suspect them just because they are not tense."
     },
     {
-      "time": "04:10",
+      "time": "--:--",
       "zh": "真正的松弛允许自己不松弛。它不是永远云淡风轻，而是能接住自己的狼狈。",
       "en": "Real relaxation allows you not to be relaxed. It is not permanent calm; it is being able to hold your own mess."
     },
     {
-      "time": "06:20",
+      "time": "--:--",
       "zh": "把松弛一律说成表演，是对别人努力的另一种不信任。",
       "en": "Calling all relaxation performance is another kind of distrust toward other people’s effort."
     }
@@ -2821,22 +2821,22 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
   ],
   "segments": [
     {
-      "time": "00:00",
+      "time": "--:--",
       "zh": "不需要。真正的朋友不需要时时维护。",
       "en": "No. True friends do not need constant maintenance."
     },
     {
-      "time": "02:00",
+      "time": "--:--",
       "zh": "靠刻意维持的关系太累，最后变成任务清单。",
       "en": "Relationships held together by deliberate effort become exhausting and turn into task lists."
     },
     {
-      "time": "04:10",
+      "time": "--:--",
       "zh": "成年人的友情是各自忙、彼此在。",
       "en": "Adult friendship is each person being busy, but both still being there."
     },
     {
-      "time": "06:20",
+      "time": "--:--",
       "zh": "留白也是信任。不用每天说话，也知道对方不会走。",
       "en": "Space is also trust. You do not need to talk every day to know they will not leave."
     }
@@ -2932,22 +2932,22 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
   ],
   "segments": [
     {
-      "time": "00:00",
+      "time": "--:--",
       "zh": "天赋。有人天生精力好、情绪稳、恢复快。",
       "en": "Gift. Some people are born with more energy, steadier moods, and faster recovery."
     },
     {
-      "time": "02:00",
+      "time": "--:--",
       "zh": "承认差异，才不会苛责自己。",
       "en": "Acknowledging difference keeps you from being cruel to yourself."
     },
     {
-      "time": "04:10",
+      "time": "--:--",
       "zh": "自律也有上限。用同样的方法，不同的人会得到完全不同的结果。",
       "en": "Discipline has limits. The same method produces completely different results in different people."
     },
     {
-      "time": "06:20",
+      "time": "--:--",
       "zh": "找到自己的节奏，比模仿高能量更重要。",
       "en": "Finding your own rhythm matters more than imitating high energy."
     }
@@ -3043,22 +3043,22 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
   ],
   "segments": [
     {
-      "time": "00:00",
+      "time": "--:--",
       "zh": "不是。情绪稳定是能力，不是压迫。",
       "en": "No. Emotional stability is a skill, not oppression."
     },
     {
-      "time": "02:00",
+      "time": "--:--",
       "zh": "稳定不是压抑，是知道怎么处理情绪，不让它伤害自己和别人。",
       "en": "Stability is not suppression; it is knowing how to handle emotion without hurting yourself or others."
     },
     {
-      "time": "04:10",
+      "time": "--:--",
       "zh": "在关系里，稳定能减少伤害。",
       "en": "In relationships, stability reduces harm."
     },
     {
-      "time": "06:20",
+      "time": "--:--",
       "zh": "要求稳定，也可以是一种善意：我希望我们都能好好说话。",
       "en": "Asking for stability can be kindness: I hope we can both speak to each other well."
     }
@@ -3154,22 +3154,22 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
   ],
   "segments": [
     {
-      "time": "00:00",
+      "time": "--:--",
       "zh": "不是。只爱自己，会变成封闭。",
       "en": "No. Loving only yourself becomes closure."
     },
     {
-      "time": "02:00",
+      "time": "--:--",
       "zh": "浪漫来自与他人的连接：被看见、被误解、再被理解。",
       "en": "Romance comes from connection with others: being seen, misunderstood, and understood again."
     },
     {
-      "time": "04:10",
+      "time": "--:--",
       "zh": "爱自己很重要，但不是终点。",
       "en": "Loving yourself matters, but it is not the destination."
     },
     {
-      "time": "06:20",
+      "time": "--:--",
       "zh": "真正的浪漫，是爱自己之后还能爱别人。",
       "en": "True romance is loving others after loving yourself."
     }

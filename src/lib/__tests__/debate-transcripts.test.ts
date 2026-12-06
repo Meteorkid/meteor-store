@@ -68,7 +68,7 @@ describe('辩论双语文稿库', () => {
   it('每段都有时间码与两种语言，且英文不是中文的复制', () => {
     for (const entry of debateTranscripts) {
       for (const segment of entry.segments) {
-        expect(segment.time).toMatch(/^\d{2}:\d{2}$/);
+        expect(segment.time).toMatch(/^(\d{2}:\d{2}|--:--)$/);
         expect(segment.zh.trim().length).toBeGreaterThan(4);
         expect(segment.en.trim().length).toBeGreaterThan(8);
         expect(segment.en).not.toBe(segment.zh);

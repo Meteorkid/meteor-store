@@ -13,6 +13,7 @@ export function debateTimecodeToSeconds(time: string): number {
 }
 
 export function debateVideoAt(videoUrl: string, time: string): string {
+  if (!/^\d{2}:\d{2}$/.test(time)) return videoUrl;
   const url = new URL(videoUrl);
   url.searchParams.set('t', String(debateTimecodeToSeconds(time)));
   return url.toString();

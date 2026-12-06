@@ -18,7 +18,7 @@ const LocalizedTextSchema = z.object({
 
 export const DebateSegmentSchema = z.object({
   /** 该段起始时间码，mm:ss；只标段首，不假装精确到每一句 */
-  time: z.string().trim().regex(/^\d{2}:\d{2}$/),
+  time: z.string().trim().regex(/^(\d{2}:\d{2}|--:--)$/),
   zh: z.string().trim().min(1).max(3000),
   en: z.string().trim().min(1).max(5000),
 }).strict();

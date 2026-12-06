@@ -51,32 +51,32 @@ export const worldCupFinal2026: DebateTranscript = {
   tags: ['辩论', '华语辩论世界杯', '双语', '2026', '成长'],
   segments: [
     {
-      time: '03:00',
+      time: '--:--',
       zh: '证明自己不是给人生增加一道外部的考题，而是为自我认知提供证据。',
       en: 'Proving yourself does not add another external exam to life; it provides evidence for self-knowledge.',
     },
     {
-      time: '08:00',
+      time: '--:--',
       zh: '往往是那些已经证明了自己的人，才能享受纯粹的热爱。',
       en: 'It is often those who have already proved themselves who can enjoy a purer love.',
     },
     {
-      time: '27:00',
+      time: '--:--',
       zh: '反方主张：证明和热爱相冲突，因此不需要证明自己。',
       en: 'The negative argued that proof and love conflict, and therefore one need not prove oneself.',
     },
     {
-      time: '38:00',
+      time: '--:--',
       zh: '生，亦我所欲也；义，亦我所欲也。冲突并不代表我不需要，反而恰恰是我的需要。',
       en: 'I want life, and I also want righteousness. That they conflict does not mean I do not need both; it is precisely that I need both.',
     },
     {
-      time: '49:00',
+      time: '--:--',
       zh: '不要怕成为一个“俗人”，不要怕成为一个跟世界贴得更近的人。',
       en: 'Do not be afraid of becoming a “mundane person,” of becoming someone closer to the world.',
     },
     {
-      time: '52:00',
+      time: '--:--',
       zh: '构成“我”的，从来不是虚无，而是一步一个脚印。构成“我”的，是我的人生、我的国家、我的梦想以及我的一切。',
       en: 'What constitutes “me” is never nothingness but one step after another. What constitutes “me” is my life, my country, my dreams, and everything that is mine.',
     },
