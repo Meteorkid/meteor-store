@@ -9,7 +9,7 @@ export const AdmissionsProfileSchema = z.object({
   institution: z.string().trim().max(160).default(''),
   degreeField: z.string().trim().max(160).default(''),
   gpa: z.number().min(0).max(100).nullable().default(null),
-  gpaScale: z.union([z.literal(4), z.literal(5), z.literal(100)]).nullable().default(null),
+  gpaScale: z.union([z.literal(4), z.literal(5), z.literal(7), z.literal(100)]).nullable().default(null),
   englishTest: z.enum(['ielts', 'toefl', 'pte', 'duolingo', 'none', '']).default(''),
   englishScore: z.number().min(0).max(200).nullable().default(null),
   englishValidUntil: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().default(null),
@@ -32,7 +32,7 @@ export type AdmissionsEnglishRequirement = z.infer<typeof AdmissionsEnglishRequi
 
 export const AdmissionsRequirementsSchema = z.object({
   minimumGpa: z.number().min(0).max(100).nullable().default(null),
-  gpaScale: z.union([z.literal(4), z.literal(5), z.literal(100)]).nullable().default(null),
+  gpaScale: z.union([z.literal(4), z.literal(5), z.literal(7), z.literal(100)]).nullable().default(null),
   english: z.array(AdmissionsEnglishRequirementSchema).max(8).default([]),
   requiredBackground: z.array(z.string().trim().min(1).max(120)).max(12).default([]),
   prerequisites: z.array(z.string().trim().min(1).max(180)).max(12).default([]),

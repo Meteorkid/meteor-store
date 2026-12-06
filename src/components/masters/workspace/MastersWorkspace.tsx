@@ -250,7 +250,7 @@ export default function MastersWorkspace({
           />}
           {tab === 'fit' && <FitPanel profile={workspace.profile} entries={entries} now={now} copy={copy} locale={locale} onSave={saveProfile} onGoShortlist={() => goTab('shortlist')} />}
           {tab === 'plan' && <PlanPanel entries={entries} tasks={workspace.tasks} copy={copy} locale={locale} now={now} onGenerate={generatePlan} onSaveTask={saveTask} onDeleteTask={deleteTask} />}
-          {tab === 'supervisors' && <SupervisorPanel kind={kind} supervisors={supervisors} contacts={workspace.supervisorContacts} entries={entries} copy={copy} locale={locale} onContact={contactSupervisor} />}
+          {tab === 'supervisors' && <SupervisorPanel kind={kind} supervisors={supervisors} contacts={workspace.supervisorContacts} entries={entries} copy={copy} locale={locale} phdSupervisorsHref={`/${locale}/phd/workspace?year=${year}&tab=supervisors`} onContact={contactSupervisor} />}
           {tab === 'applications' && <ApplicationsPanel entries={entries} programmes={programmes} applications={workspace.applications} copy={copy} locale={locale} onSave={saveApplication} onDelete={deleteApplication} />}
         </>}
     </main>

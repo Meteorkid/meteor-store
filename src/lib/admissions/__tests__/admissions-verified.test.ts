@@ -1,0 +1,57 @@
+import { describe, expect, it } from 'vitest';
+import { AdmissionsProgrammeSchema, AdmissionsSupervisorSchema } from '@/lib/admissions/workspace-types';
+import { programmeKeyFor } from '@/lib/admissions/programme';
+import {
+  VERIFIED_ADMISSIONS_ON,
+  verifiedAdmissionsProgrammes,
+  verifiedAdmissionsSupervisors,
+} from '@/data/admissions-verified';
+
+describe('verified admissions content', () => {
+  it('keeps the current published-round coverage explicit', () => {
+    expect(verifiedAdmissionsProgrammes).toHaveLength(9);
+    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(5);
+    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(4);
+    expect(verifiedAdmissionsSupervisors).toHaveLength(20);
+    expect(new Set(verifiedAdmissionsSupervisors.map(item => item.university))).toEqual(new Set([
+      '香港大学',
+      'Singapore Management University',
+      '澳门科技大学',
+      'Griffith University',
+    ]));
+  });
+
+  it('parses every row and keeps programme keys aligned with the merge key', () => {
+    for (const row of verifiedAdmissionsProgrammes) {
+      const parsed = AdmissionsProgrammeSchema.parse(row);
+      expect(parsed.key).toBe(programmeKeyFor(parsed.region, parsed.university, parsed.programme, parsed.studyType));
+      expect(parsed.verifiedOn).toBe(VERIFIED_ADMISSIONS_ON);
+      expect(parsed.isDemo).toBe(false);
+      expect(parsed.requirements.isDemo).toBe(false);
+      expect(parsed.requirements.sourceUrl.startsWith('https://')).toBe(true);
+      expect(parsed.requirements.sourceNote.length).toBeGreaterThan(10);
+      expect(parsed.officialUrl.startsWith('https://')).toBe(true);
+    }
+    expect(new Set(verifiedAdmissionsProgrammes.map(item => item.key)).size).toBe(verifiedAdmissionsProgrammes.length);
+  });
+
+  it('links every supervisor to a known programme and keeps provenance', () => {
+    const programmeKeys = new Set(verifiedAdmissionsProgrammes.map(item => item.key));
+    for (const row of verifiedAdmissionsSupervisors) {
+      const parsed = AdmissionsSupervisorSchema.parse(row);
+      expect(parsed.isDemo).toBe(false);
+      expect(parsed.status).toBe('published');
+      expect(parsed.verifiedOn).toBe(VERIFIED_ADMISSIONS_ON);
+      expect(parsed.officialUrl.startsWith('https://')).toBe(true);
+      expect(parsed.programmeKey && programmeKeys.has(parsed.programmeKey)).toBe(true);
+      expect(parsed.contactNote.length).toBeGreaterThan(8);
+    }
+    expect(new Set(verifiedAdmissionsSupervisors.map(item => item.id)).size).toBe(verifiedAdmissionsSupervisors.length);
+  });
+
+  it('does not ship demo wording in production content', () => {
+    const serialized = JSON.stringify({ verifiedAdmissionsProgrammes, verifiedAdmissionsSupervisors });
+    expect(serialized).not.toContain('演示');
+    expect(serialized).not.toContain('示例导师');
+  });
+});

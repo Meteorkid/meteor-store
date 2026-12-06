@@ -1,0 +1,57 @@
+/**
+ * 写入官网核验后的申请要求与导师数据。
+ *
+ * 只覆盖当前已发布轮次对应的项目；先清掉本地演示数据，再 upsert 正式内容。
+ * 运行前先确认每条 officialUrl / sourceUrl 仍可访问，且 requirements.sourceNote 已更新。
+ */
+import { eq } from 'drizzle-orm';
+import { db } from '@/lib/db';
+import { admissionsProgrammes, admissionsSupervisors } from '@/lib/db/schema';
+import { AdmissionsProgrammeSchema, AdmissionsSupervisorSchema } from '@/lib/admissions/workspace-types';
+import { buildProgrammeCards } from '@/lib/admissions/programme';
+import { listMastersRounds } from '@/lib/masters/service';
+import { listPhdRounds } from '@/lib/phd/service';
+import { verifiedAdmissionsProgrammes, verifiedAdmissionsSupervisors } from '@/data/admissions-verified';
+
+const now = new Date().toISOString();
+
+async function main() {
+  const programmes = verifiedAdmissionsProgrammes.map(row => AdmissionsProgrammeSchema.parse(row));
+  const supervisors = verifiedAdmissionsSupervisors.map(row => AdmissionsSupervisorSchema.parse(row));
+
+  const [mastersRounds, phdRounds2027, phdRounds2028] = await Promise.all([
+    listMastersRounds(2027),
+    listPhdRounds(2027),
+    listPhdRounds(2028),
+  ]);
+  const cards = [
+    ...buildProgrammeCards(mastersRounds, [], 'masters', new Date(now)),
+    ...buildProgrammeCards([...phdRounds2027, ...phdRounds2028], [], 'phd', new Date(now)),
+  ];
+  const liveKeys = new Set(cards.map(card => card.key));
+  const stale = programmes.filter(programme => !liveKeys.has(programme.key));
+  if (stale.length) {
+    throw new Error(`以下项目不在已发布轮次中，先核对 programmeKey：${stale.map(item => `${item.university} / ${item.programme} (${item.key})`).join('; ')}`);
+  }
+
+  await db.delete(admissionsProgrammes).where(eq(admissionsProgrammes.isDemo, true));
+  await db.delete(admissionsSupervisors).where(eq(admissionsSupervisors.isDemo, true));
+
+  for (const programme of programmes) {
+    await db.insert(admissionsProgrammes)
+      .values({ ...programme, createdAt: now, updatedAt: now })
+      .onConflictDoUpdate({ target: admissionsProgrammes.key, set: { ...programme, updatedAt: now } });
+  }
+  for (const supervisor of supervisors) {
+    await db.insert(admissionsSupervisors)
+      .values({ ...supervisor, createdAt: now, updatedAt: now })
+      .onConflictDoUpdate({ target: admissionsSupervisors.id, set: { ...supervisor, updatedAt: now } });
+  }
+
+  console.log(`admissions verified: ${programmes.length} programmes, ${supervisors.length} supervisors`);
+}
+
+main().catch(error => {
+  console.error(error);
+  process.exit(1);
+});

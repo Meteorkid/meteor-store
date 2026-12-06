@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import type { AdmissionsSupervisor, AdmissionsSupervisorContact, AdmissionsSupervisorContactStatus } from '@/lib/admissions/workspace-types';
 import { mastersRegions } from '@/lib/masters/types';
 import type { ShortlistEntry } from './ShortlistPanel';
-import { Badge, EmptyState, SectionHeading, inputClass, regionName, buttonClass, programmeName } from './ui';
+import { Badge, EmptyState, SectionHeading, inputClass, regionName, buttonClass, primaryButtonClass, programmeName } from './ui';
 import type { WorkspaceCopy } from './text';
 
 interface Props {
@@ -14,6 +14,7 @@ interface Props {
   entries: ShortlistEntry[];
   copy: WorkspaceCopy;
   locale: 'zh' | 'en';
+  phdSupervisorsHref?: string;
   onContact: (supervisorId: string, status: AdmissionsSupervisorContactStatus, note: string) => Promise<void>;
 }
 
@@ -80,7 +81,7 @@ function SupervisorCard({ supervisor, contact, copy, locale, onContact }: {
   </article>;
 }
 
-export default function SupervisorPanel({ kind, supervisors, contacts, entries, copy, locale, onContact }: Props) {
+export default function SupervisorPanel({ kind, supervisors, contacts, entries, copy, locale, phdSupervisorsHref, onContact }: Props) {
   const [query, setQuery] = useState('');
   const [region, setRegion] = useState('');
   const [university, setUniversity] = useState('');
@@ -131,7 +132,13 @@ export default function SupervisorPanel({ kind, supervisors, contacts, entries, 
 
     <p className="t-footnote text-white/45" role="status">{copy.supervisors.count.replace('{count}', String(filtered.length))}</p>
     {!filtered.length
-      ? <EmptyState title={copy.supervisors.noSupervisors} hint={copy.supervisors.noSupervisorsHint} />
+      ? <EmptyState
+        title={kind === 'masters' && !supervisors.length ? copy.supervisors.mastersNoSupervisors : copy.supervisors.noSupervisors}
+        hint={kind === 'masters' && !supervisors.length ? copy.supervisors.mastersNoSupervisorsHint : copy.supervisors.noSupervisorsHint}
+        action={kind === 'masters' && !supervisors.length && phdSupervisorsHref
+          ? <a href={phdSupervisorsHref} className={primaryButtonClass}>{copy.supervisors.openPhdSupervisors} ↗</a>
+          : undefined}
+      />
       : <div className="grid gap-3 lg:grid-cols-2">
         {filtered.map(supervisor => <SupervisorCard key={supervisor.id} supervisor={supervisor} contact={contactBySupervisor.get(supervisor.id)} copy={copy} locale={locale} onContact={onContact} />)}
       </div>}

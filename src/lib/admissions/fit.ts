@@ -25,23 +25,66 @@ function hasValue(value: unknown): boolean {
   return value !== null && value !== undefined && String(value).trim() !== '';
 }
 
+const FIELD_ALIASES: Array<[string, string[]]> = [
+  ['计算机', ['computer', 'computing', 'computer science']],
+  ['计算机科学', ['computer science', 'computing', 'computer']],
+  ['计算机工程', ['computer engineering']],
+  ['软件工程', ['software engineering']],
+  ['信息安全', ['information security', 'cybersecurity']],
+  ['网络空间安全', ['cybersecurity', 'information security']],
+  ['人工智能', ['artificial intelligence', 'ai']],
+  ['数据科学', ['data science']],
+  ['金融科技', ['financial technology', 'fintech']],
+  ['金融', ['finance']],
+  ['会计', ['accounting']],
+  ['统计', ['statistics']],
+  ['数学', ['mathematics']],
+  ['电子工程', ['electronic engineering']],
+  ['通信工程', ['telecommunications', 'communication engineering']],
+  ['信息系统', ['information systems']],
+  ['商科', ['business']],
+  ['经济学', ['economics']],
+];
+
+const FIELD_SYNONYMS = new Map<string, string[]>();
+for (const [canonical, aliases] of FIELD_ALIASES) {
+  const all = [canonical, ...aliases];
+  for (const term of all) FIELD_SYNONYMS.set(term.toLowerCase(), all);
+}
+
+function normalizeText(value: string): string {
+  return value.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]+/g, ' ').trim();
+}
+
 function backgroundTokens(value: string): string[] {
-  return value
+  const tokens = value
     .replace(/[，。；、/|（）()]/g, ' ')
-    .split(/\s+/)
-    .map(token => token.replace(/相关|专业|背景|本科|学位|或同等|优先/g, '').trim())
+    .split(/[\s或]+/)
+    .map(token => token.replace(/相关|专业|背景|本科|学位|或同等|优先|荣誉|学士|硕士|学科/g, '').trim())
     .filter(token => token.length >= 2);
+  const expanded = new Set<string>();
+  for (const token of tokens) {
+    expanded.add(token);
+    for (const alias of FIELD_SYNONYMS.get(token.toLowerCase()) ?? []) expanded.add(alias);
+  }
+  return [...expanded];
+}
+
+function tokenMatches(haystack: string, token: string): boolean {
+  const normalized = normalizeText(token);
+  if (!normalized) return false;
+  if (/[\u4e00-\u9fff]/.test(normalized)) return haystack.includes(normalized);
+  const escaped = normalized.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(^| )${escaped}( |$)`).test(haystack);
 }
 
 function backgroundMatches(profile: AdmissionsProfile, required: string[]): boolean | null {
   if (!required.length) return null;
-  const haystack = [profile.degreeField, profile.completedCoursework, profile.researchInterests, profile.workExperience]
-    .join(' ')
-    .toLowerCase();
+  const haystack = normalizeText([profile.degreeField, profile.completedCoursework, profile.researchInterests, profile.workExperience].join(' '));
   if (!haystack.trim()) return null;
   return required.some(item => {
     const tokens = backgroundTokens(item);
-    return tokens.length === 0 ? haystack.includes(item.toLowerCase()) : tokens.some(token => haystack.includes(token.toLowerCase()));
+    return tokens.length === 0 ? haystack.includes(normalizeText(item)) : tokens.some(token => tokenMatches(haystack, token));
   });
 }
 
@@ -133,8 +176,8 @@ export function evaluateFit(profile: AdmissionsProfile | null, programme: Admiss
   }
 
   if (requirements.prerequisites.length) {
-    const haystack = `${profile.completedCoursework} ${profile.degreeField}`.toLowerCase();
-    const covered = requirements.prerequisites.filter(item => backgroundTokens(item).some(token => haystack.includes(token.toLowerCase())));
+    const haystack = normalizeText(`${profile.completedCoursework} ${profile.degreeField}`);
+    const covered = requirements.prerequisites.filter(item => backgroundTokens(item).some(token => tokenMatches(haystack, token)));
     checks.push({
       key: 'prerequisites',
       status: covered.length === requirements.prerequisites.length ? 'meets' : 'unknown',

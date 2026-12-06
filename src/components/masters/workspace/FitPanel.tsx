@@ -64,7 +64,7 @@ function toForm(profile: AdmissionsProfile | null): FormState {
 
 function toProfile(form: FormState): AdmissionsProfile {
   const numberOrNull = (value: string) => value.trim() === '' ? null : Number(value);
-  const scale = form.gpaScale === '4' ? 4 : form.gpaScale === '5' ? 5 : form.gpaScale === '100' ? 100 : null;
+  const scale = form.gpaScale === '4' ? 4 : form.gpaScale === '5' ? 5 : form.gpaScale === '7' ? 7 : form.gpaScale === '100' ? 100 : null;
   return {
     degreeLevel: form.degreeLevel,
     institution: form.institution.trim(),
@@ -155,6 +155,7 @@ export default function FitPanel({ profile, entries, now, copy, locale, onSave, 
                 <option value="">{copy.fit.fields.gpaScale}</option>
                 <option value="4">4.0</option>
                 <option value="5">5.0</option>
+                <option value="7">7.0</option>
                 <option value="100">100</option>
               </select>
             </div>

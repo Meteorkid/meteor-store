@@ -81,3 +81,57 @@ describe('硬性要求匹配', () => {
     expect(evaluateFit(profile, noRequirements).checks[0].note).toBe('requirements-missing');
   });
 });
+
+describe('学科背景的双语与边界匹配', () => {
+  const base = programme({
+    requirements: {
+      minimumGpa: null, gpaScale: null, english: [], requiredBackground: ['计算机科学或软件工程学士学位'],
+      prerequisites: [], experience: '', portfolio: '', other: [],
+      sourceUrl: 'https://example.edu/admissions', sourceNote: '', verifiedOn: '2026-12-06', isDemo: false,
+    },
+  });
+
+  it('英文 Computer Science 能匹配中文“计算机科学”要求', () => {
+    const result = evaluateFit({ ...profile, degreeField: 'Computer Science' }, base);
+    expect(result.checks.find(check => check.key === 'background')?.status).toBe('meets');
+  });
+
+  it('中文“计算机科学”能匹配英文 Computer Science 要求', () => {
+    const englishRequirement = programme({
+      requirements: {
+        minimumGpa: null, gpaScale: null, english: [], requiredBackground: ['Computer Science'],
+        prerequisites: [], experience: '', portfolio: '', other: [],
+        sourceUrl: 'https://example.edu/admissions', sourceNote: '', verifiedOn: '2026-12-06', isDemo: false,
+      },
+    });
+    const result = evaluateFit({ ...profile, degreeField: '计算机科学' }, englishRequirement);
+    expect(result.checks.find(check => check.key === 'background')?.status).toBe('meets');
+  });
+
+  it('短词 IT 不会误命中 Probability 等单词内部', () => {
+    const itRequirement = programme({
+      requirements: {
+        minimumGpa: null, gpaScale: null, english: [], requiredBackground: ['IT 行业经验'],
+        prerequisites: [], experience: '', portfolio: '', other: [],
+        sourceUrl: 'https://example.edu/admissions', sourceNote: '', verifiedOn: '2026-12-06', isDemo: false,
+      },
+    });
+    const result = evaluateFit({ ...profile, degreeField: 'Probability', completedCoursework: 'Probability and Statistics' }, itRequirement);
+    expect(result.checks.find(check => check.key === 'background')?.status).toBe('gap');
+  });
+});
+
+describe('7 分制 GPA', () => {
+  it('同一 7 分制下可以比较并给出 meets / gap', () => {
+    const seven = programme({
+      requirements: {
+        minimumGpa: 5, gpaScale: 7, english: [], requiredBackground: [], prerequisites: [],
+        experience: '', portfolio: '', other: [], sourceUrl: 'https://example.edu/admissions',
+        sourceNote: '', verifiedOn: '2026-12-06', isDemo: false,
+      },
+    });
+    expect(evaluateFit({ ...profile, gpa: 5.2, gpaScale: 7 }, seven).checks.find(check => check.key === 'gpa')?.status).toBe('meets');
+    expect(evaluateFit({ ...profile, gpa: 4.8, gpaScale: 7 }, seven).checks.find(check => check.key === 'gpa')?.status).toBe('gap');
+    expect(evaluateFit({ ...profile, gpa: 3.4, gpaScale: 4 }, seven).checks.find(check => check.key === 'gpa')?.status).toBe('unknown');
+  });
+});
