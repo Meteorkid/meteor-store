@@ -9,10 +9,10 @@ import {
 
 describe('verified admissions content', () => {
   it('keeps verified programme and supervisor coverage explicit', () => {
-    expect(verifiedAdmissionsProgrammes).toHaveLength(47);
-    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(43);
+    expect(verifiedAdmissionsProgrammes).toHaveLength(55);
+    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(51);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(4);
-    expect(verifiedAdmissionsSupervisors).toHaveLength(43);
+    expect(verifiedAdmissionsSupervisors).toHaveLength(51);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(15);
     expect(new Set(verifiedAdmissionsSupervisors.map(item => item.university))).toEqual(new Set([
       '香港大学',
@@ -28,8 +28,15 @@ describe('verified admissions content', () => {
       'University of Cambridge',
       'Imperial College London',
       'University College London',
+      'The University of Edinburgh',
+      'The University of Manchester',
+      "King's College London",
       'The University of Melbourne',
       'UNSW Sydney',
+      'The University of Sydney',
+      'Monash University',
+      'Australian National University',
+      'The University of Western Australia',
       'National University of Singapore',
       'Nanyang Technological University',
     ]));
