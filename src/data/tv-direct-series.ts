@@ -1696,6 +1696,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://svip.ryiplay18.com"
       },
       {
+        "number": 42,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
         "number": 43,
         "sourceOrigin": "https://play.modujx17.com"
       },
@@ -1939,6 +1943,22 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 14,
         "sourceOrigin": "https://cdn.yzzy30-play.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 16,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 18,
+        "sourceOrigin": "https://svip.ryiplay18.com"
       }
     ]
   },
