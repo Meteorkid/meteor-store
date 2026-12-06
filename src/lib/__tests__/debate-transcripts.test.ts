@@ -120,9 +120,9 @@ describe('辩论双语文稿库', () => {
     }
   });
 
-  it('完整全场固定 69 场，七段齐全且正反双方都在场', () => {
+  it('完整全场固定 43 场，七段齐全且正反双方都在场', () => {
     const full = debateTranscripts.filter(entry => entry.format === 'full');
-    expect(full).toHaveLength(69);
+    expect(full).toHaveLength(43);
 
     for (const entry of full) {
       expect(entry.stages, entry.slug).toHaveLength(7);
@@ -137,9 +137,9 @@ describe('辩论双语文稿库', () => {
     }
   });
 
-  it('主题整理 10 场，明确标注非现场实录且不作为完整全场计数', () => {
+  it('主题整理 36 场，明确标注非现场实录且不作为完整全场计数', () => {
     const study = debateTranscripts.filter(entry => entry.format === 'study');
-    expect(study).toHaveLength(10);
+    expect(study).toHaveLength(36);
 
     for (const entry of study) {
       expect(entry.study, entry.slug).toBe(true);

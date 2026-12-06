@@ -83,7 +83,7 @@ const base = [...xinGuobianA, ...xinGuobianB, ...qiPaShuoA, ...qiPaShuoB]
     };
   });
 
-export const debateFullTranscripts: DebateTranscript[] = [
+const rawTranscripts: DebateTranscript[] = [
   ...base,
   loveNecessityFull,
   freeWillFull,
@@ -149,3 +149,69 @@ export const debateFullTranscripts: DebateTranscript[] = [
   dogFull,
   worldCupFinalFull,
 ];
+
+
+/**
+ * 2026-12 来源复核：以下场次原先的 `videoUrl` 只是 B 站搜索结果页，
+ * 没有指向任何一场可核对的全场视频。正文保留七段论证复原，但不能再
+ * 计入“完整全场”，否则等于把整理稿冒充成有全场源的实录。
+ *
+ * 2019 救画/救猫同样用了搜索链接，但正文是从爱奇艺官方正片三段音轨
+ * 重新转写的，来源写在 sourceNote 里，因此不在此列。
+ */
+const searchOnlySlugs = new Set([
+  '2021-mom-fan',
+  '2021-parent-group',
+  '2021-full-time-dad',
+  '2021-not-rich',
+  '2021-life-time',
+  '2019-fear-marriage',
+  '2014-career-man',
+  '2014-face-society',
+  '2014-no-love-divorce',
+  '2014-friend-lover',
+  '2014-marriage-pressure',
+  '2016-dying-encourage',
+  '2016-single-noble',
+  '2018-marriage-wandering',
+  '2019-refined-poor',
+  '2019-partner-city-full',
+  '2016-second-love-full',
+  '2016-poor-children-full',
+  '2017-ex-wedding-full',
+  '2017-wife-income-full',
+  '2017-single-mother-full',
+  '2018-house-name-full',
+  '2018-other-pursuer-full',
+  '2019-love-class-full',
+  '2019-996-full',
+  '2021-dog-full',
+]);
+
+function markSearchOnlyAsStudy(entry: DebateTranscript): DebateTranscript {
+  if (!searchOnlySlugs.has(entry.slug)) return entry;
+
+  const sourceNoteZh = entry.sourceNote?.zh ?? '';
+  const sourceNoteEn = entry.sourceNote?.en ?? '';
+  return {
+    ...entry,
+    format: 'study',
+    study: true,
+    excerpt: true,
+    formatLabel: {
+      zh: '节目流程整理 · 非现场实录',
+      en: 'Programme reconstruction · not a live transcript',
+    },
+    side: {
+      zh: '主题整理 · 正反双方',
+      en: 'Thematic reconstruction · both sides',
+    },
+    tags: entry.tags.map(tag => (tag === '完整全场' ? '主题整理' : tag)),
+    sourceNote: {
+      zh: `未找到可确认的公开全场视频；${sourceNoteZh} 本篇属主题整理稿，不是逐字听写。`,
+      en: `No confirmed full recording was found; ${sourceNoteEn} This is a thematic reconstruction, not a verbatim transcript.`,
+    },
+  };
+}
+
+export const debateFullTranscripts: DebateTranscript[] = rawTranscripts.map(markSearchOnlyAsStudy);
