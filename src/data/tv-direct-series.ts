@@ -12,6 +12,68 @@ export type DirectSeriesDefinition = {
 
 export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
   {
+    "id": "tvnew-fcba3df78b56ca61",
+    "title": {
+      "zh": "武神主宰",
+      "en": "Martial Master"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-fcba3df78b56ca61.webp",
+    "year": 2020,
+    "genres": [
+      {
+        "zh": "动画",
+        "en": "Animation"
+      },
+      {
+        "zh": "奇幻",
+        "en": "Fantasy"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 383,
+        "sourceOrigin": "https://play.modujx12.com"
+      },
+      {
+        "number": 384,
+        "sourceOrigin": "https://play.modujx12.com"
+      },
+      {
+        "number": 385,
+        "sourceOrigin": "https://play.modujx12.com"
+      },
+      {
+        "number": 386,
+        "sourceOrigin": "https://play.modujx12.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-e93f8c37d16d1f16",
+    "title": {
+      "zh": "豆腐妈妈",
+      "en": "The Mother of the Tofu Family"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-e93f8c37d16d1f16.webp",
+    "year": 2025,
+    "genres": [
+      {
+        "zh": "家庭",
+        "en": "Family"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 65,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 155,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      }
+    ]
+  },
+  {
     "id": "tvnew-74c16371fa02c202",
     "title": {
       "zh": "加油吧！中村君！！",
