@@ -81,13 +81,19 @@ describe('buildTvRanking', () => {
     expect(ranking.map(entry => entry.id)).toEqual(['douban-hot', 'douban-old']);
   });
 
-  it('returns the 14 classics in Douban rating order', () => {
+  it('returns the 50 curated classics with only library matches playable', () => {
     const ranking = buildTvRanking(tvRankings, tvFilms, 'classics');
 
-    expect(ranking).toHaveLength(14);
-    expect(ranking.every(entry => entry.film !== null)).toBe(true);
-    expect(ranking[0].film?.id).toBe('metropolis');
-    expect(ranking.every((entry, index) => index === 0 || (entry.score ?? 0) <= (ranking[index - 1].score ?? 0))).toBe(true);
+    expect(ranking).toHaveLength(50);
+    expect(new Set(ranking.map(entry => entry.id)).size).toBe(50);
+    expect(ranking[0].id).toBe('douban-1292052');
+    expect(ranking.filter(entry => entry.film !== null).map(entry => entry.film?.id)).toEqual([
+      'the-general',
+      'metropolis',
+      'nosferatu',
+    ]);
+    expect(ranking.every(entry => entry.reason && entry.poster.startsWith('/tv/rankings/'))).toBe(true);
+    expect(ranking.every(entry => typeof entry.score === 'number')).toBe(true);
   });
 
   it('caps the general chart at the ranking limit', () => {

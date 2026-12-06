@@ -498,11 +498,11 @@ function RankingCard({
         ...(('genres' in film ? film.genres ?? [] : []).slice(0, 2).map(genre => genre[locale])),
       ].filter(value => value != null).join(' · ')
     : entry.meta;
-  const summary = film && 'summary' in film
+  const summary = entry.reason || (film && 'summary' in film
     ? film.summary[locale]
     : film && 'episodes' in film
       ? copy.rankingSeriesBlurb(film.episodes.length)
-      : entry.summary || (film ? copy.rankingDirectBlurb : copy.rankingExternalBlurb);
+      : entry.summary || (film ? copy.rankingDirectBlurb : copy.rankingExternalBlurb));
   const credit = film && 'cast' in film
     ? film.cast.slice(0, 4).join(' / ')
     : film
@@ -865,7 +865,13 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     () => buildTvRanking(rankingData, libraryFilms, rankingMode),
     [libraryFilms, rankingData, rankingMode],
   );
-  const rankingSource = rankingData.sources[rankingMode];
+  const rankingSource = rankingMode === 'classics'
+    ? {
+        ...rankingData.sources.classics,
+        name: { zh: copy.rankingClassicSource, en: copy.rankingClassicSource },
+        updatedLabel: { zh: copy.rankingClassicUpdated, en: copy.rankingClassicUpdated },
+      }
+    : rankingData.sources[rankingMode];
 
   const seriesPlayback = useMemo(() => new Map(directSeries.map(series => {
     let last: DirectSeriesEpisode | undefined;

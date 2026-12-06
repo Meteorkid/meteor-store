@@ -7,6 +7,7 @@ import type {
   TvRankingData,
   TvRankingExternalItem,
 } from '@/data/tv-rankings';
+import { tvClassics, type TvClassicItem } from '@/data/tv-classics';
 
 export type { RankingPeriod } from '@/data/tv-rankings';
 export type RankingFilm = TvFilm | DirectPlayFilm | DirectSeries;
@@ -22,6 +23,8 @@ export type RankingEntry = {
   scoreCount: number;
   meta: string;
   summary: string;
+  /** 经典榜的入选理由；普通周榜/月榜/总榜没有这个字段。 */
+  reason?: string;
   /** 豆瓣条目地址；只作为来源数据保留，页面不再用它打开外部网站。 */
   url: string;
   kind: RankingKind;
@@ -105,24 +108,26 @@ function externalEntry(
 }
 
 function classicEntry(
-  item: TvRankingData['classics'][number],
+  item: TvClassicItem,
   index: number,
   films: readonly RankingFilm[],
-): RankingEntry | null {
-  const film = films.find(candidate => candidate.id === item.libraryId);
-  if (!film) return null;
+): RankingEntry {
+  const film = item.libraryId
+    ? films.find(candidate => candidate.id === item.libraryId) ?? null
+    : matchFilm(item, films);
   return {
-    id: film.id,
+    id: item.id,
     rank: index + 1,
-    title: film.title,
-    year: filmYear(film),
-    poster: 'posterUrl' in film ? film.posterUrl : tvFilmPosterUrl(film),
+    title: film ? film.title : { zh: item.title, en: item.originalTitle || item.title },
+    year: item.year ?? (film ? filmYear(film) : null),
+    poster: item.poster,
     score: item.score,
     scoreCount: item.scoreCount,
-    meta: '',
-    summary: '',
+    meta: item.meta,
+    summary: item.summary,
+    reason: item.summary,
     url: item.url,
-    kind: filmKind(film),
+    kind: film ? filmKind(film) : normalizeKind(item.kind),
     film,
   };
 }
@@ -130,7 +135,7 @@ function classicEntry(
 /**
  * 排行榜只使用豆瓣榜单快照，不再统计本机观看记录。
  * 周榜来自豆瓣一周口碑电影榜，月榜来自豆瓣实时热门，总榜来自豆瓣 Top250，
- * 经典榜则把片库里的 14 部公版经典按豆瓣评分从高到低排。
+ * 经典榜使用独立策展的 50 部影史经典；片库能匹配到的显示可播放，其余静态展示。
  */
 export function buildTvRanking(
   data: TvRankingData,
@@ -138,9 +143,8 @@ export function buildTvRanking(
   period: RankingPeriod,
 ): RankingEntry[] {
   if (period === 'classics') {
-    return data.classics
+    return tvClassics
       .map((item, index) => classicEntry(item, index, films))
-      .filter((entry): entry is RankingEntry => entry !== null)
       .slice(0, TV_RANKING_LIMIT)
       .map((entry, index) => ({ ...entry, rank: index + 1 }));
   }
