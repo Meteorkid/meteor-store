@@ -150,7 +150,9 @@ export default function SupervisorPanel({ kind, supervisors, contacts, entries, 
   return <div className="space-y-6">
     <SectionHeading title={copy.supervisors.title} hint={copy.supervisors.hint} />
     <div className={`rounded-2xl border px-4 py-3 t-footnote leading-6 ${kind === 'phd' || researchProgrammes.length > 0 ? 'border-violet-300/15 bg-violet-400/[0.04] text-violet-100/80' : 'border-amber-300/15 bg-amber-400/[0.04] text-amber-100/80'}`}>
-      {kind === 'phd' || researchProgrammes.length > 0 ? copy.supervisors.researchNote : copy.supervisors.taughtNote}
+      {kind === 'phd' || researchProgrammes.length > 0
+        ? <><p>{copy.supervisors.researchNote}</p><p className="mt-1 text-white/40">{copy.supervisors.coverageNote}</p></>
+        : copy.supervisors.taughtNote}
     </div>
 
     <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-3 sm:p-4">
