@@ -4360,6 +4360,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://vod.ffzy-bofang.com"
       },
       {
+        "number": 10,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
         "number": 11,
         "sourceOrigin": "https://vod.ffzy-bofang.com"
       },
@@ -4878,6 +4882,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 79,
         "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 80,
+        "sourceOrigin": "https://svip.ryiplay18.com"
       },
       {
         "number": 81,
