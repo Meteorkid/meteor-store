@@ -387,22 +387,22 @@ export const additionalDebateQuotes: Record<string, DebateQuote[]> = {
   ],
   '2016-free-will': [
     {
-      zh: '自由意志是人类挑战必然性的可能',
+      zh: '自由意志，是人类挑战必然性的可能',
       en: 'Free will is the human possibility of challenging necessity.',
       noteZh: '把自由从“没有原因”改写成“面对原因仍能判断、拒绝、改写”，避开灵魂小人的争论。',
       noteEn: 'It rewrites freedom from “having no cause” to “being able to judge, refuse and rewrite in the face of causes,” avoiding the little-person-in-the-soul debate.',
     },
     {
-      zh: '你以为你在决定，其实你在旁观一个已经开始的决定',
-      en: 'You think you are deciding; in fact you are watching a decision that has already begun.',
-      noteZh: '反方用准备电位攻击“意识在先”的直觉：决定可能早于“我决定”的感受。',
-      noteEn: 'The negative uses the readiness potential to attack the intuition that consciousness comes first: the decision may precede the feeling “I decide.”',
+      zh: '早在我们意识到要做出这个行为之前，我们的行为就已经被决定了',
+      en: 'Long before we are aware of deciding, our behavior has already been decided.',
+      noteZh: '反方用 Libet 的准备电位攻击“意识在先”的直觉：决定可能早于“我决定”的感受。',
+      noteEn: 'The negative uses Libet’s readiness potential to attack the intuition that consciousness comes first: the decision may precede the feeling “I decide.”',
     },
     {
-      zh: '自由意志就像“父亲”这个角色',
-      en: 'Free will is like the role of “father.”',
-      noteZh: '正方用角色说明“不是实体也能真实”：自由意志存在于关系与实践，而不是一颗可以放在桌上的分子。',
-      noteEn: 'The affirmative uses a role to show that “not an object” can still be real: free will exists in relations and practices, not as a molecule on a table.',
+      zh: '如果我们能证明儿子是存在的，那么儿子的父亲便是存在的',
+      en: 'If we can prove that the son exists, then the son’s father exists.',
+      noteZh: '正方用“父亲与儿子”的类比说明：自由意志不是一颗可以放在桌上的分子，而是法律、制度与责任背后的根据。',
+      noteEn: 'The affirmative’s father-and-son analogy says that free will is not a molecule on a table but the ground behind law, institutions and responsibility.',
     },
   ],
 };
