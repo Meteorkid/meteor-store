@@ -523,7 +523,7 @@ function RankingCard({
       <span className={styles.rankingNumber} aria-hidden="true">{String(entry.rank).padStart(2, '0')}</span>
       <span className={styles.rankingPoster}>
         {entry.poster && (
-          <img src={entry.poster} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" />
+          <img src={entry.poster} alt="" loading={entry.rank <= 12 ? 'eager' : 'lazy'} decoding="async" referrerPolicy="no-referrer" />
         )}
         <span className={styles.rankingBadge}>{badge}</span>
       </span>
