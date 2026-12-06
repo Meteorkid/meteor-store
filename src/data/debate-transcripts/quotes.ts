@@ -3,6 +3,7 @@ import { additionalDebateQuotes } from './quotes-new';
 import { batch2DebateQuotes } from './quotes-batch2';
 import { zhanPangThirtyQuotes } from './quotes-zhan-pang-30';
 import { zhanPangThirtyRecentQuotes } from './quotes-zhan-pang-30-recent';
+import { worldCupFinal2026Quotes } from './quotes-2026-world-cup-final';
 
 /**
  * 每篇辩论稿末尾的「金句赏析」。
@@ -3894,4 +3895,5 @@ export const debateQuotes: Record<string, DebateQuote[]> = {
   ...batch2DebateQuotes,
   ...zhanPangThirtyQuotes,
   ...zhanPangThirtyRecentQuotes,
+  ...worldCupFinal2026Quotes,
 };

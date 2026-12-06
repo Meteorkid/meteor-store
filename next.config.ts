@@ -170,6 +170,16 @@ const nextConfig: NextConfig = {
         destination: '/:locale/study/debate/2023-love-necessity',
         permanent: true,
       },
+      {
+        source: '/:locale(zh|en)/study/debate/2026-zhan-recent-prove-yourself',
+        destination: '/:locale/study/debate',
+        permanent: true,
+      },
+      {
+        source: '/:locale(zh|en)/study/debate/2026-pang-recent-prove-yourself',
+        destination: '/:locale/study/debate',
+        permanent: true,
+      },
     ];
     for (const [slug, id] of Object.entries(slugs)) {
       redirects.push({

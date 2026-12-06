@@ -43,6 +43,7 @@ import { girlhoodSuccess2026 } from './2026-girlhood-success';
 import { newDebate2026 } from './2026-new-debate';
 import { situationship2026 } from './2026-situationship';
 import { growthPain2026 } from './2026-growth-pain';
+import { worldCupFinal2026 } from './2026-world-cup-final';
 import { huangChihChungTranscripts } from './huang-chih-chung';
 import { xiRuiTranscripts } from './xi-rui';
 import { xiongHaoTranscripts } from './xiong-hao';
@@ -109,6 +110,7 @@ export const debateTranscripts: DebateTranscript[] = [
   newDebate2026,
   situationship2026,
   growthPain2026,
+  worldCupFinal2026,
   ...huangChihChungTranscripts,
   ...xiRuiTranscripts,
   ...xiongHaoTranscripts,
