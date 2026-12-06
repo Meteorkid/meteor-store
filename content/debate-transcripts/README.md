@@ -23,6 +23,10 @@
 5. 在 `src/data/debate-transcripts/` 新建 `{year}-{slug}.ts`，按 `DebateTranscript` 协议填写，并在 `index.ts` 注册。
 6. 跑 `pnpm exec vitest run src/lib/__tests__/debate-transcripts.test.ts` 与 `pnpm exec tsc --noEmit`。
 
+## 2026-12-06 全场重做
+
+`2026-world-cup-final-prove-yourself` 已由 6 段报道节选升级为完整全场：据 Bilibili `BV18bK26hEwf` 官方视频离线转写，按立论、质询一、二辩小结与四辩对辩、三辩盘问、中场小结、自由辩论、结辩拆成七段，中英文逐回合对照。人名、术语和明显识别错误已校正；主持串场、战术暂停解说与评委环节不在正文内。全库完整全场由 80 场增至 81 场，总篇数仍为 393。
+
 ## 约定
 
 - 不改写、不摘要、不把口语修成书面语；明显的口误用方括号补正，不直接删掉。

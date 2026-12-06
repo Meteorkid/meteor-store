@@ -26,7 +26,7 @@ export const ClassicStageSchema = z.object({
   label: LocalizedTextSchema,
   title: LocalizedTextSchema,
   duration: z.string().trim().regex(/^\d{1,2}:\d{2}$/),
-  turns: z.array(ClassicTurnSchema).min(1).max(12),
+  turns: z.array(ClassicTurnSchema).min(1).max(40),
 }).strict();
 export type ClassicStage = z.infer<typeof ClassicStageSchema>;
 

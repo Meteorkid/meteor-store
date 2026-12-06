@@ -40,9 +40,10 @@ import { ethicsMarketFull, gunControlFull, rightsNatureFull, eiPersonalityFull }
 import { perfectPartnerFull, moonAloneFull, virtualStoryFull } from './batch4-xin-c';
 import { secondLoveFull, poorChildrenFull, exWeddingFull, wifeIncomeFull, singleMotherFull } from './batch4-qipa-a';
 import { houseNameFull, otherPursuerFull, loveClassFull, overtime996Full, dogFull } from './batch4-qipa-b';
+import { worldCupFinalFull } from './2026-world-cup-final';
 
 /**
- * 新增的 80 场“完整全场”与旧“名场面节选”的合并层。
+ * 新增的 81 场“完整全场”与旧“名场面节选”的合并层。
  *
  * 旧文件仍保留，作为元数据、金句和 segments 的基底；这里只把
  * 对应 slug 的正文替换为完整七个阶段。爱情决赛原来的正反两篇
@@ -149,4 +150,5 @@ export const debateFullTranscripts: DebateTranscript[] = [
   loveClassFull,
   overtime996Full,
   dogFull,
+  worldCupFinalFull,
 ];
