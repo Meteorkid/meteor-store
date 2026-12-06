@@ -2977,6 +2977,290 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 83,
         "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 16,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 18,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 19,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 20,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 21,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 22,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 23,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 24,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 25,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 26,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 27,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 28,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 29,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 30,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 31,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 32,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 33,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 34,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 35,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 36,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 37,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 38,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 39,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 40,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 41,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 42,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 43,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 44,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 45,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 46,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 47,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 48,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 49,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 50,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 51,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 52,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 53,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 54,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 55,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 56,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 57,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 58,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 59,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 60,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 61,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 62,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 63,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 64,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 65,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 66,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 67,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 68,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 69,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 70,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 71,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 72,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 73,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 74,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 75,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 76,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 77,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 78,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
       }
     ]
   },
