@@ -152,14 +152,15 @@ const rawTranscripts: DebateTranscript[] = [
 
 
 /**
- * 2026-12 来源复核：以下场次原先的 `videoUrl` 只是 B 站搜索结果页，
- * 没有指向任何一场可核对的全场视频。正文保留七段论证复原，但不能再
- * 计入“完整全场”，否则等于把整理稿冒充成有全场源的实录。
+ * 2026-12 来源复核：以下场次的 `videoUrl` 要么只是 B 站搜索结果页，
+ * 要么指向一段几分钟的单人 cut / 合集片段，没有一场可核对的全场视频。
+ * 正文保留七段论证复原，但不能再计入“完整全场”，否则等于把整理稿
+ * 冒充成有全场源的实录。
  *
  * 2019 救画/救猫同样用了搜索链接，但正文是从爱奇艺官方正片三段音轨
  * 重新转写的，来源写在 sourceNote 里，因此不在此列。
  */
-const searchOnlySlugs = new Set([
+const noFullSourceSlugs = new Set([
   '2021-mom-fan',
   '2021-parent-group',
   '2021-full-time-dad',
@@ -186,10 +187,34 @@ const searchOnlySlugs = new Set([
   '2019-love-class-full',
   '2019-996-full',
   '2021-dog-full',
+  // 2026-12 时长复核：具体视频只有几分钟到二十几分钟的 cut / 合集片段。
+  '2021-ex-review-app',
+  '2021-work-message',
+  '2021-bride-price',
+  '2019-ordinary-life',
+  '2014-cynicism-full',
+  '2016-love-hate',
+  '2020-involution',
+  '2024-true-love-full',
+  '2023-love-brain-full',
+  '2023-xuanxue',
+  '2023-ei-personality-full',
+  '2025-ai-soulmate-full',
+  '2025-cyberbullying-full',
+  '2025-hogwarts',
+  '2025-perfect-partner-full',
+  '2025-moon-alone-full',
+  '2026-virtual-story-full',
+  '2014-cannabis-full',
+  '2014-enter-world-full',
+  '2014-civil-violence-full',
+  '2016-ethics-market-full',
+  '2016-gun-control-full',
+  '2016-rights-nature-full',
 ]);
 
-function markSearchOnlyAsStudy(entry: DebateTranscript): DebateTranscript {
-  if (!searchOnlySlugs.has(entry.slug)) return entry;
+function markNoFullSourceAsStudy(entry: DebateTranscript): DebateTranscript {
+  if (!noFullSourceSlugs.has(entry.slug)) return entry;
 
   const sourceNoteZh = entry.sourceNote?.zh ?? '';
   const sourceNoteEn = entry.sourceNote?.en ?? '';
@@ -208,10 +233,10 @@ function markSearchOnlyAsStudy(entry: DebateTranscript): DebateTranscript {
     },
     tags: entry.tags.map(tag => (tag === '完整全场' ? '主题整理' : tag)),
     sourceNote: {
-      zh: `未找到可确认的公开全场视频；${sourceNoteZh} 本篇属主题整理稿，不是逐字听写。`,
-      en: `No confirmed full recording was found; ${sourceNoteEn} This is a thematic reconstruction, not a verbatim transcript.`,
+      zh: `公开源只有片段或检索页，未找到可确认的全场视频；${sourceNoteZh} 本篇属主题整理稿，不是逐字听写。`,
+      en: `Only clips or search pages were available, not a confirmed full recording; ${sourceNoteEn} This is a thematic reconstruction, not a verbatim transcript.`,
     },
   };
 }
 
-export const debateFullTranscripts: DebateTranscript[] = rawTranscripts.map(markSearchOnlyAsStudy);
+export const debateFullTranscripts: DebateTranscript[] = rawTranscripts.map(markNoFullSourceAsStudy);
