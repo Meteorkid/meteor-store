@@ -39,8 +39,8 @@ export const worldCupFinal2026: DebateTranscript = {
   excerpt: true,
   format: 'excerpt',
   sourceNote: {
-    zh: '正方言行逐字引自中国人民大学新闻网 2026-08-03 报道；反方只保留该报道转述的立场，未逐字复原。时间码按公开全场视频（56:01）的环节位置估算，用于跳转，不是逐字听写。詹青云、庞颖只参加赛后表演赛，不是本场辩手。',
-    en: 'The affirmative quotations are verbatim from Renmin University’s report of 3 August 2026; the negative side is only the position paraphrased in that report, not a verbatim reconstruction. Timecodes are approximate section positions in the public 56:01 full video and are used for navigation, not as a verbatim transcript. Zhan Qingyun and Pang Ying only appeared in the post-final exhibition; they were not debaters in this match.',
+    zh: '正方言行逐字引自中国人民大学新闻网 2026-08-03 报道；反方只保留该报道转述的立场，未逐字复原。这是公开报道节选，不是逐字全场；詹青云、庞颖只参加赛后表演赛，不是本场辩手。',
+    en: 'The affirmative quotations are verbatim from Renmin University’s report of 3 August 2026; the negative side is only the position paraphrased in that report, not a verbatim reconstruction. This is an excerpt from public reports, not a verbatim transcript. Zhan Qingyun and Pang Ying only appeared in the post-final exhibition; they were not debaters in this match.',
   },
   videoUrl: 'https://www.bilibili.com/video/BV18bK26hEwf/',
   videoLabel: 'Bilibili · 2026 总决赛全场 56:01',

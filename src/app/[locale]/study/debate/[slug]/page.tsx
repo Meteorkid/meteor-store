@@ -143,7 +143,7 @@ export default async function DebateTranscriptPage({ params }: { params: Promise
           <div>
             <dt className="t-eyebrow text-white/45">{copy.infoDuration}</dt>
             <dd className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 t-body text-white/85">
-              <span>{entry.duration}</span>
+              {isFull && <span>{entry.duration}</span>}
               <a
                 href={entry.videoUrl}
                 target="_blank"
@@ -166,7 +166,7 @@ export default async function DebateTranscriptPage({ params }: { params: Promise
         {isFull && entry.stages ? (
           <ClassicDebateReader locale={typedLocale} stages={entry.stages} />
         ) : (
-          <DebateReader locale={typedLocale} slug={entry.slug} segments={entry.segments} videoUrl={entry.videoUrl} />
+          <DebateReader locale={typedLocale} slug={entry.slug} segments={entry.segments} videoUrl={entry.videoUrl} showTime={isFull} />
         )}
       </div>
 

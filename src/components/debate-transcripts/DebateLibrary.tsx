@@ -145,7 +145,7 @@ export default function DebateLibrary({ locale, items }: Props) {
                     <span className="rounded-full border border-emerald-300/30 bg-emerald-300/10 px-2 py-0.5 text-[11px] text-emerald-100">{copy.fullBadge}</span>
                   )}
                   <span className="min-w-0 truncate t-footnote text-white/60">{item.event}</span>
-                  <span className="ml-auto shrink-0 t-footnote text-white/45">{copy.minutes(item.duration)}</span>
+                  {item.full && <span className="ml-auto shrink-0 t-footnote text-white/45">{copy.minutes(item.duration)}</span>}
                 </div>
                 <h3 className="mt-3 t-title-3 text-white">{item.title}</h3>
                 <p className="mt-2 t-footnote text-white/60">{item.topic}</p>

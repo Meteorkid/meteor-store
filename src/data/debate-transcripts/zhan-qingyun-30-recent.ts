@@ -1791,8 +1791,8 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
     "en": "Is ‘the brave enjoy the world first’ a trap?"
   },
   "event": {
-    "zh": "2026 华语辩论世界杯 · 正式辩题（主题整理）",
-    "en": "2026 Chinese Debate World Cup · Tournament Topic (Study Edit)"
+    "zh": "2026 世界杯正式辩题 · 同题模拟（题源）",
+    "en": "2026 World Cup Tournament Topic · Simulated Cross-Side (Topic Source)"
   },
   "side": {
     "zh": "正方 · 不是陷阱",
@@ -1902,8 +1902,8 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
     "en": "Is ‘looking inward’ an effective way for young people to heal themselves?"
   },
   "event": {
-    "zh": "2026 华语辩论世界杯 · 正式辩题（主题整理）",
-    "en": "2026 Chinese Debate World Cup · Tournament Topic (Study Edit)"
+    "zh": "2026 世界杯正式辩题 · 同题模拟（题源）",
+    "en": "2026 World Cup Tournament Topic · Simulated Cross-Side (Topic Source)"
   },
   "side": {
     "zh": "正方 · 是",
@@ -2013,8 +2013,8 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
     "en": "Is ‘love yourself’ more self-attention or escape?"
   },
   "event": {
-    "zh": "2026 华语辩论世界杯 · 正式辩题（主题整理）",
-    "en": "2026 Chinese Debate World Cup · Tournament Topic (Study Edit)"
+    "zh": "2026 世界杯正式辩题 · 同题模拟（题源）",
+    "en": "2026 World Cup Tournament Topic · Simulated Cross-Side (Topic Source)"
   },
   "side": {
     "zh": "正方 · 关注",

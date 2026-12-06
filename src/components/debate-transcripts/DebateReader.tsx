@@ -23,9 +23,10 @@ interface Props {
   slug: string;
   segments: DebateSegment[];
   videoUrl: string;
+  showTime?: boolean;
 }
 
-export default function DebateReader({ locale, slug, segments, videoUrl }: Props) {
+export default function DebateReader({ locale, slug, segments, videoUrl, showTime = true }: Props) {
   const copy = debateCopy(locale);
   const [mode, setMode] = useState<Mode>('bilingual');
   const [lookup, setLookup] = useState<Lookup | null>(null);
@@ -117,15 +118,21 @@ export default function DebateReader({ locale, slug, segments, videoUrl }: Props
         {segments.map((segment, index) => (
           <li key={`${segment.time}-${index}`} id={`segment-${index + 1}`} className="scroll-mt-24 border-b border-white/10 py-6 last:border-b-0">
             <div className="flex items-start gap-3 sm:gap-5">
-              <a
-                href={debateVideoAt(videoUrl, segment.time)}
-                target="_blank"
-                rel="noopener noreferrer"
-                title={copy.jumpToVideo}
-                className="mt-1 shrink-0 t-footnote tabular-nums text-white/40 underline-offset-4 transition-colors hover:text-violet-300 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300"
-              >
-                <time dateTime={`PT${segment.time.replace(':', 'M')}S`}>{segment.time}</time>
-              </a>
+              {showTime ? (
+                <a
+                  href={debateVideoAt(videoUrl, segment.time)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={copy.jumpToVideo}
+                  className="mt-1 shrink-0 t-footnote tabular-nums text-white/40 underline-offset-4 transition-colors hover:text-violet-300 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300"
+                >
+                  <time dateTime={`PT${segment.time.replace(':', 'M')}S`}>{segment.time}</time>
+                </a>
+              ) : (
+                <span aria-hidden className="mt-1 shrink-0 t-footnote tabular-nums text-white/35">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+              )}
               <div className={`min-w-0 flex-1 ${mode === 'bilingual' ? 'grid gap-4 lg:grid-cols-2 lg:gap-8' : ''}`}>
                 {showPrimary && (
                   <div lang={primary === 'zh' ? 'zh-Hans' : 'en'} data-word-sentence={primary === 'en' ? `segment-${index}` : undefined} className={primary === 'zh' ? 't-body whitespace-pre-line text-white/90' : 't-body whitespace-pre-line text-white/85'}>
