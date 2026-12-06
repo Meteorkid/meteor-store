@@ -180,7 +180,10 @@ LOCAL_SHA=$(shasum -a 256 "$TAR" | awk '{print $1}')
 printf '%s  %s\n' "$LOCAL_SHA" "$(basename "$TAR")" > "$TAR.sha256"
 
 echo "==> 4. 上传 .next 到服务器"
-scp "${SSH_OPTS[@]}" "$TAR" "$TAR.sha256" "$SERVER:$APP_DIR/"
+# 必须分别指定远端文件名：scp 到目录会保留本地 basename，
+# 而远端激活脚本只认 .next.tar.gz / .next.tar.gz.sha256。
+scp "${SSH_OPTS[@]}" "$TAR" "$SERVER:$APP_DIR/.next.tar.gz"
+scp "${SSH_OPTS[@]}" "$TAR.sha256" "$SERVER:$APP_DIR/.next.tar.gz.sha256"
 
 echo "==> 5. 服务器同步源码 + 替换 .next + 重启 PM2"
 ssh "${SSH_OPTS[@]}" "$SERVER" bash -s <<'REMOTE'
