@@ -238,4 +238,13 @@ export const mastersSeeds: MastersRoundInput[] = [
     officialUrl: 'https://www.postgraduate.study.cam.ac.uk/courses/directory/cscsmpacs/requirements',
     sourceNote: 'Cambridge MPhil in Advanced Computer Science 官方 Requirements 页：2026-09-09 开放，2027-02-25 截止，2027-10-04 开学；页面只给日期，未补时刻或时区。',
   }, '2026-12-06'),
+  seed('polyu-mscba-2027-main', 'hong-kong', {
+    ...base, university: '香港理工大学', programme: 'MSc in Business Analytics',
+    subject: '商业分析', studyMode: '全日制 1.5 年', intakeLabel: '2027/28 秋季（2027 年 9 月）',
+    applicantGroup: '该项目 2027/28 申请者，含非本地申请者', roundName: '主轮',
+    openingNote: 'PolyU 2027/28 项目页显示本地/非本地截止，未公布具体开放日。',
+    deadlineOn: '2027-02-25', deadlineText: '2027-02-25（官方仅列日期）',
+    officialUrl: 'https://www.polyu.edu.hk/mm/study/tpg/ba/admissions/',
+    sourceNote: 'PolyU 2027/28 MSc Business Analytics（23090-MAF/MAP）官方 Admission 页：本地/非本地截止均为 2027-02-25。页面只给日期，未补时刻或时区。',
+  }, '2026-12-06'),
 ];

@@ -23,6 +23,7 @@ const NEW_SEED_IDS = new Set([
   'hkust-mscbdt-2027-round-2',
   'cityu-mscbda-2027',
   'polyu-mscit-2027-main',
+  'polyu-mscba-2027-main',
   'hkbu-mscitm-2027',
   'cambridge-advanced-cs-2027',
 ]);

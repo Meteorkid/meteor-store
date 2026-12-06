@@ -62,6 +62,7 @@ const EXACT: Record<string, string> = {
   'MSc in Innovation': '创新管理理学硕士',
   'MSc in Allied Health': '联合健康理学硕士',
   'MSc in Business Analytics': '商业分析理学硕士',
+  'MSc in Advanced Computer Science': '高级计算机科学理学硕士',
   'MSc in Information Technology': '信息技术理学硕士',
   'MSc in Big Data Technology': '大数据技术理学硕士',
   'MSc in Business and Data Analytics': '商业与数据分析理学硕士',
