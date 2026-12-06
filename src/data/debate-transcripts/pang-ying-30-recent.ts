@@ -2223,23 +2223,23 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
 }
 ,
 {
-  "slug": "2026-pang-recent-sports-opponent",
+  "slug": "2026-pang-recent-emotional-value",
   "year": 2026,
   "title": {
-    "zh": "竞技体育的最高追求是战胜对手还是战胜自己",
-    "en": "Sport’s Highest Aim: Beat the Opponent or Yourself?"
+    "zh": "情绪价值是不是亲密关系的必需品",
+    "en": "Is Emotional Value a Necessity in Intimacy?"
   },
   "topic": {
-    "zh": "竞技体育的最高追求，是战胜对手，还是战胜自己？",
-    "en": "Is the highest aim of competitive sport to beat the opponent or to beat yourself?"
+    "zh": "情绪价值，是不是亲密关系的必需品？",
+    "en": "Is emotional value a necessity in an intimate relationship?"
   },
   "event": {
-    "zh": "2026 爱奇艺 · 詹青云 vs 席瑞",
-    "en": "2026 iQIYI · Zhan Qingyun vs Xi Rui"
+    "zh": "2026 詹青云 × 庞颖 对谈",
+    "en": "2026 Zhan Qingyun × Pang Ying Talk"
   },
   "side": {
-    "zh": "反方 · 战胜自己",
-    "en": "Negative · Beat yourself"
+    "zh": "反方 · 不是",
+    "en": "Negative · No"
   },
   "speaker": {
     "zh": "庞颖",
@@ -2252,37 +2252,37 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
     "zh": "据公开视频、赛事记录与公开报道整理，保留论证骨架与关键表达，删去重复口语；这是 2025–2026 近作学习整理稿，不是逐字听写。",
     "en": "Prepared from public video, competition records, and public reports. The argument structure and key expressions are kept, while repeated speech is removed. This is a study edit of recent 2025–2026 work, not a verbatim transcript."
   },
-  "videoUrl": "https://search.bilibili.com/all?keyword=%E7%AB%9E%E6%8A%80%E4%BD%93%E8%82%B2%E7%9A%84%E6%9C%80%E9%AB%98%E8%BF%BD%E6%B1%82%E6%98%AF%E6%88%98%E8%83%9C%E5%AF%B9%E6%89%8B%E8%BF%98%E6%98%AF%E6%88%98%E8%83%9C%E8%87%AA%E5%B7%B1%20%E5%BA%9E%E9%A2%96%202026%20%E8%BE%A9%E8%AE%BA",
+  "videoUrl": "https://search.bilibili.com/all?keyword=%E6%83%85%E7%BB%AA%E4%BB%B7%E5%80%BC%E6%98%AF%E4%B8%8D%E6%98%AF%E4%BA%B2%E5%AF%86%E5%85%B3%E7%B3%BB%E7%9A%84%E5%BF%85%E9%9C%80%E5%93%81%20%E5%BA%9E%E9%A2%96%202026%20%E8%BE%A9%E8%AE%BA",
   "videoLabel": "Bilibili 检索 · 2025–2026 近作",
-  "summary": "本场围绕「竞技体育的最高追求是战胜对手还是战胜自己」展开。庞颖站在反方 · 战胜自己：战胜自己。对手只是镜子，真正的突破是超过昨天的自己。",
-  "summaryEn": "This talk centres on “Sport’s Highest Aim: Beat the Opponent or Yourself?”. Pang Ying takes the negative side: Beat yourself. The opponent is only a mirror; real progress is surpassing who you were yesterday.",
+  "summary": "本场围绕「情绪价值是不是亲密关系的必需品」展开。庞颖站在反方 · 不是：不是。把情绪价值当必需品，会让伴侣变成二十四小时客服。",
+  "summaryEn": "This talk centres on “Is Emotional Value a Necessity in Intimacy?”. Pang Ying takes the negative side: No. Making emotional value a necessity turns a partner into a twenty-four-hour customer service desk.",
   "tags": [
     "辩论",
     "庞颖",
     "双语",
     "2026",
-    "体育"
+    "亲密关系"
   ],
   "segments": [
     {
       "time": "00:00",
-      "zh": "战胜自己。对手只是镜子，真正的突破是超过昨天的自己。",
-      "en": "Beat yourself. The opponent is only a mirror; real progress is surpassing who you were yesterday."
+      "zh": "不是。把情绪价值当必需品，会让伴侣变成二十四小时客服。",
+      "en": "No. Making emotional value a necessity turns a partner into a twenty-four-hour customer service desk."
     },
     {
       "time": "02:00",
-      "zh": "如果只盯着对手，你会被胜负定义，赢了空虚，输了崩溃。",
-      "en": "If you stare only at the opponent, winning and losing define you: win and feel empty, lose and fall apart."
+      "zh": "人最终要自己处理情绪。把所有崩溃都交给对方，是把自己的责任外包。",
+      "en": "People ultimately have to handle their own emotions. Handing every breakdown to the other person outsources responsibility."
     },
     {
       "time": "04:10",
-      "zh": "体育精神是自我超越：明知道拿不到牌，仍然把动作做到最好。",
-      "en": "The spirit of sport is self-transcendence: knowing you will not medal, you still perform your best."
+      "zh": "过度索取情绪价值，会压垮关系：一个人不可能永远稳定、永远会安慰。",
+      "en": "Over-demanding emotional value crushes a relationship. No one can be stable and comforting forever."
     },
     {
       "time": "06:20",
-      "zh": "对手会换，赛道会变，只有你和你自己的较量会陪你到最后。",
-      "en": "Opponents change and tracks change; only the contest with yourself stays with you."
+      "zh": "爱是并肩，不是供氧。两个人可以互相支持，但不能互相吞噬。",
+      "en": "Love is walking side by side, not supplying oxygen. Two people can support each other without swallowing each other."
     }
   ],
   "notes": [
@@ -2291,45 +2291,45 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
         "zh": "辩题焦点",
         "en": "The central question"
       },
-      "body": "这场围绕「竞技体育的最高追求，是战胜对手，还是战胜自己？」展开。双方真正争夺的不是例子多少，而是用什么标准判断这件事：是看个体的感受，还是看关系与结构的代价。",
-      "bodyEn": "The debate centres on “Is the highest aim of competitive sport to beat the opponent or to beat yourself?”. What the two sides contest is not the number of examples but the standard by which the question should be judged: individual feeling, or the cost to relationships and structures."
+      "body": "这场围绕「情绪价值，是不是亲密关系的必需品？」展开。双方真正争夺的不是例子多少，而是用什么标准判断这件事：是看个体的感受，还是看关系与结构的代价。",
+      "bodyEn": "The debate centres on “Is emotional value a necessity in an intimate relationship?”. What the two sides contest is not the number of examples but the standard by which the question should be judged: individual feeling, or the cost to relationships and structures."
     },
     {
       "term": {
         "zh": "关键场景",
         "en": "Key scene"
       },
-      "body": "本场用「体育」相关的具体处境，把抽象立场落到可感受的选择上；阅读时可先看例子，再回看双方的定义。",
-      "bodyEn": "The talk uses a concrete situation around “体育” to ground the abstract position in a choice one can feel. Read the example first, then return to each side’s definition."
+      "body": "本场用「亲密关系」相关的具体处境，把抽象立场落到可感受的选择上；阅读时可先看例子，再回看双方的定义。",
+      "bodyEn": "The talk uses a concrete situation around “亲密关系” to ground the abstract position in a choice one can feel. Read the example first, then return to each side’s definition."
     }
   ],
   "keyPhrases": [
     {
-      "zh": "战胜自己。",
-      "en": "Beat yourself.",
-      "note": "这句是庞颖的开篇判断：把「体育」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
-      "noteEn": "This is Pang Ying’s opening judgment: it pulls “体育” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
+      "zh": "不是。",
+      "en": "No.",
+      "note": "这句是庞颖的开篇判断：把「亲密关系」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
+      "noteEn": "This is Pang Ying’s opening judgment: it pulls “亲密关系” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
     },
     {
-      "zh": "如果只盯着对手，你会被胜负定义，赢了空虚，输了崩溃。",
-      "en": "If you stare only at the opponent, winning and losing define you: win and feel empty, lose and fall apart.",
-      "note": "这句是庞颖的展开论证：把「体育」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
-      "noteEn": "This is Pang Ying’s development: it pulls “体育” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
+      "zh": "人最终要自己处理情绪。",
+      "en": "People ultimately have to handle their own emotions.",
+      "note": "这句是庞颖的展开论证：把「亲密关系」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
+      "noteEn": "This is Pang Ying’s development: it pulls “亲密关系” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
     },
     {
-      "zh": "体育精神是自我超越：明知道拿不到牌，仍然把动作做到最好。",
-      "en": "The spirit of sport is self-transcendence: knowing you will not medal, you still perform your best.",
-      "note": "这句是庞颖的收束转向：把「体育」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
-      "noteEn": "This is Pang Ying’s closing turn: it pulls “体育” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
+      "zh": "过度索取情绪价值，会压垮关系：一个人不可能永远稳定、永远会安慰。",
+      "en": "Over-demanding emotional value crushes a relationship.",
+      "note": "这句是庞颖的收束转向：把「亲密关系」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
+      "noteEn": "This is Pang Ying’s closing turn: it pulls “亲密关系” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
     }
   ],
   "takeaways": [
     "先定义题目里的关键词，再进入例子；否则双方会在不同的问题上各说各话。",
-    "把「体育」放回具体关系和生活处境里，论证才不会只剩口号。"
+    "把「亲密关系」放回具体关系和生活处境里，论证才不会只剩口号。"
   ],
   "takeawaysEn": [
     "Define the key term before moving to examples; otherwise the two sides answer different questions.",
-    "Put “体育” back into a concrete relationship and life situation, or the argument remains only a slogan."
+    "Put “亲密关系” back into a concrete relationship and life situation, or the argument remains only a slogan."
   ]
 }
 ,

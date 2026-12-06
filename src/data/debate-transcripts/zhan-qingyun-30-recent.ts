@@ -2223,23 +2223,23 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
 }
 ,
 {
-  "slug": "2026-zhan-recent-sports-opponent",
+  "slug": "2026-zhan-recent-emotional-value",
   "year": 2026,
   "title": {
-    "zh": "竞技体育的最高追求是战胜对手还是战胜自己",
-    "en": "Sport’s Highest Aim: Beat the Opponent or Yourself?"
+    "zh": "情绪价值是不是亲密关系的必需品",
+    "en": "Is Emotional Value a Necessity in Intimacy?"
   },
   "topic": {
-    "zh": "竞技体育的最高追求，是战胜对手，还是战胜自己？",
-    "en": "Is the highest aim of competitive sport to beat the opponent or to beat yourself?"
+    "zh": "情绪价值，是不是亲密关系的必需品？",
+    "en": "Is emotional value a necessity in an intimate relationship?"
   },
   "event": {
-    "zh": "2026 爱奇艺 · 詹青云 vs 席瑞",
-    "en": "2026 iQIYI · Zhan Qingyun vs Xi Rui"
+    "zh": "2026 詹青云 × 庞颖 对谈",
+    "en": "2026 Zhan Qingyun × Pang Ying Talk"
   },
   "side": {
-    "zh": "正方 · 战胜对手",
-    "en": "Affirmative · Beat the opponent"
+    "zh": "正方 · 是",
+    "en": "Affirmative · Yes"
   },
   "speaker": {
     "zh": "詹青云",
@@ -2252,37 +2252,37 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
     "zh": "据公开视频、赛事记录与公开报道整理，保留论证骨架与关键表达，删去重复口语；这是 2025–2026 近作学习整理稿，不是逐字听写。",
     "en": "Prepared from public video, competition records, and public reports. The argument structure and key expressions are kept, while repeated speech is removed. This is a study edit of recent 2025–2026 work, not a verbatim transcript."
   },
-  "videoUrl": "https://search.bilibili.com/all?keyword=%E7%AB%9E%E6%8A%80%E4%BD%93%E8%82%B2%E7%9A%84%E6%9C%80%E9%AB%98%E8%BF%BD%E6%B1%82%E6%98%AF%E6%88%98%E8%83%9C%E5%AF%B9%E6%89%8B%E8%BF%98%E6%98%AF%E6%88%98%E8%83%9C%E8%87%AA%E5%B7%B1%20%E8%A9%B9%E9%9D%92%E4%BA%91%202026%20%E8%BE%A9%E8%AE%BA",
+  "videoUrl": "https://search.bilibili.com/all?keyword=%E6%83%85%E7%BB%AA%E4%BB%B7%E5%80%BC%E6%98%AF%E4%B8%8D%E6%98%AF%E4%BA%B2%E5%AF%86%E5%85%B3%E7%B3%BB%E7%9A%84%E5%BF%85%E9%9C%80%E5%93%81%20%E8%A9%B9%E9%9D%92%E4%BA%91%202026%20%E8%BE%A9%E8%AE%BA",
   "videoLabel": "Bilibili 检索 · 2025–2026 近作",
-  "summary": "本场围绕「竞技体育的最高追求是战胜对手还是战胜自己」展开。詹青云站在正方 · 战胜对手：战胜对手。竞技体育的规则就是比较，没有对手，就没有极限。",
-  "summaryEn": "This talk centres on “Sport’s Highest Aim: Beat the Opponent or Yourself?”. Zhan Qingyun takes the affirmative side: Beat the opponent. Competitive sport is built on comparison; without an opponent, there is no limit.",
+  "summary": "本场围绕「情绪价值是不是亲密关系的必需品」展开。詹青云站在正方 · 是：是。亲密关系不是讲道理，是在对方崩溃的时候先接住他。",
+  "summaryEn": "This talk centres on “Is Emotional Value a Necessity in Intimacy?”. Zhan Qingyun takes the affirmative side: Yes. Intimacy is not about winning an argument; it is catching the other person when they fall apart.",
   "tags": [
     "辩论",
     "詹青云",
     "双语",
     "2026",
-    "体育"
+    "亲密关系"
   ],
   "segments": [
     {
       "time": "00:00",
-      "zh": "战胜对手。竞技体育的规则就是比较，没有对手，就没有极限。",
-      "en": "Beat the opponent. Competitive sport is built on comparison; without an opponent, there is no limit."
+      "zh": "是。亲密关系不是讲道理，是在对方崩溃的时候先接住他。",
+      "en": "Yes. Intimacy is not about winning an argument; it is catching the other person when they fall apart."
     },
     {
       "time": "02:00",
-      "zh": "对手逼出你平时拿不出的东西，他是你的尺子，也是你的门。",
-      "en": "An opponent pulls out what you cannot usually reach. They are your ruler and your door."
+      "zh": "长期没有情绪回应，爱会变成合租：一起吃饭、一起睡觉，但没有人真的听见你。",
+      "en": "Without emotional response over time, love becomes cohabitation: eating and sleeping together, but no one really hears you."
     },
     {
       "time": "04:10",
-      "zh": "战胜自己很动人，但不能替代胜负。",
-      "en": "Beating yourself is moving, but it cannot replace winning and losing."
+      "zh": "要求情绪价值不是矫情，是承认人需要被理解、被安慰、被看见。",
+      "en": "Asking for emotional value is not being dramatic. It admits that people need to be understood, comforted, and seen."
     },
     {
       "time": "06:20",
-      "zh": "体育之所以是体育，就是因为它敢给出一个残酷而清楚的答案。",
-      "en": "Sport is sport because it dares to give a cruel, clear answer."
+      "zh": "物质能解决生活，情绪价值才让人愿意继续生活。",
+      "en": "Money can solve life; emotional value makes life worth continuing."
     }
   ],
   "notes": [
@@ -2291,45 +2291,45 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
         "zh": "辩题焦点",
         "en": "The central question"
       },
-      "body": "这场围绕「竞技体育的最高追求，是战胜对手，还是战胜自己？」展开。双方真正争夺的不是例子多少，而是用什么标准判断这件事：是看个体的感受，还是看关系与结构的代价。",
-      "bodyEn": "The debate centres on “Is the highest aim of competitive sport to beat the opponent or to beat yourself?”. What the two sides contest is not the number of examples but the standard by which the question should be judged: individual feeling, or the cost to relationships and structures."
+      "body": "这场围绕「情绪价值，是不是亲密关系的必需品？」展开。双方真正争夺的不是例子多少，而是用什么标准判断这件事：是看个体的感受，还是看关系与结构的代价。",
+      "bodyEn": "The debate centres on “Is emotional value a necessity in an intimate relationship?”. What the two sides contest is not the number of examples but the standard by which the question should be judged: individual feeling, or the cost to relationships and structures."
     },
     {
       "term": {
         "zh": "关键场景",
         "en": "Key scene"
       },
-      "body": "本场用「体育」相关的具体处境，把抽象立场落到可感受的选择上；阅读时可先看例子，再回看双方的定义。",
-      "bodyEn": "The talk uses a concrete situation around “体育” to ground the abstract position in a choice one can feel. Read the example first, then return to each side’s definition."
+      "body": "本场用「亲密关系」相关的具体处境，把抽象立场落到可感受的选择上；阅读时可先看例子，再回看双方的定义。",
+      "bodyEn": "The talk uses a concrete situation around “亲密关系” to ground the abstract position in a choice one can feel. Read the example first, then return to each side’s definition."
     }
   ],
   "keyPhrases": [
     {
-      "zh": "战胜对手。",
-      "en": "Beat the opponent.",
-      "note": "这句是詹青云的开篇判断：把「体育」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
-      "noteEn": "This is Zhan Qingyun’s opening judgment: it pulls “体育” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
+      "zh": "是。",
+      "en": "Yes.",
+      "note": "这句是詹青云的开篇判断：把「亲密关系」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
+      "noteEn": "This is Zhan Qingyun’s opening judgment: it pulls “亲密关系” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
     },
     {
-      "zh": "对手逼出你平时拿不出的东西，他是你的尺子，也是你的门。",
-      "en": "An opponent pulls out what you cannot usually reach.",
-      "note": "这句是詹青云的展开论证：把「体育」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
-      "noteEn": "This is Zhan Qingyun’s development: it pulls “体育” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
+      "zh": "长期没有情绪回应，爱会变成合租：一起吃饭、一起睡觉，但没有人真的听见你。",
+      "en": "Without emotional response over time, love becomes cohabitation: eating and sleeping together, but no one really hears you.",
+      "note": "这句是詹青云的展开论证：把「亲密关系」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
+      "noteEn": "This is Zhan Qingyun’s development: it pulls “亲密关系” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
     },
     {
-      "zh": "战胜自己很动人，但不能替代胜负。",
-      "en": "Beating yourself is moving, but it cannot replace winning and losing.",
-      "note": "这句是詹青云的收束转向：把「体育」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
-      "noteEn": "This is Zhan Qingyun’s closing turn: it pulls “体育” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
+      "zh": "要求情绪价值不是矫情，是承认人需要被理解、被安慰、被看见。",
+      "en": "Asking for emotional value is not being dramatic.",
+      "note": "这句是詹青云的收束转向：把「亲密关系」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
+      "noteEn": "This is Zhan Qingyun’s closing turn: it pulls “亲密关系” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
     }
   ],
   "takeaways": [
     "先定义题目里的关键词，再进入例子；否则双方会在不同的问题上各说各话。",
-    "把「体育」放回具体关系和生活处境里，论证才不会只剩口号。"
+    "把「亲密关系」放回具体关系和生活处境里，论证才不会只剩口号。"
   ],
   "takeawaysEn": [
     "Define the key term before moving to examples; otherwise the two sides answer different questions.",
-    "Put “体育” back into a concrete relationship and life situation, or the argument remains only a slogan."
+    "Put “亲密关系” back into a concrete relationship and life situation, or the argument remains only a slogan."
   ]
 }
 ,
