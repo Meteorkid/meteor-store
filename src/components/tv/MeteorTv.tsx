@@ -1940,7 +1940,21 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
         if (hlsRef.current === hls) hlsRef.current = null;
         hls.destroy();
       };
-      hls.on(Hls.Events.ERROR, (_, data) => { if (active && data.fatal) setPlaybackError(true); });
+      hls.on(Hls.Events.ERROR, (_, data) => {
+        if (!active || !data.fatal) return;
+        // 直连片源常有多条线路；主线路 403/断流时自动换下一条，避免连播卡在第一部。
+        const nextSource = sourceIndex + 1;
+        if (nextSource < (playingPreview.sources?.length ?? 0)) {
+          sourceResumeRef.current = {
+            time: Number.isFinite(video.duration) ? Math.min(video.currentTime, Math.max(0, video.duration - 2)) : 0,
+            paused: false,
+          };
+          setPlaybackError(false);
+          setSourceIndex(nextSource);
+          return;
+        }
+        setPlaybackError(true);
+      });
       hls.on(Hls.Events.MANIFEST_PARSED, () => {
         if (!active) return;
         setAvailableQualities(qualityChoices(hls.levels));
@@ -1950,7 +1964,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
       hls.loadSource(sourceUrl);
     }).catch(fallbackToNative);
     return () => { active = false; destroy?.(); };
-  }, [playingPreview, sourceUrl]);
+  }, [playingPreview, sourceIndex, sourceUrl]);
 
   const switchSource = (index: number) => {
     if (!playingPreview?.sources?.[index] || index === sourceIndex) return;
@@ -4008,7 +4022,20 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
               revealChrome(false);
             }}
             onEnded={handleEnded}
-            onError={() => setPlaybackError(true)}
+            onError={event => {
+              const total = playingPreview?.sources?.length ?? 0;
+              if (sourceIndex + 1 < total) {
+                const video = event.currentTarget;
+                sourceResumeRef.current = {
+                  time: Number.isFinite(video.duration) ? Math.min(video.currentTime, Math.max(0, video.duration - 2)) : 0,
+                  paused: false,
+                };
+                setPlaybackError(false);
+                setSourceIndex(sourceIndex + 1);
+                return;
+              }
+              setPlaybackError(true);
+            }}
             onPointerDown={handleVideoPointerDown}
             onPointerMove={handleVideoPointerMove}
             onPointerUp={handleVideoPointerUp}
