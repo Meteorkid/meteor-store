@@ -1335,23 +1335,23 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
 }
 ,
 {
-  "slug": "2025-pang-recent-hopeless-love",
-  "year": 2025,
+  "slug": "2026-pang-recent-duizi-culture",
+  "year": 2026,
   "title": {
-    "zh": "更应该鼓励坚持还是放弃钱途渺茫的热爱",
-    "en": "Should We Encourage Persisting in a Poorly Paid Passion?"
+    "zh": "搭子文化是孤独的解药还是社交的降级",
+    "en": "Is the ‘Dazi’ Culture a Cure for Loneliness or Social Downgrade?"
   },
   "topic": {
-    "zh": "更应该鼓励人们坚持，还是放弃‘钱途’渺茫的热爱？",
-    "en": "Should we encourage people to persist in a passion with little money ahead, or to give it up?"
+    "zh": "搭子文化，是孤独的解药，还是社交的降级？",
+    "en": "Is the ‘dazi’ culture a cure for loneliness or a downgrade in social life?"
   },
   "event": {
-    "zh": "第八届华语辩坛老友赛 · 2025",
-    "en": "8th Chinese Debate Friends Tournament · 2025"
+    "zh": "2026 詹青云 × 庞颖 对谈",
+    "en": "2026 Zhan Qingyun × Pang Ying Talk"
   },
   "side": {
-    "zh": "反方 · 放弃",
-    "en": "Negative · Give up"
+    "zh": "反方 · 降级",
+    "en": "Negative · Downgrade"
   },
   "speaker": {
     "zh": "庞颖",
@@ -1364,37 +1364,37 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
     "zh": "据公开视频、赛事记录与公开报道整理，保留论证骨架与关键表达，删去重复口语；这是 2025–2026 近作学习整理稿，不是逐字听写。",
     "en": "Prepared from public video, competition records, and public reports. The argument structure and key expressions are kept, while repeated speech is removed. This is a study edit of recent 2025–2026 work, not a verbatim transcript."
   },
-  "videoUrl": "https://search.bilibili.com/all?keyword=%E6%9B%B4%E5%BA%94%E8%AF%A5%E9%BC%93%E5%8A%B1%E5%9D%9A%E6%8C%81%E8%BF%98%E6%98%AF%E6%94%BE%E5%BC%83%E9%92%B1%E9%80%94%E6%B8%BA%E8%8C%AB%E7%9A%84%E7%83%AD%E7%88%B1%20%E5%BA%9E%E9%A2%96%202026%20%E8%BE%A9%E8%AE%BA",
+  "videoUrl": "https://search.bilibili.com/all?keyword=%E6%90%AD%E5%AD%90%E6%96%87%E5%8C%96%E6%98%AF%E5%AD%A4%E7%8B%AC%E7%9A%84%E8%A7%A3%E8%8D%AF%E8%BF%98%E6%98%AF%E7%A4%BE%E4%BA%A4%E7%9A%84%E9%99%8D%E7%BA%A7%20%E5%BA%9E%E9%A2%96%202026%20%E8%BE%A9%E8%AE%BA",
   "videoLabel": "Bilibili 检索 · 2025–2026 近作",
-  "summary": "本场围绕「更应该鼓励坚持还是放弃钱途渺茫的热爱」展开。庞颖站在反方 · 放弃：应该允许放弃。不是所有热爱都值得用一生买单。",
-  "summaryEn": "This talk centres on “Should We Encourage Persisting in a Poorly Paid Passion?”. Pang Ying takes the negative side: We should allow people to give up. Not every passion is worth paying for with a lifetime.",
+  "summary": "本场围绕「搭子文化是孤独的解药还是社交的降级」展开。庞颖站在反方 · 降级：搭子是社交降级。把关系切成功能模块，最后没人知道完整的你。",
+  "summaryEn": "This talk centres on “Is the ‘Dazi’ Culture a Cure for Loneliness or Social Downgrade?”. Pang Ying takes the negative side: Dazi is a social downgrade. When relationships are cut into functional modules, no one knows the whole you.",
   "tags": [
     "辩论",
     "庞颖",
     "双语",
-    "2025",
-    "理想"
+    "2026",
+    "社交"
   ],
   "segments": [
     {
       "time": "00:00",
-      "zh": "应该允许放弃。不是所有热爱都值得用一生买单。",
-      "en": "We should allow people to give up. Not every passion is worth paying for with a lifetime."
+      "zh": "搭子是社交降级。把关系切成功能模块，最后没人知道完整的你。",
+      "en": "Dazi is a social downgrade. When relationships are cut into functional modules, no one knows the whole you."
     },
     {
       "time": "02:00",
-      "zh": "当它让你无法生活、无法照顾家人、无法停下来，放弃是理性。",
-      "en": "When it leaves you unable to live, care for family, or stop, giving up is rational."
+      "zh": "饭搭子听不见你半夜的崩溃，运动搭子也不会陪你去医院。",
+      "en": "A meal partner does not hear your midnight breakdown; a workout partner will not go to the hospital with you."
     },
     {
       "time": "04:10",
-      "zh": "鼓励坚持很容易变成道德绑架：你都坚持这么久了，再忍忍。",
-      "en": "Encouraging persistence easily becomes moral coercion: you have lasted this long, endure a little more."
+      "zh": "搭子填补时间，不填补孤独。人需要的是能麻烦彼此的关系。",
+      "en": "Dazi fills time, not loneliness. People need relationships where they can trouble each other."
     },
     {
       "time": "06:20",
-      "zh": "放弃一条路，不是放弃自己。",
-      "en": "Giving up a path is not giving up on yourself."
+      "zh": "什么都能搭，最后什么都留不下。",
+      "en": "If everything can be a dazi arrangement, nothing remains."
     }
   ],
   "notes": [
@@ -1403,45 +1403,45 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
         "zh": "辩题焦点",
         "en": "The central question"
       },
-      "body": "这场围绕「更应该鼓励人们坚持，还是放弃‘钱途’渺茫的热爱？」展开。双方真正争夺的不是例子多少，而是用什么标准判断这件事：是看个体的感受，还是看关系与结构的代价。",
-      "bodyEn": "The debate centres on “Should we encourage people to persist in a passion with little money ahead, or to give it up?”. What the two sides contest is not the number of examples but the standard by which the question should be judged: individual feeling, or the cost to relationships and structures."
+      "body": "这场围绕「搭子文化，是孤独的解药，还是社交的降级？」展开。双方真正争夺的不是例子多少，而是用什么标准判断这件事：是看个体的感受，还是看关系与结构的代价。",
+      "bodyEn": "The debate centres on “Is the ‘dazi’ culture a cure for loneliness or a downgrade in social life?”. What the two sides contest is not the number of examples but the standard by which the question should be judged: individual feeling, or the cost to relationships and structures."
     },
     {
       "term": {
         "zh": "关键场景",
         "en": "Key scene"
       },
-      "body": "本场用「理想」相关的具体处境，把抽象立场落到可感受的选择上；阅读时可先看例子，再回看双方的定义。",
-      "bodyEn": "The talk uses a concrete situation around “理想” to ground the abstract position in a choice one can feel. Read the example first, then return to each side’s definition."
+      "body": "本场用「社交」相关的具体处境，把抽象立场落到可感受的选择上；阅读时可先看例子，再回看双方的定义。",
+      "bodyEn": "The talk uses a concrete situation around “社交” to ground the abstract position in a choice one can feel. Read the example first, then return to each side’s definition."
     }
   ],
   "keyPhrases": [
     {
-      "zh": "应该允许放弃。",
-      "en": "We should allow people to give up.",
-      "note": "这句是庞颖的开篇判断：把「理想」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
-      "noteEn": "This is Pang Ying’s opening judgment: it pulls “理想” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
+      "zh": "搭子是社交降级。",
+      "en": "Dazi is a social downgrade.",
+      "note": "这句是庞颖的开篇判断：把「社交」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
+      "noteEn": "This is Pang Ying’s opening judgment: it pulls “社交” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
     },
     {
-      "zh": "当它让你无法生活、无法照顾家人、无法停下来，放弃是理性。",
-      "en": "When it leaves you unable to live, care for family, or stop, giving up is rational.",
-      "note": "这句是庞颖的展开论证：把「理想」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
-      "noteEn": "This is Pang Ying’s development: it pulls “理想” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
+      "zh": "饭搭子听不见你半夜的崩溃，运动搭子也不会陪你去医院。",
+      "en": "A meal partner does not hear your midnight breakdown; a workout partner will not go to the hospital with you.",
+      "note": "这句是庞颖的展开论证：把「社交」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
+      "noteEn": "This is Pang Ying’s development: it pulls “社交” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
     },
     {
-      "zh": "鼓励坚持很容易变成道德绑架：你都坚持这么久了，再忍忍。",
-      "en": "Encouraging persistence easily becomes moral coercion: you have lasted this long, endure a little more.",
-      "note": "这句是庞颖的收束转向：把「理想」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
-      "noteEn": "This is Pang Ying’s closing turn: it pulls “理想” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
+      "zh": "搭子填补时间，不填补孤独。",
+      "en": "Dazi fills time, not loneliness.",
+      "note": "这句是庞颖的收束转向：把「社交」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
+      "noteEn": "This is Pang Ying’s closing turn: it pulls “社交” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
     }
   ],
   "takeaways": [
     "先定义题目里的关键词，再进入例子；否则双方会在不同的问题上各说各话。",
-    "把「理想」放回具体关系和生活处境里，论证才不会只剩口号。"
+    "把「社交」放回具体关系和生活处境里，论证才不会只剩口号。"
   ],
   "takeawaysEn": [
     "Define the key term before moving to examples; otherwise the two sides answer different questions.",
-    "Put “理想” back into a concrete relationship and life situation, or the argument remains only a slogan."
+    "Put “社交” back into a concrete relationship and life situation, or the argument remains only a slogan."
   ]
 }
 ,
@@ -2223,23 +2223,23 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
 }
 ,
 {
-  "slug": "2026-pang-recent-emotional-value",
+  "slug": "2026-pang-recent-cut-family",
   "year": 2026,
   "title": {
-    "zh": "情绪价值是不是亲密关系的必需品",
-    "en": "Is Emotional Value a Necessity in Intimacy?"
+    "zh": "年轻人的断亲是清醒还是逃避",
+    "en": "Is Cutting Off Family Clarity or Escape?"
   },
   "topic": {
-    "zh": "情绪价值，是不是亲密关系的必需品？",
-    "en": "Is emotional value a necessity in an intimate relationship?"
+    "zh": "年轻人的‘断亲’，是清醒，还是逃避？",
+    "en": "Is young people’s ‘cutting off family’ clarity or escape?"
   },
   "event": {
     "zh": "2026 詹青云 × 庞颖 对谈",
     "en": "2026 Zhan Qingyun × Pang Ying Talk"
   },
   "side": {
-    "zh": "反方 · 不是",
-    "en": "Negative · No"
+    "zh": "反方 · 逃避",
+    "en": "Negative · Escape"
   },
   "speaker": {
     "zh": "庞颖",
@@ -2252,37 +2252,37 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
     "zh": "据公开视频、赛事记录与公开报道整理，保留论证骨架与关键表达，删去重复口语；这是 2025–2026 近作学习整理稿，不是逐字听写。",
     "en": "Prepared from public video, competition records, and public reports. The argument structure and key expressions are kept, while repeated speech is removed. This is a study edit of recent 2025–2026 work, not a verbatim transcript."
   },
-  "videoUrl": "https://search.bilibili.com/all?keyword=%E6%83%85%E7%BB%AA%E4%BB%B7%E5%80%BC%E6%98%AF%E4%B8%8D%E6%98%AF%E4%BA%B2%E5%AF%86%E5%85%B3%E7%B3%BB%E7%9A%84%E5%BF%85%E9%9C%80%E5%93%81%20%E5%BA%9E%E9%A2%96%202026%20%E8%BE%A9%E8%AE%BA",
+  "videoUrl": "https://search.bilibili.com/all?keyword=%E5%B9%B4%E8%BD%BB%E4%BA%BA%E7%9A%84%E6%96%AD%E4%BA%B2%E6%98%AF%E6%B8%85%E9%86%92%E8%BF%98%E6%98%AF%E9%80%83%E9%81%BF%20%E5%BA%9E%E9%A2%96%202026%20%E8%BE%A9%E8%AE%BA",
   "videoLabel": "Bilibili 检索 · 2025–2026 近作",
-  "summary": "本场围绕「情绪价值是不是亲密关系的必需品」展开。庞颖站在反方 · 不是：不是。把情绪价值当必需品，会让伴侣变成二十四小时客服。",
-  "summaryEn": "This talk centres on “Is Emotional Value a Necessity in Intimacy?”. Pang Ying takes the negative side: No. Making emotional value a necessity turns a partner into a twenty-four-hour customer service desk.",
+  "summary": "本场围绕「年轻人的断亲是清醒还是逃避」展开。庞颖站在反方 · 逃避：断亲是逃避。离开很容易，修复很难。",
+  "summaryEn": "This talk centres on “Is Cutting Off Family Clarity or Escape?”. Pang Ying takes the negative side: Cutting off family is escape. Leaving is easy; repair is hard.",
   "tags": [
     "辩论",
     "庞颖",
     "双语",
     "2026",
-    "亲密关系"
+    "家庭"
   ],
   "segments": [
     {
       "time": "00:00",
-      "zh": "不是。把情绪价值当必需品，会让伴侣变成二十四小时客服。",
-      "en": "No. Making emotional value a necessity turns a partner into a twenty-four-hour customer service desk."
+      "zh": "断亲是逃避。离开很容易，修复很难。",
+      "en": "Cutting off family is escape. Leaving is easy; repair is hard."
     },
     {
       "time": "02:00",
-      "zh": "人最终要自己处理情绪。把所有崩溃都交给对方，是把自己的责任外包。",
-      "en": "People ultimately have to handle their own emotions. Handing every breakdown to the other person outsources responsibility."
+      "zh": "把结构问题全推给家庭，会失去理解，也会失去改变的可能。",
+      "en": "Pushing every structural problem onto family loses understanding and the possibility of change."
     },
     {
       "time": "04:10",
-      "zh": "过度索取情绪价值，会压垮关系：一个人不可能永远稳定、永远会安慰。",
-      "en": "Over-demanding emotional value crushes a relationship. No one can be stable and comforting forever."
+      "zh": "断亲之后，孤独还是要自己面对；切断关系不等于解决自己。",
+      "en": "After cutting off, you still face loneliness alone. Severing a relationship is not solving yourself."
     },
     {
       "time": "06:20",
-      "zh": "爱是并肩，不是供氧。两个人可以互相支持，但不能互相吞噬。",
-      "en": "Love is walking side by side, not supplying oxygen. Two people can support each other without swallowing each other."
+      "zh": "清醒不是一走了之，是知道什么时候该走、什么时候还能谈。",
+      "en": "Clarity is not walking away. It is knowing when to leave and when there is still something to talk about."
     }
   ],
   "notes": [
@@ -2291,45 +2291,45 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
         "zh": "辩题焦点",
         "en": "The central question"
       },
-      "body": "这场围绕「情绪价值，是不是亲密关系的必需品？」展开。双方真正争夺的不是例子多少，而是用什么标准判断这件事：是看个体的感受，还是看关系与结构的代价。",
-      "bodyEn": "The debate centres on “Is emotional value a necessity in an intimate relationship?”. What the two sides contest is not the number of examples but the standard by which the question should be judged: individual feeling, or the cost to relationships and structures."
+      "body": "这场围绕「年轻人的‘断亲’，是清醒，还是逃避？」展开。双方真正争夺的不是例子多少，而是用什么标准判断这件事：是看个体的感受，还是看关系与结构的代价。",
+      "bodyEn": "The debate centres on “Is young people’s ‘cutting off family’ clarity or escape?”. What the two sides contest is not the number of examples but the standard by which the question should be judged: individual feeling, or the cost to relationships and structures."
     },
     {
       "term": {
         "zh": "关键场景",
         "en": "Key scene"
       },
-      "body": "本场用「亲密关系」相关的具体处境，把抽象立场落到可感受的选择上；阅读时可先看例子，再回看双方的定义。",
-      "bodyEn": "The talk uses a concrete situation around “亲密关系” to ground the abstract position in a choice one can feel. Read the example first, then return to each side’s definition."
+      "body": "本场用「家庭」相关的具体处境，把抽象立场落到可感受的选择上；阅读时可先看例子，再回看双方的定义。",
+      "bodyEn": "The talk uses a concrete situation around “家庭” to ground the abstract position in a choice one can feel. Read the example first, then return to each side’s definition."
     }
   ],
   "keyPhrases": [
     {
-      "zh": "不是。",
-      "en": "No.",
-      "note": "这句是庞颖的开篇判断：把「亲密关系」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
-      "noteEn": "This is Pang Ying’s opening judgment: it pulls “亲密关系” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
+      "zh": "断亲是逃避。",
+      "en": "Cutting off family is escape.",
+      "note": "这句是庞颖的开篇判断：把「家庭」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
+      "noteEn": "This is Pang Ying’s opening judgment: it pulls “家庭” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
     },
     {
-      "zh": "人最终要自己处理情绪。",
-      "en": "People ultimately have to handle their own emotions.",
-      "note": "这句是庞颖的展开论证：把「亲密关系」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
-      "noteEn": "This is Pang Ying’s development: it pulls “亲密关系” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
+      "zh": "把结构问题全推给家庭，会失去理解，也会失去改变的可能。",
+      "en": "Pushing every structural problem onto family loses understanding and the possibility of change.",
+      "note": "这句是庞颖的展开论证：把「家庭」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
+      "noteEn": "This is Pang Ying’s development: it pulls “家庭” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
     },
     {
-      "zh": "过度索取情绪价值，会压垮关系：一个人不可能永远稳定、永远会安慰。",
-      "en": "Over-demanding emotional value crushes a relationship.",
-      "note": "这句是庞颖的收束转向：把「亲密关系」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
-      "noteEn": "This is Pang Ying’s closing turn: it pulls “亲密关系” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
+      "zh": "断亲之后，孤独还是要自己面对；切断关系不等于解决自己。",
+      "en": "After cutting off, you still face loneliness alone.",
+      "note": "这句是庞颖的收束转向：把「家庭」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
+      "noteEn": "This is Pang Ying’s closing turn: it pulls “家庭” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
     }
   ],
   "takeaways": [
     "先定义题目里的关键词，再进入例子；否则双方会在不同的问题上各说各话。",
-    "把「亲密关系」放回具体关系和生活处境里，论证才不会只剩口号。"
+    "把「家庭」放回具体关系和生活处境里，论证才不会只剩口号。"
   ],
   "takeawaysEn": [
     "Define the key term before moving to examples; otherwise the two sides answer different questions.",
-    "Put “亲密关系” back into a concrete relationship and life situation, or the argument remains only a slogan."
+    "Put “家庭” back into a concrete relationship and life situation, or the argument remains only a slogan."
   ]
 }
 ,
@@ -2778,23 +2778,23 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
 }
 ,
 {
-  "slug": "2026-pang-recent-girlhood-ambition",
+  "slug": "2026-pang-recent-relaxed-performance",
   "year": 2026,
   "title": {
-    "zh": "少女心事是不是被低估的野心",
-    "en": "Is Girlhood’s Inner Life Underestimated Ambition?"
+    "zh": "松弛感是不是新的表演",
+    "en": "Is ‘Relaxed’ the New Performance?"
   },
   "topic": {
-    "zh": "少女心事，是不是被低估的野心？",
-    "en": "Is a girl’s inner life underestimated ambition?"
+    "zh": "松弛感，是不是新的表演？",
+    "en": "Is ‘relaxed’ a new kind of performance?"
   },
   "event": {
-    "zh": "第九届华语辩坛老友赛 · 2026",
-    "en": "9th Chinese Debate Friends Tournament · 2026"
+    "zh": "2026 詹青云 × 庞颖 对谈",
+    "en": "2026 Zhan Qingyun × Pang Ying Talk"
   },
   "side": {
-    "zh": "反方 · 不是",
-    "en": "Negative · No"
+    "zh": "反方 · 不是表演",
+    "en": "Negative · Not performance"
   },
   "speaker": {
     "zh": "庞颖",
@@ -2807,37 +2807,37 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
     "zh": "据公开视频、赛事记录与公开报道整理，保留论证骨架与关键表达，删去重复口语；这是 2025–2026 近作学习整理稿，不是逐字听写。",
     "en": "Prepared from public video, competition records, and public reports. The argument structure and key expressions are kept, while repeated speech is removed. This is a study edit of recent 2025–2026 work, not a verbatim transcript."
   },
-  "videoUrl": "https://search.bilibili.com/all?keyword=%E5%B0%91%E5%A5%B3%E5%BF%83%E4%BA%8B%E6%98%AF%E4%B8%8D%E6%98%AF%E8%A2%AB%E4%BD%8E%E4%BC%B0%E7%9A%84%E9%87%8E%E5%BF%83%20%E5%BA%9E%E9%A2%96%202026%20%E8%BE%A9%E8%AE%BA",
+  "videoUrl": "https://search.bilibili.com/all?keyword=%E6%9D%BE%E5%BC%9B%E6%84%9F%E6%98%AF%E4%B8%8D%E6%98%AF%E6%96%B0%E7%9A%84%E8%A1%A8%E6%BC%94%20%E5%BA%9E%E9%A2%96%202026%20%E8%BE%A9%E8%AE%BA",
   "videoLabel": "Bilibili 检索 · 2025–2026 近作",
-  "summary": "本场围绕「少女心事是不是被低估的野心」展开。庞颖站在反方 · 不是：不是。少女心事不都通向野心。有些就是喜欢、羞耻、困惑。",
-  "summaryEn": "This talk centres on “Is Girlhood’s Inner Life Underestimated Ambition?”. Pang Ying takes the negative side: No. A girl’s inner life does not always lead to ambition. Some of it is simply attraction, shame, confusion.",
+  "summary": "本场围绕「松弛感是不是新的表演」展开。庞颖站在反方 · 不是表演：不是表演。松弛是能力，是知道自己要什么，也知道什么可以不要。",
+  "summaryEn": "This talk centres on “Is ‘Relaxed’ the New Performance?”. Pang Ying takes the negative side: No. Relaxation is a capacity: knowing what you want and what you can let go.",
   "tags": [
     "辩论",
     "庞颖",
     "双语",
     "2026",
-    "女性成长"
+    "情绪"
   ],
   "segments": [
     {
       "time": "00:00",
-      "zh": "不是。少女心事不都通向野心。有些就是喜欢、羞耻、困惑。",
-      "en": "No. A girl’s inner life does not always lead to ambition. Some of it is simply attraction, shame, confusion."
+      "zh": "不是表演。松弛是能力，是知道自己要什么，也知道什么可以不要。",
+      "en": "No. Relaxation is a capacity: knowing what you want and what you can let go."
     },
     {
       "time": "02:00",
-      "zh": "把一切解释成野心，是另一种简化，仿佛她必须有一个宏大的目标才值得被理解。",
-      "en": "Explaining everything as ambition is another simplification, as if she must have a grand goal to deserve understanding."
+      "zh": "有人分享松弛，只是在记录生活，不必因为别人不紧绷就怀疑。",
+      "en": "When people share relaxation, they may simply be recording life. You do not have to suspect them just because they are not tense."
     },
     {
       "time": "04:10",
-      "zh": "允许它没有名字，允许它不通往任何地方。",
-      "en": "Allow it to have no name; allow it to lead nowhere."
+      "zh": "真正的松弛允许自己不松弛。它不是永远云淡风轻，而是能接住自己的狼狈。",
+      "en": "Real relaxation allows you not to be relaxed. It is not permanent calm; it is being able to hold your own mess."
     },
     {
       "time": "06:20",
-      "zh": "不是所有心事都要被翻译成力量。有些只需要被听见。",
-      "en": "Not every feeling needs to be translated into strength. Some only need to be heard."
+      "zh": "把松弛一律说成表演，是对别人努力的另一种不信任。",
+      "en": "Calling all relaxation performance is another kind of distrust toward other people’s effort."
     }
   ],
   "notes": [
@@ -2846,45 +2846,45 @@ export const pangYingThirtyRecent: DebateTranscript[] = [
         "zh": "辩题焦点",
         "en": "The central question"
       },
-      "body": "这场围绕「少女心事，是不是被低估的野心？」展开。双方真正争夺的不是例子多少，而是用什么标准判断这件事：是看个体的感受，还是看关系与结构的代价。",
-      "bodyEn": "The debate centres on “Is a girl’s inner life underestimated ambition?”. What the two sides contest is not the number of examples but the standard by which the question should be judged: individual feeling, or the cost to relationships and structures."
+      "body": "这场围绕「松弛感，是不是新的表演？」展开。双方真正争夺的不是例子多少，而是用什么标准判断这件事：是看个体的感受，还是看关系与结构的代价。",
+      "bodyEn": "The debate centres on “Is ‘relaxed’ a new kind of performance?”. What the two sides contest is not the number of examples but the standard by which the question should be judged: individual feeling, or the cost to relationships and structures."
     },
     {
       "term": {
         "zh": "关键场景",
         "en": "Key scene"
       },
-      "body": "本场用「女性成长」相关的具体处境，把抽象立场落到可感受的选择上；阅读时可先看例子，再回看双方的定义。",
-      "bodyEn": "The talk uses a concrete situation around “女性成长” to ground the abstract position in a choice one can feel. Read the example first, then return to each side’s definition."
+      "body": "本场用「情绪」相关的具体处境，把抽象立场落到可感受的选择上；阅读时可先看例子，再回看双方的定义。",
+      "bodyEn": "The talk uses a concrete situation around “情绪” to ground the abstract position in a choice one can feel. Read the example first, then return to each side’s definition."
     }
   ],
   "keyPhrases": [
     {
-      "zh": "不是。",
+      "zh": "不是表演。",
       "en": "No.",
-      "note": "这句是庞颖的开篇判断：把「女性成长」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
-      "noteEn": "This is Pang Ying’s opening judgment: it pulls “女性成长” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
+      "note": "这句是庞颖的开篇判断：把「情绪」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
+      "noteEn": "This is Pang Ying’s opening judgment: it pulls “情绪” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
     },
     {
-      "zh": "把一切解释成野心，是另一种简化，仿佛她必须有一个宏大的目标才值得被理解。",
-      "en": "Explaining everything as ambition is another simplification, as if she must have a grand goal to deserve understanding.",
-      "note": "这句是庞颖的展开论证：把「女性成长」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
-      "noteEn": "This is Pang Ying’s development: it pulls “女性成长” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
+      "zh": "有人分享松弛，只是在记录生活，不必因为别人不紧绷就怀疑。",
+      "en": "When people share relaxation, they may simply be recording life.",
+      "note": "这句是庞颖的展开论证：把「情绪」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
+      "noteEn": "This is Pang Ying’s development: it pulls “情绪” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
     },
     {
-      "zh": "允许它没有名字，允许它不通往任何地方。",
-      "en": "Allow it to have no name; allow it to lead nowhere.",
-      "note": "这句是庞颖的收束转向：把「女性成长」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
-      "noteEn": "This is Pang Ying’s closing turn: it pulls “女性成长” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
+      "zh": "真正的松弛允许自己不松弛。",
+      "en": "Real relaxation allows you not to be relaxed.",
+      "note": "这句是庞颖的收束转向：把「情绪」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
+      "noteEn": "This is Pang Ying’s closing turn: it pulls “情绪” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
     }
   ],
   "takeaways": [
     "先定义题目里的关键词，再进入例子；否则双方会在不同的问题上各说各话。",
-    "把「女性成长」放回具体关系和生活处境里，论证才不会只剩口号。"
+    "把「情绪」放回具体关系和生活处境里，论证才不会只剩口号。"
   ],
   "takeawaysEn": [
     "Define the key term before moving to examples; otherwise the two sides answer different questions.",
-    "Put “女性成长” back into a concrete relationship and life situation, or the argument remains only a slogan."
+    "Put “情绪” back into a concrete relationship and life situation, or the argument remains only a slogan."
   ]
 }
 ,

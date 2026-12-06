@@ -1335,23 +1335,23 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
 }
 ,
 {
-  "slug": "2025-zhan-recent-hopeless-love",
-  "year": 2025,
+  "slug": "2026-zhan-recent-duizi-culture",
+  "year": 2026,
   "title": {
-    "zh": "更应该鼓励坚持还是放弃钱途渺茫的热爱",
-    "en": "Should We Encourage Persisting in a Poorly Paid Passion?"
+    "zh": "搭子文化是孤独的解药还是社交的降级",
+    "en": "Is the ‘Dazi’ Culture a Cure for Loneliness or Social Downgrade?"
   },
   "topic": {
-    "zh": "更应该鼓励人们坚持，还是放弃‘钱途’渺茫的热爱？",
-    "en": "Should we encourage people to persist in a passion with little money ahead, or to give it up?"
+    "zh": "搭子文化，是孤独的解药，还是社交的降级？",
+    "en": "Is the ‘dazi’ culture a cure for loneliness or a downgrade in social life?"
   },
   "event": {
-    "zh": "第八届华语辩坛老友赛 · 2025",
-    "en": "8th Chinese Debate Friends Tournament · 2025"
+    "zh": "2026 詹青云 × 庞颖 对谈",
+    "en": "2026 Zhan Qingyun × Pang Ying Talk"
   },
   "side": {
-    "zh": "正方 · 坚持",
-    "en": "Affirmative · Persist"
+    "zh": "正方 · 解药",
+    "en": "Affirmative · Cure"
   },
   "speaker": {
     "zh": "詹青云",
@@ -1364,37 +1364,37 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
     "zh": "据公开视频、赛事记录与公开报道整理，保留论证骨架与关键表达，删去重复口语；这是 2025–2026 近作学习整理稿，不是逐字听写。",
     "en": "Prepared from public video, competition records, and public reports. The argument structure and key expressions are kept, while repeated speech is removed. This is a study edit of recent 2025–2026 work, not a verbatim transcript."
   },
-  "videoUrl": "https://search.bilibili.com/all?keyword=%E6%9B%B4%E5%BA%94%E8%AF%A5%E9%BC%93%E5%8A%B1%E5%9D%9A%E6%8C%81%E8%BF%98%E6%98%AF%E6%94%BE%E5%BC%83%E9%92%B1%E9%80%94%E6%B8%BA%E8%8C%AB%E7%9A%84%E7%83%AD%E7%88%B1%20%E8%A9%B9%E9%9D%92%E4%BA%91%202026%20%E8%BE%A9%E8%AE%BA",
+  "videoUrl": "https://search.bilibili.com/all?keyword=%E6%90%AD%E5%AD%90%E6%96%87%E5%8C%96%E6%98%AF%E5%AD%A4%E7%8B%AC%E7%9A%84%E8%A7%A3%E8%8D%AF%E8%BF%98%E6%98%AF%E7%A4%BE%E4%BA%A4%E7%9A%84%E9%99%8D%E7%BA%A7%20%E8%A9%B9%E9%9D%92%E4%BA%91%202026%20%E8%BE%A9%E8%AE%BA",
   "videoLabel": "Bilibili 检索 · 2025–2026 近作",
-  "summary": "本场围绕「更应该鼓励坚持还是放弃钱途渺茫的热爱」展开。詹青云站在正方 · 坚持：应该鼓励坚持。热爱本身能给人意义，很多价值不是在起点就能算清。",
-  "summaryEn": "This talk centres on “Should We Encourage Persisting in a Poorly Paid Passion?”. Zhan Qingyun takes the affirmative side: We should encourage persistence. Passion gives life meaning, and much value cannot be calculated at the starting point.",
+  "summary": "本场围绕「搭子文化是孤独的解药还是社交的降级」展开。詹青云站在正方 · 解药：搭子是解药。它提供一种低负担的陪伴：吃饭有饭搭子，运动有运动搭子。",
+  "summaryEn": "This talk centres on “Is the ‘Dazi’ Culture a Cure for Loneliness or Social Downgrade?”. Zhan Qingyun takes the affirmative side: Dazi is a cure. It offers low-pressure company: a meal partner for eating, a workout partner for exercise.",
   "tags": [
     "辩论",
     "詹青云",
     "双语",
-    "2025",
-    "理想"
+    "2026",
+    "社交"
   ],
   "segments": [
     {
       "time": "00:00",
-      "zh": "应该鼓励坚持。热爱本身能给人意义，很多价值不是在起点就能算清。",
-      "en": "We should encourage persistence. Passion gives life meaning, and much value cannot be calculated at the starting point."
+      "zh": "搭子是解药。它提供一种低负担的陪伴：吃饭有饭搭子，运动有运动搭子。",
+      "en": "Dazi is a cure. It offers low-pressure company: a meal partner for eating, a workout partner for exercise."
     },
     {
       "time": "02:00",
-      "zh": "社会需要有人做短期不划算的事，否则所有好东西都会消失。",
-      "en": "Society needs people to do things that do not pay off in the short term, or everything good disappears."
+      "zh": "不是所有关系都要走向深刻。人在具体场景里不孤独，就已经很重要。",
+      "en": "Not every relationship has to become deep. Not being alone in a specific situation already matters."
     },
     {
       "time": "04:10",
-      "zh": "坚持不是盲目，它要有底线、有计划、有退出机制。",
-      "en": "Persistence is not blindness. It needs a bottom line, a plan, and an exit."
+      "zh": "搭子让人重新练习相处：不用立刻交心，也不用承担一辈子的期待。",
+      "en": "Dazi lets people practice being together again: no instant soul-sharing, no lifetime of expectation."
     },
     {
       "time": "06:20",
-      "zh": "但在他还没决定放弃之前，我们应该先给他一点相信。",
-      "en": "But before someone decides to give up, we should give them a little belief."
+      "zh": "轻关系也有温度。它可能是深关系之前的一扇门。",
+      "en": "Light relationships have warmth too. They may be a door before a deeper one."
     }
   ],
   "notes": [
@@ -1403,45 +1403,45 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
         "zh": "辩题焦点",
         "en": "The central question"
       },
-      "body": "这场围绕「更应该鼓励人们坚持，还是放弃‘钱途’渺茫的热爱？」展开。双方真正争夺的不是例子多少，而是用什么标准判断这件事：是看个体的感受，还是看关系与结构的代价。",
-      "bodyEn": "The debate centres on “Should we encourage people to persist in a passion with little money ahead, or to give it up?”. What the two sides contest is not the number of examples but the standard by which the question should be judged: individual feeling, or the cost to relationships and structures."
+      "body": "这场围绕「搭子文化，是孤独的解药，还是社交的降级？」展开。双方真正争夺的不是例子多少，而是用什么标准判断这件事：是看个体的感受，还是看关系与结构的代价。",
+      "bodyEn": "The debate centres on “Is the ‘dazi’ culture a cure for loneliness or a downgrade in social life?”. What the two sides contest is not the number of examples but the standard by which the question should be judged: individual feeling, or the cost to relationships and structures."
     },
     {
       "term": {
         "zh": "关键场景",
         "en": "Key scene"
       },
-      "body": "本场用「理想」相关的具体处境，把抽象立场落到可感受的选择上；阅读时可先看例子，再回看双方的定义。",
-      "bodyEn": "The talk uses a concrete situation around “理想” to ground the abstract position in a choice one can feel. Read the example first, then return to each side’s definition."
+      "body": "本场用「社交」相关的具体处境，把抽象立场落到可感受的选择上；阅读时可先看例子，再回看双方的定义。",
+      "bodyEn": "The talk uses a concrete situation around “社交” to ground the abstract position in a choice one can feel. Read the example first, then return to each side’s definition."
     }
   ],
   "keyPhrases": [
     {
-      "zh": "应该鼓励坚持。",
-      "en": "We should encourage persistence.",
-      "note": "这句是詹青云的开篇判断：把「理想」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
-      "noteEn": "This is Zhan Qingyun’s opening judgment: it pulls “理想” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
+      "zh": "搭子是解药。",
+      "en": "Dazi is a cure.",
+      "note": "这句是詹青云的开篇判断：把「社交」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
+      "noteEn": "This is Zhan Qingyun’s opening judgment: it pulls “社交” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
     },
     {
-      "zh": "社会需要有人做短期不划算的事，否则所有好东西都会消失。",
-      "en": "Society needs people to do things that do not pay off in the short term, or everything good disappears.",
-      "note": "这句是詹青云的展开论证：把「理想」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
-      "noteEn": "This is Zhan Qingyun’s development: it pulls “理想” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
+      "zh": "不是所有关系都要走向深刻。",
+      "en": "Not every relationship has to become deep.",
+      "note": "这句是詹青云的展开论证：把「社交」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
+      "noteEn": "This is Zhan Qingyun’s development: it pulls “社交” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
     },
     {
-      "zh": "坚持不是盲目，它要有底线、有计划、有退出机制。",
-      "en": "Persistence is not blindness.",
-      "note": "这句是詹青云的收束转向：把「理想」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
-      "noteEn": "This is Zhan Qingyun’s closing turn: it pulls “理想” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
+      "zh": "搭子让人重新练习相处：不用立刻交心，也不用承担一辈子的期待。",
+      "en": "Dazi lets people practice being together again: no instant soul-sharing, no lifetime of expectation.",
+      "note": "这句是詹青云的收束转向：把「社交」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
+      "noteEn": "This is Zhan Qingyun’s closing turn: it pulls “社交” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
     }
   ],
   "takeaways": [
     "先定义题目里的关键词，再进入例子；否则双方会在不同的问题上各说各话。",
-    "把「理想」放回具体关系和生活处境里，论证才不会只剩口号。"
+    "把「社交」放回具体关系和生活处境里，论证才不会只剩口号。"
   ],
   "takeawaysEn": [
     "Define the key term before moving to examples; otherwise the two sides answer different questions.",
-    "Put “理想” back into a concrete relationship and life situation, or the argument remains only a slogan."
+    "Put “社交” back into a concrete relationship and life situation, or the argument remains only a slogan."
   ]
 }
 ,
@@ -2223,23 +2223,23 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
 }
 ,
 {
-  "slug": "2026-zhan-recent-emotional-value",
+  "slug": "2026-zhan-recent-cut-family",
   "year": 2026,
   "title": {
-    "zh": "情绪价值是不是亲密关系的必需品",
-    "en": "Is Emotional Value a Necessity in Intimacy?"
+    "zh": "年轻人的断亲是清醒还是逃避",
+    "en": "Is Cutting Off Family Clarity or Escape?"
   },
   "topic": {
-    "zh": "情绪价值，是不是亲密关系的必需品？",
-    "en": "Is emotional value a necessity in an intimate relationship?"
+    "zh": "年轻人的‘断亲’，是清醒，还是逃避？",
+    "en": "Is young people’s ‘cutting off family’ clarity or escape?"
   },
   "event": {
     "zh": "2026 詹青云 × 庞颖 对谈",
     "en": "2026 Zhan Qingyun × Pang Ying Talk"
   },
   "side": {
-    "zh": "正方 · 是",
-    "en": "Affirmative · Yes"
+    "zh": "正方 · 清醒",
+    "en": "Affirmative · Clarity"
   },
   "speaker": {
     "zh": "詹青云",
@@ -2252,37 +2252,37 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
     "zh": "据公开视频、赛事记录与公开报道整理，保留论证骨架与关键表达，删去重复口语；这是 2025–2026 近作学习整理稿，不是逐字听写。",
     "en": "Prepared from public video, competition records, and public reports. The argument structure and key expressions are kept, while repeated speech is removed. This is a study edit of recent 2025–2026 work, not a verbatim transcript."
   },
-  "videoUrl": "https://search.bilibili.com/all?keyword=%E6%83%85%E7%BB%AA%E4%BB%B7%E5%80%BC%E6%98%AF%E4%B8%8D%E6%98%AF%E4%BA%B2%E5%AF%86%E5%85%B3%E7%B3%BB%E7%9A%84%E5%BF%85%E9%9C%80%E5%93%81%20%E8%A9%B9%E9%9D%92%E4%BA%91%202026%20%E8%BE%A9%E8%AE%BA",
+  "videoUrl": "https://search.bilibili.com/all?keyword=%E5%B9%B4%E8%BD%BB%E4%BA%BA%E7%9A%84%E6%96%AD%E4%BA%B2%E6%98%AF%E6%B8%85%E9%86%92%E8%BF%98%E6%98%AF%E9%80%83%E9%81%BF%20%E8%A9%B9%E9%9D%92%E4%BA%91%202026%20%E8%BE%A9%E8%AE%BA",
   "videoLabel": "Bilibili 检索 · 2025–2026 近作",
-  "summary": "本场围绕「情绪价值是不是亲密关系的必需品」展开。詹青云站在正方 · 是：是。亲密关系不是讲道理，是在对方崩溃的时候先接住他。",
-  "summaryEn": "This talk centres on “Is Emotional Value a Necessity in Intimacy?”. Zhan Qingyun takes the affirmative side: Yes. Intimacy is not about winning an argument; it is catching the other person when they fall apart.",
+  "summary": "本场围绕「年轻人的断亲是清醒还是逃避」展开。詹青云站在正方 · 清醒：断亲是清醒。当亲情只剩下索取、比较和评判，离开是边界。",
+  "summaryEn": "This talk centres on “Is Cutting Off Family Clarity or Escape?”. Zhan Qingyun takes the affirmative side: Cutting off family is clarity. When kinship is only extraction, comparison, and judgment, leaving is a boundary.",
   "tags": [
     "辩论",
     "詹青云",
     "双语",
     "2026",
-    "亲密关系"
+    "家庭"
   ],
   "segments": [
     {
       "time": "00:00",
-      "zh": "是。亲密关系不是讲道理，是在对方崩溃的时候先接住他。",
-      "en": "Yes. Intimacy is not about winning an argument; it is catching the other person when they fall apart."
+      "zh": "断亲是清醒。当亲情只剩下索取、比较和评判，离开是边界。",
+      "en": "Cutting off family is clarity. When kinship is only extraction, comparison, and judgment, leaving is a boundary."
     },
     {
       "time": "02:00",
-      "zh": "长期没有情绪回应，爱会变成合租：一起吃饭、一起睡觉，但没有人真的听见你。",
-      "en": "Without emotional response over time, love becomes cohabitation: eating and sleeping together, but no one really hears you."
+      "zh": "不是所有血缘都值得维持。亲人也会伤害人，伤害不会因为叫‘家人’就自动免责。",
+      "en": "Not every blood tie deserves maintenance. Family members can harm people, and the name ‘family’ does not automatically excuse it."
     },
     {
       "time": "04:10",
-      "zh": "要求情绪价值不是矫情，是承认人需要被理解、被安慰、被看见。",
-      "en": "Asking for emotional value is not being dramatic. It admits that people need to be understood, comforted, and seen."
+      "zh": "断亲不是不爱，是先停止受伤。人要先活下来，才谈得上和解。",
+      "en": "Cutting off is not lack of love; it is stopping the injury first. A person has to survive before reconciliation is possible."
     },
     {
       "time": "06:20",
-      "zh": "物质能解决生活，情绪价值才让人愿意继续生活。",
-      "en": "Money can solve life; emotional value makes life worth continuing."
+      "zh": "清醒，是承认有些关系只能远距离维持。",
+      "en": "Clarity is admitting that some relationships can only survive at a distance."
     }
   ],
   "notes": [
@@ -2291,45 +2291,45 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
         "zh": "辩题焦点",
         "en": "The central question"
       },
-      "body": "这场围绕「情绪价值，是不是亲密关系的必需品？」展开。双方真正争夺的不是例子多少，而是用什么标准判断这件事：是看个体的感受，还是看关系与结构的代价。",
-      "bodyEn": "The debate centres on “Is emotional value a necessity in an intimate relationship?”. What the two sides contest is not the number of examples but the standard by which the question should be judged: individual feeling, or the cost to relationships and structures."
+      "body": "这场围绕「年轻人的‘断亲’，是清醒，还是逃避？」展开。双方真正争夺的不是例子多少，而是用什么标准判断这件事：是看个体的感受，还是看关系与结构的代价。",
+      "bodyEn": "The debate centres on “Is young people’s ‘cutting off family’ clarity or escape?”. What the two sides contest is not the number of examples but the standard by which the question should be judged: individual feeling, or the cost to relationships and structures."
     },
     {
       "term": {
         "zh": "关键场景",
         "en": "Key scene"
       },
-      "body": "本场用「亲密关系」相关的具体处境，把抽象立场落到可感受的选择上；阅读时可先看例子，再回看双方的定义。",
-      "bodyEn": "The talk uses a concrete situation around “亲密关系” to ground the abstract position in a choice one can feel. Read the example first, then return to each side’s definition."
+      "body": "本场用「家庭」相关的具体处境，把抽象立场落到可感受的选择上；阅读时可先看例子，再回看双方的定义。",
+      "bodyEn": "The talk uses a concrete situation around “家庭” to ground the abstract position in a choice one can feel. Read the example first, then return to each side’s definition."
     }
   ],
   "keyPhrases": [
     {
-      "zh": "是。",
-      "en": "Yes.",
-      "note": "这句是詹青云的开篇判断：把「亲密关系」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
-      "noteEn": "This is Zhan Qingyun’s opening judgment: it pulls “亲密关系” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
+      "zh": "断亲是清醒。",
+      "en": "Cutting off family is clarity.",
+      "note": "这句是詹青云的开篇判断：把「家庭」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
+      "noteEn": "This is Zhan Qingyun’s opening judgment: it pulls “家庭” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
     },
     {
-      "zh": "长期没有情绪回应，爱会变成合租：一起吃饭、一起睡觉，但没有人真的听见你。",
-      "en": "Without emotional response over time, love becomes cohabitation: eating and sleeping together, but no one really hears you.",
-      "note": "这句是詹青云的展开论证：把「亲密关系」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
-      "noteEn": "This is Zhan Qingyun’s development: it pulls “亲密关系” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
+      "zh": "不是所有血缘都值得维持。",
+      "en": "Not every blood tie deserves maintenance.",
+      "note": "这句是詹青云的展开论证：把「家庭」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
+      "noteEn": "This is Zhan Qingyun’s development: it pulls “家庭” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
     },
     {
-      "zh": "要求情绪价值不是矫情，是承认人需要被理解、被安慰、被看见。",
-      "en": "Asking for emotional value is not being dramatic.",
-      "note": "这句是詹青云的收束转向：把「亲密关系」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
-      "noteEn": "This is Zhan Qingyun’s closing turn: it pulls “亲密关系” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
+      "zh": "断亲不是不爱，是先停止受伤。",
+      "en": "Cutting off is not lack of love; it is stopping the injury first.",
+      "note": "这句是詹青云的收束转向：把「家庭」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
+      "noteEn": "This is Zhan Qingyun’s closing turn: it pulls “家庭” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
     }
   ],
   "takeaways": [
     "先定义题目里的关键词，再进入例子；否则双方会在不同的问题上各说各话。",
-    "把「亲密关系」放回具体关系和生活处境里，论证才不会只剩口号。"
+    "把「家庭」放回具体关系和生活处境里，论证才不会只剩口号。"
   ],
   "takeawaysEn": [
     "Define the key term before moving to examples; otherwise the two sides answer different questions.",
-    "Put “亲密关系” back into a concrete relationship and life situation, or the argument remains only a slogan."
+    "Put “家庭” back into a concrete relationship and life situation, or the argument remains only a slogan."
   ]
 }
 ,
@@ -2778,23 +2778,23 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
 }
 ,
 {
-  "slug": "2026-zhan-recent-girlhood-ambition",
+  "slug": "2026-zhan-recent-relaxed-performance",
   "year": 2026,
   "title": {
-    "zh": "少女心事是不是被低估的野心",
-    "en": "Is Girlhood’s Inner Life Underestimated Ambition?"
+    "zh": "松弛感是不是新的表演",
+    "en": "Is ‘Relaxed’ the New Performance?"
   },
   "topic": {
-    "zh": "少女心事，是不是被低估的野心？",
-    "en": "Is a girl’s inner life underestimated ambition?"
+    "zh": "松弛感，是不是新的表演？",
+    "en": "Is ‘relaxed’ a new kind of performance?"
   },
   "event": {
-    "zh": "第九届华语辩坛老友赛 · 2026",
-    "en": "9th Chinese Debate Friends Tournament · 2026"
+    "zh": "2026 詹青云 × 庞颖 对谈",
+    "en": "2026 Zhan Qingyun × Pang Ying Talk"
   },
   "side": {
-    "zh": "正方 · 是",
-    "en": "Affirmative · Yes"
+    "zh": "正方 · 是表演",
+    "en": "Affirmative · Performance"
   },
   "speaker": {
     "zh": "詹青云",
@@ -2807,37 +2807,37 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
     "zh": "据公开视频、赛事记录与公开报道整理，保留论证骨架与关键表达，删去重复口语；这是 2025–2026 近作学习整理稿，不是逐字听写。",
     "en": "Prepared from public video, competition records, and public reports. The argument structure and key expressions are kept, while repeated speech is removed. This is a study edit of recent 2025–2026 work, not a verbatim transcript."
   },
-  "videoUrl": "https://search.bilibili.com/all?keyword=%E5%B0%91%E5%A5%B3%E5%BF%83%E4%BA%8B%E6%98%AF%E4%B8%8D%E6%98%AF%E8%A2%AB%E4%BD%8E%E4%BC%B0%E7%9A%84%E9%87%8E%E5%BF%83%20%E8%A9%B9%E9%9D%92%E4%BA%91%202026%20%E8%BE%A9%E8%AE%BA",
+  "videoUrl": "https://search.bilibili.com/all?keyword=%E6%9D%BE%E5%BC%9B%E6%84%9F%E6%98%AF%E4%B8%8D%E6%98%AF%E6%96%B0%E7%9A%84%E8%A1%A8%E6%BC%94%20%E8%A9%B9%E9%9D%92%E4%BA%91%202026%20%E8%BE%A9%E8%AE%BA",
   "videoLabel": "Bilibili 检索 · 2025–2026 近作",
-  "summary": "本场围绕「少女心事是不是被低估的野心」展开。詹青云站在正方 · 是：是。少女的嫉妒、不服气、想被看见，常常是野心的变形。",
-  "summaryEn": "This talk centres on “Is Girlhood’s Inner Life Underestimated Ambition?”. Zhan Qingyun takes the affirmative side: Yes. A girl’s jealousy, resentment, and desire to be seen are often ambition in disguise.",
+  "summary": "本场围绕「松弛感是不是新的表演」展开。詹青云站在正方 · 是表演：是表演。松弛感已经成了新的人设：不费力、不在意、什么都能笑着接住。",
+  "summaryEn": "This talk centres on “Is ‘Relaxed’ the New Performance?”. Zhan Qingyun takes the affirmative side: Yes. Relaxed has become a new persona: effortless, unbothered, able to laugh off everything.",
   "tags": [
     "辩论",
     "詹青云",
     "双语",
     "2026",
-    "女性成长"
+    "情绪"
   ],
   "segments": [
     {
       "time": "00:00",
-      "zh": "是。少女的嫉妒、不服气、想被看见，常常是野心的变形。",
-      "en": "Yes. A girl’s jealousy, resentment, and desire to be seen are often ambition in disguise."
+      "zh": "是表演。松弛感已经成了新的人设：不费力、不在意、什么都能笑着接住。",
+      "en": "Yes. Relaxed has become a new persona: effortless, unbothered, able to laugh off everything."
     },
     {
       "time": "02:00",
-      "zh": "社会不允许女孩直接说想赢，于是她把‘想赢’说成‘我只是不喜欢她’。",
-      "en": "Society does not allow girls to say they want to win, so she says ‘I just do not like her’ instead."
+      "zh": "真正松弛的人不会刻意展示松弛。需要被看见的松弛，本身就是紧绷。",
+      "en": "Truly relaxed people do not display their relaxation. Relaxation that needs an audience is tension."
     },
     {
       "time": "04:10",
-      "zh": "承认野心，才能不把力气用在自我怀疑上。",
-      "en": "Acknowledging ambition keeps her from spending her energy on self-doubt."
+      "zh": "当松弛变成标准，人又开始表演不焦虑，这是另一种内卷。",
+      "en": "When relaxation becomes a standard, people perform not being anxious. It is another arms race."
     },
     {
       "time": "06:20",
-      "zh": "少女心事不是小情小爱，它可能是一个人最早的世界观。",
-      "en": "A girl’s inner life is not petty romance; it may be her earliest worldview."
+      "zh": "别把松弛变成 KPI。",
+      "en": "Do not turn relaxation into a KPI."
     }
   ],
   "notes": [
@@ -2846,45 +2846,45 @@ export const zhanQingyunThirtyRecent: DebateTranscript[] = [
         "zh": "辩题焦点",
         "en": "The central question"
       },
-      "body": "这场围绕「少女心事，是不是被低估的野心？」展开。双方真正争夺的不是例子多少，而是用什么标准判断这件事：是看个体的感受，还是看关系与结构的代价。",
-      "bodyEn": "The debate centres on “Is a girl’s inner life underestimated ambition?”. What the two sides contest is not the number of examples but the standard by which the question should be judged: individual feeling, or the cost to relationships and structures."
+      "body": "这场围绕「松弛感，是不是新的表演？」展开。双方真正争夺的不是例子多少，而是用什么标准判断这件事：是看个体的感受，还是看关系与结构的代价。",
+      "bodyEn": "The debate centres on “Is ‘relaxed’ a new kind of performance?”. What the two sides contest is not the number of examples but the standard by which the question should be judged: individual feeling, or the cost to relationships and structures."
     },
     {
       "term": {
         "zh": "关键场景",
         "en": "Key scene"
       },
-      "body": "本场用「女性成长」相关的具体处境，把抽象立场落到可感受的选择上；阅读时可先看例子，再回看双方的定义。",
-      "bodyEn": "The talk uses a concrete situation around “女性成长” to ground the abstract position in a choice one can feel. Read the example first, then return to each side’s definition."
+      "body": "本场用「情绪」相关的具体处境，把抽象立场落到可感受的选择上；阅读时可先看例子，再回看双方的定义。",
+      "bodyEn": "The talk uses a concrete situation around “情绪” to ground the abstract position in a choice one can feel. Read the example first, then return to each side’s definition."
     }
   ],
   "keyPhrases": [
     {
-      "zh": "是。",
+      "zh": "是表演。",
       "en": "Yes.",
-      "note": "这句是詹青云的开篇判断：把「女性成长」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
-      "noteEn": "This is Zhan Qingyun’s opening judgment: it pulls “女性成长” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
+      "note": "这句是詹青云的开篇判断：把「情绪」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
+      "noteEn": "This is Zhan Qingyun’s opening judgment: it pulls “情绪” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
     },
     {
-      "zh": "社会不允许女孩直接说想赢，于是她把‘想赢’说成‘我只是不喜欢她’。",
-      "en": "Society does not allow girls to say they want to win, so she says ‘I just do not like her’ instead.",
-      "note": "这句是詹青云的展开论证：把「女性成长」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
-      "noteEn": "This is Zhan Qingyun’s development: it pulls “女性成长” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
+      "zh": "真正松弛的人不会刻意展示松弛。",
+      "en": "Truly relaxed people do not display their relaxation.",
+      "note": "这句是詹青云的展开论证：把「情绪」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
+      "noteEn": "This is Zhan Qingyun’s development: it pulls “情绪” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
     },
     {
-      "zh": "承认野心，才能不把力气用在自我怀疑上。",
-      "en": "Acknowledging ambition keeps her from spending her energy on self-doubt.",
-      "note": "这句是詹青云的收束转向：把「女性成长」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
-      "noteEn": "This is Zhan Qingyun’s closing turn: it pulls “女性成长” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
+      "zh": "当松弛变成标准，人又开始表演不焦虑，这是另一种内卷。",
+      "en": "When relaxation becomes a standard, people perform not being anxious.",
+      "note": "这句是詹青云的收束转向：把「情绪」从抽象立场拉回到一个可感的选择，让听众先看见处境，再接受判断。",
+      "noteEn": "This is Zhan Qingyun’s closing turn: it pulls “情绪” from an abstract position into a concrete choice, so the audience sees the situation before accepting the judgment."
     }
   ],
   "takeaways": [
     "先定义题目里的关键词，再进入例子；否则双方会在不同的问题上各说各话。",
-    "把「女性成长」放回具体关系和生活处境里，论证才不会只剩口号。"
+    "把「情绪」放回具体关系和生活处境里，论证才不会只剩口号。"
   ],
   "takeawaysEn": [
     "Define the key term before moving to examples; otherwise the two sides answer different questions.",
-    "Put “女性成长” back into a concrete relationship and life situation, or the argument remains only a slogan."
+    "Put “情绪” back into a concrete relationship and life situation, or the argument remains only a slogan."
   ]
 }
 ,
