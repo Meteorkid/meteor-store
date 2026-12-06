@@ -4175,9 +4175,16 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
               </button>
             </div>
             {paused && !playbackError && (
-              <span className={styles.playerPauseGlyph} aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="86" height="86" fill="currentColor"><path d="M8 5h3v14H8zM13 5h3v14h-3z" /></svg>
-              </span>
+              <button
+                type="button"
+                className={styles.playerPauseGlyph}
+                onClick={togglePlay}
+                aria-label={locale === 'zh' ? '继续播放' : 'Resume playback'}
+              >
+                <svg viewBox="0 0 24 24" width="86" height="86" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </button>
             )}
             {gestureNotice && !ended && (
               <div className={styles.playerGesture} role="status" aria-live="polite">
