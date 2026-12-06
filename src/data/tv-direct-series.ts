@@ -1333,6 +1333,14 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 4,
         "sourceOrigin": "https://svip.yzzy33-play.vip"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
       }
     ]
   },
@@ -2541,6 +2549,14 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 14,
         "sourceOrigin": "https://player.yzzyvip-35.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 16,
+        "sourceOrigin": "https://play.modujx17.com"
       }
     ]
   },
