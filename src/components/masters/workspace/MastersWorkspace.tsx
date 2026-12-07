@@ -145,7 +145,8 @@ export default function MastersWorkspace({
     { id: 'shortlist', label: copy.tabs.shortlist, count: String(entries.length) },
     { id: 'fit', label: copy.tabs.fit, count: workspace.profile ? '✓' : '—' },
     { id: 'plan', label: copy.tabs.plan, count: String(openTasks.length) },
-    { id: 'supervisors', label: copy.tabs.supervisors, count: String(workspace.supervisorContacts.length) },
+    // 这里显示导师库可联系人数，不是已保存的联系记录数；否则 24 位导师的库里会挂一个 0，看起来像没数据。
+    { id: 'supervisors', label: copy.tabs.supervisors, count: String(supervisors.length) },
     { id: 'applications', label: copy.tabs.applications, count: String(workspace.applications.length) },
   ];
 
