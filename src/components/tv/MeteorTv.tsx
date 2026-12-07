@@ -48,6 +48,7 @@ import { rankTvRecommendations } from './tv-recommendations';
 import { buildTvRanking, type RankingEntry, type RankingFilm, type RankingPeriod } from './tv-ranking';
 import type { TvRankingData } from '@/data/tv-rankings';
 import { qualityChoices, type QualityChoice } from './playback-quality';
+import { playbackSourceLabel, probePlaybackSource, type PlaybackSourceStatus } from './playback-source-status';
 import { tvText } from './text';
 import { SEEK_REPEAT_MS, seekStepForHold, seekTarget, stepVolume } from './playback-time';
 import {
@@ -748,6 +749,43 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
   const hlsRef = useRef<Hls | null>(null);
   const sourceResumeRef = useRef<{ time: number; paused: boolean } | null>(null);
   const sourceUrl = playingPreview?.sources?.[sourceIndex]?.url ?? playingPreview?.previewUrl;
+  const [sourceStatuses, setSourceStatuses] = useState<{
+    preview: PreviewFilm;
+    probed: Record<string, PlaybackSourceStatus>;
+    observed: Record<string, PlaybackSourceStatus>;
+  } | null>(null);
+
+  useEffect(() => {
+    if (!playingPreview?.sources || playingPreview.sources.length < 2) return;
+    const preview: PreviewFilm = playingPreview;
+    const controller = new AbortController();
+    const sources = [...new Set(playingPreview.sources.map(source => source.url))];
+    let cursor = 0;
+    async function checkSources() {
+      while (!controller.signal.aborted && cursor < sources.length) {
+        const url = sources[cursor++];
+        const status = await probePlaybackSource(url, preview.previewType, controller.signal);
+        if (controller.signal.aborted) return;
+        setSourceStatuses(current => ({
+          preview,
+          observed: current?.preview === preview ? current.observed : {},
+          probed: { ...(current?.preview === preview ? current.probed : {}), [url]: status },
+        }));
+      }
+    }
+    for (let worker = 0; worker < Math.min(3, sources.length); worker++) void checkSources();
+    return () => controller.abort();
+  }, [playingPreview]);
+
+  const recordSourcePlayback = useCallback((status: 'playing' | 'unavailable') => {
+    if (!playingPreview || !sourceUrl || (playingPreview.sources?.length ?? 0) < 2) return;
+    setSourceStatuses(current => ({
+      preview: playingPreview,
+      probed: current?.preview === playingPreview ? current.probed : {},
+      observed: { ...(current?.preview === playingPreview ? current.observed : {}), [sourceUrl]: status },
+    }));
+  }, [playingPreview, sourceUrl]);
+
   const chromeTimer = useRef<number | null>(null);
   const volume = useRef(1);
   const volumeTimer = useRef<number | null>(null);
@@ -1309,6 +1347,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     setPlaybackError(false);
     setEnded(false);
     setActiveFilm(null);
+    setSourceStatuses(null);
     setPlayingFilm(film);
     if (options.hint) flashPlayerHint(options.hint);
   };
@@ -1968,7 +2007,10 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
       destroy?.();
       destroy = undefined;
       if (canPlayNative) playNative();
-      else setPlaybackError(true);
+      else {
+        recordSourcePlayback('unavailable');
+        setPlaybackError(true);
+      }
     };
     void import('hls.js').then(({ default: Hls }) => {
       if (!active) return;
@@ -1986,6 +2028,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
         const manifestFailed = data.details === Hls.ErrorDetails.MANIFEST_LOAD_ERROR
           || data.details === Hls.ErrorDetails.MANIFEST_LOAD_TIMEOUT;
         if (!active || (!data.fatal && !manifestFailed)) return;
+        recordSourcePlayback('unavailable');
         // 直连片源常有多条线路；主线路 403/断流时自动换下一条，避免连播卡在第一部。
         const nextSource = sourceIndex + 1;
         if (nextSource < (playingPreview.sources?.length ?? 0)) {
@@ -2008,7 +2051,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
       hls.loadSource(sourceUrl);
     }).catch(fallbackToNative);
     return () => { active = false; destroy?.(); };
-  }, [playingPreview, sourceIndex, sourceUrl]);
+  }, [playingPreview, recordSourcePlayback, sourceIndex, sourceUrl]);
 
   const switchSource = (index: number) => {
     if (!playingPreview?.sources?.[index] || index === sourceIndex) return;
@@ -4089,7 +4132,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
             className={`${styles.playerVideo} ${videoZoom > 1 ? styles.playerVideoZoomed : ''}`}
             style={videoZoom > 1 ? { transform: `scale(${videoZoom})` } : undefined}
             src={'previewType' in playingFilm
-              ? playingFilm.previewType === 'mp4' ? playingFilm.previewUrl : undefined
+              ? playingFilm.previewType === 'mp4' ? sourceUrl : undefined
               : tvFilmPlaybackUrl(playingFilm)}
             poster={'previewType' in playingFilm ? undefined : tvFilmHeroUrl(playingFilm)}
             ref={videoRef}
@@ -4106,6 +4149,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
             }}
             onDurationChange={event => setRuntime(event.currentTarget.duration || 0)}
             onCanPlay={event => restoreSourcePlayback(event.currentTarget)}
+            onPlaying={() => recordSourcePlayback('playing')}
             onPlay={() => { setPaused(false); revealChrome(); }}
             onPause={event => {
               setPaused(true);
@@ -4114,6 +4158,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
             }}
             onEnded={handleEnded}
             onError={event => {
+              recordSourcePlayback('unavailable');
               const total = playingPreview?.sources?.length ?? 0;
               if (sourceIndex + 1 < total) {
                 const video = event.currentTarget;
@@ -4265,9 +4310,13 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                   value={sourceIndex}
                   onChange={event => switchSource(Number(event.currentTarget.value))}
                 >
-                  {playingPreview.sources.map(({ label, url }, index) => (
-                    <option key={url} value={index}>{label[locale]}</option>
-                  ))}
+                  {playingPreview.sources.map(({ label, url }, index) => {
+                    const status = sourceStatuses?.preview === playingPreview
+                      ? sourceStatuses.observed[url] ?? sourceStatuses.probed[url] : undefined;
+                    return <option key={url} value={index}>
+                      {playbackSourceLabel(label[locale], status ?? 'checking', locale)}
+                    </option>;
+                  })}
                 </select>
               )}
               {availableQualities.length > 1 && (
