@@ -107,6 +107,21 @@ describe('辩论双语文稿库', () => {
   });
 
 
+  it('四段八分钟学习整理稿必须标主题整理，且每篇主题整理都有来源说明', () => {
+    const fourPartStudy = debateTranscripts.filter(entry =>
+      entry.duration === '08:00' &&
+      entry.segments.length === 4 &&
+      entry.sourceNote?.zh.includes('学习整理稿'),
+    );
+    expect(fourPartStudy.length).toBeGreaterThanOrEqual(60);
+    for (const entry of fourPartStudy) {
+      expect(entry.study, entry.slug).toBe(true);
+    }
+    for (const entry of debateTranscripts.filter(item => item.study)) {
+      expect(entry.sourceNote?.zh.trim().length, entry.slug).toBeGreaterThan(8);
+    }
+  });
+
   it('近作 58 篇全部标为主题模拟，不再声称是具体场次实录', () => {
     const recent = debateTranscripts.filter(entry => entry.slug.includes('-recent-'));
     expect(recent).toHaveLength(58);

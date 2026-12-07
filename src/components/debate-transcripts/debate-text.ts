@@ -15,7 +15,7 @@ export const debateText = {
     eyebrow: 'BILINGUAL DEBATE TRANSCRIPTS',
     title: '辩论双语文稿',
     description:
-      '完整全场、名场面节选与主题整理，正反双方逐回合展开，中英对照。选一场，从立论读到结辩。',
+      '完整全场按正反双方从立论到结辩逐回合展开；名场面节选保留单篇完整发言；主题整理包括双方论证复原与单篇学习整理稿。全部中英对照。',
     library: '文稿库',
     libraryCount: (count: number) => `${count} 篇`,
     fullCount: (count: number) => `${count} 场完整全场`,
@@ -82,7 +82,7 @@ export const debateText = {
     eyebrow: 'BILINGUAL DEBATE TRANSCRIPTS',
     title: 'Bilingual Debate Transcripts',
     description:
-      'Full debates, iconic excerpts and thematic reconstructions, both sides turn by turn, with Chinese and English side by side. Pick one and read from opening to closing.',
+      'Full debates run through every stage from opening to closing; iconic excerpts keep one complete speech; thematic reconstructions cover both-sides argument reconstructions and single-speaker study edits. All with Chinese and English side by side.',
     library: 'Library',
     libraryCount: (count: number) => `${count} transcripts`,
     fullCount: (count: number) => `${count} full debates`,
