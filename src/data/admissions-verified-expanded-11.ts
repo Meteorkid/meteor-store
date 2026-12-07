@@ -1,0 +1,232 @@
+import type { AdmissionsProgramme } from '@/lib/admissions/workspace-types';
+
+const VERIFIED_ON = '2026-12-07';
+
+/**
+ * 香港五校计算机博士项目。
+ *
+ * 这批只补官网已发布 2027/28 博士招生信息、且能逐条对上的项目：
+ * HKUST CSE、CUHK CSE、CityU CS、PolyU COMP、HKBU CS。
+ *
+ * 博士要求与授课型硕士不同：重点记录学位门槛、英语、推荐信/研究计划、
+ * 面试与“先拿导师接收”的流程；不把个别院系的软性偏好写成硬门槛。
+ */
+export const expandedAdmissionsProgrammes11: AdmissionsProgramme[] = [
+  {
+    key: 'p_hong_kong_1vil3oy',
+    kind: 'phd',
+    region: 'hong-kong',
+    university: '香港科技大学',
+    programme: 'PhD in Computer Science and Engineering',
+    subject: '计算机科学',
+    studyType: 'research',
+    studyMode: '全日制 4 年（持相关研究型硕士可 3 年）',
+    durationMonths: 48,
+    tuitionText: '2027/28 待公布；2026/27 为 HK$47,000/年，按年调整',
+    currency: 'HKD',
+    requirements: {
+      minimumGpa: null,
+      gpaScale: null,
+      english: [
+        { test: 'ielts', minimum: 6.5, note: '学术类总分 6.5，单项不低于 5.5；须为同一次考试' },
+        { test: 'toefl', minimum: 80, note: '2026-01-21 前网考 80；此后新版 4.5；纸考 550；不接受家考' },
+      ],
+      requiredBackground: [],
+      prerequisites: [],
+      manualHardRequirements: [
+        '博士：认可大学学士学位且成绩优异；或全日制研究生阶段至少 1 年 / 兼读制至少 2 年满意研究经历',
+        '须提交研究计划/研究兴趣陈述、成绩单与推荐信；CSE 建议申请前明确研究方向并联系潜在导师',
+      ],
+      experience: '',
+      portfolio: '',
+      other: [
+        '2027 年秋季入学；CSE 提前批 2026-08-15 已截止，常规申请持续处理至名额填满',
+        'HKPFS 为独立申请；联系导师时应说明具体研究兴趣，不要群发邮件',
+        '全日制博士通常 4 年；持相关研究型硕士可 3 年',
+      ],
+      sourceUrl: 'https://fytgs.hkust.edu.hk/admissions/Admission-to-Hong-Kong-Campus/submitting-an-application/admission-requirements',
+      sourceNote:
+        'HKUST 霍英东研究生院招生要求页：博士须学士学位且成绩优异，或研究生阶段研究经历；IELTS 6.5（单项 5.5）或 TOEFL iBT 80（2026-01-21 起新版 4.5），不接受家考。HKUST CSE 2027 秋季提前批页：2027 年秋季入学、提前批 2026-08-15 截止、常规申请持续至名额填满、建议联系导师时说明研究兴趣。',
+      verifiedOn: VERIFIED_ON,
+      isDemo: false,
+    },
+    officialUrl: 'https://cse.hkust.edu.hk/pg/admissions/recruiting/',
+    sourceNote: '2027 秋季 CSE 提前批页与研究生院招生要求页交叉核验；2027/28 学费尚未公布，保留 2026/27 官方值并标注待公布。',
+    verifiedOn: VERIFIED_ON,
+    isDemo: false,
+  },
+  {
+    key: 'p_hong_kong_10biwm9',
+    kind: 'phd',
+    region: 'hong-kong',
+    university: '香港中文大学',
+    programme: 'PhD in Computer Science and Engineering',
+    subject: '计算机科学',
+    studyType: 'research',
+    studyMode: '全日制 3 年（持研究型硕士可 2 年）',
+    durationMonths: 36,
+    tuitionText: '2027/28 学费待校方公布',
+    currency: 'HKD',
+    requirements: {
+      minimumGpa: null,
+      gpaScale: null,
+      english: [
+        { test: 'toefl', minimum: 79, note: '2026-01-21 前网考 79；此后新版 4.5（满分 6）' },
+        { test: 'ielts', minimum: 6.5, note: '学术类总分 6.5；官网未列单项最低分' },
+      ],
+      requiredBackground: [],
+      prerequisites: [],
+      manualHardRequirements: [
+        'MPhil-PhD 博士 stream：硕士学位，或二等荣誉以上学士，或本科平均成绩不低于 B',
+        'Full-time research doctoral 申请须邀请至少 3 位推荐人；通过 Graduate Panel 面试并取得导师 informal offer 才可录取',
+      ],
+      experience: '',
+      portfolio: '',
+      other: [
+        '2027/28 主轮 2026-12-01；补录 2027-03-31（视名额）',
+        '提前批 2026 年两轮已截止；常规申请需在 CUHK 系统提交',
+        '研究型博士 full-time 通常 3 年；持研究型硕士可 2 年',
+        'GMAT Verbal 21 可满足英语要求；入围者需参加英语面试',
+      ],
+      sourceUrl: 'https://www.gs.cuhk.edu.hk/admissions/requirements',
+      sourceNote:
+        'CUHK 研究生院招生要求页：MPhil-PhD 博士 stream 接受硕士学位、二等荣誉以上学士或平均 B；TOEFL 79（新版 4.5）或 IELTS 6.5，GMAT Verbal 21 亦可。CUHK CSE 常规招生页：full-time research doctoral 需 3 位推荐人、Graduate Panel 英语面试、取得导师 informal offer 才录取。CUHK 研究生院截止页：2027/28 主轮 2026-12-01、补录 2027-03-31。',
+      verifiedOn: VERIFIED_ON,
+      isDemo: false,
+    },
+    officialUrl: 'https://www.cse.cuhk.edu.hk/admission/mphil-phd/regular-admission/',
+    sourceNote: '2027/28 截止日期来自 CUHK 研究生院；CSE 项目流程与研究生院通用要求交叉核验。',
+    verifiedOn: VERIFIED_ON,
+    isDemo: false,
+  },
+  {
+    key: 'p_hong_kong_mvo7iz',
+    kind: 'phd',
+    region: 'hong-kong',
+    university: '香港城市大学',
+    programme: 'PhD in Computer Science',
+    subject: '计算机科学',
+    studyType: 'research',
+    studyMode: '全日制 4 年（持研究型硕士可 3 年）',
+    durationMonths: 48,
+    tuitionText: '政府资助 HK$3,508/月；自费 HK$7,016/月（现行标准）',
+    currency: 'HKD',
+    requirements: {
+      minimumGpa: null,
+      gpaScale: null,
+      english: [
+        { test: 'toefl', minimum: 79, note: '2026-01-21 前网考 79；此后新版 4.5；成绩两年内有效' },
+        { test: 'ielts', minimum: 6.5, note: '总分 6.5；成绩两年内有效' },
+      ],
+      requiredBackground: [],
+      prerequisites: [],
+      manualHardRequirements: [
+        'PhD：研究型 higher degree，或授课型硕士，或一等荣誉学士；个别院系可设更高要求',
+        '入围者须参加入学面试；研究计划、推荐信等材料按院系要求提交',
+      ],
+      experience: '',
+      portfolio: '',
+      other: [
+        '2027/28 HKPFS 截止 2026-12-01；常规申请轮次以项目页为准',
+        'College of Computing 接受 CET-6 490 作为英语等效证明',
+        '政府资助学费 HK$3,508/月；自费 HK$7,016/月（现行标准）',
+      ],
+      sourceUrl: 'https://www.cityu.edu.hk/pg/research-degree-programmes/entrance-requirements',
+      sourceNote:
+        'CityU 研究生院研究学位入学要求页：PhD 接受研究型 higher degree、授课型硕士或一等荣誉学士；TOEFL 79（新版 4.5）或 IELTS 6.5，College of Computing 接受 CET-6 490。CityU CS 项目招生页：政府资助学费 HK$3,508/月、自费 HK$7,016/月；HKPFS 2027/28 截止 2026-12-01。',
+      verifiedOn: VERIFIED_ON,
+      isDemo: false,
+    },
+    officialUrl: 'https://www.cs.cityu.edu.hk/academic-programmes/master-philosophy-doctor-philosophy/admissions',
+    sourceNote: '2027/28 HKPFS 日期来自 CityU 研究生院；CS 项目页与大学研究学位要求交叉核验。',
+    verifiedOn: VERIFIED_ON,
+    isDemo: false,
+  },
+  {
+    key: 'p_hong_kong_eln3yj',
+    kind: 'phd',
+    region: 'hong-kong',
+    university: '香港理工大学',
+    programme: 'PhD in Computing',
+    subject: '计算机科学',
+    studyType: 'research',
+    studyMode: '全日制 4 年（持 MPhil/研究型学位可 3 年）',
+    durationMonths: 48,
+    tuitionText: '2027/28 待公布；2026/27 为 HK$47,000/年',
+    currency: 'HKD',
+    requirements: {
+      minimumGpa: null,
+      gpaScale: null,
+      english: [
+        { test: 'ielts', minimum: 6.5, note: '总分 6.5；官网未列单项最低分' },
+        { test: 'toefl', minimum: 80, note: '网考 80；英语授课学位可豁免' },
+      ],
+      requiredBackground: [],
+      prerequisites: [],
+      manualHardRequirements: [
+        '3 年制：MPhil 或含学位论文的研究型学位；4 年制：一等荣誉学士或硕士学位',
+        '研究计划（指定表格）与两封学术推荐报告为必需；申请前联系教授咨询研究方向',
+      ],
+      experience: '',
+      portfolio: '',
+      other: [
+        '2027 年 9 月入学申请截止 2027-05-31',
+        '另有 2028 年 1 月/5 月入学轮次；个别院系截止可能更早',
+        '2027/28 研究型博士 4 年；持 MPhil 可 3 年',
+        'HKPFS 与常规申请分开；COMP 建议先与教授讨论研究兴趣',
+      ],
+      sourceUrl: 'https://www.polyu.edu.hk/study/pg/rpg/2027/comp',
+      sourceNote:
+        'PolyU COMP 2027 年 9 月入学项目页：申请截止 2027-05-31；研究计划、两封学术推荐报告、CV、成绩单为必需；3 年制需 MPhil/研究型学位，4 年制需一等荣誉学士或硕士。PolyU COMP 2027/28 招生 PDF：IELTS 6.5 或 TOEFL 80，英语授课学位可豁免；2026/27 学费 HK$47,000/年。',
+      verifiedOn: VERIFIED_ON,
+      isDemo: false,
+    },
+    officialUrl: 'https://www.polyu.edu.hk/study/pg/rpg/2027/comp',
+    sourceNote: '2027 年 9 月入学项目页与 COMP 2027/28 招生 PDF 交叉核验；2027/28 学费尚未公布，保留 2026/27 官方值并标注。',
+    verifiedOn: VERIFIED_ON,
+    isDemo: false,
+  },
+  {
+    key: 'p_hong_kong_1q9t1l9',
+    kind: 'phd',
+    region: 'hong-kong',
+    university: '香港浸会大学',
+    programme: 'PhD in Computer Science',
+    subject: '计算机科学',
+    studyType: 'research',
+    studyMode: '全日制 4 年',
+    durationMonths: 48,
+    tuitionText: 'UGC 资助 AY2027/28 HK$49,500/年；全日制自费 HK$99,000/年',
+    currency: 'HKD',
+    requirements: {
+      minimumGpa: null,
+      gpaScale: null,
+      english: [
+        { test: 'toefl', minimum: 79, note: '2026-01-21 前：总分 79，阅读/听力/口语≥18、写作≥19；此后新版总分 4.5 且单项达标；不接受家考/MyBest' },
+        { test: 'ielts', minimum: 6.5, note: '总分 6.5，单项不低于 5.5；不接受 Indicator/One Skill Retake/Online' },
+      ],
+      requiredBackground: [],
+      prerequisites: [],
+      manualHardRequirements: [
+        'PhD：硕士学位，或一等荣誉学士；一等荣誉学士需有研究经历，可能先入 MPhil',
+        '两封保密推荐信；入围者面试；必要时参加入学考试',
+      ],
+      experience: '',
+      portfolio: '',
+      other: [
+        '2027/28 主轮 2026-12-01；补录 2027-04-15',
+        'UGC 资助学费 AY2027/28 HK$49,500；全日制自费 HK$99,000/年',
+        'HKPFS 与常规申请同步考虑；计算机系研究方向含计算智能、数据库、网络系统、模式识别与机器学习',
+      ],
+      sourceUrl: 'https://gs.hkbu.edu.hk/admission/research-postgraduate-programmes/application/admission-requirements',
+      sourceNote:
+        'HKBU 研究生院研究学位招生要求页：PhD 接受硕士学位或一等荣誉学士；TOEFL 79（阅读/听力/口语 18、写作 19；新版 4.5 且单项达标）或 IELTS 6.5（单项 5.5），不接受家考/MyBest/One Skill Retake。HKBU CS 项目页：2027/28 主轮 2026-12-01、补录 2027-04-15；UGC 资助学费 HK$49,500、自费 HK$99,000/年。',
+      verifiedOn: VERIFIED_ON,
+      isDemo: false,
+    },
+    officialUrl: 'https://gs.hkbu.edu.hk/programmes/doctor-of-philosophy-master-of-philosophy-department-of-computer-science',
+    sourceNote: '2027/28 项目页与研究生院招生要求页交叉核验；学费使用 AY2027/28 官方值。',
+    verifiedOn: VERIFIED_ON,
+    isDemo: false,
+  },
+];
