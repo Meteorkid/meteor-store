@@ -9,6 +9,8 @@ import { competitionCalendarYears, nationalCompetitions } from '@/data/national-
 import { curatedIeltsPairs } from '@/data/ielts';
 import { listeningLessons, listeningTests } from '@/data/ielts-listening';
 import { tem8Papers } from '@/data/tem8';
+import { localizeHelpArticles } from '@/data/help-articles';
+import { getHelpArticle } from '@/data/help';
 import { mastersCatalogue } from '@/data/masters-catalogue';
 import { mastersRegions } from '@/lib/masters/types';
 import { listDebateTranscripts } from '@/lib/debate-transcripts/catalog';
@@ -181,6 +183,28 @@ export function buildStaticSearchContentEntries(locale: Locale): SearchEntry[] {
         '专八 英语专业八级 TEM8 TEM-8 整卷 模拟卷 听力 阅读 改错 翻译 写作 full paper mock exam',
       ]),
       date: `${paper.year}-01-01`,
+    }));
+  }
+
+  // 帮助中心正文是本地 Markdown，服务端可读；用同 id 覆盖客户端索引里的
+  // 标题/摘要版本，让「令牌 scope」「Gatekeeper」这类只出现在正文里的词也能搜到。
+  for (const article of localizeHelpArticles(locale)) {
+    let full: ReturnType<typeof getHelpArticle>;
+    try {
+      full = getHelpArticle(locale, article.slug);
+    } catch {
+      // 单篇正文损坏时帮助页自己会报错，搜索只跳过这一篇，不拖垮其它结果。
+      continue;
+    }
+    if (!full) continue;
+    entries.push(createSearchEntry(article.title, {
+      id: `help-article-${article.slug}`,
+      title: article.title,
+      subtitle: article.excerpt,
+      group: '帮助',
+      href: `/docs/${article.slug}`,
+      keywords: keywords([article.title, article.excerpt, ...article.keywords]),
+      bodyText: full.content,
     }));
   }
 

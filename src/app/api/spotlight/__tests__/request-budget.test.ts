@@ -1,9 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
 
-const mocks = vi.hoisted(() => ({ feed: vi.fn(), limit: vi.fn() }));
+const mocks = vi.hoisted(() => ({ feed: vi.fn(), limit: vi.fn(), session: vi.fn(), bodyMatches: vi.fn() }));
 vi.mock('@/data/blog-feed', () => ({ getFeedPosts: mocks.feed }));
 vi.mock('@/lib/rate-limit', () => ({ getClientIp: () => '203.0.113.8', rateLimit: mocks.limit }));
+vi.mock('@/lib/auth', () => ({ getSession: mocks.session }));
+vi.mock('@/lib/posts', () => ({ getPublishedPostContentMatchIds: mocks.bodyMatches }));
 vi.mock('next/cache', () => ({
   unstable_cache: (callback: (...args: unknown[]) => unknown) => callback,
 }));
@@ -14,6 +16,8 @@ beforeEach(() => {
   vi.clearAllMocks();
   mocks.feed.mockResolvedValue([]);
   mocks.limit.mockResolvedValue({ limited: false });
+  mocks.session.mockResolvedValue(null);
+  mocks.bodyMatches.mockResolvedValue([]);
 });
 
 describe.each([['search', search], ['sb3/search', legacySearch]] as const)('%s 查询预算', (_, handler) => {
@@ -39,5 +43,57 @@ describe.each([['search', search], ['sb3/search', legacySearch]] as const)('%s �
     const result = await response.json();
     expect(result.results.some((item: { href: string }) => item.href.includes('/products/xisland'))).toBe(true);
     expect(mocks.feed).toHaveBeenCalledWith('en');
+  });
+});
+
+describe('search 正文与 TV 权限', () => {
+  const request = (query: string) => new NextRequest(`https://example.test/api/spotlight/search?q=${encodeURIComponent(query)}&locale=zh`);
+
+  it('博客正文命中，但响应里不携带正文', async () => {
+    mocks.feed.mockResolvedValue([{
+      title: '一篇测试文章', excerpt: '摘要里没有这个词', href: '/blog/p/abc', tags: ['测试'],
+    }]);
+    mocks.bodyMatches.mockResolvedValue(['abc']);
+
+    const response = await search(request('unique-body-token'));
+    const result = await response.json();
+    expect(result.results.some((item: { href: string }) => item.href === '/blog/p/abc')).toBe(true);
+    expect(result.results.every((item: Record<string, unknown>) => !('bodyText' in item))).toBe(true);
+  });
+
+  it('普通登录用户搜不到 TV 片库', async () => {
+    mocks.session.mockResolvedValue({
+      email: 'reader@example.com', emailVerified: true, hasTvMembership: false,
+    });
+    const response = await search(request('大都会'));
+    const result = await response.json();
+    expect(result.results.some((item: { group: string }) => item.group === '影视')).toBe(false);
+  });
+
+  it('未登录用户连 Meteor TV 页面入口也搜不到', async () => {
+    mocks.session.mockResolvedValue(null);
+    const response = await search(request('tv'));
+    const result = await response.json();
+    expect(result.results.some((item: { href: string }) => item.href === '/tv')).toBe(false);
+  });
+
+  it('TV 会员能搜到页面入口和单片', async () => {
+    mocks.session.mockResolvedValue({
+      email: 'tv@example.com', emailVerified: true, hasTvMembership: true,
+    });
+    const response = await search(request('tv'));
+    const result = await response.json();
+    expect(result.results.some((item: { href: string }) => item.href === '/tv')).toBe(true);
+  });
+
+  it('TV 会员能搜到单片，并带 TV 搜索直达链接', async () => {
+    mocks.session.mockResolvedValue({
+      email: 'tv@example.com', emailVerified: true, hasTvMembership: true,
+    });
+    const response = await search(request('大都会'));
+    const result = await response.json();
+    const film = result.results.find((item: { group: string }) => item.group === '影视');
+    expect(film?.title).toContain('大都会');
+    expect(film?.href).toContain('/tv?tab=search&q=');
   });
 });

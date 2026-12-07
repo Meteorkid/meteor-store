@@ -662,18 +662,21 @@ function toChannelFilm(film: DirectPlayFilm | DirectSeriesEpisode, runtimeMinute
   };
 }
 
-export default function MeteorTv({ locale: rawLocale, previews = [], directFilms = [], directSeries = [], searchPhonetics, rankingData }: {
+export default function MeteorTv({ locale: rawLocale, previews = [], directFilms = [], directSeries = [], searchPhonetics, rankingData, initialQuery = '', initialTab }: {
   locale: string;
   previews?: PreviewFilm[];
   directFilms?: DirectPlayFilm[];
   directSeries?: DirectSeries[];
   searchPhonetics?: TvSearchPhonetics;
   rankingData: TvRankingData;
+  /** 全站搜索直达 TV 搜索页时带进来的查询词与 tab。 */
+  initialQuery?: string;
+  initialTab?: 'watch' | 'search';
 }) {
   const locale: 'zh' | 'en' = rawLocale === 'en' ? 'en' : 'zh';
   const copy = tvText[locale];
-  const [query, setQuery] = useState('');
-  const [keyboardOpen, setKeyboardOpen] = useState(true);
+  const [query, setQuery] = useState(() => initialQuery.slice(0, MAX_QUERY_LENGTH));
+  const [keyboardOpen, setKeyboardOpen] = useState(() => !initialQuery);
   const [previewRailOpen, setPreviewRailOpen] = useState(false);
   const [heroIndex, setHeroIndex] = useState(0);
   const [heroHovered, setHeroHovered] = useState(false);
@@ -685,8 +688,15 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
   const [libraryTags, setLibraryTags] = useState<string[]>([]);
   const [activeFilm, setActiveFilm] = useState<TvFilm | null>(null);
   const [liveChannel, setLiveChannel] = useState<TvLiveChannel | null>(null);
-  const [tab, setTab] = useState<Tab>('watch');
+  const [tab, setTab] = useState<Tab>(initialTab === 'search' ? 'search' : 'watch');
   const [rankingMode, setRankingMode] = useState<RankingPeriod>('week');
+
+  // 从全站搜索再次跳到同一部 /tv 路由时，组件不会重新挂载；同步新的查询词。
+  useEffect(() => {
+    if (initialTab === 'search') setTab('search');
+    setQuery(initialQuery.slice(0, MAX_QUERY_LENGTH));
+    setKeyboardOpen(!initialQuery);
+  }, [initialQuery, initialTab]);
   const [clearConfirm, setClearConfirm] = useState(false);
   const [randomOpen, setRandomOpen] = useState(false);
   const [randomFilm, setRandomFilm] = useState<TvFilm | null>(null);

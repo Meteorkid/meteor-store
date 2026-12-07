@@ -69,4 +69,13 @@ describe('Spotlight 扩展内容索引', () => {
     const results = searchIndexEntries('TEM8 模拟卷', extendedIndex(), 10).results;
     expect(results.some(entry => entry.href === '/study/tem8')).toBe(true);
   });
+
+  it('帮助中心正文里的词也能命中', () => {
+    const entries = buildStaticSearchContentEntries('zh');
+    const article = entries.find(entry => entry.id === 'help-article-blog-publishing-api');
+    expect(article?.bodyText).toContain('scope');
+    const results = searchIndexEntries('scope', entries, 20).results;
+    expect(results[0]?.href).toBe('/docs/blog-publishing-api');
+    expect(results.some(entry => entry.href === '/docs/blog-publishing-api')).toBe(true);
+  });
 });

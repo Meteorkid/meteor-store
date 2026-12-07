@@ -15,7 +15,7 @@ export const MAX_SEARCH_QUERY_LENGTH = 160;
 
 export type SearchGroup =
   | '产品' | '页面' | '帮助' | '博客' | '彩蛋'
-  | '每日一新' | '硕士申请' | '竞赛规划' | '机会库' | '学习资料';
+  | '每日一新' | '硕士申请' | '竞赛规划' | '机会库' | '学习资料' | '影视';
 
 export interface SearchEntry {
   id: string;
@@ -26,6 +26,14 @@ export interface SearchEntry {
   href: string;
   /** 参与匹配的全部文本（小写） */
   keywords: string;
+  /**
+   * 服务端全文匹配用，绝不下发到客户端。
+   *
+   * 帮助正文是真实 Markdown；博客正文在 SQL 里确认命中后只放查询词本身，
+   * 不把全文搬出数据库。API 返回前会剥掉这个字段，否则一篇长文会跟着
+   * 每条搜索结果穿过网络。
+   */
+  bodyText?: string;
   /** 完整查询与任务词一致时，优先显示能直接完成操作的入口。 */
   directQueries?: readonly string[];
   /** 标题拼音首字母，如 "首页" → "sy" */
@@ -62,7 +70,6 @@ const STATIC_PAGES: Array<Omit<SearchEntry, 'keywords' | 'initials' | 'fullPinyi
   { id: 'page-contact', title: '联系我们', group: '页面', href: '/contact', extra: 'contact 邮箱 email' },
   { id: 'page-student', title: '学生免费计划', subtitle: '用教育邮箱验证，按产品页标注免费访问', group: '页面', href: '/student', extra: 'student 学生 edu 教育 免费 优惠 大学' },
   { id: 'page-open-source', title: '开源项目', subtitle: 'MIT 协议的真开源项目', group: '页面', href: '/open-source', extra: 'open source 开源 github MIT', directQueries: ['开源项目', '开源', 'open source'] },
-  { id: 'page-tv', title: 'Meteor TV', subtitle: '电视端 · 大屏播放', group: '页面', href: '/tv', extra: 'tv 电视 大屏 播放 影视 meteor television', directQueries: ['tv', '电视', '影视'] },
   { id: 'page-login', title: '登录 / 注册', subtitle: '邮箱登录或创建账户', group: '页面', href: '/login', extra: 'login register 登录 注册 账户 sign in sign up' },
   { id: 'anchor-products', title: '产品展示', subtitle: '首页 · 产品矩阵', group: '页面', href: '/#products', extra: '产品 矩阵 展示' },
   { id: 'anchor-faq', title: '常见问题', subtitle: '首页 · FAQ', group: '页面', href: '/#faq', extra: 'faq 常见 问题 疑问' },
@@ -148,8 +155,10 @@ export function createSearchEntry(
   entry: Omit<SearchEntry, 'initials' | 'fullPinyin' | 'subtitleInitials' | 'subtitleFullPinyin'>,
 ): SearchEntry {
   const subtitle = entry.subtitle?.trim();
+  const { bodyText, ...rest } = entry;
   return {
-    ...entry,
+    ...rest,
+    ...(bodyText?.trim() ? { bodyText: normalizeSearchText(bodyText) } : {}),
     initials: toPinyinInitials(title),
     fullPinyin: toFullPinyin(title),
     ...(subtitle ? {
@@ -169,12 +178,14 @@ function withPinyin(
 /** 构建全站搜索索引（按 locale 构建并缓存） */
 
 
-/** 博客文章最小数据：只需标题、摘要、路径、标签即可参与搜索 */
+/** 博客文章最小数据：标题、摘要、路径、标签；正文只在服务端按需补入 */
 export interface BlogPostSearchData {
   title: string;
   excerpt: string;
   href: string;
   tags: string[];
+  /** 服务端搜索索引专用，API 返回前会剥离 */
+  bodyText?: string;
 }
 
 /** 将博客文章转为搜索条目 */
@@ -187,6 +198,7 @@ export function blogPostsToEntries(posts: BlogPostSearchData[]): SearchEntry[] {
       group: '博客',
       href: post.href,
       keywords: [post.title, post.excerpt, ...post.tags, '博客 文章'].join(' ').toLowerCase(),
+      ...(post.bodyText ? { bodyText: post.bodyText } : {}),
     }),
   );
 }
@@ -298,6 +310,20 @@ const cachedIndexes: Partial<Record<Locale, SearchEntry[]>> = {};
 export function getIndex(locale: Locale): SearchEntry[] {
   if (!cachedIndexes[locale]) cachedIndexes[locale] = buildIndex(locale);
   return cachedIndexes[locale]!;
+}
+
+/**
+ * 合并多个索引进同一份结果，后出现的同 id 条目覆盖前面的。
+ *
+ * 帮助中心的基础条目在客户端索引里只有标题和摘要；服务端读到正文后
+ * 用同 id 再交一份带 bodyText 的版本，靠这个函数替换而不会出现两条重复结果。
+ */
+export function mergeSearchEntries(...groups: readonly SearchEntry[][]): SearchEntry[] {
+  const merged = new Map<string, SearchEntry>();
+  for (const group of groups) {
+    for (const entry of group) merged.set(entry.id, entry);
+  }
+  return [...merged.values()];
 }
 
 /** 判断 term 是否全由 ASCII 字母组成（即可能是拼音输入） */
@@ -428,6 +454,19 @@ function textStartsWith(text: string, term: string): boolean {
   return text.startsWith(term) && (!isLatin(term) || term.length > 3 || textIncludes(text, term));
 }
 
+/**
+ * 正文里的英文按词首匹配，而不是任意子串。
+ *
+ * 否则搜 `scope` 会命中每一篇出现 `telescope` 的听力原文，把真正讲
+ * API scope 的帮助文章挤到后面。允许词尾变化（scope → scopes / networking），
+ * 但不允许词中间开始（telescope）。
+ */
+function bodyIncludes(text: string, term: string): boolean {
+  if (!isLatin(term)) return text.includes(term);
+  const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(^|[^a-z0-9])${escaped}[a-z]*(?=$|[^a-z0-9])`, 'i').test(text);
+}
+
 function scoreVariant(entry: SearchEntry, term: string): number {
   const title = normalizeSearchText(entry.title);
   if (textStartsWith(title, term)) return 150;
@@ -453,6 +492,15 @@ function scoreVariant(entry: SearchEntry, term: string): number {
 
   if (keywordIncludes(entry.keywords, term)) return 30;
   if (hasCjk(term) && compact(entry.keywords).includes(compact(term))) return 28;
+
+  // 正文按完整词命中，权重高于普通关键词：一篇文章真正讲到 query 时，
+  // 不该被另一条只在关键词里偶然包含相同子串的结果压下去（scope/telescope）。
+  // 单字查询不进正文：一篇文章里几乎必然出现“的/是/a”，否则会淹没精确结果。
+  // bodyText 在服务端创建条目时已经归一化，查询时不再重复处理整篇正文。
+  if (entry.bodyText && term.length >= 2) {
+    if (bodyIncludes(entry.bodyText, term)) return 60;
+    if (hasCjk(term) && compact(entry.bodyText).includes(compact(term))) return 58;
+  }
   return 0;
 }
 
@@ -499,6 +547,8 @@ const FILTER_PREFIXES: Array<{ prefix: string; group: SearchGroup }> = [
   { prefix: '机会:', group: '机会库' },
   { prefix: 'study:', group: '学习资料' },
   { prefix: '学习:', group: '学习资料' },
+  { prefix: 'tv:', group: '影视' },
+  { prefix: '影视:', group: '影视' },
 ];
 
 /** 解析搜索输入中的分组过滤前缀 */
@@ -779,6 +829,7 @@ const GROUP_BREADCRUMB: Record<SearchGroup, LocalizedText> = {
   '竞赛规划': { zh: '竞赛规划', en: 'Competition planner' },
   '机会库': { zh: '机会库', en: 'Opportunities' },
   '学习资料': { zh: '学习资料', en: 'Study library' },
+  '影视': { zh: 'Meteor TV', en: 'Meteor TV' },
 };
 
 const GROUP_ROOT: Record<SearchGroup, string> = {
@@ -792,6 +843,7 @@ const GROUP_ROOT: Record<SearchGroup, string> = {
   '竞赛规划': '/competitions',
   '机会库': '/pathfinder/opportunities',
   '学习资料': '/study',
+  '影视': '/tv',
 };
 
 /** 获取条目的路径面包屑，用于显示"所属分类 > 条目名" */

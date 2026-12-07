@@ -479,6 +479,36 @@ export async function getPublishedUserPosts(locale?: string): Promise<UserPostFe
 }
 
 /**
+ * 全站搜索专用：在数据库里判断哪些已发布文章正文命中全部查询词，只返回 id。
+ *
+ * 这是避免把全站 Markdown 搬回应用层的折中：正文留在 Postgres，Postgres 只回
+ * 命中 id，搜索 API 用这些 id 给对应条目补一个“正文命中”标记。列表链路和普通
+ * 搜索都不读 content，Neon 出网额度不会被搜索再打满一次。
+ *
+ * 拉丁词按词首匹配（scope 不会命中 telescope）；中文和带符号词用 position
+ * 做子串匹配。最多取 500 个 id，足够覆盖 120 条结果。
+ */
+export async function getPublishedPostContentMatchIds(locale: string, terms: string[]): Promise<string[]> {
+  const normalized = [...new Set(terms.map(term => term.trim().toLowerCase()).filter(term => term.length >= 2))].slice(0, 8);
+  if (normalized.length === 0) return [];
+  const conditions = [eq(posts.status, 'published'), eq(posts.locale, locale)];
+  for (const term of normalized) {
+    if (/^[a-z0-9]+$/.test(term)) {
+      const pattern = `(^|[^a-z0-9])${term}[a-z0-9]*(?=$|[^a-z0-9])`;
+      conditions.push(sql`${posts.content} ~* ${pattern}`);
+    } else {
+      conditions.push(sql`position(lower(${term}) in lower("posts"."content")) > 0`);
+    }
+  }
+  const rows = await db
+    .select({ id: posts.id })
+    .from(posts)
+    .where(and(...conditions))
+    .limit(500);
+  return rows.map(row => row.id);
+}
+
+/**
  * 单独导出 builder 供 posts-feed-sql.test.ts 对着 `.toSQL()` 断言。
  * 正文是否真的留在数据库里，只有生成的 SQL 说了算——类型和单测都看不出来。
  */

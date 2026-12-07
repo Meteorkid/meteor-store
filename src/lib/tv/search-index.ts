@@ -1,0 +1,92 @@
+import { tvFilms, tvFilmCollectionLabel } from '@/data/tv-films';
+import { createSearchEntry, type SearchEntry } from '@/lib/search-index';
+import type { Locale } from '@/i18n/routing';
+import { loadDirectMovies } from '@/lib/tv-direct-movies';
+import { loadDirectSeries } from '@/lib/tv-direct-series';
+
+const TV_COMMON_KEYWORDS = 'Meteor TV 影视 电影 影片 片库 剧集 电视剧 film movie cinema series';
+
+function tvHref(title: string): string {
+  return `/tv?tab=search&q=${encodeURIComponent(title.slice(0, 80))}`;
+}
+
+function genresText(genres: readonly { zh: string; en: string }[] | undefined, locale: Locale): string {
+  return (genres ?? []).map(genre => genre[locale]).join(' ');
+}
+
+/**
+ * 只给已登录且通过 `canAccessTv` 的账号使用的 TV 搜索索引。
+ *
+ * 这个函数不能在公开的 `getSearchContentEntries` 里调用：它包含片名和剧集
+ * 元数据，未授权用户的搜索结果里绝不能出现。API 先验 session，再决定是否
+ * 合并这些条目。
+ */
+export function getTvSearchEntries(locale: Locale): SearchEntry[] {
+  const entries: SearchEntry[] = [
+    createSearchEntry('Meteor TV', {
+      id: 'tv-page',
+      title: 'Meteor TV',
+      subtitle: locale === 'en' ? 'Private screening room · Big screen' : '私人放映室 · 大屏播放',
+      group: '影视',
+      href: '/tv',
+      keywords: 'tv 电视 大屏 播放 影视 meteor television screening room private',
+      directQueries: ['tv', '电视', '影视', 'meteor tv'],
+    }),
+  ];
+
+  for (const film of tvFilms) {
+    const title = film.title[locale];
+    entries.push(createSearchEntry(title, {
+      id: `tv-film-${film.id}`,
+      title,
+      subtitle: `${film.year} · ${film.genres.map(genre => genre[locale]).join(' / ')} · ${tvFilmCollectionLabel(film.collection, locale)}`,
+      group: '影视',
+      href: tvHref(title),
+      keywords: [
+        film.title.zh, film.title.en, film.originalTitle, film.director, ...film.cast,
+        film.summary.zh, film.summary.en,
+        ...film.genres.flatMap(genre => [genre.zh, genre.en]),
+        tvFilmCollectionLabel(film.collection, locale), String(film.year),
+        TV_COMMON_KEYWORDS,
+      ].join(' ').toLowerCase(),
+    }));
+  }
+
+  for (const film of loadDirectMovies()) {
+    const title = film.title[locale];
+    entries.push(createSearchEntry(title, {
+      id: `tv-direct-film-${film.id}`,
+      title,
+      subtitle: [film.year, genresText(film.genres, locale), 'Meteor TV'].filter(Boolean).join(' · '),
+      group: '影视',
+      href: tvHref(title),
+      keywords: [
+        film.title.zh, film.title.en, film.year ?? '',
+        genresText(film.genres, 'zh'), genresText(film.genres, 'en'),
+        genresText(film.tags, 'zh'), genresText(film.tags, 'en'),
+        TV_COMMON_KEYWORDS,
+      ].join(' ').toLowerCase(),
+    }));
+  }
+
+  for (const series of loadDirectSeries()) {
+    const title = series.title[locale];
+    const episodeTitles = series.episodes.flatMap(episode => [episode.title.zh, episode.title.en]);
+    entries.push(createSearchEntry(title, {
+      id: `tv-direct-series-${series.id}`,
+      title,
+      subtitle: [series.year, genresText(series.genres, locale), `${series.episodes.length} 集`].filter(Boolean).join(' · '),
+      group: '影视',
+      href: tvHref(title),
+      keywords: [
+        series.title.zh, series.title.en, series.year ?? '',
+        genresText(series.genres, 'zh'), genresText(series.genres, 'en'),
+        genresText(series.tags, 'zh'), genresText(series.tags, 'en'),
+        ...episodeTitles,
+        TV_COMMON_KEYWORDS,
+      ].join(' ').toLowerCase(),
+    }));
+  }
+
+  return entries;
+}

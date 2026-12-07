@@ -20,7 +20,8 @@ export const dynamic = 'force-dynamic';
  *
  * 访问控制放在页面本身：未登录可跳转登录，电视会员、管理员和 `TV_EMAILS`
  * 中的电视专用账号可以进入，其余账号直接 404。
- * 不要把它加进 Header 的公开导航、搜索索引和 sitemap；后台导航里的入口是给管理员用的。
+ * 不要把它加进 Header 的公开导航、公开搜索索引和 sitemap；全站搜索里的
+ * TV 单片由 API 在通过 `canAccessTv` 后单独追加，不能混进公共内容缓存。
  */
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -34,9 +35,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-export default async function MeteorTvPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function MeteorTvPage({ params, searchParams }: {
+  params: Promise<{ locale: string }>;
+  searchParams?: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const queryParams = await searchParams;
+  const initialQuery = typeof queryParams?.q === 'string' ? queryParams.q.slice(0, 160) : '';
+  const initialTab = queryParams?.tab === 'search' ? 'search' as const : undefined;
 
   const session = await getTvPageSession();
   const gateCopy = locale === 'en'
@@ -92,7 +99,7 @@ export default async function MeteorTvPage({ params }: { params: Promise<{ local
   return (
     <div className="min-h-screen bg-black text-white">
       <main>
-        <MeteorTv locale={locale} previews={previews} directFilms={directFilms} directSeries={directSeries} searchPhonetics={searchPhonetics} rankingData={rankingData} />
+        <MeteorTv locale={locale} previews={previews} directFilms={directFilms} directSeries={directSeries} searchPhonetics={searchPhonetics} rankingData={rankingData} initialQuery={initialQuery} initialTab={initialTab} />
       </main>
     </div>
   );

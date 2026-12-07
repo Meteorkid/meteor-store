@@ -23,7 +23,7 @@ import { useOptionalSiteTheme } from './theme/ThemeProvider';
 
 // ── 常量 ──────────────────────────────────────────────
 
-const GROUP_ORDER: SearchGroup[] = ['产品', '页面', '帮助', '博客', '学习资料', '每日一新', '硕士申请', '竞赛规划', '机会库', '彩蛋'];
+const GROUP_ORDER: SearchGroup[] = ['产品', '页面', '帮助', '博客', '学习资料', '影视', '每日一新', '硕士申请', '竞赛规划', '机会库', '彩蛋'];
 
 const GROUP_LABEL_KEY: Record<SearchGroup, string> = {
   '产品': 'groupProduct',
@@ -36,6 +36,7 @@ const GROUP_LABEL_KEY: Record<SearchGroup, string> = {
   '竞赛规划': 'groupCompetitions',
   '机会库': 'groupOpportunities',
   '学习资料': 'groupStudy',
+  '影视': 'groupTv',
 };
 
 const RECENT_KEY = 'spotlight:recent';
@@ -58,6 +59,7 @@ const FILTER_PREFIX: Partial<Record<SearchGroup, string>> = {
   '竞赛规划': 'competition:',
   '机会库': 'opportunity:',
   '学习资料': 'study:',
+  '影视': 'tv:',
 };
 
 const POPULAR_IDS = [
