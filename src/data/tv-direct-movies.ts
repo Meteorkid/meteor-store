@@ -8628,6 +8628,7 @@ export const directMovieOrigins: readonly string[] = [
   "https://cdn.yzzy31-play.com",
   "https://cdn.yzzy32-play.com",
   "https://cdn.yzzyvip-29.com",
+  "https://cdn4.ryplay4.com",
   "https://fengbao13.com",
   "https://hey11.cjkypo.com",
   "https://kkzycdn.com:65",

@@ -12,6 +12,60 @@ export type DirectSeriesDefinition = {
 
 export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
   {
+    "id": "tvnew-52983d0c183d461d",
+    "title": {
+      "zh": "家庭关系证明书",
+      "en": "Family Register"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-52983d0c183d461d.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "家庭",
+        "en": "Family"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 8,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      }
+    ]
+  },
+  {
+    "id": "tvnew-679a94a39b8d0c11",
+    "title": {
+      "zh": "炼气十万年",
+      "en": "One Hundred Thousand Years of Qi Refining"
+    },
+    "posterUrl": "/tv/posters/direct-tvnew-679a94a39b8d0c11.webp",
+    "year": 2023,
+    "genres": [
+      {
+        "zh": "动画",
+        "en": "Animation"
+      },
+      {
+        "zh": "奇幻",
+        "en": "Fantasy"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 116,
+        "sourceOrigin": "https://cdn4.ryplay4.com"
+      },
+      {
+        "number": 117,
+        "sourceOrigin": "https://cdn4.ryplay4.com"
+      },
+      {
+        "number": 118,
+        "sourceOrigin": "https://cdn4.ryplay4.com"
+      }
+    ]
+  },
+  {
     "id": "tvnew-fcba3df78b56ca61",
     "title": {
       "zh": "武神主宰",
