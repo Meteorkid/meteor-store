@@ -36,6 +36,7 @@ interface MastersDirectoryProps {
   onOpenRound: (roundId: string, trigger?: HTMLElement) => void;
   onFollow: (input: MastersWatchInput) => void;
   workspaceHref: string;
+  initialQuery?: string;
 }
 
 interface FacetOption {
@@ -386,9 +387,9 @@ function SchoolCard({ school, ...props }: {
 }
 
 export default function MastersDirectory({
-  catalogue, rounds, year, now, locale, copy, watches, signedIn, watchesReady, pending, shortlistKeys, shortlistBusy, onToggleShortlist, onOpenRound, onFollow, workspaceHref,
+  catalogue, rounds, year, now, locale, copy, watches, signedIn, watchesReady, pending, shortlistKeys, shortlistBusy, onToggleShortlist, onOpenRound, onFollow, workspaceHref, initialQuery = '',
 }: MastersDirectoryProps) {
-  const [filters, setFilters] = useState<CatalogueFilters>({ ...EMPTY_CATALOGUE_FILTERS, year });
+  const [filters, setFilters] = useState<CatalogueFilters>({ ...EMPTY_CATALOGUE_FILTERS, year, query: initialQuery });
   const merged = useMemo(() => mergeCatalogue(catalogue.filter(entry => entry.intakeYear === year), rounds.filter(round => round.intakeYear === year), now), [catalogue, rounds, year, now]);
   const filtered = useMemo(() => filterCatalogue(merged, filters, now), [merged, filters, now]);
   const facets = useMemo(() => buildCatalogueFacets(merged, filters, now), [merged, filters, now]);

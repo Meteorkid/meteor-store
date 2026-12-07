@@ -133,8 +133,11 @@ function hasValue<T>(selected: T[], value: T): boolean {
 
 function matchesQuery(programme: CatalogueProgramme, query: string): boolean {
   if (!query) return true;
-  return [programme.university, programme.universityEn, programme.programme, programme.programmeZh, programme.subject, programme.intakeLabel]
-    .some(value => value.toLowerCase().includes(query));
+  const terms = query.split(/\s+/).filter(Boolean);
+  if (terms.length === 0) return true;
+  const fields = [programme.university, programme.universityEn, programme.programme, programme.programmeZh, programme.subject, programme.intakeLabel]
+    .map(value => value.toLowerCase());
+  return terms.every(term => fields.some(value => value.includes(term)));
 }
 
 function matchesFilters(programme: CatalogueProgramme, filters: CatalogueFilters, ignore?: keyof CatalogueFilters, now = new Date()): boolean {

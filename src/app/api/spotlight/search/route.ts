@@ -1,12 +1,26 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { unstable_cache } from 'next/cache';
 import { getClientIp, rateLimit } from '@/lib/rate-limit';
-import { MAX_SEARCH_QUERY_LENGTH, searchEntriesWithBlogPostsMeta, type BlogPostSearchData } from '@/lib/search-index';
+import {
+  MAX_SEARCH_QUERY_LENGTH,
+  blogPostsToEntries,
+  getIndex,
+  searchIndexEntries,
+  type BlogPostSearchData,
+} from '@/lib/search-index';
+import { getSearchContentEntries } from '@/lib/search-content';
 import { getFeedPosts } from '@/data/blog-feed';
 import type { Locale } from '@/i18n/routing';
 
+const cachedFeedPosts = unstable_cache(
+  async (locale: Locale) => getFeedPosts(locale),
+  ['spotlight-feed-posts-v1'],
+  { revalidate: 60, tags: ['spotlight-feed-posts'] },
+);
+
 /**
- * 全站聚焦搜索 API：索引包含产品、页面、帮助、博客文章、FAQ 和彩蛋。
- * 返回结果含 hasFuzzy 标记，用于前端展示"你是不是想搜…？"提示。
+ * 全站聚焦搜索 API：基础索引之外，还合并博客投稿、最近 30 天日刊、
+ * 硕士目录、国家级竞赛、机会库、辩论稿与雅思对照。
  *
  * GET /api/spotlight/search?q=关键词&locale=zh
  */
@@ -30,7 +44,14 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: 'Too many search requests' }, { status: 429 });
   }
 
-  const feedPosts = await getFeedPosts(locale);
+  const [feedPosts, contentEntries] = await Promise.all([
+    cachedFeedPosts(locale),
+    getSearchContentEntries(locale).catch(error => {
+      // 动态内容源读失败时，至少保住产品/页面/帮助/博客的搜索。
+      console.error('[spotlight] 扩展索引读取失败，本次降级', error);
+      return [];
+    }),
+  ]);
 
   const blogPosts: BlogPostSearchData[] = feedPosts.map((post) => ({
     title: post.title,
@@ -39,7 +60,11 @@ export async function GET(req: NextRequest) {
     tags: post.tags,
   }));
 
-  const { results, hasFuzzy } = searchEntriesWithBlogPostsMeta(query, locale, blogPosts);
+  const { results, hasFuzzy } = searchIndexEntries(
+    query,
+    [...getIndex(locale), ...contentEntries, ...blogPostsToEntries(blogPosts)],
+    40,
+  );
 
   return NextResponse.json({ results, hasFuzzy });
 }

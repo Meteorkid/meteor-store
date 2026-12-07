@@ -42,6 +42,8 @@ export interface MastersHubProps {
   initialShortlistKeys?: string[];
   /** 硕士项目目录；博士页没有目录数据时继续用轮次视图。 */
   catalogue?: readonly MastersCatalogueEntry[];
+  /** 搜索直达时预填目录筛选词。 */
+  initialQuery?: string;
 }
 
 function subscribeClock(listener: () => void) {
@@ -60,10 +62,10 @@ async function fetchWatches(userId: string, kind: AdmissionsKind) {
 export default function MastersHub(props: MastersHubProps) {
   const { user, loading } = useAuth();
   const identity = loading ? props.userId : user?.id ?? null;
-  return <MastersHubForIdentity key={`${props.kind ?? 'masters'}:${identity === null ? 'guest' : `user:${identity}`}:${props.year}:${props.initialScope ?? 'all'}:${props.initialView ?? ''}`} {...props} activeUserId={identity} />;
+  return <MastersHubForIdentity key={`${props.kind ?? 'masters'}:${identity === null ? 'guest' : `user:${identity}`}:${props.year}:${props.initialScope ?? 'all'}:${props.initialView ?? ''}:${props.initialQuery ?? ''}`} {...props} activeUserId={identity} />;
 }
 
-function MastersHubForIdentity({ kind = 'masters', year, nowIso, rounds, userId, activeUserId, initialWatches, watchedRounds, loadFailed = false, watchesFailed = false, initialCalendarMode = 'calendar', initialView, hideKindSwitch = false, initialScope = 'all', initialShortlistKeys = [], catalogue = [] }: MastersHubProps & { activeUserId: string | null }) {
+function MastersHubForIdentity({ kind = 'masters', year, nowIso, rounds, userId, activeUserId, initialWatches, watchedRounds, loadFailed = false, watchesFailed = false, initialCalendarMode = 'calendar', initialView, hideKindSwitch = false, initialScope = 'all', initialShortlistKeys = [], catalogue = [], initialQuery = '' }: MastersHubProps & { activeUserId: string | null }) {
   const locale = useLocale() === 'en' ? 'en' : 'zh';
   const config = admissionsConfig[kind];
   const copy = (kind === 'phd' ? phdText : mastersText)[locale];
@@ -321,7 +323,7 @@ function MastersHubForIdentity({ kind = 'masters', year, nowIso, rounds, userId,
             </div>
             {viewMode === 'schools'
               ? (isDirectory
-                ? <MastersDirectory catalogue={directoryCatalogue} rounds={rounds} year={year} now={now} locale={locale} copy={copy} watches={watches} signedIn={!!activeUserId} watchesReady={watchStatus === 'ready'} pending={pending} shortlistKeys={shortlistKeys} shortlistBusy={shortlistBusy} onToggleShortlist={toggleShortlist} onOpenRound={openRound} onFollow={saveWatch} workspaceHref={`${config.href}/workspace?year=${year}`} />
+                ? <MastersDirectory catalogue={directoryCatalogue} rounds={rounds} year={year} now={now} locale={locale} copy={copy} watches={watches} signedIn={!!activeUserId} watchesReady={watchStatus === 'ready'} pending={pending} shortlistKeys={shortlistKeys} shortlistBusy={shortlistBusy} onToggleShortlist={toggleShortlist} onOpenRound={openRound} onFollow={saveWatch} workspaceHref={`${config.href}/workspace?year=${year}`} initialQuery={initialQuery} />
                 : <MastersSchools rounds={filtered} now={now} locale={locale} copy={copy} watches={watches} signedIn={!!activeUserId} watchesReady={watchStatus === 'ready'} pending={pending} shortlistKeys={shortlistKeys} shortlistBusy={shortlistBusy} onToggleShortlist={toggleShortlist} onOpenRound={openRound} onFollow={saveWatch} workspaceHref={`${config.href}/workspace?year=${year}`} />)
               : <>
                 {calendarMode === 'calendar'

@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function MastersPage({ params, searchParams }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ year?: string | string[]; scope?: string | string[]; view?: string | string[] }>;
+  searchParams: Promise<{ year?: string | string[]; scope?: string | string[]; view?: string | string[]; q?: string | string[] }>;
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -41,7 +41,8 @@ export default async function MastersPage({ params, searchParams }: {
   if (year < 2020 || year > 2100) notFound();
   const initialScope = normalizeLearnScope(query.scope);
   const viewText = Array.isArray(query.view) ? query.view[0] : query.view;
-  const initialView = viewText === 'time' || viewText === 'schools' ? viewText : initialScope === 'mine' ? 'time' : 'schools';
+  const initialQuery = typeof query.q === 'string' ? query.q.slice(0, 100) : '';
+  const initialView = initialQuery ? 'schools' : viewText === 'time' || viewText === 'schools' ? viewText : initialScope === 'mine' ? 'time' : 'schools';
   const session = await getSession();
   const [roundsResult, watchesResult, shortlistResult] = await Promise.allSettled([
     listMastersRounds(year), session ? getMastersWatches(session.userId) : Promise.resolve([]),
@@ -64,6 +65,7 @@ export default async function MastersPage({ params, searchParams }: {
         year={year}
         initialScope={initialScope}
         initialView={initialView}
+        initialQuery={initialQuery}
         nowIso={now.toISOString()}
         userId={session?.userId ?? null}
         rounds={rounds}

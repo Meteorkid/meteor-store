@@ -13,7 +13,9 @@ import { pinyin } from 'pinyin-pro';
 
 export const MAX_SEARCH_QUERY_LENGTH = 160;
 
-export type SearchGroup = '产品' | '页面' | '帮助' | '博客' | '彩蛋';
+export type SearchGroup =
+  | '产品' | '页面' | '帮助' | '博客' | '彩蛋'
+  | '每日一新' | '硕士申请' | '竞赛规划' | '机会库' | '学习资料';
 
 export interface SearchEntry {
   id: string;
@@ -30,6 +32,11 @@ export interface SearchEntry {
   initials: string;
   /** 标题全拼（无声调、无空格），如 "首页" → "shouye" */
   fullPinyin: string;
+  /** 副标题拼音，避免每次打分重复转换 */
+  subtitleInitials?: string;
+  subtitleFullPinyin?: string;
+  /** 用于时效性加权；没有日期的新增内容不参与 */
+  date?: string;
 }
 
 function toPinyinInitials(str: string): string {
@@ -50,17 +57,18 @@ const STATIC_PAGES: Array<Omit<SearchEntry, 'keywords' | 'initials' | 'fullPinyi
   { id: 'anchor-lab', title: '实验室', subtitle: '产品页 · 做过的东西，全部免费', group: '页面', href: '/products#lab', extra: 'lab 实验室 免费 作品 试玩 流体 解剖 爬虫 打字' },
   { id: 'page-docs', title: '帮助中心', group: '页面', href: '/docs', extra: 'help docs 帮助 问题 解答 安装 授权' },
   { id: 'page-blog', title: '博客', group: '页面', href: '/blog', extra: 'blog 文章' },
-  { id: 'page-story', title: '一封来自店主的信', subtitle: '作者小序 · 一个大学生和他的学费', group: '页面', href: '/story', extra: 'story 关于 作者 店主 小序 学费 流星雨' },
+  { id: 'page-story', title: '一封来自店主的信', subtitle: '作者小序 · 一个大学生和他的学费', group: '页面', href: '/story', extra: 'story 关于 作者 店主 店主信 小序 学费 流星雨', directQueries: ['店主信', '店主的信'] },
   { id: 'page-feedback', title: '反馈建议', subtitle: '深夜也有树洞', group: '页面', href: '/feedback', extra: 'feedback bug 建议 树洞' },
   { id: 'page-contact', title: '联系我们', group: '页面', href: '/contact', extra: 'contact 邮箱 email' },
   { id: 'page-student', title: '学生免费计划', subtitle: '用教育邮箱验证，按产品页标注免费访问', group: '页面', href: '/student', extra: 'student 学生 edu 教育 免费 优惠 大学' },
   { id: 'page-open-source', title: '开源项目', subtitle: 'MIT 协议的真开源项目', group: '页面', href: '/open-source', extra: 'open source 开源 github MIT' },
+  { id: 'page-tv', title: 'Meteor TV', subtitle: '电视端 · 大屏播放', group: '页面', href: '/tv', extra: 'tv 电视 大屏 播放 影视 meteor television' },
   { id: 'page-login', title: '登录 / 注册', subtitle: '邮箱登录或创建账户', group: '页面', href: '/login', extra: 'login register 登录 注册 账户 sign in sign up' },
   { id: 'anchor-products', title: '产品展示', subtitle: '首页 · 产品矩阵', group: '页面', href: '/#products', extra: '产品 矩阵 展示' },
   { id: 'anchor-faq', title: '常见问题', subtitle: '首页 · FAQ', group: '页面', href: '/#faq', extra: 'faq 常见 问题 疑问' },
   { id: 'anchor-terminal', title: '店主的终端', subtitle: '首页 · 会用的人自然会用', group: '页面', href: '/#terminal', extra: 'terminal 终端 命令 彩蛋' },
   ...(SHOW_PRICING
-    ? [{ id: 'anchor-pricing', title: '定价', subtitle: 'Meteor Pass · 产品线通行证', group: '页面' as const, href: '/pricing', extra: 'pricing 价格 定价 方案 多少钱' }]
+    ? [{ id: 'anchor-pricing', title: '定价', subtitle: 'Meteor Pass · 产品线通行证', group: '页面' as const, href: '/pricing', extra: 'pricing 价格 定价 价格页 方案 多少钱', directQueries: ['价格页', '价格'] }]
     : []),
 ];
 
@@ -75,6 +83,7 @@ const PAGE_ENGLISH: Record<string, { title: string; subtitle?: string }> = {
   'page-contact': { title: 'Contact' },
   'page-student': { title: 'Free student plan', subtitle: 'Verify your education email for access to marked products' },
   'page-open-source': { title: 'Open-source projects', subtitle: 'Projects released under the MIT license' },
+  'page-tv': { title: 'Meteor TV', subtitle: 'Big-screen playback for your TV' },
   'page-login': { title: 'Sign in / Register', subtitle: 'Sign in with email or create an account' },
   'anchor-products': { title: 'Product showcase', subtitle: 'Home · Explore the products' },
   'anchor-faq': { title: 'Frequently asked questions', subtitle: 'Home · FAQ' },
@@ -113,6 +122,8 @@ function navigationPageEntries(locale: Locale): SearchEntry[] {
         group: '页面',
         href: link.href,
         ...(link.id === 'study-ielts' && { directQueries: ['雅思', 'ielts'] }),
+        ...(link.id === 'masters' && { directQueries: ['硕士日历', '硕士申请日历', 'masters calendar'] }),
+        ...(link.id === 'competitions' && link.href === '/competitions' && { directQueries: ['竞赛规划表', '竞赛日历', '比赛日历'] }),
         ...(link.id === 'study-listening' && { directQueries: ['雅思听力', '听力', 'ielts listening'] }),
         keywords: [link.label.zh, link.label.en, link.description?.[locale], group.label.zh, group.label.en,
           link.href, NAV_SEARCH_ALIASES[link.id] ?? ''].join(' ').toLowerCase(),
@@ -131,8 +142,27 @@ const EGG_COMMANDS: Array<{ cmd: string; titleEn?: string; hint: LocalizedText; 
   { cmd: 'coffee', hint: { zh: '本店动力来源', en: 'What keeps the store running' }, extra: '奶茶 咖啡' },
 ];
 
-function withPinyin(title: string, entry: Omit<SearchEntry, 'initials' | 'fullPinyin'>): SearchEntry {
-  return { ...entry, initials: toPinyinInitials(title), fullPinyin: toFullPinyin(title) };
+export function createSearchEntry(
+  title: string,
+  entry: Omit<SearchEntry, 'initials' | 'fullPinyin' | 'subtitleInitials' | 'subtitleFullPinyin'>,
+): SearchEntry {
+  const subtitle = entry.subtitle?.trim();
+  return {
+    ...entry,
+    initials: toPinyinInitials(title),
+    fullPinyin: toFullPinyin(title),
+    ...(subtitle ? {
+      subtitleInitials: toPinyinInitials(subtitle),
+      subtitleFullPinyin: toFullPinyin(subtitle),
+    } : {}),
+  };
+}
+
+function withPinyin(
+  title: string,
+  entry: Omit<SearchEntry, 'initials' | 'fullPinyin' | 'subtitleInitials' | 'subtitleFullPinyin'>,
+): SearchEntry {
+  return createSearchEntry(title, entry);
 }
 
 /** 构建全站搜索索引（按 locale 构建并缓存） */
@@ -271,29 +301,170 @@ export function getIndex(locale: Locale): SearchEntry[] {
 
 /** 判断 term 是否全由 ASCII 字母组成（即可能是拼音输入） */
 const isLatin = (s: string) => /^[a-z]+$/.test(s);
+const hasCjk = (s: string) => /[\u3400-\u9fff]/.test(s);
+const CJK_OR_WORD = /[^\p{L}\p{N}+#._-]+/u;
+
+function normalizeSearchText(value: string): string {
+  return value.normalize('NFKC').toLowerCase().replace(/[’']/g, '').trim();
+}
+
+/** 查询分词：中文保持连续，英文按空格/标点拆开；C++、C# 等保留。 */
+const QUERY_STOP_WORDS = new Set([
+  'a', 'an', 'and', 'at', 'by', 'for', 'in', 'of', 'on', 'the', 'to', 'with',
+  '的', '了', '和', '与', '及',
+]);
+
+export function tokenizeSearchQuery(query: string): string[] {
+  const terms = normalizeSearchText(query)
+    .split(CJK_OR_WORD)
+    .map(term => term.replace(/^[._-]+|[._-]+$/g, ''))
+    .filter(Boolean);
+  // 多词查询里去掉虚词，master of finance / 香港大学 的 金融 都能落到实体词。
+  return terms.length > 1 ? terms.filter(term => !QUERY_STOP_WORDS.has(term)) : terms;
+}
+
+const compact = (value: string) => value.replace(/\s+/g, '');
+
+/** 常见中英切换与缩写。查询词会展开成同义词组，任一命中即可。 */
+const SEARCH_SYNONYMS: Record<string, readonly string[]> = {
+  ai: ['人工智能', '机器学习', 'artificial intelligence', 'machine learning', 'ml'],
+  人工智能: ['ai', 'artificial intelligence', '机器学习'],
+  机器学习: ['machine learning', 'ml', 'ai', '人工智能'],
+  硕士: ['研究生', 'master', 'masters', 'postgraduate'],
+  研究生: ['硕士', 'master', 'masters', 'postgraduate'],
+  博士: ['phd', 'doctorate', 'doctoral', '博士研究生'],
+  phd: ['博士', 'doctorate', 'doctoral'],
+  实习: ['internship', 'intern', 'internships'],
+  internship: ['实习', 'intern'],
+  竞赛: ['比赛', 'competition', 'contest', 'competitions'],
+  competition: ['竞赛', '比赛', 'contest'],
+  开源: ['open source', 'github', 'oss'],
+  香港: ['hong kong', 'hku', 'cuhk', 'hkust', 'polyu', 'cityu'],
+  港大: ['香港大学', 'hku'], 中大: ['香港中文大学', 'cuhk'], 科大: ['香港科技大学', 'hkust'],
+  城大: ['香港城市大学', 'cityu'], 理大: ['香港理工大学', 'polyu'], 澳大: ['澳门大学'],
+  国大: ['新加坡国立大学', 'nus'], 南洋理工: ['南洋理工大学', 'ntu'],
+  hku: ['香港大学', '港大'], cuhk: ['香港中文大学', '中大'], hkust: ['香港科技大学', '科大'],
+  cityu: ['香港城市大学', '城大'], polyu: ['香港理工大学', '理大'], nus: ['新加坡国立大学', '国大'],
+
+  hongkong: ['香港', 'hong kong'],
+  英国: ['uk', 'united kingdom', 'britain'],
+  uk: ['英国', 'united kingdom'],
+  雅思: ['ielts'],
+  ielts: ['雅思'],
+  专八: ['tem8', 'tem-8', '英语专业八级'],
+  tem8: ['专八', 'tem-8'],
+  辩论: ['debate', '辩论稿'],
+  debate: ['辩论', '辩论稿'],
+  简历: ['cv', 'resume'],
+  截止: ['deadline', 'ddl', 'due'],
+  deadline: ['截止', 'ddl'],
+  奖学金: ['scholarship', 'funding', 'funded'],
+  机会: ['opportunity', 'opportunities'],
+  opportunity: ['机会', 'opportunities'],
+};
+
+/** 高频学科/方向的拼音反查，避免 shuxue 被「艺术学」这种跨词拼音抢走。 */
+const PINYIN_ALIASES: Record<string, string> = {
+  shuxue: '数学', jisuanji: '计算机', jinrong: '金融', jingjixue: '经济学',
+  shujukexue: '数据科学', rengongzhineng: '人工智能', tongjixue: '统计学',
+  wulixue: '物理学', huaxue: '化学', shengwuxue: '生物学', jiaoyuxue: '教育学',
+  chuanmei: '传媒', falv: '法律', xinlixue: '心理学', jianzhuxue: '建筑学',
+  yishu: '艺术', yingyu: '英语', fanyi: '翻译', gongshang: '工商管理',
+  gongcheng: '工程', yiyao: '医药', huanjing: '环境', cailiao: '材料',
+  jixie: '机械', dianzi: '电子', tongxin: '通信', zidonghua: '自动化',
+  xianggang: '香港', yingguo: '英国', xinjiapo: '新加坡', aozhou: '澳洲',
+  shuoshi: '硕士', boshi: '博士', jingji: '经济', guanli: '管理',
+};
+
+function latinVariants(term: string): string[] {
+  if (!isLatin(term)) return [];
+  const out = new Set<string>();
+  if (term.endsWith('ies') && term.length > 4) out.add(`${term.slice(0, -3)}y`);
+  if (/(?:ses|xes|zes|ches|shes)$/.test(term)) out.add(term.slice(0, -2));
+  if (term.endsWith('s') && !term.endsWith('ss')) out.add(term.slice(0, -1));
+  if (term.endsWith('ing') && term.length > 5) out.add(term.slice(0, -3));
+  if (term.endsWith('ed') && term.length > 4) out.add(term.slice(0, -2));
+  return [...out].filter(Boolean);
+}
+
+/** 查询词展开：原词 + 同义词 + 英文单复数/词形变化。 */
+function termVariants(term: string): string[] {
+  const variants = new Set<string>([term]);
+  for (const synonym of SEARCH_SYNONYMS[term] ?? []) variants.add(normalizeSearchText(synonym));
+  if (PINYIN_ALIASES[term]) variants.add(PINYIN_ALIASES[term]);
+  // 港大金融 / hku金融：把学校缩写展开成「香港大学 金融」，中文连写也能命中。
+  for (const [abbr, synonyms] of Object.entries(SEARCH_SYNONYMS)) {
+    if ((abbr.length >= 2 && /[\u3400-\u9fff]/.test(abbr) || abbr.length >= 3)
+      && term.startsWith(abbr) && term.length > abbr.length) {
+      const rest = term.slice(abbr.length);
+      for (const synonym of synonyms) variants.add(`${normalizeSearchText(synonym)} ${rest}`);
+    }
+  }
+  for (const variant of latinVariants(term)) variants.add(variant);
+  return [...variants].filter(Boolean);
+}
+
+function keywordIncludes(haystack: string, term: string): boolean {
+  if (!isLatin(term) || term.length > 3) return haystack.includes(term);
+  // 短英文词必须落在词边界内，避免 ai 命中 email / daily、ml 命中 html。
+  const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(^|[^a-z0-9])${escaped}(?=$|[^a-z0-9])`, 'i').test(haystack);
+}
+
+function textIncludes(text: string, term: string): boolean {
+  if (!isLatin(term) || term.length > 3) return text.includes(term);
+  return keywordIncludes(text, term);
+}
+
+function textStartsWith(text: string, term: string): boolean {
+  return text.startsWith(term) && (!isLatin(term) || term.length > 3 || textIncludes(text, term));
+}
+
+function scoreVariant(entry: SearchEntry, term: string): number {
+  const title = normalizeSearchText(entry.title);
+  if (textStartsWith(title, term)) return 150;
+  if (textIncludes(title, term)) return 95;
+  if (hasCjk(term) && compact(title).includes(compact(term))) return 88;
+
+  if (isLatin(term)) {
+    if (entry.initials.startsWith(term)) return 105;
+    if (term.length >= 3 && entry.initials.includes(term)) return 68;
+    if (term.length >= 3 && entry.fullPinyin.startsWith(term)) return 72;
+    if (term.length >= 3 && entry.fullPinyin.includes(term)) return 48;
+  }
+
+  if (entry.subtitle) {
+    const subtitle = normalizeSearchText(entry.subtitle);
+    if (textIncludes(subtitle, term)) return 52;
+    if (hasCjk(term) && compact(subtitle).includes(compact(term))) return 48;
+    if (isLatin(term)) {
+      if (term.length >= 3 && entry.subtitleInitials?.includes(term)) return 42;
+      if (term.length >= 3 && entry.subtitleFullPinyin?.includes(term)) return 34;
+    }
+  }
+
+  if (keywordIncludes(entry.keywords, term)) return 30;
+  if (hasCjk(term) && compact(entry.keywords).includes(compact(term))) return 28;
+  return 0;
+}
 
 /** 单条目对单词项打分：标题 > 拼音首字母 > 全拼 > 副标题 > 关键词 */
 function scoreTerm(entry: SearchEntry, term: string): number {
-  const title = entry.title.toLowerCase();
-  if (title.startsWith(term)) return 100;
-  if (title.includes(term)) return 60;
-
-  if (isLatin(term)) {
-    if (entry.initials.startsWith(term)) return 90;
-    if (entry.initials.includes(term)) return 55;
-    if (entry.fullPinyin.startsWith(term)) return 50;
-    if (entry.fullPinyin.includes(term)) return 35;
+  let best = 0;
+  for (const variant of termVariants(term)) {
+    best = Math.max(best, scoreVariant(entry, variant));
+    if (best >= 150) break;
   }
+  return best;
+}
 
-  if (entry.subtitle && entry.subtitle.toLowerCase().includes(term)) return 40;
-  if (entry.keywords.includes(term)) return 20;
-
-  if (isLatin(term) && entry.subtitle) {
-    const subInitials = toPinyinInitials(entry.subtitle);
-    if (subInitials.includes(term)) return 30;
-  }
-
-  return 0;
+function freshnessBonus(entry: SearchEntry): number {
+  if (!entry.date) return 0;
+  const timestamp = Date.parse(entry.date);
+  if (!Number.isFinite(timestamp)) return 0;
+  const ageDays = (Date.now() - timestamp) / 86_400_000;
+  if (ageDays < 0) return 18;
+  return Math.max(0, 22 - ageDays * 0.08);
 }
 
 /** 内部搜索实现：对给定索引执行搜索，不依赖 locale 缓存 */
@@ -311,6 +482,15 @@ const FILTER_PREFIXES: Array<{ prefix: string; group: SearchGroup }> = [
   { prefix: 'help:', group: '帮助' },
   { prefix: '产品:', group: '产品' },
   { prefix: 'page:', group: '页面' },
+  { prefix: 'daily:', group: '每日一新' },
+  { prefix: 'masters:', group: '硕士申请' },
+  { prefix: '硕士:', group: '硕士申请' },
+  { prefix: 'competition:', group: '竞赛规划' },
+  { prefix: '竞赛:', group: '竞赛规划' },
+  { prefix: 'opportunity:', group: '机会库' },
+  { prefix: '机会:', group: '机会库' },
+  { prefix: 'study:', group: '学习资料' },
+  { prefix: '学习:', group: '学习资料' },
 ];
 
 /** 解析搜索输入中的分组过滤前缀 */
@@ -334,37 +514,42 @@ interface SearchResult {
   fuzzy: boolean;
 }
 
-function searchInIndex(index: SearchEntry[], query: string, limit: number, groupFilter: SearchGroup | null = null): SearchResult[] {
-  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+function searchInIndex(
+  index: SearchEntry[],
+  query: string,
+  limit: number,
+  groupFilter: SearchGroup | null = null,
+): SearchResult[] {
+  const terms = tokenizeSearchQuery(query);
   if (terms.length === 0) return [];
 
   // 分组过滤
   const candidates = groupFilter ? index.filter(e => e.group === groupFilter) : index;
-  if (terms.length === 0) return [];
+  if (candidates.length === 0) return [];
 
+  const normalizedQuery = normalizeSearchText(query);
   const exact: SearchResult[] = candidates
     .map(entry => {
-      if (entry.directQueries?.includes(terms.join(' '))) return { entry, total: terms.length * 100 + 1 };
+      const direct = entry.directQueries?.some(item => normalizeSearchText(item) === normalizedQuery);
+      if (direct) return { entry, total: terms.length * 250 + 20 + freshnessBonus(entry) };
       let total = 0;
       for (const term of terms) {
         const s = scoreTerm(entry, term);
         if (s === 0) return null;
         total += s;
       }
-      return { entry, total };
+      return { entry, total: total + freshnessBonus(entry) };
     })
     .filter((r): r is { entry: SearchEntry; total: number } => r !== null)
-    .sort((a, b) => b.total - a.total)
-    .slice(0, limit)
+    .sort((a, b) => b.total - a.total || a.entry.title.length - b.entry.title.length)
+    .slice(0, Math.max(0, limit))
     .map(r => ({ entry: r.entry, fuzzy: false }));
 
-  // 模糊匹配兜底：精确结果不足 3 条时补几个
-  if (exact.length < 3) {
-    const fuzzy = fuzzySearch(candidates, query, limit - exact.length);
+  // 模糊匹配兜底：精确结果不足 3 条时补几个；逐词匹配，支持标题中任意单词打错。
+  if (exact.length < 3 && limit > exact.length) {
     const exactIds = new Set(exact.map(e => e.entry.id));
-    for (const f of fuzzy) {
-      if (!exactIds.has(f.id)) exact.push({ entry: f, fuzzy: true });
-    }
+    const fuzzy = fuzzySearch(candidates, terms, limit - exact.length, exactIds);
+    for (const f of fuzzy) exact.push({ entry: f, fuzzy: true });
   }
 
   return exact;
@@ -382,8 +567,17 @@ export function searchEntries(query: string, locale: Locale, limit = 8): SearchE
 
 /** 返回带模糊标记的搜索结果 */
 export function searchEntriesWithMeta(query: string, locale: Locale, limit = 8): { results: SearchEntry[]; hasFuzzy: boolean } {
+  return searchIndexEntries(query, getIndex(locale), limit);
+}
+
+/** 对任意合并索引执行搜索；API 用它在基础索引上叠加动态内容。 */
+export function searchIndexEntries(
+  query: string,
+  index: SearchEntry[],
+  limit = 30,
+): { results: SearchEntry[]; hasFuzzy: boolean } {
   const parsed = parseSearchQuery(query);
-  const results = searchInIndex(getIndex(locale), parsed.query, limit, parsed.groupFilter);
+  const results = searchInIndex(index, parsed.query, limit, parsed.groupFilter);
   return {
     results: results.map(r => r.entry),
     hasFuzzy: results.some(r => r.fuzzy),
@@ -400,11 +594,7 @@ export function searchEntriesWithBlogPosts(
   blogPosts: BlogPostSearchData[],
   limit = 8,
 ): SearchEntry[] {
-  const parsed = parseSearchQuery(query);
-  const baseIndex = getIndex(locale);
-  const blogEntries = blogPostsToEntries(blogPosts);
-  const results = searchInIndex([...baseIndex, ...blogEntries], parsed.query, limit, parsed.groupFilter);
-  return results.map(r => r.entry);
+  return searchEntriesWithBlogPostsMeta(query, locale, blogPosts, limit).results;
 }
 
 /** 搜索（含博客文章 + 模糊标记），供 API 端点使用 */
@@ -414,14 +604,8 @@ export function searchEntriesWithBlogPostsMeta(
   blogPosts: BlogPostSearchData[],
   limit = 8,
 ): { results: SearchEntry[]; hasFuzzy: boolean } {
-  const parsed = parseSearchQuery(query);
-  const baseIndex = getIndex(locale);
   const blogEntries = blogPostsToEntries(blogPosts);
-  const results = searchInIndex([...baseIndex, ...blogEntries], parsed.query, limit, parsed.groupFilter);
-  return {
-    results: results.map(r => r.entry),
-    hasFuzzy: results.some(r => r.fuzzy),
-  };
+  return searchIndexEntries(query, [...getIndex(locale), ...blogEntries], limit);
 }
 
 
@@ -472,22 +656,73 @@ export function levenshtein(a: string, b: string): number {
   return prev[n];
 }
 
-/** 在索引中用模糊匹配兜底（编辑距离 ≤ 2），返回低优先级的备选结果 */
-function fuzzySearch(index: SearchEntry[], query: string, limit: number): SearchEntry[] {
-  const q = query.trim().toLowerCase();
-  if (q.length < 3) return [];
+function fuzzyDistanceFor(term: string): number {
+  if (term.length >= 7) return 2;
+  if (term.length >= 4) return 1;
+  return 0;
+}
+
+function camelWords(value: string): string[] {
+  return value
+    .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+    .toLowerCase()
+    .split(CJK_OR_WORD)
+    .filter(Boolean);
+}
+
+function fuzzyFieldScore(value: string, term: string): number {
+  if (!value) return 0;
+  const maxDistance = fuzzyDistanceFor(term);
+  if (maxDistance === 0) return 0;
+  const fields = new Set([...value.toLowerCase().split(CJK_OR_WORD), ...camelWords(value)]);
+  let best = 0;
+  for (const field of fields) {
+    if (Math.abs(field.length - term.length) > maxDistance) continue;
+    const distance = levenshtein(term, field);
+    if (distance <= maxDistance) best = Math.max(best, 12 - distance * 3);
+  }
+  return best;
+}
+
+/** 逐词模糊：标题/副标题/关键词里任意字段接近即可，多个查询词仍须全部命中。 */
+function fuzzyEntryScore(entry: SearchEntry, terms: string[]): number {
+  let total = 0;
+  for (const term of terms) {
+    let best = Math.max(
+      fuzzyFieldScore(entry.title, term),
+      fuzzyFieldScore(entry.subtitle ?? '', term) - 1,
+      fuzzyFieldScore(entry.keywords, term) - 2,
+      Math.min(30, scoreTerm(entry, term)),
+    );
+    // 全拼整体打错（如 xianggangdaxu）也给一次机会。
+    if (isLatin(term) && term.length >= 5 && Math.abs(entry.fullPinyin.length - term.length) <= 2) {
+      const distance = levenshtein(term, entry.fullPinyin);
+      if (distance <= 1) best = Math.max(best, 8);
+    }
+    if (best <= 0) return 0;
+    total += best;
+  }
+  return total;
+}
+
+/** 在索引中用模糊匹配兜底，返回低优先级的备选结果 */
+function fuzzySearch(
+  index: SearchEntry[],
+  terms: string[],
+  limit: number,
+  excludeIds: ReadonlySet<string>,
+): SearchEntry[] {
+  if (limit <= 0) return [];
   const scored = index
     .map(entry => {
-      const title = entry.title.toLowerCase();
-      // 长度差已经超过允许距离时，不必执行二次复杂度的编辑距离计算。
-      if (Math.abs(q.length - title.length) > 2) return null;
-      const d = levenshtein(q, title);
-      if (d > 2) return null;
-      return { entry, total: Math.max(0, 10 - d * 3) };
+      if (excludeIds.has(entry.id)) return null;
+      const total = fuzzyEntryScore(entry, terms);
+      if (total <= 0) return null;
+      return { entry, total };
     })
     .filter((r): r is { entry: SearchEntry; total: number } => r !== null)
-    .sort((a, b) => b.total - a.total)
-    .slice(0, Math.min(3, limit));
+    .sort((a, b) => b.total - a.total || a.entry.title.length - b.entry.title.length)
+    .slice(0, Math.min(5, limit));
   return scored.map(r => r.entry);
 }
 
@@ -499,6 +734,11 @@ const GROUP_BREADCRUMB: Record<SearchGroup, LocalizedText> = {
   '帮助': { zh: '帮助中心', en: 'Help Center' },
   '博客': { zh: '博客', en: 'Blog' },
   '彩蛋': { zh: '店主的终端', en: 'Creator’s terminal' },
+  '每日一新': { zh: '每日一新', en: 'Daily' },
+  '硕士申请': { zh: '硕士申请', en: 'Master’s applications' },
+  '竞赛规划': { zh: '竞赛规划', en: 'Competition planner' },
+  '机会库': { zh: '机会库', en: 'Opportunities' },
+  '学习资料': { zh: '学习资料', en: 'Study library' },
 };
 
 const GROUP_ROOT: Record<SearchGroup, string> = {
@@ -507,6 +747,11 @@ const GROUP_ROOT: Record<SearchGroup, string> = {
   '帮助': '/docs',
   '博客': '/blog',
   '彩蛋': '/',
+  '每日一新': '/daily',
+  '硕士申请': '/masters',
+  '竞赛规划': '/competitions',
+  '机会库': '/pathfinder/opportunities',
+  '学习资料': '/study',
 };
 
 /** 获取条目的路径面包屑，用于显示"所属分类 > 条目名" */

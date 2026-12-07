@@ -10,6 +10,7 @@ import {
   getBreadcrumb,
   tryQuickMath,
   parseSearchQuery,
+  MAX_SEARCH_QUERY_LENGTH,
   type SearchGroup,
   type SearchEntry,
   type QuickMathResult,
@@ -22,7 +23,20 @@ import { useOptionalSiteTheme } from './theme/ThemeProvider';
 
 // ── 常量 ──────────────────────────────────────────────
 
-const GROUP_ORDER: SearchGroup[] = ['产品', '页面', '帮助', '博客', '彩蛋'];
+const GROUP_ORDER: SearchGroup[] = ['产品', '页面', '帮助', '博客', '学习资料', '每日一新', '硕士申请', '竞赛规划', '机会库', '彩蛋'];
+
+const GROUP_LABEL_KEY: Record<SearchGroup, string> = {
+  '产品': 'groupProduct',
+  '页面': 'groupPage',
+  '帮助': 'groupHelp',
+  '博客': 'groupBlog',
+  '彩蛋': 'groupEasterEgg',
+  '每日一新': 'groupDaily',
+  '硕士申请': 'groupMasters',
+  '竞赛规划': 'groupCompetitions',
+  '机会库': 'groupOpportunities',
+  '学习资料': 'groupStudy',
+};
 
 const RECENT_KEY = 'spotlight:recent';
 const HISTORY_KEY = 'spotlight:history';
@@ -486,10 +500,7 @@ export default function SpotlightSearchPanel({ onClose }: { onClose: (restoreFoc
     return t('closeHint');
   }, [isEmpty, isSearching, activeItem, hasActiveFilter, coarsePointer, shortcutLabel, t]);
 
-  const groupLabel = (group: SearchGroup) => t(
-    group === '产品' ? 'groupProduct' : group === '页面' ? 'groupPage' :
-    group === '帮助' ? 'groupHelp' : group === '博客' ? 'groupBlog' : 'groupEasterEgg',
-  );
+  const groupLabel = (group: SearchGroup) => t(GROUP_LABEL_KEY[group]);
   const handleMaskClick = useCallback(() => close(), [close]);
 
   return (
@@ -547,7 +558,7 @@ export default function SpotlightSearchPanel({ onClose }: { onClose: (restoreFoc
               ? t('filteredPlaceholder', { group: groupLabel(parsedQuery.groupFilter!) })
               : t('placeholder')}
             aria-label={t('inputAriaLabel')}
-            autoComplete="off" spellCheck={false} maxLength={60}
+            autoComplete="off" spellCheck={false} maxLength={MAX_SEARCH_QUERY_LENGTH}
             className="min-w-0 flex-1 bg-transparent outline-none text-white text-base placeholder:text-white/60 caret-purple-400"
           />
           {!coarsePointer && <kbd className="hidden sm:block text-[10px] text-white/60 border border-white/15 rounded px-1.5 py-0.5 font-mono">ESC</kbd>}
@@ -643,15 +654,10 @@ export default function SpotlightSearchPanel({ onClose }: { onClose: (restoreFoc
               {GROUP_ORDER.map(group => {
                 const groupResults = visibleResults.filter(r => r.group === group);
                 if (groupResults.length === 0) return null;
-                const label = group === '产品' ? t('groupProduct')
-                  : group === '页面' ? t('groupPage')
-                  : group === '帮助' ? t('groupHelp')
-                  : group === '博客' ? t('groupBlog')
-                  : t('groupEasterEgg');
                 return (
                   <div key={group}>
                     <p className="px-5 pt-3 pb-1.5 text-[11px] text-white/60 uppercase tracking-widest flex items-center gap-1.5">
-                      <span aria-hidden="true">{''}</span> {label}
+                      <span aria-hidden="true">{''}</span> {groupLabel(group)}
                     </p>
                     {groupResults.map(entry =>
                       renderItem(entry, (quickMath ? 1 : 0) + visibleResults.indexOf(entry)))}

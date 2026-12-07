@@ -311,6 +311,18 @@ describe('公开功能页搜索与本地化', () => {
     }
   });
 
+  it('常用中文别称直达页面', () => {
+    expect(searchEntries('硕士日历', 'zh')[0]?.href).toBe('/masters');
+    expect(searchEntries('竞赛规划表', 'zh')[0]?.href).toBe('/competitions');
+    expect(searchEntries('店主信', 'zh')[0]?.href).toBe('/story');
+  });
+
+  it('短英文词不会命中 daily / 拼音首字母里的无关片段', () => {
+    const titles = searchEntries('每日 AI', 'zh', 10).map(entry => entry.title);
+    expect(titles).toContain('每日 AI 圈内大事');
+    expect(titles).not.toContain('实习与应届机会');
+  });
+
   it('英文页面标题、说明与面包屑不残留中文界面文案', () => {
     for (const entry of buildIndex('en').filter(entry => entry.group === '页面')) {
       expect(entry.title + (entry.subtitle ?? '')).not.toMatch(/[\u4e00-\u9fff]/);
