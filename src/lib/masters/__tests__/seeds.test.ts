@@ -17,7 +17,7 @@ describe('硕士申请首批官方来源', () => {
   });
 
   it('仅使用已经核实的高校官方项目页面', () => {
-    const hosts = new Set(['master.cds.hku.hk', 'mimt.hkust.edu.hk', 'fof.cityu.edu.mo', 'www.comp.nus.edu.sg', 'www.ox.ac.uk', 'www.postgraduate.study.cam.ac.uk', 'www.imperial.ac.uk', 'grs.um.edu.mo', 'study.uq.edu.au', 'portal.hku.hk', 'prog-crs.hkust.edu.hk', 'www.cb.cityu.edu.hk', 'www.polyu.edu.hk', 'ar.hkbu.edu.hk', 'www.unsw.edu.au', 'study.anu.edu.au', 'www.uwa.edu.au', 'computing.smu.edu.sg', 'sgs.must.edu.mo', 'www.suss.edu.sg', 'ado.cityu.edu.mo', 'www.mpu.edu.mo', 'www.usj.edu.mo', 'www.singaporetech.edu.sg']);
+    const hosts = new Set(['master.cds.hku.hk', 'mimt.hkust.edu.hk', 'fof.cityu.edu.mo', 'www.comp.nus.edu.sg', 'www.ox.ac.uk', 'www.postgraduate.study.cam.ac.uk', 'www.imperial.ac.uk', 'grs.um.edu.mo', 'study.uq.edu.au', 'portal.hku.hk', 'prog-crs.hkust.edu.hk', 'www.cb.cityu.edu.hk', 'www.polyu.edu.hk', 'ar.hkbu.edu.hk', 'www.unsw.edu.au', 'study.anu.edu.au', 'www.uwa.edu.au', 'computing.smu.edu.sg', 'sgs.must.edu.mo', 'www.suss.edu.sg', 'ado.cityu.edu.mo', 'www.mpu.edu.mo', 'www.usj.edu.mo', 'www.singaporetech.edu.sg', 'seng.hkust.edu.hk', 'www.utm.edu.mo']);
     expect(mastersSeeds.every((round) => hosts.has(new URL(round.details.officialUrl).hostname))).toBe(true);
   });
 
@@ -66,6 +66,22 @@ describe('硕士申请首批官方来源', () => {
     expect(suss.details.opensOn).toBe('2026-10-16');
     expect(suss.details.deadlineOn).toBe('2027-04-15');
     for (const round of [...mustRounds, suss]) {
+      expect(round.details.deadlineAt).toBeNull();
+      expect(round.details.deadlineTimeZone).toBeNull();
+    }
+  });
+
+  it('HKUST FinTech、城大管理分析与 UTM 数码营销只写到官网公布日期', () => {
+    const fintech = mastersSeeds.filter((round) => round.id?.startsWith('hkust-fintech-'));
+    expect(fintech.map((round) => round.details.deadlineOn)).toEqual(['2026-12-01', '2027-03-01']);
+    expect(fintech.every((round) => round.details.opensOn === null)).toBe(true);
+    const mma = mastersSeeds.find((round) => round.id === 'cityu-mo-mma-2027-round-1')!;
+    expect(mma.details.opensOn).toBe('2026-09-01');
+    expect(mma.details.deadlineOn).toBe('2027-04-30');
+    const utm = mastersSeeds.find((round) => round.id === 'utm-dma-2027')!;
+    expect(utm.details.opensOn).toBe('2026-10-20');
+    expect(utm.details.deadlineOn).toBe('2027-05-15');
+    for (const round of [...fintech, mma, utm]) {
       expect(round.details.deadlineAt).toBeNull();
       expect(round.details.deadlineTimeZone).toBeNull();
     }

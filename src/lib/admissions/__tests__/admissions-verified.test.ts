@@ -2,15 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { AdmissionsProgrammeSchema, AdmissionsSupervisorSchema } from '@/lib/admissions/workspace-types';
 import { programmeKeyFor } from '@/lib/admissions/programme';
 import {
-  VERIFIED_ADMISSIONS_ON,
   verifiedAdmissionsProgrammes,
   verifiedAdmissionsSupervisors,
 } from '@/data/admissions-verified';
 
 describe('verified admissions content', () => {
   it('keeps verified programme and supervisor coverage explicit', () => {
-    expect(verifiedAdmissionsProgrammes).toHaveLength(92);
-    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(88);
+    expect(verifiedAdmissionsProgrammes).toHaveLength(95);
+    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(91);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(4);
     expect(verifiedAdmissionsSupervisors).toHaveLength(71);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(15);
@@ -32,6 +31,9 @@ describe('verified admissions content', () => {
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_macau_1od12j8')).toBe(true);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_macau_1yew6ud')).toBe(true);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_singapore_hf85c8')).toBe(true);
+    expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_hong_kong_bdrh35')).toBe(true);
+    expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_macau_1g0gkcd')).toBe(true);
+    expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_macau_1idnynt')).toBe(true);
     expect(new Set(verifiedAdmissionsSupervisors.map(item => item.university))).toEqual(new Set([
       '香港大学',
       '香港中文大学',
@@ -67,7 +69,7 @@ describe('verified admissions content', () => {
     for (const row of verifiedAdmissionsProgrammes) {
       const parsed = AdmissionsProgrammeSchema.parse(row);
       expect(parsed.key).toBe(programmeKeyFor(parsed.region, parsed.university, parsed.programme, parsed.studyType));
-      expect(parsed.verifiedOn).toBe(VERIFIED_ADMISSIONS_ON);
+      expect(['2026-12-06', '2026-12-07']).toContain(parsed.verifiedOn);
       expect(parsed.isDemo).toBe(false);
       expect(parsed.requirements.isDemo).toBe(false);
       expect(parsed.requirements.sourceUrl.startsWith('https://')).toBe(true);
@@ -83,7 +85,7 @@ describe('verified admissions content', () => {
       const parsed = AdmissionsSupervisorSchema.parse(row);
       expect(parsed.isDemo).toBe(false);
       expect(parsed.status).toBe('published');
-      expect(parsed.verifiedOn).toBe(VERIFIED_ADMISSIONS_ON);
+      expect(['2026-12-06', '2026-12-07']).toContain(parsed.verifiedOn);
       expect(parsed.officialUrl.startsWith('https://')).toBe(true);
       expect(parsed.programmeKey === null || programmeKeys.has(parsed.programmeKey)).toBe(true);
       expect(parsed.contactNote.length).toBeGreaterThan(8);

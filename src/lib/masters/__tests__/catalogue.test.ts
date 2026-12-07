@@ -55,6 +55,37 @@ describe('2027 硕士目录', () => {
     expect(mastersCatalogue.some(entry => entry.programme === 'Master of Science in Data Analytics and Visualisation' && entry.programmeZh === '数据分析与可视化硕士')).toBe(true);
   });
 
+  it('澳门旅游大学使用 2027/28 官方硕士名称，不保留旧项目名', () => {
+    const utm = mastersCatalogue.filter(entry => entry.university === '澳门旅游大学');
+    expect(utm).toHaveLength(8);
+    for (const programme of [
+      'MSc in Innovative Hospitality Management',
+      'MSc in International Tourism Management',
+      'MSc in International Events Management',
+      'MSc in Heritage Management',
+      'MSc in International Food and Beverage Management',
+      'MSc in Digital Marketing and Analytics',
+      'MSc in Cultural and Creative Industries Management',
+      'MSc in Luxury Hospitality and Health Service Management',
+    ]) {
+      expect(utm.some(entry => entry.programme === programme), programme).toBe(true);
+    }
+    for (const programme of [
+      'MSc in Hospitality Management',
+      'MSc in Tourism Management',
+      'MSc in Event Management',
+      'MSc in Gaming Management',
+      'MSc in Data Analytics',
+      'MBA in Hospitality',
+      'MSc in Food and Beverage Management',
+    ]) {
+      expect(utm.some(entry => entry.programme === programme), programme).toBe(false);
+    }
+    const dma = utm.find(entry => entry.programme === 'MSc in Digital Marketing and Analytics');
+    expect(dma?.programmeZh).toBe('数码营销与分析理学硕士');
+    expect(dma?.studyMode).toContain('中文授课');
+  });
+
   it('澳门城大、澳理工、圣若瑟与 SIT 使用 2027/28 官网正式名称', () => {
     for (const [university, programme] of [
       ['澳门城市大学', 'Master of Computer Science'],
