@@ -494,7 +494,7 @@ export async function getPublishedPostContentMatchIds(locale: string, terms: str
   const conditions = [eq(posts.status, 'published'), eq(posts.locale, locale)];
   for (const term of normalized) {
     if (/^[a-z0-9]+$/.test(term)) {
-      const pattern = `(^|[^a-z0-9])${term}[a-z0-9]*(?=$|[^a-z0-9])`;
+      const pattern = `(^|[^a-z0-9])${term}[a-z0-9]*($|[^a-z0-9])`;
       conditions.push(sql`${posts.content} ~* ${pattern}`);
     } else {
       conditions.push(sql`position(lower(${term}) in lower("posts"."content")) > 0`);
