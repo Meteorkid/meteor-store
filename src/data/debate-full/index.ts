@@ -239,4 +239,12 @@ function markNoFullSourceAsStudy(entry: DebateTranscript): DebateTranscript {
   };
 }
 
-export const debateFullTranscripts: DebateTranscript[] = rawTranscripts.map(markNoFullSourceAsStudy);
+function annotateStudyVideoLabel(entry: DebateTranscript): DebateTranscript {
+  if (entry.format !== 'study') return entry;
+  if (entry.videoLabel.includes('相关片段') || entry.videoLabel.includes('检索')) return entry;
+  return { ...entry, videoLabel: `${entry.videoLabel} · 相关片段` };
+}
+
+export const debateFullTranscripts: DebateTranscript[] = rawTranscripts
+  .map(markNoFullSourceAsStudy)
+  .map(annotateStudyVideoLabel);
