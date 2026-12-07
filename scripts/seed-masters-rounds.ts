@@ -36,6 +36,13 @@ const NEW_SEED_IDS = new Set([
   'must-applied-math-ds-2027-round-2',
   'must-msc-ai-2027-round-2',
   'suss-msdav-2027-july',
+  'cityu-mo-msc-cs-2027-round-1',
+  'cityu-mo-msc-ds-2027-round-1',
+  'cityu-mo-msc-ai-2027-round-1',
+  'mpu-bigdata-iot-2027',
+  'mpu-environmental-intelligence-2027',
+  'mpu-finance-data-analytics-2027',
+  'usj-business-analytics-2027-phase-1',
 ]);
 
 async function main() {

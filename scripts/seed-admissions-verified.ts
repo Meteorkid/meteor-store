@@ -28,6 +28,35 @@ const RETIRED_PROGRAMME_KEYS = [
   'p_macau_1wzncep', // MUST MSc Computer Science：官方硕士列表无此名称，改为 MSc Information Technology
   'p_macau_hcpnki', // MUST MSc Data Science：官方名称为 MSc Applied Mathematics and Data Science
   'p_singapore_xylxk3', // SUSS MSc Data Science：2027 官方项目为 MSc Data Analytics and Visualisation
+  // 2026-12-07：四校 2027/28 正式名称替换，删除旧占位名
+  'p_macau_zybwlx', // CityU Macau MSc Data Science
+  'p_macau_10ph5zm', // CityU Macau MSc Computer Science
+  'p_macau_ggs7p8', // CityU Macau MA International Business
+  'p_macau_1ie4ift', // CityU Macau MSc Design
+  'p_macau_1oxzfl3', // CityU Macau MSocSc Psychology
+  'p_macau_1ansk62', // CityU Macau MA Education
+  'p_macau_zfj7tt', // MPU MSc Computer Science
+  'p_macau_14j1txe', // MPU MSc Data Science
+  'p_macau_amef7g', // MPU MSc Finance
+  'p_macau_pj8bzc', // MPU MSc Tourism Management
+  'p_macau_hxviv6', // MPU MA Translation
+  'p_macau_1y3qwzr', // MPU Master of Education
+  'p_macau_1jadx73', // MPU MSc Artificial Intelligence
+  'p_macau_ky94ta', // USJ MSc Environmental Science
+  'p_macau_xyu96y', // USJ MA Psychology
+  'p_macau_b9n6af', // USJ MA Education
+  'p_macau_1bz96ym', // USJ MSc Information Technology
+  'p_macau_17sxg6j', // USJ MA Design
+  'p_macau_1a1i6w1', // USJ MA Communication
+  'p_macau_11v2eql', // USJ MA Social Work
+  'p_singapore_1jlgc98', // SIT MSc Engineering
+  'p_singapore_1uj0ktf', // SIT MSc Computing
+  'p_singapore_osfs26', // SIT MSc Health Sciences
+  'p_singapore_jhtj6c', // SIT Master of Business Administration
+  'p_singapore_1gvh05r', // SIT MSc Food Technology
+  'p_singapore_1mt1xdd', // SIT MSc Sustainable Infrastructure
+  'p_singapore_rswzqn', // SIT MSc Digital Supply Chain
+  'p_singapore_13gdpk', // SIT MSc Allied Health
 ];
 
 async function main() {

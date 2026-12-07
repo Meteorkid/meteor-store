@@ -17,7 +17,7 @@ describe('硕士申请首批官方来源', () => {
   });
 
   it('仅使用已经核实的高校官方项目页面', () => {
-    const hosts = new Set(['master.cds.hku.hk', 'mimt.hkust.edu.hk', 'fof.cityu.edu.mo', 'www.comp.nus.edu.sg', 'www.ox.ac.uk', 'www.postgraduate.study.cam.ac.uk', 'www.imperial.ac.uk', 'grs.um.edu.mo', 'study.uq.edu.au', 'portal.hku.hk', 'prog-crs.hkust.edu.hk', 'www.cb.cityu.edu.hk', 'www.polyu.edu.hk', 'ar.hkbu.edu.hk', 'www.unsw.edu.au', 'study.anu.edu.au', 'www.uwa.edu.au', 'computing.smu.edu.sg', 'sgs.must.edu.mo', 'www.suss.edu.sg']);
+    const hosts = new Set(['master.cds.hku.hk', 'mimt.hkust.edu.hk', 'fof.cityu.edu.mo', 'www.comp.nus.edu.sg', 'www.ox.ac.uk', 'www.postgraduate.study.cam.ac.uk', 'www.imperial.ac.uk', 'grs.um.edu.mo', 'study.uq.edu.au', 'portal.hku.hk', 'prog-crs.hkust.edu.hk', 'www.cb.cityu.edu.hk', 'www.polyu.edu.hk', 'ar.hkbu.edu.hk', 'www.unsw.edu.au', 'study.anu.edu.au', 'www.uwa.edu.au', 'computing.smu.edu.sg', 'sgs.must.edu.mo', 'www.suss.edu.sg', 'ado.cityu.edu.mo', 'www.mpu.edu.mo', 'www.usj.edu.mo', 'www.singaporetech.edu.sg']);
     expect(mastersSeeds.every((round) => hosts.has(new URL(round.details.officialUrl).hostname))).toBe(true);
   });
 
@@ -66,6 +66,22 @@ describe('硕士申请首批官方来源', () => {
     expect(suss.details.opensOn).toBe('2026-10-16');
     expect(suss.details.deadlineOn).toBe('2027-04-15');
     for (const round of [...mustRounds, suss]) {
+      expect(round.details.deadlineAt).toBeNull();
+      expect(round.details.deadlineTimeZone).toBeNull();
+    }
+  });
+
+  it('澳门城大、澳理工与圣若瑟 2027/28 只写到官网公布日期', () => {
+    const cityuRounds = mastersSeeds.filter((round) => round.id?.startsWith('cityu-mo-msc-'));
+    expect(cityuRounds).toHaveLength(3);
+    expect(cityuRounds.every((round) => round.details.opensOn === '2026-09-01' && round.details.deadlineOn === '2027-04-30')).toBe(true);
+    const mpuRounds = mastersSeeds.filter((round) => round.id?.startsWith('mpu-'));
+    expect(mpuRounds.map((round) => round.details.deadlineOn)).toEqual(['2027-05-15', '2027-05-15', '2027-05-15']);
+    expect(mpuRounds.every((round) => round.details.opensOn === '2026-10-15')).toBe(true);
+    const usj = mastersSeeds.find((round) => round.id === 'usj-business-analytics-2027-phase-1')!;
+    expect(usj.details.opensOn).toBe('2026-10-21');
+    expect(usj.details.deadlineOn).toBe('2027-04-02');
+    for (const round of [...cityuRounds, ...mpuRounds, usj]) {
       expect(round.details.deadlineAt).toBeNull();
       expect(round.details.deadlineTimeZone).toBeNull();
     }

@@ -77,6 +77,22 @@ const EXACT: Record<string, string> = {
   'MSc in Business and Data Analytics': '商业与数据分析理学硕士',
   'MSc in Information Technology Management': '信息技术管理理学硕士',
   'MPhil in Advanced Computer Science': '高级计算机科学哲学硕士（MPhil）',
+  'Master of Applied Psychology': '应用心理学硕士',
+  'Master of Management Analytics': '管理分析硕士',
+  'Master of Science in Big Data and Internet of Things': '大数据与物联网理学硕士',
+  'Master of Science in Environmental Intelligence': '环境智能理学硕士',
+  'Master of Science in Finance with Data Analytics': '金融与数据分析理学硕士',
+  'Master of Engineering (Computer Science and Information Systems)': '工程硕士（计算机科学与信息系统）',
+  'Master of Business Analytics': '商业分析硕士',
+  'Master of Public Administration': '公共管理硕士',
+  'Master of Business Administration in Gaming Management': '博彩管理工商管理硕士（MBA）',
+  'Master of Chinese-Portuguese Translation and Interpreting': '中葡笔译暨传译硕士',
+  'Master of Education (Cultural Communication and Education)': '教育硕士（文化传播与教育）',
+  'Master of Environmental Sciences and Management': '环境科学与管理硕士',
+  'Master of Organisational Psychology': '组织心理学硕士',
+  'Master of Design (Specialisation in Interactive Design)': '设计硕士（交互设计）',
+  'Master of Communication and Media': '传播与媒体硕士',
+  'Master of Social Work': '社会工作硕士',
 };
 
 const NOTE: Record<string, string> = {

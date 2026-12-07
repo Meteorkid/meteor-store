@@ -54,6 +54,34 @@ describe('2027 硕士目录', () => {
     expect(mastersCatalogue.some(entry => entry.university === '新加坡社科大学' && entry.programme === 'MSc in Data Science')).toBe(false);
     expect(mastersCatalogue.some(entry => entry.programme === 'Master of Science in Data Analytics and Visualisation' && entry.programmeZh === '数据分析与可视化硕士')).toBe(true);
   });
+
+  it('澳门城大、澳理工、圣若瑟与 SIT 使用 2027/28 官网正式名称', () => {
+    for (const [university, programme] of [
+      ['澳门城市大学', 'Master of Computer Science'],
+      ['澳门城市大学', 'Master of Data Science'],
+      ['澳门城市大学', 'Master of Artificial Intelligence'],
+      ['澳门理工大学', 'Master of Science in Big Data and Internet of Things'],
+      ['澳门理工大学', 'Master of Science in Environmental Intelligence'],
+      ['澳门理工大学', 'Master of Science in Finance with Data Analytics'],
+      ['澳门圣若瑟大学', 'Master of Business Analytics'],
+      ['新加坡理工大学', 'Master of Engineering (Computer Science and Information Systems)'],
+    ] as const) {
+      expect(mastersCatalogue.some(entry => entry.university === university && entry.programme === programme), `${university} / ${programme}`).toBe(true);
+    }
+    for (const [university, programme] of [
+      ['澳门城市大学', 'MSc in Computer Science'],
+      ['澳门城市大学', 'MSc in Data Science'],
+      ['澳门理工大学', 'MSc in Computer Science'],
+      ['澳门理工大学', 'MSc in Data Science'],
+      ['澳门理工大学', 'MSc in Artificial Intelligence'],
+      ['澳门圣若瑟大学', 'MSc in Information Technology'],
+      ['新加坡理工大学', 'MSc in Computing'],
+    ] as const) {
+      expect(mastersCatalogue.some(entry => entry.university === university && entry.programme === programme), `${university} / ${programme}`).toBe(false);
+    }
+    expect(mastersCatalogue.find(entry => entry.programme === 'Master of Engineering (Computer Science and Information Systems)')?.studyType).toBe('research');
+    expect(mastersCatalogue.find(entry => entry.programme === 'Master of Business Analytics')?.studyMode).toContain('晚间');
+  });
 });
 
 describe('多级筛选', () => {
