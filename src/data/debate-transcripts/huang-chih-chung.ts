@@ -2850,7 +2850,11 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
     },
     "duration": "14:01",
     "videoUrl": "https://www.bilibili.com/video/BV1Gt411z7iT?p=18",
-    "videoLabel": "Bilibili · BV1Gt411z7iT P18",
+    "videoLabel": "Bilibili · BV1Gt411z7iT P18 · 相关片段",
+    "sourceNote": {
+      "zh": "据公开视频音轨整理。现场识别质量有限，已删去无法辨认的串场与重复段；保留可核对的主要论证，不是逐字稿。",
+      "en": "Compiled from the public recording. The audio quality is limited; unintelligible transitions and repeated passages were removed. The main arguments that can be checked are kept; this is not a verbatim transcript."
+    },
     "summary": "黄执中在结辩中反驳正方“思维创新优先”的观点，指出所有创意都基于已有素材，技术创新才使思维创新得以实现。他以汽车、飞机等发明为例，论证“发明为需要之母”，强调技术先行降低成本、创造需求，而非相反。",
     "summaryEn": "In his closing statement, Huang Chih-chung refutes the proposition's claim that conceptual innovation takes priority. He argues that all creativity is built on existing materials, and that technological innovation enables conceptual innovation. Using examples such as cars and airplanes, he contends that 'invention is the mother of necessity,' emphasizing that technology comes first, lowering costs and creating demand, not the other way around.",
     "tags": [
@@ -2890,11 +2894,6 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
         "time": "04:16",
         "zh": "你所看过的外星人，你所看过的那个电动玩具的史莱姆，火鸟加，生物，对不对？都是由鸡有素材质。其实对方今天所讲的，这些思维的创意，都基本一开始没有办法进行，一直都是反方所讲的，就是我们反方所讲的，技术创新让你有这个数据。哎呀，是有人想，不对？是先有人用技术把价格压低了，你才会想到，那是否可以败给大家，这才是关键，否则败给大家这个，哪算不下？",
         "en": "The aliens you've seen, the slime in electric toys, the firebird plus creature—they're all made of existing materials. Actually, the conceptual innovations the other side talks about today basically couldn't be carried out at first. It's always what we in the opposition say: technological innovation gives you the data. Oh, someone thinks, no? It's that someone first used technology to lower the price, and then you thought of whether it could be sold to everyone. That's the key; otherwise, selling it to everyone—how could that be counted?"
-      },
-      {
-        "time": "04:57",
-        "zh": "对创新，深入透彻的解读，但是交给了烦恼店，有请福建表先生。本真理，人很多思路，有时候是因为技术先行，有了发明，容我们思维才运输，但是不要忘记，有些时候是思维先行，你突发奇想，达前人所谓呢，容你在创造出来的，有没有？很简单的一个抽象化，创造，强调一点，所有的创意，这个判断，是前景欲，甚至是政府在政策制定时的，告诉大家一个现实，你知不知道我之前在一个电子的产品，过时间，我在一个电子的产品来工作过，每一年，我都在年尾的时候，有机会听到，他接下来三年的产品，到底那科技，新的产品的科技可以拔到多高？",
-        "en": "A deep and thorough interpretation of innovation, but handed to the烦恼店, please welcome Mr. Fujian Biao. In truth, many human ideas sometimes come after technology—invention comes first, and then our thinking follows. But don't forget, sometimes thinking comes first: you have a sudden inspiration, as predecessors said, and then you create it, right? A simple abstraction—creation. Emphasize one point: all creativity, this judgment, is前景欲, even when the government makes policies. Tell everyone a reality: do you know I previously worked in an electronic product company? Every year, at the end of the year, I had the chance to hear how high the technology of their products for the next three years could reach."
       },
       {
         "time": "06:58",
@@ -4593,7 +4592,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       {
         "time": "00:52",
         "zh": "如果我们每一个人的想法都百分百的复制到另外一个人脑子里，当然这也许是一个不会有误解的年代，也是一个不会有误解的沟通，可是那也就不会有额外的新奇的不一样的理解跟想法，就没有人会再看到一日千里的时候哈哈大笑了，对不对？因为在那个时候我发觉我原来日有这个意思的时候，哇，幽默。幽默是什么？幽默是创意的来源，幽默是创意的一种。所以误解它是一种变异。我们说误解是表达者的宿命，被误解是表达者的宿命，这句话就有点像是变异是生物一代一代繁殖当中演化的必然现象，因此才会有多种多样的生物。每一个生物青代子代一代分歧的时候，就是来自于某个突变。有些变异很受欢迎，于是它留存下来了。",
-        "en": "If every person's thoughts were copied 100% into another person's brain, of course that might be an era without misunderstanding, a communication without misunderstanding, but then there would be no extra novel and different understandings and ideas. No one would laugh out loud when they see 'a thousand miles a day' anymore, right? Because at that moment I realize that '日' originally has this meaning—wow, humor. What is humor? Humor is the source of creativity; humor is a kind of creativity. So misunderstanding is a kind of mutation. We say misunderstanding is the fate of expressers, being misunderstood is the fate of expressers. This sentence is somewhat like saying mutation is an inevitable phenomenon in the evolution of organisms through generations, which is why there are diverse organisms. Every time there is a divergence between parent and offspring, it comes from some mutation. Some mutations are very popular, so they survive."
+        "en": "If every person's thoughts were copied 100% into another person's brain, of course that might be an era without misunderstanding, a communication without misunderstanding, but then there would be no extra novel and different understandings and ideas. No one would laugh out loud when they see 'a thousand miles a day' anymore, right? Because at that moment I realize that the character for 'day' in 'a thousand miles a day' originally carries this meaning—wow, humor. What is humor? Humor is the source of creativity; humor is a kind of creativity. So misunderstanding is a kind of mutation. We say misunderstanding is the fate of expressers, being misunderstood is the fate of expressers. This sentence is somewhat like saying mutation is an inevitable phenomenon in the evolution of organisms through generations, which is why there are diverse organisms. Every time there is a divergence between parent and offspring, it comes from some mutation. Some mutations are very popular, so they survive."
       },
       {
         "time": "01:43",

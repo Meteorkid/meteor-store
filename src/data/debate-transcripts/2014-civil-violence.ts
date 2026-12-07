@@ -14,7 +14,7 @@ export const civilViolence2014: DebateTranscript = {
   },
   topic: {
     zh: '以暴制暴是不是正义？',
-    en: 'Is meeting violence with violence a matter of justice?',
+    en: 'Is using force to stop violence a matter of justice?',
   },
   event: {
     zh: '2014 国际华语辩论邀请赛 · 初赛 C 组第一场',
@@ -38,23 +38,23 @@ export const civilViolence2014: DebateTranscript = {
   summary:
     '她先把“以暴制暴”从“同态复仇”里救出来：制是制止，不是报复；边界是正在发生的伤害，而不是“你打我一拳，我还你一脚”。顺着这个边界，正当防卫与防卫过当、公权力与路人，其实共用同一条法治原则。她最后反问：如果把正义规定成只有专业人士才配使用的机密知识，普通人面对暴行时除了退缩，还能做什么？',
   summaryEn:
-    'She first rescues “meeting violence with violence” from the idea of tit-for-tat revenge: 制 means to stop, not to repay, and the boundary is imminent harm rather than “you hit me once, I hit you back”. On that boundary, self-defence and excessive defence, public power and the passer-by, share the same legal principle. Her closing question is pointed: if justice is treated as esoteric knowledge available only to professionals, what is an ordinary person supposed to do when violence breaks out — apart from walking away?',
+    'She first rescues “using force to stop violence” from the idea of tit-for-tat revenge: 制 means to stop, not to repay, and the boundary is imminent harm rather than “you hit me once, I hit you back”. On that boundary, self-defence and excessive defence, public power and the passer-by, share the same legal principle. Her closing question is pointed: if justice is treated as esoteric knowledge available only to professionals, what is an ordinary person supposed to do when violence breaks out — apart from walking away?',
   tags: ['辩论', '詹青云', '双语', '2014', '正当防卫', '正义'],
   segments: [
     {
       time: '00:00',
       zh: `谢谢主席，大家好。今天对方辩友一上来，就把“以暴制暴”偷换成了“同态复仇是不是正义”。为什么同态复仇也算以暴制暴呢？因为对方把“制”理解成了“制裁”。可如果“制”真是制裁，我们能讨论的东西就太多了：黑吃黑是制裁，狗咬狗是制裁，警察用国家暴力制裁你、刑法制裁你，也都是制裁。这个题目就没法讨论了。`,
-      en: `Thank you, Chair. Hello, everyone. The other side began by swapping “meeting violence with violence” for “is tit-for-tat revenge just?” Why is tit-for-tat also meeting violence with violence? Because they read 制 as “sanction”. But if 制 really means sanction, there is far too much to discuss: gangsters preying on gangsters is a sanction, dogs biting dogs is a sanction, the police sanctioning you with state force and the criminal law sanctioning you are all sanctions. The motion then becomes impossible to debate.`,
+      en: `Thank you, Chair. Hello, everyone. The other side began by swapping “using force to stop violence” for “is tit-for-tat revenge just?” Why is tit-for-tat also using force to stop violence? Because they read the word zhi in the motion as “sanction”. But if zhi really means sanction, there is far too much to discuss: gangsters preying on gangsters is a sanction, dogs biting dogs is a sanction, the police sanctioning you with state force and the criminal law sanctioning you are all sanctions. The motion then becomes impossible to debate.`,
     },
     {
       time: '00:49',
       zh: `“以暴制暴”在词典里有明确解释：以武力手段停止暴行。重点在“停止”和“制止”。对方的论证说到底很简单：第一，以暴制暴一定不合法；第二，不合法一定不正义。可第一步就站不住。对方说，合法的暴力就不叫以暴制暴了——这等于先规定“暴力一定不合法”，再说“不合法所以不正义”，这是循环论证。`,
-      en: `The dictionary defines “以暴制暴” clearly: to stop violence by forceful means. The weight falls on “stop” and “check”. The other side’s case is simple: first, meeting violence with violence is necessarily unlawful; second, whatever is unlawful is necessarily unjust. The first step already fails. They say lawful force would not count as meeting violence with violence — which is simply to stipulate that force is unlawful, and then conclude that it is unjust because it is unlawful. That is circular.`,
+      en: `The dictionary defines “using force to stop violence” clearly: to stop violence by forceful means. The weight falls on “stop” and “check”. The other side’s case is simple: first, using force to stop violence is necessarily unlawful; second, whatever is unlawful is necessarily unjust. The first step already fails. They say lawful force would not count as using force to stop violence — which is simply to stipulate that force is unlawful, and then conclude that it is unjust because it is unlawful. That is circular.`,
     },
     {
       time: '01:20',
       zh: `我们来看他们信奉的法。为什么法律要区分正当防卫和防卫过当？那条界线在哪里？两个词都写在法里，界线就在于：你是不是以制止迫在眉睫的伤害为手段、为目的。所以，哪怕完全按对方的法治精神，法治精神和以暴制暴也是一致的：以暴制暴必须以停止暴力为边界，法律判断你的行为合法，也以制止暴力为边界。`,
-      en: `Look at the law they believe in. Why does it distinguish legitimate self-defence from excessive defence? Where is the line? Both concepts are written into the law, and the line is whether you act to stop imminent harm, in both means and purpose. So even if we accept their account of the rule of law, the rule of law and meeting violence with violence point the same way: the latter must be bounded by stopping violence, and the law judges your conduct lawful by the same boundary.`,
+      en: `Look at the law they believe in. Why does it distinguish legitimate self-defence from excessive defence? Where is the line? Both concepts are written into the law, and the line is whether you act to stop imminent harm, in both means and purpose. So even if we accept their account of the rule of law, the rule of law and using force to stop violence point the same way: the latter must be bounded by stopping violence, and the law judges your conduct lawful by the same boundary.`,
     },
     {
       time: '01:53',
@@ -64,7 +64,7 @@ export const civilViolence2014: DebateTranscript = {
     {
       time: '02:36',
       zh: `对方说到底，无非是说暴力不好、不合法治精神。可是把那些扭曲的同态复仇例子放开，以暴制暴到底在做什么？不就是让无辜的人不再继续受到暴力伤害，让施暴的人不能继续肆意妄为吗？在这个过程中，它伤害了哪一条正义原则？对方说，法治社会要提倡克制。可公权力自己怎么克制？不也是要以“制止暴力”为边界来克制吗？`,
-      en: `In the end they are saying only that violence is bad and offends the spirit of legality. But set aside their distorted examples of tit-for-tat: what is meeting violence with violence actually doing? It is stopping innocent people from being hurt any further, and stopping the aggressor from acting with impunity. Which principle of justice does that violate? They say a society under law should cultivate restraint. But how does public power restrain itself? Surely by taking “stop the violence” as its own limit.`,
+      en: `In the end they are saying only that violence is bad and offends the spirit of legality. But set aside their distorted examples of tit-for-tat: what is using force to stop violence actually doing? It is stopping innocent people from being hurt any further, and stopping the aggressor from acting with impunity. Which principle of justice does that violate? They say a society under law should cultivate restraint. But how does public power restrain itself? Surely by taking “stop the violence” as its own limit.`,
     },
     {
       time: '03:32',

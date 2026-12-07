@@ -16,7 +16,7 @@ The three badges mean different things:
 
 - **Full debate**: both sides are present, from the opening speeches through to the closings, in their actual running order, with a full recording that can be checked.
 - **Excerpt**: one speaker's complete speech, kept for close reading of an argument or a closing. It does not pretend to be the whole debate.
-- **Thematic reconstruction**: no confirmed full recording was available. The argument order of both sides is reconstructed from public clips, episode records and debate materials, and the page says plainly that it is not a live transcript.
+- **Thematic reconstruction**: either a both-sides reconstruction when no confirmed full recording exists, or a single-speaker study edit based on a public recording. The page says plainly that it is not a live transcript or verbatim record.
 
 The year, tournament, side and duration under each title are the four things worth checking before you choose.
 

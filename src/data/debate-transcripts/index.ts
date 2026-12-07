@@ -64,7 +64,7 @@ import { debateFullTranscripts } from '@/data/debate-full';
  * 排序不在这里做：`lib/debate-transcripts/catalog.ts` 统一按年份升序，
  * 列表、上一篇/下一篇、sitemap 都用同一顺序。
  */
-export const debateTranscripts: DebateTranscript[] = [
+const rawDebateTranscripts: DebateTranscript[] = [
   cynicism2014,
   cannabis2014,
   enterWorld2014,
@@ -120,3 +120,22 @@ export const debateTranscripts: DebateTranscript[] = [
   ...xiaoXiaoTranscripts,
   ...debateFullTranscripts,
 ];
+
+
+/**
+ * 2026-12 全库复核：以下“08:00 / 四段”条目是按公开视频与文字记录写的
+ * 学习整理稿，不是逐字听写，也不是某一段完整现场发言。它们原先只标
+ * `excerpt: true`，列表会显示成“名场面节选”，容易被当成现场原话。
+ * 统一补上 `study: true`，让列表和详情明确显示“主题整理”。
+ * 不改成 format: 'study'，因为它们仍是单篇发言的整理，不是七段全场。
+ */
+const normalizedDebateTranscripts = rawDebateTranscripts.map((entry) => {
+  const isFourPartStudy =
+    entry.duration === '08:00' &&
+    entry.segments.length === 4 &&
+    entry.excerpt === true &&
+    (entry.sourceNote?.zh ?? '').includes('学习整理稿');
+  return isFourPartStudy ? { ...entry, study: true } : entry;
+});
+
+export const debateTranscripts: DebateTranscript[] = normalizedDebateTranscripts;
