@@ -100,10 +100,10 @@ export function getHeaderNavigation(showPricing: boolean): HeaderNavGroup[] {
         {
           id: 'opportunities', label: { zh: '机会与申请', en: 'Opportunities & applications' },
           links: [
-            { id: 'opportunities', href: '/pathfinder/opportunities', label: { zh: '机会库', en: 'Opportunity catalog' } },
-            { id: 'competitions', href: '/competitions', label: { zh: '国家学科竞赛表', en: 'National competition planner' } },
-            { id: 'masters', href: '/masters', label: { zh: '硕士申请日历', en: 'Master’s application calendar' } },
-            { id: 'phd', href: '/phd', label: { zh: '博士申请', en: 'PhD applications' } },
+            { id: 'opportunities', href: '/pathfinder/opportunities', label: { zh: '机会库', en: 'Opportunity catalog' }, description: { zh: '实习、开源项目与竞赛机会，按方向和截止日期筛选。', en: 'Internships, open-source projects and competitions, filtered by direction and deadline.' } },
+            { id: 'competitions', href: '/competitions', label: { zh: '国家学科竞赛表', en: 'National competition planner' }, description: { zh: '国家级学科竞赛与报名时间，按月份查看。', en: 'National academic competitions and registration windows, by month.' } },
+            { id: 'masters', href: '/masters', label: { zh: '硕士申请日历', en: 'Master’s application calendar' }, description: { zh: '2027 入学硕士项目、截止日期与申请要求。', en: '2027 master’s programmes, deadlines and entry requirements.' } },
+            { id: 'phd', href: '/phd', label: { zh: '博士申请', en: 'PhD applications' }, description: { zh: '博士项目、导师方向与申请截止日期。', en: 'PhD programmes, supervisor areas and application deadlines.' } },
             { id: 'saved', href: '/pathfinder/saved', label: { zh: '我的收藏', en: 'Saved opportunities' } },
           ],
         },

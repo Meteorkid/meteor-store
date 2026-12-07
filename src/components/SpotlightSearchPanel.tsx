@@ -665,15 +665,17 @@ export default function SpotlightSearchPanel({ onClose }: { onClose: (restoreFoc
                 );
               })}
 
-              {hasMore && (
-                <button onClick={() => setVisibleLimit(prev => prev + INITIAL_LIMIT)}
-                  className="w-full px-5 py-2.5 text-center text-xs text-white/60 hover:text-white/80 transition-colors border-t border-white/[0.06] mt-1">
-                  {t('showMore', { count: results.length })}
-                </button>
-              )}
             </>
           )}
         </div>
+
+        {/* 更多结果放在滚动区外：手机上列表只露出前几条时，入口不会被裁掉。 */}
+        {!isEmpty && hasMore && (
+          <button onClick={() => setVisibleLimit(prev => prev + INITIAL_LIMIT)}
+            className="w-full px-5 py-2.5 text-center text-xs text-white/60 hover:text-white/80 transition-colors border-t border-white/[0.06]">
+            {t('showMore', { count: results.length })}
+          </button>
+        )}
 
         {/* 页脚 */}
         <div className="px-5 py-2 border-t border-white/[0.06] text-[10px] text-white/60 text-center font-mono flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
