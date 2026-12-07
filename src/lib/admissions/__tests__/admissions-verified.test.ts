@@ -11,12 +11,14 @@ describe('verified admissions content', () => {
     expect(verifiedAdmissionsProgrammes).toHaveLength(95);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(91);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(4);
-    expect(verifiedAdmissionsSupervisors).toHaveLength(71);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(15);
+    expect(verifiedAdmissionsSupervisors).toHaveLength(80);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(24);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd')).toHaveLength(56);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'uk')).toHaveLength(14);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'uk')).toHaveLength(18);
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'australia')).toHaveLength(18);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'singapore')).toHaveLength(14);
+    expect(verifiedAdmissionsSupervisors.some(item => item.id === 'sit-meng-daniel-wang' && item.acceptingStatus === 'accepting')).toBe(true);
+    expect(verifiedAdmissionsSupervisors.some(item => item.id === 'cambridge-mphil-acs-neil-lawrence' && item.programmeKey === 'p_uk_14qi6ab')).toBe(true);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'singapore')).toHaveLength(19);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_australia_13xgocy')).toBe(true);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_macau_12hgo44')).toBe(true);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_macau_5ucevk')).toBe(true);
@@ -62,6 +64,7 @@ describe('verified admissions content', () => {
       'National University of Singapore',
       'Nanyang Technological University',
       'Singapore University of Technology and Design',
+      '新加坡理工大学',
     ]));
   });
 
