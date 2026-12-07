@@ -8,14 +8,14 @@ import {
 
 describe('verified admissions content', () => {
   it('keeps verified programme and supervisor coverage explicit', () => {
-    expect(verifiedAdmissionsProgrammes).toHaveLength(100);
+    expect(verifiedAdmissionsProgrammes).toHaveLength(101);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(91);
-    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(9);
-    expect(verifiedAdmissionsSupervisors).toHaveLength(94);
+    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(10);
+    expect(verifiedAdmissionsSupervisors).toHaveLength(95);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(24);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd')).toHaveLength(70);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd')).toHaveLength(71);
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'hong-kong')).toHaveLength(34);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'uk')).toHaveLength(18);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'uk')).toHaveLength(19);
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'australia')).toHaveLength(18);
     expect(verifiedAdmissionsSupervisors.some(item => item.id === 'sit-meng-daniel-wang' && item.acceptingStatus === 'accepting')).toBe(true);
     expect(verifiedAdmissionsSupervisors.some(item => item.id === 'cambridge-mphil-acs-neil-lawrence' && item.programmeKey === 'p_uk_14qi6ab')).toBe(true);
@@ -37,7 +37,7 @@ describe('verified admissions content', () => {
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_hong_kong_bdrh35')).toBe(true);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_macau_1g0gkcd')).toBe(true);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_macau_1idnynt')).toBe(true);
-    for (const key of ['p_hong_kong_1vil3oy', 'p_hong_kong_10biwm9', 'p_hong_kong_mvo7iz', 'p_hong_kong_eln3yj', 'p_hong_kong_1q9t1l9']) {
+    for (const key of ['p_hong_kong_1vil3oy', 'p_hong_kong_10biwm9', 'p_hong_kong_mvo7iz', 'p_hong_kong_eln3yj', 'p_hong_kong_1q9t1l9', 'p_uk_1o0qjz2']) {
       expect(verifiedAdmissionsProgrammes.some(item => item.key === key)).toBe(true);
       expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === key).length).toBeGreaterThanOrEqual(2);
     }
