@@ -1,9 +1,10 @@
 import crypto from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { getClientIp, rateLimit } from '@/lib/rate-limit';
 import { DAILY_EDITION_CHANNEL_IDS, dailyDate } from '@/lib/daily/types';
 import { freezeDailyReminder, generateDailyEditions } from '@/lib/daily/service';
+import { SPOTLIGHT_CONTENT_CACHE_TAG } from '@/lib/search-cache';
 
 export const runtime = 'nodejs';
 export const maxDuration = 120;
@@ -25,6 +26,7 @@ export async function POST(request: NextRequest) {
     // 由管理员在后台「模型设置」后手动生成。
     const editions = await generateDailyEditions(dailyDate(), undefined, undefined, ['english']);
     revalidatePath('/[locale]/daily', 'page');
+    revalidateTag(SPOTLIGHT_CONTENT_CACHE_TAG, { expire: 0 });
     // 插入唯一键冲突或不完整任务不能因为「没有 failed 行」就伪装成功。
     const failed = DAILY_EDITION_CHANNEL_IDS.filter(channel => channel !== 'english').some(channel => {
       const edition = editions.find(row => row.channel === channel);

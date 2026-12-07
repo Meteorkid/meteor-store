@@ -116,6 +116,11 @@ describe('searchEntries', () => {
     const results = searchEntries('omnicral', 'zh');
     expect(results.some(r => r.title === 'OmniCrawl')).toBe(true);
   });
+
+  it('中文长标题里的一个错字也能被模糊匹配兜底', () => {
+    const results = searchEntries('硕土申请', 'zh');
+    expect(results.some(r => r.title.includes('硕士申请'))).toBe(true);
+  });
 });
 
 describe('blogPostsToEntries', () => {

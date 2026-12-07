@@ -61,8 +61,8 @@ const STATIC_PAGES: Array<Omit<SearchEntry, 'keywords' | 'initials' | 'fullPinyi
   { id: 'page-feedback', title: '反馈建议', subtitle: '深夜也有树洞', group: '页面', href: '/feedback', extra: 'feedback bug 建议 树洞' },
   { id: 'page-contact', title: '联系我们', group: '页面', href: '/contact', extra: 'contact 邮箱 email' },
   { id: 'page-student', title: '学生免费计划', subtitle: '用教育邮箱验证，按产品页标注免费访问', group: '页面', href: '/student', extra: 'student 学生 edu 教育 免费 优惠 大学' },
-  { id: 'page-open-source', title: '开源项目', subtitle: 'MIT 协议的真开源项目', group: '页面', href: '/open-source', extra: 'open source 开源 github MIT' },
-  { id: 'page-tv', title: 'Meteor TV', subtitle: '电视端 · 大屏播放', group: '页面', href: '/tv', extra: 'tv 电视 大屏 播放 影视 meteor television' },
+  { id: 'page-open-source', title: '开源项目', subtitle: 'MIT 协议的真开源项目', group: '页面', href: '/open-source', extra: 'open source 开源 github MIT', directQueries: ['开源项目', '开源', 'open source'] },
+  { id: 'page-tv', title: 'Meteor TV', subtitle: '电视端 · 大屏播放', group: '页面', href: '/tv', extra: 'tv 电视 大屏 播放 影视 meteor television', directQueries: ['tv', '电视', '影视'] },
   { id: 'page-login', title: '登录 / 注册', subtitle: '邮箱登录或创建账户', group: '页面', href: '/login', extra: 'login register 登录 注册 账户 sign in sign up' },
   { id: 'anchor-products', title: '产品展示', subtitle: '首页 · 产品矩阵', group: '页面', href: '/#products', extra: '产品 矩阵 展示' },
   { id: 'anchor-faq', title: '常见问题', subtitle: '首页 · FAQ', group: '页面', href: '/#faq', extra: 'faq 常见 问题 疑问' },
@@ -122,8 +122,9 @@ function navigationPageEntries(locale: Locale): SearchEntry[] {
         group: '页面',
         href: link.href,
         ...(link.id === 'study-ielts' && { directQueries: ['雅思', 'ielts'] }),
-        ...(link.id === 'masters' && { directQueries: ['硕士日历', '硕士申请日历', 'masters calendar'] }),
-        ...(link.id === 'competitions' && link.href === '/competitions' && { directQueries: ['竞赛规划表', '竞赛日历', '比赛日历'] }),
+        ...(link.id === 'daily-overview' && { directQueries: ['每日一新', '日刊', 'daily', 'daily digest'] }),
+        ...(link.id === 'masters' && { directQueries: ['硕士日历', '硕士申请日历', 'masters calendar', 'master', 'masters'] }),
+        ...(link.id === 'competitions' && link.href === '/competitions' && { directQueries: ['竞赛规划表', '竞赛日历', '比赛日历', 'competition', 'competitions'] }),
         ...(link.id === 'study-listening' && { directQueries: ['雅思听力', '听力', 'ielts listening'] }),
         keywords: [link.label.zh, link.label.en, link.description?.[locale], group.label.zh, group.label.en,
           link.href, NAV_SEARCH_ALIASES[link.id] ?? ''].join(' ').toLowerCase(),
@@ -305,7 +306,14 @@ const hasCjk = (s: string) => /[\u3400-\u9fff]/.test(s);
 const CJK_OR_WORD = /[^\p{L}\p{N}+#._-]+/u;
 
 function normalizeSearchText(value: string): string {
-  return value.normalize('NFKC').toLowerCase().replace(/[’']/g, '').trim();
+  return value
+    .normalize('NFKC')
+    // café / Zürich / résumé 这类带重音的输入与无重音写法视为同一个词。
+    .normalize('NFKD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replace(/[’']/g, '')
+    .trim();
 }
 
 /** 查询分词：中文保持连续，英文按空格/标点拆开；C++、C# 等保留。 */
@@ -659,6 +667,9 @@ export function levenshtein(a: string, b: string): number {
 function fuzzyDistanceFor(term: string): number {
   if (term.length >= 7) return 2;
   if (term.length >= 4) return 1;
+  // 中文三字词允许一个字错位：計算機→计算机 这类繁简/形近输入只差一个码位。
+  // 两字词不启用：火山→金山、考研→考试 这种一字之差在中文里常常是另一个实体。
+  if (hasCjk(term) && term.length >= 3) return 1;
   return 0;
 }
 
@@ -684,13 +695,42 @@ function fuzzyFieldScore(value: string, term: string): number {
   return best;
 }
 
+/**
+ * 中文长标题的模糊兜底。
+ *
+ * 上面的 fuzzyFieldScore 把连续中文当成一个整字段："硕士申请日历" 与
+ * "硕土申请" 长度差 2，直接被长度阈值挡掉。中文标题没有空格，整字段比较
+ * 等于永远只对长度相同的标题生效。这里按查询词长度在标题/副标题上滑动，
+ * 允许一次替换或增删，才能真的纠正常见错字与繁简差异。
+ */
+function cjkWindowScore(value: string, term: string): number {
+  const maxDistance = fuzzyDistanceFor(term);
+  if (maxDistance === 0 || !hasCjk(term) || !hasCjk(value)) return 0;
+  const haystack = [...value.toLowerCase()];
+  const needle = [...term];
+  if (haystack.length < needle.length - maxDistance) return 0;
+
+  let best = 0;
+  for (let length = Math.max(1, needle.length - maxDistance); length <= needle.length + maxDistance; length++) {
+    for (let start = 0; start + length <= haystack.length; start++) {
+      const window = haystack.slice(start, start + length).join('');
+      if (!hasCjk(window)) continue;
+      const distance = levenshtein(term, window);
+      if (distance <= maxDistance) best = Math.max(best, 14 - distance * 4);
+    }
+  }
+  return best;
+}
+
 /** 逐词模糊：标题/副标题/关键词里任意字段接近即可，多个查询词仍须全部命中。 */
 function fuzzyEntryScore(entry: SearchEntry, terms: string[]): number {
   let total = 0;
   for (const term of terms) {
     let best = Math.max(
       fuzzyFieldScore(entry.title, term),
+      cjkWindowScore(entry.title, term),
       fuzzyFieldScore(entry.subtitle ?? '', term) - 1,
+      cjkWindowScore(entry.subtitle ?? '', term) - 1,
       fuzzyFieldScore(entry.keywords, term) - 2,
       Math.min(30, scoreTerm(entry, term)),
     );

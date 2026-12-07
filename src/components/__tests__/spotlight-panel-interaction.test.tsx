@@ -176,7 +176,7 @@ describe('Spotlight 面板顺序、翻译与焦点关闭契约', () => {
   it.each(['zh', 'en'])('%s 过滤提示、结果播报和操作文案使用当前语言', async locale => {
     hooks.locale = locale;
     await typeQuery('page: student');
-    expect(fetch).toHaveBeenLastCalledWith(`/api/spotlight/search?q=page%3A%20student&locale=${locale}`, expect.any(Object));
+    expect(fetch).toHaveBeenLastCalledWith(`/api/spotlight/search?q=page%3A%20student&locale=${locale}&limit=120`, expect.any(Object));
     expect(input().props.placeholder).toBe(locale === 'zh' ? '在页面中搜索…' : 'Search Pages…');
     const clear = nodes(props => props.children === (locale === 'zh' ? '清除过滤' : 'Clear filter'));
     expect(clear).toHaveLength(1);

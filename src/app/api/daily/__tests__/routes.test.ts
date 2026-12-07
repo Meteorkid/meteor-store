@@ -23,7 +23,7 @@ vi.mock('@/lib/daily/service', () => ({
   freezeDailyReminder: mocks.freezeDailyReminder,
   generateDailyEditions: mocks.generateDailyEditions,
 }));
-vi.mock('next/cache', () => ({ revalidatePath: mocks.revalidatePath }));
+vi.mock('next/cache', () => ({ revalidatePath: mocks.revalidatePath, revalidateTag: vi.fn() }));
 
 import { GET as getDaily } from '../route';
 import { GET as getPreferences, PUT as putPreferences } from '../preferences/route';

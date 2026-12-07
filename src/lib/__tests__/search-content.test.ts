@@ -46,4 +46,27 @@ describe('Spotlight 扩展内容索引', () => {
     expect(results.length).toBeGreaterThan(0);
     expect(results.every(entry => entry.group === '硕士申请')).toBe(true);
   });
+
+  it('雅思听力按 Part 进入索引，场景词可以直接落到练习', () => {
+    const index = extendedIndex();
+    const results = searchIndexEntries('健身房', index, 10).results;
+    expect(results[0]?.href).toMatch(/^\/study\/ielts\/listening\/test-\d+-part-\d+$/);
+    expect(results[0]?.title).toContain('健身房');
+    expect(searchIndexEntries('recycling centre', index, 10).results.some(entry =>
+      entry.href.startsWith('/study/ielts/listening/'))).toBe(true);
+  });
+
+  it('雅思听力可以用套题号、拼音和英文场景词检索', () => {
+    const index = extendedIndex();
+    expect(searchIndexEntries('模拟测试 52', index, 20).results.every(entry =>
+      entry.group === '学习资料' && entry.href.startsWith('/study/ielts/listening/'))).toBe(true);
+    expect(searchIndexEntries('jianshenfang', index, 10).results[0]?.title).toContain('健身房');
+    expect(searchIndexEntries('fitness centre', index, 10).results.some(entry =>
+      entry.href.startsWith('/study/ielts/listening/'))).toBe(true);
+  });
+
+  it('专八整卷本身也进入索引', () => {
+    const results = searchIndexEntries('TEM8 模拟卷', extendedIndex(), 10).results;
+    expect(results.some(entry => entry.href === '/study/tem8')).toBe(true);
+  });
 });

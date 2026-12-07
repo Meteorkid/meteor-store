@@ -1,4 +1,5 @@
 import { revalidatePath, revalidateTag } from 'next/cache';
+import { SPOTLIGHT_CONTENT_CACHE_TAG } from '@/lib/search-cache';
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { getSession } from '@/lib/auth';
@@ -214,6 +215,7 @@ export async function PATCH(request: NextRequest) {
 
 function invalidatePathfinderCatalog() {
   revalidateTag(PATHFINDER_CATALOG_CACHE_TAG, { expire: 0 });
+  revalidateTag(SPOTLIGHT_CONTENT_CACHE_TAG, { expire: 0 });
   revalidatePath('/[locale]/pathfinder', 'layout');
   revalidatePath('/api/pathfinder/items');
   revalidatePath('/sitemap.xml');

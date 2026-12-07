@@ -1,7 +1,8 @@
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { blogSections } from '@/data/blog-sections';
 import { SITE_URL } from './constants';
 import { pingSearchEngines } from './search-ping';
+import { SPOTLIGHT_FEED_POSTS_CACHE_TAG } from './search-cache';
 
 /**
  * 失效所有 blog 公开静态路径。用于文章发布、下架、删除时，
@@ -23,6 +24,9 @@ export function revalidatePublishedPaths() {
   revalidatePath('/[locale]/blog/[slug]', 'page');
   revalidatePath('/[locale]/blog/p/[id]', 'page');
   revalidatePath('/sitemap.xml');
+  // 搜索里的博客条目由 API 单独缓存 60 秒；发布/审核通过时直接失效，
+  // 新文章不必等下一分钟才搜得到。
+  revalidateTag(SPOTLIGHT_FEED_POSTS_CACHE_TAG, { expire: 0 });
 
   // 顺手告诉 Bing / 百度「博客列表变了」，别干等下一次自然抓取。
   //

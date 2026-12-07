@@ -44,6 +44,21 @@ const MAX_RECENT = 5;
 const MAX_HISTORY = 8;
 const DEBOUNCE_MS = 200;
 const INITIAL_LIMIT = 8;
+const LOAD_MORE_STEP = 16;
+/** API 单次最多 120 条；一次取回，前端“显示更多”才不会被 40 条上限截断。 */
+const API_LIMIT = 120;
+
+const FILTER_PREFIX: Partial<Record<SearchGroup, string>> = {
+  '产品': '@',
+  '页面': 'page:',
+  '帮助': 'help:',
+  '博客': 'blog:',
+  '每日一新': 'daily:',
+  '硕士申请': 'masters:',
+  '竞赛规划': 'competition:',
+  '机会库': 'opportunity:',
+  '学习资料': 'study:',
+};
 
 const POPULAR_IDS = [
   'page-products', 'page-docs', 'page-blog', 'page-student', 'page-open-source',
@@ -200,7 +215,7 @@ export default function SpotlightSearchPanel({ onClose }: { onClose: (restoreFoc
 
     const timer = setTimeout(async () => {
       try {
-        const url = `/api/spotlight/search?q=${encodeURIComponent(query.trim())}&locale=${locale}`;
+        const url = `/api/spotlight/search?q=${encodeURIComponent(query.trim())}&locale=${locale}&limit=${API_LIMIT}`;
         const res = await fetch(url, { signal: controller.signal });
         if (!res.ok) { setResults([]); return; }
         const data: SearchAPIResponse = await res.json();
@@ -544,10 +559,7 @@ export default function SpotlightSearchPanel({ onClose }: { onClose: (restoreFoc
           {/* 过滤器标记 */}
           {hasActiveFilter && (
             <span className="shrink-0 text-[10px] px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 font-mono">
-              {parsedQuery.groupFilter === '博客' ? 'blog:' :
-               parsedQuery.groupFilter === '帮助' ? 'help:' :
-               parsedQuery.groupFilter === '产品' ? '@' :
-               parsedQuery.groupFilter === '页面' ? 'page:' : ''}
+              {parsedQuery.groupFilter ? FILTER_PREFIX[parsedQuery.groupFilter] ?? '' : ''}
             </span>
           )}
           <input
@@ -671,7 +683,7 @@ export default function SpotlightSearchPanel({ onClose }: { onClose: (restoreFoc
 
         {/* 更多结果放在滚动区外：手机上列表只露出前几条时，入口不会被裁掉。 */}
         {!isEmpty && hasMore && (
-          <button onClick={() => setVisibleLimit(prev => prev + INITIAL_LIMIT)}
+          <button onClick={() => setVisibleLimit(prev => Math.min(prev + LOAD_MORE_STEP, results.length))}
             className="w-full px-5 py-2.5 text-center text-xs text-white/60 hover:text-white/80 transition-colors border-t border-white/[0.06]">
             {t('showMore', { count: results.length })}
           </button>

@@ -4,6 +4,9 @@ import { NextRequest } from 'next/server';
 const mocks = vi.hoisted(() => ({ feed: vi.fn(), limit: vi.fn() }));
 vi.mock('@/data/blog-feed', () => ({ getFeedPosts: mocks.feed }));
 vi.mock('@/lib/rate-limit', () => ({ getClientIp: () => '203.0.113.8', rateLimit: mocks.limit }));
+vi.mock('next/cache', () => ({
+  unstable_cache: (callback: (...args: unknown[]) => unknown) => callback,
+}));
 import { GET as search } from '../search/route';
 import { GET as legacySearch } from '../sb3/search/route';
 

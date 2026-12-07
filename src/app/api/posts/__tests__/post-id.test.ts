@@ -43,6 +43,7 @@ vi.mock('@/lib/posts', () => ({
 
 vi.mock('next/cache', () => ({
   revalidatePath: mocks.revalidatePath,
+  revalidateTag: vi.fn(),
 }));
 
 vi.mock('@/lib/email', () => ({

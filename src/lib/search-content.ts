@@ -7,6 +7,8 @@ import { and, desc, eq, gte, lte } from 'drizzle-orm';
 import { unstable_cache } from 'next/cache';
 import { competitionCalendarYears, nationalCompetitions } from '@/data/national-competitions';
 import { curatedIeltsPairs } from '@/data/ielts';
+import { listeningLessons, listeningTests } from '@/data/ielts-listening';
+import { tem8Papers } from '@/data/tem8';
 import { mastersCatalogue } from '@/data/masters-catalogue';
 import { mastersRegions } from '@/lib/masters/types';
 import { listDebateTranscripts } from '@/lib/debate-transcripts/catalog';
@@ -16,6 +18,7 @@ import { dailyEditions } from '@/lib/db/schema';
 import { dailyChannels, dailyDate, shiftDailyDate, type DailyContent } from '@/lib/daily/types';
 import type { Locale } from '@/i18n/routing';
 import { createSearchEntry, type SearchEntry } from './search-index';
+import { SPOTLIGHT_CONTENT_CACHE_TAG } from './search-cache';
 
 const MAX_KEYWORDS = 1600;
 
@@ -137,6 +140,50 @@ export function buildStaticSearchContentEntries(locale: Locale): SearchEntry[] {
     }));
   }
 
+  // 听力题库按 Part 建条目：一套题 4 个 Part，标题/摘要/词汇都能被搜到，
+  // 搜「健身房」「火山」「租房」这类场景词时直接落到具体练习，而不是只落到题库首页。
+  const testBySlug = new Map(listeningTests.map(test => [test.slug, test]));
+  for (const lesson of listeningLessons) {
+    if (lesson.status !== 'published') continue;
+    const testSlug = lesson.slug.replace(/-part-\d+$/, '');
+    const test = testBySlug.get(testSlug);
+    const testTitle = test?.title[locale] ?? (locale === 'zh' ? '雅思听力' : 'IELTS Listening');
+    const title = `${testTitle} · ${lesson.title[locale]}`;
+    entries.push(createSearchEntry(title, {
+      id: `ielts-listening-${lesson.slug}`,
+      title,
+      subtitle: lesson.summary[locale].slice(0, 180),
+      group: '学习资料',
+      href: `/study/ielts/listening/${lesson.slug}`,
+      keywords: keywords([
+        title, lesson.title.zh, lesson.title.en, lesson.summary.zh, lesson.summary.en,
+        testTitle, lesson.accent?.zh, lesson.accent?.en,
+        `part ${lesson.part} 第${lesson.part}部分`,
+        ...lesson.vocabulary.flatMap(item => [item.term, item.meaning.zh, item.meaning.en]),
+        ...lesson.expressions.flatMap(item => [item.phrase, item.meaning.zh, item.meaning.en]),
+        '雅思 听力 题库 原文 精听 点词 IELTS listening transcript dictation',
+      ]),
+    }));
+  }
+
+  // 专八整卷随代码上线，但目前只有导航页的一条入口；把卷子本身也索引进去，
+  // 搜「TEM8 模拟卷」「专八 改错」时不至于只剩一个空泛的栏目名。
+  for (const paper of tem8Papers) {
+    entries.push(createSearchEntry(paper.title[locale], {
+      id: `tem8-${paper.slug}`,
+      title: paper.title[locale],
+      subtitle: paper.subtitle[locale],
+      group: '学习资料',
+      href: '/study/tem8',
+      keywords: keywords([
+        paper.code, paper.title.zh, paper.title.en, paper.subtitle.zh, paper.subtitle.en,
+        paper.description.zh, paper.description.en,
+        '专八 英语专业八级 TEM8 TEM-8 整卷 模拟卷 听力 阅读 改错 翻译 写作 full paper mock exam',
+      ]),
+      date: `${paper.year}-01-01`,
+    }));
+  }
+
   return entries;
 }
 
@@ -243,7 +290,7 @@ export async function buildSearchContentEntries(locale: Locale): Promise<SearchE
 const cachedContentIndex = unstable_cache(
   buildSearchContentEntries,
   ['spotlight-content-index-v1'],
-  { revalidate: 900, tags: ['spotlight-content-index'] },
+  { revalidate: 900, tags: [SPOTLIGHT_CONTENT_CACHE_TAG] },
 );
 
 /** API 用：生产环境缓存 15 分钟；测试直接构建，避免依赖 Next 缓存上下文。 */
