@@ -138,7 +138,6 @@ export const expandedAdmissionsProgrammes16: AdmissionsProgramme[] = [
       ],
       requiredBackground: [
         '认可机构学士学位或同等学历',
-        '非经济学/商科背景需具备较强定量能力，并致力于学术学习与研究',
       ],
       prerequisites: [],
       manualHardRequirements: [
@@ -151,7 +150,7 @@ export const expandedAdmissionsProgrammes16: AdmissionsProgramme[] = [
         '可选 AI and Data Analytics、Economic Policy、Financial Economics 三个专业方向',
         'Research Preparation 方向需追加一学期、至少 36 credits，其中 6 credits 为 PhD 级课程',
       ],
-      experience: '全日制不要求工作经验；相关经历会在评估中加分。',
+      experience: '',
       portfolio: '',
       other: [
         '全日制 1 年；Research Preparation 方向延长一个学期',
