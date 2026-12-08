@@ -212,6 +212,7 @@ export function mastersStateLabel(round: MastersRound, now: Date, locale: 'zh' |
     return locale === 'zh' ? '截止日期已过' : 'Deadline date has passed';
   }
   if (state === 'unverified' && round.details.deadlineStatus === 'confirmed') return locale === 'zh' ? '开放状态待确认' : 'Opening status unconfirmed';
+  if (state === 'unannounced' && round.details.rolling) return locale === 'zh' ? '滚动录取' : 'Rolling admissions';
   const labels = {
     unverified: { zh: '日期待核验', en: 'Date awaiting verification' },
     unannounced: { zh: '截止未公布', en: 'Deadline not announced' },

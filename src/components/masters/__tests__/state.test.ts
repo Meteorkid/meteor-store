@@ -30,6 +30,9 @@ describe('申请日历阅读与个人状态边界', () => {
     expect(filterMastersRounds(rounds, { ...filters, deadlineWindow: 90 }, now).map(round => round.id)).toEqual(['today', 'day30', 'day60', 'day90']);
     expect(rounds[1].details.deadlineAt).toBeNull();
     expect(mastersStateLabel(rounds[1], now, 'zh')).toBe('开放状态待确认');
+    const rolling = { ...base, id: 'rolling', details: { ...base.details, deadlineStatus: 'unannounced' as const, deadlineOn: null, rolling: true } };
+    expect(mastersStateLabel(rolling, now, 'zh')).toBe('滚动录取');
+    expect(mastersStateLabel(rolling, now, 'en')).toBe('Rolling admissions');
   });
 
   it('入学年份与筛选组合不会合并同校的不同轮次', () => {
