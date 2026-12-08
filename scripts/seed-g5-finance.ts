@@ -1,21 +1,23 @@
 import { g5FinanceRounds } from '@/data/g5-finance-rounds';
-import { saveMastersRound } from '@/lib/masters/service';
+import { listAdminMastersRounds, saveMastersRound } from '@/lib/masters/service';
 
-/** 发布剑桥、帝国理工、UCL 金融硕士 2027/28 的 8 条申请节点（含 LSE 滚动录取）。 */
+/** 发布或校正剑桥、帝国理工、LSE、UCL 金融硕士 2027/28 的 8 条申请节点。 */
 async function main() {
+  const existing = new Map((await listAdminMastersRounds(2027)).map(round => [round.id, round]));
   let published = 0;
-  let skipped = 0;
+  let updated = 0;
   for (const round of g5FinanceRounds) {
-    const saved = await saveMastersRound(round);
+    const current = round.id ? existing.get(round.id) : undefined;
+    const saved = await saveMastersRound({ ...round, expectedUpdatedAt: current?.updatedAt });
     if (saved) {
-      published += 1;
-      console.log(`published ${saved.id}`);
+      if (current) updated += 1;
+      else published += 1;
+      console.log(`${current ? 'updated' : 'published'} ${saved.id}`);
     } else {
-      skipped += 1;
-      console.log(`skipped ${round.id} (already exists)`);
+      console.log(`skipped ${round.id} (not writable)`);
     }
   }
-  console.log(`G5 finance rounds: ${published} published, ${skipped} skipped`);
+  console.log(`G5 finance rounds: ${published} published, ${updated} updated, ${g5FinanceRounds.length - published - updated} skipped`);
 }
 
 main().catch((error) => {

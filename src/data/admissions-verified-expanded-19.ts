@@ -7,7 +7,7 @@ const VERIFIED_ON = '2026-12-08';
  *
  * 只写官网项目页能逐条对上的字段：
  * - Cambridge Master of Finance 2027 entry：£65,500、滚动至 2027-05-31、2 年毕业后金融工作经验；
- * - Imperial MSc Finance 2027 entry：£47,500、四轮（2026-09-28 至 2027-04-29）；
+ * - Imperial MSc Finance 2027 entry：£54,000、四轮（2026-09-29 至 2027-04-28）；
  * - LSE MSc Finance (full-time) 2027/28：£53,600、无固定截止、滚动至满；
  * - UCL Finance MSc 2027/28：£48,250、11 个月、签证/非签证两条截止。
  *
@@ -77,13 +77,15 @@ export const expandedAdmissionsProgrammes19: AdmissionsProgramme[] = [
     studyType: 'taught',
     studyMode: '全日制 1 年',
     durationMonths: 12,
-    tuitionText: '2027/28：£47,500（12 个月）；16 个月选项 £52,000',
+    tuitionText: '2027/28：£54,000（12 个月）',
     currency: 'GBP',
     requirements: {
       minimumGpa: null,
       gpaScale: null,
       english: [
         { test: 'ielts', minimum: 7, note: '总分 7.0；单项不低于 6.5' },
+        { test: 'toefl', minimum: 100, note: '2026-01-21 前考试；总分 100，单项不低于 22' },
+        { test: 'toefl', minimum: 5, note: '2026-01-21 起新版 TOEFL；总分 5.0，单项不低于 5.0' },
         { test: 'duolingo', minimum: 125, note: '总分 125；单项不低于 115' },
       ],
       requiredBackground: [
@@ -95,29 +97,29 @@ export const expandedAdmissionsProgrammes19: AdmissionsProgramme[] = [
       ],
       manualHardRequirements: [
         '2:1 荣誉学位或同等学历，专业高度量化；first-class 更有竞争力',
-        'GMAT 不低于 600 / GMAT Focus 不低于 585；官方建议达到 80th percentile',
-        '英语 IELTS 7.0（单项 6.5）或 Duolingo 125（单项 115）',
+        'GMAT Focus 达到 55th percentile；GMAT 10th Edition 不低于 600（当前平均 645）',
+        '英语 IELTS 7.0（单项 6.5）、TOEFL 100（单项 22）或 Duolingo 125（单项 115）',
         '2 封推荐信（至少 1 封学术）',
-        '四轮截止：2026-09-28、2027-01-19、2027-03-11、2027-04-29',
-        '2027/28 学费 £47,500（12 个月）；16 个月选项 £52,000',
+        '四轮截止：2026-09-29、2027-01-06、2027-03-10、2027-04-28',
+        '2027/28 学费 £54,000（12 个月）',
         '申请费 £125；录取押金 £7,000',
-        '需提交个人陈述、简历、2 篇 essay，并通过面试与在线数学测试',
+        '需提交个人陈述、简历、3 篇 essay，并通过面试与在线数学测试',
       ],
       experience: '不强制工作经验；相关实习或全职经验会增强申请。',
       portfolio: '',
       other: [
-        '2027 年 8 月开学；12 个月为授课型，16 个月含实习/项目选项',
+        '2027 年 8 月开学；12 个月授课型',
         '四轮均为 23:59 UK time；每轮截止后约 6 周内出结果',
         '官方提醒：非量化本科背景通常不具备竞争力',
       ],
-      sourceUrl: 'https://www.imperial.ac.uk/business-school/masters/finance/',
+      sourceUrl: 'https://www.imperial.ac.uk/business-school/masters/finance/admissions/',
       sourceNote:
-        '2026-12-08 核对帝国理工商学院 MSc Finance 2027 entry 官方项目页与 admissions 页：12 个月、£47,500；16 个月 £52,000；四轮 2026-09-28、2027-01-19、2027-03-11、2027-04-29；2:1 高度量化背景、first-class 优先；GMAT 600 / Focus 585；IELTS 7.0（6.5）、Duolingo 125（115）；2 封推荐信、essays、面试、数学测试；申请费 £125、押金 £7,000。',
+        '2026-12-08 核对帝国理工商学院 MSc Finance 2027 entry 官方 admissions 页（live）：12 个月、£54,000；四轮 2026-09-29、2027-01-06、2027-03-10、2027-04-28；2:1 高度量化背景、first-class 优先；GMAT Focus 55th percentile / GMAT 600；IELTS 7.0（6.5）、TOEFL 100（22）或 Duolingo 125（115）；2 封推荐信、3 篇 essay、面试、数学测试；申请费 £125、押金 £7,000。',
       verifiedOn: VERIFIED_ON,
       isDemo: false,
     },
     officialUrl: 'https://www.imperial.ac.uk/business-school/masters/finance/',
-    sourceNote: '项目名、学制、学费、四轮、GMAT/英语门槛、推荐信、面试与数学测试均来自帝国理工官方 2027 entry 页面；未写官网未列的 TOEFL 分数。',
+    sourceNote: '项目名、学制、£54,000 学费、四轮日期、GMAT/英语门槛、推荐信、面试与数学测试均来自帝国理工官方 2027 entry admissions 页面；未写官网未列的 16 个月选项费用。',
     verifiedOn: VERIFIED_ON,
     isDemo: false,
   },

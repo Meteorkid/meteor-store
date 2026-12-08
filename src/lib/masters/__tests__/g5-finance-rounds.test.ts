@@ -28,7 +28,7 @@ describe('G5 finance rounds', () => {
     expect(g5FinanceRounds
       .filter(round => round.id?.startsWith('imperial-'))
       .map(round => round.details.deadlineOn)
-    ).toEqual(['2026-09-28', '2027-01-19', '2027-03-11', '2027-04-29']);
+    ).toEqual(['2026-09-29', '2027-01-06', '2027-03-10', '2027-04-28']);
     expect(g5FinanceRounds
       .filter(round => round.id?.startsWith('lse-'))
       .map(round => round.details.deadlineOn)
@@ -41,7 +41,7 @@ describe('G5 finance rounds', () => {
 
   it('keeps deadline instants consistent with London local dates', () => {
     const imperial = g5FinanceRounds.filter(round => round.id === 'imperial-mscfin-2027-round-1')[0];
-    expect(imperial.details.deadlineAt).toBe('2026-09-28T23:59:00+01:00');
+    expect(imperial.details.deadlineAt).toBe('2026-09-29T23:59:00+01:00');
     const uclVisa = g5FinanceRounds.filter(round => round.id === 'ucl-mscfin-2027-visa')[0];
     expect(uclVisa.details.deadlineAt).toBe('2027-06-25T17:00:00+01:00');
     expect(uclVisa.details.applicantGroup).toContain('需要学生签证');
