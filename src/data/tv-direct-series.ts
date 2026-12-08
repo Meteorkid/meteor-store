@@ -2850,7 +2850,7 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       "zh": "影子姐妹2026",
       "en": "影子姐妹2026"
     },
-    "posterUrl": "/tv/posters/direct-tvnew-e400940c031abe64.webp",
+    "posterUrl": "/tv/posters/direct-tvnew-e400940c031abe64-official.webp",
     "year": 2026,
     "episodes": [
       {
@@ -2867,6 +2867,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       },
       {
         "number": 4,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 6,
         "sourceOrigin": "https://play.modujx17.com"
       },
       {
@@ -3482,9 +3486,13 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       "zh": "深夜加班 ~肉食后辈的暗恋实习~",
       "en": "深夜加班 ~肉食后辈的暗恋实习~"
     },
-    "posterUrl": "/tv/posters/direct-tvnew-99ea75d13208c113.webp",
+    "posterUrl": "/tv/posters/direct-tvnew-99ea75d13208c113-official.webp",
     "year": 2026,
     "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
       {
         "number": 2,
         "sourceOrigin": "https://svip.ryiplay18.com"
@@ -5902,7 +5910,7 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       "zh": "杀手妈咪",
       "en": "杀手妈咪"
     },
-    "posterUrl": "/tv/posters/direct-97dytt-206932.webp",
+    "posterUrl": "/tv/posters/direct-97dytt-206932-official.webp",
     "year": 2026,
     "genres": [
       {
@@ -5971,6 +5979,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       },
       {
         "number": 13,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 14,
         "sourceOrigin": "https://vod.ffzy-bofang.com"
       }
     ]
@@ -6176,7 +6188,7 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       "zh": "思想验证区域第二季",
       "en": "思想验证区域第二季"
     },
-    "posterUrl": "/tv/posters/direct-97dytt-208793.webp",
+    "posterUrl": "/tv/posters/direct-97dytt-208793-official.webp",
     "year": 2026,
     "tags": [
       {
@@ -6207,6 +6219,18 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       },
       {
         "number": 6,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 9,
         "sourceOrigin": "https://vod.ffzy-bofang.com"
       },
       {
