@@ -12,6 +12,7 @@ import { expandedAdmissionsProgrammes10 } from './admissions-verified-expanded-1
 import { expandedAdmissionsProgrammes11 } from './admissions-verified-expanded-11';
 import { expandedAdmissionsProgrammes12 } from './admissions-verified-expanded-12';
 import { expandedAdmissionsProgrammes13 } from './admissions-verified-expanded-13';
+import { expandedAdmissionsProgrammes14 } from './admissions-verified-expanded-14';
 import { researchAdmissionsSupervisors } from './admissions-supervisors-expanded';
 import { researchAdmissionsSupervisors2 } from './admissions-supervisors-expanded-2';
 import { researchAdmissionsSupervisors3 } from './admissions-supervisors-expanded-3';
@@ -409,6 +410,7 @@ export const verifiedAdmissionsProgrammes: AdmissionsProgramme[] = [
   ...expandedAdmissionsProgrammes11,
   ...expandedAdmissionsProgrammes12,
   ...expandedAdmissionsProgrammes13,
+  ...expandedAdmissionsProgrammes14,
 ];
 
 const coreAdmissionsSupervisors: AdmissionsSupervisor[] = [

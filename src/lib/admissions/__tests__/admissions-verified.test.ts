@@ -8,8 +8,8 @@ import {
 
 describe('verified admissions content', () => {
   it('keeps verified programme and supervisor coverage explicit', () => {
-    expect(verifiedAdmissionsProgrammes).toHaveLength(102);
-    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(92);
+    expect(verifiedAdmissionsProgrammes).toHaveLength(103);
+    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(93);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(10);
     expect(verifiedAdmissionsSupervisors).toHaveLength(95);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(24);
@@ -21,6 +21,7 @@ describe('verified admissions content', () => {
     expect(verifiedAdmissionsSupervisors.some(item => item.id === 'cambridge-mphil-acs-neil-lawrence' && item.programmeKey === 'p_uk_14qi6ab')).toBe(true);
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'singapore')).toHaveLength(19);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_australia_13xgocy')).toBe(true);
+    expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_uk_1lb2sb8')).toBe(true);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_macau_12hgo44')).toBe(true);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_macau_5ucevk')).toBe(true);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_singapore_1guuftl')).toBe(true);
