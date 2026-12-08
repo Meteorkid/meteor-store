@@ -11,14 +11,19 @@ describe('verified admissions content', () => {
     expect(verifiedAdmissionsProgrammes).toHaveLength(124);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(114);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(10);
-    expect(verifiedAdmissionsSupervisors).toHaveLength(95);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(24);
+    expect(verifiedAdmissionsSupervisors).toHaveLength(102);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(31);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd')).toHaveLength(71);
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'hong-kong')).toHaveLength(34);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'uk')).toHaveLength(19);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'uk')).toHaveLength(26);
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'australia')).toHaveLength(18);
     expect(verifiedAdmissionsSupervisors.some(item => item.id === 'sit-meng-daniel-wang' && item.acceptingStatus === 'accepting')).toBe(true);
     expect(verifiedAdmissionsSupervisors.some(item => item.id === 'cambridge-mphil-acs-neil-lawrence' && item.programmeKey === 'p_uk_14qi6ab')).toBe(true);
+    for (const key of ['p_uk_ad63em', 'p_uk_mru4uy']) {
+      expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters' && item.programmeKey === key).length).toBeGreaterThanOrEqual(3);
+    }
+    expect(verifiedAdmissionsSupervisors.some(item => item.id === 'oxford-mphil-econ-johannes-abeler' && item.programmeKey === 'p_uk_ad63em')).toBe(true);
+    expect(verifiedAdmissionsSupervisors.some(item => item.id === 'cambridge-mphil-econ-sanjeev-goyal' && item.programmeKey === 'p_uk_mru4uy')).toBe(true);
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'singapore')).toHaveLength(19);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_australia_13xgocy')).toBe(true);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_uk_1lb2sb8')).toBe(true);
