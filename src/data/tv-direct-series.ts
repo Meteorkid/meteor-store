@@ -8563,5 +8563,490 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://play.modujx12.com"
       }
     ]
+  },
+  {
+    "id": "ace-of-diamond-act2-season-2",
+    "title": {
+      "zh": "钻石王牌第四季",
+      "en": "Ace of Diamond Act II: Second Season"
+    },
+    "posterUrl": "/tv/posters/direct-ace-of-diamond-act2-season-2-official.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "动画",
+        "en": "Animation"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 16,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 18,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 19,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 20,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 21,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 22,
+        "sourceOrigin": "https://play.modujx17.com"
+      }
+    ]
+  },
+  {
+    "id": "mission-yozakura-family-season-2",
+    "title": {
+      "zh": "夜樱家的大作战 第二季",
+      "en": "Mission: Yozakura Family Season 2"
+    },
+    "posterUrl": "/tv/posters/direct-mission-yozakura-family-season-2-official.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "动画",
+        "en": "Animation"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 16,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 18,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 19,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 20,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 21,
+        "sourceOrigin": "https://play.modujx17.com"
+      }
+    ]
+  },
+  {
+    "id": "marriagetoxin-2026",
+    "title": {
+      "zh": "婚姻剧毒",
+      "en": "Marriagetoxin"
+    },
+    "posterUrl": "/tv/posters/direct-marriagetoxin-2026-official.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "动画",
+        "en": "Animation"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      }
+    ]
+  },
+  {
+    "id": "scum-of-the-brave-2026",
+    "title": {
+      "zh": "勇者之屑",
+      "en": "Scum of the Brave"
+    },
+    "posterUrl": "/tv/posters/direct-scum-of-the-brave-2026-official.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "动画",
+        "en": "Animation"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 16,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 18,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 19,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 20,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 21,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 22,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 23,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 24,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      }
+    ]
+  },
+  {
+    "id": "coiling-dragon-2026",
+    "title": {
+      "zh": "盘龙",
+      "en": "Coiling Dragon"
+    },
+    "posterUrl": "/tv/posters/direct-coiling-dragon-2026-official.webp",
+    "year": 2026,
+    "genres": [
+      {
+        "zh": "动画",
+        "en": "Animation"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 16,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 18,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 19,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 20,
+        "sourceOrigin": "https://svip.ryiplay18.com"
+      }
+    ]
   }
 ];
