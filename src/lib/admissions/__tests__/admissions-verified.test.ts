@@ -38,6 +38,7 @@ describe('verified admissions content', () => {
     expect(imperialEconomics.tuitionText).toContain('£48,000');
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_uk_ad63em' && item.studyMode === '全日制 2 年')).toBe(true);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_uk_mru4uy' && item.studyMode === '全日制 9 个月')).toBe(true);
+    expect(verifiedAdmissionsProgrammes.find(item => item.key === 'p_uk_mru4uy')?.tuitionText).toContain('46,128');
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_uk_s5rx18' && item.tuitionText.includes('43,100'))).toBe(true);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_uk_1vjc04y' && item.tuitionText.includes('40,800'))).toBe(true);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_macau_12hgo44')).toBe(true);

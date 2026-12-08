@@ -7,13 +7,12 @@ const VERIFIED_ON = '2026-12-08';
  *
  * 只写官网项目页能逐条对上的字段：
  * - Oxford MPhil in Economics：21 个月、Home £29,130/年、Overseas £34,850/年、2027-01-26 / 2027-03-02 两轮；
- * - Cambridge MPhil in Economics：9 个月、2027-02-02 截止、High II.i / GPA 3.6、GRE 强制（非英国本科）；
+ * - Cambridge MPhil in Economics：9 个月、Home £32,022 / Overseas £46,128、2027-02-02 截止、High II.i / GPA 3.6、GRE 强制（非英国本科）；
  * - LSE MSc Economics：10 个月、£43,100、滚动录取、GRE 仅非英国经济学本科必需；
  * - UCL MSc Economics：1 年、International £40,800、2027-05-21 截止、GRE Q162+（非英国本科）；
  * - Imperial MSc Economics & Strategy for Business：12 个月、£48,000、四轮（2026-09-29 至 2027-04-28）。
  *
- * Cambridge 的 2027/28 学费在官方 Finance 页当前只显示“Fees and Maintenance”标题，
- * 没有暴露金额；因此该条 tuitionText 留空，不用第三方金额补齐。
+ * Cambridge 学费取自官方 financial_tracker API（2027/28 UCF），不是第三方页面金额。
  */
 export const expandedAdmissionsProgrammes20: AdmissionsProgramme[] = [
   {
@@ -80,7 +79,7 @@ export const expandedAdmissionsProgrammes20: AdmissionsProgramme[] = [
     studyType: 'research',
     studyMode: '全日制 9 个月',
     durationMonths: 9,
-    tuitionText: '',
+    tuitionText: '2027/28：Home £32,022；Overseas £46,128（University Composition Fee）',
     currency: 'GBP',
     requirements: {
       minimumGpa: 3.6,
@@ -105,7 +104,7 @@ export const expandedAdmissionsProgrammes20: AdmissionsProgramme[] = [
         '2 位推荐人；成绩单；CV；1,000 字符 Reasons for Applying',
         '2027-02-02 23:59 UK 最终截止；奖学金截止 2026-12-08；可能提前满位',
         '2026-09-09 开放申请，2027-10-01 开学；9 个月全日制',
-        '2027/28 学费金额在官方 Finance 页未暴露；需在申请前向 Cambridge 核对 UCF',
+        '2027/28 University Composition Fee：Home £32,022；Overseas £46,128',
       ],
       experience: '不要求工作经验；课程面向希望成为职业经济学家或继续深造的申请者。',
       portfolio: '',
@@ -115,12 +114,12 @@ export const expandedAdmissionsProgrammes20: AdmissionsProgramme[] = [
       ],
       sourceUrl: 'https://www.postgraduate.study.cam.ac.uk/courses/directory/ececmpmec/requirements',
       sourceNote:
-        '2026-12-08 核对剑桥 MPhil in Economics 2027 官方课程页与 requirements/finance 页：9 个月、2026-09-09 开放、2027-02-02 截止、2026-12-08 funding deadline；High II.i（68%）、GPA 3.6、中级微观/宏观/计量；非英国本科必须 GRE；IELTS 7.5（7.0）、TOEFL 110（25）；2 封推荐信、CV、1,000 字符陈述。官方 Finance 页未显示具体学费，未用第三方金额。',
+        '2026-12-08 核对剑桥 MPhil in Economics 2027 官方课程页与 requirements/finance 页：9 个月、2026-09-09 开放、2027-02-02 截止、2026-12-08 funding deadline；High II.i（68%）、GPA 3.6、中级微观/宏观/计量；非英国本科必须 GRE；IELTS 7.5（7.0）、TOEFL 110（25）；2 封推荐信、CV、1,000 字符陈述。官方 financial_tracker API 返回 2027/28 University Composition Fee：Home £32,022、Overseas £46,128（生活费估算 £15,525 另计）。',
       verifiedOn: VERIFIED_ON,
       isDemo: false,
     },
     officialUrl: 'https://www.postgraduate.study.cam.ac.uk/courses/directory/ececmpmec/',
-    sourceNote: '项目名、9 个月、2027-02-02 截止、学术/ GRE /英语门槛与材料均来自剑桥官方 2027 课程页；学费留空，等待官方课程页显示金额。',
+    sourceNote: '项目名、9 个月、2027-02-02 截止、学术/ GRE /英语门槛与材料均来自剑桥官方 2027 课程页；学费来自剑桥官方 financial_tracker API，Home £32,022、Overseas £46,128。',
     verifiedOn: VERIFIED_ON,
     isDemo: false,
   },
