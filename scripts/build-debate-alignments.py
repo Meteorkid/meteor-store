@@ -29,6 +29,7 @@ SOURCE = ROOT / '.cache' / 'debate-alignment-source.json'
 OUT = ROOT / 'src' / 'data' / 'debate-alignments'
 ECDICT_CSV = os.environ.get('ECDICT_CSV', '/tmp/ecdict.csv')
 BUILTIN_DICT = ROOT / 'src' / 'data' / 'dictionary' / 'ecdict-20k.json'
+PHRASES: dict[tuple[str, ...], list[list[str]]] = {}
 
 EN_RE = re.compile(r"[A-Za-z]+(?:['’‐‑-][A-Za-z]+)*")
 ZH_RE = re.compile(r'[\u4e00-\u9fff]')
@@ -72,20 +73,29 @@ def build_dictionary() -> dict[str, list[str]]:
         csv.field_size_limit(10_000_000)
         with open(ECDICT_CSV, encoding='utf-8') as handle:
             for row in csv.DictReader(handle):
-                word = normalize(row.get('word') or '')
-                if not word or not re.fullmatch(r"[a-z]+(?:['-][a-z]+)*", word):
+                raw_word = normalize(row.get('word') or '')
+                if not raw_word:
                     continue
                 senses = parse_senses(row.get('translation') or '')
                 if not senses:
                     continue
-                by_word.setdefault(word, senses)
-                for item in (row.get('exchange') or '').split('/'):
-                    if ':' not in item:
-                        continue
-                    form = normalize(item.split(':', 1)[1])
-                    if re.fullmatch(r"[a-z]+(?:['-][a-z]+)*", form):
-                        forms.setdefault(form, word)
-        print(f'词典：ECDICT {ECDICT_CSV}，{len(by_word)} 个词')
+                if re.fullmatch(r"[a-z]+(?:['-][a-z]+)*", raw_word):
+                    by_word.setdefault(raw_word, senses)
+                    for item in (row.get('exchange') or '').split('/'):
+                        if ':' not in item:
+                            continue
+                        form = normalize(item.split(':', 1)[1])
+                        if re.fullmatch(r"[a-z]+(?:['-][a-z]+)*", form):
+                            forms.setdefault(form, raw_word)
+                elif re.fullmatch(r"[a-z]+(?:[ '-][a-z]+){1,2}", raw_word):
+                    # 多词条目（way out / criminal law）单独建短语表：
+                    # 中文词可以对应连续的两个或三个英文词，而不是硬拆成单词。
+                    words = tuple(raw_word.replace('-', ' ').split())
+                    if words and words[0] in ('a', 'an', 'the'):
+                        words = words[1:]
+                    if len(words) >= 2:
+                        PHRASES.setdefault(words, []).append(senses[:8])
+        print(f'词典：ECDICT {ECDICT_CSV}，{len(by_word)} 个词 / {len(PHRASES)} 个短语')
     else:
         rows = json.loads(BUILTIN_DICT.read_text())['entries']
         for row in rows:
@@ -164,6 +174,48 @@ def pair_repeated_occurrences(zh, en, zl, el) -> None:
             el[en_index].append(zh_index)
 
 
+def add_phrase_links(zh, en, zl, el) -> None:
+    """把中文词连到连续的多词英文短语（如 出路 → way out）。
+
+    只处理单字词阶段完全没连上的中文词，且短语里的每个英文词必须也没有
+    其它对应，避免“way”同时被连到“方式”和“出路”。多词链接会一起高亮，
+    比只亮短语里的一个词更准确。
+    """
+    words = [(index, normalize(token)) for index, (token, is_word) in enumerate(en) if is_word]
+    phrases: list[tuple[list[tuple[int, str]], list[list[str]]]] = []
+    for start in range(len(words)):
+        for size in (3, 2):
+            seq = words[start:start + size]
+            if len(seq) < size:
+                continue
+            key = tuple(word for _, word in seq)
+            if key in PHRASES:
+                phrases.append((seq, PHRASES[key]))
+    if not phrases:
+        return
+
+    for zh_index, (token, is_word) in enumerate(zh):
+        if not is_word or len(token) < 2 or zl[zh_index]:
+            continue
+        for seq, sense_groups in phrases:
+            if any(el[en_index] for en_index, _ in seq):
+                continue
+            hit = False
+            for senses in sense_groups:
+                for sense in senses:
+                    if sense == token or (sense.startswith(token) and sense[len(token):] in ('的', '地', '得', '者', '性', '化', '主义', '论', '式', '学')):
+                        hit = True
+                        break
+                if hit:
+                    break
+            if not hit:
+                continue
+            for en_index, _ in seq:
+                zl[zh_index].append(en_index)
+                el[en_index].append(zh_index)
+            break
+
+
 def align(paragraph: dict, dictionary: dict[str, list[str]]) -> dict:
     zh_text, en_text = paragraph['zh'], paragraph['en']
     zh = tokenize_zh(zh_text)
@@ -186,8 +238,11 @@ def align(paragraph: dict, dictionary: dict[str, list[str]]) -> dict:
             # 词典常把形容词/副词写成“严重的”“社会地”，去掉“的/地/得”
             # 后再匹配一次，能补回 serious/social 这类高置信对应。
             candidates = [sense]
-            if len(sense) > 2 and sense[-1] in '的地得':
-                candidates.append(sense[:-1])
+            # 词典常把派生词写成“合法的 / 奋斗者 / 虚无主义 / 地方性的”。
+            # 只剥这些构词后缀，不剥前缀，避免“什么时候”误连“时候”。
+            for suffix in ('主义', '的', '地', '得', '者', '性', '化', '论', '式', '学'):
+                if len(sense) > len(suffix) + 1 and sense.endswith(suffix):
+                    candidates.append(sense[:-len(suffix)])
             for candidate in candidates:
                 for zh_index_value in zh_index.get(candidate, []):
                     if len(el[en_index]) >= 8 or len(zl[zh_index_value]) >= 8:
@@ -198,6 +253,7 @@ def align(paragraph: dict, dictionary: dict[str, list[str]]) -> dict:
                         el[en_index].append(zh_index_value)
 
     pair_repeated_occurrences(zh, en, zl, el)
+    add_phrase_links(zh, en, zl, el)
 
     # 可点标记：中文只在有对应词时可点；英文实词可点，用于查词或对照。
     zc = [1 if (is_word and zl[index]) else 0 for index, (_, is_word) in enumerate(zh)]
