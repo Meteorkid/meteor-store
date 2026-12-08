@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { DebateSegment } from '@/lib/debate-transcripts/types';
 import type { DebateAlignmentFile } from '@/lib/debate-transcripts/alignment';
 import { debateVideoAt } from '@/lib/debate-transcripts/time';
@@ -35,6 +35,12 @@ export default function DebateReader({ locale, slug, segments, videoUrl, showTim
   const [mode, setMode] = useState<Mode>('bilingual');
   const [lookup, setLookup] = useState<Lookup | null>(null);
   const [selection, setSelection] = useState<AlignedSelection | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const noticeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => () => {
+    if (noticeTimer.current) clearTimeout(noticeTimer.current);
+  }, []);
 
   const primary: 'zh' | 'en' = locale === 'en' ? 'en' : 'zh';
   const secondary: 'zh' | 'en' = primary === 'zh' ? 'en' : 'zh';
@@ -51,6 +57,12 @@ export default function DebateReader({ locale, slug, segments, videoUrl, showTim
     setLookup(null);
     setSelection(null);
     setMode(next);
+  }
+
+  function showNoAlignment(word: string) {
+    setNotice(`“${word}”暂无可靠的逐词对应`);
+    if (noticeTimer.current) clearTimeout(noticeTimer.current);
+    noticeTimer.current = setTimeout(() => setNotice(null), 2200);
   }
 
   function chooseWord(anchor: HTMLElement, word: string, segmentIndex: number) {
@@ -111,6 +123,7 @@ export default function DebateReader({ locale, slug, segments, videoUrl, showTim
                         selection={mode === 'bilingual' ? selection : null}
                         onSelect={setSelection}
                         onWordLookup={primary === 'en' ? (word, anchor) => chooseWord(anchor, word, index) : undefined}
+                        onNoAlignment={showNoAlignment}
                         lang={primary === 'zh' ? 'zh-Hans' : 'en'}
                       />
                     </div>
@@ -130,6 +143,7 @@ export default function DebateReader({ locale, slug, segments, videoUrl, showTim
                         selection={mode === 'bilingual' ? selection : null}
                         onSelect={setSelection}
                         onWordLookup={secondary === 'en' ? (word, anchor) => chooseWord(anchor, word, index) : undefined}
+                        onNoAlignment={showNoAlignment}
                         lang={secondary === 'zh' ? 'zh-Hans' : 'en'}
                       />
                     </div>
@@ -140,6 +154,12 @@ export default function DebateReader({ locale, slug, segments, videoUrl, showTim
           );
         })}
       </ol>
+
+      {notice && (
+        <div role="status" className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full border border-white/15 bg-[#15151c]/95 px-4 py-2 text-xs text-white/75 shadow-lg">
+          {notice}
+        </div>
+      )}
 
       {lookup && (
         <IeltsWordLookupPanel

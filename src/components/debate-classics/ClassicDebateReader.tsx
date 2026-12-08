@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ClassicStage } from '@/lib/debate-classics/types';
 import type { DebateAlignmentFile } from '@/lib/debate-transcripts/alignment';
 import AlignedText, { type AlignedSelection } from '@/components/debate-common/AlignedText';
@@ -27,6 +27,12 @@ export default function ClassicDebateReader({ locale, stages, alignment = null }
   const copy = classicCopy(locale);
   const [mode, setMode] = useState<Mode>('bilingual');
   const [selection, setSelection] = useState<AlignedSelection | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const noticeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => () => {
+    if (noticeTimer.current) clearTimeout(noticeTimer.current);
+  }, []);
 
   const primary: 'zh' | 'en' = locale === 'en' ? 'en' : 'zh';
   const secondary: 'zh' | 'en' = primary === 'zh' ? 'en' : 'zh';
@@ -49,6 +55,12 @@ export default function ClassicDebateReader({ locale, stages, alignment = null }
   function changeMode(next: Mode) {
     setSelection(null);
     setMode(next);
+  }
+
+  function showNoAlignment(word: string) {
+    setNotice(`“${word}”暂无可靠的逐词对应`);
+    if (noticeTimer.current) clearTimeout(noticeTimer.current);
+    noticeTimer.current = setTimeout(() => setNotice(null), 2200);
   }
 
   const sideLabel = (side: 'aff' | 'neg' | 'host') =>
@@ -131,6 +143,7 @@ export default function ClassicDebateReader({ locale, stages, alignment = null }
                               paragraphIndex={paragraphIndex}
                               selection={mode === 'bilingual' ? selection : null}
                               onSelect={setSelection}
+                              onNoAlignment={showNoAlignment}
                               lang={primary === 'zh' ? 'zh-Hans' : 'en'}
                             />
                           </div>
@@ -149,6 +162,7 @@ export default function ClassicDebateReader({ locale, stages, alignment = null }
                               paragraphIndex={paragraphIndex}
                               selection={mode === 'bilingual' ? selection : null}
                               onSelect={setSelection}
+                              onNoAlignment={showNoAlignment}
                               lang={secondary === 'zh' ? 'zh-Hans' : 'en'}
                             />
                           </div>
@@ -162,6 +176,12 @@ export default function ClassicDebateReader({ locale, stages, alignment = null }
           ))}
         </div>
       </div>
+
+      {notice && (
+        <div role="status" className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full border border-white/15 bg-[#15151c]/95 px-4 py-2 text-xs text-white/75 shadow-lg">
+          {notice}
+        </div>
+      )}
     </div>
   );
 }

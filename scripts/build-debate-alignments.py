@@ -126,7 +126,7 @@ def tokenize_zh(text: str) -> list[tuple[str, bool]]:
     for word, start, end in jieba.tokenize(text):
         if start > cursor:
             tokens.append((text[cursor:start], False))
-        is_word = bool(ZH_RE.search(word)) and word not in ZH_STOP
+        is_word = bool(ZH_RE.search(word))
         tokens.append((word, is_word))
         cursor = end
     if cursor < len(text):
@@ -143,12 +143,133 @@ def tokenize_en(text: str) -> list[tuple[str, bool]]:
             tokens.append((text[cursor:start], False))
         word = match.group(0)
         touches_number = (start > 0 and text[start - 1].isdigit()) or (end < len(text) and text[end].isdigit())
-        tokens.append((word, not touches_number and len(word) <= 64 and normalize(word) not in EN_STOP))
+        tokens.append((word, not touches_number and len(word) <= 64))
         cursor = end
     if cursor < len(text):
         tokens.append((text[cursor:], False))
     return tokens
 
+
+
+LEXICON: dict[str, tuple[str, ...]] = {
+    '我': ('i', 'me', 'my', 'mine', 'myself'),
+    '你': ('you', 'your', 'yours', 'yourself'),
+    '您': ('you', 'your'),
+    '他': ('he', 'him', 'his', 'himself'),
+    '她': ('she', 'her', 'hers', 'herself'),
+    '它': ('it', 'its', 'itself'),
+    '我们': ('we', 'us', 'our', 'ours', 'ourselves'),
+    '咱们': ('we', 'us', 'our'),
+    '你们': ('you', 'your', 'yourselves'),
+    '他们': ('they', 'them', 'their', 'theirs', 'themselves'),
+    '她们': ('they', 'them', 'their'),
+    '它们': ('they', 'them', 'their'),
+    '大家': ('everyone', 'everybody', 'all', 'you', 'we'),
+    '自己': ('self', 'myself', 'yourself', 'himself', 'herself', 'itself', 'ourselves', 'themselves', 'own'),
+    '对方': ('other side', 'opponent', 'opposition', 'they', 'you'),
+    '我方': ('we', 'us', 'our', 'our side', 'affirmative'),
+    '你方': ('you', 'your', 'your side'),
+    '正方': ('affirmative', 'government', 'pro', 'side'),
+    '反方': ('negative', 'opposition', 'con', 'side'),
+    '主席': ('chair', 'chairperson', 'mr. chair', 'madam chair'),
+    '评委': ('judge', 'judges', 'panel'),
+    '观众': ('audience',),
+    '辩手': ('debater', 'speaker'),
+    '一辩': ('first speaker', 'first debater'),
+    '二辩': ('second speaker', 'second debater'),
+    '三辩': ('third speaker', 'third debater'),
+    '四辩': ('fourth speaker', 'fourth debater'),
+    '好': ('hello', 'good', 'well', 'fine', 'okay', 'ok'),
+    '说': ('say', 'says', 'said', 'tell', 'told', 'speak', 'argue'),
+    '可以': ('can', 'could', 'may', 'might'),
+    '会': ('will', 'would', 'can', 'shall'),
+    '能': ('can', 'could', 'able'),
+    '要': ('want', 'need', 'will', 'should', 'must'),
+    '是': ('is', 'are', 'was', 'were', 'be', 'been', 'being', 'am'),
+    '有': ('have', 'has', 'had', 'there'),
+    '不': ('not', 'no', "don't", "doesn't", "didn't", "isn't", "aren't", "won't", "can't"),
+    '没有': ('no', 'not', 'without'),
+    '和': ('and', 'with'),
+    '与': ('and', 'with'),
+    '但': ('but', 'however'),
+    '但是': ('but', 'however'),
+    '因为': ('because', 'since'),
+    '所以': ('so', 'therefore', 'thus'),
+    '如果': ('if', 'unless'),
+    '这': ('this', 'these', 'it'),
+    '那': ('that', 'those', 'then'),
+    '什么': ('what', 'whatever'),
+    '怎么': ('how', 'why'),
+    '为什么': ('why', 'how'),
+    '把': ('take', 'put', 'make', 'let'),
+    '被': ('by', 'be', 'was', 'were'),
+    '给': ('give', 'gave', 'given', 'to', 'for'),
+    '让': ('let', 'make', 'allow'),
+    '对': ('to', 'for', 'towards', 'right', 'correct'),
+    '从': ('from', 'since'),
+    '到': ('to', 'until', 'arrive'),
+    '在': ('in', 'on', 'at', 'during', 'is', 'are'),
+    '也': ('also', 'too', 'either'),
+    '都': ('all', 'both', 'already'),
+    '就': ('then', 'just', 'only'),
+    '很': ('very', 'quite', 'much'),
+    '更': ('more', 'even'),
+    '最': ('most', 'least'),
+    '当作': ('treat', 'regard', 'see', 'as'),
+    '作为': ('as', 'be'),
+    '代表': ('represent', 'mean', 'stand for'),
+    '成为': ('become', 'becomes', 'became'),
+    '一条': ('a', 'one'),
+    '不是': ('not', "isn't", "aren't", "doesn't", "don't"),
+    '是因为': ('because', 'since', 'is because'),
+    '这种': ('this', 'such', 'these'),
+    '许许多多': ('many', 'numerous', 'lots'),
+    '嘲讽': ('mocking', 'mockery', 'ridicule', 'sarcasm', 'mock'),
+    '态度': ('attitude',),
+    '严重': ('serious', 'severe'),
+    '社会': ('society', 'social'),
+}
+
+def add_lexicon_links(zh, en, zl, el) -> None:
+    zh_pos: dict[str, list[int]] = defaultdict(list)
+    for index, (token, is_word) in enumerate(zh):
+        if is_word:
+            zh_pos[token].append(index)
+    en_words = [(index, normalize(token)) for index, (token, is_word) in enumerate(en) if is_word]
+    for zh_token, forms in LEXICON.items():
+        zis = zh_pos.get(zh_token, [])
+        if not zis:
+            continue
+        occurrences_by_form: list[list[tuple[int, ...]]] = []
+        for form in forms:
+            parts = form.split()
+            occurrences: list[tuple[int, ...]] = []
+            if len(parts) == 1:
+                occurrences = [(index,) for index, word in en_words if word == parts[0]]
+            else:
+                for start in range(len(en_words) - len(parts) + 1):
+                    window = en_words[start:start + len(parts)]
+                    if [word for _, word in window] == parts:
+                        occurrences.append(tuple(index for index, _ in window))
+            occurrences_by_form.append(sorted(occurrences))
+        used: set[int] = set()
+        for zi in zis:
+            expected = zi / max(len(zh) - 1, 1) * max(len(en) - 1, 1)
+            chosen: tuple[int, ...] | None = None
+            for occurrences in occurrences_by_form:
+                available = [occ for occ in occurrences if occ[0] not in used]
+                if not available:
+                    continue
+                chosen = min(available, key=lambda occ: abs(occ[0] - expected))
+                break
+            if chosen is None:
+                continue
+            used.add(chosen[0])
+            for ei in chosen:
+                if ei not in zl[zi]:
+                    zl[zi].append(ei)
+                if zi not in el[ei]:
+                    el[ei].append(zi)
 
 def pair_repeated_occurrences(zh, en, zl, el) -> None:
     """同一段里重复出现的同一个词，按出现顺序一一配对。
@@ -350,6 +471,60 @@ def prune_weak_links(zh, en, zl, el, dictionary: dict[str, list[str]]) -> None:
         el[en_index] = sorted(i for i, j in keep_pairs if j == en_index)
 
 
+FUNCTION_ZH = {
+    '我', '你', '您', '他', '她', '它', '我们', '咱们', '你们', '他们', '她们', '它们',
+    '大家', '自己', '对方', '这', '那', '什么', '怎么', '为什么', '是', '有', '不',
+    '没有', '和', '与', '但', '但是', '因为', '所以', '如果', '把', '被', '给', '让',
+    '对', '从', '到', '在', '也', '都', '就', '很', '更', '最', '的', '了', '着',
+    '过', '才', '又', '还', '而', '并', '或', '及', '其', '之', '此', '该', '等',
+}
+FUNCTION_EN = {
+    'the', 'a', 'an', 'of', 'to', 'and', 'or', 'but', 'is', 'are', 'was', 'were',
+    'be', 'been', 'being', 'am', 'have', 'has', 'had', 'do', 'does', 'did', 'will',
+    'would', 'can', 'could', 'may', 'might', 'shall', 'should', 'not', 'no', 'as',
+    'that', 'this', 'these', 'those', 'it', 'its', 'he', 'she', 'they', 'we', 'you',
+    'i', 'me', 'my', 'your', 'his', 'her', 'their', 'our', 'them', 'us', 'him',
+    'in', 'on', 'at', 'by', 'for', 'with', 'from', 'into', 'about', 'than', 'so',
+    'if', 'because', 'while', 'when', 'where', 'which', 'who', 'whom', 'whose',
+}
+
+def dense_prune(zh, en, zl, el, dictionary: dict[str, list[str]]) -> None:
+    """保留代词/虚词的词典对应，清掉多义造成的明显噪声。"""
+    for zi, links in enumerate(zl):
+        token = zh[zi][0]
+        if token in LEXICON:
+            # 多词对应（如“对方”→“other side”）要按组成词逐个保留。
+            allowed = {part for form in LEXICON[token] for part in form.split()}
+            links = [j for j in links if normalize(en[j][0]) in allowed]
+        scored: list[tuple[float, int]] = []
+        seen: set[str] = set()
+        for j in links:
+            key = normalize(en[j][0])
+            if key in seen:
+                continue
+            seen.add(key)
+            score = link_score(token, en[j][0], dictionary)
+            if token in LEXICON and key in {part for form in LEXICON[token] for part in form.split()}:
+                score = max(score, 1.0)
+            position = 1.0 - abs(zi / max(len(zh) - 1, 1) - j / max(len(en) - 1, 1))
+            scored.append((score + 0.15 * position, j))
+        scored.sort(key=lambda item: (-item[0], item[1]))
+        has_phrase = any(' ' in form for form in LEXICON.get(token, ()))
+        limit = 3 if has_phrase else (1 if token in FUNCTION_ZH else 3)
+        chosen = [j for _, j in scored[:limit]]
+        if len(chosen) >= 2 and max(chosen) - min(chosen) <= 2:
+            chosen = sorted(chosen)
+        zl[zi] = sorted(set(chosen))
+
+    for ei in range(len(el)):
+        el[ei] = []
+    for zi, links in enumerate(zl):
+        for ei in links:
+            el[ei].append(zi)
+    for ei in range(len(el)):
+        el[ei] = sorted(set(el[ei]))
+
+
 def align(paragraph: dict, dictionary: dict[str, list[str]]) -> dict:
     zh_text, en_text = paragraph['zh'], paragraph['en']
     zh = tokenize_zh(zh_text)
@@ -359,7 +534,7 @@ def align(paragraph: dict, dictionary: dict[str, list[str]]) -> dict:
 
     zh_index: dict[str, list[int]] = defaultdict(list)
     for index, (token, is_word) in enumerate(zh):
-        if is_word and len(token) >= 2:
+        if is_word:
             zh_index[token].append(index)
 
     for en_index, (token, is_word) in enumerate(en):
@@ -388,12 +563,12 @@ def align(paragraph: dict, dictionary: dict[str, list[str]]) -> dict:
 
     pair_repeated_occurrences(zh, en, zl, el)
     add_phrase_links(zh, en, zl, el)
-    prune_weak_links(zh, en, zl, el, dictionary)
-    strict_prune(zh, en, zl, el, dictionary)
+    add_lexicon_links(zh, en, zl, el)
+    dense_prune(zh, en, zl, el, dictionary)
 
-    # 可点标记：中文只在有对应词时可点；英文实词可点，用于查词或对照。
-    zc = [1 if (is_word and zl[index]) else 0 for index, (_, is_word) in enumerate(zh)]
-    ec = [1 if is_word else 0 for _, is_word in enumerate(en)]
+    # 可点标记：中英文的实词都可点；没有建立对应的词只保留原文，不假装有对应。
+    zc = [1 if is_word else 0 for _, (_, is_word) in enumerate(zh)]
+    ec = [1 if is_word else 0 for _, (_, is_word) in enumerate(en)]
 
     assert ''.join(token for token, _ in zh) == zh_text
     assert ''.join(token for token, _ in en) == en_text

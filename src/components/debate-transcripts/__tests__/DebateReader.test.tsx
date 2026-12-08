@@ -46,10 +46,10 @@ describe('辩论阅读器逐词对照', () => {
     expect(html).not.toContain('data-align-index="18"');
     expect(html).not.toContain('data-lookup-word');
 
-    // 能查词但没有词级对应的英文词，不应常驻下划线，避免误导成“有对应”。
+    // 能查词但没有词级对应的英文词，不再画虚线下划线，只保留悬停底色。
     const lookupOnly = html.match(/<span[^>]*aria-label="查词：point"[^>]*>/)?.[0] ?? '';
-    expect(lookupOnly).toContain('hover:underline');
-    expect(lookupOnly).not.toContain(' underline ');
+    expect(lookupOnly).toContain('hover:bg-white/[0.07]');
+    expect(lookupOnly).not.toContain('underline');
   });
 
   it('提示语写明只高亮真正对应的词，不再宣传段落互亮', () => {

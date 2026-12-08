@@ -32,6 +32,7 @@ interface Props {
   selection: AlignedSelection | null;
   onSelect: (selection: AlignedSelection | null) => void;
   onWordLookup?: (word: string, anchor: HTMLElement) => void;
+  onNoAlignment?: (word: string) => void;
   className?: string;
   lang: string;
 }
@@ -50,6 +51,7 @@ export default function AlignedText({
   selection,
   onSelect,
   onWordLookup,
+  onNoAlignment,
   className = '',
   lang,
 }: Props) {
@@ -67,6 +69,12 @@ export default function AlignedText({
 
   function toggle(index: number, token: string, anchor: HTMLElement) {
     const targets = links[index] ?? [];
+    if (side === 'zh' && !targets.length) {
+      // 中文词没有建立可靠对应时，不硬连到英文，只给一次轻提示。
+      onNoAlignment?.(token);
+      onSelect(null);
+      return;
+    }
     const same = activeHere && selection?.side === side && selection.index === index;
     const action = resolveAlignedWordAction(targets, canLookup, same);
     if (action.kind === 'lookup') {
@@ -121,7 +129,7 @@ export default function AlignedText({
     const gap = text.slice(cursor, at);
     cursor = at + token.length;
     const targets = links[index] ?? [];
-    const interactive = clickable[index] && (targets.length > 0 || canLookup);
+    const interactive = clickable[index];
     if (!interactive) {
       return <Fragment key={`${side}-${index}`}>{gap}{token}</Fragment>;
     }
@@ -133,12 +141,12 @@ export default function AlignedText({
       ? side === 'zh'
         ? `查看“${token}”在英文译文中的对应词`
         : `查看“${token}”在中文原文中的对应词`
-      : `查词：${token}`;
-    // 只有建立了词级对应的词才常驻虚线下划线；英文可查词但无对应的词
-    // 只在悬停时提示可点，避免把“能查词”误读成“有对应”。
-    const affordance = targets.length
-      ? 'underline decoration-dotted decoration-white/30 decoration-1 underline-offset-[3px]'
-      : 'hover:underline hover:decoration-dotted hover:decoration-white/25 hover:underline-offset-[3px]';
+      : side === 'zh'
+        ? `“${token}”暂无逐词对应`
+        : `查词：${token}`;
+    // 不再用虚线下划线标记对应关系：有对应词时靠点按后的另一侧高亮，
+    // 悬停只给一个很轻的背景色，避免正文被下划线切碎。
+    const affordance = targets.length ? 'hover:bg-white/10' : 'hover:bg-white/[0.07]';
     return (
       <Fragment key={`${side}-${index}`}>
         {gap}
@@ -150,12 +158,12 @@ export default function AlignedText({
           data-align-index={index}
           aria-pressed={targets.length ? selected : undefined}
           aria-label={label}
-          title={targets.length ? '点按只高亮另一侧对应的词' : '点按查词'}
-          className={`cursor-pointer rounded-[3px] box-decoration-clone ${affordance} transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300 ${
+          title={targets.length ? '点按只高亮另一侧对应的词' : side === 'zh' ? '暂无可靠的逐词对应' : '点按查词'}
+          className={`cursor-pointer rounded-[3px] box-decoration-clone ${affordance} transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300 ${
             selected
-              ? 'bg-violet-400/30 text-white ring-1 ring-inset ring-violet-300/40 decoration-violet-300'
+              ? 'bg-violet-400/30 text-white ring-1 ring-inset ring-violet-300/40'
               : counterpart
-                ? 'bg-amber-300/25 text-amber-50 ring-1 ring-inset ring-amber-200/35 decoration-amber-200'
+                ? 'bg-amber-300/25 text-amber-50 ring-1 ring-inset ring-amber-200/35'
                 : ''
           }`}
           onPointerDown={(event: PointerEvent<HTMLSpanElement>) => {
