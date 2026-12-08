@@ -7377,6 +7377,82 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 32,
         "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 1,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 16,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 19,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 21,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 22,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 27,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 28,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 29,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 31,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 33,
+        "sourceOrigin": "https://vod1.maowushi.com"
       }
     ]
   },
