@@ -1,14 +1,28 @@
 import { lseEconomicsPhdRounds } from '@/data/lse-economics-phd-rounds';
-import { listAdminMastersRounds, saveMastersRound } from '@/lib/masters/service';
+import { listAdminMastersRounds, unpublishMastersRound } from '@/lib/masters/service';
+import { listAdminPhdRounds, savePhdRound } from '@/lib/phd/service';
 
-/** 发布或校正 LSE MRes/PhD Economics 的 2027/28 申请节点。 */
+const ROUND_ID = 'lse-mresphd-econ-2027-final';
+
+/**
+ * 发布 LSE MRes/PhD Economics 的 2027/28 申请节点。
+ *
+ * 早期版本误把这条博士节点写进 masters_rounds，导致硕士目录出现
+ * “MRes/PhD Economics”卡片。这里先撤回错表里的同 ID 节点，再写入 phd_rounds。
+ */
 async function main() {
-  const existing = new Map((await listAdminMastersRounds(2027)).map(round => [round.id, round]));
+  const misplaced = (await listAdminMastersRounds(2027)).find(round => round.id === ROUND_ID);
+  if (misplaced?.status === 'published') {
+    const removed = await unpublishMastersRound(misplaced.id, misplaced.updatedAt);
+    console.log(`${removed ? 'unpublished' : 'skipped'} misplaced masters round ${misplaced.id}`);
+  }
+
+  const existing = new Map((await listAdminPhdRounds(2027)).map(round => [round.id, round]));
   let published = 0;
   let updated = 0;
   for (const round of lseEconomicsPhdRounds) {
     const current = round.id ? existing.get(round.id) : undefined;
-    const saved = await saveMastersRound({ ...round, expectedUpdatedAt: current?.updatedAt });
+    const saved = await savePhdRound({ ...round, expectedUpdatedAt: current?.updatedAt });
     if (saved) {
       if (current) updated += 1;
       else published += 1;
