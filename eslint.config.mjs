@@ -27,6 +27,8 @@ const eslintConfig = defineConfig([
     ".next.bak-*",
     ".next.bak-*/**",
     ".local-workspace/**",
+    // Capacitor 原生工程（移动端外壳），独立 npm 工程，不参与站点 lint
+    "mobile/**",
     // 站内集成的第三方应用源码（vendored），不参与本项目 lint
     "src/apps/**",
     "src/lib/apps/**",

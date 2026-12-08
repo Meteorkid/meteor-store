@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>暂时离线 · Meteor 学习</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100dvh; display: grid; place-items: center;
+    padding: calc(env(safe-area-inset-top) + 24px) 24px calc(env(safe-area-inset-bottom) + 24px);
+    background: radial-gradient(circle at 20% 0%, #231a3d 0%, #000 55%);
+    color: #fff; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  main { width: 100%; max-width: 22rem; text-align: center; }
+  .mark { font-size: 11px; letter-spacing: .28em; color: rgba(255,255,255,.45); }
+  h1 { margin: 18px 0 10px; font-size: 24px; line-height: 1.25; letter-spacing: -.02em; }
+  p { margin: 0 0 22px; font-size: 14px; line-height: 1.7; color: rgba(255,255,255,.6); }
+  button {
+    width: 100%; min-height: 48px; border-radius: 14px; border: 1px solid rgba(255,255,255,.16);
+    background: rgba(255,255,255,.06); color: #fff; font-size: 15px; font-weight: 600;
+  }
+  button:active { background: rgba(255,255,255,.12); }
+  small { display: block; margin-top: 18px; font-size: 12px; line-height: 1.6; color: rgba(255,255,255,.38); }
+</style>
+</head>
+<body>
+<main>
+  <p class="mark">METEOR · LEARN</p>
+  <h1>现在没有网络</h1>
+  <p>你之前打开过的页面还能离线查看。回到应用里试着往回翻，或者等网络恢复再刷新。</p>
+  <button type="button" onclick="location.reload()">重新加载</button>
+  <small>学习进度会在联网后自动同步，离线期间不会丢。</small>
+</main>
+</body>
+</html>

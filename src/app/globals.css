@@ -1734,3 +1734,31 @@ html[data-focus-mode="on"] .celestial-twinkle {
     border-radius: inherit;
   }
 }
+
+/* ==========================================================================
+ * 手机外壳（Android APK）
+ *
+ * 壳由 Capacitor 承载线上页面，`html[data-app-shell="on"]` 由首帧前的引导脚本写入。
+ * 这里只做三件事：收起站点级页头页脚、给固定底栏留出安全区、让桌面的浮层避开底栏。
+ * 普通浏览器访问永远不会带上这个属性，站点样式不受影响。
+ * ========================================================================== */
+html[data-app-shell="on"] [data-site-header],
+html[data-app-shell="on"] [data-site-footer] {
+  display: none !important;
+}
+
+html[data-app-shell="on"] body {
+  /* 全面屏：顶部状态栏、底部手势条都要让开 */
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: calc(env(safe-area-inset-bottom) + 3.5rem);
+}
+
+/* 底栏是 fixed 的，最后一个卡片不能被盖住；页面自己的 padding 不够时这里兜一层。 */
+html[data-app-shell="on"] main {
+  padding-bottom: 1.5rem;
+}
+
+/* 专注模式的退出浮层原来贴左下角，壳里抬到底栏之上。 */
+html[data-app-shell="on"] .learning-focus-control[data-active="true"] {
+  bottom: calc(env(safe-area-inset-bottom) + 4.25rem) !important;
+}

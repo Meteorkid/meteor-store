@@ -1,0 +1,23 @@
+{
+  "name": "meteor-learn-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Meteor 学习区 Android 外壳",
+  "scripts": {
+    "sync": "cap sync android",
+    "open": "cap open android",
+    "assets": "capacitor-assets generate --android --iconBackgroundColor '#050308' --iconBackgroundColorDark '#050308' --splashBackgroundColor '#000000' --splashBackgroundColorDark '#000000'",
+    "build:apk": "cp ../public/app-offline.html www/app-offline.html && cd android && ./gradlew assembleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/app": "^7.1.2",
+    "@capacitor/core": "^7.6.11",
+    "@capacitor/splash-screen": "^7.0.5",
+    "@capacitor/status-bar": "^7.0.6"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.6.11"
+  }
+}

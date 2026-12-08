@@ -1,0 +1,16 @@
+node_modules/
+.DS_Store
+
+# Capacitor 同步产物：由 `npx cap sync android` 从 www/ 与配置生成
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+www/app-offline.html
+
+# Gradle / Android 构建输出
+.gradle/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/capacitor-cordova-android-plugins/build/

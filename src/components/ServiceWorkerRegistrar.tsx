@@ -31,6 +31,10 @@ export default function ServiceWorkerRegistrar() {
 
     if (process.env.NODE_ENV !== 'production') return;
 
+    // 壳里注册的是 /app-sw.js（带离线缓存），两者作用域都是 /，后注册的会把前一个顶掉。
+    // 壳模式优先，这里直接让路。
+    if (document.documentElement.getAttribute('data-app-shell') === 'on') return;
+
     // 等 load 之后再注册：SW 的 install 会去抓预缓存资源，
     // 放在首屏加载期间做等于跟真正要紧的资源抢带宽。
     const register = () => {

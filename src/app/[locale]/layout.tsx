@@ -8,12 +8,14 @@ import { getMessages, setRequestLocale, getTranslations } from "next-intl/server
 import { routing, type Locale } from "@/i18n/routing";
 import ScrollAnimateInit from "@/components/ScrollAnimateInit";
 import ServiceWorkerRegistrar from "@/components/ServiceWorkerRegistrar";
+import AppShell from "@/components/app/AppShell";
 import ExperienceAwareChrome from "@/components/ExperienceAwareChrome";
 import { AuthProvider } from "@/components/AuthProvider";
 import { HelpPanelProvider } from "@/components/help/HelpPanelContext";
 import { SITE_URL } from "@/lib/constants";
 import { buildAlternateUrls } from "@/lib/seo";
 import { buildFocusModeBootstrapScript } from "@/lib/learning-focus";
+import { buildAppShellBootstrapScript } from "@/lib/app-shell";
 import RouteAlternateLinks from "@/components/RouteAlternateLinks";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { getInitialSiteTheme } from "@/lib/site-theme-server";
@@ -242,6 +244,13 @@ export default async function LocaleLayout({
             __html: buildFocusModeBootstrapScript(),
           }}
         />
+        {/* 手机壳模式同样要在首帧前落到 <html> 上，否则会先闪一下桌面版页头。 */}
+        <script
+          nonce={nonce}
+          dangerouslySetInnerHTML={{
+            __html: buildAppShellBootstrapScript(),
+          }}
+        />
         {/* JSON-LD 结构化数据 - 数据为硬编码静态内容，安全 */}
         <script
           type="application/ld+json"
@@ -266,6 +275,7 @@ export default async function LocaleLayout({
             <ThemeProvider initialTheme={initialTheme}>
               <HelpPanelProvider>
                 <ServiceWorkerRegistrar />
+                <AppShell />
                 <ExperienceAwareChrome>{children}</ExperienceAwareChrome>
               </HelpPanelProvider>
             </ThemeProvider>
