@@ -21,6 +21,10 @@ const now = new Date().toISOString();
  * 已改名或合并的旧 programmeKey。seed 只 upsert，不会自动清理这些键；
  * 保留显式清单，避免改名后 DB 里留一条旧项目被页面再次展示。
  */
+const RETIRED_SUPERVISOR_IDS = [
+  'oxford-mphil-econ-ian-jewitt', // 荣誉高级研究员，不作为可招收 MPhil 的导师展示
+];
+
 const RETIRED_PROGRAMME_KEYS = [
   'p_uk_1vrgrhz', // Cambridge MPhil Computer Science（research 旧键）
   'p_uk_1wv758p', // Cambridge MPhil Advanced Computer Science（误按 taught 生成的键）
@@ -80,6 +84,9 @@ async function main() {
 
   await db.delete(admissionsProgrammes).where(eq(admissionsProgrammes.isDemo, true));
   await db.delete(admissionsSupervisors).where(eq(admissionsSupervisors.isDemo, true));
+  if (RETIRED_SUPERVISOR_IDS.length) {
+    await db.delete(admissionsSupervisors).where(inArray(admissionsSupervisors.id, RETIRED_SUPERVISOR_IDS));
+  }
   if (RETIRED_PROGRAMME_KEYS.length) {
     await db.delete(admissionsProgrammes).where(inArray(admissionsProgrammes.key, RETIRED_PROGRAMME_KEYS));
   }
