@@ -58,8 +58,10 @@ export interface TranslatedItem {
 }
 
 /**
- * 自动同步没有用户浏览器，拿不到 BYOK 配置，因此默认不做翻译。
- * 保留这个函数是为了让同步流程显式跳过，而不是留下一段会读站点 Key 的旧代码。
+ * 只有调用方显式传入配置时才翻译。
+ *
+ * 自动同步由 `sync.ts` 通过 `pathfinder/site-ai.ts` 提供站点配置；
+ * 这个模块本身不读环境变量，也不把站点 Key 暴露给用户请求。
  */
 export function isTranslationEnabled(ai?: WordLookupAiConfig | null): boolean {
   return Boolean(ai);

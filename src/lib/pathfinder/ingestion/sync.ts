@@ -8,6 +8,7 @@ import { articleSummaryUrl, fetchArticleSummary } from './article-summary';
 import { parseGreenhouseBoardIds, parsePathfinderSource } from './parse';
 import { PATHFINDER_SYNC_SOURCE_MAP, PATHFINDER_SYNC_SOURCES } from './sources';
 import { isTranslationEnabled, needsTranslation, translateAll } from '../translate';
+import { pathfinderTranslationSiteAiConfig } from '../site-ai';
 import { PATHFINDER_DIRECTIONS, type PathfinderDirection } from '../catalog-types';
 import type {
   IngestedPathfinderItem,
@@ -263,7 +264,8 @@ async function applyArticleSummaries(
 }
 
 async function applyChineseText(items: readonly IngestedPathfinderItem[]): Promise<void> {
-  if (!isTranslationEnabled() || items.length === 0) return;
+  const siteAi = pathfinderTranslationSiteAiConfig() ?? undefined;
+  if (!isTranslationEnabled(siteAi) || items.length === 0) return;
 
   // 来源偶尔本来就给中文，重复翻译既费钱又可能把已经通顺的原文改坏
   const pending = items.filter((item) => (
@@ -275,7 +277,7 @@ async function applyChineseText(items: readonly IngestedPathfinderItem[]): Promi
     id: item.externalId,
     titleEn: item.titleEn ?? '',
     summaryEn: item.summaryEn ?? '',
-  })));
+  })), siteAi);
 
   for (const item of pending) {
     const zh = translated.get(item.externalId);

@@ -25,12 +25,18 @@ describe('全站 AI 生成默认不读取站长 Key', () => {
     expect(source(file)).not.toContain('process.env.DEEPSEEK_API_KEY');
   });
 
-  it('每日英语自动更新是唯一例外，且只由 site-ai 读取站点 Key', () => {
-    const site = source('src/lib/daily/site-ai.ts');
-    expect(site).toContain('DAILY_ENGLISH_API_KEY');
-    expect(site).toContain('DEEPSEEK_API_KEY');
-    expect(site).toContain('process.env');
+  it('只有两个内部定时任务例外，且各自只由 site-ai 读取站点 Key', () => {
+    const daily = source('src/lib/daily/site-ai.ts');
+    expect(daily).toContain('DAILY_ENGLISH_API_KEY');
+    expect(daily).toContain('DEEPSEEK_API_KEY');
+    expect(daily).toContain('process.env');
     expect(source('src/app/api/cron/daily/route.ts')).toContain('dailyEnglishSiteAiConfig');
+
+    const translation = source('src/lib/pathfinder/site-ai.ts');
+    expect(translation).toContain('PATHFINDER_TRANSLATE_API_KEY');
+    expect(translation).toContain('DEEPSEEK_API_KEY');
+    expect(translation).toContain('process.env');
+    expect(source('src/lib/pathfinder/ingestion/sync.ts')).toContain('pathfinderTranslationSiteAiConfig');
   });
 
   it('后台生成接口都要求请求级 ai 配置', () => {
