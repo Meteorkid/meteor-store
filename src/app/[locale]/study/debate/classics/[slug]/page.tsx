@@ -9,6 +9,7 @@ import { classicReadingMinutes } from '@/lib/debate-classics/types';
 import { SITE_URL } from '@/lib/constants';
 import { safeJsonLd } from '@/lib/seo';
 import { buildBreadcrumbSchema } from '@/lib/structured-data';
+import { loadClassicAlignment } from '@/data/debate-alignments';
 
 export const dynamic = 'force-dynamic';
 
@@ -44,6 +45,7 @@ export default async function ClassicDebatePage({ params }: { params: Promise<{ 
   if (!entry) notFound();
 
   const { previous, next } = classicNeighbors(slug);
+  const alignment = await loadClassicAlignment(entry.slug);
   const pageUrl = `${SITE_URL}/${typedLocale}/study/debate/classics/${entry.slug}`;
   const homeLabel = typedLocale === 'en' ? 'Home' : '首页';
   const workbenchLabel = typedLocale === 'en' ? 'Workbench' : '学习工作台';
@@ -120,7 +122,7 @@ export default async function ClassicDebatePage({ params }: { params: Promise<{ 
       </header>
 
       <div className="mt-7">
-        <ClassicDebateReader locale={typedLocale} stages={entry.stages} />
+        <ClassicDebateReader locale={typedLocale} stages={entry.stages} alignment={alignment} />
       </div>
 
       <section className="mt-12 border-t border-white/10 pt-8" aria-labelledby="classic-clashes">

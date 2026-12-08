@@ -1,0 +1,248 @@
+#!/usr/bin/env python3
+"""生成辩论双语逐词对齐数据。
+
+用法：
+    pnpm exec tsx scripts/export-debate-alignment-source.ts
+    python3 scripts/build-debate-alignments.py
+
+英文词典默认读取完整 ECDICT（MIT）：
+    curl -L https://raw.githubusercontent.com/skywind3000/ECDICT/master/ecdict.csv -o /tmp/ecdict.csv
+也可用 ECDICT_CSV=/path/to/ecdict.csv 指定；缺失时退回仓库内置 20k 词典。
+
+中文分词用 jieba。生成结果是逐词下标，不复制正文——正文仍以页面数据为准，
+这里只负责告诉阅读器“哪几个词可以互相对应”。
+"""
+import csv
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+import jieba
+
+ROOT = Path(__file__).resolve().parent.parent
+SOURCE = ROOT / '.cache' / 'debate-alignment-source.json'
+OUT = ROOT / 'src' / 'data' / 'debate-alignments'
+ECDICT_CSV = os.environ.get('ECDICT_CSV', '/tmp/ecdict.csv')
+BUILTIN_DICT = ROOT / 'src' / 'data' / 'dictionary' / 'ecdict-20k.json'
+
+EN_RE = re.compile(r"[A-Za-z]+(?:['’‐‑-][A-Za-z]+)*")
+ZH_RE = re.compile(r'[\u4e00-\u9fff]')
+EN_STOP = set(
+    'the a an of to and or but in on at for with is are was were be been being '
+    'it this that these those i you he she we they me him her us them my your '
+    'his its our their as by from not no do does did so if then than there here'
+    .split()
+)
+ZH_STOP = set(
+    '的 了 是 在 我 你 他 她 它 我们 你们 他们 这 那 就 也 都 很 和 与 及 或 而 但 '
+    '被 把 给 对 从 到 有 会 能 要 不 一个 一种 这个 那个 自己 什么 怎么 为什么 '
+    '因为 所以 如果 虽然 已经 还是 就是 只是 不是'
+    .split()
+)
+
+
+def normalize(word: str) -> str:
+    return (word.strip().replace('’', "'").replace('‐', '-').replace('‑', '-').lower())
+
+
+def parse_senses(text: str) -> list[str]:
+    if not text:
+        return []
+    senses: list[str] = []
+    for line in text.replace('\\n', '\n').split('\n'):
+        line = re.sub(r'^\[.*?]\s*', '', line.strip())
+        line = re.sub(r'^[a-z]+\.\s*', '', line, flags=re.I)
+        for part in re.split(r'[；;，,、/]', line):
+            part = re.sub(r'[（(].*?[)）]', '', part).strip()
+            if 1 <= len(part) <= 8 and re.fullmatch(r'[\u4e00-\u9fff]+', part) and part not in senses:
+                senses.append(part)
+    return senses[:12]
+
+
+def build_dictionary() -> dict[str, list[str]]:
+    by_word: dict[str, list[str]] = {}
+    forms: dict[str, str] = {}
+
+    if Path(ECDICT_CSV).exists():
+        csv.field_size_limit(10_000_000)
+        with open(ECDICT_CSV, encoding='utf-8') as handle:
+            for row in csv.DictReader(handle):
+                word = normalize(row.get('word') or '')
+                if not word or not re.fullmatch(r"[a-z]+(?:['-][a-z]+)*", word):
+                    continue
+                senses = parse_senses(row.get('translation') or '')
+                if not senses:
+                    continue
+                by_word.setdefault(word, senses)
+                for item in (row.get('exchange') or '').split('/'):
+                    if ':' not in item:
+                        continue
+                    form = normalize(item.split(':', 1)[1])
+                    if re.fullmatch(r"[a-z]+(?:['-][a-z]+)*", form):
+                        forms.setdefault(form, word)
+        print(f'词典：ECDICT {ECDICT_CSV}，{len(by_word)} 个词')
+    else:
+        rows = json.loads(BUILTIN_DICT.read_text())['entries']
+        for row in rows:
+            word = normalize(row[0])
+            if not word:
+                continue
+            senses = parse_senses(row[3]) + parse_senses(row[4])
+            if senses:
+                by_word.setdefault(word, senses[:12])
+            for form in row[7]:
+                normalized = normalize(form)
+                if normalized:
+                    forms.setdefault(normalized, word)
+            lemma = normalize(row[8] or '')
+            if lemma:
+                forms.setdefault(lemma, word)
+        print(f'词典：内置 20k，{len(by_word)} 个词（建议设置 ECDICT_CSV 使用完整词典）')
+
+    for form, lemma in forms.items():
+        if form not in by_word and lemma in by_word:
+            by_word[form] = by_word[lemma]
+    return by_word
+
+
+def tokenize_zh(text: str) -> list[tuple[str, bool]]:
+    tokens: list[tuple[str, bool]] = []
+    cursor = 0
+    for word, start, end in jieba.tokenize(text):
+        if start > cursor:
+            tokens.append((text[cursor:start], False))
+        is_word = bool(ZH_RE.search(word)) and word not in ZH_STOP
+        tokens.append((word, is_word))
+        cursor = end
+    if cursor < len(text):
+        tokens.append((text[cursor:], False))
+    return tokens
+
+
+def tokenize_en(text: str) -> list[tuple[str, bool]]:
+    tokens: list[tuple[str, bool]] = []
+    cursor = 0
+    for match in EN_RE.finditer(text):
+        start, end = match.start(), match.end()
+        if start > cursor:
+            tokens.append((text[cursor:start], False))
+        word = match.group(0)
+        touches_number = (start > 0 and text[start - 1].isdigit()) or (end < len(text) and text[end].isdigit())
+        tokens.append((word, not touches_number and len(word) <= 64 and normalize(word) not in EN_STOP))
+        cursor = end
+    if cursor < len(text):
+        tokens.append((text[cursor:], False))
+    return tokens
+
+
+def pair_repeated_occurrences(zh, en, zl, el) -> None:
+    """同一段里重复出现的同一个词，按出现顺序一一配对。
+
+    词典匹配会把“知识分子”的两个中文出现同时连到两个英文 intellectuals，
+    导致点第一个词时两处都亮。这里把同一中文词与同一英文词的候选按位置
+    排序后 zip，只保留第 1 对第 1、第 2 对第 2，宁可少连也不交叉误连。
+    """
+    groups: dict[tuple[str, str], tuple[set[int], set[int]]] = {}
+    for en_index, zh_links in enumerate(el):
+        en_key = normalize(en[en_index][0])
+        for zh_index in zh_links:
+            key = (en_key, zh[zh_index][0])
+            ens, zhs = groups.setdefault(key, (set(), set()))
+            ens.add(en_index)
+            zhs.add(zh_index)
+
+    zl[:] = [[] for _ in zl]
+    el[:] = [[] for _ in el]
+    for (_, _), (ens, zhs) in groups.items():
+        for en_index, zh_index in zip(sorted(ens), sorted(zhs)):
+            zl[zh_index].append(en_index)
+            el[en_index].append(zh_index)
+
+
+def align(paragraph: dict, dictionary: dict[str, list[str]]) -> dict:
+    zh_text, en_text = paragraph['zh'], paragraph['en']
+    zh = tokenize_zh(zh_text)
+    en = tokenize_en(en_text)
+    zl: list[list[int]] = [[] for _ in zh]
+    el: list[list[int]] = [[] for _ in en]
+
+    zh_index: dict[str, list[int]] = defaultdict(list)
+    for index, (token, is_word) in enumerate(zh):
+        if is_word and len(token) >= 2:
+            zh_index[token].append(index)
+
+    for en_index, (token, is_word) in enumerate(en):
+        if not is_word:
+            continue
+        senses = dictionary.get(normalize(token))
+        if not senses:
+            continue
+        for sense in senses:
+            for zh_index_value in zh_index.get(sense, []):
+                if len(el[en_index]) >= 8 or len(zl[zh_index_value]) >= 8:
+                    continue
+                if en_index not in zl[zh_index_value]:
+                    zl[zh_index_value].append(en_index)
+                if zh_index_value not in el[en_index]:
+                    el[en_index].append(zh_index_value)
+
+    pair_repeated_occurrences(zh, en, zl, el)
+
+    # 可点标记：中文只在有对应词时可点；英文实词可点，用于查词或对照。
+    zc = [1 if (is_word and zl[index]) else 0 for index, (_, is_word) in enumerate(zh)]
+    ec = [1 if is_word else 0 for _, is_word in enumerate(en)]
+
+    assert ''.join(token for token, _ in zh) == zh_text
+    assert ''.join(token for token, _ in en) == en_text
+    assert len(zh) == len(zc) == len(zl)
+    assert len(en) == len(ec) == len(el)
+    assert all(0 <= i < len(en) for links in zl for i in links)
+    assert all(0 <= i < len(zh) for links in el for i in links)
+
+    return {'z': [t for t, _ in zh], 'zc': zc, 'e': [t for t, _ in en], 'ec': ec, 'zl': zl, 'el': el}
+
+
+def write_group(name: str, entries: list[dict], dictionary: dict[str, list[str]]) -> tuple[int, int, int]:
+    target = OUT / name
+    if target.exists():
+        shutil.rmtree(target)
+    target.mkdir(parents=True, exist_ok=True)
+
+    total_paragraphs = 0
+    total_words = 0
+    total_linked = 0
+    for entry in entries:
+        paragraphs = []
+        for paragraph in entry['paragraphs']:
+            aligned = align(paragraph, dictionary)
+            paragraphs.append(aligned)
+            total_paragraphs += 1
+            total_words += sum(aligned['ec'])
+            total_linked += sum(1 for links in aligned['zl'] if links)
+        path = target / f"{entry['slug']}.json"
+        path.write_text(json.dumps({'v': 1, 'p': paragraphs}, ensure_ascii=False, separators=(',', ':')))
+    print(f'{name}: {len(entries)} 篇 / {total_paragraphs} 段 / 英文实词 {total_words} / 有对应 {total_linked} '
+          f'({total_linked / max(total_words, 1) * 100:.1f}%)')
+    return len(entries), total_paragraphs, total_linked
+
+
+def main() -> None:
+    if not SOURCE.exists():
+        subprocess.run(['pnpm', 'exec', 'tsx', 'scripts/export-debate-alignment-source.ts'], cwd=ROOT, check=True)
+    source = json.loads(SOURCE.read_text())
+    dictionary = build_dictionary()
+    OUT.mkdir(parents=True, exist_ok=True)
+    write_group('transcripts', source['transcripts'], dictionary)
+    write_group('classics', source['classics'], dictionary)
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except KeyboardInterrupt:
+        sys.exit(130)

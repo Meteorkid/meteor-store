@@ -9,6 +9,7 @@ import ClassicDebateReader from '@/components/debate-classics/ClassicDebateReade
 import DebateStudyNotes from '@/components/debate-transcripts/DebateStudyNotes';
 import DebateGoldenLines from '@/components/debate-transcripts/DebateGoldenLines';
 import { debateQuotes } from '@/data/debate-transcripts/quotes';
+import { loadDebateAlignment } from '@/data/debate-alignments';
 import { SITE_URL } from '@/lib/constants';
 import { safeJsonLd } from '@/lib/seo';
 import { buildBreadcrumbSchema } from '@/lib/structured-data';
@@ -57,6 +58,7 @@ export default async function DebateTranscriptPage({ params }: { params: Promise
   const { previous, next } = debateNeighbors(slug);
   const takeaways = typedLocale === 'en' ? entry.takeawaysEn : entry.takeaways;
   const hasStages = Boolean(entry.stages?.length);
+  const alignment = await loadDebateAlignment(entry.slug);
 
   const pageUrl = `${SITE_URL}/${typedLocale}/study/debate/${entry.slug}`;
   const homeLabel = typedLocale === 'en' ? 'Home' : '首页';
@@ -166,9 +168,9 @@ export default async function DebateTranscriptPage({ params }: { params: Promise
 
       <div className="mt-6">
         {hasStages && entry.stages ? (
-          <ClassicDebateReader locale={typedLocale} stages={entry.stages} />
+          <ClassicDebateReader locale={typedLocale} stages={entry.stages} alignment={alignment} />
         ) : (
-          <DebateReader locale={typedLocale} slug={entry.slug} segments={entry.segments} videoUrl={entry.videoUrl} showTime={hasStages} />
+          <DebateReader locale={typedLocale} slug={entry.slug} segments={entry.segments} videoUrl={entry.videoUrl} showTime={hasStages} alignment={alignment} />
         )}
       </div>
 
