@@ -1758,7 +1758,9 @@ html[data-app-shell="on"] main {
   padding-bottom: 1.5rem;
 }
 
-/* 专注模式的退出浮层原来贴左下角，壳里抬到底栏之上。 */
-html[data-app-shell="on"] .learning-focus-control[data-active="true"] {
+/* 专注模式浮层与「返回顶部」原来贴左下/右下角，壳里一律抬到底栏之上；
+ * 未进入专注时那颗「专注模式」胶囊同样会压住底栏左侧，所以不能只抬激活态。 */
+html[data-app-shell="on"] .learning-focus-control,
+html[data-app-shell="on"] [data-back-to-top] {
   bottom: calc(env(safe-area-inset-bottom) + 4.25rem) !important;
 }

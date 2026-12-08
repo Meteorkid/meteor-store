@@ -36,6 +36,7 @@ export default function BackToTop() {
     <button
       onClick={scrollToTop}
       aria-label={t('ariaLabel')}
+      data-back-to-top
       className={`glass fixed bottom-8 right-8 w-12 h-12 rounded-full !bg-[var(--site-back-to-top)] text-white flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 ${
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10 pointer-events-none'
       }`}

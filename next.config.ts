@@ -102,7 +102,7 @@ const nextConfig: NextConfig = {
       // 这几个文件的路径是固定的（被 sw.js 和 offline.html 互相硬编码引用），
       // 没法像 _next/static 那样靠内容 hash 做长缓存，只能每次重验证。
       {
-        source: "/(sw.js|offline.html|meteor-runner.js|manifest.webmanifest)",
+        source: "/(sw.js|app-sw.js|offline.html|app-offline.html|meteor-runner.js|manifest.webmanifest)",
         headers: [
           { key: "Cache-Control", value: "public, max-age=0, must-revalidate" },
         ],
