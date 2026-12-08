@@ -8,8 +8,8 @@ import {
 
 describe('verified admissions content', () => {
   it('keeps verified programme and supervisor coverage explicit', () => {
-    expect(verifiedAdmissionsProgrammes).toHaveLength(117);
-    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(107);
+    expect(verifiedAdmissionsProgrammes).toHaveLength(122);
+    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(112);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(10);
     expect(verifiedAdmissionsSupervisors).toHaveLength(95);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(24);
@@ -28,6 +28,18 @@ describe('verified admissions content', () => {
       expect(ucl.officialUrl).toContain('/study/prospective-students/graduate/courses/');
       expect(ucl.verifiedOn).toBe('2026-12-08');
     }
+    for (const key of ['p_uk_ad63em', 'p_uk_mru4uy', 'p_uk_s5rx18', 'p_uk_1vjc04y', 'p_uk_mstrqd']) {
+      const g5 = verifiedAdmissionsProgrammes.find(item => item.key === key)!;
+      expect(g5.verifiedOn).toBe('2026-12-08');
+      expect(g5.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(6);
+    }
+    const imperialEconomics = verifiedAdmissionsProgrammes.find(item => item.key === 'p_uk_mstrqd')!;
+    expect(imperialEconomics.programme).toBe('MSc Economics & Strategy for Business');
+    expect(imperialEconomics.tuitionText).toContain('£48,000');
+    expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_uk_ad63em' && item.studyMode === '全日制 2 年')).toBe(true);
+    expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_uk_mru4uy' && item.studyMode === '全日制 9 个月')).toBe(true);
+    expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_uk_s5rx18' && item.tuitionText.includes('43,100'))).toBe(true);
+    expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_uk_1vjc04y' && item.tuitionText.includes('40,800'))).toBe(true);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_macau_12hgo44')).toBe(true);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_macau_5ucevk')).toBe(true);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_singapore_1guuftl')).toBe(true);

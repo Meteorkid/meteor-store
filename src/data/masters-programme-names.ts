@@ -8,6 +8,8 @@
 const EXACT: Record<string, string> = {
   'Master of Business Administration': '工商管理硕士（MBA）',
   'Master of Economics': '经济学硕士',
+  'MSc Economics': '经济学硕士',
+  'MSc Economics & Strategy for Business': '经济学与商业战略硕士',
   'Master of Laws': '法学硕士（LLM）',
   'Master of Finance': '金融硕士',
   'MSc Finance': '金融硕士',
