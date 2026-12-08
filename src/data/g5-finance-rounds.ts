@@ -13,6 +13,8 @@ type RoundSeed = {
   deadlineOn: string | null;
   deadlineAt?: string;
   deadlineStatus?: 'confirmed' | 'unannounced';
+  openingState?: 'unknown' | 'scheduled' | 'open' | 'closed';
+  openingNote?: string;
   deadlineText: string;
   rolling: boolean;
   mayCloseEarly: boolean;
@@ -28,6 +30,8 @@ const rows: RoundSeed[] = [
     studyMode: '全日制 1 年',
     roundName: '最终截止',
     applicantGroup: '2027 年 9 月入学申请者',
+    openingState: 'open',
+    openingNote: '剑桥 Judge Business School 官方 apply 页明确 2027 entry 申请当前开放。',
     deadlineOn: '2027-05-31',
     deadlineText: '2027-05-31（官网仅列日期，英国时间）',
     rolling: true,
@@ -43,6 +47,8 @@ const rows: RoundSeed[] = [
     studyMode: '全日制 1 年',
     roundName: '第 1 轮',
     applicantGroup: '2027 年 8 月入学申请者',
+    openingState: 'open',
+    openingNote: '帝国理工商学院官方 admissions 页明确 MSc Finance 2027 intake 申请已开放。',
     deadlineOn: '2026-09-29',
     deadlineAt: '2026-09-29T23:59:00+01:00',
     deadlineText: '2026-09-29 23:59 英国时间',
@@ -59,6 +65,8 @@ const rows: RoundSeed[] = [
     studyMode: '全日制 1 年',
     roundName: '第 2 轮',
     applicantGroup: '2027 年 8 月入学申请者',
+    openingState: 'open',
+    openingNote: '帝国理工商学院官方 admissions 页明确 MSc Finance 2027 intake 申请已开放。',
     deadlineOn: '2027-01-06',
     deadlineAt: '2027-01-06T23:59:00+00:00',
     deadlineText: '2027-01-06 23:59 英国时间',
@@ -75,6 +83,8 @@ const rows: RoundSeed[] = [
     studyMode: '全日制 1 年',
     roundName: '第 3 轮',
     applicantGroup: '2027 年 8 月入学申请者',
+    openingState: 'open',
+    openingNote: '帝国理工商学院官方 admissions 页明确 MSc Finance 2027 intake 申请已开放。',
     deadlineOn: '2027-03-10',
     deadlineAt: '2027-03-10T23:59:00+00:00',
     deadlineText: '2027-03-10 23:59 英国时间',
@@ -91,6 +101,8 @@ const rows: RoundSeed[] = [
     studyMode: '全日制 1 年',
     roundName: '第 4 轮',
     applicantGroup: '2027 年 8 月入学申请者',
+    openingState: 'open',
+    openingNote: '帝国理工商学院官方 admissions 页明确 MSc Finance 2027 intake 申请已开放。',
     deadlineOn: '2027-04-28',
     deadlineAt: '2027-04-28T23:59:00+01:00',
     deadlineText: '2027-04-28 23:59 英国时间',
@@ -107,6 +119,8 @@ const rows: RoundSeed[] = [
     studyMode: '全日制 1 年',
     roundName: '滚动录取',
     applicantGroup: '2027/28 入学申请者',
+    openingState: 'open',
+    openingNote: 'LSE 官方项目页 2027/28 Key information 标注 Open。',
     deadlineOn: null,
     deadlineStatus: 'unannounced',
     deadlineText: '官网无固定截止，滚动至满；奖学金截止 2027-04-22',
@@ -167,8 +181,8 @@ export const g5FinanceRounds: MastersRoundInput[] = rows.map(row => ({
     roundName: row.roundName,
     eventType: 'application',
     opensOn: null,
-    openingNote: '官方页面未公布该轮具体开放日，仅列申请截止。',
-    openingState: 'unknown',
+    openingNote: row.openingNote ?? '官方页面未公布该轮具体开放日，仅列申请截止。',
+    openingState: row.openingState ?? 'unknown',
     deadlineStatus: row.deadlineStatus ?? 'confirmed',
     deadlineOn: row.deadlineOn,
     deadlineAt: row.deadlineAt ?? null,

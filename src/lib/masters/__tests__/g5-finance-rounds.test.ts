@@ -39,6 +39,12 @@ describe('G5 finance rounds', () => {
     ).toEqual(['2027-06-25', '2027-08-27']);
   });
 
+  it('marks only officially open programmes as open', () => {
+    for (const id of ['cambridge-mfin-2027-final', 'imperial-mscfin-2027-round-1', 'lse-mscfin-2027-rolling']) {
+      expect(g5FinanceRounds.find(round => round.id === id)?.details.openingState).toBe('open');
+    }
+  });
+
   it('keeps deadline instants consistent with London local dates', () => {
     const imperial = g5FinanceRounds.filter(round => round.id === 'imperial-mscfin-2027-round-1')[0];
     expect(imperial.details.deadlineAt).toBe('2026-09-29T23:59:00+01:00');
