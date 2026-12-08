@@ -20,7 +20,7 @@ describe('site appearance persistence', () => {
     expect(isSiteTheme(null)).toBe(false);
   });
 
-  it.each(['horizon', 'orbit'])('服务端首屏识别已保存的 %s，未知值回退星云主题', async (theme) => {
+  it.each(['horizon', 'orbit'])('服务端首屏识别已保存的 %s，未知值回退行星轨道主题', async (theme) => {
     const get = vi.fn()
       .mockReturnValueOnce({ value: theme })
       .mockReturnValueOnce({ value: 'light' });
@@ -28,7 +28,7 @@ describe('site appearance persistence', () => {
     const { getInitialSiteTheme } = await import('../site-theme-server');
 
     await expect(getInitialSiteTheme()).resolves.toBe(theme);
-    await expect(getInitialSiteTheme()).resolves.toBe('nebula');
+    await expect(getInitialSiteTheme()).resolves.toBe('orbit');
     expect(get).toHaveBeenCalledWith(THEME_COOKIE);
   });
 
@@ -48,15 +48,15 @@ describe('site appearance persistence', () => {
     unsubscribe();
   });
 
-  it('没有游客偏好时回退星云主题，已有游客选择则保留', async () => {
+  it('没有游客偏好时回退行星轨道主题，已有游客选择则保留', async () => {
     const values = new Map<string, string>();
     vi.stubGlobal('window', { localStorage: {
       getItem: (key: string) => values.get(key) ?? null,
       setItem: (key: string, value: string) => values.set(key, value),
     } });
     const { resolveGuestTheme } = await import('../../components/theme/theme-client');
-    expect(resolveGuestTheme()).toBe('nebula');
-    expect(resolveGuestTheme('orbit')).toBe('orbit');
+    expect(resolveGuestTheme()).toBe('orbit');
+    expect(resolveGuestTheme('horizon')).toBe('horizon');
     values.set(GUEST_THEME_KEY, 'classic');
     expect(resolveGuestTheme()).toBe('classic');
     expect(resolveGuestTheme('orbit')).toBe('classic');

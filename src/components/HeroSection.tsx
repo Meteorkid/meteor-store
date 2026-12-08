@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { useReducedMotion } from '@/lib/motion';
+import { DEFAULT_SITE_THEME } from '@/lib/appearance';
 import CelestialText from './home/CelestialText';
 import HomeSky from './home/HomeSky';
 import ClassicHeroSection from './ClassicHeroSection';
@@ -26,7 +27,7 @@ function EntryArrow() {
 
 /** 首屏只拥有自己的星空；统计仍来自服务端真实目录，显示状态不写入账号或缓存。 */
 export default function HeroSection(props: HeroSectionProps) {
-  const theme = useOptionalSiteTheme()?.theme ?? 'nebula';
+  const theme = useOptionalSiteTheme()?.theme ?? DEFAULT_SITE_THEME;
   if (theme === 'orbit') return <OrbitHeroSection products={props.orbitProducts ?? []} />;
   if (theme === 'horizon') return <HorizonHeroSection {...props} />;
   return theme === 'classic' ? <ClassicHeroSection {...props} /> : <NebulaHeroSection {...props} />;

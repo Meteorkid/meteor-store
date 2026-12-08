@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import HeroCanvas from '../HeroCanvas';
+import { DEFAULT_SITE_THEME } from '@/lib/appearance';
 import { useOptionalSiteTheme } from '../theme/ThemeProvider';
 
 /**
@@ -10,7 +11,7 @@ import { useOptionalSiteTheme } from '../theme/ThemeProvider';
  * 经典紫夜由 ClassicHeroSection 自己渲染固定粒子，不能重复挂载。
  */
 export default function HomeBelowHeroParticles() {
-  const theme = useOptionalSiteTheme()?.theme ?? 'nebula';
+  const theme = useOptionalSiteTheme()?.theme ?? DEFAULT_SITE_THEME;
   const [belowHero, setBelowHero] = useState(false);
 
   useEffect(() => {

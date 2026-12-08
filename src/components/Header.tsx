@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
 import { getHeaderNavigation, isHeaderLinkActive } from '@/data/header-navigation';
 import { SHOW_PRICING } from '@/lib/constants';
+import { DEFAULT_SITE_THEME } from '@/lib/appearance';
 import { useSearchShortcut } from '@/lib/use-search-shortcut';
 import { useAuth } from './AuthProvider';
 import UserMenu from './UserMenu';
@@ -64,7 +65,7 @@ export interface HeaderProps {
 }
 
 export default function Header({ variant = 'default' }: HeaderProps = {}) {
-  const siteTheme = useOptionalSiteTheme()?.theme ?? 'nebula';
+  const siteTheme = useOptionalSiteTheme()?.theme ?? DEFAULT_SITE_THEME;
   // 星云主题属于整站外观；variant 只标记首页的语义，不应把其他页面的导航留在旧皮肤。
   const celestial = siteTheme === 'nebula';
   const celestialHome = celestial && variant === 'celestial';

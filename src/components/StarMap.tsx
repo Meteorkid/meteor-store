@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import type { FeedPostSummary } from '@/data/blog-feed';
 import { FOUR_SYMBOLS, MANSION_GROUPS, MANSION_NAMES } from '@/data/celestial';
+import { DEFAULT_SITE_THEME } from '@/lib/appearance';
 import type { Locale } from '@/i18n/routing';
 import { useOptionalSiteTheme } from './theme/ThemeProvider';
 
@@ -33,7 +34,7 @@ interface StarMapProps {
 export default function StarMap({ posts }: StarMapProps) {
   const t = useTranslations('StarMap');
   const locale = useLocale() as Locale;
-  const siteTheme = useOptionalSiteTheme()?.theme ?? 'nebula';
+  const siteTheme = useOptionalSiteTheme()?.theme ?? DEFAULT_SITE_THEME;
   const lineRgb = siteTheme === 'orbit' ? '224 184 111' : siteTheme === 'horizon' ? '255 193 141' : siteTheme === 'nebula' ? '182 216 232' : '167 139 250';
   const lineColor = `rgb(${lineRgb} / ${siteTheme === 'nebula' ? .22 : .2})`;
 

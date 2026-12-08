@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import { useTranslations } from 'next-intl';
 import { usePathname } from '@/i18n/navigation';
 import { createFrameGuard, isLateNight, useReducedMotion } from '@/lib/motion';
+import { DEFAULT_SITE_THEME } from '@/lib/appearance';
 import { showToast } from './EasterEggs';
 import { useOptionalSiteTheme } from './theme/ThemeProvider';
 
@@ -41,7 +42,7 @@ export default function MeteorShower() {
   const pathname = usePathname();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const reducedMotion = useReducedMotion();
-  const siteTheme = useOptionalSiteTheme()?.theme ?? 'nebula';
+  const siteTheme = useOptionalSiteTheme()?.theme ?? DEFAULT_SITE_THEME;
   const t = useTranslations('MeteorShower');
   const tRef = useRef(t);
   const isQuiet = /^(?:\/(?:zh|en))?\/(?:daily|masters)(?:\/|$)/.test(pathname) || /^(?:\/[a-z]{2})?\/(?:admin|login|register|forgot-password|reset-password|verify-email|refund|terms|privacy|eula)/.test(pathname);

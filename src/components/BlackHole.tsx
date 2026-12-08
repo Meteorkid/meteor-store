@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
-import type { SiteTheme } from '@/lib/appearance';
+import { DEFAULT_SITE_THEME, type SiteTheme } from '@/lib/appearance';
 import { useReducedMotion } from '@/lib/motion';
 import { useOptionalSiteTheme } from './theme/ThemeProvider';
 
@@ -379,7 +379,7 @@ function Scene({ palette }: { palette: BlackHolePalette }) {
 
 export default function BlackHole() {
   const reducedMotion = useReducedMotion();
-  const theme = useOptionalSiteTheme()?.theme ?? 'nebula';
+  const theme = useOptionalSiteTheme()?.theme ?? DEFAULT_SITE_THEME;
   const palette = PALETTES[theme];
   const wrapRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);

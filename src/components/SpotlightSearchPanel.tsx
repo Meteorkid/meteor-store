@@ -17,6 +17,7 @@ import {
 } from '@/lib/search-index';
 import type { Locale } from '@/i18n/routing';
 import { SITE_URL } from '@/lib/constants';
+import { DEFAULT_SITE_THEME } from '@/lib/appearance';
 import { useSearchShortcut } from '@/lib/use-search-shortcut';
 import { isFullscreenExperiencePath } from '@/lib/fullscreen-experience';
 import { useOptionalSiteTheme } from './theme/ThemeProvider';
@@ -151,7 +152,7 @@ interface SearchAPIResponse {
 // ── 主组件 ────────────────────────────────────────────
 
 export default function SpotlightSearchPanel({ onClose }: { onClose: (restoreFocus?: boolean) => void }) {
-  const siteTheme = useOptionalSiteTheme()?.theme ?? 'nebula';
+  const siteTheme = useOptionalSiteTheme()?.theme ?? DEFAULT_SITE_THEME;
   const router = useRouter();
   const locale = useLocale() as Locale;
   const t = useTranslations('SpotlightSearch');

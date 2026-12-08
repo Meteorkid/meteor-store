@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { usePathname } from '@/i18n/navigation';
-import type { SiteTheme } from '@/lib/appearance';
+import { DEFAULT_SITE_THEME, type SiteTheme } from '@/lib/appearance';
 import { createFrameGuard, useReducedMotion } from '@/lib/motion';
 import { useOptionalSiteTheme } from './theme/ThemeProvider';
 
@@ -24,7 +24,7 @@ export default function HeroCanvas({ className = '' }: { className?: string }) {
   const pathname = usePathname();
   const ref = useRef<HTMLCanvasElement>(null);
   const reduced = useReducedMotion();
-  const siteTheme = useOptionalSiteTheme()?.theme ?? 'nebula';
+  const siteTheme = useOptionalSiteTheme()?.theme ?? DEFAULT_SITE_THEME;
   const isQuiet = /^(?:\/(?:zh|en))?\/(?:daily|masters)(?:\/|$)/.test(pathname) || /^(?:\/[a-z]{2})?\/(?:admin|login|register|forgot-password|reset-password|verify-email|refund|terms|privacy|eula)/.test(pathname);
 
   useEffect(() => {

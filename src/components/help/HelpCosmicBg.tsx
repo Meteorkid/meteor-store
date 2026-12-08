@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from '@/lib/motion';
+import { DEFAULT_SITE_THEME } from '@/lib/appearance';
 import { useOptionalSiteTheme } from '@/components/theme/ThemeProvider';
 
 /**
@@ -12,7 +13,7 @@ import { useOptionalSiteTheme } from '@/components/theme/ThemeProvider';
 export default function HelpCosmicBg() {
   const ref = useRef<HTMLCanvasElement>(null);
   const reduced = useReducedMotion();
-  const siteTheme = useOptionalSiteTheme()?.theme ?? 'nebula';
+  const siteTheme = useOptionalSiteTheme()?.theme ?? DEFAULT_SITE_THEME;
   const [focusMode, setFocusMode] = useState(false);
 
   useEffect(() => {
