@@ -75,7 +75,9 @@ export default function MastersSchools({ rounds, now, locale, copy, watches, sig
 
   const nextLabel = (round: MastersRound | null) => {
     if (!round) return copy.allRoundsClosed;
-    if (round.details.deadlineStatus !== 'confirmed' || !round.details.deadlineOn) return mastersStateLabel(round, now, locale);
+    if (round.details.deadlineStatus !== 'confirmed' || !round.details.deadlineOn) {
+      return round.details.deadlineText || mastersStateLabel(round, now, locale);
+    }
     return `${mastersDeadlineLabel(round, locale)} · ${mastersStateLabel(round, now, locale)}`;
   };
 

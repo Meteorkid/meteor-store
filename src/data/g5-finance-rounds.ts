@@ -10,8 +10,9 @@ type RoundSeed = {
   studyMode: string;
   roundName: string;
   applicantGroup: string;
-  deadlineOn: string;
+  deadlineOn: string | null;
   deadlineAt?: string;
+  deadlineStatus?: 'confirmed' | 'unannounced';
   deadlineText: string;
   rolling: boolean;
   mayCloseEarly: boolean;
@@ -100,6 +101,22 @@ const rows: RoundSeed[] = [
       '帝国理工商学院 MSc Finance 官方 admissions 页：2027 entry 第 4 轮 2027-04-29 23:59 UK；官方注明视名额情况可能提前关闭。',
   },
   {
+    id: 'lse-mscfin-2027-rolling',
+    university: 'London School of Economics and Political Science',
+    programme: 'MSc Finance',
+    studyMode: '全日制 1 年',
+    roundName: '滚动录取',
+    applicantGroup: '2027/28 入学申请者',
+    deadlineOn: null,
+    deadlineStatus: 'unannounced',
+    deadlineText: '官网无固定截止，滚动至满；奖学金截止 2027-04-22',
+    rolling: true,
+    mayCloseEarly: true,
+    officialUrl: 'https://www.lse.ac.uk/study-at-lse/graduate/msc-finance-full-time',
+    sourceNote:
+      'LSE MSc Finance (full-time) 2027/28 官方项目页明确写 None – rolling admissions，无固定截止；奖学金申请截止 2027-04-22。该条不是日期轮次，只用于在页面标明“滚动录取”。',
+  },
+  {
     id: 'ucl-mscfin-2027-visa',
     university: 'University College London',
     programme: 'MSc Finance',
@@ -152,10 +169,10 @@ export const g5FinanceRounds: MastersRoundInput[] = rows.map(row => ({
     opensOn: null,
     openingNote: '官方页面未公布该轮具体开放日，仅列申请截止。',
     openingState: 'unknown',
-    deadlineStatus: 'confirmed',
+    deadlineStatus: row.deadlineStatus ?? 'confirmed',
     deadlineOn: row.deadlineOn,
     deadlineAt: row.deadlineAt ?? null,
-    deadlineTimeZone: TIME_ZONE,
+    deadlineTimeZone: row.deadlineOn ? TIME_ZONE : null,
     deadlineText: row.deadlineText,
     rolling: row.rolling,
     mayCloseEarly: row.mayCloseEarly,

@@ -1,7 +1,7 @@
 import { g5FinanceRounds } from '@/data/g5-finance-rounds';
 import { saveMastersRound } from '@/lib/masters/service';
 
-/** 发布剑桥、帝国理工、UCL 金融硕士 2027/28 的 7 条截止轮次。 */
+/** 发布剑桥、帝国理工、UCL 金融硕士 2027/28 的 8 条申请节点（含 LSE 滚动录取）。 */
 async function main() {
   let published = 0;
   let skipped = 0;
