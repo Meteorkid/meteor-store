@@ -441,6 +441,209 @@ LEXICON: dict[str, tuple[str, ...]] = {
     '引力波': ('gravitational waves', 'gravity waves', 'waves'),
 }
 
+LEXICON.update({
+    '美': ('beauty', 'beautiful', 'aesthetic'),
+    '人': ('people', 'person', 'human', 'humans', 'man', 'men'),
+    '人类': ('human', 'humans', 'humanity', 'mankind', 'people'),
+    '艺术': ('art', 'arts', 'artistic'),
+    '生命': ('life', 'lives'),
+    '觉得': ('think', 'thinks', 'thought', 'feel', 'feels', 'felt', 'find', 'finds', 'found'),
+    '认为': ('think', 'thinks', 'thought', 'believe', 'believes', 'hold', 'holds', 'argue', 'argues', 'say', 'says'),
+    '时候': ('time', 'times', 'when'),
+    '事情': ('thing', 'things', 'matter', 'matters'),
+    '问题': ('question', 'questions', 'problem', 'problems', 'issue', 'issues'),
+    '东西': ('thing', 'things', 'stuff'),
+    '办法': ('way', 'ways', 'method', 'methods', 'solution'),
+    '话': ('word', 'words', 'saying', 'statement'),
+    '讲': ('say', 'says', 'said', 'talk', 'talks', 'speak', 'speaks', 'tell', 'tells'),
+    '叫': ('call', 'calls', 'called', 'name', 'named'),
+    '叫做': ('call', 'called', 'known as', 'name'),
+    '做': ('do', 'does', 'did', 'make', 'makes', 'made'),
+    '用': ('use', 'uses', 'used', 'using', 'with'),
+    '想': ('want', 'wants', 'wanted', 'think', 'thinks', 'thought', 'imagine'),
+    '要': ('want', 'wants', 'wanted', 'need', 'needs', 'will', 'should', 'must'),
+    '需要': ('need', 'needs', 'needed', 'necessary'),
+    '应该': ('should', 'ought', 'must'),
+    '可能': ('may', 'might', 'can', 'could', 'possible', 'possibly', 'perhaps', 'maybe'),
+    '其实': ('actually', 'really', 'in fact'),
+    '当然': ('of course', 'certainly', 'sure'),
+    '也许': ('maybe', 'perhaps', 'might'),
+    '确实': ('indeed', 'really', 'true'),
+    '甚至': ('even',),
+    '尤其': ('especially', 'particularly'),
+    '比如': ('for example', 'for instance', 'such as', 'like'),
+    '包括': ('include', 'includes', 'including', 'included'),
+    '成为': ('become', 'becomes', 'became', 'be'),
+    '通过': ('through', 'by', 'via'),
+    '关于': ('about', 'on', 'regarding'),
+    '为了': ('for', 'in order to', 'to'),
+    '任何': ('any', 'anything', 'whatever'),
+    '一切': ('everything', 'all'),
+    '这种': ('this', 'this kind of', 'such'),
+    '这些': ('these', 'those'),
+    '现在': ('now', 'today', 'currently'),
+    '今天': ('today', 'now'),
+    '未来': ('future',),
+    '地方': ('place', 'places', 'where'),
+    '方式': ('way', 'ways', 'means', 'method'),
+    '方法': ('method', 'methods', 'way', 'approach'),
+    '部分': ('part', 'parts', 'portion'),
+    '很多': ('many', 'much', 'a lot of', 'lots of'),
+    '一些': ('some', 'a few'),
+    '一点': ('a little', 'bit', 'a bit'),
+    '非常': ('very', 'extremely', 'highly'),
+    '真正': ('true', 'real', 'genuine'),
+    '简单': ('simple', 'simply', 'easy'),
+    '复杂': ('complex', 'complicated'),
+    '困难': ('difficult', 'difficulty', 'hard'),
+    '容易': ('easy', 'easily', 'simple'),
+    '不同': ('different', 'difference', 'differ'),
+    '相同': ('same', 'similar'),
+    '一样': ('same', 'alike', 'equal'),
+    '重要': ('important', 'importance', 'matter'),
+    '开始': ('begin', 'begins', 'began', 'start', 'starts', 'started', 'beginning'),
+    '结束': ('end', 'ends', 'ended', 'ending', 'finish'),
+    '继续': ('continue', 'continues', 'continued', 'keep', 'go on'),
+    '改变': ('change', 'changes', 'changed'),
+    '发展': ('develop', 'develops', 'developed', 'development', 'grow'),
+    '影响': ('influence', 'influences', 'affect', 'affects', 'impact'),
+    '关系': ('relationship', 'relationships', 'relation', 'relations'),
+    '选择': ('choice', 'choices', 'choose', 'chooses', 'chose', 'chosen'),
+    '世界': ('world', 'worlds'),
+    '社会': ('society', 'social'),
+    '意义': ('meaning', 'significance', 'meaningful'),
+    '自我': ('self', 'ego'),
+    '爱': ('love', 'loves', 'loved', 'loving'),
+    '自由': ('freedom', 'free', 'liberty'),
+    '知识': ('knowledge',),
+    '技术': ('technology', 'tech', 'technique'),
+    '科学': ('science', 'scientific'),
+    '教育': ('education', 'educational'),
+    '文化': ('culture', 'cultural'),
+    '历史': ('history', 'historical'),
+    '语言': ('language', 'linguistic'),
+    '思想': ('thought', 'thinking', 'idea', 'ideas'),
+    '真理': ('truth', 'true'),
+    '道德': ('morality', 'moral', 'ethics', 'ethical'),
+    '幸福': ('happiness', 'happy'),
+    '痛苦': ('pain', 'painful', 'suffering'),
+    '死亡': ('death', 'dead', 'die', 'dying'),
+    '灵魂': ('soul', 'spirit'),
+    '存在': ('existence', 'exist', 'exists', 'existing'),
+    '客观': ('objective', 'objectively'),
+    '主观': ('subjective', 'subjectively'),
+    '价值': ('value', 'values', 'valuable'),
+    '成功': ('success', 'successful', 'succeed'),
+    '失败': ('failure', 'fail', 'failed'),
+    '朋友': ('friend', 'friends'),
+    '家人': ('family', 'families'),
+    '父母': ('parents', 'parent'),
+    '孩子': ('child', 'children', 'kid', 'kids'),
+    '学校': ('school', 'schools'),
+    '工作': ('work', 'job', 'jobs', 'working'),
+    '钱': ('money', 'cash'),
+    '靠近': ('closeness', 'close', 'near', 'approach'),
+    '保持距离': ('distance', 'keep distance', 'maintain distance'),
+    '重新': ('new', 'again', 'renew', 'renegotiate'),
+    '谈': ('talk', 'negotiate', 'discuss', 'terms'),
+    '条件': ('terms', 'condition', 'conditions'),
+    '九寨沟': ('Jiuzhaigou',),
+    '蒙娜丽莎': ('Mona Lisa',),
+    '卢浮宫': ('Louvre',),
+    '帕特农': ('Parthenon',),
+    '贝多芬': ('Beethoven', "Beethoven's"),
+    '欢乐颂': ('Ode to Joy',),
+    '西施': ('Xi Shi',),
+    '东京': ('Tokyo',),
+    '开罗': ('Cairo',),
+    '里约': ('Rio',),
+    '向日葵': ('sunflowers', 'sunflower'),
+    '神庙': ('temple', 'temples'),
+    '雕塑': ('sculpture', 'sculptures'),
+    '湖水': ('waters', 'lake', 'water'),
+    '鸡皮疙瘩': ('goosebumps',),
+    '黄金分割': ('golden ratio',),
+    '感染力': ('infectiousness', 'appeal'),
+    '形象性': ('form', 'image', 'figurativeness'),
+    '功利性': ('utility', 'utilitarian'),
+    '丰乳': ('full breasts', 'breasts'),
+    '肥臀': ('broad hips', 'hips'),
+    '原始人': ('primitive humans', 'primitive people', 'primitive'),
+    '现代人': ('modern humans', 'modern people', 'modern'),
+    '基因': ('genes', 'gene'),
+    '进化': ('evolution', 'evolve'),
+    '生存': ('survival', 'survive'),
+    '审美': ('aesthetic', 'aesthetics'),
+    '偏好': ('preference', 'preferences'),
+    '公共': ('public', 'publicly'),
+    '承认': ('acknowledge', 'acknowledged', 'recognize', 'recognized'),
+    '感知': ('perceive', 'perceived', 'perception'),
+    '发明': ('invent', 'invented', 'invention'),
+    '引力': ('gravity',),
+    '结构': ('structure', 'structures'),
+    '测量': ('measure', 'measured', 'measurable'),
+    '巧合': ('coincidence',),
+    '幻觉': ('hallucination',),
+    '集体': ('collective', 'collectively'),
+    '跨文化': ('cross-cultural',),
+    '跨时代': ('cross-era',),
+    '共同': ('shared', 'common', 'joint'),
+    '纯属': ('purely', 'pure'),
+    '空穴来风': ('from nowhere', 'groundless', 'no basis'),
+    '依附于': ('attaches to', 'attach to', 'depends on'),
+    '感染性': ('infectiousness',),
+    '客观存在': ('objective existence', 'exists objectively', 'exist objectively', 'objectively exists'),
+    '美有': ('beauty has', 'beauty is', 'beautiful', 'beauty'),
+    '美是': ('beauty is', 'beauty exists', 'beauty'),
+    '美能': ('beauty can', 'true beauty can', 'beauty'),
+})
+
+LEXICON.update({
+    '一个': ('a', 'an', 'one'),
+    '一种': ('a', 'a kind of', 'a sort of', 'one kind of', 'one'),
+    '一种东西': ('a kind of thing', 'something'),
+    '就是': ('is', 'are', 'was', 'were', 'just', 'that is', 'namely'),
+    '是不是': ('is', 'are', 'is it', "isn't it", 'whether'),
+    '这是': ('this is', 'that is', 'here is', 'this was'),
+    '那是': ('that is', 'that was'),
+    '今天': ('today', 'now'),
+    '时候': ('time', 'times', 'when', 'moment'),
+    '去': ('go', 'goes', 'went', 'gone', 'going', 'leave', 'left'),
+    '会': ('will', 'would', 'can', 'could', 'be able to', 'able'),
+    '要': ('want', 'wants', 'wanted', 'need', 'needs', 'will', 'should', 'must'),
+    '说': ('say', 'says', 'said', 'tell', 'tells', 'told', 'speak', 'speaks', 'spoke', 'talk', 'talks'),
+    '好': ('good', 'well', 'fine', 'okay', 'ok', 'better', 'best'),
+    '上': ('on', 'upon', 'above', 'up', 'in'),
+    '来': ('come', 'comes', 'came', 'coming', 'arrive'),
+    '道': ('way', 'say', 'says', 'said', 'reason'),
+    '中': ('in', 'among', 'middle', 'within'),
+    '像': ('like', 'as', 'seem', 'seems', 'look like'),
+    '打': ('hit', 'hits', 'beat', 'play', 'plays', 'fight', 'make'),
+    '方': ('side', 'party', 'direction'),
+    '辩友': ('opponent', 'opponents', 'debater', 'debaters'),
+    '两个': ('two', 'both', 'two of'),
+    '一下': ('a bit', 'once', 'briefly', 'a little'),
+    '这件': ('this', 'this matter', 'this thing'),
+    '有没有': ('is there', 'are there', 'do you have', 'whether', 'have'),
+    '出来': ('out', 'come out', 'comes out', 'came out', 'emerge'),
+    '还有': ('and also', 'also', 'there is', 'there are', 'besides'),
+    '一点': ('a bit', 'a little', 'bit', 'somewhat'),
+    '真正': ('true', 'real', 'genuine', 'truly'),
+    '承认': ('acknowledge', 'acknowledged', 'admit', 'admitted', 'recognize', 'recognized'),
+    '我要': ('I want', 'I will', "I'd like", 'I need'),
+    '非常': ('very', 'extremely', 'highly'),
+    '话': ('word', 'words', 'saying', 'statement', 'remarks'),
+    '人': ('people', 'person', 'persons', 'human', 'humans', 'man', 'men', 'woman', 'women'),
+})
+
+LEXICON.update({
+    '我会': ('I will', 'I would', 'I', 'would', 'will'),
+    '选': ('choose', 'chooses', 'chose', 'chosen', 'pick', 'picks', 'select'),
+    '谈恋爱': ('dating', 'date', 'romance', 'relationship'),
+    '经验': ('experience', 'experiences'),
+    '多': ('more', 'many', 'much', 'a lot'),
+})
+
 def add_lexicon_links(zh, en, zl, el) -> None:
     zh_pos: dict[str, list[int]] = defaultdict(list)
     for index, (token, is_word) in enumerate(zh):
@@ -453,7 +656,7 @@ def add_lexicon_links(zh, en, zl, el) -> None:
             continue
         occurrences_by_form: list[list[tuple[int, ...]]] = []
         for form in forms:
-            parts = form.split()
+            parts = [normalize(part) for part in form.split()]
             occurrences: list[tuple[int, ...]] = []
             if len(parts) == 1:
                 occurrences = [(index,) for index, word in en_words if word == parts[0]]
@@ -736,7 +939,7 @@ def dense_prune(zh, en, zl, el, dictionary: dict[str, list[str]]) -> None:
         token = zh[zi][0]
         if token in LEXICON:
             # 多词对应（如“对方”→“other side”）要按组成词逐个保留。
-            allowed = {part for form in LEXICON[token] for part in form.split()}
+            allowed = {normalize(part) for form in LEXICON[token] for part in form.split()}
             links = [j for j in links if normalize(en[j][0]) in allowed]
         scored: list[tuple[float, int]] = []
         seen: set[str] = set()
@@ -746,7 +949,7 @@ def dense_prune(zh, en, zl, el, dictionary: dict[str, list[str]]) -> None:
                 continue
             seen.add(key)
             score = link_score(token, en[j][0], dictionary)
-            if token in LEXICON and key in {part for form in LEXICON[token] for part in form.split()}:
+            if token in LEXICON and key in {normalize(part) for form in LEXICON[token] for part in form.split()}:
                 score = max(score, 1.0)
             position = 1.0 - abs(zi / max(len(zh) - 1, 1) - j / max(len(en) - 1, 1))
             scored.append((score + 0.15 * position, j))
@@ -856,11 +1059,9 @@ def align_sentence(paragraph: dict, dictionary: dict[str, list[str]]) -> dict:
                     zl[zi].append(ei)
                     el[ei].append(zi)
 
-    pair_repeated_occurrences(zh, en, zl, el)
     add_phrase_links(zh, en, zl, el)
     add_lexicon_links(zh, en, zl, el)
     dense_prune(zh, en, zl, el, dictionary)
-    prune_shared_english(zh, en, zl, el, dictionary)
     for ei in range(len(el)):
         el[ei] = []
     for zi, links in enumerate(zl):
@@ -996,6 +1197,10 @@ def pair_sentences(
     return list(reversed(pairs))
 
 
+EFlomal_PATH = ROOT / '.cache' / 'eflomal-links.json'
+EFlomal_LINKS = json.loads(EFlomal_PATH.read_text()) if EFlomal_PATH.exists() else {}
+
+
 def align(paragraph: dict, dictionary: dict[str, list[str]]) -> dict:
     """先按句配对，再在句组内部逐词对齐，避免跨句错连。"""
     zh_text, en_text = paragraph['zh'], paragraph['en']
@@ -1014,6 +1219,22 @@ def align(paragraph: dict, dictionary: dict[str, list[str]]) -> dict:
              'en': ''.join(token for token, _ in en[e0:e1])},
             dictionary,
         )
+        # eflomal 只用来补词典完全没连上的实词/代词；目标也必须是实词，
+        # 且必须是本句内的词，绝不跨句。
+        key = ''.join(token for token, _ in zh[z0:z1]) + '\x1f' + ''.join(token for token, _ in en[e0:e1])
+        for si, ei in EFlomal_LINKS.get(key, ()):
+            if si >= len(sub['zl']) or ei >= len(sub['el']):
+                continue
+            if not sub['zc'][si] or not sub['ec'][ei] or sub['zl'][si] or sub['el'][ei]:
+                continue
+            zt = sub['z'][si]
+            et = normalize(sub['e'][ei])
+            if zt in FUNCTION_ZH and zt not in PRONOUN_ZH:
+                continue
+            if et in FUNCTION_EN and zt not in PRONOUN_ZH:
+                continue
+            sub['zl'][si].append(ei)
+            sub['el'][ei].append(si)
         assert len(sub['z']) == z1 - z0, (len(sub['z']), z1 - z0, paragraph)
         assert len(sub['e']) == e1 - e0, (len(sub['e']), e1 - e0, paragraph)
         for offset, links in enumerate(sub['zl']):
