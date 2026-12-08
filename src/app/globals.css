@@ -1473,6 +1473,17 @@ html[data-focus-mode="on"] [data-focus-decor] {
   display: none !important;
 }
 
+/* 学习区专注模式向博客正文看齐：左侧二级栏连同它占的网格列一起收起，
+ * 正文独占整行。不能只隐藏 aside，否则 160–184px 的空列还留在左侧。
+ * 退出按钮固定在左下角，离开专注后导航会立即恢复。 */
+html[data-focus-mode="on"][data-focus-scope="learning"] [data-learn-sidebar] {
+  display: none !important;
+}
+
+html[data-focus-mode="on"][data-focus-scope="learning"] [data-learn-shell-grid] {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
 html[data-focus-mode="on"] body,
 html[data-focus-mode="on"] .min-h-screen.bg-black {
   background-color: var(--site-home-bg) !important;

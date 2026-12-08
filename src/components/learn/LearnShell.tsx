@@ -31,7 +31,7 @@ export default function LearnShell({ children }: { children: React.ReactNode }) 
     <>
       <LearnSubnav year={year} scope={scope} />
       <div className="sm:mx-auto sm:w-full sm:max-w-7xl sm:px-4">
-        <div className="sm:grid sm:grid-cols-[160px_minmax(0,1fr)] sm:gap-3 lg:grid-cols-[168px_minmax(0,1fr)] lg:gap-4 xl:grid-cols-[184px_minmax(0,1fr)]">
+        <div data-learn-shell-grid className="sm:grid sm:grid-cols-[160px_minmax(0,1fr)] sm:gap-3 lg:grid-cols-[168px_minmax(0,1fr)] lg:gap-4 xl:grid-cols-[184px_minmax(0,1fr)]">
           <LearnSidebar primary={primary} secondary={secondary} year={year} scope={scope} />
           <div className="min-w-0">{children}</div>
         </div>

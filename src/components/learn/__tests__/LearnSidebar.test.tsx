@@ -24,6 +24,7 @@ describe('左侧下一级栏目', () => {
     for (const href of ['/pathfinder', '/pathfinder/weekly']) expect(html).toContain(`href="${href}"`);
     expect(html).not.toContain('href="/pathfinder/opportunities"');
     expect(html).toContain('aria-label="secondaryAria"');
+    expect(html).toContain('data-learn-sidebar');
     expect((html.match(/aria-current="page"/g) ?? [])).toHaveLength(1);
   });
 

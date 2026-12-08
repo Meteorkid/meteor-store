@@ -10,7 +10,7 @@ import {
 
 const COPY = {
   zh: {
-    learning: { enter: '专注模式', hint: '隐藏粒子与装饰，放大正文' },
+    learning: { enter: '专注模式', hint: '收起站点导航与装饰，放大正文' },
     reading: { enter: '专注阅读', hint: '收起站点导航与装饰，放大正文' },
     writing: { enter: '写作专注', hint: '收起站点外壳与氛围层，保留编辑器' },
     exit: '退出专注',
@@ -18,7 +18,7 @@ const COPY = {
     exitHint: '恢复站点导航与氛围',
   },
   en: {
-    learning: { enter: 'Focus mode', hint: 'Hide ambient effects, enlarge text' },
+    learning: { enter: 'Focus mode', hint: 'Hide site navigation and ambient effects, enlarge text' },
     reading: { enter: 'Focus reading', hint: 'Hide site chrome and ambient effects, enlarge text' },
     writing: { enter: 'Writing focus', hint: 'Hide site chrome and ambience, keep the editor' },
     exit: 'Exit focus',

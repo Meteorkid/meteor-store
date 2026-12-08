@@ -30,7 +30,7 @@ export default function LearnSidebar({ primary, secondary, year, scope = 'all' }
   };
 
   return (
-    <aside className="hidden pt-6 sm:block">
+    <aside data-learn-sidebar className="hidden pt-6 sm:block">
       <div className="sticky top-24">
         <nav aria-label={t('secondaryAria')} className="glass-card rounded-2xl p-2.5">
           <p className="flex items-center gap-2 px-2 pb-2 pt-1 t-eyebrow text-white/45">
