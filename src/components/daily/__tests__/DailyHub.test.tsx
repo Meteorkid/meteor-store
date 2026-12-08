@@ -86,7 +86,7 @@ describe('日刊栏目深链', () => {
     expect(html).not.toContain('href="#papers"');
   });
 
-  it('栏末只跳到下一份可读内容，保留历史期次的概览及全年日历入口', () => {
+  it('栏末只跳到下一份可读内容，不再挂申请日历入口', () => {
     const html = renderToStaticMarkup(<DailyHub {...baseProps}
       initialPreferences={{ channels: ['papers', 'ai', 'events', 'masters'], reminders: false }}
       editions={[{ id: 'release', date: baseProps.date, channel: 'events', status: 'published', title: '发布会', summary: '',
@@ -95,14 +95,16 @@ describe('日刊栏目深链', () => {
     const section = (id: string) => html.split(`<article id="${id}"`)[1]?.split('</article>')[0];
     expect(section('papers')).toContain('href="#events"');
     expect(section('papers')).not.toContain('href="#ai"');
-    expect(section('events')).toContain('href="#masters"');
+    expect(section('events')).not.toContain('href="#masters"');
     expect(section('events')).toContain('回到本期概览');
+    expect(html).not.toContain('id="masters"');
   });
 
-  it('只关注全年日历时没有日刊概览或0/0进度', () => {
+  it('旧偏好只剩申请日历时回退到默认日刊，不再渲染该栏目', () => {
     const html = renderToStaticMarkup(<DailyHub {...baseProps} initialPreferences={{ channels: ['masters'], reminders: false }} />);
-    expect(html).toContain('id="masters"');
-    expect(html).not.toContain('aria-label="本期概览"');
+    expect(html).not.toContain('id="masters"');
+    expect(html).toContain('id="english"');
+    expect(html).toContain('aria-label="本期概览"');
     expect(html).not.toContain('0/0');
   });
 });

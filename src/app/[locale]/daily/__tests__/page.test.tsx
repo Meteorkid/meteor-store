@@ -1,10 +1,9 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const mocks = vi.hoisted(() => ({ getSession: vi.fn(), getDailyEditions: vi.fn(), getDailyPreferencesState: vi.fn(), getLatestPublishedDailyDates: vi.fn(), getMastersSummary: vi.fn() }));
+const mocks = vi.hoisted(() => ({ getSession: vi.fn(), getDailyEditions: vi.fn(), getDailyPreferencesState: vi.fn(), getLatestPublishedDailyDates: vi.fn() }));
 vi.mock('@/lib/auth', () => ({ getSession: mocks.getSession }));
 vi.mock('@/lib/daily/service', () => ({ getDailyEditions: mocks.getDailyEditions, getDailyPreferencesState: mocks.getDailyPreferencesState, getLatestPublishedDailyDates: mocks.getLatestPublishedDailyDates }));
-vi.mock('@/lib/masters/service', () => ({ getMastersSummary: mocks.getMastersSummary }));
 vi.mock('next/navigation', () => ({ notFound: () => { throw new Error('NOT_FOUND'); } }));
 vi.mock('next-intl/server', () => ({ setRequestLocale: vi.fn() }));
 vi.mock('@/components/Header', () => ({ default: () => null }));
@@ -24,7 +23,6 @@ describe('每日阅读服务端页面', () => {
     mocks.getDailyEditions.mockResolvedValue([]);
     mocks.getDailyPreferencesState.mockResolvedValue({ preferences: null, revision: null });
     mocks.getLatestPublishedDailyDates.mockResolvedValue({ events: '2026-10-07' });
-    mocks.getMastersSummary.mockResolvedValue({ intakeYear: 2027, total: 0, opening: 0, closingSoon: 0, changed: 0 });
   });
   afterEach(() => vi.useRealTimers());
 
@@ -70,11 +68,11 @@ describe('每日阅读服务端页面', () => {
     expect(renderToStaticMarkup(page)).toContain('&quot;loadFailed&quot;:true');
   });
 
-  it('历史日刊也读取当前申请汇总，而不是使用历史日刊日期', async () => {
+  it('历史日刊仍按所选日期读取正文与历史映射', async () => {
     const page = await DailyPage({ params: Promise.resolve({ locale: 'zh' }), searchParams: Promise.resolve({ date: '2026-10-01' }) });
     expect(mocks.getDailyEditions).toHaveBeenCalledWith('2026-10-01');
-    expect(mocks.getMastersSummary).toHaveBeenCalledWith();
-    expect(renderToStaticMarkup(page)).toContain('&quot;intakeYear&quot;:2027');
+    expect(mocks.getLatestPublishedDailyDates).toHaveBeenCalledWith('2026-10-01');
+    expect(renderToStaticMarkup(page)).toContain('&quot;previousPublishedDates&quot;:{&quot;events&quot;:&quot;2026-10-07&quot;}');
   });
 
   it('历史期次映射按所选日期读取，失败不影响本期正文', async () => {

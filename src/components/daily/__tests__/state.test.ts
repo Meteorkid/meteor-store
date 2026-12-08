@@ -12,7 +12,7 @@ describe('每日阅读偏好与本地进度', () => {
     expect(parseGuestPreferences(null)).toBeNull();
     expect(parseGuestPreferences('{broken')).toBeNull();
     expect(parseGuestPreferences('{"channels":[],"reminders":false}')).toEqual({ channels: [], reminders: false });
-    expect(visibleChannels('following', null)).toEqual(['english', 'papers', 'ai', 'events', 'open-source', 'competitions', 'internships', 'masters']);
+    expect(visibleChannels('following', null)).toEqual(['english', 'papers', 'ai', 'events', 'open-source', 'competitions', 'internships']);
     expect(visibleChannels('following', { channels: [], reminders: false })).toEqual([]);
   });
 
@@ -30,24 +30,30 @@ describe('每日阅读偏好与本地进度', () => {
   });
 
   it('全部视图不被关注列表隐藏，关注视图按保存顺序排列', () => {
-    expect(visibleChannels('all', { channels: [], reminders: false })).toHaveLength(8);
+    expect(visibleChannels('all', { channels: [], reminders: false })).toHaveLength(7);
     expect(visibleChannels('following', { channels: ['events', 'english'], reminders: false }))
       .toEqual(['events', 'english']);
     expect(visibleChannels('all', { channels: ['events', 'english'], reminders: false }))
-      .toEqual(['events', 'english', 'papers', 'ai', 'open-source', 'competitions', 'internships', 'masters']);
+      .toEqual(['events', 'english', 'papers', 'ai', 'open-source', 'competitions', 'internships']);
   });
 
-  it('自定义顺序不会改变未关注栏目的默认先后，全年日历始终最后', () => {
+  it('自定义顺序不会改变未关注栏目的默认先后，旧申请日历会被忽略', () => {
     expect(visibleChannels('following', { channels: ['ai', 'masters', 'papers'], reminders: false }))
-      .toEqual(['ai', 'papers', 'masters']);
+      .toEqual(['ai', 'papers']);
     expect(visibleChannels('all', { channels: ['ai', 'masters'], reminders: false }))
-      .toEqual(['ai', 'english', 'papers', 'events', 'open-source', 'competitions', 'internships', 'masters']);
+      .toEqual(['ai', 'english', 'papers', 'events', 'open-source', 'competitions', 'internships']);
   });
 
-  it('旧四栏偏好保持原选择，不自动关注新增申请栏目', () => {
+  it('旧偏好只剩申请日历时回退到默认日刊，不留下空页', () => {
+    expect(visibleChannels('following', { channels: ['masters'], reminders: false }))
+      .toEqual(['english', 'papers', 'ai', 'events', 'open-source', 'competitions', 'internships']);
+    expect(visibleChannels('following', { channels: [], reminders: false })).toEqual([]);
+  });
+
+  it('旧四栏偏好保持原选择，不自动关注新增栏目', () => {
     const old = parseGuestPreferences('{"channels":["english","papers","ai","events"],"reminders":false}');
     expect(visibleChannels('following', old)).toEqual(['english', 'papers', 'ai', 'events']);
-    expect(visibleChannels('all', old)).toContain('masters');
+    expect(visibleChannels('all', old)).not.toContain('masters');
     expect(parseReadKeys('["2026-10-14:masters"]', '2026-10-14')).toEqual([]);
   });
 
@@ -56,10 +62,10 @@ describe('每日阅读偏好与本地进度', () => {
     expect(dailyReadStorageKey('user-1')).not.toBe(dailyReadStorageKey('user-2'));
   });
 
-  it('旧五栏偏好不自动添加新栏目，已读容量覆盖七栏30天', () => {
-    const channels = ['english', 'papers', 'ai', 'events', 'masters'];
+  it('旧五栏偏好里的申请日历被忽略，已读容量覆盖七栏30天', () => {
+    const channels = ['english', 'papers', 'ai', 'events', 'masters'] as const;
     const old = parseAccountPreferences({ userId: 'user-1', preferences: { channels, reminders: true }, revision }, 'user-1');
-    expect(visibleChannels('following', old.preferences)).toEqual(channels);
+    expect(visibleChannels('following', old.preferences)).toEqual(['english', 'papers', 'ai', 'events']);
     expect(visibleChannels('all', old.preferences)).toEqual(expect.arrayContaining(['open-source', 'competitions', 'internships']));
     expect(MAX_DAILY_READ_KEYS).toBe(210);
     const keys = Array.from({ length: 180 }, (_, index) => `saved-${index}`);

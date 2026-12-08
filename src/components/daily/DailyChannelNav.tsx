@@ -1,6 +1,5 @@
 'use client';
 
-import { dailyChannels } from '@/lib/daily/channels';
 import type { DailyEditionEntry } from './state';
 import type { DailyCopy } from './text';
 
@@ -8,31 +7,26 @@ type NavItem = {
   id: string;
   index: number;
   label: string;
-  status: DailyEditionEntry['status'] | 'calendar';
+  status: DailyEditionEntry['status'];
   isRead: boolean;
 };
 
 /** 左栏空间不足时只滚动栏目列表，日期切换保持可见。 */
-export default function DailyChannelNav({ entries, showMasters, activeId, onNavigate, locale, copy, overviewLabel }: {
+export default function DailyChannelNav({ entries, activeId, onNavigate, locale, copy, overviewLabel }: {
   entries: DailyEditionEntry[];
-  showMasters: boolean;
   activeId: string;
   onNavigate: (id: string) => void;
   locale: 'zh' | 'en';
   copy: DailyCopy;
   overviewLabel: string;
 }) {
-  const masters = dailyChannels.find(channel => channel.id === 'masters')!;
-  const items: NavItem[] = [
-    ...entries.map((entry, index) => ({
-      id: entry.channel.id,
-      index,
-      label: entry.channel[locale],
-      status: entry.status,
-      isRead: entry.isRead,
-    })),
-    ...(showMasters ? [{ id: 'masters', index: entries.length, label: masters[locale], status: 'calendar' as const, isRead: false }] : []),
-  ];
+  const items: NavItem[] = entries.map((entry, index) => ({
+    id: entry.channel.id,
+    index,
+    label: entry.channel[locale],
+    status: entry.status,
+    isRead: entry.isRead,
+  }));
   if (items.length === 0) return null;
 
   return (
@@ -67,12 +61,10 @@ export default function DailyChannelNav({ entries, showMasters, activeId, onNavi
 function statusDot(status: NavItem['status']) {
   if (status === 'failed') return 'bg-amber-300';
   if (status === 'published') return 'bg-emerald-300/80';
-  if (status === 'calendar') return 'daily-accent-calendar-dot';
   return 'bg-white/25';
 }
 
 function statusText(item: NavItem, copy: DailyCopy) {
-  if (item.status === 'calendar') return copy.overviewYearRound;
   if (item.status === 'published') return item.isRead ? copy.read : copy.statusPublished;
   if (item.status === 'empty') return copy.statusEmpty;
   if (item.status === 'failed') return copy.statusFailed;

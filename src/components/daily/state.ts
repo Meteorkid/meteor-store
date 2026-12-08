@@ -1,4 +1,4 @@
-import { dailyEditionChannels, DAILY_CHANNEL_IDS, DAILY_EDITION_CHANNEL_IDS, DailyPreferencesSchema, DailyPreferencesStateSchema, isDailyHistoryDate, type DailyChannelId, type DailyEdition, type DailyPreferences, type DailyPreferencesState } from '@/lib/daily/types';
+import { dailyEditionChannels, DAILY_CHANNEL_IDS, DAILY_EDITION_CHANNEL_IDS, DailyPreferencesSchema, DailyPreferencesStateSchema, isDailyHistoryDate, type DailyChannelId, type DailyEditionChannelId, type DailyEdition, type DailyPreferences, type DailyPreferencesState } from '@/lib/daily/types';
 
 export const GUEST_PREFERENCES_KEY = 'ms_daily_preferences_v1:guest';
 export const DAILY_STORAGE_EVENT = 'daily-storage-changed';
@@ -35,28 +35,28 @@ export function parseAccountPreferences(value: unknown, userId: string): DailyPr
 }
 
 /**
- * 用户自定义顺序只作用于日刊栏目；全年申请日历始终最后，避免与日刊正文顺序脱节。
- * 旧偏好里的顺序就是默认顺序，不需要迁移。
+ * 用户自定义顺序只作用于日刊栏目。旧偏好可能还带着 masters；
+ * 它已经不再是 Daily 栏目，读取时直接丢弃。
  */
-export function orderDailyChannels(channels: readonly DailyChannelId[]): DailyChannelId[] {
-  const seen = new Set<DailyChannelId>();
-  const ordered: DailyChannelId[] = channels.filter(id => {
-    if (seen.has(id) || !DAILY_CHANNEL_IDS.includes(id)) return false;
+export function orderDailyChannels(channels: readonly DailyChannelId[]): DailyEditionChannelId[] {
+  const seen = new Set<DailyEditionChannelId>();
+  return channels.filter((id): id is DailyEditionChannelId => {
+    if (id === 'masters' || seen.has(id) || !DAILY_CHANNEL_IDS.includes(id)) return false;
     seen.add(id);
     return true;
-  }).filter(id => id !== 'masters');
-  return ordered.concat(channels.includes('masters') ? ['masters'] : []);
+  });
 }
 
-export function visibleChannels(view: 'all' | 'following', preferences: DailyPreferences | null) {
-  if (preferences === null) return [...DAILY_CHANNEL_IDS];
+export function visibleChannels(view: 'all' | 'following', preferences: DailyPreferences | null): DailyEditionChannelId[] {
+  if (preferences === null) return [...DAILY_EDITION_CHANNEL_IDS];
   const followed = orderDailyChannels(preferences.channels);
-  if (view === 'following') return followed;
+  if (view === 'following') {
+    // 旧偏好如果只选了已下线的申请日历，视作未设置，回退到默认日刊栏目。
+    return followed.length === 0 && preferences.channels.length > 0 ? [...DAILY_EDITION_CHANNEL_IDS] : followed;
+  }
   // 「全部栏目」先按用户顺序展示已关注栏目，未关注栏目按默认顺序补在后面。
-  const followedEditions = followed.filter(id => id !== 'masters');
-  const rest = DAILY_CHANNEL_IDS.filter(id => id !== 'masters' && !followed.includes(id));
-  const all: DailyChannelId[] = [...followedEditions, ...rest, 'masters'];
-  return all;
+  const rest = DAILY_EDITION_CHANNEL_IDS.filter(id => !followed.includes(id));
+  return [...followed, ...rest];
 }
 
 /** 概览和正文使用同一期、同一组栏目；全年日历不参与日刊阅读进度。 */

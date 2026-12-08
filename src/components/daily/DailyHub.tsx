@@ -8,9 +8,7 @@ import { Link, useRouter } from '@/i18n/navigation';
 import { useAuth } from '@/components/AuthProvider';
 import { buildLoginHref } from '@/lib/login-return';
 import { dailyReadingReturn } from '@/lib/daily/navigation';
-import MastersSummaryCard from '@/components/masters/MastersSummaryCard';
-import { defaultMastersYear, type MastersSummary } from '@/lib/masters/types';
-import { dailyChannels, DAILY_CHANNEL_IDS, isDailyHistoryDate, shiftDailyDate, type DailyEdition, type DailyPreferences, type DailyPreferencesState, type PreviousPublishedDailyDates } from '@/lib/daily/types';
+import { dailyChannels, DAILY_EDITION_CHANNEL_IDS, isDailyHistoryDate, shiftDailyDate, type DailyEdition, type DailyEditionChannelId, type DailyPreferences, type DailyPreferencesState, type PreviousPublishedDailyDates } from '@/lib/daily/types';
 import EditionContent from './EditionContent';
 import DailyOverview from './DailyOverview';
 import DailyChannelNav from './DailyChannelNav';
@@ -30,8 +28,6 @@ export interface DailyHubProps {
   viewAll?: boolean;
   loadFailed?: boolean;
   preferencesFailed?: boolean;
-  mastersSummary?: MastersSummary | null;
-  mastersSummaryFailed?: boolean;
   previousPublishedDates?: PreviousPublishedDailyDates;
   previousPublishedDatesFailed?: boolean;
 }
@@ -58,17 +54,17 @@ function saveStorage(key: string, value: unknown) {
 }
 
 function defaultPreferences(): DailyPreferences {
-  return { channels: [...DAILY_CHANNEL_IDS], reminders: false };
+  return { channels: [...DAILY_EDITION_CHANNEL_IDS], reminders: false };
 }
 
-/** 只在已关注栏目的顺序里移动；全年申请日历固定在最后，不参与交换。 */
-function moveDraftChannel(channels: DailyPreferences['channels'], id: Exclude<DailyPreferences['channels'][number], 'masters'>, direction: -1 | 1) {
-  const editionChannels = channels.filter(channel => channel !== 'masters');
+/** 只在已关注栏目的顺序里移动；旧偏好中的 masters 在打开设置时已被丢弃。 */
+function moveDraftChannel(channels: DailyPreferences['channels'], id: DailyEditionChannelId, direction: -1 | 1) {
+  const editionChannels = channels.filter((channel): channel is DailyEditionChannelId => channel !== 'masters');
   const index = editionChannels.indexOf(id);
   const target = index + direction;
   if (index < 0 || target < 0 || target >= editionChannels.length) return channels;
   [editionChannels[index], editionChannels[target]] = [editionChannels[target], editionChannels[index]];
-  return orderDailyChannels(channels.includes('masters') ? [...editionChannels, 'masters'] : editionChannels);
+  return orderDailyChannels(editionChannels);
 }
 
 async function fetchPreferences(userId: string): Promise<DailyPreferencesState> {
@@ -85,7 +81,7 @@ export default function DailyHub(props: DailyHubProps) {
   return <DailyHubForIdentity key={`${identity ?? 'guest'}:${props.date}`} {...props} activeUserId={identity} />;
 }
 
-function DailyHubForIdentity({ date, today: initialToday, editions: initialEditions, userId, activeUserId, initialPreferences, initialPreferencesRevision, viewAll = false, loadFailed: initialLoadFailed = false, preferencesFailed = false, mastersSummary = null, mastersSummaryFailed = false, previousPublishedDates = {}, previousPublishedDatesFailed = false }: DailyHubProps & { activeUserId: string | null }) {
+function DailyHubForIdentity({ date, today: initialToday, editions: initialEditions, userId, activeUserId, initialPreferences, initialPreferencesRevision, viewAll = false, loadFailed: initialLoadFailed = false, preferencesFailed = false, previousPublishedDates = {}, previousPublishedDatesFailed = false }: DailyHubProps & { activeUserId: string | null }) {
   const locale = useLocale() === 'en' ? 'en' : 'zh';
   const copy = dailyText[locale];
   const router = useRouter();
@@ -116,7 +112,7 @@ function DailyHubForIdentity({ date, today: initialToday, editions: initialEditi
   const view = viewAll ? 'all' : chosenView ?? (preferences === null ? 'all' : 'following');
   const selectedChannels = visibleChannels(view, preferences);
   const editionEntries = getDailyEditionEntries(date, selectedChannels, editions, readKeys);
-  const recentDate = selectedChannels.flatMap(channel => channel === 'masters' ? [] : [previousPublishedDates[channel]])
+  const recentDate = selectedChannels.map(channel => previousPublishedDates[channel])
     .filter((value): value is string => Boolean(value && value < date && isDailyHistoryDate(value, today))).sort().at(-1);
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState<DailyPreferences>(defaultPreferences);
@@ -262,14 +258,13 @@ function DailyHubForIdentity({ date, today: initialToday, editions: initialEditi
   const buttonClass = 'inline-flex min-h-11 items-center justify-center rounded-xl border border-white/15 px-4 py-2 text-sm font-medium text-white disabled:opacity-40';
   const readingLinkClass = 'inline-flex min-h-11 items-center text-sm font-medium daily-accent-soft underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 daily-accent-focus';
   const backToOverview = date === today ? copy.backToTodayOverview : copy.backToEditionOverview;
-  const nextCalendar = selectedChannels.includes('masters') ? dailyChannels.find(channel => channel.id === 'masters') : undefined;
-  const draftOrderChannels = draft.channels.filter(channel => channel !== 'masters');
-  const sectionIds = [...editionEntries.map(entry => entry.channel.id), ...(selectedChannels.includes('masters') ? ['masters'] : [])];
+  const draftOrderChannels = draft.channels.filter((channel): channel is DailyEditionChannelId => channel !== 'masters');
+  const sectionIds = editionEntries.map(entry => entry.channel.id);
   const sectionKey = sectionIds.join('|');
   const showSubnav = !loadFailed && selectedChannels.length > 0;
   const [activeSection, setActiveSection] = useState('daily-overview');
   const editionHref = (value: string) => dailyReadingReturn(value, viewAll || chosenView === 'all',
-    showSubnav && sectionIds.includes(activeSection) ? `#${activeSection}` : '');
+    showSubnav && sectionIds.some(id => id === activeSection) ? `#${activeSection}` : '');
   const changeDate = (value: string) => {
     if (value !== date && isDailyHistoryDate(value, today)) router.push(editionHref(value));
   };
@@ -385,7 +380,6 @@ function DailyHubForIdentity({ date, today: initialToday, editions: initialEditi
                 : entry.status === 'failed' ? copy.statusFailed
                 : copy.statusUnpublished,
             })),
-            ...(nextCalendar ? [{ id: 'masters', label: nextCalendar[locale], status: 'calendar' as const, isRead: false, statusLabel: copy.overviewYearRound }] : []),
           ]}
           activeId={activeSection}
           onNavigate={setActiveSection}
@@ -398,7 +392,6 @@ function DailyHubForIdentity({ date, today: initialToday, editions: initialEditi
           <div className="sticky top-24 flex max-h-[calc(100dvh-7rem)] flex-col gap-3">
             {showSubnav && <DailyChannelNav
               entries={editionEntries}
-              showMasters={selectedChannels.includes('masters')}
               activeId={activeSection}
               onNavigate={setActiveSection}
               locale={locale}
@@ -418,7 +411,6 @@ function DailyHubForIdentity({ date, today: initialToday, editions: initialEditi
       {editing && <section id="daily-settings" className="mb-7 rounded-2xl border daily-accent-border daily-accent-surface-faint p-5 sm:p-7" aria-labelledby="daily-settings-title">
         <h2 id="daily-settings-title" className="t-title-3 text-white">{copy.settingsTitle}</h2>
         <p className="mt-2 t-footnote text-white/60">{copy.settingsDescription}</p>
-        <p className="mt-2 t-footnote text-white/60">{copy.mastersSelectionHint}</p>
         <fieldset disabled={saving} className="mt-5">
           <legend className="sr-only">{copy.manage}</legend>
           <div className="grid gap-3 sm:grid-cols-2">
@@ -434,7 +426,7 @@ function DailyHubForIdentity({ date, today: initialToday, editions: initialEditi
             </label>)}
           </div>
           <div className="mt-3 flex gap-5">
-            <button type="button" className="min-h-10 t-footnote daily-accent-soft underline underline-offset-4" onClick={() => setDraft(previous => ({ ...previous, channels: [...DAILY_CHANNEL_IDS] }))}>{copy.allSelected}</button>
+            <button type="button" className="min-h-10 t-footnote daily-accent-soft underline underline-offset-4" onClick={() => setDraft(previous => ({ ...previous, channels: [...DAILY_EDITION_CHANNEL_IDS] }))}>{copy.allSelected}</button>
             <button type="button" className="min-h-10 t-footnote text-white/70 underline underline-offset-4" onClick={() => setDraft(previous => ({ ...previous, channels: [] }))}>{copy.clear}</button>
           </div>
           <div className="mt-5 border-t border-white/10 pt-5">
@@ -462,7 +454,6 @@ function DailyHubForIdentity({ date, today: initialToday, editions: initialEditi
                   </li>;
                 })}
               </ol>}
-            {draft.channels.includes('masters') && <p className="mt-2 t-footnote text-white/50">{copy.mastersOrderHint}</p>}
           </div>
           <label className="mt-5 flex items-start gap-3">
             <input type="checkbox" disabled={!activeUserId} checked={draft.reminders} onChange={event => setDraft(previous => ({ ...previous, reminders: event.target.checked }))} className="mt-1 h-4 w-4 daily-accent-checkbox" />
@@ -482,7 +473,7 @@ function DailyHubForIdentity({ date, today: initialToday, editions: initialEditi
       {localError && <p className="mb-5 t-footnote text-amber-200" role="alert">{localError}</p>}
       {refreshFailed && <p className="mb-5 t-footnote text-amber-200" role="status">{copy.refreshFailed} <button type="button" onClick={reloadContent} className="min-h-10 underline underline-offset-4">{copy.retry}</button></p>}
 
-      {loadFailed && selectedChannels.some(channel => channel !== 'masters') ? <section className="my-6 rounded-2xl border border-amber-300/20 p-7" role="alert">
+      {loadFailed && selectedChannels.length > 0 ? <section className="my-6 rounded-2xl border border-amber-300/20 p-7" role="alert">
         <h2 className="t-title-3 text-white">{copy.loadFailed}</h2><p className="mt-3 t-body text-white/70">{copy.loadFailedHint}</p>
         <button type="button" onClick={reloadContent} className={`${buttonClass} mt-5`}>{copy.retry}</button>
       </section> : selectedChannels.length === 0 ? <section className="my-6 rounded-2xl border border-white/10 px-6 py-12 text-center">
@@ -490,7 +481,7 @@ function DailyHubForIdentity({ date, today: initialToday, editions: initialEditi
         <button type="button" onClick={openSettings} className={`${buttonClass} mt-6`}>{copy.manage}</button>
       </section> : <>
         <div className="min-w-0">
-            {!loadFailed && <DailyOverview entries={editionEntries} isToday={date === today} showMasters={selectedChannels.includes('masters')} locale={locale} copy={copy} />}
+            {!loadFailed && <DailyOverview entries={editionEntries} isToday={date === today} locale={locale} copy={copy} />}
             <div className="space-y-5 sm:space-y-6">
             {editionEntries.map(({ channel, edition, status, isRead }, index) => {
               const published = status === 'published';
@@ -501,7 +492,7 @@ function DailyHubForIdentity({ date, today: initialToday, editions: initialEditi
               const coverage = channel.id === 'events' ? copy.eventsCoverage : channel.id === 'competitions' ? copy.competitionsCoverage
                 : channel.id === 'internships' ? copy.internshipsCoverage : null;
               const editionReadKey = `${date}:${channel.id}`;
-              const nextChannel = editionEntries.slice(index + 1).find(entry => entry.status === 'published')?.channel ?? nextCalendar;
+              const nextChannel = editionEntries.slice(index + 1).find(entry => entry.status === 'published')?.channel;
               const statusLabel = status === 'published' ? copy.statusPublished : status === 'empty' ? copy.statusEmpty : status === 'failed' ? copy.statusFailed : copy.statusUnpublished;
               const statusTone = status === 'failed' ? 'border-amber-300/25 text-amber-200' : status === 'published' ? 'border-emerald-300/25 text-emerald-200' : 'border-white/15 text-white/55';
               return <article key={channel.id} id={channel.id} tabIndex={-1} className="scroll-mt-32 overflow-hidden rounded-2xl border border-white/12 bg-white/[0.025] lg:scroll-mt-28" aria-labelledby={`daily-${channel.id}-title`}>
@@ -541,11 +532,9 @@ function DailyHubForIdentity({ date, today: initialToday, editions: initialEditi
                 </div>
               </article>;
             })}
-              {selectedChannels.includes('masters') && <div className="mt-1"><MastersSummaryCard summary={mastersSummary} year={defaultMastersYear(new Date(`${today}T00:00:00+08:00`))} issueDate={date} today={today} locale={locale} failed={mastersSummaryFailed} /></div>}
             </div>
         </div>
       </>}
-      {nextCalendar && !loadFailed && editionEntries.length > 0 && <a href="#daily-overview" className={readingLinkClass}>{backToOverview}</a>}
       <p className="border-t border-white/10 pt-6 t-footnote text-white/60">{copy.readHint} {copy.readScope}</p>
         </div>
       </div>

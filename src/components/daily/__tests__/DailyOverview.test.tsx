@@ -20,7 +20,7 @@ describe('日刊概览呈现', () => {
       { ...base, channel: 'internships', content: null, title: '不可读内容标题' },
     ];
     const entries = getDailyEditionEntries(base.date, ['papers', 'ai', 'events', 'open-source', 'internships'], editions, []);
-    const html = renderToStaticMarkup(<DailyOverview entries={entries} isToday showMasters={false} locale="zh" copy={dailyText.zh} />);
+    const html = renderToStaticMarkup(<DailyOverview entries={entries} isToday locale="zh" copy={dailyText.zh} />);
     expect(html).toContain('aria-label="今日概览"');
     expect(html).toContain('模型评测的新方法');
     expect(html).not.toContain('值得读的论文');
@@ -28,12 +28,11 @@ describe('日刊概览呈现', () => {
     for (const hidden of ['内部失败标题', '内部草稿标题', '不可读内容标题']) expect(html).not.toContain(hidden);
   });
 
-  it('阅读进度只计所选可读栏目，申请日历作为独立入口', () => {
+  it('阅读进度只计所选可读栏目，旧申请日历不进入概览', () => {
     const entries = getDailyEditionEntries(base.date, ['papers', 'events', 'masters'], [base], [`${base.date}:papers`, `${base.date}:events`, `${base.date}:ai`]);
-    const html = renderToStaticMarkup(<DailyOverview entries={entries} isToday showMasters locale="zh" copy={dailyText.zh} />);
+    const html = renderToStaticMarkup(<DailyOverview entries={entries} isToday locale="zh" copy={dailyText.zh} />);
     expect(html).toContain('已读 1/1');
-    expect(html).toContain('href="#masters"');
-    expect(html).toContain('全年更新 · 单独查看');
+    expect(html).not.toContain('href="#masters"');
     expect(html).not.toContain('href="#ai"');
   });
 
@@ -43,7 +42,7 @@ describe('日刊概览呈现', () => {
       passage: 'Take a small step.', questions: [{ question: 'Choose a word', options: ['step', 'stop'], answerIndex: 0, explanation: 'Read it again.' }],
     } };
     const entries = getDailyEditionEntries(base.date, ['english', 'papers'], [base, english], []);
-    const html = renderToStaticMarkup(<DailyOverview entries={entries} isToday={false} showMasters={false} locale="en" copy={dailyText.en} />);
+    const html = renderToStaticMarkup(<DailyOverview entries={entries} isToday={false} locale="en" copy={dailyText.en} />);
     expect(html).toContain('aria-label="Edition overview"');
     expect(html).toContain('1 English lesson');
     expect(html).toContain('1 item');
@@ -54,9 +53,9 @@ describe('日刊概览呈现', () => {
 
   it('零发布不展示0/0阅读进度，无日刊时不生成空导航', () => {
     const entries = getDailyEditionEntries(base.date, ['papers'], [], []);
-    const html = renderToStaticMarkup(<DailyOverview entries={entries} isToday showMasters={false} locale="zh" copy={dailyText.zh} />);
+    const html = renderToStaticMarkup(<DailyOverview entries={entries} isToday locale="zh" copy={dailyText.zh} />);
     expect(html).not.toContain('0/0');
     expect(html).toContain('尚未发布');
-    expect(renderToStaticMarkup(<DailyOverview entries={[]} isToday showMasters locale="zh" copy={dailyText.zh} />)).toBe('');
+    expect(renderToStaticMarkup(<DailyOverview entries={[]} isToday locale="zh" copy={dailyText.zh} />)).toBe('');
   });
 });

@@ -1,5 +1,6 @@
 /** 浏览器安全的栏目配置；协议校验留在 types.ts。 */
 export const DAILY_EDITION_CHANNEL_IDS = ['english', 'papers', 'ai', 'events', 'open-source', 'competitions', 'internships'] as const;
+/** masters 只用于兼容旧偏好；Daily 不再展示申请日历，硕士/博士入口留在各自栏目。 */
 export const DAILY_CHANNEL_IDS = [...DAILY_EDITION_CHANNEL_IDS, 'masters'] as const;
 
 export const dailyChannels = [
@@ -10,8 +11,7 @@ export const dailyChannels = [
   { id: 'open-source', zh: '每日开源项目', en: 'Open-source Pick', descriptionZh: '每天探索一个经过实时核验的开源项目。', descriptionEn: 'Explore one live-checked open-source project each day.' },
   { id: 'competitions', zh: '每日竞赛', en: 'Contest Watch', descriptionZh: '官方编程赛事、开赛时间与参与要求。', descriptionEn: 'Official programming contests, start times and requirements.' },
   { id: 'internships', zh: '实习与应届机会', en: 'Internships & Graduate Roles', descriptionZh: '仍在招聘的实习与应届岗位，注明类型、地点与办公方式。', descriptionEn: 'Active internship and graduate roles, with role type, location and work mode.' },
-  { id: 'masters', zh: '硕士申请', en: 'Master’s applications', descriptionZh: '全年申请日历，关注项目与提交截止。', descriptionEn: 'Year-round application rounds and deadlines.' },
 ] as const;
 
-export const dailyEditionChannels = dailyChannels.filter(channel => channel.id !== 'masters');
+export const dailyEditionChannels = dailyChannels;
 

@@ -2,10 +2,9 @@ import type { DailyEditionEntry } from './state';
 import type { DailyCopy } from './text';
 import styles from './DailyOverview.module.css';
 
-export default function DailyOverview({ entries, isToday, showMasters, locale, copy }: {
+export default function DailyOverview({ entries, isToday, locale, copy }: {
   entries: DailyEditionEntry[];
   isToday: boolean;
-  showMasters: boolean;
   locale: 'zh' | 'en';
   copy: DailyCopy;
 }) {
@@ -43,9 +42,5 @@ export default function DailyOverview({ entries, isToday, showMasters, locale, c
         </li>;
       })}
     </ul>
-    {showMasters && <a href="#masters" className="mt-3 flex min-h-11 flex-wrap items-center justify-between gap-2 rounded-lg px-1 text-sm daily-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 daily-accent-focus">
-      <span>{copy.overviewMasters} <span aria-hidden="true">↓</span></span>
-      <span className="t-footnote text-white/60">{copy.overviewYearRound}</span>
-    </a>}
   </nav>;
 }
