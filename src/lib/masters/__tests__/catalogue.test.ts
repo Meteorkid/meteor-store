@@ -38,6 +38,10 @@ describe('2027 硕士目录', () => {
     expect(new Set(finance.map(entry => entry.key)).size).toBe(finance.length);
   });
 
+  it('不把 LSE 的 MRes/PhD 误写成独立 MPhil 硕士项目', () => {
+    expect(mastersCatalogue.some(entry => entry.university === 'London School of Economics and Political Science' && entry.programme === 'MPhil in Economics')).toBe(false);
+  });
+
   it('不保留官网明确不招 MPhil 的 CityU 数据科学行，并列出 UNSW 线下数据科学硕士', () => {
     expect(mastersCatalogue.some(entry => entry.university === '香港城市大学' && entry.programme === 'MPhil in Data Science')).toBe(false);
     const unswDataScience = mastersCatalogue.find(entry => entry.programme === 'Master of Data Science and Decisions');

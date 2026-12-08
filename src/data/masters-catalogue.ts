@@ -123,9 +123,9 @@ const researchCatalogue: MastersCatalogueEntry[] = [
   ...researchSchool('uk', 'Imperial College London', 'Imperial College London', 'https://www.imperial.ac.uk/computing/prospective-students/pg/mres-artificial-intelligence-and-machine-learning/', UK_INTAKE, [
     ['MRes in Artificial Intelligence and Machine Learning', '人工智能', '全日制 1 年', 'research'],
   ]),
-  ...researchSchool('uk', 'London School of Economics and Political Science', 'London School of Economics and Political Science', 'https://www.lse.ac.uk/economics/study/research', UK_INTAKE, [
-    ['MPhil in Economics', '经济学', '全日制 2 年', 'research'],
-  ]),
+  // LSE 经济系没有独立 MPhil in Economics：官方研究型入口是
+  // MRes/PhD Economics（先 2 年 MRes，再 3–4 年 PhD），已放在博士工作台，
+  // 不能把 MPhil 当成另一个硕士项目继续展示。
   ...researchSchool('australia', 'The University of Melbourne', 'The University of Melbourne', 'https://study.unimelb.edu.au/find/courses/graduate/', AUSTRALIA_INTAKE, [
     ['Master of Philosophy (MPhil)', '研究型硕士（自选方向）', '全日制 1.5–2 年', 'research'],
   ]),

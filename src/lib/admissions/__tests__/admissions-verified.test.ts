@@ -8,14 +8,14 @@ import {
 
 describe('verified admissions content', () => {
   it('keeps verified programme and supervisor coverage explicit', () => {
-    expect(verifiedAdmissionsProgrammes).toHaveLength(124);
+    expect(verifiedAdmissionsProgrammes).toHaveLength(125);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(114);
-    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(10);
-    expect(verifiedAdmissionsSupervisors).toHaveLength(102);
+    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(11);
+    expect(verifiedAdmissionsSupervisors).toHaveLength(106);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(31);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd')).toHaveLength(71);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd')).toHaveLength(75);
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'hong-kong')).toHaveLength(34);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'uk')).toHaveLength(26);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'uk')).toHaveLength(30);
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'australia')).toHaveLength(18);
     expect(verifiedAdmissionsSupervisors.some(item => item.id === 'sit-meng-daniel-wang' && item.acceptingStatus === 'accepting')).toBe(true);
     expect(verifiedAdmissionsSupervisors.some(item => item.id === 'cambridge-mphil-acs-neil-lawrence' && item.programmeKey === 'p_uk_14qi6ab')).toBe(true);
@@ -55,6 +55,13 @@ describe('verified admissions content', () => {
       expect(lse.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(7);
     }
     expect(verifiedAdmissionsProgrammes.find(item => item.key === 'p_uk_1fl02we')?.programme).toBe('MSc Management, Strategy and Economic Analysis');
+    const lsePhd = verifiedAdmissionsProgrammes.find(item => item.key === 'p_uk_1jt2009')!;
+    expect(lsePhd.kind).toBe('phd');
+    expect(lsePhd.programme).toBe('MRes/PhD Economics');
+    expect(lsePhd.studyMode).toContain('5–6 年');
+    expect(lsePhd.tuitionText).toContain('5,368');
+    expect(lsePhd.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(8);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_uk_1jt2009')).toHaveLength(4);
     expect(verifiedAdmissionsProgrammes.find(item => item.key === 'p_uk_1r29cfu')?.programme).toBe('MSc Accounting and Finance');
     expect(verifiedAdmissionsProgrammes.find(item => item.key === 'p_uk_1fl02we')?.tuitionText).toContain('41,900');
     expect(verifiedAdmissionsProgrammes.find(item => item.key === 'p_uk_1r29cfu')?.tuitionText).toContain('45,200');
@@ -117,6 +124,7 @@ describe('verified admissions content', () => {
       'University of Cambridge',
       'Imperial College London',
       'University College London',
+      'London School of Economics and Political Science',
       'The University of Edinburgh',
       'The University of Manchester',
       "King's College London",
