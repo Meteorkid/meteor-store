@@ -23,6 +23,7 @@ describe('verified admissions content', () => {
       expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters' && item.programmeKey === key).length).toBeGreaterThanOrEqual(3);
     }
     expect(verifiedAdmissionsSupervisors.some(item => item.id === 'oxford-mphil-econ-johannes-abeler' && item.programmeKey === 'p_uk_ad63em')).toBe(true);
+    expect(verifiedAdmissionsSupervisors.some(item => item.id === 'oxford-mphil-econ-stefan-dercon' && item.programmeKey === 'p_uk_ad63em')).toBe(true);
     expect(verifiedAdmissionsSupervisors.some(item => item.id === 'cambridge-mphil-econ-sanjeev-goyal' && item.programmeKey === 'p_uk_mru4uy')).toBe(true);
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'singapore')).toHaveLength(19);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_australia_13xgocy')).toBe(true);
