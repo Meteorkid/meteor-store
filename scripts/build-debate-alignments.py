@@ -415,6 +415,30 @@ LEXICON: dict[str, tuple[str, ...]] = {
     '叫': ('call', 'called', 'name'),
     '就是': ('is', 'are', 'was', 'were', 'just', 'exactly'),
     '它': ('it', 'its'),
+    '好像': ('seem', 'seems', 'like', 'as if'),
+    '越来越': ('more and more', 'increasingly', 'more'),
+    '比如说': ('for example', 'for instance', 'say'),
+    '至少': ('at least', 'least'),
+    '看一看': ('take a look', 'look', 'see'),
+    '想想看': ('think about', 'think', 'imagine'),
+    '毫无疑问': ('no doubt', 'without doubt', 'undoubtedly'),
+    '再次': ('again', 'once again'),
+    '天天': ('every day', 'daily', 'day'),
+    '去年': ('last year', 'last'),
+    '长大': ('grow up', 'grew up', 'grown up'),
+    '放弃': ('give up', 'gave up', 'giving up', 'abandon'),
+    '底线': ('bottom line', 'bottom', 'baseline'),
+    '故人': ('old friend', 'friend'),
+    '好坏': ('good and bad', 'good', 'bad'),
+    '亲子': ('parent-child', 'parent', 'child'),
+    '忠勇': ('loyal and brave', 'loyal', 'brave'),
+    '真爱': ('true love', 'true', 'love'),
+    '印度洋': ('Indian Ocean', 'ocean'),
+    '中产阶级': ('middle class', 'class'),
+    '恶性循环': ('vicious cycle', 'vicious circle', 'cycle'),
+    '总理': ('prime minister', 'premier', 'minister'),
+    '圆明园': ('Old Summer Palace', 'Summer Palace', 'yuanmingyuan'),
+    '引力波': ('gravitational waves', 'gravity waves', 'waves'),
 }
 
 def add_lexicon_links(zh, en, zl, el) -> None:
@@ -686,6 +710,26 @@ PRONOUN_ZH = {
 }
 
 
+def prune_shared_english(zh, en, zl, el, dictionary: dict[str, list[str]]) -> None:
+    """一个英文词只保留一个实词来源，避免“怕”同时高亮 fears 和 perhaps。"""
+    for ei, sources in enumerate(el):
+        content_sources = [
+            zi for zi in sources
+            if zh[zi][1] and zh[zi][0] not in FUNCTION_ZH and zh[zi][0] not in PRONOUN_ZH
+        ]
+        if len(content_sources) <= 1:
+            continue
+        def score(zi: int) -> float:
+            token = zh[zi][0]
+            base = link_score(token, en[ei][0], dictionary)
+            position = 1.0 - abs(zi / max(len(zh) - 1, 1) - ei / max(len(en) - 1, 1))
+            return base + 0.15 * position
+        keep = max(content_sources, key=score)
+        for zi in content_sources:
+            if zi != keep and ei in zl[zi]:
+                zl[zi].remove(ei)
+
+
 def dense_prune(zh, en, zl, el, dictionary: dict[str, list[str]]) -> None:
     """保留代词/虚词的词典对应，清掉多义造成的明显噪声。"""
     for zi, links in enumerate(zl):
@@ -795,9 +839,9 @@ def align_sentence(paragraph: dict, dictionary: dict[str, list[str]]) -> dict:
     for zi, (token, is_word) in enumerate(zh):
         if not is_word or zl[zi]:
             continue
-        # 纯语法词没有独立英文对应，反向词典很容易把“所”连到 today
-        # 这类噪声；除非 LEXICON 有明确人工映射，否则不补。
-        if token in FUNCTION_ZH and token not in LEXICON:
+        # LEXICON 是人工确认过的映射：命不中就不要再用反向词典兜底，
+        # 否则“越来越”会被连到 and、“好像”会被连到 if。纯语法词同理。
+        if token in LEXICON or token in FUNCTION_ZH:
             continue
         candidates = list(ZH_CANDIDATES.get(token, ()))
         for synonym in ZH_SYNONYMS.get(token, ()):
@@ -816,6 +860,14 @@ def align_sentence(paragraph: dict, dictionary: dict[str, list[str]]) -> dict:
     add_phrase_links(zh, en, zl, el)
     add_lexicon_links(zh, en, zl, el)
     dense_prune(zh, en, zl, el, dictionary)
+    prune_shared_english(zh, en, zl, el, dictionary)
+    for ei in range(len(el)):
+        el[ei] = []
+    for zi, links in enumerate(zl):
+        for ei in links:
+            el[ei].append(zi)
+    for ei in range(len(el)):
+        el[ei] = sorted(set(el[ei]))
 
     # 可点标记：中英文的实词都可点；没有建立对应的词只保留原文，不假装有对应。
     zc = [1 if is_word else 0 for _, (_, is_word) in enumerate(zh)]
