@@ -43,6 +43,7 @@ import {
 import type { DirectMovieSource, DirectPlayFilm } from '@/lib/tv-direct-movies';
 import type { DirectSeries, DirectSeriesEpisode } from '@/lib/tv-direct-series';
 import { matchesTvFilm, normalizeTvQuery, type TvSearchPhonetics } from './film-search';
+import { resolveTvNavigationState } from './search-navigation';
 import { getTvLibraryKind, getTvLibraryTags, matchesTvLibraryFilters, tvLibraryKinds, tvLibraryTagKey, type TvLibraryKind } from './library-filters';
 import { rankTvRecommendations } from './tv-recommendations';
 import { buildTvRanking, type RankingEntry, type RankingFilm, type RankingPeriod } from './tv-ranking';
@@ -675,8 +676,9 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
 }) {
   const locale: 'zh' | 'en' = rawLocale === 'en' ? 'en' : 'zh';
   const copy = tvText[locale];
-  const [query, setQuery] = useState(() => initialQuery.slice(0, MAX_QUERY_LENGTH));
-  const [keyboardOpen, setKeyboardOpen] = useState(() => !initialQuery);
+  const initialNavigation = resolveTvNavigationState(initialTab, initialQuery.slice(0, MAX_QUERY_LENGTH));
+  const [query, setQuery] = useState(initialNavigation.query);
+  const [keyboardOpen, setKeyboardOpen] = useState(initialNavigation.keyboardOpen);
   const [previewRailOpen, setPreviewRailOpen] = useState(false);
   const [heroIndex, setHeroIndex] = useState(0);
   const [heroHovered, setHeroHovered] = useState(false);
@@ -688,15 +690,19 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
   const [libraryTags, setLibraryTags] = useState<string[]>([]);
   const [activeFilm, setActiveFilm] = useState<TvFilm | null>(null);
   const [liveChannel, setLiveChannel] = useState<TvLiveChannel | null>(null);
-  const [tab, setTab] = useState<Tab>(initialTab === 'search' ? 'search' : 'watch');
+  const [tab, setTab] = useState<Tab>(initialNavigation.tab);
+  const [navigationInput, setNavigationInput] = useState({ initialTab, initialQuery });
   const [rankingMode, setRankingMode] = useState<RankingPeriod>('week');
 
-  // 从全站搜索再次跳到同一部 /tv 路由时，组件不会重新挂载；同步新的查询词。
-  useEffect(() => {
-    if (initialTab === 'search') setTab('search');
-    setQuery(initialQuery.slice(0, MAX_QUERY_LENGTH));
-    setKeyboardOpen(!initialQuery);
-  }, [initialQuery, initialTab]);
+  // 从全站搜索再次跳到同一部 /tv 路由时，组件不会重新挂载；在渲染期同步
+  // 外部导航状态，既覆盖 search → watch 的回退，也避免 effect 里的级联 setState。
+  if (navigationInput.initialTab !== initialTab || navigationInput.initialQuery !== initialQuery) {
+    const next = resolveTvNavigationState(initialTab, initialQuery.slice(0, MAX_QUERY_LENGTH));
+    setNavigationInput({ initialTab, initialQuery });
+    setTab(next.tab);
+    setQuery(next.query);
+    setKeyboardOpen(next.keyboardOpen);
+  }
   const [clearConfirm, setClearConfirm] = useState(false);
   const [randomOpen, setRandomOpen] = useState(false);
   const [randomFilm, setRandomFilm] = useState<TvFilm | null>(null);

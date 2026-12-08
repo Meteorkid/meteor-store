@@ -22,6 +22,11 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // 本地构建备份/临时工作区会随构建产生，不能进入 lint 结果；
+    // 否则 pnpm lint 会被几十万条构建产物噪声淹没。
+    ".next.bak-*",
+    ".next.bak-*/**",
+    ".local-workspace/**",
     // 站内集成的第三方应用源码（vendored），不参与本项目 lint
     "src/apps/**",
     "src/lib/apps/**",

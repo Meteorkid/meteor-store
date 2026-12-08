@@ -95,6 +95,13 @@ export const getFeedPosts = cache(async (locale: Locale): Promise<FeedPost[]> =>
         eventDate: p.eventDate ?? (p.publishedAt ?? p.createdAt).slice(0, 10),
       }));
   } catch (err) {
+    // 运行时允许降级：少几篇投稿好过整个博客 500。
+    // 但构建期不能降级——content/blog 已迁空，把「数据库失败」渲染成空 feed/
+    // 旧 sitemap 再以退出码 0 发布，等于静默丢内容。让 next build 在这里失败。
+    if (process.env.NEXT_PHASE === 'phase-production-build') {
+      console.error('读取投稿失败，构建中止，避免发布空博客', err);
+      throw new Error('构建期无法读取博客投稿，拒绝生成空 feed/sitemap');
+    }
     console.error('读取投稿失败，本次只展示文件文章', err);
   }
 

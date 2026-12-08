@@ -107,6 +107,21 @@ describe('getFeedPosts', () => {
     expect(spy).toHaveBeenCalled();
     spy.mockRestore();
   });
+
+  it('构建期数据库读失败直接失败，不生成空 feed/sitemap', async () => {
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const previousPhase = process.env.NEXT_PHASE;
+    process.env.NEXT_PHASE = 'phase-production-build';
+    getPublishedUserPosts.mockRejectedValue(new Error('connection refused'));
+
+    try {
+      await expect(getFeedPosts('zh')).rejects.toThrow('构建期无法读取博客投稿');
+    } finally {
+      if (previousPhase === undefined) delete process.env.NEXT_PHASE;
+      else process.env.NEXT_PHASE = previousPhase;
+      spy.mockRestore();
+    }
+  });
 });
 
 describe('getFeedTags', () => {

@@ -61,6 +61,26 @@ describe('search 正文与 TV 权限', () => {
     expect(result.results.every((item: Record<string, unknown>) => !('bodyText' in item))).toBe(true);
   });
 
+  it('搜索结果只下发面板字段，不泄露服务端打分词', async () => {
+    mocks.feed.mockResolvedValue([{
+      title: '一篇测试文章', excerpt: '摘要', href: '/blog/p/abc', tags: ['测试'],
+    }]);
+    const response = await search(request('测试'));
+    const result = await response.json();
+    const allowed = new Set(['id', 'title', 'subtitle', 'logo', 'group', 'href']);
+
+    for (const item of result.results) {
+      expect(Object.keys(item).every(key => allowed.has(key))).toBe(true);
+      expect(item).not.toHaveProperty('keywords');
+      expect(item).not.toHaveProperty('initials');
+      expect(item).not.toHaveProperty('fullPinyin');
+      expect(item).not.toHaveProperty('subtitleInitials');
+      expect(item).not.toHaveProperty('subtitleFullPinyin');
+      expect(item).not.toHaveProperty('directQueries');
+      expect(item).not.toHaveProperty('date');
+    }
+  });
+
   it('普通登录用户搜不到 TV 片库', async () => {
     mocks.session.mockResolvedValue({
       email: 'reader@example.com', emailVerified: true, hasTvMembership: false,

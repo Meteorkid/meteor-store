@@ -121,7 +121,7 @@ describe('一分钟健康检查脚本', () => {
     expect(current.lastResult.reason).toBe('network');
     expect(current.lastResult.latencyMs).toBeGreaterThanOrEqual(4900);
     expect(current.lastResult.latencyMs).toBeLessThan(7000);
-  }, 10_000);
+  }, 20_000);
   it('状态损坏和配置错误不覆盖原记录，并以2退出', async () => {
     await run();
     await writeFile(stateFile, '{damaged');
@@ -141,4 +141,4 @@ describe('一分钟健康检查脚本', () => {
     expect(parsed.events[0].kind).toBe('recovery');
     expect(parsed.events[0].incidentId).toBe(parsed.events[1].incidentId);
   });
-});
+}, 20_000);

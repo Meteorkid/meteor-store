@@ -38,11 +38,19 @@ const DEFAULT_LIMIT = 60;
 const MAX_LIMIT = 120;
 const PRIVATE_HEADERS = { 'Cache-Control': 'private, no-store' } as const;
 
-/** 正文只参与服务端打分，绝不跟着搜索结果下发。 */
-function toPublicEntry(entry: SearchEntry): SearchEntry {
-  const publicEntry = { ...entry };
-  delete publicEntry.bodyText;
-  return publicEntry;
+/** 搜索面板真正会渲染的字段；其余只用于服务端打分，不能跟着响应下发。 */
+type PublicSearchEntry = Pick<SearchEntry, 'id' | 'title' | 'subtitle' | 'logo' | 'group' | 'href'>;
+
+/** 正文和拼音/首字母等打分字段只参与服务端匹配，不随搜索结果下发。 */
+function toPublicEntry(entry: SearchEntry): PublicSearchEntry {
+  return {
+    id: entry.id,
+    title: entry.title,
+    ...(entry.subtitle ? { subtitle: entry.subtitle } : {}),
+    ...(entry.logo ? { logo: entry.logo } : {}),
+    group: entry.group,
+    href: entry.href,
+  };
 }
 
 /**

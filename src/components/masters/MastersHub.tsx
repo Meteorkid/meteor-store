@@ -241,10 +241,10 @@ function MastersHubForIdentity({ kind = 'masters', year, nowIso, rounds, userId,
             </nav>
           )}
         </div>
-        <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <div className="mt-2">
           <p className="t-eyebrow text-violet-300">{config.eyebrow}</p>
-          <h1 className={`${isDirectory ? 't-title-3' : 't-title-2'} text-white`}>{isDirectory ? copy.titleDirectory : copy.title}</h1>
-          <p className={`t-footnote max-w-3xl text-pretty text-white/60 ${isDirectory ? 'hidden sm:block' : ''}`}>{isDirectory ? copy.directoryDescription : copy.description}</p>
+          <h1 className="mt-1 t-title-2 text-white">{isDirectory ? copy.titleDirectory : copy.title}</h1>
+          <p className={`mt-1 t-footnote max-w-3xl text-pretty text-white/60 ${isDirectory ? 'hidden sm:block' : ''}`}>{isDirectory ? copy.directoryDescription : copy.description}</p>
         </div>
         <SourceLanguageNote locale={locale} />
         <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-2">

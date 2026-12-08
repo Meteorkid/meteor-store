@@ -103,7 +103,7 @@ export default function NationalCompetitionPlanner({ locale, year, years, nowIso
             <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
               <label className="col-span-2 sm:min-w-[12rem] sm:flex-1">
                 <span className="sr-only">{copy.search}</span>
-                <input name="q" type="search" defaultValue={filters.query} maxLength={100} placeholder={copy.search} className="min-h-10 w-full rounded-xl border border-white/12 bg-white/[0.03] px-3 text-sm text-white outline-none placeholder:text-white/35 focus:border-violet-400/60" />
+                <input name="q" type="search" defaultValue={filters.query} maxLength={100} aria-label={copy.search} placeholder={copy.search} className="min-h-10 w-full rounded-xl border border-white/12 bg-white/[0.03] px-3 text-sm text-white outline-none placeholder:text-white/35 focus:border-violet-400/60" />
               </label>
               <label className="sm:w-32"><span className="sr-only">{copy.field}</span><select name="field" defaultValue={filters.field} className={inputClass}><option value="">{copy.allFields}</option>{fields.map((field) => <option key={field} value={field}>{competitionFieldLabel(field, locale)}</option>)}</select></label>
               <label className="sm:w-28"><span className="sr-only">{copy.status}</span><select name="status" defaultValue={filters.status} className={inputClass}><option value="all">{copy.allStatuses}</option>{Object.entries(statusLabel).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
