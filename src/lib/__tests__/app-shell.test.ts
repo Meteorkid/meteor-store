@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
 import { buildAppShellBootstrapScript, appTabForPath, isAppAllowedPath, stripLocale } from '../app-shell';
 
@@ -58,5 +60,29 @@ describe('壳模式引导脚本', () => {
   it('整段包在 try 里，存储被禁用时不能让首屏脚本抛错', () => {
     expect(script.startsWith('(function(){try{')).toBe(true);
     expect(script).toContain('catch(e){}');
+  });
+});
+
+describe('离线 Service Worker 脚本', () => {
+  const source = readFileSync(new URL('../../../public/app-sw.js', import.meta.url), 'utf8');
+
+  /**
+   * 必须真正执行一遍，光做语法检查是不够的：
+   * 历史事故——注释里写了两个星号紧跟斜杠（`*` `*` `/`），中间那个斜杠
+   * 让块注释提前闭合，剩下的文字变成「引用未定义变量」的合法语法。
+   * `node --check`、构建、类型检查全绿，只有浏览器注册时报
+   * 「ServiceWorker script evaluation failed」，而且因为注册是 catch 掉的，页面毫无提示。
+   */
+  it('能在 Worker 全局里真正跑起来，并挂上三类事件', () => {
+    const events = new Set<string>();
+    const self = {
+      addEventListener: (type: string) => { events.add(type); },
+      skipWaiting: () => {},
+      clients: { claim: () => {} },
+      location: { origin: 'https://www.imagentx.top' },
+    };
+
+    expect(() => runInNewContext(source, { self })).not.toThrow();
+    expect([...events].sort()).toEqual(['activate', 'fetch', 'install']);
   });
 });
