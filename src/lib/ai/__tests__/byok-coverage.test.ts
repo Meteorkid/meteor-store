@@ -20,9 +20,17 @@ const aiFiles = [
   'src/app/api/cron/daily/route.ts',
 ];
 
-describe('全站 AI 生成不再读取站长 Key', () => {
+describe('全站 AI 生成默认不读取站长 Key', () => {
   it.each(aiFiles)('%s 不读取 DEEPSEEK_API_KEY', (file) => {
     expect(source(file)).not.toContain('process.env.DEEPSEEK_API_KEY');
+  });
+
+  it('每日英语自动更新是唯一例外，且只由 site-ai 读取站点 Key', () => {
+    const site = source('src/lib/daily/site-ai.ts');
+    expect(site).toContain('DAILY_ENGLISH_API_KEY');
+    expect(site).toContain('DEEPSEEK_API_KEY');
+    expect(site).toContain('process.env');
+    expect(source('src/app/api/cron/daily/route.ts')).toContain('dailyEnglishSiteAiConfig');
   });
 
   it('后台生成接口都要求请求级 ai 配置', () => {
