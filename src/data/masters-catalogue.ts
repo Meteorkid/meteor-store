@@ -158,7 +158,7 @@ export const mastersCatalogue: readonly MastersCatalogueEntry[] = [
     ['MSc in Computer Science（General Stream，无 Delta X Fellowship）', '计算机科学'],
     ['Master of Business Administration', '工商管理', '全日制 1–2 年'],
     ['MSc in Data Science', '数据科学'],
-    ['MSc in Finance', '金融'],
+    ['Master of Finance', '金融', '全日制 2 年'],
     ['Master of Economics', '经济学', '全日制 2 年'],
     ['Master of Laws', '法学'],
     ['Master of Education', '教育学'],

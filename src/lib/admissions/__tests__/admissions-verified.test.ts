@@ -8,8 +8,8 @@ import {
 
 describe('verified admissions content', () => {
   it('keeps verified programme and supervisor coverage explicit', () => {
-    expect(verifiedAdmissionsProgrammes).toHaveLength(107);
-    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(97);
+    expect(verifiedAdmissionsProgrammes).toHaveLength(110);
+    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(100);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(10);
     expect(verifiedAdmissionsSupervisors).toHaveLength(95);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(24);
@@ -47,6 +47,12 @@ describe('verified admissions content', () => {
       expect(economics.tuitionText).toBeTruthy();
       expect((economics.requirements.manualHardRequirements ?? []).length).toBeGreaterThan(0);
       expect(economics.verifiedOn).toBe('2026-12-08');
+    }
+    for (const key of ['p_hong_kong_f52wew', 'p_hong_kong_pairpd', 'p_hong_kong_yuh6eg']) {
+      const finance = verifiedAdmissionsProgrammes.find(item => item.key === key)!;
+      expect(finance.tuitionText).toContain('2027/28');
+      expect(finance.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThan(0);
+      expect(finance.verifiedOn).toBe('2026-12-08');
     }
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_hong_kong_bdrh35')).toBe(true);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_macau_1g0gkcd')).toBe(true);
