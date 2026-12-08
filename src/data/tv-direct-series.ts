@@ -3968,6 +3968,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 13,
         "sourceOrigin": "https://v.fengbao14.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://play.modujx17.com"
       }
     ]
   },
@@ -4711,7 +4715,7 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       "zh": "古乐风华录",
       "en": "古乐风华录"
     },
-    "posterUrl": "/tv/posters/direct-tvnew-405c051e0f6ad7cc.webp",
+    "posterUrl": "/tv/posters/direct-tvnew-405c051e0f6ad7cc-official.webp",
     "year": 2026,
     "episodes": [
       {
@@ -4776,6 +4780,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       },
       {
         "number": 16,
+        "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 18,
         "sourceOrigin": "https://play.modujx17.com"
       }
     ]
@@ -6014,7 +6022,7 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       "zh": "民国奇探之奇缘侦探",
       "en": "民国奇探之奇缘侦探"
     },
-    "posterUrl": "/tv/posters/direct-97dytt-9899.webp",
+    "posterUrl": "/tv/posters/direct-97dytt-9899-official.webp",
     "year": 2025,
     "tags": [
       {
@@ -6038,6 +6046,62 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 17,
         "sourceOrigin": "https://bfikuncdn.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 18,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 19,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 20,
+        "sourceOrigin": "https://cdn.ryplay11.com"
       }
     ]
   },
@@ -6137,7 +6201,7 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       "zh": "南部档案",
       "en": "南部档案"
     },
-    "posterUrl": "/tv/posters/direct-handidq-235259.webp",
+    "posterUrl": "/tv/posters/direct-handidq-235259-official.webp",
     "year": 2026,
     "tags": [
       {
@@ -6153,6 +6217,30 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 18,
         "sourceOrigin": "https://v6.wujinwsym3u8.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 30,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 32,
+        "sourceOrigin": "https://cdn.ryplay11.com"
       }
     ]
   },
@@ -7448,7 +7536,7 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       "zh": "莫离",
       "en": "莫离"
     },
-    "posterUrl": "/tv/posters/direct-handidq-234407.webp",
+    "posterUrl": "/tv/posters/direct-handidq-234407-official.webp",
     "year": 2026,
     "tags": [
       {
@@ -7564,6 +7652,26 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 40,
         "sourceOrigin": "https://v8.ppqrrs.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 21,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 22,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 30,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 33,
+        "sourceOrigin": "https://vod1.maowushi.com"
       }
     ]
   },
