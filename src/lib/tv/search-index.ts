@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { tvFilms, tvFilmCollectionLabel } from '@/data/tv-films';
 import { createSearchEntry, type SearchEntry } from '@/lib/search-index';
 import type { Locale } from '@/i18n/routing';
@@ -6,12 +7,35 @@ import { loadDirectSeries } from '@/lib/tv-direct-series';
 
 const TV_COMMON_KEYWORDS = 'Meteor TV 影视 电影 影片 片库 剧集 电视剧 film movie cinema series';
 
-function tvHref(title: string): string {
-  return `/tv?tab=search&q=${encodeURIComponent(title.slice(0, 80))}`;
+/**
+ * TV 深链使用不透明 token，避免片名出现在浏览器历史、地址栏和分享链接里。
+ * token 不是访问凭证：TV 页面仍会独立校验 session 与 TV 权限。
+ */
+export function tvSearchToken(id: string): string {
+  return createHash('sha256').update(`meteor-tv:${id}`).digest('base64url').slice(0, 18);
+}
+
+function tvHref(id: string): string {
+  return `/tv?tab=search&film=${tvSearchToken(id)}`;
 }
 
 function genresText(genres: readonly { zh: string; en: string }[] | undefined, locale: Locale): string {
   return (genres ?? []).map(genre => genre[locale]).join(' ');
+}
+
+/**
+ * 把 TV 深链 token 还原成页面搜索框要显示的标题。
+ *
+ * 只接受本站生成的 base64url token；找不到就返回 null，由页面回退到空查询。
+ * 函数本身不做授权判断——调用方必须先通过 `canAccessTv`。
+ */
+export function resolveTvSearchToken(locale: Locale, token: string): string | null {
+  if (!/^[A-Za-z0-9_-]{8,64}$/.test(token)) return null;
+  try {
+    return getTvSearchEntries(locale).find(entry => tvSearchToken(entry.id) === token)?.title ?? null;
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -41,7 +65,7 @@ export function getTvSearchEntries(locale: Locale): SearchEntry[] {
       title,
       subtitle: `${film.year} · ${film.genres.map(genre => genre[locale]).join(' / ')} · ${tvFilmCollectionLabel(film.collection, locale)}`,
       group: '影视',
-      href: tvHref(title),
+      href: tvHref(`tv-film-${film.id}`),
       keywords: [
         film.title.zh, film.title.en, film.originalTitle, film.director, ...film.cast,
         film.summary.zh, film.summary.en,
@@ -59,7 +83,7 @@ export function getTvSearchEntries(locale: Locale): SearchEntry[] {
       title,
       subtitle: [film.year, genresText(film.genres, locale), 'Meteor TV'].filter(Boolean).join(' · '),
       group: '影视',
-      href: tvHref(title),
+      href: tvHref(`tv-direct-film-${film.id}`),
       keywords: [
         film.title.zh, film.title.en, film.year ?? '',
         genresText(film.genres, 'zh'), genresText(film.genres, 'en'),
@@ -75,9 +99,15 @@ export function getTvSearchEntries(locale: Locale): SearchEntry[] {
     entries.push(createSearchEntry(title, {
       id: `tv-direct-series-${series.id}`,
       title,
-      subtitle: [series.year, genresText(series.genres, locale), `${series.episodes.length} 集`].filter(Boolean).join(' · '),
+      subtitle: [
+        series.year,
+        genresText(series.genres, locale),
+        locale === 'en'
+          ? `${series.episodes.length} episode${series.episodes.length === 1 ? '' : 's'}`
+          : `${series.episodes.length} 集`,
+      ].filter(Boolean).join(' · '),
       group: '影视',
-      href: tvHref(title),
+      href: tvHref(`tv-direct-series-${series.id}`),
       keywords: [
         series.title.zh, series.title.en, series.year ?? '',
         genresText(series.genres, 'zh'), genresText(series.genres, 'en'),

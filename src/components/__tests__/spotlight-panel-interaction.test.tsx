@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import zh from '../../../messages/zh.json';
 import en from '../../../messages/en.json';
 import type { SearchEntry } from '@/lib/search-index';
+import { SPOTLIGHT_HISTORY_KEY, SPOTLIGHT_PRIVACY_VERSION_KEY, SPOTLIGHT_RECENT_KEY } from '@/lib/spotlight-storage';
 
 const hooks = vi.hoisted(() => ({
   states: [] as unknown[], refs: [] as Array<{ current: unknown }>,
@@ -101,6 +102,7 @@ beforeEach(() => {
   hooks.states = []; hooks.refs = []; hooks.effects = []; hooks.pending.clear(); hooks.locale = 'en';
   hooks.push.mockClear(); close.mockClear(); inputNode.focus.mockClear();
   storage = new Map();
+  storage.set(SPOTLIGHT_PRIVACY_VERSION_KEY, '1');
   responseEntries = [entry('help', '帮助'), entry('blog', '博客'), entry('page', '页面')];
   vi.stubGlobal('localStorage', {
     getItem: (key: string) => storage.get(key) ?? null,
@@ -157,7 +159,7 @@ describe('Spotlight 面板顺序、翻译与焦点关闭契约', () => {
 
   it('历史搜索参与键盘列表，Enter 填入关键词而不会误打开热门页', async () => {
     hooks.states = []; hooks.refs = [];
-    storage.set('spotlight:history', JSON.stringify(['masters']));
+    storage.set(SPOTLIGHT_HISTORY_KEY, JSON.stringify(['masters']));
     renderSearch();
     expect(options().map(option => option.props['data-index'])).toEqual([0, 1, 2, 3, 4, 5]);
     key('Enter');
@@ -188,5 +190,24 @@ describe('Spotlight 面板顺序、翻译与焦点关闭契约', () => {
     await typeQuery('a');
     expect(nodes(props => (props.style as { backgroundColor?: string })?.backgroundColor === 'var(--site-modal-bg)')).toHaveLength(1);
     expect(nodes(props => /text-white\/(?:15|20|25|30|35|40|50)(?!\d)/.test(String(props.className)))).toHaveLength(0);
+  });
+
+  it('结果里有影视条目时，公共结果也不写入搜索历史和最近记录', async () => {
+    responseEntries = [entry('help', '帮助'), entry('tv-film-metropolis', '影视')];
+    await typeQuery('大都会');
+    key('Enter');
+    expect(storage.get(SPOTLIGHT_HISTORY_KEY)).toBeUndefined();
+    expect(storage.get(SPOTLIGHT_RECENT_KEY)).toBeUndefined();
+  });
+
+  it('升级后首次加载会清掉旧版共享历史', async () => {
+    storage.delete(SPOTLIGHT_PRIVACY_VERSION_KEY);
+    storage.set(SPOTLIGHT_HISTORY_KEY, JSON.stringify(['大都会']));
+    storage.set(SPOTLIGHT_RECENT_KEY, JSON.stringify(['tv-film-metropolis']));
+    hooks.states = []; hooks.refs = [];
+    renderSearch();
+    expect(storage.get(SPOTLIGHT_HISTORY_KEY)).toBeUndefined();
+    expect(storage.get(SPOTLIGHT_RECENT_KEY)).toBeUndefined();
+    expect(storage.get(SPOTLIGHT_PRIVACY_VERSION_KEY)).toBe('1');
   });
 });

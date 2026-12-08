@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useState, useEffect, useCallback, useRef, type ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import { clearSpotlightHistory } from '@/lib/spotlight-storage';
 
 interface User {
   id?: string;
@@ -180,6 +181,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       const response = await fetch('/api/auth/logout', { method: 'POST' });
       if (!response.ok) throw new Error('Logout failed');
+      // 共享设备上，搜索历史可能包含 TV 片名；登出即清理。
+      clearSpotlightHistory();
       if (version === identityVersion.current) { setUser(null); setLoading(false); }
     } finally { identityWrites.current -= 1; }
   };

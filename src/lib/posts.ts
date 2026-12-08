@@ -4,6 +4,7 @@ import { db } from './db';
 import { posts, postTags, postSections, users } from './db/schema';
 import { normalizeTag } from '@/data/blog-tags';
 import type { BlogSectionId } from '@/data/blog-sections';
+import { latinSearchPatternSource } from './search-patterns';
 
 /**
  * 用户投稿的读写。
@@ -479,6 +480,17 @@ export async function getPublishedUserPosts(locale?: string): Promise<UserPostFe
 }
 
 /**
+ * 已发布文章正文匹配的短缓存。
+ *
+ * 正文匹配是唯一会扫 `posts.content` 的查询，而搜索面板在输入过程中会连续发请求。
+ * 数据量还小的时候，30 秒缓存 + 单条 SQL 超时足够挡住重复扫描；等内容上千篇，
+ * 再考虑 `pg_trgm` / tsvector 索引（需要单独的数据库迁移）。
+ */
+const BODY_MATCH_CACHE_TTL_MS = 30_000;
+const BODY_MATCH_CACHE_LIMIT = 100;
+const bodyMatchCache = new Map<string, { expiresAt: number; ids: string[] }>();
+
+/**
  * 全站搜索专用：在数据库里判断哪些已发布文章正文命中全部查询词，只返回 id。
  *
  * 这是避免把全站 Markdown 搬回应用层的折中：正文留在 Postgres，Postgres 只回
@@ -491,21 +503,44 @@ export async function getPublishedUserPosts(locale?: string): Promise<UserPostFe
 export async function getPublishedPostContentMatchIds(locale: string, terms: string[]): Promise<string[]> {
   const normalized = [...new Set(terms.map(term => term.trim().toLowerCase()).filter(term => term.length >= 2))].slice(0, 8);
   if (normalized.length === 0) return [];
+
+  const cacheKey = JSON.stringify([locale, ...normalized]);
+  const cached = bodyMatchCache.get(cacheKey);
+  if (cached && cached.expiresAt > Date.now()) {
+    bodyMatchCache.delete(cacheKey);
+    bodyMatchCache.set(cacheKey, cached);
+    return [...cached.ids];
+  }
+  if (cached) bodyMatchCache.delete(cacheKey);
+
   const conditions = [eq(posts.status, 'published'), eq(posts.locale, locale)];
   for (const term of normalized) {
     if (/^[a-z0-9]+$/.test(term)) {
-      const pattern = `(^|[^a-z0-9])${term}[a-z0-9]*($|[^a-z0-9])`;
-      conditions.push(sql`${posts.content} ~* ${pattern}`);
+      conditions.push(sql`${posts.content} ~* ${latinSearchPatternSource(term)}`);
     } else {
       conditions.push(sql`position(lower(${term}) in lower("posts"."content")) > 0`);
     }
   }
-  const rows = await db
-    .select({ id: posts.id })
-    .from(posts)
-    .where(and(...conditions))
-    .limit(500);
-  return rows.map(row => row.id);
+
+  // SET LOCAL 只作用于当前事务：单条正文查询最多跑 1.5 秒，超时直接放弃。
+  // 客户端的 AbortController 不能保证取消已经发到 Postgres 的 SQL。
+  const rows = await db.transaction(async tx => {
+    await tx.execute(sql`set local statement_timeout = 1500`);
+    return tx
+      .select({ id: posts.id })
+      .from(posts)
+      .where(and(...conditions))
+      .limit(500);
+  });
+
+  const ids = rows.map(row => row.id);
+  bodyMatchCache.set(cacheKey, { expiresAt: Date.now() + BODY_MATCH_CACHE_TTL_MS, ids });
+  while (bodyMatchCache.size > BODY_MATCH_CACHE_LIMIT) {
+    const oldest = bodyMatchCache.keys().next().value;
+    if (oldest === undefined) break;
+    bodyMatchCache.delete(oldest);
+  }
+  return [...ids];
 }
 
 /**

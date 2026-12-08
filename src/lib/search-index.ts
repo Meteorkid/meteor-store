@@ -10,6 +10,7 @@ import { getHeaderNavigation } from '@/data/header-navigation';
 import { localizeHelpArticles } from '@/data/help-articles';
 import type { Locale } from '@/i18n/routing';
 import { pinyin } from 'pinyin-pro';
+import { latinSearchPatternSource } from './search-patterns';
 
 export const MAX_SEARCH_QUERY_LENGTH = 160;
 
@@ -439,19 +440,17 @@ function termVariants(term: string): string[] {
 }
 
 function keywordIncludes(haystack: string, term: string): boolean {
-  if (!isLatin(term) || term.length > 3) return haystack.includes(term);
-  // 短英文词必须落在词边界内，避免 ai 命中 email / daily、ml 命中 html。
-  const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return new RegExp(`(^|[^a-z0-9])${escaped}(?=$|[^a-z0-9])`, 'i').test(haystack);
+  if (!isLatin(term)) return haystack.includes(term);
+  return new RegExp(latinSearchPatternSource(term), 'i').test(haystack);
 }
 
 function textIncludes(text: string, term: string): boolean {
-  if (!isLatin(term) || term.length > 3) return text.includes(term);
+  if (!isLatin(term)) return text.includes(term);
   return keywordIncludes(text, term);
 }
 
 function textStartsWith(text: string, term: string): boolean {
-  return text.startsWith(term) && (!isLatin(term) || term.length > 3 || textIncludes(text, term));
+  return text.startsWith(term) && (!isLatin(term) || textIncludes(text, term));
 }
 
 /**
@@ -459,12 +458,11 @@ function textStartsWith(text: string, term: string): boolean {
  *
  * 否则搜 `scope` 会命中每一篇出现 `telescope` 的听力原文，把真正讲
  * API scope 的帮助文章挤到后面。允许词尾变化（scope → scopes / networking），
- * 但不允许词中间开始（telescope）。
+ * 但不允许词中间开始（telescope）。规则与 SQL 共用 search-patterns.ts。
  */
 function bodyIncludes(text: string, term: string): boolean {
   if (!isLatin(term)) return text.includes(term);
-  const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return new RegExp(`(^|[^a-z0-9])${escaped}[a-z]*(?=$|[^a-z0-9])`, 'i').test(text);
+  return new RegExp(latinSearchPatternSource(term), 'i').test(text);
 }
 
 function scoreVariant(entry: SearchEntry, term: string): number {

@@ -20,6 +20,11 @@ import { SITE_URL } from '@/lib/constants';
 import { useSearchShortcut } from '@/lib/use-search-shortcut';
 import { isFullscreenExperiencePath } from '@/lib/fullscreen-experience';
 import { useOptionalSiteTheme } from './theme/ThemeProvider';
+import {
+  SPOTLIGHT_HISTORY_KEY,
+  SPOTLIGHT_RECENT_KEY,
+  ensureSpotlightHistoryPrivacy,
+} from '@/lib/spotlight-storage';
 
 // ── 常量 ──────────────────────────────────────────────
 
@@ -39,8 +44,8 @@ const GROUP_LABEL_KEY: Record<SearchGroup, string> = {
   '影视': 'groupTv',
 };
 
-const RECENT_KEY = 'spotlight:recent';
-const HISTORY_KEY = 'spotlight:history';
+const RECENT_KEY = SPOTLIGHT_RECENT_KEY;
+const HISTORY_KEY = SPOTLIGHT_HISTORY_KEY;
 const MAX_RECENT = 5;
 const MAX_HISTORY = 8;
 const DEBOUNCE_MS = 200;
@@ -69,6 +74,7 @@ const POPULAR_IDS = [
 // ── localStorage ──────────────────────────────────────
 
 function getRecentIds(): string[] {
+  ensureSpotlightHistoryPrivacy();
   try { return JSON.parse(localStorage.getItem(RECENT_KEY) || '[]'); } catch { return []; }
 }
 function saveRecentId(id: string) {
@@ -82,6 +88,7 @@ function removeAllRecent() {
   try { localStorage.removeItem(RECENT_KEY); } catch { /* noop */ }
 }
 function getSearchHistory(): string[] {
+  ensureSpotlightHistoryPrivacy();
   try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]'); } catch { return []; }
 }
 function saveSearchHistory(query: string) {
@@ -305,8 +312,13 @@ export default function SpotlightSearchPanel({ onClose }: { onClose: (restoreFoc
   }, []);
 
   const navigate = useCallback((entry: SearchEntry, newTab = false) => {
-    saveRecentId(entry.id);
-    if (query.trim()) saveSearchHistory(query);
+    // TV 片名不能落到共享设备的历史/最近记录里；只要本次结果包含影视组，
+    // 连公共结果也不写，避免 query 本身泄漏片名。
+    const touchesTv = entry.group === '影视' || results.some(result => result.group === '影视');
+    if (!touchesTv) {
+      saveRecentId(entry.id);
+      if (query.trim()) saveSearchHistory(query);
+    }
     if (newTab || isFullscreenExperiencePath(entry.href)) {
       close();
       window.open(`/${locale}${entry.href}`, '_blank', 'noopener,noreferrer');
@@ -314,7 +326,7 @@ export default function SpotlightSearchPanel({ onClose }: { onClose: (restoreFoc
     }
     close(false);
     router.push(entry.href);
-  }, [close, router, query, locale]);
+  }, [close, router, query, locale, results]);
 
   const handleClearRecent = useCallback((e: React.MouseEvent) => {
     e.stopPropagation(); removeAllRecent(); setRecentIds([]);

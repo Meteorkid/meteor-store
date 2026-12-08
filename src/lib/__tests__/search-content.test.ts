@@ -78,4 +78,12 @@ describe('Spotlight 扩展内容索引', () => {
     expect(results[0]?.href).toBe('/docs/blog-publishing-api');
     expect(results.some(entry => entry.href === '/docs/blog-publishing-api')).toBe(true);
   });
+
+  it('scope 不会因为 microscope 带出雅思听力正文', () => {
+    const entries = buildStaticSearchContentEntries('zh');
+    const ieltsWithMicroscope = entries.filter(entry =>
+      entry.href.startsWith('/study/ielts/') && entry.keywords.toLowerCase().includes('microscope'));
+    expect(ieltsWithMicroscope.length).toBeGreaterThan(0);
+    expect(searchIndexEntries('scope', ieltsWithMicroscope, 20).results).toEqual([]);
+  });
 });

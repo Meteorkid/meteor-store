@@ -80,8 +80,12 @@ export async function GET(req: NextRequest) {
   }
 
   // 正文匹配只回 id，不把 Markdown 搬出数据库；查询词本身当作命中标记写进索引。
+  // 分组过滤（如 `影视:` / `产品:`）不需要博客正文，跳过这条会扫 content 的 SQL。
   const parsedQuery = parseSearchQuery(query);
-  const bodyTerms = tokenizeSearchQuery(parsedQuery.query).filter(term => term.length >= 2).slice(0, 8);
+  const shouldSearchBody = !parsedQuery.groupFilter || parsedQuery.groupFilter === '博客';
+  const bodyTerms = shouldSearchBody
+    ? tokenizeSearchQuery(parsedQuery.query).filter(term => term.length >= 2).slice(0, 8)
+    : [];
   const [feedPosts, contentEntries, bodyMatchIds, session] = await Promise.all([
     cachedFeedPosts(locale),
     getSearchContentEntries(locale).catch(error => {

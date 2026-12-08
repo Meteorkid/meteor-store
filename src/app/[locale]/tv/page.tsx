@@ -1,6 +1,7 @@
 import { tvFilms } from '@/data/tv-films';
 import { loadTvRankings } from '@/lib/tv-rankings';
 import { buildTvSearchPhonetics } from '@/lib/tv/search-phonetics';
+import { resolveTvSearchToken } from '@/lib/tv/search-index';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
@@ -42,8 +43,9 @@ export default async function MeteorTvPage({ params, searchParams }: {
   const { locale } = await params;
   setRequestLocale(locale);
   const queryParams = await searchParams;
-  const initialQuery = typeof queryParams?.q === 'string' ? queryParams.q.slice(0, 160) : '';
-  const initialTab = queryParams?.tab === 'search' ? 'search' as const : undefined;
+  const filmToken = typeof queryParams?.film === 'string' ? queryParams.film.slice(0, 64) : '';
+  const legacyQuery = typeof queryParams?.q === 'string' ? queryParams.q.slice(0, 160) : '';
+  const initialTab = (queryParams?.tab === 'search' || Boolean(filmToken)) ? 'search' as const : undefined;
 
   const session = await getTvPageSession();
   const gateCopy = locale === 'en'
@@ -82,6 +84,10 @@ export default async function MeteorTvPage({ params, searchParams }: {
     );
   }
   if (!canAccessTv(session)) notFound();
+
+  const initialQuery = (filmToken
+    ? resolveTvSearchToken(locale === 'en' ? 'en' : 'zh', filmToken)
+    : null) ?? legacyQuery;
 
   const previews = previewItems.filter(item => loadPreviewSource(item.id)).map(item => ({
     id: `preview-${item.id}`,

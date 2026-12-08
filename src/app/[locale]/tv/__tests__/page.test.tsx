@@ -4,6 +4,7 @@ import { getTvPageSession } from '@/lib/tv-access';
 import { loadDirectMovies } from '@/lib/tv-direct-movies';
 import { loadDirectSeries } from '@/lib/tv-direct-series';
 import MeteorTvPage from '../page';
+import { tvSearchToken } from '@/lib/tv/search-index';
 
 vi.mock('next-intl/server', () => ({ setRequestLocale: vi.fn() }));
 vi.mock('next/navigation', () => ({
@@ -24,11 +25,12 @@ vi.mock('@/lib/tv-direct-movies', () => ({
 }));
 vi.mock('@/lib/tv-direct-series', () => ({ loadDirectSeries: vi.fn() }));
 vi.mock('@/components/tv/MeteorTv', () => ({
-  default: ({ directFilms, directSeries }: {
+  default: ({ directFilms, directSeries, initialQuery }: {
     directFilms: { previewUrl: string }[];
     directSeries: { episodes: { previewUrl: string }[] }[];
+    initialQuery?: string;
   }) => (
-    <p>{[...directFilms, ...directSeries.flatMap(series => series.episodes)].map(film => film.previewUrl).join(' ')}</p>
+    <p>{initialQuery} {[...directFilms, ...directSeries.flatMap(series => series.episodes)].map(film => film.previewUrl).join(' ')}</p>
   ),
 }));
 
@@ -54,6 +56,17 @@ describe('Meteor TV direct film authorization', () => {
     await expect(MeteorTvPage({ params })).rejects.toThrow('not found');
     expect(loadDirectMovies).not.toHaveBeenCalled();
     expect(loadDirectSeries).not.toHaveBeenCalled();
+  });
+
+  it('decodes opaque film token only after authorization', async () => {
+    vi.mocked(getTvPageSession).mockResolvedValue({
+      userId: '1', email: 'tv@example.test', emailVerified: true,
+    });
+    vi.mocked(loadDirectMovies).mockReturnValue([]);
+    vi.mocked(loadDirectSeries).mockReturnValue([]);
+    const searchParams = Promise.resolve({ film: tvSearchToken('tv-film-metropolis') });
+    const html = renderToStaticMarkup(await MeteorTvPage({ params, searchParams }));
+    expect(html).toContain('大都会');
   });
 
   it('loads direct sources only after allowing a private session', async () => {

@@ -86,6 +86,12 @@ describe('search 正文与 TV 权限', () => {
     expect(result.results.some((item: { href: string }) => item.href === '/tv')).toBe(true);
   });
 
+  it('分组过滤不扫博客正文，避免无谓的全表查询', async () => {
+    const response = await search(request('tv:大都会'));
+    expect(response.status).toBe(200);
+    expect(mocks.bodyMatches).not.toHaveBeenCalled();
+  });
+
   it('TV 会员能搜到单片，并带 TV 搜索直达链接', async () => {
     mocks.session.mockResolvedValue({
       email: 'tv@example.com', emailVerified: true, hasTvMembership: true,
@@ -94,6 +100,7 @@ describe('search 正文与 TV 权限', () => {
     const result = await response.json();
     const film = result.results.find((item: { group: string }) => item.group === '影视');
     expect(film?.title).toContain('大都会');
-    expect(film?.href).toContain('/tv?tab=search&q=');
+    expect(film?.href).toMatch(/^\/tv\?tab=search&film=[A-Za-z0-9_-]+$/);
+    expect(film?.href).not.toContain('大都会');
   });
 });
