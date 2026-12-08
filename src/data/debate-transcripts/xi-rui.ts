@@ -2858,7 +2858,7 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "05:57",
-        "zh": "可是谁给你创造价值的资源和条件不好意思筛选你要先拿到那张入场券新国辩就是这样的我见过很多辩手很多人都想来启发说很多人都想站到新国变的舞台上说你给我一个三分钟很多人在淘汰敢言都恨不得要超时为什么人们太缺少舞台了没有人会觉得自己不是能为这个世界不能创造价值的",
+        "zh": "可是谁给你创造价值的资源和条件不好意思筛选你要先拿到那张入场券新国辩就是这样的我见过很多辩手很多人都想来启发说很多人都想站到新国辩的舞台上说你给我一个三分钟很多人在淘汰赛段都恨不得要超时为什么人们太缺少舞台了没有人会觉得自己不是能为这个世界不能创造价值的",
         "en": "—but who gives you the resources and conditions to create value? Sorry, screening—you must first get that admission ticket. New National Debate is like this. I've seen many debaters, many people want to inspire, many people want to stand on the stage of New National Debate, saying 'give me three minutes.' Many people in the elimination round wish they could go overtime. Why? People lack stages too much. No one thinks they cannot create value for this world—"
       },
       {
@@ -5209,13 +5209,13 @@ export const xiRuiTranscripts: DebateTranscript[] = [
       },
       {
         "time": "02:14",
-        "zh": "所以我们看到啊，今天的新国变在整个负债阶段，命了好多当代年轻人的各种精神焦虑的困难。而我们怎么理解00后这种自我的定位，也同样反映在了生活的各种细节之上。",
-        "en": "So we see that today's new national changes, throughout the debt stage, have captured many contemporary young people's various mental anxieties and difficulties. And how we understand the post-00s' self-positioning is likewise reflected in all the details of life."
+        "zh": "所以我们看到啊，今天的新国辩在整个赛段，承载了好多当代年轻人的各种精神焦虑。而我们怎么理解00后这种自我的定位，也同样反映在了生活的各种细节之上。",
+        "en": "So we see that today's New National Debate, throughout the competition, has captured many contemporary young people's various mental anxieties. And how we understand the post-00s' self-positioning is likewise reflected in all the details of life."
       },
       {
         "time": "02:29",
-        "zh": "我最后只想说一句话：在今天这个课题差异必然大于代际划分的年代，当我们在用一个代际直成一群人的时候，我希望我们更多看到的是普遍的结构性的困境，而不是用一种标签去抹杀着个体来自生活不同的痛苦。",
-        "en": "I just want to say one last thing: in this era where thematic differences inevitably outweigh generational divisions, when we use a generation to directly represent a group of people, I hope we see more of the universal structural predicaments, rather than using a label to erase the different pains individuals experience in life."
+        "zh": "我最后只想说一句话：在今天这个个体差异必然大于代际划分的年代，当我们在用一个代际代表一群人的时候，我希望我们更多看到的是普遍的结构性的困境，而不是用一种标签去抹杀着个体来自生活不同的痛苦。",
+        "en": "I just want to say one last thing: in this era where individual differences inevitably outweigh generational divisions, when we use a generation to directly represent a group of people, I hope we see more of the universal structural predicaments, rather than using a label to erase the different pains individuals experience in life."
       }
     ],
     "notes": [

@@ -216,6 +216,140 @@ def add_phrase_links(zh, en, zl, el) -> None:
             break
 
 
+DERIVED_SUFFIXES = ('主义', '的', '地', '得', '者', '性', '化', '论', '式', '学')
+
+
+def link_score(zh_token: str, en_token: str, dictionary: dict[str, list[str]]) -> float:
+    """给一条词级候选打分：精确义项优先，派生词次之，义项越靠后越弱。"""
+    best = 0.0
+    for rank, sense in enumerate(dictionary.get(normalize(en_token), [])):
+        quality = 0.0
+        if sense == zh_token:
+            quality = 1.0
+        else:
+            for suffix in DERIVED_SUFFIXES:
+                if len(sense) > len(suffix) + 1 and sense.endswith(suffix) and sense[:-len(suffix)] == zh_token:
+                    quality = 0.9
+                    break
+        if quality:
+            best = max(best, quality / (1 + 0.12 * rank))
+    return best
+
+
+def sense_rank(chinese: str, english: str, dictionary: dict[str, list[str]]) -> int:
+    for index, sense in enumerate(dictionary.get(normalize(english), [])):
+        if sense == chinese:
+            return index
+        for suffix in DERIVED_SUFFIXES:
+            if len(sense) > len(suffix) + 1 and sense.endswith(suffix) and sense[:-len(suffix)] == chinese:
+                return index
+    return 99
+
+
+def strict_prune(
+    zh: list[tuple[str, bool]],
+    en: list[tuple[str, bool]],
+    zl: list[list[int]],
+    el: list[list[int]],
+    dictionary: dict[str, list[str]],
+) -> None:
+    """只保留高置信 1:1 连线：词典前三个义项、双向唯一，短语整体保留。"""
+    phrase_links: set[tuple[int, int]] = set()
+    for zi, links in enumerate(zl):
+        ordered = sorted(links)
+        for left, right in zip(ordered, ordered[1:]):
+            if right - left <= 2 and all(
+                not en[k][0].strip() or en[k][1] for k in range(left + 1, right)
+            ):
+                phrase_links.update(((zi, left), (zi, right)))
+
+    candidates: dict[int, list[tuple[float, int]]] = {}
+    for zi, links in enumerate(zl):
+        kept: list[tuple[float, int]] = []
+        for ei in links:
+            rank = sense_rank(zh[zi][0], en[ei][0], dictionary)
+            if rank > 2 and (zi, ei) not in phrase_links:
+                continue
+            kept.append((link_score(zh[zi][0], en[ei][0], dictionary), ei))
+        if kept:
+            candidates[zi] = sorted(kept, key=lambda item: (-item[0], item[1]))
+
+    strict_pairs: set[tuple[int, int]] = set()
+    for zi, kept in candidates.items():
+        ordered = sorted(ei for _, ei in kept)
+        phrase = len(ordered) > 1 and ordered[-1] - ordered[0] <= 2 and all(
+            not en[k][0].strip() or en[k][1] for k in range(ordered[0], ordered[-1] + 1)
+        )
+        chosen = [ei for _, ei in kept] if phrase else [kept[0][1]]
+        for ei in chosen:
+            strict_pairs.add((zi, ei))
+
+    by_en: dict[int, list[tuple[float, int]]] = defaultdict(list)
+    for zi, ei in strict_pairs:
+        by_en[ei].append((link_score(zh[zi][0], en[ei][0], dictionary), zi))
+    for ei, sources in by_en.items():
+        if len(sources) <= 1:
+            continue
+        best_score, best_zh = max(sources, key=lambda item: (item[0], -item[1]))
+        for _, zi in sources:
+            if zi != best_zh:
+                strict_pairs.discard((zi, ei))
+
+    for zi in range(len(zl)):
+        zl[zi] = [ei for ei in zl[zi] if (zi, ei) in strict_pairs]
+    for ei in range(len(el)):
+        el[ei] = [zi for zi in el[ei] if (zi, ei) in strict_pairs]
+
+
+def prune_weak_links(zh, en, zl, el, dictionary: dict[str, list[str]]) -> None:
+    """清掉同一个词被连到过多候选造成的噪声。
+
+    词典多义会导致“成功”同时连到 win/won/answer/made/succeed。中文侧最多保留
+    3 个、英文侧最多保留 2 个高分候选；连续的多词短语视为一个整体优先保留，
+    避免把 way out 拆成只剩一个词。
+    """
+    keep_pairs: set[tuple[int, int]] = set()
+    for zh_index, links in enumerate(zl):
+        if not links:
+            continue
+        scored = [(link_score(zh[zh_index][0], en[j][0], dictionary), j) for j in links]
+        # 连续英文词（中间只隔空白）视为一个短语整体，低分也保留。
+        protected: set[int] = set()
+        ordered = sorted(links)
+        for left, right in zip(ordered, ordered[1:]):
+            between = en[left + 1:right]
+            if right - left <= 2 and all(not token.strip() or is_word for token, is_word in between):
+                protected.update((left, right))
+        chosen = {j for score, j in scored if score >= 0.4 or j in protected}
+        ranked = sorted(((score, j) for score, j in scored if j in chosen), key=lambda item: (-item[0], item[1]))
+        if len(ranked) > 3:
+            chosen = {j for _, j in ranked[:3]} | protected
+        for en_index in chosen:
+            keep_pairs.add((zh_index, en_index))
+
+    by_en: dict[int, list[int]] = defaultdict(list)
+    for zh_index, en_index in keep_pairs:
+        by_en[en_index].append(zh_index)
+    for en_index, zhs in by_en.items():
+        scored = sorted(((link_score(zh[i][0], en[en_index][0], dictionary), i) for i in zhs), reverse=True)
+        if not scored:
+            continue
+        best = scored[0][0]
+        # 同一个英文词出现一次只能有一个主要义项：分差过大的候选直接丢弃，
+        # 分差接近的保留为同义译法。
+        chosen = {i for score, i in scored if score >= best - 0.3}
+        if len(chosen) > 2:
+            chosen = {i for _, i in scored[:2]}
+        for zh_index in zhs:
+            if zh_index not in chosen:
+                keep_pairs.discard((zh_index, en_index))
+
+    for zh_index in range(len(zl)):
+        zl[zh_index] = sorted(j for i, j in keep_pairs if i == zh_index)
+    for en_index in range(len(el)):
+        el[en_index] = sorted(i for i, j in keep_pairs if j == en_index)
+
+
 def align(paragraph: dict, dictionary: dict[str, list[str]]) -> dict:
     zh_text, en_text = paragraph['zh'], paragraph['en']
     zh = tokenize_zh(zh_text)
@@ -254,6 +388,8 @@ def align(paragraph: dict, dictionary: dict[str, list[str]]) -> dict:
 
     pair_repeated_occurrences(zh, en, zl, el)
     add_phrase_links(zh, en, zl, el)
+    prune_weak_links(zh, en, zl, el, dictionary)
+    strict_prune(zh, en, zl, el, dictionary)
 
     # 可点标记：中文只在有对应词时可点；英文实词可点，用于查词或对照。
     zc = [1 if (is_word and zl[index]) else 0 for index, (_, is_word) in enumerate(zh)]

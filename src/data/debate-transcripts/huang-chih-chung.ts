@@ -4626,7 +4626,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "time": "06:22",
-        "zh": "那各位对你们而来说，可能你们眼中看了叫做，有一个所谓的大神，什么执中跟周帅在辩论。没有，对我们而言，对老人家而言是心灵的绿洲。因为真的很难有这个机会，有一个长段的时间表达你的看法，你的对手不是刻意要曲解你的意思，然后你们彼此之间有一个善良的默契，很多的内容都可以来得及去解释跟澄清。这是一个非常非常奢侈的场合。这次来参加新国变的这么多支队伍，我相信绝大多数的队伍都得不到这样的机会，因为你们在场上争分夺秒，在场上杀得眼红。",
+        "zh": "那各位对你们而来说，可能你们眼中看了叫做，有一个所谓的大神，什么执中跟周帅在辩论。没有，对我们而言，对老人家而言是心灵的绿洲。因为真的很难有这个机会，有一个长段的时间表达你的看法，你的对手不是刻意要曲解你的意思，然后你们彼此之间有一个善良的默契，很多的内容都可以来得及去解释跟澄清。这是一个非常非常奢侈的场合。这次来参加新国辩的这么多支队伍，我相信绝大多数的队伍都得不到这样的机会，因为你们在场上争分夺秒，在场上杀得眼红。",
         "en": "For you, perhaps what you see is 'a so-called great master, Chih-Chung and Zhou Shuai debating.' No—for us, for old folks, it's an oasis of the soul. Because it's really hard to have this opportunity: a long stretch of time to express your views, your opponent not deliberately distorting your meaning, and a kind mutual understanding between you, so that many things can be explained and clarified in time. This is a very, very luxurious occasion. Among the many teams participating in the New National Debate this time, I believe the vast majority won't get such an opportunity, because you fight for every second on stage, you fight fiercely."
       },
       {
@@ -4662,7 +4662,7 @@ export const huangChihChungTranscripts: DebateTranscript[] = [
       },
       {
         "term": {
-          "zh": "新国变",
+          "zh": "新国辩",
           "en": "New National Debate"
         },
         "body": "指“新国辩”华语辩论赛，即本次赛事。黄执中以此说明多数参赛队伍因赛制压力无法享受充分表达和澄清的奢侈场合。",
