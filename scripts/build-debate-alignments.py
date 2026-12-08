@@ -30,6 +30,14 @@ OUT = ROOT / 'src' / 'data' / 'debate-alignments'
 ECDICT_CSV = os.environ.get('ECDICT_CSV', '/tmp/ecdict.csv')
 BUILTIN_DICT = ROOT / 'src' / 'data' / 'dictionary' / 'ecdict-20k.json'
 PHRASES: dict[tuple[str, ...], list[list[str]]] = {}
+ZH_INDEX: dict[str, list[str]] = defaultdict(list)
+CEDICT_TXT = os.environ.get('CEDICT_TXT', '/tmp/cedict.txt')
+CEDICT: dict[str, list[str]] = defaultdict(list)
+EN_LEMMA: dict[str, str] = {}
+EN_SYNONYMS: dict[str, list[str]] = defaultdict(list)
+WORD_FREQ: dict[str, int] = {}
+WORD_COMMON: set[str] = set()
+ZH_CANDIDATES: dict[str, list[str]] = {}
 
 EN_RE = re.compile(r"[A-Za-z]+(?:['’‐‑-][A-Za-z]+)*")
 ZH_RE = re.compile(r'[\u4e00-\u9fff]')
@@ -81,6 +89,27 @@ def build_dictionary() -> dict[str, list[str]]:
                     continue
                 if re.fullmatch(r"[a-z]+(?:['-][a-z]+)*", raw_word):
                     by_word.setdefault(raw_word, senses)
+                    try:
+                        freq = int(row.get('frq') or 0) or int(row.get('bnc') or 0)
+                    except ValueError:
+                        freq = 0
+                    WORD_FREQ[raw_word] = freq
+                    if freq and freq <= 20000:
+                        WORD_COMMON.add(raw_word)
+                    elif (row.get('collins') or '').strip() or (row.get('oxford') or '').strip() or (row.get('tag') or '').strip():
+                        WORD_COMMON.add(raw_word)
+                    # 反向索引：中文义项 -> 英文词。仅靠英文查中文会漏掉
+                    # “可贵/一瞬间/共同/吵架/低头/删掉”这类中文词。
+                    for sense in senses:
+                        variants = [sense]
+                        for suffix in ('主义', '的', '地', '得', '者', '性', '化', '论', '式', '学'):
+                            if len(sense) > len(suffix) + 1 and sense.endswith(suffix):
+                                variants.append(sense[:-len(suffix)])
+                        if raw_word not in WORD_COMMON:
+                            continue
+                        for candidate in variants:
+                            if raw_word not in ZH_INDEX[candidate]:
+                                ZH_INDEX[candidate].append(raw_word)
                     for item in (row.get('exchange') or '').split('/'):
                         if ':' not in item:
                             continue
@@ -114,10 +143,107 @@ def build_dictionary() -> dict[str, list[str]]:
                 forms.setdefault(lemma, word)
         print(f'词典：内置 20k，{len(by_word)} 个词（建议设置 ECDICT_CSV 使用完整词典）')
 
+    EN_LEMMA.clear()
+    EN_LEMMA.update(forms)
+    load_cedict()
     for form, lemma in forms.items():
-        if form not in by_word and lemma in by_word:
+        if lemma not in by_word:
+            continue
+        if form not in by_word:
             by_word[form] = by_word[lemma]
+        else:
+            # 保留词形自己的义项，同时补上原形的义项。比如 remembering
+            # 本身只写“回忆/记住”，但 remember 还有“铭记”；不合并就会漏连。
+            merged = list(dict.fromkeys(by_word[form] + by_word[lemma]))
+            by_word[form] = merged[:16]
     return by_word
+
+
+def load_cedict() -> None:
+    """读取 CC-CEDICT，补充中文 -> 英文的常用释义。
+
+    ECDICT 只有英文查中文；CC-CEDICT 有中文查英文，能补“可贵/一瞬间/
+    共同/吵架/低头/放下/删掉/事情/东西/问题/方式”这类高频词。
+    """
+    global CEDICT
+    path = Path(CEDICT_TXT)
+    if not path.exists():
+        return
+    CEDICT = defaultdict(list)
+    pattern = re.compile(r'^(\S+)\s+(\S+)\s+\[(.*?)\]\s+/(.*)/')
+    for line in path.read_text(encoding='utf-8', errors='ignore').splitlines():
+        if not line or line.startswith('#'):
+            continue
+        match = pattern.match(line)
+        if not match:
+            continue
+        _, simplified, _, definitions = match.groups()
+        for definition in definitions.split('/'):
+            cleaned = re.sub(r'CL:.*$', '', definition).strip()
+            if cleaned:
+                CEDICT[simplified].append(cleaned)
+    print(f'CEDICT：{path}，{len(CEDICT)} 个简体词条')
+
+
+def english_phrases(definition: str) -> list[str]:
+    """把 CEDICT 的英文释义拆成可匹配的词/短语。"""
+    text = definition.lower().replace(';', '/').replace(',', '/')
+    phrases: list[str] = []
+    for part in text.split('/'):
+        part = re.sub(r'\(.*?\)', '', part)
+        part = re.sub(r'\b(to|a|an|the|of|in|with|etc|cl)\b', ' ', part)
+        part = re.sub(r"[^a-z' -]", ' ', part)
+        part = re.sub(r'\s+', ' ', part).strip()
+        if not part:
+            continue
+        words = part.split()
+        if 1 <= len(words) <= 4:
+            phrases.append(' '.join(words))
+    return phrases
+
+
+def build_candidates(dictionary: dict[str, list[str]]) -> None:
+    """中文词 -> 候选英文词（CEDICT 直译 + ECDICT 反查 + 英文同义词）。"""
+    global ZH_CANDIDATES
+    sense_to_words: dict[str, set[str]] = defaultdict(set)
+    for word, senses in dictionary.items():
+        for sense in senses:
+            sense_to_words[sense].add(word)
+    synonyms: dict[str, list[str]] = {}
+    for word, senses in dictionary.items():
+        related: set[str] = set()
+        for sense in senses:
+            related.update(sense_to_words.get(sense, ()))
+        related.discard(word)
+        related = {item for item in related if item in WORD_COMMON}
+        synonyms[word] = sorted(related, key=lambda item: (WORD_FREQ.get(item, 999999), len(item), item))[:8]
+    EN_SYNONYMS.clear()
+    EN_SYNONYMS.update(synonyms)
+
+    candidates: dict[str, list[str]] = {}
+    for token, senses in CEDICT.items():
+        values: list[str] = []
+        for definition in senses:
+            values.extend(english_phrases(definition))
+        candidates.setdefault(token, []).extend(values)
+    for token, words in ZH_INDEX.items():
+        candidates.setdefault(token, []).extend(words)
+
+    cleaned: dict[str, list[str]] = {}
+    for token, values in candidates.items():
+        expanded: list[str] = []
+        for value in values:
+            value = value.strip().lower()
+            if not value:
+                continue
+            if value not in expanded:
+                expanded.append(value)
+            for synonym in synonyms.get(value, ()):
+                if synonym not in expanded:
+                    expanded.append(synonym)
+        cleaned[token] = expanded[:40]
+    ZH_CANDIDATES = cleaned
+    print(f'中文候选词：{len(ZH_CANDIDATES)} 个词条')
 
 
 def tokenize_zh(text: str) -> list[tuple[str, bool]]:
@@ -150,6 +276,25 @@ def tokenize_en(text: str) -> list[tuple[str, bool]]:
     return tokens
 
 
+
+ZH_SYNONYMS: dict[str, tuple[str, ...]] = {
+    '可贵': ('宝贵', '珍贵', '贵重'),
+    '一瞬间': ('瞬间', '片刻', '刹那'),
+    '共同': ('共享', '共同', '联合'),
+    '构成': ('组成', '构造', '形成'),
+    '吵架': ('争吵', '打架'),
+    '低头': ('道歉', '鞠躬', '屈服'),
+    '放下': ('放下', '放弃', '松开'),
+    '删掉': ('删除', '删去', '擦掉'),
+    '哪边': ('哪里', '哪一边', '方面'),
+    '爱过': ('爱', '热爱'),
+    '主张': ('断言', '宣称', '认为'),
+    '主席': ('主席', '会长'),
+    '喜欢': ('喜欢', '喜爱', '爱好'),
+    '走': ('走', '走路', '步行'),
+    '一起': ('一起', '共同', '一同'),
+    '把': ('把', '将'),
+}
 
 LEXICON: dict[str, tuple[str, ...]] = {
     '我': ('i', 'me', 'my', 'mine', 'myself'),
@@ -228,6 +373,48 @@ LEXICON: dict[str, tuple[str, ...]] = {
     '态度': ('attitude',),
     '严重': ('serious', 'severe'),
     '社会': ('society', 'social'),
+    # 中文口语/辩论高频词：ECDICT 只有英文查中文，反向查不到这些常用译法。
+    '可贵': ('precious', 'valuable', 'commendable'),
+    '一瞬间': ('momentary', 'moment', 'instant'),
+    '共同': ('shared', 'common', 'joint', 'together'),
+    '构成': ('made', 'constitute', 'consist', 'compose', 'form'),
+    '吵架': ('fight', 'quarrel', 'argue'),
+    '低头': ('apologise', 'apologises', 'apologized', 'apologized', 'bow', 'bows', 'yield'),
+    '放下': ('letting go', 'let go', 'put down', 'drop'),
+    '删掉': ('deleting', 'delete', 'erase', 'remove'),
+    '哪边': ('which side', 'where', 'side'),
+    '主张': ('affirm', 'assert', 'argue', 'claim'),
+    '主席': ('chair', 'chairman', 'chairperson'),
+    '爱过': ('loved', 'love'),
+    '喜欢': ('like', 'likes', 'love', 'enjoy'),
+    '走': ('walk', 'walks', 'go'),
+    '一起': ('together', 'shared'),
+    '把': ('take', 'put', 'make'),
+    '后': ('after', 'later', 'then'),
+    '先': ('first', 'before', 'earlier'),
+    '就是': ('is', 'just', 'exactly'),
+    '这些': ('these', 'them', 'those'),
+    '爱': ('love', 'loved', 'likes'),
+    '的': ('of', "'s"),
+    '这个': ('this', 'that', 'the'),
+    '时候': ('time', 'when', 'moment'),
+    '人': ('people', 'person', 'human', 'man', 'woman'),
+    '一个': ('a', 'an', 'one'),
+    '说': ('say', 'says', 'said', 'talk', 'talked', 'tell', 'told', 'speak', 'spoke', 'mention'),
+    '上': ('on', 'in', 'above', 'up'),
+    '要': ('want', 'need', 'will', 'should', 'must', 'take'),
+    '会': ('will', 'would', 'can', 'could', 'be able'),
+    '觉得': ('think', 'feel', 'believe'),
+    '而': ('and', 'but', 'yet'),
+    '去': ('go', 'went', 'gone', 'leave'),
+    '跟': ('with', 'and', 'follow'),
+    '可': ('but', 'can', 'could', 'yet'),
+    '可是': ('but', 'yet', 'however'),
+    '当': ('when', 'as', 'while'),
+    '才': ('only', 'just', 'then'),
+    '叫': ('call', 'called', 'name'),
+    '就是': ('is', 'are', 'was', 'were', 'just', 'exactly'),
+    '它': ('it', 'its'),
 }
 
 def add_lexicon_links(zh, en, zl, el) -> None:
@@ -258,6 +445,10 @@ def add_lexicon_links(zh, en, zl, el) -> None:
             chosen: tuple[int, ...] | None = None
             for occurrences in occurrences_by_form:
                 available = [occ for occ in occurrences if occ[0] not in used]
+                if not available:
+                    # 中文重复出现（“的”“这些”“爱”）往往比英文同一形式多；
+                    # 找不到未用过的英文词时，回退到最近一次，避免整段后半段全空。
+                    available = occurrences
                 if not available:
                     continue
                 chosen = min(available, key=lambda occ: abs(occ[0] - expected))
@@ -477,6 +668,7 @@ FUNCTION_ZH = {
     '没有', '和', '与', '但', '但是', '因为', '所以', '如果', '把', '被', '给', '让',
     '对', '从', '到', '在', '也', '都', '就', '很', '更', '最', '的', '了', '着',
     '过', '才', '又', '还', '而', '并', '或', '及', '其', '之', '此', '该', '等',
+    '所', '以', '于', '跟', '地', '得', '吧', '呢', '吗', '啊', '呀', '嘛', '哦', '嗯',
 }
 FUNCTION_EN = {
     'the', 'a', 'an', 'of', 'to', 'and', 'or', 'but', 'is', 'are', 'was', 'were',
@@ -487,6 +679,12 @@ FUNCTION_EN = {
     'in', 'on', 'at', 'by', 'for', 'with', 'from', 'into', 'about', 'than', 'so',
     'if', 'because', 'while', 'when', 'where', 'which', 'who', 'whom', 'whose',
 }
+
+PRONOUN_ZH = {
+    '我', '你', '您', '他', '她', '它', '我们', '咱们', '你们', '他们', '她们', '它们',
+    '大家', '自己', '对方', '我方', '你方',
+}
+
 
 def dense_prune(zh, en, zl, el, dictionary: dict[str, list[str]]) -> None:
     """保留代词/虚词的词典对应，清掉多义造成的明显噪声。"""
@@ -510,7 +708,7 @@ def dense_prune(zh, en, zl, el, dictionary: dict[str, list[str]]) -> None:
             scored.append((score + 0.15 * position, j))
         scored.sort(key=lambda item: (-item[0], item[1]))
         has_phrase = any(' ' in form for form in LEXICON.get(token, ()))
-        limit = 3 if has_phrase else (1 if token in FUNCTION_ZH else 3)
+        limit = 3 if has_phrase else (1 if token in PRONOUN_ZH else 3)
         chosen = [j for _, j in scored[:limit]]
         if len(chosen) >= 2 and max(chosen) - min(chosen) <= 2:
             chosen = sorted(chosen)
@@ -525,7 +723,7 @@ def dense_prune(zh, en, zl, el, dictionary: dict[str, list[str]]) -> None:
         el[ei] = sorted(set(el[ei]))
 
 
-def align(paragraph: dict, dictionary: dict[str, list[str]]) -> dict:
+def align_sentence(paragraph: dict, dictionary: dict[str, list[str]]) -> dict:
     zh_text, en_text = paragraph['zh'], paragraph['en']
     zh = tokenize_zh(zh_text)
     en = tokenize_en(en_text)
@@ -561,6 +759,59 @@ def align(paragraph: dict, dictionary: dict[str, list[str]]) -> dict:
                     if zh_index_value not in el[en_index]:
                         el[en_index].append(zh_index_value)
 
+    # 中文 -> 英文的反向匹配。只补当前还没有任何对应的中文词，
+    # 避免覆盖前面高置信的英文义项匹配。候选来自 CC-CEDICT 直译、
+    # ECDICT 反查和英文同义词；短语按连续英文词匹配。
+    en_by_word: dict[str, list[int]] = defaultdict(list)
+    en_by_lemma: dict[str, list[int]] = defaultdict(list)
+    for index, (token, is_word) in enumerate(en):
+        if is_word:
+            key = normalize(token)
+            en_by_word[key].append(index)
+            lemma = EN_LEMMA.get(key)
+            if lemma:
+                en_by_lemma[lemma].append(index)
+    en_words = [(index, normalize(token)) for index, (token, is_word) in enumerate(en) if is_word]
+
+    def match_candidate(candidate: str) -> list[int]:
+        parts = candidate.split()
+        if not parts:
+            return []
+        if len(parts) == 1:
+            return sorted(set(en_by_word.get(parts[0], []) + en_by_lemma.get(parts[0], [])))
+        found: list[int] = []
+        for start in range(len(en_words) - len(parts) + 1):
+            window = en_words[start:start + len(parts)]
+            ok = True
+            for (_, word), part in zip(window, parts):
+                if word == part or EN_LEMMA.get(word) == part:
+                    continue
+                ok = False
+                break
+            if ok:
+                found.extend(index for index, _ in window)
+        return found
+
+    for zi, (token, is_word) in enumerate(zh):
+        if not is_word or zl[zi]:
+            continue
+        # 纯语法词没有独立英文对应，反向词典很容易把“所”连到 today
+        # 这类噪声；除非 LEXICON 有明确人工映射，否则不补。
+        if token in FUNCTION_ZH and token not in LEXICON:
+            continue
+        candidates = list(ZH_CANDIDATES.get(token, ()))
+        for synonym in ZH_SYNONYMS.get(token, ()):
+            for value in ZH_CANDIDATES.get(synonym, ()) or (synonym,):
+                if value not in candidates:
+                    candidates.append(value)
+        for candidate in candidates:
+            for ei in match_candidate(candidate):
+                if len(zl[zi]) >= 8:
+                    break
+                if ei not in zl[zi]:
+                    zl[zi].append(ei)
+                    el[ei].append(zi)
+
     pair_repeated_occurrences(zh, en, zl, el)
     add_phrase_links(zh, en, zl, el)
     add_lexicon_links(zh, en, zl, el)
@@ -577,6 +828,155 @@ def align(paragraph: dict, dictionary: dict[str, list[str]]) -> dict:
     assert all(0 <= i < len(en) for links in zl for i in links)
     assert all(0 <= i < len(zh) for links in el for i in links)
 
+    return {'z': [t for t, _ in zh], 'zc': zc, 'e': [t for t, _ in en], 'ec': ec, 'zl': zl, 'el': el}
+
+
+def sentence_spans(tokens: list[tuple[str, bool]]) -> list[tuple[int, int]]:
+    spans: list[tuple[int, int]] = []
+    start = 0
+    for index, (token, _) in enumerate(tokens):
+        if any(mark in token for mark in '。！？.!?'):
+            spans.append((start, index + 1))
+            start = index + 1
+    if start < len(tokens):
+        spans.append((start, len(tokens)))
+    return spans or [(0, len(tokens))]
+
+
+def group_sentences(zs: list[tuple[int, int]], es: list[tuple[int, int]]) -> list[tuple[int, int, int, int]]:
+    """把中英文句子按顺序配对。
+
+    允许 1→2、1→3、2→1、3→1，避免整段全局对齐造成跨句串行；
+    句数相等时直接一一对应。
+    """
+    if len(zs) == len(es):
+        return [(i, i, 1, 1) for i in range(len(zs))]
+    nz, ne = len(zs), len(es)
+    inf = float('inf')
+    dp = [[inf] * (ne + 1) for _ in range(nz + 1)]
+    back: dict[tuple[int, int], tuple[int, int]] = {}
+    dp[0][0] = 0.0
+    for i in range(nz + 1):
+        for j in range(ne + 1):
+            if dp[i][j] == inf:
+                continue
+            for di, dj in ((1, 1), (1, 2), (1, 3), (2, 1), (3, 1)):
+                ni, nj = i + di, j + dj
+                if ni > nz or nj > ne:
+                    continue
+                zl = sum(b - a for a, b in zs[i:ni])
+                el = sum(b - a for a, b in es[j:nj])
+                cost = abs(zl - el) / max(zl, el, 1) + (0.08 if di + dj > 2 else 0)
+                if dp[i][j] + cost < dp[ni][nj] - 1e-12:
+                    dp[ni][nj] = dp[i][j] + cost
+                    back[(ni, nj)] = (i, j)
+    if dp[nz][ne] == inf:
+        # 兜底：按顺序一一对应，至少不会把不相邻的句子连起来。
+        return [(i, i, 1, 1) for i in range(min(nz, ne))]
+    groups: list[tuple[int, int, int, int]] = []
+    i, j = nz, ne
+    while (i, j) != (0, 0):
+        pi, pj = back[(i, j)]
+        groups.append((pi, pj, i - pi, j - pj))
+        i, j = pi, pj
+    return list(reversed(groups))
+
+
+def sentence_similarity(zh_tokens: list[tuple[str, bool]], en_tokens: list[tuple[str, bool]]) -> float:
+    en_words = {normalize(token) for token, is_word in en_tokens if is_word}
+    en_lemmas = {EN_LEMMA.get(word, word) for word in en_words}
+    zh_words = [token for token, is_word in zh_tokens if is_word]
+    if not zh_words or not en_words:
+        return 0.0
+    hits = 0
+    for token in zh_words:
+        candidates = ZH_CANDIDATES.get(token, ())
+        matched = False
+        for candidate in candidates:
+            parts = candidate.split()
+            if len(parts) == 1:
+                if parts[0] in en_words or parts[0] in en_lemmas:
+                    matched = True
+                    break
+            elif all(part in en_words or part in en_lemmas for part in parts):
+                matched = True
+                break
+        if not matched and token in en_words:
+            matched = True
+        hits += matched
+    return hits / max(len(zh_words), len(en_words), 1)
+
+
+def pair_sentences(
+    zh: list[tuple[str, bool]],
+    en: list[tuple[str, bool]],
+    zs: list[tuple[int, int]],
+    es: list[tuple[int, int]],
+) -> list[tuple[int, int]]:
+    """严格一一配对句子，宁可少连，也不跨句串行。"""
+    nz, ne = len(zs), len(es)
+    inf = float('-inf')
+    dp = [[inf] * (ne + 1) for _ in range(nz + 1)]
+    back: dict[tuple[int, int], tuple[int, int, str]] = {}
+    dp[0][0] = 0.0
+    for i in range(nz + 1):
+        for j in range(ne + 1):
+            if dp[i][j] == inf:
+                continue
+            if i < nz and dp[i][j] - 0.02 > dp[i + 1][j]:
+                dp[i + 1][j] = dp[i][j] - 0.02
+                back[(i + 1, j)] = (i, j, 'z')
+            if j < ne and dp[i][j] - 0.02 > dp[i][j + 1]:
+                dp[i][j + 1] = dp[i][j] - 0.02
+                back[(i, j + 1)] = (i, j, 'e')
+            if i < nz and j < ne:
+                score = sentence_similarity(zh[zs[i][0]:zs[i][1]], en[es[j][0]:es[j][1]])
+                if dp[i][j] + score - 0.03 > dp[i + 1][j + 1]:
+                    dp[i + 1][j + 1] = dp[i][j] + score - 0.03
+                    back[(i + 1, j + 1)] = (i, j, 'p')
+    pairs: list[tuple[int, int]] = []
+    i, j = nz, ne
+    while (i, j) != (0, 0):
+        pi, pj, action = back[(i, j)]
+        if action == 'p':
+            pairs.append((pi, pj))
+        i, j = pi, pj
+    return list(reversed(pairs))
+
+
+def align(paragraph: dict, dictionary: dict[str, list[str]]) -> dict:
+    """先按句配对，再在句组内部逐词对齐，避免跨句错连。"""
+    zh_text, en_text = paragraph['zh'], paragraph['en']
+    zh = tokenize_zh(zh_text)
+    en = tokenize_en(en_text)
+    zs = sentence_spans(zh)
+    es = sentence_spans(en)
+    zl: list[list[int]] = [[] for _ in zh]
+    el: list[list[int]] = [[] for _ in en]
+
+    for zi, zj in pair_sentences(zh, en, zs, es):
+        z0, z1 = zs[zi][0], zs[zi][1]
+        e0, e1 = es[zj][0], es[zj][1]
+        sub = align_sentence(
+            {'zh': ''.join(token for token, _ in zh[z0:z1]),
+             'en': ''.join(token for token, _ in en[e0:e1])},
+            dictionary,
+        )
+        assert len(sub['z']) == z1 - z0, (len(sub['z']), z1 - z0, paragraph)
+        assert len(sub['e']) == e1 - e0, (len(sub['e']), e1 - e0, paragraph)
+        for offset, links in enumerate(sub['zl']):
+            zl[z0 + offset] = [e0 + link for link in links]
+        for offset, links in enumerate(sub['el']):
+            el[e0 + offset] = [z0 + link for link in links]
+
+    zc = [1 if is_word else 0 for _, is_word in zh]
+    ec = [1 if is_word else 0 for _, is_word in en]
+    assert ''.join(token for token, _ in zh) == zh_text
+    assert ''.join(token for token, _ in en) == en_text
+    assert len(zh) == len(zc) == len(zl)
+    assert len(en) == len(ec) == len(el)
+    assert all(0 <= i < len(en) for links in zl for i in links)
+    assert all(0 <= i < len(zh) for links in el for i in links)
     return {'z': [t for t, _ in zh], 'zc': zc, 'e': [t for t, _ in en], 'ec': ec, 'zl': zl, 'el': el}
 
 
@@ -609,6 +1009,7 @@ def main() -> None:
         subprocess.run(['pnpm', 'exec', 'tsx', 'scripts/export-debate-alignment-source.ts'], cwd=ROOT, check=True)
     source = json.loads(SOURCE.read_text())
     dictionary = build_dictionary()
+    build_candidates(dictionary)
     OUT.mkdir(parents=True, exist_ok=True)
     write_group('transcripts', source['transcripts'], dictionary)
     write_group('classics', source['classics'], dictionary)
