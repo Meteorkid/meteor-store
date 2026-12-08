@@ -25,6 +25,19 @@ describe('辩论阅读器查词入口', () => {
     expect(html).toContain('点选英文段落中的任意单词');
   });
 
+  it('双语模式给中英段落相同的配对键，便于互相高亮', () => {
+    const html = renderToStaticMarkup(<DebateReader
+      locale="zh"
+      slug="2014-civil-violence"
+      segments={segments}
+      videoUrl="https://www.bilibili.com/video/BV1Du411Z75x?p=2"
+    />);
+    expect(html).toContain('data-pair-key="segment-0"');
+    expect(html).toContain('data-pair-lang="zh"');
+    expect(html).toContain('data-pair-lang="en"');
+    expect(html).toContain('另一侧会高亮对照');
+  });
+
   it('每个英文段落有一个可 Tab 进入的词，其余词用方向键移动', () => {
     const html = renderToStaticMarkup(<DebateReader
       locale="en"

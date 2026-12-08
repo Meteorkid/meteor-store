@@ -5,6 +5,7 @@ import type { DebateSegment } from '@/lib/debate-transcripts/types';
 import { debateVideoAt } from '@/lib/debate-transcripts/time';
 import { lookupWordTokens, normalizeLookupWord } from '@/lib/ielts/word-lookup';
 import IeltsWordLookupPanel, { type IeltsLookupTarget } from '@/components/ielts/IeltsWordLookupPanel';
+import { isBilingualCounterpart, toggleBilingualPair, type BilingualPair, type BilingualSide } from '@/lib/bilingual-pair';
 import { debateCopy, type DebateLocale } from './debate-text';
 
 /**
@@ -30,6 +31,7 @@ export default function DebateReader({ locale, slug, segments, videoUrl, showTim
   const copy = debateCopy(locale);
   const [mode, setMode] = useState<Mode>('bilingual');
   const [lookup, setLookup] = useState<Lookup | null>(null);
+  const [pair, setPair] = useState<BilingualPair | null>(null);
   const pointerStart = useRef<{ x: number; y: number; element: HTMLElement } | null>(null);
 
   const primary: 'zh' | 'en' = locale === 'en' ? 'en' : 'zh';
@@ -45,7 +47,33 @@ export default function DebateReader({ locale, slug, segments, videoUrl, showTim
 
   function changeMode(next: Mode) {
     setLookup(null);
+    setPair(null);
     setMode(next);
+  }
+
+  function pairKey(index: number) {
+    return `segment-${index}`;
+  }
+
+  function pairClass(index: number, side: BilingualSide) {
+    return isBilingualCounterpart(pair, pairKey(index), side)
+      ? 'rounded-sm bg-violet-400/15 ring-1 ring-inset ring-violet-300/30 transition-colors'
+      : 'transition-colors';
+  }
+
+  function handlePairClick(event: MouseEvent<HTMLElement>, index: number, side: BilingualSide) {
+    if (mode !== 'bilingual' || event.detail > 1 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    if (window.getSelection()?.toString().trim()) return;
+    const key = pairKey(index);
+    // 英文单词的点击首先是一次查词；同一侧已经高亮时，继续点别的词不来回开关。
+    if ((event.target as HTMLElement).closest('[data-lookup-word]') && pair?.key === key && pair.side === side) return;
+    setPair(current => toggleBilingualPair(current, key, side));
+  }
+
+  function handlePairKeyDown(event: KeyboardEvent<HTMLElement>, index: number, side: BilingualSide) {
+    if (mode !== 'bilingual' || (event.key !== 'Enter' && event.key !== ' ')) return;
+    event.preventDefault();
+    setPair(current => toggleBilingualPair(current, pairKey(index), side));
   }
 
   function chooseWord(anchor: HTMLElement, word: string, segmentIndex: number) {
@@ -65,6 +93,7 @@ export default function DebateReader({ locale, slug, segments, videoUrl, showTim
     if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
+      event.stopPropagation();
       chooseWord(event.currentTarget, word, segmentIndex);
     } else if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
       const words = Array.from(event.currentTarget.closest('[data-word-sentence]')?.querySelectorAll<HTMLElement>('[data-lookup-word]') ?? []);
@@ -112,6 +141,7 @@ export default function DebateReader({ locale, slug, segments, videoUrl, showTim
           {copy.modeEn}
         </button>
       </div>
+      {mode === 'bilingual' && <p className="mt-3 t-footnote leading-6 text-white/50">{copy.pairHint}</p>}
       {englishVisible && <p className="mt-3 t-footnote leading-6 text-white/50">{copy.lookupHint}</p>}
 
       <ol className="mt-2">
@@ -135,7 +165,21 @@ export default function DebateReader({ locale, slug, segments, videoUrl, showTim
               )}
               <div className={`min-w-0 flex-1 ${mode === 'bilingual' ? 'grid gap-4 lg:grid-cols-2 lg:gap-8' : ''}`}>
                 {showPrimary && (
-                  <div lang={primary === 'zh' ? 'zh-Hans' : 'en'} data-word-sentence={primary === 'en' ? `segment-${index}` : undefined} className={primary === 'zh' ? 't-body whitespace-pre-line text-white/90' : 't-body whitespace-pre-line text-white/85'}>
+                  <div
+                    lang={primary === 'zh' ? 'zh-Hans' : 'en'}
+                    data-word-sentence={primary === 'en' ? `segment-${index}` : undefined}
+                    data-pair-key={pairKey(index)}
+                    data-pair-lang={primary}
+                    role={mode === 'bilingual' ? 'group' : undefined}
+                    tabIndex={mode === 'bilingual' ? 0 : undefined}
+                    aria-label={mode === 'bilingual' ? copy.pairHint : undefined}
+                    title={mode === 'bilingual' ? copy.pairHint : undefined}
+                    onClick={event => handlePairClick(event, index, primary)}
+                    onKeyDown={event => handlePairKeyDown(event, index, primary)}
+                    className={`${primary === 'zh' ? 't-body whitespace-pre-line text-white/90' : 't-body whitespace-pre-line text-white/85'} ${
+                      mode === 'bilingual' ? 'cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300' : ''
+                    } ${pairClass(index, primary)}`}
+                  >
                     {primary === 'zh' ? segment.zh : renderEnglish(segment.en, index)}
                   </div>
                 )}
@@ -143,9 +187,19 @@ export default function DebateReader({ locale, slug, segments, videoUrl, showTim
                   <div
                     lang={secondary === 'zh' ? 'zh-Hans' : 'en'}
                     data-word-sentence={secondary === 'en' ? `segment-${index}` : undefined}
+                    data-pair-key={pairKey(index)}
+                    data-pair-lang={secondary}
+                    role={mode === 'bilingual' ? 'group' : undefined}
+                    tabIndex={mode === 'bilingual' ? 0 : undefined}
+                    aria-label={mode === 'bilingual' ? copy.pairHint : undefined}
+                    title={mode === 'bilingual' ? copy.pairHint : undefined}
+                    onClick={event => handlePairClick(event, index, secondary)}
+                    onKeyDown={event => handlePairKeyDown(event, index, secondary)}
                     className={`whitespace-pre-line ${
                       secondary === 'zh' ? 't-body text-white/85' : 't-body text-white/70'
-                    } ${mode === 'bilingual' ? 'border-t border-white/10 pt-4 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0' : ''}`}
+                    } ${
+                      mode === 'bilingual' ? 'border-t border-white/10 pt-4 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300' : ''
+                    } ${pairClass(index, secondary)}`}
                   >
                     {secondary === 'zh' ? segment.zh : renderEnglish(segment.en, index)}
                   </div>

@@ -1,7 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type KeyboardEvent, type MouseEvent } from 'react';
 import type { ClassicStage } from '@/lib/debate-classics/types';
+import { isBilingualCounterpart, toggleBilingualPair, type BilingualPair, type BilingualSide } from '@/lib/bilingual-pair';
 import { classicCopy, type ClassicLocale } from './classic-text';
 
 /**
@@ -22,6 +23,7 @@ interface Props {
 export default function ClassicDebateReader({ locale, stages }: Props) {
   const copy = classicCopy(locale);
   const [mode, setMode] = useState<Mode>('bilingual');
+  const [pair, setPair] = useState<BilingualPair | null>(null);
 
   const primary: 'zh' | 'en' = locale === 'en' ? 'en' : 'zh';
   const secondary: 'zh' | 'en' = primary === 'zh' ? 'en' : 'zh';
@@ -33,6 +35,29 @@ export default function ClassicDebateReader({ locale, stages }: Props) {
     `min-h-11 rounded-full border px-3 text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300 ${
       active ? 'border-violet-400/60 bg-violet-400/15 text-white' : 'border-white/12 text-white/60 hover:text-white/85'
     }`;
+
+  function changeMode(next: Mode) {
+    setPair(null);
+    setMode(next);
+  }
+
+  function pairClass(key: string, side: BilingualSide) {
+    return isBilingualCounterpart(pair, key, side)
+      ? 'rounded-sm bg-violet-400/15 ring-1 ring-inset ring-violet-300/30 transition-colors'
+      : 'transition-colors';
+  }
+
+  function handlePairClick(event: MouseEvent<HTMLElement>, key: string, side: BilingualSide) {
+    if (mode !== 'bilingual' || event.detail > 1 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    if (window.getSelection()?.toString().trim()) return;
+    setPair(current => toggleBilingualPair(current, key, side));
+  }
+
+  function handlePairKeyDown(event: KeyboardEvent<HTMLElement>, key: string, side: BilingualSide) {
+    if (mode !== 'bilingual' || (event.key !== 'Enter' && event.key !== ' ')) return;
+    event.preventDefault();
+    setPair(current => toggleBilingualPair(current, key, side));
+  }
 
   const sideLabel = (side: 'aff' | 'neg' | 'host') =>
     side === 'aff' ? copy.turnAff : side === 'neg' ? copy.turnNeg : copy.turnHost;
@@ -47,16 +72,18 @@ export default function ClassicDebateReader({ locale, stages }: Props) {
     <div>
       <div className="flex flex-wrap items-center gap-2 border-b border-white/10 pb-4">
         <span className="t-footnote text-white/60">{copy.readingMode}</span>
-        <button type="button" onClick={() => setMode('bilingual')} aria-pressed={mode === 'bilingual'} className={buttonClass(mode === 'bilingual')}>
+        <button type="button" onClick={() => changeMode('bilingual')} aria-pressed={mode === 'bilingual'} className={buttonClass(mode === 'bilingual')}>
           {copy.modeBilingual}
         </button>
-        <button type="button" onClick={() => setMode('zh')} aria-pressed={mode === 'zh'} className={buttonClass(mode === 'zh')}>
+        <button type="button" onClick={() => changeMode('zh')} aria-pressed={mode === 'zh'} className={buttonClass(mode === 'zh')}>
           {copy.modeZh}
         </button>
-        <button type="button" onClick={() => setMode('en')} aria-pressed={mode === 'en'} className={buttonClass(mode === 'en')}>
+        <button type="button" onClick={() => changeMode('en')} aria-pressed={mode === 'en'} className={buttonClass(mode === 'en')}>
           {copy.modeEn}
         </button>
       </div>
+
+      {mode === 'bilingual' && <p className="mt-3 t-footnote leading-6 text-white/50">{copy.pairHint}</p>}
 
       <div className="mt-6 grid gap-8 lg:grid-cols-[210px_minmax(0,1fr)] lg:gap-10">
         <aside className="lg:sticky lg:top-24 lg:self-start">
@@ -103,7 +130,17 @@ export default function ClassicDebateReader({ locale, stages }: Props) {
                       {showPrimary && (
                         <p
                           lang={primary === 'zh' ? 'zh-Hans' : 'en'}
-                          className={`whitespace-pre-line t-body ${primary === 'zh' ? 'text-white/90' : 'text-white/85'}`}
+                          data-pair-key={`${stage.id}-${turnIndex}`}
+                          data-pair-lang={primary}
+                          role={mode === 'bilingual' ? 'group' : undefined}
+                          tabIndex={mode === 'bilingual' ? 0 : undefined}
+                          aria-label={mode === 'bilingual' ? copy.pairHint : undefined}
+                          title={mode === 'bilingual' ? copy.pairHint : undefined}
+                          onClick={event => handlePairClick(event, `${stage.id}-${turnIndex}`, primary)}
+                          onKeyDown={event => handlePairKeyDown(event, `${stage.id}-${turnIndex}`, primary)}
+                          className={`whitespace-pre-line t-body ${primary === 'zh' ? 'text-white/90' : 'text-white/85'} ${
+                            mode === 'bilingual' ? 'cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300' : ''
+                          } ${pairClass(`${stage.id}-${turnIndex}`, primary)}`}
                         >
                           {turn[primary]}
                         </p>
@@ -111,9 +148,17 @@ export default function ClassicDebateReader({ locale, stages }: Props) {
                       {showSecondary && (
                         <p
                           lang={secondary === 'zh' ? 'zh-Hans' : 'en'}
+                          data-pair-key={`${stage.id}-${turnIndex}`}
+                          data-pair-lang={secondary}
+                          role={mode === 'bilingual' ? 'group' : undefined}
+                          tabIndex={mode === 'bilingual' ? 0 : undefined}
+                          aria-label={mode === 'bilingual' ? copy.pairHint : undefined}
+                          title={mode === 'bilingual' ? copy.pairHint : undefined}
+                          onClick={event => handlePairClick(event, `${stage.id}-${turnIndex}`, secondary)}
+                          onKeyDown={event => handlePairKeyDown(event, `${stage.id}-${turnIndex}`, secondary)}
                           className={`whitespace-pre-line t-body text-white/65 ${
-                            mode === 'bilingual' ? 'border-t border-white/10 pt-3 lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0' : ''
-                          }`}
+                            mode === 'bilingual' ? 'border-t border-white/10 pt-3 lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300' : ''
+                          } ${pairClass(`${stage.id}-${turnIndex}`, secondary)}`}
                         >
                           {turn[secondary]}
                         </p>
