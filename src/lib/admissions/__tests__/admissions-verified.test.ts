@@ -22,6 +22,12 @@ describe('verified admissions content', () => {
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'singapore')).toHaveLength(19);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_australia_13xgocy')).toBe(true);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_uk_1lb2sb8')).toBe(true);
+    for (const key of ['p_uk_1rk7tve', 'p_uk_1me0dz1', 'p_uk_1lb2sb8']) {
+      const ucl = verifiedAdmissionsProgrammes.find(item => item.key === key)!;
+      expect(ucl.tuitionText).toContain('2027/28');
+      expect(ucl.officialUrl).toContain('/study/prospective-students/graduate/courses/');
+      expect(ucl.verifiedOn).toBe('2026-12-08');
+    }
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_macau_12hgo44')).toBe(true);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_macau_5ucevk')).toBe(true);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_singapore_1guuftl')).toBe(true);

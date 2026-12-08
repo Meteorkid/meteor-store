@@ -1,7 +1,7 @@
 import { uclMastersRounds } from '@/data/ucl-masters-rounds';
 import { saveMastersRound } from '@/lib/masters/service';
 
-/** 发布 UCL AI and Data Engineering 2027/28 的两个申请者窗口。 */
+/** 发布 UCL 三个 CS/DS 硕士项目 2027/28 的六个申请者窗口。 */
 async function main() {
   let published = 0;
   let skipped = 0;
