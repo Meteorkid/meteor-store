@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { g5EconomicsRounds } from '@/data/g5-economics-rounds';
 import { MastersRoundInputSchema } from '@/lib/masters/types';
+import { programmeKeyFor } from '@/lib/admissions/programme';
+import { verifiedAdmissionsProgrammes } from '@/data/admissions-verified';
 
 describe('G5 economics rounds', () => {
   it('publishes only parsed, uniquely identified 2027/28 rounds', () => {
@@ -18,6 +20,19 @@ describe('G5 economics rounds', () => {
     }
     const ids = g5EconomicsRounds.map(round => round.id);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('attaches every round to the verified P1 programme key', () => {
+    const p1Keys = new Set(verifiedAdmissionsProgrammes.map(item => item.key));
+    for (const round of g5EconomicsRounds) {
+      const key = programmeKeyFor(
+        round.region,
+        round.details.university,
+        round.details.programme,
+        round.details.studyType,
+      );
+      expect(p1Keys.has(key)).toBe(true);
+    }
   });
 
   it('keeps each school timeline in official order', () => {

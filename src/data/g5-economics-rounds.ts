@@ -8,6 +8,7 @@ type RoundSeed = {
   university: string;
   programme: string;
   studyMode: string;
+  studyType: 'taught' | 'research';
   roundName: string;
   applicantGroup: string;
   deadlineOn: string | null;
@@ -28,6 +29,7 @@ const rows: RoundSeed[] = [
     university: 'University of Oxford',
     programme: 'MPhil in Economics',
     studyMode: '全日制 2 年',
+    studyType: 'research',
     roundName: '奖学金轮',
     applicantGroup: '希望获得牛津奖学金考虑的 2027 申请者',
     openingState: 'open',
@@ -46,6 +48,7 @@ const rows: RoundSeed[] = [
     university: 'University of Oxford',
     programme: 'MPhil in Economics',
     studyMode: '全日制 2 年',
+    studyType: 'research',
     roundName: '最终轮',
     applicantGroup: '2027 年 9 月入学申请者',
     openingState: 'open',
@@ -64,6 +67,7 @@ const rows: RoundSeed[] = [
     university: 'University of Cambridge',
     programme: 'MPhil in Economics',
     studyMode: '全日制 9 个月',
+    studyType: 'research',
     roundName: '最终截止',
     applicantGroup: '2027 年 10 月入学申请者',
     openingState: 'open',
@@ -81,7 +85,8 @@ const rows: RoundSeed[] = [
     id: 'lse-mscecon-2027-rolling',
     university: 'London School of Economics and Political Science',
     programme: 'MSc Economics',
-    studyMode: '全日制 1 年',
+    studyMode: '全日制 10 个月',
+    studyType: 'taught',
     roundName: '滚动录取',
     applicantGroup: '2027/28 入学申请者',
     openingState: 'open',
@@ -99,7 +104,8 @@ const rows: RoundSeed[] = [
     id: 'ucl-mscecon-2027-final',
     university: 'University College London',
     programme: 'MSc Economics',
-    studyMode: '全日制 1 年',
+    studyMode: '全日制 10 个月',
+    studyType: 'taught',
     roundName: '所有申请人截止',
     applicantGroup: '2027 年 9 月入学申请者',
     openingState: 'unknown',
@@ -118,6 +124,7 @@ const rows: RoundSeed[] = [
     university: 'Imperial College London',
     programme: 'MSc Economics & Strategy for Business',
     studyMode: '全日制 1 年',
+    studyType: 'taught',
     roundName: '第 1 轮',
     applicantGroup: '2027 年 8 月入学申请者',
     openingState: 'open',
@@ -136,6 +143,7 @@ const rows: RoundSeed[] = [
     university: 'Imperial College London',
     programme: 'MSc Economics & Strategy for Business',
     studyMode: '全日制 1 年',
+    studyType: 'taught',
     roundName: '第 2 轮',
     applicantGroup: '2027 年 8 月入学申请者',
     openingState: 'open',
@@ -153,6 +161,7 @@ const rows: RoundSeed[] = [
     university: 'Imperial College London',
     programme: 'MSc Economics & Strategy for Business',
     studyMode: '全日制 1 年',
+    studyType: 'taught',
     roundName: '第 3 轮',
     applicantGroup: '2027 年 8 月入学申请者',
     openingState: 'open',
@@ -170,6 +179,7 @@ const rows: RoundSeed[] = [
     university: 'Imperial College London',
     programme: 'MSc Economics & Strategy for Business',
     studyMode: '全日制 1 年',
+    studyType: 'taught',
     roundName: '第 4 轮',
     applicantGroup: '2027 年 8 月入学申请者',
     openingState: 'open',
@@ -194,7 +204,7 @@ export const g5EconomicsRounds: MastersRoundInput[] = rows.map(row => ({
     university: row.university,
     programme: row.programme,
     subject: '经济学',
-    studyType: 'taught',
+    studyType: row.studyType,
     studyMode: row.studyMode,
     intakeLabel: '2027/28 秋季',
     applicantGroup: row.applicantGroup,
