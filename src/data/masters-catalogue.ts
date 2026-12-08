@@ -423,7 +423,7 @@ export const mastersCatalogue: readonly MastersCatalogueEntry[] = [
   ...school('uk', 'University of Oxford', 'University of Oxford', 'https://www.ox.ac.uk/admissions/graduate/courses', UK_INTAKE, '全日制 1 年', [
     ['MSc in Advanced Computer Science', '计算机科学'],
     ['Master of Business Administration', '工商管理', '全日制 1 年'],
-    ['MSc in Finance', '金融'],
+    ['MSc in Financial Economics', '金融', '全日制 9 个月'],
     ['MSc in Economics', '经济学'],
     ['MSc in Social Data Science', '数据科学', '全日制 10 个月'],
     ['Master of Laws', '法学'],
@@ -447,7 +447,7 @@ export const mastersCatalogue: readonly MastersCatalogueEntry[] = [
   ...school('uk', 'Imperial College London', 'Imperial College London', 'https://www.imperial.ac.uk/study/courses/postgraduate-taught/', UK_INTAKE, '全日制 1 年', [
     ['MSc in Computing', '计算机科学'],
     ['MSc in Artificial Intelligence', '人工智能'],
-    ['MSc in Finance', '金融'],
+    ['MSc Finance', '金融'],
     ['Master of Business Administration', '工商管理'],
     ['MSc in Statistics (Data Science and Machine Learning)', '数据科学'],
     ['MSc in Engineering', '工程学'],
@@ -461,7 +461,7 @@ export const mastersCatalogue: readonly MastersCatalogueEntry[] = [
     ['MSc in Data Science', '数据科学'],
     ['MSc in Artificial Intelligence and Data Engineering', '人工智能', '全日制 1 年', 'taught', 'https://www.ucl.ac.uk/prospective-students/graduate/taught-degrees/artificial-intelligence-and-data-engineering-msc'],
     ['Master of Business Administration', '工商管理'],
-    ['MSc in Finance', '金融'],
+    ['MSc Finance', '金融', '全日制 11 个月'],
     ['Master of Laws', '法学'],
     ['MA in Education', '教育学'],
     ['MSc in Psychology', '心理学'],
@@ -470,7 +470,7 @@ export const mastersCatalogue: readonly MastersCatalogueEntry[] = [
     ['MSc in Economics', '经济学'],
   ]),
   ...school('uk', 'London School of Economics and Political Science', 'London School of Economics and Political Science', 'https://www.lse.ac.uk/study-at-lse/graduate', UK_INTAKE, '全日制 1 年', [
-    ['MSc in Finance', '金融'],
+    ['MSc Finance', '金融', '全日制 10 个月'],
     ['MSc in Economics', '经济学'],
     ['MSc in Data Science', '数据科学'],
     ['Master of Laws', '法学'],

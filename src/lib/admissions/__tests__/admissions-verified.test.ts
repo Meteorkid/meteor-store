@@ -8,8 +8,8 @@ import {
 
 describe('verified admissions content', () => {
   it('keeps verified programme and supervisor coverage explicit', () => {
-    expect(verifiedAdmissionsProgrammes).toHaveLength(113);
-    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(103);
+    expect(verifiedAdmissionsProgrammes).toHaveLength(117);
+    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(107);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(10);
     expect(verifiedAdmissionsSupervisors).toHaveLength(95);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(24);
@@ -54,6 +54,18 @@ describe('verified admissions content', () => {
       expect(finance.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThan(0);
       expect(finance.verifiedOn).toBe('2026-12-08');
     }
+    for (const key of ['p_uk_qaj1ci', 'p_uk_tl2scj', 'p_uk_uc3mhg', 'p_uk_8ljkd6']) {
+      const g5 = verifiedAdmissionsProgrammes.find(item => item.key === key)!;
+      expect(g5.tuitionText).toContain('2027/28');
+      expect(g5.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(7);
+      expect(g5.requirements.sourceUrl).toContain('https://');
+      expect(g5.verifiedOn).toBe('2026-12-08');
+    }
+    expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_uk_qaj1ci' && item.university === 'University of Cambridge' && item.programme === 'Master of Finance')).toBe(true);
+    expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_uk_tl2scj' && item.university === 'Imperial College London' && item.programme === 'MSc Finance')).toBe(true);
+    expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_uk_uc3mhg' && item.university === 'London School of Economics and Political Science' && item.programme === 'MSc Finance')).toBe(true);
+    expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_uk_8ljkd6' && item.university === 'University College London' && item.programme === 'MSc Finance')).toBe(true);
+    expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_uk_mug1o6')).toBe(false);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_hong_kong_bdrh35')).toBe(true);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_macau_1g0gkcd')).toBe(true);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_macau_1idnynt')).toBe(true);
