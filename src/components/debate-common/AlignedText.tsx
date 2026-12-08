@@ -134,6 +134,11 @@ export default function AlignedText({
         ? `查看“${token}”在英文译文中的对应词`
         : `查看“${token}”在中文原文中的对应词`
       : `查词：${token}`;
+    // 只有建立了词级对应的词才常驻虚线下划线；英文可查词但无对应的词
+    // 只在悬停时提示可点，避免把“能查词”误读成“有对应”。
+    const affordance = targets.length
+      ? 'underline decoration-dotted decoration-white/30 decoration-1 underline-offset-[3px]'
+      : 'hover:underline hover:decoration-dotted hover:decoration-white/25 hover:underline-offset-[3px]';
     return (
       <Fragment key={`${side}-${index}`}>
         {gap}
@@ -146,7 +151,7 @@ export default function AlignedText({
           aria-pressed={targets.length ? selected : undefined}
           aria-label={label}
           title={targets.length ? '点按只高亮另一侧对应的词' : '点按查词'}
-          className={`cursor-pointer rounded-[3px] box-decoration-clone underline decoration-dotted decoration-white/30 decoration-1 underline-offset-[3px] transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300 ${
+          className={`cursor-pointer rounded-[3px] box-decoration-clone ${affordance} transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300 ${
             selected
               ? 'bg-violet-400/30 text-white ring-1 ring-inset ring-violet-300/40 decoration-violet-300'
               : counterpart
