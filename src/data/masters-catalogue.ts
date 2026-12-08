@@ -159,7 +159,7 @@ export const mastersCatalogue: readonly MastersCatalogueEntry[] = [
     ['Master of Business Administration', '工商管理', '全日制 1–2 年'],
     ['MSc in Data Science', '数据科学'],
     ['MSc in Finance', '金融'],
-    ['MSc in Economics', '经济学'],
+    ['Master of Economics', '经济学', '全日制 2 年'],
     ['Master of Laws', '法学'],
     ['Master of Education', '教育学'],
     ['MSc in Business Analytics', '商业分析', '全日制 2 年'],
@@ -169,6 +169,7 @@ export const mastersCatalogue: readonly MastersCatalogueEntry[] = [
   ...school('hong-kong', '香港中文大学', 'The Chinese University of Hong Kong', 'https://www.gs.cuhk.edu.hk/admissions/programme/taught-postgraduate', HONG_KONG_INTAKE, '全日制 1 年', [
     ['MSc in Computer Science', '计算机科学'],
     ['MSc in Data Science and Business Statistics', '数据科学'],
+    ['MSc in Business Analytics', '商业分析'],
     ['MSc in Finance', '金融'],
     ['Master of Business Administration', '工商管理', '全日制 2 年'],
     ['Master of Laws', '法学'],

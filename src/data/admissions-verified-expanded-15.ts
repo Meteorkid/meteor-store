@@ -1,0 +1,178 @@
+import type { AdmissionsProgramme } from '@/lib/admissions/workspace-types';
+
+const VERIFIED_ON = '2026-12-08';
+
+/**
+ * 香港三校商业分析硕士 2027/28 P1。
+ *
+ * 只收官网能逐条对上的项目：港大、中大、港科大。
+ * 三校学制、学费、轮次和英语门槛都不同，不做跨校硬套。
+ */
+export const expandedAdmissionsProgrammes15: AdmissionsProgramme[] = [
+  {
+    key: 'p_hong_kong_1262gft',
+    kind: 'masters',
+    region: 'hong-kong',
+    university: '香港大学',
+    programme: 'MSc in Business Analytics',
+    subject: '商业分析',
+    studyType: 'taught',
+    studyMode: '全日制 2 年',
+    durationMonths: 24,
+    tuitionText: '2027/28：HK$468,000（全程）；押金 HK$156,000',
+    currency: 'HKD',
+    requirements: {
+      minimumGpa: null,
+      gpaScale: null,
+      english: [
+        { test: 'ielts', minimum: 6, note: '总分 6.0；单项不低于 5.5' },
+        { test: 'toefl', minimum: 80, note: '2026-01-21 前考试；网考' },
+        { test: 'toefl', minimum: 4.5, note: '2026-01-21 起新版 TOEFL 总分 4.5' },
+      ],
+      requiredBackground: [
+        '认可大学学士学位或同等学历，专业不限',
+        'STEM 与商科复合背景在申请中有优势',
+      ],
+      prerequisites: [],
+      manualHardRequirements: [
+        '认可学士学位，专业不限；官网未设最低 GPA',
+        '需要 2 封推荐信；至少 1 封学术推荐人，并附院校官网个人主页或目录链接',
+        '英语 IELTS 6.0（单项不低于 5.5）或 TOEFL 80（2026-01-21 前）/ 4.5（之后）',
+        '申请费 HK$780；押金 HK$156,000',
+        '2027/28 全日制 2 年，2027 年 8 月入学',
+        '官网当前只列 3 轮：2026-07-24、2026-09-28、2026-12-04，均已截止；后续轮次待官网更新',
+        '材料须在对应截止后 2 个工作日内上传完毕',
+        'GMAT/GRE 不强制，良好成绩会被有利考虑',
+      ],
+      experience: '',
+      portfolio: '',
+      other: [
+        '2027/28 学费 HK$468,000，押金 HK$156,000，余额分 2 期支付',
+        '10 门课：4 门核心 + 5 门选修 + 1 门 capstone；可选 AI 或管理咨询 stream',
+        '申请费 HK$780；一般无需面试，但可能被要求录制并上传视频',
+        '2026-12-08 核对时 R2（2026-12-04）已过，官网未列 R3',
+        '学费标注为 proposed，须经大学批准',
+      ],
+      sourceUrl: 'https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-business-analytics-hkubs',
+      sourceNote:
+        '2026-12-08 核对港大 2027 intake 官方项目页与商学院招生页：全日制 2 年、2027 年 8 月入学；2027/28 学费 HK$468,000、押金 HK$156,000；申请费 HK$780；2 封推荐信（至少 1 封学术）；IELTS 6.0（单项 5.5）或 TOEFL 80 / 新版 4.5；官网当前列 3 轮 2026-07-24、2026-09-28、2026-12-04，均为 HKT 12:00。',
+      verifiedOn: VERIFIED_ON,
+      isDemo: false,
+    },
+    officialUrl: 'https://portal.hku.hk/tpg-admissions/programme-details?programme=master-of-science-in-business-analytics-hkubs',
+    sourceNote: '项目级要求与 2027/28 学费来自港大官方项目页；轮次只录官网当前列出的 3 轮，未把商学院首页的 2027-02-26 通用日期套到该项目。',
+    verifiedOn: VERIFIED_ON,
+    isDemo: false,
+  },
+  {
+    key: 'p_hong_kong_r7emkh',
+    kind: 'masters',
+    region: 'hong-kong',
+    university: '香港中文大学',
+    programme: 'MSc in Business Analytics',
+    subject: '商业分析',
+    studyType: 'taught',
+    studyMode: '全日制 1 年',
+    durationMonths: 12,
+    tuitionText: '2027/28：HK$400,000（全程）',
+    currency: 'HKD',
+    requirements: {
+      minimumGpa: null,
+      gpaScale: null,
+      english: [
+        { test: 'ielts', minimum: 6.5, note: '总分 6.5；成绩 2 年内有效' },
+        { test: 'toefl', minimum: 79, note: '网考；成绩 2 年内有效' },
+      ],
+      requiredBackground: [
+        '认可大学学士学位，通常 Second Class 荣誉或平均 B',
+        '专业不限；量化、统计或商科背景有帮助',
+      ],
+      prerequisites: [],
+      manualHardRequirements: [
+        '认可学士学位，通常 Second Class 荣誉或平均 B；不限专业',
+        '英语 IELTS 6.5 或 TOEFL 79；GMAT verbal 21 也可作为英语证明',
+        '2027/28 截止 2027-03-31；早轮 2026-07-31；滚动审理，可能提前满位',
+        'GMAT/GRE 不强制，良好成绩会增强申请',
+        '可能被邀请参加面试',
+        '学费分 3 期：HK$200,000 留位费 + HK$100,000 + HK$100,000',
+        '30 credits：5 门核心 + 5 门选修',
+      ],
+      experience: '工作经验不是必需，但相关经历会增强申请。',
+      portfolio: '',
+      other: [
+        '2027/28 学费 HK$400,000（待大学批准）',
+        '全日制 1 年，2027 年 9 月开学',
+        '所有新生自动纳入入学奖学金考虑，无需单独申请',
+        '毕业后可申请 IANG 留港 24 个月找工作',
+        '2026-12-08 核对：2027 intake 申请已开放，早轮 2026-07-31',
+      ],
+      sourceUrl: 'https://masters.bschool.cuhk.edu.hk/programmes/mscba/',
+      sourceNote:
+        '2026-12-08 核对中大 MSc BA 2027-28 官方项目页：全日制 1 年、2027 年 9 月开学；2027/28 学费 HK$400,000；截止 2027-03-31，早轮 2026-07-31，滚动审理；学术门槛 Second Class / B；IELTS 6.5 或 TOEFL 79；30 credits（5 核心 + 5 选修）；学费分 3 期。',
+      verifiedOn: VERIFIED_ON,
+      isDemo: false,
+    },
+    officialUrl: 'https://masters.bschool.cuhk.edu.hk/programmes/mscba/',
+    sourceNote: '项目级要求、2027/28 学费与截止来自中大商学院官方项目页；该条目此前只在目录缺失，本轮一并补入目录与 P1。',
+    verifiedOn: VERIFIED_ON,
+    isDemo: false,
+  },
+  {
+    key: 'p_hong_kong_1lnukmi',
+    kind: 'masters',
+    region: 'hong-kong',
+    university: '香港科技大学',
+    programme: 'MSc in Business Analytics',
+    subject: '商业分析',
+    studyType: 'taught',
+    studyMode: '全日制 1 年',
+    durationMonths: 12,
+    tuitionText: '2027/28：HK$415,000（全程）',
+    currency: 'HKD',
+    requirements: {
+      minimumGpa: null,
+      gpaScale: null,
+      english: [
+        { test: 'ielts', minimum: 6.5, note: '总分 6.5；单项不低于 5.5' },
+        { test: 'toefl', minimum: 80, note: '2026-01-21 前考试；网考' },
+        { test: 'toefl', minimum: 4.5, note: '2026-01-21 起新版 TOEFL 总分 4.5' },
+      ],
+      requiredBackground: [
+        '认可大学学士学位或同等学历',
+        '信息系统、运营管理、统计学等相关背景优先',
+        '具备 SQL 与 Python 基础会更适应课程',
+      ],
+      prerequisites: [
+        '入学前应具备 SQL 与 Python 的基本编程能力',
+      ],
+      manualHardRequirements: [
+        '认可学士学位；官网未设最低 GPA',
+        '需要 2 封学术推荐信；申请费 HK$800',
+        '英语 IELTS 6.5（单项不低于 5.5）或 TOEFL 80（2026-01-21 前）/ 4.5（之后）',
+        '全日制 2027/28 四轮：2026-10-11、2026-11-29、2027-01-10、2027-02-28',
+        '入围者需参加面试；不回复面试邀请将不再考虑',
+        'GMAT/GRE 强烈建议但不强制',
+        '相关工作或商业经验会增强申请',
+      ],
+      experience: '相关工作经验不是必需，但会增强申请；兼读制偏好 2 年全职相关经验。',
+      portfolio: '',
+      other: [
+        '2027/28 学费 HK$415,000（全程）',
+        '全日制 1 年；兼读制 2 年',
+        '申请费 HK$800； caution money HK$400；毕业费 HK$400',
+        '非本地生学生签证费 HK$1,000；须购买学校指定的强制医疗保险',
+        '2026-12-08 核对：全日制四轮，当前下一轮 2027-01-10',
+        '滚动审理，建议非本地申请者尽早提交以预留签证时间',
+      ],
+      sourceUrl: 'https://msba.hkust.edu.hk/admission/application-schedule-procedures',
+      sourceNote:
+        '2026-12-08 核对港科大 MSc BA 2027/28 官方招生页：全日制四轮 2026-10-11、2026-11-29、2027-01-10、2027-02-28；申请费 HK$800；2 封学术推荐信；IELTS 6.5（单项 5.5）或 TOEFL 80 / 新版 4.5；2027/28 学费 HK$415,000；全日制 1 年。',
+      verifiedOn: VERIFIED_ON,
+      isDemo: false,
+    },
+    officialUrl: 'https://msba.hkust.edu.hk/admission/application-schedule-procedures',
+    sourceNote: '项目级要求、2027/28 学费与四轮截止来自港科大 MSc BA 官方招生页；未把兼读制轮次混入全日制。',
+    verifiedOn: VERIFIED_ON,
+    isDemo: false,
+  },
+];
