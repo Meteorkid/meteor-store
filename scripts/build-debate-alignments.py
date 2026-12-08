@@ -183,13 +183,19 @@ def align(paragraph: dict, dictionary: dict[str, list[str]]) -> dict:
         if not senses:
             continue
         for sense in senses:
-            for zh_index_value in zh_index.get(sense, []):
-                if len(el[en_index]) >= 8 or len(zl[zh_index_value]) >= 8:
-                    continue
-                if en_index not in zl[zh_index_value]:
-                    zl[zh_index_value].append(en_index)
-                if zh_index_value not in el[en_index]:
-                    el[en_index].append(zh_index_value)
+            # 词典常把形容词/副词写成“严重的”“社会地”，去掉“的/地/得”
+            # 后再匹配一次，能补回 serious/social 这类高置信对应。
+            candidates = [sense]
+            if len(sense) > 2 and sense[-1] in '的地得':
+                candidates.append(sense[:-1])
+            for candidate in candidates:
+                for zh_index_value in zh_index.get(candidate, []):
+                    if len(el[en_index]) >= 8 or len(zl[zh_index_value]) >= 8:
+                        continue
+                    if en_index not in zl[zh_index_value]:
+                        zl[zh_index_value].append(en_index)
+                    if zh_index_value not in el[en_index]:
+                        el[en_index].append(zh_index_value)
 
     pair_repeated_occurrences(zh, en, zl, el)
 
