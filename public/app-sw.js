@@ -58,7 +58,9 @@ async function put(cacheName, request, response, limit) {
 async function networkFirst(request, cacheName, limit, fallbackUrl) {
   try {
     const response = await fetch(request);
-    put(cacheName, request, response, limit).catch(() => {});
+    // 必须 await：respondWith 的 promise 一 settle，Service Worker 就可能被回收，
+    // 没被 await 的 cache.put 会被直接掐断，表现为「注册成功、缓存永远是 0 条」。
+    await put(cacheName, request, response, limit).catch(() => {});
     return response;
   } catch {
     const cached = await caches.match(request);
@@ -75,7 +77,7 @@ async function cacheFirst(request, cacheName, limit) {
   const cached = await caches.match(request);
   if (cached) return cached;
   const response = await fetch(request);
-  put(cacheName, request, response, limit).catch(() => {});
+  await put(cacheName, request, response, limit).catch(() => {});
   return response;
 }
 
