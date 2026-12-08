@@ -2,6 +2,7 @@
 
 import { Fragment, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent, type MouseEvent } from 'react';
 import { IELTS_FOCUS_LABELS, type IeltsFocus, type IeltsSegment } from '@/lib/ielts/types';
+import type { IeltsAlignment } from '@/lib/ielts/alignment';
 import { ieltsCopy, type IeltsLocale } from './ielts-text';
 import { diffIeltsSentence, type IeltsDiffPart } from '@/lib/ielts/diff';
 import styles from './IeltsComparison.module.css';
@@ -37,10 +38,11 @@ function subscribePalette(listener: () => void) {
   };
 }
 
-interface Props { slug: string; locale: IeltsLocale; segments: IeltsSegment[] }
+interface Props { slug: string; locale: IeltsLocale; segments: IeltsSegment[]; alignment?: IeltsAlignment | null }
+type ActiveAlign = { segmentIndex: number; side: 'low' | 'high'; kind: 'zh' | 'en'; index: number };
 
 /** 阅读设置相互独立；译文随句子存储，开关只改变呈现，不请求外部翻译服务。 */
-export default function IeltsComparison({ slug, locale, segments }: Props) {
+export default function IeltsComparison({ slug, locale, segments, alignment }: Props) {
   const copy = ieltsCopy(locale);
   const [view, setView] = useState<'segments' | 'full'>('segments');
   const [focus, setFocus] = useState<'all' | IeltsFocus>('all');
@@ -51,6 +53,7 @@ export default function IeltsComparison({ slug, locale, segments }: Props) {
   const noteButtons = useRef<Array<HTMLButtonElement | null>>([]);
   const [wordLookupEnabled, setWordLookupEnabled] = useState(true);
   const [lookup, setLookup] = useState<{ target: IeltsLookupTarget; word: string; anchor: HTMLElement } | null>(null);
+  const [activeAlign, setActiveAlign] = useState<ActiveAlign | null>(null);
   const pointerStart = useRef<{ x: number; y: number; element: HTMLElement } | null>(null);
   const [showTranslations, setShowTranslations] = useState(false);
   const [openRows, setOpenRows] = useState<number[]>([]);
@@ -91,19 +94,21 @@ export default function IeltsComparison({ slug, locale, segments }: Props) {
     setLookup({ target: { kind: 'writing', slug, segmentIndex, side }, word: normalizeLookupWord(word), anchor });
   }
 
-  function wordClick(event: MouseEvent<HTMLSpanElement>, word: string, segmentIndex: number, side: 'low' | 'high') {
+  function wordClick(event: MouseEvent<HTMLSpanElement>, word: string, segmentIndex: number, side: 'low' | 'high', alignmentIndex: number | null) {
     if (event.detail > 1 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     const start = pointerStart.current;
     pointerStart.current = null;
     if (start && (start.element !== event.currentTarget || Math.hypot(event.clientX - start.x, event.clientY - start.y) > 6)) return;
     if (window.getSelection()?.toString().trim()) return;
+    setActiveAlign(alignmentIndex === null ? null : { segmentIndex, side, kind: 'en', index: alignmentIndex });
     chooseWord(event.currentTarget, word, segmentIndex, side);
   }
 
-  function wordKeyDown(event: KeyboardEvent<HTMLSpanElement>, word: string, segmentIndex: number, side: 'low' | 'high') {
+  function wordKeyDown(event: KeyboardEvent<HTMLSpanElement>, word: string, segmentIndex: number, side: 'low' | 'high', alignmentIndex: number | null) {
     if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
+      setActiveAlign(alignmentIndex === null ? null : { segmentIndex, side, kind: 'en', index: alignmentIndex });
       chooseWord(event.currentTarget, word, segmentIndex, side);
     } else if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
       const words = Array.from(event.currentTarget.closest('[data-word-sentence]')?.querySelectorAll<HTMLElement>('[data-lookup-word]') ?? []);
@@ -114,18 +119,44 @@ export default function IeltsComparison({ slug, locale, segments }: Props) {
   }
 
   function renderSentence(parts: IeltsDiffPart[], side: 'low' | 'high', segmentIndex: number) {
+    const align = alignment?.segments[segmentIndex]?.[side];
+    const enContentIndices = align ? align.e.map((_, index) => index).filter(index => align.ec[index]) : [];
     let ordinal = 0;
+    let enCursor = 0;
+    const nextEnglishIndex = (word: string): number | null => {
+      if (!align) return null;
+      const normalized = normalizeLookupWord(word);
+      for (let cursor = enCursor; cursor < enContentIndices.length; cursor += 1) {
+        const index = enContentIndices[cursor];
+        if (normalizeLookupWord(align.e[index]) === normalized) {
+          enCursor = cursor + 1;
+          return index;
+        }
+      }
+      return null;
+    };
     return <span data-word-sentence={`${side}-${segmentIndex}`}>{parts.map((part, index) => {
       const text = wordLookupEnabled ? lookupWordTokens(part.text).map((token, tokenIndex) => {
         if (!token.word) return <Fragment key={tokenIndex}>{token.text}</Fragment>;
+        const wordOrdinal = ordinal;
         const first = ordinal++ === 0;
+        const fallbackIndex = enContentIndices[wordOrdinal];
+        const alignmentIndex = nextEnglishIndex(token.text)
+          ?? (fallbackIndex !== undefined && normalizeLookupWord(align?.e[fallbackIndex] ?? '') === normalizeLookupWord(token.text) ? fallbackIndex : null);
+        const active = Boolean(align && alignmentIndex !== null && activeAlign
+          && activeAlign.segmentIndex === segmentIndex && activeAlign.side === side
+          && activeAlign.kind === 'en' && activeAlign.index === alignmentIndex);
+        const matched = Boolean(align && alignmentIndex !== null && activeAlign
+          && activeAlign.segmentIndex === segmentIndex && activeAlign.side === side
+          && activeAlign.kind === 'zh' && align.zl[activeAlign.index]?.includes(alignmentIndex));
         return <span key={tokenIndex} role="button" tabIndex={first ? 0 : -1}
-          data-lookup-word={normalizeLookupWord(token.text)} className={styles.lookupWord}
+          data-lookup-word={normalizeLookupWord(token.text)} data-align-en={alignmentIndex ?? undefined}
+          className={`${styles.lookupWord} ${styles.alignEnglish}${active ? ` ${styles.alignActive}` : ''}${matched ? ` ${styles.alignMatch}` : ''}`}
           aria-label={`${copy.lookupWordLabel} ${token.text}`}
           onPointerDown={event => { pointerStart.current = { x: event.clientX, y: event.clientY, element: event.currentTarget }; }}
-          onClick={event => wordClick(event, token.text, segmentIndex, side)}
+          onClick={event => wordClick(event, token.text, segmentIndex, side, alignmentIndex)}
           onDoubleClick={() => setLookup(null)}
-          onKeyDown={event => wordKeyDown(event, token.text, segmentIndex, side)}>{token.text}</span>;
+          onKeyDown={event => wordKeyDown(event, token.text, segmentIndex, side, alignmentIndex)}>{token.text}</span>;
       }) : part.text;
       return part.changed && showChanges
         ? <mark key={index} data-change={side === 'low' ? 'removed' : 'added'} className={side === 'low' ? styles.removed : styles.added}>{text}</mark>
@@ -133,10 +164,35 @@ export default function IeltsComparison({ slug, locale, segments }: Props) {
     })}</span>;
   }
 
+  function alignChinese(event: MouseEvent<HTMLSpanElement> | KeyboardEvent<HTMLSpanElement>, segmentIndex: number, side: 'low' | 'high', tokenIndex: number) {
+    if ('detail' in event && event.detail > 1) return;
+    if (window.getSelection()?.toString().trim()) return;
+    event.preventDefault();
+    setLookup(null);
+    setActiveAlign({ segmentIndex, side, kind: 'zh', index: tokenIndex });
+  }
+
   function translation(index: number, side: 'low' | 'high') {
+    const text = segments[index].translationZh?.[side] ?? copy.translationMissing;
+    const align = alignment?.segments[index]?.[side];
+    if (!align || align.z.join('') !== text) {
+      return <p lang="zh" data-translation-side={side} data-translation-index={index} className={styles.translation}>
+        <span className="sr-only">{copy.chineseTranslation}：</span>{text}
+      </p>;
+    }
     return <p lang="zh" data-translation-side={side} data-translation-index={index} className={styles.translation}>
       <span className="sr-only">{copy.chineseTranslation}：</span>
-      {segments[index].translationZh?.[side] ?? copy.translationMissing}
+      {align.z.map((token, tokenIndex) => {
+        if (!align.zc[tokenIndex]) return <Fragment key={tokenIndex}>{token}</Fragment>;
+        const active = Boolean(activeAlign && activeAlign.segmentIndex === index && activeAlign.side === side
+          && activeAlign.kind === 'zh' && activeAlign.index === tokenIndex);
+        const matched = Boolean(activeAlign && activeAlign.segmentIndex === index && activeAlign.side === side
+          && activeAlign.kind === 'en' && align.el[activeAlign.index]?.includes(tokenIndex));
+        return <span key={tokenIndex} role="button" tabIndex={0} data-align-zh={tokenIndex}
+          className={`${styles.alignChinese}${active ? ` ${styles.alignActive}` : ''}${matched ? ` ${styles.alignMatch}` : ''}`}
+          onClick={event => alignChinese(event, index, side, tokenIndex)}
+          onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') alignChinese(event, index, side, tokenIndex); }}>{token}</span>;
+      })}
     </p>;
   }
 

@@ -35,6 +35,7 @@ CEDICT_TXT = os.environ.get('CEDICT_TXT', '/tmp/cedict.txt')
 CEDICT: dict[str, list[str]] = defaultdict(list)
 EN_LEMMA: dict[str, str] = {}
 EN_SYNONYMS: dict[str, list[str]] = defaultdict(list)
+EN_SENSES: dict[str, set[str]] = defaultdict(set)
 WORD_FREQ: dict[str, int] = {}
 WORD_COMMON: set[str] = set()
 ZH_CANDIDATES: dict[str, list[str]] = {}
@@ -219,15 +220,24 @@ def build_candidates(dictionary: dict[str, list[str]]) -> None:
         synonyms[word] = sorted(related, key=lambda item: (WORD_FREQ.get(item, 999999), len(item), item))[:8]
     EN_SYNONYMS.clear()
     EN_SYNONYMS.update(synonyms)
+    EN_SENSES.clear()
+    for zh_word, en_words in dictionary.items():
+        for en_word in en_words:
+            for part in en_word.split():
+                EN_SENSES[part].add(zh_word)
 
     candidates: dict[str, list[str]] = {}
+    # 先放 ECDICT 反查到的精确义项，再补 CEDICT。反查命中的词
+    # 不应该再被 CEDICT 的宽泛释义稀释（“岗位”曾因此连到 make/making）。
+    for token, words in ZH_INDEX.items():
+        candidates.setdefault(token, []).extend(words)
     for token, senses in CEDICT.items():
+        if token in candidates:
+            continue
         values: list[str] = []
         for definition in senses:
             values.extend(english_phrases(definition))
         candidates.setdefault(token, []).extend(values)
-    for token, words in ZH_INDEX.items():
-        candidates.setdefault(token, []).extend(words)
 
     cleaned: dict[str, list[str]] = {}
     for token, values in candidates.items():
@@ -659,11 +669,17 @@ def add_lexicon_links(zh, en, zl, el) -> None:
             parts = [normalize(part) for part in form.split()]
             occurrences: list[tuple[int, ...]] = []
             if len(parts) == 1:
-                occurrences = [(index,) for index, word in en_words if word == parts[0]]
+                occurrences = [
+                    (index,) for index, word in en_words
+                    if word == parts[0] or EN_LEMMA.get(word) == parts[0]
+                ]
             else:
                 for start in range(len(en_words) - len(parts) + 1):
                     window = en_words[start:start + len(parts)]
-                    if [word for _, word in window] == parts:
+                    if all(
+                        word == part or EN_LEMMA.get(word) == part
+                        for (_, word), part in zip(window, parts)
+                    ):
                         occurrences.append(tuple(index for index, _ in window))
             occurrences_by_form.append(sorted(occurrences))
         used: set[int] = set()
@@ -940,7 +956,10 @@ def dense_prune(zh, en, zl, el, dictionary: dict[str, list[str]]) -> None:
         if token in LEXICON:
             # 多词对应（如“对方”→“other side”）要按组成词逐个保留。
             allowed = {normalize(part) for form in LEXICON[token] for part in form.split()}
-            links = [j for j in links if normalize(en[j][0]) in allowed]
+            links = [
+                j for j in links
+                if normalize(en[j][0]) in allowed or EN_LEMMA.get(normalize(en[j][0])) in allowed
+            ]
         scored: list[tuple[float, int]] = []
         seen: set[str] = set()
         for j in links:
@@ -949,7 +968,10 @@ def dense_prune(zh, en, zl, el, dictionary: dict[str, list[str]]) -> None:
                 continue
             seen.add(key)
             score = link_score(token, en[j][0], dictionary)
-            if token in LEXICON and key in {normalize(part) for form in LEXICON[token] for part in form.split()}:
+            if token in LEXICON and (
+                key in {normalize(part) for form in LEXICON[token] for part in form.split()}
+                or EN_LEMMA.get(key) in {normalize(part) for form in LEXICON[token] for part in form.split()}
+            ):
                 score = max(score, 1.0)
             position = 1.0 - abs(zi / max(len(zh) - 1, 1) - j / max(len(en) - 1, 1))
             scored.append((score + 0.15 * position, j))
@@ -966,6 +988,46 @@ def dense_prune(zh, en, zl, el, dictionary: dict[str, list[str]]) -> None:
     for zi, links in enumerate(zl):
         for ei in links:
             el[ei].append(zi)
+    for ei in range(len(el)):
+        el[ei] = sorted(set(el[ei]))
+
+
+def pair_repeated_positions(zh, en, zl, el) -> None:
+    """同一个中文词/英文词重复出现时，按位置就近一一配对。
+
+    不能简单按出现顺序 zip：中文两个“让”、英文只有一个 making 时，
+    第一个“让”会被错连到后半句的 making。这里按归一化位置距离贪心配对，
+    多出来的出现就留空，宁可不连也不串行。
+    """
+    groups: dict[tuple[str, str], tuple[set[int], set[int]]] = {}
+    for ei, zh_links in enumerate(el):
+        en_key = normalize(en[ei][0])
+        for zi in zh_links:
+            key = (en_key, zh[zi][0])
+            zhs, ens = groups.setdefault(key, (set(), set()))
+            zhs.add(zi); ens.add(ei)
+    for (_, _), (zhs, ens) in groups.items():
+        if len(zhs) <= 1 and len(ens) <= 1:
+            continue
+        candidates = sorted(
+            ((abs(zi / max(len(zh) - 1, 1) - ei / max(len(en) - 1, 1)), zi, ei)
+             for zi in zhs for ei in ens),
+            key=lambda item: (item[0], item[1], item[2]),
+        )
+        chosen: list[tuple[int, int]] = []
+        used_z: set[int] = set(); used_e: set[int] = set()
+        for _, zi, ei in candidates:
+            if zi in used_z or ei in used_e:
+                continue
+            used_z.add(zi); used_e.add(ei); chosen.append((zi, ei))
+        for zi in zhs:
+            zl[zi] = [j for j in zl[zi] if j not in ens]
+        for ei in ens:
+            el[ei] = [i for i in el[ei] if i not in zhs]
+        for zi, ei in chosen:
+            zl[zi].append(ei); el[ei].append(zi)
+    for zi in range(len(zl)):
+        zl[zi] = sorted(set(zl[zi]))
     for ei in range(len(el)):
         el[ei] = sorted(set(el[ei]))
 
@@ -1070,6 +1132,8 @@ def align_sentence(paragraph: dict, dictionary: dict[str, list[str]]) -> dict:
     for ei in range(len(el)):
         el[ei] = sorted(set(el[ei]))
 
+    pair_repeated_positions(zh, en, zl, el)
+
     # 可点标记：中英文的实词都可点；没有建立对应的词只保留原文，不假装有对应。
     zc = [1 if is_word else 0 for _, (_, is_word) in enumerate(zh)]
     ec = [1 if is_word else 0 for _, (_, is_word) in enumerate(en)]
@@ -1084,11 +1148,32 @@ def align_sentence(paragraph: dict, dictionary: dict[str, list[str]]) -> dict:
     return {'z': [t for t, _ in zh], 'zc': zc, 'e': [t for t, _ in en], 'ec': ec, 'zl': zl, 'el': el}
 
 
+ABBREVIATIONS = {'mr.', 'mrs.', 'ms.', 'dr.', 'prof.', 'st.', 'vs.', 'etc.', 'e.g.', 'i.e.', 'u.s.', 'u.k.'}
+
+
+def is_sentence_end(token: str) -> bool:
+    """判断句末标点，别把 4.5、U.S.、Mr. 当成句号切开。"""
+    stripped = token.strip()
+    if not stripped:
+        return False
+    if any(mark in stripped for mark in '。！？'):
+        return True
+    if '!' in stripped or '?' in stripped:
+        return True
+    if '.' not in stripped:
+        return False
+    if re.search(r'\d\.\d', stripped):
+        return False
+    if stripped.lower() in ABBREVIATIONS:
+        return False
+    return stripped.endswith('.')
+
+
 def sentence_spans(tokens: list[tuple[str, bool]]) -> list[tuple[int, int]]:
     spans: list[tuple[int, int]] = []
     start = 0
     for index, (token, _) in enumerate(tokens):
-        if any(mark in token for mark in '。！？.!?'):
+        if is_sentence_end(token):
             spans.append((start, index + 1))
             start = index + 1
     if start < len(tokens):
@@ -1197,6 +1282,23 @@ def pair_sentences(
     return list(reversed(pairs))
 
 
+def eflomal_compatible(zh_token: str, en_token: str, dictionary: dict[str, list[str]]) -> bool:
+    """eflomal 只补词典/人工词表确认过语义的词，避免“岗位→making”这类统计噪声。"""
+    en_token = normalize(en_token)
+    senses = dictionary.get(en_token, ())
+    for sense in senses:
+        if sense == zh_token:
+            return True
+        for suffix in DERIVED_SUFFIXES:
+            if len(sense) > len(suffix) + 1 and sense.endswith(suffix) and sense[:-len(suffix)] == zh_token:
+                return True
+    if zh_token in LEXICON:
+        allowed = {normalize(part) for form in LEXICON[zh_token] for part in form.split()}
+        if en_token in allowed or EN_LEMMA.get(en_token) in allowed:
+            return True
+    return False
+
+
 EFlomal_PATH = ROOT / '.cache' / 'eflomal-links.json'
 EFlomal_LINKS = json.loads(EFlomal_PATH.read_text()) if EFlomal_PATH.exists() else {}
 
@@ -1232,6 +1334,8 @@ def align(paragraph: dict, dictionary: dict[str, list[str]]) -> dict:
             if zt in FUNCTION_ZH and zt not in PRONOUN_ZH:
                 continue
             if et in FUNCTION_EN and zt not in PRONOUN_ZH:
+                continue
+            if not eflomal_compatible(zt, et, dictionary):
                 continue
             sub['zl'][si].append(ei)
             sub['el'][ei].append(si)

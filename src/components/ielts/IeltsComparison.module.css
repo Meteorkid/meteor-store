@@ -127,3 +127,28 @@
 @media (hover: hover) and (pointer: fine) {
   .lookupWord:hover { outline: 1px solid rgb(255 255 255 / 45%); outline-offset: 2px; }
 }
+
+/* 逐词对照：只做背景色，不画虚线；active 是当前点击，match 是另一侧对应词。 */
+.alignChinese,
+.alignEnglish {
+  border-radius: 0.2em;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.alignChinese:hover,
+.alignEnglish:hover {
+  background: color-mix(in srgb, var(--accent, #a78bfa) 16%, transparent);
+}
+
+.alignActive {
+  background: color-mix(in srgb, #fbbf24 34%, transparent) !important;
+  color: #fff;
+  box-shadow: 0 0 0 1px color-mix(in srgb, #fbbf24 55%, transparent);
+}
+
+.alignMatch {
+  background: color-mix(in srgb, #60a5fa 26%, transparent) !important;
+  color: #fff;
+  box-shadow: 0 0 0 1px color-mix(in srgb, #60a5fa 42%, transparent);
+}

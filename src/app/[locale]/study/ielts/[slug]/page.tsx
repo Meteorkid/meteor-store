@@ -4,6 +4,7 @@ import { setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { getSession } from '@/lib/auth';
 import { listIeltsPairs } from '@/lib/ielts/catalog';
+import { loadIeltsAlignment } from '@/lib/ielts/alignment';
 import { getIeltsProgressEntry } from '@/lib/ielts/service';
 import { IELTS_CRITERION_LABELS, countWords, type IeltsCriterionKey } from '@/lib/ielts/types';
 import { categoryLabel, ieltsCopy, topicLabel } from '@/components/ielts/ielts-text';
@@ -52,6 +53,7 @@ export default async function IeltsPairPage({ params }: { params: Promise<{ loca
   const progress = session ? await getIeltsProgressEntry(session.userId, pair.slug).catch(() => null) : null;
 
   const { content } = pair;
+  const alignment = await loadIeltsAlignment(pair.slug);
   const lowWords = countWords(content.segments.map(segment => segment.low).join(' '));
   const highWords = countWords(content.segments.map(segment => segment.high).join(' '));
   const criteriaByKey = new Map(content.criteria.map(item => [item.key, item.note]));
@@ -92,7 +94,7 @@ export default async function IeltsPairPage({ params }: { params: Promise<{ loca
       </header>
 
       <div className="mt-8">
-        <IeltsComparison slug={slug} locale={typedLocale} segments={content.segments} />
+        <IeltsComparison slug={slug} locale={typedLocale} segments={content.segments} alignment={alignment} />
       </div>
 
       <IeltsLearningNotes content={content} locale={typedLocale} />
