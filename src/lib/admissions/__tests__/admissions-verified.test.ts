@@ -8,8 +8,8 @@ import {
 
 describe('verified admissions content', () => {
   it('keeps verified programme and supervisor coverage explicit', () => {
-    expect(verifiedAdmissionsProgrammes).toHaveLength(127);
-    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(114);
+    expect(verifiedAdmissionsProgrammes).toHaveLength(128);
+    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(115);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(13);
     expect(verifiedAdmissionsSupervisors).toHaveLength(112);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(31);
@@ -75,6 +75,11 @@ describe('verified admissions content', () => {
     expect(cambridgePhd.requirements.english?.[0]?.minimum).toBe(7.5);
     expect(cambridgePhd.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(8);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_uk_12g7b79')).toHaveLength(4);
+    const cambridgeMlmi = verifiedAdmissionsProgrammes.find(item => item.key === 'p_uk_1l60qx2')!;
+    expect(cambridgeMlmi.kind).toBe('masters');
+    expect(cambridgeMlmi.studyMode).toBe('全日制 11 个月');
+    expect(cambridgeMlmi.requirements.english?.[0]?.minimum).toBe(7);
+    expect(cambridgeMlmi.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(8);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_uk_1jt2009')).toHaveLength(4);
     expect(verifiedAdmissionsProgrammes.find(item => item.key === 'p_uk_1r29cfu')?.programme).toBe('MSc Accounting and Finance');
     expect(verifiedAdmissionsProgrammes.find(item => item.key === 'p_uk_1fl02we')?.tuitionText).toContain('41,900');
