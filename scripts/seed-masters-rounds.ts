@@ -99,6 +99,8 @@ const NEW_SEED_IDS = new Set([
   'hkust-fintech-2027-round-2',
   'cityu-mo-mma-2027-round-1',
   'utm-dma-2027',
+  'sutd-mtd-ai-2027-september',
+  'ntu-meng-research-2027-august',
 ]);
 
 async function main() {

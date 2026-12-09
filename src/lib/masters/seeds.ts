@@ -853,4 +853,22 @@ export const mastersSeeds: MastersRoundInput[] = [
     officialUrl: 'https://www.utm.edu.mo/admission/en/postgraduate_programmes/master-degree/index.html',
     sourceNote: '澳门旅游大学 2027/2028 硕士招生要求页：网上申请 2026-10-20 至 2027-05-15，文件审核与面试按批次进行，2027 年 8 月底开课。官方只给日期，未补时刻时区。',
   }, '2026-12-07'),
+  seed('sutd-mtd-ai-2027-september', 'singapore', {
+    ...base, university: '新加坡科技设计大学', programme: 'MSc in Artificial Intelligence',
+    subject: '人工智能', studyMode: '全日制 12 个月', intakeLabel: '2027 年 9 月入学',
+    applicantGroup: '2027 年 9 月入学申请者，含国际申请者', roundName: '2027 年 9 月入学申请',
+    opensOn: null, openingState: 'open', openingNote: '官方 application 页写明 2027 年 9 月入学申请现已开放，截止 2027-05-31；未列具体开放日。',
+    deadlineOn: '2027-05-31', deadlineText: '31 May 2027（官方仅列日期）',
+    officialUrl: 'https://www.sutd.edu.sg/programme-listing/mtd-artificial-intelligence/application/',
+    sourceNote: 'SUTD MTD (Artificial Intelligence) 官方 application 页：Applications for the September 2027 intake are now open until 31 May 2027，按批次审理并建议尽早提交。官方 award title 为 Master of Science in Technology and Design (Artificial Intelligence)；页面沿用既有短名以保持项目键不变。官方只给日期，未补时刻时区。',
+  }, '2026-12-10'),
+  seed('ntu-meng-research-2027-august', 'singapore', {
+    ...base, university: '南洋理工大学', programme: 'Master of Engineering (by Research)',
+    subject: '计算机科学与工程', studyMode: '全日制 1–3 年', studyType: 'research', intakeLabel: '2027 年 8 月入学（Semester 1）',
+    applicantGroup: '2027 年 8 月入学的研究型硕士申请者，含国际申请者', roundName: '2027 年 8 月入学申请',
+    opensOn: '2026-10-01', openingState: 'open', openingNote: 'NTU 研究型课程招生指南：8 月入学申请门户 10 月 1 日开放。',
+    deadlineOn: '2027-01-31', deadlineText: '31 January 2027（官方仅列日期）',
+    officialUrl: 'https://www.ntu.edu.sg/admissions/graduate/radmissionguide',
+    sourceNote: 'NTU 研究型课程招生指南：8 月入学申请 10 月 1 日至次年 1 月 31 日；CCDS 官方项目页确认 Master of Engineering (by Research)。该指南为校级研究型课程通用窗口，SCSE 项目页未另列不同日期；未套用到指南明确列出的例外学院。官方只给日期，未补时刻时区。',
+  }, '2026-12-10'),
 ];

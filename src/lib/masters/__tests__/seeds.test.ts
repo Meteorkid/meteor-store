@@ -28,7 +28,7 @@ describe('硕士申请首批官方来源', () => {
   });
 
   it('仅使用已经核实的高校官方项目页面', () => {
-    const hosts = new Set(['master.cds.hku.hk', 'mdasc.cds.hku.hk', 'mimt.hkust.edu.hk', 'fof.cityu.edu.mo', 'www.comp.nus.edu.sg', 'www.math.nus.edu.sg', 'www.ln.edu.hk', 'www.eduhk.hk', 'www.ox.ac.uk', 'www.postgraduate.study.cam.ac.uk', 'www.imperial.ac.uk', 'grs.um.edu.mo', 'study.uq.edu.au', 'portal.hku.hk', 'prog-crs.hkust.edu.hk', 'www.cb.cityu.edu.hk', 'www.polyu.edu.hk', 'msc.cse.cuhk.edu.hk', 'www.cityu.edu.hk', 'ar.hkbu.edu.hk', 'www.unsw.edu.au', 'www.studyonline.unsw.edu.au', 'www.sydney.edu.au', 'www.lse.ac.uk', 'dsbs.cuhk.edu.hk', 'www.comp.hkbu.edu.hk', 'www.stat.nus.edu.sg', 'gradsch.hku.hk', 'www.gs.cuhk.edu.hk', 'gs.hkbu.edu.hk', 'study.anu.edu.au', 'www.uwa.edu.au', 'computing.smu.edu.sg', 'sgs.must.edu.mo', 'www.suss.edu.sg', 'ado.cityu.edu.mo', 'www.mpu.edu.mo', 'www.usj.edu.mo', 'www.singaporetech.edu.sg', 'seng.hkust.edu.hk', 'www.utm.edu.mo']);
+    const hosts = new Set(['master.cds.hku.hk', 'mdasc.cds.hku.hk', 'mimt.hkust.edu.hk', 'fof.cityu.edu.mo', 'www.comp.nus.edu.sg', 'www.math.nus.edu.sg', 'www.ln.edu.hk', 'www.eduhk.hk', 'www.ox.ac.uk', 'www.postgraduate.study.cam.ac.uk', 'www.imperial.ac.uk', 'grs.um.edu.mo', 'study.uq.edu.au', 'portal.hku.hk', 'prog-crs.hkust.edu.hk', 'www.cb.cityu.edu.hk', 'www.polyu.edu.hk', 'msc.cse.cuhk.edu.hk', 'www.cityu.edu.hk', 'ar.hkbu.edu.hk', 'www.unsw.edu.au', 'www.studyonline.unsw.edu.au', 'www.sydney.edu.au', 'www.lse.ac.uk', 'dsbs.cuhk.edu.hk', 'www.comp.hkbu.edu.hk', 'www.stat.nus.edu.sg', 'gradsch.hku.hk', 'www.gs.cuhk.edu.hk', 'gs.hkbu.edu.hk', 'study.anu.edu.au', 'www.uwa.edu.au', 'computing.smu.edu.sg', 'sgs.must.edu.mo', 'www.suss.edu.sg', 'ado.cityu.edu.mo', 'www.mpu.edu.mo', 'www.usj.edu.mo', 'www.singaporetech.edu.sg', 'seng.hkust.edu.hk', 'www.utm.edu.mo', 'www.sutd.edu.sg', 'www.ntu.edu.sg']);
     expect(mastersSeeds.every((round) => hosts.has(new URL(round.details.officialUrl).hostname))).toBe(true);
   });
 
@@ -263,5 +263,18 @@ describe('硕士申请首批官方来源', () => {
     expect(hkust[0].details.deadlineAt).toBe('2027-06-01T23:59:00+08:00');
     expect(hkust[0].details.applicantGroup).toContain('非本地');
     expect(hkust[0].details.officialUrl).toContain('2027-28');
+
+    const sutd = mastersSeeds.find((round) => round.id === 'sutd-mtd-ai-2027-september')!;
+    expect(sutd.details.deadlineOn).toBe('2027-05-31');
+    expect(sutd.details.deadlineAt).toBeNull();
+    expect(sutd.details.openingState).toBe('open');
+    expect(sutd.details.officialUrl).toContain('mtd-artificial-intelligence/application');
+
+    const ntuMeng = mastersSeeds.find((round) => round.id === 'ntu-meng-research-2027-august')!;
+    expect(ntuMeng.details.deadlineOn).toBe('2027-01-31');
+    expect(ntuMeng.details.opensOn).toBe('2026-10-01');
+    expect(ntuMeng.details.deadlineAt).toBeNull();
+    expect(ntuMeng.details.studyType).toBe('research');
+    expect(ntuMeng.details.officialUrl).toContain('radmissionguide');
   });
 });
