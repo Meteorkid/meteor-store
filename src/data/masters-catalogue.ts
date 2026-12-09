@@ -90,7 +90,7 @@ const researchCatalogue: MastersCatalogueEntry[] = [
     ['MPhil in Economics', '经济学', '全日制 2 年', 'research'],
   ]),
   ...researchSchool('hong-kong', '香港理工大学', 'The Hong Kong Polytechnic University', 'https://www.polyu.edu.hk/study/pg/research-postgraduate', HONG_KONG_INTAKE, [
-    ['MPhil in Computing', '计算机科学', '全日制 2 年', 'research'],
+    ['MPhil in Computing', '计算机科学', '全日制 2 年', 'research', 'https://www.polyu.edu.hk/study/pg/rpg/2027/comp'],
     ['MPhil in Design', '设计', '全日制 2 年', 'research'],
   ]),
   ...researchSchool('hong-kong', '香港城市大学', 'City University of Hong Kong', 'https://www.cityu.edu.hk/pg/research-degree-programmes', HONG_KONG_INTAKE, [
