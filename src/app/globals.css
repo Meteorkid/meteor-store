@@ -2184,3 +2184,21 @@ html[data-app-shell="on"] [data-subnav-scroll] {
   mask-image: linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
 }
+
+/* 手机上的次级胶囊按钮（硕士/博士切换、全部项目/我的申请、筛选条件行、
+ * 找导师、地区 chip…）原本只有 32px 高，指头按不准。统一抬到 40px，
+ * 只改可点面积，字号和视觉密度不变。 */
+html[data-app-shell="on"] main :is(a, button, summary)[class*="min-h-7"],
+html[data-app-shell="on"] main :is(a, button, summary)[class*="min-h-8"],
+html[data-app-shell="on"] main :is(a, button, summary)[class*="min-h-9"] {
+  min-height: 2.5rem;
+}
+
+/* 地区索引是一条横向滑动的胶囊带：右侧渐隐提示「还能往右」，
+ * 并让每颗胶囊滑到位时停在整格上。 */
+html[data-app-shell="on"] [data-region-chips] {
+  scroll-snap-type: x proximity;
+  padding-right: 0.75rem;
+  mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 22px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 22px), transparent 100%);
+}

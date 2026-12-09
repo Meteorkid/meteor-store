@@ -423,7 +423,7 @@ export default function AuthForm({
           </div>
           {mode === 'login' && !isTv && (
             <div className="mt-2 text-right">
-              <Link href="/forgot-password" className="text-xs text-violet-400 transition-colors hover:text-violet-300">
+              <Link href="/forgot-password" className="inline-flex min-h-11 items-center text-xs text-violet-400 transition-colors hover:text-violet-300">
                 {t('forgotPassword')}
               </Link>
             </div>

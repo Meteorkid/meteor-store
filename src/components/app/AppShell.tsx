@@ -152,18 +152,27 @@ export default function AppShell() {
                 }}
                 className={`flex min-h-14 flex-col items-center justify-center gap-1 px-1 pb-1.5 pt-2 text-[11px] font-medium leading-none ${active ? 'text-white' : 'text-white/55'}`}
               >
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={active ? 2 : 1.6}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className={`h-[22px] w-[22px] ${active ? 'daily-accent-soft' : ''}`}
-                >
-                  {ICONS[tab.key]}
-                </svg>
+                {/* Material 3 导航栏的选中态：图标后面一块胶囊，切换时淡入 */}
+                <span className="relative flex h-7 w-12 items-center justify-center">
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-0 rounded-full transition-[background-color,transform] duration-300 motion-reduce:transition-none ${
+                      active ? 'scale-100 bg-white/[0.09]' : 'scale-75 bg-transparent'
+                    }`}
+                  />
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={active ? 2 : 1.6}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className={`relative h-[22px] w-[22px] ${active ? 'daily-accent-soft' : ''}`}
+                  >
+                    {ICONS[tab.key]}
+                  </svg>
+                </span>
                 <span className={active ? 'daily-accent-soft' : undefined}>{tab[locale]}</span>
               </Link>
             </li>
