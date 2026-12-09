@@ -36,6 +36,8 @@ export default function LearnSubnav({ year, scope = 'all', hideMobileSecondary =
   useEffect(() => {
     const nav = navRef.current;
     if (!nav) return;
+    // 换页时先把「已收起」清掉：否则上一页留下的属性没人负责移除，新页面会一直是收起的
+    nav.removeAttribute('data-scroll-hidden');
     let lastY = window.scrollY;
     let hidden = false;
     let frame = 0;
