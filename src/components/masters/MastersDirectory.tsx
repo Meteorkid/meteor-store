@@ -358,8 +358,11 @@ function SchoolCard({ school, ...props }: {
   const [expanded, setExpanded] = useState(false);
   const visibleProgrammes = expanded ? school.programmes : school.programmes.slice(0, 4);
   const nextLabel = school.nextRound
-    ? `${shortDeadline(school.nextRound)} · ${mastersStateLabel(school.nextRound, now, locale)}`
+    ? school.nextRound.details.deadlineOn
+      ? `${shortDeadline(school.nextRound)} · ${mastersStateLabel(school.nextRound, now, locale)}`
+      : mastersStateLabel(school.nextRound, now, locale)
     : school.roundCount > 0 ? copy.roundsClosed : copy.noDeadline;
+  const deadlineLabel = school.nextRound?.details.deadlineOn ? copy.nearestDeadline : copy.applicationStatus;
   return <article className="min-w-0 overflow-hidden rounded-2xl border border-white/[0.09] bg-white/[0.018]">
     <header className="flex flex-wrap items-start justify-between gap-2 border-b border-white/[0.08] px-3 py-3 sm:px-4">
       <div className="min-w-0">
@@ -372,7 +375,7 @@ function SchoolCard({ school, ...props }: {
         <a href={school.programmes[0]?.officialUrl} target="_blank" rel="noreferrer" className="mt-1 inline-flex t-footnote text-violet-200/65 hover:text-violet-100">{copy.catalogueOfficial} ↗</a>
       </div>
       <div className="text-right">
-        <p className="t-footnote text-white/30">{copy.nearestDeadline}</p>
+        <p className="t-footnote text-white/30">{deadlineLabel}</p>
         <p className="mt-0.5 max-w-[11rem] t-footnote leading-5 text-white/65">{nextLabel}</p>
       </div>
     </header>
