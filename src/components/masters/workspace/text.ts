@@ -65,7 +65,7 @@ export const workspaceText = {
       },
       typeTaught: '授课型', typeResearch: '研究型',
       duration: '{months} 个月',
-      noDeadline: '轮次均已截止',
+      noDeadline: '已收录轮次均已截止',
       compareEmpty: '还没有可对比的项目',
     },
     fit: {

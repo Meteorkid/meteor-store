@@ -53,7 +53,7 @@ export function regionName(region: MastersRound['region'], locale: 'zh' | 'en'):
 
 export function nextDeadlineLabel(round: MastersRound | null, now: Date, locale: 'zh' | 'en', hasRounds = true): string {
   if (!round) return hasRounds
-    ? (locale === 'zh' ? '轮次均已截止' : 'All published rounds closed')
+    ? (locale === 'zh' ? '已收录轮次均已截止' : 'All published rounds closed')
     : (locale === 'zh' ? '暂无公开轮次' : 'No published round yet');
   const timing = getMastersRoundState(round, now);
   const deadline = mastersDeadlineLabel(round, locale);
