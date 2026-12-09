@@ -20,6 +20,7 @@ import { accountLicenseCondition, accountOrderHistoryCondition } from '@/lib/ord
 import { PASS_GIFT_PAYMENT_METHOD } from '@/data/pass';
 import type { Locale } from '@/i18n/routing';
 import SoftwareLicensePanel from '@/components/SoftwareLicensePanel';
+import AppUpdateCard from '@/components/app/AppUpdateCard';
 import { isSoftwareLicensingEnabled } from '@/lib/software-licenses/config';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -191,6 +192,8 @@ export default async function AccountPage({
               </p>
             )}
           </section>
+
+          <AppUpdateCard />
 
           <section className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
             {quickLinks.map((link) => (

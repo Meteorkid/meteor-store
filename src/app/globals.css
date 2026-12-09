@@ -1739,9 +1739,14 @@ html[data-focus-mode="on"] .celestial-twinkle {
  * 手机外壳（Android APK）
  *
  * 壳由 Capacitor 承载线上页面，`html[data-app-shell="on"]` 由首帧前的引导脚本写入。
- * 这里只做三件事：收起站点级页头页脚、给固定底栏留出安全区、让桌面的浮层避开底栏。
- * 普通浏览器访问永远不会带上这个属性，站点样式不受影响。
+ * 普通浏览器访问永远不会带上这个属性，桌面站不受任何影响。
+ *
+ * 手机不是「窄一点的桌面」：桌面那套字阶按 1440px 调，直接搬过来每个标题都大两档；
+ * 粒子/颗粒/大面积光晕在手机上只烧电量；鼠标 32px 的按钮换到手指上就会误触。
+ * 所以这里按「独立的一套移动端规格」重写：字阶、节奏、触控、材质、特效各管一段。
  * ========================================================================== */
+
+/* 收起站点级页头页脚 */
 html[data-app-shell="on"] [data-site-header],
 html[data-app-shell="on"] [data-site-footer] {
   display: none !important;
@@ -1751,6 +1756,8 @@ html[data-app-shell="on"] body {
   /* 全面屏：顶部状态栏、底部手势条都要让开 */
   padding-top: env(safe-area-inset-top);
   padding-bottom: calc(env(safe-area-inset-bottom) + 3.5rem);
+  /* 手机上没有 hover，滚动时不要触发下拉刷新式的整页回弹 */
+  overscroll-behavior-y: none;
 }
 
 /* 底栏是 fixed 的，最后一个卡片不能被盖住；页面自己的 padding 不够时这里兜一层。 */
@@ -1758,13 +1765,119 @@ html[data-app-shell="on"] main {
   padding-bottom: 1.5rem;
 }
 
+/* ── 1. 字阶：整体降一档，行高收紧，字距随尺寸回调 ───────────────────── */
+html[data-app-shell="on"] .t-display {
+  font-size: clamp(27px, 7.2vw, 32px);
+  line-height: 1.12;
+  letter-spacing: -0.024em;
+}
+html[data-app-shell="on"] .t-title-1 {
+  font-size: clamp(22px, 6vw, 26px);
+  line-height: 1.2;
+  letter-spacing: -0.016em;
+}
+html[data-app-shell="on"] .t-title-2 {
+  font-size: clamp(19px, 5.2vw, 22px);
+  line-height: 1.26;
+  letter-spacing: -0.01em;
+}
+html[data-app-shell="on"] .t-title-3 {
+  font-size: 16.5px;
+  line-height: 1.34;
+  letter-spacing: -0.004em;
+}
+html[data-app-shell="on"] .t-title-4 {
+  font-size: 15px;
+  line-height: 1.42;
+  letter-spacing: 0;
+}
+html[data-app-shell="on"] .t-body {
+  font-size: 15px;
+  line-height: 1.68;
+  letter-spacing: 0;
+}
+html[data-app-shell="on"] .t-footnote {
+  font-size: 12.5px;
+  line-height: 1.45;
+  letter-spacing: 0.004em;
+}
+html[data-app-shell="on"] .t-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+}
+
+/* ── 2. 版面节奏：桌面的大留白在手机上只是「划不到内容」 ───────────────── */
+html[data-app-shell="on"] :where(main, [role="dialog"]) .py-16 {
+  padding-block: 1.75rem;
+}
+html[data-app-shell="on"] :where(main, [role="dialog"]) .py-20,
+html[data-app-shell="on"] :where(main, [role="dialog"]) .py-24 {
+  padding-block: 2rem;
+}
+html[data-app-shell="on"] :where(main, [role="dialog"]) .gap-10 {
+  gap: 1.5rem;
+}
+html[data-app-shell="on"] :where(main, [role="dialog"]) .gap-12 {
+  gap: 1.75rem;
+}
+
+/* ── 3. 触控：按钮至少 44px 高，输入框 16px（小于 16 会触发聚焦缩放） ───── */
+html[data-app-shell="on"] main :where(button, [role="button"]):not(:disabled) {
+  min-height: 44px;
+}
+html[data-app-shell="on"] main :where(input, select, textarea) {
+  font-size: 16px;
+}
+html[data-app-shell="on"] main :where(input, select) {
+  min-height: 46px;
+}
+/* 表格在手机上不缩字号就必然横向溢出，卡片化由各页自己负责 */
+html[data-app-shell="on"] main table {
+  font-size: 13.5px;
+}
+
+/* ── 4. 材质：卡片不再做实时毛玻璃 ──────────────────────────────────────
+ * backdrop-filter 是移动端最贵的一档合成，几十张卡片同时模糊会直接掉帧。
+ * 底栏只此一处，保留模糊（它是浮在内容之上的导航，需要那层透明感）。 */
+html[data-app-shell="on"] .glass-card,
+html[data-app-shell="on"] .glass-lg {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background-color: rgb(19 17 26 / 0.9);
+  box-shadow: none;
+}
+html[data-app-shell="on"] [data-app-tabbar] {
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  background-color: rgb(9 8 13 / 0.86);
+  border-top-color: rgb(255 255 255 / 0.08);
+}
+
+/* ── 5. 特效：装饰层在手机上不渲染 ──────────────────────────────────────
+ * 颗粒噪点、流星、首屏粒子都是桌面视觉资产：手机上既看不清，又持续占着
+ * requestAnimationFrame 和一层合成。按具体的 data-ambient 值关掉——
+ * 不能写裸的 [data-ambient]，加载骨架也带这个属性，一起关掉会变成白屏。 */
+html[data-app-shell="on"] [data-ambient="grain"],
+html[data-app-shell="on"] [data-ambient="meteors"],
+html[data-app-shell="on"] [data-ambient="particles"] {
+  display: none !important;
+}
+/* 大面积彩色光晕（blur-[100px] 这类）同理，留着只会拖慢滚动 */
+html[data-app-shell="on"] [class*="blur-["] {
+  display: none !important;
+}
+
+/* ── 6. 浮层 ──────────────────────────────────────────────────────────── */
 /* 专注模式那颗胶囊在桌面是「读长文时收起页面装饰」的开关，壳里页头页脚本来就没了，
  * 它会一直浮在卡片上挡住链接（申请页就压住了「专业目录」），所以壳里直接不显示。 */
 html[data-app-shell="on"] .learning-focus-control {
   display: none !important;
 }
-
-/* 「返回顶部」则保留：抬到底栏之上，别被五个 Tab 盖住。 */
+/* 「返回顶部」保留：抬到底栏之上，别被五个 Tab 盖住。 */
 html[data-app-shell="on"] [data-back-to-top] {
   bottom: calc(env(safe-area-inset-bottom) + 4.25rem) !important;
+}
+/* 手机上弹层一律贴底，圆角只留上面两角 */
+html[data-app-shell="on"] [role="dialog"] {
+  border-radius: 22px 22px 0 0;
 }

@@ -14,3 +14,6 @@ android/build/
 android/app/build/
 android/local.properties
 android/capacitor-cordova-android-plugins/build/
+
+# 交付用的安装包（每次构建重新生成，不进版本库）
+dist/
