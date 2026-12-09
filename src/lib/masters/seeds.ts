@@ -612,6 +612,22 @@ export const mastersSeeds: MastersRoundInput[] = [
     officialUrl: 'https://study.anu.edu.au/apply/international-applications',
     sourceNote: 'ANU 官方 International Applications 页：2027 Semester 2 国际生截止 2027-05-15；页面只给日期，未补时刻或时区。该截止对多数国际授课型项目适用，项目另有额外选拔标准的除外。',
   }, '2026-12-10'),
+  ...[
+    { n: 1, date: '2027-01-10' },
+    { n: 2, date: '2027-03-07' },
+    { n: 3, date: '2027-05-02' },
+    { n: 4, date: '2027-06-27' },
+    { n: 5, date: '2027-08-22' },
+    { n: 6, date: '2027-10-17' },
+  ].map(({ n, date }) => seed(`unsw-online-mds-2027-hexa-${n}`, 'australia', {
+    ...base, university: 'UNSW Sydney', programme: 'Master of Data Science',
+    subject: '数据科学', studyMode: '100% 在线 1.7 年', intakeLabel: '2027 年 UNSW Online 入学季（1/3/5/7/8/10 月）',
+    applicantGroup: 'UNSW Online Master of Data Science 申请者；在线项目，不涉及校园到校与学生签证安排', roundName: `Hexa ${n} 申请截止`,
+    openingState: 'open', openingNote: 'UNSW Online 官方说明可随时提交申请、无申请费；项目页列出 2027 年六个入学季。',
+    deadlineOn: date, deadlineText: `${date}（官方仅列日期）`,
+    officialUrl: 'https://www.studyonline.unsw.edu.au/apply-now',
+    sourceNote: 'UNSW Online 官方 2027 important application dates 列出 Hexa 1–6 截止；项目页列出 January、March、May、July、August、October 六个入学季。官方只给日期，未补时刻或时区；该记录仅对应 100% 在线 Master of Data Science，不与校园版 Master of Data Science and Decisions 混用。',
+  }, '2026-12-10')),
   seed('unsw-mdsd-2027-term-1', 'australia', {
     ...base, university: 'UNSW Sydney', programme: 'Master of Data Science and Decisions',
     subject: '数据科学与决策', studyMode: '全日制 2 年', intakeLabel: '2027 Term 1（2027 年 2 月 15 日开学）',
