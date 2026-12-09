@@ -15,7 +15,7 @@ export const researchAdmissionsSupervisors3: AdmissionsSupervisor[] = [
     kind: 'phd',
     region: 'uk',
     university: 'The University of Edinburgh',
-    programmeKey: null,
+    programmeKey: 'p_uk_1tspim5',
     name: 'Mirella Lapata',
     title: 'Professor of Natural Language Processing',
     researchAreas: ['自然语言处理', '语义解析', '文本摘要', '大语言模型'],

@@ -78,7 +78,7 @@ export const researchAdmissionsSupervisors4: AdmissionsSupervisor[] = [
     id: 'edinburgh-informatics-ram-ramamoorthy',
     region: 'uk',
     university: 'The University of Edinburgh',
-    programmeKey: null,
+    programmeKey: 'p_uk_1a5lwqq',
     name: 'Subramanian Ramamoorthy',
     title: 'Personal Chair of Robot Learning and Autonomy',
     researchAreas: ['机器人学习', '不确定性决策', '安全自主系统', '人机协作'],

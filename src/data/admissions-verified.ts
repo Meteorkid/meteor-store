@@ -24,6 +24,7 @@ import { expandedAdmissionsProgrammes22 } from './admissions-verified-expanded-2
 import { expandedAdmissionsProgrammes23 } from './admissions-verified-expanded-23';
 import { expandedAdmissionsProgrammes24 } from './admissions-verified-expanded-24';
 import { expandedAdmissionsProgrammes25 } from './admissions-verified-expanded-25';
+import { expandedAdmissionsProgrammes26 } from './admissions-verified-expanded-26';
 import { researchAdmissionsSupervisors } from './admissions-supervisors-expanded';
 import { researchAdmissionsSupervisors2 } from './admissions-supervisors-expanded-2';
 import { researchAdmissionsSupervisors3 } from './admissions-supervisors-expanded-3';
@@ -35,6 +36,7 @@ import { researchAdmissionsSupervisors8 } from './admissions-supervisors-expande
 import { researchAdmissionsSupervisors9 } from './admissions-supervisors-expanded-9';
 import { researchAdmissionsSupervisors10 } from './admissions-supervisors-expanded-10';
 import { researchAdmissionsSupervisors11 } from './admissions-supervisors-expanded-11';
+import { researchAdmissionsSupervisors12 } from './admissions-supervisors-expanded-12';
 
 /**
  * 已核验的申请要求与导师内容。
@@ -437,6 +439,7 @@ export const verifiedAdmissionsProgrammes: AdmissionsProgramme[] = [
   ...expandedAdmissionsProgrammes23,
   ...expandedAdmissionsProgrammes24,
   ...expandedAdmissionsProgrammes25,
+  ...expandedAdmissionsProgrammes26,
 ];
 
 const coreAdmissionsSupervisors: AdmissionsSupervisor[] = [
@@ -795,6 +798,7 @@ export const verifiedAdmissionsSupervisors: AdmissionsSupervisor[] = [
   ...researchAdmissionsSupervisors9,
   ...researchAdmissionsSupervisors10,
   ...researchAdmissionsSupervisors11,
+  ...researchAdmissionsSupervisors12,
 ];
 
 export const verifiedAdmissionsSummary = {
