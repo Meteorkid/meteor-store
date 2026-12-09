@@ -19,6 +19,13 @@ export const EMPTY_CATALOGUE_FILTERS: CatalogueFilters = {
   year: 2027, regions: [], universities: [], subjects: [], studyTypes: [], intakes: [], query: '',
 };
 
+export function latestVerifiedOn(programme: Pick<CatalogueProgramme, 'verifiedOn' | 'rounds'>): string {
+  return [programme.verifiedOn, ...programme.rounds.map(round => round.verifiedOn)]
+    .filter((value): value is string => Boolean(value))
+    .sort()
+    .at(-1) ?? '';
+}
+
 export interface CatalogueProgramme extends MastersCatalogueEntry {
   rounds: MastersRound[];
   nextRound: MastersRound | null;

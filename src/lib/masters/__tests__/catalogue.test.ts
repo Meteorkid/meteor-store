@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mastersCatalogue } from '@/data/masters-catalogue';
-import { buildCatalogueFacets, EMPTY_CATALOGUE_FILTERS, filterCatalogue, groupCatalogueSchools, mergeCatalogue } from '../catalogue';
+import { buildCatalogueFacets, EMPTY_CATALOGUE_FILTERS, filterCatalogue, groupCatalogueSchools, latestVerifiedOn, mergeCatalogue } from '../catalogue';
 
 const now = new Date('2026-12-05T09:00:00+08:00');
 
@@ -121,6 +121,15 @@ describe('2027 硕士目录', () => {
 
 describe('多级筛选', () => {
   const merged = mergeCatalogue(mastersCatalogue, [], now);
+
+  it('最后核验取目录与轮次中较晚的日期', () => {
+    expect(latestVerifiedOn({
+      verifiedOn: '2026-12-05',
+      rounds: [{ verifiedOn: '2026-12-10' } as never],
+    })).toBe('2026-12-10');
+    expect(latestVerifiedOn({ verifiedOn: '2026-12-05', rounds: [] })).toBe('2026-12-05');
+    expect(latestVerifiedOn({ verifiedOn: '', rounds: [] })).toBe('');
+  });
 
   it('同组多选取并集，不同组取交集', () => {
     const hongKongOnly = filterCatalogue(merged, { ...EMPTY_CATALOGUE_FILTERS, regions: ['hong-kong'] }, now);

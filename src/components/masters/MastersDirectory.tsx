@@ -8,6 +8,7 @@ import {
   EMPTY_CATALOGUE_FILTERS,
   filterCatalogue,
   groupCatalogueSchools,
+  latestVerifiedOn,
   mergeCatalogue,
   type CatalogueFacetOption,
   type CatalogueFilters,
@@ -307,7 +308,7 @@ function ProgrammeRow({ programme, now, locale, copy, watches, signedIn, watches
     </div>
     <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 t-footnote text-white/35">
       <span>{displayIntake(programme.intakeLabel, locale)}</span>
-      {programme.verifiedOn && <span>· {copy.verified} {programme.verifiedOn}</span>}
+      {latestVerifiedOn(programme) && <span>· {copy.verified} {latestVerifiedOn(programme)}</span>}
     </p>
   </div>;
   const roundList = programme.rounds.length > 0 && <ul className="border-t border-white/5 bg-white/[0.012]">
