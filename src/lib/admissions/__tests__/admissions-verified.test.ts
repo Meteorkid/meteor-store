@@ -165,6 +165,12 @@ describe('verified admissions content', () => {
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_uk_tl2scj' && item.university === 'Imperial College London' && item.programme === 'MSc Finance')).toBe(true);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_uk_uc3mhg' && item.university === 'London School of Economics and Political Science' && item.programme === 'MSc Finance')).toBe(true);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_uk_8ljkd6' && item.university === 'University College London' && item.programme === 'MSc Finance')).toBe(true);
+    for (const key of ['p_uk_1rk7tve', 'p_uk_1me0dz1', 'p_uk_1lb2sb8']) {
+      const ucl = verifiedAdmissionsProgrammes.find(item => item.key === key)!;
+      expect(ucl.requirements.english?.length ?? 0).toBeGreaterThanOrEqual(4);
+      expect(ucl.requirements.english?.some(item => item.test === 'ielts' && item.minimum >= 6.5)).toBe(true);
+      expect(ucl.requirements.english?.some(item => item.test === 'pte')).toBe(true);
+    }
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_uk_mug1o6')).toBe(false);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_hong_kong_bdrh35')).toBe(true);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_macau_1g0gkcd')).toBe(true);

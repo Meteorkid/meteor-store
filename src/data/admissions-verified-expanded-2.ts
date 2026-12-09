@@ -109,7 +109,12 @@ export const expandedAdmissionsProgrammes2: AdmissionsProgramme[] = [
     requirements: {
       minimumGpa: null,
       gpaScale: null,
-      english: [],
+      english: [
+        { test: 'ielts', minimum: 7, note: 'Level 2：总分 7.0，各项不低于 6.5' },
+        { test: 'toefl', minimum: 96, note: '2026-01-21 前考试：阅读/写作 24，听力/口语 22' },
+        { test: 'toefl', minimum: 4.5, note: '2026-01-21 起新版 TOEFL：总分 4.5，各项不低于 4.5' },
+        { test: 'pte', minimum: 76, note: 'Level 2：总分 76，各项不低于 75' },
+      ],
       requiredBackground: [
         '非计算机科学或信息技术本科；AI、机器学习、软件工程等计算机子领域也不接受',
         '数学至少达到 A-level 标准，并具备分析能力',
@@ -121,7 +126,7 @@ export const expandedAdmissionsProgrammes2: AdmissionsProgramme[] = [
       manualHardRequirements: [
         '英国 upper second-class 学士或国际同等学历，专业不得为计算机科学或信息技术',
         '不接受 AI、机器学习、软件工程等计算机子领域本科',
-        '英语要求 UCL Level 2；具体分数以 UCL 英语语言要求页为准，本课程页未列分数',
+        '英语 UCL Level 2：IELTS 7.0（各项 6.5）或 TOEFL 96（R/W 24，L/S 22）或 PTE 76（各项 75）',
         '需要 2 封推荐信；申请费 £90；同一申请季最多 2 个项目',
         '国际生押金为第一年学费的 10%；英国学生为 2.5%',
         '需签证者：2026-10-19 至 2027-03-22 17:00 UK；不需签证者至 2027-08-27 10:00 UK',
@@ -138,12 +143,12 @@ export const expandedAdmissionsProgrammes2: AdmissionsProgramme[] = [
       ],
       sourceUrl: 'https://www.ucl.ac.uk/study/prospective-students/graduate/courses/computer-science-msc',
       sourceNote:
-        '2026-12-08 核对 UCL 2027/28 官方课程页：1 calendar year、2027 年 9 月开学；2027/28 学费 UK £21,500、International £44,400；需签证申请者 2026-10-19 至 2027-03-22 17:00 UK，不需签证者至 2027-08-27 10:00 UK；学术门槛为非 CS/IT 本科的 upper second-class 或国际同等学历，数学达 A-level 标准；英语 Level 2；2 封推荐信、£90 申请费、最多 2 个项目。',
+        '2026-12-08 核对 UCL 2027/28 官方课程页：1 calendar year、2027 年 9 月开学；2027/28 学费 UK £21,500、International £44,400；需签证申请者 2026-10-19 至 2027-03-22 17:00 UK，不需签证者至 2027-08-27 10:00 UK；学术门槛为非 CS/IT 本科的 upper second-class 或国际同等学历，数学达 A-level 标准；英语 Level 2 分数来自 UCL 官方 English language requirements 2027 表（2026-12-10 复核）；2 封推荐信、£90 申请费、最多 2 个项目。',
       verifiedOn: UCL_VERIFIED_ON,
       isDemo: false,
     },
     officialUrl: 'https://www.ucl.ac.uk/study/prospective-students/graduate/courses/computer-science-msc',
-    sourceNote: '项目级要求、2027/28 学费与申请窗口均来自 UCL 官方 2027/28 课程页；未使用旧学年数据，也未把英语 Level 2 猜成具体分数。',
+    sourceNote: '项目级要求、2027/28 学费与申请窗口均来自 UCL 官方 2027/28 课程页；英语 Level 2 的具体分数来自 UCL 官方 English language requirements 2027 表，未使用旧学年数据。',
     verifiedOn: UCL_VERIFIED_ON,
     isDemo: false,
   },
@@ -162,7 +167,12 @@ export const expandedAdmissionsProgrammes2: AdmissionsProgramme[] = [
     requirements: {
       minimumGpa: null,
       gpaScale: null,
-      english: [],
+      english: [
+        { test: 'ielts', minimum: 6.5, note: 'Level 1：总分 6.5，各项不低于 6.0' },
+        { test: 'toefl', minimum: 92, note: '2026-01-21 前考试：阅读/写作 24，听力/口语 20' },
+        { test: 'toefl', minimum: 4.5, note: '2026-01-21 起新版 TOEFL：总分 4.5，各项不低于 4.0' },
+        { test: 'pte', minimum: 75, note: 'Level 1：总分 75，各项不低于 67' },
+      ],
       requiredBackground: [
         '定量学科 upper second-class 本科，如数学、统计、经济、精算等',
         '大学水平数学方法与线性代数',
@@ -176,7 +186,7 @@ export const expandedAdmissionsProgrammes2: AdmissionsProgramme[] = [
       ],
       manualHardRequirements: [
         '英国 upper second-class 定量学科本科或国际同等学历',
-        '英语要求 UCL Level 1；具体分数以 UCL 英语语言要求页为准，本课程页未列分数',
+        '英语 UCL Level 1：IELTS 6.5（各项 6.0）或 TOEFL 92（R/W 24，L/S 20）或 PTE 75（各项 67）',
         '需要 1 封推荐信；申请费 £90；同一申请季最多 2 个项目',
         '国际生押金为第一年学费的 10%；英国学生为 2.5%',
         '需签证者：2026-10-19 至 2027-03-22 17:00 UK；不需签证者至 2027-08-27 17:00 UK',
@@ -193,12 +203,12 @@ export const expandedAdmissionsProgrammes2: AdmissionsProgramme[] = [
       ],
       sourceUrl: 'https://www.ucl.ac.uk/study/prospective-students/graduate/courses/data-science-msc',
       sourceNote:
-        '2026-12-08 核对 UCL 2027/28 官方课程页：全日制 1 calendar year、2027 年 9 月开学；2027/28 全日制学费 UK £21,500、International £48,600；需签证申请者 2026-10-19 至 2027-03-22 17:00 UK，不需签证者至 2027-08-27 17:00 UK；学术门槛为定量学科 upper second-class 或国际同等学历，需数学、线性代数、概率统计与编程基础；英语 Level 1；1 封推荐信、£90 申请费、最多 2 个项目。',
+        '2026-12-08 核对 UCL 2027/28 官方课程页：全日制 1 calendar year、2027 年 9 月开学；2027/28 全日制学费 UK £21,500、International £48,600；需签证申请者 2026-10-19 至 2027-03-22 17:00 UK，不需签证者至 2027-08-27 17:00 UK；学术门槛为定量学科 upper second-class 或国际同等学历，需数学、线性代数、概率统计与编程基础；英语 Level 1 分数来自 UCL 官方 English language requirements 2027 表（2026-12-10 复核）；1 封推荐信、£90 申请费、最多 2 个项目。',
       verifiedOn: UCL_VERIFIED_ON,
       isDemo: false,
     },
     officialUrl: 'https://www.ucl.ac.uk/study/prospective-students/graduate/courses/data-science-msc',
-    sourceNote: '项目级要求、2027/28 学费与申请窗口均来自 UCL 官方 2027/28 课程页；同时保留官网公布的兼读制学费，未使用旧学年数据。',
+    sourceNote: '项目级要求、2027/28 学费与申请窗口均来自 UCL 官方 2027/28 课程页；英语 Level 1 的具体分数来自 UCL 官方 English language requirements 2027 表；同时保留官网公布的兼读制学费，未使用旧学年数据。',
     verifiedOn: UCL_VERIFIED_ON,
     isDemo: false,
   },
