@@ -82,7 +82,7 @@ export default function LearnSubnav({ year, scope = 'all', hideMobileSecondary =
   return (
     <nav ref={navRef} aria-label={t('ariaLabel')} data-study-subnav className="relative z-20 mx-auto w-full max-w-7xl px-4 pt-5 md:pt-6">
       <div className="glass relative flex w-full max-w-full flex-col rounded-2xl p-1.5 sm:w-fit">
-        <div ref={primaryRowRef} className="flex w-full min-w-0 items-center gap-1 overflow-x-auto [mask-image:linear-gradient(to_right,transparent_0,black_12px,black_calc(100%-12px),transparent_100%)] [scrollbar-width:none] sm:[mask-image:none] [&::-webkit-scrollbar]:hidden">
+        <div ref={primaryRowRef} data-subnav-scroll className="flex w-full min-w-0 items-center gap-1 overflow-x-auto [mask-image:linear-gradient(to_right,transparent_0,black_12px,black_calc(100%-12px),transparent_100%)] [scrollbar-width:none] sm:[mask-image:none] [&::-webkit-scrollbar]:hidden">
           {LEARN_PRIMARY.map(item => {
             const active = primary === item.key;
             return (

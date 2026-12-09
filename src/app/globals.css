@@ -2177,3 +2177,10 @@ html[data-app-shell="on"] [data-app-toast] {
   max-width: min(86vw, 340px) !important;
   font-size: 13px !important;
 }
+
+/* 一格栏条横向滚动时左右各留 24px 渐隐：手机上它默认把当前项居中，
+ * 左边会露出半个图标，12px 的淡出挡不住这个切口。 */
+html[data-app-shell="on"] [data-subnav-scroll] {
+  mask-image: linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
+}
