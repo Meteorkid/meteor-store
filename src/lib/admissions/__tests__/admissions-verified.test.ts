@@ -8,14 +8,14 @@ import {
 
 describe('verified admissions content', () => {
   it('keeps verified programme and supervisor coverage explicit', () => {
-    expect(verifiedAdmissionsProgrammes).toHaveLength(125);
+    expect(verifiedAdmissionsProgrammes).toHaveLength(126);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(114);
-    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(11);
-    expect(verifiedAdmissionsSupervisors).toHaveLength(106);
+    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(12);
+    expect(verifiedAdmissionsSupervisors).toHaveLength(110);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(31);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd')).toHaveLength(75);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd')).toHaveLength(79);
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'hong-kong')).toHaveLength(34);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'uk')).toHaveLength(30);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'uk')).toHaveLength(34);
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'australia')).toHaveLength(18);
     expect(verifiedAdmissionsSupervisors.some(item => item.id === 'sit-meng-daniel-wang' && item.acceptingStatus === 'accepting')).toBe(true);
     expect(verifiedAdmissionsSupervisors.some(item => item.id === 'cambridge-mphil-acs-neil-lawrence' && item.programmeKey === 'p_uk_14qi6ab')).toBe(true);
@@ -61,6 +61,13 @@ describe('verified admissions content', () => {
     expect(lsePhd.studyMode).toContain('5–6 年');
     expect(lsePhd.tuitionText).toContain('5,368');
     expect(lsePhd.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(8);
+    const oxfordDphil = verifiedAdmissionsProgrammes.find(item => item.key === 'p_uk_1s3437l')!;
+    expect(oxfordDphil.kind).toBe('phd');
+    expect(oxfordDphil.programme).toBe('DPhil in Economics');
+    expect(oxfordDphil.studyMode).toBe('全日制 3–4 年');
+    expect(oxfordDphil.tuitionText).toContain('32,690');
+    expect(oxfordDphil.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(8);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_uk_1s3437l')).toHaveLength(4);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_uk_1jt2009')).toHaveLength(4);
     expect(verifiedAdmissionsProgrammes.find(item => item.key === 'p_uk_1r29cfu')?.programme).toBe('MSc Accounting and Finance');
     expect(verifiedAdmissionsProgrammes.find(item => item.key === 'p_uk_1fl02we')?.tuitionText).toContain('41,900');
