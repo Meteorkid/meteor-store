@@ -44,7 +44,11 @@ export function useSheetDrag(
       startY = event.clientY;
       startedAt = performance.now();
       reset(false);
-      handle.setPointerCapture?.(event.pointerId);
+      try {
+        handle.setPointerCapture(event.pointerId);
+      } catch {
+        // 合成事件没有真实指针可捕获；真实触摸下才需要它来保证手指移出把手后仍能跟手
+      }
     };
 
     const onPointerMove = (event: PointerEvent) => {
