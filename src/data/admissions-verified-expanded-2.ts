@@ -272,7 +272,7 @@ export const expandedAdmissionsProgrammes2: AdmissionsProgramme[] = [
       portfolio: '',
       other: [
         '竞争激烈，实际录取通常高于最低门槛',
-        '2027 入学申请截止 2027-03-30；建议尽早提交',
+        '2027 入学申请截止 2027-03-31；建议尽早提交',
       ],
       sourceUrl: 'https://study.ed.ac.uk/programmes/postgraduate-taught/110-computer-science',
       sourceNote: '2026-12-06 核对 Edinburgh MSc Computer Science 2027 入学官方页面；编程与数学先修课为项目页原文。',
@@ -357,7 +357,7 @@ export const expandedAdmissionsProgrammes2: AdmissionsProgramme[] = [
       portfolio: '',
       other: [
         '竞争激烈，实际录取通常高于最低门槛',
-        '2027 入学申请截止 2027-03-30；建议尽早提交',
+        '2027 入学申请截止 2027-03-31；建议尽早提交',
       ],
       sourceUrl: 'https://study.ed.ac.uk/programmes/postgraduate-taught/902-data-science',
       sourceNote: '2026-12-06 核对 Edinburgh MSc Data Science 2027 入学官方页面；编程与数学先修课为项目页原文。',
