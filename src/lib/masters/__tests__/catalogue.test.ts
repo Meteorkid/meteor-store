@@ -50,6 +50,15 @@ describe('2027 硕士目录', () => {
     expect(mastersCatalogue.some(entry => entry.programme === 'Master of Data Science' && entry.studyMode.includes('在线'))).toBe(true);
   });
 
+  it('已有 P1 与轮次的剑桥 MLMI、QMUL 研究型硕士必须在目录中可见', () => {
+    const mlmi = mastersCatalogue.find(entry => entry.university === 'University of Cambridge' && entry.programme === 'MPhil in Machine Learning and Machine Intelligence');
+    expect(mlmi?.studyType).toBe('taught');
+    expect(mlmi?.studyMode).toBe('全日制 11 个月');
+    const qmul = mastersCatalogue.find(entry => entry.university === '伦敦玛丽女王大学' && entry.programme === 'Computer Science by Research MSc');
+    expect(qmul?.studyType).toBe('research');
+    expect(qmul?.officialUrl).toContain('qmul.ac.uk');
+  });
+
   it('澳科大与 SUSS 使用 2027 官方项目名，不保留占位名', () => {
     expect(mastersCatalogue.some(entry => entry.university === '澳门科技大学' && entry.programme === 'MSc in Computer Science')).toBe(false);
     expect(mastersCatalogue.some(entry => entry.university === '澳门科技大学' && entry.programme === 'MSc in Data Science')).toBe(false);

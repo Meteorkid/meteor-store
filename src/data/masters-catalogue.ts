@@ -419,7 +419,7 @@ export const mastersCatalogue: readonly MastersCatalogueEntry[] = [
     ['MA in Performance', '表演'],
   ]),
 
-  // 英国：8 所
+  // 英国：9 所
   ...school('uk', 'University of Oxford', 'University of Oxford', 'https://www.ox.ac.uk/admissions/graduate/courses', UK_INTAKE, '全日制 1 年', [
     ['MSc in Advanced Computer Science', '计算机科学'],
     ['Master of Business Administration', '工商管理', '全日制 1 年'],
@@ -442,6 +442,7 @@ export const mastersCatalogue: readonly MastersCatalogueEntry[] = [
     ['MPhil in Public Health', '公共卫生', '全日制 1 年', 'research'],
     ['MPhil in History', '历史学', '全日制 1 年', 'research'],
     ['MPhil in Data Intensive Science', '数据科学', '全日制 10 个月'],
+    ['MPhil in Machine Learning and Machine Intelligence', '人工智能', '全日制 11 个月'],
   ]),
   ...school('uk', 'Imperial College London', 'Imperial College London', 'https://www.imperial.ac.uk/study/courses/postgraduate-taught/', UK_INTAKE, '全日制 1 年', [
     ['MSc in Computing', '计算机科学'],
@@ -515,6 +516,9 @@ export const mastersCatalogue: readonly MastersCatalogueEntry[] = [
     ['MSc in Psychology', '心理学'],
     ['MSc in Public Health', '公共卫生'],
     ['MA in Digital Culture', '数字文化'],
+  ]),
+  ...researchSchool('uk', '伦敦玛丽女王大学', 'Queen Mary University of London', 'https://www.qmul.ac.uk/postgraduate/taught/coursefinder/courses/computer-science-by-research-msc/', UK_INTAKE, [
+    ['Computer Science by Research MSc', '计算机科学', '全日制 1 年；非全日制 2 年', 'research'],
   ]),
 
   // 澳大利亚：8 所
