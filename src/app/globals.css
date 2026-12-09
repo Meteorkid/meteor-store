@@ -1847,10 +1847,11 @@ html[data-app-shell="on"] .glass-lg {
   box-shadow: none;
 }
 html[data-app-shell="on"] [data-app-tabbar] {
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  /* 0.96：再透一点就会看到正文从图标缝里透出来，观感很脏 */
-  background-color: rgb(9 8 13 / 0.96);
+  /* 手机上直接用实底：半透明底栏会让正文从图标缝里透出来（截图里「学习」下面
+   * 那行字就是卡片文字），观感很脏；实底也省掉一层实时模糊的合成开销。 */
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background-color: #09080d;
   border-top-color: rgb(255 255 255 / 0.08);
 }
 
