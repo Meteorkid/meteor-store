@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslations } from 'next-intl';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useSheetDrag } from '@/components/app/use-sheet-drag';
@@ -185,17 +186,19 @@ export default function PathfinderFilters({ hasDeadlines }: { hasDeadlines: bool
         </div>
       </aside>
 
-      {open && (
-        <div className="fixed inset-0 z-[80] lg:hidden" role="dialog" aria-modal="true" aria-label={t('title')}>
+      {/* 挂到 body 上：页面里任何一层 transform/动画都会把 fixed 变成“相对那一层”，
+          弹层会被裁在内容列里，底栏也会盖住主按钮。原生弹层本来就该在文档根上。 */}
+      {open && createPortal(
+        <div className="fixed inset-0 z-[120] lg:hidden" role="dialog" aria-modal="true" aria-label={t('title')}>
           <button type="button" aria-label={t('close')} onClick={close} data-app-sheet-backdrop className="absolute inset-0 bg-black/75" />
           {/* 弹层分三段：把手、标题、滚动区，主按钮固定在底部——筛选项再多也不用划到底 */}
           <div ref={sheetRef} data-app-sheet className="glass-lg absolute inset-x-0 bottom-0 flex max-h-[88vh] flex-col rounded-t-3xl">
-            <div ref={handleRef} data-app-sheet-handle aria-hidden="true" className="flex shrink-0 touch-none cursor-grab items-center justify-center pb-1 pt-3">
+            <div ref={handleRef} data-app-sheet-handle aria-hidden="true" className="flex shrink-0 touch-none cursor-grab items-center justify-center pb-3 pt-4">
               <span className="h-1 w-9 rounded-full bg-white/30" />
             </div>
             <div className="flex shrink-0 items-center justify-between gap-4 px-5 pb-3 pt-1">
               <h2 className="t-title-3 text-white">{t('title')}</h2>
-              <button ref={closeRef} type="button" onClick={close} className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-xl text-white" aria-label={t('close')}>×</button>
+              <button ref={closeRef} type="button" onClick={close} className="grid h-11 w-11 place-items-center rounded-full bg-white/10 text-xl text-white" aria-label={t('close')}>×</button>
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-4">
               {renderControls('pathfinder-mobile')}
@@ -206,7 +209,8 @@ export default function PathfinderFilters({ hasDeadlines }: { hasDeadlines: bool
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );

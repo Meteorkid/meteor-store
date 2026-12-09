@@ -1993,6 +1993,22 @@ html[data-app-shell="on"] body {
   animation: app-sheet-in 240ms cubic-bezier(0.32, 0.72, 0, 1);
   will-change: transform;
 }
+/* 弹层挂到了 body 上，页面里那几条 main 作用域的触控规则管不到它，这里补一份；
+ * 壳里不用毛玻璃（真机上既卡又透字），直接给主题底色。 */
+html[data-app-shell="on"] [data-app-sheet] {
+  background-color: var(--background);
+  background-image: none;
+  box-shadow: 0 -24px 64px rgb(0 0 0 / 0.55);
+}
+html[data-app-shell="on"] [data-app-sheet] :where(button, [role="button"]):not(:disabled) {
+  min-height: 44px;
+}
+html[data-app-shell="on"] [data-app-sheet] :where(input, select, textarea) {
+  font-size: 16px;
+}
+html[data-app-shell="on"] [data-app-sheet] :where(input, select) {
+  min-height: 46px;
+}
 [data-app-sheet-backdrop] {
   animation: app-sheet-fade 200ms ease-out;
 }
