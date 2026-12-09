@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mastersSeeds } from '../seeds';
+import { verifiedAdmissionsProgrammes } from '@/data/admissions-verified';
 import { MASTERS_REGIONS, MastersRoundInputSchema } from '../types';
 
 describe('硕士申请首批官方来源', () => {
@@ -16,8 +17,18 @@ describe('硕士申请首批官方来源', () => {
     }
   });
 
+  it('每条硕士轮次都能匹配到同地区、同学校、同项目、同类型', () => {
+    const keys = new Set(verifiedAdmissionsProgrammes
+      .filter((programme) => programme.kind === 'masters')
+      .map((programme) => [programme.region, programme.university, programme.programme, programme.studyType].join('|')));
+    const orphans = mastersSeeds
+      .filter((round) => !keys.has([round.region, round.details.university, round.details.programme, round.details.studyType].join('|')))
+      .map((round) => `${round.id}: ${round.details.university} / ${round.details.programme}`);
+    expect(orphans).toEqual([]);
+  });
+
   it('仅使用已经核实的高校官方项目页面', () => {
-    const hosts = new Set(['master.cds.hku.hk', 'mdasc.cds.hku.hk', 'mimt.hkust.edu.hk', 'fof.cityu.edu.mo', 'www.comp.nus.edu.sg', 'www.math.nus.edu.sg', 'www.ln.edu.hk', 'www.eduhk.hk', 'www.ox.ac.uk', 'www.postgraduate.study.cam.ac.uk', 'www.imperial.ac.uk', 'grs.um.edu.mo', 'study.uq.edu.au', 'portal.hku.hk', 'prog-crs.hkust.edu.hk', 'www.cb.cityu.edu.hk', 'www.polyu.edu.hk', 'msc.cse.cuhk.edu.hk', 'www.cityu.edu.hk', 'ar.hkbu.edu.hk', 'www.unsw.edu.au', 'www.sydney.edu.au', 'www.lse.ac.uk', 'study.anu.edu.au', 'www.uwa.edu.au', 'computing.smu.edu.sg', 'sgs.must.edu.mo', 'www.suss.edu.sg', 'ado.cityu.edu.mo', 'www.mpu.edu.mo', 'www.usj.edu.mo', 'www.singaporetech.edu.sg', 'seng.hkust.edu.hk', 'www.utm.edu.mo']);
+    const hosts = new Set(['master.cds.hku.hk', 'mdasc.cds.hku.hk', 'mimt.hkust.edu.hk', 'fof.cityu.edu.mo', 'www.comp.nus.edu.sg', 'www.math.nus.edu.sg', 'www.ln.edu.hk', 'www.eduhk.hk', 'www.ox.ac.uk', 'www.postgraduate.study.cam.ac.uk', 'www.imperial.ac.uk', 'grs.um.edu.mo', 'study.uq.edu.au', 'portal.hku.hk', 'prog-crs.hkust.edu.hk', 'www.cb.cityu.edu.hk', 'www.polyu.edu.hk', 'msc.cse.cuhk.edu.hk', 'www.cityu.edu.hk', 'ar.hkbu.edu.hk', 'www.unsw.edu.au', 'www.sydney.edu.au', 'www.lse.ac.uk', 'dsbs.cuhk.edu.hk', 'www.comp.hkbu.edu.hk', 'study.anu.edu.au', 'www.uwa.edu.au', 'computing.smu.edu.sg', 'sgs.must.edu.mo', 'www.suss.edu.sg', 'ado.cityu.edu.mo', 'www.mpu.edu.mo', 'www.usj.edu.mo', 'www.singaporetech.edu.sg', 'seng.hkust.edu.hk', 'www.utm.edu.mo']);
     expect(mastersSeeds.every((round) => hosts.has(new URL(round.details.officialUrl).hostname))).toBe(true);
   });
 
@@ -199,5 +210,14 @@ describe('硕士申请首批官方来源', () => {
     expect(lse.details.rolling).toBe(true);
     expect(lse.details.sourceNote).toContain('2027-04-22');
     expect(lse.details.sourceNote).toContain('不是申请截止');
+
+    const dsbs = mastersSeeds.filter((round) => round.id?.startsWith('cuhk-dsbs-2027-'));
+    expect(dsbs.map((round) => round.details.deadlineOn)).toEqual(['2026-12-31', '2027-02-28']);
+    expect(dsbs.every((round) => round.details.rolling && round.details.mayCloseEarly)).toBe(true);
+
+    const daai = mastersSeeds.find((round) => round.id === 'hkbu-daai-2027-main')!;
+    expect(daai.details.deadlineOn).toBe('2027-02-01');
+    expect(daai.details.deadlineAt).toBeNull();
+    expect(daai.details.deadlineTimeZone).toBeNull();
   });
 });
