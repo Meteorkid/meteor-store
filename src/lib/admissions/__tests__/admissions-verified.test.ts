@@ -171,6 +171,11 @@ describe('verified admissions content', () => {
       expect(ucl.requirements.english?.some(item => item.test === 'ielts' && item.minimum >= 6.5)).toBe(true);
       expect(ucl.requirements.english?.some(item => item.test === 'pte')).toBe(true);
     }
+    for (const key of ['p_australia_1w06ua8', 'p_australia_oe2es1']) {
+      const au = verifiedAdmissionsProgrammes.find(item => item.key === key)!;
+      expect(au.requirements.english?.some(item => item.test === 'ielts' && item.minimum === 6.5)).toBe(true);
+      expect(au.requirements.sourceNote).toContain('2027');
+    }
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_uk_mug1o6')).toBe(false);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_hong_kong_bdrh35')).toBe(true);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_macau_1g0gkcd')).toBe(true);
