@@ -42,6 +42,10 @@ describe('verified admissions content', () => {
     expect(unswPhd.tuitionText).toContain('265,849');
     expect(unswPhd.requirements.english?.[0]?.minimum).toBe(6.5);
     expect(unswPhd.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(6);
+    expect((unswPhd.requirements.manualHardRequirements ?? []).join(' ')).toContain('本地生');
+    expect((unswPhd.requirements.manualHardRequirements ?? []).join(' ')).toContain('国际生不适用');
+    expect((unswPhd.requirements.other ?? []).join(' ')).toContain('2026-08-14');
+    expect((unswPhd.requirements.other ?? []).join(' ')).toContain('CSC');
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_australia_z20wnz')).toHaveLength(3);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_australia_x3gwb4')).toHaveLength(3);
     expect(verifiedAdmissionsSupervisors.some(item => item.id === 'sydney-engineering-irena-koprinska' && item.acceptingStatus === 'accepting')).toBe(true);

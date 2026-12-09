@@ -24,7 +24,7 @@ describe('Australia research PhD rounds 1', () => {
     expect(sydney.details.deadlineText).toContain('四个研究期');
   });
 
-  it('records the UNSW Term 2 2027 scholarship deadline exactly', () => {
+  it('records the UNSW Term 2 2027 domestic scholarship deadline exactly', () => {
     const unsw = auResearchPhdRounds1.find(round => round.id === 'unsw-cs-phd-2027-term2-scholarship')!;
     expect(unsw.details.programme).toBe('Doctor of Philosophy (Computer Science and Engineering)');
     expect(unsw.details.deadlineStatus).toBe('confirmed');
@@ -32,5 +32,11 @@ describe('Australia research PhD rounds 1', () => {
     expect(unsw.details.deadlineAt).toBeNull();
     expect(unsw.details.rolling).toBe(false);
     expect(unsw.details.roundName).toContain('奖学金');
+    expect(unsw.details.roundName).toContain('仅限本地申请人');
+    expect(unsw.details.intakeLabel).toContain('本地生');
+    expect(unsw.details.applicantGroup).toContain('国际生不适用');
+    expect(unsw.details.deadlineText).toContain('2026-08-14');
+    expect(unsw.details.deadlineText).toContain('不适用此日期');
+    expect(unsw.details.sourceNote).toContain('CSC');
   });
 });
