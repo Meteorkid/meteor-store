@@ -431,9 +431,11 @@ export default function MastersDirectory({
       </div>
       <Link href={workspaceHref} className="inline-flex min-h-7 shrink-0 items-center justify-center self-start rounded-lg border border-violet-300/25 bg-violet-400/10 px-2.5 t-footnote font-medium text-violet-100 hover:bg-violet-400/15 sm:min-h-8 sm:self-auto">{copy.nextStepAction} →</Link>
     </div>
-    {groups.length > 0 && <nav aria-label={copy.schoolIndex} data-region-chips className="mt-3 flex items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-      <span className="t-eyebrow shrink-0 pr-1 text-white/30">{copy.schoolIndex}</span>
-      {groups.map(group => <a key={group.region} href={`#schools-region-${group.region}`} className="inline-flex min-h-10 shrink-0 snap-start items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 t-footnote text-white/65 transition-colors hover:bg-white/[0.06] hover:text-white">{regionLabel(group.region, locale)}<span className="tabular-nums text-white/35">{group.schoolCount}</span></a>)}
+    {groups.length > 0 && <nav aria-label={copy.schoolIndex} className="mt-3 flex items-center gap-2">
+      <span className="t-eyebrow shrink-0 text-white/30">{copy.schoolIndex}</span>
+      <div data-region-chips className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {groups.map(group => <a key={group.region} href={`#schools-region-${group.region}`} className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 t-footnote text-white/65 transition-colors hover:bg-white/[0.06] hover:text-white">{regionLabel(group.region, locale)}<span className="tabular-nums text-white/35">{group.schoolCount}</span></a>)}
+      </div>
     </nav>}
 
     <div className="mt-4 grid gap-5 lg:grid-cols-[17rem_minmax(0,1fr)] lg:items-start">

@@ -2197,7 +2197,6 @@ html[data-app-shell="on"] main :is(a, button, summary)[class*="min-h-9"] {
 /* 地区索引是一条横向滑动的胶囊带：右侧渐隐提示「还能往右」，
  * 并让每颗胶囊滑到位时停在整格上。 */
 html[data-app-shell="on"] [data-region-chips] {
-  scroll-snap-type: x proximity;
   padding-right: 0.75rem;
   mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 22px), transparent 100%);
   -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 22px), transparent 100%);
