@@ -8,15 +8,15 @@ import {
 
 describe('verified admissions content', () => {
   it('keeps verified programme and supervisor coverage explicit', () => {
-    expect(verifiedAdmissionsProgrammes).toHaveLength(151);
+    expect(verifiedAdmissionsProgrammes).toHaveLength(153);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(116);
-    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(35);
-    expect(verifiedAdmissionsSupervisors).toHaveLength(148);
+    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(37);
+    expect(verifiedAdmissionsSupervisors).toHaveLength(154);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(33);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd')).toHaveLength(115);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd')).toHaveLength(121);
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'hong-kong')).toHaveLength(34);
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'uk')).toHaveLength(66);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'australia')).toHaveLength(24);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'australia')).toHaveLength(30);
     expect(verifiedAdmissionsSupervisors.some(item => item.id === 'sit-meng-daniel-wang' && item.acceptingStatus === 'accepting')).toBe(true);
     expect(verifiedAdmissionsSupervisors.some(item => item.id === 'cambridge-mphil-acs-neil-lawrence' && item.programmeKey === 'p_uk_14qi6ab')).toBe(true);
     for (const key of ['p_uk_ad63em', 'p_uk_mru4uy']) {
@@ -46,6 +46,26 @@ describe('verified admissions content', () => {
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_australia_x3gwb4')).toHaveLength(3);
     expect(verifiedAdmissionsSupervisors.some(item => item.id === 'sydney-engineering-irena-koprinska' && item.acceptingStatus === 'accepting')).toBe(true);
     expect(verifiedAdmissionsSupervisors.some(item => item.id === 'unsw-cse-wenjie-zhang' && item.acceptingStatus === 'accepting')).toBe(true);
+    const anuPhd = verifiedAdmissionsProgrammes.find(item => item.key === 'p_australia_1pjbq44')!;
+    expect(anuPhd.kind).toBe('phd');
+    expect(anuPhd.university).toBe('Australian National University');
+    expect(anuPhd.programme).toBe('Doctor of Philosophy, School of Computing');
+    expect(anuPhd.studyMode).toContain('192 units');
+    expect(anuPhd.tuitionText).toContain('58,925');
+    expect(anuPhd.requirements.english?.[0]?.minimum).toBe(6.5);
+    expect(anuPhd.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(5);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_australia_1pjbq44')).toHaveLength(3);
+    expect(verifiedAdmissionsSupervisors.some(item => item.id === 'anu-computing-stephen-gould' && item.acceptingStatus === 'accepting')).toBe(true);
+    const adelaidePhd = verifiedAdmissionsProgrammes.find(item => item.key === 'p_australia_1u3ldji')!;
+    expect(adelaidePhd.kind).toBe('phd');
+    expect(adelaidePhd.university).toBe('Adelaide University');
+    expect(adelaidePhd.programme).toBe('Doctor of Philosophy');
+    expect(adelaidePhd.subject).toBe('计算机科学');
+    expect(adelaidePhd.studyMode).toContain('4 年');
+    expect(adelaidePhd.tuitionText).toContain('53,700');
+    expect(adelaidePhd.requirements.english?.[0]?.minimum).toBe(6.5);
+    expect(adelaidePhd.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(5);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_australia_1u3ldji')).toHaveLength(3);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_australia_13xgocy')).toBe(true);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_uk_1lb2sb8')).toBe(true);
     for (const key of ['p_uk_1rk7tve', 'p_uk_1me0dz1', 'p_uk_1lb2sb8']) {
@@ -323,6 +343,7 @@ describe('verified admissions content', () => {
       'Australian National University',
       'The University of Western Australia',
       'The University of Adelaide',
+      'Adelaide University',
       'University of Technology Sydney',
       'National University of Singapore',
       'Nanyang Technological University',

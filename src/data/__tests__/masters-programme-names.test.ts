@@ -12,6 +12,8 @@ describe('standardChineseProgrammeName', () => {
   it('translates research degrees by their real level, not as a masters', () => {
     expect(standardChineseProgrammeName('Computer Science PhD', '计算机科学')).toBe('计算机科学博士');
     expect(standardChineseProgrammeName('PhD Computer Science', '计算机科学')).toBe('计算机科学博士');
+    expect(standardChineseProgrammeName('Doctor of Philosophy', '计算机科学')).toBe('哲学博士（PhD）');
+    expect(standardChineseProgrammeName('Doctor of Philosophy, School of Computing', '计算机科学')).toBe('计算机科学博士');
     expect(standardChineseProgrammeName('Doctor of Philosophy (Engineering)', '工程学')).toBe('工程学博士');
     expect(standardChineseProgrammeName('Doctor of Philosophy (Computer Science and Engineering)', '计算机科学与工程')).toBe('计算机科学与工程博士');
     expect(standardChineseProgrammeName('Computer Science MPhil/PhD', '计算机科学')).toBe(
