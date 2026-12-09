@@ -177,7 +177,7 @@ export default function MastersSchools({ rounds, now, locale, copy, watches, sig
       </div>
       : <div className="mt-6 space-y-8">
         {groups.map(group => <section key={group.region} id={`schools-region-${group.region}`} aria-labelledby={`schools-region-${group.region}-title`} className="scroll-mt-24">
-          <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-white/10 pb-2">
+          <div data-region-header className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-white/10 pb-2">
             <h3 id={`schools-region-${group.region}-title`} className="t-title-3 text-white">{regionLabel(group.region)}</h3>
             <p className="t-footnote text-white/50">{fill(copy.schoolCount, { schools: group.schoolCount, programmes: group.programmeCount, rounds: group.roundCount })}</p>
           </div>

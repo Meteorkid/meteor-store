@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import SegmentedControl from '@/components/app/SegmentedControl';
 import type { MastersRound } from '@/lib/masters/types';
 import { buildMastersTimeline, type MastersTimelineRow, type MastersTimelineSort } from '@/lib/masters/timeline';
 import { mastersStateLabel } from './state';
@@ -116,9 +117,16 @@ export default function MastersTimeline({ rounds, now, locale, copy, onSelectRou
     <section className="min-w-0 space-y-4" aria-labelledby="masters-timeline-title">
       <div className="flex flex-wrap items-center gap-3">
         <h2 id="masters-timeline-title" className="t-title-3 text-white">{copy.timelineTitle}</h2>
-        <div className="ml-auto inline-flex rounded-xl border border-white/10 bg-white/[0.03] p-1" role="group" aria-label={copy.timelineSort}>
-          {(['school', 'deadline'] as const).map(value => <button key={value} type="button" onClick={() => setSort(value)} aria-pressed={sort === value} className={`${pillClass} ${sort === value ? 'bg-white/10 text-white' : 'text-white/60'}`}>{value === 'school' ? copy.timelineSortSchool : copy.timelineSortDeadline}</button>)}
-        </div>
+        <SegmentedControl
+          label={copy.timelineSort}
+          value={sort}
+          onChange={setSort}
+          className="ml-auto"
+          options={[
+            { value: 'school', label: copy.timelineSortSchool },
+            { value: 'deadline', label: copy.timelineSortDeadline },
+          ]}
+        />
       </div>
       <div className="space-y-1 t-footnote text-white/70">
         <p>{copy.timelineRange.replace('{count}', String(timeline.rows.length)).replace('{rounds}', String(timeline.roundCount)).replace('{start}', timeline.start).replace('{end}', timeline.end)}</p>

@@ -1,6 +1,7 @@
 'use client';
 
 import SourceLanguageNote from '@/components/SourceLanguageNote';
+import SegmentedControl from '@/components/app/SegmentedControl';
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useLocale } from 'next-intl';
@@ -351,10 +352,15 @@ function DailyHubForIdentity({ date, today: initialToday, editions: initialEditi
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2 sm:flex-nowrap sm:justify-end">
-            <div role="group" aria-label={locale === 'zh' ? '栏目视图' : 'Channel view'} className="inline-flex rounded-xl border border-white/10 bg-white/[0.03] p-1">
-              {(['all', 'following'] as const).map(value => <button key={value} type="button" aria-pressed={view === value} onClick={() => changeView(value)}
-                className={`min-h-8 rounded-lg px-3 text-[13px] font-medium ${view === value ? 'bg-white/10 text-white' : 'text-white/60'}`}>{copy[value]}</button>)}
-            </div>
+            <SegmentedControl
+              label={locale === 'zh' ? '栏目视图' : 'Channel view'}
+              value={view}
+              onChange={changeView}
+              options={[
+                { value: 'all', label: copy.all },
+                { value: 'following', label: copy.following },
+              ]}
+            />
             <button type="button" className="inline-flex h-9 items-center rounded-xl border border-white/15 px-3.5 text-[13px] font-medium text-white disabled:opacity-40" onClick={() => editing ? setEditing(false) : openSettings()} disabled={preferenceStatus !== 'ready' || saving} aria-expanded={editing} aria-controls="daily-settings">{copy.manage}</button>
           </div>
         </div>

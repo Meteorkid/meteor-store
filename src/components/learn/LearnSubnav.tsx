@@ -51,15 +51,20 @@ export default function LearnSubnav({ year, scope = 'all', hideMobileSecondary =
       if (next === hidden) return;
       hidden = next;
       nav.toggleAttribute('data-scroll-hidden', hidden);
+      // 页面里还有别的吸顶块（如申请页的地区标题），它们要贴在栏条下面；
+      // 栏条收起时把偏移让出来，不然会在顶部留一条 84px 的空档。
+      document.documentElement.style.setProperty('--app-subnav-offset', hidden ? '0px' : `${nav.offsetHeight + 8}px`);
     };
     const onScroll = () => {
       if (frame) return;
       frame = window.requestAnimationFrame(update);
     };
+    document.documentElement.style.setProperty('--app-subnav-offset', `${nav.offsetHeight + 8}px`);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       window.removeEventListener('scroll', onScroll);
       if (frame) window.cancelAnimationFrame(frame);
+      document.documentElement.style.removeProperty('--app-subnav-offset');
     };
   }, [pathname]);
   const hrefFor = (href: string, key: string) =>

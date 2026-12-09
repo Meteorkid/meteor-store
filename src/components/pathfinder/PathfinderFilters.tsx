@@ -143,12 +143,18 @@ export default function PathfinderFilters({ hasDeadlines }: { hasDeadlines: bool
         需要一个直接筛掉仓库入口的开关，否则要在列表里逐条辨认。
       */}
       <label className="flex items-start gap-3">
+        {/* 手机上的开关：视觉是 Material 3 的 track + thumb，输入框本身还在，
+            键盘 Tab 能聚焦，整行点哪儿都能切换 */}
         <input
           id={`${idPrefix}-task`}
           type="checkbox"
           checked={searchParams.get('task') === '1'}
           onChange={(event) => replaceParam('task', event.target.checked ? '1' : '')}
-          className="mt-0.5 h-4 w-4 shrink-0 accent-violet-500"
+          className="peer sr-only"
+        />
+        <span
+          aria-hidden="true"
+          className="relative mt-0.5 h-6 w-10 shrink-0 rounded-full border border-white/15 bg-white/[0.08] transition-colors after:absolute after:left-0.5 after:top-0.5 after:h-[18px] after:w-[18px] after:rounded-full after:bg-white after:shadow-sm after:transition-transform peer-checked:border-violet-400/60 peer-checked:bg-violet-500 peer-checked:after:translate-x-4 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-violet-300"
         />
         <span>
           <span className="block text-sm font-semibold text-white">{t('taskLabel')}</span>

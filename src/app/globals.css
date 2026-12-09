@@ -356,6 +356,107 @@
   --pink-6: #9b7544;
 }
 
+
+:root:root[data-theme="killline"] {
+  --background: #070a0b;
+  --foreground: #edf2ec;
+  --card: #0c1113;
+  --card-foreground: var(--foreground);
+  --popover: #101718;
+  --popover-foreground: var(--foreground);
+  --primary: #c6ff5e;
+  --primary-foreground: #091006;
+  --secondary: #1b2422;
+  --secondary-foreground: var(--foreground);
+  --accent: #c6ff5e;
+  --accent-foreground: var(--primary-foreground);
+  --border: #31413b;
+  --input: #31413b;
+  --destructive: #ff5a52;
+  --destructive-foreground: #1b0605;
+  --success: #a8e05f;
+  --success-foreground: #0b1505;
+  --warning: #f5b94c;
+  --warning-foreground: #1d1203;
+  --info: #8bd8d0;
+  --info-foreground: #041312;
+  --site-accent: #c6ff5e;
+  --site-accent-soft: #d8ffa0;
+  --site-border: rgb(198 255 94 / .16);
+  --site-panel: rgb(8 12 13 / .78);
+  --site-choice: rgb(198 255 94 / .09);
+  --site-home-bg: #05080a;
+  --site-page-atmosphere:
+    repeating-linear-gradient(0deg, rgb(198 255 94 / .018) 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(90deg, rgb(198 255 94 / .018) 0 1px, transparent 1px 48px),
+    radial-gradient(ellipse at 78% 8%, rgb(198 255 94 / .11), transparent 44%),
+    radial-gradient(ellipse at 14% 72%, rgb(255 77 77 / .055), transparent 40%);
+  --site-glass-a: 198 255 94;
+  --site-glass-b: 7 11 12;
+  --site-glass-c: 96 122 102;
+  --site-glass-shadow: 78 102 36;
+  --site-brand-gradient: linear-gradient(135deg, #f3ffd9 0%, #c6ff5e 52%, #5f7d2b 100%);
+  --site-hero-gradient: linear-gradient(120deg, #f7ffe3 0%, #c6ff5e 36%, #7da62d 64%, #ff6158 100%);
+  --site-back-to-top: rgb(198 255 94 / .3);
+  --site-modal-bg: rgb(7 11 12 / .95);
+  --site-solid-panel: #0d1315;
+  --site-brand-tail: rgb(198 255 94 / .48);
+  --site-brand-line-mid: rgb(198 255 94 / .6);
+  --site-brand-line-end: #e9ffc2;
+  --site-grid-line: rgb(198 255 94 / .035);
+  --site-glow-deep: rgb(65 89 28 / .25);
+  --site-glow-accent: rgb(198 255 94 / .13);
+  --site-glow-soft: rgb(255 90 82 / .07);
+
+  /* 旧页面的紫色工具类随斩杀线主题映射为酸绿；粉色映射为警戒红。 */
+  --color-purple-50: #f6ffe4;
+  --color-purple-100: #ecffc6;
+  --color-purple-200: #ddff9c;
+  --color-purple-300: #c6ff5e;
+  --color-purple-400: #a9e33d;
+  --color-purple-500: #81b52b;
+  --color-purple-600: #5f8a22;
+  --color-purple-700: #4b6d1c;
+  --color-purple-800: #3b5718;
+  --color-purple-900: #304616;
+  --color-purple-950: #172509;
+  --color-violet-50: var(--color-purple-50);
+  --color-violet-100: var(--color-purple-100);
+  --color-violet-200: var(--color-purple-200);
+  --color-violet-300: var(--color-purple-300);
+  --color-violet-400: var(--color-purple-400);
+  --color-violet-500: var(--color-purple-500);
+  --color-violet-600: var(--color-purple-600);
+  --color-violet-700: var(--color-purple-700);
+  --color-violet-800: var(--color-purple-800);
+  --color-violet-900: var(--color-purple-900);
+  --color-violet-950: var(--color-purple-950);
+  --color-pink-50: #fff3f1;
+  --color-pink-100: #ffe1dc;
+  --color-pink-200: #ffc7bf;
+  --color-pink-300: #ff9f94;
+  --color-pink-400: #ff7166;
+  --color-pink-500: #ef4a40;
+  --color-pink-600: #c8372f;
+  --color-pink-700: #a52d27;
+  --color-pink-800: #832824;
+  --color-pink-900: #682521;
+  --color-pink-950: #3a1210;
+  --color-indigo-50: #effcf8;
+  --color-indigo-100: #d9f8ef;
+  --color-indigo-200: #b8efe2;
+  --color-indigo-300: #8edfce;
+  --color-indigo-400: #68c4b4;
+  --color-indigo-500: #4a9e92;
+  --color-indigo-600: #397c74;
+  --color-indigo-700: #32635e;
+  --color-indigo-800: #2c504d;
+  --color-indigo-900: #27423f;
+  --color-indigo-950: #102523;
+  --purple-6: var(--color-purple-600);
+  --pink-6: var(--color-pink-600);
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -427,7 +528,9 @@ html[data-theme="nebula"] .min-h-screen.bg-black,
 html[data-theme="horizon"] .min-h-screen.bg-black,
 html[data-theme="horizon"] body,
 html[data-theme="orbit"] .min-h-screen.bg-black,
-html[data-theme="orbit"] body {
+html[data-theme="orbit"] body,
+html[data-theme="killline"] .min-h-screen.bg-black,
+html[data-theme="killline"] body {
   background-color: var(--background);
   background-image: var(--site-page-atmosphere);
   background-attachment: fixed;
@@ -2047,4 +2150,22 @@ html[data-app-shell="on"] [data-app-tabbar] svg {
 }
 html[data-app-shell="on"] [data-app-tabbar] a:active svg {
   transform: scale(0.86);
+}
+
+/* ── 11. 分组吸顶标题 ───────────────────────────────────────────────────
+ * 长列表按地区分组时（申请页的「香港 / 英国 …」），滚到中段仍然要知道自己在哪个组。
+ * 这是通讯录的经典做法：分组标题贴住子导航，下一组到达时把它顶走。
+ * 偏移量由 LearnSubnav 写进 --app-subnav-offset：栏条收起时变成 0，标题就贴到顶。 */
+html[data-app-shell="on"] [data-region-header] {
+  position: sticky;
+  top: var(--app-subnav-offset, 92px);
+  z-index: 20;
+  padding-top: 8px;
+  background: var(--background);
+  transition: top 220ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-app-shell="on"] [data-region-header] {
+    transition: none;
+  }
 }

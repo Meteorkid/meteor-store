@@ -1,6 +1,7 @@
 'use client';
 
 import SourceLanguageNote from '@/components/SourceLanguageNote';
+import SegmentedControl from '@/components/app/SegmentedControl';
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useLocale } from 'next-intl';
@@ -267,12 +268,14 @@ function MastersHubForIdentity({ kind = 'masters', year, nowIso, rounds, userId,
           </Link>
         </div>
         {shortlistError && <p role="alert" className="mt-2 t-footnote text-rose-200">{shortlistError}</p>}
-        {!isDirectory && <details className="mt-2 rounded-lg border border-white/10 bg-white/[0.02]">
-          <summary className="flex min-h-8 cursor-pointer list-none items-center gap-2 px-3 t-footnote text-white/50 [&::-webkit-details-marker]:hidden">
-            <span aria-hidden className="text-white/30">›</span>
-            {locale === 'zh'
-              ? `覆盖 ${coveredSchools.size} 校 · ${coveredProgrammes.size} 项目 · ${publicYearRounds.length} 轮次`
-              : `${coveredSchools.size} schools · ${coveredProgrammes.size} programmes · ${publicYearRounds.length} rounds`}
+        {!isDirectory && <details className="group mt-2 rounded-lg border border-white/10 bg-white/[0.02]">
+          <summary className="flex min-h-9 cursor-pointer list-none items-center gap-2 px-3 t-footnote text-white/50 [&::-webkit-details-marker]:hidden">
+            <span>
+              {locale === 'zh'
+                ? `覆盖 ${coveredSchools.size} 校 · ${coveredProgrammes.size} 项目 · ${publicYearRounds.length} 轮次`
+                : `${coveredSchools.size} schools · ${coveredProgrammes.size} programmes · ${publicYearRounds.length} rounds`}
+            </span>
+            <span aria-hidden className="ml-auto shrink-0 text-base leading-none text-white/30 transition-transform duration-200 group-open:rotate-90">›</span>
           </summary>
           <div className="space-y-1.5 border-t border-white/10 px-3 py-2.5 t-footnote leading-6 text-white/55">
             {!loadFailed && <p>{copy.coverage.replace('{schools}', String(coveredSchools.size)).replace('{programmes}', String(coveredProgrammes.size)).replace('{rounds}', String(publicYearRounds.length))}</p>}
@@ -314,12 +317,26 @@ function MastersHubForIdentity({ kind = 'masters', year, nowIso, rounds, userId,
         : view === 'mine' && (!activeUserId || watchStatus !== 'ready') ? null
           : <>
             <div className="mb-4 mt-3 flex flex-wrap items-center justify-between gap-2">
-              <div className="inline-flex rounded-xl border border-white/10 bg-white/[0.03] p-1" role="group" aria-label={copy.viewGroupAll}>
-                {(['schools', 'time'] as const).map(value => <button key={value} type="button" onClick={() => setViewMode(value)} aria-pressed={viewMode === value} className={`min-h-9 rounded-lg px-3 py-1.5 text-xs font-medium ${viewMode === value ? 'bg-white/10 text-white' : 'text-white/55'}`}>{value === 'schools' ? copy.schoolView : copy.timeView}</button>)}
-              </div>
-              {viewMode === 'time' && <div className="inline-flex rounded-xl border border-white/10 bg-white/[0.03] p-1" role="group" aria-label={copy.viewGroup}>
-                {(['calendar', 'timeline'] as const).map(value => <button key={value} type="button" onClick={() => setCalendarMode(value)} aria-pressed={calendarMode === value} data-masters-detail-fallback={calendarMode === value ? 'true' : undefined} className={`min-h-9 rounded-lg px-3 py-1.5 text-xs font-medium ${calendarMode === value ? 'bg-white/10 text-white' : 'text-white/55'}`}>{value === 'calendar' ? copy.viewCalendar : copy.viewTimeline}</button>)}
-              </div>}
+              <SegmentedControl
+                label={copy.viewGroupAll}
+                value={viewMode}
+                onChange={setViewMode}
+                className="w-full sm:w-auto"
+                options={[
+                  { value: 'schools', label: copy.schoolView },
+                  { value: 'time', label: copy.timeView },
+                ]}
+              />
+              {viewMode === 'time' && <SegmentedControl
+                label={copy.viewGroup}
+                value={calendarMode}
+                onChange={setCalendarMode}
+                className="w-full sm:w-auto"
+                options={[
+                  { value: 'calendar', label: copy.viewCalendar, buttonProps: { 'data-masters-detail-fallback': calendarMode === 'calendar' ? 'true' : undefined } },
+                  { value: 'timeline', label: copy.viewTimeline },
+                ]}
+              />}
             </div>
             {viewMode === 'schools'
               ? (isDirectory
