@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatSize, parseVersionInfo, shouldUpdate, versionManifestUrl } from '../app-update';
+import { formatSize, isUpToDate, parseVersionInfo, shouldUpdate, versionManifestUrl } from '../app-update';
 
 const valid = {
   versionCode: 2,
@@ -42,6 +42,25 @@ describe('是否提示更新', () => {
     expect(shouldUpdate(0, info)).toBe(false);
     expect(shouldUpdate(Number.NaN, info)).toBe(false);
     expect(shouldUpdate(1, null)).toBe(false);
+  });
+});
+
+describe('已是最新的判定', () => {
+  const info = parseVersionInfo(valid);
+
+  it('有 build 号按数字比', () => {
+    expect(isUpToDate(2, '', info)).toBe(true);
+    expect(isUpToDate(1, '', info)).toBe(false);
+  });
+
+  it('没有 build 号时退回版本名比较', () => {
+    expect(isUpToDate(0, '1.0.1', info)).toBe(true);
+    expect(isUpToDate(0, '1.0.0', info)).toBe(false);
+  });
+
+  it('什么都不知道就说已是最新，不要反复提示', () => {
+    expect(isUpToDate(0, '', info)).toBe(true);
+    expect(isUpToDate(1, '1.0.0', null)).toBe(true);
   });
 });
 

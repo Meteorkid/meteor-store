@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { useLocale } from 'next-intl';
 import { APP_SHELL_ATTR } from '@/lib/app-shell';
-import { formatSize, parseVersionInfo, shouldUpdate, versionManifestUrl, type AppVersionInfo } from '@/lib/app-update';
+import { formatSize, isUpToDate, parseVersionInfo, versionManifestUrl, type AppVersionInfo } from '@/lib/app-update';
 
 type Copy = {
   title: string;
@@ -67,8 +67,14 @@ const serverShell = () => false;
 
 /** 原生环境在页面生命周期里不会变，snapshot 读一次就够。 */
 const subscribeNothing = () => () => {};
-const readNative = () => Boolean(readCapacitor()?.isNativePlatform?.());
+/** UA 里带的自有标记：桥接万一没注入，也还能认出这是装在手机上的壳。 */
+const NATIVE_UA = /MeteorLearnApp\/([\w.]+)/;
+const readNative = () => Boolean(readCapacitor()?.isNativePlatform?.()) || NATIVE_UA.test(navigator.userAgent);
 const serverNative = () => false;
+
+function readUaVersion(): string {
+  return NATIVE_UA.exec(navigator.userAgent)?.[1] ?? '';
+}
 
 /**
  * 「我的」页里的客户端更新卡片。
@@ -87,14 +93,14 @@ export default function AppUpdateCard() {
   const [info, setInfo] = useState<AppVersionInfo | null>(null);
   const [status, setStatus] = useState<'idle' | 'checking' | 'latest' | 'available' | 'failed' | 'downloading'>('idle');
 
-  const check = useCallback(async (code: number) => {
+  const check = useCallback(async (code: number, versionName: string) => {
     setStatus('checking');
     try {
       const response = await fetch(versionManifestUrl(), { cache: 'no-store' });
       if (!response.ok) throw new Error(String(response.status));
       const parsed = parseVersionInfo(await response.json());
       setInfo(parsed);
-      setStatus(shouldUpdate(code, parsed) ? 'available' : 'latest');
+      setStatus(isUpToDate(code, versionName, parsed) ? 'latest' : 'available');
     } catch {
       setStatus('failed');
     }
@@ -109,9 +115,11 @@ export default function AppUpdateCard() {
       if (cancelled) return;
       const build = Number(value?.build ?? 0);
       const code = Number.isFinite(build) ? build : 0;
-      setCurrentVersion(value?.version ?? '');
+      const name = value?.version || readUaVersion();
+      setCurrentVersion(name);
       setCurrentCode(code);
-      if (code > 0) void check(code);
+      // 有 build 号按数字比；只有版本名（桥接没注入时的 UA 兜底）也能判断
+      if (code > 0 || name) void check(code, name);
     });
     return () => { cancelled = true; };
   }, [shellOn, native, check]);
@@ -161,8 +169,8 @@ export default function AppUpdateCard() {
         ) : (
           <button
             type="button"
-            onClick={() => void check(currentCode)}
-            disabled={status === 'checking' || currentCode <= 0}
+            onClick={() => void check(currentCode, currentVersion)}
+            disabled={status === 'checking' || (currentCode <= 0 && !currentVersion)}
             className="min-h-11 rounded-xl border border-white/15 bg-white/[0.04] px-4 text-sm font-medium text-white/80 disabled:opacity-60"
           >
             {status === 'checking' ? copy.checking : copy.check}

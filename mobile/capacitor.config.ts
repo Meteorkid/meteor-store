@@ -11,6 +11,9 @@ const config: CapacitorConfig = {
   appId: 'top.imagentx.meteorlearn',
   appName: 'Meteor 学习',
   webDir: 'www',
+  // 网页层用 UA 里的标记兜底识别「这是装在手机上的壳」：桥接万一没注入，
+  // 「我的 → 客户端更新」也不会整块消失。
+  appendUserAgent: 'MeteorLearnApp/1.0.1',
   server: {
     // 首屏直接落到学习工作台；未登录会被站点带到登录页，登录后回到 /study。
     url: 'https://www.imagentx.top/zh/study?shell=app',

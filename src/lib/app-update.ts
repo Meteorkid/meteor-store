@@ -63,3 +63,16 @@ export function formatSize(bytes?: number): string {
 export function versionManifestUrl(): string {
   return `${VERSION_JSON}?t=${Date.now()}`;
 }
+
+/**
+ * 是否已是最新。
+ *
+ * 本机 build 号拿得到就按数字比；拿不到时（桥接异常、旧壳）退化成版本名比较，
+ * 两边都拿不到就按「已是最新」处理——宁可少推一次，也不要每次打开都弹更新。
+ */
+export function isUpToDate(currentCode: number, currentVersionName: string, info: AppVersionInfo | null): boolean {
+  if (!info) return true;
+  if (Number.isInteger(currentCode) && currentCode > 0) return !shouldUpdate(currentCode, info);
+  if (currentVersionName) return info.versionName === currentVersionName;
+  return true;
+}
