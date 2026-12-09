@@ -8,14 +8,14 @@ import {
 
 describe('verified admissions content', () => {
   it('keeps verified programme and supervisor coverage explicit', () => {
-    expect(verifiedAdmissionsProgrammes).toHaveLength(136);
+    expect(verifiedAdmissionsProgrammes).toHaveLength(139);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(115);
-    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(21);
-    expect(verifiedAdmissionsSupervisors).toHaveLength(116);
+    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(24);
+    expect(verifiedAdmissionsSupervisors).toHaveLength(122);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(31);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd')).toHaveLength(85);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd')).toHaveLength(91);
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'hong-kong')).toHaveLength(34);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'uk')).toHaveLength(40);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'uk')).toHaveLength(46);
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'australia')).toHaveLength(18);
     expect(verifiedAdmissionsSupervisors.some(item => item.id === 'sit-meng-daniel-wang' && item.acceptingStatus === 'accepting')).toBe(true);
     expect(verifiedAdmissionsSupervisors.some(item => item.id === 'cambridge-mphil-acs-neil-lawrence' && item.programmeKey === 'p_uk_14qi6ab')).toBe(true);
@@ -166,6 +166,28 @@ describe('verified admissions content', () => {
     expect(kclPhd.requirements.english?.[1]?.minimum).toBe(92);
     expect(kclPhd.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(7);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_uk_1mofdtj')).toHaveLength(2);
+    const bristolPhd = verifiedAdmissionsProgrammes.find(item => item.key === 'p_uk_vgx8uf')!;
+    expect(bristolPhd.kind).toBe('phd');
+    expect(bristolPhd.university).toBe('University of Bristol');
+    expect(bristolPhd.programme).toBe('PhD Computer Science');
+    expect(bristolPhd.tuitionText).toContain('28,300');
+    expect(bristolPhd.requirements.english?.[0]?.minimum).toBe(6.5);
+    expect(bristolPhd.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(7);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_uk_vgx8uf')).toHaveLength(2);
+    const warwickPhd = verifiedAdmissionsProgrammes.find(item => item.key === 'p_uk_1qm2v98')!;
+    expect(warwickPhd.kind).toBe('phd');
+    expect(warwickPhd.programme).toBe('Computer Science MPhil/PhD');
+    expect(warwickPhd.studyMode).toContain('3–4 年');
+    expect(warwickPhd.tuitionText).toContain('34,765');
+    expect(warwickPhd.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(7);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_uk_1qm2v98')).toHaveLength(2);
+    const glasgowPhd = verifiedAdmissionsProgrammes.find(item => item.key === 'p_uk_3p4ruz')!;
+    expect(glasgowPhd.kind).toBe('phd');
+    expect(glasgowPhd.programme).toBe('Computing Science PhD');
+    expect(glasgowPhd.tuitionText).toContain('33,708');
+    expect(glasgowPhd.requirements.english?.[0]?.minimum).toBe(6.5);
+    expect(glasgowPhd.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(7);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_uk_3p4ruz')).toHaveLength(2);
     expect(new Set(verifiedAdmissionsSupervisors.map(item => item.university))).toEqual(new Set([
       '香港大学',
       '香港中文大学',
@@ -184,6 +206,9 @@ describe('verified admissions content', () => {
       'The University of Edinburgh',
       'The University of Manchester',
       "King's College London",
+      'University of Bristol',
+      'The University of Warwick',
+      'University of Glasgow',
       'The University of Melbourne',
       'UNSW Sydney',
       'The University of Sydney',

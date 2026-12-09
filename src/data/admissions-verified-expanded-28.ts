@@ -1,0 +1,221 @@
+import type { AdmissionsProgramme } from '@/lib/admissions/workspace-types';
+
+const VERIFIED_ON = '2026-12-09';
+
+/**
+ * 英国 CS PhD 第二批：Bristol、Warwick、Glasgow。
+ *
+ * 三校都只取 2027/28 官方课程页能逐条对上的内容。Warwick 2027 课程仍在
+ * 学校审批中，页面明确提示申请前要复查；Glasgow 的 UK 学费尚未公布，
+ * 只写国际生已公布金额，不拿 2026/27 数字冒充 2027/28。
+ */
+export const expandedAdmissionsProgrammes28: AdmissionsProgramme[] = [
+  {
+    key: 'p_uk_vgx8uf',
+    kind: 'phd',
+    region: 'uk',
+    university: 'University of Bristol',
+    programme: 'PhD Computer Science',
+    subject: '计算机科学',
+    studyType: 'research',
+    studyMode: '全日制最长 4 年（兼读最长 8 年）',
+    durationMonths: 48,
+    tuitionText:
+      '2027/28 国际 £28,300/年；英国 £5,343/年；兼读减半；学费每年 review，可能按最高 8% 上调',
+    currency: 'GBP',
+    requirements: {
+      minimumGpa: null,
+      gpaScale: null,
+      english: [
+        {
+          test: 'ielts',
+          minimum: 6.5,
+          note: 'Profile E：总分 6.5，各单项不低于 6.0',
+        },
+        {
+          test: 'toefl',
+          minimum: 88,
+          note: '2026-01-20 前考试：总分 88，阅读 20、听力 19、口语 22、写作 22',
+        },
+        {
+          test: 'toefl',
+          minimum: 4.5,
+          note: '2026-01-21 起新版分制：总分 4.5，各单项不低于 4.5',
+        },
+      ],
+      requiredBackground: [
+        '相关学科硕士达到 Merit（或国际同等学历）',
+        '没有硕士学位的申请者，若本科为一等荣誉学位，可按例外个案评估',
+        '需要提供能证明具备研究型学位学习能力的证据',
+      ],
+      prerequisites: [
+        '申请前联系潜在导师，讨论研究课题与可用项目',
+        '提交 Supervisor Suitability Form，确认导师愿意支持申请',
+        '研究提案应与导师研究方向一致，并说明研究问题、方法与可行性',
+      ],
+      manualHardRequirements: [
+        '相关学科硕士 Merit，或一等荣誉本科按例外个案评估',
+        '英语 Profile E：IELTS 6.5（单项 6.0）或 TOEFL 88（R20/L19/S22/W22）/新版 4.5（单项 4.5）',
+        '2027 年 9 月入学；国际生申请截止 2027-07-31，英国生 2027-08-16',
+        '申请前必须联系导师并提交 Supervisor Suitability Form',
+        '通过 Bristol 在线申请系统提交申请，材料按 2027 入学申请系统要求准备',
+        '2027/28 国际学费 £28,300/年，英国学费 £5,343/年，兼读减半',
+        '学费每年 review，长学制预算需考虑每年最高 8% 的上调',
+      ],
+      experience: '不要求工作经验；硕士研究项目、论文、研究提案与导师匹配度是主要评估证据。',
+      portfolio: '',
+      other: [
+        'PhD 全日制最长 4 年、兼读最长 8 年；2027 年 9 月起可入学',
+        'School of Computer Science 研究覆盖智能系统、数字媒体、计算基础、个人系统、体系结构与设计',
+        '2027 入学 Admissions Statement 在核对时仍标注“2026 版，2027 版秋季发布”，材料清单以申请系统为准',
+        '国际生若需 ATAS，应额外预留签证与审查时间',
+      ],
+      sourceUrl: 'https://www.bristol.ac.uk/study/postgraduate/research/computer-science/',
+      sourceNote:
+        '2026-12-09 核对 Bristol PhD Computer Science 2027 entry 官方课程页：全日制最长 4 年/兼读 8 年；硕士 Merit 或一等本科例外；Profile E 英语 IELTS 6.5（单项 6.0）、TOEFL 88（R20/L19/S22/W22）/新版 4.5（单项 4.5）；2027/28 国际学费 £28,300、英国 £5,343；国际生截止 2027-07-31、英国生 2027-08-16；需先联系导师并提交 Supervisor Suitability Form。',
+      verifiedOn: VERIFIED_ON,
+      isDemo: false,
+    },
+    officialUrl: 'https://www.bristol.ac.uk/study/postgraduate/research/computer-science/',
+    sourceNote:
+      '项目名、2027 入学要求、学费与截止来自 Bristol 官方课程页；英语分数来自 Bristol Profile E 官方页。',
+    verifiedOn: VERIFIED_ON,
+    isDemo: false,
+  },
+  {
+    key: 'p_uk_1qm2v98',
+    kind: 'phd',
+    region: 'uk',
+    university: 'The University of Warwick',
+    programme: 'Computer Science MPhil/PhD',
+    subject: '计算机科学',
+    studyType: 'research',
+    studyMode: '全日制 3–4 年（兼读最长 7 年）',
+    durationMonths: 36,
+    tuitionText:
+      '2027/28 国际 Band 2 £34,765/年；英国 £5,395/年（UKRI 估算）；兼读为全日制 60%',
+    currency: 'GBP',
+    requirements: {
+      minimumGpa: null,
+      gpaScale: null,
+      english: [
+        {
+          test: 'ielts',
+          minimum: 6.5,
+          note: 'Band A：总分 6.5，各单项不低于 6.0',
+        },
+      ],
+      requiredBackground: [
+        '英国 2:1 荣誉学位（或国际同等学历）',
+        '相关学科硕士优先，但不是硬性要求',
+      ],
+      prerequisites: [
+        '申请前确定并联系潜在导师；没有导师接收通常不会被录取',
+        '提交与导师研究方向一致的研究提案',
+        '提交两位学术推荐人的邮箱，由学校联系推荐人',
+      ],
+      manualHardRequirements: [
+        '2:1 荣誉学位（或国际同等学历），相关硕士优先',
+        '英语 Band A：IELTS 6.5（单项 6.0）',
+        '2027-10-04 开学；需要英国签证的申请者截止 2027-08-02',
+        '必须先找到愿意接收的学术导师，没有导师通常不能录取',
+        '提交研究提案，并先发给潜在导师确认方向',
+        '提交两位学术推荐人信息',
+        '2027/28 国际 Band 2 学费 £34,765/年，英国 £5,395/年（估算）',
+      ],
+      experience: '不强制工作经验；研究提案、本科/硕士成绩和导师匹配度是主要评估依据。',
+      portfolio: '',
+      other: [
+        'MPhil/PhD 全日制 3–4 年、兼读最长 7 年；2027-10-04 开学',
+        'Warwick 2027 课程页明确提示“2027 entry 仍在学校审批中”，申请前必须复查最新页面',
+        'Computer Science 属于国际生 Band 2；英国学费为 UKRI 费率估算，最终以 offer 为准',
+        '逾期申请仍可能被接收，但学校不保证来得及完成签证与 CAS',
+      ],
+      sourceUrl: 'https://warwick.ac.uk/study/postgraduate/courses/phd-computer-science/',
+      sourceNote:
+        '2026-12-09 核对 Warwick Computer Science MPhil/PhD 2027 entry 官方课程页：全日制 3–4 年/兼读最长 7 年；2027-10-04 开学；2:1 学位、相关硕士优先；IELTS 6.5（单项 6.0）；两位学术推荐人；必须先联系导师并提交研究提案；需要签证者截止 2027-08-02。学费来自 Warwick PGR 2027/28 fee table：CS 为 Band 2，国际 £34,765、英国 £5,395（估算）。',
+      verifiedOn: VERIFIED_ON,
+      isDemo: false,
+    },
+    officialUrl: 'https://warwick.ac.uk/study/postgraduate/courses/phd-computer-science/',
+    sourceNote:
+      '项目名、学制、入学要求与截止来自 Warwick 官方 2027 entry 课程页；学费来自 Warwick PGR fee table 2027/28。',
+    verifiedOn: VERIFIED_ON,
+    isDemo: false,
+  },
+  {
+    key: 'p_uk_3p4ruz',
+    kind: 'phd',
+    region: 'uk',
+    university: 'University of Glasgow',
+    programme: 'Computing Science PhD',
+    subject: '计算机科学',
+    studyType: 'research',
+    studyMode: '全日制 3–4 年（兼读 6–8 年）',
+    durationMonths: 36,
+    tuitionText: '2027/28 International & EU £33,708/年；UK 待公布；兼读为全日制一半',
+    currency: 'GBP',
+    requirements: {
+      minimumGpa: null,
+      gpaScale: null,
+      english: [
+        {
+          test: 'ielts',
+          minimum: 6.5,
+          note: '总分 6.5，各单项不低于 6.0；接受 IELTS One Skill Retake',
+        },
+        {
+          test: 'toefl',
+          minimum: 90,
+          note: '2026-01-20 前考试：总分 90，阅读 20、听力 19、口语 19、写作 21',
+        },
+        {
+          test: 'toefl',
+          minimum: 92,
+          note: '2026-01-21 起新版分制：总分 92，各单项不低于 4.5',
+        },
+        {
+          test: 'pte',
+          minimum: 65,
+          note: 'PTE Academic：总分 65，阅读/听力/写作不低于 60，口语不低于 65',
+        },
+      ],
+      requiredBackground: [
+        '通常要求英国 2:1 荣誉学位（或国际同等学历）',
+        '计算机科学或相关学科背景；硕士学历可作为加分项',
+      ],
+      prerequisites: [
+        '申请前必须联系 School of Computing Science 的潜在导师，并获得学术支持',
+        '提交研究提案，按学院模板说明研究问题、背景、方法与计划',
+        '提交两位推荐人（至少一位学术推荐人）',
+      ],
+      manualHardRequirements: [
+        '通常要求 2:1 荣誉学位（或国际同等学历）',
+        '英语 IELTS 6.5（单项 6.0）或 TOEFL 90（R20/L19/S19/W21）/新版 92（单项 4.5）',
+        '2027 年 10 月或之后入学；学生资助轮截止 2027-01-31',
+        '申请前必须联系潜在导师，未获学院学术支持的申请很难成功',
+        '提交成绩单、学位证、CV、研究提案和两位推荐人',
+        '2027/28 国际生学费 £33,708/年；英国学费待公布',
+        '普通入学可随时申请；申请资助者必须在 2027-01-31 前提交',
+      ],
+      experience: '不要求工作经验；研究提案、学术成绩与导师支持是主要评估证据。',
+      portfolio: '',
+      other: [
+        'PhD 全日制 3–4 年、兼读 6–8 年；MSc (Research) 与 MPhil 为不同项目，本条只录 PhD',
+        'School of Computing Science 研究分为 FATA、GIST、IDA、GLASS 等方向',
+        '2027/28 国际生学费 £33,708；英国学费页面标注“待确认”',
+        '学校为 2027 年 10 月入学的学生提供多项 studentship，申请截止 2027-01-31',
+      ],
+      sourceUrl: 'https://www.gla.ac.uk/postgraduate/research/computing/',
+      sourceNote:
+        '2026-12-09 核对 Glasgow Computing Science PhD 官方页：全日制 3–4 年/兼读 6–8 年；通常 2:1 学位；IELTS 6.5（单项 6.0）、TOEFL 90（R20/L19/S19/W21）/新版 92（单项 4.5）、PTE 65；需成绩单、学位证、CV、研究提案、两位推荐人，且必须先联系导师；2027/28 国际学费 £33,708。资助轮 2027-01-31 来自 School of Computing Science studentship 官方页。',
+      verifiedOn: VERIFIED_ON,
+      isDemo: false,
+    },
+    officialUrl: 'https://www.gla.ac.uk/postgraduate/research/computing/',
+    sourceNote:
+      '项目名、学制、入学要求、英语与学费来自 Glasgow 官方 Computing Science 研究学位页；资助轮截止来自 School of Computing Science studentship 页。',
+    verifiedOn: VERIFIED_ON,
+    isDemo: false,
+  },
+];
