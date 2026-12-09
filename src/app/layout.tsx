@@ -15,6 +15,9 @@ import type { Viewport } from 'next';
 export const viewport: Viewport = {
   colorScheme: 'dark',
   themeColor: '#000000',
+  // 安卓 WebView 里键盘弹出时默认只缩「视觉视口」，fixed 底栏会被键盘顶上来盖住输入框；
+  // 声明 resizes-content 让布局视口一起缩，底栏跟着键盘走。
+  interactiveWidget: 'resizes-content',
 };
 
 /**

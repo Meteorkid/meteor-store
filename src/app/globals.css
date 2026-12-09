@@ -1879,7 +1879,76 @@ html[data-app-shell="on"] [class*="blur-["] {
   display: none !important;
 }
 
-/* ── 6. 浮层 ──────────────────────────────────────────────────────────── */
+/* ── 6. 交互：按手机的方式响应手指 ─────────────────────────────────────
+ * 三件事：安卓的点击灰块和 300ms 双击等待都要去掉、按下要有反馈、
+ * 横向滑动的胶囊行不能被浏览器的「返回上一页」手势抢走。 */
+html[data-app-shell="on"] {
+  /* 安卓 WebView 会对「看起来太窄」的正文做字号放大（font boosting），
+   * 同一页里字号忽大忽小；关掉它，字号只听我们自己的 */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+html[data-app-shell="on"] body {
+  -webkit-tap-highlight-color: transparent;
+}
+html[data-app-shell="on"] :where(a, button, [role="button"], summary, input, select, textarea) {
+  /* 去掉 300ms 双击缩放等待，点下去立刻响应 */
+  touch-action: manipulation;
+}
+html[data-app-shell="on"] :where([data-app-tabbar], [data-study-subnav]) {
+  -webkit-user-select: none;
+  user-select: none;
+}
+html[data-app-shell="on"] main :where(a, button, [role="button"], summary):active {
+  opacity: 0.72;
+}
+html[data-app-shell="on"] [data-app-tabbar] a:active {
+  opacity: 0.6;
+}
+html[data-app-shell="on"] [data-app-tabbar] a {
+  transition: opacity 120ms ease;
+}
+html[data-app-shell="on"] :where(.overflow-x-auto) {
+  -webkit-overflow-scrolling: touch;
+  /* 横滑胶囊行滑到头别触发系统返回手势 */
+  overscroll-behavior-x: contain;
+}
+
+/* 输入框聚焦时别被吸顶的子导航挡住 */
+html[data-app-shell="on"] main :where(input, textarea, select) {
+  scroll-margin-top: 96px;
+}
+
+/* 页面切换给一点点淡入：两个页面之间硬切在手机上像刷新了一次 */
+@keyframes app-page-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+html[data-app-shell="on"] main {
+  animation: app-page-in 160ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-app-shell="on"] main {
+    animation: none;
+  }
+}
+
+/* ── 7. 学习区子导航吸顶 ───────────────────────────────────────────────
+ * 手机上滚到中段还想换栏目时，让这条胶囊贴在状态栏下面，
+ * 不然每次都要滑回顶部。底色用页面底色，避免下面的卡片从胶囊缝里透出来。 */
+html[data-app-shell="on"] [data-study-subnav] {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  margin-left: -16px;
+  margin-right: -16px;
+  padding-left: 16px;
+  padding-right: 16px;
+  padding-bottom: 6px;
+  background: var(--background);
+}
+
+/* ── 8. 浮层 ──────────────────────────────────────────────────────────── */
 /* 专注模式那颗胶囊在桌面是「读长文时收起页面装饰」的开关，壳里页头页脚本来就没了，
  * 它会一直浮在卡片上挡住链接（申请页就压住了「专业目录」），所以壳里直接不显示。 */
 html[data-app-shell="on"] .learning-focus-control {
