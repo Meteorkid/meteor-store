@@ -6,7 +6,8 @@ import { saveMastersRound } from '@/lib/masters/service';
  *
  * `mastersSeeds` 默认是待审草稿；这里只把已核验的增量批次按已发布写入，
  * 不改动历史种子。重复执行时已存在的 id 会返回 null，不会覆盖人工修改。
- * 新增已核验种子必须登记到 NEW_SEED_IDS，否则只会留在草稿表。
+ * 新增已核验种子必须登记到 NEW_SEED_IDS，否则只会留在草稿表；
+ * 已存在的草稿不会因登记而自动发布，需先走发布流程再执行本脚本。
  */
 const NEW_SEED_IDS = new Set([
   'oxford-advanced-cs-2027-final',
@@ -28,6 +29,15 @@ const NEW_SEED_IDS = new Set([
   'lingnan-mscds-2027',
   'eduhk-mscaite-2027-nonlocal',
   'eduhk-mscads-2027-nonlocal',
+  'anu-mcomp-2027-semester-1',
+  'anu-mcomp-2027-semester-2',
+  'unsw-mdsd-2027-term-1',
+  'unsw-mdsd-2027-term-2',
+  'unsw-mdsd-2027-term-3',
+  'sydney-msccs-2027-semester-1',
+  'sydney-msccs-2027-semester-2',
+  'sydney-mscds-2027-semester-1',
+  'sydney-mscds-2027-semester-2',
   'hku-mscba-2027-round-2',
   'hkust-mscba-2027-full-time',
   'hkust-mscit-2027-round-1',

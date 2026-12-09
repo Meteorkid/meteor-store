@@ -17,7 +17,7 @@ describe('硕士申请首批官方来源', () => {
   });
 
   it('仅使用已经核实的高校官方项目页面', () => {
-    const hosts = new Set(['master.cds.hku.hk', 'mdasc.cds.hku.hk', 'mimt.hkust.edu.hk', 'fof.cityu.edu.mo', 'www.comp.nus.edu.sg', 'www.math.nus.edu.sg', 'www.ln.edu.hk', 'www.eduhk.hk', 'www.ox.ac.uk', 'www.postgraduate.study.cam.ac.uk', 'www.imperial.ac.uk', 'grs.um.edu.mo', 'study.uq.edu.au', 'portal.hku.hk', 'prog-crs.hkust.edu.hk', 'www.cb.cityu.edu.hk', 'www.polyu.edu.hk', 'msc.cse.cuhk.edu.hk', 'www.cityu.edu.hk', 'ar.hkbu.edu.hk', 'www.unsw.edu.au', 'study.anu.edu.au', 'www.uwa.edu.au', 'computing.smu.edu.sg', 'sgs.must.edu.mo', 'www.suss.edu.sg', 'ado.cityu.edu.mo', 'www.mpu.edu.mo', 'www.usj.edu.mo', 'www.singaporetech.edu.sg', 'seng.hkust.edu.hk', 'www.utm.edu.mo']);
+    const hosts = new Set(['master.cds.hku.hk', 'mdasc.cds.hku.hk', 'mimt.hkust.edu.hk', 'fof.cityu.edu.mo', 'www.comp.nus.edu.sg', 'www.math.nus.edu.sg', 'www.ln.edu.hk', 'www.eduhk.hk', 'www.ox.ac.uk', 'www.postgraduate.study.cam.ac.uk', 'www.imperial.ac.uk', 'grs.um.edu.mo', 'study.uq.edu.au', 'portal.hku.hk', 'prog-crs.hkust.edu.hk', 'www.cb.cityu.edu.hk', 'www.polyu.edu.hk', 'msc.cse.cuhk.edu.hk', 'www.cityu.edu.hk', 'ar.hkbu.edu.hk', 'www.unsw.edu.au', 'www.sydney.edu.au', 'study.anu.edu.au', 'www.uwa.edu.au', 'computing.smu.edu.sg', 'sgs.must.edu.mo', 'www.suss.edu.sg', 'ado.cityu.edu.mo', 'www.mpu.edu.mo', 'www.usj.edu.mo', 'www.singaporetech.edu.sg', 'seng.hkust.edu.hk', 'www.utm.edu.mo']);
     expect(mastersSeeds.every((round) => hosts.has(new URL(round.details.officialUrl).hostname))).toBe(true);
   });
 
@@ -163,5 +163,29 @@ describe('硕士申请首批官方来源', () => {
     }
     expect(lingnan.details.deadlineAt).toBeNull();
     expect(lingnan.details.deadlineTimeZone).toBeNull();
+  });
+
+  it('澳洲 2027 国际生日期按 offshore 记录，不混入 onshore', () => {
+    const anu = mastersSeeds.filter((round) => round.id?.startsWith('anu-mcomp-2027-'));
+    expect(anu.map((round) => [round.id, round.details.deadlineOn])).toEqual([
+      ['anu-mcomp-2027-semester-1', '2026-12-15'],
+      ['anu-mcomp-2027-semester-2', '2027-05-15'],
+    ]);
+
+    const unsw = mastersSeeds.filter((round) => round.id?.startsWith('unsw-mdsd-2027-'));
+    expect(unsw.map((round) => round.details.deadlineOn)).toEqual(['2026-11-15', '2027-02-25', '2027-06-10']);
+    for (const round of unsw) {
+      expect(round.details.applicantGroup).toContain('offshore');
+      expect(round.details.sourceNote).toContain('onshore');
+    }
+
+    const sydney = mastersSeeds.filter((round) => round.id?.startsWith('sydney-msc'));
+    expect(sydney).toHaveLength(4);
+    for (const round of sydney) {
+      expect(round.details.mayCloseEarly).toBe(true);
+      expect(round.details.deadlineAt).toBeNull();
+      expect(round.details.deadlineTimeZone).toBeNull();
+    }
+    expect(sydney.filter((round) => round.id?.includes('semester-2')).every((round) => round.details.deadlineOn === '2027-05-29')).toBe(true);
   });
 });
