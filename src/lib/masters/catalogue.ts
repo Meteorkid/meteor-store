@@ -69,7 +69,7 @@ const SCHOOL_PRIORITY: Record<string, string[]> = {
   macau: ['澳门大学', '澳门科技大学', '澳门城市大学', '澳门理工大学', '澳门旅游大学', '澳门圣若瑟大学', '镜湖护理学院', '澳门管理学院'],
   singapore: ['新加坡国立大学', '南洋理工大学', '新加坡管理大学', '新加坡科技设计大学', '新加坡理工大学', '新加坡社科大学', '拉萨尔艺术学院', '南洋艺术学院'],
   uk: ['University of Oxford', 'University of Cambridge', 'Imperial College London', 'University College London', 'London School of Economics and Political Science', 'The University of Edinburgh', 'The University of Manchester', "King's College London"],
-  australia: ['The University of Melbourne', 'The University of Sydney', 'UNSW Sydney', 'The Australian National University', 'Monash University', 'The University of Queensland', 'The University of Adelaide', 'The University of Western Australia'],
+  australia: ['The University of Melbourne', 'The University of Sydney', 'UNSW Sydney', 'The Australian National University', 'Monash University', 'The University of Queensland', 'Adelaide University', 'The University of Western Australia'],
 };
 
 function schoolRank(region: MastersRegion, university: string): number {

@@ -144,7 +144,7 @@ const researchCatalogue: MastersCatalogueEntry[] = [
   ...researchSchool('australia', 'The University of Queensland', 'The University of Queensland', 'https://study.uq.edu.au/study-options/programs?level=postgraduate', AUSTRALIA_INTAKE, [
     ['Master of Philosophy (MPhil)', '研究型硕士（自选方向）', '全日制 1.5–2 年', 'research'],
   ]),
-  ...researchSchool('australia', 'The University of Adelaide', 'The University of Adelaide', 'https://www.adelaide.edu.au/study/postgraduate', AUSTRALIA_INTAKE, [
+  ...researchSchool('australia', 'Adelaide University', 'Adelaide University', 'https://adelaide.edu.au/study/degrees/', AUSTRALIA_INTAKE, [
     ['Master of Philosophy (MPhil)', '研究型硕士（自选方向）', '全日制 1.5–2 年', 'research'],
   ]),
   ...researchSchool('australia', 'The University of Western Australia', 'The University of Western Australia', 'https://www.uwa.edu.au/study/postgraduate', AUSTRALIA_INTAKE, [
@@ -591,7 +591,7 @@ export const mastersCatalogue: readonly MastersCatalogueEntry[] = [
     ['Master of Public Health', '公共卫生'],
     ['Master of Architecture', '建筑学'],
   ]),
-  ...school('australia', 'The University of Adelaide', 'The University of Adelaide', 'https://www.adelaide.edu.au/study/postgraduate', AUSTRALIA_INTAKE, '全日制 1.5–2 年', [
+  ...school('australia', 'Adelaide University', 'Adelaide University', 'https://adelaide.edu.au/study/degrees/', AUSTRALIA_INTAKE, '全日制 1.5–2 年', [
     ['Master of Computer Science', '计算机科学'],
     ['Master of Data Science', '数据科学'],
     ['Master of Business Administration', '工商管理'],

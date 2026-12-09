@@ -183,7 +183,7 @@ export const researchAdmissionsSupervisors4: AdmissionsSupervisor[] = [
   phdSupervisor({
     id: 'adelaide-cs-anton-van-den-hengel',
     region: 'australia',
-    university: 'The University of Adelaide',
+    university: 'Adelaide University',
     programmeKey: null,
     name: 'Anton van den Hengel',
     title: 'Professor of Machine Learning',
@@ -191,7 +191,7 @@ export const researchAdmissionsSupervisors4: AdmissionsSupervisor[] = [
     recentWork: 'Adelaide AIML 首席科学家，研究视觉-语言、图像建模、语义重建与增强推理。',
     acceptingStatus: 'unknown',
     officialUrl: 'https://researchers.adelaide.edu.au/profile/anton.vandenhengel',
-    contactNote: '博士申请走 Adelaide Australian Institute for Machine Learning / School of Computer Science；个人页未列名额，需邮件确认。',
+    contactNote: '博士申请走 Adelaide University 的 Australian Institute for Machine Learning / School of Computer Science；个人页未列名额，需邮件确认。',
   }),
   phdSupervisor({
     id: 'uts-ai-jie-lu',

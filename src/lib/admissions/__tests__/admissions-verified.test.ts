@@ -346,7 +346,6 @@ describe('verified admissions content', () => {
       'Monash University',
       'Australian National University',
       'The University of Western Australia',
-      'The University of Adelaide',
       'Adelaide University',
       'University of Technology Sydney',
       'National University of Singapore',
