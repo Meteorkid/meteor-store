@@ -2169,3 +2169,11 @@ html[data-app-shell="on"] [data-region-header] {
     transition: none;
   }
 }
+
+/* 彩蛋 toast（深夜问候、滚动到底奖励）在壳里让开底栏：
+ * 它默认 bottom:24px，会正好压在 Tab 和最后一张卡片上。 */
+html[data-app-shell="on"] [data-app-toast] {
+  bottom: calc(env(safe-area-inset-bottom) + 4.5rem) !important;
+  max-width: min(86vw, 340px) !important;
+  font-size: 13px !important;
+}

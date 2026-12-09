@@ -10,6 +10,8 @@ import { createKonamiMatcher, createWordMatcher, isLateNight, useReducedMotion }
 export function showToast(message: string, duration = 4200) {
   const el = document.createElement('div');
   el.setAttribute('role', 'status');
+  // 壳里要靠这个属性把 toast 抬到底栏之上（见 globals.css 的手机外壳一节）
+  el.setAttribute('data-app-toast', '');
   el.textContent = message;
   el.style.cssText = [
     'position:fixed', 'bottom:24px', 'left:50%', 'transform:translateX(-50%) translateY(16px)',
