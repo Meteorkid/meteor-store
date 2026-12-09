@@ -1,0 +1,29 @@
+import { describe, expect, it } from 'vitest';
+import { standardChineseProgrammeName } from '@/data/masters-programme-names';
+
+describe('standardChineseProgrammeName', () => {
+  it('keeps taught masters names distinct', () => {
+    expect(standardChineseProgrammeName('MSc Computer Science', '计算机科学')).toBe('计算机科学理学硕士');
+    expect(standardChineseProgrammeName('MSc in Advanced Computer Science', '高级计算机科学')).toBe(
+      '高级计算机科学理学硕士',
+    );
+  });
+
+  it('translates research degrees by their real level, not as a masters', () => {
+    expect(standardChineseProgrammeName('Computer Science PhD', '计算机科学')).toBe('计算机科学博士');
+    expect(standardChineseProgrammeName('PhD Computer Science', '计算机科学')).toBe('计算机科学博士');
+    expect(standardChineseProgrammeName('Computer Science MPhil/PhD', '计算机科学')).toBe(
+      '计算机科学哲学硕士/博士（MPhil/PhD）',
+    );
+    expect(standardChineseProgrammeName('MPhil/PhD Computer Science', '计算机科学')).toBe(
+      '计算机科学哲学硕士/博士（MPhil/PhD）',
+    );
+    expect(standardChineseProgrammeName('Computer Science Research MPhil/PhD', '计算机科学')).toBe(
+      '计算机科学研究哲学硕士/博士（MPhil/PhD）',
+    );
+    expect(standardChineseProgrammeName('Computer Science by Research MSc', '计算机科学')).toBe(
+      '计算机科学研究硕士（MSc by Research）',
+    );
+    expect(standardChineseProgrammeName('Computing Science PhD', '计算科学')).not.toContain('硕士');
+  });
+});

@@ -8,14 +8,14 @@ import {
 
 describe('verified admissions content', () => {
   it('keeps verified programme and supervisor coverage explicit', () => {
-    expect(verifiedAdmissionsProgrammes).toHaveLength(147);
-    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(115);
-    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(32);
-    expect(verifiedAdmissionsSupervisors).toHaveLength(139);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(31);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd')).toHaveLength(108);
+    expect(verifiedAdmissionsProgrammes).toHaveLength(149);
+    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(116);
+    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(33);
+    expect(verifiedAdmissionsSupervisors).toHaveLength(142);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(33);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd')).toHaveLength(109);
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'hong-kong')).toHaveLength(34);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'uk')).toHaveLength(63);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'uk')).toHaveLength(66);
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'australia')).toHaveLength(18);
     expect(verifiedAdmissionsSupervisors.some(item => item.id === 'sit-meng-daniel-wang' && item.acceptingStatus === 'accepting')).toBe(true);
     expect(verifiedAdmissionsSupervisors.some(item => item.id === 'cambridge-mphil-acs-neil-lawrence' && item.programmeKey === 'p_uk_14qi6ab')).toBe(true);
@@ -245,6 +245,26 @@ describe('verified admissions content', () => {
     expect(liverpoolPhd.requirements.english?.[0]?.minimum).toBe(6.5);
     expect(liverpoolPhd.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(6);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_uk_18rrz92')).toHaveLength(2);
+    const leedsPhd = verifiedAdmissionsProgrammes.find(item => item.key === 'p_uk_1uas2u7')!;
+    expect(leedsPhd.kind).toBe('phd');
+    expect(leedsPhd.university).toBe('University of Leeds');
+    expect(leedsPhd.programme).toBe('PhD Computer Science');
+    expect(leedsPhd.studyMode).toContain('全日制 3 年');
+    expect(leedsPhd.tuitionText).toContain('33,000');
+    expect(leedsPhd.tuitionText).toContain('待公布');
+    expect(leedsPhd.requirements.english?.[0]?.minimum).toBe(6.5);
+    expect(leedsPhd.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(6);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_uk_1uas2u7')).toHaveLength(1);
+    const qmulResearchMsc = verifiedAdmissionsProgrammes.find(item => item.key === 'p_uk_1jv5svy')!;
+    expect(qmulResearchMsc.kind).toBe('masters');
+    expect(qmulResearchMsc.university).toBe('Queen Mary University of London');
+    expect(qmulResearchMsc.programme).toBe('Computer Science by Research MSc');
+    expect(qmulResearchMsc.studyType).toBe('research');
+    expect(qmulResearchMsc.studyMode).toContain('全日制 1 年');
+    expect(qmulResearchMsc.tuitionText).toContain('33,150');
+    expect(qmulResearchMsc.requirements.english?.[0]?.minimum).toBe(6.5);
+    expect(qmulResearchMsc.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(6);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters' && item.programmeKey === 'p_uk_1jv5svy')).toHaveLength(2);
     expect(new Set(verifiedAdmissionsSupervisors.map(item => item.university))).toEqual(new Set([
       '香港大学',
       '香港中文大学',
@@ -274,6 +294,8 @@ describe('verified admissions content', () => {
       'University of York',
       'University of Exeter',
       'University of Liverpool',
+      'University of Leeds',
+      'Queen Mary University of London',
       'The University of Melbourne',
       'UNSW Sydney',
       'The University of Sydney',

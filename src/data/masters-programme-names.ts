@@ -29,6 +29,7 @@ const EXACT: Record<string, string> = {
   'Master of Public Health': '公共卫生硕士（MPH）',
   'Master of Public Policy': '公共政策硕士',
   'Master of Computer Science': '计算机科学硕士',
+  'MPhil/PhD Computer Science': '计算机科学哲学硕士/博士（MPhil/PhD）',
   'Master of Computing': '计算硕士',
   'Master of Computing (Advanced)': '高级计算硕士',
   'Master of Information Technology': '信息技术硕士',
@@ -148,6 +149,19 @@ export function standardChineseProgrammeName(programme: string, subject: string)
   const trimmed = programme.trim();
   const exact = EXACT[trimmed];
   if (exact) return exact;
+
+  // 研究型学位常把学位后缀写在项目名末尾（如 Computer Science PhD）。
+  // 必须在通用回退之前识别，否则会被误标成“硕士”。
+  if (/\bMPhil\/PhD$/i.test(trimmed)) {
+    const isResearch = /\bResearch\s+MPhil\/PhD$/i.test(trimmed);
+    return `${subject}${isResearch ? '研究' : ''}哲学硕士/博士（MPhil/PhD）`;
+  }
+  if (/\bPhD$/i.test(trimmed) && !/^PhD\b/i.test(trimmed)) {
+    return `${subject}博士`;
+  }
+  if (/\bby\s+Research\s+MSc$/i.test(trimmed)) {
+    return `${subject}研究硕士（MSc by Research）`;
+  }
 
   // 带方向的项目名：先翻译括号前的基础学位，再翻译括号里的方向。
   const parenthetical = trimmed.match(/^(.*?)（([^）]+)）$/);
