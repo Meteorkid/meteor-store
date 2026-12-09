@@ -1,7 +1,7 @@
 import { ukCsPhdRounds7 } from '@/data/uk-cs-phd-rounds-7';
 import { listAdminPhdRounds, savePhdRound } from '@/lib/phd/service';
 
-/** 发布 Leeds 计算机博士、QMUL 计算机科学研究硕士的 2027/28 节点。 */
+/** 发布 Leeds 计算机博士的 2027/28 节点。 */
 async function main() {
   const existing = new Map((await listAdminPhdRounds(2027)).map(round => [round.id, round]));
   let published = 0;
@@ -17,7 +17,7 @@ async function main() {
       console.log(`skipped ${round.id} (not writable)`);
     }
   }
-  console.log(`UK CS PhD rounds 7: ${published} published, ${updated} updated`);
+  console.log(`Leeds CS PhD round 7: ${published} published, ${updated} updated`);
 }
 
 main().catch((error) => {
