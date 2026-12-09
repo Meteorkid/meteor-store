@@ -60,6 +60,7 @@ const NEW_SEED_IDS = new Set([
   'cityu-mphil-cs-2027-rolling',
   'hkbu-mphil-cs-2027-main',
   'hkbu-mphil-cs-2027-clearing',
+  'hkust-mphil-cse-2027-nonlocal',
   'hku-mscba-2027-round-2',
   'hkust-mscba-2027-full-time',
   'hkust-mscit-2027-round-1',

@@ -371,6 +371,16 @@ export const mastersSeeds: MastersRoundInput[] = [
     officialUrl: 'https://gs.hkbu.edu.hk/admission/research-postgraduate-programmes/application/admission-timeline',
     sourceNote: '浸大研究生院 2027/28 RPg Admission Timeline：第一轮 2026-12-01、第二轮 2027-04-15；名额有限，建议尽早申请。计算机系页面把具体截止日期交由研究生院公布，未另设项目日期。官方只给日期，未补时刻或时区。',
   }, '2026-12-10'),
+  seed('hkust-mphil-cse-2027-nonlocal', 'hong-kong', {
+    ...base, university: '香港科技大学', programme: 'MPhil in Computer Science',
+    subject: '计算机科学', studyType: 'research', studyMode: '全日制 2 年', intakeLabel: '2027/28 秋季（2027 年 9 月）',
+    applicantGroup: '2027/28 秋季非本地申请者（含内地学生）；本地申请者截止不同，未混入本条', roundName: '非本地申请者截止',
+    opensOn: '2026-09-01', openingState: 'open', openingNote: '科大研究生院 2027/28 秋季申请于 2026-09-01 开放，项目滚动审理。',
+    deadlineOn: '2027-06-01', deadlineAt: '2027-06-01T23:59:00+08:00', deadlineTimeZone: 'Asia/Hong_Kong',
+    deadlineText: '2027-06-01 23:59 香港时间（非本地申请者）', rolling: true, mayCloseEarly: true,
+    officialUrl: 'https://prog-crs.hkust.edu.hk/pgprog/2027-28/mphil-phd-cse',
+    sourceNote: '科大 2027/28 CSE MPhil/PhD 项目页：官方 award title 为 Master of Philosophy in Computer Science and Engineering（MPhil(CSE)），本目录沿用短名 MPhil in Computer Science 以保持既有 programmeKey 与已保存条目兼容。2027/28 Fall 非本地全日制/兼读制截止 2027-06-01 23:59 HKT；本地申请者截止 2027-07-15，本条不混用。研究生院时间线确认 2026-09-01 开放申请；项目滚动审理、额满即止。',
+  }, '2026-12-10'),
   seed('cityu-msccs-2027-main', 'hong-kong', {
     ...base, university: '香港城市大学', programme: 'MSc in Computer Science',
     subject: '计算机科学', studyMode: 'Combined（全日制/兼读制）', intakeLabel: '2027/28 秋季（2027 年 9 月）',

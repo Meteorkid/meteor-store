@@ -248,5 +248,12 @@ describe('硕士申请首批官方来源', () => {
 
     const hkbu = mastersSeeds.filter((round) => round.id?.startsWith('hkbu-mphil-cs-2027-'));
     expect(hkbu.map((round) => round.details.deadlineOn)).toEqual(['2026-12-01', '2027-04-15']);
+
+    const hkust = mastersSeeds.filter((round) => round.id === 'hkust-mphil-cse-2027-nonlocal');
+    expect(hkust).toHaveLength(1);
+    expect(hkust[0].details.deadlineOn).toBe('2027-06-01');
+    expect(hkust[0].details.deadlineAt).toBe('2027-06-01T23:59:00+08:00');
+    expect(hkust[0].details.applicantGroup).toContain('非本地');
+    expect(hkust[0].details.officialUrl).toContain('2027-28');
   });
 });

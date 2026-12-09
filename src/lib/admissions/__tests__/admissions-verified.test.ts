@@ -360,7 +360,7 @@ describe('verified admissions content', () => {
     for (const row of verifiedAdmissionsProgrammes) {
       const parsed = AdmissionsProgrammeSchema.parse(row);
       expect(parsed.key).toBe(programmeKeyFor(parsed.region, parsed.university, parsed.programme, parsed.studyType));
-      expect(['2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09']).toContain(parsed.verifiedOn);
+      expect(['2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10']).toContain(parsed.verifiedOn);
       expect(parsed.isDemo).toBe(false);
       expect(parsed.requirements.isDemo).toBe(false);
       expect(parsed.requirements.sourceUrl.startsWith('https://')).toBe(true);
@@ -376,7 +376,7 @@ describe('verified admissions content', () => {
       const parsed = AdmissionsSupervisorSchema.parse(row);
       expect(parsed.isDemo).toBe(false);
       expect(parsed.status).toBe('published');
-      expect(['2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09']).toContain(parsed.verifiedOn);
+      expect(['2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10']).toContain(parsed.verifiedOn);
       expect(parsed.officialUrl.startsWith('https://')).toBe(true);
       expect(parsed.programmeKey === null || programmeKeys.has(parsed.programmeKey)).toBe(true);
       expect(parsed.contactNote.length).toBeGreaterThan(8);
