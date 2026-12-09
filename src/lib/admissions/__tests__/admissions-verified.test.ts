@@ -8,14 +8,14 @@ import {
 
 describe('verified admissions content', () => {
   it('keeps verified programme and supervisor coverage explicit', () => {
-    expect(verifiedAdmissionsProgrammes).toHaveLength(139);
+    expect(verifiedAdmissionsProgrammes).toHaveLength(141);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(115);
-    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(24);
-    expect(verifiedAdmissionsSupervisors).toHaveLength(122);
+    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(26);
+    expect(verifiedAdmissionsSupervisors).toHaveLength(126);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(31);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd')).toHaveLength(91);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd')).toHaveLength(95);
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'hong-kong')).toHaveLength(34);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'uk')).toHaveLength(46);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'uk')).toHaveLength(50);
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'australia')).toHaveLength(18);
     expect(verifiedAdmissionsSupervisors.some(item => item.id === 'sit-meng-daniel-wang' && item.acceptingStatus === 'accepting')).toBe(true);
     expect(verifiedAdmissionsSupervisors.some(item => item.id === 'cambridge-mphil-acs-neil-lawrence' && item.programmeKey === 'p_uk_14qi6ab')).toBe(true);
@@ -188,6 +188,21 @@ describe('verified admissions content', () => {
     expect(glasgowPhd.requirements.english?.[0]?.minimum).toBe(6.5);
     expect(glasgowPhd.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(7);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_uk_3p4ruz')).toHaveLength(2);
+    const nottinghamPhd = verifiedAdmissionsProgrammes.find(item => item.key === 'p_uk_403fl')!;
+    expect(nottinghamPhd.kind).toBe('phd');
+    expect(nottinghamPhd.programme).toBe('Computer Science PhD');
+    expect(nottinghamPhd.studyMode).toContain('4 年');
+    expect(nottinghamPhd.tuitionText).toContain('33,100');
+    expect(nottinghamPhd.requirements.english?.[0]?.minimum).toBe(6.5);
+    expect(nottinghamPhd.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(7);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_uk_403fl')).toHaveLength(2);
+    const sheffieldPhd = verifiedAdmissionsProgrammes.find(item => item.key === 'p_uk_1qx1rd7')!;
+    expect(sheffieldPhd.kind).toBe('phd');
+    expect(sheffieldPhd.university).toBe('The University of Sheffield');
+    expect(sheffieldPhd.tuitionText).toContain('31,870');
+    expect(sheffieldPhd.requirements.english?.[0]?.minimum).toBe(6.5);
+    expect(sheffieldPhd.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(7);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_uk_1qx1rd7')).toHaveLength(2);
     expect(new Set(verifiedAdmissionsSupervisors.map(item => item.university))).toEqual(new Set([
       '香港大学',
       '香港中文大学',
@@ -209,6 +224,8 @@ describe('verified admissions content', () => {
       'University of Bristol',
       'The University of Warwick',
       'University of Glasgow',
+      'University of Nottingham',
+      'The University of Sheffield',
       'The University of Melbourne',
       'UNSW Sydney',
       'The University of Sydney',
