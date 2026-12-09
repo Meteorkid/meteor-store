@@ -8,15 +8,15 @@ import {
 
 describe('verified admissions content', () => {
   it('keeps verified programme and supervisor coverage explicit', () => {
-    expect(verifiedAdmissionsProgrammes).toHaveLength(149);
+    expect(verifiedAdmissionsProgrammes).toHaveLength(151);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(116);
-    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(33);
-    expect(verifiedAdmissionsSupervisors).toHaveLength(142);
+    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(35);
+    expect(verifiedAdmissionsSupervisors).toHaveLength(148);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(33);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd')).toHaveLength(109);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd')).toHaveLength(115);
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'hong-kong')).toHaveLength(34);
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'uk')).toHaveLength(66);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'australia')).toHaveLength(18);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'australia')).toHaveLength(24);
     expect(verifiedAdmissionsSupervisors.some(item => item.id === 'sit-meng-daniel-wang' && item.acceptingStatus === 'accepting')).toBe(true);
     expect(verifiedAdmissionsSupervisors.some(item => item.id === 'cambridge-mphil-acs-neil-lawrence' && item.programmeKey === 'p_uk_14qi6ab')).toBe(true);
     for (const key of ['p_uk_ad63em', 'p_uk_mru4uy']) {
@@ -26,6 +26,26 @@ describe('verified admissions content', () => {
     expect(verifiedAdmissionsSupervisors.some(item => item.id === 'oxford-mphil-econ-stefan-dercon' && item.programmeKey === 'p_uk_ad63em')).toBe(true);
     expect(verifiedAdmissionsSupervisors.some(item => item.id === 'cambridge-mphil-econ-sanjeev-goyal' && item.programmeKey === 'p_uk_mru4uy')).toBe(true);
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'singapore')).toHaveLength(19);
+    const sydneyPhd = verifiedAdmissionsProgrammes.find(item => item.key === 'p_australia_z20wnz')!;
+    expect(sydneyPhd.kind).toBe('phd');
+    expect(sydneyPhd.university).toBe('The University of Sydney');
+    expect(sydneyPhd.programme).toBe('Doctor of Philosophy (Engineering)');
+    expect(sydneyPhd.studyMode).toContain('3–4 年');
+    expect(sydneyPhd.tuitionText).toContain('61,300');
+    expect(sydneyPhd.requirements.english?.[0]?.minimum).toBe(6.5);
+    expect(sydneyPhd.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(6);
+    const unswPhd = verifiedAdmissionsProgrammes.find(item => item.key === 'p_australia_x3gwb4')!;
+    expect(unswPhd.kind).toBe('phd');
+    expect(unswPhd.university).toBe('UNSW Sydney');
+    expect(unswPhd.programme).toBe('Doctor of Philosophy (Computer Science and Engineering)');
+    expect(unswPhd.studyMode).toContain('144 UOC');
+    expect(unswPhd.tuitionText).toContain('265,849');
+    expect(unswPhd.requirements.english?.[0]?.minimum).toBe(6.5);
+    expect(unswPhd.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(6);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_australia_z20wnz')).toHaveLength(3);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_australia_x3gwb4')).toHaveLength(3);
+    expect(verifiedAdmissionsSupervisors.some(item => item.id === 'sydney-engineering-irena-koprinska' && item.acceptingStatus === 'accepting')).toBe(true);
+    expect(verifiedAdmissionsSupervisors.some(item => item.id === 'unsw-cse-wenjie-zhang' && item.acceptingStatus === 'accepting')).toBe(true);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_australia_13xgocy')).toBe(true);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_uk_1lb2sb8')).toBe(true);
     for (const key of ['p_uk_1rk7tve', 'p_uk_1me0dz1', 'p_uk_1lb2sb8']) {

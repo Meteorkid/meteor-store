@@ -30,6 +30,8 @@ const EXACT: Record<string, string> = {
   'Master of Public Policy': '公共政策硕士',
   'Master of Computer Science': '计算机科学硕士',
   'MPhil/PhD Computer Science': '计算机科学哲学硕士/博士（MPhil/PhD）',
+  'Doctor of Philosophy (Engineering)': '工程学博士',
+  'Doctor of Philosophy (Computer Science and Engineering)': '计算机科学与工程博士',
   'Master of Computing': '计算硕士',
   'Master of Computing (Advanced)': '高级计算硕士',
   'Master of Information Technology': '信息技术硕士',
