@@ -1849,8 +1849,8 @@ html[data-app-shell="on"] .glass-lg {
 html[data-app-shell="on"] [data-app-tabbar] {
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
-  /* 0.92：再透一点就会看到正文从图标缝里透出来，观感很脏 */
-  background-color: rgb(9 8 13 / 0.92);
+  /* 0.96：再透一点就会看到正文从图标缝里透出来，观感很脏 */
+  background-color: rgb(9 8 13 / 0.96);
   border-top-color: rgb(255 255 255 / 0.08);
 }
 
@@ -1858,6 +1858,10 @@ html[data-app-shell="on"] [data-app-tabbar] {
  * 底栏已经把「你在哪个区」讲清楚了，这个块只在手机上占掉 44px 首屏。 */
 html[data-app-shell="on"] [data-study-subnav] details {
   display: none !important;
+}
+/* 子导航是链接不是按钮，上一条 min-height 管不到它；40px 的胶囊点起来太窄 */
+html[data-app-shell="on"] [data-study-subnav] a {
+  min-height: 44px;
 }
 
 /* ── 5. 特效：装饰层在手机上不渲染 ──────────────────────────────────────
