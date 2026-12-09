@@ -8,9 +8,9 @@ import {
 
 describe('verified admissions content', () => {
   it('keeps verified programme and supervisor coverage explicit', () => {
-    expect(verifiedAdmissionsProgrammes).toHaveLength(134);
+    expect(verifiedAdmissionsProgrammes).toHaveLength(136);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(115);
-    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(19);
+    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(21);
     expect(verifiedAdmissionsSupervisors).toHaveLength(116);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(31);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd')).toHaveLength(85);
@@ -151,6 +151,21 @@ describe('verified admissions content', () => {
     for (const key of ['p_uk_1gcg56z', 'p_uk_hwl1ex', 'p_uk_inx4ge', 'p_uk_1jus8ui']) {
       expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === key)).toHaveLength(1);
     }
+    const manchesterPhd = verifiedAdmissionsProgrammes.find(item => item.key === 'p_uk_1k2mqin')!;
+    expect(manchesterPhd.kind).toBe('phd');
+    expect(manchesterPhd.programme).toBe('PhD Computer Science');
+    expect(manchesterPhd.studyMode).toContain('3.5 年');
+    expect(manchesterPhd.tuitionText).toContain('31,400');
+    expect(manchesterPhd.requirements.english?.[0]?.minimum).toBe(6.5);
+    expect(manchesterPhd.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(7);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_uk_1k2mqin')).toHaveLength(2);
+    const kclPhd = verifiedAdmissionsProgrammes.find(item => item.key === 'p_uk_1mofdtj')!;
+    expect(kclPhd.kind).toBe('phd');
+    expect(kclPhd.programme).toBe('Computer Science Research MPhil/PhD');
+    expect(kclPhd.studyMode).toContain('3–4 年');
+    expect(kclPhd.requirements.english?.[1]?.minimum).toBe(92);
+    expect(kclPhd.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(7);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_uk_1mofdtj')).toHaveLength(2);
     expect(new Set(verifiedAdmissionsSupervisors.map(item => item.university))).toEqual(new Set([
       '香港大学',
       '香港中文大学',
