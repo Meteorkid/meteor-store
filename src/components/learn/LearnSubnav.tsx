@@ -19,6 +19,7 @@ export default function LearnSubnav({ year, scope = 'all', hideMobileSecondary =
   const secondary = learnSecondaryFor(primary);
   const activeSecondary = secondary.find(item => learnSecondaryActive(pathname, item.key));
   const secondaryLabel = (key: LearnSecondaryKey) => t(key === 'opportunities' ? 'allOpportunities' : key);
+  const navRef = useRef<HTMLElement>(null);
   const primaryRowRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const row = primaryRowRef.current;
@@ -26,6 +27,39 @@ export default function LearnSubnav({ year, scope = 'all', hideMobileSecondary =
     if (!row || !active) return;
     row.scrollLeft = Math.max(0, active.offsetLeft - (row.clientWidth - active.offsetWidth) / 2);
   }, [primary]);
+
+  /**
+   * 壳里滚动时让这条栏跟着让位：下滑收起、上滑回来（浏览器地址栏同款逻辑）。
+   * 只是加一个属性，真正位移的规则在 globals.css 里、并且只对壳生效，
+   * 所以普通浏览器访问完全不受影响。路由变化时重新开始，避免带着「已收起」进新页面。
+   */
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    let lastY = window.scrollY;
+    let hidden = false;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const y = window.scrollY;
+      const delta = y - lastY;
+      if (Math.abs(delta) < 8) return;
+      lastY = y;
+      const next = delta > 0 && y > 140;
+      if (next === hidden) return;
+      hidden = next;
+      nav.toggleAttribute('data-scroll-hidden', hidden);
+    };
+    const onScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(update);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [pathname]);
   const hrefFor = (href: string, key: string) =>
     year && (key === 'applications' || key === 'masters' || key === 'phd')
       ? `${href}?year=${encodeURIComponent(year)}`
@@ -39,7 +73,7 @@ export default function LearnSubnav({ year, scope = 'all', hideMobileSecondary =
   };
 
   return (
-    <nav aria-label={t('ariaLabel')} data-study-subnav className="relative z-20 mx-auto w-full max-w-7xl px-4 pt-5 md:pt-6">
+    <nav ref={navRef} aria-label={t('ariaLabel')} data-study-subnav className="relative z-20 mx-auto w-full max-w-7xl px-4 pt-5 md:pt-6">
       <div className="glass relative flex w-full max-w-full flex-col rounded-2xl p-1.5 sm:w-fit">
         <div ref={primaryRowRef} className="flex w-full min-w-0 items-center gap-1 overflow-x-auto [mask-image:linear-gradient(to_right,transparent_0,black_12px,black_calc(100%-12px),transparent_100%)] [scrollbar-width:none] sm:[mask-image:none] [&::-webkit-scrollbar]:hidden">
           {LEARN_PRIMARY.map(item => {

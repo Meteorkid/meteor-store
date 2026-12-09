@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { useSheetDrag } from '@/components/app/use-sheet-drag';
 import {
   PATHFINDER_DIFFICULTIES,
   PATHFINDER_DIRECTIONS,
@@ -20,7 +21,10 @@ export default function PathfinderFilters({ hasDeadlines }: { hasDeadlines: bool
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
+  const handleRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const close = useCallback(() => setOpen(false), []);
+  useSheetDrag(sheetRef, handleRef, close, open);
 
   useEffect(() => {
     if (!open) return;
@@ -183,16 +187,24 @@ export default function PathfinderFilters({ hasDeadlines }: { hasDeadlines: bool
 
       {open && (
         <div className="fixed inset-0 z-[80] lg:hidden" role="dialog" aria-modal="true" aria-label={t('title')}>
-          <button type="button" aria-label={t('close')} onClick={() => setOpen(false)} className="absolute inset-0 bg-black/75" />
-          <div ref={sheetRef} className="glass-lg absolute inset-x-0 bottom-0 max-h-[88vh] overflow-y-auto rounded-t-3xl p-5 pb-8">
-            <div className="mb-6 flex items-center justify-between">
-              <h2 className="t-title-3 text-white">{t('title')}</h2>
-              <button ref={closeRef} type="button" onClick={() => setOpen(false)} className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-xl text-white" aria-label={t('close')}>×</button>
+          <button type="button" aria-label={t('close')} onClick={close} data-app-sheet-backdrop className="absolute inset-0 bg-black/75" />
+          {/* 弹层分三段：把手、标题、滚动区，主按钮固定在底部——筛选项再多也不用划到底 */}
+          <div ref={sheetRef} data-app-sheet className="glass-lg absolute inset-x-0 bottom-0 flex max-h-[88vh] flex-col rounded-t-3xl">
+            <div ref={handleRef} data-app-sheet-handle aria-hidden="true" className="flex shrink-0 touch-none cursor-grab items-center justify-center pb-1 pt-3">
+              <span className="h-1 w-9 rounded-full bg-white/30" />
             </div>
-            {renderControls('pathfinder-mobile')}
-            <button type="button" onClick={() => setOpen(false)} className="mt-4 w-full rounded-xl bg-violet-600 px-4 py-3 text-sm font-semibold text-white">
-              {t('showResults')}
-            </button>
+            <div className="flex shrink-0 items-center justify-between gap-4 px-5 pb-3 pt-1">
+              <h2 className="t-title-3 text-white">{t('title')}</h2>
+              <button ref={closeRef} type="button" onClick={close} className="grid h-10 w-10 place-items-center rounded-full bg-white/10 text-xl text-white" aria-label={t('close')}>×</button>
+            </div>
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-4">
+              {renderControls('pathfinder-mobile')}
+            </div>
+            <div data-app-sheet-footer className="shrink-0 border-t border-white/10 px-5 pt-3">
+              <button type="button" onClick={close} className="w-full rounded-xl bg-violet-600 px-4 py-3 text-sm font-semibold text-white">
+                {t('showResults')}
+              </button>
+            </div>
           </div>
         </div>
       )}
