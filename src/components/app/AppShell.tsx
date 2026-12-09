@@ -144,6 +144,12 @@ export default function AppShell() {
               <Link
                 href={tab.href}
                 aria-current={active ? 'page' : undefined}
+                // 已经在当前栏时再点一次＝回到顶部，这是手机上最顺手的动作
+                onClick={(event) => {
+                  if (!active) return;
+                  event.preventDefault();
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
                 className={`flex min-h-14 flex-col items-center justify-center gap-1 px-1 pb-1.5 pt-2 text-[11px] font-medium leading-none ${active ? 'text-white' : 'text-white/55'}`}
               >
                 <svg

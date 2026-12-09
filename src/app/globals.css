@@ -1753,9 +1753,11 @@ html[data-app-shell="on"] [data-site-footer] {
 }
 
 html[data-app-shell="on"] body {
-  /* 全面屏：顶部状态栏、底部手势条都要让开 */
+  /* 全面屏：顶部状态栏、底部手势条都要让开；横屏时左右刘海也留边 */
   padding-top: env(safe-area-inset-top);
   padding-bottom: calc(env(safe-area-inset-bottom) + 3.5rem);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
   /* 手机上没有 hover，滚动时不要触发下拉刷新式的整页回弹 */
   overscroll-behavior-y: none;
 }
@@ -1945,7 +1947,8 @@ html[data-app-shell="on"] [data-study-subnav] {
   padding-left: 16px;
   padding-right: 16px;
   padding-bottom: 6px;
-  background: var(--background);
+  /* 硬底会在页面自带的渐变上切出一条横线，用渐隐过渡到内容 */
+  background: linear-gradient(to bottom, var(--background) 82%, transparent);
 }
 
 /* ── 8. 浮层 ──────────────────────────────────────────────────────────── */
