@@ -30,7 +30,7 @@ export const researchAdmissionsSupervisors2: AdmissionsSupervisor[] = [
     kind: 'phd',
     region: 'uk',
     university: 'University of Cambridge',
-    programmeKey: null,
+    programmeKey: 'p_uk_12g7b79',
     name: 'Neil Lawrence',
     title: 'DeepMind Professor of Machine Learning',
     researchAreas: ['机器学习', '概率模型', '高斯过程', 'ML 系统', 'AI 政策'],

@@ -8,14 +8,14 @@ import {
 
 describe('verified admissions content', () => {
   it('keeps verified programme and supervisor coverage explicit', () => {
-    expect(verifiedAdmissionsProgrammes).toHaveLength(126);
+    expect(verifiedAdmissionsProgrammes).toHaveLength(127);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(114);
-    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(12);
-    expect(verifiedAdmissionsSupervisors).toHaveLength(110);
+    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(13);
+    expect(verifiedAdmissionsSupervisors).toHaveLength(112);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(31);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd')).toHaveLength(79);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd')).toHaveLength(81);
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'hong-kong')).toHaveLength(34);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'uk')).toHaveLength(34);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'uk')).toHaveLength(36);
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'australia')).toHaveLength(18);
     expect(verifiedAdmissionsSupervisors.some(item => item.id === 'sit-meng-daniel-wang' && item.acceptingStatus === 'accepting')).toBe(true);
     expect(verifiedAdmissionsSupervisors.some(item => item.id === 'cambridge-mphil-acs-neil-lawrence' && item.programmeKey === 'p_uk_14qi6ab')).toBe(true);
@@ -68,6 +68,13 @@ describe('verified admissions content', () => {
     expect(oxfordDphil.tuitionText).toContain('32,690');
     expect(oxfordDphil.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(8);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_uk_1s3437l')).toHaveLength(4);
+    const cambridgePhd = verifiedAdmissionsProgrammes.find(item => item.key === 'p_uk_12g7b79')!;
+    expect(cambridgePhd.kind).toBe('phd');
+    expect(cambridgePhd.programme).toBe('PhD in Computer Science');
+    expect(cambridgePhd.studyMode).toBe('全日制 3–4 年');
+    expect(cambridgePhd.requirements.english?.[0]?.minimum).toBe(7.5);
+    expect(cambridgePhd.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(8);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_uk_12g7b79')).toHaveLength(4);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_uk_1jt2009')).toHaveLength(4);
     expect(verifiedAdmissionsProgrammes.find(item => item.key === 'p_uk_1r29cfu')?.programme).toBe('MSc Accounting and Finance');
     expect(verifiedAdmissionsProgrammes.find(item => item.key === 'p_uk_1fl02we')?.tuitionText).toContain('41,900');

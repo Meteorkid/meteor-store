@@ -39,7 +39,7 @@ export const researchAdmissionsSupervisors4: AdmissionsSupervisor[] = [
     id: 'cambridge-cs-phd-mateja-jamnik',
     region: 'uk',
     university: 'University of Cambridge',
-    programmeKey: null,
+    programmeKey: 'p_uk_12g7b79',
     name: 'Mateja Jamnik',
     title: 'Professor of Artificial Intelligence',
     researchAreas: ['人工智能', '可解释 AI', '神经符号推理', '自动推理', '临床决策支持'],
