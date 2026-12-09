@@ -9,7 +9,7 @@ describe('硕士申请首批官方来源', () => {
     for (const round of mastersSeeds) {
       expect(MastersRoundInputSchema.safeParse(round).success, round.id).toBe(true);
       expect(round.status).toBe('draft');
-      expect(['2026-10-14', '2026-12-06', '2026-12-07', '2026-12-09']).toContain(round.verifiedOn);
+      expect(['2026-10-14', '2026-12-06', '2026-12-07', '2026-12-09', '2026-12-10']).toContain(round.verifiedOn);
       expect(round.intakeYear).toBe(2027);
       expect(round.id).toBeTruthy();
       expect(round.details.sourceNote).toBeTruthy();
@@ -17,7 +17,7 @@ describe('硕士申请首批官方来源', () => {
   });
 
   it('仅使用已经核实的高校官方项目页面', () => {
-    const hosts = new Set(['master.cds.hku.hk', 'mdasc.cds.hku.hk', 'mimt.hkust.edu.hk', 'fof.cityu.edu.mo', 'www.comp.nus.edu.sg', 'www.math.nus.edu.sg', 'www.ox.ac.uk', 'www.postgraduate.study.cam.ac.uk', 'www.imperial.ac.uk', 'grs.um.edu.mo', 'study.uq.edu.au', 'portal.hku.hk', 'prog-crs.hkust.edu.hk', 'www.cb.cityu.edu.hk', 'www.polyu.edu.hk', 'msc.cse.cuhk.edu.hk', 'www.cityu.edu.hk', 'ar.hkbu.edu.hk', 'www.unsw.edu.au', 'study.anu.edu.au', 'www.uwa.edu.au', 'computing.smu.edu.sg', 'sgs.must.edu.mo', 'www.suss.edu.sg', 'ado.cityu.edu.mo', 'www.mpu.edu.mo', 'www.usj.edu.mo', 'www.singaporetech.edu.sg', 'seng.hkust.edu.hk', 'www.utm.edu.mo']);
+    const hosts = new Set(['master.cds.hku.hk', 'mdasc.cds.hku.hk', 'mimt.hkust.edu.hk', 'fof.cityu.edu.mo', 'www.comp.nus.edu.sg', 'www.math.nus.edu.sg', 'www.ln.edu.hk', 'www.eduhk.hk', 'www.ox.ac.uk', 'www.postgraduate.study.cam.ac.uk', 'www.imperial.ac.uk', 'grs.um.edu.mo', 'study.uq.edu.au', 'portal.hku.hk', 'prog-crs.hkust.edu.hk', 'www.cb.cityu.edu.hk', 'www.polyu.edu.hk', 'msc.cse.cuhk.edu.hk', 'www.cityu.edu.hk', 'ar.hkbu.edu.hk', 'www.unsw.edu.au', 'study.anu.edu.au', 'www.uwa.edu.au', 'computing.smu.edu.sg', 'sgs.must.edu.mo', 'www.suss.edu.sg', 'ado.cityu.edu.mo', 'www.mpu.edu.mo', 'www.usj.edu.mo', 'www.singaporetech.edu.sg', 'seng.hkust.edu.hk', 'www.utm.edu.mo']);
     expect(mastersSeeds.every((round) => hosts.has(new URL(round.details.officialUrl).hostname))).toBe(true);
   });
 
@@ -143,5 +143,25 @@ describe('硕士申请首批官方来源', () => {
     }
     expect(dsml.details.roundName).toContain('常规');
     expect(dsml.details.sourceNote).toContain('2026-07-15');
+  });
+
+  it('岭南与教大 2027/28 只写官网申请期，不把主轮当成最终截止', () => {
+    const lingnan = mastersSeeds.find((round) => round.id === 'lingnan-mscds-2027')!;
+    expect(lingnan.details.opensOn).toBe('2026-08-01');
+    expect(lingnan.details.deadlineOn).toBe('2027-06-30');
+    expect(lingnan.details.rolling).toBe(true);
+    expect(lingnan.details.mayCloseEarly).toBe(true);
+
+    const eduhk = mastersSeeds.filter((round) => round.id?.startsWith('eduhk-msc'));
+    expect(eduhk).toHaveLength(2);
+    for (const round of eduhk) {
+      expect(round.details.opensOn).toBe('2026-10-05');
+      expect(round.details.deadlineOn).toBe('2027-05-10');
+      expect(round.details.deadlineAt).toBeNull();
+      expect(round.details.deadlineTimeZone).toBeNull();
+      expect(round.details.sourceNote).toContain('2027-02-15');
+    }
+    expect(lingnan.details.deadlineAt).toBeNull();
+    expect(lingnan.details.deadlineTimeZone).toBeNull();
   });
 });

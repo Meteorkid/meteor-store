@@ -4,10 +4,12 @@ import { saveMastersRound } from '@/lib/masters/service';
 /**
  * 发布本批新增的硕士截止轮次。
  *
- * `mastersSeeds` 默认是待审草稿；这里只把 2026-12-06 核验的新批次按已发布写入，
+ * `mastersSeeds` 默认是待审草稿；这里只把已核验的增量批次按已发布写入，
  * 不改动历史种子。重复执行时已存在的 id 会返回 null，不会覆盖人工修改。
+ * 新增已核验种子必须登记到 NEW_SEED_IDS，否则只会留在草稿表。
  */
 const NEW_SEED_IDS = new Set([
+  'oxford-advanced-cs-2027-final',
   'oxford-social-data-science-2027-final',
   'cambridge-data-intensive-science-2027-final',
   'imperial-statistics-dsml-2027-round-2',
@@ -23,6 +25,9 @@ const NEW_SEED_IDS = new Set([
   'polyu-mscdsa-2027-main',
   'nus-mcomp-cs-2027-august',
   'nus-dsml-2027-august-regular',
+  'lingnan-mscds-2027',
+  'eduhk-mscaite-2027-nonlocal',
+  'eduhk-mscads-2027-nonlocal',
   'hku-mscba-2027-round-2',
   'hkust-mscba-2027-full-time',
   'hkust-mscit-2027-round-1',
