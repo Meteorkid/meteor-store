@@ -76,7 +76,7 @@ export default function MastersSchools({ rounds, now, locale, copy, watches, sig
   const nextLabel = (round: MastersRound | null) => {
     if (!round) return copy.allRoundsClosed;
     if (round.details.deadlineStatus !== 'confirmed' || !round.details.deadlineOn) {
-      return round.details.deadlineText || mastersStateLabel(round, now, locale);
+      return mastersStateLabel(round, now, locale);
     }
     return `${mastersDeadlineLabel(round, locale)} · ${mastersStateLabel(round, now, locale)}`;
   };
@@ -189,7 +189,7 @@ export default function MastersSchools({ rounds, now, locale, copy, watches, sig
                   <p className="mt-1 t-footnote text-white/55">{fill(copy.schoolMeta, { programmes: school.programmes.length, rounds: school.roundCount })}</p>
                 </div>
                 <div className="shrink-0 text-left sm:text-right">
-                  <p className="t-footnote text-white/40">{copy.nearestDeadline}</p>
+                  <p className="t-footnote text-white/40">{school.nextRound?.details.deadlineStatus === 'confirmed' && school.nextRound.details.deadlineOn ? copy.nearestDeadline : copy.applicationStatus}</p>
                   <p className="mt-0.5 t-footnote text-white/70">{nextLabel(school.nextRound)}</p>
                 </div>
               </header>
