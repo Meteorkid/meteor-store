@@ -1965,3 +1965,15 @@ html[data-app-shell="on"] [data-back-to-top] {
 html[data-app-shell="on"] [role="dialog"] {
   border-radius: 22px 22px 0 0;
 }
+
+/* ── 9. 页内跳转与滚动边界 ─────────────────────────────────────────────── */
+/* 页内锚点（如 /account#software-licenses）跳到目标时，别被吸顶的子导航盖住。
+ * :where() 压低特异性，元素自己写的 scroll-mt-* 仍然优先。 */
+html[data-app-shell="on"] :where([id]) {
+  scroll-margin-top: 88px;
+}
+/* 下拉橡皮筋会把整页拽离底栏露出白边，限制在页面内部滚动。 */
+html[data-app-shell="on"],
+html[data-app-shell="on"] body {
+  overscroll-behavior-y: contain;
+}
