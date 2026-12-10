@@ -5,7 +5,7 @@ import type { AdmissionsProfile } from '@/lib/admissions/workspace-types';
 import { evaluateFit, fitStatusLabel, type FitResult, type FitStatus } from '@/lib/admissions/fit';
 import type { ShortlistEntry } from './ShortlistPanel';
 import { Badge, EmptyState, Field, SectionHeading, buttonClass, inputClass, nextDeadlineLabel, primaryButtonClass, programmeName } from './ui';
-import type { WorkspaceCopy } from './text';
+import { workspaceDeadlineKindLabel, type WorkspaceCopy } from './text';
 
 interface Props {
   profile: AdmissionsProfile | null;
@@ -130,7 +130,7 @@ function FitCard({ programme, fit, copy, locale, now }: {
       </div>
     </div>
 
-    {programme.nextRound && <p className="mt-2 t-footnote text-white/45">{copy.common.deadline}: <span className="text-white/70">{nextDeadlineLabel(programme.nextRound, now, locale)}</span></p>}
+    {programme.nextRound && <p className="mt-2 t-footnote text-white/45">{workspaceDeadlineKindLabel(copy, programme.nextRound.details.eventType)}: <span className="text-white/70">{nextDeadlineLabel(programme.nextRound, now, locale)}</span></p>}
 
     {!programme.details
       ? <div className="mt-3 rounded-xl border border-white/10 bg-white/[0.02] px-3 py-2.5">

@@ -5,6 +5,7 @@ import type { ProgrammeCard } from '@/lib/admissions/programme';
 import { getMastersRoundState } from '@/lib/masters/dates';
 import { Badge, EmptyState, SectionHeading, buttonClass, dangerButtonClass, nextDeadlineLabel, regionName, inputClass, programmeName } from './ui';
 import type { WorkspaceCopy } from './text';
+import { workspaceDeadlineKindLabel } from './text';
 
 export interface ShortlistEntry {
   item: AdmissionsShortlist;
@@ -113,7 +114,7 @@ export default function ShortlistPanel({
                   <button type="button" onClick={() => onRemove(programme.key)} className={dangerButtonClass}>{copy.common.remove}</button>
                 </div>
                 <div className="mt-3 flex flex-wrap items-center gap-2">
-                  <Badge tone={urgent ? 'amber' : 'neutral'}>{copy.shortlist.nextDeadline}: {nextDeadlineLabel(programme.nextRound, now, locale, programme.rounds.length > 0)}</Badge>
+                  <Badge tone={urgent ? 'amber' : 'neutral'}>{workspaceDeadlineKindLabel(copy, programme.nextRound?.details.eventType)}: {nextDeadlineLabel(programme.nextRound, now, locale, programme.rounds.length > 0)}</Badge>
                   <Badge tone="neutral">{copy.shortlist.rounds.replace('{count}', String(programme.rounds.length))}</Badge>
                   {programme.details?.isDemo && <Badge tone="violet">{copy.common.demo}</Badge>}
                 </div>

@@ -6,6 +6,7 @@ import MastersHub from '../MastersHub';
 import MastersCalendar from '../MastersCalendar';
 import MastersTimeline from '../MastersTimeline';
 import { mastersText } from '../text';
+import { workspaceDeadlineKindLabel, workspaceText } from '../workspace/text';
 import { mastersCalendarHue } from '@/lib/masters/calendar';
 import { roundFixture, watchFixture } from './fixtures';
 
@@ -14,6 +15,14 @@ vi.mock('next-intl', () => ({ useLocale: () => 'zh' }));
 vi.mock('@/components/AuthProvider', () => ({ useAuth: () => ({ user: null, loading: false }) }));
 
 describe('申请日历展示', () => {
+  it('工作台截止标签按事件类型区分，不把奖学金轮写成普通截止', () => {
+    expect(workspaceDeadlineKindLabel(workspaceText.zh, 'scholarship')).toBe('奖学金截止');
+    expect(workspaceDeadlineKindLabel(workspaceText.zh, 'documents')).toBe('材料截止');
+    expect(workspaceDeadlineKindLabel(workspaceText.zh, 'recommendation')).toBe('推荐信截止');
+    expect(workspaceDeadlineKindLabel(workspaceText.zh, 'application')).toBe('截止');
+    expect(workspaceDeadlineKindLabel(workspaceText.en, 'scholarship')).toBe('Scholarship deadline');
+  });
+
   it('博士复用日历和常驻列表，切换学位与卡片登录均保留入学年', () => {
     const base = roundFixture();
     const html = renderToStaticMarkup(<MastersHub kind="phd" year={2028} initialView="time" nowIso="2026-10-14T04:00:00Z"

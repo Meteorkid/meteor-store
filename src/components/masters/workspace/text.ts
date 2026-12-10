@@ -1,3 +1,5 @@
+import type { MastersRound } from '@/lib/masters/types';
+
 export const workspaceText = {
   zh: {
     eyebrow: 'APPLICATION WORKSPACE',
@@ -42,6 +44,7 @@ export const workspaceText = {
       missing: '待补', optional: '选填', all: '全部', none: '未填写', edit: '编辑', delete: '删除',
       close: '关闭', loading: '读取中…', failed: '读取失败', notSet: '未设置', viewDetails: '查看详情',
       programme: '项目', university: '学校', region: '地区', deadline: '截止', days: '天', today: '今天',
+      scholarshipDeadline: '奖学金截止', documentsDeadline: '材料截止', recommendationDeadline: '推荐信截止',
       yesterday: '昨天', tomorrow: '明天', noData: '暂无数据', demo: '演示', verified: '核验',
     },
     shortlist: {
@@ -254,6 +257,7 @@ export const workspaceText = {
       missing: 'Not entered', optional: 'Optional', all: 'All', none: 'Not set', edit: 'Edit', delete: 'Delete',
       close: 'Close', loading: 'Loading…', failed: 'Load failed', notSet: 'Not set', viewDetails: 'View details',
       programme: 'Programme', university: 'University', region: 'Region', deadline: 'Deadline', days: 'days', today: 'Today',
+      scholarshipDeadline: 'Scholarship deadline', documentsDeadline: 'Documents deadline', recommendationDeadline: 'Reference deadline',
       yesterday: 'Yesterday', tomorrow: 'Tomorrow', noData: 'No data', demo: 'Demo', verified: 'Verified',
     },
     shortlist: {
@@ -427,3 +431,13 @@ export const workspaceText = {
 
 type DeepWiden<T> = T extends string ? string : T extends number ? number : T extends boolean ? boolean : T extends readonly (infer U)[] ? DeepWiden<U>[] : { [K in keyof T]: DeepWiden<T[K]> };
 export type WorkspaceCopy = DeepWiden<typeof workspaceText.zh>;
+
+export function workspaceDeadlineKindLabel(
+  copy: WorkspaceCopy,
+  eventType: MastersRound['details']['eventType'] | null | undefined,
+): string {
+  if (eventType === 'scholarship') return copy.common.scholarshipDeadline;
+  if (eventType === 'documents') return copy.common.documentsDeadline;
+  if (eventType === 'recommendation') return copy.common.recommendationDeadline;
+  return copy.common.deadline;
+}
