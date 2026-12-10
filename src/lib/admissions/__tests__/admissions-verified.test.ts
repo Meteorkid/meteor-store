@@ -9,9 +9,9 @@ import {
 
 describe('verified admissions content', () => {
   it('keeps verified programme and supervisor coverage explicit', () => {
-    expect(verifiedAdmissionsProgrammes).toHaveLength(156);
+    expect(verifiedAdmissionsProgrammes).toHaveLength(158);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(116);
-    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(40);
+    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(42);
     expect(verifiedAdmissionsSupervisors).toHaveLength(164);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(37);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd')).toHaveLength(127);
@@ -357,6 +357,28 @@ describe('verified admissions content', () => {
     expect(ntuPhd.requirements.manualHardRequirements?.join(' ')).toContain('2027-01-31');
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_singapore_msmhfv')).toHaveLength(3);
     expect(programmeKeyFor('singapore', ntuPhd.university, ntuPhd.programme, ntuPhd.studyType)).toBe(ntuPhd.key);
+
+    const imperialPhd = verifiedAdmissionsProgrammes.find(item => item.key === 'p_uk_16iso7n')!;
+    expect(imperialPhd.kind).toBe('phd');
+    expect(imperialPhd.university).toBe('Imperial College London');
+    expect(imperialPhd.programme).toBe('Computing Research PhD');
+    expect(imperialPhd.studyMode).toContain('3–4 年');
+    expect(imperialPhd.tuitionText).toContain('待 Imperial 公布');
+    expect(imperialPhd.requirements.english?.map(item => item.minimum)).toEqual([6.5, 92, 62]);
+    expect(imperialPhd.requirements.manualHardRequirements?.join(' ')).toContain('申请费为 0');
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_uk_16iso7n')).toHaveLength(2);
+    expect(programmeKeyFor('uk', imperialPhd.university, imperialPhd.programme, imperialPhd.studyType)).toBe(imperialPhd.key);
+
+    const uclPhd = verifiedAdmissionsProgrammes.find(item => item.key === 'p_uk_sa62rv')!;
+    expect(uclPhd.kind).toBe('phd');
+    expect(uclPhd.university).toBe('University College London');
+    expect(uclPhd.programme).toBe('Computer Science (4 Year Programme) MPhil/PhD');
+    expect(uclPhd.studyMode).toContain('全日制 4 年');
+    expect(uclPhd.tuitionText).toContain('待 UCL 公布');
+    expect(uclPhd.requirements.english?.[0]?.minimum).toBe(6.5);
+    expect(uclPhd.requirements.manualHardRequirements?.join(' ')).toContain('2027-01-08');
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_uk_sa62rv')).toHaveLength(3);
+    expect(programmeKeyFor('uk', uclPhd.university, uclPhd.programme, uclPhd.studyType)).toBe(uclPhd.key);
     expect(new Set(verifiedAdmissionsSupervisors.map(item => item.university))).toEqual(new Set([
       '香港大学',
       '香港中文大学',
