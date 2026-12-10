@@ -2512,3 +2512,21 @@ details[open] [data-daily-chevron] { transform: rotate(180deg); }
   html[data-app-shell="on"] [data-catalog-card] { padding-block: 1rem; }
   html[data-app-shell="on"] [data-catalog-summary] { -webkit-line-clamp: 2; }
 }
+
+/* 机会库「紧凑视图」在手机上原本把标题挤在类型胶囊、行动标记和组织名中间，
+ * 四五个字就折一行，一条占 203px，比完整卡片还难扫。壳里改成三行：
+ * 类型/行动标记 → 标题（最多两行）→ 组织与时间。 */
+html[data-app-shell="on"] [data-catalog-card="compact"] { padding-block: 0.75rem; }
+html[data-app-shell="on"] [data-catalog-card="compact"] > [data-compact-type] { order: 1; }
+html[data-app-shell="on"] [data-catalog-card="compact"] > [data-compact-flag] { order: 2; }
+html[data-app-shell="on"] [data-catalog-card="compact"] > h3 {
+  order: 3;
+  flex: 1 0 100%;
+  margin-top: 0.125rem;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+html[data-app-shell="on"] [data-catalog-card="compact"] > [data-compact-org] { order: 4; }
+html[data-app-shell="on"] [data-catalog-card="compact"] > [data-compact-time] { order: 5; }

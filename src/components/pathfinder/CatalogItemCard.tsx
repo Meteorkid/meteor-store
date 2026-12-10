@@ -63,8 +63,8 @@ export default async function CatalogItemCard({
 
   if (compact) {
     return (
-      <article data-catalog-card className="group flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-white/10 py-3 transition-colors duration-200 hover:bg-white/[0.025]">
-        <span className={`rounded-full border px-2 py-0.5 text-[11px] font-semibold ${TYPE_TONES[item.itemType]}`}>
+      <article data-catalog-card="compact" className="group flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-white/10 py-3 transition-colors duration-200 hover:bg-white/[0.025]">
+        <span data-compact-type className={`rounded-full border px-2 py-0.5 text-[11px] font-semibold ${TYPE_TONES[item.itemType]}`}>
           {t(`types.${item.itemType}`)}
         </span>
         <h3 className="t-title-4 min-w-0 flex-1 text-white">
@@ -77,13 +77,13 @@ export default async function CatalogItemCard({
           </Link>
         </h3>
         {actionableTask && (
-          <span className="rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2 py-0.5 text-[11px] text-emerald-200">
+          <span data-compact-flag className="rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2 py-0.5 text-[11px] text-emerald-200">
             {t('actionableTask')}
           </span>
         )}
-        <span className="t-footnote text-white/60">{meta[0]}</span>
+        <span data-compact-org className="t-footnote text-white/60">{meta[0]}</span>
         {timeBadge && (
-          <span className={`t-footnote ${deadline.state === 'urgent' ? 'text-red-200' : 'text-white/60'}`}>
+          <span data-compact-time className={`t-footnote ${deadline.state === 'urgent' ? 'text-red-200' : 'text-white/60'}`}>
             {timeBadge}
           </span>
         )}
