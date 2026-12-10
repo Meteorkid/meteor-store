@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { and, eq } from 'drizzle-orm';
+import { and, eq, sql } from 'drizzle-orm';
 import type { ZodType } from 'zod';
 import { db } from '@/lib/db';
 import {
@@ -13,7 +13,7 @@ import {
 } from '@/lib/db/schema';
 import { listMastersRounds } from '@/lib/masters/service';
 import { listPhdRounds } from '@/lib/phd/service';
-import { buildPlanTaskInputs } from './plan';
+import { buildPlanTaskInputs, planTargets } from './plan';
 import { groupRoundsByProgramme, programmeKeyIsValid } from './programme';
 import {
   AdmissionsApplicationSchema,
@@ -220,19 +220,27 @@ export async function generateAdmissionsPlanTasks(
   const groups = groupRoundsByProgramme(rounds, new Date());
   const values: (typeof admissionsPlanTasks.$inferInsert)[] = [];
   const now = nowIso();
-  for (const group of groups) {
-    if (!allowed.has(group.key)) continue;
-    for (const task of buildPlanTaskInputs(group.nextRound?.details.deadlineOn ?? null)) {
+  // 没有公布 2027 轮次的项目也要能进计划板：模板允许 dueOn 为 null，
+  // 不能因为目录里查不到轮次就静默跳过这个已选项目。
+  for (const target of planTargets(allowed, groups)) {
+    for (const task of buildPlanTaskInputs(target.deadlineOn)) {
       values.push({
-        id: randomUUID(), userId, kind, programmeKey: group.key,
+        id: randomUUID(), userId, kind, programmeKey: target.key,
         taskKey: task.taskKey, title: task.title, dueOn: task.dueOn,
         status: 'todo', taskKind: task.taskKind, createdAt: now, updatedAt: now,
       });
     }
   }
   if (!values.length) return { created: 0 };
-  const inserted = await db.insert(admissionsPlanTasks).values(values).onConflictDoNothing().returning({ id: admissionsPlanTasks.id });
-  return { created: inserted.length };
+  // 轮次可能晚于计划才公布：重新生成时只把仍为空白的 dueOn 补上，
+  // 不覆盖用户已经手动改过的日期。已存在的任务不会被重复插入。
+  const affected = await db.insert(admissionsPlanTasks).values(values)
+    .onConflictDoUpdate({
+      target: [admissionsPlanTasks.userId, admissionsPlanTasks.kind, admissionsPlanTasks.programmeKey, admissionsPlanTasks.taskKey],
+      set: { dueOn: sql`coalesce(${admissionsPlanTasks.dueOn}, excluded.due_on)` },
+    })
+    .returning({ id: admissionsPlanTasks.id });
+  return { created: affected.length };
 }
 
 export async function saveAdmissionsApplication(

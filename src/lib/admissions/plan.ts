@@ -43,3 +43,18 @@ export function buildPlanTaskInputs(deadlineOn: string | null): Array<{ taskKey:
     taskKind: template.kind,
   }));
 }
+
+export interface PlanTargetGroup {
+  key: string;
+  nextRound?: { details: { deadlineOn: string | null } } | null;
+}
+
+/**
+ * 每个已选项目都要成为计划目标，即使它没有已公布的轮次。
+ * 调用方不能只遍历“有轮次的项目”，否则未公布截止日期的选校会静默消失。
+ */
+export function planTargets(keys: Iterable<string>, groups: Iterable<PlanTargetGroup>): Array<{ key: string; deadlineOn: string | null }> {
+  const byKey = new Map<string, PlanTargetGroup>();
+  for (const group of groups) byKey.set(group.key, group);
+  return [...keys].map(key => ({ key, deadlineOn: byKey.get(key)?.nextRound?.details.deadlineOn ?? null }));
+}

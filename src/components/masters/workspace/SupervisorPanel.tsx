@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import type { AdmissionsProfile, AdmissionsSupervisor, AdmissionsSupervisorContact, AdmissionsSupervisorContactStatus } from '@/lib/admissions/workspace-types';
+import { matchResearchAreas } from '@/lib/admissions/research-match';
 import { mastersRegions } from '@/lib/masters/types';
 import type { ShortlistEntry } from './ShortlistPanel';
 import { Badge, EmptyState, SectionHeading, inputClass, regionName, buttonClass, primaryButtonClass, programmeName } from './ui';
@@ -19,22 +20,8 @@ interface Props {
   onContact: (supervisorId: string, status: AdmissionsSupervisorContactStatus, note: string) => Promise<void>;
 }
 
-function interestTokens(value: string): string[] {
-  return value
-    .toLowerCase()
-    .replace(/[，。；、/|（）()]/g, ' ')
-    .split(/[\s,;]+/)
-    .map(token => token.trim())
-    .filter(token => token.length >= 2);
-}
-
 function matchedAreas(supervisor: AdmissionsSupervisor, profile: AdmissionsProfile | null): string[] {
-  const tokens = profile?.researchInterests.trim() ? interestTokens(profile.researchInterests) : [];
-  if (!tokens.length) return [];
-  return supervisor.researchAreas.filter(area => {
-    const normalized = area.toLowerCase();
-    return tokens.some(token => normalized.includes(token) || token.includes(normalized));
-  });
+  return matchResearchAreas(supervisor.researchAreas, profile?.researchInterests ?? '');
 }
 
 function SupervisorCard({ supervisor, contact, copy, locale, matched, onContact }: {

@@ -162,6 +162,13 @@ export default function MastersWorkspace({
       cta: copy.nextAction.viewPlan,
       action: () => goTab('plan'),
     };
+    const researchTarget = kind === 'phd' || entries.some(entry => entry.programme.studyType === 'research');
+    if (researchTarget && supervisors.length > 0 && !workspace.supervisorContacts.length && !workspace.applications.length) return {
+      title: copy.nextAction.supervisor,
+      hint: copy.nextAction.supervisorHint,
+      cta: copy.nextAction.goSupervisors,
+      action: () => goTab('supervisors'),
+    };
     if (!workspace.applications.length) return { title: copy.nextAction.application, hint: copy.nextAction.applicationHint, cta: copy.nextAction.goApplications, action: () => goTab('applications') };
     return {
       title: nextRound ? `${copy.nextAction.due}: ${nextRound.details.university} · ${nextRound.details.roundName}` : copy.nextAction.plan,

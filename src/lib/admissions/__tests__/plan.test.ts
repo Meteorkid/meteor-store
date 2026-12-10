@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PLAN_TASK_TEMPLATES, buildPlanTaskInputs, shiftDate } from '../plan';
+import { PLAN_TASK_TEMPLATES, buildPlanTaskInputs, planTargets, shiftDate } from '../plan';
 
 describe('申请计划模板', () => {
   it('以最近截止日为锚点倒推关键任务', () => {
@@ -17,6 +17,17 @@ describe('申请计划模板', () => {
     const tasks = buildPlanTaskInputs(null);
     expect(tasks).toHaveLength(9);
     expect(tasks.every(task => task.dueOn === null)).toBe(true);
+  });
+
+  it('没有轮次的已选项目仍进入计划目标，不因查不到截止日期消失', () => {
+    const targets = planTargets(['with-round', 'no-round'], [
+      { key: 'with-round', nextRound: { details: { deadlineOn: '2027-01-31' } } },
+    ]);
+    expect(targets).toEqual([
+      { key: 'with-round', deadlineOn: '2027-01-31' },
+      { key: 'no-round', deadlineOn: null },
+    ]);
+    expect(buildPlanTaskInputs(targets[1].deadlineOn)).toHaveLength(9);
   });
 
   it('跨月与跨年都按 UTC 日期计算', () => {
