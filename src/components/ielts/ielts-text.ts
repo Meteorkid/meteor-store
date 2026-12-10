@@ -19,6 +19,7 @@ export const ieltsText = {
     filterAll: '全部',
     searchLabel: '搜索对照',
     searchPlaceholder: '搜索标题、题目或主题',
+    clearSearch: '清空搜索',
     searchCount: (shown: number, total: number) => `找到 ${total} 组对照，已展示 ${shown} 组`,
     loadMore: (count: number) => `继续加载 ${count} 组`,
     taskLabels: {
@@ -136,6 +137,7 @@ export const ieltsText = {
     filterAll: 'All',
     searchLabel: 'Search the library',
     searchPlaceholder: 'Search titles, questions or topics',
+    clearSearch: 'Clear search',
     searchCount: (shown: number, total: number) => `${total} ${total === 1 ? 'set' : 'sets'} found, showing ${shown}`,
     loadMore: (count: number) => `Load ${count} more`,
     taskLabels: {

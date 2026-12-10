@@ -2201,3 +2201,17 @@ html[data-app-shell="on"] [data-region-chips] {
   mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 22px), transparent 100%);
   -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 22px), transparent 100%);
 }
+
+/* 筛选项（雅思的题型/主题、机会库的排序）在手机上不再折成三四行：
+ * 单行横滑、右缘渐隐，和地区索引同一套手感。桌面仍是自动换行。 */
+html[data-app-shell="on"] [data-chip-row] {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 20px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 20px), transparent 100%);
+}
+html[data-app-shell="on"] [data-chip-row]::-webkit-scrollbar { display: none; }
+html[data-app-shell="on"] [data-chip-row] > * { flex: 0 0 auto; }
+html[data-app-shell="on"] [data-chip-row] > :is(a, button) { min-height: 2.5rem; }

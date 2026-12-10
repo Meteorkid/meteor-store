@@ -61,8 +61,10 @@ function click(label: string) {
 }
 
 function search(value: string) {
-  const input = elements(node => node.type === 'input')[0];
-  (input.props.onChange as (event: { target: { value: string } }) => void)({ target: { value } });
+  // 输入框在 SearchField 里，这里拿到的是它的 props（组件本身不展开渲染）
+  const field = elements(node => typeof node.props.clearLabel === 'string')[0];
+  expect(field, 'search field').toBeDefined();
+  (field.props.onChange as (next: string) => void)(value);
   return render();
 }
 

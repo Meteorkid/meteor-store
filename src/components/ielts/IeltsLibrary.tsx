@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { Link } from '@/i18n/navigation';
+import SearchField from '@/components/app/SearchField';
 import type { IeltsTask } from '@/lib/ielts/types';
 import { categoryLabel, ieltsCopy, topicLabel, type IeltsLocale } from './ielts-text';
 
@@ -68,35 +69,40 @@ export default function IeltsLibrary({ locale, items }: Props) {
       <div className="space-y-3 border-b border-white/10 pb-5">
         <label className="block max-w-xl">
           <span className="t-footnote text-white/60">{copy.searchLabel}</span>
-          <input
-            type="search"
+          <SearchField
+            className="mt-2"
             value={query}
-            onChange={event => { setQuery(event.target.value); setShownCount(PAGE_SIZE); }}
+            onChange={value => { setQuery(value); setShownCount(PAGE_SIZE); }}
             placeholder={copy.searchPlaceholder}
-            className="mt-2 min-h-11 w-full rounded-xl border border-white/15 bg-white/5 px-3 text-base text-white placeholder:text-white/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300"
+            ariaLabel={copy.searchLabel}
+            clearLabel={copy.clearSearch}
           />
         </label>
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="t-footnote w-12 text-white/60">{copy.filterTask}</span>
-          <button type="button" onClick={() => { setTask('all'); setShownCount(PAGE_SIZE); }} aria-pressed={task === 'all'} className={chipClass(task === 'all')}>
-            {copy.filterAll}
-          </button>
-          {tasks.map(value => (
-            <button key={value} type="button" onClick={() => { setTask(value); setShownCount(PAGE_SIZE); }} aria-pressed={task === value} className={chipClass(task === value)}>
-              {copy.taskLabels[value]}
+        <div className="flex items-center gap-2">
+          <span className="t-footnote w-12 shrink-0 text-white/60">{copy.filterTask}</span>
+          <div data-chip-row className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+            <button type="button" onClick={() => { setTask('all'); setShownCount(PAGE_SIZE); }} aria-pressed={task === 'all'} className={chipClass(task === 'all')}>
+              {copy.filterAll}
             </button>
-          ))}
+            {tasks.map(value => (
+              <button key={value} type="button" onClick={() => { setTask(value); setShownCount(PAGE_SIZE); }} aria-pressed={task === value} className={chipClass(task === value)}>
+                {copy.taskLabels[value]}
+              </button>
+            ))}
+          </div>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="t-footnote w-12 text-white/60">{copy.filterTopic}</span>
-          <button type="button" onClick={() => { setTopic('all'); setShownCount(PAGE_SIZE); }} aria-pressed={topic === 'all'} className={chipClass(topic === 'all')}>
-            {copy.filterAll}
-          </button>
-          {topics.map(value => (
-            <button key={value} type="button" onClick={() => { setTopic(value); setShownCount(PAGE_SIZE); }} aria-pressed={topic === value} className={chipClass(topic === value)}>
-              {topicLabel(locale, value)}
+        <div className="flex items-center gap-2">
+          <span className="t-footnote w-12 shrink-0 text-white/60">{copy.filterTopic}</span>
+          <div data-chip-row className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+            <button type="button" onClick={() => { setTopic('all'); setShownCount(PAGE_SIZE); }} aria-pressed={topic === 'all'} className={chipClass(topic === 'all')}>
+              {copy.filterAll}
             </button>
-          ))}
+            {topics.map(value => (
+              <button key={value} type="button" onClick={() => { setTopic(value); setShownCount(PAGE_SIZE); }} aria-pressed={topic === value} className={chipClass(topic === value)}>
+                {topicLabel(locale, value)}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 

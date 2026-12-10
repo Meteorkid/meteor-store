@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Link } from '@/i18n/navigation';
+import SearchField from '@/components/app/SearchField';
 import { getMastersRoundState } from '@/lib/masters/dates';
 import { mastersRegions, type MastersRegion, type MastersRound, type MastersWatch, type MastersWatchInput } from '@/lib/masters/types';
 import { programmeKey } from '@/lib/admissions/programme';
@@ -155,10 +156,9 @@ export default function MastersSchools({ rounds, now, locale, copy, watches, sig
         <h2 id="masters-schools-title" className="t-title-3 text-white">{copy.schoolDirectory}</h2>
         <p className="mt-1 max-w-2xl t-footnote text-white/55">{copy.schoolDirectoryHint}</p>
       </div>
-      <label className="block w-full sm:max-w-xs">
-        <span className="sr-only">{copy.searchSchools}</span>
-        <input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder={copy.searchSchools} className="min-h-10 w-full rounded-xl border border-white/12 bg-background px-3 text-sm text-white outline-none placeholder:text-white/30 focus:border-violet-400/60" />
-      </label>
+      <div className="w-full sm:max-w-xs">
+        <SearchField value={query} onChange={setQuery} placeholder={copy.searchSchools} ariaLabel={copy.searchSchools} clearLabel={copy.clearSearch} inputClassName="bg-background" />
+      </div>
     </div>
 
     <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-white/10 pb-3">

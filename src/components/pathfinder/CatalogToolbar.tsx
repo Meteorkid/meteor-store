@@ -34,22 +34,24 @@ export default async function CatalogToolbar({
 
   return (
     <div className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-white/10 pt-4">
-      <nav className="flex flex-wrap items-center gap-2" aria-label={t('label')}>
-        <span className="t-footnote text-white/60">{t('label')}</span>
-        {CATALOG_SORTS.map((option) => (
-          <Link
-            key={option}
-            href={href({ sort: option === 'default' ? null : option })}
-            aria-current={sort === option ? 'true' : undefined}
-            className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
-              sort === option
-                ? 'border-violet-400/40 bg-violet-500/15 text-violet-100'
-                : 'border-white/10 text-white/60 hover:bg-white/[0.05]'
-            }`}
-          >
-            {t(option)}
-          </Link>
-        ))}
+      <nav className="flex min-w-0 max-w-full flex-1 items-center gap-2" aria-label={t('label')}>
+        <span className="t-footnote shrink-0 text-white/60">{t('label')}</span>
+        <div data-chip-row className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+          {CATALOG_SORTS.map((option) => (
+            <Link
+              key={option}
+              href={href({ sort: option === 'default' ? null : option })}
+              aria-current={sort === option ? 'true' : undefined}
+              className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                sort === option
+                  ? 'border-violet-400/40 bg-violet-500/15 text-violet-100'
+                  : 'border-white/10 text-white/60 hover:bg-white/[0.05]'
+              }`}
+            >
+              {t(option)}
+            </Link>
+          ))}
+        </div>
       </nav>
 
       <nav className="flex flex-wrap items-center gap-2" aria-label={t('viewLabel')}>
