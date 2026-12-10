@@ -2215,3 +2215,9 @@ html[data-app-shell="on"] [data-chip-row] {
 html[data-app-shell="on"] [data-chip-row]::-webkit-scrollbar { display: none; }
 html[data-app-shell="on"] [data-chip-row] > * { flex: 0 0 auto; }
 html[data-app-shell="on"] [data-chip-row] > :is(a, button) { min-height: 2.5rem; }
+
+/* 打开原生 dialog 时藏掉底栏：锁滚动会把 body 设成 fixed，
+ * 底栏作为 fixed 子元素会被一起挪到页面中部，透过抽屉的玻璃背景若隐若现。 */
+html[data-app-shell="on"]:has(dialog[open]) [data-app-tabbar] {
+  visibility: hidden;
+}
