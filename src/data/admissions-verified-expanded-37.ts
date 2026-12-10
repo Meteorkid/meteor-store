@@ -21,7 +21,7 @@ export const expandedAdmissionsProgrammes37: AdmissionsProgramme[] = [
     studyMode: '全日制 4 年；兼读 8 年',
     durationMonths: 48,
     tuitionText:
-      '2027 国际生按 UTS 研究学期天数计费；CRICOS 110083K 列总学费 AU$195,400（含非学费 AU$4,800），课程页国际生费率待切换确认',
+      '2027 国际生按 UTS 研究学期天数计费；CRICOS 110083K 列总课程费用 AU$195,400（学费 AU$190,600 + 非学费 AU$4,800），课程页国际生费率待切换确认',
     currency: 'AUD',
     requirements: {
       minimumGpa: null,
@@ -77,7 +77,7 @@ export const expandedAdmissionsProgrammes37: AdmissionsProgramme[] = [
       ],
       sourceUrl: 'https://www.uts.edu.au/courses/doctor-of-philosophy-phd-thesis-computer-science',
       sourceNote:
-        '2026-12-10 核对 UTS 官方 Doctor of Philosophy (PhD Thesis: Computer Science) 课程页与 Scholarship and application deadlines 页：课程代码 C02096、CRICOS 110083K；全日制 4 年/兼读 8 年；入学要求为 UTS 认可的研究型硕士或一等/二等一级荣誉学士；英语 IELTS 6.5（写作 6.0）/TOEFL 79（写作 21）/PTE 58（写作 50）；申请全年开放，奖学金另按截止日；2027 国际生 Session 2 奖学金截止 2026-10-07，2028 Session 1 为 2027-06-02。课程页默认 domestic 视图，2027 国际生费率未直接写入预算；CRICOS 110083K 列总学费 AU$195,400（含非学费 AU$4,800）。',
+        '2026-12-10 核对 UTS 官方 Doctor of Philosophy (PhD Thesis: Computer Science) 课程页与 Scholarship and application deadlines 页：课程代码 C02096、CRICOS 110083K；全日制 4 年/兼读 8 年；入学要求为 UTS 认可的研究型硕士或一等/二等一级荣誉学士；英语 IELTS 6.5（写作 6.0）/TOEFL 79（写作 21）/PTE 58（写作 50）；申请全年开放，奖学金另按截止日；2027 国际生 Session 2 奖学金截止 2026-10-07，2028 Session 1 为 2027-06-02。课程页默认 domestic 视图，2027 国际生费率未直接写入预算；CRICOS 110083K 列总课程费用 AU$195,400（学费 AU$190,600 + 非学费 AU$4,800）。',
       verifiedOn: VERIFIED_ON,
       isDemo: false,
     },
