@@ -1177,7 +1177,9 @@ export default function KillLineField({ mode }: KillLineFieldProps) {
         </div>
       ) : (
         <div className={styles.hint}>
-          {english ? 'DRAG TO ORBIT · CLICK A POINT' : '拖拽旋转 · 点击模型'}
+          {mode === '3d'
+            ? english ? 'DRAG TO ORBIT · CLICK A POINT' : '拖拽旋转 · 点击模型'
+            : english ? 'CLICK A POINT FOR DETAILS' : '点击散点查看详情'}
         </div>
       )}
     </div>
