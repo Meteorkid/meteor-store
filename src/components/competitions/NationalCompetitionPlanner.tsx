@@ -161,7 +161,6 @@ export default function NationalCompetitionPlanner({ locale, year, years, nowIso
                           <span className="min-w-0 flex-1">
                             <span className="flex items-start gap-2">
                               <span className="min-w-0 flex-1 t-title-4 leading-[1.375rem] text-white">{competition.name}</span>
-                              <span className="mt-0.5 shrink-0 rounded-full border border-violet-300/20 px-2 py-0.5 text-[10px] text-violet-100">{locale === 'zh' ? 'A 类' : 'A'}</span>
                               <svg aria-hidden="true" viewBox="0 0 20 20" className="mt-1 h-4 w-4 shrink-0 text-white/35 transition-transform duration-200 group-open:rotate-180"><path d="M5.5 8 10 12.5 14.5 8" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>
                             </span>
                             <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-white/55">
@@ -173,6 +172,7 @@ export default function NationalCompetitionPlanner({ locale, year, years, nowIso
                           </span>
                         </summary>
                         <div className="space-y-1.5 border-t border-white/[0.07] bg-white/[0.02] px-3.5 py-2.5 pl-12">
+                          <p className="text-[11px] text-violet-200/80">{copy.levelA}</p>
                           {schedule?.sourceUrl && (
                             <a href={schedule.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-8 items-center text-[11px] text-white/50 underline underline-offset-2 hover:text-white/75">{copy.dateSource} ↗</a>
                           )}
