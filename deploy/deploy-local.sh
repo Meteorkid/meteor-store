@@ -15,6 +15,16 @@
 # 流程：本地生产构建 → 打包 .next → scp 上传 → 服务器替换 .next 并重启 PM2
 set -euo pipefail
 
+# 本机部署锁：两个 worktree 同时跑 deploy-local.sh 会共用 /tmp 产物和远端
+# .next.tar.gz，曾出现「后上传的包覆盖前一个、远端 sha 不匹配」的失败。
+# shlock 写入 PID，进程已死时可被下一次部署接管。
+DEPLOY_LOCK_FILE="${TMPDIR:-/tmp}/meteor-store-deploy.lock"
+if ! shlock -f "$DEPLOY_LOCK_FILE" -p $$; then
+  echo "ERROR: 已有部署在进行（锁：$DEPLOY_LOCK_FILE）" >&2
+  exit 1
+fi
+trap 'rm -f "$DEPLOY_LOCK_FILE"' EXIT INT TERM
+
 # 服务器 SSH 用户默认 root：服务器上无 deploy 用户，PM2 与应用目录均以 root 运行。
 # 可用环境变量 DEPLOY_USER / DEPLOY_HOST 覆盖用户与目标主机。
 SERVER="${DEPLOY_USER:-root}@${DEPLOY_HOST:-8.138.218.165}"
@@ -94,6 +104,7 @@ NEXT_BACKUP=""
 TUNNEL_OWNED=0
 REDIS_TUNNEL_OWNED=0
 cleanup_tunnel() {
+  rm -f "${DEPLOY_LOCK_FILE:-}" 2>/dev/null || true
   if [[ "${TUNNEL_OWNED}" == "1" ]]; then
     pkill -f "ssh .*-L ${TUNNEL_PORT}:127.0.0.1:5432" 2>/dev/null || true
   fi
@@ -179,32 +190,37 @@ echo "   产物 $(du -h "$TAR" | cut -f1)"
 LOCAL_SHA=$(shasum -a 256 "$TAR" | awk '{print $1}')
 printf '%s  %s\n' "$LOCAL_SHA" "$(basename "$TAR")" > "$TAR.sha256"
 
+# 每次部署用独立远端包名：并发部署绝不互相覆盖上传中的 .next.tar.gz。
+RELEASE_ID="$(git rev-parse --short HEAD)-$$"
+REMOTE_ARCHIVE=".next-${RELEASE_ID}.tar.gz"
+
 echo "==> 4. 上传 .next 到服务器"
 # 必须分别指定远端文件名：scp 到目录会保留本地 basename，
 # 而远端激活脚本只认 .next.tar.gz / .next.tar.gz.sha256。
-scp "${SSH_OPTS[@]}" "$TAR" "$SERVER:$APP_DIR/.next.tar.gz"
-scp "${SSH_OPTS[@]}" "$TAR.sha256" "$SERVER:$APP_DIR/.next.tar.gz.sha256"
+scp "${SSH_OPTS[@]}" "$TAR" "$SERVER:$APP_DIR/$REMOTE_ARCHIVE"
+scp "${SSH_OPTS[@]}" "$TAR.sha256" "$SERVER:$APP_DIR/$REMOTE_ARCHIVE.sha256"
 
 echo "==> 5. 服务器同步源码 + 替换 .next + 重启 PM2"
-ssh "${SSH_OPTS[@]}" "$SERVER" bash -s <<'REMOTE'
+ssh "${SSH_OPTS[@]}" "$SERVER" env REMOTE_ARCHIVE="$REMOTE_ARCHIVE" bash -s <<'REMOTE'
 set -euo pipefail
 cd /var/www/meteor-store
+ARCHIVE="${REMOTE_ARCHIVE:?缺少远端构建包名}"
 # 先验证上传包。损坏包不能进入 activate-release：那里会先移走线上 .next。
 # `tar -tzf` 同时验证 gzip 头和完整目录，避免只比对大小漏掉截断。
-EXPECTED_SHA=$(awk '{print $1}' .next.tar.gz.sha256)
-ACTUAL_SHA=$(sha256sum .next.tar.gz | awk '{print $1}')
+EXPECTED_SHA=$(awk '{print $1}' "$ARCHIVE.sha256")
+ACTUAL_SHA=$(sha256sum "$ARCHIVE" | awk '{print $1}')
 if [[ -z "$EXPECTED_SHA" || "$EXPECTED_SHA" != "$ACTUAL_SHA" ]]; then
   echo "ERROR: 上传包 sha256 不匹配（expected=$EXPECTED_SHA actual=$ACTUAL_SHA）" >&2
-  rm -f .next.tar.gz .next.tar.gz.sha256
+  rm -f "$ARCHIVE" "$ARCHIVE.sha256"
   exit 1
 fi
-if ! tar -tzf .next.tar.gz >/dev/null 2>&1; then
+if ! tar -tzf "$ARCHIVE" >/dev/null 2>&1; then
   echo "ERROR: 上传包无法通过 tar -tzf 完整性检查" >&2
-  rm -f .next.tar.gz .next.tar.gz.sha256
+  rm -f "$ARCHIVE" "$ARCHIVE.sha256"
   exit 1
 fi
 # 从已上传包读取守卫，首次升级也在git pull前保护现有worker；不向工作区写bootstrap。
-PREFLIGHT_SCRIPT=$(tar -xOf .next.tar.gz deploy/preflight-runtime.sh)
+PREFLIGHT_SCRIPT=$(tar -xOf "$ARCHIVE" deploy/preflight-runtime.sh)
 source /dev/stdin <<< "$PREFLIGHT_SCRIPT"
 unset PREFLIGHT_SCRIPT
 # 直连 GitHub 官方源，走 SSH。不用第三方镜像（如 ghfast.top）：镜像可投毒，
@@ -232,8 +248,8 @@ fi
 # 安装失败必须终止部署——带着旧 node_modules 跑新产物是未定义行为
 pnpm install --frozen-lockfile
 # 与Actions共用激活：私有备份、日志迁移/全局校验、真实Next进程切换及失败回滚。
-bash deploy/activate-release.sh .next.tar.gz
-rm -f .next.tar.gz.sha256
+bash deploy/activate-release.sh "$ARCHIVE"
+rm -f "$ARCHIVE.sha256"
 REMOTE
 
 echo "==> 验证"
@@ -243,15 +259,17 @@ echo "  <- trial 路由状态码"
 
 # 激活后 PM2 可能还会因冷启动/内存峰值再重启一次，首个访客会撞上 502。
 # 把主要入口逐个打到 200 再放人进来；失败只记录，不把已成功的部署判成失败。
+# 2G 机器上每次页面请求都会让 RSS 增长，预热只打最关键的三个入口，串行且留间隔。
 echo "==> 预热主要页面"
-for path in "/zh" "/zh/masters?year=2027" "/zh/phd?year=2027" "/zh/masters/workspace?tab=fit"; do
+for path in "/zh" "/zh/masters?year=2027" "/zh/phd?year=2027"; do
   code=""
-  for attempt in 1 2 3 4 5; do
+  for attempt in 1 2 3; do
     code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 "https://www.imagentx.top${path}" || true)
     [[ "$code" == "200" ]] && break
-    sleep 2
+    sleep 3
   done
   echo "  ${code:-failed} ${path}"
+  sleep 1
 done
 
 # 预热 next/image 缓存。
@@ -264,16 +282,22 @@ done
 # 早先写死的 `cover.webp` 已经不存在，照旧拼路径会预热一堆 404。
 # 逐个串行、失败不阻断部署（|| true）：预热本身不成功也只是回到原来的状态。
 echo "==> 预热 next/image 缓存（部署清空了 .next/cache/images）"
-warmed=0
-for path in $(grep -oE "'/products/[a-z0-9-]+/(cover|screenshot-1)-v2\.webp'" src/data/products.ts | tr -d "'" | sort -u); do
-  encoded=${path//\//%2F}
-  for w in 375 768 1536; do
-    curl -s -o /dev/null --max-time 20 \
-      "https://www.imagentx.top/_next/image?url=${encoded}&w=${w}&q=75" || true
+# 2G 机器上 25 张图 × 3 个宽度连续 sharp 转码会把 Node RSS 顶到 1G 触发 OOM，
+# 2026-12-10 已真实发生。默认关闭；内存充足或手工排障时用 WARM_IMAGES=1 开启。
+if [[ "${WARM_IMAGES:-0}" == "1" ]]; then
+  warmed=0
+  for path in $(grep -oE "'/products/[a-z0-9-]+/(cover|screenshot-1)-v2\.webp'" src/data/products.ts | tr -d "'" | sort -u); do
+    encoded=${path//\//%2F}
+    for w in 375 768 1536; do
+      curl -s -o /dev/null --max-time 20 \
+        "https://www.imagentx.top/_next/image?url=${encoded}&w=${w}&q=75" || true
+    done
+    warmed=$((warmed + 1))
   done
-  warmed=$((warmed + 1))
-done
-echo "  已预热 ${warmed} 张产品图 × 3 种宽度"
+  echo "  已预热 ${warmed} 张产品图 × 3 种宽度"
+else
+  echo "  跳过（默认关闭，避免 2G 机器 sharp 转码 OOM；WARM_IMAGES=1 可开启）"
+fi
 
 # 同步公开镜像（Gitee / GitLab）。
 #

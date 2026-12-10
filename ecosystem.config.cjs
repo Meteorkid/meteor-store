@@ -18,13 +18,14 @@ module.exports = {
       env: {
         NODE_ENV: 'production',
         // 阿里云实例当前没有可用的公网 IPv6；优先 IPv4，避免外部 Feed 在 IPv6 连接上耗尽超时。
-        NODE_OPTIONS: '--dns-result-order=ipv4first',
+        NODE_OPTIONS: '--dns-result-order=ipv4first --max-old-space-size=1152',
         PORT: 3000,
         HOSTNAME: '127.0.0.1',
         TRUST_NGINX_PROXY: '1',
       },
-      // 2G 机器：进程内存上限压低到 1G，避免和系统/nginx 抢内存；超限自动重启
-      max_memory_restart: '1024M',
+      // 2G 机器：进程内存上限 1.25G。1G 上限时 Node 堆先到 947MB 直接 OOM，
+      // 2026-12-10 已真实崩溃；给堆留 1.15G、PM2 在 1.25G 兜底重启。
+      max_memory_restart: '1280M',
       out_file: '/var/log/meteor-store/pm2-out.log',
       error_file: '/var/log/meteor-store/pm2-error.log',
       log_date_format: 'YYYY-MM-DD HH:mm:ss',
