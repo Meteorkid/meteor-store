@@ -1,6 +1,7 @@
 'use client';
 
-import { Fragment, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent, type MouseEvent } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent, type MouseEvent } from 'react';
+import { createPortal } from 'react-dom';
 import { IELTS_FOCUS_LABELS, type IeltsFocus, type IeltsSegment } from '@/lib/ielts/types';
 import type { IeltsAlignment } from '@/lib/ielts/alignment';
 import { ieltsCopy, type IeltsLocale } from './ielts-text';
@@ -51,6 +52,9 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
   const [temporaryPalette, setTemporaryPalette] = useState<HighlightPalette | null>(null);
   const palette = temporaryPalette ?? savedPalette;
   const noteButtons = useRef<Array<HTMLButtonElement | null>>([]);
+  const settingsButtonRef = useRef<HTMLButtonElement>(null);
+  const settingsCloseRef = useRef<HTMLButtonElement>(null);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [wordLookupEnabled, setWordLookupEnabled] = useState(true);
   const [lookup, setLookup] = useState<{ target: IeltsLookupTarget; word: string; anchor: HTMLElement } | null>(null);
   const [activeAlign, setActiveAlign] = useState<ActiveAlign | null>(null);
@@ -196,6 +200,64 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
     </p>;
   }
 
+  /**
+   * 手机上的阅读设置收进底部弹层：配色、关注重点、改动标记这些不是每次都要调，
+   * 摊在正文上面会把人推到第二屏才看到第一句（Safari 阅读器 / Chrome 阅读模式的 Aa 菜单）。
+   */
+  useEffect(() => {
+    if (!settingsOpen) return;
+    const body = document.body;
+    const triggerEl = settingsButtonRef.current;
+    const previousOverflow = body.style.overflow;
+    body.style.overflow = 'hidden';
+    const focusTimer = window.requestAnimationFrame(() => settingsCloseRef.current?.focus({ preventScroll: true }));
+    const onKey = (event: globalThis.KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      event.stopPropagation();
+      setSettingsOpen(false);
+    };
+    const onAppBack = () => setSettingsOpen(false);
+    window.addEventListener('keydown', onKey, true);
+    window.addEventListener('app:back', onAppBack);
+    return () => {
+      window.cancelAnimationFrame(focusTimer);
+      body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKey, true);
+      window.removeEventListener('app:back', onAppBack);
+      triggerEl?.focus({ preventScroll: true });
+    };
+  }, [settingsOpen]);
+
+  const secondaryFields = (
+    <>
+      <button type="button" role="switch" aria-checked={wordLookupEnabled}
+        onClick={() => { setLookup(null); setWordLookupEnabled(value => !value); }} className={styles.translationSwitch}>
+        <span aria-hidden="true" className={styles.switchTrack}><span /></span>{copy.wordLookup}
+      </button>
+      <button type="button" aria-pressed={showChanges} onClick={() => { setLookup(null); setShowChanges(value => !value); }} className={styles.controlButton}>
+        {showChanges ? copy.hideChanges : copy.showChanges}
+      </button>
+      <label className={styles.focusLabel}>
+        <span aria-hidden="true" className={styles.palettePreview}><span /><span /></span>
+        {copy.highlightPalette}
+        <select value={palette} onChange={event => changePalette(event.target.value)} className={styles.focusSelect}>
+          {PALETTES.map(id => <option key={id} value={id}>{copy.highlightPalettes[id]}</option>)}
+        </select>
+      </label>
+      {view === 'segments' && <>
+        <label className={styles.focusLabel}>{copy.focusLabel}
+          <select value={focus} onChange={event => setFocus(event.target.value as 'all' | IeltsFocus)} className={styles.focusSelect}>
+            <option value="all">{copy.focusAll}</option>
+            {FOCUS_ORDER.map(item => <option key={item} value={item}>{IELTS_FOCUS_LABELS[item][locale]}</option>)}
+          </select>
+        </label>
+        <button type="button" aria-pressed={allNotesOpen} className={styles.controlButton} onClick={() => setOpenRows(allNotesOpen ? [] : segments.map((_, index) => index))}>
+          {allNotesOpen ? copy.hideNotes : copy.showNotes}
+        </button>
+      </>}
+    </>
+  );
+
   return (
     <div className={styles.reader} data-highlight-palette={palette}>
       <div className={styles.toolbar}>
@@ -205,38 +267,22 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
               {mode === 'segments' ? copy.viewSegments : copy.viewFull}
             </button>)}
           </div>
-          <button type="button" role="switch" aria-checked={showTranslations} onClick={() => { setLookup(null); setShowTranslations(value => !value); }} className={styles.translationSwitch}>
-            <span aria-hidden="true" className={styles.switchTrack}><span /></span>
-            {copy.chineseTranslation}
-          </button>
-        </div>
-        <div className={styles.secondaryControls}>
-          <button type="button" role="switch" aria-checked={wordLookupEnabled}
-            onClick={() => { setLookup(null); setWordLookupEnabled(value => !value); }} className={styles.translationSwitch}>
-            <span aria-hidden="true" className={styles.switchTrack}><span /></span>{copy.wordLookup}
-          </button>
-          <button type="button" aria-pressed={showChanges} onClick={() => { setLookup(null); setShowChanges(value => !value); }} className={styles.controlButton}>
-            {showChanges ? copy.hideChanges : copy.showChanges}
-          </button>
-          <label className={styles.focusLabel}>
-            <span aria-hidden="true" className={styles.palettePreview}><span /><span /></span>
-            {copy.highlightPalette}
-            <select value={palette} onChange={event => changePalette(event.target.value)} className={styles.focusSelect}>
-              {PALETTES.map(id => <option key={id} value={id}>{copy.highlightPalettes[id]}</option>)}
-            </select>
-          </label>
-          {view === 'segments' && <>
-            <label className={styles.focusLabel}>{copy.focusLabel}
-              <select value={focus} onChange={event => setFocus(event.target.value as 'all' | IeltsFocus)} className={styles.focusSelect}>
-                <option value="all">{copy.focusAll}</option>
-                {FOCUS_ORDER.map(item => <option key={item} value={item}>{IELTS_FOCUS_LABELS[item][locale]}</option>)}
-              </select>
-            </label>
-            <button type="button" aria-pressed={allNotesOpen} className={styles.controlButton} onClick={() => setOpenRows(allNotesOpen ? [] : segments.map((_, index) => index))}>
-              {allNotesOpen ? copy.hideNotes : copy.showNotes}
+          <div className={styles.primaryActions}>
+            <button type="button" role="switch" aria-checked={showTranslations} onClick={() => { setLookup(null); setShowTranslations(value => !value); }} className={styles.translationSwitch}>
+              <span aria-hidden="true" className={styles.switchTrack}><span /></span>
+              {copy.chineseTranslation}
             </button>
-          </>}
+            {/* 手机上这些细项收进底部弹层，桌面上仍平铺在工具条里 */}
+            <button ref={settingsButtonRef} type="button" className={styles.settingsButton} aria-haspopup="dialog" onClick={() => setSettingsOpen(true)}>
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
+                <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
+                <circle cx="15" cy="7" r="2" /><circle cx="9" cy="17" r="2" />
+              </svg>
+              <span className={styles.settingsLabel}>{copy.readingSettings}</span>
+            </button>
+          </div>
         </div>
+        <div className={styles.secondaryControls}>{secondaryFields}</div>
       </div>
       <div className={styles.legend}>
         {showChanges && <>
@@ -313,6 +359,20 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
       {lookup && <IeltsWordLookupPanel
         key={`${lookup.target.kind}/${lookup.target.slug}/${lookup.target.kind === 'writing' ? `${lookup.target.segmentIndex}/${lookup.target.side}` : lookup.target.kind === 'listening' ? lookup.target.sentenceIndex : lookup.target.segmentIndex}/${lookup.word}`}
         target={lookup.target} word={lookup.word} locale={locale} anchor={lookup.anchor} onClose={() => setLookup(null)} />}
+      {settingsOpen && typeof document !== 'undefined' && createPortal(
+        <div className={styles.settingsRoot}>
+          <button type="button" className={styles.settingsBackdrop} aria-label={copy.closeSettings} onClick={() => setSettingsOpen(false)} />
+          <div role="dialog" aria-modal="true" aria-label={copy.readingSettings} className={styles.settingsSheet}>
+            <span aria-hidden="true" className={styles.settingsHandle} />
+            <div className={styles.settingsHeader}>
+              <h2 className={styles.settingsTitle}>{copy.readingSettings}</h2>
+              <button ref={settingsCloseRef} type="button" className={styles.settingsClose} onClick={() => setSettingsOpen(false)} aria-label={copy.closeSettings}>×</button>
+            </div>
+            <div className={styles.settingsFields}>{secondaryFields}</div>
+          </div>
+        </div>,
+        document.body,
+      )}
     </div>
   );
 }
