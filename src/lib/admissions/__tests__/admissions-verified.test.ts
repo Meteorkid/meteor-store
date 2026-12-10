@@ -11,12 +11,15 @@ describe('verified admissions content', () => {
     expect(verifiedAdmissionsProgrammes).toHaveLength(153);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(116);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(37);
-    expect(verifiedAdmissionsSupervisors).toHaveLength(154);
+    expect(verifiedAdmissionsSupervisors).toHaveLength(157);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(33);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd')).toHaveLength(121);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd')).toHaveLength(124);
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'hong-kong')).toHaveLength(34);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'uk')).toHaveLength(66);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'australia')).toHaveLength(30);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'uk')).toHaveLength(67);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'australia')).toHaveLength(31);
+    for (const id of ['ucl-cs-phd-david-barber', 'ntu-scse-phd-sinno-pan', 'melbourne-cis-phd-christopher-leckie']) {
+      expect(verifiedAdmissionsSupervisors.some(item => item.id === id && item.verifiedOn === '2026-12-10')).toBe(true);
+    }
     expect(verifiedAdmissionsSupervisors.some(item => item.id === 'sit-meng-daniel-wang' && item.acceptingStatus === 'accepting')).toBe(true);
     expect(verifiedAdmissionsSupervisors.some(item => item.id === 'cambridge-mphil-acs-neil-lawrence' && item.programmeKey === 'p_uk_14qi6ab')).toBe(true);
     for (const key of ['p_uk_ad63em', 'p_uk_mru4uy']) {
@@ -25,7 +28,7 @@ describe('verified admissions content', () => {
     expect(verifiedAdmissionsSupervisors.some(item => item.id === 'oxford-mphil-econ-johannes-abeler' && item.programmeKey === 'p_uk_ad63em')).toBe(true);
     expect(verifiedAdmissionsSupervisors.some(item => item.id === 'oxford-mphil-econ-stefan-dercon' && item.programmeKey === 'p_uk_ad63em')).toBe(true);
     expect(verifiedAdmissionsSupervisors.some(item => item.id === 'cambridge-mphil-econ-sanjeev-goyal' && item.programmeKey === 'p_uk_mru4uy')).toBe(true);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'singapore')).toHaveLength(19);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'singapore')).toHaveLength(20);
     const sydneyPhd = verifiedAdmissionsProgrammes.find(item => item.key === 'p_australia_z20wnz')!;
     expect(sydneyPhd.kind).toBe('phd');
     expect(sydneyPhd.university).toBe('The University of Sydney');
