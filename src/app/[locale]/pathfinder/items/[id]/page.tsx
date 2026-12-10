@@ -330,10 +330,12 @@ export default async function PathfinderItemPage({ params }: { params: Promise<{
                   itemId={item.id}
                   initialSaved={saved}
                   initialOwnerId={session?.userId ?? null}
+                  className="shrink-0"
                 />
               </div>
-              <div className="mt-3 flex flex-col gap-3 sm:flex-row">
-                <a href={item.canonicalUrl} target="_blank" rel="noopener noreferrer" className="rounded-xl bg-violet-600 px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-violet-500">
+              <div data-item-bottom-actions className="mt-3 flex flex-col gap-3 sm:flex-row">
+                {/* 手机上首屏的关键信息卡已经有同一个按钮，这里只留「访问来源站点」 */}
+                <a data-item-open-original href={item.canonicalUrl} target="_blank" rel="noopener noreferrer" className="rounded-xl bg-violet-600 px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-violet-500">
                   {t('openOriginal')} ↗
                 </a>
                 <a href={item.source.siteUrl} target="_blank" rel="noopener noreferrer" className="rounded-xl border border-violet-400/40 bg-violet-500/15 px-4 py-2.5 text-center text-sm font-semibold text-violet-100 hover:bg-violet-500/25 hover:text-white">
@@ -371,6 +373,11 @@ export default async function PathfinderItemPage({ params }: { params: Promise<{
                 >
                   {t('openOriginal')} ↗
                 </a>
+                <SaveButton
+                  itemId={item.id}
+                  initialSaved={saved}
+                  initialOwnerId={session?.userId ?? null}
+                />
               </div>
             </section>
 

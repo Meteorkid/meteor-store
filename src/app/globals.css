@@ -2573,3 +2573,9 @@ html[data-app-shell="on"] [data-catalog-card="compact"] > [data-compact-time] { 
     padding-block: 0.5rem;
   }
 }
+
+/* 详情页底部：手机上「打开原始页面」在首屏关键信息卡里已经有一份，
+ * 底部这一排只保留「访问来源站点」，别让同一条出口出现两次。 */
+@media (max-width: 1023px) {
+  html[data-app-shell="on"] [data-item-open-original] { display: none; }
+}

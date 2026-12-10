@@ -6,6 +6,13 @@ import { useRouter } from '@/i18n/navigation';
 
 type ActionError = 'login' | 'changed' | 'failed' | null;
 
+/**
+ * 同一个收藏目标可能在页面上出现两次（详情页首屏的动作行与底部来源区）。
+ * 每个实例各自持有本地状态，点其中一个、另一个不会变——广播一条事件让它们对齐。
+ * 只在请求成功后发出，携带目标键与新值，别的目标的监听者直接忽略。
+ */
+const TOGGLE_EVENT = 'pathfinder:toggle';
+
 /** 收藏、关注和提醒共用身份边界；仅用户点击时写入，不逐卡拉取状态。 */
 export function usePathfinderToggle({
   initialOwnerId, initialValue, targetKey, endpoint, responseField, payload,
@@ -33,6 +40,16 @@ export function usePathfinderToggle({
     request.current?.abort();
     request.current = null;
   }, [key]);
+
+  useEffect(() => {
+    const onToggle = (event: Event) => {
+      const detail = (event as CustomEvent<{ endpoint: string; targetKey: string; value: boolean }>).detail;
+      if (!detail || detail.endpoint !== endpoint || detail.targetKey !== targetKey) return;
+      setState(current => (current.key === key ? { ...current, value: Boolean(detail.value) } : current));
+    };
+    window.addEventListener(TOGGLE_EVENT, onToggle);
+    return () => window.removeEventListener(TOGGLE_EVENT, onToggle);
+  }, [endpoint, targetKey, key]);
 
   const toggle = async () => {
     if (loading || state.pending || request.current) return;
@@ -62,6 +79,9 @@ export function usePathfinderToggle({
       const data = await response.json();
       if (typeof data?.[responseField] !== 'boolean') throw new Error('Invalid action response');
       update({ value: data[responseField] });
+      window.dispatchEvent(new CustomEvent(TOGGLE_EVENT, {
+        detail: { endpoint, targetKey, value: data[responseField] },
+      }));
     } catch {
       update({ value: previous, error: 'failed' });
     } finally {
