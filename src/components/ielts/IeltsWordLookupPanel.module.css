@@ -48,9 +48,16 @@
     bottom: calc(env(safe-area-inset-bottom) + 4.75rem);
     width: auto;
     max-height: min(60dvh, 480px);
-    padding: 1.1rem;
+    padding: 0.9rem 1rem 0.85rem;
     background: #0f1419;
+    /* 词条很长时只滚中间那块：标题和朗读/设置一直在，不用先滑到底 */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
   }
+  .panel .content { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-top: 0.85rem; padding-right: 2px; }
+  .panel .footer { margin-top: 0.55rem; padding-top: 0.7rem; }
+  .panel:focus { outline: none; }
 }
 @media (hover: hover) and (pointer: fine) {
   .closeButton:hover, .actionButton:hover { color: #fff; background: rgb(255 255 255 / 12%); }

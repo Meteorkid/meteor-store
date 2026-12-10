@@ -1957,6 +1957,12 @@ html[data-app-shell="on"] .glass-lg {
   background-color: rgb(19 17 26 / 0.9);
   box-shadow: none;
 }
+/* 查词面板挂在正文上，10% 的透明会把下面的英文句子透上来，读不清词条；
+ * 这是一张要逐行读的卡片，壳里直接给实底。 */
+html[data-app-shell="on"] [data-word-lookup-panel] {
+  background-color: #0f1419;
+}
+
 html[data-app-shell="on"] [data-app-tabbar] {
   /* 手机上直接用实底：半透明底栏会让正文从图标缝里透出来（截图里「学习」下面
    * 那行字就是卡片文字），观感很脏；实底也省掉一层实时模糊的合成开销。 */

@@ -252,7 +252,10 @@ export default function IeltsWordLookupPanel({ target, word, locale, anchor, onC
   }, [keepAnchorVisible]);
 
   useEffect(() => {
-    closeRef.current?.focus({ preventScroll: true });
+    // 窄屏把焦点给面板本身：点按打开时不该在关闭键上留一圈焦点环，
+    // 读屏仍然会念出 dialog 的标题；桌面保持聚焦关闭键，键盘用户少按一次 Tab。
+    if (window.innerWidth <= 640) panelRef.current?.focus({ preventScroll: true });
+    else closeRef.current?.focus({ preventScroll: true });
     return stopSpeech;
   }, [anchor, requestKey, stopSpeech]);
 
@@ -325,7 +328,7 @@ export default function IeltsWordLookupPanel({ target, word, locale, anchor, onC
     }
   }
 
-  const panel = <div ref={panelRef} role="dialog" aria-modal="false" aria-labelledby={titleId} className={`${styles.panel} glass-lg`} data-word-lookup-panel>
+  const panel = <div ref={panelRef} role="dialog" aria-modal="false" aria-labelledby={titleId} className={`${styles.panel} glass-lg`} tabIndex={-1} data-word-lookup-panel>
     <header className={styles.header}>
       <div>
         <p className={styles.eyebrow}>{text.title}</p>
