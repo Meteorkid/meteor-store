@@ -17,7 +17,8 @@ describe('阿里云自托管配置', () => {
     expect(config.apps[0].script).toBe(resolve('node_modules/next/dist/bin/next'));
     expect(config.apps[0].args).toEqual(['start', '--hostname', '127.0.0.1', '--port', '3000']);
     expect(config.apps[0].interpreter).toBe('/usr/local/bin/node');
-    expect(env?.NODE_OPTIONS).toBe('--dns-result-order=ipv4first');
+    expect(env?.NODE_OPTIONS).toContain('--dns-result-order=ipv4first');
+    expect(env?.NODE_OPTIONS).toContain('--max-old-space-size=1152');
 
     const packageJson = require('../../../package.json') as {
       scripts?: Record<string, string>;
@@ -30,7 +31,9 @@ describe('阿里云自托管配置', () => {
     const workflow = readFileSync(resolve('.github/workflows/deploy.yml'), 'utf8');
     const logrotate = readFileSync(resolve('deploy/logrotate.conf'), 'utf8');
     const nginx = readFileSync(resolve('deploy/nginx.conf'), 'utf8');
-    expect(local).toContain('bash deploy/activate-release.sh .next.tar.gz');
+    expect(local).toContain('bash deploy/activate-release.sh "$ARCHIVE"');
+    expect(local).toContain('REMOTE_ARCHIVE=".next-${RELEASE_ID}.tar.gz"');
+    expect(local).toContain('shlock -f "$DEPLOY_LOCK_FILE"');
     expect(workflow).toContain('bash deploy/activate-release.sh meteor-store-next.tar.gz');
     expect(local.indexOf('PREFLIGHT_SCRIPT=')).toBeLessThan(local.indexOf('if git pull'));
     expect(workflow.indexOf('PREFLIGHT_SCRIPT=')).toBeLessThan(workflow.indexOf('if git pull'));
