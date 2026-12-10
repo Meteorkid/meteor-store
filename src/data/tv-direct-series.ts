@@ -7534,6 +7534,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 40,
         "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 19,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
       }
     ]
   },
@@ -7648,6 +7652,14 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       },
       {
         "number": 26,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 1,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 19,
         "sourceOrigin": "https://vip.ffzy-play1.com"
       }
     ]
@@ -8356,6 +8368,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       },
       {
         "number": 30,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 5,
         "sourceOrigin": "https://v4.ppqrrs.com"
       }
     ]
@@ -209977,6 +209993,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 16,
         "sourceOrigin": "https://play.modujx12.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://play.modujx12.com"
       }
     ]
   },
@@ -245644,6 +245664,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       },
       {
         "number": 43,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 5,
         "sourceOrigin": "https://v4.ppqrrs.com"
       }
     ]
@@ -293913,6 +293937,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 13,
         "sourceOrigin": "https://vod.ffzy-plays50.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://v6.ppqrrs.com"
       }
     ]
   },
@@ -426940,6 +426968,14 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       },
       {
         "number": 103,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 30,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 49,
         "sourceOrigin": "https://play.modujx10.com"
       }
     ]
