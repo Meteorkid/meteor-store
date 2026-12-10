@@ -1,9 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
-import { KILLLINE_MODEL_COUNT } from '@/data/killline-models';
+import { KILLLINE_FAMILY_COLOR, KILLLINE_MODEL_COUNT, KILLLINE_MODELS } from '@/data/killline-models';
 import KillLineField from './KillLineField';
 import styles from './KillLineHeroSection.module.css';
 
@@ -19,6 +19,43 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
   const english = useLocale() === 'en';
   const t = useTranslations('HeroSection');
   const [view, setView] = useState<'3d' | '2d'>('3d');
+  const [families, setFamilies] = useState<string[]>([]);
+  const [filterMode, setFilterMode] = useState<'multi' | 'single'>('multi');
+
+  const familyStats = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const model of KILLLINE_MODELS) {
+      counts.set(model.family, (counts.get(model.family) ?? 0) + 1);
+    }
+    return [...counts.entries()]
+      .map(([family, count]) => ({
+        family,
+        count,
+        color: KILLLINE_FAMILY_COLOR[family] ?? KILLLINE_FAMILY_COLOR.Other,
+      }))
+      .sort((a, b) => b.count - a.count || a.family.localeCompare(b.family));
+  }, []);
+
+  const visibleModelCount = families.length
+    ? familyStats.filter(item => families.includes(item.family)).reduce((total, item) => total + item.count, 0)
+    : KILLLINE_MODEL_COUNT;
+
+  const chooseMode = (next: 'multi' | 'single') => {
+    setFilterMode(next);
+    if (next === 'single') setFamilies(current => current.slice(0, 1));
+  };
+
+  const toggleFamily = (family: string) => {
+    setFamilies(current => {
+      if (filterMode === 'single') {
+        return current.length === 1 && current[0] === family ? [] : [family];
+      }
+      return current.includes(family)
+        ? current.filter(item => item !== family)
+        : [...current, family];
+    });
+  };
+
   const stats = [
     { value: productCount, label: t('statTools') },
     { value: webAppCount, label: t('statPlayable') },
@@ -69,8 +106,42 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
               </button>
             </div>
             <span className={styles.liveState}>
-              {KILLLINE_MODEL_COUNT} MODELS
+              {families.length ? `${visibleModelCount} / ${KILLLINE_MODEL_COUNT} MODELS` : `${KILLLINE_MODEL_COUNT} MODELS`}
             </span>
+          </div>
+          <div className={styles.familyBar}>
+            <span className={styles.familyLabel}>{english ? 'FAMILY' : '家族'}</span>
+            <div className={styles.familyScroll} role="group" aria-label={english ? 'Filter by model family' : '按模型家族筛选'}>
+              <button
+                type="button"
+                className={styles.familyChip}
+                aria-pressed={families.length === 0}
+                onClick={() => setFamilies([])}
+              >
+                <span>{english ? 'ALL' : '全部'}</span><b>{KILLLINE_MODEL_COUNT}</b>
+              </button>
+              {familyStats.map(item => (
+                <button
+                  key={item.family}
+                  type="button"
+                  className={styles.familyChip}
+                  aria-pressed={families.includes(item.family)}
+                  aria-label={english ? `${item.family}, ${item.count} models` : `${item.family}，${item.count} 个模型`}
+                  onClick={() => toggleFamily(item.family)}
+                >
+                  <i aria-hidden="true" style={{ backgroundColor: item.color }} />
+                  <span>{item.family}</span><b>{item.count}</b>
+                </button>
+              ))}
+            </div>
+            <div className={styles.filterMode} role="group" aria-label={english ? 'Selection mode' : '筛选方式'}>
+              <button type="button" aria-pressed={filterMode === 'multi'} onClick={() => chooseMode('multi')}>
+                {english ? 'MULTI' : '多选'}
+              </button>
+              <button type="button" aria-pressed={filterMode === 'single'} onClick={() => chooseMode('single')}>
+                {english ? 'SINGLE' : '单选'}
+              </button>
+            </div>
           </div>
           <div className={styles.stage}>
           <svg className={styles.chart} viewBox="0 0 620 440" fill="none" aria-hidden="true">
@@ -131,7 +202,7 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
             <text x="414" y="356" className={styles.zoneLabel}>KILL ZONE</text>
             <text x="558" y="146" textAnchor="end" className={styles.surviveLabel}>SURVIVE</text>
           </svg>
-          <KillLineField mode={view} />
+          <KillLineField mode={view} families={families} />
           </div>
           <div className={styles.panelBottom}><span><i className={styles.limeDot} />SURVIVES</span><span><i className={styles.redDot} />KILLED</span><span>INDEX ≥ 50</span></div>
         </div>

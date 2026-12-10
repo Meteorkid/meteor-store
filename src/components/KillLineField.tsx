@@ -56,6 +56,7 @@ interface ActivePoint {
 
 interface ArenaState {
   mode: ViewMode;
+  families: string[];
   yaw: number;
   pitch: number;
   zoom: number;
@@ -271,10 +272,13 @@ function drawShape(
 
 interface KillLineFieldProps {
   mode: ViewMode;
+  families?: string[];
 }
 
+const EMPTY_FAMILIES: string[] = [];
 
-function draw2DScene(ctx: CanvasRenderingContext2D, state: ArenaState): HitPoint[] {
+
+function draw2DScene(ctx: CanvasRenderingContext2D, state: ArenaState, models: KillLineModel[], points: FieldPoint[]): HitPoint[] {
   const { width, height } = state;
   const mobile = width < 560;
   const left = mobile ? 34 : 46;
@@ -365,7 +369,7 @@ function draw2DScene(ctx: CanvasRenderingContext2D, state: ArenaState): HitPoint
   const hoverKey = state.hoverKey;
 
   // Model tracks
-  for (const model of KILLLINE_MODELS) {
+  for (const model of models) {
     if (model.points.length < 2) continue;
     const isSelected = model.id === selectedModelId;
     const isHovered = hoverKey?.startsWith(`${model.id}:`);
@@ -386,7 +390,7 @@ function draw2DScene(ctx: CanvasRenderingContext2D, state: ArenaState): HitPoint
   }
 
   // Pareto frontier
-  const sortedPoints = FIELD_POINTS.slice().sort((a, b) => a.point.cost - b.point.cost);
+  const sortedPoints = points.slice().sort((a, b) => a.point.cost - b.point.cost);
   const frontier: FieldPoint[] = [];
   let bestScore = -Infinity;
   for (const point of sortedPoints) {
@@ -417,7 +421,7 @@ function draw2DScene(ctx: CanvasRenderingContext2D, state: ArenaState): HitPoint
     ctx.restore();
   }
 
-  const projected = FIELD_POINTS.map(point => ({
+  const projected = points.map(point => ({
     ...point,
     screen: project2D(point.point.cost, point.point.score),
   })).sort((a, b) => {
@@ -476,7 +480,7 @@ function draw2DScene(ctx: CanvasRenderingContext2D, state: ArenaState): HitPoint
     hits.push({ ...screen, key: point.key, model: point.model, point: point.point, radius });
   }
 
-  const labelModels = KILLLINE_MODELS.filter(model => model.label || model.id === selectedModelId);
+  const labelModels = models.filter(model => model.label || model.id === selectedModelId);
   const labelItems = labelModels
     .map(model => {
       const point = bestPoint(model);
@@ -525,7 +529,7 @@ function draw2DScene(ctx: CanvasRenderingContext2D, state: ArenaState): HitPoint
   return hits;
 }
 
-export default function KillLineField({ mode }: KillLineFieldProps) {
+export default function KillLineField({ mode, families = EMPTY_FAMILIES }: KillLineFieldProps) {
   const english = useLocale() === 'en';
   const hostRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -533,6 +537,7 @@ export default function KillLineField({ mode }: KillLineFieldProps) {
   const frameRef = useRef<number | null>(null);
   const stateRef = useRef<ArenaState>({
     mode,
+    families,
     yaw: -0.62,
     pitch: 0.34,
     zoom: 1,
@@ -572,8 +577,15 @@ export default function KillLineField({ mode }: KillLineFieldProps) {
     ctx.fillStyle = background;
     ctx.fillRect(0, 0, width, height);
 
+    const models = state.families.length
+      ? KILLLINE_MODELS.filter(model => state.families.includes(model.family))
+      : KILLLINE_MODELS;
+    const points = state.families.length
+      ? FIELD_POINTS.filter(point => state.families.includes(point.model.family))
+      : FIELD_POINTS;
+
     if (state.mode === '2d') {
-      state.hits = draw2DScene(ctx, state);
+      state.hits = draw2DScene(ctx, state, models, points);
       return;
     }
 
@@ -738,7 +750,7 @@ export default function KillLineField({ mode }: KillLineFieldProps) {
     const hoverKey = state.hoverKey;
 
     // Coverage curtains for selected and labeled models
-    for (const model of KILLLINE_MODELS) {
+    for (const model of models) {
       const isSelected = model.id === selectedModelId;
       if (!isSelected && !model.label) continue;
       if (model.points.length < 2) continue;
@@ -754,7 +766,7 @@ export default function KillLineField({ mode }: KillLineFieldProps) {
     }
 
     // Model tracks
-    for (const model of KILLLINE_MODELS) {
+    for (const model of models) {
       if (model.points.length < 2) continue;
       const isSelected = model.id === selectedModelId;
       const isHovered = hoverKey?.startsWith(`${model.id}:`);
@@ -776,7 +788,7 @@ export default function KillLineField({ mode }: KillLineFieldProps) {
     }
 
     // Pareto frontier
-    const sortedPoints = FIELD_POINTS.slice().sort((a, b) => a.point.cost - b.point.cost);
+    const sortedPoints = points.slice().sort((a, b) => a.point.cost - b.point.cost);
     const frontier: FieldPoint[] = [];
     let bestScore = -Infinity;
     for (const point of sortedPoints) {
@@ -808,7 +820,7 @@ export default function KillLineField({ mode }: KillLineFieldProps) {
     }
 
     // Points
-    const projected = FIELD_POINTS.map(point => ({
+    const projected = points.map(point => ({
       ...point,
       screen: project(point.point.cost, point.point.score, point.effortIndex),
     })).sort((a, b) => a.screen.depth - b.screen.depth);
@@ -882,7 +894,7 @@ export default function KillLineField({ mode }: KillLineFieldProps) {
     }
 
     // Labels
-    const labelModels = KILLLINE_MODELS.filter(model => model.label || model.id === selectedModelId);
+    const labelModels = models.filter(model => model.label || model.id === selectedModelId);
     const labelItems = labelModels
       .map(model => {
         const point = bestPoint(model);
@@ -982,6 +994,18 @@ export default function KillLineField({ mode }: KillLineFieldProps) {
     setSelected(null);
     scheduleDraw();
   }, [mode, scheduleDraw]);
+
+  useEffect(() => {
+    const state = stateRef.current;
+    const same = state.families.length === families.length && state.families.every((family, index) => family === families[index]);
+    if (same) return;
+    state.families = families;
+    state.hoverKey = null;
+    state.selectedKey = null;
+    setHover(null);
+    setSelected(null);
+    scheduleDraw();
+  }, [families, scheduleDraw]);
 
   useEffect(() => {
     stateRef.current.hoverKey = hover?.key ?? null;
