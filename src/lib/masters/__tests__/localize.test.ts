@@ -131,4 +131,34 @@ describe('硕士项目英文展示', () => {
     }
   });
 
+  it('UWA 全年课程申请在英文页不残留中文', () => {
+    const uwa = {
+      ...round,
+      details: {
+        ...round.details,
+        university: 'The University of Western Australia',
+        programme: 'Doctor of Philosophy (Computer Science)',
+        subject: '计算机科学',
+        studyMode: '全日制 3–4 年；兼读 6–8 年',
+        intakeLabel: '2027 年全年（12 月/1 月除外）',
+        applicantGroup: '2027 年入学的 UWA 计算机科学博士国际生',
+        roundName: '全年课程申请（12 月/1 月除外）',
+        openingNote: 'UWA 官方课程页写明全年可提交课程申请，但 12 月和 1 月不能入学。',
+        deadlineOn: null,
+        deadlineStatus: 'unannounced',
+        rolling: true,
+        deadlineText: '无统一课程截止；全年可提交，12 月和 1 月不能入学；奖学金另按 UWA 轮次',
+      },
+    } as MastersRound;
+    const en = localizeMastersRound(uwa, 'en').details;
+    expect(en.intakeLabel).toBe('Year-round 2027 (excluding December and January)');
+    expect(en.applicantGroup).toBe('International UWA Computer Science PhD applicants for 2027 entry');
+    expect(en.roundName).toBe('Year-round course applications (excluding December and January)');
+    expect(en.openingNote).toContain('December or January');
+    expect(en.deadlineText).toContain('No single course deadline');
+    for (const value of [en.studyMode, en.intakeLabel, en.applicantGroup, en.roundName, en.openingNote, en.deadlineText]) {
+      expect(value).not.toMatch(/[\u3400-\u9fff]/);
+    }
+  });
+
 });

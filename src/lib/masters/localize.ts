@@ -42,6 +42,7 @@ const INTAKE_EN: Record<string, string> = {
   '2027 年研究学期 1/2 入学': 'Research Sessions 1 and 2, 2027',
   '2027 年全年（视导师名额）': 'Year-round 2027 (subject to supervisor availability)',
   '2027 年 2–3 月入学（国际生奖学金轮）': 'February–March 2027 entry (international scholarship round)',
+  '2027 年全年（12 月/1 月除外）': 'Year-round 2027 (excluding December and January)',
   '2027/28 秋季（2027年9月）': 'Fall 2027 (September 2027)',
   '2027年4月或7月入学': 'April or July 2027 entry',
   '2027年8月入学': 'August 2027 intake',
@@ -119,6 +120,8 @@ const OPENING_NOTE_EN: Record<string, string> = {
     'Monash states that applications are accepted year-round, but applicants must first secure supervisor agreement and a faculty invitation.',
   'UWA 2027 国际生奖学金轮于 2026-08-01 开放，2026-09-15 截止。':
     'The UWA 2027 international scholarship round opened on 1 August 2026 and closed on 15 September 2026.',
+  'UWA 官方课程页写明全年可提交课程申请，但 12 月和 1 月不能入学。':
+    'UWA states that course applications are accepted year-round, but study cannot commence in December or January.',
 };
 
 const DEADLINE_TEXT_EN: Record<string, string> = {
@@ -132,6 +135,8 @@ const DEADLINE_TEXT_EN: Record<string, string> = {
     'No single course deadline; applications are accepted year-round, subject to supervisor agreement and a faculty invitation; scholarships follow separate Monash rounds',
   '2026-09-15（2027 国际生奖学金轮，已截止）':
     '15 September 2026 (2027 international scholarship round, closed)',
+  '无统一课程截止；全年可提交，12 月和 1 月不能入学；奖学金另按 UWA 轮次':
+    'No single course deadline; applications are accepted year-round, but study cannot commence in December or January; scholarships follow separate UWA rounds',
 };
 
 const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -178,6 +183,9 @@ function englishRoundName(name: string): string {
   }
   if (name === '全年申请（需导师同意）') {
     return 'Year-round applications (supervisor agreement required)';
+  }
+  if (name === '全年课程申请（12 月/1 月除外）') {
+    return 'Year-round course applications (excluding December and January)';
   }
   const monthMatch = /^(\d{1,2})月入学申请期$/.exec(name);
   if (monthMatch) return `${monthMatch[1]} intake application period`;
