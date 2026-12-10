@@ -9,6 +9,21 @@ meteor_assert_product_idle() {
   "$METEOR_NODE" --env-file=.env.production --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON deploy/assert-idle-product-updates.mjs
 }
 
+# 运行回滚目录每次部署约 260MB。此前没有保留上限，2026-12-11 实测堆到
+# 50 个、13GB，把 40GB 系统盘写满，PostgreSQL 因无法写 WAL 进入恢复循环。
+# 只保留最近 20 份（约 5GB），足够覆盖回滚窗口，也不会再撑爆磁盘。
+meteor_prune_runtime_backups() {
+  local keep="${METEOR_RUNTIME_BACKUP_KEEP:-20}"
+  [[ "$keep" =~ ^[0-9]+$ ]] || keep=20
+  local -a stale=()
+  while IFS= read -r dir; do
+    [[ -n "$dir" ]] && stale+=("$dir")
+  done < <(ls -1dt /var/backups/meteor-store-runtime-* 2>/dev/null | tail -n +$((keep + 1)))
+  ((${#stale[@]})) || return 0
+  rm -rf -- "${stale[@]}" || true
+  echo "清理旧运行回滚目录 ${#stale[@]} 个（保留最近 $keep 个）"
+}
+
 meteor_prepare_runtime() {
   [[ "$(id -u)" == "0" ]] || { echo "ERROR: 当前生产运行与日志配置由root管理" >&2; return 1; }
   meteor_assert_product_idle
@@ -19,6 +34,7 @@ meteor_prepare_runtime() {
   sha256sum /etc/logrotate.d/nginx > "$METEOR_RUNTIME_BACKUP/default-nginx-logrotate.sha256"
   "$METEOR_NODE" deploy/pm2-runtime.mjs snapshot "$METEOR_RUNTIME_BACKUP/pm2-before.json"
   echo "运行回滚目录：$METEOR_RUNTIME_BACKUP"
+  meteor_prune_runtime_backups
 }
 
 meteor_install_runtime_config() {
