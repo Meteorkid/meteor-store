@@ -9,9 +9,9 @@ import {
 
 describe('verified admissions content', () => {
   it('keeps verified programme and supervisor coverage explicit', () => {
-    expect(verifiedAdmissionsProgrammes).toHaveLength(154);
+    expect(verifiedAdmissionsProgrammes).toHaveLength(156);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(116);
-    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(38);
+    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(40);
     expect(verifiedAdmissionsSupervisors).toHaveLength(164);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(37);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd')).toHaveLength(127);
@@ -336,6 +336,27 @@ describe('verified admissions content', () => {
     expect(programmeKeyFor('uk', qmulPhd.university, qmulPhd.programme, qmulPhd.studyType)).toBe(qmulPhd.key);
     const qmulCatalogueEntry = mastersCatalogue.find(item => item.university === 'Queen Mary University of London' && item.programme === 'Computer Science by Research MSc')!;
     expect(qmulCatalogueEntry.key).toBe(qmulResearchMsc.key);
+
+    const nusPhd = verifiedAdmissionsProgrammes.find(item => item.key === 'p_singapore_6j4ajd')!;
+    expect(nusPhd.kind).toBe('phd');
+    expect(nusPhd.university).toBe('National University of Singapore');
+    expect(nusPhd.programme).toBe('PhD in Computer Science');
+    expect(nusPhd.studyMode).toContain('最长 5 年');
+    expect(nusPhd.tuitionText).toContain('待 NUS 公布');
+    expect(nusPhd.requirements.english?.map(item => item.minimum)).toEqual([6.0, 90]);
+    expect(nusPhd.requirements.manualHardRequirements?.join(' ')).toContain('2026-12-15');
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_singapore_6j4ajd')).toHaveLength(4);
+    expect(programmeKeyFor('singapore', nusPhd.university, nusPhd.programme, nusPhd.studyType)).toBe(nusPhd.key);
+
+    const ntuPhd = verifiedAdmissionsProgrammes.find(item => item.key === 'p_singapore_msmhfv')!;
+    expect(ntuPhd.kind).toBe('phd');
+    expect(ntuPhd.university).toBe('Nanyang Technological University');
+    expect(ntuPhd.programme).toBe('Doctor of Philosophy (Computing and Data Science)');
+    expect(ntuPhd.studyMode).toContain('全日制 2–5 年');
+    expect(ntuPhd.tuitionText).toContain('待 NTU 公布');
+    expect(ntuPhd.requirements.manualHardRequirements?.join(' ')).toContain('2027-01-31');
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_singapore_msmhfv')).toHaveLength(3);
+    expect(programmeKeyFor('singapore', ntuPhd.university, ntuPhd.programme, ntuPhd.studyType)).toBe(ntuPhd.key);
     expect(new Set(verifiedAdmissionsSupervisors.map(item => item.university))).toEqual(new Set([
       '香港大学',
       '香港中文大学',
