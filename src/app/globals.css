@@ -536,6 +536,12 @@ html[data-theme="killline"] body {
   background-attachment: fixed;
 }
 
+/* 主题切换/静态 HTML 复用时，旧主题的流星画布可能先挂载一帧；
+ * 斩杀线首页自带战术网格，不让它短暂盖在首屏上。其它页面仍保留流星层。 */
+html[data-theme="killline"] body:has([data-killline-hero]) [data-ambient="meteors"] {
+  display: none !important;
+}
+
 /* Smooth scrolling */
 html {
   scroll-behavior: smooth;
