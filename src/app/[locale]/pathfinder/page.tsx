@@ -54,19 +54,19 @@ export default async function PathfinderPage({ params }: { params: Promise<{ loc
             <p className="t-eyebrow text-violet-300">{t('eyebrow')}</p>
             <h1 className="mt-2 max-w-4xl t-title-2 text-white">{t('title')}</h1>
             <p className="mt-2 max-w-2xl t-body text-white/60">{t('description')}</p>
-            <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-              <Link href="/pathfinder/opportunities" className="rounded-xl bg-violet-600 px-4 py-3 text-center text-sm font-semibold whitespace-nowrap text-white hover:bg-violet-500">
+            <div className="mt-4 grid grid-cols-2 gap-2.5 sm:flex sm:flex-row sm:gap-3" data-discover-actions>
+              <Link href="/pathfinder/opportunities" className="col-span-2 rounded-xl bg-violet-600 px-4 py-3 text-center text-sm font-semibold whitespace-nowrap text-white hover:bg-violet-500 sm:col-auto">
                 {t('browse')}
               </Link>
-              <Link href="/pathfinder/plan" className="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-center text-sm font-semibold whitespace-nowrap text-white hover:bg-white/[0.08]">
+              <Link href="/pathfinder/plan" className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-3 text-center text-sm font-semibold whitespace-nowrap text-white hover:bg-white/[0.08] sm:px-4">
                 {t('buildPlan')}
               </Link>
-              <Link href="/competitions" className="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-center text-sm font-semibold whitespace-nowrap text-white hover:bg-white/[0.08]">
+              <Link href="/competitions" className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-3 text-center text-sm font-semibold whitespace-nowrap text-white hover:bg-white/[0.08] sm:px-4">
                 {locale === 'en' ? 'Competition planner' : '国家学科竞赛表'}
               </Link>
             </div>
           </div>
-          <form action={`/${locale}/pathfinder/opportunities`} className="glass rounded-2xl p-3">
+          <form action={`/${locale}/pathfinder/opportunities`} className="glass rounded-2xl p-3" data-discover-search>
             <label htmlFor="pathfinder-discover-search" className="sr-only">{t('searchLabel')}</label>
             <div className="flex gap-2">
               <input id="pathfinder-discover-search" name="q" type="search" maxLength={100} placeholder={t('searchPlaceholder')} className="min-w-0 flex-1 rounded-xl border border-white/10 bg-black/40 px-4 py-3 text-sm text-white outline-none placeholder:text-white/60 focus:border-violet-400/60" />

@@ -25,7 +25,20 @@ export default function LearnSubnav({ year, scope = 'all', hideMobileSecondary =
     const row = primaryRowRef.current;
     const active = row?.querySelector<HTMLElement>('[aria-current="true"]');
     if (!row || !active) return;
-    row.scrollLeft = Math.max(0, active.offsetLeft - (row.clientWidth - active.offsetWidth) / 2);
+    /*
+      只把当前栏目「挪进视野」，不做居中。手机上这条只有 366px、六个栏目共 472px，
+      居中会把当前项推到中间，左边的「发现」整条出界、「机会库」只剩半个字，
+      一进页面就像渲染坏了。按最近的一侧对齐，当前项本来就可见时一动不动。
+    */
+    const edge = 16;
+    const rowRect = row.getBoundingClientRect();
+    const activeRect = active.getBoundingClientRect();
+    const fromLeft = activeRect.left - rowRect.left;
+    if (fromLeft < edge) {
+      row.scrollLeft += fromLeft - edge;
+    } else if (activeRect.right > rowRect.right - edge) {
+      row.scrollLeft += activeRect.right - (rowRect.right - edge);
+    }
   }, [primary]);
 
   /**

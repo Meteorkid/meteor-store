@@ -2452,3 +2452,37 @@ details[open] [data-daily-chevron] { transform: rotate(180deg); }
  * 频道卡被白边整圈描亮，停在正文里像整块被选中。这些落点是 tabindex=-1 的
  * 容器、不是可交互控件，焦点环不携带信息（读屏仍会读到落点），去掉。 */
 [data-daily-anchor]:focus { outline: none; }
+
+/* 发现页首屏：把「宣传页」压成「应用首页」 --------------------------------
+ * 手机上三颗等高等宽的按钮竖排要占 170px，搜索框外面还套一层玻璃卡，
+ * 首屏除了标题什么都看不到。壳里改成主按钮整行 + 两个次级并排，
+ * 搜索退掉外壳只留输入框和一个按钮，一屏就能看见下面的示例路径。 */
+@media (max-width: 639px) {
+  html[data-app-shell="on"] [data-discover-actions] > a {
+    min-height: 44px;
+    white-space: nowrap;
+    padding-inline: 0.5rem;
+    font-size: 13.5px;
+  }
+  html[data-app-shell="on"] [data-discover-search] {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  html[data-app-shell="on"] [data-discover-search] > div > input {
+    min-height: 46px;
+  }
+  html[data-app-shell="on"] [data-discover-search] > div > button {
+    min-height: 46px;
+    padding-inline: 1rem;
+  }
+  html[data-app-shell="on"] [data-discover-search] > p {
+    margin-top: 0.375rem;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+}
