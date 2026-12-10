@@ -30,6 +30,7 @@ const SUBJECT_EN: Record<string, string> = {
   '计算机科学与人工智能': 'Computer Science and Artificial Intelligence',
   金融科技: 'Financial Technology',
   研究学位: 'Research degree',
+  信息技术: 'Information Technology',
 };
 
 const INTAKE_EN: Record<string, string> = {
@@ -39,6 +40,7 @@ const INTAKE_EN: Record<string, string> = {
   '2027/28 入学季': '2027/28 intake',
   '2027/28 学年（研究学期 1/2 入学）': '2027/28 academic year (Research Sessions 1 and 2)',
   '2027 年研究学期 1/2 入学': 'Research Sessions 1 and 2, 2027',
+  '2027 年全年（视导师名额）': 'Year-round 2027 (subject to supervisor availability)',
   '2027/28 秋季（2027年9月）': 'Fall 2027 (September 2027)',
   '2027年4月或7月入学': 'April or July 2027 entry',
   '2027年8月入学': 'August 2027 intake',
@@ -52,6 +54,7 @@ const STUDY_MODE_EN: Record<string, string> = {
   '全日制，通常2年（最长4年）': 'Full-time, normally 2 years (maximum 4 years)',
   '全日制，通常3至4年': 'Full-time, normally 3–4 years',
   '全日制 4 年；兼读 8 年': 'Full-time 4 years; part-time 8 years',
+  '全日制 3–4 年；兼读 6–8 年': 'Full-time 3–4 years; part-time 6–8 years',
   '3年制/4年制博士项目，均提供全日制及非全日制模式（修读年限依模式）':
     '3-year / 4-year PhD programmes, offered full-time and part-time (duration depends on mode)',
   '以所选博士课程要求为准': 'Depends on the chosen PhD programme requirements',
@@ -79,6 +82,8 @@ const APPLICANT_GROUP_EN: Record<string, string> = {
     'Applicants to the General Stream who do not choose the Delta X Fellowship, including non-local applicants',
   '2027 年入学的 UTS 计算机科学博士申请者':
     'UTS Computer Science PhD applicants for 2027 entry',
+  '2027 年入学的 Monash 信息技术博士申请者':
+    'Monash Information Technology PhD applicants for 2027 entry',
   '申请者，含国际申请者；本记录为信息安全方向':
     'Applicants, including international applicants; this record covers the Information Security stream',
   '该项目一般申请者；具体身份资格与入学考试按招生处要求':
@@ -107,6 +112,8 @@ const OPENING_NOTE_EN: Record<string, string> = {
     'The official application form opened on 2026-10-01.',
   'UTS 官方课程页写明研究学位全年接受申请；如申请奖学金，须按 UTS Scholarship and application deadlines 页的轮次截止提交。':
     'UTS states that research degree applications are accepted year-round; scholarship applicants must submit by the closing dates published on the UTS Scholarship and application deadlines page.',
+  'Monash 官方课程页写明全年可申请，但需先取得导师同意与院系邀请。':
+    'Monash states that applications are accepted year-round, but applicants must first secure supervisor agreement and a faculty invitation.',
 };
 
 const DEADLINE_TEXT_EN: Record<string, string> = {
@@ -116,6 +123,8 @@ const DEADLINE_TEXT_EN: Record<string, string> = {
   国际学生截止: 'International student deadline',
   '无统一申请截止；全年可申请，奖学金另按 UTS 公布轮次截止':
     'No single application deadline; applications are accepted year-round, while scholarships have separate UTS closing dates',
+  '无统一课程截止；全年可申请，需先取得导师同意与院系邀请；奖学金另按 Monash 轮次':
+    'No single course deadline; applications are accepted year-round, subject to supervisor agreement and a faculty invitation; scholarships follow separate Monash rounds',
 };
 
 const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -159,6 +168,9 @@ function englishRoundName(name: string): string {
   if (name === '国际生奖学金第二轮') return 'International scholarship round 2';
   if (name === '全年申请（奖学金另按截止日）') {
     return 'Year-round applications (scholarships have separate closing dates)';
+  }
+  if (name === '全年申请（需导师同意）') {
+    return 'Year-round applications (supervisor agreement required)';
   }
   const monthMatch = /^(\d{1,2})月入学申请期$/.exec(name);
   if (monthMatch) return `${monthMatch[1]} intake application period`;

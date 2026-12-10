@@ -83,7 +83,7 @@ export const researchAdmissionsSupervisors3: AdmissionsSupervisor[] = [
     kind: 'phd',
     region: 'australia',
     university: 'Monash University',
-    programmeKey: null,
+    programmeKey: 'p_australia_15buugt',
     name: 'Jianfei Cai',
     title: 'Professor, Department of Data Science and AI',
     researchAreas: ['计算机视觉', '多模态学习', '生成式 AI', '多媒体计算'],

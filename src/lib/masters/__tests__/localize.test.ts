@@ -72,4 +72,32 @@ describe('硕士项目英文展示', () => {
       expect(value).not.toMatch(/[\u3400-\u9fff]/);
     }
   });
+  it('Monash 全年申请在英文页不残留中文', () => {
+    const monash = {
+      ...round,
+      details: {
+        ...round.details,
+        university: 'Monash University',
+        programme: 'Doctor of Philosophy (Faculty of Information Technology)',
+        subject: '信息技术',
+        studyMode: '全日制 3–4 年；兼读 6–8 年',
+        intakeLabel: '2027 年全年（视导师名额）',
+        applicantGroup: '2027 年入学的 Monash 信息技术博士申请者',
+        roundName: '全年申请（需导师同意）',
+        openingNote: 'Monash 官方课程页写明全年可申请，但需先取得导师同意与院系邀请。',
+        deadlineText: '无统一课程截止；全年可申请，需先取得导师同意与院系邀请；奖学金另按 Monash 轮次',
+      },
+    } as MastersRound;
+    const en = localizeMastersRound(monash, 'en').details;
+    expect(en.studyMode).toBe('Full-time 3–4 years; part-time 6–8 years');
+    expect(en.intakeLabel).toBe('Year-round 2027 (subject to supervisor availability)');
+    expect(en.applicantGroup).toBe('Monash Information Technology PhD applicants for 2027 entry');
+    expect(en.roundName).toBe('Year-round applications (supervisor agreement required)');
+    expect(en.openingNote).toContain('supervisor agreement');
+    expect(en.deadlineText).toContain('No single course deadline');
+    for (const value of [en.studyMode, en.intakeLabel, en.applicantGroup, en.roundName, en.openingNote, en.deadlineText]) {
+      expect(value).not.toMatch(/[\u3400-\u9fff]/);
+    }
+  });
+
 });

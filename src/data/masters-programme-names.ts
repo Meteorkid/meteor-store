@@ -36,6 +36,7 @@ const EXACT: Record<string, string> = {
   'Doctor of Philosophy (Computer Science and Engineering)': '计算机科学与工程博士',
   'Doctor of Philosophy (Computing and Data Science)': '计算机科学与数据科学博士',
   'Doctor of Philosophy (PhD Thesis: Computer Science)': '计算机科学博士（PhD Thesis）',
+  'Doctor of Philosophy (Faculty of Information Technology)': '信息技术博士（Faculty of Information Technology）',
   'Computing Research PhD': '计算机科学博士（Computing Research）',
   'Computer Science (4 Year Programme) MPhil/PhD': '计算机科学博士（4 年制 MPhil/PhD）',
   'Master of Computing': '计算硕士',

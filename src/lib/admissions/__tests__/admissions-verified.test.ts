@@ -9,9 +9,9 @@ import {
 
 describe('verified admissions content', () => {
   it('keeps verified programme and supervisor coverage explicit', () => {
-    expect(verifiedAdmissionsProgrammes).toHaveLength(159);
+    expect(verifiedAdmissionsProgrammes).toHaveLength(160);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(116);
-    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(43);
+    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(44);
     expect(verifiedAdmissionsSupervisors).toHaveLength(164);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(37);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd')).toHaveLength(127);
@@ -82,6 +82,14 @@ describe('verified admissions content', () => {
     expect(utsPhd.requirements.english?.[0]?.minimum).toBe(6.5);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_australia_6oga14')).toHaveLength(1);
     expect(programmeKeyFor('australia', utsPhd.university, utsPhd.programme, utsPhd.studyType)).toBe(utsPhd.key);
+    const monashPhd = verifiedAdmissionsProgrammes.find(item => item.key === 'p_australia_15buugt')!;
+    expect(monashPhd.kind).toBe('phd');
+    expect(monashPhd.university).toBe('Monash University');
+    expect(monashPhd.programme).toBe('Doctor of Philosophy (Faculty of Information Technology)');
+    expect(monashPhd.studyMode).toContain('3–4 年');
+    expect(monashPhd.requirements.english?.[0]?.minimum).toBe(6.5);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_australia_15buugt')).toHaveLength(2);
+    expect(programmeKeyFor('australia', monashPhd.university, monashPhd.programme, monashPhd.studyType)).toBe(monashPhd.key);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_australia_13xgocy')).toBe(true);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_uk_1lb2sb8')).toBe(true);
     for (const key of ['p_uk_1rk7tve', 'p_uk_1me0dz1', 'p_uk_1lb2sb8']) {
@@ -437,7 +445,7 @@ describe('verified admissions content', () => {
     for (const row of verifiedAdmissionsProgrammes) {
       const parsed = AdmissionsProgrammeSchema.parse(row);
       expect(parsed.key).toBe(programmeKeyFor(parsed.region, parsed.university, parsed.programme, parsed.studyType));
-      expect(['2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10']).toContain(parsed.verifiedOn);
+      expect(['2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11']).toContain(parsed.verifiedOn);
       expect(parsed.isDemo).toBe(false);
       expect(parsed.requirements.isDemo).toBe(false);
       expect(parsed.requirements.sourceUrl.startsWith('https://')).toBe(true);
@@ -453,7 +461,7 @@ describe('verified admissions content', () => {
       const parsed = AdmissionsSupervisorSchema.parse(row);
       expect(parsed.isDemo).toBe(false);
       expect(parsed.status).toBe('published');
-      expect(['2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10']).toContain(parsed.verifiedOn);
+      expect(['2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11']).toContain(parsed.verifiedOn);
       expect(parsed.officialUrl.startsWith('https://')).toBe(true);
       expect(parsed.programmeKey === null || programmeKeys.has(parsed.programmeKey)).toBe(true);
       expect(parsed.contactNote.length).toBeGreaterThan(8);
