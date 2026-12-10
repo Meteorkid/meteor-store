@@ -53,7 +53,7 @@ describe('硕士项目英文展示', () => {
         programme: 'Doctor of Philosophy (PhD Thesis: Computer Science)',
         subject: '计算机科学',
         studyMode: '全日制 4 年；兼读 8 年',
-        intakeLabel: '2027/28 学年（研究学期 1/2 入学）',
+        intakeLabel: '2027 年研究学期 1/2 入学',
         applicantGroup: '2027 年入学的 UTS 计算机科学博士申请者',
         roundName: '全年申请（奖学金另按截止日）',
         openingNote: 'UTS 官方课程页写明研究学位全年接受申请；如申请奖学金，须按 UTS Scholarship and application deadlines 页的轮次截止提交。',
@@ -63,7 +63,7 @@ describe('硕士项目英文展示', () => {
     const en = localizeMastersRound(uts, 'en').details;
     expect(en.university).toBe('University of Technology Sydney');
     expect(en.studyMode).toBe('Full-time 4 years; part-time 8 years');
-    expect(en.intakeLabel).toBe('2027/28 academic year (Research Sessions 1 and 2)');
+    expect(en.intakeLabel).toBe('Research Sessions 1 and 2, 2027');
     expect(en.applicantGroup).toBe('UTS Computer Science PhD applicants for 2027 entry');
     expect(en.roundName).toBe('Year-round applications (scholarships have separate closing dates)');
     expect(en.openingNote).toContain('accepted year-round');

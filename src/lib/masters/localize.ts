@@ -38,6 +38,7 @@ const INTAKE_EN: Record<string, string> = {
   '2027/2028 入学季': '2027/28 intake',
   '2027/28 入学季': '2027/28 intake',
   '2027/28 学年（研究学期 1/2 入学）': '2027/28 academic year (Research Sessions 1 and 2)',
+  '2027 年研究学期 1/2 入学': 'Research Sessions 1 and 2, 2027',
   '2027/28 秋季（2027年9月）': 'Fall 2027 (September 2027)',
   '2027年4月或7月入学': 'April or July 2027 entry',
   '2027年8月入学': 'August 2027 intake',

@@ -20,7 +20,7 @@ export const utsCsPhdRounds: MastersRoundInput[] = [
       subject: '计算机科学',
       studyType: 'research',
       studyMode: '全日制 4 年；兼读 8 年',
-      intakeLabel: '2027/28 学年（研究学期 1/2 入学）',
+      intakeLabel: '2027 年研究学期 1/2 入学',
       applicantGroup: '2027 年入学的 UTS 计算机科学博士申请者',
       roundName: '全年申请（奖学金另按截止日）',
       eventType: 'application',
