@@ -12,11 +12,11 @@ describe('verified admissions content', () => {
     expect(verifiedAdmissionsProgrammes).toHaveLength(153);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(116);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(37);
-    expect(verifiedAdmissionsSupervisors).toHaveLength(157);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(33);
+    expect(verifiedAdmissionsSupervisors).toHaveLength(161);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(37);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd')).toHaveLength(124);
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'hong-kong')).toHaveLength(34);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'uk')).toHaveLength(67);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'uk')).toHaveLength(71);
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'australia')).toHaveLength(31);
     for (const id of ['ucl-cs-phd-david-barber', 'ntu-scse-phd-sinno-pan', 'melbourne-cis-phd-christopher-leckie']) {
       expect(verifiedAdmissionsSupervisors.some(item => item.id === id && item.verifiedOn === '2026-12-10')).toBe(true);
@@ -323,7 +323,7 @@ describe('verified admissions content', () => {
     expect(qmulResearchMsc.tuitionText).toContain('33,150');
     expect(qmulResearchMsc.requirements.english?.[0]?.minimum).toBe(6.5);
     expect(qmulResearchMsc.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(6);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters' && item.programmeKey === 'p_uk_1jv5svy')).toHaveLength(2);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters' && item.programmeKey === 'p_uk_1jv5svy')).toHaveLength(6);
     const qmulCatalogueEntry = mastersCatalogue.find(item => item.university === 'Queen Mary University of London' && item.programme === 'Computer Science by Research MSc')!;
     expect(qmulCatalogueEntry.key).toBe(qmulResearchMsc.key);
     expect(new Set(verifiedAdmissionsSupervisors.map(item => item.university))).toEqual(new Set([

@@ -3,21 +3,22 @@ import type { AdmissionsSupervisor } from '@/lib/admissions/workspace-types';
 const VERIFIED_ON = '2026-12-09';
 
 /**
- * QMUL Computer Science by Research MSc 的两位官方课程页学者，
+ * QMUL Computer Science by Research MSc 的官方课程页学者与学院导师，
  * 以及 Leeds 计算机博士的一位官方人员页学者。
  *
- * QMUL 课程页把两人列为该项目的研究方向代表，但个人页没有写当前研究硕士名额；
- * Leeds 的 Mark Walkley 个人页欢迎博士咨询，但同样没有写当前名额。
- * 因此三人都用 unknown，不冒充“在招”。
+ * QMUL 个人页列出各自研究方向，但均未写当前研究硕士名额；
+ * Leeds 的 Mark Walkley 个人页欢迎博士咨询，同样没有写当前名额。
+ * 因此全部用 unknown，不冒充“在招”。
  */
 function qmulResearchMscSupervisor(
   input: Omit<AdmissionsSupervisor, 'kind' | 'region' | 'verifiedOn' | 'isDemo' | 'status'>,
+  verifiedOn = VERIFIED_ON,
 ): AdmissionsSupervisor {
   return {
     ...input,
     kind: 'masters',
     region: 'uk',
-    verifiedOn: VERIFIED_ON,
+    verifiedOn,
     isDemo: false,
     status: 'published',
   };
@@ -65,6 +66,62 @@ export const researchAdmissionsSupervisors18: AdmissionsSupervisor[] = [
     contactNote:
       'QMUL 官方课程页把他列为计算机视觉方向代表学者；个人页未写当前研究硕士名额，申请前需邮件确认。',
   }),
+  qmulResearchMscSupervisor({
+    id: 'qmul-cs-research-simon-lucas',
+    university: 'Queen Mary University of London',
+    programmeKey: 'p_uk_1jv5svy',
+    name: 'Simon Lucas',
+    title: 'Professor of Artificial Intelligence',
+    researchAreas: ['人工智能', '游戏 AI', '强化学习', '进化计算', '通用视频游戏 AI'],
+    recentWork:
+      'QMUL 人工智能教授、Game AI Research Group 负责人，研究以游戏为测试平台的强化学习、进化算法与通用游戏智能。',
+    acceptingStatus: 'unknown',
+    officialUrl: 'https://www.qmul.ac.uk/eecs/people/profiles/lucassimon.html',
+    contactNote:
+      'QMUL 个人页与研究中心页列出其研究方向和博士生，但未写当前研究硕士名额；申请前需邮件确认。',
+  }, '2026-12-10'),
+  qmulResearchMscSupervisor({
+    id: 'qmul-cs-research-greg-slabaugh',
+    university: 'Queen Mary University of London',
+    programmeKey: 'p_uk_1jv5svy',
+    name: 'Greg Slabaugh',
+    title: 'Professor of Computer Vision and AI',
+    researchAreas: ['计算机视觉', '多模态 AI', '医学影像计算', '计算摄影', '深度学习'],
+    recentWork:
+      'QMUL 数字环境研究院（DERI）主任、计算机视觉与 AI 教授，研究多模态视觉、医学影像与计算摄影。',
+    acceptingStatus: 'unknown',
+    officialUrl: 'https://www.qmul.ac.uk/eecs/people/profiles/slabaughgreg.html',
+    contactNote:
+      '个人页列出其指导的博士生与研究方向，但未写当前研究硕士名额；申请前需邮件确认。',
+  }, '2026-12-10'),
+  qmulResearchMscSupervisor({
+    id: 'qmul-cs-research-shaogang-gong',
+    university: 'Queen Mary University of London',
+    programmeKey: 'p_uk_1jv5svy',
+    name: 'Shaogang Gong',
+    title: 'Professor of Visual Computation',
+    researchAreas: ['计算机视觉', '机器学习', '多模态 AI', '目标识别', '视频分析'],
+    recentWork:
+      'QMUL 视觉计算教授、计算机视觉组负责人，研究目标识别、动作识别、视频分析与多模态人工智能。',
+    acceptingStatus: 'unknown',
+    officialUrl: 'https://www.qmul.ac.uk/eecs/people/profiles/gongshaogang.html',
+    contactNote:
+      '个人页列出研究方向与研究生课程，但未写当前研究硕士名额；申请前需邮件确认。',
+  }, '2026-12-10'),
+  qmulResearchMscSupervisor({
+    id: 'qmul-cs-research-maria-liakata',
+    university: 'Queen Mary University of London',
+    programmeKey: 'p_uk_1jv5svy',
+    name: 'Maria Liakata',
+    title: 'Professor of Natural Language Processing',
+    researchAreas: ['自然语言处理', '语义与篇章分析', '社交媒体分析', '机器学习', '心理健康 NLP'],
+    recentWork:
+      'QMUL 自然语言处理教授，研究语义与篇章、社交媒体语言分析，以及面向心理健康的 NLP。',
+    acceptingStatus: 'unknown',
+    officialUrl: 'https://www.qmul.ac.uk/eecs/people/profiles/liakatamaria.html',
+    contactNote:
+      '个人页列出 NLP 研究方向与研究中心，但未写当前研究硕士名额；申请前需邮件确认。',
+  }, '2026-12-10'),
   leedsPhdSupervisor({
     id: 'leeds-cs-mark-walkley',
     university: 'University of Leeds',
