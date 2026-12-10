@@ -144,6 +144,26 @@ describe('申请日历展示', () => {
     expect(html).not.toContain('开放日期待确认');
   });
 
+  it('奖学金轮把截止标成奖学金截止，不冒充普通申请截止', () => {
+    const base = roundFixture();
+    const round = {
+      ...base,
+      details: {
+        ...base.details,
+        eventType: 'scholarship' as const,
+        roundName: 'UCL-RES / UCL-ROS 奖学金轮',
+        deadlineOn: '2027-01-08',
+        deadlineText: '2027-01-08（奖学金截止）',
+      },
+    };
+    const html = renderToStaticMarkup(<RoundCard round={round}
+      now={new Date('2026-12-10T04:00:00Z')} locale="zh" copy={mastersText.zh}
+      signedIn watchesReady busy={false} selected={false} selectionFull={false}
+      onSelect={() => {}} onSave={() => {}} onRemove={() => {}} />);
+    expect(html).toContain('奖学金截止');
+    expect(html).not.toContain('>截止日期<');
+  });
+
   it('rolling与轮次并列，截止已过仍保留官方入口', () => {
     const round = roundFixture();
     const html = renderToStaticMarkup(<RoundCard round={{ ...round, details: { ...round.details, rolling: true, mayCloseEarly: true } }}

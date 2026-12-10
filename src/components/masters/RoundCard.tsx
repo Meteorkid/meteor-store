@@ -6,7 +6,7 @@ import { buildLoginHref } from '@/lib/login-return';
 import { getMastersRoundState } from '@/lib/masters/dates';
 import { mastersRegions, type MastersRound, type MastersWatch, type MastersWatchInput } from '@/lib/masters/types';
 import { canExportMastersRound, mastersDeadlineLabel, mastersStateLabel } from './state';
-import type { MastersCopy } from './text';
+import { deadlineKindLabel, type MastersCopy } from './text';
 
 export interface MastersRoundDraft {
   status: MastersWatchInput['status'];
@@ -77,7 +77,7 @@ export default function RoundCard({ round, idPrefix = 'round', returnTo = '/mast
       </div>
 
       <dl className="mt-6 grid gap-5 sm:grid-cols-2">
-        <div><dt className="t-footnote text-white/60">{copy.deadline}</dt>
+        <div><dt className="t-footnote text-white/60">{deadlineKindLabel(copy, details.eventType)}</dt>
           <dd className="mt-1 text-lg font-semibold text-white">{mastersDeadlineLabel(round, locale) || mastersStateLabel(round, now, locale)}</dd>
           {details.deadlineOn && !details.deadlineAt && <dd className="mt-2 t-footnote text-white/60">{copy.dateOnly}</dd>}
           {timing.daysLeft !== null && timing.state !== 'closed' && <dd className="mt-2 t-footnote text-amber-200">{timing.daysLeft === 0 ? copy.dueToday : `${copy.daysLeft} ${timing.daysLeft} ${copy.days}`}</dd>}

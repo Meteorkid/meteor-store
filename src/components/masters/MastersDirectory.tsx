@@ -18,7 +18,7 @@ import {
 import type { MastersCatalogueEntry } from '@/data/masters-catalogue';
 import { mastersRegions, type MastersRegion, type MastersRound, type MastersWatch, type MastersWatchInput } from '@/lib/masters/types';
 import { mastersDeadlineLabel, mastersStateLabel } from './state';
-import type { MastersCopy } from './text';
+import { deadlineKindLabel, type MastersCopy } from './text';
 
 interface MastersDirectoryProps {
   catalogue: readonly MastersCatalogueEntry[];
@@ -293,7 +293,7 @@ function ProgrammeRow({ programme, now, locale, copy, watches, signedIn, watches
         </div>
       </div>
       <div className={`rounded-lg border px-2 py-1.5 ${tone.border} ${tone.background}`}>
-        <span className="block t-eyebrow text-white/35">{copy.deadline}</span>
+        <span className="block t-eyebrow text-white/35">{deadlineKindLabel(copy, programme.nextRound?.details.eventType)}</span>
         <div className="mt-1 flex flex-wrap items-center justify-between gap-1.5">
           <span className={`inline-flex min-h-6 items-center gap-1.5 rounded-md border px-1.5 t-footnote font-medium ${tone.border} ${tone.background} ${tone.text}`}>
             <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${tone.dot}`} />
@@ -317,7 +317,7 @@ function ProgrammeRow({ programme, now, locale, copy, watches, signedIn, watches
       return <li key={round.id} className="flex flex-col gap-2 border-t border-white/5 px-3 py-2.5 first:border-t-0 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
           <p className="text-xs text-white/80">{round.details.roundName} · {round.details.intakeLabel}</p>
-          <p className="mt-0.5 t-footnote text-white/45">{copy.deadline} {mastersDeadlineLabel(round, locale)} · {mastersStateLabel(round, now, locale)}</p>
+          <p className="mt-0.5 t-footnote text-white/45">{deadlineKindLabel(copy, round.details.eventType)} {mastersDeadlineLabel(round, locale)} · {mastersStateLabel(round, now, locale)}</p>
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-1.5">
           {watch ? <span className={`rounded-full border px-2 py-0.5 t-footnote ${watch.status === 'submitted' ? 'border-emerald-300/25 bg-emerald-400/10 text-emerald-100' : watch.status === 'abandoned' ? 'border-white/10 text-white/40' : 'border-violet-300/25 bg-violet-400/10 text-violet-100'}`}>{copy[watch.status]}</span>
@@ -363,7 +363,7 @@ function SchoolCard({ school, ...props }: {
       ? `${shortDeadline(school.nextRound)} · ${mastersStateLabel(school.nextRound, now, locale)}`
       : mastersStateLabel(school.nextRound, now, locale)
     : school.roundCount > 0 ? copy.roundsClosed : copy.noDeadline;
-  const deadlineLabel = school.nextRound?.details.deadlineOn ? copy.nearestDeadline : copy.applicationStatus;
+  const deadlineLabel = school.nextRound?.details.deadlineOn ? deadlineKindLabel(copy, school.nextRound.details.eventType) : copy.applicationStatus;
   return <article className="min-w-0 overflow-hidden rounded-2xl border border-white/[0.09] bg-white/[0.018]">
     <header className="flex flex-wrap items-start justify-between gap-2 border-b border-white/[0.08] px-3 py-3 sm:px-4">
       <div className="min-w-0">

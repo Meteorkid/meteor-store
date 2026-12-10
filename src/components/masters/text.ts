@@ -1,3 +1,5 @@
+import type { MastersRound } from '@/lib/masters/types';
+
 export const mastersText = {
   zh: {
     coverage: '本年度已收录 {schools} 所学校 · {programmes} 个项目 · {rounds} 个轮次',
@@ -21,7 +23,7 @@ export const mastersText = {
     catalogueSource: '目录来源', closeFilters: '收起筛选', openFilters: '筛选条件', selectedCount: '已选 {count} 项',
     schoolCount: '{schools} 所学校 · {programmes} 个专业 · {rounds} 个轮次',
     schoolMeta: '{programmes} 个专业 · {rounds} 个轮次', schoolMetaResearch: '{programmes} 个专业 · {research} 个研究型 · {rounds} 个轮次', roundsCount: '{count} 个轮次',
-    nearestDeadline: '最近截止', applicationStatus: '申请状态', allRoundsClosed: '已收录轮次均已截止',
+    nearestDeadline: '最近截止', scholarshipDeadline: '奖学金截止', documentsDeadline: '材料截止', recommendationDeadline: '推荐信截止', applicationStatus: '申请状态', allRoundsClosed: '已收录轮次均已截止',
     viewRounds: '展开 {count} 个轮次', followRound: '关注', watchedCount: '已关注 {count}',
     noSchools: '没有匹配的学校或专业', noSchoolsHint: '试试其他关键词，或放宽地区与日期筛选。',
     aboutDates: '收录范围与日期说明', deadlineOrder: '按临近的有效截止排列', closedRounds: '已过截止或官方关闭的轮次', otherRounds: '展开同项目其余 {count} 个轮次', rounds: '个轮次',
@@ -100,7 +102,7 @@ export const mastersText = {
     catalogueSource: 'Catalogue source', closeFilters: 'Close filters', openFilters: 'Filters', selectedCount: '{count} selected',
     schoolCount: '{schools} universities · {programmes} programmes · {rounds} rounds',
     schoolMeta: '{programmes} programmes · {rounds} rounds', schoolMetaResearch: '{programmes} programmes · {research} research · {rounds} rounds', roundsCount: '{count} rounds',
-    nearestDeadline: 'Next deadline', applicationStatus: 'Application status', allRoundsClosed: 'All rounds closed',
+    nearestDeadline: 'Next deadline', scholarshipDeadline: 'Scholarship deadline', documentsDeadline: 'Document deadline', recommendationDeadline: 'Reference deadline', applicationStatus: 'Application status', allRoundsClosed: 'All rounds closed',
     viewRounds: 'Show {count} rounds', followRound: 'Follow', watchedCount: 'Following {count}',
     noSchools: 'No matching university or programme', noSchoolsHint: 'Try another keyword, or loosen the region and date filters.',
     aboutDates: 'Coverage and date notes', deadlineOrder: 'Nearest eligible deadline first', closedRounds: 'Past deadlines or officially closed rounds', otherRounds: 'Show {count} other rounds for this programme', rounds: 'rounds',
@@ -160,6 +162,16 @@ export const mastersText = {
 } as const;
 
 export type MastersCopy = { [Key in keyof typeof mastersText.zh]: string };
+
+export function deadlineKindLabel(
+  copy: MastersCopy,
+  eventType: MastersRound['details']['eventType'] | null | undefined,
+): string {
+  if (eventType === 'scholarship') return copy.scholarshipDeadline;
+  if (eventType === 'documents') return copy.documentsDeadline;
+  if (eventType === 'recommendation') return copy.recommendationDeadline;
+  return copy.deadline;
+}
 
 export const phdText: Record<'zh' | 'en', MastersCopy> = {
   zh: {

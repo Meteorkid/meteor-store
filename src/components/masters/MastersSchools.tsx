@@ -7,7 +7,7 @@ import { getMastersRoundState } from '@/lib/masters/dates';
 import { mastersRegions, type MastersRegion, type MastersRound, type MastersWatch, type MastersWatchInput } from '@/lib/masters/types';
 import { programmeKey } from '@/lib/admissions/programme';
 import { groupMastersSchools, mastersDeadlineLabel, mastersStateLabel, type MastersProgrammeGroup } from './state';
-import type { MastersCopy } from './text';
+import { deadlineKindLabel, type MastersCopy } from './text';
 
 interface MastersSchoolsProps {
   rounds: MastersRound[];
@@ -96,7 +96,7 @@ export default function MastersSchools({ rounds, now, locale, copy, watches, sig
                 ? copy.openNow
                 : copy.unknownOpening}
           <span aria-hidden> · </span>
-          {copy.deadline} {mastersDeadlineLabel(round, locale)}
+          {deadlineKindLabel(copy, round.details.eventType)} {mastersDeadlineLabel(round, locale)}
           <span aria-hidden> · </span>
           <span className={stateTone(round, now)}>{mastersStateLabel(round, now, locale)}</span>
         </p>
@@ -131,7 +131,7 @@ export default function MastersSchools({ rounds, now, locale, copy, watches, sig
             <span className="ml-1.5 t-footnote text-white/45">{programme.studyMode}</span>
           </div>
           <div className={`rounded-lg border px-2 py-1.5 ${deadlineCardTone(programme.nextRound, now)}`}>
-            <span className="block t-eyebrow text-white/35">{copy.deadline}</span>
+            <span className="block t-eyebrow text-white/35">{deadlineKindLabel(copy, programme.nextRound?.details.eventType)}</span>
             <span className="mt-1 inline-flex min-h-6 items-center rounded-md border border-white/10 bg-white/[0.03] px-1.5 t-footnote">{nextLabel(programme.nextRound)}</span>
           </div>
         </div>
@@ -195,7 +195,7 @@ export default function MastersSchools({ rounds, now, locale, copy, watches, sig
                   <p className="mt-1 t-footnote text-white/55">{fill(copy.schoolMeta, { programmes: school.programmes.length, rounds: school.roundCount })}</p>
                 </div>
                 <div className="shrink-0 text-left sm:text-right">
-                  <p className="t-footnote text-white/40">{school.nextRound?.details.deadlineStatus === 'confirmed' && school.nextRound.details.deadlineOn ? copy.nearestDeadline : copy.applicationStatus}</p>
+                  <p className="t-footnote text-white/40">{school.nextRound?.details.deadlineStatus === 'confirmed' && school.nextRound.details.deadlineOn ? deadlineKindLabel(copy, school.nextRound.details.eventType) : copy.applicationStatus}</p>
                   <p className="mt-0.5 t-footnote text-white/70">{nextLabel(school.nextRound)}</p>
                 </div>
               </header>
