@@ -2199,6 +2199,8 @@ html[data-app-shell="on"] [data-app-sticky-search] {
   top: var(--app-subnav-offset, 0px);
   z-index: 25;
   background: var(--background);
+  /* 子导航回来时上面留了 8px 呼吸位，那一条会透出下面滚动的卡片文字，用同色阴影补上 */
+  box-shadow: 0 -8px 0 0 var(--background);
   padding-block: 8px 10px;
   transition: top 220ms cubic-bezier(0.32, 0.72, 0, 1);
 }

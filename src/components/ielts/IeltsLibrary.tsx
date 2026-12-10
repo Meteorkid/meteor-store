@@ -116,9 +116,17 @@ export default function IeltsLibrary({ locale, items }: Props) {
         </div>
       </div>
 
-      <p role="status" aria-live="polite" className="mt-4 t-footnote text-white/60">
-        {copy.searchCount(visible.length, filtered.length)}
-      </p>
+      <div className="mt-4 flex items-center justify-between gap-3">
+        <p role="status" aria-live="polite" className="t-footnote text-white/60">
+          {copy.searchCount(visible.length, filtered.length)}
+        </p>
+        {/* 两排胶囊逐个点回「全部」太绕，给一个一次清掉的口子 */}
+        {hasFilter && (
+          <button type="button" onClick={clearFilters} className="min-h-9 shrink-0 rounded-full border border-white/12 px-3 text-xs text-white/70">
+            {copy.clearFilters}
+          </button>
+        )}
+      </div>
 
       {visible.length === 0 ? (
         <div className="mt-8">
