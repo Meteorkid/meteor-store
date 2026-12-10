@@ -54,7 +54,7 @@ describe('2027 硕士目录', () => {
     const mlmi = mastersCatalogue.find(entry => entry.university === 'University of Cambridge' && entry.programme === 'MPhil in Machine Learning and Machine Intelligence');
     expect(mlmi?.studyType).toBe('taught');
     expect(mlmi?.studyMode).toBe('全日制 11 个月');
-    const qmul = mastersCatalogue.find(entry => entry.university === '伦敦玛丽女王大学' && entry.programme === 'Computer Science by Research MSc');
+    const qmul = mastersCatalogue.find(entry => entry.university === 'Queen Mary University of London' && entry.programme === 'Computer Science by Research MSc');
     expect(qmul?.studyType).toBe('research');
     expect(qmul?.officialUrl).toContain('qmul.ac.uk');
   });
