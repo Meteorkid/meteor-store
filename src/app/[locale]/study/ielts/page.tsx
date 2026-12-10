@@ -5,6 +5,7 @@ import { listIeltsPairs } from '@/lib/ielts/catalog';
 import { listIeltsProgress } from '@/lib/ielts/service';
 import { countWords } from '@/lib/ielts/types';
 import { ieltsCopy } from '@/components/ielts/ielts-text';
+import ExpandableText from '@/components/app/ExpandableText';
 import IeltsLibrary, { type IeltsLibraryItem } from '@/components/ielts/IeltsLibrary';
 
 export const dynamic = 'force-dynamic';
@@ -56,7 +57,9 @@ export default async function IeltsLibraryPage({ params }: { params: Promise<{ l
       <header className="mb-6 border-b border-white/10 pb-5">
         <p className="t-eyebrow text-violet-300">{copy.eyebrow}</p>
         <h1 className="mt-2 t-title-2 text-white">{copy.title}</h1>
-        <p className="mt-2 max-w-3xl t-body text-white/65">{copy.description}</p>
+        <div className="mt-2">
+          <ExpandableText text={copy.description} expandLabel={copy.expandDescription} collapseLabel={copy.collapseDescription} />
+        </div>
         <p className="mt-2 t-footnote text-white/45">
           {copy.libraryCount(items.length)}
           {!session && <> · {copy.loginToMark}</>}

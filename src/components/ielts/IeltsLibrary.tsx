@@ -73,11 +73,12 @@ export default function IeltsLibrary({ locale, items }: Props) {
 
   return (
     <div>
-      <div className="space-y-3 border-b border-white/10 pb-5">
-        <label className="block max-w-xl">
-          <span className="t-footnote text-white/60">{copy.searchLabel}</span>
+      {/* 搜索框在壳里吸顶（globals 的 [data-app-sticky-search]），翻到中段也能直接换词 */}
+      <div data-app-sticky-search className="max-w-xl">
+        <label className="block">
+          <span className="t-footnote hidden text-white/60 sm:block">{copy.searchLabel}</span>
           <SearchField
-            className="mt-2"
+            className="sm:mt-2"
             value={query}
             onChange={value => { setQuery(value); setShownCount(PAGE_SIZE); }}
             placeholder={copy.searchPlaceholder}
@@ -85,6 +86,8 @@ export default function IeltsLibrary({ locale, items }: Props) {
             clearLabel={copy.clearSearch}
           />
         </label>
+      </div>
+      <div className="space-y-3 border-b border-white/10 pb-5 pt-1">
         <div className="flex items-center gap-2">
           <span className="t-footnote w-12 shrink-0 text-white/60">{copy.filterTask}</span>
           <div data-chip-row className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
@@ -137,7 +140,7 @@ export default function IeltsLibrary({ locale, items }: Props) {
             <li key={item.slug}>
               <Link
                 href={`/study/ielts/${item.slug}`}
-                className="glass-card flex h-full flex-col rounded-2xl border border-white/10 p-5 transition-colors hover:border-violet-400/40"
+                className="glass-card flex h-full flex-col rounded-2xl border border-white/10 p-4 transition-colors hover:border-violet-400/40 sm:p-5"
               >
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="rounded-full border border-white/12 bg-white/5 px-2 py-0.5 text-[11px] text-white/70">{copy.taskLabels[item.task]}</span>
@@ -145,13 +148,17 @@ export default function IeltsLibrary({ locale, items }: Props) {
                   {item.studied && <span className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2 py-0.5 text-[11px] text-emerald-200">{copy.studiedBadge}</span>}
                   {item.bookmarked && <span className="rounded-full border border-amber-400/30 bg-amber-400/10 px-2 py-0.5 text-[11px] text-amber-200">{copy.bookmarkedBadge}</span>}
                 </div>
-                <h3 className="mt-3 t-title-4 text-white">{item.title}</h3>
-                <p className="mt-2 line-clamp-3 t-footnote text-white/55">{item.prompt}</p>
+                {/* 手机上标题右侧给一个 ›，代替底部那行「打开」；桌面保持原样 */}
+                <div className="mt-3 flex items-start justify-between gap-2">
+                  <h3 className="t-title-4 text-white">{item.title}</h3>
+                  <span aria-hidden="true" className="mt-0.5 hidden text-lg leading-none text-white/30 max-sm:block">›</span>
+                </div>
+                <p className="mt-2 line-clamp-3 max-sm:line-clamp-2 t-footnote text-white/55">{item.prompt}</p>
                 <div className="mt-auto pt-4">
                   <p className="t-footnote text-white/45">
                     {copy.bandLow} {copy.words(item.lowWords)} · {copy.bandHigh} {copy.words(item.highWords)} · {copy.segments(item.upgrades)}
                   </p>
-                  <p className="mt-2 text-sm text-violet-300">{copy.open} →</p>
+                  <p className="mt-2 hidden text-sm text-violet-300 sm:block">{copy.open} →</p>
                 </div>
               </Link>
             </li>

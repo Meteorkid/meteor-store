@@ -2180,6 +2180,32 @@ html[data-app-shell="on"] [data-region-header] {
   }
 }
 
+/* 长说明在手机里折成两行，留一个「展开」：介绍段是给第一次来的人写的，
+ * 老用户每次进列表都要先滑过五行字。折叠只做视觉，正文始终在 DOM 里。 */
+[data-expandable-text] > button { display: none; }
+html[data-app-shell="on"] [data-expandable-text] > button { display: inline-flex; min-height: 2rem; }
+html[data-app-shell="on"] [data-expandable-text][data-open="false"] > p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+/* 列表页的搜索框贴在子导航下面（iOS 搜索栏的做法）：一百组对照翻到中段，
+ * 想换关键词不用先滚回顶部。子导航收起时 --app-subnav-offset 变 0，它跟着贴顶。 */
+html[data-app-shell="on"] [data-app-sticky-search] {
+  position: sticky;
+  top: var(--app-subnav-offset, 0px);
+  z-index: 25;
+  background: var(--background);
+  padding-block: 8px 10px;
+  transition: top 220ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-app-shell="on"] [data-app-sticky-search] { transition: none; }
+}
+
 /* 彩蛋 toast（深夜问候、滚动到底奖励）在壳里让开底栏：
  * 它默认 bottom:24px，会正好压在 Tab 和最后一张卡片上。 */
 html[data-app-shell="on"] [data-app-toast] {
