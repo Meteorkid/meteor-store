@@ -335,6 +335,10 @@ function DailyHubForIdentity({ date, today: initialToday, editions: initialEditi
       aria-label={copy.next} title={copy.next} className={`${editionButton} w-11`}>→</button>
   </div>;
 
+  const updatedStamp = latestUpdate
+    ? new Intl.DateTimeFormat(locale === 'zh' ? 'zh-CN' : 'en-GB', { timeZone: 'Asia/Shanghai', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(latestUpdate))
+    : null;
+
   return (
     <div className="mx-auto max-w-6xl">
       <header className="border-b border-white/10 pb-4">
@@ -345,10 +349,15 @@ function DailyHubForIdentity({ date, today: initialToday, editions: initialEditi
               <p className="t-footnote text-white/60">{copy.description}</p>
             </div>
             <SourceLanguageNote locale={locale} />
-            <p className="mt-1.5 t-footnote text-white/60">
-              {latestUpdate ? <>{copy.updated} <time dateTime={latestUpdate}>{new Intl.DateTimeFormat(locale === 'zh' ? 'zh-CN' : 'en-GB', { timeZone: 'Asia/Shanghai', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(latestUpdate))}</time> · {copy.beijingTime}</> : copy.firstEdition}
-              {' · '}{copy.historyShort}
-              {date === today && <> · <Link href={`/daily?date=${previousDate}${viewAll ? '&view=all' : ''}`} className="daily-accent-soft underline underline-offset-4">{copy.previousEdition} →</Link></>}
+            <p className="mt-1.5 flex items-baseline justify-between gap-3 t-footnote text-white/60">
+              <span className="min-w-0">
+                {/* 手机一行只放得下更新时间；时区与回看范围是桌面才展开的补充说明 */}
+                <span className="sm:hidden">{updatedStamp ? `${copy.updatedShort} ${updatedStamp}` : copy.firstEdition}</span>
+                <span className="hidden sm:inline">
+                  {latestUpdate ? <>{copy.updated} <time dateTime={latestUpdate}>{updatedStamp}</time> · {copy.beijingTime} · {copy.historyShort}</> : <>{copy.firstEdition} · {copy.historyShort}</>}
+                </span>
+              </span>
+              {date === today && <Link href={`/daily?date=${previousDate}${viewAll ? '&view=all' : ''}`} className="shrink-0 whitespace-nowrap daily-accent-soft underline underline-offset-4">{copy.previousEdition} →</Link>}
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2 sm:flex-nowrap sm:justify-end">
@@ -372,7 +381,7 @@ function DailyHubForIdentity({ date, today: initialToday, editions: initialEditi
         </p>}
       </header>
 
-      {showSubnav && <div className="mt-4 lg:hidden"><DailySubnav
+      {showSubnav && <div data-daily-subnav-bar className="mt-4 lg:hidden"><DailySubnav
           ariaLabel={copy.channelNav}
           overviewLabel={date === today ? copy.overviewToday : copy.overviewEdition}
           items={[
@@ -391,7 +400,8 @@ function DailyHubForIdentity({ date, today: initialToday, editions: initialEditi
           onNavigate={setActiveSection}
         /></div>}
 
-      <div className="sticky top-16 z-30 mt-2 rounded-xl bg-background px-1 py-0.5 ring-1 ring-white/10 lg:hidden [html[data-theme=nebula]_&]:top-[var(--home-header-height,76px)]">{editionControls}</div>
+      {/* 换日期是低频操作，让它跟着文首滚走；吸顶位留给栏目索引 */}
+      <div className="mt-2 lg:hidden">{editionControls}</div>
 
       <div className="mt-4 grid gap-6 lg:mt-5 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-10">
         <aside className="hidden min-w-0 lg:block">
@@ -501,7 +511,7 @@ function DailyHubForIdentity({ date, today: initialToday, editions: initialEditi
               const nextChannel = editionEntries.slice(index + 1).find(entry => entry.status === 'published')?.channel;
               const statusLabel = status === 'published' ? copy.statusPublished : status === 'empty' ? copy.statusEmpty : status === 'failed' ? copy.statusFailed : copy.statusUnpublished;
               const statusTone = status === 'failed' ? 'border-amber-300/25 text-amber-200' : status === 'published' ? 'border-emerald-300/25 text-emerald-200' : 'border-white/15 text-white/55';
-              return <article key={channel.id} id={channel.id} tabIndex={-1} className="scroll-mt-32 overflow-hidden rounded-2xl border border-white/12 bg-white/[0.025] lg:scroll-mt-28" aria-labelledby={`daily-${channel.id}-title`}>
+              return <article key={channel.id} id={channel.id} tabIndex={-1} data-daily-anchor className="scroll-mt-32 overflow-hidden rounded-2xl border border-white/12 bg-white/[0.025] lg:scroll-mt-28" aria-labelledby={`daily-${channel.id}-title`}>
                 <header className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-white/12 bg-white/[0.035] px-5 py-3.5 sm:px-7">
                   <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border daily-accent-border daily-accent-surface font-mono text-[11px] font-semibold daily-accent-soft">{String(index + 1).padStart(2, '0')}</span>
                   <div className="min-w-0">

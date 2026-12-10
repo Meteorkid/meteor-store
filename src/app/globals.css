@@ -2272,3 +2272,32 @@ html[data-app-shell="on"] [data-chip-row]::after { content: ''; flex: 0 0 1.25re
 html[data-app-shell="on"]:has(dialog[open]) [data-app-tabbar] {
   display: none;
 }
+
+/* 日刊：手机端让栏目索引吸顶 ------------------------------------------------
+ * 一期从概览到实习上万像素，读到中段想换栏目不该先滚回页首。原来吸顶的是
+ * 期次切换条，还停在 top-16 的空档上（上面露出一条滚动中的正文）；换日期
+ * 是低频操作，让它跟着文首滚走，把唯一的吸顶位留给栏目。 */
+@media (max-width: 1023px) {
+  html[data-app-shell="on"] [data-daily-subnav-bar] {
+    position: sticky;
+    top: 0;
+    z-index: 26;
+    margin-inline: -1rem;
+    padding: 6px 1rem 8px;
+    background: var(--background);
+    box-shadow: 0 1px 0 rgb(255 255 255 / 8%);
+  }
+  /* 吸顶后玻璃没有可折射的内容，还会把下面的正文透上来，这里退成透明底 */
+  html[data-app-shell="on"] [data-daily-subnav-bar] > nav > .glass {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    padding: 0;
+  }
+  /* 锚点落位要让开吸顶条（56px），否则标题会被压在索引下面 */
+  html[data-app-shell="on"] [data-daily-anchor] {
+    scroll-margin-top: 4.5rem;
+  }
+}

@@ -17,7 +17,7 @@ export default function EditionContent({ content, copy, locale }: { content: Dai
   return (
     <ol className="divide-y divide-white/10">
       {content.items.map((item, index) => (
-        <li key={item.id} id={dailyEntryAnchor(content.kind, item.id)} tabIndex={-1} className="scroll-mt-32 py-7 first:pt-0 last:pb-0 lg:scroll-mt-24">
+        <li key={item.id} id={dailyEntryAnchor(content.kind, item.id)} tabIndex={-1} data-daily-anchor className="scroll-mt-32 py-7 first:pt-0 last:pb-0 lg:scroll-mt-24">
           <div className="mb-3 flex flex-wrap items-center gap-2 t-footnote text-white/60">
             <span className="font-mono daily-accent-soft">{String(index + 1).padStart(2, '0')}</span>
             {content.kind === 'internships' && <span className="rounded-full border daily-accent-border px-2.5 py-0.5 daily-accent-soft">
@@ -94,7 +94,7 @@ function EnglishReading({ content: latestContent, copy }: { content: EnglishCont
         <h3 className="mb-4 t-title-4 text-white">{copy.vocabulary}</h3>
         <div className="grid gap-3 sm:grid-cols-2">
           {content.vocabulary.map((word, index) => (
-            <details key={`${word.term}-${index}`} id={dailyWordAnchor(word.term, index)} tabIndex={-1} className="scroll-mt-32 rounded-xl border border-white/10 p-4 lg:scroll-mt-24">
+            <details key={`${word.term}-${index}`} id={dailyWordAnchor(word.term, index)} tabIndex={-1} data-daily-anchor className="scroll-mt-32 rounded-xl border border-white/10 p-4 lg:scroll-mt-24">
               <summary className="cursor-pointer text-base font-semibold text-white">
                 <span lang="en">{word.term}</span><span className="ml-3 t-footnote font-normal text-white/60">{copy.meaning}</span>
               </summary>
