@@ -136,13 +136,13 @@ export default async function PathfinderItemPage({ params }: { params: Promise<{
   return (
     <main className="container mx-auto px-4 py-10 sm:py-14 lg:py-16">
       <article className="mx-auto max-w-7xl">
-        <nav className="mb-8 flex flex-wrap items-center gap-2 t-footnote text-white/60" aria-label={t('breadcrumb')}>
+        <nav data-item-breadcrumb className="mb-8 flex flex-wrap items-center gap-2 t-footnote text-white/60" aria-label={t('breadcrumb')}>
           <Link href="/pathfinder">{t('discover')}</Link>
           <span aria-hidden="true">/</span>
           <Link href={`/pathfinder/opportunities?type=${item.itemType}`}>{t(`types.${item.itemType}`)}</Link>
         </nav>
 
-        <header className="border-b border-white/10 pb-10">
+        <header data-item-header className="border-b border-white/10 pb-10">
           {savedHistory && (
             <div className="mb-6 rounded-xl border border-amber-400/25 bg-amber-500/10 px-4 py-3 text-sm leading-6 text-amber-100">
               <p>{t('savedHistoryNotice')}</p>
@@ -189,8 +189,8 @@ export default async function PathfinderItemPage({ params }: { params: Promise<{
           <p className="mt-5 text-sm font-semibold text-white/80">{localizedText(item.organization, locale)}</p>
         </header>
 
-        <div className="grid grid-cols-1 gap-10 py-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:py-14">
-          <div className="min-w-0 space-y-12">
+        <div data-item-body className="grid grid-cols-1 gap-10 py-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:py-14">
+          <div data-item-sections className="min-w-0 space-y-12">
             {digest && (
               <section>
                 <p className="t-eyebrow text-violet-300">{t('digestEyebrow')}</p>
@@ -343,8 +343,8 @@ export default async function PathfinderItemPage({ params }: { params: Promise<{
             </section>
           </div>
 
-          <aside className="space-y-5">
-            <section className="glass rounded-2xl p-5">
+          <aside data-item-aside className="space-y-5">
+            <section data-item-facts-card className="glass rounded-2xl p-5">
               <h2 className="t-title-4 text-white">{t('factsTitle')}</h2>
               <div className="mt-4 divide-y divide-white/[0.07]">
                 {item.startsAt && <CompactFact label={t('startLabel')} value={formatContestStart(item.startsAt, pathfinderLocale)} />}
@@ -352,10 +352,30 @@ export default async function PathfinderItemPage({ params }: { params: Promise<{
               </div>
               {hasContestStarted(item) && <p className="mt-4 t-footnote text-white/70">{t('alreadyStarted')}</p>}
               {deadline.state === 'expired' && <p className="mt-4 rounded-xl border border-red-400/20 bg-red-500/10 px-3 py-2 text-xs text-red-200">{t('expired')}</p>}
+              {/* 手机上关键事实就在首屏，动作也放这里：原来「加入路径 / 打开原文」在
+                  整页最底部的来源区，读一条 3000px 的条目才够得着。桌面仍在右栏。 */}
+              <div className="mt-4 flex gap-2 lg:hidden">
+                {!savedHistory && !hasContestStarted(item) && item.learningEligible && !item.requiresManualEligibilityCheck && (
+                  <Link
+                    href={`/pathfinder/plan?item=${encodeURIComponent(item.id)}`}
+                    className="min-h-11 flex-1 rounded-xl bg-violet-600 px-3 text-center text-sm font-semibold leading-[2.75rem] text-white"
+                  >
+                    {t('addToPlan')}
+                  </Link>
+                )}
+                <a
+                  href={item.canonicalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-11 flex-1 rounded-xl border border-white/12 bg-white/[0.05] px-3 text-center text-sm font-semibold leading-[2.75rem] text-white"
+                >
+                  {t('openOriginal')} ↗
+                </a>
+              </div>
             </section>
 
             {!savedHistory && !hasContestStarted(item) && item.learningEligible && !item.requiresManualEligibilityCheck ? (
-              <section className="rounded-2xl border border-violet-400/20 bg-violet-500/[0.08] p-5">
+              <section data-item-plan-card className="rounded-2xl border border-violet-400/20 bg-violet-500/[0.08] p-5">
                 <p className="t-eyebrow text-violet-300">{t('planEyebrow')}</p>
                 <h2 className="mt-2 t-title-3 text-white">{t('planTitle')}</h2>
                 <p className="mt-3 text-sm leading-6 text-white/60">{t('planDescription')}</p>

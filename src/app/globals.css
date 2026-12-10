@@ -2530,3 +2530,30 @@ html[data-app-shell="on"] [data-catalog-card="compact"] > h3 {
 }
 html[data-app-shell="on"] [data-catalog-card="compact"] > [data-compact-org] { order: 4; }
 html[data-app-shell="on"] [data-catalog-card="compact"] > [data-compact-time] { order: 5; }
+
+/* 机会详情页：手机先给「值不值得做」，再给长文 --------------------------------
+ * 原来关键事实（时间/成本/设备/截止）和「加入路径」都在右栏，而右栏在手机上
+ * 排在整篇正文之后——一条 3000px 的条目要划到底才知道是免费的、要几小时。
+ * 壳里把右栏提到正文前面、关键事实排成两列，动作按钮并进同一张卡；
+ * 桌面的右栏与顺序不变。 */
+@media (max-width: 1023px) {
+  html[data-app-shell="on"] [data-item-breadcrumb] { margin-bottom: 0.75rem; }
+  html[data-app-shell="on"] [data-item-header] { padding-bottom: 1.25rem; }
+  html[data-app-shell="on"] [data-item-header] h1 { margin-top: 0.75rem; }
+  html[data-app-shell="on"] [data-item-body] { padding-block: 1rem; gap: 1rem; }
+  html[data-app-shell="on"] [data-item-aside] { order: -1; gap: 0.75rem; }
+  html[data-app-shell="on"] [data-item-plan-card] { display: none; }
+  html[data-app-shell="on"] [data-item-sections] > * + * { margin-top: 1.75rem; }
+  html[data-app-shell="on"] [data-item-facts-card] > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1rem;
+  }
+  html[data-app-shell="on"] [data-item-facts-card] dl {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.125rem;
+    padding-block: 0.5rem;
+  }
+  html[data-app-shell="on"] [data-item-facts-card] dl dd { text-align: left; }
+}
