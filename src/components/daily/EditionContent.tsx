@@ -31,7 +31,11 @@ export default function EditionContent({ content, copy, locale }: { content: Dai
           </div>
           <h3 className="t-title-3 text-white">{item.title}</h3>
           {item.preprint && <p className="mt-2 t-footnote text-amber-200">{copy.preprint}</p>}
-          {item.authors && item.authors.length > 0 && <p className="mt-2 t-footnote text-white/60">{copy.authors}: {item.authors.join(', ')}</p>}
+          {item.authors && item.authors.length > 0 && <p className="mt-2 t-footnote text-white/60">
+            {copy.authors}: {/* 手机上一行放不下十来个作者，先列三位再报总数；桌面仍是完整名单 */}
+            <span className="sm:hidden">{item.authors.slice(0, 3).join(', ')}{item.authors.length > 3 ? ` ${copy.authorsEtAl.replace('{n}', String(item.authors.length))}` : ''}</span>
+            <span className="hidden sm:inline">{item.authors.join(', ')}</span>
+          </p>}
           {content.kind === 'events' && <p className="mt-3 t-footnote daily-accent-soft">{copy.eventTime}: {formatEventTime(item, locale) ?? copy.timePending}</p>}
           {content.kind === 'competitions' && <p className="mt-3 t-footnote daily-accent-soft">{copy.contestStart}: {formatEventTime(item, locale) ?? copy.timePending}</p>}
           <p className="mt-4 whitespace-pre-wrap break-words t-body text-white/80">{item.summary}</p>

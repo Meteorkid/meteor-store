@@ -640,6 +640,9 @@ html[data-theme="danmaku"] body {
   background-attachment: fixed;
 }
 
+/* 弹幕控制栏固定在底部，给正文和页脚留出同样的高度，避免挡住最后一行。 */
+html[data-theme="danmaku"] body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+
 /* 主题切换/静态 HTML 复用时，旧主题的流星画布可能先挂载一帧；
  * 斩杀线首页自带战术网格，不让它短暂盖在首屏上。其它页面仍保留流星层。 */
 html[data-theme="killline"] body:has([data-killline-hero]) [data-ambient="meteors"] {
@@ -2444,3 +2447,8 @@ html[data-app-shell="on"] input[type="radio"].daily-accent-checkbox:focus-visibl
 
 /* 词汇卡的折叠箭头：details 展开时翻过来，别让用户猜点过没有 */
 details[open] [data-daily-chevron] { transform: rotate(180deg); }
+
+/* 通过锚点跳到某个栏目时，浏览器会给落点套一圈默认焦点环：一张上千像素高的
+ * 频道卡被白边整圈描亮，停在正文里像整块被选中。这些落点是 tabindex=-1 的
+ * 容器、不是可交互控件，焦点环不携带信息（读屏仍会读到落点），去掉。 */
+[data-daily-anchor]:focus { outline: none; }
