@@ -88,7 +88,11 @@ export default function MastersSchools({ rounds, now, locale, copy, watches, sig
       <div className="min-w-0">
         <p className="text-sm text-white/85">{round.details.roundName} · {round.details.intakeLabel}</p>
         <p className="mt-1 t-footnote text-white/55">
-          {round.details.opensOn ? `${copy.calendarOpens} ${round.details.opensOn}` : copy.unknownOpening}
+          {round.details.opensOn
+            ? `${copy.calendarOpens} ${round.details.opensOn}`
+            : round.details.rolling && round.details.openingState === 'open'
+              ? copy.rollingOpen
+              : copy.unknownOpening}
           <span aria-hidden> · </span>
           {copy.deadline} {mastersDeadlineLabel(round, locale)}
           <span aria-hidden> · </span>
