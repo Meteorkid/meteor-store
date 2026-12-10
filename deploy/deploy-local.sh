@@ -20,7 +20,7 @@ set -euo pipefail
 # shlock 写入 PID，进程已死时可被下一次部署接管。
 DEPLOY_LOCK_FILE="${TMPDIR:-/tmp}/meteor-store-deploy.lock"
 if ! shlock -f "$DEPLOY_LOCK_FILE" -p $$; then
-  echo "ERROR: 已有部署在进行（锁：$DEPLOY_LOCK_FILE）" >&2
+  echo "ERROR: 已有部署在进行（锁：${DEPLOY_LOCK_FILE}）" >&2
   exit 1
 fi
 trap 'rm -f "$DEPLOY_LOCK_FILE"' EXIT INT TERM
