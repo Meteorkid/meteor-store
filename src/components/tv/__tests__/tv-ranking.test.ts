@@ -88,9 +88,11 @@ describe('buildTvRanking', () => {
     expect(new Set(ranking.map(entry => entry.id)).size).toBe(50);
     expect(ranking[0].id).toBe('douban-1292052');
     expect(ranking.filter(entry => entry.film !== null).map(entry => entry.film?.id)).toEqual([
+      'passion-of-joan-of-arc-1928',
       'the-general',
       'metropolis',
       'nosferatu',
+      'sunrise-1927',
     ]);
     expect(ranking.every(entry => entry.reason && entry.poster.startsWith('/tv/rankings/'))).toBe(true);
     expect(ranking.every(entry => typeof entry.score === 'number')).toBe(true);
