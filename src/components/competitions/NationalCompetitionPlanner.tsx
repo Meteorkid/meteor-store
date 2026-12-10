@@ -144,17 +144,42 @@ export default function NationalCompetitionPlanner({ locale, year, years, nowIso
                     </tbody>
                   </table>
                 </div>
-                <ul className="grid gap-3 sm:grid-cols-2 lg:hidden">
+                {/*
+                  手机端用「一行一项 + 点开看细节」的折叠列表，而不是 57 张各 300px
+                  的卡片：整页原本 18685px，扫一遍要滑十几屏。折叠行保留编号、赛事名、
+                  类别、时间窗口与状态，主办单位和两个外链放进展开区（外链不能放进
+                  summary，点链接会同时触发展开）。
+                */}
+                <ul className="divide-y divide-white/10 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] lg:hidden">
                   {rows.map((competition) => {
                     const schedule = scheduleForYear(competition, year);
                     const status = competitionStatus(schedule, now);
-                    return <li key={competition.id} className="rounded-2xl border border-white/10 bg-white/[0.025] p-4">
-                      <div className="flex items-start justify-between gap-3"><span className="font-mono text-xs text-white/35">{copy.number} {String(competition.order).padStart(2, '0')}</span><span className="rounded-full border border-violet-300/20 px-2.5 py-1 text-[11px] text-violet-100">{copy.levelA}</span></div>
-                      <h3 className="mt-3 t-title-4 leading-6 text-white">{competition.name}</h3>
-                      <p className="mt-1 t-footnote text-white/60">{competitionFieldLabel(competition.field, locale)}</p>
-                      <div className="mt-3"><DateWindow schedule={schedule} copy={copy} /><StatusBadge status={status} label={statusLabel[status]} /></div>
-                      {competition.organizer && <p className="mt-3 border-t border-white/10 pt-3 t-footnote leading-5 text-white/60">{competition.organizer}</p>}
-                      <div className="mt-3"><OfficialLink competition={competition} label={copy.official} missing={copy.noOfficial} /></div>
+                    return <li key={competition.id}>
+                      <details data-competition-row className="group">
+                        <summary className="flex cursor-pointer list-none items-start gap-2.5 px-3.5 py-3 transition-colors hover:bg-white/[0.03] [&::-webkit-details-marker]:hidden">
+                          <span className="mt-0.5 w-6 shrink-0 font-mono text-[11px] tabular-nums text-white/35">{String(competition.order).padStart(2, '0')}</span>
+                          <span className="min-w-0 flex-1">
+                            <span className="flex items-start gap-2">
+                              <span className="min-w-0 flex-1 t-title-4 leading-[1.375rem] text-white">{competition.name}</span>
+                              <span className="mt-0.5 shrink-0 rounded-full border border-violet-300/20 px-2 py-0.5 text-[10px] text-violet-100">{copy.levelA}</span>
+                              <svg aria-hidden="true" viewBox="0 0 20 20" className="mt-1 h-4 w-4 shrink-0 text-white/35 transition-transform duration-200 group-open:rotate-180"><path d="M5.5 8 10 12.5 14.5 8" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>
+                            </span>
+                            <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-white/55">
+                              <span>{competitionFieldLabel(competition.field, locale)}</span>
+                              <span aria-hidden="true" className="text-white/20">·</span>
+                              <span className="font-mono tabular-nums text-white/70">{dateWindowText(schedule, copy)}</span>
+                              <span className={`rounded-full border px-2 py-0.5 ${statusClass[status]}`}>{statusLabel[status]}</span>
+                            </span>
+                          </span>
+                        </summary>
+                        <div className="space-y-2 border-t border-white/[0.07] px-3.5 py-3 pl-12">
+                          {schedule?.sourceUrl && (
+                            <a href={schedule.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center text-[11px] text-white/50 underline underline-offset-2 hover:text-white/75">{copy.dateSource} ↗</a>
+                          )}
+                          {competition.organizer && <p className="t-footnote leading-5 text-white/60">{competition.organizer}</p>}
+                          <div><OfficialLink competition={competition} label={copy.official} missing={copy.noOfficial} /></div>
+                        </div>
+                      </details>
                     </li>;
                   })}
                 </ul>
@@ -172,6 +197,13 @@ export default function NationalCompetitionPlanner({ locale, year, years, nowIso
 const inputClass = 'min-h-10 w-full rounded-xl border border-white/12 bg-zinc-950 px-2.5 text-sm text-white outline-none focus:border-violet-400/60';
 
 function StatusBadge({ status, label }: { status: CompetitionStatus; label: string }) { return <span className={`mt-2 flex w-fit rounded-full border px-2.5 py-1 text-[11px] ${statusClass[status]}`}>{label}</span>; }
+function dateWindowText(schedule: ReturnType<typeof scheduleForYear>, copy: CompetitionCalendarCopy) {
+  if (!schedule) return copy.pendingDate;
+  const start = schedule.start ? formatMonth(schedule.start) : copy.startUnknown;
+  const end = schedule.end ? formatMonth(schedule.end) : (schedule.endLabel === '-' ? copy.endUnknown : formatMonth(schedule.endLabel));
+  return `${start} — ${end}`;
+}
+
 function formatMonth(value: string) {
   // 数据里既有 2025-10 这样的月份，也有 2026-03-15 这样的精确日期；统一成 2025.10 / 2026.03.15。
   return value.replace(/-/g, '.');
