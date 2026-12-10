@@ -64,12 +64,13 @@ export default function MeteorShower() {
     const nebula = siteTheme === 'nebula';
     const horizon = siteTheme === 'horizon';
     const orbit = siteTheme === 'orbit';
-    const baseHue = orbit ? (night ? 42 : 43) : night ? 30 : horizon ? 16 : nebula ? 194 : 265;
-    const hueSpread = orbit ? 12 : night || horizon ? 30 : 50;
+    const killline = siteTheme === 'killline';
+    const baseHue = killline ? 86 : orbit ? (night ? 42 : 43) : night ? 30 : horizon ? 16 : nebula ? 194 : 265;
+    const hueSpread = killline ? 22 : orbit ? 12 : night || horizon ? 30 : 50;
     const trailHue = baseHue + (orbit ? 7 : 20);
-    const constellationRgb = orbit ? '224,184,111' : horizon ? '255,193,141' : '205,205,255';
-    const constellationStarRgb = orbit ? '255,240,204' : horizon ? '255,237,206' : '232,232,244';
-    const starRgb = orbit ? constellationStarRgb : '255,255,255';
+    const constellationRgb = killline ? '198,255,94' : orbit ? '224,184,111' : horizon ? '255,193,141' : '205,205,255';
+    const constellationStarRgb = killline ? '235,255,220' : orbit ? '255,240,204' : horizon ? '255,237,206' : '232,232,244';
+    const starRgb = orbit || killline ? constellationStarRgb : '255,255,255';
 
     const resize = () => {
       canvas.width = canvas.offsetWidth;
@@ -208,10 +209,10 @@ export default function MeteorShower() {
         'letter-spacing:0.04em',
       ].join(';');
 
-      if (horizon || orbit) {
-        const accentRgb = orbit ? '224 184 111' : '238 145 104';
-        const core = orbit ? '#fff0cc' : '#fff2d6';
-        tail.style.background = `linear-gradient(90deg, transparent, rgb(${orbit ? accentRgb : '255 180 123'} / .6) 65%, ${core})`;
+      if (horizon || orbit || killline) {
+        const accentRgb = killline ? '198 255 94' : orbit ? '224 184 111' : '238 145 104';
+        const core = killline ? '#f1ffd6' : orbit ? '#fff0cc' : '#fff2d6';
+        tail.style.background = `linear-gradient(90deg, transparent, rgb(${orbit || killline ? accentRgb : '255 180 123'} / .6) 65%, ${core})`;
         tailGlow.style.background = `linear-gradient(90deg, transparent, rgb(${accentRgb} / .4))`;
         head.style.background = `radial-gradient(circle, ${core} 10%, var(--site-accent) 48%, transparent 100%)`;
         head.style.boxShadow = `0 0 12px 4px rgb(${accentRgb} / .5)`;

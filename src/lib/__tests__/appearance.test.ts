@@ -16,11 +16,12 @@ describe('site appearance persistence', () => {
     expect(isSiteTheme('nebula')).toBe(true);
     expect(isSiteTheme('horizon')).toBe(true);
     expect(isSiteTheme('orbit')).toBe(true);
+    expect(isSiteTheme('killline')).toBe(true);
     expect(isSiteTheme('light')).toBe(false);
     expect(isSiteTheme(null)).toBe(false);
   });
 
-  it.each(['horizon', 'orbit'])('服务端首屏识别已保存的 %s，未知值回退行星轨道主题', async (theme) => {
+  it.each(['horizon', 'orbit', 'killline'])('服务端首屏识别已保存的 %s，未知值回退行星轨道主题', async (theme) => {
     const get = vi.fn()
       .mockReturnValueOnce({ value: theme })
       .mockReturnValueOnce({ value: 'light' });

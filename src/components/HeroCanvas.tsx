@@ -11,6 +11,7 @@ const PARTICLE_PALETTES = {
   nebula: { accentRgb: '126,184,214', starRgb: '255,255,255', hueBase: 194, dotSpread: 34, sparkSpread: 26, streakSpread: 24 },
   horizon: { accentRgb: '238,145,104', starRgb: '255,237,206', hueBase: 16, dotSpread: 30, sparkSpread: 24, streakSpread: 28 },
   orbit: { accentRgb: '224,184,111', starRgb: '255,240,204', hueBase: 43, dotSpread: 12, sparkSpread: 10, streakSpread: 12 },
+  killline: { accentRgb: '198,255,94', starRgb: '235,255,220', hueBase: 86, dotSpread: 22, sparkSpread: 28, streakSpread: 18 },
 } as const satisfies Record<SiteTheme, {
   accentRgb: string;
   starRgb: string;

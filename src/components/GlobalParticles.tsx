@@ -3,11 +3,14 @@
 import { useEffect, useRef } from 'react';
 import { useReducedMotion } from '@/lib/motion';
 import { usePathname } from '@/i18n/navigation';
+import { DEFAULT_SITE_THEME } from '@/lib/appearance';
+import { useOptionalSiteTheme } from '@/components/theme/ThemeProvider';
 
 export default function GlobalParticles() {
   const ref = useRef<HTMLCanvasElement>(null);
   const reduced = useReducedMotion();
   const pathname = usePathname();
+  const siteTheme = useOptionalSiteTheme()?.theme ?? DEFAULT_SITE_THEME;
   const isQuiet = /^(?:\/(?:zh|en))?\/(?:daily|masters)(?:\/|$)/.test(pathname);
 
   useEffect(() => {
@@ -16,6 +19,11 @@ export default function GlobalParticles() {
     if (!canvas) return;
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const killline = siteTheme === 'killline';
+    const dotHue = killline ? 86 : 260;
+    const dotSpread = killline ? 22 : 60;
+    const connectionRgb = killline ? '198,255,94' : '139,92,246';
+    const cursorRgb = killline ? '198,255,94' : '139,92,246';
     let W = 0, H = 0, connectR = 0, cursorR = 0;
     const isMobile = window.innerWidth < 768;
     const mouse = { x: 0, y: 0, active: false };
@@ -45,7 +53,7 @@ export default function GlobalParticles() {
         vx: (Math.random() - 0.5) * 0.3,
         vy: (Math.random() - 0.5) * 0.3,
         r: Math.random() * 1.5 + 0.8,
-        hue: 260 + Math.random() * 60,
+        hue: dotHue + Math.random() * dotSpread,
       }));
     }
 
@@ -129,7 +137,7 @@ export default function GlobalParticles() {
               ctx.beginPath();
               ctx.moveTo(dots[i].x, dots[i].y);
               ctx.lineTo(dots[j].x, dots[j].y);
-              ctx.strokeStyle = `rgba(139,92,246,${(1 - d / connectR) * 0.1})`;
+              ctx.strokeStyle = `rgba(${connectionRgb},${(1 - d / connectR) * 0.1})`;
               ctx.lineWidth = 0.6 * dpr;
               ctx.stroke();
             }
@@ -142,7 +150,7 @@ export default function GlobalParticles() {
             if (dist < cursorR) {
               ctx.beginPath();
               ctx.moveTo(d.x, d.y); ctx.lineTo(mouse.x, mouse.y);
-              ctx.strokeStyle = `rgba(168,85,247,${(1 - dist / cursorR) * 0.2})`;
+              ctx.strokeStyle = `rgba(${cursorRgb},${(1 - dist / cursorR) * 0.2})`;
               ctx.lineWidth = 0.8 * dpr;
               ctx.stroke();
             }
@@ -165,8 +173,8 @@ export default function GlobalParticles() {
       if (mouse.active) {
         const gr = 90 * dpr;
         const g = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, gr);
-        g.addColorStop(0, 'rgba(139,92,246,0.07)');
-        g.addColorStop(0.5, 'rgba(139,92,246,0.02)');
+        g.addColorStop(0, `rgba(${cursorRgb},0.07)`);
+        g.addColorStop(0.5, `rgba(${cursorRgb},0.02)`);
         g.addColorStop(1, 'transparent');
         ctx.fillStyle = g;
         ctx.beginPath();
@@ -185,7 +193,7 @@ export default function GlobalParticles() {
       window.removeEventListener('resize', resize);
       window.removeEventListener('blur', onLeave);
     };
-  }, [reduced, isQuiet]);
+  }, [reduced, isQuiet, siteTheme]);
 
   if (reduced || isQuiet) return null;
 

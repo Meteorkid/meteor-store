@@ -10,6 +10,7 @@ import HomeSky from './home/HomeSky';
 import ClassicHeroSection from './ClassicHeroSection';
 import HorizonHeroSection from './HorizonHeroSection';
 import OrbitHeroSection, { type OrbitProduct } from './OrbitHeroSection';
+import KillLineHeroSection from './KillLineHeroSection';
 import { useOptionalSiteTheme } from './theme/ThemeProvider';
 import styles from './HeroSection.module.css';
 
@@ -30,6 +31,7 @@ export default function HeroSection(props: HeroSectionProps) {
   const theme = useOptionalSiteTheme()?.theme ?? DEFAULT_SITE_THEME;
   if (theme === 'orbit') return <OrbitHeroSection products={props.orbitProducts ?? []} />;
   if (theme === 'horizon') return <HorizonHeroSection {...props} />;
+  if (theme === 'killline') return <KillLineHeroSection {...props} />;
   return theme === 'classic' ? <ClassicHeroSection {...props} /> : <NebulaHeroSection {...props} />;
 }
 

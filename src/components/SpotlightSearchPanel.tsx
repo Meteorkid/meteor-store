@@ -294,10 +294,10 @@ export default function SpotlightSearchPanel({ onClose }: { onClose: (restoreFoc
   // ── 光晕色调 ────────────────────────────────────────
   const glowHue = useMemo(() => {
     if (parsedQuery.groupFilter === '博客') return 30;   // 暖金
-    if (parsedQuery.groupFilter === '产品') return siteTheme === 'nebula' ? 202 : 260;
+    if (parsedQuery.groupFilter === '产品') return siteTheme === 'killline' ? 86 : siteTheme === 'nebula' ? 202 : 260;
     if (parsedQuery.groupFilter === '帮助') return 200;  // 青
     if (quickMath) return 140;                           // 绿
-    return siteTheme === 'nebula' ? 202 : 270;
+    return siteTheme === 'killline' ? 92 : siteTheme === 'nebula' ? 202 : 270;
   }, [parsedQuery.groupFilter, quickMath, siteTheme]);
 
   // ── 导航 ────────────────────────────────────────────

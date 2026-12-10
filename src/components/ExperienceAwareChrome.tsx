@@ -22,6 +22,7 @@ export default function ExperienceAwareChrome({ children }: { children: ReactNod
   const homepage = isHomepagePath(pathname);
   const theme = useOptionalSiteTheme()?.theme;
   const orbitHomepage = theme === 'orbit' && homepage;
+  const killlineHomepage = theme === 'killline' && homepage;
   const [focusMode, setFocusMode] = useState(false);
 
   useEffect(() => {
@@ -43,7 +44,7 @@ export default function ExperienceAwareChrome({ children }: { children: ReactNod
           <EasterEggs />
           <SpotlightSearch />
           {!focusMode && <FilmGrain />}
-          {!helpExperience && !orbitHomepage && !focusMode && <MeteorShower />}
+          {!helpExperience && !orbitHomepage && !killlineHomepage && !focusMode && <MeteorShower />}
           {/* 首页首屏由各主题自带视觉；首页首屏以下的粒子由 HomeBelowHeroParticles 接管。 */}
           {!helpExperience && !homepage && !focusMode && <HeroCanvas />}
         </>

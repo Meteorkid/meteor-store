@@ -48,6 +48,18 @@ html[data-theme="orbit"] .header {
   --site-nav-highlight: var(--site-choice);
 }
 
+html[data-theme="killline"] .header {
+  --site-header-surface: rgb(6 10 11 / 95%);
+  --site-header-panel-a: rgb(15 22 21 / 98%);
+  --site-header-panel-b: rgb(5 9 10 / 98%);
+  --site-header-accent: var(--site-accent);
+  --site-header-accent-soft: #e6ffc2;
+  --site-header-mobile-a: #101716;
+  --site-header-mobile-b: #05090a;
+  --site-header-solid: #0a0f10;
+  --site-nav-highlight: rgb(198 255 94 / .12);
+}
+
 .headerSurface {
   background: var(--site-header-surface);
   -webkit-backdrop-filter: blur(24px) saturate(1.5);
@@ -222,6 +234,13 @@ html[data-theme="orbit"] .mobilePanel {
   --site-header-mobile-b: var(--background);
   --site-header-accent: var(--site-accent);
   --site-header-accent-soft: var(--site-accent-soft);
+}
+
+html[data-theme="killline"] .mobilePanel {
+  --site-header-mobile-a: #101716;
+  --site-header-mobile-b: #05090a;
+  --site-header-accent: var(--site-accent);
+  --site-header-accent-soft: #e6ffc2;
 }
 
 .header a:focus-visible, .header button:focus-visible, .mobilePanel a:focus-visible, .mobilePanel button:focus-visible { outline: 2px solid var(--site-header-accent); outline-offset: 3px; }

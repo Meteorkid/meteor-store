@@ -18,13 +18,14 @@ describe('ThemeSwitcher', () => {
     state.theme = 'nebula';
   });
 
-  it('同时展示四套主题，标记黑洞视界为当前选择并注明来源', () => {
+  it('同时展示五套主题，标记黑洞视界为当前选择并注明来源', () => {
     state.theme = 'horizon';
     const html = renderToStaticMarkup(<ThemeSwitcher />);
     expect(html).toContain('经典紫夜');
     expect(html).toContain('星云星海');
     expect(html).toContain('行星轨道');
-    expect((html.match(/aria-pressed=/g) ?? [])).toHaveLength(4);
+    expect(html).toContain('斩杀线');
+    expect((html.match(/aria-pressed=/g) ?? [])).toHaveLength(5);
     expect(html).toMatch(/aria-pressed="true"[^>]*>(?:(?!<\/button>).)*黑洞视界/);
     expect(html).toContain('aria-label="网站主题"');
     expect((html.match(/aria-pressed="true"/g) ?? [])).toHaveLength(1);
@@ -47,6 +48,7 @@ describe('ThemeSwitcher', () => {
     expect(html).toContain('Nebula Sky');
     expect(html).toContain('Event Horizon');
     expect(html).toContain('Planetary Orbits');
+    expect(html).toContain('Kill Line');
     expect(html).toContain('Black Hole Interactive Explainer');
     expect(html).toContain('Solar System 3D Explainer');
   });

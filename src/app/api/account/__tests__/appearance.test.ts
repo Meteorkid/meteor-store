@@ -75,7 +75,7 @@ describe('/api/account/appearance', () => {
     expect(state.updates).toHaveLength(0);
   });
 
-  it.each(['nebula', 'horizon', 'orbit'])('只更新当前账号的主题字段（%s）', async (theme) => {
+  it.each(['nebula', 'horizon', 'orbit', 'killline'])('只更新当前账号的主题字段（%s）', async (theme) => {
     const response = await PATCH(request({ theme }));
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ theme });
