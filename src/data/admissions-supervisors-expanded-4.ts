@@ -197,7 +197,7 @@ export const researchAdmissionsSupervisors4: AdmissionsSupervisor[] = [
     id: 'uts-ai-jie-lu',
     region: 'australia',
     university: 'University of Technology Sydney',
-    programmeKey: null,
+    programmeKey: 'p_australia_6oga14',
     name: 'Jie Lu',
     title: 'Distinguished Professor, Australian Artificial Intelligence Institute',
     researchAreas: ['模糊机器学习', '迁移学习', '概念漂移', '推荐系统', '决策支持'],

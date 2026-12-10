@@ -9,9 +9,9 @@ import {
 
 describe('verified admissions content', () => {
   it('keeps verified programme and supervisor coverage explicit', () => {
-    expect(verifiedAdmissionsProgrammes).toHaveLength(158);
+    expect(verifiedAdmissionsProgrammes).toHaveLength(159);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(116);
-    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(42);
+    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(43);
     expect(verifiedAdmissionsSupervisors).toHaveLength(164);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(37);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd')).toHaveLength(127);
@@ -74,6 +74,14 @@ describe('verified admissions content', () => {
     expect(adelaidePhd.requirements.english?.[0]?.minimum).toBe(6.5);
     expect(adelaidePhd.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(5);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_australia_1u3ldji')).toHaveLength(4);
+    const utsPhd = verifiedAdmissionsProgrammes.find(item => item.key === 'p_australia_6oga14')!;
+    expect(utsPhd.kind).toBe('phd');
+    expect(utsPhd.university).toBe('University of Technology Sydney');
+    expect(utsPhd.programme).toBe('Doctor of Philosophy (PhD Thesis: Computer Science)');
+    expect(utsPhd.studyMode).toContain('全日制 4 年');
+    expect(utsPhd.requirements.english?.[0]?.minimum).toBe(6.5);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_australia_6oga14')).toHaveLength(1);
+    expect(programmeKeyFor('australia', utsPhd.university, utsPhd.programme, utsPhd.studyType)).toBe(utsPhd.key);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_australia_13xgocy')).toBe(true);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_uk_1lb2sb8')).toBe(true);
     for (const key of ['p_uk_1rk7tve', 'p_uk_1me0dz1', 'p_uk_1lb2sb8']) {
