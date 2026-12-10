@@ -318,7 +318,7 @@ export default async function PathfinderItemPage({ params }: { params: Promise<{
             <section>
               <p className="t-eyebrow text-violet-300">{t('sourceEyebrow')}</p>
               <h2 className="mt-2 t-title-2 text-white">{t('sourceTitle')}</h2>
-              <div className="mt-5 border-y border-white/10">
+              <div data-item-source-rows className="mt-5 border-y border-white/10">
                 <FactRow label={t('sourceName')} value={`${localizedText(item.source.name, locale)} · ${t(`trust.${item.source.trustLevel}`)}`} />
                 <FactRow label={t('publishedAt')} value={formatDate(item.publishedAt, typedLocale) ?? t('unknown')} />
                 <FactRow label={t('discoveredAt')} value={formatDate(item.discoveredAt, typedLocale) ?? t('unknown')} />
