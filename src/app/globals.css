@@ -2486,3 +2486,29 @@ details[open] [data-daily-chevron] { transform: rotate(180deg); }
     line-height: 1.4;
   }
 }
+
+/* 机会库：手机首屏不该被四层「标题 → 筛选入口 → 结果数 → 排序」占满 -------
+ * 实测第一张卡片原本落在 531px（412×915 的首屏），一屏只能看到一张卡的
+ * 上半截。这一档只压壳里的节奏：页头收 8px、网格间距 32→16、结果区去掉
+ * 重复的「筛选结果」眉标和「所有条目均可回到原始来源」、工具栏上下留白各减
+ * 一档；卡片本身 20→16、摘要 3→2 行，一页 24 张就是 700 多像素。 */
+@media (max-width: 1023px) {
+  html[data-app-shell="on"] [data-catalog-header] {
+    padding-bottom: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  html[data-app-shell="on"] [data-catalog-body] { gap: 1rem; }
+  html[data-app-shell="on"] [data-catalog-filterbar] { margin-bottom: 0.75rem; }
+  html[data-app-shell="on"] [data-catalog-result] { margin-bottom: 0.5rem; }
+  html[data-app-shell="on"] [data-catalog-result] > div > .t-eyebrow { display: none; }
+  html[data-app-shell="on"] [data-catalog-result] h2 { margin-top: 0; }
+  html[data-app-shell="on"] [data-catalog-traceable],
+  html[data-app-shell="on"] [data-catalog-top-pages] { display: none; }
+  html[data-app-shell="on"] [data-catalog-toolbar] {
+    padding-top: 0.625rem;
+    margin-bottom: 0.75rem;
+    row-gap: 0.5rem;
+  }
+  html[data-app-shell="on"] [data-catalog-card] { padding-block: 1rem; }
+  html[data-app-shell="on"] [data-catalog-summary] { -webkit-line-clamp: 2; }
+}

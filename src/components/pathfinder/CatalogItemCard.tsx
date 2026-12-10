@@ -63,7 +63,7 @@ export default async function CatalogItemCard({
 
   if (compact) {
     return (
-      <article className="group flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-white/10 py-3 transition-colors duration-200 hover:bg-white/[0.025]">
+      <article data-catalog-card className="group flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-white/10 py-3 transition-colors duration-200 hover:bg-white/[0.025]">
         <span className={`rounded-full border px-2 py-0.5 text-[11px] font-semibold ${TYPE_TONES[item.itemType]}`}>
           {t(`types.${item.itemType}`)}
         </span>
@@ -93,6 +93,7 @@ export default async function CatalogItemCard({
 
   return (
     <article
+      data-catalog-card
       className={`group relative border-t border-white/10 py-5 transition-colors duration-200 hover:bg-white/[0.025] ${
         featured ? 'sm:py-7' : ''
       }`}
@@ -147,6 +148,7 @@ export default async function CatalogItemCard({
 
       {summary.text ? (
         <p
+          data-catalog-summary
           lang={summary.fallback ? 'en' : undefined}
           className={`mt-3 max-w-3xl text-white/60 ${featured ? 't-body line-clamp-3' : 'text-sm leading-6 line-clamp-3'}`}
         >

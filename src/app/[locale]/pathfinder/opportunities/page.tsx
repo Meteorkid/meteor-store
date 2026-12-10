@@ -61,24 +61,24 @@ export default async function PathfinderOpportunitiesPage({
   return (
     <main className="container mx-auto px-4 py-6 sm:py-8">
       <div className="mx-auto max-w-7xl">
-        <header className="mb-6 max-w-4xl border-b border-white/10 pb-5">
+        <header data-catalog-header className="mb-6 max-w-4xl border-b border-white/10 pb-5">
           <p className="t-eyebrow text-violet-300">{t('eyebrow')}</p>
           <h1 className="mt-2 t-title-2 text-white">{t('title')}</h1>
           <p className="mt-2 max-w-3xl t-body text-white/60">{t('description')}</p>
         </header>
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-10">
+        <div data-catalog-body className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-10">
           <div className="lg:order-2">
             <PathfinderFilters hasDeadlines={hasDeadlines} />
           </div>
           <section className="min-w-0 lg:order-1" aria-live="polite">
-            <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
+            <div data-catalog-result className="mb-3 flex flex-wrap items-end justify-between gap-3">
               <div>
                 <p className="t-eyebrow text-white/60">{t('resultEyebrow')}</p>
                 <h2 className="mt-2 t-title-3 text-white">{t('resultCount', { count: items.length })}</h2>
               </div>
               <div className="flex flex-wrap items-center gap-3">
-                <p className="t-footnote text-white/60">{t('traceable')}</p>
+                <p data-catalog-traceable className="t-footnote text-white/60">{t('traceable')}</p>
                 <a
                   href="/api/v1/pathfinder/openapi.json"
                   className="rounded-lg border border-white/10 px-3 py-1.5 text-xs font-semibold text-white/60 transition-colors hover:bg-white/[0.05] hover:text-white"

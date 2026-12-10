@@ -173,7 +173,7 @@ export default function PathfinderFilters({ hasDeadlines }: { hasDeadlines: bool
 
   return (
     <>
-      <div className="mb-5 flex items-center justify-between lg:hidden">
+      <div data-catalog-filterbar className="mb-5 flex items-center justify-between lg:hidden">
         <p className="text-sm text-white/60">{activeCount ? t('activeCount', { count: activeCount }) : t('allVisible')}</p>
         <button
           ref={triggerRef}

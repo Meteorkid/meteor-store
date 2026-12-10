@@ -33,7 +33,7 @@ export default async function CatalogToolbar({
   );
 
   return (
-    <div className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-white/10 pt-4">
+    <div data-catalog-toolbar className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-white/10 pt-4">
       <nav className="flex w-full min-w-0 items-center gap-2 sm:w-auto sm:flex-1" aria-label={t('label')}>
         <span className="t-footnote shrink-0 text-white/60">{t('label')}</span>
         <div data-chip-row className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
@@ -81,7 +81,7 @@ export default async function CatalogToolbar({
       </nav>
 
       {page.pageCount > 1 && (
-        <p className="ml-auto t-footnote text-white/60">
+        <p data-catalog-top-pages className="ml-auto t-footnote text-white/60">
           {t('pageStatus', { page: page.page, pageCount: page.pageCount, total: page.total })}
         </p>
       )}
