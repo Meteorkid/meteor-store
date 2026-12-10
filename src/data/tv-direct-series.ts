@@ -524637,8 +524637,20 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
     ],
     "episodes": [
       {
+        "number": 1,
+        "sourceOrigin": "https://v10.ppqrrs.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://v10.ppqrrs.com"
+      },
+      {
         "number": 3,
         "sourceOrigin": "https://v9.ppqrrs.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://v11.ppqrrs.com"
       },
       {
         "number": 7,
@@ -524657,8 +524669,24 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://v6.ppqrrs.com"
       },
       {
+        "number": 13,
+        "sourceOrigin": "https://v10.ppqrrs.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://v10.ppqrrs.com"
+      },
+      {
         "number": 21,
         "sourceOrigin": "https://v8.ppqrrs.com"
+      },
+      {
+        "number": 22,
+        "sourceOrigin": "https://v12.ppqrrs.com"
+      },
+      {
+        "number": 23,
+        "sourceOrigin": "https://v10.ppqrrs.com"
       },
       {
         "number": 24,
@@ -524692,6 +524720,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 1,
         "sourceOrigin": "https://v6.ppqrrs.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://v2.ppqrrs.com"
       }
     ]
   },
@@ -524756,6 +524788,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://v5.ppqrrs.com"
       },
       {
+        "number": 9,
+        "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
         "number": 10,
         "sourceOrigin": "https://v1.ppqrrs.com"
       }
@@ -524808,6 +524844,14 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 2,
         "sourceOrigin": "https://v6.ppqrrs.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://v2.ppqrrs.com"
       }
     ]
   },
@@ -524920,6 +524964,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 11,
         "sourceOrigin": "https://v1.ppqrrs.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://v2.ppqrrs.com"
       }
     ]
   },
@@ -526307,6 +526355,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
     ],
     "episodes": [
       {
+        "number": 3,
+        "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
         "number": 5,
         "sourceOrigin": "https://v4.ppqrrs.com"
       },
@@ -526867,6 +526919,30 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://v3.ppqrrs.com"
       },
       {
+        "number": 66,
+        "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
+        "number": 67,
+        "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
+        "number": 68,
+        "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
+        "number": 69,
+        "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
+        "number": 70,
+        "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
+        "number": 71,
+        "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
         "number": 76,
         "sourceOrigin": "https://v5.ppqrrs.com"
       },
@@ -526875,12 +526951,20 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://v4.ppqrrs.com"
       },
       {
+        "number": 78,
+        "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
         "number": 79,
         "sourceOrigin": "https://v9.ppqrrs.com"
       },
       {
         "number": 83,
         "sourceOrigin": "https://v1.ppqrrs.com"
+      },
+      {
+        "number": 85,
+        "sourceOrigin": "https://v2.ppqrrs.com"
       },
       {
         "number": 87,
@@ -526909,6 +526993,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 104,
         "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 106,
+        "sourceOrigin": "https://v2.ppqrrs.com"
       },
       {
         "number": 107,
@@ -526953,6 +527041,18 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 140,
         "sourceOrigin": "https://v1.ppqrrs.com"
+      },
+      {
+        "number": 148,
+        "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
+        "number": 149,
+        "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
+        "number": 150,
+        "sourceOrigin": "https://v2.ppqrrs.com"
       }
     ]
   },
@@ -527482,6 +527582,14 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 128,
         "sourceOrigin": "https://play.modujx12.com"
+      },
+      {
+        "number": 138,
+        "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
+        "number": 141,
+        "sourceOrigin": "https://v2.ppqrrs.com"
       },
       {
         "number": 143,
@@ -530409,6 +530517,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       }
     ],
     "episodes": [
+      {
+        "number": 4,
+        "sourceOrigin": "https://v2.ppqrrs.com"
+      },
       {
         "number": 5,
         "sourceOrigin": "https://v1.ppqrrs.com"
@@ -537462,8 +537574,16 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
     ],
     "episodes": [
       {
+        "number": 1,
+        "sourceOrigin": "https://v8.ppqrrs.com"
+      },
+      {
         "number": 2,
         "sourceOrigin": "https://v1.ppqrrs.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://v8.ppqrrs.com"
       },
       {
         "number": 4,
@@ -537476,6 +537596,14 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 12,
         "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
+        "number": 18,
+        "sourceOrigin": "https://v8.ppqrrs.com"
+      },
+      {
+        "number": 21,
+        "sourceOrigin": "https://v8.ppqrrs.com"
       }
     ]
   },
@@ -537668,16 +537796,40 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
     ],
     "episodes": [
       {
+        "number": 1,
+        "sourceOrigin": "https://v8.ppqrrs.com"
+      },
+      {
         "number": 2,
         "sourceOrigin": "https://v1.ppqrrs.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://v8.ppqrrs.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://v8.ppqrrs.com"
       },
       {
         "number": 8,
         "sourceOrigin": "https://v1.ppqrrs.com"
       },
       {
+        "number": 9,
+        "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
         "number": 10,
         "sourceOrigin": "https://v1.ppqrrs.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://v8.ppqrrs.com"
       },
       {
         "number": 13,
@@ -540702,8 +540854,24 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
     ],
     "episodes": [
       {
+        "number": 1,
+        "sourceOrigin": "https://v10.ppqrrs.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://v10.ppqrrs.com"
+      },
+      {
         "number": 3,
         "sourceOrigin": "https://v8.ppqrrs.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://v10.ppqrrs.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://v10.ppqrrs.com"
       },
       {
         "number": 8,
@@ -540750,12 +540918,24 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://v2.ppqrrs.com"
       },
       {
+        "number": 22,
+        "sourceOrigin": "https://v10.ppqrrs.com"
+      },
+      {
         "number": 23,
         "sourceOrigin": "https://v8.ppqrrs.com"
       },
       {
+        "number": 24,
+        "sourceOrigin": "https://v10.ppqrrs.com"
+      },
+      {
         "number": 25,
         "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
+        "number": 26,
+        "sourceOrigin": "https://v10.ppqrrs.com"
       },
       {
         "number": 28,
@@ -540954,12 +541134,20 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
     ],
     "episodes": [
       {
+        "number": 1,
+        "sourceOrigin": "https://v10.ppqrrs.com"
+      },
+      {
         "number": 2,
         "sourceOrigin": "https://v8.ppqrrs.com"
       },
       {
         "number": 4,
         "sourceOrigin": "https://v8.ppqrrs.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://v10.ppqrrs.com"
       },
       {
         "number": 6,
@@ -540988,6 +541176,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 19,
         "sourceOrigin": "https://v8.ppqrrs.com"
+      },
+      {
+        "number": 21,
+        "sourceOrigin": "https://v10.ppqrrs.com"
       }
     ]
   },
@@ -541311,8 +541503,56 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
     ],
     "episodes": [
       {
+        "number": 1,
+        "sourceOrigin": "https://v8.ppqrrs.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://v10.ppqrrs.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://v10.ppqrrs.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://v8.ppqrrs.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://v10.ppqrrs.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://v8.ppqrrs.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://v10.ppqrrs.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://v10.ppqrrs.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://v10.ppqrrs.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://v10.ppqrrs.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://v8.ppqrrs.com"
+      },
+      {
         "number": 16,
         "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://v8.ppqrrs.com"
       },
       {
         "number": 18,
@@ -541329,6 +541569,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 21,
         "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
+        "number": 22,
+        "sourceOrigin": "https://v10.ppqrrs.com"
       },
       {
         "number": 23,
@@ -541356,24 +541600,56 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
     ],
     "episodes": [
       {
+        "number": 1,
+        "sourceOrigin": "https://v10.ppqrrs.com"
+      },
+      {
         "number": 2,
         "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://v10.ppqrrs.com"
       },
       {
         "number": 8,
         "sourceOrigin": "https://v2.ppqrrs.com"
       },
       {
+        "number": 9,
+        "sourceOrigin": "https://v8.ppqrrs.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://v8.ppqrrs.com"
+      },
+      {
         "number": 16,
         "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://v10.ppqrrs.com"
       },
       {
         "number": 18,
         "sourceOrigin": "https://v2.ppqrrs.com"
       },
       {
+        "number": 19,
+        "sourceOrigin": "https://v10.ppqrrs.com"
+      },
+      {
+        "number": 21,
+        "sourceOrigin": "https://v10.ppqrrs.com"
+      },
+      {
         "number": 22,
         "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
+        "number": 24,
+        "sourceOrigin": "https://v8.ppqrrs.com"
       }
     ]
   },
@@ -543855,6 +544131,66 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 15,
         "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 16,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 18,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 19,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 20,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 21,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 22,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 23,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 24,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 25,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 26,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 27,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 29,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 30,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 32,
+        "sourceOrigin": "https://cdn.ryplay12.com"
       }
     ]
   },
@@ -544167,8 +544503,36 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
     ],
     "episodes": [
       {
+        "number": 2,
+        "sourceOrigin": "https://v10.ppqrrs.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://v10.ppqrrs.com"
+      },
+      {
         "number": 6,
         "sourceOrigin": "https://v8.ppqrrs.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://v10.ppqrrs.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://v10.ppqrrs.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://v10.ppqrrs.com"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://v10.ppqrrs.com"
+      },
+      {
+        "number": 20,
+        "sourceOrigin": "https://v10.ppqrrs.com"
       }
     ]
   },
@@ -544778,8 +545142,20 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
         "sourceOrigin": "https://v2.ppqrrs.com"
       },
       {
+        "number": 3,
+        "sourceOrigin": "https://v8.ppqrrs.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://v8.ppqrrs.com"
+      },
+      {
         "number": 12,
         "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://v8.ppqrrs.com"
       },
       {
         "number": 15,
@@ -545416,6 +545792,190 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 37,
         "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 38,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 39,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 40,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 41,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 42,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 43,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 44,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 45,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 46,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 47,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 48,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 49,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 50,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 51,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 52,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 53,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 54,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 55,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 56,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 57,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 58,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 59,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 60,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 61,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 62,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 63,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 64,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 65,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 66,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 67,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 68,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 69,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 70,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 71,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 72,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 73,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 74,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 75,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 76,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 77,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 78,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 79,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 80,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 81,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 82,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 83,
+        "sourceOrigin": "https://play.modujx11.com"
       }
     ]
   },
@@ -545518,6 +546078,991 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 29,
         "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 38,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 39,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 40,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 41,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 42,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 44,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 47,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 48,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 52,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 53,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 55,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 61,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 65,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 66,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 68,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 80,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 81,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 83,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 100,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 104,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 111,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 113,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 114,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 146,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      }
+    ]
+  },
+  {
+    "id": "tvsource-3397f068f6eb6a97",
+    "title": {
+      "zh": "重生95逆袭从十车辣椒开始",
+      "en": "重生95逆袭从十车辣椒开始"
+    },
+    "posterUrl": "/tv/posters/direct-tvsource-3397f068f6eb6a97-source.webp",
+    "year": 2025,
+    "tags": [
+      {
+        "zh": "来源目录",
+        "en": "Source catalog"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 16,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 20,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 21,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 22,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 25,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 26,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 27,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 28,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 29,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 30,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 31,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 32,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 33,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 34,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 35,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 36,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 37,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 38,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 39,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 40,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 41,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 42,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 43,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 44,
+        "sourceOrigin": "https://play.modujx11.com"
+      }
+    ]
+  },
+  {
+    "id": "tvsource-f60a91f70ec613c8",
+    "title": {
+      "zh": "榜上佳婿",
+      "en": "榜上佳婿"
+    },
+    "posterUrl": "/tv/posters/direct-tvsource-f60a91f70ec613c8-source.webp",
+    "year": 2025,
+    "tags": [
+      {
+        "zh": "来源目录",
+        "en": "Source catalog"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 3,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 20,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 32,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 36,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 39,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 40,
+        "sourceOrigin": "https://vod1.maowushi.com"
+      }
+    ]
+  },
+  {
+    "id": "tvsource-3c4876320995773b",
+    "title": {
+      "zh": "守护者们",
+      "en": "守护者们"
+    },
+    "posterUrl": "/tv/posters/direct-tvsource-3c4876320995773b-source.webp",
+    "year": 2025,
+    "tags": [
+      {
+        "zh": "来源目录",
+        "en": "Source catalog"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 16,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 18,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 20,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 21,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 22,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 25,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 26,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 27,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 28,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 29,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 30,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 31,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 32,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 33,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 34,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 35,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      }
+    ]
+  },
+  {
+    "id": "tvsource-4bb0679c2bb2e324",
+    "title": {
+      "zh": "武林外史",
+      "en": "武林外史"
+    },
+    "posterUrl": "/tv/posters/direct-tvsource-4bb0679c2bb2e324-source.webp",
+    "year": 2025,
+    "tags": [
+      {
+        "zh": "来源目录",
+        "en": "Source catalog"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://cdn.ryplay11.com"
+      }
+    ]
+  },
+  {
+    "id": "tvsource-1be0f2814c132e37",
+    "title": {
+      "zh": "长安二十四计",
+      "en": "长安二十四计"
+    },
+    "posterUrl": "/tv/posters/direct-tvsource-1be0f2814c132e37-source.webp",
+    "year": 2025,
+    "tags": [
+      {
+        "zh": "来源目录",
+        "en": "Source catalog"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 18,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      }
+    ]
+  },
+  {
+    "id": "tvsource-53d230f772e8be50",
+    "title": {
+      "zh": "精灵梦叶罗丽11",
+      "en": "精灵梦叶罗丽11"
+    },
+    "posterUrl": "/tv/posters/direct-tvsource-53d230f772e8be50-source.webp",
+    "year": 2025,
+    "tags": [
+      {
+        "zh": "来源目录",
+        "en": "Source catalog"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 2,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 16,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 18,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 19,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 20,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 21,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 22,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 23,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 24,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 25,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 26,
+        "sourceOrigin": "https://cdn.ryplay12.com"
+      }
+    ]
+  },
+  {
+    "id": "tvsource-b8362054ae9a387d",
+    "title": {
+      "zh": "浮世决",
+      "en": "浮世决"
+    },
+    "posterUrl": "/tv/posters/direct-tvsource-b8362054ae9a387d-source.webp",
+    "year": 2025,
+    "tags": [
+      {
+        "zh": "来源目录",
+        "en": "Source catalog"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 3,
+        "sourceOrigin": "https://v8.ppqrrs.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://v10.ppqrrs.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://v10.ppqrrs.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://v10.ppqrrs.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://v8.ppqrrs.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://v10.ppqrrs.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://v10.ppqrrs.com"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://v10.ppqrrs.com"
+      },
+      {
+        "number": 21,
+        "sourceOrigin": "https://v8.ppqrrs.com"
+      }
+    ]
+  },
+  {
+    "id": "tvsource-f3c527c097d6ba37",
+    "title": {
+      "zh": "入梦师之拂衣与阿七",
+      "en": "入梦师之拂衣与阿七"
+    },
+    "posterUrl": "/tv/posters/direct-tvsource-f3c527c097d6ba37-source.webp",
+    "year": 2025,
+    "tags": [
+      {
+        "zh": "来源目录",
+        "en": "Source catalog"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 2,
+        "sourceOrigin": "https://v8.ppqrrs.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://v8.ppqrrs.com"
+      }
+    ]
+  },
+  {
+    "id": "tvsource-06324db51513e9ad",
+    "title": {
+      "zh": "成长吧！大熊猫2025",
+      "en": "成长吧！大熊猫2025"
+    },
+    "posterUrl": "/tv/posters/direct-tvsource-06324db51513e9ad-source.webp",
+    "year": 2025,
+    "tags": [
+      {
+        "zh": "来源目录",
+        "en": "Source catalog"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 6,
+        "sourceOrigin": "https://v8.ppqrrs.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://v8.ppqrrs.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://v8.ppqrrs.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://v8.ppqrrs.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://v8.ppqrrs.com"
+      },
+      {
+        "number": 19,
+        "sourceOrigin": "https://v8.ppqrrs.com"
+      },
+      {
+        "number": 22,
+        "sourceOrigin": "https://v8.ppqrrs.com"
+      }
+    ]
+  },
+  {
+    "id": "tvsource-9cd3727c12b2a242",
+    "title": {
+      "zh": "至爱",
+      "en": "至爱"
+    },
+    "posterUrl": "/tv/posters/direct-tvsource-9cd3727c12b2a242-source.webp",
+    "year": 2025,
+    "tags": [
+      {
+        "zh": "来源目录",
+        "en": "Source catalog"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 9,
+        "sourceOrigin": "https://v8.ppqrrs.com"
+      }
+    ]
+  },
+  {
+    "id": "tvsource-b753d6ac7e15bab3",
+    "title": {
+      "zh": "活出好命来",
+      "en": "活出好命来"
+    },
+    "posterUrl": "/tv/posters/direct-tvsource-b753d6ac7e15bab3-source.webp",
+    "year": 2025,
+    "tags": [
+      {
+        "zh": "来源目录",
+        "en": "Source catalog"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 10,
+        "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://v8.ppqrrs.com"
+      },
+      {
+        "number": 16,
+        "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
+        "number": 19,
+        "sourceOrigin": "https://v2.ppqrrs.com"
+      }
+    ]
+  },
+  {
+    "id": "tvsource-22a7e414096c59f5",
+    "title": {
+      "zh": "神捕请留步",
+      "en": "神捕请留步"
+    },
+    "posterUrl": "/tv/posters/direct-tvsource-22a7e414096c59f5-source.webp",
+    "year": 2025,
+    "tags": [
+      {
+        "zh": "来源目录",
+        "en": "Source catalog"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 17,
+        "sourceOrigin": "https://v8.ppqrrs.com"
+      },
+      {
+        "number": 18,
+        "sourceOrigin": "https://v8.ppqrrs.com"
+      }
+    ]
+  },
+  {
+    "id": "tvsource-cc9377ec26fb7868",
+    "title": {
+      "zh": "大小姐的贴身保镖",
+      "en": "大小姐的贴身保镖"
+    },
+    "posterUrl": "/tv/posters/direct-tvsource-cc9377ec26fb7868-source.webp",
+    "year": 2025,
+    "tags": [
+      {
+        "zh": "来源目录",
+        "en": "Source catalog"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 6,
+        "sourceOrigin": "https://v8.ppqrrs.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://v8.ppqrrs.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://v8.ppqrrs.com"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://v2.ppqrrs.com"
+      }
+    ]
+  },
+  {
+    "id": "tvsource-94f5250f1a7b518b",
+    "title": {
+      "zh": "暗芝居第十五季",
+      "en": "暗芝居第十五季"
+    },
+    "posterUrl": "/tv/posters/direct-tvsource-94f5250f1a7b518b-source.webp",
+    "year": 2025,
+    "tags": [
+      {
+        "zh": "来源目录",
+        "en": "Source catalog"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://v2.ppqrrs.com"
+      }
+    ]
+  },
+  {
+    "id": "tvsource-dbdeac894e308058",
+    "title": {
+      "zh": "阴阳回天Re：basu",
+      "en": "阴阳回天Re：basu"
+    },
+    "posterUrl": "/tv/posters/direct-tvsource-dbdeac894e308058-source.webp",
+    "year": 2025,
+    "tags": [
+      {
+        "zh": "来源目录",
+        "en": "Source catalog"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 2,
+        "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://v2.ppqrrs.com"
+      }
+    ]
+  },
+  {
+    "id": "tvsource-9daf74ab28eccafa",
+    "title": {
+      "zh": "魔物2025",
+      "en": "魔物2025"
+    },
+    "posterUrl": "/tv/posters/direct-tvsource-9daf74ab28eccafa-source.webp",
+    "year": 2025,
+    "tags": [
+      {
+        "zh": "来源目录",
+        "en": "Source catalog"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 5,
+        "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://v2.ppqrrs.com"
+      }
+    ]
+  },
+  {
+    "id": "tvsource-fed7400d1d072406",
+    "title": {
+      "zh": "无人注目时",
+      "en": "无人注目时"
+    },
+    "posterUrl": "/tv/posters/direct-tvsource-fed7400d1d072406-source.webp",
+    "year": 2025,
+    "tags": [
+      {
+        "zh": "来源目录",
+        "en": "Source catalog"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 2,
+        "sourceOrigin": "https://v2.ppqrrs.com"
       }
     ]
   }
