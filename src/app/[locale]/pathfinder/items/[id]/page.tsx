@@ -326,12 +326,6 @@ export default async function PathfinderItemPage({ params }: { params: Promise<{
                 {isDigestItem(item) && <FactRow label={t('digestStatusLabel')} value={t(digest ? 'digestAvailable' : 'digestUnavailableTitle')} />}
               </div>
               <div className="mt-5 flex flex-wrap items-center gap-3">
-                <SaveButton
-                  itemId={item.id}
-                  initialSaved={saved}
-                  initialOwnerId={session?.userId ?? null}
-                  className="shrink-0"
-                />
               </div>
               <div data-item-bottom-actions className="mt-3 flex flex-col gap-3 sm:flex-row">
                 {/* 手机上首屏的关键信息卡已经有同一个按钮，这里只留「访问来源站点」 */}
@@ -347,7 +341,16 @@ export default async function PathfinderItemPage({ params }: { params: Promise<{
 
           <aside data-item-aside className="space-y-5">
             <section data-item-facts-card className="glass rounded-2xl p-5">
-              <h2 className="t-title-4 text-white">{t('factsTitle')}</h2>
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="t-title-4 text-white">{t('factsTitle')}</h2>
+                {/* 首屏就给出收藏：桌面这一栏下方还有一处，状态由 usePathfinderToggle 广播同步 */}
+                <SaveButton
+                  itemId={item.id}
+                  initialSaved={saved}
+                  initialOwnerId={session?.userId ?? null}
+                  className="shrink-0 lg:hidden"
+                />
+              </div>
               <div className="mt-4 divide-y divide-white/[0.07]">
                 {item.startsAt && <CompactFact label={t('startLabel')} value={formatContestStart(item.startsAt, pathfinderLocale)} />}
                 {facts.map((fact) => <CompactFact key={fact.label} label={fact.label} value={fact.value} />)}

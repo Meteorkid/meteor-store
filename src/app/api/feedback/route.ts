@@ -9,7 +9,8 @@ import { sanitizeUserInput } from '@/lib/sanitize';
 const FeedbackSchema = z.object({
   email: z.string().email().max(254).optional(),
   // night-whisper: 深夜树洞（前端 0:00–5:00 才展示该选项，后端始终接受）
-  type: z.enum(['bug', 'feature', 'question', 'other', 'night-whisper']),
+  // danmaku: 锐评弹幕的补充意见，正文由客户端附带原句与编号
+  type: z.enum(['bug', 'feature', 'question', 'other', 'night-whisper', 'danmaku']),
   content: z.string().min(1).max(5000),
 });
 

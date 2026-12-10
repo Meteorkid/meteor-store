@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
+import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
 import EasterEggs from '@/components/EasterEggs';
 import FilmGrain from '@/components/FilmGrain';
@@ -10,6 +11,9 @@ import MeteorShower from '@/components/MeteorShower';
 import SpotlightSearch from '@/components/SpotlightSearch';
 import HelpPanel from '@/components/help/HelpPanel';
 import LearningFocusMode from '@/components/LearningFocusMode';
+
+// 弹幕场只在选中主题后加载，首屏和测试都不必为它拉整个客户端运行时。
+const DanmakuTheater = dynamic(() => import('@/components/danmaku-theme/DanmakuTheater'), { ssr: false });
 import { useOptionalSiteTheme } from '@/components/theme/ThemeProvider';
 import { isFullscreenExperiencePath } from '@/lib/fullscreen-experience';
 import { isHomepagePath } from '@/lib/homepage-path';
@@ -23,6 +27,7 @@ export default function ExperienceAwareChrome({ children }: { children: ReactNod
   const theme = useOptionalSiteTheme()?.theme;
   const orbitHomepage = theme === 'orbit' && homepage;
   const killlineHomepage = theme === 'killline' && homepage;
+  const danmakuHomepage = theme === 'danmaku' && homepage;
   const [focusMode, setFocusMode] = useState(false);
 
   useEffect(() => {
@@ -44,12 +49,13 @@ export default function ExperienceAwareChrome({ children }: { children: ReactNod
           <EasterEggs />
           <SpotlightSearch />
           {!focusMode && <FilmGrain />}
-          {!helpExperience && !orbitHomepage && !killlineHomepage && !focusMode && <MeteorShower />}
+          {!helpExperience && !orbitHomepage && !killlineHomepage && !danmakuHomepage && !focusMode && <MeteorShower />}
           {/* 首页首屏由各主题自带视觉；首页首屏以下的粒子由 HomeBelowHeroParticles 接管。 */}
           {!helpExperience && !homepage && !focusMode && <HeroCanvas />}
         </>
       )}
       {children}
+      {!fullscreenExperience && theme === 'danmaku' && <DanmakuTheater />}
       {!fullscreenExperience && <LearningFocusMode />}
       {!fullscreenExperience && <HelpPanel />}
     </>

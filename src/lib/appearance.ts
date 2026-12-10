@@ -1,5 +1,5 @@
 /** 全站主题保持暗色，与业务频道的独立强调色分开。 */
-export const SITE_THEMES = ['classic', 'nebula', 'horizon', 'orbit', 'killline'] as const;
+export const SITE_THEMES = ['classic', 'nebula', 'horizon', 'orbit', 'killline', 'danmaku'] as const;
 export type SiteTheme = (typeof SITE_THEMES)[number];
 export const DEFAULT_SITE_THEME: SiteTheme = 'orbit';
 export const THEME_COOKIE = 'meteor-theme';

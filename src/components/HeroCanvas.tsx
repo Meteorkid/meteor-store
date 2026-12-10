@@ -12,6 +12,7 @@ const PARTICLE_PALETTES = {
   horizon: { accentRgb: '238,145,104', starRgb: '255,237,206', hueBase: 16, dotSpread: 30, sparkSpread: 24, streakSpread: 28 },
   orbit: { accentRgb: '224,184,111', starRgb: '255,240,204', hueBase: 43, dotSpread: 12, sparkSpread: 10, streakSpread: 12 },
   killline: { accentRgb: '198,255,94', starRgb: '235,255,220', hueBase: 86, dotSpread: 22, sparkSpread: 28, streakSpread: 18 },
+  danmaku: { accentRgb: '251,114,153', starRgb: '255,244,248', hueBase: 340, dotSpread: 16, sparkSpread: 20, streakSpread: 14 },
 } as const satisfies Record<SiteTheme, {
   accentRgb: string;
   starRgb: string;

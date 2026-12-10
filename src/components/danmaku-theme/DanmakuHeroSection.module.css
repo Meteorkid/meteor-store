@@ -1,0 +1,125 @@
+.hero {
+  position:relative;
+  display:flex; flex-direction:column; justify-content:flex-end;
+  min-height:max(540px,calc(90svh - var(--home-header-height,88px)));
+  overflow:hidden;
+  color:#f4f7fc;
+  background:
+    radial-gradient(ellipse 70% 52% at 78% 0%, rgb(251 114 153 / .14), transparent 62%),
+    radial-gradient(ellipse 55% 48% at 10% 62%, rgb(0 174 236 / .12), transparent 64%),
+    #05070c;
+  border-bottom:1px solid rgb(251 114 153 / .12);
+}
+
+.stage { position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+.beamPink,.beamCyan { position:absolute; width:70vw; height:70vw; max-width:900px; max-height:900px; border-radius:50%; filter:blur(80px); opacity:.32; }
+.beamPink { top:-28vw; right:-16vw; background:radial-gradient(circle,rgb(251 114 153 / .55),transparent 66%); }
+.beamCyan { bottom:-34vw; left:-20vw; background:radial-gradient(circle,rgb(0 174 236 / .42),transparent 66%); }
+.scanlines {
+  position:absolute; inset:0;
+  background:repeating-linear-gradient(0deg,rgb(255 255 255 / .035) 0 1px,transparent 1px 4px);
+  mix-blend-mode:screen;
+  opacity:.5;
+  mask-image:linear-gradient(to bottom,black,transparent 88%);
+}
+.frame { position:absolute; inset:clamp(16px,2.6vw,40px); border:1px solid rgb(251 114 153 / .22); border-radius:3px; }
+.frame::before,.frame::after { content:''; position:absolute; width:26px; height:26px; border-color:#fb7299; border-style:solid; }
+.frame::before { top:-1px; left:-1px; border-width:2px 0 0 2px; }
+.frame::after { right:-1px; bottom:-1px; border-width:0 2px 2px 0; }
+
+.screenTag {
+  position:absolute; top:clamp(30px,4.4vw,54px); right:clamp(30px,4.6vw,64px); z-index:31;
+  display:grid; gap:7px; justify-items:end;
+  font-family:var(--font-mono); font-size:10px; letter-spacing:.18em; color:rgb(244 247 252 / .48);
+}
+.rec { display:inline-flex; align-items:center; gap:7px; color:#ffd3df; }
+.rec i { width:6px; height:6px; border-radius:50%; background:#fb7299; box-shadow:0 0 10px #fb7299; animation:danmakuPulse 1.7s ease-in-out infinite; }
+
+.content {
+  position:relative; z-index:31;
+  width:min(1280px,100%); margin-inline:auto;
+  flex:none; padding:0 7% clamp(150px,18vh,200px);
+}
+.eyebrow {
+  display:flex; align-items:center; gap:12px; margin:0;
+  font-family:var(--font-mono); font-size:10px; font-weight:600; letter-spacing:.2em;
+  color:#ffd3df; text-transform:uppercase;
+}
+.liveDot { width:6px; height:6px; flex:none; border-radius:50%; background:#fb7299; box-shadow:0 0 12px #fb7299; animation:danmakuPulse 1.7s ease-in-out infinite; }
+.eyebrowRule { width:34px; height:1px; flex:none; background:linear-gradient(90deg,#fb7299,transparent); }
+
+.title {
+  display:grid;
+  text-shadow:0 2px 0 #05070c,0 0 22px #05070c,0 0 48px rgb(5 7 12 / .9); gap:0; margin:clamp(22px,3vw,34px) 0 0;
+  font-family:var(--font-sans); font-size:clamp(48px,8.4vw,122px); font-weight:800;
+  line-height:.9; letter-spacing:-.065em; color:#fff;
+}
+.title>span { display:block; }
+.outline {
+  color:#fb7299;
+  -webkit-text-stroke:1.5px #1b0710;
+  text-shadow:0 2px 0 #05070c,0 0 30px rgb(251 114 153 / .18);
+}
+.description {
+  text-shadow:0 1px 10px #05070c,0 0 24px rgb(5 7 12 / .92);
+  max-width:580px; margin:clamp(24px,3.4vw,34px) 0 0;
+  font-size:clamp(15px,1.35vw,18px); line-height:1.75; color:#c2cbd9;
+}
+.actions { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:clamp(28px,3.6vw,40px); }
+.primary,.secondary {
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  min-height:52px; padding:0 25px; border-radius:999px;
+  font-size:14px; font-weight:700; text-decoration:none; cursor:pointer;
+  transition:transform .2s ease,background-color .2s ease,border-color .2s ease;
+}
+.primary { background:#fb7299; color:#200811; border:1px solid #fb7299; box-shadow:0 10px 32px rgb(251 114 153 / .22); }
+.secondary { background:#0b1019; color:#f4f7fc; border:1px solid rgb(255 255 255 / .15); }
+.footnote { text-shadow:0 1px 8px #05070c; margin:24px 0 0; font-size:12px; line-height:1.6; color:#818c9e; }
+
+.stats {
+  position:absolute; left:7%; right:7%; bottom:clamp(88px,8vw,104px); z-index:31;
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:22px;
+  padding-top:20px; border-top:1px solid rgb(255 255 255 / .1);
+}
+.stat { display:flex; align-items:baseline; gap:10px; }
+.stat strong { font-size:clamp(20px,2vw,27px); font-weight:700; letter-spacing:-.02em; color:#fff; }
+.stat span { font-family:var(--font-mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:#828d9f; }
+
+.hero a:focus-visible,.hero button:focus-visible { outline:2px solid #ffd3df; outline-offset:4px; }
+
+@media (hover:hover) and (pointer:fine) {
+  .primary:hover { background:#ff8aa9; transform:translateY(-1px); }
+  .secondary:hover { background:rgb(255 255 255 / .07); border-color:rgb(255 255 255 / .28); }
+}
+
+@media (max-width:760px) {
+  /* 手机也走满屏：弹幕从标题、按钮和统计后面穿过去，不再留顶部评论条。 */
+  .hero { min-height:100svh; padding:0 0 88px; }
+  .content { width:100%; margin:0; padding:20px 20px 12px; border:0; border-radius:0; background:transparent; box-shadow:none; }
+  .screenTag { display:none; }
+  .frame { inset:10px; }
+  .title { font-size:clamp(44px,14vw,82px); }
+  .description { font-size:15px; }
+  .actions { gap:10px; }
+  .primary,.secondary { min-height:48px; padding:0 20px; }
+  .stats { position:relative; inset:auto; z-index:31; margin:0; padding:18px 20px 0; border:0; border-top:1px solid rgb(251 114 153 / .16); border-radius:0; background:transparent; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 18px; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .liveDot,.rec i { animation:none; }
+  .primary,.secondary { transition:none; }
+}
+
+@keyframes danmakuPulse {
+  0%,100% { opacity:1; transform:scale(1); }
+  50% { opacity:.45; transform:scale(.82); }
+}
+
+/* 桌面端：文字层只挡视觉不挡点击，弹幕从字缝里仍然可以点开；
+   按钮和链接恢复指针事件，保证 CTA 不被弹幕层截走。 */
+@media (min-width:761px) {
+  .hero .content,
+  .hero .stats { pointer-events:none; }
+  .hero .content a,
+  .hero .content button { pointer-events:auto; }
+}

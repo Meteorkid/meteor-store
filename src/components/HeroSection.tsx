@@ -11,6 +11,7 @@ import ClassicHeroSection from './ClassicHeroSection';
 import HorizonHeroSection from './HorizonHeroSection';
 import OrbitHeroSection, { type OrbitProduct } from './OrbitHeroSection';
 import KillLineHeroSection from './KillLineHeroSection';
+import DanmakuHeroSection from './danmaku-theme/DanmakuHeroSection';
 import { useOptionalSiteTheme } from './theme/ThemeProvider';
 import styles from './HeroSection.module.css';
 
@@ -32,6 +33,7 @@ export default function HeroSection(props: HeroSectionProps) {
   if (theme === 'orbit') return <OrbitHeroSection products={props.orbitProducts ?? []} />;
   if (theme === 'horizon') return <HorizonHeroSection {...props} />;
   if (theme === 'killline') return <KillLineHeroSection {...props} />;
+  if (theme === 'danmaku') return <DanmakuHeroSection {...props} />;
   return theme === 'classic' ? <ClassicHeroSection {...props} /> : <NebulaHeroSection {...props} />;
 }
 

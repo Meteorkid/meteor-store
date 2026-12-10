@@ -731,6 +731,45 @@ xcrun stapler validate X.dmg
 - macOS 安全提示以 Apple 官方指引为准：可以说明“隐私与安全性 → 仍要打开”，
   **不要指导关闭 Gatekeeper、开启任何来源或运行绕过命令**。帮助文档不能替代安装包签名与公证
 
+## 弹幕场主题（Danmaku Theater）
+
+`danmaku` 是独立可选主题，不是叠在其它主题上的特效层。选中后首页换成「公屏」首屏，
+`ExperienceAwareChrome` 才挂载 `DanmakuTheater`；没选这个主题的页面一条弹幕都不出现。
+旧的全站 `RoastGate` 已删除，不要再把弹幕挂回根布局。
+
+- **数据仍是中英文各 1000 条，独立撰写，不是互译。** `src/data/roast/lines-01..10.ts`（r001–r1000）
+  与 `lines-en-01..10.ts`（e001–e1000）区域分布一致：nav 60、global 185、hero 100、home 100、
+  pricing 100、product 100、blog 100、study 100、account 60、docs 26、legal 14、daily 27、tv 28。
+  英文那套对着英文站的真实文案写，机翻会把语气磨平。
+- **改文案只动对应批次，不要重排 id。** id 会随反馈正文提交，重排等于丢掉历史上下文。
+  改完跑 `src/data/__tests__/roast-danmaku.test.ts` 与 `roast-danmaku-en.test.ts`。
+- **1000 条不进客户端 bundle。** `/api/roast?lang=zh|en` 每次发 160 条，`exclude` 回传已看 id；
+  优先区各放两份再洗牌，第一屏不重样。客户端只认这个接口。
+- **显示路径由 `src/lib/danmaku-path.ts` 的白名单决定**：首页、产品、博客列表/分区/标签、
+  文档、日刊等是舞台；后台、账号、登录、结算、`/apps`、`/tv`、`/blog/p/`、投稿、收藏与 `/feedback` 一律安静。
+  新增页面默认安静，别按“内容页”三个字想当然放开。
+- **全屏层在 `z-index:30`，导航 50、控制栏 40、首屏文字 31。** 首屏桌面端文字层
+  `pointer-events:none`，让弹幕从字缝里仍可点，只有 CTA 恢复指针事件。**桌面和手机都不垫实底安全区**：
+  弹幕必须从标题、说明、按钮和统计后面穿过去；文字靠描边和 `text-shadow` 保持可读，
+  不要再用大面积渐变把左 64% 盖黑。手机同样 `position:fixed` 全屏，不再保留顶部 118px 评论条。
+- **默认值在 `src/components/danmaku-theme/settings.ts`**：开、不透明度 .72、字号中、速度标准、
+  **显示区域全屏**、密度标准；localStorage 键 `meteor:danmaku:settings:v1`。脏值必须回落到默认，
+  不透明度钳在 0.2–1，别让一条坏设置把整层弄成看不见。
+- **首屏必须先铺满再正常发散**：进入时 1.5 秒预热，每拍补 1 条、用负 `animationDelay` 把弹幕直接
+  落到屏幕中段，避免用户第一眼只看到两三条。之后按密度节拍发射；桌面同屏上限 84 条、
+  手机 40 条，字号手机 ×0.66、密度 ×1.2。轨道规划在 `src/lib/danmaku-layout.ts`，
+  全忙就跳过这一拍，不硬塞叠字。
+- **可访问路径是控制栏的「弹幕列表」**：飘动层 `aria-hidden` 且 `tabIndex=-1`；列表里是静态文案、
+  真按钮和总开关。`prefers-reduced-motion` 下不飘，只在首页右侧留一列静态「暂停中的公屏」，
+  手机隐藏；入口仍可用。
+- **用户自己发的弹幕写 `【观众弹幕】…` / `【Viewer danmaku】…`**，走 `/api/feedback` 的 `danmaku` 类型；
+  这个前缀不会命中后台排行，不会被当成站方编号文案。
+- **后台排行**：`/admin/feedback` 顶部按编号聚合“被回复最多的 20 条”，解析在
+  `src/lib/danmaku-ranking.ts`，同时认 `【锐评弹幕 rXXX】` 与 `【Roast eXXX】`。查询失败返回空数组，
+  不带崩页面；排行是“哪句话戳到人”的信号，不是最新反馈列表。
+- 纯逻辑测试：`src/lib/__tests__/danmaku-layout.test.ts`、`danmaku-path.test.ts`、
+  `src/components/danmaku-theme/__tests__/settings.test.ts`；改轨道、路径或默认值必须让它们保持绿。
+
 ### 头像对象存储（Cloudflare R2）
 
 头像走 S3 兼容的 Cloudflare R2，避免 base64 data URL 入库膨胀 `users` 表。

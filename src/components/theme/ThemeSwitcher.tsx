@@ -12,6 +12,7 @@ const OPTIONS = {
   horizon: { zh: '黑洞视界', en: 'Event Horizon', zhMeta: '橙金吸积盘与黑曜石面板', enMeta: 'Amber accretion disk and obsidian panels', preview: styles.horizonPreview },
   orbit: { zh: '行星轨道', en: 'Planetary Orbits', zhMeta: '暖色恒星与可探索的产品行星', enMeta: 'A warm star and explorable product planets', preview: styles.orbitPreview },
   killline: { zh: '斩杀线', en: 'Kill Line', zhMeta: '酸绿信号、警戒红与战术网格', enMeta: 'Acid-lime signals, alert red and tactical grids', preview: styles.killlinePreview },
+  danmaku: { zh: '弹幕场', en: 'Danmaku Theater', zhMeta: '全屏弹幕与可以回嘴的放映厅', enMeta: 'Full-screen danmaku you can talk back to', preview: styles.danmakuPreview },
 } satisfies Record<SiteTheme, { zh: string; en: string; zhMeta: string; enMeta: string; preview: string }>;
 
 export default function ThemeSwitcher({ compact = false, headingId = 'site-theme-heading' }: { compact?: boolean; headingId?: string }) {

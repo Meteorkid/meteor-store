@@ -2,8 +2,9 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import FeedbackManager from '@/components/FeedbackManager';
+import DanmakuRanking from '@/components/DanmakuRanking';
 import { isAdminSession } from '@/lib/admin';
-import { listFeedback } from '@/lib/admin-feedback';
+import { listDanmakuRanking, listFeedback } from '@/lib/admin-feedback';
 import { getAdminPageSession } from '@/lib/admin-session';
 
 export const dynamic = 'force-dynamic';
@@ -26,13 +27,15 @@ export default async function AdminFeedbackPage({ params }: { params: Promise<{ 
   if (!session || !isAdminSession(session)) notFound();
 
   const feedback = await listFeedback();
+  const ranking = await listDanmakuRanking();
   return (
     <>
       <header className="mb-8">
         <h1 className="t-title-2">{t('title')}</h1>
         <p className="mt-2 text-sm text-white/55">{t('description')}</p>
       </header>
-      <div className="mt-8">
+      <div className="mt-8 space-y-8">
+        <DanmakuRanking entries={ranking} locale={locale} />
         <FeedbackManager initialFeedback={feedback} />
       </div>
     </>

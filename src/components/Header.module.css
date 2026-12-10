@@ -60,6 +60,18 @@ html[data-theme="killline"] .header {
   --site-nav-highlight: rgb(198 255 94 / .12);
 }
 
+html[data-theme="danmaku"] .header {
+  --site-header-surface: rgb(5 7 12 / 93%);
+  --site-header-panel-a: rgb(17 23 35 / 98%);
+  --site-header-panel-b: rgb(6 9 15 / 98%);
+  --site-header-accent: var(--site-accent);
+  --site-header-accent-soft: #ffd3df;
+  --site-header-mobile-a: #121927;
+  --site-header-mobile-b: #05070c;
+  --site-header-solid: #080b12;
+  --site-nav-highlight: rgb(251 114 153 / .13);
+}
+
 .headerSurface {
   background: var(--site-header-surface);
   -webkit-backdrop-filter: blur(24px) saturate(1.5);
@@ -241,6 +253,13 @@ html[data-theme="killline"] .mobilePanel {
   --site-header-mobile-b: #05090a;
   --site-header-accent: var(--site-accent);
   --site-header-accent-soft: #e6ffc2;
+}
+
+html[data-theme="danmaku"] .mobilePanel {
+  --site-header-mobile-a: #121927;
+  --site-header-mobile-b: #05070c;
+  --site-header-accent: var(--site-accent);
+  --site-header-accent-soft: #ffd3df;
 }
 
 .header a:focus-visible, .header button:focus-visible, .mobilePanel a:focus-visible, .mobilePanel button:focus-visible { outline: 2px solid var(--site-header-accent); outline-offset: 3px; }
