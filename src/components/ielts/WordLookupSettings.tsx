@@ -110,8 +110,12 @@ export default function WordLookupSettings({ locale, initial, onClose, onSaved, 
   useEffect(() => {
     const dialog = dialogRef.current;
     if (dialog && !dialog.open) dialog.showModal();
+    // 安卓返回键：壳里先关这张设置卡，而不是把阅读页退掉
+    const handleAppBack = () => requestClose();
+    window.addEventListener('app:back', handleAppBack);
     return () => {
       closingRef.current = true;
+      window.removeEventListener('app:back', handleAppBack);
       if (dialog?.open) dialog.close();
     };
   }, []);

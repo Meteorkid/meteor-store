@@ -58,6 +58,13 @@ export default function IeltsLibrary({ locale, items }: Props) {
     });
   }, [items, task, topic, query, locale]);
   const visible = filtered.slice(0, shownCount);
+  const hasFilter = task !== 'all' || topic !== 'all' || query.trim().length > 0;
+  const clearFilters = () => {
+    setTask('all');
+    setTopic('all');
+    setQuery('');
+    setShownCount(PAGE_SIZE);
+  };
 
   const chipClass = (active: boolean) =>
     `min-h-11 min-w-11 shrink-0 rounded-full border px-3 text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300 ${
@@ -111,7 +118,19 @@ export default function IeltsLibrary({ locale, items }: Props) {
       </p>
 
       {visible.length === 0 ? (
-        <p className="mt-8 t-body text-white/60">{items.length === 0 ? copy.emptyLibrary : copy.empty}</p>
+        <div className="mt-8">
+          <p className="t-body text-white/60">{items.length === 0 ? copy.emptyLibrary : copy.empty}</p>
+          {/* 空状态给一条出路：手机上把搜索和筛选逐项清掉要来回点三下 */}
+          {items.length > 0 && hasFilter && (
+            <button
+              type="button"
+              onClick={clearFilters}
+              className="mt-4 min-h-11 rounded-xl border border-white/12 bg-white/[0.06] px-4 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+            >
+              {copy.clearFilters}
+            </button>
+          )}
+        </div>
       ) : (
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map(item => (

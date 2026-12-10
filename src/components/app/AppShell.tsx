@@ -6,8 +6,15 @@ import { Link, usePathname } from '@/i18n/navigation';
 import { APP_SHELL_ATTR, APP_SHELL_QUERY_KEY, APP_SHELL_STORAGE_KEY, APP_TABS, appTabForPath, isAppAllowedPath, type AppTab } from '@/lib/app-shell';
 
 const ICONS: Record<AppTab['key'], React.ReactNode> = {
+  // 工作台用「四宫格」，不再和雅思的「书」撞脸：两个图标原先几乎一样，
+  // 底栏又是全站最高频的控件，第一眼分不出来最伤导航。
   study: (
-    <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 1 4 17.5v-12ZM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 0 1.5-1.5v-12Z" />
+    <>
+      <rect x="4" y="4" width="7" height="7" rx="1.6" />
+      <rect x="13" y="4" width="7" height="7" rx="1.6" />
+      <rect x="4" y="13" width="7" height="7" rx="1.6" />
+      <rect x="13" y="13" width="7" height="7" rx="1.6" />
+    </>
   ),
   ielts: (
     <>
@@ -21,11 +28,11 @@ const ICONS: Record<AppTab['key'], React.ReactNode> = {
       <path d="m15 9-2 4-4 2 2-4 4-2Z" />
     </>
   ),
+  // 申请（硕博）用学士帽：原来画的是房子，和「我的」一样让人猜不出栏目含义。
   apply: (
     <>
-      <path d="M3 9.5 12 4l9 5.5" />
-      <path d="M5.5 11v7h13v-7" />
-      <path d="M9.5 18v-4h5v4" />
+      <path d="M2.5 9 12 4.5 21.5 9 12 13.5 2.5 9Z" />
+      <path d="M6.5 11.2V16c0 1.5 2.5 2.7 5.5 2.7s5.5-1.2 5.5-2.7v-4.8" />
     </>
   ),
   me: (
