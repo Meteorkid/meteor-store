@@ -326,6 +326,11 @@ export default async function PathfinderItemPage({ params }: { params: Promise<{
                 {isDigestItem(item) && <FactRow label={t('digestStatusLabel')} value={t(digest ? 'digestAvailable' : 'digestUnavailableTitle')} />}
               </div>
               <div className="mt-5 flex flex-wrap items-center gap-3">
+                <SaveButton
+                  itemId={item.id}
+                  initialSaved={saved}
+                  initialOwnerId={session?.userId ?? null}
+                />
               </div>
               <div data-item-bottom-actions className="mt-3 flex flex-col gap-3 sm:flex-row">
                 {/* 手机上首屏的关键信息卡已经有同一个按钮，这里只留「访问来源站点」 */}
@@ -376,11 +381,6 @@ export default async function PathfinderItemPage({ params }: { params: Promise<{
                 >
                   {t('openOriginal')} ↗
                 </a>
-                <SaveButton
-                  itemId={item.id}
-                  initialSaved={saved}
-                  initialOwnerId={session?.userId ?? null}
-                />
               </div>
             </section>
 
