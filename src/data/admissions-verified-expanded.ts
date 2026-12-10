@@ -519,7 +519,7 @@ export const expandedAdmissionsProgrammes: AdmissionsProgramme[] = [
     studyType: 'research',
     studyMode: '全日制 9 个月',
     durationMonths: 9,
-    tuitionText: '',
+    tuitionText: '2027/28 国际生大学构成费 £51,084（9 个月课程）；官网另估生活费 £15,525',
     currency: 'GBP',
     requirements: {
       minimumGpa: null,
@@ -543,7 +543,7 @@ export const expandedAdmissionsProgrammes: AdmissionsProgramme[] = [
         '2027 入学申请截止 2027-02-25；课程资助截止 2026-12-08 已过，Gates Cambridge 美国轮 2026-10-14 已过',
       ],
       sourceUrl: 'https://www.postgraduate.study.cam.ac.uk/courses/directory/cscsmpacs/requirements',
-      sourceNote: '2026-12-10 复核 Cambridge MPhil in Advanced Computer Science：2027 入学申请截止 2027-02-25，课程资助截止 2026-12-08，Gates 美国轮 2026-10-14；官网正式项目名为 MPhil in Advanced Computer Science。',
+      sourceNote: '2026-12-10 复核 Cambridge MPhil in Advanced Computer Science：2027 入学申请截止 2027-02-25，课程资助截止 2026-12-08，Gates 美国轮 2026-10-14；国际生构成费来自同一课程 Finance 页的 2027 财务估算（Overseas，£51,084）。',
       verifiedOn: '2026-12-10',
       isDemo: false,
     },
