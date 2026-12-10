@@ -9,14 +9,14 @@ import {
 
 describe('verified admissions content', () => {
   it('keeps verified programme and supervisor coverage explicit', () => {
-    expect(verifiedAdmissionsProgrammes).toHaveLength(153);
+    expect(verifiedAdmissionsProgrammes).toHaveLength(154);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(116);
-    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(37);
-    expect(verifiedAdmissionsSupervisors).toHaveLength(161);
+    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(38);
+    expect(verifiedAdmissionsSupervisors).toHaveLength(164);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(37);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd')).toHaveLength(124);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd')).toHaveLength(127);
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'hong-kong')).toHaveLength(34);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'uk')).toHaveLength(71);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'uk')).toHaveLength(74);
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'australia')).toHaveLength(31);
     for (const id of ['ucl-cs-phd-david-barber', 'ntu-scse-phd-sinno-pan', 'melbourne-cis-phd-christopher-leckie']) {
       expect(verifiedAdmissionsSupervisors.some(item => item.id === id && item.verifiedOn === '2026-12-10')).toBe(true);
@@ -324,6 +324,16 @@ describe('verified admissions content', () => {
     expect(qmulResearchMsc.requirements.english?.[0]?.minimum).toBe(6.5);
     expect(qmulResearchMsc.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(6);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters' && item.programmeKey === 'p_uk_1jv5svy')).toHaveLength(6);
+    const qmulPhd = verifiedAdmissionsProgrammes.find(item => item.key === 'p_uk_1n3jr0z')!;
+    expect(qmulPhd.kind).toBe('phd');
+    expect(qmulPhd.university).toBe('Queen Mary University of London');
+    expect(qmulPhd.programme).toBe('PhD Computer Science');
+    expect(qmulPhd.studyMode).toContain('3–4 年');
+    expect(qmulPhd.tuitionText).toContain('待官网公布');
+    expect(qmulPhd.requirements.english?.[0]?.minimum).toBe(6.5);
+    expect(qmulPhd.requirements.manualHardRequirements?.join(' ')).toContain('全年接受申请');
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_uk_1n3jr0z')).toHaveLength(3);
+    expect(programmeKeyFor('uk', qmulPhd.university, qmulPhd.programme, qmulPhd.studyType)).toBe(qmulPhd.key);
     const qmulCatalogueEntry = mastersCatalogue.find(item => item.university === 'Queen Mary University of London' && item.programme === 'Computer Science by Research MSc')!;
     expect(qmulCatalogueEntry.key).toBe(qmulResearchMsc.key);
     expect(new Set(verifiedAdmissionsSupervisors.map(item => item.university))).toEqual(new Set([

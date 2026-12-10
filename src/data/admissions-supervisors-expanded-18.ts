@@ -37,6 +37,19 @@ function leedsPhdSupervisor(
   };
 }
 
+function qmulPhdSupervisor(
+  input: Omit<AdmissionsSupervisor, 'kind' | 'region' | 'verifiedOn' | 'isDemo' | 'status'>,
+): AdmissionsSupervisor {
+  return {
+    ...input,
+    kind: 'phd',
+    region: 'uk',
+    verifiedOn: '2026-12-10',
+    isDemo: false,
+    status: 'published',
+  };
+}
+
 export const researchAdmissionsSupervisors18: AdmissionsSupervisor[] = [
   qmulResearchMscSupervisor({
     id: 'qmul-cs-research-jeremy-gow',
@@ -122,6 +135,48 @@ export const researchAdmissionsSupervisors18: AdmissionsSupervisor[] = [
     contactNote:
       '个人页列出 NLP 研究方向与研究中心，但未写当前研究硕士名额；申请前需邮件确认。',
   }, '2026-12-10'),
+  qmulPhdSupervisor({
+    id: 'qmul-cs-phd-ioannis-patras',
+    university: 'Queen Mary University of London',
+    programmeKey: 'p_uk_1n3jr0z',
+    name: 'Ioannis Patras',
+    title: 'Professor of Computer Vision and Human Sensing',
+    researchAreas: ['计算机视觉', '人体行为分析', '情感与认知状态识别', '视频理解', '生理信号'],
+    recentWork:
+      'QMUL 计算机视觉与人体感知教授，研究从图像、视频和生理信号中分析人体行为、情感与认知状态。',
+    acceptingStatus: 'unknown',
+    officialUrl: 'https://www.qmul.ac.uk/eecs/people/profiles/patrasioannis.html',
+    contactNote:
+      '个人页列出研究方向与指导的博士生，但未写 2027/28 PhD 名额；申请前需邮件确认是否接收。',
+  }),
+  qmulPhdSupervisor({
+    id: 'qmul-cs-phd-simon-lucas',
+    university: 'Queen Mary University of London',
+    programmeKey: 'p_uk_1n3jr0z',
+    name: 'Simon Lucas',
+    title: 'Professor of Artificial Intelligence',
+    researchAreas: ['人工智能', '游戏 AI', '强化学习', '进化计算', '通用视频游戏 AI'],
+    recentWork:
+      'QMUL 人工智能教授、Game AI Research Group 负责人，研究以游戏为测试平台的强化学习、进化算法与通用游戏智能。',
+    acceptingStatus: 'unknown',
+    officialUrl: 'https://www.qmul.ac.uk/eecs/people/profiles/lucassimon.html',
+    contactNote:
+      '个人页与研究中心页列出研究方向和博士生，但未写 2027/28 PhD 名额；申请前需邮件确认是否接收。',
+  }),
+  qmulPhdSupervisor({
+    id: 'qmul-cs-phd-maria-liakata',
+    university: 'Queen Mary University of London',
+    programmeKey: 'p_uk_1n3jr0z',
+    name: 'Maria Liakata',
+    title: 'Professor of Natural Language Processing',
+    researchAreas: ['自然语言处理', '语义与篇章分析', '社交媒体分析', '机器学习', '心理健康 NLP'],
+    recentWork:
+      'QMUL 自然语言处理教授，研究语义与篇章、社交媒体语言分析，以及面向心理健康的 NLP。',
+    acceptingStatus: 'unknown',
+    officialUrl: 'https://www.qmul.ac.uk/eecs/people/profiles/liakatamaria.html',
+    contactNote:
+      '个人页列出 NLP 研究方向与研究中心，但未写 2027/28 PhD 名额；申请前需邮件确认是否接收。',
+  }),
   leedsPhdSupervisor({
     id: 'leeds-cs-mark-walkley',
     university: 'University of Leeds',

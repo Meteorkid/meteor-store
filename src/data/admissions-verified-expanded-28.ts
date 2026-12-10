@@ -218,4 +218,62 @@ export const expandedAdmissionsProgrammes28: AdmissionsProgramme[] = [
     verifiedOn: VERIFIED_ON,
     isDemo: false,
   },
+  {
+    key: 'p_uk_1n3jr0z',
+    kind: 'phd',
+    region: 'uk',
+    university: 'Queen Mary University of London',
+    programme: 'PhD Computer Science',
+    subject: '计算机科学',
+    studyType: 'research',
+    studyMode: '全日制 3–4 年；兼读 6–7 年',
+    durationMonths: 36,
+    tuitionText: '2027/28 国际生 PGR 学费待官网公布（当前只公布 2026/27 费率）',
+    currency: 'GBP',
+    requirements: {
+      minimumGpa: null,
+      gpaScale: null,
+      english: [
+        {
+          test: 'ielts',
+          minimum: 6.5,
+          note: '总分 6.5，写作、听力、阅读、口语均不低于 6.0（QMUL EECS Band 4）',
+        },
+      ],
+      requiredBackground: [
+        '英国本科 2:1 或海外同等学历；相关硕士学历不是硬性要求，但研究型项目通常更有竞争力',
+        '计算机科学、电子工程、数学等相关背景；其他学历可按相关研究经历个案评估',
+      ],
+      prerequisites: [
+        '申请前先确定 QMUL EECS 的研究组与潜在导师，并在申请中写明',
+        '提交不超过 500 字的研究兴趣陈述（Statement of Research Interests）',
+        '提交一篇文章/论文/毕业设计章节作为写作样本',
+      ],
+      manualHardRequirements: [
+        '英国本科 2:1 或海外同等学历；相关硕士或研究经历可增强竞争力',
+        '英语 QMUL EECS Band 4：IELTS 6.5（写作、听力、阅读、口语均 6.0）',
+        '没有统一申请截止日期，全年接受申请；奖学金与学生资助按各自截止',
+        '申请前联系研究组/导师；提交 500 字研究兴趣陈述、写作样本、CV、成绩单与两封推荐信',
+        '研究学位通常全日制 3–4 年、兼读 6–7 年；通常 9 月入学',
+        '2027/28 PGR 学费尚未公布；不要用 2026/27 金额替代',
+      ],
+      experience: '不要求工作经验；研究项目、硕士课题、论文与写作样本是主要评估证据。',
+      portfolio: '',
+      other: [
+        'QMUL EECS 研究覆盖计算机科学、数据科学、网络、认知与创造性计算、AI 等方向',
+        '多数博士生通过 QMUL 或 Doctoral Training Programme 的 studentship 获得资助',
+        '官方申请不收取申请费；研究学位通常 9 月入学',
+      ],
+      sourceUrl: 'https://www.qmul.ac.uk/postgraduate/research/applying-for-a-research-degree/',
+      sourceNote:
+        '2026-12-10 核对 QMUL 官方 Applying for a Research Degree 页：通常全日制 3–4 年、兼读 6–7 年；没有固定申请截止日期，全年可申请；通常要求英国 2:1 或同等学历，相关硕士/研究经历增强竞争力；申请费为 0。EECS how-to-apply 页要求先联系研究组/导师，提交 500 字研究兴趣陈述、写作样本、CV、成绩单与两封推荐信。英语 Band 4 来自 QMUL 官方 English Language Requirements 页：IELTS 6.5，写作/听力/阅读/口语均 6.0。2027/28 PGR 学费未公布，保留待公布。',
+      verifiedOn: '2026-12-10',
+      isDemo: false,
+    },
+    officialUrl: 'https://www.qmul.ac.uk/eecs/phd/',
+    sourceNote:
+      '项目名、学制与研究方向来自 QMUL EECS 官方 Research degrees 页；申请流程、材料与截止说明来自 QMUL 研究学位申请页与 EECS how-to-apply 页。',
+    verifiedOn: '2026-12-10',
+    isDemo: false,
+  },
 ];
