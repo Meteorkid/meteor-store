@@ -289,7 +289,8 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
           <span><span aria-hidden="true" className={styles.removed}>Aa</span> {copy.removedLegend}</span>
           <span><span aria-hidden="true" className={styles.added}>Aa</span> {copy.addedLegend}</span>
         </>}
-        <span>{wordLookupEnabled ? copy.wordLookupHint : copy.translationHint}</span>
+        <span className={styles.hintLong}>{wordLookupEnabled ? copy.wordLookupHint : copy.translationHint}</span>
+        <span className={styles.hintCompact}>{copy.hintCompact}</span>
       </div>
       {showTranslations && !hasTranslations && <p role="status" className={styles.unavailable}>{copy.translationsUnavailable}</p>}
 

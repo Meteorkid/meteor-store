@@ -64,7 +64,7 @@ export default async function IeltsPairPage({ params }: { params: Promise<{ loca
         {copy.backToLibrary}
       </Link>
 
-      <header className="mt-5 border-b border-white/10 pb-7">
+      <header className="mt-5 border-b border-white/10 pb-7 max-sm:pb-5">
         <div className="flex flex-wrap items-center gap-2">
           <span className="rounded-full border border-white/12 bg-white/5 px-2.5 py-0.5 text-[11px] text-white/70">{copy.taskLabels[pair.task]}</span>
           <span className="rounded-full border border-white/12 bg-white/5 px-2.5 py-0.5 text-[11px] text-white/70">{categoryLabel(locale, pair.category)}</span>
@@ -93,7 +93,7 @@ export default async function IeltsPairPage({ params }: { params: Promise<{ loca
         <IeltsStudyLinks locale={typedLocale} />
       </header>
 
-      <div className="mt-8">
+      <div className="mt-8 max-sm:mt-4">
         <IeltsComparison slug={slug} locale={typedLocale} segments={content.segments} alignment={alignment} />
       </div>
 
