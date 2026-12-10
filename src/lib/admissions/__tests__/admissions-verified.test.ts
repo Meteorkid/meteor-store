@@ -51,7 +51,7 @@ describe('verified admissions content', () => {
     expect((unswPhd.requirements.other ?? []).join(' ')).toContain('2026-08-14');
     expect((unswPhd.requirements.other ?? []).join(' ')).toContain('CSC');
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_australia_z20wnz')).toHaveLength(3);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_australia_x3gwb4')).toHaveLength(3);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_australia_x3gwb4')).toHaveLength(5);
     expect(verifiedAdmissionsSupervisors.some(item => item.id === 'sydney-engineering-irena-koprinska' && item.acceptingStatus === 'accepting')).toBe(true);
     expect(verifiedAdmissionsSupervisors.some(item => item.id === 'unsw-cse-wenjie-zhang' && item.acceptingStatus === 'accepting')).toBe(true);
     const anuPhd = verifiedAdmissionsProgrammes.find(item => item.key === 'p_australia_1pjbq44')!;
@@ -62,7 +62,7 @@ describe('verified admissions content', () => {
     expect(anuPhd.tuitionText).toContain('58,925');
     expect(anuPhd.requirements.english?.[0]?.minimum).toBe(6.5);
     expect(anuPhd.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(5);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_australia_1pjbq44')).toHaveLength(3);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_australia_1pjbq44')).toHaveLength(5);
     expect(verifiedAdmissionsSupervisors.some(item => item.id === 'anu-computing-stephen-gould' && item.acceptingStatus === 'accepting')).toBe(true);
     const adelaidePhd = verifiedAdmissionsProgrammes.find(item => item.key === 'p_australia_1u3ldji')!;
     expect(adelaidePhd.kind).toBe('phd');
@@ -73,7 +73,7 @@ describe('verified admissions content', () => {
     expect(adelaidePhd.tuitionText).toContain('53,700');
     expect(adelaidePhd.requirements.english?.[0]?.minimum).toBe(6.5);
     expect(adelaidePhd.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(5);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_australia_1u3ldji')).toHaveLength(3);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_australia_1u3ldji')).toHaveLength(4);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_australia_13xgocy')).toBe(true);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_uk_1lb2sb8')).toBe(true);
     for (const key of ['p_uk_1rk7tve', 'p_uk_1me0dz1', 'p_uk_1lb2sb8']) {

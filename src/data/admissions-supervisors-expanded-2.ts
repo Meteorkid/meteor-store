@@ -98,7 +98,7 @@ export const researchAdmissionsSupervisors2: AdmissionsSupervisor[] = [
     kind: 'phd',
     region: 'australia',
     university: 'UNSW Sydney',
-    programmeKey: null,
+    programmeKey: 'p_australia_x3gwb4',
     name: 'Flora Salim',
     title: 'Professor, School of Computer Science and Engineering',
     researchAreas: ['图神经网络', '城市计算', '人类移动性', '时空数据挖掘', '数字健康'],

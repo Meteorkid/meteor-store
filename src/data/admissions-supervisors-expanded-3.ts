@@ -100,7 +100,7 @@ export const researchAdmissionsSupervisors3: AdmissionsSupervisor[] = [
     kind: 'phd',
     region: 'australia',
     university: 'Australian National University',
-    programmeKey: null,
+    programmeKey: 'p_australia_1pjbq44',
     name: 'Lexing Xie',
     title: 'Professor, School of Computing',
     researchAreas: ['数据科学', '机器学习', '社交媒体分析', '可视化'],
