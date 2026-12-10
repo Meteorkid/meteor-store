@@ -124,6 +124,26 @@ describe('申请日历展示', () => {
     expect(html).toContain('官方确认正在接受申请');
   });
 
+  it('open non-rolling round without an opening date shows applications open', () => {
+    const base = roundFixture();
+    const round = {
+      ...base,
+      details: {
+        ...base.details,
+        opensOn: null,
+        openingState: 'open' as const,
+        deadlineStatus: 'confirmed' as const,
+        deadlineOn: '2027-01-31',
+      },
+    };
+    const html = renderToStaticMarkup(<RoundCard round={round}
+      now={new Date('2026-12-10T04:00:00Z')} locale="zh" copy={mastersText.zh}
+      signedIn watchesReady busy={false} selected={false} selectionFull={false}
+      onSelect={() => {}} onSave={() => {}} onRemove={() => {}} />);
+    expect(html).toContain('已开放申请');
+    expect(html).not.toContain('开放日期待确认');
+  });
+
   it('rolling与轮次并列，截止已过仍保留官方入口', () => {
     const round = roundFixture();
     const html = renderToStaticMarkup(<RoundCard round={{ ...round, details: { ...round.details, rolling: true, mayCloseEarly: true } }}

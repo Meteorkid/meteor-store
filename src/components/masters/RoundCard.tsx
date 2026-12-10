@@ -83,7 +83,7 @@ export default function RoundCard({ round, idPrefix = 'round', returnTo = '/mast
           {timing.daysLeft !== null && timing.state !== 'closed' && <dd className="mt-2 t-footnote text-amber-200">{timing.daysLeft === 0 ? copy.dueToday : `${copy.daysLeft} ${timing.daysLeft} ${copy.days}`}</dd>}
         </div>
         <div><dt className="t-footnote text-white/60">{copy.opens}</dt>
-          <dd className="mt-1 text-sm leading-7 text-white/80">{details.opensOn ?? (details.rolling && details.openingState === 'open' && timing.state !== 'closed' ? copy.rollingOpen : copy.unknownOpening)}</dd>
+          <dd className="mt-1 text-sm leading-7 text-white/80">{details.opensOn ?? (details.rolling && details.openingState === 'open' && timing.state !== 'closed' ? copy.rollingOpen : details.openingState === 'open' && timing.state !== 'closed' ? copy.openNow : copy.unknownOpening)}</dd>
           {details.openingState === 'open' && timing.state !== 'closed' && <dd className="mt-1 t-footnote text-emerald-200">{copy.confirmedOpen}</dd>}
           {details.openingState === 'closed' && <dd className="mt-1 t-footnote text-white/60">{copy.confirmedClosed}</dd>}
           {details.openingNote && <dd className="mt-1 t-footnote text-white/60">{details.openingNote}</dd>}

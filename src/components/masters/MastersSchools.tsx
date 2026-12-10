@@ -92,7 +92,9 @@ export default function MastersSchools({ rounds, now, locale, copy, watches, sig
             ? `${copy.calendarOpens} ${round.details.opensOn}`
             : round.details.rolling && round.details.openingState === 'open'
               ? copy.rollingOpen
-              : copy.unknownOpening}
+              : round.details.openingState === 'open'
+                ? copy.openNow
+                : copy.unknownOpening}
           <span aria-hidden> · </span>
           {copy.deadline} {mastersDeadlineLabel(round, locale)}
           <span aria-hidden> · </span>
