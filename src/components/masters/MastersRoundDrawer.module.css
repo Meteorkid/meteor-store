@@ -17,6 +17,8 @@
   color: white;
 }
 
+.dialog:not([open]) { display: none; }
+
 .dialog::backdrop {
   background: rgb(0 0 0 / 0.6);
 }

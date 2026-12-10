@@ -40,7 +40,17 @@
 .speechStatus:empty { display: none; }
 .panel button:focus-visible { outline: 2px solid #c4b5fd; outline-offset: 3px; }
 @media (max-width: 640px) {
-  .panel { top: auto; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); width: auto; max-height: min(60dvh, 480px); padding: 1.1rem; }
+  /* 手机上贴在底栏上方，必须完全不透明：97% 的底色会让正文的黑字透上来 */
+  .panel {
+    top: auto;
+    left: 12px;
+    right: 12px;
+    bottom: calc(env(safe-area-inset-bottom) + 4.75rem);
+    width: auto;
+    max-height: min(60dvh, 480px);
+    padding: 1.1rem;
+    background: #0f1419;
+  }
 }
 @media (hover: hover) and (pointer: fine) {
   .closeButton:hover, .actionButton:hover { color: #fff; background: rgb(255 255 255 / 12%); }

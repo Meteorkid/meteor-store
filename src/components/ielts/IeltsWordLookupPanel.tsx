@@ -220,9 +220,36 @@ export default function IeltsWordLookupPanel({ target, word, locale, anchor, onC
     panel.style.setProperty('--lookup-left', `${Math.max(margin, Math.min(rect.left, window.innerWidth - panel.offsetWidth - margin))}px`);
   }, [anchor]);
 
+  /** 手机上词在屏幕下半截时会被面板挡住：把正文往上顶一点，让被点的词留在面板上方。 */
+  const keepAnchorVisible = useCallback(() => {
+    const panel = panelRef.current;
+    if (!panel || window.innerWidth > 640) return;
+    const rect = anchor.getBoundingClientRect();
+    const panelTop = panel.getBoundingClientRect().top;
+    if (rect.bottom > panelTop - 12) {
+      window.scrollBy({ top: Math.round(rect.bottom - panelTop + 28), behavior: 'smooth' });
+    }
+  }, [anchor]);
+
   useLayoutEffect(() => {
     positionPanel();
-  }, [positionPanel, requestKey, state, speech]);
+    keepAnchorVisible();
+  }, [positionPanel, keepAnchorVisible, requestKey, state, speech]);
+
+  // 释义回来后面板会变高，可能又把词盖住；只在变高时补一次滚动。
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (!panel || window.innerWidth > 640) return;
+    let height = panel.offsetHeight;
+    const observer = new ResizeObserver(() => {
+      const next = panel.offsetHeight;
+      if (next <= height) { height = next; return; }
+      height = next;
+      keepAnchorVisible();
+    });
+    observer.observe(panel);
+    return () => observer.disconnect();
+  }, [keepAnchorVisible]);
 
   useEffect(() => {
     closeRef.current?.focus({ preventScroll: true });
