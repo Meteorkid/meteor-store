@@ -1,7 +1,10 @@
 'use client';
 
+import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
+import { KILLLINE_MODEL_COUNT } from '@/data/killline-models';
+import KillLineField from './KillLineField';
 import styles from './KillLineHeroSection.module.css';
 
 interface KillLineHeroSectionProps {
@@ -11,10 +14,11 @@ interface KillLineHeroSectionProps {
   helpCount: number;
 }
 
-/** 斩杀线主题的首页首屏：把站点的筛选逻辑画成一张战术散点图。 */
+/** 斩杀线主题的首页首屏：可切换的 3D/2D 模型价值战场。 */
 export default function KillLineHeroSection({ productCount, webAppCount, freeCount, helpCount }: KillLineHeroSectionProps) {
   const english = useLocale() === 'en';
   const t = useTranslations('HeroSection');
+  const [view, setView] = useState<'3d' | '2d'>('3d');
   const stats = [
     { value: productCount, label: t('statTools') },
     { value: webAppCount, label: t('statPlayable') },
@@ -53,9 +57,23 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
           </div>
         </div>
 
-        <div className={styles.visual} aria-hidden="true">
-          <div className={styles.panelTop}><span>FIELD / 05</span><span><i className={styles.liveDot} />LIVE SCHEMATIC</span></div>
-          <svg className={styles.chart} viewBox="0 0 620 440" fill="none">
+        <div className={styles.visual}>
+          <div className={styles.panelTop}>
+            <span>FIELD / 05</span>
+            <div className={styles.viewSwitch} role="group" aria-label={english ? 'View dimension' : '视图维度'}>
+              <button type="button" aria-label={english ? '3D perspective' : '三维透视'} aria-pressed={view === '3d'} onClick={() => setView('3d')}>
+                <b>3D</b>
+              </button>
+              <button type="button" aria-label={english ? '2D scatter' : '二维散点'} aria-pressed={view === '2d'} onClick={() => setView('2d')}>
+                <b>2D</b>
+              </button>
+            </div>
+            <span className={styles.liveState}>
+              {KILLLINE_MODEL_COUNT} MODELS
+            </span>
+          </div>
+          <div className={styles.stage}>
+          <svg className={styles.chart} viewBox="0 0 620 440" fill="none" aria-hidden="true">
             <defs>
               <linearGradient id="killline-fade" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stopColor="#c6ff5e" stopOpacity=".055" />
@@ -113,6 +131,8 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
             <text x="414" y="356" className={styles.zoneLabel}>KILL ZONE</text>
             <text x="558" y="146" textAnchor="end" className={styles.surviveLabel}>SURVIVE</text>
           </svg>
+          <KillLineField mode={view} />
+          </div>
           <div className={styles.panelBottom}><span><i className={styles.limeDot} />SURVIVES</span><span><i className={styles.redDot} />KILLED</span><span>INDEX ≥ 50</span></div>
         </div>
       </div>
