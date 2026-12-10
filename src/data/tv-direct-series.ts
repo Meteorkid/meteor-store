@@ -397,6 +397,18 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 93,
         "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 94,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 95,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 96,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
       }
     ]
   },
@@ -1782,6 +1794,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 386,
         "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 401,
+        "sourceOrigin": "https://svip.feifei-play.com"
       }
     ]
   },
@@ -2847,6 +2863,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 706,
         "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 716,
+        "sourceOrigin": "https://svip.feifei-play.com"
       }
     ]
   },
@@ -2956,6 +2976,14 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 233,
         "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 249,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 250,
+        "sourceOrigin": "https://super.ffzy-online6.com"
       }
     ]
   },
@@ -4394,6 +4422,14 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 4,
         "sourceOrigin": "https://player.yzzyvip-35.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://svip.feifei-play.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://svip.feifei-play.com"
       }
     ]
   },
@@ -4461,6 +4497,26 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 14,
         "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://svip.feifei-play.com"
+      },
+      {
+        "number": 18,
+        "sourceOrigin": "https://svip.feifei-play.com"
+      },
+      {
+        "number": 19,
+        "sourceOrigin": "https://svip.feifei-play.com"
+      },
+      {
+        "number": 20,
+        "sourceOrigin": "https://svip.feifei-play.com"
+      },
+      {
+        "number": 21,
+        "sourceOrigin": "https://svip.feifei-play.com"
       }
     ]
   },
@@ -4810,6 +4866,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 83,
         "sourceOrigin": "https://v.lzcdn27.com"
+      },
+      {
+        "number": 84,
+        "sourceOrigin": "https://svip.feifei-play.com"
       }
     ]
   },
@@ -4907,6 +4967,30 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 18,
         "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 19,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 20,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 21,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 22,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 23,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 24,
+        "sourceOrigin": "https://super.ffzy-online6.com"
       }
     ]
   },
@@ -5498,6 +5582,30 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 16,
         "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 18,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 19,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 20,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 21,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 22,
+        "sourceOrigin": "https://super.ffzy-online6.com"
       }
     ]
   },
@@ -5624,6 +5732,42 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 6,
         "sourceOrigin": "https://svip.feifei-play.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://svip.feifei-play.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://svip.feifei-play.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://svip.feifei-play.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://svip.feifei-play.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://svip.feifei-play.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://svip.feifei-play.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://svip.feifei-play.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://svip.feifei-play.com"
+      },
+      {
+        "number": 16,
+        "sourceOrigin": "https://svip.feifei-play.com"
       }
     ]
   },
@@ -5677,6 +5821,18 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 8,
         "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://super.ffzy-online6.com"
       }
     ]
   },
@@ -5805,6 +5961,22 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 13,
         "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://svip.feifei-play.com"
+      },
+      {
+        "number": 16,
+        "sourceOrigin": "https://svip.feifei-play.com"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://svip.feifei-play.com"
+      },
+      {
+        "number": 18,
+        "sourceOrigin": "https://svip.feifei-play.com"
       }
     ]
   },
@@ -5917,6 +6089,18 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 18,
         "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 19,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 20,
+        "sourceOrigin": "https://super.ffzy-online6.com"
       }
     ]
   },
@@ -6018,6 +6202,42 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 20,
         "sourceOrigin": "https://player.yzzyvip-35.com"
+      },
+      {
+        "number": 22,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 23,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 24,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 25,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 26,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 27,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 28,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 29,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 30,
+        "sourceOrigin": "https://super.ffzy-online6.com"
       }
     ]
   },
@@ -6234,6 +6454,30 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 28,
         "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 29,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 30,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 31,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 32,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 33,
+        "sourceOrigin": "https://super.ffzy-online6.com"
+      },
+      {
+        "number": 34,
+        "sourceOrigin": "https://super.ffzy-online6.com"
       }
     ]
   },
@@ -6306,6 +6550,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 3,
         "sourceOrigin": "https://v.lfthirtytwo.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://super.ffzy-online6.com"
       }
     ]
   },
@@ -6648,6 +6896,14 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       },
       {
         "number": 78,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 84,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 85,
         "sourceOrigin": "https://vod.ffzy-bofang.com"
       }
     ]
@@ -7081,6 +7337,22 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 29,
         "sourceOrigin": "https://vip.ffzy-play9.com"
+      },
+      {
+        "number": 1,
+        "sourceOrigin": "https://v7.ppqrrs.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://v7.ppqrrs.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://v7.ppqrrs.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://v7.ppqrrs.com"
       }
     ]
   },
@@ -7109,6 +7381,158 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
     "episodes": [
       {
         "number": 20,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 1,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 16,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 18,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 21,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 22,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 23,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 24,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 25,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 26,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 27,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 28,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 29,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 30,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 31,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 32,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 33,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 34,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 35,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 36,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 37,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 38,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 39,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 40,
         "sourceOrigin": "https://vip.ffzy-play1.com"
       }
     ]
@@ -7148,6 +7572,82 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       },
       {
         "number": 28,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 16,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 18,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 20,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 21,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 22,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 23,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 24,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 25,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 26,
         "sourceOrigin": "https://vip.ffzy-play1.com"
       }
     ]
@@ -7722,6 +8222,14 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 31,
         "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 1,
+        "sourceOrigin": "https://v9.ppqrrs.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://v9.ppqrrs.com"
       }
     ]
   },
@@ -7785,6 +8293,70 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 26,
         "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 16,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 20,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 27,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 28,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 29,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 30,
+        "sourceOrigin": "https://v4.ppqrrs.com"
       }
     ]
   },
@@ -11237,6 +11809,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 246,
         "sourceOrigin": "https://play.modujx12.com"
+      },
+      {
+        "number": 507,
+        "sourceOrigin": "https://svip.feifei-play.com"
       }
     ]
   },
@@ -12192,6 +12768,14 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 49,
         "sourceOrigin": "https://vod1.maowushi.com"
+      },
+      {
+        "number": 50,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 51,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
       }
     ]
   },
@@ -36524,6 +37108,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 663,
         "sourceOrigin": "https://v.fengbao14.com"
+      },
+      {
+        "number": 664,
+        "sourceOrigin": "https://svip.feifei-play.com"
       }
     ]
   },
@@ -45504,6 +46092,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 238,
         "sourceOrigin": "https://play.modujx17.com"
+      },
+      {
+        "number": 239,
+        "sourceOrigin": "https://svip.feifei-play.com"
       }
     ]
   },
@@ -51669,6 +52261,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 572,
         "sourceOrigin": "https://v.fengbao14.com"
+      },
+      {
+        "number": 573,
+        "sourceOrigin": "https://svip.feifei-play.com"
       }
     ]
   },
@@ -52442,6 +53038,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 235,
         "sourceOrigin": "https://cdn.ryplay12.com"
+      },
+      {
+        "number": 236,
+        "sourceOrigin": "https://svip.feifei-play.com"
       }
     ]
   },
@@ -209369,6 +209969,14 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 13,
         "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://play.modujx12.com"
+      },
+      {
+        "number": 16,
+        "sourceOrigin": "https://play.modujx12.com"
       }
     ]
   },
@@ -244877,6 +245485,166 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 13,
         "sourceOrigin": "https://vip.ffzy-play2.com"
+      },
+      {
+        "number": 1,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 16,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 18,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 19,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 20,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 21,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 22,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 23,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 24,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 25,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 26,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 27,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 28,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 29,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 30,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 31,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 32,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 33,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 34,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 35,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 36,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 37,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 38,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 39,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 40,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 41,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 42,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 43,
+        "sourceOrigin": "https://v4.ppqrrs.com"
       }
     ]
   },
@@ -384514,6 +385282,62 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 26,
         "sourceOrigin": "https://svip.ryiplay18.com"
+      },
+      {
+        "number": 1,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 19,
+        "sourceOrigin": "https://v4.ppqrrs.com"
+      },
+      {
+        "number": 20,
+        "sourceOrigin": "https://v4.ppqrrs.com"
       }
     ]
   },
@@ -425717,6 +426541,406 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 157,
         "sourceOrigin": "https://vip.ffzy-plays.com"
+      },
+      {
+        "number": 1,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 16,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 18,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 19,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 20,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 21,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 22,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 23,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 24,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 25,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 26,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 27,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 28,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 29,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 31,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 32,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 33,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 34,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 35,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 36,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 37,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 38,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 39,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 40,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 41,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 42,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 43,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 44,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 45,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 46,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 47,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 48,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 50,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 51,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 52,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 53,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 54,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 55,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 56,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 57,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 58,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 59,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 60,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 61,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 62,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 63,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 64,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 65,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 66,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 67,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 68,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 69,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 70,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 71,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 72,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 73,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 74,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 75,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 76,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 77,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 78,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 79,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 80,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 81,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 82,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 83,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 84,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 85,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 86,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 87,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 89,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 90,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 91,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 92,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 93,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 94,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 95,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 96,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 97,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 98,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 99,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 100,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 101,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 102,
+        "sourceOrigin": "https://play.modujx10.com"
+      },
+      {
+        "number": 103,
+        "sourceOrigin": "https://play.modujx10.com"
       }
     ]
   },
@@ -429085,6 +430309,86 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 40,
         "sourceOrigin": "https://v.fengbao14.com"
+      },
+      {
+        "number": 1,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 3,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 4,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 5,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 6,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 8,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 11,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 13,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 14,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 15,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 16,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 18,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 19,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
+      },
+      {
+        "number": 20,
+        "sourceOrigin": "https://vip.ffzy-play1.com"
       }
     ]
   },
@@ -430599,6 +431903,14 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 2,
         "sourceOrigin": "https://v.fengbao14.com"
+      },
+      {
+        "number": 9,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://vod.ffzy-bofang.com"
       }
     ]
   },
