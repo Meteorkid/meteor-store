@@ -517,7 +517,7 @@ export const mastersCatalogue: readonly MastersCatalogueEntry[] = [
     ['MSc in Public Health', '公共卫生'],
     ['MA in Digital Culture', '数字文化'],
   ]),
-  ...researchSchool('uk', '伦敦玛丽女王大学', 'Queen Mary University of London', 'https://www.qmul.ac.uk/postgraduate/taught/coursefinder/courses/computer-science-by-research-msc/', UK_INTAKE, [
+  ...researchSchool('uk', 'Queen Mary University of London', 'Queen Mary University of London', 'https://www.qmul.ac.uk/postgraduate/taught/coursefinder/courses/computer-science-by-research-msc/', UK_INTAKE, [
     ['Computer Science by Research MSc', '计算机科学', '全日制 1 年；非全日制 2 年', 'research'],
   ]),
 

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { AdmissionsProgrammeSchema, AdmissionsSupervisorSchema } from '@/lib/admissions/workspace-types';
 import { programmeKeyFor } from '@/lib/admissions/programme';
+import { mastersCatalogue } from '@/data/masters-catalogue';
 import {
   verifiedAdmissionsProgrammes,
   verifiedAdmissionsSupervisors,
@@ -8,8 +9,8 @@ import {
 
 describe('verified admissions content', () => {
   it('keeps verified programme and supervisor coverage explicit', () => {
-    expect(verifiedAdmissionsProgrammes).toHaveLength(154);
-    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(117);
+    expect(verifiedAdmissionsProgrammes).toHaveLength(153);
+    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(116);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(37);
     expect(verifiedAdmissionsSupervisors).toHaveLength(157);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(33);
@@ -115,12 +116,6 @@ describe('verified admissions content', () => {
     expect(oxfordDphil.tuitionText).toContain('32,690');
     expect(oxfordDphil.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(8);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_uk_1s3437l')).toHaveLength(4);
-    const qmulResearch = verifiedAdmissionsProgrammes.find(item => item.key === 'p_uk_1b9sudl')!;
-    expect(qmulResearch.kind).toBe('masters');
-    expect(qmulResearch.studyType).toBe('research');
-    expect(qmulResearch.tuitionText).toContain('33,150');
-    expect(qmulResearch.requirements.english?.[0]?.minimum).toBe(6.5);
-    expect((qmulResearch.requirements.manualHardRequirements ?? []).join(' ')).toContain('研究计划');
     const cambridgePhd = verifiedAdmissionsProgrammes.find(item => item.key === 'p_uk_12g7b79')!;
     expect(cambridgePhd.kind).toBe('phd');
     expect(cambridgePhd.programme).toBe('PhD in Computer Science');
@@ -329,6 +324,8 @@ describe('verified admissions content', () => {
     expect(qmulResearchMsc.requirements.english?.[0]?.minimum).toBe(6.5);
     expect(qmulResearchMsc.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(6);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters' && item.programmeKey === 'p_uk_1jv5svy')).toHaveLength(2);
+    const qmulCatalogueEntry = mastersCatalogue.find(item => item.university === 'Queen Mary University of London' && item.programme === 'Computer Science by Research MSc')!;
+    expect(qmulCatalogueEntry.key).toBe(qmulResearchMsc.key);
     expect(new Set(verifiedAdmissionsSupervisors.map(item => item.university))).toEqual(new Set([
       '香港大学',
       '香港中文大学',
