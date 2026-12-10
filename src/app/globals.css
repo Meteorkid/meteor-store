@@ -2301,3 +2301,37 @@ html[data-app-shell="on"]:has(dialog[open]) [data-app-tabbar] {
     scroll-margin-top: 4.5rem;
   }
 }
+
+/* 练习题的单选框：原生 radio 只有 13px，却带着 46px 的行盒，在手机上像一颗
+ * 悬在左边的针眼，和选项文字也对不齐。换成 18px 自绘圆环，选中时用主题色
+ * 点实心；label 仍然是整行可点，触控面积不变。只匹配 radio，别碰到设置里的
+ * 方形多选（同一个 class 名）。 */
+html[data-app-shell="on"] input[type="radio"].daily-accent-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+  display: inline-grid;
+  place-content: center;
+  border-radius: 9999px;
+  border: 1.5px solid rgb(255 255 255 / 30%);
+  background: transparent;
+  transition: border-color 120ms ease;
+}
+html[data-app-shell="on"] input[type="radio"].daily-accent-checkbox::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: var(--site-accent);
+  transform: scale(0);
+  transition: transform 120ms ease;
+}
+html[data-app-shell="on"] input[type="radio"].daily-accent-checkbox:checked { border-color: var(--site-accent); }
+html[data-app-shell="on"] input[type="radio"].daily-accent-checkbox:checked::before { transform: scale(1); }
+html[data-app-shell="on"] input[type="radio"].daily-accent-checkbox:focus-visible { outline: 2px solid var(--site-accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  html[data-app-shell="on"] input[type="radio"].daily-accent-checkbox,
+  html[data-app-shell="on"] input[type="radio"].daily-accent-checkbox::before { transition: none; }
+}

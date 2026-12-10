@@ -94,13 +94,19 @@ function EnglishReading({ content: latestContent, copy }: { content: EnglishCont
         <h3 className="mb-4 t-title-4 text-white">{copy.vocabulary}</h3>
         <div className="grid gap-3 sm:grid-cols-2">
           {content.vocabulary.map((word, index) => (
-            <details key={`${word.term}-${index}`} id={dailyWordAnchor(word.term, index)} tabIndex={-1} data-daily-anchor className="scroll-mt-32 rounded-xl border border-white/10 p-4 lg:scroll-mt-24">
-              <summary className="cursor-pointer text-base font-semibold text-white">
-                <span lang="en">{word.term}</span><span className="ml-3 t-footnote font-normal text-white/60">{copy.meaning}</span>
+            <details key={`${word.term}-${index}`} id={dailyWordAnchor(word.term, index)} tabIndex={-1} data-daily-anchor className="group scroll-mt-32 rounded-xl border border-white/10 lg:scroll-mt-24">
+              {/* 手机上一行看清词义，展开再把例句和译文铺开，比默认的 ▶ + 「释义与例句」更好扫 */}
+              <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 px-3.5 py-3 text-base font-semibold text-white [&::-webkit-details-marker]:hidden">
+                <span lang="en" className="shrink-0">{word.term}</span>
+                <span className="min-w-0 flex-1 truncate t-footnote font-normal text-white/60">{word.meaning}</span>
+                <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-4 w-4 shrink-0 text-white/40 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none">
+                  <path d="M5.5 8l4.5 4.5L14.5 8" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
               </summary>
-              <p className="mt-3 text-sm leading-7 daily-accent-soft">{word.meaning}</p>
-              <p lang="en" className="mt-2 text-sm leading-7 text-white/80">{word.example}</p>
-              <p className="mt-1 t-footnote text-white/60">{word.translation}</p>
+              <div className="px-3.5 pb-3.5">
+                <p lang="en" className="text-sm leading-7 text-white/80">{word.example}</p>
+                <p className="mt-1 t-footnote text-white/60">{word.translation}</p>
+              </div>
             </details>
           ))}
         </div>
@@ -135,9 +141,9 @@ function EnglishPractice({ questions, copy, onStart }: { questions: EnglishConte
             <legend className="mb-3 text-sm font-semibold leading-7 text-white">{questionIndex + 1}. {question.question}</legend>
             <div className="grid gap-2">
               {question.options.map((option, optionIndex) => (
-                <label key={optionIndex} className="flex min-h-11 cursor-pointer items-start gap-3 rounded-xl border border-white/10 px-4 py-3 text-sm leading-6 text-white/80 daily-accent-choice">
+                <label key={optionIndex} className="flex min-h-11 cursor-pointer items-start gap-3 rounded-xl border border-white/10 px-3.5 py-2.5 text-sm leading-6 text-white/80 daily-accent-choice sm:px-4 sm:py-3">
                   <input type="radio" name={`${formId}-${questionIndex}`} value={optionIndex} checked={answers[questionIndex] === optionIndex}
-                    className="mt-1 shrink-0 daily-accent-checkbox" onChange={() => { onStart(); setAnswers(previous => { const next = [...previous]; next[questionIndex] = optionIndex; return next; }); }} />
+                    className="mt-0.5 shrink-0 daily-accent-checkbox" onChange={() => { onStart(); setAnswers(previous => { const next = [...previous]; next[questionIndex] = optionIndex; return next; }); }} />
                   <span>{option}</span>
                 </label>
               ))}
@@ -156,7 +162,7 @@ function EnglishPractice({ questions, copy, onStart }: { questions: EnglishConte
             <p role="status" className="text-sm text-white/80">{copy.score} {score} {copy.of} {questions.length} {copy.questions}</p>
             <button type="button" className="min-h-11 rounded-xl border border-white/15 px-5 py-2 text-sm text-white" onClick={() => { setAnswers([]); setSubmitted(null); }}>{copy.reset}</button>
           </> : <>
-            <button type="submit" disabled={!complete} className="min-h-11 rounded-xl daily-accent-button px-5 py-2 text-sm font-semibold disabled:opacity-50">{copy.submit}</button>
+            <button type="submit" disabled={!complete} className="min-h-11 w-full rounded-xl daily-accent-button px-5 py-2 text-sm font-semibold disabled:opacity-50 sm:w-auto">{copy.submit}</button>
             {!complete && <p className="t-footnote text-white/60">{copy.selectAll}</p>}
           </>}
         </div>
