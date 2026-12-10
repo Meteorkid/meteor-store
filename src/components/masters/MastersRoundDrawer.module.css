@@ -101,7 +101,12 @@
   }
   :global(html[data-app-shell="on"]) .header {
     padding: 10px 16px 12px;
+    /* 标题栏是 page sheet 的拖拽把手：手指在这里滑动不滚动页面，才能跟手拖动 */
+    touch-action: none;
+    cursor: grab;
   }
+  :global(html[data-app-shell="on"]) .panel[data-dragging] .header { cursor: grabbing; }
+  :global(html[data-app-shell="on"]) .panel[data-dragging]::before { background: rgb(255 255 255 / 0.4); }
 }
 
 /* 开合动画：桌面从右滑入，手机从底升起，遮罩淡入。

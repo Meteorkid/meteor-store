@@ -97,6 +97,12 @@ export default function AppShell() {
     if (back?.addListener) {
       try {
         const handle = back.addListener('backButton', ({ canGoBack }) => {
+          // 有弹层时返回键先关弹层（Material 3 / iOS 都是这个顺序），
+          // 否则「看一眼详情按返回」会直接退出当前页面。
+          if (document.querySelector('dialog[open], [data-app-sheet]')) {
+            window.dispatchEvent(new CustomEvent('app:back'));
+            return;
+          }
           if (canGoBack) window.history.back();
           else back.exitApp?.();
         }) as unknown as { remove?: () => void } | Promise<{ remove?: () => void }>;

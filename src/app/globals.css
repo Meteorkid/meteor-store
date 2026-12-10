@@ -1992,6 +1992,8 @@ html[data-app-shell="on"] {
    * 同一页里字号忽大忽小；关掉它，字号只听我们自己的 */
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /* 下拉刷新会抢走「从页面顶部往下拖」的手势，壳里关掉它 */
+  overscroll-behavior-y: none;
 }
 html[data-app-shell="on"] body {
   -webkit-tap-highlight-color: transparent;
@@ -2000,7 +2002,9 @@ html[data-app-shell="on"] :where(a, button, [role="button"], summary, input, sel
   /* 去掉 300ms 双击缩放等待，点下去立刻响应 */
   touch-action: manipulation;
 }
-html[data-app-shell="on"] :where([data-app-tabbar], [data-study-subnav]) {
+html[data-app-shell="on"] :where([data-app-tabbar], [data-study-subnav], [data-chip-row], [data-region-chips], [data-subnav-scroll]) {
+  /* 底栏、胶囊带、分段控件都是按钮：长按别弹复制/翻译菜单 */
+  -webkit-touch-callout: none;
   -webkit-user-select: none;
   user-select: none;
 }
@@ -2209,17 +2213,22 @@ html[data-app-shell="on"] [data-chip-row] {
   overflow-x: auto;
   padding-bottom: 0.25rem;
   scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 0.5rem;
+  -webkit-overflow-scrolling: touch;
   mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 20px), transparent 100%);
   -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 20px), transparent 100%);
 }
 html[data-app-shell="on"] [data-chip-row]::-webkit-scrollbar { display: none; }
-html[data-app-shell="on"] [data-chip-row] > * { flex: 0 0 auto; }
+html[data-app-shell="on"] [data-chip-row] > * { flex: 0 0 auto; scroll-snap-align: start; }
 html[data-app-shell="on"] [data-chip-row] > :is(a, button) { min-height: 2.5rem; }
+/* 末尾留一格：滚到最右时最后一颗胶囊不会被右缘渐隐吃掉一半 */
+html[data-app-shell="on"] [data-chip-row]::after { content: ''; flex: 0 0 1.25rem; }
 
 /* 打开原生 dialog 时藏掉底栏：锁滚动会把 body 设成 fixed，
- * 底栏作为 fixed 子元素会被一起挪到页面中部，透过抽屉的玻璃背景若隐若现。
- * 用 display:none 而不是 visibility:hidden——后者留下了一层已合成的绘制层，
- * 截图里仍能看到「雅思 发现 申请 我的」的淡影。 */
+ * 底栏作为 fixed 子元素会被一起挪到页面中部。用 display:none 而不是
+ * visibility:hidden——后者会留下一层已合成的绘制层，抽屉里能看到淡影。
+ * （抽屉顶部那行极淡的字是页面透过面板 96% 不透明底色透出来的，不是残影。） */
 html[data-app-shell="on"]:has(dialog[open]) [data-app-tabbar] {
   display: none;
 }

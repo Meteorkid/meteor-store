@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
+import { attachSheetDrag } from '@/components/app/use-sheet-drag';
 import styles from './MastersRoundDrawer.module.css';
 
 interface MastersRoundDrawerProps {
@@ -19,6 +20,8 @@ const FOCUSABLE = 'a[href], button:not(:disabled), input:not(:disabled):not([typ
 export default function MastersRoundDrawer({ open, title, closeLabel, onClose, children, trigger }: MastersRoundDrawerProps) {
   const titleId = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const backdropPress = useRef(false);
@@ -52,7 +55,9 @@ export default function MastersRoundDrawer({ open, title, closeLabel, onClose, c
     const release = () => {
       if (released) return;
       released = true;
+      detachDrag?.();
       window.removeEventListener('spotlight:open', handOffToSearch, true);
+      window.removeEventListener('app:back', handleAppBack);
       if (dialog.open) dialog.close();
       for (const { property, value, priority } of previousStyles) {
         if (value) bodyStyle.setProperty(property, value, priority);
@@ -71,7 +76,26 @@ export default function MastersRoundDrawer({ open, title, closeLabel, onClose, c
       release();
       flushSync(() => onCloseRef.current());
     };
+    // 安卓返回键：壳里由 AppShell 拦下并广播 app:back，先关弹层而不是退出页面
+    const handleAppBack = () => onCloseRef.current();
     window.addEventListener('spotlight:open', handOffToSearch, true);
+    window.addEventListener('app:back', handleAppBack);
+
+    // iOS page sheet 的手势：从标题栏往下拖关闭；只在手机壳、窄屏、
+    // 没开「减少动态效果」时接管，桌面仍从右侧滑出、用关闭键。
+    const panel = panelRef.current;
+    const header = headerRef.current;
+    let detachDrag: (() => void) | undefined;
+    if (panel && header) {
+      detachDrag = attachSheetDrag({
+        sheet: panel,
+        handle: header,
+        onDismiss: () => onCloseRef.current(),
+        canDrag: () => window.matchMedia('(max-width: 639px)').matches
+          && document.documentElement.getAttribute('data-app-shell') === 'on'
+          && !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      });
+    }
     return release;
   }, [open, trigger]);
 
@@ -86,9 +110,9 @@ export default function MastersRoundDrawer({ open, title, closeLabel, onClose, c
     onClick={event => { if (event.target === event.currentTarget && backdropPress.current) onCloseRef.current(); }}
     onKeyDown={event => { if (event.key === 'Escape') event.stopPropagation(); }}
     onCancel={event => { event.preventDefault(); event.stopPropagation(); onCloseRef.current(); }}>
-    <div className={styles.panel}>
+    <div className={styles.panel} ref={panelRef}>
       <span className="sr-only" tabIndex={0} aria-hidden="true" data-drawer-focus-guard onFocus={focusLast} />
-      <div className={styles.header}>
+      <div className={styles.header} ref={headerRef}>
         <h2 id={titleId} className="t-title-3 text-white">{title}</h2>
         <button ref={closeRef} type="button" autoFocus onClick={() => onCloseRef.current()} className={styles.close} aria-label={closeLabel}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg>

@@ -53,10 +53,13 @@ export default function PathfinderFilters({ hasDeadlines }: { hasDeadlines: bool
         first.focus();
       }
     };
+    const handleAppBack = () => setOpen(false);
+    window.addEventListener('app:back', handleAppBack);
     window.addEventListener('keydown', handleDialogKeys);
     return () => {
       window.cancelAnimationFrame(focusTimer);
       document.body.style.overflow = previousOverflow;
+      window.removeEventListener('app:back', handleAppBack);
       window.removeEventListener('keydown', handleDialogKeys);
       trigger?.focus();
     };
