@@ -241,6 +241,19 @@ sleep 3
 curl -s -o /dev/null -w "%{http_code}" "https://www.imagentx.top/zh/apps/tollow/trial"
 echo "  <- trial 路由状态码"
 
+# 激活后 PM2 可能还会因冷启动/内存峰值再重启一次，首个访客会撞上 502。
+# 把主要入口逐个打到 200 再放人进来；失败只记录，不把已成功的部署判成失败。
+echo "==> 预热主要页面"
+for path in "/zh" "/zh/masters?year=2027" "/zh/phd?year=2027" "/zh/masters/workspace?tab=fit"; do
+  code=""
+  for attempt in 1 2 3 4 5; do
+    code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 "https://www.imagentx.top${path}" || true)
+    [[ "$code" == "200" ]] && break
+    sleep 2
+  done
+  echo "  ${code:-failed} ${path}"
+done
+
 # 预热 next/image 缓存。
 #
 # 部署会整个换掉 .next，**图片优化缓存（.next/cache/images）也跟着没了**。
