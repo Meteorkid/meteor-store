@@ -94,12 +94,12 @@ function EnglishReading({ content: latestContent, copy }: { content: EnglishCont
         <h3 className="mb-4 t-title-4 text-white">{copy.vocabulary}</h3>
         <div className="grid gap-3 sm:grid-cols-2">
           {content.vocabulary.map((word, index) => (
-            <details key={`${word.term}-${index}`} id={dailyWordAnchor(word.term, index)} tabIndex={-1} data-daily-anchor className="group scroll-mt-32 rounded-xl border border-white/10 lg:scroll-mt-24">
+            <details key={`${word.term}-${index}`} id={dailyWordAnchor(word.term, index)} tabIndex={-1} data-daily-anchor className="scroll-mt-32 rounded-xl border border-white/10 lg:scroll-mt-24">
               {/* 手机上一行看清词义，展开再把例句和译文铺开，比默认的 ▶ + 「释义与例句」更好扫 */}
               <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 px-3.5 py-3 text-base font-semibold text-white [&::-webkit-details-marker]:hidden">
                 <span lang="en" className="shrink-0">{word.term}</span>
                 <span className="min-w-0 flex-1 truncate t-footnote font-normal text-white/60">{word.meaning}</span>
-                <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-4 w-4 shrink-0 text-white/40 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none">
+                <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" data-daily-chevron className="h-4 w-4 shrink-0 text-white/40 transition-transform duration-200 motion-reduce:transition-none">
                   <path d="M5.5 8l4.5 4.5L14.5 8" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </summary>

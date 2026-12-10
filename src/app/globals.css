@@ -457,6 +457,108 @@
   --pink-6: var(--color-pink-600);
 }
 
+/* 弹幕场：全屏弹幕是主题本体，不是叠加在别的主题上的特效。
+ * 底色是放映厅的黑，粉色负责「正在播放」，青色负责交互与信息。 */
+:root:root[data-theme="danmaku"] {
+  --background: #05070c;
+  --foreground: #f4f7fc;
+  --card: #0b1019;
+  --card-foreground: var(--foreground);
+  --popover: #0e1421;
+  --popover-foreground: var(--foreground);
+  --primary: #fb7299;
+  --primary-foreground: #200811;
+  --secondary: #161e2c;
+  --secondary-foreground: var(--foreground);
+  --accent: #00aeec;
+  --accent-foreground: #04151d;
+  --border: #2a3548;
+  --input: #2a3548;
+  --destructive: #ff5f6d;
+  --destructive-foreground: #21060a;
+  --success: #6fe3b1;
+  --success-foreground: #04160f;
+  --warning: #ffcf6e;
+  --warning-foreground: #1d1403;
+  --info: #4cc9f0;
+  --info-foreground: #03141b;
+  --site-accent: #fb7299;
+  --site-accent-soft: #ffd3df;
+  --site-border: rgb(251 114 153 / .18);
+  --site-panel: rgb(9 13 21 / .82);
+  --site-choice: rgb(251 114 153 / .13);
+  --site-home-bg: #05070c;
+  --site-page-atmosphere:
+    repeating-linear-gradient(0deg, rgb(255 255 255 / .012) 0 1px, transparent 1px 4px),
+    radial-gradient(ellipse at 78% 4%, rgb(251 114 153 / .16), transparent 42%),
+    radial-gradient(ellipse at 12% 42%, rgb(0 174 236 / .1), transparent 38%),
+    radial-gradient(ellipse at 52% 100%, rgb(251 114 153 / .07), transparent 46%);
+  --site-glass-a: 251 114 153;
+  --site-glass-b: 9 13 21;
+  --site-glass-c: 0 174 236;
+  --site-glass-shadow: 110 35 65;
+  --site-brand-gradient: linear-gradient(135deg, #ffe3ea 0%, #fb7299 52%, #00aeec 100%);
+  --site-hero-gradient: linear-gradient(120deg, #fff4f7 0%, #fb7299 38%, #ff9fba 58%, #4cc9f0 100%);
+  --site-back-to-top: rgb(251 114 153 / .35);
+  --site-modal-bg: rgb(7 10 17 / .95);
+  --site-solid-panel: #0e1421;
+  --site-brand-tail: rgb(251 114 153 / .5);
+  --site-brand-line-mid: rgb(251 114 153 / .62);
+  --site-brand-line-end: #ffd3df;
+  --site-grid-line: rgb(251 114 153 / .04);
+  --site-glow-deep: rgb(120 30 60 / .28);
+  --site-glow-accent: rgb(251 114 153 / .14);
+  --site-glow-soft: rgb(0 174 236 / .09);
+
+  /* 旧页面的紫色工具类随弹幕场映射为应援粉，靛蓝映射为弹幕青。 */
+  --color-purple-50: #fff1f5;
+  --color-purple-100: #ffe0e9;
+  --color-purple-200: #ffc2d4;
+  --color-purple-300: #ff9cba;
+  --color-purple-400: #fb7299;
+  --color-purple-500: #ef5d86;
+  --color-purple-600: #cf446e;
+  --color-purple-700: #ad3558;
+  --color-purple-800: #8b2c47;
+  --color-purple-900: #72273c;
+  --color-purple-950: #400f1e;
+  --color-violet-50: var(--color-purple-50);
+  --color-violet-100: var(--color-purple-100);
+  --color-violet-200: var(--color-purple-200);
+  --color-violet-300: var(--color-purple-300);
+  --color-violet-400: var(--color-purple-400);
+  --color-violet-500: var(--color-purple-500);
+  --color-violet-600: var(--color-purple-600);
+  --color-violet-700: var(--color-purple-700);
+  --color-violet-800: var(--color-purple-800);
+  --color-violet-900: var(--color-purple-900);
+  --color-violet-950: var(--color-purple-950);
+  --color-pink-50: #fff1f5;
+  --color-pink-100: #ffe0e9;
+  --color-pink-200: #ffc2d4;
+  --color-pink-300: #ff9cba;
+  --color-pink-400: #fb7299;
+  --color-pink-500: #ef5d86;
+  --color-pink-600: #cf446e;
+  --color-pink-700: #ad3558;
+  --color-pink-800: #8b2c47;
+  --color-pink-900: #72273c;
+  --color-pink-950: #400f1e;
+  --color-indigo-50: #eefbff;
+  --color-indigo-100: #d6f6ff;
+  --color-indigo-200: #aeeeff;
+  --color-indigo-300: #7ce3ff;
+  --color-indigo-400: #4cc9f0;
+  --color-indigo-500: #00aeec;
+  --color-indigo-600: #0093c8;
+  --color-indigo-700: #007aa6;
+  --color-indigo-800: #066484;
+  --color-indigo-900: #0b526d;
+  --color-indigo-950: #032f42;
+  --purple-6: var(--color-purple-600);
+  --pink-6: var(--color-pink-600);
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -530,7 +632,9 @@ html[data-theme="horizon"] body,
 html[data-theme="orbit"] .min-h-screen.bg-black,
 html[data-theme="orbit"] body,
 html[data-theme="killline"] .min-h-screen.bg-black,
-html[data-theme="killline"] body {
+html[data-theme="killline"] body,
+html[data-theme="danmaku"] .min-h-screen.bg-black,
+html[data-theme="danmaku"] body {
   background-color: var(--background);
   background-image: var(--site-page-atmosphere);
   background-attachment: fixed;
@@ -1939,7 +2043,9 @@ html[data-app-shell="on"] main :where(button, [role="button"]):not(:disabled) {
 html[data-app-shell="on"] main :where(input, select, textarea) {
   font-size: 16px;
 }
-html[data-app-shell="on"] main :where(input, select) {
+/* 单选/复选不能跟着吃 46px：那条是给文本输入框防聚焦缩放用的高度，
+ * 套到 13px 的圆点上会把它的行盒拉到 46px，选项文字跟着错位。 */
+html[data-app-shell="on"] main :where(input, select):not([type="radio"], [type="checkbox"]) {
   min-height: 46px;
 }
 /* 表格在手机上不缩字号就必然横向溢出，卡片化由各页自己负责 */
@@ -2125,7 +2231,7 @@ html[data-app-shell="on"] [data-app-sheet] :where(button, [role="button"]):not(:
 html[data-app-shell="on"] [data-app-sheet] :where(input, select, textarea) {
   font-size: 16px;
 }
-html[data-app-shell="on"] [data-app-sheet] :where(input, select) {
+html[data-app-shell="on"] [data-app-sheet] :where(input, select):not([type="radio"], [type="checkbox"]) {
   min-height: 46px;
 }
 [data-app-sheet-backdrop] {
@@ -2335,3 +2441,6 @@ html[data-app-shell="on"] input[type="radio"].daily-accent-checkbox:focus-visibl
   html[data-app-shell="on"] input[type="radio"].daily-accent-checkbox,
   html[data-app-shell="on"] input[type="radio"].daily-accent-checkbox::before { transition: none; }
 }
+
+/* 词汇卡的折叠箭头：details 展开时翻过来，别让用户猜点过没有 */
+details[open] [data-daily-chevron] { transform: rotate(180deg); }
