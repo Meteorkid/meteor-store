@@ -171,7 +171,7 @@ export const researchAdmissionsSupervisors4: AdmissionsSupervisor[] = [
     id: 'uwa-cs-ajmal-mian',
     region: 'australia',
     university: 'The University of Western Australia',
-    programmeKey: null,
+    programmeKey: 'p_australia_1oxriet',
     name: 'Ajmal Mian',
     title: 'Professor of Computer Science',
     researchAreas: ['计算机视觉', '3D 视觉', '机器学习', '生物识别', '机器人感知'],

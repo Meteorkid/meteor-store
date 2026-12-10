@@ -117,7 +117,7 @@ export const researchAdmissionsSupervisors3: AdmissionsSupervisor[] = [
     kind: 'phd',
     region: 'australia',
     university: 'The University of Western Australia',
-    programmeKey: null,
+    programmeKey: 'p_australia_1oxriet',
     name: 'Mohammed Bennamoun',
     title: 'Winthrop Professor, School of Physics, Mathematics and Computing',
     researchAreas: ['计算机视觉', '机器学习', '多模态学习', '自然语言处理'],

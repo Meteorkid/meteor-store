@@ -1,5 +1,5 @@
 /**
- * 硕士项目标准中文名。
+ * 硕博项目标准中文名。
  *
  * 英文项目名保留学校官网写法；这里只负责生成面向中文读者的标准学位名称。
  * 常见学位用精确映射，带方向的用“基础学位 + 方向”规则；无法判断时回退到
@@ -36,6 +36,7 @@ const EXACT: Record<string, string> = {
   'Doctor of Philosophy (Computer Science and Engineering)': '计算机科学与工程博士',
   'Doctor of Philosophy (Computing and Data Science)': '计算机科学与数据科学博士',
   'Doctor of Philosophy (PhD Thesis: Computer Science)': '计算机科学博士（PhD Thesis）',
+  'Doctor of Philosophy (Computer Science)': '计算机科学博士',
   'Doctor of Philosophy (Faculty of Information Technology)': '信息技术博士（Faculty of Information Technology）',
   'Computing Research PhD': '计算机科学博士（Computing Research）',
   'Computer Science (4 Year Programme) MPhil/PhD': '计算机科学博士（4 年制 MPhil/PhD）',

@@ -21,6 +21,7 @@ describe('standardChineseProgrammeName', () => {
     expect(standardChineseProgrammeName('Computer Science (4 Year Programme) MPhil/PhD', '计算机科学')).toBe('计算机科学博士（4 年制 MPhil/PhD）');
     expect(standardChineseProgrammeName('Doctor of Philosophy (PhD Thesis: Computer Science)', '计算机科学')).toBe('计算机科学博士（PhD Thesis）');
     expect(standardChineseProgrammeName('Doctor of Philosophy (Faculty of Information Technology)', '信息技术')).toBe('信息技术博士（Faculty of Information Technology）');
+    expect(standardChineseProgrammeName('Doctor of Philosophy (Computer Science)', '计算机科学')).toBe('计算机科学博士');
     expect(standardChineseProgrammeName('Computer Science MPhil/PhD', '计算机科学')).toBe(
       '计算机科学哲学硕士/博士（MPhil/PhD）',
     );

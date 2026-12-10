@@ -100,4 +100,35 @@ describe('硕士项目英文展示', () => {
     }
   });
 
+  it('UWA 奖学金轮在英文页不残留中文', () => {
+    const uwa = {
+      ...round,
+      details: {
+        ...round.details,
+        university: 'The University of Western Australia',
+        programme: 'Doctor of Philosophy (Computer Science)',
+        subject: '计算机科学',
+        studyMode: '全日制 3–4 年；兼读 6–8 年',
+        intakeLabel: '2027 年 2–3 月入学（国际生奖学金轮）',
+        applicantGroup: '2027 年入学的 UWA 计算机科学博士国际生',
+        roundName: '2027 International HDR Scholarship Round',
+        eventType: 'scholarship',
+        openingNote: 'UWA 2027 国际生奖学金轮于 2026-08-01 开放，2026-09-15 截止。',
+        deadlineOn: '2026-09-15',
+        deadlineText: '2026-09-15（2027 国际生奖学金轮，已截止）',
+      },
+    } as MastersRound;
+    const en = localizeMastersRound(uwa, 'en').details;
+    expect(en.university).toBe('The University of Western Australia');
+    expect(en.programme).toBe('Doctor of Philosophy (Computer Science)');
+    expect(en.studyMode).toBe('Full-time 3–4 years; part-time 6–8 years');
+    expect(en.intakeLabel).toBe('February–March 2027 entry (international scholarship round)');
+    expect(en.applicantGroup).toBe('International UWA Computer Science PhD applicants for 2027 entry');
+    expect(en.openingNote).toContain('1 August 2026');
+    expect(en.deadlineText).toContain('15 September 2026');
+    for (const value of [en.studyMode, en.intakeLabel, en.applicantGroup, en.roundName, en.openingNote, en.deadlineText]) {
+      expect(value).not.toMatch(/[\u3400-\u9fff]/);
+    }
+  });
+
 });

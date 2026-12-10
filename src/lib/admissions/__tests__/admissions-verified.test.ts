@@ -9,9 +9,9 @@ import {
 
 describe('verified admissions content', () => {
   it('keeps verified programme and supervisor coverage explicit', () => {
-    expect(verifiedAdmissionsProgrammes).toHaveLength(160);
+    expect(verifiedAdmissionsProgrammes).toHaveLength(161);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(116);
-    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(44);
+    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(45);
     expect(verifiedAdmissionsSupervisors).toHaveLength(164);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(37);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd')).toHaveLength(127);
@@ -90,6 +90,16 @@ describe('verified admissions content', () => {
     expect(monashPhd.requirements.english?.[0]?.minimum).toBe(6.5);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_australia_15buugt')).toHaveLength(2);
     expect(programmeKeyFor('australia', monashPhd.university, monashPhd.programme, monashPhd.studyType)).toBe(monashPhd.key);
+    const uwaPhd = verifiedAdmissionsProgrammes.find(item => item.key === 'p_australia_1oxriet')!;
+    expect(uwaPhd.kind).toBe('phd');
+    expect(uwaPhd.university).toBe('The University of Western Australia');
+    expect(uwaPhd.programme).toBe('Doctor of Philosophy (Computer Science)');
+    expect(uwaPhd.studyMode).toContain('3–4 年');
+    expect(uwaPhd.tuitionText).toContain('222,744');
+    expect(uwaPhd.requirements.english?.[0]?.minimum).toBe(6.5);
+    expect(uwaPhd.requirements.minimumGpa).toBe(70);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_australia_1oxriet')).toHaveLength(2);
+    expect(programmeKeyFor('australia', uwaPhd.university, uwaPhd.programme, uwaPhd.studyType)).toBe(uwaPhd.key);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_australia_13xgocy')).toBe(true);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_uk_1lb2sb8')).toBe(true);
     for (const key of ['p_uk_1rk7tve', 'p_uk_1me0dz1', 'p_uk_1lb2sb8']) {
