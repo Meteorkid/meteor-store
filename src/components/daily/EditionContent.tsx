@@ -46,8 +46,13 @@ export default function EditionContent({ content, copy, locale }: { content: Dai
             {item.eligibility && <div><dt className="inline text-white/60">{copy.eligibility}: </dt><dd className="inline">{item.eligibility}</dd></div>}
           </dl>}
           {content.kind === 'papers' && item.originalAbstract && <details className="mt-4 border-l-2 daily-accent-border pl-4">
-            <summary className="cursor-pointer t-footnote daily-accent-soft">{copy.originalAbstract}</summary>
-            <p className="mt-3 whitespace-pre-wrap break-words t-body text-white/70">{item.originalAbstract}</p>
+            <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1.5 t-footnote daily-accent-soft [&::-webkit-details-marker]:hidden">
+              {copy.originalAbstract}
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" data-daily-chevron className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 motion-reduce:transition-none">
+                <path d="M5.5 8l4.5 4.5L14.5 8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </summary>
+            <p className="mt-1 whitespace-pre-wrap break-words t-body text-white/70">{item.originalAbstract}</p>
           </details>}
           <p className="mt-4 t-footnote text-white/60">
             {copy.source}: {item.sourceName} · {item.sourceType === 'official' ? copy.official : copy.aggregator}
@@ -119,7 +124,12 @@ function EnglishReading({ content: latestContent, copy }: { content: EnglishCont
         <h3 className="mb-4 t-title-4 text-white">{copy.passage}</h3>
         <p lang="en" className="whitespace-pre-wrap t-body text-white/80">{content.passage}</p>
         {content.passageTranslation && <details className="mt-4 border-l-2 daily-accent-border pl-4">
-          <summary className="cursor-pointer t-footnote daily-accent-soft">{copy.translation}</summary>
+          <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1.5 t-footnote daily-accent-soft [&::-webkit-details-marker]:hidden">
+            {copy.translation}
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" data-daily-chevron className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 motion-reduce:transition-none">
+              <path d="M5.5 8l4.5 4.5L14.5 8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </summary>
           <p className="mt-3 whitespace-pre-wrap t-body text-white/70">{content.passageTranslation}</p>
         </details>}
       </section>
