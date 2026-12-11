@@ -578,9 +578,9 @@ function draw2DScene(ctx: CanvasRenderingContext2D, state: ArenaState, models: K
   }
   ctx.fillStyle = 'rgba(183,193,200,0.52)';
   ctx.textAlign = 'left';
-  ctx.fillText('INDEX ↑', left - 1, top - 7);
+  ctx.fillText('INDEX', left - 1, top - 7);
   ctx.textAlign = 'right';
-  ctx.fillText('COST / TASK →', left + plotWidth, top + plotHeight + 27);
+  ctx.fillText('COST / TASK', left + plotWidth, top + plotHeight + 27);
   ctx.restore();
 
   const selectedModelId = state.selectedKey ? POINT_BY_KEY.get(state.selectedKey)?.model.id : null;
@@ -887,13 +887,13 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
     ctx.textAlign = 'center';
     const axisTags: [string, ScreenPoint, string][] = [
       ...(state.preset === 'top'
-        ? ([['COST →', corner(1, 1, 0), AXIS_X], ['EFFORT ↓', corner(0, 1, 1), AXIS_Z]] as [string, ScreenPoint, string][])
+        ? ([['COST', corner(1, 1, 0), AXIS_X], ['EFFORT', corner(0, 1, 1), AXIS_Z]] as [string, ScreenPoint, string][])
         : state.preset === 'front'
-          ? ([['COST →', corner(1, 0, 0), AXIS_X], ['INDEX ↑', corner(0, 1, 0), AXIS_Y]] as [string, ScreenPoint, string][])
+          ? ([['COST', corner(1, 0, 0), AXIS_X], ['INDEX', corner(0, 1, 0), AXIS_Y]] as [string, ScreenPoint, string][])
           : ([
-            ['COST →', corner(1, 0, 0), AXIS_X],
-            ['INDEX ↑', corner(0, 1, 0), AXIS_Y],
-            ['EFFORT →', corner(0, 0, 1), AXIS_Z],
+            ['COST', corner(1, 0, 0), AXIS_X],
+            ['INDEX', corner(0, 1, 0), AXIS_Y],
+            ['EFFORT', corner(0, 0, 1), AXIS_Z],
           ] as [string, ScreenPoint, string][])),
     ];
     for (const [text, at, color] of axisTags) {
