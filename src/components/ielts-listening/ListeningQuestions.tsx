@@ -85,7 +85,7 @@ export default function ListeningQuestions({ lesson, answers, onChange, scope, g
         aria-label={copy.wrongBadge(number)}
         onChange={event => setValue(number, event.target.value)}
         style={inline ? { width: `${Math.min(22, Math.max(7, value.length + 2))}ch` } : undefined}
-        className={`max-w-full rounded-md border px-2.5 py-1 text-base leading-6 text-white outline-none transition-colors ${inline ? 'min-h-9' : 'h-11 min-w-[5.5rem] bg-white/[0.05]'} ${fieldTone(result)} ${graded ? '' : 'focus:outline-1 focus:outline-violet-300/40'}`}
+        className={`max-w-full rounded-md border px-2.5 py-1 text-base leading-6 text-white outline-none transition-colors ${inline ? 'min-h-9' : 'h-11 flex-1 min-w-[5.5rem] bg-white/[0.05]'} ${fieldTone(result)} ${graded ? '' : 'focus:outline-1 focus:outline-violet-300/40'}`}
       />
       {result && !result.correct && <span className="text-xs text-emerald-200">→ {result.accepted}</span>}
     </span>;
