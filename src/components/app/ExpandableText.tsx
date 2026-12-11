@@ -15,8 +15,11 @@ export default function ExpandableText({ text, expandLabel, collapseLabel }: { t
   return (
     <div data-expandable-text data-open={open ? 'true' : 'false'} className="max-w-3xl">
       <p id={id} className="t-body text-white/65">{text}</p>
-      <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(value => !value)} className="mt-1 items-center text-xs text-white/60">
+      <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(value => !value)} className="mt-1.5 items-center gap-1 rounded-full border border-white/10 px-3 text-xs text-white/55 transition-colors hover:text-white/80">
         {open ? collapseLabel : expandLabel}
+        <svg aria-hidden="true" viewBox="0 0 20 20" className={`h-3.5 w-3.5 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}>
+          <path d="M5.5 8 10 12.5 14.5 8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
       </button>
     </div>
   );

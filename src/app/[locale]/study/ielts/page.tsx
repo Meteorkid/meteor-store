@@ -54,18 +54,18 @@ export default async function IeltsLibraryPage({ params }: { params: Promise<{ l
 
   return (
     <div className="mx-auto max-w-6xl">
-      <header className="mb-6 border-b border-white/10 pb-5">
-        <p className="t-eyebrow text-violet-300">{copy.eyebrow}</p>
+      <header className="mb-5 border-b border-white/10 pb-4">
+        {/* 计数并到眉标那一行的右侧：手机上空出一行就是一张卡片的高度 */}
+        <div className="flex items-baseline justify-between gap-3">
+          <p className="t-eyebrow text-violet-300">{copy.eyebrow}</p>
+          <p className="shrink-0 t-footnote tabular-nums text-white/40">{copy.libraryCount(items.length)}</p>
+        </div>
         <h1 className="mt-2 t-title-2 text-white">{copy.title}</h1>
         <div className="mt-2">
           <ExpandableText text={copy.description} expandLabel={copy.expandDescription} collapseLabel={copy.collapseDescription} />
         </div>
-        <p className="mt-2 t-footnote text-white/45">
-          {copy.libraryCount(items.length)}
-          {!session && <> · {copy.loginToMark}</>}
-        </p>
       </header>
-      <IeltsLibrary locale={typedLocale} items={items} />
+      <IeltsLibrary locale={typedLocale} items={items} loginHint={!session ? copy.loginToMark : undefined} />
     </div>
   );
 }

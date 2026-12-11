@@ -31,9 +31,11 @@ export interface IeltsLibraryItem {
 interface Props {
   locale: IeltsLocale;
   items: IeltsLibraryItem[];
+  /** 未登录提示：并进计数行，省掉手机上一整行 */
+  loginHint?: string;
 }
 
-export default function IeltsLibrary({ locale, items }: Props) {
+export default function IeltsLibrary({ locale, items, loginHint }: Props) {
   const copy = ieltsCopy(locale);
   const [task, setTask] = useState<'all' | IeltsTask>('all');
   const [topic, setTopic] = useState<'all' | string>('all');
@@ -119,6 +121,7 @@ export default function IeltsLibrary({ locale, items }: Props) {
       <div className="mt-4 flex items-center justify-between gap-3">
         <p role="status" aria-live="polite" className="t-footnote text-white/60">
           {copy.searchCount(visible.length, filtered.length)}
+          {loginHint && <span className="text-white/35"> · {loginHint}</span>}
         </p>
         {/* 两排胶囊逐个点回「全部」太绕，给一个一次清掉的口子 */}
         {hasFilter && (
@@ -148,7 +151,7 @@ export default function IeltsLibrary({ locale, items }: Props) {
             <li key={item.slug}>
               <Link
                 href={`/study/ielts/${item.slug}`}
-                className="glass-card flex h-full flex-col rounded-2xl border border-white/10 p-4 transition-colors hover:border-violet-400/40 sm:p-5"
+                className="glass-card flex h-full flex-col rounded-2xl border border-white/10 p-4 transition-colors hover:border-violet-400/40 max-sm:p-3.5 sm:p-5"
               >
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="rounded-full border border-white/12 bg-white/5 px-2 py-0.5 text-[11px] text-white/70">{copy.taskLabels[item.task]}</span>
@@ -157,12 +160,12 @@ export default function IeltsLibrary({ locale, items }: Props) {
                   {item.bookmarked && <span className="rounded-full border border-amber-400/30 bg-amber-400/10 px-2 py-0.5 text-[11px] text-amber-200">{copy.bookmarkedBadge}</span>}
                 </div>
                 {/* 手机上标题右侧给一个 ›，代替底部那行「打开」；桌面保持原样 */}
-                <div className="mt-3 flex items-start justify-between gap-2">
+                <div className="mt-3 flex items-start justify-between gap-2 max-sm:mt-2.5">
                   <h3 className="t-title-4 text-white">{item.title}</h3>
                   <span aria-hidden="true" className="mt-0.5 hidden text-lg leading-none text-white/30 max-sm:block">›</span>
                 </div>
-                <p className="mt-2 line-clamp-3 max-sm:line-clamp-2 t-footnote text-white/55">{item.prompt}</p>
-                <div className="mt-auto pt-4">
+                <p className="mt-2 line-clamp-3 max-sm:mt-1.5 max-sm:line-clamp-2 t-footnote text-white/55">{item.prompt}</p>
+                <div className="mt-auto pt-4 max-sm:pt-3">
                   <p className="t-footnote text-white/45">
                     {copy.bandLow} {copy.words(item.lowWords)} · {copy.bandHigh} {copy.words(item.highWords)} · {copy.segments(item.upgrades)}
                   </p>
