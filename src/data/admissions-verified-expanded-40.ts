@@ -44,7 +44,7 @@ export const expandedAdmissionsProgrammes40: AdmissionsProgramme[] = [
         '申请时需选择 ISTD pillar，并说明研究方向与目标导师',
       ],
       prerequisites: [
-        '提交 3,000 字 Statement of Objectives',
+        '提交 3,000 词 Statement of Objectives',
         '提交 3 位学术推荐人的姓名、职称与机构邮箱',
         '提交本科/硕士成绩单、学位证明、CV、护照及作品集或论文链接',
         'GRE 不强制，但官方强烈建议提交',
@@ -54,7 +54,7 @@ export const expandedAdmissionsProgrammes40: AdmissionsProgramme[] = [
       manualHardRequirements: [
         '计算机或相关学科优秀学士/硕士学历',
         'IELTS 6.5 或 TOEFL 90（英语授课学位可豁免）',
-        '3,000 字 Statement of Objectives + 3 位学术推荐人',
+        '3,000 词 Statement of Objectives + 3 位学术推荐人',
         '2027 年 9 月入学申请截止 2027-03-31',
         '申请费 S$21.80；GRE 不强制但建议',
         'AY2026 国际生学费 S$33,250/年（含 GA Programme），非补贴 S$54,082/年',
@@ -72,7 +72,7 @@ export const expandedAdmissionsProgrammes40: AdmissionsProgramme[] = [
       ],
       sourceUrl: 'https://www.sutd.edu.sg/istd/141-2/',
       sourceNote:
-        '2026-12-11 核对 SUTD ISTD PhD Application Process 页与 SUTD PhD Programme Application 页：ISTD 接受计算机或相关学科优秀学士/硕士；IELTS 6.5 或 TOEFL 90，英语授课学位可豁免；GRE 不强制但建议；需 3,000 字 Statement of Objectives、3 位学术推荐人、成绩单、CV、护照等；申请费 S$21.80；2027 年 9 月入学申请 2026-11-23 开放、2027-03-31 截止；全日制 36–48 个月、兼读 36–60 个月。学费来自 SUTD PhD Tuition fees 页 AY2026：国际生含 Graduate Assistantship S$33,250/年，非补贴 S$54,082/年；2027 费率未公布。',
+        '2026-12-11 核对 SUTD ISTD PhD Application Process 页与 SUTD PhD Programme Application 页：ISTD 接受计算机或相关学科优秀学士/硕士；IELTS 6.5 或 TOEFL 90，英语授课学位可豁免；GRE 不强制但建议；需 3,000 词 Statement of Objectives、3 位学术推荐人、成绩单、CV、护照等；申请费 S$21.80；2027 年 9 月入学申请 2026-11-23 开放、2027-03-31 截止；全日制 36–48 个月、兼读 36–60 个月。学费来自 SUTD PhD Tuition fees 页 AY2026：国际生含 Graduate Assistantship S$33,250/年，非补贴 S$54,082/年；2027 费率未公布。',
       verifiedOn: VERIFIED_ON,
       isDemo: false,
     },

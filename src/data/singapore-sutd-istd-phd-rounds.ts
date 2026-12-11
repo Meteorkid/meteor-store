@@ -35,7 +35,7 @@ export const sutdIstdPhdRounds: MastersRoundInput[] = [
       mayCloseEarly: false,
       officialUrl: 'https://www.sutd.edu.sg/programme-listing/sutd-phd-programme/application/',
       sourceNote:
-        'SUTD PhD Programme Application 页：每年 1 月与 9 月两次入学；2027 年 9 月入学申请于 2026-11-23 开放、2027-03-31 截止；申请费 S$21.80；非英语授课背景需在截止后 2 周内补交 IELTS/TOEFL。ISTD 官方申请页另列 3,000 字 Statement of Objectives、3 位学术推荐人、GRE 不强制但建议。',
+        'SUTD PhD Programme Application 页：每年 1 月与 9 月两次入学；2027 年 9 月入学申请于 2026-11-23 开放、2027-03-31 截止；申请费 S$21.80；非英语授课背景需在截止后 2 周内补交 IELTS/TOEFL。ISTD 官方申请页另列 3,000 词 Statement of Objectives、3 位学术推荐人、GRE 不强制但建议。',
     },
     status: 'published',
     verifiedOn: VERIFIED_ON,
