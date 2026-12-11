@@ -282,7 +282,7 @@ export default function IeltsListeningPractice({ lesson, locale, requestedScope,
               activeIndex={activeSentence} view={transcriptView} follow={follow}
               onPlaySentence={index => playerRef.current?.playFrom(index)}
               onLookup={chooseWord} onDismissLookup={() => setLookup(null)} />
-            : <p className="t-footnote text-white/45">{practice.transcriptClosed}</p>}
+            : null}
         </div>
         <div role="tabpanel" id="listening-panel-vocabulary" aria-labelledby="listening-tab-vocabulary" hidden={tab !== 'vocabulary'}>
           {tab === 'vocabulary' && grade
