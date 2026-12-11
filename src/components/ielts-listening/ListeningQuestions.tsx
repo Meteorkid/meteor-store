@@ -95,18 +95,18 @@ export default function ListeningQuestions({ lesson, answers, onChange, scope, g
       </span>;
     }
     /* 句子中间的填空改成「下划线空位」：边框只留下一条底线，题号缩成上标，
-     * 句子的行高就不会被一个 46px 的方框撑开；点击区域仍靠 min-h-10 保住。 */
+     * 输入框压到 30px 高，和 24px 行高的句子按同一基线排，不再把整段文字顶偏。 */
     const inlineTone = result
       ? result.correct ? 'border-emerald-400/70' : 'border-rose-400/70'
       : 'border-white/35 focus:border-violet-300/85';
-    return <span className="inline-flex items-baseline gap-1 align-baseline scroll-mt-44" data-listening-q={number}>
-      <span aria-hidden="true" className="text-[10px] font-semibold tabular-nums text-white/35">{number}</span>
+    return <span className="inline-flex items-baseline gap-0.5 align-baseline scroll-mt-44" data-listening-q={number}>
+      <span aria-hidden="true" className="relative -top-1.5 text-[10px] font-semibold leading-none tabular-nums text-white/35">{number}</span>
       <input
         type="text" value={value} disabled={disabled} autoComplete="off" spellCheck={false}
         aria-label={copy.wrongBadge(number)}
         onChange={event => setValue(number, event.target.value)}
         style={{ width: `${Math.min(22, Math.max(7, value.length + 2))}ch` }}
-        className={`min-h-10 max-w-full rounded-none border-0 border-b-2 bg-transparent px-1 pb-0.5 text-base leading-6 text-white outline-none transition-colors ${inlineTone}`}
+        className={`h-[30px] max-w-full rounded-none border-0 border-b-2 bg-transparent px-1 text-base text-white outline-none transition-colors ${inlineTone}`}
       />
       {result && !result.correct && <span className="text-xs text-emerald-200">→ {result.accepted}</span>}
     </span>;
