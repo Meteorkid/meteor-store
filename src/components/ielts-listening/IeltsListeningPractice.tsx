@@ -55,6 +55,7 @@ export default function IeltsListeningPractice({ lesson, locale, requestedScope,
   const [saveState, setSaveState] = useState<SaveState>(ownerId ? 'idle' : 'login');
   const [transcriptOpen, setTranscriptOpen] = useState(false);
   const [transcriptView, setTranscriptView] = useState<'lines' | 'full'>('lines');
+  const [follow, setFollow] = useState(true);
   const [tab, setTab] = useState<Tab>('transcript');
   const [lookup, setLookup] = useState<{ word: string; sentenceIndex: number; anchor: HTMLElement } | null>(null);
   const [activeSentence, setActiveSentence] = useState<number | null>(null);
@@ -255,6 +256,11 @@ export default function IeltsListeningPractice({ lesson, locale, requestedScope,
                 {item === 'lines' ? practice.viewLines : practice.viewFull}
               </button>)}
             </div>}
+            {transcriptOpen && <button type="button" aria-pressed={follow}
+              onClick={() => setFollow(value => !value)} title={follow ? practice.followOffHint : practice.followOnHint}
+              className={`min-h-8 rounded-lg border px-2.5 text-xs transition-colors ${follow ? 'border-violet-300/45 bg-violet-400/15 text-white' : 'border-white/15 text-white/55 hover:bg-white/10'}`}>
+              {follow ? practice.followOn : practice.followOff}
+            </button>}
             <button type="button" onClick={() => { setLookup(null); setTranscriptOpen(value => !value); }}
               className="min-h-9 rounded-lg border border-white/18 px-2.5 text-xs text-white/70 hover:bg-white/10">
               {transcriptOpen ? practice.hideTranscript : practice.showTranscript}
@@ -263,7 +269,8 @@ export default function IeltsListeningPractice({ lesson, locale, requestedScope,
           {transcriptOpen
             ? <ListeningTranscript transcript={lesson.transcript} cast={lesson.cast} answers={lesson.answers}
               locale={locale} scope={scope} graded={Boolean(grade)} wrongNumbers={wrongNumbers}
-              activeIndex={activeSentence} view={transcriptView} onPlaySentence={index => playerRef.current?.playFrom(index)}
+              activeIndex={activeSentence} view={transcriptView} follow={follow}
+              onPlaySentence={index => playerRef.current?.playFrom(index)}
               onLookup={chooseWord} onDismissLookup={() => setLookup(null)} />
             : <p className="t-footnote text-white/45">{practice.transcriptClosed}</p>}
         </div>

@@ -1,6 +1,6 @@
 'use client';
 
-import { Fragment, useMemo, useRef, type KeyboardEvent, type MouseEvent } from 'react';
+import { Fragment, useEffect, useMemo, useRef, type KeyboardEvent, type MouseEvent } from 'react';
 import { lookupWordTokens, normalizeLookupWord } from '@/lib/ielts/word-lookup';
 import type { ListeningAnswer, ListeningCast, ListeningUtterance } from '@/lib/ielts-listening/types';
 import styles from './ListeningTranscript.module.css';
@@ -22,6 +22,8 @@ interface Props {
   wrongNumbers: number[];
   activeIndex: number | null;
   view?: 'lines' | 'full';
+  /** 播放时把当前句滚到视野里；用户关掉后不再抢滚动。 */
+  follow?: boolean;
   onPlaySentence(index: number): void;
   onLookup(anchor: HTMLElement, word: string, sentenceIndex: number): void;
   onDismissLookup(): void;
@@ -30,9 +32,10 @@ interface Props {
 const SPEAKER_TONES = ['text-sky-200', 'text-amber-200', 'text-violet-200', 'text-emerald-200', 'text-rose-200'];
 
 export default function ListeningTranscript({
-  transcript, cast, answers, locale, scope, graded, wrongNumbers, activeIndex, view = 'lines', onPlaySentence, onLookup, onDismissLookup,
+  transcript, cast, answers, locale, scope, graded, wrongNumbers, activeIndex, view = 'lines', follow = true, onPlaySentence, onLookup, onDismissLookup,
 }: Props) {
   const copy = listeningText[locale];
+  const bodyRef = useRef<HTMLDivElement>(null);
   const pointerStart = useRef<{ x: number; y: number; element: HTMLElement } | null>(null);
   const speakerIndex = useMemo(() => new Map(cast.map((member, index) => [member.id, index])), [cast]);
   const speakerLabel = useMemo(() => new Map(cast.map(member => [member.id, member.label])), [cast]);
@@ -46,6 +49,25 @@ export default function ListeningTranscript({
     }
     return map;
   }, [answers, scope]);
+
+  /* 跟随播放：只在这一整块原文已经进入视口时才滚。
+   * 用户在题目区作答、原文只是展开着时，滚动页面会把他从题目上拽走——
+   * 那是最糟的一种「贴心」。block:'nearest' 让已经在视野里的句子原地不动，
+   * 只有真正滑出去才补一次最小滚动。 */
+  useEffect(() => {
+    if (!follow || activeIndex == null) return;
+    const body = bodyRef.current;
+    if (!body) return;
+    const box = body.getBoundingClientRect();
+    if (box.bottom < 120 || box.top > window.innerHeight - 80) return;
+    const line = body.querySelector<HTMLElement>(`[data-sentence="${activeIndex + 1}"]`);
+    if (!line) return;
+    const rect = line.getBoundingClientRect();
+    const topGuard = 96;
+    const bottomGuard = window.innerHeight - 132;
+    if (rect.top >= topGuard && rect.bottom <= bottomGuard) return;
+    line.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, [activeIndex, follow, view]);
 
   function chooseWord(anchor: HTMLElement, word: string, sentenceIndex: number) {
     onLookup(anchor, normalizeLookupWord(word), sentenceIndex);
@@ -87,7 +109,7 @@ export default function ListeningTranscript({
     });
   }
 
-  if (view === 'full') return <p lang="en" className="text-[15px] leading-8 text-white/85">
+  if (view === 'full') return <div ref={bodyRef}><p lang="en" className="text-[15px] leading-8 text-white/85">
     {transcript.map((utterance, index) => {
       const startsTurn = index === 0 || transcript[index - 1].speaker !== utterance.speaker;
       const tone = SPEAKER_TONES[(speakerIndex.get(utterance.speaker) ?? 0) % SPEAKER_TONES.length];
@@ -101,14 +123,15 @@ export default function ListeningTranscript({
         </span>{' '}
       </Fragment>;
     })}
-  </p>;
+  </p></div>;
 
-  return <ol className="space-y-1">
+  return <div ref={bodyRef}><ol className="space-y-1">
     {transcript.map((utterance, sentenceIndex) => {
       const badges = badgesAt.get(sentenceIndex) ?? [];
       const active = activeIndex === sentenceIndex;
       const tone = SPEAKER_TONES[(speakerIndex.get(utterance.speaker) ?? 0) % SPEAKER_TONES.length];
       return <li key={sentenceIndex} id={`sentence-${sentenceIndex + 1}`} data-sentence={sentenceIndex + 1}
+        aria-current={active ? 'true' : undefined}
         className={`scroll-mt-28 rounded-xl border-l-2 px-2 py-2 transition-colors sm:px-3 ${active ? 'border-violet-300/70 bg-violet-400/10' : 'border-transparent'}`}>
         <div className="flex items-start gap-2">
           <button type="button" onClick={() => onPlaySentence(sentenceIndex)} aria-label={`${copy.practice.replay} · ${copy.practice.sentenceNo(sentenceIndex + 1)}`}
@@ -130,5 +153,5 @@ export default function ListeningTranscript({
         </div>
       </li>;
     })}
-  </ol>;
+  </ol></div>;
 }

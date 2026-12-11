@@ -77,6 +77,7 @@ export default function ListeningPlayer({ audio, sentences, locale, startIndex, 
   const sectionRef = useRef<HTMLElement>(null);
   const [inView, setInView] = useState(true);
   const [started, setStarted] = useState(false);
+  const [announce, setAnnounce] = useState('');
   const [portalHost, setPortalHost] = useState<HTMLElement | null>(null);
 
   /** 当前句既给上层（原文高亮、生词出处），也给迷你条自己用；
@@ -213,7 +214,33 @@ export default function ListeningPlayer({ audio, sentences, locale, startIndex, 
   const mini = started && !inView && Boolean(portalHost);
   const timeText = audio ? `${formatSeconds(position)} / ${formatSeconds(total)}` : '';
   const currentLine = active != null ? sentences[active]?.text ?? '' : '';
-  const backToPlayer = () => sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  /* 左右滑切句：和视频/音乐 App 一个手势方向——左滑下一句、右滑上一句。
+   * 滑完 400ms 内屏蔽点击，否则抬手那一下顺带触发「回到播放器」。 */
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const swipedAt = useRef(0);
+  const backToPlayer = () => {
+    if (Date.now() - swipedAt.current < 400) return;
+    sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+  const onMiniTouchStart = (event: React.TouchEvent) => {
+    const touch = event.touches[0];
+    if (touch) touchStart.current = { x: touch.clientX, y: touch.clientY };
+  };
+  const onMiniTouchEnd = (event: React.TouchEvent) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    const touch = event.changedTouches[0];
+    if (!start || !touch) return;
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+    const base = active ?? startIndex;
+    const next = Math.max(0, Math.min(sentences.length - 1, base + (dx < 0 ? 1 : -1)));
+    if (next === base) return;
+    swipedAt.current = Date.now();
+    playFrom(next);
+    setAnnounce(copy.sentenceNo(next + 1));
+  };
 
   /* 迷你条浮在底栏之上，回顶钮原来正好占着这一条（bottom 68px），
    * 得让它再往上挪一格，否则两颗圆钮叠在一起。 */
@@ -309,6 +336,7 @@ export default function ListeningPlayer({ audio, sentences, locale, startIndex, 
      * 点条身回到完整播放器；桌面上不渲染（md:hidden），免得和固定头尾撞。 */}
     {mini && portalHost ? createPortal(
       <div data-mini-player role="group" aria-label={copy.miniPlayer}
+        onTouchStart={onMiniTouchStart} onTouchEnd={onMiniTouchEnd}
         className="fixed inset-x-2 z-[45] md:hidden" style={{ bottom: 'calc(env(safe-area-inset-bottom) + 3.95rem)' }}>
         <div className="overflow-hidden rounded-2xl border border-white/12 bg-[#141017] shadow-[0_14px_32px_-16px_rgba(0,0,0,0.95)]">
           <div className="h-0.5 bg-white/10">
@@ -329,6 +357,7 @@ export default function ListeningPlayer({ audio, sentences, locale, startIndex, 
             </button>
           </div>
         </div>
+        <p aria-live="polite" className="sr-only">{announce}</p>
       </div>, portalHost) : null}
   </section>;
 }
