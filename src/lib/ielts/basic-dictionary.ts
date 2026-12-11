@@ -76,6 +76,12 @@ export function lookupBasicDictionary(word: string): WordMeaning | null {
   return index.get(normalized) ?? null;
 }
 
+export function basicDictionarySenses(word: string): string[] {
+  const entry = lookupBasicDictionary(word);
+  if (!entry) return [];
+  return [entry.meaningZh, entry.meaningZh2].filter((sense): sense is string => Boolean(sense));
+}
+
 export function basicDictionarySize(): number {
   return rows.length;
 }

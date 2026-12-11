@@ -40,6 +40,12 @@ describe('辩论查词上下文', () => {
   it('词不在原文时返回 null', () => {
     expect(sentenceContainingWord('A short sentence.', 'missing')).toBeNull();
   });
+
+  it('同词多次出现时按 occurrence 取对应那一句', () => {
+    const text = 'First force matters. Second force matters more.';
+    expect(sentenceContainingWord(text, 'force', 0)).toBe('First force matters.');
+    expect(sentenceContainingWord(text, 'force', 1)).toBe('Second force matters more.');
+  });
 });
 
 describe('辩论查词服务', () => {
@@ -78,7 +84,53 @@ describe('辩论查词服务', () => {
     mock.meaning.mockRejectedValue(new WordLookupError('timeout'));
     const result = await lookupDebateWord({ slug: '2014-civil-violence', segmentIndex: 0, word: 'swapping' });
     expect(result).toMatchObject({ source: 'dictionary', entry: { word: 'swapping', lemma: 'swap' } });
+    expect(result.entry.contextZh).toBeUndefined();
     expect(mock.receipt).toHaveBeenCalledWith(expect.objectContaining({ source: 'dictionary', debateSlug: '2014-civil-violence' }));
+    expect(mock.receipt.mock.calls.at(-1)?.[0]).not.toHaveProperty('contextZh');
+  });
+
+  it('无模型时用逐词对齐补当前句语境义，基础词典常用义保留', async () => {
+    mock.meaning.mockRejectedValue(new WordLookupError('config_required'));
+    const result = await lookupDebateWord({
+      slug: '2014-civil-violence', segmentIndex: 0, word: 'force', wordIndex: 146,
+    });
+    expect(result.source).toBe('dictionary');
+    expect(result.entry).toMatchObject({ word: 'force', contextZh: '暴力' });
+    expect(result.entry.contextZh).not.toBe(result.entry.meaningZh);
+    expect(mock.receipt).toHaveBeenCalledWith(expect.objectContaining({ sentence: expect.stringContaining('state force') }));
+    expect(mock.receipt.mock.calls.at(-1)?.[0]).not.toHaveProperty('contextZh');
+  });
+
+  it('对齐义项与基础词典完全不重合时，不把错链包装成语境义', async () => {
+    mock.meaning.mockRejectedValue(new WordLookupError('config_required'));
+    const result = await lookupDebateWord({
+      slug: '2014-civil-violence', segmentIndex: 0, word: 'motion', wordIndex: 168,
+    });
+    expect(result.source).toBe('dictionary');
+    expect(result.entry.contextZh).toBeUndefined();
+  });
+
+  it('“说真的”“一个多元”这类整句碎片不算语境义', async () => {
+    mock.meaning.mockRejectedValue(new WordLookupError('config_required'));
+    const result = await lookupDebateWord({
+      slug: '2014-xiao-first', segmentIndex: 1, word: 'honest', wordIndex: 88,
+    });
+    expect(result.source).toBe('dictionary');
+    expect(result.entry.contextZh).toBeUndefined();
+  });
+
+  it('同段重复词没有词下标时不给语境义，避免串到另一句', async () => {
+    mock.meaning.mockRejectedValue(new WordLookupError('config_required'));
+    const result = await lookupDebateWord({ slug: '2014-civil-violence', segmentIndex: 0, word: 'force' });
+    expect(result.source).toBe('dictionary');
+    expect(result.entry.contextZh).toBeUndefined();
+  });
+
+  it('词下标指向的词不一致时返回 invalid', async () => {
+    await expect(lookupDebateWord({
+      slug: '2014-civil-violence', segmentIndex: 0, word: 'force', wordIndex: 20,
+    })).rejects.toMatchObject({ code: 'invalid' });
+    expect(mock.meaning).not.toHaveBeenCalled();
   });
 
   it('凭据签发失败时仍返回释义，只是不可收藏', async () => {

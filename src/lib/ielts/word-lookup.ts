@@ -45,6 +45,11 @@ export const WordMeaningSchema = z.object({
   phoneticUs: optionalPhonetic,
   meaningZh: z.string().trim().min(1).max(400).regex(/[\p{Script=Han}]/u),
   meaningZh2: optionalChinese,
+  /**
+   * 站内逐词对齐给出的当前句语境义。只有辩论文稿能稳定提供；
+   * 基础词典命中时作为附加行展示，不覆盖常用义。
+   */
+  contextZh: optionalChinese,
   definitionEn: optionalEnglish,
   usageZh: z.string().trim().max(800).default(''),
 }).strict();

@@ -31,7 +31,7 @@ interface Props {
   paragraphIndex: number;
   selection: AlignedSelection | null;
   onSelect: (selection: AlignedSelection | null) => void;
-  onWordLookup?: (word: string, anchor: HTMLElement) => void;
+  onWordLookup?: (word: string, anchor: HTMLElement, index: number) => void;
   onNoAlignment?: (word: string) => void;
   className?: string;
   lang: string;
@@ -79,7 +79,7 @@ export default function AlignedText({
     const action = resolveAlignedWordAction(targets, canLookup, same);
     if (action.kind === 'lookup') {
       // 英文词没有已建立的词级对应时，单击直接查词，避免出现“点了没反应”。
-      onWordLookup?.(token, anchor);
+      onWordLookup?.(token, anchor, index);
       onSelect(null);
       return;
     }
@@ -173,7 +173,7 @@ export default function AlignedText({
           onDoubleClick={event => {
             if (side !== 'en' || !onWordLookup || !targets.length) return;
             event.preventDefault();
-            onWordLookup(token, event.currentTarget);
+            onWordLookup(token, event.currentTarget, index);
           }}
           onKeyDown={event => handleKeyDown(event, index, token)}
         >

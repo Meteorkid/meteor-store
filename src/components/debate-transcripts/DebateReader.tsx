@@ -65,8 +65,12 @@ export default function DebateReader({ locale, slug, segments, videoUrl, showTim
     noticeTimer.current = setTimeout(() => setNotice(null), 2200);
   }
 
-  function chooseWord(anchor: HTMLElement, word: string, segmentIndex: number) {
-    setLookup({ target: { kind: 'debate', slug, segmentIndex }, word: normalizeLookupWord(word), anchor });
+  function chooseWord(anchor: HTMLElement, word: string, segmentIndex: number, wordIndex: number) {
+    setLookup({
+      target: { kind: 'debate', slug, segmentIndex, wordIndex },
+      word: normalizeLookupWord(word),
+      anchor,
+    });
   }
 
   const sideClass = (side: 'zh' | 'en', isPrimary: boolean) => {
@@ -122,7 +126,7 @@ export default function DebateReader({ locale, slug, segments, videoUrl, showTim
                         paragraphIndex={index}
                         selection={mode === 'bilingual' ? selection : null}
                         onSelect={setSelection}
-                        onWordLookup={primary === 'en' ? (word, anchor) => chooseWord(anchor, word, index) : undefined}
+                        onWordLookup={primary === 'en' ? (word, anchor, wordIndex) => chooseWord(anchor, word, index, wordIndex) : undefined}
                         onNoAlignment={showNoAlignment}
                         lang={primary === 'zh' ? 'zh-Hans' : 'en'}
                       />
@@ -142,7 +146,7 @@ export default function DebateReader({ locale, slug, segments, videoUrl, showTim
                         paragraphIndex={index}
                         selection={mode === 'bilingual' ? selection : null}
                         onSelect={setSelection}
-                        onWordLookup={secondary === 'en' ? (word, anchor) => chooseWord(anchor, word, index) : undefined}
+                        onWordLookup={secondary === 'en' ? (word, anchor, wordIndex) => chooseWord(anchor, word, index, wordIndex) : undefined}
                         onNoAlignment={showNoAlignment}
                         lang={secondary === 'zh' ? 'zh-Hans' : 'en'}
                       />

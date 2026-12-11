@@ -13,7 +13,7 @@ import styles from './IeltsWordLookupPanel.module.css';
 export type IeltsLookupTarget =
   | { kind: 'writing'; slug: string; segmentIndex: number; side: 'low' | 'high' }
   | { kind: 'listening'; slug: string; sentenceIndex: number }
-  | { kind: 'debate'; slug: string; segmentIndex: number };
+  | { kind: 'debate'; slug: string; segmentIndex: number; wordIndex?: number };
 
 interface Props {
   target: IeltsLookupTarget;
@@ -32,11 +32,14 @@ const copy = {
   zh: {
     title: '词语释义', close: '关闭词语释义', loading: '正在查询当前句中的意思…', retry: '重试 / Retry',
     pronunciation: '发音', uk: '英', us: '美', lemma: '原形', partOfSpeech: '词性',
-    meaning: '语境义', definition: '英文释义', usage: '用法',
-    lesson: '本文词汇', dictionary: '基础词典', ai: 'AI 语境释义', speak: '朗读 / Listen', settings: '模型设置',
+    meaning: '语境义', context: '当前句语境义', basicSense: '基础词典常用义',
+    definition: '英文释义', usage: '用法',
+    lesson: '本文词汇', dictionary: '基础词典', dictionaryContext: '基础词典 + 本站语境',
+    ai: 'AI 语境释义', speak: '朗读 / Listen', settings: '模型设置',
     openSettings: '配置自己的模型', fixSettings: '检查模型设置', completeWithKey: '配置自己的 API Key，补全音标和英文释义',
     contextWithKey: '这是基础词典的常用义；配置自己的模型，可查看这个词在当前句中的语境义。',
     contextUnavailable: '当前模型未返回结果，这是基础词典的常用义；检查模型设置后可查看当前句中的语境义。',
+    contextFromAlignment: '当前句语境义来自本站逐词对齐；配置自己的模型可获得 AI 语境释义和第二层义项。',
     incomplete: '模型未返回完整信息，打开模型设置',
     errors: {
       invalid: '这个词暂时无法查询，请重新点选正文中的英文词。',
@@ -57,11 +60,14 @@ const copy = {
   en: {
     title: 'Word meaning', close: 'Close word meaning', loading: 'Looking up the meaning in this sentence…', retry: 'Retry',
     pronunciation: 'Pronunciation', uk: 'UK', us: 'US', lemma: 'Base form',
-    partOfSpeech: 'Part of speech', meaning: 'Contextual meanings', definition: 'English definition', usage: 'Usage',
-    lesson: 'Lesson vocabulary', dictionary: 'Basic dictionary', ai: 'AI contextual meaning', speak: 'Read aloud', settings: 'Model settings',
+    partOfSpeech: 'Part of speech', meaning: 'Contextual meanings', context: 'Meaning in this sentence', basicSense: 'General dictionary sense',
+    definition: 'English definition', usage: 'Usage',
+    lesson: 'Lesson vocabulary', dictionary: 'Basic dictionary', dictionaryContext: 'Dictionary + site context',
+    ai: 'AI contextual meaning', speak: 'Read aloud', settings: 'Model settings',
     openSettings: 'Set up your own model', fixSettings: 'Check model settings', completeWithKey: 'Add your own API key to complete phonetics and the English definition',
     contextWithKey: 'This is a general dictionary sense. Add your own model to see what it means in this sentence.',
     contextUnavailable: 'The model returned no result. This is a general dictionary sense; check model settings for the meaning in this sentence.',
+    contextFromAlignment: 'The meaning in this sentence comes from this site’s word alignment. Add your own model for an AI contextual meaning and a second sense.',
     incomplete: 'The model returned incomplete details. Open model settings.',
     errors: {
       invalid: 'This word cannot be looked up. Select an English word in the text again.',
@@ -123,7 +129,7 @@ export default function IeltsWordLookupPanel({ target, word, locale, anchor, onC
       ? { slug: target.slug, segmentIndex: target.segmentIndex, side: target.side, word }
       : target.kind === 'listening'
         ? { slug: target.slug, sentenceIndex: target.sentenceIndex, word }
-        : { slug: target.slug, segmentIndex: target.segmentIndex, word }),
+        : { slug: target.slug, segmentIndex: target.segmentIndex, ...(target.wordIndex != null ? { wordIndex: target.wordIndex } : {}), word }),
     ...(aiConfig ? { ai: aiConfig } : {}),
   });
   const returnTo = target.kind === 'writing'
@@ -135,7 +141,7 @@ export default function IeltsWordLookupPanel({ target, word, locale, anchor, onC
     ? `writing/${target.slug}/${target.segmentIndex}/${target.side}/${word}`
     : target.kind === 'listening'
       ? `listening/${target.slug}/${target.sentenceIndex}/${word}`
-      : `debate/${target.slug}/${target.segmentIndex}/${word}`;
+      : `debate/${target.slug}/${target.segmentIndex}/${target.wordIndex ?? ''}/${word}`;
   const state = lookup?.key === requestKey ? lookup : null;
   const result = state?.status === 'success' ? state.result : null;
 
@@ -350,7 +356,9 @@ export default function IeltsWordLookupPanel({ target, word, locale, anchor, onC
         </div>
       </div>}
       {result && <>
-        <span className={styles.source}>{text[result.source]}</span>
+        <span className={styles.source}>
+          {result.entry.contextZh && result.source === 'dictionary' ? text.dictionaryContext : text[result.source]}
+        </span>
         <dl className={styles.meaning}>
           {(result.entry.phoneticUk || result.entry.phoneticUs) && <div>
             <dt>{text.pronunciation}</dt>
@@ -361,7 +369,21 @@ export default function IeltsWordLookupPanel({ target, word, locale, anchor, onC
           </div>}
           {result.entry.lemma.toLowerCase() !== word.toLowerCase() && <div><dt>{text.lemma}</dt><dd lang="en">{result.entry.lemma}</dd></div>}
           <div><dt>{text.partOfSpeech}</dt><dd>{result.entry.partOfSpeech}</dd></div>
-          <div>
+          {result.entry.contextZh ? <>
+            <div>
+              <dt>{text.context}</dt>
+              <dd lang="zh">{result.entry.contextZh}</dd>
+            </div>
+            {result.entry.contextZh !== result.entry.meaningZh && <div>
+              <dt>{text.basicSense}</dt>
+              <dd lang="zh">
+                <ol className={styles.senses}>
+                  <li>{result.entry.meaningZh}</li>
+                  {result.entry.meaningZh2 && result.entry.meaningZh2 !== result.entry.meaningZh && <li>{result.entry.meaningZh2}</li>}
+                </ol>
+              </dd>
+            </div>}
+          </> : <div>
             <dt>{text.meaning}</dt>
             <dd lang="zh">
               <ol className={styles.senses}>
@@ -369,7 +391,7 @@ export default function IeltsWordLookupPanel({ target, word, locale, anchor, onC
                 {result.entry.meaningZh2 && result.entry.meaningZh2 !== result.entry.meaningZh && <li>{result.entry.meaningZh2}</li>}
               </ol>
             </dd>
-          </div>
+          </div>}
           {result.entry.definitionEn && <div><dt>{text.definition}</dt><dd lang="en">{result.entry.definitionEn}</dd></div>}
           {result.entry.usageZh && <div><dt>{text.usage}</dt><dd lang="zh">{result.entry.usageZh}</dd></div>}
         </dl>
@@ -378,7 +400,9 @@ export default function IeltsWordLookupPanel({ target, word, locale, anchor, onC
         </button>}
         <VocabularySaveAction saveToken={result.saveToken} sourceKey={result.sourceKey} returnTo={returnTo} locale={locale} bilingual={locale === 'zh'} />
         {result.source === 'dictionary' && <button type="button" className={styles.configHint} onClick={() => setSettingsOpen(true)}>
-          {aiConfig ? text.contextUnavailable : text.contextWithKey}
+          {result.entry.contextZh
+            ? text.contextFromAlignment
+            : aiConfig ? text.contextUnavailable : text.contextWithKey}
         </button>}
       </>}
     </div>

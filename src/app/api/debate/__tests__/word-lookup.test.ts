@@ -46,6 +46,12 @@ describe('/api/debate/word-lookup', () => {
     expect(mock.limit).toHaveBeenCalledWith('debate-word:test-ip', 30, 60_000, { fallback: 'memory', failClosed: true });
   });
 
+  it('接受英文词下标并原样交给服务', async () => {
+    const payload = { ...input, wordIndex: 146 };
+    await POST(request(payload));
+    expect(mock.lookup).toHaveBeenCalledWith(payload);
+  });
+
   it('把用户模型配置原样交给服务，路由层不读取站点密钥', async () => {
     const ai = { provider: 'deepseek', model: 'deepseek-flash', apiKey: 'sk-user-owned-key' };
     await POST(request({ ...input, ai }));
@@ -74,6 +80,9 @@ describe('/api/debate/word-lookup', () => {
     { ...input, segmentIndex: 40 },
     { ...input, segmentIndex: -1 },
     { ...input, segmentIndex: 1.5 },
+    { ...input, wordIndex: -1 },
+    { ...input, wordIndex: 5001 },
+    { ...input, wordIndex: '146' },
     { ...input, word: 'two words' },
     { ...input, word: '2020' },
     { ...input, slug: '../private' },

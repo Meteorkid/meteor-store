@@ -4,9 +4,11 @@ import {
   normalizeLookupWord, sentenceContainsWord, type WordLookupResult,
 } from '@/lib/ielts/word-lookup';
 import { WordLookupError, requestMeaningCached, shouldFallbackToBasicDictionary } from '@/lib/ielts/word-lookup-service';
+import { loadDebateAlignment } from '@/data/debate-alignments';
 import { getDebateTranscript } from './catalog';
 import type { DebateTranscript } from './types';
 import { DebateWordLookupRequestSchema } from './word-lookup';
+import { alignedContextForWord, dictionarySupportsContext, wordOccurrence } from './word-context';
 
 const WORD_PATTERN = /\p{Script=Latin}+(?:['’‐‑-]\p{Script=Latin}+)*/gu;
 const MAX_CONTEXT = 600;
@@ -17,12 +19,17 @@ const MAX_CONTEXT = 600;
  * 辩论段落比雅思单句长得多，不能整段塞进收藏快照；先按句末标点找一个
  * 完整句，找不到或过长时，再取目标词左右各 220 字的窗口，保证词仍在句中。
  */
-export function sentenceContainingWord(text: string, word: string): string | null {
+export function sentenceContainingWord(text: string, word: string, occurrence = 0): string | null {
   const normalized = normalizeLookupWord(word);
   let start = -1;
   let end = -1;
+  let seen = 0;
   for (const match of text.matchAll(WORD_PATTERN)) {
     if (normalizeLookupWord(match[0]) !== normalized) continue;
+    if (seen < occurrence) {
+      seen += 1;
+      continue;
+    }
     start = match.index!;
     end = start + match[0].length;
     break;
@@ -64,8 +71,18 @@ export async function lookupDebateWord(input: unknown): Promise<WordLookupResult
   if (!entry) throw new WordLookupError('not_found');
   const segment = entry.segments[request.segmentIndex];
   if (!segment || !sentenceContainsWord(segment.en, request.word)) throw new WordLookupError('invalid');
-  const sentence = sentenceContainingWord(segment.en, request.word);
+
+  const alignment = await loadDebateAlignment(entry.slug);
+  const paragraph = alignment?.p[request.segmentIndex] ?? null;
+  if (paragraph && request.wordIndex != null
+    && normalizeLookupWord(paragraph.e[request.wordIndex] ?? '') !== normalizeLookupWord(request.word)) {
+    throw new WordLookupError('invalid');
+  }
+  const occurrence = wordOccurrence(paragraph, request.word, request.wordIndex);
+  const sentence = sentenceContainingWord(segment.en, request.word, occurrence);
   if (!sentence) throw new WordLookupError('invalid');
+  const aligned = alignedContextForWord(paragraph, request.word, request.wordIndex);
+  const context = aligned && dictionarySupportsContext(request.word, aligned.text) ? aligned : null;
 
   let result: WordLookupResult;
   try {
@@ -75,10 +92,14 @@ export async function lookupDebateWord(input: unknown): Promise<WordLookupResult
   } catch (error) {
     const basic = shouldFallbackToBasicDictionary(error) ? lookupBasicDictionary(request.word) : null;
     if (!basic) throw error;
-    result = { entry: basic, source: 'dictionary' };
+    // 无 Key 时把逐词对齐里的当前句语境义一起返回；没有可靠链接就不加这一行。
+    result = { entry: context ? { ...basic, contextZh: context.text } : basic, source: 'dictionary' };
   }
+  // 收藏快照协议目前没有语境义字段；先剥掉，避免 strict 校验把整张凭据作废。
+  const snapshotEntry = { ...result.entry };
+  delete snapshotEntry.contextZh;
   const signed = issueVocabularyReceipt({
-    ...result.entry, source: result.source,
+    ...snapshotEntry, source: result.source,
     sentence,
     sentenceZh: segment.zh,
     titleZh: entry.title.zh,
