@@ -483,20 +483,19 @@ describe('verified admissions content', () => {
   });
 
   it('keeps five Hong Kong research masters on official admission pages', () => {
-    const keys = [
-      'p_hong_kong_10rtpnz',
-      'p_hong_kong_1oujxs1',
-      'p_hong_kong_hz1ie7',
-      'p_hong_kong_1fs3quh',
-      'p_hong_kong_1in336',
-    ];
-    for (const key of keys) {
+    const sources: Record<string, string> = {
+      p_hong_kong_10rtpnz: 'https://www.cse.cuhk.edu.hk/admission/mphil-phd/regular-admission/',
+      p_hong_kong_1oujxs1: 'https://gradsch.hku.hk/prospective_students/application/admission_requirement',
+      p_hong_kong_hz1ie7: 'https://gs.hkbu.edu.hk/sc/admission/research-postgraduate-programmes/application/admission-requirements',
+      p_hong_kong_1fs3quh: 'https://www.polyu.edu.hk/study/pg/research-postgraduate/2023/admission-requirements-rpg',
+      p_hong_kong_1in336: 'https://prog-crs.hkust.edu.hk/pgprog/2027-28/mphil-phd-cse',
+    };
+    for (const [key, sourceUrl] of Object.entries(sources)) {
       const programme = verifiedAdmissionsProgrammes.find(item => item.key === key)!;
       expect(programme.kind).toBe('masters');
       expect(programme.studyType).toBe('research');
       expect(programme.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(4);
-      expect(programme.requirements.sourceUrl).not.toContain('/fees');
-      expect(programme.requirements.sourceUrl?.startsWith('https://')).toBe(true);
+      expect(programme.requirements.sourceUrl).toBe(sourceUrl);
     }
   });
 

@@ -499,7 +499,7 @@ export const expandedAdmissionsProgrammes: AdmissionsProgramme[] = [
         '申请前建议联系潜在导师；院系可能安排面试',
         '2027/28 有 stipend 全日制 HK$49,500/年；无 stipend 全日制 HK$99,000/年；兼读制 HK$49,500/年。接受 offer 需缴 HK$15,000 注册费（可抵学费），申请费 HK$600',
       ],
-      sourceUrl: 'https://www.polyu.edu.hk/study/pg/research-postgraduate/tuition-fee-and-registration-fee-rpg',
+      sourceUrl: 'https://www.polyu.edu.hk/study/pg/research-postgraduate/2023/admission-requirements-rpg',
       sourceNote: '2026-12-11 核对 PolyU RPG Admission Requirements 页：MPhil 需认可大学学士且至少二等荣誉；英语 IELTS 6.5 / TOEFL 80；研究计划、推荐信与面试按院系要求。',
       verifiedOn: '2026-12-11',
       isDemo: false,
