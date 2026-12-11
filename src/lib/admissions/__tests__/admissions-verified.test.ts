@@ -518,6 +518,30 @@ describe('verified admissions content', () => {
     }
   });
 
+  it('keeps G5, NTU and Australia P1 checklists on official requirement pages', () => {
+    const sources: Record<string, string> = {
+      p_uk_14qi6ab: 'https://www.postgraduate.study.cam.ac.uk/courses/directory/cscsmpacs/requirements',
+      p_uk_1pnslay: 'https://www.ox.ac.uk/admissions/graduate/courses/msc-advanced-computer-science',
+      p_uk_1y9uug1: 'https://www.imperial.ac.uk/study/courses/postgraduate-taught/artificial-intelligence-machine-learning/',
+      p_singapore_v1zq3z: 'https://www.ntu.edu.sg/computing/admissions/graduate-programmes/detail/master-of-science-in-artificial-intelligence',
+      p_australia_1ajqj79: 'https://handbook.unimelb.edu.au/2027/courses/mc-cs/entry-participation-requirements',
+      p_australia_1ikf1l5: 'https://study.uq.edu.au/study-options/programs/master-computer-science-5522',
+    };
+    for (const [key, sourceUrl] of Object.entries(sources)) {
+      const programme = verifiedAdmissionsProgrammes.find(item => item.key === key)!;
+      expect(programme.requirements.sourceUrl).toBe(sourceUrl);
+      expect(programme.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(4);
+      expect(programme.requirements.verifiedOn).toBe('2026-12-11');
+    }
+    const cambridge = verifiedAdmissionsProgrammes.find(item => item.key === 'p_uk_14qi6ab')!;
+    expect((cambridge.requirements.manualHardRequirements ?? []).join(' ')).toContain('一等荣誉');
+    expect((cambridge.requirements.manualHardRequirements ?? []).join(' ')).not.toContain('研究型');
+    const imperial = verifiedAdmissionsProgrammes.find(item => item.key === 'p_uk_1y9uug1')!;
+    expect((imperial.requirements.manualHardRequirements ?? []).join(' ')).toContain('TOEFL 92');
+    const melbourne = verifiedAdmissionsProgrammes.find(item => item.key === 'p_australia_1ajqj79')!;
+    expect((melbourne.requirements.manualHardRequirements ?? []).join(' ')).toContain('TOEFL 81');
+  });
+
   it('keeps fee-prone records pointing at official requirement pages', () => {
     const sources: Record<string, string> = {
       p_hong_kong_1vlrjxv: 'https://mimt.hkust.edu.hk/admission/admission-requirements',
