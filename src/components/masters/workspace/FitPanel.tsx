@@ -92,7 +92,7 @@ function statusTone(status: FitStatus) {
   return status === 'meets' ? 'emerald' : status === 'gap' ? 'amber' : 'neutral';
 }
 
-function CheckRow({ check, copy }: { check: FitResult['checks'][number]; copy: WorkspaceCopy }) {
+function CheckRow({ check, copy, locale }: { check: FitResult['checks'][number]; copy: WorkspaceCopy; locale: 'zh' | 'en' }) {
   const tone = statusTone(check.status);
   const note = check.note ? copy.fit.notes[check.note as keyof typeof copy.fit.notes] : '';
   return <li className="border-t border-white/5 py-2.5 first:border-0">
@@ -102,7 +102,9 @@ function CheckRow({ check, copy }: { check: FitResult['checks'][number]; copy: W
     </div>
     <div className="mt-1 grid gap-1 t-footnote leading-5 text-white/50 sm:grid-cols-2">
       {check.actual && <p><span className="text-white/35">{copy.fit.actual}: </span>{check.actual}</p>}
-      {check.required && <p><span className="text-white/35">{copy.fit.required}: </span>{check.required}</p>}
+      {check.required && (locale === 'zh'
+        ? <p><span className="text-white/35">{copy.fit.required}: </span>{check.required}</p>
+        : <p className="text-violet-200/65">{copy.fit.requirementInChinese}</p>)}
     </div>
     {note && <p className="mt-1 t-footnote text-amber-100/75">{note}</p>}
   </li>;
@@ -153,7 +155,7 @@ function FitCard({ programme, fit, copy, locale, now }: {
             <span>{copy.fit.fitTitle}</span>
             <span className="text-white/35">{fit.knownMeets}/{fit.knownTotal} · {unknownChecks} {copy.fit.status.unknown}</span>
           </summary>
-          <ul>{fit.checks.map(check => <CheckRow key={`${programme.key}:${check.key}`} check={check} copy={copy} />)}</ul>
+          <ul>{fit.checks.map(check => <CheckRow key={`${programme.key}:${check.key}`} check={check} copy={copy} locale={locale} />)}</ul>
         </details>
         {fit.status === 'meets' && unknownChecks > 0 && <p className="mt-2 t-footnote text-amber-100/75">{copy.fit.manualPending.replace('{count}', String(unknownChecks))}</p>}
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-white/5 pt-3">

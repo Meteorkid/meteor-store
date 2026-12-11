@@ -15,6 +15,11 @@ vi.mock('next-intl', () => ({ useLocale: () => 'zh' }));
 vi.mock('@/components/AuthProvider', () => ({ useAuth: () => ({ user: null, loading: false }) }));
 
 describe('申请日历展示', () => {
+  it('英文工作台的要求降级文案不含中文，并指向官方原文', () => {
+    expect(workspaceText.en.fit.requirementInChinese).toContain('official requirement page');
+    expect(workspaceText.en.fit.requirementInChinese).not.toMatch(/[\u4e00-\u9fff]/);
+  });
+
   it('工作台截止标签按事件类型区分，不把奖学金轮写成普通截止', () => {
     expect(workspaceDeadlineKindLabel(workspaceText.zh, 'scholarship')).toBe('奖学金截止');
     expect(workspaceDeadlineKindLabel(workspaceText.zh, 'documents')).toBe('材料截止');

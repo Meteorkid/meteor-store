@@ -218,8 +218,8 @@ const coreAdmissionsProgrammes: AdmissionsProgramme[] = [
     studyType: 'taught',
     studyMode: '全日制',
     durationMonths: 24,
-    tuitionText: '',
-    currency: '',
+    tuitionText: 'HK$120,000/年（2027/28 非本地生）',
+    currency: 'HKD',
     requirements: {
       minimumGpa: null,
       gpaScale: null,

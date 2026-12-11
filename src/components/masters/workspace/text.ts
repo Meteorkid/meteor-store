@@ -105,6 +105,7 @@ export const workspaceText = {
       noShortlist: '先加入选校，才能逐项核对要求。',
       noRequirements: '这个项目还没有录入结构化的硬性要求。',
       requirementsSource: '要求来源',
+      requirementInChinese: '该要求的详细说明目前以中文维护，请以底部官方要求页的英文原文为准。',
       disclaimer: '这是硬性门槛核对，不是录取概率。达到最低要求不等于会被录取，未达到也不代表一定没有机会。',
       status: { meets: '已列硬条件符合', gap: '有差距', unknown: '待确认' },
       checks: {
@@ -318,6 +319,7 @@ export const workspaceText = {
       noShortlist: 'Add programmes to your shortlist before checking requirements.',
       noRequirements: 'No structured hard requirements have been entered for this programme.',
       requirementsSource: 'Requirement source',
+      requirementInChinese: 'Detailed requirement text is maintained in Chinese; use the official requirement page linked below for the English original.',
       disclaimer: 'This is a minimum-requirement check, not an admission probability. Meeting the minimum does not guarantee an offer; missing it does not always mean rejection.',
       status: { meets: 'Listed hard requirements met', gap: 'Below a requirement', unknown: 'Needs confirmation' },
       checks: {

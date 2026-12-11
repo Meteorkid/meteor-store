@@ -503,6 +503,8 @@ describe('verified admissions content', () => {
     }
     const umCs = verifiedAdmissionsProgrammes.find(item => item.key === 'p_macau_bajd9a')!;
     expect((umCs.requirements.manualHardRequirements ?? []).join(' ')).toContain('CET-6 430');
+    const cityuMacau = verifiedAdmissionsProgrammes.find(item => item.key === 'p_macau_1b4ur72')!;
+    expect(cityuMacau.tuitionText).toContain('120,000');
     const mustPhd = verifiedAdmissionsProgrammes.find(item => item.key === 'p_macau_147cg4j')!;
     expect(mustPhd.kind).toBe('phd');
     expect((mustPhd.requirements.manualHardRequirements ?? []).join(' ')).toContain('硕士学位');
