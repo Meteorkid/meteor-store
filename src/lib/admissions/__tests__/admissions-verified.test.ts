@@ -483,6 +483,31 @@ describe('verified admissions content', () => {
     ]));
   });
 
+  it('keeps Macau and Sydney P1 checklists and closes manual requirement coverage', () => {
+    const sources: Record<string, string> = {
+      p_macau_1b4ur72: 'https://fof.cityu.edu.mo/en/masterofscienceinfintech',
+      p_macau_bajd9a: 'https://grs.um.edu.mo/index.php/prospective-students/master-postgraduate-certificate-diploma-programmes/',
+      p_macau_1k1ysbd: 'https://grs.um.edu.mo/index.php/prospective-students/master-postgraduate-certificate-diploma-programmes/',
+      p_macau_nzoxpb: 'https://sgs.must.edu.mo/masters/faculty/view/388.html?locale=en_US',
+      p_macau_147cg4j: 'https://www.must.edu.mo/cn/sgs/admission/doctoral',
+      p_australia_dadzxc: 'https://www.sydney.edu.au/courses/courses/pc/master-of-computer-science.html?student=international',
+    };
+    for (const [key, sourceUrl] of Object.entries(sources)) {
+      const programme = verifiedAdmissionsProgrammes.find(item => item.key === key)!;
+      expect(programme.requirements.sourceUrl).toBe(sourceUrl);
+      expect(programme.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(3);
+      expect(programme.requirements.verifiedOn).toBe('2026-12-11');
+    }
+    for (const programme of verifiedAdmissionsProgrammes) {
+      expect(programme.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(1);
+    }
+    const umCs = verifiedAdmissionsProgrammes.find(item => item.key === 'p_macau_bajd9a')!;
+    expect((umCs.requirements.manualHardRequirements ?? []).join(' ')).toContain('CET-6 430');
+    const mustPhd = verifiedAdmissionsProgrammes.find(item => item.key === 'p_macau_147cg4j')!;
+    expect(mustPhd.kind).toBe('phd');
+    expect((mustPhd.requirements.manualHardRequirements ?? []).join(' ')).toContain('硕士学位');
+  });
+
   it('keeps five Hong Kong research masters on official admission pages', () => {
     const sources: Record<string, string> = {
       p_hong_kong_10rtpnz: 'https://www.cse.cuhk.edu.hk/admission/mphil-phd/regular-admission/',
