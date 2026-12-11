@@ -260,7 +260,7 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
 
   return (
     <div className={styles.reader} data-highlight-palette={palette}>
-      <div className={styles.toolbar}>
+      <div className={styles.toolbar} data-ielts-toolbar>
         <div className={styles.primaryControls}>
           <div role="group" aria-label={copy.readingMode} className={styles.modeGroup}>
             {(['segments', 'full'] as const).map(mode => <button key={mode} type="button" onClick={() => { setLookup(null); setView(mode); }} aria-pressed={view === mode} className={styles.modeButton}>
