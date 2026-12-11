@@ -308,9 +308,9 @@ export default function ListeningPlayer({ audio, sentences, locale, startIndex, 
      * 参考的是 AntennaPod / Apple Podcasts 那一套——条上只留暂停、当前句和时间，
      * 点条身回到完整播放器；桌面上不渲染（md:hidden），免得和固定头尾撞。 */}
     {mini && portalHost ? createPortal(
-      <div data-listening-mini role="group" aria-label={copy.miniPlayer}
-        className="fixed inset-x-2 z-[45] md:hidden" style={{ bottom: 'calc(env(safe-area-inset-bottom) + 3.75rem)' }}>
-        <div className="overflow-hidden rounded-2xl border border-white/12 bg-[#121016]/95 shadow-[0_14px_32px_-16px_rgba(0,0,0,0.95)]">
+      <div data-mini-player role="group" aria-label={copy.miniPlayer}
+        className="fixed inset-x-2 z-[45] md:hidden" style={{ bottom: 'calc(env(safe-area-inset-bottom) + 3.95rem)' }}>
+        <div className="overflow-hidden rounded-2xl border border-white/12 bg-[#141017] shadow-[0_14px_32px_-16px_rgba(0,0,0,0.95)]">
           <div className="h-0.5 bg-white/10">
             {audio ? <div className="h-full bg-[var(--site-accent)] transition-[width] duration-500" style={{ width: `${percent}%` }} /> : null}
           </div>
@@ -320,7 +320,7 @@ export default function ListeningPlayer({ audio, sentences, locale, startIndex, 
               {speaking ? <PauseIcon /> : <PlayIcon />}
             </button>
             <button type="button" onClick={backToPlayer} className="min-w-0 flex-1 text-left">
-              <p className="truncate text-[12.5px] leading-5 text-white/80">{speaking ? (currentLine || copy.playingNow) : copy.miniPaused}</p>
+              <p className="truncate text-[13px] leading-5 text-white/85">{speaking ? (currentLine || copy.playingNow) : copy.miniPaused}</p>
               {audio ? <p className="t-footnote tabular-nums text-white/45">{timeText}</p> : null}
             </button>
             <button type="button" onClick={backToPlayer} aria-label={copy.backToPlayer}
