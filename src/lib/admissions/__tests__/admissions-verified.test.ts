@@ -518,6 +518,28 @@ describe('verified admissions content', () => {
     }
   });
 
+  it('keeps six Hong Kong DS/BA/IT checklists on 2027 official pages', () => {
+    const sources: Record<string, string> = {
+      p_hong_kong_1vmem6k: 'https://www.cb.cityu.edu.hk/programmes/mscbda/',
+      p_hong_kong_1kxnqs9: 'https://www.ds.cityu.edu.hk/programmes/postgraduate-programmes/msds',
+      p_hong_kong_1sb96s3: 'https://ar.hkbu.edu.hk/tpg-admissions/programmes/master-of-science-msc-in-data-analytics-and-artificial-intelligence',
+      p_hong_kong_8f3guw: 'https://ar.hkbu.edu.hk/tpg-admissions/programmes/master-of-science-msc-in-information-technology-management',
+      p_hong_kong_dpjkay: 'https://www.polyu.edu.hk/mm/study/tpg/ba/admissions/',
+      p_hong_kong_1i9cf89: 'https://www.polyu.edu.hk/dsai/study/tpg/mscdsa/entrance-requirements/',
+    };
+    for (const [key, sourceUrl] of Object.entries(sources)) {
+      const programme = verifiedAdmissionsProgrammes.find(item => item.key === key)!;
+      expect(programme.kind).toBe('masters');
+      expect(programme.studyType).toBe('taught');
+      expect(programme.requirements.sourceUrl).toBe(sourceUrl);
+      expect(programme.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(3);
+      expect(programme.requirements.verifiedOn).toBe('2026-12-11');
+    }
+    const daai = verifiedAdmissionsProgrammes.find(item => item.key === 'p_hong_kong_1sb96s3')!;
+    expect(daai.tuitionText).toContain('300,000');
+    expect((daai.requirements.manualHardRequirements ?? []).join(' ')).toContain('IELTS 6.0');
+  });
+
   it('keeps G5, NTU and Australia P1 checklists on official requirement pages', () => {
     const sources: Record<string, string> = {
       p_uk_14qi6ab: 'https://www.postgraduate.study.cam.ac.uk/courses/directory/cscsmpacs/requirements',
