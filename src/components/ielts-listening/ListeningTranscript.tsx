@@ -21,7 +21,7 @@ interface Props {
   graded: boolean;
   wrongNumbers: number[];
   activeIndex: number | null;
-  view?: 'lines' | 'full';
+  view?: 'focus' | 'lines' | 'full';
   /** 播放时把当前句滚到视野里；用户关掉后不再抢滚动。 */
   follow?: boolean;
   onPlaySentence(index: number): void;
@@ -55,7 +55,7 @@ export default function ListeningTranscript({
    * 那是最糟的一种「贴心」。block:'nearest' 让已经在视野里的句子原地不动，
    * 只有真正滑出去才补一次最小滚动。 */
   useEffect(() => {
-    if (!follow || activeIndex == null) return;
+    if (!follow || activeIndex == null || view === 'focus') return;
     const body = bodyRef.current;
     if (!body) return;
     const box = body.getBoundingClientRect();
@@ -128,14 +128,28 @@ export default function ListeningTranscript({
     })}
   </p></div>;
 
-  return <div ref={bodyRef}><ol className="space-y-1">
-    {transcript.map((utterance, sentenceIndex) => {
+  /* 聚焦模式：只留当前句和前后各一句。
+   * 长原文（208 句）在手机上「逐句」要一直滑，聚焦把可视范围压到三行，
+   * 前后各留一句是为了还能看到对话的来回，不至于丢掉上下文。 */
+  const focusIndex = Math.min(Math.max(activeIndex ?? 0, 0), transcript.length - 1);
+  const indices = view === 'focus'
+    ? Array.from({ length: Math.min(3, transcript.length) }, (_, offset) => {
+        const start = Math.min(Math.max(0, focusIndex - 1), Math.max(0, transcript.length - 3));
+        return start + offset;
+      })
+    : transcript.map((_, index) => index);
+
+  return <div ref={bodyRef}>
+    {view === 'focus' ? <p className="mb-2 t-footnote tabular-nums text-white/40">{copy.practice.focusPosition(focusIndex + 1, transcript.length)}</p> : null}
+    <ol className="space-y-1">
+    {indices.map(sentenceIndex => {
+      const utterance = transcript[sentenceIndex];
       const badges = badgesAt.get(sentenceIndex) ?? [];
       const active = activeIndex === sentenceIndex;
       const tone = SPEAKER_TONES[(speakerIndex.get(utterance.speaker) ?? 0) % SPEAKER_TONES.length];
       return <li key={sentenceIndex} id={`sentence-${sentenceIndex + 1}`} data-sentence={sentenceIndex + 1}
         aria-current={active ? 'true' : undefined}
-        className={`scroll-mt-28 rounded-xl border-l-2 px-2 py-2 transition-colors sm:px-3 ${active ? 'border-violet-300/80 bg-violet-400/[0.13]' : 'border-transparent'}`}>
+        className={`scroll-mt-28 rounded-xl border-l-2 px-2 py-2 transition-colors sm:px-3 ${active ? 'border-violet-300/80 bg-violet-400/[0.13]' : view === 'focus' ? 'border-transparent opacity-55' : 'border-transparent'}`}>
         <div className="flex items-start gap-2">
           <button type="button" onClick={() => onPlaySentence(sentenceIndex)} aria-label={`${copy.practice.replay} · ${copy.practice.sentenceNo(sentenceIndex + 1)}`}
             className={`mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-full border text-xs transition-colors focus-visible:outline-2 focus-visible:outline-violet-300 ${active ? 'border-violet-300/60 bg-violet-400/20 text-white' : 'border-white/15 text-white/70 hover:bg-white/10'}`}>
@@ -156,5 +170,6 @@ export default function ListeningTranscript({
         </div>
       </li>;
     })}
-  </ol></div>;
+    </ol>
+  </div>;
 }

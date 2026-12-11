@@ -78,6 +78,7 @@ export default function ListeningPlayer({ audio, sentences, locale, startIndex, 
   const [inView, setInView] = useState(true);
   const [started, setStarted] = useState(false);
   const [announce, setAnnounce] = useState('');
+  const [scrubbing, setScrubbing] = useState(false);
   const [portalHost, setPortalHost] = useState<HTMLElement | null>(null);
 
   /** 当前句既给上层（原文高亮、生词出处），也给迷你条自己用；
@@ -218,6 +219,47 @@ export default function ListeningPlayer({ audio, sentences, locale, startIndex, 
    * 滑完 400ms 内屏蔽点击，否则抬手那一下顺带触发「回到播放器」。 */
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const swipedAt = useRef(0);
+  const scrubRef = useRef<HTMLDivElement>(null);
+  const tapTimer = useRef<number | null>(null);
+  const lastTap = useRef(0);
+
+  /* 进度条拖动：只在顶部那条 14px 的触控带上生效，
+   * 这样「左右滑切句」和「拖进度」不会抢同一个手势。 */
+  const seekTo = (clientX: number) => {
+    const el = scrubRef.current;
+    const track = audioRef.current;
+    const duration = audio?.durationSec ?? 0;
+    if (!el || !track || duration <= 0) return;
+    const rect = el.getBoundingClientRect();
+    const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+    track.currentTime = ratio * duration;
+    setPosition(ratio * duration);
+  };
+
+  const rewind = () => {
+    const track = audioRef.current;
+    if (!track) return;
+    track.currentTime = Math.max(0, track.currentTime - 5);
+    setPosition(track.currentTime);
+    setAnnounce(copy.rewind5);
+  };
+
+  /* 单击回播放器、双击后退 5 秒：单击要等 280ms 再执行，
+   * 否则第二次点按时页面已经滚走了，双击永远收不到。 */
+  const handleTextTap = () => {
+    const now = Date.now();
+    if (now - lastTap.current < 320) {
+      lastTap.current = 0;
+      if (tapTimer.current) { window.clearTimeout(tapTimer.current); tapTimer.current = null; }
+      rewind();
+      return;
+    }
+    lastTap.current = now;
+    tapTimer.current = window.setTimeout(() => {
+      tapTimer.current = null;
+      backToPlayer();
+    }, 280);
+  };
   const backToPlayer = () => {
     if (Date.now() - swipedAt.current < 400) return;
     sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -339,17 +381,37 @@ export default function ListeningPlayer({ audio, sentences, locale, startIndex, 
         onTouchStart={onMiniTouchStart} onTouchEnd={onMiniTouchEnd}
         className="fixed inset-x-2 z-[45] md:hidden" style={{ bottom: 'calc(env(safe-area-inset-bottom) + 3.95rem)' }}>
         <div className="overflow-hidden rounded-2xl border border-white/12 bg-[#141017] shadow-[0_14px_32px_-16px_rgba(0,0,0,0.95)]">
-          <div className="h-0.5 bg-white/10">
-            {audio ? <div className="h-full bg-[var(--site-accent)] transition-[width] duration-500" style={{ width: `${percent}%` }} /> : null}
+          <div ref={scrubRef} role="slider" tabIndex={audio ? 0 : -1}
+            aria-label={audio ? copy.seek : undefined} aria-valuemin={0} aria-valuemax={Math.max(1, Math.round(total))}
+            aria-valuenow={Math.min(Math.round(position), Math.max(1, Math.round(total)))}
+            aria-valuetext={`${formatSeconds(position)} / ${formatSeconds(total)}`}
+            onTouchStart={event => event.stopPropagation()} onTouchEnd={event => event.stopPropagation()}
+            onPointerDown={event => { if (!audio) return; event.currentTarget.setPointerCapture(event.pointerId); setScrubbing(true); seekTo(event.clientX); }}
+            onPointerMove={event => { if (scrubbing) seekTo(event.clientX); }}
+            onPointerUp={() => setScrubbing(false)}
+            onPointerCancel={() => setScrubbing(false)}
+            onKeyDown={event => {
+              const track = audioRef.current;
+              if (!track) return;
+              if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+                event.preventDefault();
+                track.currentTime = Math.min(total, Math.max(0, track.currentTime + (event.key === 'ArrowLeft' ? -5 : 5)));
+                setPosition(track.currentTime);
+              }
+            }}
+            className="relative h-3.5 touch-none cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-violet-300/60">
+            <span aria-hidden="true" className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 bg-white/12" />
+            {audio ? <span aria-hidden="true" className="absolute left-0 top-1/2 h-[3px] -translate-y-1/2 bg-[var(--site-accent)]" style={{ width: `${percent}%` }} /> : null}
+            {audio ? <span aria-hidden="true" className={`absolute top-1/2 size-2.5 -translate-y-1/2 rounded-full bg-white shadow ${scrubbing ? 'opacity-100' : 'opacity-0'} transition-opacity`} style={{ left: `calc(${percent}% - 5px)` }} /> : null}
           </div>
           <div className="flex items-center gap-2.5 px-2 py-1.5">
             <button type="button" onClick={toggle} aria-label={speaking ? copy.pause : copy.play}
               className="flex size-10 shrink-0 items-center justify-center rounded-full bg-violet-500 text-white active:scale-95">
               {speaking ? <PauseIcon /> : <PlayIcon />}
             </button>
-            <button type="button" onClick={backToPlayer} className="min-w-0 flex-1 text-left">
+            <button type="button" onClick={handleTextTap} className="min-w-0 flex-1 text-left">
               <p className="truncate text-[13px] leading-5 text-white/85">{speaking ? (currentLine || copy.playingNow) : copy.miniPaused}</p>
-              {audio ? <p className="t-footnote tabular-nums text-white/45">{timeText}</p> : null}
+              {audio ? <p className="t-footnote tabular-nums text-white/45">{timeText} · {copy.rewindHint}</p> : null}
             </button>
             <button type="button" onClick={backToPlayer} aria-label={copy.backToPlayer}
               className="flex size-9 shrink-0 items-center justify-center rounded-full text-white/55 active:bg-white/10">

@@ -54,7 +54,7 @@ export default function IeltsListeningPractice({ lesson, locale, requestedScope,
   const [elapsed, setElapsed] = useState(0);
   const [saveState, setSaveState] = useState<SaveState>(ownerId ? 'idle' : 'login');
   const [transcriptOpen, setTranscriptOpen] = useState(false);
-  const [transcriptView, setTranscriptView] = useState<'lines' | 'full'>('lines');
+  const [transcriptView, setTranscriptView] = useState<'focus' | 'lines' | 'full'>('lines');
   const [follow, setFollow] = useState(true);
   const [tab, setTab] = useState<Tab>('transcript');
   const [lookup, setLookup] = useState<{ word: string; sentenceIndex: number; anchor: HTMLElement } | null>(null);
@@ -250,13 +250,13 @@ export default function IeltsListeningPractice({ lesson, locale, requestedScope,
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <p className="t-footnote text-white/50">{practice.transcriptHint}</p>
             {transcriptOpen && <div role="group" aria-label={practice.transcript} className="inline-flex rounded-lg border border-white/15 p-0.5">
-              {(['lines', 'full'] as const).map(item => <button key={item} type="button" aria-pressed={transcriptView === item}
+              {(['focus', 'lines', 'full'] as const).map(item => <button key={item} type="button" aria-pressed={transcriptView === item}
                 onClick={() => { setLookup(null); setTranscriptView(item); }}
                 className={`min-h-8 rounded-md px-2.5 text-xs transition-colors ${transcriptView === item ? 'bg-violet-400/25 font-semibold text-white' : 'text-white/60 hover:bg-white/10'}`}>
-                {item === 'lines' ? practice.viewLines : practice.viewFull}
+                {item === 'focus' ? practice.viewFocus : item === 'lines' ? practice.viewLines : practice.viewFull}
               </button>)}
             </div>}
-            {transcriptOpen && <button type="button" aria-pressed={follow}
+            {transcriptOpen && transcriptView !== 'focus' && <button type="button" aria-pressed={follow}
               onClick={() => setFollow(value => !value)} title={follow ? practice.followOffHint : practice.followOnHint}
               className={`min-h-8 rounded-lg border px-2.5 text-xs transition-colors ${follow ? 'border-violet-300/45 bg-violet-400/15 text-white' : 'border-white/15 text-white/55 hover:bg-white/10'}`}>
               {follow ? practice.followOn : practice.followOff}
