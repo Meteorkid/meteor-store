@@ -448,7 +448,7 @@ export const mastersSeeds: MastersRoundInput[] = [
   }, '2026-12-09'),
   seed('nus-dsml-2027-august-regular', 'singapore', {
     ...base, university: '新加坡国立大学', programme: 'MSc in Data Science and Machine Learning',
-    subject: '数据科学', studyMode: '全日制 1–1.5 年', intakeLabel: '2027 年 8 月入学',
+    subject: '数据科学', studyMode: '全日制 1–2 年', intakeLabel: '2027 年 8 月入学',
     applicantGroup: 'DSML 2027 年 8 月入学常规录取轮申请者，含国际申请者', roundName: '常规录取轮',
     opensOn: '2026-10-01', openingState: 'open', openingNote: '官方项目页列出 2027 年 8 月入学常规轮 2026-10-01 至 2027-01-31；早轮 2026-05-16 至 2026-07-15 已结束。',
     deadlineOn: '2027-01-31', deadlineText: '2027-01-31（官方仅列日期）',
