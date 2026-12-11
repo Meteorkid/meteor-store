@@ -277,7 +277,7 @@ export const researchAdmissionsSupervisors4: AdmissionsSupervisor[] = [
     id: 'sutd-istd-dorien-herremans',
     region: 'singapore',
     university: 'Singapore University of Technology and Design',
-    programmeKey: null,
+    programmeKey: 'p_singapore_1q7lxoj',
     name: 'Dorien Herremans',
     title: 'Associate Professor',
     researchAreas: ['AI 音乐生成', '音频与多模态', '生成模型', '深度学习', '优化'],

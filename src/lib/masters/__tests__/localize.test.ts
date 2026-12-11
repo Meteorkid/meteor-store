@@ -161,4 +161,33 @@ describe('硕士项目英文展示', () => {
     }
   });
 
+  it('SUTD ISTD 九月入学在英文页不残留中文', () => {
+    const sutd = {
+      ...round,
+      details: {
+        ...round.details,
+        university: 'Singapore University of Technology and Design',
+        programme: 'Doctor of Philosophy (Information Systems Technology and Design)',
+        subject: '信息系统',
+        studyMode: '全日制 3–4 年；兼读 3–5 年',
+        intakeLabel: '2027 年 9 月入学',
+        applicantGroup: '2027 年 9 月入学的 SUTD ISTD 博士申请者',
+        roundName: '2027 年 9 月入学申请',
+        openingNote: 'SUTD 官方 application 页写明 2027 年 9 月入学申请于 2026-11-23 开放。',
+        deadlineOn: '2027-03-31',
+        deadlineText: '2027-03-31（2027 年 9 月入学申请截止）',
+      },
+    } as MastersRound;
+    const en = localizeMastersRound(sutd, 'en').details;
+    expect(en.studyMode).toBe('Full-time 3–4 years; part-time 3–5 years');
+    expect(en.intakeLabel).toBe('September 2027 entry');
+    expect(en.applicantGroup).toBe('SUTD ISTD PhD applicants for September 2027 entry');
+    expect(en.roundName).toBe('September 2027 entry application');
+    expect(en.openingNote).toContain('23 November 2026');
+    expect(en.deadlineText).toContain('31 March 2027');
+    for (const value of [en.studyMode, en.intakeLabel, en.applicantGroup, en.roundName, en.openingNote, en.deadlineText]) {
+      expect(value).not.toMatch(/[\u3400-\u9fff]/);
+    }
+  });
+
 });

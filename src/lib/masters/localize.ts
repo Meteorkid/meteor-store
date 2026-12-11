@@ -29,6 +29,7 @@ const SUBJECT_EN: Record<string, string> = {
   计算机科学: 'Computer Science',
   '计算机科学与人工智能': 'Computer Science and Artificial Intelligence',
   金融科技: 'Financial Technology',
+  信息系统: 'Information Systems',
   研究学位: 'Research degree',
   信息技术: 'Information Technology',
 };
@@ -43,6 +44,7 @@ const INTAKE_EN: Record<string, string> = {
   '2027 年全年（视导师名额）': 'Year-round 2027 (subject to supervisor availability)',
   '2027 年 2–3 月入学（国际生奖学金轮）': 'February–March 2027 entry (international scholarship round)',
   '2027 年全年（12 月/1 月除外）': 'Year-round 2027 (excluding December and January)',
+  '2027 年 9 月入学': 'September 2027 entry',
   '2027/28 秋季（2027年9月）': 'Fall 2027 (September 2027)',
   '2027年4月或7月入学': 'April or July 2027 entry',
   '2027年8月入学': 'August 2027 intake',
@@ -57,6 +59,7 @@ const STUDY_MODE_EN: Record<string, string> = {
   '全日制，通常3至4年': 'Full-time, normally 3–4 years',
   '全日制 4 年；兼读 8 年': 'Full-time 4 years; part-time 8 years',
   '全日制 3–4 年；兼读 6–8 年': 'Full-time 3–4 years; part-time 6–8 years',
+  '全日制 3–4 年；兼读 3–5 年': 'Full-time 3–4 years; part-time 3–5 years',
   '3年制/4年制博士项目，均提供全日制及非全日制模式（修读年限依模式）':
     '3-year / 4-year PhD programmes, offered full-time and part-time (duration depends on mode)',
   '以所选博士课程要求为准': 'Depends on the chosen PhD programme requirements',
@@ -88,6 +91,8 @@ const APPLICANT_GROUP_EN: Record<string, string> = {
     'Monash Information Technology PhD applicants for 2027 entry',
   '2027 年入学的 UWA 计算机科学博士国际生':
     'International UWA Computer Science PhD applicants for 2027 entry',
+  '2027 年 9 月入学的 SUTD ISTD 博士申请者':
+    'SUTD ISTD PhD applicants for September 2027 entry',
   '申请者，含国际申请者；本记录为信息安全方向':
     'Applicants, including international applicants; this record covers the Information Security stream',
   '该项目一般申请者；具体身份资格与入学考试按招生处要求':
@@ -122,6 +127,8 @@ const OPENING_NOTE_EN: Record<string, string> = {
     'The UWA 2027 international scholarship round opened on 1 August 2026 and closed on 15 September 2026.',
   'UWA 官方课程页写明全年可提交课程申请，但 12 月和 1 月不能入学。':
     'UWA states that course applications are accepted year-round, but study cannot commence in December or January.',
+  'SUTD 官方 application 页写明 2027 年 9 月入学申请于 2026-11-23 开放。':
+    'SUTD states that applications for September 2027 entry opened on 23 November 2026.',
 };
 
 const DEADLINE_TEXT_EN: Record<string, string> = {
@@ -137,6 +144,8 @@ const DEADLINE_TEXT_EN: Record<string, string> = {
     '15 September 2026 (2027 international scholarship round, closed)',
   '无统一课程截止；全年可提交，12 月和 1 月不能入学；奖学金另按 UWA 轮次':
     'No single course deadline; applications are accepted year-round, but study cannot commence in December or January; scholarships follow separate UWA rounds',
+  '2027-03-31（2027 年 9 月入学申请截止）':
+    '31 March 2027 (September 2027 entry application deadline)',
 };
 
 const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -186,6 +195,9 @@ function englishRoundName(name: string): string {
   }
   if (name === '全年课程申请（12 月/1 月除外）') {
     return 'Year-round course applications (excluding December and January)';
+  }
+  if (name === '2027 年 9 月入学申请') {
+    return 'September 2027 entry application';
   }
   const monthMatch = /^(\d{1,2})月入学申请期$/.exec(name);
   if (monthMatch) return `${monthMatch[1]} intake application period`;

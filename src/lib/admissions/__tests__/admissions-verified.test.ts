@@ -9,9 +9,9 @@ import {
 
 describe('verified admissions content', () => {
   it('keeps verified programme and supervisor coverage explicit', () => {
-    expect(verifiedAdmissionsProgrammes).toHaveLength(161);
+    expect(verifiedAdmissionsProgrammes).toHaveLength(162);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(116);
-    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(45);
+    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(46);
     expect(verifiedAdmissionsSupervisors).toHaveLength(164);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(37);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd')).toHaveLength(127);
@@ -100,6 +100,15 @@ describe('verified admissions content', () => {
     expect(uwaPhd.requirements.minimumGpa).toBe(70);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_australia_1oxriet')).toHaveLength(2);
     expect(programmeKeyFor('australia', uwaPhd.university, uwaPhd.programme, uwaPhd.studyType)).toBe(uwaPhd.key);
+    const sutdPhd = verifiedAdmissionsProgrammes.find(item => item.key === 'p_singapore_1q7lxoj')!;
+    expect(sutdPhd.kind).toBe('phd');
+    expect(sutdPhd.university).toBe('Singapore University of Technology and Design');
+    expect(sutdPhd.programme).toBe('Doctor of Philosophy (Information Systems Technology and Design)');
+    expect(sutdPhd.studyMode).toContain('3–5 年');
+    expect(sutdPhd.tuitionText).toContain('33,250');
+    expect(sutdPhd.requirements.english?.[0]?.minimum).toBe(6.5);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_singapore_1q7lxoj')).toHaveLength(1);
+    expect(programmeKeyFor('singapore', sutdPhd.university, sutdPhd.programme, sutdPhd.studyType)).toBe(sutdPhd.key);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_australia_13xgocy')).toBe(true);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_uk_1lb2sb8')).toBe(true);
     for (const key of ['p_uk_1rk7tve', 'p_uk_1me0dz1', 'p_uk_1lb2sb8']) {
