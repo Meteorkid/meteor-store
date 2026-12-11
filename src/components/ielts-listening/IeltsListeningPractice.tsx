@@ -191,7 +191,7 @@ export default function IeltsListeningPractice({ lesson, locale, requestedScope,
   };
   const numbersText = (scope ?? []).join(locale === 'zh' ? '、' : ', ');
 
-  return <div className="space-y-5">
+  return <div className="space-y-5 pb-36 sm:pb-0">
     {scope && <div className="rounded-2xl border border-amber-300/25 bg-amber-300/[0.07] px-4 py-3">
       <p className="text-sm font-semibold text-amber-100">{practice.scopeBanner(numbersText)}</p>
       <p className="mt-1 t-footnote text-amber-100/70">{practice.scopeHint}</p>

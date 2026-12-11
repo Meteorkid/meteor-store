@@ -1,7 +1,7 @@
 /* 答题卡悬浮按钮：手机专用，单独一个文件是为了让「迷你播放条」的让位只作用于这颗按钮。 */
 .fab {
   position: fixed;
-  left: max(1rem, env(safe-area-inset-left));
+  right: max(1rem, env(safe-area-inset-right));
   bottom: calc(env(safe-area-inset-bottom) + 1rem);
   z-index: 35;
   display: inline-flex;
@@ -19,14 +19,11 @@
   backdrop-filter: blur(14px);
 }
 
-/* 壳里底部还有五格导航和「回到顶部」，按钮跟着它们往上让。 */
+/* 壳里底部有五格导航和右下角的「回到顶部」：按钮和回顶钮排成一行，
+ * 让出右侧 5rem（回顶钮 56px + 间距），不叠在它上面，也不挡页面中间的提交按钮。 */
 :global(html[data-app-shell="on"]) .fab {
   bottom: calc(env(safe-area-inset-bottom) + 4.25rem);
-}
-
-/* 迷你播放条出现时再抬一层：68px 的播放条加 12px 间隙。 */
-:global(html[data-app-shell="on"][data-listening-mini="on"]) .fab {
-  bottom: calc(env(safe-area-inset-bottom) + 9.25rem);
+  right: calc(env(safe-area-inset-right) + 5rem);
 }
 
 @media (min-width: 768px) {
