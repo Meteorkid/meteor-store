@@ -54,6 +54,7 @@ const RETIRED_PROGRAMME_KEYS = [
   'p_macau_17sxg6j', // USJ MA Design
   'p_macau_1a1i6w1', // USJ MA Communication
   'p_macau_11v2eql', // USJ MA Social Work
+  'p_singapore_1tomxdt', // NTU MSc Computer Science：NTU CCDS 2027 授课型列表无此项目，已更正为 MSc Cybersecurity (Applied Cybersecurity) 的新键 p_singapore_oajr8
   'p_singapore_1jlgc98', // SIT MSc Engineering
   'p_singapore_1uj0ktf', // SIT MSc Computing
   'p_singapore_osfs26', // SIT MSc Health Sciences

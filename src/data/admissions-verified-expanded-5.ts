@@ -204,7 +204,7 @@ export const expandedAdmissionsProgrammes5: AdmissionsProgramme[] = [
     studyType: 'taught',
     studyMode: '全日制 1 年',
     durationMonths: 12,
-    tuitionText: '非本地生 HK$260,000；本地生 HK$220,000',
+    tuitionText: '2027/28 入学：非本地生 HK$260,000；本地生 HK$220,000',
     currency: 'HKD',
     requirements: {
       minimumGpa: null,
