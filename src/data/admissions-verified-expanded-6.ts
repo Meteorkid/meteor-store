@@ -157,7 +157,7 @@ export const expandedAdmissionsProgrammes6: AdmissionsProgramme[] = [
     studyType: 'taught',
     studyMode: '全日制 1.5–2 年',
     durationMonths: 18,
-    tuitionText: '2027 国际生 A$44,740/48 学分（标准全日制年负荷）',
+    tuitionText: '2027 国际生 A$60,040/48 学分（标准全日制年负荷）',
     currency: 'AUD',
     requirements: {
       minimumGpa: 60,
@@ -180,19 +180,19 @@ export const expandedAdmissionsProgrammes6: AdmissionsProgramme[] = [
       portfolio: '',
       other: [
         'Clayton 校区全日制 1.5 或 2 年；2 月 / 7 月开学',
-        '2027 国际生 A$44,740/48 学分（标准全日制年负荷）',
+        '2027 国际生 A$60,040/48 学分（标准全日制年负荷）',
         '课程获 Australian Computer Society（ACS）认证',
         '目录不采用纯在线兼读的 Master of Computer Science（C6008）替代本条目',
       ],
       sourceUrl: 'https://www.monash.edu/study/courses/find-a-course/artificial-intelligence-c6007',
       sourceNote:
-        'Monash 2027 Master of Artificial Intelligence（C6007）官方课程页：Clayton 线下全日制，1.5 年（相关背景）或 2 年；Entry level 1 平均分 60%，Entry level 2 需指定 IT 先修课；英语 Monash Level A（IELTS 6.5，单项 6.0）；2027 国际生 A$44,740/48 学分。',
-      verifiedOn: VERIFIED_ON,
+        'Monash 2027 Master of Artificial Intelligence（C6007）官方课程页：Clayton 线下全日制，1.5 年（相关背景）或 2 年；Entry level 1 平均分 60%，Entry level 2 需指定 IT 先修课；英语 Monash Level A（IELTS 6.5，单项 6.0）；2027 国际生 A$60,040/48 学分。',
+      verifiedOn: '2026-12-11',
       isDemo: false,
     },
     officialUrl: 'https://www.monash.edu/study/courses/find-a-course/artificial-intelligence-c6007',
     sourceNote: '目录原名“Master of Computer Science”对应 C6008，但该课程仅在线兼读、不面向国际学生签证；改为线下可读的 Master of Artificial Intelligence（C6007）。',
-    verifiedOn: VERIFIED_ON,
+    verifiedOn: '2026-12-11',
     isDemo: false,
   },
   {
