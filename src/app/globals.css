@@ -2628,3 +2628,9 @@ html[data-app-shell="on"] [data-catalog-card="compact"] > [data-compact-time] { 
     padding-block: 0.5rem;
   }
 }
+
+/* 听力迷你播放条出现时，把回顶钮再顶上去一格：两者都固定在右下，
+ * 迷你条占的正是 bottom 68px 那一条，不挪就叠在一起。 */
+html[data-app-shell="on"][data-listening-mini="on"] [data-back-to-top] {
+  bottom: calc(env(safe-area-inset-bottom) + 8.25rem) !important;
+}

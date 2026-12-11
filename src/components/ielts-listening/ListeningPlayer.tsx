@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { listeningText, type ListeningLocale } from './listening-text';
 import styles from './ListeningPlayer.module.css';
 
@@ -72,6 +73,33 @@ export default function ListeningPlayer({ audio, sentences, locale, startIndex, 
   const [buffering, setBuffering] = useState(false);
   const [notice, setNotice] = useState<Notice>(null);
   const [position, setPosition] = useState(0);
+  const [active, setActive] = useState<number | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const [inView, setInView] = useState(true);
+  const [started, setStarted] = useState(false);
+  const [portalHost, setPortalHost] = useState<HTMLElement | null>(null);
+
+  /** 当前句既给上层（原文高亮、生词出处），也给迷你条自己用；
+   *  两处必须是同一个索引，否则会出现「原文高亮第 3 句、迷你条写第 5 句」。 */
+  const reportActive = useCallback((index: number | null) => {
+    setActive(index);
+    onActive(index);
+  }, [onActive]);
+
+  useEffect(() => { setPortalHost(document.body); }, []);
+
+  /* 迷你条只在「卡片整块滑出视口」时出现。阈值取 0.55 而不是 0：
+   * 卡片还剩一半在屏幕上时冒出一条重复的控件，比没有更碍事。 */
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(entries => {
+      const entry = entries[0];
+      if (entry) setInView(entry.intersectionRatio >= 0.55);
+    }, { threshold: [0, 0.55, 1] });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => { voicesRef.current = voices; }, [voices]);
   useEffect(() => { rateRef.current = rate; const el = audioRef.current; if (el) el.playbackRate = rate; }, [rate]);
@@ -88,7 +116,8 @@ export default function ListeningPlayer({ audio, sentences, locale, startIndex, 
     generation.current += 1;
     setSpeaking(false);
     setBuffering(false);
-    onActive(null);
+    setStarted(false);
+    reportActive(null);
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     const el = audioRef.current;
     if (el) {
@@ -96,7 +125,7 @@ export default function ListeningPlayer({ audio, sentences, locale, startIndex, 
       el.currentTime = 0;
       setPosition(0);
     }
-  }, [onActive]);
+  }, [reportActive]);
 
   const speakFrom = useCallback((start: number) => {
     if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
@@ -109,11 +138,12 @@ export default function ListeningPlayer({ audio, sentences, locale, startIndex, 
     let cursor = Math.max(0, Math.min(start, sentences.length - 1));
     setNotice(null);
     setSpeaking(true);
+    setStarted(true);
 
     const finish = () => {
       if (run !== generation.current) return;
       setSpeaking(false);
-      onActive(null);
+      reportActive(null);
     };
     const speakOne = () => {
       if (run !== generation.current) return;
@@ -136,17 +166,18 @@ export default function ListeningPlayer({ audio, sentences, locale, startIndex, 
         if (event.error !== 'interrupted' && event.error !== 'canceled') setNotice('noVoice');
         finish();
       };
-      onActive(index);
+      reportActive(index);
       synth.speak(utterance);
     };
     speakOne();
-  }, [onActive, sentences]);
+  }, [reportActive, sentences]);
 
   const playFrom = useCallback((index: number) => {
     setNotice(null);
     if (!audio) { speakFrom(index); return; }
     const el = audioRef.current;
     if (!el) return;
+    setStarted(true);
     el.currentTime = Math.max(0, (audio.cues[index]?.[0] ?? 0) - 0.2);
     el.playbackRate = rateRef.current;
     void el.play().catch(() => undefined);
@@ -169,6 +200,7 @@ export default function ListeningPlayer({ audio, sentences, locale, startIndex, 
     if (!el) return;
     if (el.paused) {
       if (el.currentTime === 0 || el.ended) { playFrom(startIndex); return; }
+      setStarted(true);
       if (el.readyState < 3) setBuffering(true);
       void el.play().catch(() => undefined);
     } else {
@@ -178,8 +210,21 @@ export default function ListeningPlayer({ audio, sentences, locale, startIndex, 
 
   const total = audio?.durationSec ?? 0;
   const percent = total > 0 ? Math.min(100, Math.max(0, (position / total) * 100)) : 0;
+  const mini = started && !inView && Boolean(portalHost);
+  const timeText = audio ? `${formatSeconds(position)} / ${formatSeconds(total)}` : '';
+  const currentLine = active != null ? sentences[active]?.text ?? '' : '';
+  const backToPlayer = () => sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
-  return <section aria-label={playerLabel} className="rounded-2xl border border-white/12 bg-white/[0.04] p-3.5 sm:p-5">
+  /* 迷你条浮在底栏之上，回顶钮原来正好占着这一条（bottom 68px），
+   * 得让它再往上挪一格，否则两颗圆钮叠在一起。 */
+  useEffect(() => {
+    const root = document.documentElement;
+    if (mini) root.dataset.listeningMini = 'on';
+    else delete root.dataset.listeningMini;
+    return () => { delete root.dataset.listeningMini; };
+  }, [mini]);
+
+  return <section ref={sectionRef} aria-label={playerLabel} className="rounded-2xl border border-white/12 bg-white/[0.04] p-3.5 sm:p-5">
     {audio ? <audio
       ref={audioRef}
       src={audio.url}
@@ -189,12 +234,12 @@ export default function ListeningPlayer({ audio, sentences, locale, startIndex, 
       onPlaying={() => setBuffering(false)}
       onCanPlay={() => setBuffering(false)}
       onWaiting={() => setBuffering(true)}
-      onEnded={() => { setSpeaking(false); setBuffering(false); onActive(null); }}
+      onEnded={() => { setSpeaking(false); setBuffering(false); setStarted(false); reportActive(null); }}
       onTimeUpdate={event => {
         const time = event.currentTarget.currentTime;
         setPosition(time);
         const index = audio.cues.findIndex(([start, end]) => time >= start - 0.05 && time <= end + 0.05);
-        onActive(index >= 0 ? index : null);
+        reportActive(index >= 0 ? index : null);
       }}
       onLoadedMetadata={() => { const el = audioRef.current; if (el) el.playbackRate = rateRef.current; }}
     /> : null}
@@ -258,6 +303,33 @@ export default function ListeningPlayer({ audio, sentences, locale, startIndex, 
     </button>}
     {audio ? <p className="mt-1 t-footnote leading-5 text-white/45">{copy.audioSynthetic}</p> : null}
     {notice && <p role="alert" className="mt-1 t-footnote text-amber-200">{notice === 'noSpeech' ? copy.noSpeech : copy.noVoice}</p>}
+
+    {/* 迷你播放条：滑到题目区继续听时，控件跟着走。
+     * 参考的是 AntennaPod / Apple Podcasts 那一套——条上只留暂停、当前句和时间，
+     * 点条身回到完整播放器；桌面上不渲染（md:hidden），免得和固定头尾撞。 */}
+    {mini && portalHost ? createPortal(
+      <div data-listening-mini role="group" aria-label={copy.miniPlayer}
+        className="fixed inset-x-2 z-[45] md:hidden" style={{ bottom: 'calc(env(safe-area-inset-bottom) + 3.75rem)' }}>
+        <div className="overflow-hidden rounded-2xl border border-white/12 bg-[#121016]/95 shadow-[0_14px_32px_-16px_rgba(0,0,0,0.95)]">
+          <div className="h-0.5 bg-white/10">
+            {audio ? <div className="h-full bg-[var(--site-accent)] transition-[width] duration-500" style={{ width: `${percent}%` }} /> : null}
+          </div>
+          <div className="flex items-center gap-2.5 px-2 py-1.5">
+            <button type="button" onClick={toggle} aria-label={speaking ? copy.pause : copy.play}
+              className="flex size-10 shrink-0 items-center justify-center rounded-full bg-violet-500 text-white active:scale-95">
+              {speaking ? <PauseIcon /> : <PlayIcon />}
+            </button>
+            <button type="button" onClick={backToPlayer} className="min-w-0 flex-1 text-left">
+              <p className="truncate text-[12.5px] leading-5 text-white/80">{speaking ? (currentLine || copy.playingNow) : copy.miniPaused}</p>
+              {audio ? <p className="t-footnote tabular-nums text-white/45">{timeText}</p> : null}
+            </button>
+            <button type="button" onClick={backToPlayer} aria-label={copy.backToPlayer}
+              className="flex size-9 shrink-0 items-center justify-center rounded-full text-white/55 active:bg-white/10">
+              <ChevronUpIcon />
+            </button>
+          </div>
+        </div>
+      </div>, portalHost) : null}
   </section>;
 }
 
@@ -278,6 +350,10 @@ function BufferIcon() {
     <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" strokeOpacity="0.28" strokeWidth="2.4" />
     <path d="M12 4a8 8 0 0 1 8 8" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
   </svg>;
+}
+
+function ChevronUpIcon() {
+  return <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4"><path d="M6 14.5 12 9l6 5.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 }
 
 function ChevronIcon() {
