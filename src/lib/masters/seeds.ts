@@ -457,7 +457,7 @@ export const mastersSeeds: MastersRoundInput[] = [
   }, '2026-12-09'),
   seed('nus-msc-statistics-2027-august-regular', 'singapore', {
     ...base, university: '新加坡国立大学', programme: 'MSc in Statistics',
-    subject: '统计学', studyMode: '全日制 1 年', intakeLabel: '2027 年 8 月入学',
+    subject: '统计学', studyMode: '全日制 1–2 年', intakeLabel: '2027 年 8 月入学',
     applicantGroup: 'MSc Statistics 2027 年 8 月入学常规轮申请者，含国际申请者', roundName: '常规录取轮截止',
     opensOn: '2026-10-01', openingState: 'open', openingNote: 'NUS Statistics 官方 Prospective Students 页：2027 年 8 月入学早轮已结束，常规轮 2026-10-01 至 2027-01-31。',
     deadlineOn: '2027-01-31', deadlineText: '2027-01-31（官方仅列日期）',
