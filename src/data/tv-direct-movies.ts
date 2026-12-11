@@ -9407,6 +9407,166 @@ export const directMovies: readonly DirectMovie[] = [
     "posterUrl": "/tv/rankings/douban-1292574.jpg",
     "year": 1959,
     "sourceOrigin": "https://play.modujx16.com"
+  },
+  {
+    "id": "rank-movie-36950814",
+    "title": {
+      "zh": "我的妻子哭了",
+      "en": "我的妻子哭了"
+    },
+    "posterUrl": "/tv/rankings/douban-36950814.jpg",
+    "year": 2026,
+    "sourceOrigin": "https://player.yzzyvip-35.com"
+  },
+  {
+    "id": "rank-movie-21937452",
+    "title": {
+      "zh": "素媛",
+      "en": "소원"
+    },
+    "posterUrl": "/tv/rankings/douban-21937452.jpg",
+    "year": 2013,
+    "sourceOrigin": "https://vip.ffzy-play2.com"
+  },
+  {
+    "id": "rank-movie-1293182",
+    "title": {
+      "zh": "十二怒汉",
+      "en": "12 Angry Men"
+    },
+    "posterUrl": "/tv/rankings/douban-1293182.jpg",
+    "year": 1957,
+    "sourceOrigin": "https://cdn.vvvip-plays33.cc"
+  },
+  {
+    "id": "rank-movie-1929463",
+    "title": {
+      "zh": "少年派的奇幻漂流",
+      "en": "Life of Pi"
+    },
+    "posterUrl": "/tv/rankings/douban-1929463.jpg",
+    "year": 2012,
+    "sourceOrigin": "https://yzzy.play-cdn7.com"
+  },
+  {
+    "id": "rank-movie-36963105",
+    "title": {
+      "zh": "目击者约瑟芬",
+      "en": "目击者约瑟芬"
+    },
+    "posterUrl": "/tv/rankings/douban-36963105.jpg",
+    "year": 2026,
+    "sourceOrigin": "https://svip.feifei-play.com"
+  },
+  {
+    "id": "rank-movie-11525673",
+    "title": {
+      "zh": "布达佩斯大饭店",
+      "en": "The Grand Budapest Hotel"
+    },
+    "posterUrl": "/tv/rankings/douban-11525673.jpg",
+    "year": 2014,
+    "sourceOrigin": "https://v2.yzzy5-play.com"
+  },
+  {
+    "id": "rank-movie-1292434",
+    "title": {
+      "zh": "一一",
+      "en": "Yi Yi"
+    },
+    "posterUrl": "/tv/rankings/douban-1292434.jpg",
+    "year": 2000,
+    "sourceOrigin": "https://vip.ffzy-play2.com"
+  },
+  {
+    "id": "rank-movie-1302425",
+    "title": {
+      "zh": "喜剧之王",
+      "en": "喜劇之王"
+    },
+    "posterUrl": "/tv/rankings/douban-1302425.jpg",
+    "year": 1999,
+    "sourceOrigin": "https://yzzy.play-cdn4.com"
+  },
+  {
+    "id": "rank-movie-11026735",
+    "title": {
+      "zh": "超能陆战队",
+      "en": "Big Hero 6"
+    },
+    "posterUrl": "/tv/rankings/douban-11026735.jpg",
+    "year": 2014,
+    "sourceOrigin": "https://play.modujx10.com"
+  },
+  {
+    "id": "rank-movie-1291545",
+    "title": {
+      "zh": "大鱼",
+      "en": "Big Fish"
+    },
+    "posterUrl": "/tv/rankings/douban-1291545.jpg",
+    "year": 2003,
+    "sourceOrigin": "https://yzzy.play-cdn7.com"
+  },
+  {
+    "id": "rank-movie-1291999",
+    "title": {
+      "zh": "重庆森林",
+      "en": "重慶森林"
+    },
+    "posterUrl": "/tv/rankings/douban-1291999.jpg",
+    "year": 1994,
+    "sourceOrigin": "https://vip.ffzy-online1.com"
+  },
+  {
+    "id": "rank-movie-4739952",
+    "title": {
+      "zh": "初恋这件小事",
+      "en": "สิ่งเล็กเล็กที่เรียกว่า...รัก"
+    },
+    "posterUrl": "/tv/rankings/douban-4739952.jpg",
+    "year": 2010,
+    "sourceOrigin": "https://v2.yzzy5-play.com"
+  },
+  {
+    "id": "rank-movie-1292208",
+    "title": {
+      "zh": "上帝之城",
+      "en": "Cidade de Deus"
+    },
+    "posterUrl": "/tv/rankings/douban-1292208.jpg",
+    "year": 2002,
+    "sourceOrigin": "https://vip.ffzy-online1.com"
+  },
+  {
+    "id": "rank-movie-1292260",
+    "title": {
+      "zh": "现代启示录",
+      "en": "Apocalypse Now"
+    },
+    "posterUrl": "/tv/rankings/douban-1292260.jpg",
+    "year": 1979,
+    "sourceOrigin": "https://yzzy.play-cdn7.com"
+  },
+  {
+    "id": "rank-movie-1959195",
+    "title": {
+      "zh": "忠犬八公物语",
+      "en": "ハチ公物語"
+    },
+    "posterUrl": "/tv/rankings/douban-1959195.jpg",
+    "year": 1987,
+    "sourceOrigin": "https://vip.ffzy-online1.com"
+  },
+  {
+    "id": "rank-movie-1293394",
+    "title": {
+      "zh": "西部往事",
+      "en": "C'era una volta il West"
+    },
+    "posterUrl": "/tv/rankings/douban-1293394.jpg",
+    "year": 1968,
+    "sourceOrigin": "https://svip.yzzy33-play.vip"
   }
 ];
 
