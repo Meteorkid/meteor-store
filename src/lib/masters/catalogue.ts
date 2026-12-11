@@ -1,7 +1,7 @@
 import type { MastersCatalogueEntry } from '@/data/masters-catalogue';
 import { standardChineseProgrammeName } from '@/data/masters-programme-names';
-import { getMastersRoundState } from '@/lib/masters/dates';
-import { mastersRegions, type MastersRegion, type MastersRound } from '@/lib/masters/types';
+import { getMastersRoundState, type RoundTimingInput } from '@/lib/masters/dates';
+import { mastersRegions, type MastersRegion, type MastersRound, type MastersRoundDetails } from '@/lib/masters/types';
 import { programmeKey } from '@/lib/admissions/programme';
 
 export interface CatalogueFilters {
@@ -26,9 +26,16 @@ export function latestVerifiedOn(programme: Pick<CatalogueProgramme, 'verifiedOn
     .at(-1) ?? '';
 }
 
+export interface CatalogueRound {
+  id: string;
+  verifiedOn: string | null;
+  status: MastersRound['status'];
+  details: Pick<MastersRoundDetails, 'openingState' | 'deadlineStatus' | 'deadlineOn' | 'deadlineAt' | 'deadlineTimeZone' | 'deadlineText' | 'opensOn' | 'rolling' | 'eventType' | 'roundName' | 'intakeLabel' | 'applicantGroup'>;
+}
+
 export interface CatalogueProgramme extends MastersCatalogueEntry {
-  rounds: MastersRound[];
-  nextRound: MastersRound | null;
+  rounds: CatalogueRound[];
+  nextRound: CatalogueRound | null;
 }
 
 export interface CatalogueSchoolGroup {
@@ -37,7 +44,7 @@ export interface CatalogueSchoolGroup {
   university: string;
   universityEn: string;
   programmes: CatalogueProgramme[];
-  nextRound: MastersRound | null;
+  nextRound: CatalogueRound | null;
   roundCount: number;
 }
 
@@ -77,7 +84,7 @@ function schoolRank(region: MastersRegion, university: string): number {
   return index === -1 ? 99 : index;
 }
 
-function roundRank(round: MastersRound, now: Date): number {
+function roundRank(round: RoundTimingInput, now: Date): number {
   const timing = getMastersRoundState(round, now);
   return timing.state === 'closed' ? Number.POSITIVE_INFINITY : timing.daysLeft ?? Number.POSITIVE_INFINITY;
 }
@@ -111,6 +118,28 @@ function fallbackEntry(round: MastersRound): MastersCatalogueEntry {
   };
 }
 
+function slimRound(round: MastersRound): CatalogueRound {
+  return {
+    id: round.id,
+    verifiedOn: round.verifiedOn,
+    status: round.status,
+    details: {
+      openingState: round.details.openingState,
+      deadlineStatus: round.details.deadlineStatus,
+      deadlineOn: round.details.deadlineOn,
+      deadlineAt: round.details.deadlineAt,
+      deadlineTimeZone: round.details.deadlineTimeZone,
+      deadlineText: round.details.deadlineText,
+      opensOn: round.details.opensOn,
+      rolling: round.details.rolling,
+      eventType: round.details.eventType,
+      roundName: round.details.roundName,
+      intakeLabel: round.details.intakeLabel,
+      applicantGroup: round.details.applicantGroup,
+    },
+  };
+}
+
 /**
  * 目录与轮次合并。目录决定“有哪些专业”，轮次只给其中已核验的项目补截止日期。
  * 目录缺失时仍回退到轮次数据，避免已有项目在页面上凭空消失。
@@ -124,12 +153,16 @@ export function mergeCatalogue(entries: readonly MastersCatalogueEntry[], rounds
   const catalogue = entries.map(entry => {
     const programmeRounds = sortRounds(byKey.get(entry.key) ?? [], now);
     byKey.delete(entry.key);
-    return { ...entry, rounds: programmeRounds, nextRound: nextOpenRound(programmeRounds, now) };
+    const slimRounds = programmeRounds.map(slimRound);
+    const next = nextOpenRound(programmeRounds, now);
+    return { ...entry, rounds: slimRounds, nextRound: next ? slimRound(next) : null };
   });
   // 轮次里存在但目录没收录的项目不能消失，否则用户会以为项目被下架。
   const fallback = [...byKey.values()].map(programmeRounds => {
     const sorted = sortRounds(programmeRounds, now);
-    return { ...fallbackEntry(sorted[0]), rounds: sorted, nextRound: nextOpenRound(sorted, now) };
+    const slimSorted = sorted.map(slimRound);
+    const next = nextOpenRound(sorted, now);
+    return { ...fallbackEntry(sorted[0]), rounds: slimSorted, nextRound: next ? slimRound(next) : null };
   });
   return [...catalogue, ...fallback];
 }
@@ -218,7 +251,7 @@ export function groupCatalogueSchools(programmes: CatalogueProgramme[], now: Dat
       // 已有核验轮次的项目排在前面，用户先看到能行动的项目，而不是被 0 轮次淹没。
       const sorted = [...schoolProgrammes].sort((first, second) => (second.rounds.length > 0 ? 1 : 0) - (first.rounds.length > 0 ? 1 : 0) || first.programme.localeCompare(second.programme));
       const withRounds = sorted.filter(programme => programme.rounds.length > 0);
-      const nextRound = withRounds.map(programme => programme.nextRound).filter((round): round is MastersRound => Boolean(round))
+      const nextRound = withRounds.map(programme => programme.nextRound).filter((round): round is CatalogueRound => Boolean(round))
         .sort((first, second) => roundRank(first, now) - roundRank(second, now))[0] ?? null;
       return {
         key: `${meta.id}:${key}`,

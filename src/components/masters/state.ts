@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { DailyDateSchema, dailyDate } from '@/lib/daily/types';
 import { getDeadlineFormatter } from '@/lib/masters/date-format';
-import { getMastersRoundState } from '@/lib/masters/dates';
+import { getMastersRoundState, type RoundTimingInput } from '@/lib/masters/dates';
 import { standardChineseProgrammeName } from '@/data/masters-programme-names';
 import { mastersRegions, MastersWatchInputSchema, type MastersRegion, type MastersRound, type MastersWatch } from '@/lib/masters/types';
 
@@ -193,7 +193,7 @@ export function canExportMastersRound(round: MastersRound, now: Date): boolean {
     && getMastersRoundState(round, now).state !== 'closed';
 }
 
-export function mastersDeadlineLabel(round: MastersRound, locale: 'zh' | 'en'): string {
+export function mastersDeadlineLabel(round: { details: Pick<MastersRound['details'], 'deadlineStatus' | 'deadlineOn' | 'deadlineAt' | 'deadlineTimeZone' | 'deadlineText'> }, locale: 'zh' | 'en'): string {
   const details = round.details;
   if (details.deadlineStatus !== 'confirmed' || !details.deadlineOn) return details.deadlineText;
   if (!details.deadlineAt || !details.deadlineTimeZone) return details.deadlineOn;
@@ -203,7 +203,7 @@ export function mastersDeadlineLabel(round: MastersRound, locale: 'zh' | 'en'): 
 }
 
 /** 只有官方明确关闭时才使用“已关闭”，日期推算不能替代官方状态。 */
-export function mastersStateLabel(round: MastersRound, now: Date, locale: 'zh' | 'en'): string {
+export function mastersStateLabel(round: RoundTimingInput, now: Date, locale: 'zh' | 'en'): string {
   const state = getMastersRoundState(round, now).state;
   if (state === 'closed') {
     if (round.details.openingState === 'closed') return locale === 'zh' ? '官方已关闭' : 'Closed by the university';

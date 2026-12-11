@@ -1,5 +1,5 @@
 import { DailyDateSchema, dailyDate } from '@/lib/daily/types';
-import type { MastersRound } from './types';
+import type { MastersRound, MastersRoundDetails } from './types';
 import { formatDateInTimeZone } from './date-format';
 
 export interface MastersRoundState {
@@ -15,7 +15,13 @@ function dateInTimeZone(now: Date, timeZone: string): string {
 }
 
 /** 日期精度不能升级成虚构的截止时刻，且截止在未来不等于申请已经开放。 */
-export function getMastersRoundState(round: MastersRound, now = new Date()): MastersRoundState {
+export interface RoundTimingInput {
+  status: MastersRound['status'];
+  verifiedOn: string | null;
+  details: Pick<MastersRoundDetails, 'openingState' | 'deadlineStatus' | 'deadlineOn' | 'deadlineAt' | 'deadlineTimeZone' | 'opensOn' | 'rolling'>;
+}
+
+export function getMastersRoundState(round: RoundTimingInput, now = new Date()): MastersRoundState {
   const details = round.details;
   const result = (state: MastersRoundState['state'], daysLeft: number | null = null, leadDays: MastersRoundState['leadDays'] = null): MastersRoundState => ({ state, daysLeft, leadDays });
   if (details.openingState === 'closed') return result('closed');

@@ -9,20 +9,18 @@ import {
   filterCatalogue,
   groupCatalogueSchools,
   latestVerifiedOn,
-  mergeCatalogue,
   type CatalogueFacetOption,
   type CatalogueFilters,
   type CatalogueProgramme,
+  type CatalogueRound,
   type CatalogueSchoolGroup,
 } from '@/lib/masters/catalogue';
-import type { MastersCatalogueEntry } from '@/data/masters-catalogue';
-import { mastersRegions, type MastersRegion, type MastersRound, type MastersWatch, type MastersWatchInput } from '@/lib/masters/types';
+import { mastersRegions, type MastersRegion, type MastersWatch, type MastersWatchInput } from '@/lib/masters/types';
 import { mastersDeadlineLabel, mastersStateLabel } from './state';
 import { deadlineKindLabel, type MastersCopy } from './text';
 
 interface MastersDirectoryProps {
-  catalogue: readonly MastersCatalogueEntry[];
-  rounds: MastersRound[];
+  programmes: CatalogueProgramme[];
   year: number;
   now: Date;
   locale: 'zh' | 'en';
@@ -98,7 +96,7 @@ function toggleValue<T extends string>(selected: T[], value: T): T[] {
   return selected.includes(value) ? selected.filter(item => item !== value) : [...selected, value];
 }
 
-function shortDeadline(round: MastersRound | null): string {
+function shortDeadline(round: CatalogueRound | null): string {
   return round?.details.deadlineOn ? round.details.deadlineOn.replaceAll('-', '/') : '';
 }
 
@@ -391,12 +389,11 @@ function SchoolCard({ school, ...props }: {
 }
 
 export default function MastersDirectory({
-  catalogue, rounds, year, now, locale, copy, watches, signedIn, watchesReady, pending, shortlistKeys, shortlistBusy, onToggleShortlist, onOpenRound, onFollow, workspaceHref, initialQuery = '',
+  programmes, year, now, locale, copy, watches, signedIn, watchesReady, pending, shortlistKeys, shortlistBusy, onToggleShortlist, onOpenRound, onFollow, workspaceHref, initialQuery = '',
 }: MastersDirectoryProps) {
   const [filters, setFilters] = useState<CatalogueFilters>({ ...EMPTY_CATALOGUE_FILTERS, year, query: initialQuery });
-  const merged = useMemo(() => mergeCatalogue(catalogue.filter(entry => entry.intakeYear === year), rounds.filter(round => round.intakeYear === year), now), [catalogue, rounds, year, now]);
-  const filtered = useMemo(() => filterCatalogue(merged, filters, now), [merged, filters, now]);
-  const facets = useMemo(() => buildCatalogueFacets(merged, filters, now), [merged, filters, now]);
+  const filtered = useMemo(() => filterCatalogue(programmes, filters, now), [programmes, filters, now]);
+  const facets = useMemo(() => buildCatalogueFacets(programmes, filters, now), [programmes, filters, now]);
   const groups = useMemo(() => groupCatalogueSchools(filtered, now), [filtered, now]);
   const totals = useMemo(() => groups.reduce((result, group) => ({ schools: result.schools + group.schoolCount, programmes: result.programmes + group.programmeCount }), { schools: 0, programmes: 0 }), [groups]);
   const researchCount = useMemo(() => filtered.filter(programme => programme.studyType === 'research').length, [filtered]);
@@ -405,10 +402,10 @@ export default function MastersDirectory({
     setFilters(previous => {
       const next = { ...previous, [field]: toggleValue(previous[field] as string[], value) } as CatalogueFilters;
       if (field === 'regions') {
-        next.universities = next.universities.filter(university => merged.some(programme => next.regions.includes(programme.region) && programme.university === university));
+        next.universities = next.universities.filter(university => programmes.some(programme => next.regions.includes(programme.region) && programme.university === university));
       }
       if (field === 'universities' && next.universities.includes(value)) {
-        const region = merged.find(programme => programme.university === value)?.region;
+        const region = programmes.find(programme => programme.university === value)?.region;
         if (region && !next.regions.includes(region)) next.regions = [...next.regions, region];
       }
       return next;

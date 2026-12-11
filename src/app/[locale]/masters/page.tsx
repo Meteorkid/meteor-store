@@ -14,6 +14,7 @@ import { defaultMastersYear } from '@/lib/masters/types';
 import { getMastersRoundsByIds, getMastersWatches, listMastersRounds } from '@/lib/masters/service';
 import { getAdmissionsShortlistKeys } from '@/lib/admissions/workspace-service';
 import { mastersCatalogue } from '@/data/masters-catalogue';
+import { mergeCatalogue } from '@/lib/masters/catalogue';
 
 export const dynamic = 'force-dynamic';
 
@@ -56,6 +57,8 @@ export default async function MastersPage({ params, searchParams }: {
   const typedLocale = locale === 'en' ? 'en' : 'zh';
   const rounds = roundsResult.status === 'fulfilled' ? localizeMastersRounds(roundsResult.value, typedLocale) : [];
   const watchedRounds = watchedRoundsResult.status === 'fulfilled' ? localizeMastersRounds(watchedRoundsResult.value, typedLocale) : [];
+  // 目录页在服务端完成目录与轮次合并，客户端只拿精简字段，避免整份轮次正文进入 RSC。
+  const directoryProgrammes = initialView === 'time' ? [] : mergeCatalogue(mastersCatalogue, rounds, now);
 
   return <div className="min-h-screen bg-black text-white">
     <Header />
@@ -68,9 +71,9 @@ export default async function MastersPage({ params, searchParams }: {
         initialQuery={initialQuery}
         nowIso={now.toISOString()}
         userId={session?.userId ?? null}
-        rounds={rounds}
+        rounds={initialView === 'time' ? rounds : []}
+        initialProgrammes={directoryProgrammes}
         initialWatches={watches} watchedRounds={watchedRounds} initialShortlistKeys={initialShortlistKeys}
-        catalogue={mastersCatalogue}
         loadFailed={roundsResult.status === 'rejected'} watchesFailed={watchesResult.status === 'rejected' || watchedRoundsResult.status === 'rejected'} />
     </main>
     <Footer />

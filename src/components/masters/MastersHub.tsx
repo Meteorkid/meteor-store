@@ -13,14 +13,9 @@ import { mastersRegions, type MastersRound, type MastersWatch, type MastersWatch
 import RoundCard, { type MastersRoundDraft } from './RoundCard';
 import MastersCalendar from './MastersCalendar';
 import MastersSchools from './MastersSchools';
-import dynamic from 'next/dynamic';
-
-const MastersDirectory = dynamic(() => import('./MastersDirectory'), {
-  ssr: false,
-  loading: () => <div className="mt-6 h-64 animate-pulse rounded-2xl border border-white/[0.07] bg-white/[0.02]" aria-hidden />,
-});
+import MastersDirectory from './MastersDirectory';
 import PhdOverview from './PhdOverview';
-import type { MastersCatalogueEntry } from '@/data/masters-catalogue';
+import type { CatalogueProgramme } from '@/lib/masters/catalogue';
 import MastersTimeline from './MastersTimeline';
 import MastersRoundDrawer from './MastersRoundDrawer';
 import { assertMastersOwner, canExportMastersRound, filterMastersRounds, organizeMastersRounds, parseMastersWatch, parseMastersWatches, unavailableWatches, type MastersFilters } from './state';
@@ -46,8 +41,8 @@ export interface MastersHubProps {
   initialScope?: 'all' | 'mine';
   /** 已加入项目级选校的项目键；用于学校目录即时显示状态。 */
   initialShortlistKeys?: string[];
-  /** 硕士项目目录；博士页没有目录数据时继续用轮次视图。 */
-  catalogue?: readonly MastersCatalogueEntry[];
+  /** 目录页由服务端预先合并好的精简项目表，避免把完整轮次正文序列化到客户端。 */
+  initialProgrammes?: CatalogueProgramme[];
   /** 搜索直达时预填目录筛选词。 */
   initialQuery?: string;
 }
@@ -71,7 +66,7 @@ export default function MastersHub(props: MastersHubProps) {
   return <MastersHubForIdentity key={`${props.kind ?? 'masters'}:${identity === null ? 'guest' : `user:${identity}`}:${props.year}:${props.initialScope ?? 'all'}:${props.initialView ?? ''}:${props.initialQuery ?? ''}`} {...props} activeUserId={identity} />;
 }
 
-function MastersHubForIdentity({ kind = 'masters', year, nowIso, rounds, userId, activeUserId, initialWatches, watchedRounds, loadFailed = false, watchesFailed = false, initialCalendarMode = 'calendar', initialView, hideKindSwitch = false, initialScope = 'all', initialShortlistKeys = [], catalogue = [], initialQuery = '' }: MastersHubProps & { activeUserId: string | null }) {
+function MastersHubForIdentity({ kind = 'masters', year, nowIso, rounds: initialRounds, userId, activeUserId, initialWatches, watchedRounds, loadFailed = false, watchesFailed = false, initialCalendarMode = 'calendar', initialView, hideKindSwitch = false, initialScope = 'all', initialShortlistKeys = [], initialProgrammes = [], initialQuery = '' }: MastersHubProps & { activeUserId: string | null }) {
   const locale = useLocale() === 'en' ? 'en' : 'zh';
   const config = admissionsConfig[kind];
   const copy = (kind === 'phd' ? phdText : mastersText)[locale];
@@ -79,6 +74,9 @@ function MastersHubForIdentity({ kind = 'masters', year, nowIso, rounds, userId,
   const router = useRouter();
   const sameIdentity = activeUserId !== null && activeUserId === userId;
   const needsFetch = activeUserId !== null && !sameIdentity;
+  const [rounds, setRounds] = useState<MastersRound[]>(initialRounds);
+  const [roundsLoading, setRoundsLoading] = useState(false);
+  const roundsLoaded = useRef(initialRounds.length > 0);
   const [watches, setWatches] = useState(sameIdentity ? initialWatches : []);
   const [ownRounds, setOwnRounds] = useState(sameIdentity ? watchedRounds : []);
   const [watchStatus, setWatchStatus] = useState<'ready' | 'loading' | 'failed'>(needsFetch ? 'loading' : sameIdentity && watchesFailed ? 'failed' : 'ready');
@@ -129,6 +127,24 @@ function MastersHubForIdentity({ kind = 'masters', year, nowIso, rounds, userId,
       setWatchStatus('ready');
     } catch { if (mounted.current) setWatchStatus('failed'); }
   };
+
+  const loadFullRounds = useCallback(async (): Promise<MastersRound[]> => {
+    if (roundsLoaded.current) return rounds;
+    setRoundsLoading(true);
+    try {
+      const response = await fetch(`/api/masters?year=${year}&locale=${locale}`, { cache: 'no-store' });
+      if (!response.ok) throw new Error('Rounds unavailable');
+      const data = await response.json() as { rounds?: MastersRound[] };
+      if (!Array.isArray(data.rounds)) throw new Error('Rounds malformed');
+      roundsLoaded.current = true;
+      setRounds(data.rounds);
+      return data.rounds;
+    } catch {
+      return [];
+    } finally {
+      if (mounted.current) setRoundsLoading(false);
+    }
+  }, [locale, rounds, year]);
 
   const updateWatch = async (roundId: string, input?: MastersWatchInput) => {
     if (!activeUserId || watchStatus !== 'ready' || pending.includes(roundId)) return;
@@ -188,8 +204,9 @@ function MastersHubForIdentity({ kind = 'masters', year, nowIso, rounds, userId,
   };
 
   const byId = new Map([...ownRounds, ...rounds].map(round => [round.id, round]));
-  const directoryCatalogue = kind === 'masters' ? catalogue.filter(entry => entry.intakeYear === year) : [];
-  const isDirectory = kind === 'masters' && viewMode === 'schools' && view === 'all' && directoryCatalogue.length > 0;
+  const directoryProgrammes = kind === 'masters' ? initialProgrammes.filter(entry => entry.intakeYear === year) : [];
+  const isDirectory = kind === 'masters' && viewMode === 'schools' && view === 'all' && directoryProgrammes.length > 0;
+  const directoryRoundCount = directoryProgrammes.reduce((total, programme) => total + programme.rounds.length, 0);
   const myPublicRounds = ownRounds.filter(round => watches.some(watch => watch.roundId === round.id));
   const source = view === 'mine' ? myPublicRounds : rounds;
   const filtered = filterMastersRounds(source, filters, now);
@@ -199,14 +216,14 @@ function MastersHubForIdentity({ kind = 'masters', year, nowIso, rounds, userId,
   const organized = organizeMastersRounds(filtered, now);
   const yearRounds = source.filter(round => round.intakeYear === year);
   const publicYearRounds = rounds.filter(round => round.intakeYear === year);
-  const coveredSchools = directoryCatalogue.length
-    ? new Set(directoryCatalogue.map(entry => `${entry.region}:${entry.universityEn.trim().toLowerCase()}`))
+  const coveredSchools = directoryProgrammes.length
+    ? new Set(directoryProgrammes.map(entry => `${entry.region}:${entry.universityEn.trim().toLowerCase()}`))
     : new Set(publicYearRounds.map(round => `${round.region}:${round.details.university.trim().toLowerCase()}`));
-  const coveredProgrammes = directoryCatalogue.length
-    ? new Set(directoryCatalogue.map(entry => entry.key))
+  const coveredProgrammes = directoryProgrammes.length
+    ? new Set(directoryProgrammes.map(entry => entry.key))
     : new Set(publicYearRounds.map(round => `${round.region}:${round.details.university.trim().toLowerCase()}:${round.details.programme.trim().toLowerCase()}`));
-  const coveredRegions = directoryCatalogue.length
-    ? mastersRegions.filter(region => directoryCatalogue.some(entry => entry.region === region.id))
+  const coveredRegions = directoryProgrammes.length
+    ? mastersRegions.filter(region => directoryProgrammes.some(entry => entry.region === region.id))
     : mastersRegions.filter(region => publicYearRounds.some(round => round.region === region.id));
   const options = (field: 'university' | 'subject' | 'intakeLabel') => [...new Set(yearRounds.map(round => round.details[field]))].sort();
   const unknown = unavailableWatches(watches, ownRounds);
@@ -217,8 +234,18 @@ function MastersHubForIdentity({ kind = 'masters', year, nowIso, rounds, userId,
   const toggleSelected = (id: string) => setSelected(previous => previous.includes(id) ? previous.filter(value => value !== id) : previous.length < 50 ? [...previous, id] : previous);
 
   const openRound = (roundId: string, trigger?: HTMLElement) => {
-    if (byId.has(roundId)) setDetailSelection({ roundId, trigger });
+    if (byId.has(roundId)) {
+      setDetailSelection({ roundId, trigger });
+      return;
+    }
+    void loadFullRounds().then(list => {
+      if (list.some(round => round.id === roundId)) setDetailSelection({ roundId, trigger });
+    });
   };
+  useEffect(() => {
+    if (viewMode === 'time' && !roundsLoaded.current) void loadFullRounds();
+  }, [viewMode, loadFullRounds]);
+
   const buttonClass = 'inline-flex min-h-11 items-center justify-center rounded-xl border border-white/15 px-4 py-2 text-sm font-medium text-white disabled:opacity-40';
   const selectClass = 'min-h-10 w-full rounded-xl border border-white/12 bg-background px-2.5 text-sm text-white';
   const saveWatch = (input: MastersWatchInput) => { void updateWatch(input.roundId, input); };
@@ -277,13 +304,13 @@ function MastersHubForIdentity({ kind = 'masters', year, nowIso, rounds, userId,
           <summary className="flex min-h-9 cursor-pointer list-none items-center gap-2 px-3 t-footnote text-white/50 [&::-webkit-details-marker]:hidden">
             <span>
               {locale === 'zh'
-                ? `覆盖 ${coveredSchools.size} 校 · ${coveredProgrammes.size} 项目 · ${publicYearRounds.length} 轮次`
-                : `${coveredSchools.size} schools · ${coveredProgrammes.size} programmes · ${publicYearRounds.length} rounds`}
+                ? `覆盖 ${coveredSchools.size} 校 · ${coveredProgrammes.size} 项目 · ${isDirectory ? directoryRoundCount : publicYearRounds.length} 轮次`
+                : `${coveredSchools.size} schools · ${coveredProgrammes.size} programmes · ${isDirectory ? directoryRoundCount : publicYearRounds.length} rounds`}
             </span>
             <span aria-hidden className="ml-auto shrink-0 text-base leading-none text-white/30 transition-transform duration-200 group-open:rotate-90">›</span>
           </summary>
           <div className="space-y-1.5 border-t border-white/10 px-3 py-2.5 t-footnote leading-6 text-white/55">
-            {!loadFailed && <p>{copy.coverage.replace('{schools}', String(coveredSchools.size)).replace('{programmes}', String(coveredProgrammes.size)).replace('{rounds}', String(publicYearRounds.length))}</p>}
+            {!loadFailed && <p>{copy.coverage.replace('{schools}', String(coveredSchools.size)).replace('{programmes}', String(coveredProgrammes.size)).replace('{rounds}', String(isDirectory ? directoryRoundCount : publicYearRounds.length))}</p>}
             {!loadFailed && <p>{copy.coveredRegions}: {coveredRegions.length ? coveredRegions.map(region => region[locale]).join(locale === 'zh' ? '、' : ', ') : copy.noCoverage}</p>}
             {!loadFailed && <p>{copy.coverageHint}</p>}
             <p>{copy.yearHint}</p>
@@ -345,9 +372,11 @@ function MastersHubForIdentity({ kind = 'masters', year, nowIso, rounds, userId,
             </div>
             {viewMode === 'schools'
               ? (isDirectory
-                ? <MastersDirectory catalogue={directoryCatalogue} rounds={rounds} year={year} now={now} locale={locale} copy={copy} watches={watches} signedIn={!!activeUserId} watchesReady={watchStatus === 'ready'} pending={pending} shortlistKeys={shortlistKeys} shortlistBusy={shortlistBusy} onToggleShortlist={toggleShortlist} onOpenRound={openRound} onFollow={saveWatch} workspaceHref={`${config.href}/workspace?year=${year}`} initialQuery={initialQuery} />
+                ? <MastersDirectory programmes={directoryProgrammes} year={year} now={now} locale={locale} copy={copy} watches={watches} signedIn={!!activeUserId} watchesReady={watchStatus === 'ready'} pending={pending} shortlistKeys={shortlistKeys} shortlistBusy={shortlistBusy} onToggleShortlist={toggleShortlist} onOpenRound={openRound} onFollow={saveWatch} workspaceHref={`${config.href}/workspace?year=${year}`} initialQuery={initialQuery} />
                 : <MastersSchools rounds={filtered} now={now} locale={locale} copy={copy} watches={watches} signedIn={!!activeUserId} watchesReady={watchStatus === 'ready'} pending={pending} shortlistKeys={shortlistKeys} shortlistBusy={shortlistBusy} onToggleShortlist={toggleShortlist} onOpenRound={openRound} onFollow={saveWatch} workspaceHref={`${config.href}/workspace?year=${year}`} />)
-              : <>
+              : roundsLoading
+                ? <div className="mt-4 h-72 animate-pulse rounded-2xl border border-white/[0.07] bg-white/[0.02]" role="status" aria-label={locale === 'zh' ? '正在加载轮次' : 'Loading rounds'} />
+                : <>
                 {calendarMode === 'calendar'
                   ? <MastersCalendar year={year} rounds={filtered} now={now} locale={locale} copy={copy} onSelectRound={openRound} />
                   : <MastersTimeline rounds={filtered} now={now} locale={locale} copy={copy} onSelectRound={openRound} />}
