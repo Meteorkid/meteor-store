@@ -1,0 +1,36 @@
+/* 答题卡悬浮按钮：手机专用，单独一个文件是为了让「迷你播放条」的让位只作用于这颗按钮。 */
+.fab {
+  position: fixed;
+  left: max(1rem, env(safe-area-inset-left));
+  bottom: calc(env(safe-area-inset-bottom) + 1rem);
+  z-index: 35;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  background: rgb(20 16 23 / 0.96);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.45);
+  font-size: 0.8125rem;
+  line-height: 1;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+/* 壳里底部还有五格导航和「回到顶部」，按钮跟着它们往上让。 */
+:global(html[data-app-shell="on"]) .fab {
+  bottom: calc(env(safe-area-inset-bottom) + 4.25rem);
+}
+
+/* 迷你播放条出现时再抬一层：68px 的播放条加 12px 间隙。 */
+:global(html[data-app-shell="on"][data-listening-mini="on"]) .fab {
+  bottom: calc(env(safe-area-inset-bottom) + 9.25rem);
+}
+
+@media (min-width: 768px) {
+  .fab {
+    display: none;
+  }
+}
