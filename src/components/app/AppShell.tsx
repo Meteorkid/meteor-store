@@ -149,7 +149,9 @@ export default function AppShell() {
        *（机会库 7.7k、每日一新 10.5k、硕博目录 53k），安卓上没有「点状态栏回顶」
        * 这个手势，长列表读到一半想换筛选只能一路往上滑。集中挂在这里而不是
        * 逐页加：新增页面不会漏，页面里也不用重复渲染。 */}
-      <BackToTop shellOnly />
+      {/* 只挂在学习区的路径上：首页自带一颗（非壳模式也在用），
+       * 否则在壳里打开首页会看到两颗重叠的回顶钮。 */}
+      {isAppAllowedPath(pathname) && <BackToTop shellOnly />}
       <nav
         data-app-tabbar
       aria-label={locale === 'zh' ? '应用主导航' : 'App navigation'}
