@@ -317,7 +317,8 @@ describe('verified admissions content', () => {
     expect(sheffieldPhd.university).toBe('The University of Sheffield');
     expect(sheffieldPhd.tuitionText).toContain('31,870');
     expect(sheffieldPhd.requirements.english?.[0]?.minimum).toBe(6.5);
-    expect(sheffieldPhd.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(7);
+    expect(sheffieldPhd.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(4);
+    expect((sheffieldPhd.requirements.other ?? []).join(' ')).toContain('31,870');
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_uk_1qx1rd7')).toHaveLength(2);
     const stAndrewsPhd = verifiedAdmissionsProgrammes.find(item => item.key === 'p_uk_c0lo7x')!;
     expect(stAndrewsPhd.kind).toBe('phd');
@@ -515,6 +516,25 @@ describe('verified admissions content', () => {
       expect(programme.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(3);
       expect(programme.requirements.sourceUrl).toBe(sourceUrl);
     }
+  });
+
+  it('keeps fee-prone records pointing at official requirement pages', () => {
+    const sources: Record<string, string> = {
+      p_hong_kong_1vlrjxv: 'https://mimt.hkust.edu.hk/admission/admission-requirements',
+      p_singapore_19vbtev: 'https://www.comp.nus.edu.sg/programmes/pg/mcs/admissions/',
+      p_singapore_rktnsy: 'https://www.comp.nus.edu.sg/programmes/pg/misc/admissions/',
+      p_singapore_9s35kl: 'https://www.sutd.edu.sg/programme-listing/mtd-artificial-intelligence/application/',
+      p_uk_1qx1rd7: 'https://www.sheffield.ac.uk/cs/phd-study/apply',
+    };
+    for (const [key, sourceUrl] of Object.entries(sources)) {
+      const programme = verifiedAdmissionsProgrammes.find(item => item.key === key)!;
+      expect(programme.requirements.sourceUrl).toBe(sourceUrl);
+      expect(programme.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(1);
+    }
+    const mimt = verifiedAdmissionsProgrammes.find(item => item.key === 'p_hong_kong_1vlrjxv')!;
+    expect(mimt.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(4);
+    const sheffield = verifiedAdmissionsProgrammes.find(item => item.key === 'p_uk_1qx1rd7')!;
+    expect((sheffield.requirements.manualHardRequirements ?? []).join(' ')).not.toContain('学费');
   });
 
   it('parses every row and keeps programme keys aligned with the merge key', () => {
