@@ -2332,8 +2332,9 @@ html[data-app-shell="on"] [data-app-sticky-search] {
     top: var(--app-subnav-offset, 0px);
     z-index: 20;
     background: var(--background);
-    /* 顶上留 6px 呼吸位，用同色阴影盖住那一条，避免正文文字从缝里透出来 */
-    box-shadow: 0 -6px 0 0 var(--background);
+    /* 顶上留 6px 呼吸位。阴影要盖满这 6px 再加子导航收起动画的余量，
+     * 否则正文文字会从栏条和工具条之间的缝里透出一条 */
+    box-shadow: 0 -12px 0 0 var(--background);
     padding-top: 0.4rem;
     transition: top 220ms cubic-bezier(0.32, 0.72, 0, 1);
   }
