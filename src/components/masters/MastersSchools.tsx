@@ -119,7 +119,7 @@ export default function MastersSchools({ rounds, now, locale, copy, watches, sig
         <div className="flex flex-wrap items-start gap-x-2 gap-y-1">
           <div className="min-w-0 flex-1">
             <span className="block t-title-4 text-white">{locale === 'zh' ? programme.programmeZh : programme.programme}</span>
-            {(locale === 'zh' ? programme.programme : programme.programmeZh) !== (locale === 'zh' ? programme.programmeZh : programme.programme) && <span className="mt-0.5 block t-footnote text-white/38">{locale === 'zh' ? programme.programme : programme.programmeZh}</span>}
+            {locale === 'zh' && programme.programme !== programme.programmeZh && <span className="mt-0.5 block t-footnote text-white/38">{programme.programme}</span>}
           </div>
           <span className="rounded-full bg-violet-400/10 px-2 py-0.5 t-footnote text-violet-100">{programme.subject}</span>
           {watched > 0 && <span className="rounded-full border border-emerald-300/20 px-2 py-0.5 t-footnote text-emerald-100">{copy.watchedCount.replace('{count}', String(watched))}</span>}

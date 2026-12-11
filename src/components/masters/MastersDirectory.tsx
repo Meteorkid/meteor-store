@@ -70,7 +70,7 @@ function displayIntake(value: string, locale: 'zh' | 'en'): string {
 }
 function programmeTitles(programme: CatalogueProgramme, locale: 'zh' | 'en'): { primary: string; secondary: string } {
   if (locale === 'zh') return { primary: programme.programmeZh, secondary: programme.programme };
-  return { primary: programme.programme, secondary: programme.programmeZh };
+  return { primary: programme.programme, secondary: '' };
 }
 
 function deadlineTone(programme: CatalogueProgramme, now: Date): { border: string; background: string; text: string; dot: string } {
@@ -277,7 +277,7 @@ function ProgrammeRow({ programme, now, locale, copy, watches, signedIn, watches
     <div className="flex flex-wrap items-start gap-x-2 gap-y-1">
       <div className="min-w-0 flex-1">
         <span className="block t-title-4 text-white">{titles.primary}</span>
-        <span className="mt-0.5 block break-words t-footnote text-white/38">{titles.secondary}</span>
+        {titles.secondary && <span className="mt-0.5 block break-words t-footnote text-white/38">{titles.secondary}</span>}
       </div>
       <span className="rounded-full bg-violet-400/10 px-1.5 py-0.5 t-footnote text-violet-100">{programme.subject}</span>
     </div>
