@@ -1,5 +1,15 @@
 import type { MastersRound, MastersRoundDetails } from './types';
 import { programmeKey } from '@/lib/admissions/programme';
+import {
+  APPLICANT_GROUP_EN_EXTRA,
+  DEADLINE_TEXT_EN_EXTRA,
+  INTAKE_EN_EXTRA,
+  OPENING_NOTE_EN_EXTRA,
+  ROUND_NAME_EN_EXTRA,
+  STUDY_MODE_EN_EXTRA,
+  SUBJECT_EN_EXTRA,
+  UNIVERSITY_EN_EXTRA,
+} from './localize-labels';
 
 /**
  * The admissions database keeps official Chinese source labels for accuracy.
@@ -151,7 +161,7 @@ const DEADLINE_TEXT_EN: Record<string, string> = {
 const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 function englishIntake(value: string): string {
-  const known = INTAKE_EN[value];
+  const known = INTAKE_EN[value] ?? INTAKE_EN_EXTRA[value];
   if (known) return known;
   const single = /^(\d{4})年(\d{1,2})月入学(?:（(\d{4}\/\d{2})学年）)?$/.exec(value);
   if (single) {
@@ -174,6 +184,8 @@ const CHINESE_NUMBERS: Record<string, number> = {
 };
 
 function englishRoundName(name: string): string {
+  const known = ROUND_NAME_EN_EXTRA[name];
+  if (known) return known;
   if (name === '主轮') return 'Main round';
   if (name === '补录' || name === '补录轮') return 'Supplementary round';
   if (name === '提前批') return 'Early round';
@@ -200,7 +212,10 @@ function englishRoundName(name: string): string {
     return 'September 2027 entry application';
   }
   const monthMatch = /^(\d{1,2})月入学申请期$/.exec(name);
-  if (monthMatch) return `${monthMatch[1]} intake application period`;
+  if (monthMatch) {
+    const month = MONTHS_EN[Number(monthMatch[1]) - 1];
+    if (month) return `${month} intake application period`;
+  }
   const match = /^第([0-9]+|[一二三四五六七八九十]+)轮$/.exec(name);
   if (!match) return name;
   const value = /^[0-9]+$/.test(match[1])
@@ -220,15 +235,15 @@ export function localizeMastersDetails(details: MastersRoundDetails, locale: str
   if (locale !== 'en') return details;
   return {
     ...details,
-    university: UNIVERSITY_EN[details.university] ?? details.university,
+    university: UNIVERSITY_EN[details.university] ?? UNIVERSITY_EN_EXTRA[details.university] ?? details.university,
     programme: englishProgramme(details.programme),
-    subject: SUBJECT_EN[details.subject] ?? details.subject,
+    subject: SUBJECT_EN[details.subject] ?? SUBJECT_EN_EXTRA[details.subject] ?? details.subject,
     intakeLabel: englishIntake(details.intakeLabel),
-    studyMode: STUDY_MODE_EN[details.studyMode] ?? details.studyMode,
-    applicantGroup: APPLICANT_GROUP_EN[details.applicantGroup] ?? details.applicantGroup,
-    openingNote: OPENING_NOTE_EN[details.openingNote] ?? details.openingNote,
+    studyMode: STUDY_MODE_EN[details.studyMode] ?? STUDY_MODE_EN_EXTRA[details.studyMode] ?? details.studyMode,
+    applicantGroup: APPLICANT_GROUP_EN[details.applicantGroup] ?? APPLICANT_GROUP_EN_EXTRA[details.applicantGroup] ?? details.applicantGroup,
+    openingNote: OPENING_NOTE_EN[details.openingNote] ?? OPENING_NOTE_EN_EXTRA[details.openingNote] ?? details.openingNote,
     roundName: englishRoundName(details.roundName),
-    deadlineText: DEADLINE_TEXT_EN[details.deadlineText] ?? details.deadlineText,
+    deadlineText: DEADLINE_TEXT_EN[details.deadlineText] ?? DEADLINE_TEXT_EN_EXTRA[details.deadlineText] ?? details.deadlineText,
   };
 }
 
