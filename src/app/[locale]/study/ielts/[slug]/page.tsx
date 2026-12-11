@@ -11,6 +11,7 @@ import { categoryLabel, ieltsCopy, topicLabel } from '@/components/ielts/ielts-t
 import IeltsComparison from '@/components/ielts/IeltsComparison';
 import IeltsLearningNotes, { IeltsStudyLinks } from '@/components/ielts/IeltsLearningNotes';
 import IeltsProgressActions from '@/components/ielts/IeltsProgressActions';
+import BackToTop from '@/components/BackToTop';
 
 export const dynamic = 'force-dynamic';
 
@@ -154,6 +155,8 @@ export default async function IeltsPairPage({ params }: { params: Promise<{ loca
           ) : <span />}
         </nav>
       )}
+      {/* 壳里才出现的悬浮回顶：这篇一万多像素，读到末尾想回开头切模式不用一路滑 */}
+      <BackToTop shellOnly />
     </article>
   );
 }

@@ -283,6 +283,8 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
           </div>
         </div>
         <div className={styles.secondaryControls}>{secondaryFields}</div>
+        {/* 阅读进度线：壳里吸顶时贴在工具条下沿，13k 的长文知道自己读到哪了 */}
+        <span aria-hidden="true" className={styles.progress} />
       </div>
       <div className={styles.legend}>
         {showChanges && <>

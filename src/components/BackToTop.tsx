@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 
-export default function BackToTop() {
+export default function BackToTop({ shellOnly = false }: { shellOnly?: boolean } = {}) {
   const t = useTranslations('BackToTop');
   const [isVisible, setIsVisible] = useState(false);
 
@@ -37,7 +37,10 @@ export default function BackToTop() {
       onClick={scrollToTop}
       aria-label={t('ariaLabel')}
       data-back-to-top
-      className={`glass fixed bottom-8 right-8 w-12 h-12 rounded-full !bg-[var(--site-back-to-top)] text-white flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 ${
+      data-shell-only={shellOnly ? 'true' : undefined}
+      className={`glass fixed bottom-8 right-8 w-12 h-12 rounded-full !bg-[var(--site-back-to-top)] text-white items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 ${
+        shellOnly ? 'hidden' : 'flex'
+      } ${
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10 pointer-events-none'
       }`}
     >

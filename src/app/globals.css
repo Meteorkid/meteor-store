@@ -2185,10 +2185,13 @@ html[data-app-shell="on"] [data-study-subnav] {
 html[data-app-shell="on"] .learning-focus-control {
   display: none !important;
 }
-/* 「返回顶部」保留：抬到底栏之上，别被五个 Tab 盖住。 */
+/* 「返回顶部」保留：抬到底栏之上，别被五个 Tab 盖住。
+ * data-shell-only 的实例（雅思长文）桌面不出，只在壳里显示。 */
 html[data-app-shell="on"] [data-back-to-top] {
   bottom: calc(env(safe-area-inset-bottom) + 4.25rem) !important;
+  right: 1rem;
 }
+html[data-app-shell="on"] [data-back-to-top][data-shell-only="true"] { display: flex; }
 /* 手机上弹层一律贴底，圆角只留上面两角 */
 html[data-app-shell="on"] [role="dialog"] {
   border-radius: 22px 22px 0 0;

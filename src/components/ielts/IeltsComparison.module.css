@@ -243,3 +243,30 @@
   .settingsSheet { animation: settings-up 260ms cubic-bezier(0.32, 0.72, 0, 1); }
 }
 
+
+/* 阅读进度线：滚动驱动动画（CSS scroll-driven），无 JS。
+ * 只在小屏 + 壳里出现；浏览器不支持 animation-timeline 时保持 scaleX(0)，
+ * 不会留下一条静止的假进度。 */
+.progress { display: none; }
+@media (max-width: 767px) {
+  html[data-app-shell='on'] .progress {
+    display: block;
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1px;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgb(139 124 246), rgb(79 133 120));
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    animation: ielts-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+@keyframes ielts-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-app-shell='on'] .progress { animation-duration: 0.01ms; }
+}
