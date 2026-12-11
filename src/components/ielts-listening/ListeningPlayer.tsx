@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { listeningText, type ListeningLocale } from './listening-text';
+import styles from './ListeningPlayer.module.css';
 
 /**
  * 听力练习的播放器。
@@ -173,8 +174,9 @@ export default function ListeningPlayer({ audio, sentences, locale, startIndex, 
   };
 
   const total = audio?.durationSec ?? 0;
+  const percent = total > 0 ? Math.min(100, Math.max(0, (position / total) * 100)) : 0;
 
-  return <section aria-label={playerLabel} className="rounded-2xl border border-white/12 bg-white/[0.04] p-4 sm:p-5">
+  return <section aria-label={playerLabel} className="rounded-2xl border border-white/12 bg-white/[0.04] p-3.5 sm:p-5">
     {audio ? <audio
       ref={audioRef}
       src={audio.url}
@@ -190,29 +192,74 @@ export default function ListeningPlayer({ audio, sentences, locale, startIndex, 
       }}
       onLoadedMetadata={() => { const el = audioRef.current; if (el) el.playbackRate = rateRef.current; }}
     /> : null}
-    <div className="flex flex-wrap items-center gap-3">
-      <button type="button" onClick={toggle} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-violet-300/40 bg-violet-400/15 px-4 text-sm font-semibold text-white">
-        {speaking ? copy.pause : copy.play}
+    {/* 手机上的播放器按「一颗大按钮 + 一条进度 + 两个小控件」排：
+     * 原来四个文字按钮会在 390px 里折成三行（播放/停止、语速、进度），
+     * 手指要先找按钮再找进度。现在是单向从左到右的操作顺序。 */}
+    <div className="flex items-center gap-2.5">
+      <button
+        type="button"
+        onClick={toggle}
+        aria-label={speaking ? copy.pause : copy.play}
+        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-violet-500 text-white shadow-[0_6px_18px_-10px_rgba(139,92,246,1)] transition-[transform,background-color] active:scale-95 active:bg-violet-400"
+      >
+        {speaking ? <PauseIcon /> : <PlayIcon />}
       </button>
-      <button type="button" onClick={stop} className="inline-flex min-h-11 items-center rounded-xl border border-white/20 px-4 text-sm text-white/85">{copy.stop}</button>
-      <label className="inline-flex items-center gap-2 text-sm text-white/70">{copy.speed}
-        <select value={rate} onChange={event => setRate(Number(event.target.value))} className="min-h-11 rounded-lg border border-white/20 bg-black/50 px-2 text-base text-white">
+      {audio ? (
+        <input
+          type="range"
+          min={0}
+          max={Math.max(1, Math.round(total))}
+          step={1}
+          value={Math.min(Math.round(position), Math.max(1, Math.round(total)))}
+          onChange={event => { const el = audioRef.current; if (!el) return; el.currentTime = Number(event.target.value); setPosition(Number(event.target.value)); }}
+          aria-label={playerLabel}
+          aria-valuetext={`${formatSeconds(position)} / ${formatSeconds(total)}`}
+          className={`${styles.range} min-w-0 flex-1`}
+          style={{ '--p': `${percent}%` } as React.CSSProperties}
+        />
+      ) : (
+        <p className="min-w-0 flex-1 t-footnote leading-5 text-white/50">{copy.readAloudNotice}</p>
+      )}
+      <button
+        type="button"
+        onClick={stop}
+        aria-label={copy.stop}
+        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 text-white/70 transition-colors active:bg-white/10"
+      >
+        <StopIcon />
+      </button>
+    </div>
+    <div className="mt-1 flex items-center justify-between gap-3 pl-[3.625rem]">
+      <span className="t-footnote tabular-nums text-white/60">
+        {audio ? `${formatSeconds(position)} / ${formatSeconds(total)}` : ''}
+      </span>
+      <label className="inline-flex items-center gap-1.5 t-footnote text-white/50">
+        <span className="sr-only">{copy.speed}</span>
+        <select
+          value={rate}
+          onChange={event => setRate(Number(event.target.value))}
+          className="h-9 rounded-full border border-white/15 bg-black/50 pl-3 pr-1.5 text-xs tabular-nums text-white"
+        >
           {RATES.map(value => <option key={value} value={value}>{value}×</option>)}
         </select>
       </label>
-      {startIndex > 0 && <button type="button" onClick={() => playFrom(startIndex)} className="inline-flex min-h-11 items-center rounded-xl border border-white/20 px-3 text-sm text-white/80">
-        {copy.startFrom(startIndex + 1)}
-      </button>}
     </div>
-    {audio ? <div className="mt-3 flex items-center gap-3">
-      <input
-        type="range" min={0} max={Math.max(1, Math.round(total))} step={1} value={Math.min(Math.round(position), Math.max(1, Math.round(total)))}
-        onChange={event => { const el = audioRef.current; if (!el) return; el.currentTime = Number(event.target.value); setPosition(Number(event.target.value)); }}
-        aria-label={playerLabel} className="h-11 flex-1 accent-violet-300"
-      />
-      <span className="t-footnote tabular-nums text-white/60">{formatSeconds(position)} / {formatSeconds(total)}</span>
-    </div> : null}
-    <p className="mt-2 t-footnote leading-5 text-white/50">{audio ? copy.audioSynthetic : copy.readAloudNotice}</p>
+    {startIndex > 0 && <button type="button" onClick={() => playFrom(startIndex)} className="mt-2 inline-flex min-h-11 items-center rounded-xl border border-white/15 px-3 text-sm text-white/80">
+      {copy.startFrom(startIndex + 1)}
+    </button>}
+    {audio ? <p className="mt-1 t-footnote leading-5 text-white/45">{copy.audioSynthetic}</p> : null}
     {notice && <p role="alert" className="mt-1 t-footnote text-amber-200">{notice === 'noSpeech' ? copy.noSpeech : copy.noVoice}</p>}
   </section>;
+}
+
+function PlayIcon() {
+  return <svg aria-hidden="true" viewBox="0 0 24 24" className="ml-0.5 h-5 w-5"><path d="M8 5.2v13.6L19 12 8 5.2Z" fill="currentColor" /></svg>;
+}
+
+function PauseIcon() {
+  return <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5"><rect x="7" y="5" width="3.6" height="14" rx="1.2" fill="currentColor" /><rect x="13.4" y="5" width="3.6" height="14" rx="1.2" fill="currentColor" /></svg>;
+}
+
+function StopIcon() {
+  return <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor" /></svg>;
 }

@@ -54,15 +54,22 @@ export default function ForgotPasswordForm() {
           <label htmlFor="forgot-email" className="mb-1.5 block text-sm font-medium text-gray-300">{t('emailLabel')}</label>
           <input
             id="forgot-email"
+            name="email"
             type="email"
             required
             value={email}
             onChange={(event) => setEmail(event.target.value)}
+            placeholder="you@example.com"
+            inputMode="email"
             autoComplete="email"
-            className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white outline-none transition-colors focus:border-violet-500/50"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="send"
+            className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-white/30 focus:border-violet-500/50"
           />
         </div>
-        {error && <p className="rounded-lg bg-red-500/10 px-4 py-2.5 text-sm text-red-400">{error}</p>}
+        {error && <p role="alert" className="rounded-lg bg-red-500/10 px-4 py-2.5 text-sm text-red-400">{error}</p>}
         <button
           type="submit"
           disabled={loading}

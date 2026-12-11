@@ -1,0 +1,71 @@
+/*
+ * 听力播放器的进度条。
+ *
+ * 原生 input[type=range] 在手机上是「细灰槽 + 浏览器自带的圆点」，和整站的圆角、
+ * 金色强调色完全两套语言；自己画一条：44px 的可点高度（手指按得准），
+ * 视觉上只有 6px 的槽，已播放部分用强调色填满，滑块 18px。
+ * 进度用 --p 传进来，填充和滑块位置同源，不会出现「滑块到了、颜色没到」。
+ */
+
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.range:focus-visible {
+  outline: 2px solid var(--site-accent);
+  outline-offset: 4px;
+  border-radius: 999px;
+}
+
+/* WebKit（Chrome / 安卓 WebView / Safari） */
+.range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background:
+    linear-gradient(to right, var(--site-accent) var(--p, 0%), rgb(255 255 255 / 0.16) var(--p, 0%));
+}
+
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  /* 槽 6px、滑块 18px：(6 - 18) / 2，让滑块压在槽的正中 */
+  margin-top: -6px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.55);
+}
+
+/* Firefox */
+.range::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.16);
+}
+
+.range::-moz-range-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--site-accent);
+}
+
+.range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .range {
+    scroll-behavior: auto;
+  }
+}
