@@ -5384,8 +5384,8 @@
     "generatedAt": "2026-12-06T06:28:08Z"
   },
   "test-05-part-1": {
-    "key": "ielts-listening-preview/b/test-05-part-1-B-v2.mp3",
-    "durationSec": 217.742,
+    "key": "ielts-listening-preview/b/test-05-part-1-B-v5.mp3",
+    "durationSec": 217.987,
     "transcriptHash": "6a8d24a35ba64180",
     "cues": [
       [
@@ -5557,11 +5557,11 @@
         216.387
       ]
     ],
-    "generatedAt": "2026-11-26T04:29:46Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-05-part-2": {
-    "key": "ielts-listening-preview/b/test-05-part-2-B-v2.mp3",
-    "durationSec": 221.231,
+    "key": "ielts-listening-preview/b/test-05-part-2-B-v5.mp3",
+    "durationSec": 221.475,
     "transcriptHash": "35da453b0476c5fc",
     "cues": [
       [
@@ -5725,11 +5725,11 @@
         219.875
       ]
     ],
-    "generatedAt": "2026-11-26T04:29:42Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-05-part-3": {
-    "key": "ielts-listening-preview/b/test-05-part-3-B-v2.mp3",
-    "durationSec": 330.101,
+    "key": "ielts-listening-preview/b/test-05-part-3-B-v5.mp3",
+    "durationSec": 330.378,
     "transcriptHash": "37bc7253fa031e88",
     "cues": [
       [
@@ -5997,11 +5997,11 @@
         328.778
       ]
     ],
-    "generatedAt": "2026-11-26T04:11:07Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-05-part-4": {
-    "key": "ielts-listening-preview/b/test-05-part-4-B-v2.mp3",
-    "durationSec": 328.78,
+    "key": "ielts-listening-preview/b/test-05-part-4-B-v5.mp3",
+    "durationSec": 328.967,
     "transcriptHash": "44d2ba016e26f7eb",
     "cues": [
       [
@@ -6213,11 +6213,11 @@
         327.367
       ]
     ],
-    "generatedAt": "2026-11-26T07:56:53Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-08-part-1": {
-    "key": "ielts-listening-preview/b/test-08-part-1-B-v2.mp3",
-    "durationSec": 213.481,
+    "key": "ielts-listening-preview/b/test-08-part-1-B-v5.mp3",
+    "durationSec": 213.979,
     "transcriptHash": "50a84e423b4e2a98",
     "cues": [
       [
@@ -6405,11 +6405,11 @@
         212.379
       ]
     ],
-    "generatedAt": "2026-12-09T21:45:00Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-08-part-2": {
-    "key": "ielts-listening-preview/b/test-08-part-2-B-v2.mp3",
-    "durationSec": 230.339,
+    "key": "ielts-listening-preview/b/test-08-part-2-B-v5.mp3",
+    "durationSec": 230.908,
     "transcriptHash": "5202b6bd6650f28f",
     "cues": [
       [
@@ -6573,11 +6573,11 @@
         229.308
       ]
     ],
-    "generatedAt": "2026-12-09T21:45:00Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-08-part-3": {
-    "key": "ielts-listening-preview/b/test-08-part-3-B-v2.mp3",
-    "durationSec": 289.392,
+    "key": "ielts-listening-preview/b/test-08-part-3-B-v5.mp3",
+    "durationSec": 289.67,
     "transcriptHash": "8a5211e04febefb1",
     "cues": [
       [
@@ -6841,11 +6841,11 @@
         288.069
       ]
     ],
-    "generatedAt": "2026-12-09T21:45:00Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-08-part-4": {
-    "key": "ielts-listening-preview/b/test-08-part-4-B-v2.mp3",
-    "durationSec": 280.519,
+    "key": "ielts-listening-preview/b/test-08-part-4-B-v5.mp3",
+    "durationSec": 280.799,
     "transcriptHash": "9f8451bcbb3fce18",
     "cues": [
       [
@@ -7065,11 +7065,11 @@
         279.199
       ]
     ],
-    "generatedAt": "2026-12-09T21:45:00Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-09-part-1": {
-    "key": "ielts-listening-preview/b/test-09-part-1-B-v2.mp3",
-    "durationSec": 211.646,
+    "key": "ielts-listening-preview/b/test-09-part-1-B-v5.mp3",
+    "durationSec": 211.994,
     "transcriptHash": "494670688bd2a317",
     "cues": [
       [
@@ -7233,7 +7233,7 @@
         210.394
       ]
     ],
-    "generatedAt": "2026-12-08T22:38:50Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-09-part-2": {
     "key": "ielts-listening-preview/b/test-09-part-2-B-v2.mp3",
@@ -7400,8 +7400,8 @@
     "generatedAt": "2026-12-08T22:38:50Z"
   },
   "test-09-part-3": {
-    "key": "ielts-listening-preview/b/test-09-part-3-B-v2.mp3",
-    "durationSec": 265.903,
+    "key": "ielts-listening-preview/b/test-09-part-3-B-v5.mp3",
+    "durationSec": 266.3,
     "transcriptHash": "3ef8618dfb92cc94",
     "cues": [
       [
@@ -7581,11 +7581,11 @@
         264.7
       ]
     ],
-    "generatedAt": "2026-12-08T22:38:50Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-09-part-4": {
-    "key": "ielts-listening-preview/b/test-09-part-4-B-v2.mp3",
-    "durationSec": 310.666,
+    "key": "ielts-listening-preview/b/test-09-part-4-B-v5.mp3",
+    "durationSec": 311.051,
     "transcriptHash": "4d5007fd8a325f15",
     "cues": [
       [
@@ -7789,7 +7789,7 @@
         309.451
       ]
     ],
-    "generatedAt": "2026-12-08T22:38:50Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-10-part-1": {
     "key": "ielts-listening-preview/b/test-10-part-1-B-v2.mp3",
@@ -8984,8 +8984,8 @@
     "generatedAt": "2026-11-26T04:40:38Z"
   },
   "test-11-part-3": {
-    "key": "ielts-listening-preview/b/test-11-part-3-B-v3.mp3",
-    "durationSec": 406.422,
+    "key": "ielts-listening-preview/b/test-11-part-3-B-v5.mp3",
+    "durationSec": 406.583,
     "transcriptHash": "7ca6f46182a534df",
     "cues": [
       [
@@ -9237,7 +9237,7 @@
         404.983
       ]
     ],
-    "generatedAt": "2026-12-11T03:43:48Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-11-part-4": {
     "key": "ielts-listening-preview/b/test-11-part-4-B-v2.mp3",
@@ -9452,8 +9452,8 @@
     "generatedAt": "2026-11-26T04:40:59Z"
   },
   "test-12-part-1": {
-    "key": "ielts-listening-preview/b/test-12-part-1-B-v2.mp3",
-    "durationSec": 187.705,
+    "key": "ielts-listening-preview/b/test-12-part-1-B-v5.mp3",
+    "durationSec": 188.01,
     "transcriptHash": "989f6091674a255f",
     "cues": [
       [
@@ -9621,11 +9621,11 @@
         186.41
       ]
     ],
-    "generatedAt": "2026-11-26T04:40:46Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-12-part-2": {
-    "key": "ielts-listening-preview/b/test-12-part-2-B-v3.mp3",
-    "durationSec": 237.314,
+    "key": "ielts-listening-preview/b/test-12-part-2-B-v5.mp3",
+    "durationSec": 237.48,
     "transcriptHash": "df8c458ec39f3c8b",
     "cues": [
       [
@@ -9685,23 +9685,23 @@
         94.244
       ],
       [
-        94.298,
-        95.142
+        94.7,
+        95.65
       ],
       [
-        95.195,
+        95.65,
         103.098
       ],
       [
         103.151,
-        109.826
+        109.45
       ],
       [
-        109.879,
-        111.058
+        109.45,
+        111.05
       ],
       [
-        111.111,
+        111.05,
         118.779
       ],
       [
@@ -9753,11 +9753,11 @@
         192.147
       ],
       [
-        192.175,
-        194.203
+        192.8,
+        195.6
       ],
       [
-        194.298,
+        195.6,
         202.278
       ],
       [
@@ -9765,11 +9765,11 @@
         210.405
       ],
       [
-        210.467,
-        212.403
+        211.3,
+        213.8
       ],
       [
-        212.531,
+        213.8,
         220.412
       ],
       [
@@ -9785,11 +9785,11 @@
         235.88
       ]
     ],
-    "generatedAt": "2026-12-11T03:43:48Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-12-part-3": {
-    "key": "ielts-listening-preview/b/test-12-part-3-B-v2.mp3",
-    "durationSec": 337.543,
+    "key": "ielts-listening-preview/b/test-12-part-3-B-v5.mp3",
+    "durationSec": 337.702,
     "transcriptHash": "26830b5f211e755c",
     "cues": [
       [
@@ -10037,11 +10037,11 @@
         336.10200000000003
       ]
     ],
-    "generatedAt": "2026-11-26T04:42:35Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-12-part-4": {
-    "key": "ielts-listening-preview/b/test-12-part-4-B-v2.mp3",
-    "durationSec": 287.609,
+    "key": "ielts-listening-preview/b/test-12-part-4-B-v5.mp3",
+    "durationSec": 287.871,
     "transcriptHash": "595c6733cd2c12e9",
     "cues": [
       [
@@ -10237,7 +10237,7 @@
         286.271
       ]
     ],
-    "generatedAt": "2026-11-27T06:59:16Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-13-part-1": {
     "key": "ielts-listening-preview/b/test-13-part-1-B-v2.mp3",
@@ -10944,8 +10944,8 @@
     "generatedAt": "2026-12-05T10:57:21Z"
   },
   "test-14-part-1": {
-    "key": "ielts-listening-preview/b/test-14-part-1-B-v2.mp3",
-    "durationSec": 199.61,
+    "key": "ielts-listening-preview/b/test-14-part-1-B-v5.mp3",
+    "durationSec": 199.888,
     "transcriptHash": "081eaefd23f7beab",
     "cues": [
       [
@@ -11117,11 +11117,11 @@
         198.288
       ]
     ],
-    "generatedAt": "2026-12-09T08:17:05Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-14-part-2": {
-    "key": "ielts-listening-preview/b/test-14-part-2-B-v2.mp3",
-    "durationSec": 217.635,
+    "key": "ielts-listening-preview/b/test-14-part-2-B-v5.mp3",
+    "durationSec": 218.212,
     "transcriptHash": "57506d0d8af5155e",
     "cues": [
       [
@@ -11293,11 +11293,11 @@
         216.612
       ]
     ],
-    "generatedAt": "2026-12-09T08:17:05Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-14-part-3": {
-    "key": "ielts-listening-preview/b/test-14-part-3-B-v2.mp3",
-    "durationSec": 277.473,
+    "key": "ielts-listening-preview/b/test-14-part-3-B-v5.mp3",
+    "durationSec": 277.835,
     "transcriptHash": "3c81b363553c733a",
     "cues": [
       [
@@ -11565,11 +11565,11 @@
         276.235
       ]
     ],
-    "generatedAt": "2026-12-09T08:17:05Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-14-part-4": {
-    "key": "ielts-listening-preview/b/test-14-part-4-B-v2.mp3",
-    "durationSec": 305.605,
+    "key": "ielts-listening-preview/b/test-14-part-4-B-v5.mp3",
+    "durationSec": 306.172,
     "transcriptHash": "b91e37c5238aac62",
     "cues": [
       [
@@ -11829,7 +11829,7 @@
         304.572
       ]
     ],
-    "generatedAt": "2026-12-09T08:17:05Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-15-part-1": {
     "key": "ielts-listening-preview/b/test-15-part-1-B-v2.mp3",
@@ -12000,8 +12000,8 @@
     "generatedAt": "2026-11-26T04:49:47Z"
   },
   "test-15-part-2": {
-    "key": "ielts-listening-preview/b/test-15-part-2-B-v2.mp3",
-    "durationSec": 306.073,
+    "key": "ielts-listening-preview/b/test-15-part-2-B-v5.mp3",
+    "durationSec": 306.652,
     "transcriptHash": "ac5e452b78a591a8",
     "cues": [
       [
@@ -12173,11 +12173,11 @@
         305.052
       ]
     ],
-    "generatedAt": "2026-11-26T04:49:53Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-15-part-3": {
-    "key": "ielts-listening-preview/b/test-15-part-3-B-v2.mp3",
-    "durationSec": 389.962,
+    "key": "ielts-listening-preview/b/test-15-part-3-B-v5.mp3",
+    "durationSec": 390.556,
     "transcriptHash": "8e07c4dc3e6b301b",
     "cues": [
       [
@@ -12441,11 +12441,11 @@
         388.956
       ]
     ],
-    "generatedAt": "2026-11-26T04:50:40Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-15-part-4": {
-    "key": "ielts-listening-preview/b/test-15-part-4-B-v2.mp3",
-    "durationSec": 340.348,
+    "key": "ielts-listening-preview/b/test-15-part-4-B-v5.mp3",
+    "durationSec": 340.5,
     "transcriptHash": "6a37da271d4bc80e",
     "cues": [
       [
@@ -12653,7 +12653,7 @@
         338.90000000000003
       ]
     ],
-    "generatedAt": "2026-11-26T04:50:06Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-16-part-1": {
     "key": "ielts-listening-preview/b/test-16-part-1-B-v2.mp3",
@@ -15132,8 +15132,8 @@
     "generatedAt": "2026-12-10T01:10:05Z"
   },
   "test-19-part-1": {
-    "key": "ielts-listening-preview/b/test-19-part-1-B-v3.mp3",
-    "durationSec": 216.007,
+    "key": "ielts-listening-preview/b/test-19-part-1-B-v5.mp3",
+    "durationSec": 216.6,
     "transcriptHash": "8abc9a91d38e5692",
     "cues": [
       [
@@ -15277,11 +15277,11 @@
         186.951
       ],
       [
-        187.422,
-        188.47
+        188.05,
+        189.5
       ],
       [
-        189.07,
+        189.5,
         195.323
       ],
       [
@@ -15301,11 +15301,11 @@
         212.67
       ],
       [
-        212.69,
-        214.553
+        213.95,
+        215.0
       ]
     ],
-    "generatedAt": "2026-12-11T03:43:48Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-19-part-2": {
     "key": "ielts-listening-preview/b/test-19-part-2-B-v2.mp3",
@@ -15468,8 +15468,8 @@
     "generatedAt": "2026-11-26T04:56:20Z"
   },
   "test-19-part-3": {
-    "key": "ielts-listening-preview/b/test-19-part-3-B-v2.mp3",
-    "durationSec": 327.849,
+    "key": "ielts-listening-preview/b/test-19-part-3-B-v5.mp3",
+    "durationSec": 327.986,
     "transcriptHash": "20c6a113c35a75d5",
     "cues": [
       [
@@ -15745,11 +15745,11 @@
         326.386
       ]
     ],
-    "generatedAt": "2026-11-26T04:57:53Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-19-part-4": {
-    "key": "ielts-listening-preview/b/test-19-part-4-B-v2.mp3",
-    "durationSec": 262.045,
+    "key": "ielts-listening-preview/b/test-19-part-4-B-v5.mp3",
+    "durationSec": 262.636,
     "transcriptHash": "9715bab3ec9e5bb9",
     "cues": [
       [
@@ -15977,7 +15977,7 @@
         261.036
       ]
     ],
-    "generatedAt": "2026-11-26T08:09:29Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-20-part-1": {
     "key": "ielts-listening-preview/b/test-20-part-1-B-v2.mp3",
@@ -16844,8 +16844,8 @@
     "generatedAt": "2026-12-10T11:38:00Z"
   },
   "test-21-part-1": {
-    "key": "ielts-listening-preview/b/test-21-part-1-B-v2.mp3",
-    "durationSec": 260.594,
+    "key": "ielts-listening-preview/b/test-21-part-1-B-v5.mp3",
+    "durationSec": 260.701,
     "transcriptHash": "e4f59a889bc0ec2d",
     "cues": [
       [
@@ -17017,11 +17017,11 @@
         259.101
       ]
     ],
-    "generatedAt": "2026-12-09T11:02:39Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-21-part-2": {
-    "key": "ielts-listening-preview/b/test-21-part-2-B-v2.mp3",
-    "durationSec": 242.913,
+    "key": "ielts-listening-preview/b/test-21-part-2-B-v5.mp3",
+    "durationSec": 243.2,
     "transcriptHash": "947e0d12c1d00180",
     "cues": [
       [
@@ -17185,11 +17185,11 @@
         241.6
       ]
     ],
-    "generatedAt": "2026-12-09T11:02:39Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-21-part-3": {
-    "key": "ielts-listening-preview/b/test-21-part-3-B-v2.mp3",
-    "durationSec": 364.491,
+    "key": "ielts-listening-preview/b/test-21-part-3-B-v5.mp3",
+    "durationSec": 365.068,
     "transcriptHash": "df0a3885b17539f8",
     "cues": [
       [
@@ -17461,11 +17461,11 @@
         363.468
       ]
     ],
-    "generatedAt": "2026-12-09T11:02:39Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-21-part-4": {
-    "key": "ielts-listening-preview/b/test-21-part-4-B-v2.mp3",
-    "durationSec": 297.281,
+    "key": "ielts-listening-preview/b/test-21-part-4-B-v5.mp3",
+    "durationSec": 297.811,
     "transcriptHash": "8be376b2a3bd691e",
     "cues": [
       [
@@ -17681,11 +17681,11 @@
         296.211
       ]
     ],
-    "generatedAt": "2026-12-09T11:02:39Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-22-part-1": {
-    "key": "ielts-listening-preview/b/test-22-part-1-B-v2.mp3",
-    "durationSec": 256.781,
+    "key": "ielts-listening-preview/b/test-22-part-1-B-v5.mp3",
+    "durationSec": 256.891,
     "transcriptHash": "772583f1f31fc599",
     "cues": [
       [
@@ -17865,11 +17865,11 @@
         255.291
       ]
     ],
-    "generatedAt": "2026-11-27T06:59:33Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-22-part-2": {
-    "key": "ielts-listening-preview/b/test-22-part-2-B-v2.mp3",
-    "durationSec": 267.696,
+    "key": "ielts-listening-preview/b/test-22-part-2-B-v5.mp3",
+    "durationSec": 267.866,
     "transcriptHash": "71de8ff7a122b4bd",
     "cues": [
       [
@@ -18045,7 +18045,7 @@
         266.266
       ]
     ],
-    "generatedAt": "2026-11-26T05:03:39Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-22-part-3": {
     "key": "ielts-listening-preview/b/test-22-part-3-B-v2.mp3",
@@ -18320,8 +18320,8 @@
     "generatedAt": "2026-11-26T05:04:31Z"
   },
   "test-22-part-4": {
-    "key": "ielts-listening-preview/b/test-22-part-4-B-v2.mp3",
-    "durationSec": 312.276,
+    "key": "ielts-listening-preview/b/test-22-part-4-B-v5.mp3",
+    "durationSec": 312.846,
     "transcriptHash": "ca71369d2867a5bf",
     "cues": [
       [
@@ -18537,7 +18537,7 @@
         311.246
       ]
     ],
-    "generatedAt": "2026-11-26T08:06:34Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-23-part-1": {
     "key": "ielts-listening-preview/b/test-23-part-1-B-v2.mp3",
@@ -19404,8 +19404,8 @@
     "generatedAt": "2026-12-10T13:40:00Z"
   },
   "test-24-part-1": {
-    "key": "ielts-listening-preview/b/test-24-part-1-B-v2.mp3",
-    "durationSec": 183.587,
+    "key": "ielts-listening-preview/b/test-24-part-1-B-v5.mp3",
+    "durationSec": 183.723,
     "transcriptHash": "ca9676fefb7b17cb",
     "cues": [
       [
@@ -19565,11 +19565,11 @@
         182.12300000000002
       ]
     ],
-    "generatedAt": "2026-11-26T05:08:03Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-24-part-2": {
-    "key": "ielts-listening-preview/b/test-24-part-2-B-v2.mp3",
-    "durationSec": 214.957,
+    "key": "ielts-listening-preview/b/test-24-part-2-B-v5.mp3",
+    "durationSec": 215.18,
     "transcriptHash": "4e08d77dc2d83c6c",
     "cues": [
       [
@@ -19753,11 +19753,11 @@
         213.58
       ]
     ],
-    "generatedAt": "2026-11-26T05:08:03Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-24-part-3": {
-    "key": "ielts-listening-preview/b/test-24-part-3-B-v2.mp3",
-    "durationSec": 309.105,
+    "key": "ielts-listening-preview/b/test-24-part-3-B-v5.mp3",
+    "durationSec": 309.676,
     "transcriptHash": "d26ff5c0aebba987",
     "cues": [
       [
@@ -20033,7 +20033,7 @@
         308.076
       ]
     ],
-    "generatedAt": "2026-11-26T05:09:21Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-24-part-4": {
     "key": "ielts-listening-preview/b/test-24-part-4-B-v2.mp3",
@@ -20248,8 +20248,8 @@
     "generatedAt": "2026-11-26T05:08:44Z"
   },
   "test-26-part-1": {
-    "key": "ielts-listening-preview/b/test-26-part-1-B-v2.mp3",
-    "durationSec": 237.909,
+    "key": "ielts-listening-preview/b/test-26-part-1-B-v5.mp3",
+    "durationSec": 238.043,
     "transcriptHash": "7ec60233afb54d92",
     "cues": [
       [
@@ -20421,11 +20421,11 @@
         236.443
       ]
     ],
-    "generatedAt": "2026-11-26T05:11:04Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-26-part-2": {
-    "key": "ielts-listening-preview/b/test-26-part-2-B-v2.mp3",
-    "durationSec": 240.007,
+    "key": "ielts-listening-preview/b/test-26-part-2-B-v5.mp3",
+    "durationSec": 240.188,
     "transcriptHash": "cf7e2a05cd86b7e1",
     "cues": [
       [
@@ -20593,7 +20593,7 @@
         238.588
       ]
     ],
-    "generatedAt": "2026-11-26T05:11:06Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-26-part-3": {
     "key": "ielts-listening-preview/b/test-26-part-3-B-v3.mp3",
@@ -20872,8 +20872,8 @@
     "generatedAt": "2026-12-11T03:43:48Z"
   },
   "test-26-part-4": {
-    "key": "ielts-listening-preview/b/test-26-part-4-B-v2.mp3",
-    "durationSec": 279.337,
+    "key": "ielts-listening-preview/b/test-26-part-4-B-v5.mp3",
+    "durationSec": 279.571,
     "transcriptHash": "d6362fd4fbfda0c5",
     "cues": [
       [
@@ -21089,7 +21089,7 @@
         277.971
       ]
     ],
-    "generatedAt": "2026-11-26T05:11:23Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-25-part-1": {
     "key": "ielts-listening-preview/b/test-25-part-1-B-v2.mp3",
@@ -21908,8 +21908,8 @@
     "generatedAt": "2026-12-05T19:41:25Z"
   },
   "test-27-part-1": {
-    "key": "ielts-listening-preview/b/test-27-part-1-B-v2.mp3",
-    "durationSec": 214.386,
+    "key": "ielts-listening-preview/b/test-27-part-1-B-v5.mp3",
+    "durationSec": 214.963,
     "transcriptHash": "27ac7e671985394c",
     "cues": [
       [
@@ -22089,11 +22089,11 @@
         213.363
       ]
     ],
-    "generatedAt": "2026-11-26T05:20:14Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-27-part-2": {
-    "key": "ielts-listening-preview/b/test-27-part-2-B-v2.mp3",
-    "durationSec": 216.41,
+    "key": "ielts-listening-preview/b/test-27-part-2-B-v5.mp3",
+    "durationSec": 216.69,
     "transcriptHash": "f6bb3665afce2da0",
     "cues": [
       [
@@ -22257,11 +22257,11 @@
         215.09
       ]
     ],
-    "generatedAt": "2026-11-26T05:19:49Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-27-part-3": {
-    "key": "ielts-listening-preview/b/test-27-part-3-B-v2.mp3",
-    "durationSec": 345.66,
+    "key": "ielts-listening-preview/b/test-27-part-3-B-v5.mp3",
+    "durationSec": 346.228,
     "transcriptHash": "a07a65ba8a7599bd",
     "cues": [
       [
@@ -22541,11 +22541,11 @@
         344.628
       ]
     ],
-    "generatedAt": "2026-11-26T05:20:43Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-27-part-4": {
-    "key": "ielts-listening-preview/b/test-27-part-4-B-v2.mp3",
-    "durationSec": 272.417,
+    "key": "ielts-listening-preview/b/test-27-part-4-B-v5.mp3",
+    "durationSec": 273.004,
     "transcriptHash": "9e0c4698c0aa6926",
     "cues": [
       [
@@ -22765,11 +22765,11 @@
         271.404
       ]
     ],
-    "generatedAt": "2026-11-26T05:21:50Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-28-part-1": {
-    "key": "ielts-listening-preview/b/test-28-part-1-B-v2.mp3",
-    "durationSec": 260.878,
+    "key": "ielts-listening-preview/b/test-28-part-1-B-v5.mp3",
+    "durationSec": 261.46,
     "transcriptHash": "2c286e9b4c040a0e",
     "cues": [
       [
@@ -22965,7 +22965,7 @@
         259.86
       ]
     ],
-    "generatedAt": "2026-11-26T05:19:56Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-28-part-2": {
     "key": "ielts-listening-preview/b/test-28-part-2-B-v2.mp3",
@@ -23140,8 +23140,8 @@
     "generatedAt": "2026-11-26T05:15:10Z"
   },
   "test-28-part-3": {
-    "key": "ielts-listening-preview/b/test-28-part-3-B-v2.mp3",
-    "durationSec": 369.461,
+    "key": "ielts-listening-preview/b/test-28-part-3-B-v5.mp3",
+    "durationSec": 370.036,
     "transcriptHash": "7fe4f41b3c283aa6",
     "cues": [
       [
@@ -23409,11 +23409,11 @@
         368.436
       ]
     ],
-    "generatedAt": "2026-11-26T05:20:30Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-28-part-4": {
-    "key": "ielts-listening-preview/b/test-28-part-4-B-v2.mp3",
-    "durationSec": 334.25,
+    "key": "ielts-listening-preview/b/test-28-part-4-B-v5.mp3",
+    "durationSec": 334.828,
     "transcriptHash": "0ff9f713d218a1fa",
     "cues": [
       [
@@ -23621,11 +23621,11 @@
         333.228
       ]
     ],
-    "generatedAt": "2026-11-26T05:21:16Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-29-part-1": {
-    "key": "ielts-listening-preview/b/test-29-part-1-B-v2.mp3",
-    "durationSec": 173.714,
+    "key": "ielts-listening-preview/b/test-29-part-1-B-v5.mp3",
+    "durationSec": 174.292,
     "transcriptHash": "9cf983980b123aad",
     "cues": [
       [
@@ -23793,11 +23793,11 @@
         172.692
       ]
     ],
-    "generatedAt": "2026-12-09T14:10:00Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-29-part-2": {
-    "key": "ielts-listening-preview/b/test-29-part-2-B-v2.mp3",
-    "durationSec": 226.031,
+    "key": "ielts-listening-preview/b/test-29-part-2-B-v5.mp3",
+    "durationSec": 226.323,
     "transcriptHash": "16802977b94260ef",
     "cues": [
       [
@@ -23997,11 +23997,11 @@
         224.723
       ]
     ],
-    "generatedAt": "2026-12-09T14:10:00Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-29-part-3": {
-    "key": "ielts-listening-preview/b/test-29-part-3-B-v2.mp3",
-    "durationSec": 294.793,
+    "key": "ielts-listening-preview/b/test-29-part-3-B-v5.mp3",
+    "durationSec": 295.138,
     "transcriptHash": "395169c5c10d592a",
     "cues": [
       [
@@ -24277,11 +24277,11 @@
         293.538
       ]
     ],
-    "generatedAt": "2026-12-09T14:10:00Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-29-part-4": {
-    "key": "ielts-listening-preview/b/test-29-part-4-B-v2.mp3",
-    "durationSec": 235.234,
+    "key": "ielts-listening-preview/b/test-29-part-4-B-v5.mp3",
+    "durationSec": 235.348,
     "transcriptHash": "b70b641b46b2c1db",
     "cues": [
       [
@@ -24497,11 +24497,11 @@
         233.748
       ]
     ],
-    "generatedAt": "2026-12-09T14:10:00Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-30-part-1": {
-    "key": "ielts-listening-preview/b/test-30-part-1-B-v2.mp3",
-    "durationSec": 195.289,
+    "key": "ielts-listening-preview/b/test-30-part-1-B-v5.mp3",
+    "durationSec": 195.498,
     "transcriptHash": "14e4ccdd63256cb6",
     "cues": [
       [
@@ -24665,11 +24665,11 @@
         193.898
       ]
     ],
-    "generatedAt": "2026-11-26T05:24:14Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-30-part-2": {
-    "key": "ielts-listening-preview/b/test-30-part-2-B-v2.mp3",
-    "durationSec": 207.514,
+    "key": "ielts-listening-preview/b/test-30-part-2-B-v5.mp3",
+    "durationSec": 207.782,
     "transcriptHash": "b87ef0052cfdf806",
     "cues": [
       [
@@ -24837,11 +24837,11 @@
         206.18200000000002
       ]
     ],
-    "generatedAt": "2026-11-26T05:23:54Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-30-part-3": {
-    "key": "ielts-listening-preview/b/test-30-part-3-B-v2.mp3",
-    "durationSec": 332.323,
+    "key": "ielts-listening-preview/b/test-30-part-3-B-v5.mp3",
+    "durationSec": 332.445,
     "transcriptHash": "5d7bf6bebf83f8c9",
     "cues": [
       [
@@ -25109,11 +25109,11 @@
         330.845
       ]
     ],
-    "generatedAt": "2026-11-26T05:26:58Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-30-part-4": {
-    "key": "ielts-listening-preview/b/test-30-part-4-B-v2.mp3",
-    "durationSec": 298.671,
+    "key": "ielts-listening-preview/b/test-30-part-4-B-v5.mp3",
+    "durationSec": 298.801,
     "transcriptHash": "ddd1a53a9bcb262a",
     "cues": [
       [
@@ -25329,7 +25329,7 @@
         297.201
       ]
     ],
-    "generatedAt": "2026-11-26T08:10:02Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-31-part-1": {
     "key": "ielts-listening-preview/b/test-31-part-1-B-v2.mp3",
@@ -26180,8 +26180,8 @@
     "generatedAt": "2026-12-10T05:11:18Z"
   },
   "test-34-part-1": {
-    "key": "ielts-listening-preview/b/test-34-part-1-B-v2.mp3",
-    "durationSec": 179.593,
+    "key": "ielts-listening-preview/b/test-34-part-1-B-v5.mp3",
+    "durationSec": 180.151,
     "transcriptHash": "4b00aa4207d9868d",
     "cues": [
       [
@@ -26353,11 +26353,11 @@
         178.551
       ]
     ],
-    "generatedAt": "2026-12-09T19:44:40Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-34-part-2": {
-    "key": "ielts-listening-preview/b/test-34-part-2-B-v2.mp3",
-    "durationSec": 240.091,
+    "key": "ielts-listening-preview/b/test-34-part-2-B-v5.mp3",
+    "durationSec": 240.676,
     "transcriptHash": "1fcf5bd30944e8ad",
     "cues": [
       [
@@ -26573,11 +26573,11 @@
         239.076
       ]
     ],
-    "generatedAt": "2026-12-09T19:44:40Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-34-part-3": {
-    "key": "ielts-listening-preview/b/test-34-part-3-B-v2.mp3",
-    "durationSec": 277.216,
+    "key": "ielts-listening-preview/b/test-34-part-3-B-v5.mp3",
+    "durationSec": 277.434,
     "transcriptHash": "a6e4e8afa99d199e",
     "cues": [
       [
@@ -26853,11 +26853,11 @@
         275.834
       ]
     ],
-    "generatedAt": "2026-12-09T19:44:40Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-34-part-4": {
-    "key": "ielts-listening-preview/b/test-34-part-4-B-v2.mp3",
-    "durationSec": 233.188,
+    "key": "ielts-listening-preview/b/test-34-part-4-B-v5.mp3",
+    "durationSec": 233.49,
     "transcriptHash": "06507511e09a9a3e",
     "cues": [
       [
@@ -27065,11 +27065,11 @@
         231.89
       ]
     ],
-    "generatedAt": "2026-12-09T19:44:40Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-32-part-1": {
-    "key": "ielts-listening-preview/b/test-32-part-1-B-v2.mp3",
-    "durationSec": 217.271,
+    "key": "ielts-listening-preview/b/test-32-part-1-B-v5.mp3",
+    "durationSec": 217.593,
     "transcriptHash": "07d9e91d63fa2135",
     "cues": [
       [
@@ -27237,11 +27237,11 @@
         215.993
       ]
     ],
-    "generatedAt": "2026-12-09T02:00:26Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-32-part-2": {
-    "key": "ielts-listening-preview/b/test-32-part-2-B-v2.mp3",
-    "durationSec": 270.169,
+    "key": "ielts-listening-preview/b/test-32-part-2-B-v5.mp3",
+    "durationSec": 270.567,
     "transcriptHash": "5c7e0d895d90a02c",
     "cues": [
       [
@@ -27401,11 +27401,11 @@
         268.967
       ]
     ],
-    "generatedAt": "2026-12-09T02:00:26Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-32-part-3": {
-    "key": "ielts-listening-preview/b/test-32-part-3-B-v2.mp3",
-    "durationSec": 355.543,
+    "key": "ielts-listening-preview/b/test-32-part-3-B-v5.mp3",
+    "durationSec": 355.879,
     "transcriptHash": "256d4dd0aae55b30",
     "cues": [
       [
@@ -27673,11 +27673,11 @@
         354.279
       ]
     ],
-    "generatedAt": "2026-12-09T02:00:26Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-32-part-4": {
-    "key": "ielts-listening-preview/b/test-32-part-4-B-v2.mp3",
-    "durationSec": 271.738,
+    "key": "ielts-listening-preview/b/test-32-part-4-B-v5.mp3",
+    "durationSec": 272.149,
     "transcriptHash": "8cdddd2658cd56b2",
     "cues": [
       [
@@ -27885,11 +27885,11 @@
         270.549
       ]
     ],
-    "generatedAt": "2026-12-09T02:00:26Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-33-part-1": {
-    "key": "ielts-listening-preview/b/test-33-part-1-B-v2.mp3",
-    "durationSec": 210.626,
+    "key": "ielts-listening-preview/b/test-33-part-1-B-v5.mp3",
+    "durationSec": 210.744,
     "transcriptHash": "f62f9962ea08bad5",
     "cues": [
       [
@@ -28073,7 +28073,7 @@
         209.144
       ]
     ],
-    "generatedAt": "2026-11-26T05:37:24Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-33-part-2": {
     "key": "ielts-listening-preview/b/test-33-part-2-B-v2.mp3",
@@ -28256,8 +28256,8 @@
     "generatedAt": "2026-11-26T08:11:37Z"
   },
   "test-33-part-3": {
-    "key": "ielts-listening-preview/b/test-33-part-3-B-v2.mp3",
-    "durationSec": 323.956,
+    "key": "ielts-listening-preview/b/test-33-part-3-B-v5.mp3",
+    "durationSec": 324.124,
     "transcriptHash": "5d1a257856c6a8e5",
     "cues": [
       [
@@ -28525,11 +28525,11 @@
         322.524
       ]
     ],
-    "generatedAt": "2026-11-26T05:39:13Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-33-part-4": {
-    "key": "ielts-listening-preview/b/test-33-part-4-B-v2.mp3",
-    "durationSec": 288.946,
+    "key": "ielts-listening-preview/b/test-33-part-4-B-v5.mp3",
+    "durationSec": 289.516,
     "transcriptHash": "21a8ec7e623463af",
     "cues": [
       [
@@ -28733,11 +28733,11 @@
         287.916
       ]
     ],
-    "generatedAt": "2026-11-26T05:38:42Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-35-part-1": {
-    "key": "ielts-listening-preview/b/test-35-part-1-B-v2.mp3",
-    "durationSec": 186.559,
+    "key": "ielts-listening-preview/b/test-35-part-1-B-v5.mp3",
+    "durationSec": 186.805,
     "transcriptHash": "5f465ac87f343471",
     "cues": [
       [
@@ -28901,7 +28901,7 @@
         185.205
       ]
     ],
-    "generatedAt": "2026-11-26T05:41:00Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-35-part-2": {
     "key": "ielts-listening-preview/b/test-35-part-2-B-v2.mp3",
@@ -29356,8 +29356,8 @@
     "generatedAt": "2026-11-26T05:42:02Z"
   },
   "test-35-part-4": {
-    "key": "ielts-listening-preview/b/test-35-part-4-B-v2.mp3",
-    "durationSec": 287.436,
+    "key": "ielts-listening-preview/b/test-35-part-4-B-v5.mp3",
+    "durationSec": 288.014,
     "transcriptHash": "6e40cfff11eafb75",
     "cues": [
       [
@@ -29577,7 +29577,7 @@
         286.414
       ]
     ],
-    "generatedAt": "2026-11-27T07:01:07Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-37-part-1": {
     "key": "ielts-listening-preview/b/test-37-part-1-B-v2.mp3",
@@ -31664,8 +31664,8 @@
     "generatedAt": "2026-12-05T10:30:08Z"
   },
   "test-44-part-3": {
-    "key": "ielts-listening-preview/b/test-44-part-3-B-v4.mp3",
-    "durationSec": 324.531,
+    "key": "ielts-listening-preview/b/test-44-part-3-B-v5.mp3",
+    "durationSec": 324.768,
     "transcriptHash": "2e4c878199a5a9c8",
     "cues": [
       [
@@ -31937,11 +31937,11 @@
         323.168
       ]
     ],
-    "generatedAt": "2026-12-11T03:43:48Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-44-part-4": {
-    "key": "ielts-listening-preview/b/test-44-part-4-B-v4.mp3",
-    "durationSec": 250.355,
+    "key": "ielts-listening-preview/b/test-44-part-4-B-v5.mp3",
+    "durationSec": 250.897,
     "transcriptHash": "ee8598a927100e3f",
     "cues": [
       [
@@ -32153,7 +32153,7 @@
         249.297
       ]
     ],
-    "generatedAt": "2026-12-11T03:43:48Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-41-part-1": {
     "key": "ielts-listening-preview/b/test-41-part-1-B-v2.mp3",
@@ -33052,8 +33052,8 @@
     "generatedAt": "2026-12-05T22:51:27Z"
   },
   "test-42-part-1": {
-    "key": "ielts-listening-preview/b/test-42-part-1-B-v2.mp3",
-    "durationSec": 169.788,
+    "key": "ielts-listening-preview/b/test-42-part-1-B-v5.mp3",
+    "durationSec": 169.915,
     "transcriptHash": "4b7e1c88bac5b140",
     "cues": [
       [
@@ -33225,11 +33225,11 @@
         168.315
       ]
     ],
-    "generatedAt": "2026-11-26T06:10:11Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-42-part-2": {
-    "key": "ielts-listening-preview/b/test-42-part-2-B-v2.mp3",
-    "durationSec": 231.642,
+    "key": "ielts-listening-preview/b/test-42-part-2-B-v5.mp3",
+    "durationSec": 231.873,
     "transcriptHash": "7dac2d8b3f7090d2",
     "cues": [
       [
@@ -33433,11 +33433,11 @@
         230.273
       ]
     ],
-    "generatedAt": "2026-11-26T06:10:05Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-42-part-3": {
-    "key": "ielts-listening-preview/b/test-42-part-3-B-v2.mp3",
-    "durationSec": 324.804,
+    "key": "ielts-listening-preview/b/test-42-part-3-B-v5.mp3",
+    "durationSec": 324.961,
     "transcriptHash": "534b592e60be3413",
     "cues": [
       [
@@ -33709,11 +33709,11 @@
         323.361
       ]
     ],
-    "generatedAt": "2026-11-26T09:08:22Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-42-part-4": {
-    "key": "ielts-listening-preview/b/test-42-part-4-B-v2.mp3",
-    "durationSec": 236.495,
+    "key": "ielts-listening-preview/b/test-42-part-4-B-v5.mp3",
+    "durationSec": 237.073,
     "transcriptHash": "1eead42be6732380",
     "cues": [
       [
@@ -33925,11 +33925,11 @@
         235.472
       ]
     ],
-    "generatedAt": "2026-11-26T09:07:21Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-43-part-1": {
-    "key": "ielts-listening-preview/b/test-43-part-1-B-v2.mp3",
-    "durationSec": 237.763,
+    "key": "ielts-listening-preview/b/test-43-part-1-B-v5.mp3",
+    "durationSec": 238.312,
     "transcriptHash": "4758f43914e1d2a1",
     "cues": [
       [
@@ -34105,11 +34105,11 @@
         236.71200000000002
       ]
     ],
-    "generatedAt": "2026-12-08T14:53:16Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-43-part-2": {
-    "key": "ielts-listening-preview/b/test-43-part-2-B-v2.mp3",
-    "durationSec": 349.036,
+    "key": "ielts-listening-preview/b/test-43-part-2-B-v5.mp3",
+    "durationSec": 349.576,
     "transcriptHash": "afe202f03f2675a1",
     "cues": [
       [
@@ -34277,11 +34277,11 @@
         347.976
       ]
     ],
-    "generatedAt": "2026-12-08T14:53:16Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-43-part-3": {
-    "key": "ielts-listening-preview/b/test-43-part-3-B-v2.mp3",
-    "durationSec": 375.492,
+    "key": "ielts-listening-preview/b/test-43-part-3-B-v5.mp3",
+    "durationSec": 375.803,
     "transcriptHash": "996cdfa0650a69f6",
     "cues": [
       [
@@ -34557,11 +34557,11 @@
         374.20300000000003
       ]
     ],
-    "generatedAt": "2026-12-08T14:53:16Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-43-part-4": {
-    "key": "ielts-listening-preview/b/test-43-part-4-B-v2.mp3",
-    "durationSec": 393.322,
+    "key": "ielts-listening-preview/b/test-43-part-4-B-v5.mp3",
+    "durationSec": 393.85,
     "transcriptHash": "2f3c314dd341c9c5",
     "cues": [
       [
@@ -34801,7 +34801,7 @@
         392.25
       ]
     ],
-    "generatedAt": "2026-12-08T14:53:16Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-45-part-1": {
     "key": "ielts-listening-preview/b/test-45-part-1-B-v2.mp3",
@@ -35382,14 +35382,14 @@
       ],
       [
         229.955,
-        232.71
+        233.7
       ],
       [
-        232.73,
-        234.553
+        233.7,
+        235.05
       ],
       [
-        235.108,
+        235.05,
         238.54
       ],
       [
@@ -37424,8 +37424,8 @@
     "generatedAt": "2026-12-05T05:37:24Z"
   },
   "test-48-part-1": {
-    "key": "ielts-listening-preview/b/test-48-part-1-B-v2.mp3",
-    "durationSec": 232.018,
+    "key": "ielts-listening-preview/b/test-48-part-1-B-v5.mp3",
+    "durationSec": 232.352,
     "transcriptHash": "af1a77a58dca9ce1",
     "cues": [
       [
@@ -37605,11 +37605,11 @@
         230.752
       ]
     ],
-    "generatedAt": "2026-12-08T17:04:04Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-48-part-2": {
-    "key": "ielts-listening-preview/b/test-48-part-2-B-v2.mp3",
-    "durationSec": 231.201,
+    "key": "ielts-listening-preview/b/test-48-part-2-B-v5.mp3",
+    "durationSec": 231.772,
     "transcriptHash": "d47c1642a8c42930",
     "cues": [
       [
@@ -37777,11 +37777,11 @@
         230.172
       ]
     ],
-    "generatedAt": "2026-12-08T17:04:04Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-48-part-3": {
-    "key": "ielts-listening-preview/b/test-48-part-3-B-v3.mp3",
-    "durationSec": 333.443,
+    "key": "ielts-listening-preview/b/test-48-part-3-B-v5.mp3",
+    "durationSec": 333.777,
     "transcriptHash": "f08ae77ea11a110c",
     "cues": [
       [
@@ -38053,11 +38053,11 @@
         332.177
       ]
     ],
-    "generatedAt": "2026-12-11T03:43:48Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-48-part-4": {
-    "key": "ielts-listening-preview/b/test-48-part-4-B-v2.mp3",
-    "durationSec": 260.575,
+    "key": "ielts-listening-preview/b/test-48-part-4-B-v5.mp3",
+    "durationSec": 260.907,
     "transcriptHash": "8ef62fc2d97d2b1f",
     "cues": [
       [
@@ -38265,7 +38265,7 @@
         259.307
       ]
     ],
-    "generatedAt": "2026-12-08T17:04:04Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-49-part-1": {
     "key": "ielts-listening-preview/b/test-49-part-1-B-v2.mp3",
@@ -39376,8 +39376,8 @@
     "generatedAt": "2026-12-11T03:43:48Z"
   },
   "test-50-part-2": {
-    "key": "ielts-listening-preview/b/test-50-part-2-B-v2.mp3",
-    "durationSec": 200.335,
+    "key": "ielts-listening-preview/b/test-50-part-2-B-v5.mp3",
+    "durationSec": 200.907,
     "transcriptHash": "3ba8c302c20d9330",
     "cues": [
       [
@@ -39569,11 +39569,11 @@
         199.308
       ]
     ],
-    "generatedAt": "2026-11-26T06:25:48Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-50-part-3": {
-    "key": "ielts-listening-preview/b/test-50-part-3-B-v2.mp3",
-    "durationSec": 293.45,
+    "key": "ielts-listening-preview/b/test-50-part-3-B-v5.mp3",
+    "durationSec": 293.652,
     "transcriptHash": "92965db9cb6c3069",
     "cues": [
       [
@@ -39845,11 +39845,11 @@
         292.052
       ]
     ],
-    "generatedAt": "2026-11-26T06:27:58Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-50-part-4": {
-    "key": "ielts-listening-preview/b/test-50-part-4-B-v2.mp3",
-    "durationSec": 253.638,
+    "key": "ielts-listening-preview/b/test-50-part-4-B-v5.mp3",
+    "durationSec": 253.851,
     "transcriptHash": "1da5ab30699419f1",
     "cues": [
       [
@@ -40069,11 +40069,11 @@
         252.251
       ]
     ],
-    "generatedAt": "2026-11-26T06:27:52Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-51-part-1": {
-    "key": "ielts-listening-preview/b/test-51-part-1-B-v2.mp3",
-    "durationSec": 212.584,
+    "key": "ielts-listening-preview/b/test-51-part-1-B-v5.mp3",
+    "durationSec": 212.817,
     "transcriptHash": "c00e6f24167f1997",
     "cues": [
       [
@@ -40245,11 +40245,11 @@
         211.217
       ]
     ],
-    "generatedAt": "2026-12-08T19:39:14Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-51-part-2": {
-    "key": "ielts-listening-preview/b/test-51-part-2-B-v2.mp3",
-    "durationSec": 263.542,
+    "key": "ielts-listening-preview/b/test-51-part-2-B-v5.mp3",
+    "durationSec": 263.868,
     "transcriptHash": "51703bab7439d765",
     "cues": [
       [
@@ -40437,11 +40437,11 @@
         262.26800000000003
       ]
     ],
-    "generatedAt": "2026-12-08T19:39:14Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-51-part-3": {
-    "key": "ielts-listening-preview/b/test-51-part-3-B-v2.mp3",
-    "durationSec": 331.084,
+    "key": "ielts-listening-preview/b/test-51-part-3-B-v5.mp3",
+    "durationSec": 331.545,
     "transcriptHash": "860898454e524633",
     "cues": [
       [
@@ -40713,11 +40713,11 @@
         329.945
       ]
     ],
-    "generatedAt": "2026-12-08T19:39:14Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-51-part-4": {
-    "key": "ielts-listening-preview/b/test-51-part-4-B-v2.mp3",
-    "durationSec": 295.824,
+    "key": "ielts-listening-preview/b/test-51-part-4-B-v5.mp3",
+    "durationSec": 296.281,
     "transcriptHash": "130f5d450b782dad",
     "cues": [
       [
@@ -40929,11 +40929,11 @@
         294.682
       ]
     ],
-    "generatedAt": "2026-12-08T19:39:14Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-52-part-1": {
-    "key": "ielts-listening-preview/b/test-52-part-1-B-v2.mp3",
-    "durationSec": 188.836,
+    "key": "ielts-listening-preview/b/test-52-part-1-B-v5.mp3",
+    "durationSec": 189.412,
     "transcriptHash": "704288cf0794cc64",
     "cues": [
       [
@@ -41113,11 +41113,11 @@
         187.812
       ]
     ],
-    "generatedAt": "2026-11-26T06:29:07Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-52-part-2": {
-    "key": "ielts-listening-preview/b/test-52-part-2-B-v2.mp3",
-    "durationSec": 216.883,
+    "key": "ielts-listening-preview/b/test-52-part-2-B-v5.mp3",
+    "durationSec": 217.468,
     "transcriptHash": "eb35960869642110",
     "cues": [
       [
@@ -41297,11 +41297,11 @@
         215.868
       ]
     ],
-    "generatedAt": "2026-11-26T06:28:54Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-52-part-3": {
-    "key": "ielts-listening-preview/b/test-52-part-3-B-v2.mp3",
-    "durationSec": 341.564,
+    "key": "ielts-listening-preview/b/test-52-part-3-B-v5.mp3",
+    "durationSec": 342.148,
     "transcriptHash": "8ec61cbcb8256275",
     "cues": [
       [
@@ -41581,7 +41581,7 @@
         340.548
       ]
     ],
-    "generatedAt": "2026-11-26T06:30:18Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-52-part-4": {
     "key": "ielts-listening-preview/b/test-52-part-4-B-v2.mp3",
@@ -41804,8 +41804,8 @@
     "generatedAt": "2026-11-26T06:30:32Z"
   },
   "test-38-part-1": {
-    "key": "ielts-listening-preview/b/test-38-part-1-B-v2.mp3",
-    "durationSec": 266.497,
+    "key": "ielts-listening-preview/b/test-38-part-1-B-v5.mp3",
+    "durationSec": 266.749,
     "transcriptHash": "2b8d03be3155bb9a",
     "cues": [
       [
@@ -42009,11 +42009,11 @@
         265.149
       ]
     ],
-    "generatedAt": "2026-11-26T06:33:13Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-38-part-2": {
-    "key": "ielts-listening-preview/b/test-38-part-2-B-v2.mp3",
-    "durationSec": 258.927,
+    "key": "ielts-listening-preview/b/test-38-part-2-B-v5.mp3",
+    "durationSec": 259.118,
     "transcriptHash": "bf62361632093cf1",
     "cues": [
       [
@@ -42177,11 +42177,11 @@
         257.51800000000003
       ]
     ],
-    "generatedAt": "2026-11-26T06:32:29Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-38-part-3": {
-    "key": "ielts-listening-preview/b/test-38-part-3-B-v2.mp3",
-    "durationSec": 372.807,
+    "key": "ielts-listening-preview/b/test-38-part-3-B-v5.mp3",
+    "durationSec": 373.396,
     "transcriptHash": "54db0f9b3baf5aa8",
     "cues": [
       [
@@ -42457,11 +42457,11 @@
         371.796
       ]
     ],
-    "generatedAt": "2026-11-26T06:33:51Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-38-part-4": {
-    "key": "ielts-listening-preview/b/test-38-part-4-B-v2.mp3",
-    "durationSec": 349.773,
+    "key": "ielts-listening-preview/b/test-38-part-4-B-v5.mp3",
+    "durationSec": 350.356,
     "transcriptHash": "2fd832b63eb5ff61",
     "cues": [
       [
@@ -42673,11 +42673,11 @@
         348.75600000000003
       ]
     ],
-    "generatedAt": "2026-11-27T07:01:16Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-39-part-1": {
-    "key": "ielts-listening-preview/b/test-39-part-1-B-v2.mp3",
-    "durationSec": 209.583,
+    "key": "ielts-listening-preview/b/test-39-part-1-B-v5.mp3",
+    "durationSec": 209.962,
     "transcriptHash": "aac8a612467e28a5",
     "cues": [
       [
@@ -42845,11 +42845,11 @@
         208.362
       ]
     ],
-    "generatedAt": "2026-12-09T05:08:33Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-39-part-2": {
-    "key": "ielts-listening-preview/b/test-39-part-2-B-v2.mp3",
-    "durationSec": 274.965,
+    "key": "ielts-listening-preview/b/test-39-part-2-B-v5.mp3",
+    "durationSec": 275.548,
     "transcriptHash": "aa905f3634591812",
     "cues": [
       [
@@ -43037,11 +43037,11 @@
         273.948
       ]
     ],
-    "generatedAt": "2026-12-09T05:08:33Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-39-part-3": {
-    "key": "ielts-listening-preview/b/test-39-part-3-B-v2.mp3",
-    "durationSec": 319.826,
+    "key": "ielts-listening-preview/b/test-39-part-3-B-v5.mp3",
+    "durationSec": 320.404,
     "transcriptHash": "ed26eb16029dcbeb",
     "cues": [
       [
@@ -43329,11 +43329,11 @@
         318.804
       ]
     ],
-    "generatedAt": "2026-12-09T05:08:33Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-39-part-4": {
-    "key": "ielts-listening-preview/b/test-39-part-4-B-v2.mp3",
-    "durationSec": 280.7,
+    "key": "ielts-listening-preview/b/test-39-part-4-B-v5.mp3",
+    "durationSec": 281.036,
     "transcriptHash": "a7126a13be8128d0",
     "cues": [
       [
@@ -43577,11 +43577,11 @@
         279.436
       ]
     ],
-    "generatedAt": "2026-12-09T05:08:33Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-40-part-1": {
-    "key": "ielts-listening-preview/b/test-40-part-1-B-v3.mp3",
-    "durationSec": 167.482,
+    "key": "ielts-listening-preview/b/test-40-part-1-B-v5.mp3",
+    "durationSec": 167.747,
     "transcriptHash": "06eaf32b17e5b8cb",
     "cues": [
       [
@@ -43745,11 +43745,11 @@
         166.147
       ]
     ],
-    "generatedAt": "2026-12-11T03:43:48Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-40-part-2": {
-    "key": "ielts-listening-preview/b/test-40-part-2-B-v2.mp3",
-    "durationSec": 212.165,
+    "key": "ielts-listening-preview/b/test-40-part-2-B-v5.mp3",
+    "durationSec": 212.412,
     "transcriptHash": "f0010cdb5c2e4f3c",
     "cues": [
       [
@@ -43917,11 +43917,11 @@
         210.812
       ]
     ],
-    "generatedAt": "2026-11-26T06:34:41Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-40-part-3": {
-    "key": "ielts-listening-preview/b/test-40-part-3-B-v2.mp3",
-    "durationSec": 338.231,
+    "key": "ielts-listening-preview/b/test-40-part-3-B-v5.mp3",
+    "durationSec": 338.346,
     "transcriptHash": "82f41f33c95c08eb",
     "cues": [
       [
@@ -44189,11 +44189,11 @@
         336.746
       ]
     ],
-    "generatedAt": "2026-11-26T06:36:06Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   },
   "test-40-part-4": {
-    "key": "ielts-listening-preview/b/test-40-part-4-B-v2.mp3",
-    "durationSec": 274.754,
+    "key": "ielts-listening-preview/b/test-40-part-4-B-v5.mp3",
+    "durationSec": 275.036,
     "transcriptHash": "043c7b9f412cc084",
     "cues": [
       [
@@ -44413,6 +44413,6 @@
         273.436
       ]
     ],
-    "generatedAt": "2026-11-26T09:05:37Z"
+    "generatedAt": "2026-12-11T04:01:59Z"
   }
 }
