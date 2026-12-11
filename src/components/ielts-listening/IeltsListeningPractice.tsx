@@ -239,15 +239,18 @@ export default function IeltsListeningPractice({ lesson, locale, requestedScope,
       onPlaySentence={index => playerRef.current?.playFrom(index)} onLocateSentence={locateSentence} />}
 
     <div className="rounded-2xl border border-white/12 bg-white/[0.04]">
-      <div role="tablist" aria-label={practice.transcript} className="flex flex-wrap gap-1 border-b border-white/10 p-2">
+      {/* 三段等宽的分段控件：手机上双语标签会折成两行，把英文收进 sm 以上，
+       * 中文三格并排正好铺满一行，和 iOS 的 UISegmentedControl 一个读法。 */}
+      <div role="tablist" aria-label={practice.transcript} className="grid grid-cols-3 gap-1 border-b border-white/10 p-2">
         {(['transcript', 'vocabulary', 'expressions'] as const).map(item => {
           const locked = item !== 'transcript' && !grade;
+          const [label, english] = (item === 'transcript' ? practice.transcript : item === 'vocabulary' ? practice.vocabulary : practice.expressions).split(' / ');
           return <button key={item} type="button" role="tab"
             aria-selected={tab === item} aria-controls={`listening-panel-${item}`} id={`listening-tab-${item}`}
             disabled={locked} title={locked ? practice.notesLocked : undefined}
             onClick={() => { setLookup(null); setTab(item); }}
-            className={`min-h-11 rounded-lg px-3.5 text-sm transition-colors ${tab === item ? 'bg-violet-400/20 font-semibold text-white' : locked ? 'cursor-not-allowed text-white/30' : 'text-white/65 hover:bg-white/10'}`}>
-            {item === 'transcript' ? practice.transcript : item === 'vocabulary' ? practice.vocabulary : practice.expressions}
+            className={`flex min-h-11 items-center justify-center gap-1 rounded-lg px-2 text-[13px] transition-colors sm:text-sm ${tab === item ? 'bg-violet-400/20 font-semibold text-white' : locked ? 'cursor-not-allowed text-white/30' : 'text-white/65 hover:bg-white/10'}`}>
+            {label}{english && <span className="hidden sm:inline text-white/45"> / {english}</span>}
           </button>;
         })}
       </div>

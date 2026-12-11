@@ -261,8 +261,6 @@ export default function ListeningQuestions({ lesson, answers, onChange, scope, g
         </div>}
       </section>;
     })}
-    <p className="t-footnote text-white/45">
-      {scope ? copy.scopeHint : copy.transcriptClosed}
-    </p>
+    {/* 题面末尾不再重复「原文已收起」：提交区已经有一条，这里只会让手机多滚一屏。 */}
   </div>;
 }
