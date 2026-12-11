@@ -56,7 +56,7 @@ export default async function IeltsLibraryPage({ params }: { params: Promise<{ l
     <div className="mx-auto max-w-6xl">
       <header className="mb-5 border-b border-white/10 pb-4">
         {/* 计数并到眉标那一行的右侧：手机上空出一行就是一张卡片的高度 */}
-        <div className="flex items-baseline justify-between gap-3">
+        <div className="flex max-w-3xl items-baseline justify-between gap-3">
           <p className="t-eyebrow text-violet-300">{copy.eyebrow}</p>
           <p className="shrink-0 t-footnote tabular-nums text-white/40">{copy.libraryCount(items.length)}</p>
         </div>
