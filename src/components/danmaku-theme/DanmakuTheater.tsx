@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { createPortal } from 'react-dom';
 import { useLocale, useTranslations } from 'next-intl';
 import { usePathname } from 'next/navigation';
 import { Link } from '@/i18n/navigation';
@@ -11,8 +12,10 @@ import { isHomepagePath } from '@/lib/homepage-path';
 import { laneReadyInMs, pickFreeLane, planDanmakuLanes, scrollTravelMs } from '@/lib/danmaku-layout';
 import {
   DANMAKU_AREA_RATIO,
+  DANMAKU_COUNT_OPTIONS,
   DANMAKU_DENSITY_GAP_MS,
   DANMAKU_FONT_PX,
+  DANMAKU_MOBILE_MAX_COUNT,
   DANMAKU_SPEED_PX,
   readDanmakuSettings,
   writeDanmakuSettings,
@@ -26,17 +29,352 @@ import styles from './DanmakuTheater.module.css';
  * 这不是「在别的主题上加一层特效」：只有选择 `danmaku` 主题时，
  * ExperienceAwareChrome 才会挂载本组件。学习的是 B 站弹幕的机制，不是皮肤：
  * - 滚动弹幕从右向左，轨道互不叠字；顶部/底部弹幕固定居中、短时停留；
- * - 字号、速度、不透明度、显示区域、密度都可调，默认全屏；
- * - 底部控制栏常驻：开关、发一条、弹幕列表、设置；
+ * - 字号、速度、不透明度、显示区域、垂直位置、同屏条数、密度都可调，默认全屏 300 条；
+ * - 每 11–18 秒换一场「节目」：彩虹、红色风暴、单色场、3D、螺旋、斜向；新老弹幕一起换色；
+ * - 时不时飘过「夯爆了」「我是酱板鸭」「爱你老己」这类梗贴纸，部分弹幕末尾还会带「（狗头）」式梗后缀；
+ * - 底部控制栏只在首页首屏、随页面滚动：开关、发一条、弹幕列表、设置；发出去先入库，再把服务端 id 带回公屏；
  * - 点任意一条暂停并打开回复卡，提交进 `/api/feedback` 同一个意见池；
  * - 飘动层对读屏和键盘隐藏，等价入口是控制栏里的「弹幕列表」。
  */
 
 type FlightMode = 'scroll' | 'top' | 'bottom';
+type FlightMotion = 'scroll' | 'spiral' | 'diagonal';
 
-type DanmakuFx = 'plain' | 'glow' | 'gradient' | 'outline' | 'tilt' | 'depth' | 'pulse' | 'extrude';
+type DanmakuFx = 'plain' | 'glow' | 'gradient' | 'outline' | 'tilt' | 'depth' | 'pulse' | 'extrude' | 'flip';
+type DanmakuTone = 'white' | 'yellow' | 'green' | 'cyan' | 'pink' | 'blue' | 'purple' | 'red' | 'orange' | 'lime' | 'ice' | 'magenta';
+type DanmakuSceneKind = 'rainbow' | 'red' | 'mono' | 'threeD' | 'spiral' | 'diagonal' | 'holo' | 'glitch' | 'editorial';
 
-const DANMAKU_FX: readonly DanmakuFx[] = ['plain', 'plain', 'glow', 'gradient', 'outline', 'tilt', 'depth', 'pulse', 'extrude'];
+interface DanmakuScene {
+  kind: DanmakuSceneKind;
+  /** 单色场使用的主色 */
+  mono: DanmakuTone;
+}
+
+const DANMAKU_FX: readonly DanmakuFx[] = ['plain', 'plain', 'glow', 'gradient', 'outline', 'tilt', 'depth', 'pulse', 'extrude', 'flip'];
+const DANMAKU_TONES: readonly DanmakuTone[] = ['white', 'yellow', 'white', 'cyan', 'green', 'pink', 'blue', 'purple', 'red', 'orange', 'lime', 'ice', 'magenta'];
+const RED_TONES: readonly DanmakuTone[] = ['red', 'red', 'red', 'orange', 'pink', 'magenta', 'white'];
+const MONO_TONES: readonly DanmakuTone[] = ['red', 'cyan', 'pink', 'yellow', 'white', 'green', 'purple', 'orange'];
+const HOLO_TONES: readonly DanmakuTone[] = ['cyan', 'ice', 'blue', 'purple', 'pink', 'magenta', 'lime', 'white'];
+const GLITCH_TONES: readonly DanmakuTone[] = ['white', 'cyan', 'red', 'green', 'ice'];
+const EDITORIAL_TONES: readonly DanmakuTone[] = ['white', 'yellow', 'orange', 'ice'];
+const SCENE_KINDS: readonly DanmakuSceneKind[] = ['rainbow', 'red', 'mono', 'threeD', 'spiral', 'diagonal', 'holo', 'glitch', 'editorial'];
+const SCENE_LABELS: Partial<Record<DanmakuSceneKind, string>> = {
+  holo: 'HOLO / 全息视界',
+  glitch: 'GLITCH / 信号故障',
+  editorial: 'EDITORIAL / 黑金编辑',
+};
+const THREE_D_FX: readonly DanmakuFx[] = ['tilt', 'depth', 'extrude', 'flip'];
+
+const MONO_COLORS: Record<DanmakuTone, string> = {
+  white: '#ffffff',
+  yellow: '#ffe14d',
+  green: '#9dff5e',
+  cyan: '#6fe8ff',
+  pink: '#ff8fb3',
+  blue: '#7fb6ff',
+  purple: '#d3a6ff',
+  red: '#ff5a5a',
+  orange: '#ffb347',
+  lime: '#c6ff5e',
+  ice: '#a8f0ff',
+  magenta: '#ff6ad5',
+};
+
+type MemeMotion = 'pop' | 'spin' | 'shake' | 'drift';
+
+interface MemeDrop {
+  key: number;
+  text: string;
+  emoji: string;
+  top: number;
+  /** 百分比；漂移模式固定从 100% 进场 */
+  left: number;
+  tone: DanmakuTone;
+  motion: MemeMotion;
+  size: number;
+  rotate: number;
+}
+
+interface MemeText {
+  text: string;
+  emoji: string;
+}
+
+/**
+ * 偶尔飘过的梗贴纸：不参与锐评数据，也不进反馈池，只负责让公屏别太严肃。
+ *
+ * 2026 年度流行语与热梗优先，保留上一版的笑点做底；只收不涉及争议、
+ * 人身攻击和低俗表达的词，宁可少一条，也不把公屏变成吵架现场。
+ */
+const MEME_TEXTS: Record<'zh' | 'en', readonly MemeText[]> = {
+  zh: [
+    // 2026 年度流行语 / 年度热梗
+    { text: '手搓万物', emoji: '✋' },
+    { text: '纯手搓，无AI', emoji: '🛠️' },
+    { text: '夯爆了', emoji: '💥' },
+    { text: '从夯到拉', emoji: '📉' },
+    { text: '不烧心', emoji: '🍜' },
+    { text: '贵是贵点但不烧心', emoji: '🍜' },
+    { text: '大结果', emoji: '🏆' },
+    { text: '大后果', emoji: '💣' },
+    { text: '老己', emoji: '🍊' },
+    { text: '爱你老己，明天见', emoji: '🍊' },
+    { text: '纯过日子', emoji: '🍚' },
+    { text: '不吃压力', emoji: '🥢' },
+    { text: '已严肃品鉴', emoji: '🍽️' },
+    { text: '奥德赛时期', emoji: '🧭' },
+    { text: '一人公司', emoji: '🏢' },
+    { text: 'CEO保洁都是我', emoji: '🧹' },
+    { text: '中式DNA动了', emoji: '🧬' },
+    { text: 'China Haul', emoji: '🛍️' },
+    { text: '中国购物开箱', emoji: '📦' },
+    { text: '我不是狐狸', emoji: '🦊' },
+    { text: '我是酱板鸭', emoji: '🦆' },
+    { text: '酱板鸭来复仇', emoji: '🦆' },
+    { text: '狐狸没来鸭来了', emoji: '🦆' },
+    { text: '报恩变复仇', emoji: '🔪' },
+    { text: '雪山救狐', emoji: '❄️' },
+    { text: '你可曾在雪山救过狐狸', emoji: '❄️' },
+    { text: '酱板鸭宇宙', emoji: '🦆' },
+    { text: '预制菜复仇', emoji: '🍱' },
+    { text: 'AI短剧上头', emoji: '📱' },
+    { text: '刷到停不下来', emoji: '📱' },
+    { text: '词元在燃烧', emoji: '🔥' },
+    { text: 'AI味溢出屏幕', emoji: '🤖' },
+    { text: '赛博许愿', emoji: '🌐' },
+    { text: '电子榨菜', emoji: '🥬' },
+    { text: '邪修', emoji: '🧙' },
+    { text: '没苦硬吃', emoji: '🥲' },
+    { text: '草台班子', emoji: '🎪' },
+    { text: '已读乱回', emoji: '📵' },
+    { text: '班味很重', emoji: '🧱' },
+    { text: '偷感很重', emoji: '🥷' },
+    { text: '松弛感拉满', emoji: '🛋️' },
+    { text: '浓人已上线', emoji: '🎨' },
+    { text: '配得感拉满', emoji: '👑' },
+    { text: '太抽象了', emoji: '🌀' },
+    { text: '开始整活', emoji: '🎬' },
+    { text: '上强度了', emoji: '🏋️' },
+    { text: '被硬控三秒', emoji: '🎮' },
+    { text: '水灵灵地出现', emoji: '💧' },
+    { text: '接好运', emoji: '🍀' },
+    { text: '那咋了', emoji: '🤷' },
+    { text: '包的', emoji: '🎒' },
+    { text: '红温了', emoji: '🌡️' },
+    { text: '淡淡的', emoji: '🍵' },
+    { text: '发疯文学', emoji: '📝' },
+    // 2025 年度流行语，仍常被拿来造句
+    { text: '敬自己一杯', emoji: '🥂' },
+    { text: '助我破鼎', emoji: '🗡️' },
+    { text: '如何呢又能怎', emoji: '🤷' },
+    { text: '来财', emoji: '💰' },
+    { text: '情绪价值拉满', emoji: '💖' },
+    { text: '基础不基础', emoji: '🧥' },
+    { text: '浪浪山小妖怪', emoji: '🐗' },
+    { text: '村咖', emoji: '☕' },
+    // 2026 新补：AI 时代的口头禅和生活状态
+    { text: '太夯了', emoji: '💥' },
+    { text: '有点烧心', emoji: '🔥' },
+    { text: 'i人友好型', emoji: '🫥' },
+    { text: '打工人友好型', emoji: '🪪' },
+    { text: '词元', emoji: '🪙' },
+    { text: 'DeepSeek一下', emoji: '🔎' },
+    { text: '千百次练习', emoji: '🔁' },
+    { text: '微短剧上头', emoji: '📱' },
+    { text: '短剧宇宙', emoji: '🎬' },
+    { text: '回答我', emoji: '❓' },
+    { text: '我嘞个豆', emoji: '🫘' },
+    { text: '你人还怪好嘞', emoji: '🥹' },
+    { text: '汗流浃背了吧', emoji: '💦' },
+    { text: '一整个大无语', emoji: '🙄' },
+    { text: '没福硬享', emoji: '🍰' },
+    { text: '牛马已上线', emoji: '🐂' },
+    { text: '打工人打工魂', emoji: '🧱' },
+    { text: '早八人', emoji: '☕' },
+    { text: '摸鱼中', emoji: '🐟' },
+    { text: '淡人已上线', emoji: '🫧' },
+    { text: '情绪稳定', emoji: '🙂' },
+    { text: '精神内耗', emoji: '🌀' },
+    { text: '找个搭子', emoji: '🫂' },
+    { text: '电子布洛芬', emoji: '💊' },
+    { text: '废话文学', emoji: '📝' },
+    { text: '社恐', emoji: '😶' },
+    { text: '社牛', emoji: '🗣️' },
+    { text: 'i人已上线', emoji: '🎧' },
+    { text: 'e人已上线', emoji: '🎉' },
+    { text: '互联网嘴替', emoji: '🎤' },
+    { text: '赛博判官', emoji: '⚖️' },
+    // 2026 新补：AI 工位、算力和开发者手感
+    { text: '已严肃学习', emoji: '🧐' },
+    { text: '赛博工位', emoji: '🖥️' },
+    { text: '数字牛马', emoji: '🐂' },
+    { text: '算力焦虑', emoji: '⚡' },
+    { text: '上下文爆了', emoji: '💥' },
+    { text: '模型又幻觉了', emoji: '👁️' },
+    { text: 'Token烧完了', emoji: '🪙' },
+    { text: '手搓智能体', emoji: '🛠️' },
+    { text: '一人成军', emoji: '🪖' },
+    { text: '超级个体', emoji: '🦸' },
+    { text: '活人感', emoji: '🫀' },
+    { text: '人机感', emoji: '🤖' },
+    { text: 'AI做局', emoji: '🕸️' },
+    { text: '已读不回', emoji: '📵' },
+    { text: '再改最后一版', emoji: '🔁' },
+    { text: '在我电脑上能跑', emoji: '💻' },
+    { text: '这是特性不是bug', emoji: '🐛' },
+    { text: '先上线再说', emoji: '🚀' },
+    // 常青梗，负责垫住笑点
+    { text: '建议申遗', emoji: '🏛️' },
+    { text: '建议写入教材', emoji: '📚' },
+    { text: '教练我想学这个', emoji: '🏀' },
+    { text: '这不比博人传燃', emoji: '🔥' },
+    { text: '格局打开', emoji: '🪟' },
+    { text: '这很难评', emoji: '🤔' },
+    { text: '你礼貌吗', emoji: '❓' },
+    { text: '主打一个陪伴', emoji: '🫶' },
+    { text: '家人们谁懂啊', emoji: '😭' },
+    { text: '真的会谢', emoji: '🙏' },
+    { text: '大冤种', emoji: '🥲' },
+    { text: '纯爱战神', emoji: '⚔️' },
+    { text: '智商税', emoji: '🧾' },
+    { text: '割韭菜', emoji: '🌱' },
+    { text: '泼天的富贵', emoji: '💰' },
+    { text: '命运的齿轮开始转动', emoji: '⚙️' },
+    { text: '精神状态良好', emoji: '🙂' },
+    { text: '人生是旷野', emoji: '🏔️' },
+    { text: '勇敢的人先享受世界', emoji: '🌍' },
+    { text: '小孩哥', emoji: '🧒' },
+    { text: 'xswl', emoji: '😂' },
+    { text: '笑发财了', emoji: '💰' },
+    { text: '笑拥了', emoji: '🤗' },
+    { text: '我不理解', emoji: '🤨' },
+    { text: '这合理吗', emoji: '🧐' },
+    { text: '这就是专业', emoji: '👔' },
+    { text: '建议严查', emoji: '🕵️' },
+    { text: '逆天', emoji: '🌪️' },
+    { text: '离谱', emoji: '🚀' },
+    { text: '绝了', emoji: '👏' },
+    // 第一版保留的梗
+    { text: '狗头保命', emoji: '🐶' },
+    { text: '别骂了别骂了', emoji: '🙏' },
+    { text: '我先笑为敬', emoji: '🤣' },
+    { text: '这也能锐评？', emoji: '👀' },
+    { text: '破防了', emoji: '💀' },
+    { text: '已老实，求放过', emoji: '🫠' },
+    { text: '你是懂设计的', emoji: '🧠' },
+    { text: '这波啊，这波是…', emoji: '🍉' },
+    { text: '笑死，根本笑不死', emoji: '😭' },
+    { text: '泰裤辣', emoji: '🔥' },
+    { text: '退退退', emoji: '🚪' },
+    { text: '栓Q', emoji: '🙃' },
+    { text: '尊嘟假嘟', emoji: '👀' },
+    { text: '显眼包', emoji: '🎒' },
+    { text: 'awsl', emoji: '🥹' },
+    { text: '666', emoji: '🚀' },
+    { text: '有内味了', emoji: '👃' },
+    { text: '小丑竟是我自己', emoji: '🤡' },
+    { text: '听我说谢谢你', emoji: '🙏' },
+    { text: 'city不city', emoji: '🌆' },
+  ],
+  en: [
+    { text: 'doge please', emoji: '🐶' },
+    { text: 'I am deceased', emoji: '💀' },
+    { text: 'no cap', emoji: '🧢' },
+    { text: 'skill issue', emoji: '🧠' },
+    { text: 'touch grass', emoji: '🌱' },
+    { text: 'crying rn', emoji: '😭' },
+    { text: 'sus', emoji: '👀' },
+    { text: 'not me reading this', emoji: '🫠' },
+    { text: 'certified bruh', emoji: '🗿' },
+    { text: 'bro cooked', emoji: '🍳' },
+    { text: 'this is fine', emoji: '🔥' },
+    { text: 'I can’t even', emoji: '🤣' },
+    { text: 'who let bro cook', emoji: '🍳' },
+    { text: 'peak fiction', emoji: '📚' },
+    { text: 'main character energy', emoji: '✨' },
+    { text: 'delulu is the solulu', emoji: '🌀' },
+    { text: 'very demure, very mindful', emoji: '🎀' },
+    { text: 'aura +1000', emoji: '✨' },
+    { text: 'let him cook', emoji: '🍳' },
+    { text: 'chat is this real', emoji: '💬' },
+    { text: 'lowkey fire', emoji: '🔥' },
+    { text: 'highkey cooked', emoji: '💀' },
+    { text: 'mid', emoji: '😐' },
+    { text: 'goated', emoji: '🐐' },
+    { text: 'W rizz', emoji: '💯' },
+    { text: 'L take', emoji: '📉' },
+    { text: 'ratio', emoji: '⚖️' },
+    { text: 'yapping', emoji: '🗣️' },
+    { text: 'aura farming', emoji: '🌾' },
+    { text: 'crash out', emoji: '💥' },
+    { text: 'canon event', emoji: '🧵' },
+    { text: 'side quest', emoji: '🧭' },
+    { text: 'NPC behavior', emoji: '🤖' },
+    { text: 'brainrot', emoji: '🧠' },
+    { text: 'AI slop', emoji: '🤖' },
+    { text: 'vibe coding', emoji: '🎧' },
+    { text: 'context window', emoji: '🪟' },
+    { text: 'token budget', emoji: '🪙' },
+    { text: 'hallucinating', emoji: '👁️' },
+    { text: 'one-person company', emoji: '🏢' },
+    { text: 'China haul', emoji: '🛍️' },
+    { text: 'this is cinema', emoji: '🎬' },
+    { text: 'peak', emoji: '🏔️' },
+    { text: 'ate and left no crumbs', emoji: '🍽️' },
+    { text: "it's giving", emoji: '✨' },
+    { text: 'rent free', emoji: '🏠' },
+    { text: 'understood the assignment', emoji: '✅' },
+    { text: 'no thoughts head empty', emoji: '🫥' },
+    { text: 'girl dinner', emoji: '🍷' },
+    { text: 'doomscrolling', emoji: '📱' },
+    { text: 'lock in', emoji: '🔒' },
+    { text: "it's so over", emoji: '🫠' },
+    { text: "we're so back", emoji: '🚀' },
+    { text: 'chronically online', emoji: '🌐' },
+    { text: 'girl math', emoji: '🧮' },
+    { text: 'boy math', emoji: '📐' },
+    { text: 'the lore', emoji: '📖' },
+    { text: 'situationship', emoji: '🫥' },
+    { text: 'micro-drama', emoji: '🎬' },
+    { text: 'slopaganda', emoji: '📡' },
+    // 2026 AI-native slang and developer truth
+    { text: 'AImaxxing', emoji: '🤖' },
+    { text: 'promptmaxxing', emoji: '📝' },
+    { text: 'contextmaxxing', emoji: '🪟' },
+    { text: 'compute poor', emoji: '🔋' },
+    { text: 'GPU poor', emoji: '🎮' },
+    { text: 'human in the loop', emoji: '🧑‍💻' },
+    { text: 'AI wrapper', emoji: '📦' },
+    { text: 'benchmaxxing', emoji: '📊' },
+    { text: 'demo-driven development', emoji: '🎬' },
+    { text: 'works on my machine', emoji: '💻' },
+    { text: 'ship it', emoji: '🚀' },
+    { text: 'one more revision', emoji: '🔁' },
+    { text: 'context rot', emoji: '🧟' },
+    { text: 'agentic', emoji: '🕹️' },
+    { text: 'slop fatigue', emoji: '🥱' },
+  ],
+};
+
+const MEME_TAGS: Record<'zh' | 'en', readonly string[]> = {
+  zh: [
+    '（狗头）', '（bushi）', '（不是）', '（笑死）', '（破防）', '（救命）', '（我不理解）', '（已老实）', '（谁懂啊）', '（这也行）',
+    '（夯爆了）', '（不烧心）', '（大结果）', '（大后果）', '（老己）', '（纯过日子）', '（不吃压力）', '（已严肃品鉴）', '（手搓）', '（AI味）',
+    '（酱板鸭）', '（我不是狐狸）', '（赛博）', '（邪修）', '（没苦硬吃）', '（草台班子）', '（班味）', '（偷感）', '（已读乱回）', '（那咋了）',
+    '（包的）', '（接）', '（笑发财了）', '（这就很抽象）', '（太夯了）', '（词元）', '（DeepSeek）', '（短剧）', '（回答我）', '（我嘞个豆）',
+    '（牛马）', '（早八）', '（摸鱼）', '（淡人）', '（i人）', '（情绪稳定）', '（搭子）', '（电子布洛芬）', '（废话文学）', '（社恐）',
+    '（社牛）', '（互联网嘴替）', '（赛博判官）', '（没福硬享）', '（已严肃学习）', '（算力不足）', '（在我电脑上能跑）', '（先上线再说）', '（活人感）',
+  ],
+  en: [
+    '(doge)', '(bushi)', '(no cap)', '(I am dead)', '(help)', '(who else)', '(fr)', '(sus)', '(lol)', '(skill issue)',
+    '(aura)', '(goated)', '(mid)', '(cooked)', '(delulu)', '(brainrot)', '(AI slop)', '(vibe coding)', '(ratio)', '(yapping)',
+    '(rent free)', '(peak)', '(ate)', '(girl dinner)', '(doomscroll)', '(one-person company)', '(China haul)', '(very demure)', '(no thoughts)',
+    '(lock in)', '(so over)', '(so back)', '(chronically online)', '(girl math)', '(the lore)', '(situationship)', '(micro-drama)', '(slopaganda)',
+    '(AImaxxing)', '(GPU poor)', '(ship it)', '(works on my machine)', '(human in the loop)',
+  ],
+};
+
+const MEME_MOTIONS: readonly MemeMotion[] = ['pop', 'spin', 'shake', 'drift'];
 
 interface Flight {
   key: number;
@@ -48,14 +386,27 @@ interface Flight {
   duration: number;
   /** 预热弹幕用负延迟直接落到屏幕中段 */
   delay: number;
-  /** 普通、发光、渐变、描边、3D 倾斜、景深、脉冲、立体挤出 */
+  /** 普通、发光、渐变、描边、3D 倾斜、景深、脉冲、立体挤出、翻转 */
   fx: DanmakuFx;
+  /** B 站弹幕的彩色分组；同一条文案每次刷新保持同色。 */
+  tone: DanmakuTone;
+  /** 螺旋、斜向等额外轨迹 */
+  motion: FlightMotion;
+  /** 螺旋上下摆幅 */
+  spiralAmp: number;
+  /** 斜向弹幕的纵向漂移 */
+  diagDrift: number;
+  /** 偶尔追加的梗后缀，例如「（狗头）」 */
+  memeTag?: string;
+  /** 少量大字报：固定在中部或慢慢滚过，制造满屏的字重。 */
+  grand: boolean;
   mine: boolean;
 }
 
-const MAX_ON_SCREEN = 120;
 const SEEN_KEY = 'meteor:danmaku:seen:v1';
-const FIXED_ROWS = 7;
+const FIXED_ROWS = 9;
+const FIXED_HOLD_MS = 2800;
+const TOP_INSET = 56;
 const subscribeNothing = () => () => {};
 const getMountedOnClient = () => true;
 const getMountedOnServer = () => false;
@@ -69,12 +420,41 @@ function shuffle<T>(items: readonly T[]): T[] {
   return copy;
 }
 
-function pickDanmakuFx(id: string): DanmakuFx {
+function hashId(id: string): number {
   let hash = 0;
   for (let index = 0; index < id.length; index += 1) {
     hash = (hash * 31 + id.charCodeAt(index)) >>> 0;
   }
-  return DANMAKU_FX[hash % DANMAKU_FX.length];
+  return hash;
+}
+
+function pickDanmakuFx(id: string): DanmakuFx {
+  return DANMAKU_FX[hashId(id) % DANMAKU_FX.length];
+}
+
+function pickDanmakuTone(id: string): DanmakuTone {
+  return DANMAKU_TONES[hashId(id) % DANMAKU_TONES.length];
+}
+
+function pick3dFx(id: string): DanmakuFx {
+  return THREE_D_FX[hashId(id) % THREE_D_FX.length];
+}
+
+function pickSceneTone(scene: DanmakuScene, id: string): DanmakuTone {
+  if (scene.kind === 'mono') return scene.mono;
+  if (scene.kind === 'red') return RED_TONES[Math.floor(Math.random() * RED_TONES.length)];
+  if (scene.kind === 'rainbow') return DANMAKU_TONES[Math.floor(Math.random() * DANMAKU_TONES.length)];
+  if (scene.kind === 'holo') return HOLO_TONES[hashId(id) % HOLO_TONES.length];
+  if (scene.kind === 'glitch') return GLITCH_TONES[hashId(id) % GLITCH_TONES.length];
+  if (scene.kind === 'editorial') return EDITORIAL_TONES[hashId(id) % EDITORIAL_TONES.length];
+  return pickDanmakuTone(id);
+}
+
+function nextScene(current: DanmakuScene): DanmakuScene {
+  const choices = SCENE_KINDS.filter(kind => kind !== current.kind);
+  const kind = choices[Math.floor(Math.random() * choices.length)];
+  const mono = MONO_TONES[Math.floor(Math.random() * MONO_TONES.length)];
+  return { kind, mono };
 }
 
 function readSeen(): string[] {
@@ -104,13 +484,17 @@ export default function DanmakuTheater() {
   const reducedMotion = useReducedMotion();
 
   const mounted = useSyncExternalStore(subscribeNothing, getMountedOnClient, getMountedOnServer);
+  // 首页首屏自己有一个流内插槽；控制栏挂在里面，随页面滚动，不再 fixed 在视口。
+  const homeBarSlot = mounted && homepage ? document.getElementById('danmaku-home-bar') : null;
   const [settings, setSettings] = useState<DanmakuSettings>(readDanmakuSettings);
+  const [scene, setScene] = useState<DanmakuScene>({ kind: 'rainbow', mono: 'red' });
   const [viewport, setViewport] = useState(() => ({
     width: typeof window === 'undefined' ? 1440 : window.innerWidth,
     height: typeof window === 'undefined' ? 900 : window.innerHeight,
   }));
   const [deck, setDeck] = useState<RoastLine[]>([]);
   const [flights, setFlights] = useState<Flight[]>([]);
+  const [memes, setMemes] = useState<MemeDrop[]>([]);
   const [selected, setSelected] = useState<RoastLine | null>(null);
   const [listOpen, setListOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -131,6 +515,7 @@ export default function DanmakuTheater() {
   const topFreeAt = useRef<number[]>([]);
   const bottomFreeAt = useRef<number[]>([]);
   const nextKey = useRef(1);
+  const memeKey = useRef(1);
   const bag = useRef<RoastLine[]>([]);
   const seen = useRef<string[]>([]);
   const measureCanvas = useRef<HTMLCanvasElement | null>(null);
@@ -141,20 +526,124 @@ export default function DanmakuTheater() {
   const textarea = useRef<HTMLTextAreaElement>(null);
   const sendTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const warmupUntil = useRef(0);
+  const stageInitialized = useRef(false);
+  const previousCount = useRef(settings.count);
 
   const mobile = viewport.width <= 760;
-  const fontPx = DANMAKU_FONT_PX[settings.fontSize] * (mobile ? 0.66 : 1);
-  const maxOnScreen = mobile ? 60 : MAX_ON_SCREEN;
+  const fontPx = DANMAKU_FONT_PX[settings.fontSize] * (mobile ? 0.72 : 1);
+  const maxOnScreen = mobile ? Math.min(settings.count, DANMAKU_MOBILE_MAX_COUNT) : settings.count;
+  // 控制栏在首页首屏的流内，不占固定视口；弹幕层在所有舞台页都铺到屏幕底部。
+  const bottomInset = 16;
   const plan = useMemo(() => planDanmakuLanes({
     viewportHeight: viewport.height,
     areaRatio: DANMAKU_AREA_RATIO[settings.area],
     fontSize: fontPx,
-    topInset: mobile ? 58 : 72,
-    bottomInset: mobile ? 78 : 92,
-    minLanes: mobile ? 4 : 5,
-  }), [fontPx, mobile, settings.area, viewport.height]);
+    // 只让开导航，不再留大片上下边距；轨道高度用 1.18 倍字号，
+    // 一条 24px 的弹幕只占约 28px，满屏时能塞下 25 条以上。
+    topInset: TOP_INSET,
+    bottomInset,
+    minLanes: mobile ? 6 : 8,
+    maxLanes: 44,
+    laneHeightRatio: 1.18,
+  }), [bottomInset, fontPx, mobile, settings.area, viewport.height]);
+  // 区域高度由 plan 决定，垂直位置再在可用高度里按 top/center/bottom 锚定。
+  const availableHeight = Math.max(plan.areaHeight, viewport.height - TOP_INSET - bottomInset);
+  const stageTop = Math.round(
+    settings.align === 'top'
+      ? TOP_INSET
+      : settings.align === 'bottom'
+        ? TOP_INSET + availableHeight - plan.areaHeight
+        : TOP_INSET + (availableHeight - plan.areaHeight) / 2,
+  );
 
-  const paused = selected !== null || listOpen || pageHidden;
+  // 面板只属于首页控制栏；离开首页后即使旧状态还在，也不让它浮到内页或继续暂停弹幕。
+  const listVisible = homepage && listOpen;
+  const settingsVisible = homepage && settingsOpen;
+  const paused = selected !== null || listVisible || pageHidden;
+
+  /* 每隔十几秒换一种「节目」：彩虹、红色风暴、单色场、3D、螺旋、斜向。 */
+  useEffect(() => {
+    if (!mounted || !stage || !settings.enabled || reducedMotion) return;
+    let stopped = false;
+    let timer: ReturnType<typeof setTimeout>;
+    const schedule = () => {
+      if (stopped) return;
+      timer = setTimeout(() => {
+        if (stopped) return;
+        setScene(current => nextScene(current));
+        schedule();
+      }, 11000 + Math.random() * 7000);
+    };
+    schedule();
+    return () => {
+      stopped = true;
+      clearTimeout(timer);
+    };
+  }, [mounted, reducedMotion, settings.enabled, stage]);
+
+  /* 切场景时连已经在飞的字一起换色：否则红色场/彩虹场要等十几秒才看得出变化。 */
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- 切场是外部节目切换，必须同步已在飞的弹幕颜色
+    setFlights(current => current.map(flight => {
+      const tone = pickSceneTone(scene, flight.line.id);
+      return tone === flight.tone ? flight : { ...flight, tone };
+    }));
+  }, [scene]);
+
+  /* 偶尔放一张梗贴纸：单色场和红色场保持纯色，不往里塞彩色的表情。 */
+  useEffect(() => {
+    if (
+      !mounted || !settings.enabled || reducedMotion || paused || !stage
+      || scene.kind === 'mono' || scene.kind === 'red'
+    ) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- 停用/单色/红色场要立即撤掉彩色贴纸
+      setMemes([]);
+      return;
+    }
+    let stopped = false;
+    let first = true;
+    let timer: ReturnType<typeof setTimeout>;
+    const schedule = () => {
+      if (stopped) return;
+      timer = setTimeout(() => {
+        if (stopped) return;
+        if (!document.hidden) {
+          const bank = MEME_TEXTS[locale];
+          const meme = bank[Math.floor(Math.random() * bank.length)];
+          const motion = MEME_MOTIONS[Math.floor(Math.random() * MEME_MOTIONS.length)];
+          const tone = DANMAKU_TONES[Math.floor(Math.random() * DANMAKU_TONES.length)];
+          const baseSize = (mobile ? 27 : 39) + Math.random() * (mobile ? 11 : 17);
+          // 长句自动缩一号：中文按 7.5 个字宽封顶，英文长句也压到 82vw 以内。
+          const lengthFactor = Math.min(1, 7.5 / Math.max(4, meme.text.length));
+          const size = baseSize * (mobile ? Math.max(0.54, lengthFactor) : Math.max(0.64, lengthFactor));
+          const top = plan.top + 24 + Math.random() * Math.max(40, plan.areaHeight - 120);
+          const next: MemeDrop = {
+            key: memeKey.current++,
+            text: meme.text,
+            emoji: meme.emoji,
+            top,
+            left: motion === 'drift' ? 100 : 6 + Math.random() * 62,
+            tone,
+            motion,
+            size,
+            rotate: Math.round((Math.random() * 10 - 5) * 10) / 10,
+          };
+          // 同时最多三张，旧的先让位；贴纸只负责搞笑，不抢正文的点击。
+          setMemes(current => [...current.slice(-2), next]);
+        }
+        first = false;
+        schedule();
+      }, first ? 1400 + Math.random() * 1200 : 2800 + Math.random() * 2000);
+    };
+    schedule();
+    return () => {
+      stopped = true;
+      clearTimeout(timer);
+    };
+  }, [
+    locale, mobile, mounted, paused, plan.areaHeight, plan.top,
+    reducedMotion, scene.kind, settings.enabled, stage,
+  ]);
 
   useEffect(() => {
     const sync = () => setViewport({ width: window.innerWidth, height: window.innerHeight });
@@ -162,14 +651,6 @@ export default function DanmakuTheater() {
     return () => window.removeEventListener('resize', sync);
   }, []);
 
-  /* 只在弹幕真正挂载的页面给 body 留出控制栏高度；全屏应用和后台不受影响。 */
-  useEffect(() => {
-    if (!stage) return;
-    document.body.dataset.danmakuTheater = 'on';
-    return () => {
-      delete document.body.dataset.danmakuTheater;
-    };
-  }, [stage]);
 
   useEffect(() => {
     const sync = () => setPageHidden(document.hidden);
@@ -208,10 +689,34 @@ export default function DanmakuTheater() {
   /* 轨道数或区域变化时重建空闲表；已在飞的行让它们自然飞完，不闪断清屏 */
   useEffect(() => {
     scrollFreeAt.current = Array.from({ length: plan.laneCount }, () => 0);
-    // 手机首页的顶部公屏只放 3 行，全部落在字幕纸上方的留白里。
-    topFreeAt.current = Array.from({ length: Math.min(mobile ? 5 : FIXED_ROWS, plan.laneCount) }, () => 0);
+    // 固定弹幕和滚动弹幕共用轨道高度；顶部/底部各留一组车道。
+    topFreeAt.current = Array.from({ length: Math.min(FIXED_ROWS, plan.laneCount) }, () => 0);
     bottomFreeAt.current = Array.from({ length: Math.min(FIXED_ROWS, plan.laneCount) }, () => 0);
   }, [mobile, plan.laneCount]);
+
+  /* 换区域/位置或首页/内页切换时旧弹幕的绝对 top 已失效，清掉并重新预热。 */
+  useEffect(() => {
+    if (!stageInitialized.current) {
+      stageInitialized.current = true;
+      return;
+    }
+    setFlights([]);
+    warmupUntil.current = performance.now() + 900;
+  }, [homepage, settings.align, settings.area]);
+
+  /* 调低同屏条数时立刻收掉多出来的那部分，不等它们自然飞完。 */
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- 条数上限变小时必须立即收缩已在飞的弹幕
+    setFlights(current => (current.length > maxOnScreen ? current.slice(-maxOnScreen) : current));
+  }, [maxOnScreen]);
+
+  /* 调高条数时补一轮预热，不然用户从 100 调到 500 要盯着屏幕等十几秒才填满。 */
+  useEffect(() => {
+    if (settings.count > previousCount.current) {
+      warmupUntil.current = performance.now() + 900;
+    }
+    previousCount.current = settings.count;
+  }, [settings.count]);
 
   const measure = useCallback((text: string) => {
     if (!measureCanvas.current) measureCanvas.current = document.createElement('canvas');
@@ -228,25 +733,31 @@ export default function DanmakuTheater() {
     return bag.current.pop() ?? null;
   }, [deck]);
 
-  const emit = useCallback((explicit?: RoastLine, mine = false, warmup = false): boolean => {
-    if (!settings.enabled) return false;
+  const emit = useCallback((explicit?: RoastLine, mine = false, warmup = false, force = false): boolean => {
+    if (!settings.enabled && !force) return false;
     const line = explicit ?? takeLine();
     if (!line) return false;
 
     const now = performance.now();
     const speed = DANMAKU_SPEED_PX[settings.speed];
-    let mode: FlightMode = warmup
-      ? 'scroll'
-      : Math.random() < 0.12 ? 'top' : Math.random() < 0.24 ? 'bottom' : 'scroll';
+    const hash = hashId(line.id);
+    const memeTag = hash % 6 === 0 ? MEME_TAGS[locale][hash % MEME_TAGS[locale].length] : '';
+    const grand = hash % 11 === 0;
+    let mode: FlightMode = warmup || grand
+      ? (grand && !warmup ? (hash % 2 === 0 ? 'top' : 'bottom') : 'scroll')
+      : Math.random() < 0.16 ? 'top' : Math.random() < 0.3 ? 'bottom' : 'scroll';
     let top = plan.top;
     let duration = 4200;
     let delay = 0;
     let lane = -1;
+    let motion: FlightMotion = 'scroll';
+    let spiralAmp = 0;
+    let diagDrift = 0;
 
     const fixedLane = (freeAt: number[]) => {
       const index = pickFreeLane(freeAt, now);
       if (index < 0) return -1;
-      freeAt[index] = now + 4600;
+      freeAt[index] = now + (grand ? FIXED_HOLD_MS + 900 : FIXED_HOLD_MS);
       return index;
     };
 
@@ -261,27 +772,66 @@ export default function DanmakuTheater() {
     }
 
     if (mode === 'scroll') {
-      lane = pickFreeLane(scrollFreeAt.current, now);
-      if (lane < 0) return false;
-      const width = measure(line.text);
+      const width = measure(line.text) + (memeTag ? measure(memeTag) * 0.65 : 0);
       duration = scrollTravelMs(viewport.width, width, speed);
-      if (warmup) delay = -Math.round(duration * (0.15 + Math.random() * 0.42));
-      // 允许和前一条尾巴重叠 34%，B 站满屏时本来就会叠字。
-      scrollFreeAt.current[lane] = now + laneReadyInMs(width, -width * 0.34, speed);
+      if (grand) duration = Math.round(duration * 1.22);
+      if (scene.kind === 'spiral' && hash % 5 !== 0) {
+        motion = 'spiral';
+        spiralAmp = (hash % 2 === 0 ? 1 : -1) * (32 + (hash % 5) * 14);
+        duration = Math.round(duration * 1.3);
+      } else if (scene.kind === 'diagonal' && hash % 4 !== 0) {
+        motion = 'diagonal';
+        diagDrift = (hash % 2 === 0 ? 1 : -1) * (90 + (hash % 100));
+        duration = Math.round(duration * 1.1);
+      }
+      lane = pickFreeLane(scrollFreeAt.current, now);
+      // 不再因为“轨道全忙”跳过这一拍：随机选一条轨道，并把负延迟打散到整条轨道，
+      // 让新弹幕直接落进已有的字缝里。B 站满屏弹幕本来就是叠出来的。
+      if (lane < 0) {
+        lane = Math.floor(Math.random() * scrollFreeAt.current.length);
+        if (!warmup) delay = -Math.round(duration * (0.06 + Math.random() * 0.42));
+      }
+      if (warmup) delay = -Math.round(duration * (0.12 + Math.random() * 0.52));
+      scrollFreeAt.current[lane] = now + laneReadyInMs(width, -width * 0.82, speed);
       top = plan.top + lane * plan.laneHeight;
     }
 
-    const flight: Flight = { key: nextKey.current++, line, mode, top, duration, delay, fx: pickDanmakuFx(line.id), mine };
-    setFlights(current => (current.length >= maxOnScreen ? current : [...current, flight]));
+    const flight: Flight = {
+      key: nextKey.current++,
+      line,
+      mode,
+      top,
+      duration,
+      delay,
+      fx: pickDanmakuFx(line.id),
+      tone: pickSceneTone(scene, line.id),
+      motion,
+      spiralAmp,
+      diagDrift,
+      memeTag,
+      grand,
+      mine,
+    };
+    setFlights(current => {
+      // 自己刚发的那条必须立刻出现：即使屏幕已经满了，也挤掉最老的一条给它让位。
+      if (mine) {
+        const keep = Math.max(0, maxOnScreen - 1);
+        const trimmed = current.length >= maxOnScreen
+          ? current.slice(current.length - keep)
+          : current;
+        return [...trimmed, flight];
+      }
+      return current.length >= maxOnScreen ? current : [...current, flight];
+    });
     rememberSeen(line.id);
     return true;
-  }, [maxOnScreen, measure, mobile, plan, rememberSeen, settings.enabled, settings.speed, takeLine, viewport.width]);
+  }, [locale, maxOnScreen, measure, plan, rememberSeen, scene, settings.enabled, settings.speed, takeLine, viewport.width]);
 
   /* 发射循环：密度决定节拍，轨道全忙就跳过这一拍 */
   useEffect(() => {
     if (!mounted || !stage || !settings.enabled || reducedMotion || paused || deck.length === 0) return;
     // 首次进入先把每条轨道都铺上一发，避免用户头两秒只看到零星几条。
-    if (warmupUntil.current === 0) warmupUntil.current = performance.now() + 1800;
+    if (warmupUntil.current === 0) warmupUntil.current = performance.now() + 2600;
     let stopped = false;
     let timer: ReturnType<typeof setTimeout>;
 
@@ -290,10 +840,10 @@ export default function DanmakuTheater() {
       const warming = performance.now() < warmupUntil.current;
       if (!document.hidden) {
         // 预热时快速铺满，首屏第一眼就是满屏字；之后回落到密度节拍。
-        const burst = warming ? 3 : 1;
+        const burst = warming ? 8 : 1;
         for (let index = 0; index < burst; index += 1) emit(undefined, false, warming);
       }
-      const base = warming ? 36 : DANMAKU_DENSITY_GAP_MS[settings.density] * (mobile ? 1.15 : 1);
+      const base = warming ? 24 : DANMAKU_DENSITY_GAP_MS[settings.density] * (mobile ? 1.15 : 1);
       timer = setTimeout(tick, Math.round(base * (0.72 + Math.random() * 0.56)));
     };
 
@@ -465,9 +1015,19 @@ export default function DanmakuTheater() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ type: 'danmaku', content }),
       });
-      const data = await response.json().catch(() => ({}));
+      const data: { error?: string; id?: string } = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || t('barError'));
-      emit({ id: 'viewer', kind: 'content', area: 'global', text }, true);
+      // 服务端已经确认写入 feedbacks；把返回的数据库 id 带进本地 deck，
+      // 这条弹幕才会在公屏/列表里继续可见，而不是只闪一次。
+      const line: RoastLine = {
+        id: `viewer-${data.id ?? Date.now()}`,
+        kind: 'content',
+        area: 'global',
+        text,
+      };
+      setDeck(current => [line, ...current.filter(item => item.id !== line.id)].slice(0, 1000));
+      if (!settings.enabled) updateSettings({ enabled: true });
+      emit(line, true, false, true);
       setDraft('');
       setSendState('sent');
       if (sendTimer.current) clearTimeout(sendTimer.current);
@@ -496,33 +1056,99 @@ export default function DanmakuTheater() {
       <canvas ref={measureCanvas} className={styles.measure} aria-hidden="true" />
 
       {settings.enabled && !reducedMotion && (
+        <>
+          {/* 场记层放在字层之外、页面之上：氛围只压页面，永远不压弹幕文字。 */}
+          <div
+            key={`scene-${scene.kind}`}
+            className={styles.sceneFx}
+            data-scene={scene.kind}
+            style={{ top: stageTop, height: plan.areaHeight }}
+            aria-hidden="true"
+          />
+          <div
+            className={styles.layer}
+            style={{
+              top: stageTop,
+              height: plan.areaHeight,
+              opacity: settings.opacity,
+              '--danmaku-font': `${fontPx}px`,
+              '--danmaku-mono': scene.kind === 'mono' ? MONO_COLORS[scene.mono] : undefined,
+            } as React.CSSProperties}
+            data-paused={paused ? 'true' : 'false'}
+            data-align={settings.align}
+            data-scene={scene.kind}
+            data-mono={scene.kind === 'mono' ? 'true' : 'false'}
+            aria-hidden="true"
+          >
+            {SCENE_LABELS[scene.kind] && (
+              <div key={scene.kind} className={styles.sceneHud} data-scene={scene.kind} aria-hidden="true">
+                <span className={styles.sceneHudIndex}>
+                  SCENE {String(SCENE_KINDS.indexOf(scene.kind) + 1).padStart(2, '0')}
+                </span>
+                <span className={styles.sceneHudName}>{SCENE_LABELS[scene.kind]}</span>
+              </div>
+            )}
+          {flights.map(item => {
+            // 3D 场让屏幕上已有的字也一起立起来；单色场统一由场景色覆盖。
+            const fx = scene.kind === 'threeD' ? pick3dFx(item.line.id) : item.fx;
+            const tone = scene.kind === 'mono' ? scene.mono : item.tone;
+            return (
+              <button
+                key={item.key}
+                type="button"
+                tabIndex={-1}
+                className={[
+                  styles.item,
+                  styles[`kind_${item.line.kind}`],
+                  styles[`tone_${tone}`],
+                  styles[item.mode],
+                  item.motion !== 'scroll' ? styles[item.motion] : '',
+                  item.grand ? styles.grand : '',
+                  item.mine ? styles.mine : '',
+                ].filter(Boolean).join(' ')}
+                style={{
+                  top: `${item.top - plan.top}px`,
+                  animationDuration: `${item.duration}ms`,
+                  animationDelay: item.delay ? `${item.delay}ms` : undefined,
+                  '--spiral-amp': `${item.spiralAmp || 24}px`,
+                  '--diag-drift': `${item.diagDrift || 56}px`,
+                } as React.CSSProperties}
+                onClick={event => openLine(item.line, event.currentTarget)}
+                onAnimationEnd={() => setFlights(current => current.filter(flight => flight.key !== item.key))}
+              >
+                <span className={styles[`fx_${fx}`]}>{item.line.text}</span>
+                {item.memeTag && <span className={styles.memeSuffix}>{item.memeTag}</span>}
+              </button>
+            );
+          })}
+          </div>
+        </>
+      )}
+
+      {settings.enabled && !reducedMotion && memes.length > 0 && (
         <div
-          className={styles.layer}
-          style={{ top: plan.top, height: plan.areaHeight, opacity: settings.opacity, '--danmaku-font': `${fontPx}px` } as React.CSSProperties}
+          className={styles.memeLayer}
+          style={{ top: stageTop, height: plan.areaHeight }}
           data-paused={paused ? 'true' : 'false'}
+          data-scene={scene.kind}
           aria-hidden="true"
         >
-          {flights.map(item => (
-            <button
-              key={item.key}
-              type="button"
-              tabIndex={-1}
-              className={[
-                styles.item,
-                styles[`kind_${item.line.kind}`],
-                styles[item.mode],
-                item.mine ? styles.mine : '',
-              ].filter(Boolean).join(' ')}
+          {memes.map(meme => (
+            <span
+              key={meme.key}
+              data-meme={meme.text}
+              className={[styles.meme, styles[`meme_${meme.motion}`], styles[`tone_${meme.tone}`]].join(' ')}
               style={{
-                top: `${item.top - plan.top}px`,
-                animationDuration: `${item.duration}ms`,
-                animationDelay: item.delay ? `${item.delay}ms` : undefined,
-              }}
-              onClick={event => openLine(item.line, event.currentTarget)}
-              onAnimationEnd={() => setFlights(current => current.filter(flight => flight.key !== item.key))}
+                top: `${meme.top - plan.top}px`,
+                left: `${meme.left}%`,
+                fontSize: `${meme.size}px`,
+                '--meme-rotate': `${meme.rotate}deg`,
+              } as React.CSSProperties}
+              onAnimationEnd={() => setMemes(current => current.filter(item => item.key !== meme.key))}
             >
-              <span className={styles[`fx_${item.fx}`]}>{item.line.text}</span>
-            </button>
+              <span className={styles.memeEmoji}>{meme.emoji}</span>
+              <span className={styles.memeText}>{meme.text}</span>
+            </span>
           ))}
         </div>
       )}
@@ -537,7 +1163,8 @@ export default function DanmakuTheater() {
         </div>
       )}
 
-      <div className={styles.bar} role="region" aria-label={t('barLabel')}>
+      {homepage && homeBarSlot && createPortal(
+        <div className={styles.bar} role="region" aria-label={t('barLabel')}>
         <button
           type="button"
           className={styles.toggle}
@@ -560,7 +1187,9 @@ export default function DanmakuTheater() {
               if (sendState !== 'idle') { setSendState('idle'); setSendError(''); }
             }}
             maxLength={80}
-            placeholder={t('barPlaceholder')}
+            autoComplete="off"
+            enterKeyHint="send"
+            placeholder={mobile ? t('barPlaceholderMobile') : t('barPlaceholder')}
             aria-label={t('barPlaceholder')}
           />
           <button type="submit" className={styles.send} aria-label={t('barSend')} disabled={sending || draft.trim().length < 2}>
@@ -600,16 +1229,18 @@ export default function DanmakuTheater() {
           <span className={styles.actionLabel}>{t('settings')}</span>
         </button>
 
-        <span className={styles.count}>{t('count', { count: 1000 })}</span>
+        <span className={styles.count}>{t('count', { count: settings.enabled ? maxOnScreen : 0 })}</span>
 
         {sendState !== 'idle' && (
           <span className={sendState === 'sent' ? styles.toast : styles.toastError} role={sendState === 'sent' ? 'status' : 'alert'}>
             {sendState === 'sent' ? t('barSent') : sendError}
           </span>
         )}
-      </div>
+        </div>,
+        homeBarSlot,
+      )}
 
-      {settingsOpen && (
+      {settingsVisible && homeBarSlot && createPortal(
         <div ref={settingsPanel} className={styles.settings} role="dialog" aria-label={t('settingsTitle')}>
           <header className={styles.settingsHead}>
             <strong>{t('settingsTitle')}</strong>
@@ -663,6 +1294,27 @@ export default function DanmakuTheater() {
             onChange={value => updateSettings({ area: value as DanmakuSettings['area'] })}
           />
           <Segmented
+            label={t('align')}
+            value={settings.align}
+            options={[
+              ['top', t('alignTop')],
+              ['center', t('alignCenter')],
+              ['bottom', t('alignBottom')],
+            ]}
+            onChange={value => updateSettings({
+              align: value as DanmakuSettings['align'],
+              // 全屏时改位置没有视觉反馈；自动收成半屏，让「居中/靠上/靠下」立刻生效。
+              ...(settings.area === 'full' ? { area: 'half' as const } : {}),
+            })}
+          />
+          <Segmented
+            label={t('countLabel')}
+            value={String(settings.count)}
+            options={DANMAKU_COUNT_OPTIONS.map(count => [String(count), String(count)] as [string, string])}
+            onChange={value => updateSettings({ count: Number(value) })}
+          />
+          {mobile && <p className={styles.settingNote}>{t('countMobileNote', { max: DANMAKU_MOBILE_MAX_COUNT })}</p>}
+          <Segmented
             label={t('density')}
             value={settings.density}
             options={[
@@ -674,10 +1326,11 @@ export default function DanmakuTheater() {
           />
 
           {reducedMotion && <p className={styles.reduceNote}>{t('reduceMotion')}</p>}
-        </div>
+        </div>,
+        homeBarSlot,
       )}
 
-      {listOpen && (
+      {listVisible && (
         <div className={styles.panelBackdrop} onClick={closeList}>
           <section
             className={styles.panel}

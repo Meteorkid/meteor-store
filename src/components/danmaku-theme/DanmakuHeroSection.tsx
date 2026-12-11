@@ -38,6 +38,7 @@ export default function DanmakuHeroSection({ productCount, webAppCount, freeCoun
       <div className={styles.screenTag} aria-hidden="true">
         <span>SCREEN 01 · 1000 LINES</span>
         <span className={styles.rec}><i /> REC</span>
+        <span className={styles.preset}>{english ? 'PRESET COPY · NOT USER QUOTES' : '站方预置文案 · 非真实用户'}</span>
       </div>
 
       <div className={styles.content}>
@@ -75,6 +76,15 @@ export default function DanmakuHeroSection({ productCount, webAppCount, freeCoun
           </button>
         </div>
 
+        <div className={styles.stats} role="group" aria-label={english ? 'Catalogue facts' : '目录统计'}>
+          {stats.map(stat => (
+            <div className={styles.stat} key={stat.label} role="group" aria-label={`${stat.label}: ${stat.value}`}>
+              <strong>{stat.value}</strong>
+              <span>{stat.label}</span>
+            </div>
+          ))}
+        </div>
+
         <p className={styles.footnote}>
           {english
             ? 'Preset copy written by the store — not real user quotes. Click any line to reply.'
@@ -82,14 +92,9 @@ export default function DanmakuHeroSection({ productCount, webAppCount, freeCoun
         </p>
       </div>
 
-      <div className={styles.stats} role="group" aria-label={english ? 'Catalogue facts' : '目录统计'}>
-        {stats.map(stat => (
-          <div className={styles.stat} key={stat.label} role="group" aria-label={`${stat.label}: ${stat.value}`}>
-            <strong>{stat.value}</strong>
-            <span>{stat.label}</span>
-          </div>
-        ))}
-      </div>
+      {/* 控制栏挂在这里，随首屏一起滚动；不再 fixed 在视口底部。 */}
+      <div id="danmaku-home-bar" className={styles.barSlot} />
+
     </section>
   );
 }

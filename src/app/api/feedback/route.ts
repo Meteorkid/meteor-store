@@ -48,7 +48,7 @@ export async function POST(request: NextRequest) {
       createdAt: now,
     });
 
-    return NextResponse.json({ success: true });
+    return NextResponse.json({ success: true, id });
   } catch (error) {
     console.error('Feedback error:', error);
     return NextResponse.json(

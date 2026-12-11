@@ -748,21 +748,66 @@ xcrun stapler validate X.dmg
 - **显示路径由 `src/lib/danmaku-path.ts` 的白名单决定**：首页、产品、博客列表/分区/标签、
   文档、日刊等是舞台；后台、账号、登录、结算、`/apps`、`/tv`、`/blog/p/`、投稿、收藏与 `/feedback` 一律安静。
   新增页面默认安静，别按“内容页”三个字想当然放开。
-- **全屏层在 `z-index:30`，导航 50、控制栏 40、首屏文字 31。** 首屏桌面端文字层
-  `pointer-events:none`，让弹幕从字缝里仍可点，只有 CTA 恢复指针事件。**桌面和手机都不垫实底安全区**：
-  弹幕必须从标题、说明、按钮和统计后面穿过去；文字靠描边和 `text-shadow` 保持可读，
-  不要再用大面积渐变把左 64% 盖黑。手机同样 `position:fixed` 全屏，不再保留顶部 118px 评论条。
-- **默认值在 `src/components/danmaku-theme/settings.ts`**：开、不透明度 .72、字号中、速度标准、
-  **显示区域全屏**、密度标准；localStorage 键 `meteor:danmaku:settings:v1`。脏值必须回落到默认，
-  不透明度钳在 0.2–1，别让一条坏设置把整层弄成看不见。
-- **首屏必须先铺满再正常发散**：进入时 1.5 秒预热，每拍补 1 条、用负 `animationDelay` 把弹幕直接
-  落到屏幕中段，避免用户第一眼只看到两三条。之后按密度节拍发射；桌面同屏上限 84 条、
-  手机 40 条，字号手机 ×0.66、密度 ×1.2。轨道规划在 `src/lib/danmaku-layout.ts`，
-  全忙就跳过这一拍，不硬塞叠字。
-- **可访问路径是控制栏的「弹幕列表」**：飘动层 `aria-hidden` 且 `tabIndex=-1`；列表里是静态文案、
+- **底部控制栏是首页首屏的流内组件，不固定在视口**：`DanmakuTheater` 仍在所有舞台页渲染弹幕层，
+  但只有 `isHomepagePath(pathname)` 为真时才把控制栏 portal 到 `DanmakuHeroSection` 的
+  `#danmaku-home-bar` 插槽，随首屏一起滚走；内页没有输入框、设置和列表，也不再加 body 底边。
+  `bottomInset` 全舞台统一 16px，弹幕一直铺到屏幕底部；点击弹幕回复仍可在内页使用，
+  只是不能在内页直接发新弹幕。设置面板也从同一个插槽向上弹（`position:absolute`），
+  不能再写死 `bottom:82px` 的 fixed，否则会浮在视口底部、和控制栏脱节；列表面板仍只在首页挂载。
+- **全屏层在 `z-index:32`，导航 50、控制栏 40、场记层 31、列表面板 120、回复卡 130。**
+  弹幕层压在文案之上，允许直接盖住标题、说明、按钮和统计；首屏 `.content` 保持 `pointer-events:none`，
+  只有 CTA 恢复指针事件，弹幕文字自身 `pointer-events:auto`，空白区域仍然可点。
+  **桌面和手机都不垫实底安全区**：不要再用大面积渐变把左 64% 盖黑，也不要留顶部评论条。
+  首屏文案整体 `justify-content:flex-end` 压到底部：标题、说明、按钮、统计和脚注是一个底部块，
+  桌面 `.content` 底部只留 24–34px，手机用 `calc(100svh - var(--home-header-height,76px))` 控制高度，
+  统计改成块内一行，避免和绝对定位的控制栏打架。
+- **默认值在 `src/components/danmaku-theme/settings.ts`**：开、不透明度 .86、字号中、速度标准、
+  **显示区域全屏、垂直位置居中、同屏 300 条**、密度标准；localStorage 键 `meteor:danmaku:settings:v1`。
+  脏值必须回落到默认，不透明度钳在 0.2–1，别让一条坏设置把整层弄成看不见。
+  同屏条数只接受 100/200/300/500，手机端再被 `DANMAKU_MOBILE_MAX_COUNT=200` 夹一次；
+  区域与位置是两层：`area` 决定 1/4、半屏、3/4、全屏，`align` 决定靠上/居中/靠下，
+  全屏时改位置会自动收成半屏，否则用户点“居中”看不到任何变化。
+- **首屏必须先铺满再正常发散**：进入时 2.6 秒预热，每 24ms 补 8 条、用负 `animationDelay` 把弹幕直接
+  打到屏幕中段；之后按密度节拍发射：稀疏/标准/密集为 160/30/14ms，手机再 ×1.15。
+  桌面默认 300 条、设置可到 500；手机默认 200 条、上限 200，字号手机 ×0.72。
+  轨道规划在 `src/lib/danmaku-layout.ts`，
+  弹幕场显式传 `laneHeightRatio=1.18`，24px 字号下约 28px 一条，900px 高可切出 27 条轨道；
+  `scrollFreeAt` 用 `-width*0.82`，并且**轨道全忙时不再跳过这一拍**：随机挑一条轨道、
+  用负延迟把新弹幕塞进已有字缝。这是 B 站满屏叠字的核心，不是碰撞 bug。
+- **可访问路径是首页首屏控制栏的「弹幕列表」**：飘动层 `aria-hidden` 且 `tabIndex=-1`；列表里是静态文案、
   真按钮和总开关。`prefers-reduced-motion` 下不飘，只在首页右侧留一列静态「暂停中的公屏」，
-  手机隐藏；入口仍可用。
-- **用户自己发的弹幕写 `【观众弹幕】…` / `【Viewer danmaku】…`**，走 `/api/feedback` 的 `danmaku` 类型；
+  手机隐藏；入口仍可用。内页只保留点击弹幕回复，没有控制栏。
+- **场景系统是渲染层的事，不是新数据字段**：`DanmakuTheater.tsx` 每 11–18 秒切换一场
+  `rainbow / red / mono / threeD / spiral / diagonal / holo / glitch / editorial`，`nextScene` 排除当前场，避免连开同一种。
+  - 彩虹场：12 色 `DANMAKU_TONES` 随机；红色场：`RED_TONES` 偏红并额外压住渐变/描边/发光的青白色；
+  - 单色场：`MONO_COLORS` 选一个主色写进层上的 `--danmaku-mono`，CSS 覆盖整层文字，不是只染新弹幕；
+  - 3D 场：整层 `perspective`，奇偶行 `rotate: y ±12–14deg`，并把每条弹幕的 fx 换成 `tilt/depth/extrude/flip`；
+  - 螺旋场：约 80% 滚动弹幕改为 `spiral`，上下摆幅 32–88px 并整圈旋转；斜向场：约 75% 改为 `diagonal`，
+    文字 `rotate:-14deg`，纵向漂移 90–190px。
+  - 全息场 `holo`：青/粉/紫径向光晕 + 透视网格 + 斜向扫光，文字用青粉双色 drop-shadow，色板是 `HOLO_TONES`；
+  - 故障场 `glitch`：扫描线、RGB 切片、暗角，等宽字形 + 红/青错位，色板是 `GLITCH_TONES`；
+  - 黑金场 `editorial`：黑金画框、宋体/衬线、暖金/象牙白，普通条不做硬描边，只有 `grand` 用金色重描边；
+    色板是 `EDITORIAL_TONES`，贴纸也换成衬线金框。
+  **场记氛围层 `.sceneFx` 必须放在字层之外**（fixed、`z-index:31`，字层 `z-index:32`），
+  它只压页面内容，不压弹幕；把它塞回字层里会让普通条被整屏背景压暗，`grand` 却因为 `z-index:2` 仍亮着。
+  高级场额外挂 `.sceneHud` 角标（`SCENE 07 / HOLO` 等，字层内 `z-index:3`），
+  切场时 `.sceneFx` 有 0.85 秒的缩放淡入，别用整屏黑色蒙层替代。
+  场景切换时只改颜色/3D/单色可以立即覆盖全屏；螺旋/斜向只作用于之后新发射的滚动弹幕，已经在飞的不强制换轨。
+- **单个弹幕花样**：按行 id 稳定哈希分配 `plain / glow / gradient / outline / tilt / depth / pulse / extrude / flip`，
+  同一行每次刷新保持同一种效果，不会随机跳变。`tilt` 用 `perspective + rotateY/rotateX + skewX`，
+  `depth` 用 `translateZ + rotateY`，`extrude` 用多层彩色 `text-shadow`，`flip` 用 `rotateY` 往返；
+  约每 11 条出现一条 `grand` 大字报（2 倍字号、黑色粗描边、固定上下或慢速滚动）。
+  `prefers-reduced-motion` 下只关渐变、脉冲和翻转动画，静态的描边、渐变、透视和立体阴影保留。
+- **搞笑梗层不污染锐评数据**：`DanmakuTheater.tsx` 的 `MEME_TEXTS` 是纯客户端贴纸文案，
+  现在中文 161 条、英文 72 条，收 2026/2025 年度流行语、AI 工位口头禅与常青梗；
+  `MEME_TAGS` 中文 59 个、英文 43 个，以 1/6 的稳定哈希给部分弹幕追加「（狗头）」
+  「（bushi）」「（夯爆了）」「（先上线再说）」等后缀，不进反馈正文、不参与后台排行、不新增 `RoastLine`。
+  梗贴纸每 1.4–2.6 秒来第一张，之后 2.8–4.8 秒一张，同屏上限 3 张，长句自动缩字号；
+  单色场/红色场和 `prefers-reduced-motion` 下不出现；贴纸层 `pointer-events:none`，
+  不抢点击，也不影响弹幕本身的可点击回复。新增梗只改这两个常量，不要把梗写进 1000 条锐评。
+- **用户自己发的弹幕写 `【观众弹幕】…` / `【Viewer danmaku】…`**，走 `/api/feedback` 的 `danmaku` 类型，
+  接口返回写入后的 feedback id；客户端用这个 id 生成 `viewer-{id}` 的本地行，插到 deck 头部并立刻发射。
+  这样提交成功不是“只闪一次”：弹幕列表能看到，后续随机轮播也会再出现。
   这个前缀不会命中后台排行，不会被当成站方编号文案。
 - **后台排行**：`/admin/feedback` 顶部按编号聚合“被回复最多的 20 条”，解析在
   `src/lib/danmaku-ranking.ts`，同时认 `【锐评弹幕 rXXX】` 与 `【Roast eXXX】`。查询失败返回空数组，

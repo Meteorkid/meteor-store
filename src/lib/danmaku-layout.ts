@@ -18,6 +18,8 @@ interface PlanInput {
   bottomInset?: number;
   minLanes?: number;
   maxLanes?: number;
+  /** 行高相对字号的倍率。默认 1.55；弹幕场传更小的值来塞下更多行。 */
+  laneHeightRatio?: number;
 }
 
 /**
@@ -31,11 +33,12 @@ export function planDanmakuLanes({
   topInset = 84,
   bottomInset = 98,
   minLanes = 4,
-  maxLanes = 26,
+  maxLanes = 40,
+  laneHeightRatio = 1.55,
 }: PlanInput): DanmakuLanePlan {
   const usable = Math.max(0, viewportHeight - topInset - bottomInset);
   const areaHeight = Math.max(0, usable * Math.min(1, Math.max(0.2, areaRatio)));
-  const laneHeight = Math.max(26, Math.round(fontSize * 1.55));
+  const laneHeight = Math.max(26, Math.round(fontSize * laneHeightRatio));
   const laneCount = Math.max(minLanes, Math.min(maxLanes, Math.floor(areaHeight / laneHeight)));
   return { laneCount, laneHeight, areaHeight, top: topInset, bottom: viewportHeight - bottomInset };
 }

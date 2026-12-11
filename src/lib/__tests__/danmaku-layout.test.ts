@@ -32,6 +32,21 @@ describe('弹幕轨道规划', () => {
     expect(plan.laneHeight).toBe(28);
   });
 
+  it('弹幕场用 1.18 倍行高时能塞下 25 条以上轨道', () => {
+    const plan = planDanmakuLanes({
+      viewportHeight: 900,
+      areaRatio: 1,
+      fontSize: 24,
+      topInset: 56,
+      bottomInset: 78,
+      minLanes: 8,
+      maxLanes: 44,
+      laneHeightRatio: 1.18,
+    });
+    expect(plan.laneHeight).toBe(28);
+    expect(plan.laneCount).toBeGreaterThanOrEqual(25);
+  });
+
   it('字号越大轨道越少，避免大字叠在一起', () => {
     const small = planDanmakuLanes({ viewportHeight: 900, areaRatio: 1, fontSize: 18 });
     const large = planDanmakuLanes({ viewportHeight: 900, areaRatio: 1, fontSize: 30 });

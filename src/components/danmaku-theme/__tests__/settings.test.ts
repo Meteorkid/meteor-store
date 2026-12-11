@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   DANMAKU_AREA_RATIO,
+  DANMAKU_COUNT_OPTIONS,
   DANMAKU_DENSITY_GAP_MS,
   DANMAKU_FONT_PX,
   DANMAKU_SPEED_PX,
@@ -41,6 +42,8 @@ describe('弹幕设置解析', () => {
       fontSize: 'large',
       speed: 'fast',
       area: 'half',
+      align: 'bottom',
+      count: 500,
       density: 'dense',
     });
     expect(parsed).toEqual({
@@ -49,6 +52,8 @@ describe('弹幕设置解析', () => {
       fontSize: 'large',
       speed: 'fast',
       area: 'half',
+      align: 'bottom',
+      count: 500,
       density: 'dense',
     });
   });
@@ -68,6 +73,20 @@ describe('弹幕设置映射', () => {
     expect(DANMAKU_AREA_RATIO.quarter).toBeLessThan(DANMAKU_AREA_RATIO.full);
     expect(DANMAKU_DENSITY_GAP_MS.dense).toBeLessThan(DANMAKU_DENSITY_GAP_MS.sparse);
     expect(DEFAULT_DANMAKU_SETTINGS.area).toBe('full');
+    expect(DEFAULT_DANMAKU_SETTINGS.align).toBe('center');
+    expect(DEFAULT_DANMAKU_SETTINGS.count).toBe(300);
     expect(DEFAULT_DANMAKU_SETTINGS.speed).toBe('normal');
+  });
+
+  it('同屏条数只接受面板里的档位，旧数据回落 300', () => {
+    expect(DANMAKU_COUNT_OPTIONS).toEqual([100, 200, 300, 500]);
+    expect(parseDanmakuSettings({ count: 200 }).count).toBe(200);
+    expect(parseDanmakuSettings({ count: 999 }).count).toBe(300);
+    expect(parseDanmakuSettings({ count: 'many' }).count).toBe(300);
+  });
+
+  it('位置只接受 top/center/bottom', () => {
+    expect(parseDanmakuSettings({ align: 'bottom' }).align).toBe('bottom');
+    expect(parseDanmakuSettings({ align: 'left' }).align).toBe('center');
   });
 });

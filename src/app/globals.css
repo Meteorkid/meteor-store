@@ -640,9 +640,6 @@ html[data-theme="danmaku"] body {
   background-attachment: fixed;
 }
 
-/* 弹幕控制栏固定在底部，给正文和页脚留出同样的高度，避免挡住最后一行。 */
-html[data-theme="danmaku"] body[data-danmaku-theater="on"] { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
-
 /* 主题切换/静态 HTML 复用时，旧主题的流星画布可能先挂载一帧；
  * 斩杀线首页自带战术网格，不让它短暂盖在首屏上。其它页面仍保留流星层。 */
 html[data-theme="killline"] body:has([data-killline-hero]) [data-ambient="meteors"] {
@@ -2632,5 +2629,5 @@ html[data-app-shell="on"] [data-catalog-card="compact"] > [data-compact-time] { 
 /* 听力迷你播放条出现时，把回顶钮再顶上去一格：两者都固定在右下，
  * 迷你条占的正是 bottom 68px 那一条，不挪就叠在一起。 */
 html[data-app-shell="on"][data-listening-mini="on"] [data-back-to-top] {
-  bottom: calc(env(safe-area-inset-bottom) + 8.25rem) !important;
+  bottom: calc(env(safe-area-inset-bottom) + 9.25rem) !important;
 }
