@@ -13,7 +13,12 @@ import { mastersRegions, type MastersRound, type MastersWatch, type MastersWatch
 import RoundCard, { type MastersRoundDraft } from './RoundCard';
 import MastersCalendar from './MastersCalendar';
 import MastersSchools from './MastersSchools';
-import MastersDirectory from './MastersDirectory';
+import dynamic from 'next/dynamic';
+
+const MastersDirectory = dynamic(() => import('./MastersDirectory'), {
+  ssr: false,
+  loading: () => <div className="mt-6 h-64 animate-pulse rounded-2xl border border-white/[0.07] bg-white/[0.02]" aria-hidden />,
+});
 import PhdOverview from './PhdOverview';
 import type { MastersCatalogueEntry } from '@/data/masters-catalogue';
 import MastersTimeline from './MastersTimeline';
