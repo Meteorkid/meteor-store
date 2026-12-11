@@ -42,6 +42,7 @@ export const STUDY_MODE_EN_EXTRA: Record<string, string> = {
   '全日制 4 年（最长 5 年）': 'Full-time 4 years (maximum 5 years)',
   '全日制 4 年；192 units': 'Full-time 4 years; 192 units',
   '全日制 4 年；兼读 5 年': 'Full-time 4 years; part-time 5 years',
+  '全日制 4 年；兼读 8 年': 'Full-time 4 years; part-time 8 years',
   '全日制最长 4 年（兼读最长 8 年）': 'Full-time maximum 4 years (part-time maximum 8 years)',
   '全日制最长 4 年（课程页顶部标兼读不开放）':
     'Full-time maximum 4 years (the course page states part-time is not available)',
@@ -55,6 +56,7 @@ export const INTAKE_EN_EXTRA: Record<string, string> = {
   '2027 Term 2（本地生）': 'Term 2, 2027 (domestic applicants)',
   '2027 年 1 月 / 7 月': 'January / July 2027',
   '2027 年多个入学时间': 'Multiple 2027 entry points',
+  '2027 年 7–12 月入学': 'July–December 2027 entry',
   '2027 年研究期 1–4': 'Research Periods 1–4, 2027',
   '2027 年秋季入学': 'Fall 2027 entry',
   '2027/28 入学': '2027/28 entry',
@@ -82,6 +84,8 @@ export const INTAKE_EN_EXTRA: Record<string, string> = {
 };
 
 export const ROUND_NAME_EN_EXTRA: Record<string, string> = {
+  '2027 奖学金轮次 3': '2027 scholarship round 3',
+  '2027 奖学金轮次 4': '2027 scholarship round 4',
   '2027 Round 2 国际生奖学金轮次': '2027 Round 2 international scholarship round',
   '2027 Term 2 奖学金轮次（仅限本地申请人）':
     'Term 2, 2027 scholarship round (domestic applicants only)',
@@ -118,6 +122,10 @@ export const ROUND_NAME_EN_EXTRA: Record<string, string> = {
 };
 
 export const DEADLINE_TEXT_EN_EXTRA: Record<string, string> = {
+  '2027-01-17（2027 奖学金轮次 3；2027 年 7–12 月入学）':
+    '17 January 2027 (2027 scholarship round 3; July–December 2027 entry)',
+  '2027-04-25（2027 奖学金轮次 4；2027 年 7–12 月入学）':
+    '25 April 2027 (2027 scholarship round 4; July–December 2027 entry)',
   '2026-11-16 18:00 北京时间': '16 November 2026, 18:00 Beijing time',
   '2026-12-01 23:59 香港时间': '1 December 2026, 23:59 Hong Kong time',
   '2026-12-01 HKPFS 截止（香港时间 23:59）':
@@ -219,10 +227,13 @@ export const SUBJECT_EN_EXTRA: Record<string, string> = {
   经济学: 'Economics',
   '计算机科学与数据科学': 'Computer Science and Data Science',
   工程学: 'Engineering',
+  '计算机与信息系统': 'Computing and Information Systems',
   '计算机科学与工程': 'Computer Science and Engineering',
 };
 
 export const APPLICANT_GROUP_EN_EXTRA: Record<string, string> = {
+  '2027 年 7–12 月入学的 DR-PHILEIT 申请者（含 MRS / CIS PhD Scholarship）':
+    'DR-PHILEIT applicants for July–December 2027 entry (including MRS / CIS PhD Scholarship consideration)',
   '2027 年入学的计算机科学博士申请者': 'Computer Science PhD applicants for 2027 entry',
   '2027 年入学的 ANU 计算学院博士申请者': 'ANU College of Computing PhD applicants for 2027 entry',
   '拟 2027 年 9 月入学的 Computer Science PhD 国际申请者':
@@ -275,6 +286,8 @@ export const APPLICANT_GROUP_EN_EXTRA: Record<string, string> = {
 };
 
 export const OPENING_NOTE_EN_EXTRA: Record<string, string> = {
+  '官方 2027 奖学金轮次表只列截止日，未列开放日。':
+    'The official 2027 scholarship round table lists closing dates only, not opening dates.',
   'Adelaide University 2027 博士申请已开放；官网列 1 月、7 月两个开学节点。':
     'Adelaide University’s 2027 PhD applications are open; the official page lists January and July start points.',
   'ANU 2027 Round 2 已开放；国际生奖学金轮次 2027-04-15 截止，2027-08-31 前入学。':

@@ -9,9 +9,9 @@ import {
 
 describe('verified admissions content', () => {
   it('keeps verified programme and supervisor coverage explicit', () => {
-    expect(verifiedAdmissionsProgrammes).toHaveLength(162);
+    expect(verifiedAdmissionsProgrammes).toHaveLength(163);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(116);
-    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(46);
+    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(47);
     expect(verifiedAdmissionsSupervisors).toHaveLength(164);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(37);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd')).toHaveLength(127);
@@ -109,6 +109,17 @@ describe('verified admissions content', () => {
     expect(sutdPhd.requirements.english?.[0]?.minimum).toBe(6.5);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_singapore_1q7lxoj')).toHaveLength(1);
     expect(programmeKeyFor('singapore', sutdPhd.university, sutdPhd.programme, sutdPhd.studyType)).toBe(sutdPhd.key);
+    const melbournePhd = verifiedAdmissionsProgrammes.find(item => item.key === 'p_australia_1xriceo')!;
+    expect(melbournePhd.kind).toBe('phd');
+    expect(melbournePhd.university).toBe('The University of Melbourne');
+    expect(melbournePhd.programme).toBe('Doctor of Philosophy - Engineering and IT');
+    expect(melbournePhd.subject).toBe('计算机与信息系统');
+    expect(melbournePhd.studyMode).toBe('全日制 4 年；兼读 8 年');
+    expect(melbournePhd.requirements.minimumGpa).toBe(75);
+    expect(melbournePhd.requirements.english?.[0]?.minimum).toBe(6.5);
+    expect(melbournePhd.tuitionText).toContain('314,846');
+    expect(programmeKeyFor('australia', melbournePhd.university, melbournePhd.programme, melbournePhd.studyType)).toBe(melbournePhd.key);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === melbournePhd.key)).toHaveLength(2);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_australia_13xgocy')).toBe(true);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_uk_1lb2sb8')).toBe(true);
     for (const key of ['p_uk_1rk7tve', 'p_uk_1me0dz1', 'p_uk_1lb2sb8']) {

@@ -190,4 +190,33 @@ describe('硕士项目英文展示', () => {
     }
   });
 
+  it('Melbourne DR-PHILEIT 奖学金轮次在英文页不残留中文', () => {
+    const melbourne = {
+      ...round,
+      details: {
+        ...round.details,
+        university: 'The University of Melbourne',
+        programme: 'Doctor of Philosophy - Engineering and IT',
+        subject: '计算机与信息系统',
+        studyMode: '全日制 4 年；兼读 8 年',
+        intakeLabel: '2027 年 7–12 月入学',
+        applicantGroup: '2027 年 7–12 月入学的 DR-PHILEIT 申请者（含 MRS / CIS PhD Scholarship）',
+        roundName: '2027 奖学金轮次 3',
+        openingNote: '官方 2027 奖学金轮次表只列截止日，未列开放日。',
+        deadlineOn: '2027-01-17',
+        deadlineText: '2027-01-17（2027 奖学金轮次 3；2027 年 7–12 月入学）',
+      },
+    } as MastersRound;
+    const en = localizeMastersRound(melbourne, 'en').details;
+    expect(en.studyMode).toBe('Full-time 4 years; part-time 8 years');
+    expect(en.intakeLabel).toBe('July–December 2027 entry');
+    expect(en.applicantGroup).toContain('July–December 2027 entry');
+    expect(en.roundName).toBe('2027 scholarship round 3');
+    expect(en.openingNote).toContain('closing dates only');
+    expect(en.deadlineText).toContain('17 January 2027');
+    for (const value of [en.studyMode, en.intakeLabel, en.applicantGroup, en.roundName, en.openingNote, en.deadlineText]) {
+      expect(value).not.toMatch(/[\u3400-\u9fff]/);
+    }
+  });
+
 });
