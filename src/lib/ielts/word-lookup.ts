@@ -15,6 +15,8 @@ export const WordLookupRequestSchema = z.object({
   slug: IeltsPairSlugSchema,
   segmentIndex: z.number().int().min(0).max(29),
   side: z.enum(['low', 'high']),
+  /** 英文 token 在对应低分/高分对齐句中的下标；同一词多次出现时用它锁定位置。 */
+  wordIndex: z.number().int().min(0).max(5000).optional(),
   word: LookupWordSchema,
   ai: WordLookupAiConfigSchema.optional(),
 }).strict();
@@ -46,7 +48,7 @@ export const WordMeaningSchema = z.object({
   meaningZh: z.string().trim().min(1).max(400).regex(/[\p{Script=Han}]/u),
   meaningZh2: optionalChinese,
   /**
-   * 站内逐词对齐给出的当前句语境义。只有辩论文稿能稳定提供；
+   * 站内逐词对齐给出的当前句语境义。辩论文稿与雅思写作对照能稳定提供；
    * 基础词典命中时作为附加行展示，不覆盖常用义。
    */
   contextZh: optionalChinese,

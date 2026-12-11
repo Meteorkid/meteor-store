@@ -94,8 +94,11 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
     }
   }
 
-  function chooseWord(anchor: HTMLElement, word: string, segmentIndex: number, side: 'low' | 'high') {
-    setLookup({ target: { kind: 'writing', slug, segmentIndex, side }, word: normalizeLookupWord(word), anchor });
+  function chooseWord(anchor: HTMLElement, word: string, segmentIndex: number, side: 'low' | 'high', wordIndex: number | null) {
+    setLookup({ target: {
+      kind: 'writing', slug, segmentIndex, side,
+      ...(wordIndex !== null ? { wordIndex } : {}),
+    }, word: normalizeLookupWord(word), anchor });
   }
 
   function wordClick(event: MouseEvent<HTMLSpanElement>, word: string, segmentIndex: number, side: 'low' | 'high', alignmentIndex: number | null) {
@@ -105,7 +108,7 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
     if (start && (start.element !== event.currentTarget || Math.hypot(event.clientX - start.x, event.clientY - start.y) > 6)) return;
     if (window.getSelection()?.toString().trim()) return;
     setActiveAlign(alignmentIndex === null ? null : { segmentIndex, side, kind: 'en', index: alignmentIndex });
-    chooseWord(event.currentTarget, word, segmentIndex, side);
+    chooseWord(event.currentTarget, word, segmentIndex, side, alignmentIndex);
   }
 
   function wordKeyDown(event: KeyboardEvent<HTMLSpanElement>, word: string, segmentIndex: number, side: 'low' | 'high', alignmentIndex: number | null) {
@@ -113,7 +116,7 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
       setActiveAlign(alignmentIndex === null ? null : { segmentIndex, side, kind: 'en', index: alignmentIndex });
-      chooseWord(event.currentTarget, word, segmentIndex, side);
+      chooseWord(event.currentTarget, word, segmentIndex, side, alignmentIndex);
     } else if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
       const words = Array.from(event.currentTarget.closest('[data-word-sentence]')?.querySelectorAll<HTMLElement>('[data-lookup-word]') ?? []);
       const current = words.indexOf(event.currentTarget);
@@ -360,7 +363,7 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
         </ol>
       )}
       {lookup && <IeltsWordLookupPanel
-        key={`${lookup.target.kind}/${lookup.target.slug}/${lookup.target.kind === 'writing' ? `${lookup.target.segmentIndex}/${lookup.target.side}` : lookup.target.kind === 'listening' ? lookup.target.sentenceIndex : lookup.target.segmentIndex}/${lookup.word}`}
+        key={`${lookup.target.kind}/${lookup.target.slug}/${lookup.target.kind === 'writing' ? `${lookup.target.segmentIndex}/${lookup.target.side}/${lookup.target.wordIndex ?? ''}` : lookup.target.kind === 'listening' ? lookup.target.sentenceIndex : lookup.target.segmentIndex}/${lookup.word}`}
         target={lookup.target} word={lookup.word} locale={locale} anchor={lookup.anchor} onClose={() => setLookup(null)} />}
       {settingsOpen && typeof document !== 'undefined' && createPortal(
         <div className={styles.settingsRoot}>

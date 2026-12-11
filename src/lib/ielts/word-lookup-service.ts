@@ -2,6 +2,8 @@ import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import { checkCustomEndpoint } from '@/lib/ai/endpoint-guard';
 import { getIeltsPair } from './catalog';
+import { loadIeltsAlignment } from './alignment';
+import { alignedContextForWord, dictionarySupportsContext } from '@/lib/debate-transcripts/word-context';
 import { lookupBasicDictionary } from './basic-dictionary';
 import { issueVocabularyReceipt } from './vocabulary-receipt';
 import {
@@ -265,11 +267,22 @@ export async function lookupIeltsWord(input: WordLookupRequest): Promise<WordLoo
   if (!pair) throw new WordLookupError('not_found');
   const sentence = pair.content.segments[request.segmentIndex]?.[request.side];
   if (!sentence || !sentenceContainsWord(sentence, request.word)) throw new WordLookupError('invalid');
+  const alignment = await loadIeltsAlignment(pair.slug);
+  const alignedSide = alignment?.segments[request.segmentIndex]?.[request.side] ?? null;
+  if (alignedSide && request.wordIndex != null
+    && normalizeLookupWord(alignedSide.e[request.wordIndex] ?? '') !== normalizeLookupWord(request.word)) {
+    throw new WordLookupError('invalid');
+  }
+  const alignedContext = alignedContextForWord(alignedSide, request.word, request.wordIndex);
+  const context = alignedContext && dictionarySupportsContext(request.word, alignedContext.text) ? alignedContext : null;
   // 凭据绑定本次真正展示的原句与释义；收藏时无需再次调用模型。
   // 缓存只存释义，签名在每次已验证公开来源后生成，不能串用另一篇文章的来源。
   const addSaveReceipt = (result: WordLookupResult): WordLookupResult => {
+    // 收藏快照协议没有语境义字段；先剥掉，避免 strict 校验把整张凭据作废。
+    const snapshotEntry = { ...result.entry };
+    delete snapshotEntry.contextZh;
     const signed = issueVocabularyReceipt({
-      ...result.entry, source: result.source, sentence,
+      ...snapshotEntry, source: result.source, sentence,
       sentenceZh: pair.content.segments[request.segmentIndex].translationZh?.[request.side] ?? null,
       pairSlug: pair.slug, titleZh: pair.content.title.zh, titleEn: pair.content.title.en,
       side: request.side, segmentIndex: request.segmentIndex,
@@ -297,7 +310,10 @@ export async function lookupIeltsWord(input: WordLookupRequest): Promise<WordLoo
     // 模型未配置、不可用或超时：优先返回内置基础词典的常用义。
     // 词表未收录或属于鉴权/限流/接口错误时，仍把原错误交给界面。
     const basic = shouldFallbackToBasicDictionary(error) ? lookupBasicDictionary(request.word) : null;
-    if (basic) return addSaveReceipt({ entry: basic, source: 'dictionary' });
+    if (basic) return addSaveReceipt({
+      entry: context ? { ...basic, contextZh: context.text } : basic,
+      source: 'dictionary',
+    });
     throw error;
   }
 }

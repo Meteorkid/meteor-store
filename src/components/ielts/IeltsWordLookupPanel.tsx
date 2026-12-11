@@ -11,7 +11,7 @@ import styles from './IeltsWordLookupPanel.module.css';
 
 /** 被点词来自哪里：雅思写作对照句、听力原文，或辩论文稿的某一段。 */
 export type IeltsLookupTarget =
-  | { kind: 'writing'; slug: string; segmentIndex: number; side: 'low' | 'high' }
+  | { kind: 'writing'; slug: string; segmentIndex: number; side: 'low' | 'high'; wordIndex?: number }
   | { kind: 'listening'; slug: string; sentenceIndex: number }
   | { kind: 'debate'; slug: string; segmentIndex: number; wordIndex?: number };
 
@@ -126,7 +126,7 @@ export default function IeltsWordLookupPanel({ target, word, locale, anchor, onC
     : target.kind === 'listening' ? '/api/ielts/listening/word-lookup' : '/api/debate/word-lookup';
   const body = JSON.stringify({
     ...(target.kind === 'writing'
-      ? { slug: target.slug, segmentIndex: target.segmentIndex, side: target.side, word }
+      ? { slug: target.slug, segmentIndex: target.segmentIndex, side: target.side, ...(target.wordIndex != null ? { wordIndex: target.wordIndex } : {}), word }
       : target.kind === 'listening'
         ? { slug: target.slug, sentenceIndex: target.sentenceIndex, word }
         : { slug: target.slug, segmentIndex: target.segmentIndex, ...(target.wordIndex != null ? { wordIndex: target.wordIndex } : {}), word }),
@@ -138,7 +138,7 @@ export default function IeltsWordLookupPanel({ target, word, locale, anchor, onC
       ? `/study/ielts/listening/${target.slug}#sentence-${target.sentenceIndex + 1}`
       : `/study/debate/${target.slug}#segment-${target.segmentIndex + 1}`;
   const requestKey = target.kind === 'writing'
-    ? `writing/${target.slug}/${target.segmentIndex}/${target.side}/${word}`
+    ? `writing/${target.slug}/${target.segmentIndex}/${target.side}/${target.wordIndex ?? ''}/${word}`
     : target.kind === 'listening'
       ? `listening/${target.slug}/${target.sentenceIndex}/${word}`
       : `debate/${target.slug}/${target.segmentIndex}/${target.wordIndex ?? ''}/${word}`;

@@ -4,8 +4,9 @@ import type { IeltsPairRecord } from '../catalog';
 import type { WordLookupAiConfig } from '../word-lookup-config';
 import type { WordLookupRequest } from '../word-lookup';
 
-const mock = vi.hoisted(() => ({ pair: vi.fn(), fetch: vi.fn() }));
+const mock = vi.hoisted(() => ({ pair: vi.fn(), fetch: vi.fn(), alignment: vi.fn() }));
 vi.mock('../catalog', () => ({ getIeltsPair: mock.pair }));
+vi.mock('../alignment', () => ({ loadIeltsAlignment: mock.alignment }));
 
 let lookup: typeof import('../word-lookup-service').lookupIeltsWord;
 const ai: WordLookupAiConfig = {
@@ -36,6 +37,7 @@ beforeEach(async () => {
   vi.resetAllMocks();
   vi.stubGlobal('fetch', mock.fetch);
   mock.pair.mockResolvedValue(pair());
+  mock.alignment.mockResolvedValue(null);
   mock.fetch.mockImplementation(async () => completion());
   lookup = (await import('../word-lookup-service')).lookupIeltsWord;
 });
@@ -125,6 +127,55 @@ describe('用户自带模型凭据', () => {
     await lookup({ ...input, ai: { ...ai, apiKey: 'sk-another-user-owned-key' } });
     expect(mock.fetch).toHaveBeenCalledTimes(2);
     expect(mock.fetch.mock.calls[1][1].headers.Authorization).toBe('Bearer sk-another-user-owned-key');
+  });
+});
+
+describe('写作逐词对齐语境义', () => {
+  const aligned = {
+    segments: [{
+      high: {
+        z: ['银行', '提供', '贷款', '。'],
+        zc: [1, 1, 1, 0],
+        e: ['The', ' ', 'bank', ' ', 'offers', ' ', 'loans', '.'],
+        ec: [1, 0, 1, 0, 1, 0, 1, 0],
+        zl: [[2], [4], [6], []],
+        el: [[], [], [0], [], [1], [], [2], []],
+      },
+    }],
+  };
+
+  it('无 Key 时把当前词的对齐语境义附在基础词典释义上', async () => {
+    vi.stubEnv('JWT_SECRET', 'writing-alignment-context-test-only');
+    mock.alignment.mockResolvedValue(aligned);
+    const result = await lookup({ ...input, ai: undefined, wordIndex: 2 });
+    expect(result).toMatchObject({
+      source: 'dictionary',
+      entry: { word: 'bank', contextZh: '银行' },
+    });
+    const { verifyVocabularyReceipt } = await import('../vocabulary-receipt');
+    expect(verifyVocabularyReceipt(result.saveToken!)?.snapshot).not.toHaveProperty('contextZh');
+  });
+
+  it('词下标对不上对齐句时拒绝，避免把同一段另一处的义项串过来', async () => {
+    mock.alignment.mockResolvedValue(aligned);
+    await expect(lookup({ ...input, ai: undefined, wordIndex: 4 }))
+      .rejects.toMatchObject({ code: 'invalid' });
+  });
+
+  it('没有词下标且同一句重复出现时，不猜语境义', async () => {
+    mock.alignment.mockResolvedValue({
+      segments: [{ high: {
+        z: ['银行', '提供', '银行', '贷款', '。'],
+        zc: [1, 1, 1, 1, 0],
+        e: ['The', ' ', 'bank', ' ', 'offers', ' ', 'bank', ' ', 'loans', '.'],
+        ec: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0],
+        zl: [[2], [4], [6], [8], []],
+        el: [[], [], [0], [], [1], [], [2], [], [3], []],
+      } }],
+    });
+    const result = await lookup({ ...input, ai: undefined, word: 'bank' });
+    expect(result.source).toBe('dictionary');
+    expect(result.entry.contextZh).toBeUndefined();
   });
 });
 
