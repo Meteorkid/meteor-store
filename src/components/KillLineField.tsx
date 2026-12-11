@@ -567,7 +567,7 @@ function draw2DScene(ctx: CanvasRenderingContext2D, state: ArenaState, models: K
 
   ctx.save();
   ctx.font = `${mobile ? 7 : 8}px ${MONO}`;
-  ctx.fillStyle = 'rgba(183,193,200,0.56)';
+  ctx.fillStyle = 'rgba(183,193,200,0.72)';
   ctx.textAlign = 'center';
   for (const cost of labelTicks) {
     ctx.fillText(cost < 0.1 ? `$${cost.toFixed(2)}` : cost < 1 ? `$${cost.toFixed(1)}` : `$${cost.toFixed(0)}`, xFor(cost), top + plotHeight + 16);
@@ -696,7 +696,7 @@ function draw2DScene(ctx: CanvasRenderingContext2D, state: ArenaState, models: K
       mobile,
       dimKey: hoverKey,
       selectedModelId: selectedModelId ?? null,
-      bounds: { left: 4, top: 6, right: width - 4, bottom: height - (mobile ? 30 : 34) },
+      bounds: { left: 4, top: 6, right: width - 4, bottom: height - 118 },
       obstacles: mobile ? [] : projected.map(point => ({ x: point.screen.x, y: point.screen.y, r: 5 })),
     },
   );
@@ -761,14 +761,12 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
     const familyModels = state.families.length
       ? KILLLINE_MODELS.filter(model => state.families.includes(model.family))
       : KILLLINE_MODELS;
-    // 只有 3D 的 XZ 切面收敛到多档位模型；2D 必须展示全量点位，不能继承这个过滤。
-    const cutTop = state.mode === '3d' && state.preset === 'top';
-    const models = cutTop ? familyModels.filter(model => model.points.length > 1) : familyModels;
+    // 所有切面都展示全量模型：XZ 只把多档位模型连成轨迹，单档位模型仍以点位出现。
+    // 早先 XZ 过滤到 6 个多档位模型，整块平面大半是空的，看起来像数据丢了。
+    const models = familyModels;
     const points = state.families.length
-      ? FIELD_POINTS.filter(point => state.families.includes(point.model.family) && (!cutTop || point.model.points.length > 1))
-      : cutTop
-        ? FIELD_POINTS.filter(point => point.model.points.length > 1)
-        : FIELD_POINTS;
+      ? FIELD_POINTS.filter(point => state.families.includes(point.model.family))
+      : FIELD_POINTS;
 
     if (state.mode === '2d') {
       state.hits = draw2DScene(ctx, state, models, points);
@@ -870,17 +868,17 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
     const boxY: [number, number] = [SCORE_MIN, SCORE_MAX];
     const boxZ: [number, number] = [0, KILLLINE_EFFORTS.length - 1];
     const corner = (xi: number, yi: number, zi: number) => project(boxX[xi], boxY[yi], boxZ[zi]);
-    const AXIS_X = 'rgba(120,190,255,0.5)';
-    const AXIS_Y = 'rgba(198,255,94,0.56)';
-    const AXIS_Z = 'rgba(255,170,120,0.5)';
+    const AXIS_X = 'rgba(120,190,255,0.72)';
+    const AXIS_Y = 'rgba(198,255,94,0.78)';
+    const AXIS_Z = 'rgba(255,170,120,0.72)';
     for (const yi of [0, 1]) {
-      for (const zi of [0, 1]) line(corner(0, yi, zi), corner(1, yi, zi), AXIS_X, 1);
+      for (const zi of [0, 1]) line(corner(0, yi, zi), corner(1, yi, zi), AXIS_X, 1.2);
     }
     for (const xi of [0, 1]) {
-      for (const zi of [0, 1]) line(corner(xi, 0, zi), corner(xi, 1, zi), AXIS_Y, 1);
+      for (const zi of [0, 1]) line(corner(xi, 0, zi), corner(xi, 1, zi), AXIS_Y, 1.2);
     }
     for (const xi of [0, 1]) {
-      for (const yi of [0, 1]) line(corner(xi, yi, 0), corner(xi, yi, 1), AXIS_Z, 1);
+      for (const yi of [0, 1]) line(corner(xi, yi, 0), corner(xi, yi, 1), AXIS_Z, 1.2);
     }
     ctx.save();
     ctx.font = `700 ${mobile ? 7 : 8}px ${MONO}`;
@@ -898,6 +896,7 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
     ];
     for (const [text, at, color] of axisTags) {
       ctx.fillStyle = color;
+      ctx.globalAlpha = 1.3;
       const nudge = state.preset === 'front' && text.startsWith('COST') ? -16 : 0;
       // 靠边的轴标签改用左/右对齐，避免 “INDEX ↑” 被画布裁掉一半
       ctx.textAlign = at.x > width - 96 ? 'right' : at.x < 96 ? 'left' : 'center';
@@ -907,7 +906,7 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
 
     ctx.save();
     ctx.font = `${mobile ? 7 : 8}px ${MONO}`;
-    ctx.fillStyle = 'rgba(183,193,200,0.56)';
+    ctx.fillStyle = 'rgba(183,193,200,0.72)';
     ctx.textAlign = 'center';
     for (const cost of labelTicks) {
       const point = project(cost, floorY, 0);
@@ -917,7 +916,7 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
 
     ctx.save();
     ctx.font = `${mobile ? 7 : 8}px ${MONO}`;
-    ctx.fillStyle = 'rgba(183,193,200,0.44)';
+    ctx.fillStyle = 'rgba(183,193,200,0.6)';
     ctx.textAlign = 'left';
     if (state.preset !== 'front') {
       for (let index = 0; index < KILLLINE_EFFORTS.length; index += 1) {
@@ -1211,7 +1210,12 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
         mobile,
         dimKey: hoverKey,
         selectedModelId: selectedModelId ?? null,
-        bounds: { left: 6, top: 12, right: width - 6, bottom: height - (mobile ? 46 : 58) },
+        bounds: {
+          left: 6,
+          top: 12,
+          right: width - 6,
+          bottom: height - (state.preset === 'free' ? (mobile ? 46 : 70) : 118),
+        },
         obstacles: mobile
           ? []
           : projected.map(point => ({
@@ -1237,7 +1241,7 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
   const animateCamera = useCallback((preset: KillLineView) => {
     const state = stateRef.current;
     state.preset = preset;
-    state.zoom = preset === 'free' ? 1 : preset === 'front' ? 1.14 : 0.9;
+    state.zoom = preset === 'free' ? 1 : preset === 'front' ? 1.14 : 0.86;
     const target = VIEW_ANGLES[preset];
     let delta = target.yaw - state.yaw;
     while (delta > Math.PI) delta -= Math.PI * 2;

@@ -46,14 +46,10 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
       .sort((a, b) => b.count - a.count || a.family.localeCompare(b.family));
   }, []);
 
-  const effortModels = useMemo(() => KILLLINE_MODELS.filter(model => model.points.length > 1), []);
   const visibleModelCount = families.length
     ? familyStats.filter(item => families.includes(item.family)).reduce((total, item) => total + item.count, 0)
     : KILLLINE_MODEL_COUNT;
-  const planeModelCount = families.length
-    ? effortModels.filter(model => families.includes(model.family)).length
-    : effortModels.length;
-  const shownModelCount = cut === 'top' && view === '3d' ? planeModelCount : visibleModelCount;
+  const shownModelCount = visibleModelCount;
 
   const chooseMode = (next: 'multi' | 'single') => {
     setFilterMode(next);
@@ -180,8 +176,8 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
           <button
             type="button"
             className={styles.cutOnly}
-            aria-label={english ? 'XZ section: cost by effort, multi-effort models only' : 'XZ 切面：成本 × 档位，仅多档位模型'}
-            title={english ? 'Cost × effort, only models with several effort tiers' : '成本 × 档位，只显示有多档位轨迹的模型'}
+            aria-label={english ? 'XZ section: cost by effort' : 'XZ 切面：成本 × 档位'}
+            title={english ? 'Cost × effort, full model field' : '成本 × 档位，全量模型；多档位模型连成轨迹'}
             aria-pressed={view === '3d' && cut === 'top'}
             onClick={() => applyCut('top')}
           >
