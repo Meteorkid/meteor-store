@@ -22,6 +22,7 @@ export const ieltsText = {
     clearSearch: '清空搜索',
     searchCount: (shown: number, total: number) => `找到 ${total} 组对照，已展示 ${shown} 组`,
     loadMore: (count: number) => `继续加载 ${count} 组`,
+    libraryEnd: (count: number) => `已全部展开 · 共 ${count} 组`,
     taskLabels: {
       task2: 'Task 2 大作文',
       'task1-academic': 'Task 1 学术类',
@@ -148,6 +149,7 @@ export const ieltsText = {
     clearSearch: 'Clear search',
     searchCount: (shown: number, total: number) => `${total} ${total === 1 ? 'set' : 'sets'} found, showing ${shown}`,
     loadMore: (count: number) => `Load ${count} more`,
+    libraryEnd: (count: number) => `All ${count} sets shown`,
     taskLabels: {
       task2: 'Task 2 essay',
       'task1-academic': 'Task 1 academic',

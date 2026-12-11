@@ -3,6 +3,7 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import { useLocale } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
+import BackToTop from '@/components/BackToTop';
 import { APP_SHELL_ATTR, APP_SHELL_QUERY_KEY, APP_SHELL_STORAGE_KEY, APP_TABS, appTabForPath, isAppAllowedPath, type AppTab } from '@/lib/app-shell';
 
 const ICONS: Record<AppTab['key'], React.ReactNode> = {
@@ -143,8 +144,14 @@ export default function AppShell() {
   if (!enabled) return null;
 
   return (
-    <nav
-      data-app-tabbar
+    <>
+      {/* 壳里的每一个页面共用一颗回顶钮。学习区的长页动辄五千到五万像素
+       *（机会库 7.7k、每日一新 10.5k、硕博目录 53k），安卓上没有「点状态栏回顶」
+       * 这个手势，长列表读到一半想换筛选只能一路往上滑。集中挂在这里而不是
+       * 逐页加：新增页面不会漏，页面里也不用重复渲染。 */}
+      <BackToTop shellOnly />
+      <nav
+        data-app-tabbar
       aria-label={locale === 'zh' ? '应用主导航' : 'App navigation'}
       className="fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-black/85 backdrop-blur-xl"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
@@ -192,6 +199,7 @@ export default function AppShell() {
           );
         })}
       </ul>
-    </nav>
+      </nav>
+    </>
   );
 }

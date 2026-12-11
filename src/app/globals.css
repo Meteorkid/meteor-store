@@ -2190,6 +2190,9 @@ html[data-app-shell="on"] .learning-focus-control {
 html[data-app-shell="on"] [data-back-to-top] {
   bottom: calc(env(safe-area-inset-bottom) + 4.25rem) !important;
   right: 1rem;
+  /* 学习区的子导航 z-30、雅思工具条 z-20 都要压在它下面；
+   * 底栏 z-50 仍然在它之上。不写这条会按文档顺序被吸顶条盖住。 */
+  z-index: 40;
 }
 html[data-app-shell="on"] [data-back-to-top][data-shell-only="true"] { display: flex; }
 /* 手机上弹层一律贴底，圆角只留上面两角 */
@@ -2317,8 +2320,10 @@ html[data-app-shell="on"] [data-app-sticky-search] {
   top: var(--app-subnav-offset, 0px);
   z-index: 25;
   background: var(--background);
-  /* 子导航回来时上面留了 8px 呼吸位，那一条会透出下面滚动的卡片文字，用同色阴影补上 */
-  box-shadow: 0 -8px 0 0 var(--background);
+  /* 子导航回来时上面留了 8px 呼吸位，那一条会透出下面滚动的卡片文字，用同色阴影补上；
+   * 下沿再加一道很轻的投影：卡片从吸顶条底下滚过去时，没有这道边会被齐刷刷切一刀，
+   * 看着像渲染错误（iOS 的 pinned header 也是这个做法）。 */
+  box-shadow: 0 -8px 0 0 var(--background), 0 10px 14px -12px rgb(0 0 0 / 0.9);
   padding-block: 8px 10px;
   transition: top 220ms cubic-bezier(0.32, 0.72, 0, 1);
 }

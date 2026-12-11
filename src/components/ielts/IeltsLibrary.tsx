@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from '@/i18n/navigation';
 import SearchField from '@/components/app/SearchField';
 import type { IeltsTask } from '@/lib/ielts/types';
@@ -177,16 +177,45 @@ export default function IeltsLibrary({ locale, items, loginHint }: Props) {
         </ul>
       )}
       {visible.length < filtered.length && (
-        <div className="mt-6 flex justify-center">
-          <button
-            type="button"
-            onClick={() => setShownCount(count => count + PAGE_SIZE)}
-            className="min-h-11 rounded-full border border-violet-400/40 bg-violet-400/10 px-5 text-sm text-violet-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300"
-          >
-            {copy.loadMore(Math.min(PAGE_SIZE, filtered.length - visible.length))}
-          </button>
-        </div>
+        <>
+          {/* 手机滑到底就接着挂下一批，不用瞄准一颗按钮；按钮留给键盘与被关掉 observer 的 WebView */}
+          <AutoLoadMore onMore={() => setShownCount(count => Math.min(count + PAGE_SIZE, filtered.length))} />
+          <div className="mt-6 flex justify-center max-sm:mt-2">
+            <button
+              type="button"
+              onClick={() => setShownCount(count => Math.min(count + PAGE_SIZE, filtered.length))}
+              className="min-h-11 rounded-full border border-violet-400/40 bg-violet-400/10 px-5 text-sm text-violet-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300"
+            >
+              {copy.loadMore(Math.min(PAGE_SIZE, filtered.length - visible.length))}
+            </button>
+          </div>
+        </>
+      )}
+      {/* 列表末尾给一个明确的终点，长列表滑到最后不会怀疑「是不是还有」 */}
+      {visible.length > 0 && visible.length === filtered.length && (
+        <p className="mt-7 text-center t-footnote text-white/30">{copy.libraryEnd(filtered.length)}</p>
       )}
     </div>
   );
+}
+
+/**
+ * 滚动接近底部时自动加载下一批（IntersectionObserver 盯一个 1px 哨兵，
+ * 提前 600px 触发，视野里内容不会断档）。回调放在 ref 里，观察器只建一次，
+ * 父组件每次渲染换新箭头函数也不会反复重建。
+ */
+function AutoLoadMore({ onMore }: { onMore: () => void }) {
+  const nodeRef = useRef<HTMLDivElement | null>(null);
+  const callbackRef = useRef(onMore);
+  useEffect(() => { callbackRef.current = onMore; }, [onMore]);
+  useEffect(() => {
+    const node = nodeRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) callbackRef.current();
+    }, { rootMargin: '600px 0px' });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+  return <div ref={nodeRef} aria-hidden="true" className="h-px" />;
 }
