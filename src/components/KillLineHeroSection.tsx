@@ -1,9 +1,9 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { KILLLINE_FAMILY_COLOR, KILLLINE_MODEL_COUNT, KILLLINE_MODELS } from '@/data/killline-models';
-import KillLineField from './KillLineField';
+import KillLineField, { type KillLineFieldHandle, type KillLineView } from './KillLineField';
 import styles from './KillLineHeroSection.module.css';
 
 interface KillLineHeroSectionProps {
@@ -18,8 +18,18 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
   const english = useLocale() === 'en';
   const t = useTranslations('HeroSection');
   const [view, setView] = useState<'3d' | '2d'>('3d');
+  const [cut, setCut] = useState<KillLineView>('free');
+  const [showSurfaces, setShowSurfaces] = useState(true);
   const [families, setFamilies] = useState<string[]>([]);
   const [filterMode, setFilterMode] = useState<'multi' | 'single'>('multi');
+  const fieldRef = useRef<KillLineFieldHandle>(null);
+
+  /** 切面按钮：统一回到 3D，并把相机缓动到正对该平面的角度。 */
+  const applyCut = (next: KillLineView) => {
+    setView('3d');
+    setCut(next);
+    fieldRef.current?.setView(next);
+  };
 
   const familyStats = useMemo(() => {
     const counts = new Map<string, number>();
@@ -35,9 +45,14 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
       .sort((a, b) => b.count - a.count || a.family.localeCompare(b.family));
   }, []);
 
+  const effortModels = useMemo(() => KILLLINE_MODELS.filter(model => model.points.length > 1), []);
   const visibleModelCount = families.length
     ? familyStats.filter(item => families.includes(item.family)).reduce((total, item) => total + item.count, 0)
     : KILLLINE_MODEL_COUNT;
+  const planeModelCount = families.length
+    ? effortModels.filter(model => families.includes(model.family)).length
+    : effortModels.length;
+  const shownModelCount = cut === 'top' && view === '3d' ? planeModelCount : visibleModelCount;
 
   const chooseMode = (next: 'multi' | 'single') => {
     setFilterMode(next);
@@ -126,7 +141,14 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
           <text x="414" y="356" className={styles.zoneLabel}>KILL ZONE</text>
           <text x="558" y="146" textAnchor="end" className={styles.surviveLabel}>SURVIVE</text>
         </svg>
-        <KillLineField mode={view} families={families} />
+        <KillLineField
+          ref={fieldRef}
+          mode={view}
+          families={families}
+          showSurfaces={showSurfaces}
+          preset={cut}
+          onOrbit={() => setCut('free')}
+        />
       </div>
 
       <h1 id="home-killline-title" className={styles.srOnly}>{english ? 'KILL LINE' : '斩杀线'}</h1>
@@ -139,14 +161,43 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
 
       <div className={styles.dock} data-killline-dock>
         <span className={styles.dockTag}>FIELD / 05</span>
-        <div className={styles.viewSwitch} role="group" aria-label={english ? 'View dimension' : '视图维度'}>
-          <button type="button" aria-label={english ? '3D perspective' : '三维透视'} aria-pressed={view === '3d'} onClick={() => setView('3d')}>
+        <div className={styles.viewSwitch} role="group" aria-label={english ? 'View and cross section' : '视图与切面'}>
+          <button type="button" aria-label={english ? '3D axonometric view' : '三维轴测'} aria-pressed={view === '3d' && cut === 'free'} onClick={() => applyCut('free')}>
             <b>3D</b>
+          </button>
+          <button
+            type="button"
+            className={styles.cutOnly}
+            aria-label={english ? 'XY section: cost by index' : 'XY 切面：成本 × 指数'}
+            title={english ? 'Cost × index, effort collapsed' : '成本 × 指数（压低档位）'}
+            aria-pressed={view === '3d' && cut === 'front'}
+            onClick={() => applyCut('front')}
+          >
+            <b>XY</b>
+          </button>
+          <button
+            type="button"
+            className={styles.cutOnly}
+            aria-label={english ? 'XZ section: cost by effort, multi-effort models only' : 'XZ 切面：成本 × 档位，仅多档位模型'}
+            title={english ? 'Cost × effort, only models with several effort tiers' : '成本 × 档位，只显示有多档位轨迹的模型'}
+            aria-pressed={view === '3d' && cut === 'top'}
+            onClick={() => applyCut('top')}
+          >
+            <b>XZ</b>
           </button>
           <button type="button" aria-label={english ? '2D scatter' : '二维散点'} aria-pressed={view === '2d'} onClick={() => setView('2d')}>
             <b>2D</b>
           </button>
         </div>
+        <button
+          type="button"
+          className={`${styles.planeToggle} ${styles.cutOnly}`}
+          aria-label={english ? 'Show kill surfaces' : '显示斩杀面'}
+          aria-pressed={showSurfaces}
+          onClick={() => setShowSurfaces(value => !value)}
+        >
+          {english ? 'SURFACE' : '斩杀面'}
+        </button>
         <span className={styles.familyLabel}>{english ? 'FAMILY' : '家族'}</span>
         <div className={styles.familyScroll} role="group" aria-label={english ? 'Filter by model family' : '按模型家族筛选'}>
           <button
@@ -185,7 +236,7 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
         </div>
         <span className={styles.indexTag}>INDEX ≥ 50</span>
         <span className={styles.dockCount}>
-          {families.length ? `${visibleModelCount} / ${KILLLINE_MODEL_COUNT}` : KILLLINE_MODEL_COUNT} MODELS
+          {families.length || shownModelCount !== KILLLINE_MODEL_COUNT ? `${shownModelCount} / ${KILLLINE_MODEL_COUNT}` : KILLLINE_MODEL_COUNT} MODELS
         </span>
       </div>
     </section>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react';
+import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import { useLocale } from 'next-intl';
 import {
   KILLLINE_EFFORTS,
@@ -24,6 +24,19 @@ const LOG_MAX = Math.log10(COST_MAX);
 const MONO = 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
 
 type ViewMode = '3d' | '2d';
+
+/** 相机预设：free 为轴测全景，其余三个各自正对一个切面。 */
+export type KillLineView = 'free' | 'top' | 'front';
+
+export interface KillLineFieldHandle {
+  setView: (view: KillLineView) => void;
+}
+
+const VIEW_ANGLES: Record<KillLineView, { yaw: number; pitch: number }> = {
+  free: { yaw: -0.62, pitch: 0.34 },
+  top: { yaw: 0, pitch: 1.44 },
+  front: { yaw: 0, pitch: 0.015 },
+};
 
 interface ScreenPoint {
   x: number;
@@ -57,6 +70,8 @@ interface ActivePoint {
 
 interface ArenaState {
   mode: ViewMode;
+  preset: KillLineView;
+  showSurfaces: boolean;
   families: string[];
   yaw: number;
   pitch: number;
@@ -274,6 +289,9 @@ function drawShape(
 interface KillLineFieldProps {
   mode: ViewMode;
   families?: string[];
+  showSurfaces?: boolean;
+  preset?: KillLineView;
+  onOrbit?: () => void;
 }
 
 const EMPTY_FAMILIES: string[] = [];
@@ -288,9 +306,18 @@ interface LabelItem {
 function drawLabels(
   ctx: CanvasRenderingContext2D,
   items: LabelItem[],
-  options: { width: number; height: number; mobile: boolean; dimKey?: string | null; selectedModelId: string | null },
+  options: {
+    width: number;
+    height: number;
+    mobile: boolean;
+    dimKey?: string | null;
+    selectedModelId: string | null;
+    spread?: boolean;
+    bounds?: { left: number; top: number; right: number; bottom: number };
+  },
 ) {
   const { width, height, mobile, dimKey, selectedModelId } = options;
+  const bounds = options.bounds ?? { left: 4, top: 12, right: width - 4, bottom: height - 6 };
   const font = `${mobile ? 6 : 8}px ${MONO}`;
   const boxHeight = mobile ? 9 : 12;
   const offsetX = mobile ? 7 : 9;
@@ -313,21 +340,34 @@ function drawLabels(
     const text = item.model.name.replace('DeepSeek ', 'DS ');
     const textWidth = ctx.measureText(text).width;
     const color = KILLLINE_FAMILY_COLOR[item.model.family] ?? KILLLINE_FAMILY_COLOR.Other;
-    const candidates: [number, number][] = [
-      [offsetX, -offsetY],
-      [offsetX, lineGap],
-      [-offsetX - textWidth, -offsetY],
-      [-offsetX - textWidth, lineGap],
-      [offsetX, -offsetY - lineGap],
-      [offsetX, lineGap + lineGap],
-    ];
+    const candidates: [number, number][] = options.spread
+      ? [8, 18, 28, 38].flatMap(radius =>
+          [
+            [radius, -radius * 0.5],
+            [radius, radius * 0.75],
+            [-radius - textWidth, -radius * 0.5],
+            [-radius - textWidth, radius * 0.75],
+            [radius * 0.6, -radius * 1.1],
+            [radius * 0.6, radius * 1.3],
+            [0, -radius * 1.35],
+            [0, radius * 1.5],
+          ] as [number, number][],
+        )
+      : [
+          [offsetX, -offsetY],
+          [offsetX, lineGap],
+          [-offsetX - textWidth, -offsetY],
+          [-offsetX - textWidth, lineGap],
+          [offsetX, -offsetY - lineGap],
+          [offsetX, lineGap + lineGap],
+        ];
     let x = 0;
     let y = 0;
     let crowded = false;
     let found = false;
     for (const [dx, dy] of candidates) {
-      const cx = clamp(item.screen.x + dx, 4, Math.max(4, width - textWidth - 4));
-      const cy = clamp(item.screen.y + dy, boxHeight, height - 4);
+      const cx = clamp(item.screen.x + dx, bounds.left, Math.max(bounds.left, bounds.right - textWidth));
+      const cy = clamp(item.screen.y + dy, bounds.top + boxHeight, bounds.bottom);
       const rect = { x: cx - 1.5, y: cy - boxHeight + 2, width: textWidth + 3, height: boxHeight };
       const hitsOther = placed.some(other => !(rect.x + rect.width < other.x || rect.x > other.x + other.width || rect.y + rect.height < other.y || rect.y > other.y + other.height));
       if (!hitsOther) {
@@ -339,8 +379,8 @@ function drawLabels(
       }
     }
     if (!found) {
-      x = clamp(item.screen.x + offsetX, 4, Math.max(4, width - textWidth - 4));
-      y = clamp(item.screen.y - offsetY, boxHeight, height - 4);
+      x = clamp(item.screen.x + offsetX, bounds.left, Math.max(bounds.left, bounds.right - textWidth));
+      y = clamp(item.screen.y - offsetY, bounds.top + boxHeight, bounds.bottom);
       placed.push({ x: x - 1.5, y: y - boxHeight + 2, width: textWidth + 3, height: boxHeight });
       crowded = true;
     }
@@ -401,25 +441,34 @@ function draw2DScene(ctx: CanvasRenderingContext2D, state: ArenaState, models: K
   }
   ctx.restore();
 
-  // Kill zone
-  ctx.fillStyle = 'rgba(255,90,82,0.055)';
-  ctx.fillRect(xFor(KILL_COST), yFor(KILL_SCORE), xFor(COST_MAX) - xFor(KILL_COST), yFor(SCORE_MIN) - yFor(KILL_SCORE));
+  // 斩杀区：COST > $4 且 INDEX ≥ 50 的右下象限，边界即两条斩杀面在平面上的投影
+  const killX = xFor(KILL_COST);
+  const killY = yFor(KILL_SCORE);
+  ctx.fillStyle = 'rgba(255,90,82,0.07)';
+  ctx.fillRect(killX, killY, xFor(COST_MAX) - killX, yFor(SCORE_MIN) - killY);
   ctx.save();
   ctx.setLineDash([4, 5]);
   ctx.strokeStyle = 'rgba(255,90,82,0.55)';
   ctx.beginPath();
-  ctx.moveTo(left, yFor(KILL_SCORE));
-  ctx.lineTo(left + plotWidth, yFor(KILL_SCORE));
+  ctx.moveTo(left, killY);
+  ctx.lineTo(left + plotWidth, killY);
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,146,116,0.42)';
+  ctx.beginPath();
+  ctx.moveTo(killX, top);
+  ctx.lineTo(killX, top + plotHeight);
   ctx.stroke();
   ctx.restore();
 
   ctx.save();
-  ctx.font = `${mobile ? 7 : 8}px ${MONO}`;
-  ctx.fillStyle = 'rgba(255,138,131,0.86)';
+  ctx.font = `700 ${mobile ? 7 : 8}px ${MONO}`;
+  ctx.fillStyle = 'rgba(255,138,131,0.88)';
   ctx.textAlign = 'left';
-  ctx.fillText('KILL LINE / 50', left + 6, yFor(KILL_SCORE) - 7);
-  ctx.fillStyle = 'rgba(255,138,131,0.52)';
-  ctx.fillText('KILL ZONE', Math.min(xFor(KILL_COST) + 6, width - 62), yFor(SCORE_MIN) - 10);
+  ctx.fillText('KILL LINE · INDEX 50', left + 6, killY - 7);
+  ctx.fillStyle = 'rgba(255,170,140,0.72)';
+  ctx.fillText('KILL WALL · $4', clamp(killX + 5, left + 4, width - 64), top + 11);
+  ctx.fillStyle = 'rgba(255,138,131,0.5)';
+  ctx.fillText('KILL ZONE', Math.min(killX + 6, width - 62), top + plotHeight - 8);
   ctx.restore();
 
   // Axes
@@ -564,14 +613,20 @@ function draw2DScene(ctx: CanvasRenderingContext2D, state: ArenaState, models: K
   return hits;
 }
 
-export default function KillLineField({ mode, families = EMPTY_FAMILIES }: KillLineFieldProps) {
+const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(function KillLineField(
+  { mode, families = EMPTY_FAMILIES, showSurfaces = true, preset = 'free', onOrbit },
+  ref,
+) {
   const english = useLocale() === 'en';
   const hostRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const ctxRef = useRef<CanvasRenderingContext2D | null>(null);
   const frameRef = useRef<number | null>(null);
+  const cameraRef = useRef<number | null>(null);
   const stateRef = useRef<ArenaState>({
     mode,
+    preset: 'free',
+    showSurfaces: true,
     families,
     yaw: -0.62,
     pitch: 0.34,
@@ -612,12 +667,16 @@ export default function KillLineField({ mode, families = EMPTY_FAMILIES }: KillL
     ctx.fillStyle = background;
     ctx.fillRect(0, 0, width, height);
 
-    const models = state.families.length
+    const familyModels = state.families.length
       ? KILLLINE_MODELS.filter(model => state.families.includes(model.family))
       : KILLLINE_MODELS;
+    // 档位切面只保留有多档位轨迹的模型：单点模型会挤在 MAX 一列，切面看不出信息。
+    const models = state.preset === 'top' ? familyModels.filter(model => model.points.length > 1) : familyModels;
     const points = state.families.length
-      ? FIELD_POINTS.filter(point => state.families.includes(point.model.family))
-      : FIELD_POINTS;
+      ? FIELD_POINTS.filter(point => state.families.includes(point.model.family) && (state.preset !== 'top' || point.model.points.length > 1))
+      : state.preset === 'top'
+        ? FIELD_POINTS.filter(point => point.model.points.length > 1)
+        : FIELD_POINTS;
 
     if (state.mode === '2d') {
       state.hits = draw2DScene(ctx, state, models, points);
@@ -649,7 +708,7 @@ export default function KillLineField({ mode, families = EMPTY_FAMILIES }: KillL
       const sinPitch = Math.sin(pitch);
       const y1 = y * cosPitch - z1 * sinPitch;
       const z2 = y * sinPitch + z1 * cosPitch;
-      const perspective = 1 / (1 - z2 * 0.15);
+      const perspective = 1 / (1 - z2 * (state.preset === 'free' ? 0.15 : 0.02));
       const geom = geometry();
       return {
         x: geom.cx + x1 * geom.scale * perspective,
@@ -732,13 +791,20 @@ export default function KillLineField({ mode, families = EMPTY_FAMILIES }: KillL
     ctx.font = `700 ${mobile ? 7 : 8}px ${MONO}`;
     ctx.textAlign = 'center';
     const axisTags: [string, ScreenPoint, string][] = [
-      ['COST →', corner(1, 0, 0), AXIS_X],
-      ['INDEX ↑', corner(0, 1, 0), AXIS_Y],
-      ['EFFORT →', corner(0, 0, 1), AXIS_Z],
+      ...(state.preset === 'top'
+        ? ([['COST →', corner(1, 1, 0), AXIS_X], ['EFFORT ↓', corner(0, 1, 1), AXIS_Z]] as [string, ScreenPoint, string][])
+        : state.preset === 'front'
+          ? ([['COST →', corner(1, 0, 0), AXIS_X], ['INDEX ↑', corner(0, 1, 0), AXIS_Y]] as [string, ScreenPoint, string][])
+          : ([
+            ['COST →', corner(1, 0, 0), AXIS_X],
+            ['INDEX ↑', corner(0, 1, 0), AXIS_Y],
+            ['EFFORT →', corner(0, 0, 1), AXIS_Z],
+          ] as [string, ScreenPoint, string][])),
     ];
     for (const [text, at, color] of axisTags) {
       ctx.fillStyle = color;
-      ctx.fillText(text, clamp(at.x, 26, width - 26), clamp(at.y, 14, height - 12));
+      const nudge = state.preset === 'front' && text.startsWith('COST') ? -16 : 0;
+      ctx.fillText(text, clamp(at.x, 26, width - 26), clamp(at.y + nudge, 14, height - 12));
     }
     ctx.restore();
 
@@ -756,37 +822,129 @@ export default function KillLineField({ mode, families = EMPTY_FAMILIES }: KillL
     ctx.font = `${mobile ? 7 : 8}px ${MONO}`;
     ctx.fillStyle = 'rgba(183,193,200,0.44)';
     ctx.textAlign = 'left';
-    for (let index = 0; index < KILLLINE_EFFORTS.length; index += 1) {
-      const point = project(COST_MAX, floorY, index);
-      ctx.fillText(effortLabel(KILLLINE_EFFORTS[index]), Math.min(point.x + 7, width - 38), point.y + 3);
+    if (state.preset !== 'front') {
+      for (let index = 0; index < KILLLINE_EFFORTS.length; index += 1) {
+        const point = project(COST_MAX, floorY, index);
+        ctx.fillText(effortLabel(KILLLINE_EFFORTS[index]), Math.min(point.x + 7, width - 38), point.y + 3);
+      }
     }
     ctx.restore();
 
-    // Kill plane and kill zone footprint
-    const killCorners = [
-      project(COST_MIN, KILL_SCORE, 0),
-      project(COST_MAX, KILL_SCORE, 0),
-      project(COST_MAX, KILL_SCORE, KILLLINE_EFFORTS.length - 1),
-      project(COST_MIN, KILL_SCORE, KILLLINE_EFFORTS.length - 1),
-    ];
-    polygon(killCorners, 'rgba(255,90,82,0.035)', 'rgba(255,90,82,0.38)', [4, 5]);
+    // 斩杀面：INDEX = 50 的水平切面 + COST = 4 的垂直切面，两面交线即斩杀线
+    const zFar = KILLLINE_EFFORTS.length - 1;
+    const surfaceTag = (text: string, at: ScreenPoint, color: string, dx = 7, dy = -8) => {
+      ctx.save();
+      ctx.font = `700 ${mobile ? 7 : 8}px ${MONO}`;
+      ctx.fillStyle = color;
+      ctx.textAlign = 'left';
+      ctx.fillText(text, clamp(at.x + dx, 8, Math.max(8, width - 96)), clamp(at.y + dy, 12, height - 8));
+      ctx.restore();
+    };
+
+    const surfaceVisible = state.preset !== 'top';
+    const wallVisible = true;
+
+    if (state.showSurfaces) {
+      const surface = [
+        project(COST_MIN, KILL_SCORE, 0),
+        project(COST_MAX, KILL_SCORE, 0),
+        project(COST_MAX, KILL_SCORE, zFar),
+        project(COST_MIN, KILL_SCORE, zFar),
+      ];
+      if (surfaceVisible) {
+        polygon(surface, 'rgba(255,90,82,0.05)', null);
+        for (const cost of [0.1, 0.3, 1, 3, 10]) {
+          line(project(cost, KILL_SCORE, 0), project(cost, KILL_SCORE, zFar), 'rgba(255,90,82,0.13)');
+        }
+        for (let index = 1; index < KILLLINE_EFFORTS.length; index += 1) {
+          line(project(COST_MIN, KILL_SCORE, index), project(COST_MAX, KILL_SCORE, index), 'rgba(255,90,82,0.1)');
+        }
+        polygon(surface, null, 'rgba(255,90,82,0.5)', [5, 5]);
+      }
+
+      const wall = [
+        project(KILL_COST, SCORE_MIN, 0),
+        project(KILL_COST, SCORE_MAX, 0),
+        project(KILL_COST, SCORE_MAX, zFar),
+        project(KILL_COST, SCORE_MIN, zFar),
+      ];
+      if (wallVisible) {
+        polygon(wall, 'rgba(255,146,116,0.035)', null);
+        for (const score of [10, 20, 30, 40, 50, 60]) {
+          line(project(KILL_COST, score, 0), project(KILL_COST, score, zFar), 'rgba(255,146,116,0.12)');
+        }
+        for (let index = 1; index < KILLLINE_EFFORTS.length; index += 1) {
+          line(project(KILL_COST, SCORE_MIN, index), project(KILL_COST, SCORE_MAX, index), 'rgba(255,146,116,0.08)');
+        }
+        polygon(wall, null, 'rgba(255,146,116,0.4)', [3, 6]);
+      }
+
+      {
+        const start = project(KILL_COST, KILL_SCORE, 0);
+        const end = project(KILL_COST, KILL_SCORE, zFar);
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(start.x, start.y);
+        ctx.lineTo(end.x, end.y);
+        ctx.strokeStyle = 'rgba(255,120,110,0.95)';
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+        for (const [point, filled] of [[start, true], [end, false]] as [ScreenPoint, boolean][]) {
+          ctx.beginPath();
+          ctx.arc(point.x, point.y, 2.6, 0, Math.PI * 2);
+          ctx.fillStyle = filled ? 'rgba(255,120,110,0.95)' : '#0b1112';
+          if (!filled) {
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255,120,110,0.95)';
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
+          } else {
+            ctx.fill();
+          }
+        }
+        ctx.restore();
+      }
+
+      surfaceTag(
+        'KILL SURFACE · INDEX 50',
+        surfaceVisible ? surface[0] : project(COST_MIN, KILL_SCORE, 0),
+        'rgba(255,138,131,0.88)',
+        7,
+        surfaceVisible ? -9 : -8,
+      );
+      if (state.preset !== 'top') {
+        const wallMid = project(KILL_COST, (SCORE_MIN + SCORE_MAX) / 2, 0);
+        ctx.save();
+        ctx.translate(clamp(wallMid.x - 8, 10, width - 10), clamp(wallMid.y, 60, height - 60));
+        ctx.rotate(-Math.PI / 2);
+        ctx.font = `700 ${mobile ? 7 : 8}px ${MONO}`;
+        ctx.fillStyle = 'rgba(255,170,140,0.75)';
+        ctx.textAlign = 'center';
+        ctx.fillText('KILL WALL · $4', 0, 0);
+        ctx.restore();
+      }
+      const crossing = project(KILL_COST, KILL_SCORE, zFar);
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(crossing.x, crossing.y, state.preset === 'front' ? 4.5 : 2.6, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255,150,140,0.95)';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.restore();
+      surfaceTag('KILL LINE', crossing, 'rgba(255,150,140,0.95)', 8, 12);
+    }
+
+    // Kill zone footprint（地面象限；俯视切面里它会盖满整屏，只留边框）
     polygon(
       [
         project(KILL_COST, SCORE_MIN, 0),
         project(COST_MAX, SCORE_MIN, 0),
-        project(COST_MAX, SCORE_MIN, KILLLINE_EFFORTS.length - 1),
-        project(KILL_COST, SCORE_MIN, KILLLINE_EFFORTS.length - 1),
+        project(COST_MAX, SCORE_MIN, zFar),
+        project(KILL_COST, SCORE_MIN, zFar),
       ],
-      'rgba(255,90,82,0.03)',
-      null,
+      state.preset === 'top' ? null : 'rgba(255,90,82,0.03)',
+      state.preset === 'top' ? 'rgba(255,90,82,0.16)' : null,
     );
-    const killLabel = project(COST_MIN, KILL_SCORE, KILLLINE_EFFORTS.length - 1);
-    ctx.save();
-    ctx.font = `${mobile ? 7 : 8}px ${MONO}`;
-    ctx.fillStyle = 'rgba(255,138,131,0.86)';
-    ctx.textAlign = 'left';
-    ctx.fillText('KILL LINE / 50', Math.max(8, killLabel.x + 7), killLabel.y - 8);
-    ctx.restore();
 
     // Vertical index axis
     const axisBase = project(COST_MIN, SCORE_MIN, 0);
@@ -796,10 +954,12 @@ export default function KillLineField({ mode, families = EMPTY_FAMILIES }: KillL
     ctx.font = `${mobile ? 7 : 8}px ${MONO}`;
     ctx.fillStyle = 'rgba(183,193,200,0.52)';
     ctx.textAlign = 'right';
-    for (const score of [10, 20, 30, 40, 50, 60]) {
-      const point = project(COST_MIN, score, 0);
-      ctx.fillText(String(score), point.x - 7, point.y + 3);
-      line(point, { x: point.x + 4, y: point.y, depth: point.depth }, 'rgba(255,255,255,0.18)');
+    if (state.preset !== 'top') {
+      for (const score of [10, 20, 30, 40, 50, 60]) {
+        const point = project(COST_MIN, score, 0);
+        ctx.fillText(String(score), point.x - 7, point.y + 3);
+        line(point, { x: point.x + 4, y: point.y, depth: point.depth }, 'rgba(255,255,255,0.18)');
+      }
     }
     ctx.restore();
 
@@ -925,10 +1085,22 @@ export default function KillLineField({ mode, families = EMPTY_FAMILIES }: KillL
     drawLabels(
       ctx,
       models.map(model => {
-        const point = bestPoint(model);
+        const point = state.preset === 'free'
+          ? bestPoint(model)
+          : model.points.slice().sort((a, b) => KILLLINE_EFFORTS.indexOf(a.effort) - KILLLINE_EFFORTS.indexOf(b.effort))[Math.floor((model.points.length - 1) / 2)];
         return { model, screen: project(point.cost, point.score, KILLLINE_EFFORTS.indexOf(point.effort)) };
       }),
-      { width, height, mobile, dimKey: hoverKey, selectedModelId: selectedModelId ?? null },
+      {
+        width,
+        height,
+        mobile,
+        dimKey: hoverKey,
+        selectedModelId: selectedModelId ?? null,
+        spread: state.preset !== 'free',
+        bounds: state.preset === 'free'
+          ? { left: 4, top: 10, right: width - 4, bottom: height - 6 }
+          : { left: 10, top: 16, right: width - 10, bottom: height - (mobile ? 44 : 58) },
+      },
     );
 
     state.hits = hits;
@@ -941,6 +1113,32 @@ export default function KillLineField({ mode, families = EMPTY_FAMILIES }: KillL
       draw();
     });
   }, [draw]);
+
+  /** 切面切换：把 yaw/pitch 缓动到目标角度，yaw 走最短弧。 */
+  const animateCamera = useCallback((preset: KillLineView) => {
+    const state = stateRef.current;
+    state.preset = preset;
+    state.zoom = preset === 'free' ? 1 : preset === 'front' ? 1.18 : 1.04;
+    const target = VIEW_ANGLES[preset];
+    let delta = target.yaw - state.yaw;
+    while (delta > Math.PI) delta -= Math.PI * 2;
+    while (delta < -Math.PI) delta += Math.PI * 2;
+    const startYaw = state.yaw;
+    const startPitch = state.pitch;
+    const started = performance.now();
+    if (cameraRef.current !== null) cancelAnimationFrame(cameraRef.current);
+    const step = (now: number) => {
+      const progress = Math.min(1, (now - started) / 460);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      state.yaw = startYaw + delta * eased;
+      state.pitch = startPitch + (target.pitch - startPitch) * eased;
+      draw();
+      cameraRef.current = progress < 1 ? requestAnimationFrame(step) : null;
+    };
+    cameraRef.current = requestAnimationFrame(step);
+  }, [draw]);
+
+  useImperativeHandle(ref, () => ({ setView: animateCamera }), [animateCamera]);
 
   const resize = useCallback(() => {
     const host = hostRef.current;
@@ -972,6 +1170,7 @@ export default function KillLineField({ mode, families = EMPTY_FAMILIES }: KillL
     return () => {
       observer.disconnect();
       if (frameRef.current !== null) cancelAnimationFrame(frameRef.current);
+      if (cameraRef.current !== null) cancelAnimationFrame(cameraRef.current);
     };
   }, [resize]);
 
@@ -997,6 +1196,13 @@ export default function KillLineField({ mode, families = EMPTY_FAMILIES }: KillL
     setSelected(null);
     scheduleDraw();
   }, [families, scheduleDraw]);
+
+  useEffect(() => {
+    const state = stateRef.current;
+    if (state.showSurfaces === showSurfaces) return;
+    state.showSurfaces = showSurfaces;
+    scheduleDraw();
+  }, [showSurfaces, scheduleDraw]);
 
   useEffect(() => {
     stateRef.current.hoverKey = hover?.key ?? null;
@@ -1075,6 +1281,10 @@ export default function KillLineField({ mode, families = EMPTY_FAMILIES }: KillL
       state.moved = true;
       state.hoverKey = null;
       setHover(null);
+      if (state.preset !== 'free') {
+        state.preset = 'free';
+        onOrbit?.();
+      }
       if (state.selectedKey) {
         state.selectedKey = null;
         setSelected(null);
@@ -1140,16 +1350,17 @@ export default function KillLineField({ mode, families = EMPTY_FAMILIES }: KillL
     } else handled = false;
     if (handled) {
       event.preventDefault();
+      if (event.key !== 'Escape' && state.preset !== 'free') {
+        state.preset = 'free';
+        onOrbit?.();
+      }
       scheduleDraw();
     }
   };
 
   const resetView = () => {
-    const state = stateRef.current;
-    state.yaw = -0.62;
-    state.pitch = 0.34;
-    state.zoom = 1;
-    scheduleDraw();
+    onOrbit?.();
+    animateCamera('free');
   };
 
   const active = hover ?? selected;
@@ -1193,10 +1404,14 @@ export default function KillLineField({ mode, families = EMPTY_FAMILIES }: KillL
       ) : (
         <div className={styles.hint}>
           {mode === '3d'
-            ? english ? 'DRAG TO ORBIT · CLICK A POINT' : '拖拽旋转 · 点击模型'
+            ? preset === 'free'
+              ? english ? 'DRAG TO ORBIT · CLICK A POINT' : '拖拽旋转 · 点击模型'
+              : english ? 'CLICK A MODEL · DRAG TO ADJUST' : '点击模型 · 拖拽可微调角度'
             : english ? 'CLICK A POINT FOR DETAILS' : '点击散点查看详情'}
         </div>
       )}
     </div>
   );
-}
+});
+
+export default KillLineField;
