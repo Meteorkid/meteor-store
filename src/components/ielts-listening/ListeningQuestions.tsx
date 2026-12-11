@@ -75,23 +75,26 @@ export default function ListeningQuestions({ lesson, answers, onChange, scope, g
     }
     const value = answers[String(number)] ?? '';
     const result = graded ? resultOf(grade, number) : undefined;
-    return <span className={`inline-flex items-center gap-1 ${inline ? 'align-baseline' : ''}`}>
+    /* 手机上的填空框按「一行一个答案」来设计：卡片里给到 44px 高、至少 5.5rem 宽，
+     * 手指按下去是整块可点区域，而不是 36px 的小方块；
+     * 句子中间的内联空仍然跟随文字宽度，不把行高撑开。 */
+    return <span className={`inline-flex items-center gap-1 ${inline ? 'align-baseline' : 'w-full'}`}>
       <span aria-hidden="true" className="text-[11px] font-semibold tabular-nums text-white/45">{number}</span>
       <input
         type="text" value={value} disabled={disabled} autoComplete="off" spellCheck={false}
         aria-label={copy.wrongBadge(number)}
         onChange={event => setValue(number, event.target.value)}
-        style={{ width: `${Math.min(22, Math.max(7, value.length + 2))}ch` }}
-        className={`min-h-9 max-w-full rounded-md border px-2 py-1 text-base leading-6 text-white outline-none transition-colors ${fieldTone(result)} ${graded ? '' : 'focus:outline-1 focus:outline-violet-300/40'}`}
+        style={inline ? { width: `${Math.min(22, Math.max(7, value.length + 2))}ch` } : undefined}
+        className={`max-w-full rounded-md border px-2.5 py-1 text-base leading-6 text-white outline-none transition-colors ${inline ? 'min-h-9' : 'h-11 min-w-[5.5rem] bg-white/[0.05]'} ${fieldTone(result)} ${graded ? '' : 'focus:outline-1 focus:outline-violet-300/40'}`}
       />
       {result && !result.correct && <span className="text-xs text-emerald-200">→ {result.accepted}</span>}
     </span>;
   }
 
-  function segments(cell: Array<{ text: string } | { blank: number }>): ReactNode {
+  function segments(cell: Array<{ text: string } | { blank: number }>, inline = true): ReactNode {
     return cell.map((segment, index) => 'text' in segment
       ? <span key={index} className="whitespace-pre-wrap">{segment.text}</span>
-      : <span key={index}>{blank(segment.blank, true)}</span>);
+      : <span key={index}>{blank(segment.blank, inline)}</span>);
   }
 
   function lead(rowLead: string | { blank: number } | undefined) {
@@ -123,17 +126,32 @@ export default function ListeningQuestions({ lesson, answers, onChange, scope, g
       return <section key={sectionIndex} className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 sm:p-5">
         {sectionHeader(section, sectionIndex)}
         {section.kind === 'completion' && (columns
-          ? <div className="-mx-1 overflow-x-auto px-1">
-            <table className="w-full min-w-[34rem] border-collapse text-[15px]">
-              <thead><tr>{columns.map(column => <th key={column} scope="col" className="border-b border-white/15 px-3 py-2 text-left text-xs font-semibold tracking-wide text-white/60">{column}</th>)}</tr></thead>
-              <tbody>
-                {section.rows.map((row, rowIndex) => <tr key={rowIndex} className="border-b border-white/[0.06] last:border-0">
-                  <td className="px-3 py-2 align-top text-white/80" style={{ width: `${100 / columns.length}%` }}>{lead(row.lead)}</td>
-                  {row.cells.map((cell, cellIndex) => <td key={cellIndex} className="px-3 py-2 align-top leading-8">{segments(cell)}</td>)}
-                </tr>)}
-              </tbody>
-            </table>
-          </div>
+          ? <>
+            {/* 桌面：真表格，列对齐才好横向比较 */}
+            <div className="hidden -mx-1 overflow-x-auto px-1 sm:block">
+              <table className="w-full min-w-[34rem] border-collapse text-[15px]">
+                <thead><tr>{columns.map(column => <th key={column} scope="col" className="border-b border-white/15 px-3 py-2 text-left text-xs font-semibold tracking-wide text-white/60">{column}</th>)}</tr></thead>
+                <tbody>
+                  {section.rows.map((row, rowIndex) => <tr key={rowIndex} className="border-b border-white/[0.06] last:border-0">
+                    <td className="px-3 py-2 align-top text-white/80" style={{ width: `${100 / columns.length}%` }}>{lead(row.lead)}</td>
+                    {row.cells.map((cell, cellIndex) => <td key={cellIndex} className="px-3 py-2 align-top leading-8">{segments(cell)}</td>)}
+                  </tr>)}
+                </tbody>
+              </table>
+            </div>
+            {/* 手机：34rem 的表格在 390px 屏上只能横向拖，题面会被切掉半边。
+             * 每行改成一张卡片，列名降级成 11px 的小标题，答案框占满整行。 */}
+            <ul className="space-y-2 sm:hidden">
+              {section.rows.map((row, rowIndex) => <li key={rowIndex} className="rounded-xl border border-white/10 bg-black/20 p-3">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/35">{columns[0]}</p>
+                <div className="mt-0.5 text-[15px] leading-6 text-white/85">{lead(row.lead) ?? <span className="text-white/30">—</span>}</div>
+                {row.cells.map((cell, cellIndex) => <div key={cellIndex} className="mt-2.5">
+                  <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/35">{columns[cellIndex + 1]}</p>
+                  <div className="text-[15px] leading-7 text-white/85">{segments(cell, false)}</div>
+                </div>)}
+              </li>)}
+            </ul>
+          </>
           : <dl className="space-y-2">
             {section.rows.map((row, rowIndex) => <div key={rowIndex} className="grid gap-x-3 gap-y-1 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] sm:items-baseline">
               <dt className="text-[15px] leading-7 text-white/75">{lead(row.lead)}</dt>
@@ -152,7 +170,7 @@ export default function ListeningQuestions({ lesson, answers, onChange, scope, g
               <div className="space-y-1.5">
                 {question.options.map(option => {
                   const state = result ? (option.key === result.accepted ? 'correct' : option.key === chosen ? 'wrong' : 'idle') : option.key === chosen ? 'selected' : 'idle';
-                  return <label key={option.key} className={`flex cursor-pointer items-start gap-2 rounded-lg border px-3 py-2 text-[14px] leading-6 transition-colors ${optionTone(state)}`}>
+                  return <label key={option.key} className={`flex min-h-11 cursor-pointer items-start gap-2 rounded-lg border px-3 py-2.5 text-[14px] leading-6 transition-colors ${optionTone(state)}`}>
                     <input type="radio" name={`listening-q-${question.number}`} value={option.key} checked={chosen === option.key}
                       onChange={() => setValue(question.number, option.key)} className="sr-only" />
                     <span className={`mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full border text-[11px] font-bold ${state === 'selected' ? 'border-violet-200 text-violet-100' : state === 'correct' ? 'border-emerald-300 text-emerald-100' : 'border-white/30 text-white/60'}`}>{option.key}</span>
@@ -184,7 +202,7 @@ export default function ListeningQuestions({ lesson, answers, onChange, scope, g
                 const result = graded ? resultOf(grade, numbers[0]) : undefined;
                 const expected = graded ? numbers.map(number => resultOf(grade, number)?.accepted) : [];
                 const state = result ? (expected.includes(option.key) ? 'correct' : chosen ? 'wrong' : 'idle') : chosen ? 'selected' : 'idle';
-                return <label key={option.key} className={`flex cursor-pointer items-start gap-2 rounded-lg border px-3 py-2 text-[14px] leading-6 transition-colors ${optionTone(state)}`}>
+                return <label key={option.key} className={`flex min-h-11 cursor-pointer items-start gap-2 rounded-lg border px-3 py-2.5 text-[14px] leading-6 transition-colors ${optionTone(state)}`}>
                   <input type="checkbox" checked={chosen} className="sr-only"
                     onChange={() => onChange(toggleMultipleAnswer(answers, numbers, section.select, option.key))} />
                   <span className={`mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded border text-[11px] font-bold ${state === 'selected' ? 'border-violet-200 text-violet-100' : state === 'correct' ? 'border-emerald-300 text-emerald-100' : 'border-white/30 text-white/60'}`}>{chosen ? '✓' : option.key}</span>
@@ -212,7 +230,7 @@ export default function ListeningQuestions({ lesson, answers, onChange, scope, g
                     value={answers[String(item.number)] ?? ''} disabled={disabled || !inScope(item.number)}
                     onChange={event => setValue(item.number, event.target.value)}
                     aria-label={`${copy.wrongBadge(item.number)}`}
-                    className={`min-h-10 rounded-lg border px-2 text-base text-white ${fieldTone(result)}`}>
+                    className={`min-h-11 rounded-lg border px-2 text-base text-white ${fieldTone(result)}`}>
                     <option value="">—</option>
                     {section.options.map(option => <option key={option.key} value={option.key}>{option.key}</option>)}
                   </select>
