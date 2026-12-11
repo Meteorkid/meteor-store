@@ -152,7 +152,7 @@ export default function ListeningAnswerSheet({ numbers, answers, grade, locale }
               </>}
             </div>
           </div>
-          <div data-app-sheet-footer className="shrink-0 border-t border-white/10 px-5 pb-[calc(env(safe-area-inset-bottom)+1rem)] pt-3">
+          <div data-app-sheet-footer className="shrink-0 border-t border-white/10 px-5 pb-[calc(env(safe-area-inset-bottom)_+_1rem)] pt-3">
             <button type="button" onClick={close} className="w-full rounded-xl bg-violet-600 px-4 py-3 text-sm font-semibold text-white">
               {copy.answerSheetDone}
             </button>

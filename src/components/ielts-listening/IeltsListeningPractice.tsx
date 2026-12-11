@@ -11,6 +11,7 @@ import type { ListeningLocale } from './listening-text';
 import { listeningText } from './listening-text';
 import ListeningPlayer, { type ListeningPlayerApi, type ListeningAudioTrack } from './ListeningPlayer';
 import ListeningQuestions from './ListeningQuestions';
+import ListeningAnswerSheet from './ListeningAnswerSheet';
 import ListeningTranscript from './ListeningTranscript';
 import ListeningNotes from './ListeningNotes';
 import ListeningReview from './ListeningReview';
@@ -74,6 +75,10 @@ export default function IeltsListeningPractice({ lesson, locale, requestedScope,
   const audio = useMemo<ListeningAudioTrack | null>(() => lesson.audio && lesson.audioUrl
     ? { url: lesson.audioUrl, cues: lesson.audio.cues, durationSec: lesson.audio.durationSec }
     : null, [lesson.audio, lesson.audioUrl]);
+  const questionNumbers = useMemo(() => {
+    const all = listeningQuestionLocations(lesson).map(item => item.number).sort((x, y) => x - y);
+    return scope ? all.filter(number => scope.includes(number)) : all;
+  }, [lesson, scope]);
   const wrongNumbers = useMemo(() => grade?.results.filter(item => !item.correct).map(item => item.number) ?? [], [grade]);
   const retryHref = wrongNumbers.length
     ? `/study/ielts/listening/${lesson.slug}?q=${wrongNumbers.join(',')}`
@@ -211,6 +216,8 @@ export default function IeltsListeningPractice({ lesson, locale, requestedScope,
 
     <ListeningQuestions lesson={lesson} answers={answers} onChange={setAnswers} scope={scope}
       graded={Boolean(grade)} grade={grade} locale={locale} disabled={Boolean(grade)} />
+
+    <ListeningAnswerSheet numbers={questionNumbers} answers={answers} grade={grade} locale={locale} />
 
     {!grade ? <div className="flex flex-wrap items-center gap-3">
       <button type="button" onClick={submit} className="inline-flex min-h-11 items-center rounded-xl border border-violet-300/50 bg-violet-400/20 px-5 text-sm font-semibold text-white">
