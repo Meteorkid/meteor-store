@@ -291,7 +291,11 @@ function drawLabels(
   options: { width: number; height: number; mobile: boolean; dimKey?: string | null; selectedModelId: string | null },
 ) {
   const { width, height, mobile, dimKey, selectedModelId } = options;
-  const font = `${mobile ? 7 : 8}px ${MONO}`;
+  const font = `${mobile ? 6 : 8}px ${MONO}`;
+  const boxHeight = mobile ? 9 : 12;
+  const offsetX = mobile ? 7 : 9;
+  const offsetY = mobile ? 6 : 7;
+  const lineGap = mobile ? 10 : 14;
   const placed: { x: number; y: number; width: number; height: number }[] = [];
   const ordered = items.slice().sort((a, b) => {
     if (a.model.id === selectedModelId) return -1;
@@ -310,16 +314,21 @@ function drawLabels(
     const textWidth = ctx.measureText(text).width;
     const color = KILLLINE_FAMILY_COLOR[item.model.family] ?? KILLLINE_FAMILY_COLOR.Other;
     const candidates: [number, number][] = [
-      [9, -7], [9, 14], [-9 - textWidth, -7], [-9 - textWidth, 14], [9, -20], [9, 26],
+      [offsetX, -offsetY],
+      [offsetX, lineGap],
+      [-offsetX - textWidth, -offsetY],
+      [-offsetX - textWidth, lineGap],
+      [offsetX, -offsetY - lineGap],
+      [offsetX, lineGap + lineGap],
     ];
     let x = 0;
     let y = 0;
     let crowded = false;
     let found = false;
     for (const [dx, dy] of candidates) {
-      const cx = clamp(item.screen.x + dx, 6, Math.max(6, width - textWidth - 6));
-      const cy = clamp(item.screen.y + dy, 12, height - 6);
-      const rect = { x: cx - 2, y: cy - 9, width: textWidth + 4, height: 12 };
+      const cx = clamp(item.screen.x + dx, 4, Math.max(4, width - textWidth - 4));
+      const cy = clamp(item.screen.y + dy, boxHeight, height - 4);
+      const rect = { x: cx - 1.5, y: cy - boxHeight + 2, width: textWidth + 3, height: boxHeight };
       const hitsOther = placed.some(other => !(rect.x + rect.width < other.x || rect.x > other.x + other.width || rect.y + rect.height < other.y || rect.y > other.y + other.height));
       if (!hitsOther) {
         x = cx;
@@ -330,9 +339,9 @@ function drawLabels(
       }
     }
     if (!found) {
-      x = clamp(item.screen.x + 9, 6, Math.max(6, width - textWidth - 6));
-      y = clamp(item.screen.y - 7, 12, height - 6);
-      placed.push({ x: x - 2, y: y - 9, width: textWidth + 4, height: 12 });
+      x = clamp(item.screen.x + offsetX, 4, Math.max(4, width - textWidth - 4));
+      y = clamp(item.screen.y - offsetY, boxHeight, height - 4);
+      placed.push({ x: x - 1.5, y: y - boxHeight + 2, width: textWidth + 3, height: boxHeight });
       crowded = true;
     }
 
