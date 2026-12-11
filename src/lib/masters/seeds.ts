@@ -243,7 +243,7 @@ export const mastersSeeds: MastersRoundInput[] = [
   }, '2026-12-06'),
   seed('polyu-mscit-2027-main', 'hong-kong', {
     ...base, university: '香港理工大学', programme: 'MSc in Information Technology',
-    subject: '计算机科学', studyMode: '全日制 1.5 年', intakeLabel: '2027/28 秋季（2027 年 9 月）',
+    subject: '计算机科学', studyMode: '全日制 1.5 年；兼读制 2.5 年', intakeLabel: '2027/28 秋季（2027 年 9 月）',
     applicantGroup: '该项目 2027/28 申请者，含非本地申请者', roundName: '主轮',
     openingNote: 'PolyU 2027/28 项目列表显示主轮截止，未公布具体开放日。',
     deadlineOn: '2027-02-25', deadlineText: '2027-02-25（官方仅列日期）',
@@ -403,7 +403,7 @@ export const mastersSeeds: MastersRoundInput[] = [
   }, '2026-12-09'),
   seed('polyu-mscdsa-2027-main', 'hong-kong', {
     ...base, university: '香港理工大学', programme: 'MSc in Data Science and Analytics',
-    subject: '数据科学与分析', studyMode: '全日制 1.5 年；兼读制 3 年', intakeLabel: '2027/28 秋季（2027 年 9 月）',
+    subject: '数据科学与分析', studyMode: '全日制 1.5 年；兼读制 3 年（非本地生仅可全日制）', intakeLabel: '2027/28 秋季（2027 年 9 月）',
     applicantGroup: '该项目 2027/28 申请者，含非本地申请者', roundName: '主轮',
     opensOn: '2026-07-02', openingState: 'open', openingNote: 'PolyU 官方新闻：2027/28 授课型硕士申请于 2026-07-02 开始。',
     deadlineOn: '2027-02-25', deadlineText: '2027-02-25（官方仅列日期）',
@@ -514,7 +514,7 @@ export const mastersSeeds: MastersRoundInput[] = [
   }, '2026-12-06'),
   seed('polyu-mscba-2027-main', 'hong-kong', {
     ...base, university: '香港理工大学', programme: 'MSc in Business Analytics',
-    subject: '商业分析', studyMode: '全日制 1.5 年', intakeLabel: '2027/28 秋季（2027 年 9 月）',
+    subject: '商业分析', studyMode: '全日制 1.5 年；兼读制 2.5 年', intakeLabel: '2027/28 秋季（2027 年 9 月）',
     applicantGroup: '该项目 2027/28 申请者，含非本地申请者', roundName: '主轮',
     openingNote: 'PolyU 2027/28 项目页显示本地/非本地截止，未公布具体开放日。',
     deadlineOn: '2027-02-25', deadlineText: '2027-02-25（官方仅列日期）',
