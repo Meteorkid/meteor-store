@@ -33,7 +33,7 @@ export interface KillLineFieldHandle {
 }
 
 const VIEW_ANGLES: Record<KillLineView, { yaw: number; pitch: number }> = {
-  free: { yaw: -0.62, pitch: 0.34 },
+  free: { yaw: -0.62, pitch: -0.52 },
   top: { yaw: 0, pitch: Math.PI / 2 - 0.02 },
   front: { yaw: 0, pitch: 0.015 },
 };
@@ -761,12 +761,15 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
     const familyModels = state.families.length
       ? KILLLINE_MODELS.filter(model => state.families.includes(model.family))
       : KILLLINE_MODELS;
-    // 所有切面都展示全量模型：XZ 只把多档位模型连成轨迹，单档位模型仍以点位出现。
-    // 早先 XZ 过滤到 6 个多档位模型，整块平面大半是空的，看起来像数据丢了。
-    const models = familyModels;
+    // XZ 是成本 × 档位：只保留有多档位轨迹的模型，否则 68 个单档位模型会全部堆在
+    // MAX 行上挤成一条线。全量点位由 XY / 2D 承担，XZ 专门看同一模型的档位成本。
+    const cutTop = state.mode === '3d' && state.preset === 'top';
+    const models = cutTop ? familyModels.filter(model => model.points.length > 1) : familyModels;
     const points = state.families.length
-      ? FIELD_POINTS.filter(point => state.families.includes(point.model.family))
-      : FIELD_POINTS;
+      ? FIELD_POINTS.filter(point => state.families.includes(point.model.family) && (!cutTop || point.model.points.length > 1))
+      : cutTop
+        ? FIELD_POINTS.filter(point => point.model.points.length > 1)
+        : FIELD_POINTS;
 
     if (state.mode === '2d') {
       state.hits = draw2DScene(ctx, state, models, points);
