@@ -23,7 +23,7 @@ export const expandedAdmissionsProgrammes10: AdmissionsProgramme[] = [
     programme: 'MSc in Financial Technology',
     subject: '金融科技',
     studyType: 'taught',
-    studyMode: '全日制 1 年',
+    studyMode: '全日制 1 年；兼读制 2 年',
     durationMonths: 12,
     tuitionText: '2027/28 秋季入学 HK$405,000（全日制/兼读制同价）',
     currency: 'HKD',
@@ -51,7 +51,7 @@ export const expandedAdmissionsProgrammes10: AdmissionsProgramme[] = [
       ],
       sourceUrl: 'https://seng.hkust.edu.hk/academics/taught-postgraduate/msc-fintech',
       sourceNote:
-        'HKUST 工学院 MSc FinTech 2027/28 项目页：2027/28 秋季全日制/兼读制学费 HK$405,000、两轮截止 2026-12-01 与 2027-03-01、30 学分、编程与数学背景优先、GMAT/GRE 非强制；HKUST 霍英东研究生院招生要求页：IELTS 6.5（单项 5.5）或 TOEFL iBT 80（2026-01-21 起新版 4.5），不接受家考。',
+        'HKUST 工学院 MSc FinTech 2027/28 项目页：2027/28 秋季全日制 1 年/兼读制 2 年学费 HK$405,000、两轮截止 2026-12-01 与 2027-03-01、30 学分、编程与数学背景优先、GMAT/GRE 非强制；HKUST 霍英东研究生院招生要求页：IELTS 6.5（单项 5.5）或 TOEFL iBT 80（2026-01-21 起新版 4.5），不接受家考。',
       verifiedOn: VERIFIED_ON,
       isDemo: false,
     },
