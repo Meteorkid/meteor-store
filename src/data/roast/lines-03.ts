@@ -62,7 +62,7 @@ export const roastLines03: RoastLine[] = [
   { id: 'r258', kind: 'mobile', area: 'home', text: '手机首页区块间距太大，两个区块之间能停一屏。' },
   { id: 'r259', kind: 'design', area: 'home', text: 'Section 标题统一用 t-title-1，产品区却用了 t-title-2，节奏断了。' },
   { id: 'r260', kind: 'perf', area: 'home', text: '进入动画依赖 IntersectionObserver，快速滚动时一半区块没触发。' },
-  { id: 'r261', kind: 'copy', area: 'home', text: '「为什么选择我们」这种句式太像模板，不像一个人写的。' },
+  { id: 'r261', kind: 'copy', area: 'home', text: '「为什么选择我们」太像模板，不像一个人写的，难评。' },
   { id: 'r262', kind: 'feature', area: 'home', text: '定价卡不能直接买，要先登录，登录回来还得重新找。' },
   { id: 'r263', kind: 'design', area: 'home', text: '定价卡 hover 时边框变金色，可按钮本身还是紫色。' },
   { id: 'r264', kind: 'a11y', area: 'home', text: 'FAQ 的折叠按钮没有 aria-expanded，键盘用户不知道展开没有。' },
@@ -99,7 +99,7 @@ export const roastLines03: RoastLine[] = [
   { id: 'r295', kind: 'a11y', area: 'home', text: '装饰分隔线的渐变对比度刚好卡在 3:1 以下。' },
   { id: 'r296', kind: 'design', area: 'home', text: 'CTA 区的按钮是唯一一个纯白底黑字，突然很亮。' },
   { id: 'r297', kind: 'feature', area: 'home', text: '首页除了回到顶部，没有任何导航辅助。' },
-  { id: 'r298', kind: 'copy', area: 'home', text: '「开始你的旅程」这种文案放在工具站，像旅游广告。' },
+  { id: 'r298', kind: 'copy', area: 'home', text: '「开始你的旅程」放工具站，像旅游广告，笑死。' },
   { id: 'r299', kind: 'design', area: 'home', text: '首页最后一个区块和页脚之间没有间距，CTA 贴着页脚。' },
   { id: 'r300', kind: 'perf', area: 'home', text: '首页统计说 12 款产品，可实际能买的只有两款，落差有点大。' },
 ];

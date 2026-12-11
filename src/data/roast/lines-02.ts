@@ -2,7 +2,7 @@ import type { RoastLine } from './types';
 
 /** 批次二：首页首屏（r101–r200） */
 export const roastLines02: RoastLine[] = [
-  { id: 'r101', kind: 'design', area: 'hero', text: '「星光不远」四个字用点阵拼出来，远看很美，近看像屏幕坏了。' },
+  { id: 'r101', kind: 'design', area: 'hero', text: '「星光不远」点阵拼出来，远看很美，近看像屏幕坏了，绷不住。' },
   { id: 'r102', kind: 'copy', area: 'hero', text: '「让想念发光」这句很浪漫，但我第一次来还是不知道这站卖什么。' },
   { id: 'r103', kind: 'feature', area: 'hero', text: '首屏四个数字里 TOOLS 和 WEB APPS 差别太小，我以为是同一个数了两遍。' },
   { id: 'r104', kind: 'design', area: 'hero', text: '统计标签用 11px 大写字距，中文被拉得字与字之间能塞下一根手指。' },
@@ -27,7 +27,7 @@ export const roastLines02: RoastLine[] = [
   { id: 'r123', kind: 'mobile', area: 'hero', text: '手机首屏标题字距压得太紧，「星光」两个字快粘一起。' },
   { id: 'r124', kind: 'design', area: 'hero', text: '首屏底部的滚动提示是一个小箭头，滚动 10px 就消失，像在催我。' },
   { id: 'r125', kind: 'perf', area: 'hero', text: '首屏星空在页面切回来时会重新初始化，闪一下黑。' },
-  { id: 'r126', kind: 'feature', area: 'hero', text: '「看见星光背后的人」点开后是一堆头像，我不知道能干嘛。' },
+  { id: 'r126', kind: 'feature', area: 'hero', text: '「看见星光背后的人」点开一堆头像，然后呢？就这？' },
   { id: 'r127', kind: 'design', area: 'hero', text: '人海模式和星空模式切换时没有过渡，直接跳变。' },
   { id: 'r128', kind: 'copy', area: 'hero', text: '「INDEPENDENT CREATIONS」全大写眉标在中文语境里像装饰条，没人读。' },
   { id: 'r129', kind: 'design', area: 'hero', text: '点阵标题在 1440px 下边缘有锯齿，放大看很明显。' },
@@ -68,7 +68,7 @@ export const roastLines02: RoastLine[] = [
   { id: 'r164', kind: 'feature', area: 'hero', text: '视图设置（跟随/拖拽/关闭）藏在右上角小齿轮里，看起来像调试工具。' },
   { id: 'r165', kind: 'a11y', area: 'hero', text: '首屏自动旋转默认关闭，但没有任何文字说明可以打开。' },
   { id: 'r166', kind: 'design', area: 'hero', text: '星云主题的星星有大小两级，亮度却完全一样，缺少层次。' },
-  { id: 'r167', kind: 'copy', area: 'hero', text: 'TOOLS / WEB APPS / FREE / GUIDES 四个英文词混在中文页里，像没翻译。' },
+  { id: 'r167', kind: 'copy', area: 'hero', text: 'TOOLS / WEB APPS / FREE / GUIDES 混在中文页，像没翻译完，啊这。' },
   { id: 'r168', kind: 'mobile', area: 'hero', text: '手机首屏 3D 吃掉一半性能，滑动时页面跟不上手指。' },
   { id: 'r169', kind: 'design', area: 'hero', text: '首屏标题下面没有一句人话解释这站是干嘛的，全靠猜。' },
   { id: 'r170', kind: 'feature', area: 'hero', text: '首屏点阵文字不能选中，复制标题会得到空字符串。' },
@@ -101,5 +101,5 @@ export const roastLines02: RoastLine[] = [
   { id: 'r197', kind: 'design', area: 'hero', text: '黑洞主题的标题字重 700，在吸积盘背景上还是显得太细。' },
   { id: 'r198', kind: 'perf', area: 'hero', text: '首屏动画 loop 没有在页面不可见时暂停。' },
   { id: 'r199', kind: 'design', area: 'hero', text: '首屏底部的渐变遮罩把统计数字最后一像素吃掉了。' },
-  { id: 'r200', kind: 'copy', area: 'hero', text: '整个首屏没出现一次「Meteor Store」，只有 Logo，新访客记不住名字。' },
+  { id: 'r200', kind: 'copy', area: 'hero', text: '整个首屏没出现「Meteor Store」，只有 Logo，新访客记不住名字，急了。' },
 ];

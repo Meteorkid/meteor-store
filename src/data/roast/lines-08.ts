@@ -31,7 +31,7 @@ export const roastLines08: RoastLine[] = [
   { id: 'r727', kind: 'copy', area: 'account', text: '保存成功只弹 toast，表单没变化，我怀疑到底存没存。' },
   { id: 'r728', kind: 'feature', area: 'account', text: '改邮箱要重新验证，页面不提前说，改完直接被登出。' },
   { id: 'r729', kind: 'design', area: 'account', text: '「危险区域」红框，暗色页面上像整块报错，点之前先紧张。' },
-  { id: 'r730', kind: 'copy', area: 'account', text: '写「永久删除」，下面又「30 天内可恢复」，永久得挺弹性。' },
+  { id: 'r730', kind: 'copy', area: 'account', text: '写「永久删除」，下面又「30 天内可恢复」，永久得挺弹性，行吧。' },
   { id: 'r731', kind: 'feature', area: 'account', text: '注销要发邮件申请，不能自助，想走还得先写作文。' },
   { id: 'r732', kind: 'design', area: 'account', text: '订单表格暗色下没分隔线，几笔订单粘成一块。' },
   { id: 'r733', kind: 'copy', area: 'account', text: '「已完成」和「已交付」同时存在，我到底算完成还是交付。' },

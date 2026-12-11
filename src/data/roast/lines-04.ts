@@ -43,7 +43,7 @@ export const roastLines04: RoastLine[] = [
   { id: 'r339', kind: 'feature', area: 'pricing', text: '激活码没有一键复制全部，只复制了可见部分。' },
   { id: 'r340', kind: 'design', area: 'pricing', text: '订单列表的状态标签语义不明，已支付用的是蓝色。' },
   { id: 'r341', kind: 'copy', area: 'pricing', text: '退款政策写「7 天无理由」，下面又列了五种不退款情形。' },
-  { id: 'r342', kind: 'feature', area: 'pricing', text: '退款入口在订单详情最底部，像故意藏的。' },
+  { id: 'r342', kind: 'feature', area: 'pricing', text: '退款入口在订单详情最底部，像故意藏的，找半天。' },
   { id: 'r343', kind: 'design', area: 'pricing', text: '定价页 FAQ 和首页 FAQ 重复三条，答案还不一样。' },
   { id: 'r344', kind: 'copy', area: 'pricing', text: '「限时优惠」没有截止日期，挂了半年还是限时。' },
   { id: 'r345', kind: 'feature', area: 'pricing', text: '优惠码输入框在支付弹窗第二屏，我付完才发现。' },

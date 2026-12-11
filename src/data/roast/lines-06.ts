@@ -3,7 +3,7 @@ import type { RoastLine } from './types';
 /** 批次六：博客（r501–r600） */
 export const roastLines06: RoastLine[] = [
   { id: 'r501', kind: 'design', area: 'blog', text: '博客列表的头条文章占了两屏，后面的文章像附录。' },
-  { id: 'r502', kind: 'copy', area: 'blog', text: '分区「文学」下面只有两篇文章，点进去像空房间。' },
+  { id: 'r502', kind: 'copy', area: 'blog', text: '「文学」分区只有两篇，点进去像推开空房间的门，尴尬。' },
   { id: 'r503', kind: 'feature', area: 'blog', text: '列表不能按年份筛选，2024 的文章和 2026 的混在一起。' },
   { id: 'r504', kind: 'design', area: 'blog', text: '文章卡的分区色条只有 2px，几乎看不见。' },
   { id: 'r505', kind: 'mobile', area: 'blog', text: '手机文章列表的摘要被截成两行，看不出讲什么。' },
@@ -72,7 +72,7 @@ export const roastLines06: RoastLine[] = [
   { id: 'r568', kind: 'mobile', area: 'blog', text: '审核页在手机上完全没法用，表格横向溢出。' },
   { id: 'r569', kind: 'copy', area: 'blog', text: '「草稿」和「待审核」两个词在按钮上混用。' },
   { id: 'r570', kind: 'feature', area: 'blog', text: '投稿后不能撤回，写错了只能等驳回。' },
-  { id: 'r571', kind: 'design', area: 'blog', text: '博客分页器只有一页的时候也显示。' },
+  { id: 'r571', kind: 'design', area: 'blog', text: '只有一页也显示分页器，点无可点，真的会谢。' },
   { id: 'r572', kind: 'copy', area: 'blog', text: '空分区的文案写「敬请期待」，可它已经空了半年。' },
   { id: 'r573', kind: 'feature', area: 'blog', text: '博客不能按标签组合筛选。' },
   { id: 'r574', kind: 'design', area: 'blog', text: '标签块按热度算大小，最大和最小差三倍，排版像打翻的积木。' },
