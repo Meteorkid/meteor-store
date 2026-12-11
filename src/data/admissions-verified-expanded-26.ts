@@ -72,7 +72,7 @@ export const expandedAdmissionsProgrammes26: AdmissionsProgramme[] = [
   edinburghPhd({
     key: 'p_uk_1gcg56z',
     programme: 'Informatics: AIAI: Foundations and Applications of Artificial Intelligence, Automated Reasoning, Agents, Data Intensive Research PhD',
-    subject: '人工智能基础与应用、自动推理、智能体与数据密集型研究',
+    subject: '人工智能',
     officialUrl:
       'https://study.ed.ac.uk/programmes/postgraduate-research/494-informatics-aiai-foundations-and-applications-of-artificial',
     background: [
@@ -90,7 +90,7 @@ export const expandedAdmissionsProgrammes26: AdmissionsProgramme[] = [
   edinburghPhd({
     key: 'p_uk_hwl1ex',
     programme: 'Informatics: ICSA: Computer Architecture, Compilation and System Software, Networks and Communication PhD',
-    subject: '计算机体系结构、编译与系统软件、网络与通信',
+    subject: '计算机系统',
     officialUrl:
       'https://study.ed.ac.uk/programmes/postgraduate-research/492-informatics-icsa-computer-architecture-compilation-and-system',
     background: [
@@ -108,7 +108,7 @@ export const expandedAdmissionsProgrammes26: AdmissionsProgramme[] = [
   edinburghPhd({
     key: 'p_uk_1tspim5',
     programme: 'Informatics: ILCC: Language Processing, Speech Technology, Information Retrieval, Cognition PhD',
-    subject: '语言处理、语音技术、信息检索与认知',
+    subject: '自然语言处理',
     officialUrl:
       'https://study.ed.ac.uk/programmes/postgraduate-research/491-informatics-ilcc-language-processing-speech-technology',
     background: [
@@ -126,7 +126,7 @@ export const expandedAdmissionsProgrammes26: AdmissionsProgramme[] = [
   edinburghPhd({
     key: 'p_uk_inx4ge',
     programme: 'Informatics: IML: Machine Learning, Computational Neuroscience, Computational Biology PhD',
-    subject: '机器学习、计算神经科学与计算生物学',
+    subject: '机器学习',
     officialUrl:
       'https://study.ed.ac.uk/programmes/postgraduate-research/489-informatics-iml-machine-learning-computational-neuroscience',
     background: [
@@ -144,7 +144,7 @@ export const expandedAdmissionsProgrammes26: AdmissionsProgramme[] = [
   edinburghPhd({
     key: 'p_uk_1a5lwqq',
     programme: 'Informatics: IPAB: Robotics, Computer Vision, Computer Graphics and Animation PhD',
-    subject: '机器人学、计算机视觉、计算机图形与动画',
+    subject: '机器人学',
     officialUrl:
       'https://study.ed.ac.uk/programmes/postgraduate-research/495-informatics-ipab-robotics-computer-vision-computer-graphics',
     background: [
@@ -162,7 +162,7 @@ export const expandedAdmissionsProgrammes26: AdmissionsProgramme[] = [
   edinburghPhd({
     key: 'p_uk_1jus8ui',
     programme: 'Informatics: LFCS: Theory and Foundations of Computer Science, Databases, Software and Systems Modelling PhD',
-    subject: '计算机科学理论与基础、数据库、软件与系统建模',
+    subject: '计算机科学',
     officialUrl:
       'https://study.ed.ac.uk/programmes/postgraduate-research/493-informatics-lfcs-theory-and-foundations-of-computer-science',
     background: ['英国 2:1 荣誉学位或国际同等学历，并有扎实的数学背景'],
