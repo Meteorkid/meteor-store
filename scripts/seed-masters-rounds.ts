@@ -100,6 +100,7 @@ const NEW_SEED_IDS = new Set([
   'cityu-mo-mma-2027-round-1',
   'utm-dma-2027',
   'sutd-mtd-ai-2027-september',
+  'kcl-advanced-computing-2027-rolling',
   'ntu-msc-ai-2027-august',
   'ntu-msc-cs-2027-august',
   'ntu-msc-ds-2027-august',

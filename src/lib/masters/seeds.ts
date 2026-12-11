@@ -862,6 +862,16 @@ export const mastersSeeds: MastersRoundInput[] = [
     officialUrl: 'https://www.sutd.edu.sg/programme-listing/mtd-artificial-intelligence/application/',
     sourceNote: 'SUTD MTD (Artificial Intelligence) 官方 application 页：Applications for the September 2027 intake are now open until 31 May 2027，按批次审理并建议尽早提交。官方 award title 为 Master of Science in Technology and Design (Artificial Intelligence)；页面沿用既有短名以保持项目键不变。官方只给日期，未补时刻时区。',
   }, '2026-12-10'),
+  seed('kcl-advanced-computing-2027-rolling', 'uk', {
+    ...base, university: "King's College London", programme: 'MSc in Advanced Computing',
+    subject: '计算机科学', studyMode: '全日制 1 年', intakeLabel: '2027/28 秋季（2027 年 9 月）',
+    applicantGroup: '2027/28 入学申请者，含国际申请者', roundName: '滚动录取（无固定截止）',
+    openingState: 'open', openingNote: 'KCL 项目页明确无固定截止日期，招满即止；未列具体开放日。',
+    deadlineStatus: 'unannounced', deadlineOn: null, deadlineText: '无固定截止日期；滚动录取，招满即止',
+    rolling: true, mayCloseEarly: true,
+    officialUrl: 'https://www.kcl.ac.uk/study/postgraduate-taught/courses/advanced-computing-msc',
+    sourceNote: 'KCL Advanced Computing MSc 官方项目页与 Requirements 页：项目无固定截止日期，招满即止；2027/28 国际生学费 £42,900/年。官方未给固定日期，未补造具体截止日或时刻。',
+  }, '2026-12-11'),
   seed('ntu-msc-cs-2027-august', 'singapore', {
     ...base, university: '南洋理工大学', programme: 'MSc in Computer Science',
     subject: '计算机科学', studyMode: '全日制 1 年', intakeLabel: '2027 年 8 月入学（Semester 1）',
