@@ -482,6 +482,24 @@ describe('verified admissions content', () => {
     ]));
   });
 
+  it('keeps five Hong Kong research masters on official admission pages', () => {
+    const keys = [
+      'p_hong_kong_10rtpnz',
+      'p_hong_kong_1oujxs1',
+      'p_hong_kong_hz1ie7',
+      'p_hong_kong_1fs3quh',
+      'p_hong_kong_1in336',
+    ];
+    for (const key of keys) {
+      const programme = verifiedAdmissionsProgrammes.find(item => item.key === key)!;
+      expect(programme.kind).toBe('masters');
+      expect(programme.studyType).toBe('research');
+      expect(programme.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(4);
+      expect(programme.requirements.sourceUrl).not.toContain('/fees');
+      expect(programme.requirements.sourceUrl?.startsWith('https://')).toBe(true);
+    }
+  });
+
   it('parses every row and keeps programme keys aligned with the merge key', () => {
     for (const row of verifiedAdmissionsProgrammes) {
       const parsed = AdmissionsProgrammeSchema.parse(row);
