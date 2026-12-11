@@ -69,3 +69,37 @@
     scroll-behavior: auto;
   }
 }
+
+/*
+ * 语速胶囊。
+ *
+ * 壳内有一条全局规则 `main :where(input, select) { min-height: 46px; font-size: 16px }`，
+ * 那是给文本输入框防 iOS 聚焦缩放用的。套到这颗只有 28px 的胶囊上，
+ * 会把时间行整个撑高、字号也跟着变成正文——所以这里按 (0,2,1) 抬特异性压回去。
+ */
+.speed {
+  height: 28px;
+  min-height: 28px;
+  font-size: 13px;
+  line-height: 1;
+}
+
+:global(html[data-app-shell="on"]) main .speed {
+  height: 28px;
+  min-height: 28px;
+  font-size: 13px;
+}
+
+/* 缓冲时图标自转：点了播放却几秒没有声音，原来按钮只是从 ▶ 变 ⏸，
+ * 看起来像「按坏了」。转动的一小段弧说明在等音频数据。 */
+.spinner {
+  animation: player-spin 0.9s linear infinite;
+}
+
+@keyframes player-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation-duration: 2.4s; }
+}

@@ -69,6 +69,7 @@ export default function ListeningPlayer({ audio, sentences, locale, startIndex, 
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [rate, setRate] = useState(1);
   const [speaking, setSpeaking] = useState(false);
+  const [buffering, setBuffering] = useState(false);
   const [notice, setNotice] = useState<Notice>(null);
   const [position, setPosition] = useState(0);
 
@@ -86,6 +87,7 @@ export default function ListeningPlayer({ audio, sentences, locale, startIndex, 
   const stop = useCallback(() => {
     generation.current += 1;
     setSpeaking(false);
+    setBuffering(false);
     onActive(null);
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     const el = audioRef.current;
@@ -167,6 +169,7 @@ export default function ListeningPlayer({ audio, sentences, locale, startIndex, 
     if (!el) return;
     if (el.paused) {
       if (el.currentTime === 0 || el.ended) { playFrom(startIndex); return; }
+      if (el.readyState < 3) setBuffering(true);
       void el.play().catch(() => undefined);
     } else {
       el.pause();
@@ -182,8 +185,11 @@ export default function ListeningPlayer({ audio, sentences, locale, startIndex, 
       src={audio.url}
       preload="metadata"
       onPlay={() => setSpeaking(true)}
-      onPause={() => setSpeaking(false)}
-      onEnded={() => { setSpeaking(false); onActive(null); }}
+      onPause={() => { setSpeaking(false); setBuffering(false); }}
+      onPlaying={() => setBuffering(false)}
+      onCanPlay={() => setBuffering(false)}
+      onWaiting={() => setBuffering(true)}
+      onEnded={() => { setSpeaking(false); setBuffering(false); onActive(null); }}
       onTimeUpdate={event => {
         const time = event.currentTarget.currentTime;
         setPosition(time);
@@ -200,9 +206,10 @@ export default function ListeningPlayer({ audio, sentences, locale, startIndex, 
         type="button"
         onClick={toggle}
         aria-label={speaking ? copy.pause : copy.play}
+        aria-busy={buffering || undefined}
         className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-violet-500 text-white shadow-[0_6px_18px_-10px_rgba(139,92,246,1)] transition-[transform,background-color] active:scale-95 active:bg-violet-400"
       >
-        {speaking ? <PauseIcon /> : <PlayIcon />}
+        {speaking ? (buffering ? <BufferIcon /> : <PauseIcon />) : <PlayIcon />}
       </button>
       {audio ? (
         <input
@@ -229,19 +236,21 @@ export default function ListeningPlayer({ audio, sentences, locale, startIndex, 
         <StopIcon />
       </button>
     </div>
-    <div className="mt-1 flex items-center justify-between gap-3 pl-[3.625rem]">
-      <span className="t-footnote tabular-nums text-white/60">
-        {audio ? `${formatSeconds(position)} / ${formatSeconds(total)}` : ''}
+    <div className="mt-1 flex items-center justify-between gap-3 pl-14">
+      <span className="t-footnote tabular-nums text-white/35">
+        <span className="text-white/85">{audio ? formatSeconds(position) : ''}</span>
+        {audio ? ` / ${formatSeconds(total)}` : ''}
       </span>
-      <label className="inline-flex items-center gap-1.5 t-footnote text-white/50">
+      <label className="relative inline-flex items-center">
         <span className="sr-only">{copy.speed}</span>
         <select
           value={rate}
           onChange={event => setRate(Number(event.target.value))}
-          className="h-9 rounded-full border border-white/15 bg-black/50 pl-3 pr-1.5 text-xs tabular-nums text-white"
+          className={`${styles.speed} appearance-none rounded-full border border-white/15 bg-black/50 pl-2.5 pr-6 tabular-nums text-white/85`}
         >
           {RATES.map(value => <option key={value} value={value}>{value}×</option>)}
         </select>
+        <ChevronIcon />
       </label>
     </div>
     {startIndex > 0 && <button type="button" onClick={() => playFrom(startIndex)} className="mt-2 inline-flex min-h-11 items-center rounded-xl border border-white/15 px-3 text-sm text-white/80">
@@ -262,4 +271,15 @@ function PauseIcon() {
 
 function StopIcon() {
   return <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor" /></svg>;
+}
+
+function BufferIcon() {
+  return <svg aria-hidden="true" viewBox="0 0 24 24" className={`h-5 w-5 ${styles.spinner}`}>
+    <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" strokeOpacity="0.28" strokeWidth="2.4" />
+    <path d="M12 4a8 8 0 0 1 8 8" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+  </svg>;
+}
+
+function ChevronIcon() {
+  return <svg aria-hidden="true" viewBox="0 0 24 24" className="pointer-events-none absolute right-2 h-3 w-3 text-white/45"><path d="M6 9.5 12 15l6-5.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 }
