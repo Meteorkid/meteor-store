@@ -134,7 +134,7 @@ export const researchAdmissionsSupervisors3: AdmissionsSupervisor[] = [
     kind: 'phd',
     region: 'singapore',
     university: 'Singapore Management University',
-    programmeKey: null,
+    programmeKey: 'p_singapore_kn6yjd',
     name: 'Ee-Peng Lim',
     title: 'Professor of Computer Science',
     researchAreas: ['数据挖掘', '社交媒体分析', '信息检索', '大语言模型'],

@@ -264,7 +264,7 @@ export const researchAdmissionsSupervisors4: AdmissionsSupervisor[] = [
     id: 'smu-scse-jing-jiang',
     region: 'singapore',
     university: 'Singapore Management University',
-    programmeKey: null,
+    programmeKey: 'p_singapore_kn6yjd',
     name: 'Jing Jiang',
     title: 'Professor of Computer Science',
     researchAreas: ['自然语言处理', '文本挖掘', '机器学习', '知识库问答'],

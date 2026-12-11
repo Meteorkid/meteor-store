@@ -120,6 +120,16 @@ describe('verified admissions content', () => {
     expect(melbournePhd.tuitionText).toContain('314,846');
     expect(programmeKeyFor('australia', melbournePhd.university, melbournePhd.programme, melbournePhd.studyType)).toBe(melbournePhd.key);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === melbournePhd.key)).toHaveLength(2);
+    const smuPhd = verifiedAdmissionsProgrammes.find(item => item.key === 'p_singapore_kn6yjd')!;
+    expect(smuPhd.kind).toBe('phd');
+    expect(smuPhd.university).toBe('Singapore Management University');
+    expect(smuPhd.programme).toBe('PhD in Computer Science');
+    expect(smuPhd.subject).toBe('计算机科学');
+    expect(smuPhd.studyMode).toBe('全日制 3–5 年');
+    expect(smuPhd.requirements.english).toHaveLength(0);
+    expect(smuPhd.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(5);
+    expect(programmeKeyFor('singapore', smuPhd.university, smuPhd.programme, smuPhd.studyType)).toBe(smuPhd.key);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === smuPhd.key)).toHaveLength(7);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_australia_13xgocy')).toBe(true);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_uk_1lb2sb8')).toBe(true);
     for (const key of ['p_uk_1rk7tve', 'p_uk_1me0dz1', 'p_uk_1lb2sb8']) {

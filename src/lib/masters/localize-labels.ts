@@ -29,6 +29,7 @@ export const STUDY_MODE_EN_EXTRA: Record<string, string> = {
   '全日制 3–4 年': 'Full-time 3–4 years',
   '全日制 3–4 年（兼读 6–7 年）': 'Full-time 3–4 years (part-time 6–7 years)',
   '全日制 3–4 年（兼读 6–8 年）': 'Full-time 3–4 years (part-time 6–8 years)',
+  '全日制 3–5 年': 'Full-time 3–5 years',
   '全日制 3–4 年（兼读最长 7 年）': 'Full-time 3–4 years (part-time maximum 7 years)',
   '全日制 3–4 年；144 UOC': 'Full-time 3–4 years; 144 UOC',
   '全日制 3–4 年；兼读 5–6 年': 'Full-time 3–4 years; part-time 5–6 years',
@@ -57,6 +58,7 @@ export const INTAKE_EN_EXTRA: Record<string, string> = {
   '2027 年 1 月 / 7 月': 'January / July 2027',
   '2027 年多个入学时间': 'Multiple 2027 entry points',
   '2027 年 7–12 月入学': 'July–December 2027 entry',
+  '2027 年 8 月入学': 'August 2027 entry',
   '2027 年研究期 1–4': 'Research Periods 1–4, 2027',
   '2027 年秋季入学': 'Fall 2027 entry',
   '2027/28 入学': '2027/28 entry',
@@ -122,6 +124,8 @@ export const ROUND_NAME_EN_EXTRA: Record<string, string> = {
 };
 
 export const DEADLINE_TEXT_EN_EXTRA: Record<string, string> = {
+  '2027-01-31（2027 年 8 月入学申请截止）':
+    '31 January 2027 (August 2027 entry application deadline)',
   '2027-01-17（2027 奖学金轮次 3；2027 年 7–12 月入学）':
     '17 January 2027 (2027 scholarship round 3; July–December 2027 entry)',
   '2027-04-25（2027 奖学金轮次 4；2027 年 7–12 月入学）':
@@ -228,10 +232,13 @@ export const SUBJECT_EN_EXTRA: Record<string, string> = {
   '计算机科学与数据科学': 'Computer Science and Data Science',
   工程学: 'Engineering',
   '计算机与信息系统': 'Computing and Information Systems',
+  计算机科学: 'Computer Science',
   '计算机科学与工程': 'Computer Science and Engineering',
 };
 
 export const APPLICANT_GROUP_EN_EXTRA: Record<string, string> = {
+  '2027 年 8 月入学的 SMU PhD in Computer Science 申请者':
+    'SMU PhD in Computer Science applicants for August 2027 entry',
   '2027 年 7–12 月入学的 DR-PHILEIT 申请者（含 MRS / CIS PhD Scholarship）':
     'DR-PHILEIT applicants for July–December 2027 entry (including MRS / CIS PhD Scholarship consideration)',
   '2027 年入学的计算机科学博士申请者': 'Computer Science PhD applicants for 2027 entry',
@@ -286,6 +293,8 @@ export const APPLICANT_GROUP_EN_EXTRA: Record<string, string> = {
 };
 
 export const OPENING_NOTE_EN_EXTRA: Record<string, string> = {
+  'SMU SCIS Online Application 页：AY2027-28 Term 1 于 2026-08-01 开放。':
+    'SMU SCIS Online Application: AY2027-28 Term 1 opened on 1 August 2026.',
   '官方 2027 奖学金轮次表只列截止日，未列开放日。':
     'The official 2027 scholarship round table lists closing dates only, not opening dates.',
   'Adelaide University 2027 博士申请已开放；官网列 1 月、7 月两个开学节点。':

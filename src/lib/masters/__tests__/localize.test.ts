@@ -219,4 +219,33 @@ describe('硕士项目英文展示', () => {
     }
   });
 
+  it('SMU Computer Science PhD 轮次在英文页不残留中文', () => {
+    const smu = {
+      ...round,
+      details: {
+        ...round.details,
+        university: 'Singapore Management University',
+        programme: 'PhD in Computer Science',
+        subject: '计算机科学',
+        studyMode: '全日制 3–5 年',
+        intakeLabel: '2027 年 8 月入学',
+        applicantGroup: '2027 年 8 月入学的 SMU PhD in Computer Science 申请者',
+        roundName: '2027 年 8 月入学申请',
+        openingNote: 'SMU SCIS Online Application 页：AY2027-28 Term 1 于 2026-08-01 开放。',
+        deadlineOn: '2027-01-31',
+        deadlineText: '2027-01-31（2027 年 8 月入学申请截止）',
+      },
+    } as MastersRound;
+    const en = localizeMastersRound(smu, 'en').details;
+    expect(en.studyMode).toBe('Full-time 3–5 years');
+    expect(en.intakeLabel).toBe('August 2027 entry');
+    expect(en.applicantGroup).toContain('August 2027 entry');
+    expect(en.roundName).toBe('August 2027 entry application');
+    expect(en.openingNote).toContain('1 August 2026');
+    expect(en.deadlineText).toContain('31 January 2027');
+    for (const value of [en.studyMode, en.intakeLabel, en.applicantGroup, en.roundName, en.openingNote, en.deadlineText]) {
+      expect(value).not.toMatch(/[\u3400-\u9fff]/);
+    }
+  });
+
 });
