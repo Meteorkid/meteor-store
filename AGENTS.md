@@ -761,11 +761,20 @@ xcrun stapler validate X.dmg
   新增页面默认安静，别按“内容页”三个字想当然放开。
 - **底部控制栏是首页首屏的流内组件，不固定在视口**：`DanmakuTheater` 仍在所有舞台页渲染弹幕层，
   但只有 `isHomepagePath(pathname)` 为真时才把控制栏 portal 到 `DanmakuHeroSection` 的
-  `#danmaku-home-bar` 插槽，随首屏一起滚走；内页没有输入框、设置和列表，也不再加 body 底边。
-  `bottomInset` 全舞台统一 16px，弹幕一直铺到屏幕底部；点击弹幕回复仍可在内页使用，
-  只是不能在内页直接发新弹幕。设置面板也从同一个插槽向上弹（`position:absolute`），
-  不能再写死 `bottom:82px` 的 fixed，否则会浮在视口底部、和控制栏脱节；列表面板仍只在首页挂载。
-- **全屏层在 `z-index:32`，导航 50、控制栏 40、场记层 31、列表面板 120、回复卡 130。**
+  `#danmaku-home-bar` 插槽，随首屏一起滚走；内页没有常驻控制栏，也不再加 body 底边。
+  `bottomInset` 全舞台统一 16px，弹幕一直铺到屏幕底部。设置面板也从同一个插槽向上弹
+  （`position:absolute`），不能再写死 `bottom:82px` 的 fixed，否则会浮在视口底部、和控制栏脱节；
+  列表面板仍只在首页挂载。
+- **悬浮发射器是内页唯一的发弹幕入口**：非首页舞台右下角显示 42px 玻璃球（手机 46px），
+  点击才展开一条 `min(548px, 100vw - 28px)` 的输入条，复用 `draft` / `submitOwn` 和
+  `/api/feedback` 的 `danmaku` 类型，不新增接口。首页仍用首屏流内控制栏，`IntersectionObserver`
+  观察 `#danmaku-home-bar`：滚出视口才出现悬浮球，滚回视口自动收起输入条，避免两个入口同时出现。
+  打开回复卡、列表、设置时隐藏悬浮球；Esc、点外部、关闭按钮都能收起，关闭后焦点回到球，
+  发送成功会自动 `updateSettings({ enabled: true })` 并把服务端 id 写回 deck。
+  `.quickDock` 是 `position:fixed; z-index:42` 且 `pointer-events:none`，所以
+  **`.quickOrb` 必须显式 `pointer-events:auto`**；漏掉时球看得见但点击会穿透到弹幕，
+  表现为“interaction point is obscured by another element”。
+- **全屏层在 `z-index:32`，导航 50、控制栏 40、悬浮发射器 42、场记层 31、列表面板 120、回复卡 130。**
   弹幕层压在文案之上，允许直接盖住标题、说明、按钮和统计；首屏 `.content` 保持 `pointer-events:none`，
   只有 CTA 恢复指针事件，弹幕文字自身 `pointer-events:auto`，空白区域仍然可点。
   **桌面和手机都不垫实底安全区**：不要再用大面积渐变把左 64% 盖黑，也不要留顶部评论条。
@@ -787,7 +796,7 @@ xcrun stapler validate X.dmg
   用负延迟把新弹幕塞进已有字缝。这是 B 站满屏叠字的核心，不是碰撞 bug。
 - **可访问路径是首页首屏控制栏的「弹幕列表」**：飘动层 `aria-hidden` 且 `tabIndex=-1`；列表里是静态文案、
   真按钮和总开关。`prefers-reduced-motion` 下不飘，只在首页右侧留一列静态「暂停中的公屏」，
-  手机隐藏；入口仍可用。内页只保留点击弹幕回复，没有控制栏。
+  手机隐藏；入口仍可用。内页只保留点击弹幕回复与右下角悬浮发射器，没有常驻控制栏。
 - **场景系统是渲染层的事，不是新数据字段**：`DanmakuTheater.tsx` 每 11–18 秒切换一场
   `rainbow / red / mono / threeD / spiral / diagonal / holo / glitch / editorial`，`nextScene` 排除当前场，避免连开同一种。
   - 彩虹场：12 色 `DANMAKU_TONES` 随机；红色场：`RED_TONES` 偏红并额外压住渐变/描边/发光的青白色；

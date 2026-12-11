@@ -35,6 +35,7 @@ import styles from './DanmakuTheater.module.css';
  * - 每 11–18 秒换一场「节目」：彩虹、红色风暴、单色场、3D、螺旋、斜向；新老弹幕一起换色；
  * - 时不时飘过「夯爆了」「我是酱板鸭」「爱你老己」这类梗贴纸，部分弹幕末尾还会带「（狗头）」式梗后缀；
  * - 底部控制栏只在首页首屏、随页面滚动：开关、发一条、弹幕列表、设置；发出去先入库，再把服务端 id 带回公屏；
+ * - 非首页舞台、或首页控制栏滚出视口后，右下角出现低存在感悬浮球，点开变成长条输入，随时发弹幕；
  * - 点任意一条暂停并打开回复卡，提交进 `/api/feedback` 同一个意见池；
  * - 飘动层对读屏和键盘隐藏，等价入口是控制栏里的「弹幕列表」。
  */
@@ -514,6 +515,8 @@ export default function DanmakuTheater() {
   const [selected, setSelected] = useState<RoastLine | null>(null);
   const [listOpen, setListOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [quickOpen, setQuickOpen] = useState(false);
+  const [homeBarVisible, setHomeBarVisible] = useState(true);
   const [pageHidden, setPageHidden] = useState(false);
   const [listOffset, setListOffset] = useState(0);
 
@@ -547,6 +550,9 @@ export default function DanmakuTheater() {
   const listButton = useRef<HTMLButtonElement>(null);
   const settingsButton = useRef<HTMLButtonElement>(null);
   const settingsPanel = useRef<HTMLDivElement>(null);
+  const quickOrb = useRef<HTMLButtonElement>(null);
+  const quickBar = useRef<HTMLDivElement>(null);
+  const quickInput = useRef<HTMLInputElement>(null);
   const textarea = useRef<HTMLTextAreaElement>(null);
   const sendTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const warmupUntil = useRef(0);
@@ -585,6 +591,10 @@ export default function DanmakuTheater() {
   const listVisible = homepage && listOpen;
   const settingsVisible = homepage && settingsOpen;
   const paused = selected !== null || listVisible || pageHidden;
+  // 悬浮发射器：非首页舞台一直可用；首页则等首屏那条控制栏滚出视口后再出现，
+  // 避免和流内输入条同时出现。弹幕关着也保留入口，发送成功会自动打开弹幕。
+  const quickDockVisible = mounted && stage && !selected && !listOpen && !settingsOpen
+    && (!homepage || !homeBarVisible);
 
   /* 每隔十几秒换一种「节目」：彩虹、红色风暴、单色场、3D、螺旋、斜向。 */
   useEffect(() => {
@@ -684,6 +694,37 @@ export default function DanmakuTheater() {
     return () => document.removeEventListener('visibilitychange', sync);
   }, []);
 
+  /* 首页控制栏在视口内时收起悬浮球；滚出视口后再把入口交给悬浮球。 */
+  useEffect(() => {
+    if (!mounted) return;
+    if (!homepage) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- 离开首页时同步收起首页控制栏状态
+      setHomeBarVisible(false);
+      return;
+    }
+    const slot = homeBarSlot;
+    if (!slot) {
+      setHomeBarVisible(true);
+      return;
+    }
+    setHomeBarVisible(true);
+    if (typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      entries => setHomeBarVisible(entries.some(entry => entry.isIntersecting)),
+      { threshold: 0.01 },
+    );
+    observer.observe(slot);
+    return () => observer.disconnect();
+  }, [homeBarSlot, homepage, mounted, pathname]);
+
+  /* 控制栏重新回到视口时，收掉悬浮输入条，避免两个入口同时出现。 */
+  useEffect(() => {
+    if (homeBarVisible && quickOpen) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- 滚动回首屏时让位给流内控制栏
+      setQuickOpen(false);
+    }
+  }, [homeBarVisible, quickOpen]);
+
   /* 切页/切区域时先把上一页的牌和正在飞的字收干净，再拉当前页面的文案。
      否则从产品页跳到博客页，旧的产品吐槽还会在屏幕上飘十几秒。 */
   useEffect(() => {
@@ -699,6 +740,9 @@ export default function DanmakuTheater() {
     setSelected(null);
     setListOpen(false);
     setSettingsOpen(false);
+    setQuickOpen(false);
+    setSendState('idle');
+    setSendError('');
     setReportOpen(false);
     setStatus('idle');
     setError('');
@@ -929,6 +973,7 @@ export default function DanmakuTheater() {
 
   const openLine = useCallback((line: RoastLine, trigger: HTMLElement | null = null) => {
     lastTrigger.current = trigger;
+    setQuickOpen(false);
     setListOpen(false);
     setSettingsOpen(false);
     setSelected(line);
@@ -964,6 +1009,7 @@ export default function DanmakuTheater() {
 
   const openList = useCallback(() => {
     lastTrigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setQuickOpen(false);
     setSettingsOpen(false);
     setListOpen(true);
     setListOffset(0);
@@ -982,6 +1028,22 @@ export default function DanmakuTheater() {
     requestAnimationFrame(() => settingsButton.current?.focus({ preventScroll: true }));
   }, []);
 
+  const toggleSettings = useCallback(() => {
+    setQuickOpen(false);
+    setSettingsOpen(value => !value);
+  }, []);
+
+  const openQuick = useCallback(() => {
+    setSendState('idle');
+    setSendError('');
+    setQuickOpen(true);
+  }, []);
+
+  const closeQuick = useCallback(() => {
+    setQuickOpen(false);
+    requestAnimationFrame(() => quickOrb.current?.focus({ preventScroll: true }));
+  }, []);
+
   /* 首屏「打开弹幕列表」按钮通过事件打开可访问列表 */
   useEffect(() => {
     const handler = () => openList();
@@ -989,19 +1051,20 @@ export default function DanmakuTheater() {
     return () => window.removeEventListener('danmaku:open-list', handler);
   }, [openList]);
 
-  /* Esc 关最上层：回复卡 → 弹幕列表 → 设置 */
+  /* Esc 关最上层：回复卡 → 弹幕列表 → 设置 → 悬浮输入条 */
   useEffect(() => {
-    if (!selected && !listOpen && !settingsOpen) return;
+    if (!selected && !listOpen && !settingsOpen && !quickOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
       event.stopPropagation();
       if (selected) closeLine();
       else if (listOpen) closeList();
-      else closeSettings();
+      else if (settingsOpen) closeSettings();
+      else closeQuick();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [closeLine, closeList, closeSettings, listOpen, selected, settingsOpen]);
+  }, [closeLine, closeList, closeQuick, closeSettings, listOpen, quickOpen, selected, settingsOpen]);
 
   /* 卡片/列表打开时锁滚动 */
   useEffect(() => {
@@ -1031,6 +1094,25 @@ export default function DanmakuTheater() {
     document.addEventListener('pointerdown', onPointerDown);
     return () => document.removeEventListener('pointerdown', onPointerDown);
   }, [settingsOpen]);
+
+  /* 悬浮输入条点外部收起；点弹幕、列表或设置时也能自然让位。 */
+  useEffect(() => {
+    if (!quickOpen) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!(event.target instanceof Node)) return;
+      if (quickBar.current?.contains(event.target) || quickOrb.current?.contains(event.target)) return;
+      setQuickOpen(false);
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => document.removeEventListener('pointerdown', onPointerDown);
+  }, [quickOpen]);
+
+  /* 展开后把焦点交给输入框；这是用户主动点球，不是自动弹层，手机也可以直接打字。 */
+  useEffect(() => {
+    if (!quickOpen) return;
+    const timer = setTimeout(() => quickInput.current?.focus({ preventScroll: true }), 120);
+    return () => clearTimeout(timer);
+  }, [quickOpen]);
 
   useEffect(() => () => {
     if (sendTimer.current) clearTimeout(sendTimer.current);
@@ -1323,7 +1405,7 @@ export default function DanmakuTheater() {
           ref={settingsButton}
           type="button"
           className={styles.barAction}
-          onClick={() => setSettingsOpen(value => !value)}
+          onClick={toggleSettings}
           aria-label={t('settings')}
           aria-expanded={settingsOpen}
           aria-haspopup="dialog"
@@ -1344,6 +1426,78 @@ export default function DanmakuTheater() {
         )}
         </div>,
         homeBarSlot,
+      )}
+
+      {quickDockVisible && (
+        <div className={styles.quickDock} data-open={quickOpen ? 'true' : 'false'}>
+          <button
+            ref={quickOrb}
+            type="button"
+            className={styles.quickOrb}
+            data-open={quickOpen ? 'true' : 'false'}
+            aria-label={t('barSend')}
+            aria-expanded={quickOpen}
+            aria-controls={quickOpen ? 'danmaku-quick-bar' : undefined}
+            tabIndex={quickOpen ? -1 : undefined}
+            title={t('barSend')}
+            onClick={openQuick}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+              <path d="M4 5.5h16v10.5H9l-5 4V5.5Z" strokeLinejoin="round" />
+              <path d="M12 8.5v5M9.5 11h5" strokeLinecap="round" />
+            </svg>
+          </button>
+
+          {quickOpen && (
+            <div
+              ref={quickBar}
+              id="danmaku-quick-bar"
+              className={styles.quickBar}
+              role="region"
+              aria-label={t('barLabel')}
+            >
+              <span className={styles.quickMark} aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
+                  <path d="M4 5.5h16v10.5H9l-5 4V5.5Z" strokeLinejoin="round" />
+                  <path d="M8 9.5h8M8 12.5h5" strokeLinecap="round" />
+                </svg>
+              </span>
+
+              <form className={styles.quickComposer} onSubmit={submitOwn}>
+                <input
+                  ref={quickInput}
+                  value={draft}
+                  onChange={event => {
+                    setDraft(event.target.value);
+                    if (sendState !== 'idle') { setSendState('idle'); setSendError(''); }
+                  }}
+                  maxLength={80}
+                  autoComplete="off"
+                  enterKeyHint="send"
+                  placeholder={mobile ? t('barPlaceholderMobile') : t('barPlaceholder')}
+                  aria-label={t('barPlaceholder')}
+                />
+                <button type="submit" className={styles.send} aria-label={t('barSend')} disabled={sending || draft.trim().length < 2}>
+                  {sending
+                    ? <span className={styles.spinner} aria-hidden="true" />
+                    : <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m4 4 17 8-17 8 3-8-3-8Z" strokeLinejoin="round" /><path d="M7 12h7" strokeLinecap="round" /></svg>}
+                </button>
+              </form>
+
+              <button type="button" className={styles.quickClose} onClick={closeQuick} aria-label={t('close')}>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                  <path d="m6 6 12 12M18 6 6 18" strokeLinecap="round" />
+                </svg>
+              </button>
+
+              {sendState !== 'idle' && (
+                <span className={sendState === 'sent' ? styles.toast : styles.toastError} role={sendState === 'sent' ? 'status' : 'alert'}>
+                  {sendState === 'sent' ? t('barSent') : sendError}
+                </span>
+              )}
+            </div>
+          )}
+        </div>
       )}
 
       {settingsVisible && homeBarSlot && createPortal(

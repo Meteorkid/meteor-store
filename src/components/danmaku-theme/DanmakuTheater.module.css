@@ -398,6 +398,88 @@
   -webkit-backdrop-filter:blur(22px) saturate(1.3); backdrop-filter:blur(22px) saturate(1.3);
   color:#f4f7fc;
 }
+
+/* 悬浮发射器：平时是一颗低存在感的球，点开才变成长条输入框，
+   不占页面流、不跟首屏控制栏抢位置。 */
+.quickDock {
+  position:fixed; z-index:42;
+  right:clamp(14px,2.4vw,28px);
+  bottom:calc(5.5rem + env(safe-area-inset-bottom));
+  display:flex; align-items:flex-end; justify-content:flex-end;
+  pointer-events:none;
+  transform:translateZ(0);
+}
+.quickOrb {
+  display:grid; place-items:center; flex:none;
+  width:42px; height:42px;
+  border:1px solid rgb(251 114 153 / .28); border-radius:50%;
+  background:rgb(7 10 17 / .58);
+  color:#ffd3df;
+  box-shadow:0 10px 30px rgb(0 0 0 / .38),inset 0 1px 0 rgb(255 255 255 / .08);
+  -webkit-backdrop-filter:blur(18px) saturate(1.25); backdrop-filter:blur(18px) saturate(1.25);
+  opacity:.36; cursor:pointer; pointer-events:auto;
+  transition:opacity .18s ease,transform .18s ease,background-color .18s ease,border-color .18s ease;
+}
+.quickOrb[data-open='true'] {
+  position:absolute; right:0; bottom:0;
+  opacity:0; visibility:hidden; transform:scale(.62); pointer-events:none;
+}
+.quickBar {
+  position:relative; pointer-events:auto;
+  display:flex; align-items:center; gap:6px;
+  width:min(548px,calc(100vw - 28px)); min-height:54px;
+  padding:6px 7px;
+  border:1px solid rgb(251 114 153 / .3); border-radius:18px;
+  background:rgb(7 10 17 / .9);
+  box-shadow:0 18px 50px rgb(0 0 0 / .5),inset 0 1px 0 rgb(255 255 255 / .07);
+  -webkit-backdrop-filter:blur(22px) saturate(1.3); backdrop-filter:blur(22px) saturate(1.3);
+  color:#f4f7fc;
+  transform-origin:100% 50%;
+  animation:quickBarIn .34s cubic-bezier(.2,.9,.2,1) both;
+}
+.quickMark {
+  display:grid; place-items:center; flex:none;
+  width:30px; height:30px; border-radius:9px;
+  background:rgb(251 114 153 / .14); color:#ffd3df;
+}
+.quickComposer {
+  display:flex; align-items:center; flex:1; min-width:0;
+  height:40px; padding:0 4px 0 12px;
+  border:1px solid rgb(255 255 255 / .12); border-radius:10px;
+  background:rgb(255 255 255 / .04);
+  transition:border-color .18s ease,background-color .18s ease;
+}
+.quickComposer:focus-within { border-color:rgb(251 114 153 / .55); background:rgb(255 255 255 / .06); }
+.quickComposer input {
+  flex:1; min-width:0; border:0; outline:none; background:transparent;
+  color:#fff; font-size:14px; line-height:1.4;
+}
+.quickComposer input::placeholder { color:rgb(244 247 252 / .38); }
+.quickClose {
+  display:grid; place-items:center; flex:none;
+  width:30px; height:30px; border:0; border-radius:8px;
+  background:transparent; color:rgb(244 247 252 / .48); cursor:pointer;
+  transition:background-color .18s ease,color .18s ease;
+}
+.quickBar .toast,.quickBar .toastError { max-width:calc(100vw - 32px); white-space:normal; text-align:center; }
+.quickOrb:focus-visible,.quickClose:focus-visible { outline:2px solid #ffd3df; outline-offset:3px; }
+
+@media (hover:hover) and (pointer:fine) {
+  .quickOrb:hover {
+    opacity:1; transform:scale(1.06);
+    border-color:rgb(251 114 153 / .5); background:rgb(251 114 153 / .18);
+  }
+  .quickClose:hover { background:rgb(255 255 255 / .08); color:#fff; }
+}
+
+/* 手机回顶钮占着右下角，悬浮球抬到它上面；壳里再抬高一层。 */
+:global(html[data-app-shell="on"]) .quickDock {
+  bottom:calc(9rem + env(safe-area-inset-bottom));
+}
+:global(html[data-app-shell="on"][data-listening-mini="on"]) .quickDock {
+  bottom:calc(13.5rem + env(safe-area-inset-bottom));
+}
+
 .toggle {
   display:flex; align-items:center; gap:7px; flex:none;
   height:38px; padding:0 12px; border-radius:10px;
@@ -672,6 +754,10 @@
   100% { opacity:0; transform:translate3d(calc(-100vw - 100%),0,0) rotate(calc(var(--meme-rotate,0deg) + 9deg)); }
 }
 @keyframes danmakuSpin { to { transform:rotate(360deg); } }
+@keyframes quickBarIn {
+  from { opacity:0; transform:translate3d(10px,6px,0) scaleX(.18); }
+  to { opacity:1; transform:none; }
+}
 @keyframes danmakuPanelIn { from { opacity:0; transform:translateX(24px); } to { opacity:1; transform:none; } }
 @keyframes danmakuCardIn { from { opacity:0; transform:translateY(10px) scale(.98); } to { opacity:1; transform:none; } }
 
@@ -680,6 +766,12 @@
   .top { display:block; max-width:calc(100vw - 24px); overflow:hidden; text-overflow:ellipsis; text-align:center; }
   /* 手机首页：公屏属于首屏，不是盖在全站上的 fixed 层。 */
   .bar { width:100%; gap:5px; min-height:58px; padding:7px; border-radius:14px; }
+  .quickOrb { width:46px; height:46px; opacity:.55; }
+  .quickBar { width:calc(100vw - 28px); min-height:58px; padding:6px; gap:5px; border-radius:16px; }
+  .quickMark { width:34px; height:34px; }
+  .quickComposer { height:44px; padding-left:10px; }
+  .quickComposer input { font-size:16px; }
+  .quickClose { width:36px; height:36px; }
   .toggle { height:44px; min-width:44px; padding:0 10px; justify-content:center; }
   .toggle span { display:none; }
   .composer { height:44px; padding-left:10px; }
@@ -704,10 +796,10 @@
 }
 
 @media (prefers-reduced-transparency:reduce), (prefers-contrast:more) {
-  .bar,.settings,.panel,.card { -webkit-backdrop-filter:none; backdrop-filter:none; background:#080c14; }
+  .bar,.settings,.panel,.card,.quickOrb,.quickBar { -webkit-backdrop-filter:none; backdrop-filter:none; background:#080c14; }
 }
 @media (prefers-reduced-motion:reduce) {
-  .item,.panel,.card,.fx_gradient > span,.fx_pulse > span,.fx_flip > span,.meme { animation:none; }
+  .item,.panel,.card,.fx_gradient > span,.fx_pulse > span,.fx_flip > span,.meme,.quickBar { animation:none; }
   .memeLayer { display:none; }
-  .toggle,.composer,.send,.panelItem,.chip { transition:none; }
+  .toggle,.composer,.send,.panelItem,.chip,.quickOrb,.quickClose { transition:none; }
 }
