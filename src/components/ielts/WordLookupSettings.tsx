@@ -23,7 +23,7 @@ const copy = {
   zh: {
     title: '查词模型设置',
     close: '关闭模型设置',
-    intro: '查词会优先使用你配置的模型，结合当前句子给出语境义。没有配置也能查站内 20,000 词基础词典，拿到常用中文义和英美音标；模型会补上两条语境义和英文释义。Key 由你自己提供，不再消耗站长的 DeepSeek 额度。',
+    intro: '查词会优先使用你配置的模型，结合当前句子给出语境义。没有配置也能查站内 20,000 词基础词典，拿到常用中文义、英美音标，以及本站已有逐词对齐的当前句语境义；模型会补上 AI 语境释义、第二层义项和英文释义。Key 由你自己提供，不再消耗站长的 DeepSeek 额度。',
     provider: '服务商',
     baseUrl: '接口地址（Base URL）',
     baseUrlPlaceholder: 'https://api.example.com/v1',
@@ -52,7 +52,7 @@ const copy = {
   en: {
     title: 'Lookup model settings',
     close: 'Close model settings',
-    intro: 'Lookup uses your own model first to explain the word in its sentence. Without a model, the built-in 20,000-word dictionary still gives common Chinese meanings and UK/US phonetics; a model adds two contextual meanings and an English definition. Your key no longer spends the site owner’s DeepSeek quota.',
+    intro: 'Lookup uses your own model first to explain the word in its sentence. Without a model, the built-in 20,000-word dictionary still gives common Chinese meanings, UK/US phonetics and, where this site has a verified alignment, the meaning in that sentence. A model adds an AI contextual meaning, a second sense and an English definition. Your key no longer spends the site owner’s DeepSeek quota.',
     provider: 'Provider',
     baseUrl: 'Base URL',
     baseUrlPlaceholder: 'https://api.example.com/v1',
