@@ -477,7 +477,7 @@ export const expandedAdmissionsProgrammes2: AdmissionsProgramme[] = [
     },
     officialUrl: 'https://www.kcl.ac.uk/study/postgraduate-taught/courses/artificial-intelligence-msc',
     sourceNote: '项目级要求来自 KCL MSc Artificial Intelligence 官方 entry requirements 页。',
-    verifiedOn: VERIFIED_ON,
+    verifiedOn: '2026-12-11',
     isDemo: false,
   },
   {
