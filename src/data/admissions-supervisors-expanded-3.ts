@@ -66,7 +66,7 @@ export const researchAdmissionsSupervisors3: AdmissionsSupervisor[] = [
     kind: 'phd',
     region: 'australia',
     university: 'The University of Sydney',
-    programmeKey: null,
+    programmeKey: 'p_australia_z20wnz',
     name: 'Tongliang Liu',
     title: 'Professor, School of Computer Science',
     researchAreas: ['机器学习', '可信机器学习', '噪声标签学习', '深度学习理论'],

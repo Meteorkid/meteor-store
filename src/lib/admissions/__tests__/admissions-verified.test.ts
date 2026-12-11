@@ -15,6 +15,7 @@ describe('verified admissions content', () => {
     expect(verifiedAdmissionsSupervisors).toHaveLength(164);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(37);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd')).toHaveLength(127);
+    expect(verifiedAdmissionsSupervisors.filter(item => !item.programmeKey)).toHaveLength(0);
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'hong-kong')).toHaveLength(34);
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'uk')).toHaveLength(74);
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'australia')).toHaveLength(31);
@@ -50,7 +51,7 @@ describe('verified admissions content', () => {
     expect((unswPhd.requirements.manualHardRequirements ?? []).join(' ')).toContain('国际生不适用');
     expect((unswPhd.requirements.other ?? []).join(' ')).toContain('2026-08-14');
     expect((unswPhd.requirements.other ?? []).join(' ')).toContain('CSC');
-    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_australia_z20wnz')).toHaveLength(3);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_australia_z20wnz')).toHaveLength(5);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_australia_x3gwb4')).toHaveLength(5);
     expect(verifiedAdmissionsSupervisors.some(item => item.id === 'sydney-engineering-irena-koprinska' && item.acceptingStatus === 'accepting')).toBe(true);
     expect(verifiedAdmissionsSupervisors.some(item => item.id === 'unsw-cse-wenjie-zhang' && item.acceptingStatus === 'accepting')).toBe(true);

@@ -132,7 +132,7 @@ export const researchAdmissionsSupervisors4: AdmissionsSupervisor[] = [
     id: 'sydney-cs-fabio-ramos',
     region: 'australia',
     university: 'The University of Sydney',
-    programmeKey: null,
+    programmeKey: 'p_australia_z20wnz',
     name: 'Fabio Ramos',
     title: 'Professor of Robotics and Machine Learning',
     researchAreas: ['机器人学习', '贝叶斯机器学习', '强化学习', '规划与决策', '空间数据'],
