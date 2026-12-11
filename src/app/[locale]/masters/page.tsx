@@ -58,7 +58,7 @@ export default async function MastersPage({ params, searchParams }: {
   const rounds = roundsResult.status === 'fulfilled' ? localizeMastersRounds(roundsResult.value, typedLocale) : [];
   const watchedRounds = watchedRoundsResult.status === 'fulfilled' ? localizeMastersRounds(watchedRoundsResult.value, typedLocale) : [];
   // 目录页在服务端完成目录与轮次合并，客户端只拿精简字段，避免整份轮次正文进入 RSC。
-  const directoryProgrammes = initialView === 'time' ? [] : mergeCatalogue(mastersCatalogue, rounds, now);
+  const directoryProgrammes = mergeCatalogue(mastersCatalogue, rounds, now);
 
   return <div className="min-h-screen bg-black text-white">
     <Header />
