@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { DailyDateSchema, dailyDate } from '@/lib/daily/types';
+import { formatDateInTimeZone } from './date-format';
 
 export const MASTERS_REGIONS = ['hong-kong', 'macau', 'singapore', 'uk', 'australia'] as const;
 export const MastersRegionSchema = z.enum(MASTERS_REGIONS);
@@ -16,8 +17,11 @@ const httpsUrl = z.string().url().max(2000).refine(value => new URL(value).proto
 const label = z.string().trim().min(1).max(300);
 const optionalDate = DailyDateSchema.nullable();
 const optionalInstant = z.string().datetime({ offset: true }).nullable();
+const timeZoneValidity = new Map<string, boolean>();
 const timeZone = z.string().max(80).refine(value => {
-  try { new Intl.DateTimeFormat('en', { timeZone: value }); return true; } catch { return false; }
+  const cached = timeZoneValidity.get(value);
+  if (cached !== undefined) return cached;
+  try { new Intl.DateTimeFormat('en', { timeZone: value }); timeZoneValidity.set(value, true); return true; } catch { timeZoneValidity.set(value, false); return false; }
 }, 'Invalid time zone').nullable();
 
 export const MastersRoundDetailsSchema = z.object({
@@ -56,7 +60,7 @@ export const MastersRoundDetailsSchema = z.object({
   }
   if (data.deadlineAt && data.deadlineTimeZone && data.deadlineOn) {
     try {
-      const localDate = new Intl.DateTimeFormat('en-CA', { timeZone: data.deadlineTimeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(data.deadlineAt));
+      const localDate = formatDateInTimeZone(new Date(data.deadlineAt), data.deadlineTimeZone);
       if (localDate !== data.deadlineOn) ctx.addIssue({ code: 'custom', path: ['deadlineAt'], message: 'Deadline instant does not match its local date' });
     } catch { ctx.addIssue({ code: 'custom', path: ['deadlineAt'], message: 'Invalid deadline instant' }); }
   }

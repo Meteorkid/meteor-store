@@ -1,4 +1,5 @@
 import { DailyDateSchema, dailyDate, shiftDailyDate } from '@/lib/daily/types';
+import { formatDateInTimeZone } from './date-format';
 import { getMastersRoundState } from './dates';
 import type { MastersRound } from './types';
 
@@ -69,9 +70,7 @@ export function calendarDeadlineDate(round: MastersRound): string | null {
   const instant = new Date(deadlineAt);
   if (!Number.isFinite(instant.getTime())) return deadlineOn;
   try {
-    const officialDate = new Intl.DateTimeFormat('en-CA', {
-      timeZone: deadlineTimeZone, year: 'numeric', month: '2-digit', day: '2-digit',
-    }).format(instant);
+    const officialDate = formatDateInTimeZone(instant, deadlineTimeZone);
     return officialDate === deadlineOn ? dailyDate(instant) : deadlineOn;
   } catch (error) {
     if (!(error instanceof RangeError)) throw error;

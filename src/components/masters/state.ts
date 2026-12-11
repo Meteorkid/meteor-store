@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { DailyDateSchema, dailyDate } from '@/lib/daily/types';
+import { getDeadlineFormatter } from '@/lib/masters/date-format';
 import { getMastersRoundState } from '@/lib/masters/dates';
 import { standardChineseProgrammeName } from '@/data/masters-programme-names';
 import { mastersRegions, MastersWatchInputSchema, type MastersRegion, type MastersRound, type MastersWatch } from '@/lib/masters/types';
@@ -197,9 +198,7 @@ export function mastersDeadlineLabel(round: MastersRound, locale: 'zh' | 'en'): 
   if (details.deadlineStatus !== 'confirmed' || !details.deadlineOn) return details.deadlineText;
   if (!details.deadlineAt || !details.deadlineTimeZone) return details.deadlineOn;
   try {
-    return `${new Intl.DateTimeFormat(locale === 'zh' ? 'zh-CN' : 'en-GB', {
-      timeZone: details.deadlineTimeZone, year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit',
-    }).format(new Date(details.deadlineAt))} (${details.deadlineTimeZone})`;
+    return `${getDeadlineFormatter(locale, details.deadlineTimeZone).format(new Date(details.deadlineAt))} (${details.deadlineTimeZone})`;
   } catch { return details.deadlineOn; }
 }
 

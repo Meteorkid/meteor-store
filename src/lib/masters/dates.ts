@@ -1,5 +1,6 @@
 import { DailyDateSchema, dailyDate } from '@/lib/daily/types';
 import type { MastersRound } from './types';
+import { formatDateInTimeZone } from './date-format';
 
 export interface MastersRoundState {
   state: 'unverified' | 'unannounced' | 'upcoming' | 'open' | 'closing' | 'closed';
@@ -10,9 +11,7 @@ export interface MastersRoundState {
 const DAY_MS = 86_400_000;
 
 function dateInTimeZone(now: Date, timeZone: string): string {
-  return new Intl.DateTimeFormat('en-CA', {
-    timeZone, year: 'numeric', month: '2-digit', day: '2-digit',
-  }).format(now);
+  return formatDateInTimeZone(now, timeZone);
 }
 
 /** 日期精度不能升级成虚构的截止时刻，且截止在未来不等于申请已经开放。 */
