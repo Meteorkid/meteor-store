@@ -31,7 +31,7 @@ const rounds: MastersRoundInput[] = [
       eventType: 'scholarship',
       opensOn: null,
       openingNote: 'Oxford 2027/28 申请页当前开放；具体系统开放日期以研究生申请系统为准。',
-      openingState: 'open',
+      openingState: 'closed',
       deadlineStatus: 'confirmed',
       deadlineOn: '2026-12-02',
       deadlineAt: '2026-12-02T12:00:00+00:00',
