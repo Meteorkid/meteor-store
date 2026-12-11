@@ -18,6 +18,7 @@ const COST_MIN = 0.015;
 const COST_MAX = 30;
 const KILL_SCORE = 50;
 const KILL_COST = 4;
+const PITCH_LIMIT = Math.PI / 2 - 0.02;
 const LOG_MIN = Math.log10(COST_MIN);
 const LOG_MAX = Math.log10(COST_MAX);
 const MONO = 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
@@ -278,6 +279,82 @@ interface KillLineFieldProps {
 const EMPTY_FAMILIES: string[] = [];
 
 
+interface LabelItem {
+  model: KillLineModel;
+  screen: ScreenPoint;
+}
+
+/** 每个模型都标注：字号小、颜色跟随家族；位置冲突时换位，实在挤不下也保留。 */
+function drawLabels(
+  ctx: CanvasRenderingContext2D,
+  items: LabelItem[],
+  options: { width: number; height: number; mobile: boolean; dimKey?: string | null; selectedModelId: string | null },
+) {
+  const { width, height, mobile, dimKey, selectedModelId } = options;
+  const font = `${mobile ? 7 : 8}px ${MONO}`;
+  const placed: { x: number; y: number; width: number; height: number }[] = [];
+  const ordered = items.slice().sort((a, b) => {
+    if (a.model.id === selectedModelId) return -1;
+    if (b.model.id === selectedModelId) return 1;
+    return a.screen.y - b.screen.y;
+  });
+
+  ctx.save();
+  ctx.font = font;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+  for (const item of ordered) {
+    const isSelected = item.model.id === selectedModelId;
+    const isHovered = dimKey ? dimKey.startsWith(`${item.model.id}:`) : false;
+    const text = item.model.name.replace('DeepSeek ', 'DS ');
+    const textWidth = ctx.measureText(text).width;
+    const color = KILLLINE_FAMILY_COLOR[item.model.family] ?? KILLLINE_FAMILY_COLOR.Other;
+    const candidates: [number, number][] = [
+      [9, -7], [9, 14], [-9 - textWidth, -7], [-9 - textWidth, 14], [9, -20], [9, 26],
+    ];
+    let x = 0;
+    let y = 0;
+    let crowded = false;
+    let found = false;
+    for (const [dx, dy] of candidates) {
+      const cx = clamp(item.screen.x + dx, 6, Math.max(6, width - textWidth - 6));
+      const cy = clamp(item.screen.y + dy, 12, height - 6);
+      const rect = { x: cx - 2, y: cy - 9, width: textWidth + 4, height: 12 };
+      const hitsOther = placed.some(other => !(rect.x + rect.width < other.x || rect.x > other.x + other.width || rect.y + rect.height < other.y || rect.y > other.y + other.height));
+      if (!hitsOther) {
+        x = cx;
+        y = cy;
+        found = true;
+        placed.push(rect);
+        break;
+      }
+    }
+    if (!found) {
+      x = clamp(item.screen.x + 9, 6, Math.max(6, width - textWidth - 6));
+      y = clamp(item.screen.y - 7, 12, height - 6);
+      placed.push({ x: x - 2, y: y - 9, width: textWidth + 4, height: 12 });
+      crowded = true;
+    }
+
+    ctx.globalAlpha = dimKey && !isHovered && !isSelected ? 0.18 : crowded ? 0.6 : 1;
+    if (isSelected || isHovered) {
+      ctx.strokeStyle = hexToRgba(color, 0.45);
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(item.screen.x, item.screen.y);
+      ctx.lineTo(x, y - 3);
+      ctx.stroke();
+    }
+    ctx.font = font;
+    ctx.lineWidth = 2.2;
+    ctx.strokeStyle = 'rgba(4,8,9,0.85)';
+    ctx.strokeText(text, x, y);
+    ctx.fillStyle = isSelected ? '#eaffc4' : hexToRgba(color, item.model.era === 'legacy' ? 0.78 : 1);
+    ctx.fillText(text, x, y);
+  }
+  ctx.restore();
+}
+
 function draw2DScene(ctx: CanvasRenderingContext2D, state: ArenaState, models: KillLineModel[], points: FieldPoint[]): HitPoint[] {
   const { width, height } = state;
   const mobile = width < 560;
@@ -438,20 +515,6 @@ function draw2DScene(ctx: CanvasRenderingContext2D, state: ArenaState, models: K
     const radius = isSelected ? 7.2 : point.point.effort === 'max' ? 4.8 : 3.6;
     const screen = point.screen;
 
-    if (isSelected || isHovered) {
-      ctx.save();
-      ctx.globalCompositeOperation = 'lighter';
-      ctx.globalAlpha = dimmed ? 0.2 : 1;
-      const glow = ctx.createRadialGradient(screen.x, screen.y, 0, screen.x, screen.y, radius * 3);
-      glow.addColorStop(0, hexToRgba(point.color, 0.3));
-      glow.addColorStop(1, hexToRgba(point.color, 0));
-      ctx.fillStyle = glow;
-      ctx.beginPath();
-      ctx.arc(screen.x, screen.y, radius * 3, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    }
-
     ctx.save();
     ctx.globalAlpha = (legacy && !isSelected ? 0.5 : 1) * (dimmed ? 0.2 : 1);
     drawShape(
@@ -480,51 +543,14 @@ function draw2DScene(ctx: CanvasRenderingContext2D, state: ArenaState, models: K
     hits.push({ ...screen, key: point.key, model: point.model, point: point.point, radius });
   }
 
-  const labelModels = models.filter(model => model.label || model.id === selectedModelId);
-  const labelItems = labelModels
-    .map(model => {
+  drawLabels(
+    ctx,
+    models.map(model => {
       const point = bestPoint(model);
       return { model, screen: project2D(point.cost, point.score) };
-    })
-    .sort((a, b) => {
-      if (a.model.id === selectedModelId) return -1;
-      if (b.model.id === selectedModelId) return 1;
-      return a.screen.y - b.screen.y;
-    });
-
-  const placed: { x: number; y: number; width: number; height: number }[] = [];
-  ctx.save();
-  ctx.font = `${mobile ? 8 : 9}px ${MONO}`;
-  ctx.textAlign = 'left';
-  for (const item of labelItems) {
-    const isSelected = item.model.id === selectedModelId;
-    const isHovered = hoverKey?.startsWith(`${item.model.id}:`);
-    if (mobile && !isSelected && placed.length >= 2) continue;
-    const text = item.model.name.replace('DeepSeek ', 'DS ');
-    const textWidth = ctx.measureText(text).width;
-    let x = item.screen.x + 10;
-    let y = item.screen.y - 9;
-    if (x + textWidth > width - 8) x = item.screen.x - textWidth - 12;
-    x = clamp(x, 8, width - textWidth - 8);
-    if (y < 14) y = item.screen.y + 17;
-    const box = { x: x - 3, y: y - 9, width: textWidth + 6, height: 13 };
-    if (placed.some(other => !(box.x + box.width < other.x || box.x > other.x + other.width || box.y + box.height < other.y || box.y > other.y + other.height))) {
-      continue;
-    }
-    placed.push(box);
-    ctx.globalAlpha = hoverKey && !isHovered && !isSelected ? 0.24 : 1;
-    ctx.strokeStyle = isSelected ? 'rgba(198,255,94,0.46)' : 'rgba(255,255,255,0.18)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(item.screen.x + (x > item.screen.x ? 4 : -4), item.screen.y);
-    ctx.lineTo(x, y - 3);
-    ctx.stroke();
-    ctx.fillStyle = 'rgba(5,7,10,0.84)';
-    ctx.fillRect(x - 3, y - 9, textWidth + 6, 13);
-    ctx.fillStyle = isSelected ? '#eaffc4' : 'rgba(224,231,228,0.74)';
-    ctx.fillText(text, x, y);
-  }
-  ctx.restore();
+    }),
+    { width, height, mobile, dimKey: hoverKey, selectedModelId: selectedModelId ?? null },
+  );
 
   return hits;
 }
@@ -660,7 +686,7 @@ export default function KillLineField({ mode, families = EMPTY_FAMILIES }: KillL
     // Floor
     const lanePoints = KILLLINE_EFFORTS.map((_, index) => project(COST_MIN, floorY, index));
     const farPoints = KILLLINE_EFFORTS.map((_, index) => project(COST_MAX, floorY, index));
-    polygon([...lanePoints, ...farPoints.slice().reverse()], 'rgba(255,255,255,0.022)', 'rgba(255,255,255,0.10)');
+    polygon([...lanePoints, ...farPoints.slice().reverse()], null, 'rgba(255,255,255,0.13)');
 
     ctx.save();
     ctx.setLineDash([2, 5]);
@@ -673,6 +699,37 @@ export default function KillLineField({ mode, families = EMPTY_FAMILIES }: KillL
         project(COST_MAX, floorY, index),
         index === KILLLINE_EFFORTS.length - 1 ? 'rgba(255,255,255,0.16)' : 'rgba(255,255,255,0.07)',
       );
+    }
+    ctx.restore();
+
+    // 3D 包围盒：X/Y/Z 每个方向 4 条棱，共 12 条，转到任何角度都能看清坐标系
+    const boxX: [number, number] = [COST_MIN, COST_MAX];
+    const boxY: [number, number] = [SCORE_MIN, SCORE_MAX];
+    const boxZ: [number, number] = [0, KILLLINE_EFFORTS.length - 1];
+    const corner = (xi: number, yi: number, zi: number) => project(boxX[xi], boxY[yi], boxZ[zi]);
+    const AXIS_X = 'rgba(120,190,255,0.36)';
+    const AXIS_Y = 'rgba(198,255,94,0.42)';
+    const AXIS_Z = 'rgba(255,170,120,0.36)';
+    for (const yi of [0, 1]) {
+      for (const zi of [0, 1]) line(corner(0, yi, zi), corner(1, yi, zi), AXIS_X, 1);
+    }
+    for (const xi of [0, 1]) {
+      for (const zi of [0, 1]) line(corner(xi, 0, zi), corner(xi, 1, zi), AXIS_Y, 1);
+    }
+    for (const xi of [0, 1]) {
+      for (const yi of [0, 1]) line(corner(xi, yi, 0), corner(xi, yi, 1), AXIS_Z, 1);
+    }
+    ctx.save();
+    ctx.font = `700 ${mobile ? 7 : 8}px ${MONO}`;
+    ctx.textAlign = 'center';
+    const axisTags: [string, ScreenPoint, string][] = [
+      ['COST →', corner(1, 0, 0), AXIS_X],
+      ['INDEX ↑', corner(0, 1, 0), AXIS_Y],
+      ['EFFORT →', corner(0, 0, 1), AXIS_Z],
+    ];
+    for (const [text, at, color] of axisTags) {
+      ctx.fillStyle = color;
+      ctx.fillText(text, clamp(at.x, 26, width - 26), clamp(at.y, 14, height - 12));
     }
     ctx.restore();
 
@@ -735,35 +792,10 @@ export default function KillLineField({ mode, families = EMPTY_FAMILIES }: KillL
       ctx.fillText(String(score), point.x - 7, point.y + 3);
       line(point, { x: point.x + 4, y: point.y, depth: point.depth }, 'rgba(255,255,255,0.18)');
     }
-    ctx.fillStyle = 'rgba(183,193,200,0.62)';
-    ctx.textAlign = 'left';
-    ctx.fillText('COST / TASK →', project(COST_MAX, SCORE_MIN, 0).x - 78, project(COST_MAX, SCORE_MIN, 0).y + 31);
-    ctx.save();
-    ctx.translate(axisTop.x - 6, axisTop.y - 24);
-    ctx.rotate(-Math.PI / 2);
-    ctx.textAlign = 'center';
-    ctx.fillText('INDEX →', 0, 0);
-    ctx.restore();
     ctx.restore();
 
     const selectedModelId = state.selectedKey ? POINT_BY_KEY.get(state.selectedKey)?.model.id : null;
     const hoverKey = state.hoverKey;
-
-    // Coverage curtains for selected and labeled models
-    for (const model of models) {
-      const isSelected = model.id === selectedModelId;
-      if (!isSelected && !model.label) continue;
-      if (model.points.length < 2) continue;
-      const sorted = model.points.slice().sort((a, b) => KILLLINE_EFFORTS.indexOf(a.effort) - KILLLINE_EFFORTS.indexOf(b.effort));
-      const topCurve = sorted.map(point => project(point.cost, point.score, KILLLINE_EFFORTS.indexOf(point.effort)));
-      const floorCurve = sorted.map(point => project(point.cost, SCORE_MIN, KILLLINE_EFFORTS.indexOf(point.effort))).reverse();
-      const color = KILLLINE_FAMILY_COLOR[model.family] ?? KILLLINE_FAMILY_COLOR.Other;
-      polygon(
-        [...topCurve, ...floorCurve],
-        isSelected ? hexToRgba(color, 0.08) : 'rgba(255,255,255,0.022)',
-        isSelected ? hexToRgba(color, 0.18) : null,
-      );
-    }
 
     // Model tracks
     for (const model of models) {
@@ -773,7 +805,6 @@ export default function KillLineField({ mode, families = EMPTY_FAMILIES }: KillL
       const color = KILLLINE_FAMILY_COLOR[model.family] ?? KILLLINE_FAMILY_COLOR.Other;
       const sorted = model.points.slice().sort((a, b) => KILLLINE_EFFORTS.indexOf(a.effort) - KILLLINE_EFFORTS.indexOf(b.effort));
       ctx.save();
-      ctx.globalCompositeOperation = 'lighter';
       ctx.globalAlpha = hoverKey && !isHovered && !isSelected ? 0.22 : 1;
       ctx.beginPath();
       sorted.forEach((point, index) => {
@@ -781,8 +812,8 @@ export default function KillLineField({ mode, families = EMPTY_FAMILIES }: KillL
         if (index === 0) ctx.moveTo(screen.x, screen.y);
         else ctx.lineTo(screen.x, screen.y);
       });
-      ctx.strokeStyle = isSelected ? color : hexToRgba(color, 0.3);
-      ctx.lineWidth = isSelected ? 2 : 1;
+      ctx.strokeStyle = isSelected ? color : hexToRgba(color, hoverKey && !isHovered ? 0.3 : 0.62);
+      ctx.lineWidth = isSelected ? 2 : 1.25;
       ctx.stroke();
       ctx.restore();
     }
@@ -833,18 +864,6 @@ export default function KillLineField({ mode, families = EMPTY_FAMILIES }: KillL
       const radius = isSelected ? 8.4 : mobile ? (point.point.effort === 'max' ? 4.8 : 3.6) : point.point.effort === 'max' ? 5.8 : 4.4;
       const screen = point.screen;
 
-      ctx.save();
-      ctx.globalCompositeOperation = 'lighter';
-      ctx.globalAlpha = dimmed ? 0.16 : 1;
-      const glow = ctx.createRadialGradient(screen.x, screen.y, 0, screen.x, screen.y, radius * 3.1);
-      glow.addColorStop(0, hexToRgba(point.color, isSelected ? 0.42 : legacy ? 0.09 : 0.18));
-      glow.addColorStop(1, hexToRgba(point.color, 0));
-      ctx.fillStyle = glow;
-      ctx.beginPath();
-      ctx.arc(screen.x, screen.y, radius * 3.1, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-
       if (!legacy || isSelected) {
         const floor = project(point.point.cost, SCORE_MIN, point.effortIndex);
         ctx.save();
@@ -893,52 +912,15 @@ export default function KillLineField({ mode, families = EMPTY_FAMILIES }: KillL
       });
     }
 
-    // Labels
-    const labelModels = models.filter(model => model.label || model.id === selectedModelId);
-    const labelItems = labelModels
-      .map(model => {
+    // Labels：74 个模型全部标注，颜色跟随家族
+    drawLabels(
+      ctx,
+      models.map(model => {
         const point = bestPoint(model);
-        return { model, point, screen: project(point.cost, point.score, KILLLINE_EFFORTS.indexOf(point.effort)) };
-      })
-      .sort((a, b) => {
-        if (a.model.id === selectedModelId) return -1;
-        if (b.model.id === selectedModelId) return 1;
-        return a.screen.y - b.screen.y;
-      });
-
-    const placed: { x: number; y: number; width: number; height: number }[] = [];
-    ctx.save();
-    ctx.font = `${mobile ? 8 : 9}px ${MONO}`;
-    ctx.textAlign = 'left';
-    for (const item of labelItems) {
-      const isSelected = item.model.id === selectedModelId;
-      const isHovered = hoverKey?.startsWith(`${item.model.id}:`);
-      if (mobile && !isSelected && placed.length >= 2) continue;
-      const text = item.model.name.replace('DeepSeek ', 'DS ');
-      const textWidth = ctx.measureText(text).width;
-      let x = item.screen.x + 11;
-      let y = item.screen.y - 12;
-      if (x + textWidth > width - 10) x = item.screen.x - textWidth - 13;
-      x = clamp(x, 8, width - textWidth - 8);
-      if (y < 16) y = item.screen.y + 20;
-      const box = { x: x - 3, y: y - 9, width: textWidth + 6, height: 13 };
-      if (placed.some(other => !(box.x + box.width < other.x || box.x > other.x + other.width || box.y + box.height < other.y || box.y > other.y + other.height))) {
-        continue;
-      }
-      placed.push(box);
-      ctx.globalAlpha = hoverKey && !isHovered && !isSelected ? 0.24 : 1;
-      ctx.strokeStyle = isSelected ? 'rgba(198,255,94,0.46)' : 'rgba(255,255,255,0.18)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(item.screen.x + (x > item.screen.x ? 4 : -4), item.screen.y);
-      ctx.lineTo(x, y - 3);
-      ctx.stroke();
-      ctx.fillStyle = 'rgba(5,7,10,0.84)';
-      ctx.fillRect(x - 3, y - 9, textWidth + 6, 13);
-      ctx.fillStyle = isSelected ? '#eaffc4' : 'rgba(224,231,228,0.74)';
-      ctx.fillText(text, x, y);
-    }
-    ctx.restore();
+        return { model, screen: project(point.cost, point.score, KILLLINE_EFFORTS.indexOf(point.effort)) };
+      }),
+      { width, height, mobile, dimKey: hoverKey, selectedModelId: selectedModelId ?? null },
+    );
 
     state.hits = hits;
   }, []);
@@ -1093,7 +1075,7 @@ export default function KillLineField({ mode, families = EMPTY_FAMILIES }: KillL
       const dx = event.clientX - state.lastX;
       const dy = event.clientY - state.lastY;
       state.yaw += dx * 0.0085;
-      state.pitch = clamp(state.pitch + dy * 0.006, -0.14, 1.12);
+      state.pitch = clamp(state.pitch + dy * 0.006, -PITCH_LIMIT, PITCH_LIMIT);
       state.lastX = event.clientX;
       state.lastY = event.clientY;
       scheduleDraw();
@@ -1139,8 +1121,8 @@ export default function KillLineField({ mode, families = EMPTY_FAMILIES }: KillL
     if (state.mode !== '3d' && event.key !== 'Escape') return;
     if (event.key === 'ArrowLeft') state.yaw -= 0.12;
     else if (event.key === 'ArrowRight') state.yaw += 0.12;
-    else if (event.key === 'ArrowUp') state.pitch = clamp(state.pitch - 0.08, -0.14, 1.12);
-    else if (event.key === 'ArrowDown') state.pitch = clamp(state.pitch + 0.08, -0.14, 1.12);
+    else if (event.key === 'ArrowUp') state.pitch = clamp(state.pitch - 0.08, -PITCH_LIMIT, PITCH_LIMIT);
+    else if (event.key === 'ArrowDown') state.pitch = clamp(state.pitch + 0.08, -PITCH_LIMIT, PITCH_LIMIT);
     else if (event.key === '+' || event.key === '=') state.zoom = clamp(state.zoom * 1.06, 0.72, 1.55);
     else if (event.key === '-') state.zoom = clamp(state.zoom * 0.94, 0.72, 1.55);
     else if (event.key === 'Escape') {

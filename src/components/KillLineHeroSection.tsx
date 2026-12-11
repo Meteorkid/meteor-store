@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { Link } from '@/i18n/navigation';
 import { KILLLINE_FAMILY_COLOR, KILLLINE_MODEL_COUNT, KILLLINE_MODELS } from '@/data/killline-models';
 import KillLineField from './KillLineField';
 import styles from './KillLineHeroSection.module.css';
@@ -130,31 +129,13 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
         <KillLineField mode={view} families={families} />
       </div>
 
-      <div className={styles.copy}>
-        <p className={styles.eyebrow}><span className={styles.signal} aria-hidden="true" />SYSTEM 05 / KILL LINE</p>
-        <h1 id="home-killline-title" className={styles.title}>
-          <span className={styles.titleTop}>{english ? 'KILL' : '斩杀'}</span>{english ? ' ' : null}
-          <span className={styles.titleBottom}>{english ? 'LINE' : '线'}<i className={styles.caret} aria-hidden="true" /></span>
-        </h1>
-        <p className={styles.lede}>
-          {english
-            ? 'What clears the line stays. A curated field of tools, applications and writing that survive the cut.'
-            : '不够好的，留在场外。这里只陈列越过斩杀线的工具、应用与文字。'}
-        </p>
-        <p className={styles.meta}><span>THEME 05</span><span>SITE APPEARANCE / 站点外观</span></p>
-        <div className={styles.actions}>
-          <Link className={styles.primary} href="/products"><span>{english ? 'Enter the field' : '进入产品场'}</span><span aria-hidden="true">↘</span></Link>
-          <Link className={styles.ghost} href="/docs"><span>{english ? 'Read the method' : '读方法'}</span><span aria-hidden="true">↗</span></Link>
-        </div>
-        <div className={styles.stats} role="group" aria-label={english ? 'Catalogue facts' : '目录统计'}>
-          {stats.map(stat => (
-            <div className={styles.stat} key={stat.label} role="group" aria-label={`${stat.label}: ${stat.value}`}>
-              <span className={styles.statValue}>{String(stat.value).padStart(2, '0')}</span>
-              <span className={styles.statLabel}>{stat.label}</span>
-            </div>
-          ))}
-        </div>
-      </div>
+      <h1 id="home-killline-title" className={styles.srOnly}>{english ? 'KILL LINE' : '斩杀线'}</h1>
+      <p className={styles.srOnly}>
+        {english
+          ? 'What clears the line stays. A curated field of tools, applications and writing that survive the cut. '
+          : '不够好的，留在场外。这里只陈列越过斩杀线的工具、应用与文字。'}
+        {stats.map(stat => `${stat.label} ${stat.value}`).join(' · ')}
+      </p>
 
       <div className={styles.dock} data-killline-dock>
         <div className={styles.panelTop}>
