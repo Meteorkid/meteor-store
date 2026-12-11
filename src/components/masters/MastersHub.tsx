@@ -75,7 +75,7 @@ function MastersHubForIdentity({ kind = 'masters', year, nowIso, rounds: initial
   const sameIdentity = activeUserId !== null && activeUserId === userId;
   const needsFetch = activeUserId !== null && !sameIdentity;
   const [rounds, setRounds] = useState<MastersRound[]>(initialRounds);
-  const [roundsLoading, setRoundsLoading] = useState(false);
+  const [roundsLoading, setRoundsLoading] = useState(initialRounds.length === 0 && initialView === 'time' && initialScope !== 'mine');
   const roundsLoaded = useRef(initialRounds.length > 0);
   const [watches, setWatches] = useState(sameIdentity ? initialWatches : []);
   const [ownRounds, setOwnRounds] = useState(sameIdentity ? watchedRounds : []);

@@ -71,7 +71,7 @@ export default async function MastersPage({ params, searchParams }: {
         initialQuery={initialQuery}
         nowIso={now.toISOString()}
         userId={session?.userId ?? null}
-        rounds={initialView === 'time' ? rounds : []}
+        rounds={[]}
         initialProgrammes={directoryProgrammes}
         initialWatches={watches} watchedRounds={watchedRounds} initialShortlistKeys={initialShortlistKeys}
         loadFailed={roundsResult.status === 'rejected'} watchesFailed={watchesResult.status === 'rejected' || watchedRoundsResult.status === 'rejected'} />
