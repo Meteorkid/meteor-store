@@ -28,12 +28,31 @@ export default function IeltsProgressActions({ locale, slug, userId, initialStud
   const [error, setError] = useState(false);
 
   if (!userId) {
+    /*
+     * 未登录不再给一行下划线小字：读到文末的人已经花了十几分钟，
+     * 这里换成一张带说明和一个整行按钮的卡（Material 的 sign-in prompt），
+     * 手机上拇指能直接按到。
+     */
     return (
-      <p className="t-footnote text-white/55">
-        <Link href={{ pathname: '/login', query: { next: `/study/ielts/${slug}` } }} className="text-violet-300 underline decoration-violet-400/40 underline-offset-4 hover:text-violet-200">
-          {copy.progressLogin}
+      <div data-ielts-login-card className="mt-2 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+        <div className="flex items-start gap-3">
+          <span aria-hidden="true" className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-violet-400/30 bg-violet-400/10 text-violet-200">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
+              <circle cx="12" cy="8" r="3.4" /><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" />
+            </svg>
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="t-title-4 text-white">{copy.progressLogin}</p>
+            <p className="mt-1 t-footnote leading-5 text-white/55">{copy.progressLoginHint}</p>
+          </div>
+        </div>
+        <Link
+          href={{ pathname: '/login', query: { next: `/study/ielts/${slug}` } }}
+          className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-violet-600 text-sm font-semibold text-white transition-colors hover:bg-violet-500"
+        >
+          {copy.progressLoginCta}
         </Link>
-      </p>
+      </div>
     );
   }
 
