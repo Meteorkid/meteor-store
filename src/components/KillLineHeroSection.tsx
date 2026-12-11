@@ -20,6 +20,7 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
   const [view, setView] = useState<'3d' | '2d'>('3d');
   const [cut, setCut] = useState<KillLineView>('free');
   const [showSurfaces, setShowSurfaces] = useState(true);
+  const [dockOpen, setDockOpen] = useState(true);
   const [families, setFamilies] = useState<string[]>([]);
   const [filterMode, setFilterMode] = useState<'multi' | 'single'>('multi');
   const fieldRef = useRef<KillLineFieldHandle>(null);
@@ -159,7 +160,8 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
         {stats.map(stat => `${stat.label} ${stat.value}`).join(' · ')}
       </p>
 
-      <div className={styles.dock} data-killline-dock>
+      {dockOpen ? (
+      <div className={styles.dock} id="killline-dock-panel" data-killline-dock>
         <span className={styles.dockTag}>FIELD / 05</span>
         <div className={styles.viewSwitch} role="group" aria-label={english ? 'View and cross section' : '视图与切面'}>
           <button type="button" aria-label={english ? '3D axonometric view' : '三维轴测'} aria-pressed={view === '3d' && cut === 'free'} onClick={() => applyCut('free')}>
@@ -238,7 +240,35 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
         <span className={styles.dockCount}>
           {families.length || shownModelCount !== KILLLINE_MODEL_COUNT ? `${shownModelCount} / ${KILLLINE_MODEL_COUNT}` : KILLLINE_MODEL_COUNT} MODELS
         </span>
+        <button
+          type="button"
+          className={styles.collapse}
+          aria-label={english ? 'Hide control bar' : '收起控制条'}
+          title={english ? 'Hide control bar' : '收起控制条'}
+          aria-expanded="true"
+          aria-controls="killline-dock-panel"
+          onClick={() => setDockOpen(false)}
+        >
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 7.5 6 4l3.5 3.5" /></svg>
+        </button>
       </div>
+      ) : (
+        <button
+          type="button"
+          className={styles.dockDot}
+          aria-label={english ? 'Show control bar' : '展开控制条'}
+          title={english ? 'Show control bar' : '展开控制条'}
+          aria-expanded="false"
+          onClick={() => setDockOpen(true)}
+        >
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <rect x="3" y="4" width="10" height="1.6" />
+            <rect x="3" y="7.2" width="10" height="1.6" />
+            <rect x="3" y="10.4" width="10" height="1.6" />
+          </svg>
+          <span className={styles.dockDotCount}>{shownModelCount}</span>
+        </button>
+      )}
     </section>
   );
 }
