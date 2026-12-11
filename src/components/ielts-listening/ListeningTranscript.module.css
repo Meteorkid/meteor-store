@@ -12,3 +12,31 @@
     outline-offset: 2px;
   }
 }
+
+/* 当前句的播放键换成三根跳动的条，和音乐/播客 App 的「正在播放」一致：
+ * 原文里一眼能看出播到哪，不必去找左边那条紫色边框。 */
+.eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.eq span {
+  width: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  animation: eq-bounce 0.95s ease-in-out infinite;
+}
+
+.eq span:nth-child(2) { animation-delay: 0.16s; }
+.eq span:nth-child(3) { animation-delay: 0.32s; }
+
+@keyframes eq-bounce {
+  0%, 100% { height: 4px; }
+  50% { height: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eq span { animation: none; height: 8px; }
+}

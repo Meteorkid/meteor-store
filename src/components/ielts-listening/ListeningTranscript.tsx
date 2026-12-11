@@ -63,10 +63,13 @@ export default function ListeningTranscript({
     const line = body.querySelector<HTMLElement>(`[data-sentence="${activeIndex + 1}"]`);
     if (!line) return;
     const rect = line.getBoundingClientRect();
+    /* 舒适带：上方留出吸顶搜索条，下方留出迷你播放条 + 底栏（约 170px）。
+     * 只做「nearest」不够——行刚好贴在带上沿时看起来没问题，实际最后一行
+     * 会压在底栏后面。所以出了舒适带就把行首送到视口 42% 处。 */
     const topGuard = 96;
-    const bottomGuard = window.innerHeight - 132;
+    const bottomGuard = window.innerHeight - 170;
     if (rect.top >= topGuard && rect.bottom <= bottomGuard) return;
-    line.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    window.scrollBy({ top: rect.top - window.innerHeight * 0.42, behavior: 'smooth' });
   }, [activeIndex, follow, view]);
 
   function chooseWord(anchor: HTMLElement, word: string, sentenceIndex: number) {
@@ -132,11 +135,11 @@ export default function ListeningTranscript({
       const tone = SPEAKER_TONES[(speakerIndex.get(utterance.speaker) ?? 0) % SPEAKER_TONES.length];
       return <li key={sentenceIndex} id={`sentence-${sentenceIndex + 1}`} data-sentence={sentenceIndex + 1}
         aria-current={active ? 'true' : undefined}
-        className={`scroll-mt-28 rounded-xl border-l-2 px-2 py-2 transition-colors sm:px-3 ${active ? 'border-violet-300/70 bg-violet-400/10' : 'border-transparent'}`}>
+        className={`scroll-mt-28 rounded-xl border-l-2 px-2 py-2 transition-colors sm:px-3 ${active ? 'border-violet-300/80 bg-violet-400/[0.13]' : 'border-transparent'}`}>
         <div className="flex items-start gap-2">
           <button type="button" onClick={() => onPlaySentence(sentenceIndex)} aria-label={`${copy.practice.replay} · ${copy.practice.sentenceNo(sentenceIndex + 1)}`}
-            className="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-white/15 text-xs text-white/70 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-violet-300">
-            <span aria-hidden="true">▶</span>
+            className={`mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-full border text-xs transition-colors focus-visible:outline-2 focus-visible:outline-violet-300 ${active ? 'border-violet-300/60 bg-violet-400/20 text-white' : 'border-white/15 text-white/70 hover:bg-white/10'}`}>
+            {active ? <span aria-hidden="true" className={styles.eq}><span /><span /><span /></span> : <span aria-hidden="true">▶</span>}
           </button>
           <div className="min-w-0 flex-1">
             <div className="mb-0.5 flex flex-wrap items-center gap-2">
