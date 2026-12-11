@@ -499,6 +499,24 @@ describe('verified admissions content', () => {
     }
   });
 
+  it('keeps six Hong Kong taught computing programmes on official requirement pages', () => {
+    const sources: Record<string, string> = {
+      p_hong_kong_930lae: 'https://www.msc-cs.hku.hk/Admission/Requirements',
+      p_hong_kong_v7jvui: 'https://msc.cse.cuhk.edu.hk/?page_id=136&lang=en',
+      p_hong_kong_sgh9i6: 'https://prog-crs.hkust.edu.hk/pgprog/2027-28/msc-bdt',
+      p_hong_kong_h78obc: 'https://prog-crs.hkust.edu.hk/pgprog/2027-28/msc-it',
+      p_hong_kong_vwx260: 'https://www.polyu.edu.hk/comp/study/taught-postgraduate-programme/mscit/entrance-requirements/',
+      p_hong_kong_1pe0bby: 'https://www.cs.cityu.edu.hk/academic-programmes/msc-computer-science/admissions',
+    };
+    for (const [key, sourceUrl] of Object.entries(sources)) {
+      const programme = verifiedAdmissionsProgrammes.find(item => item.key === key)!;
+      expect(programme.kind).toBe('masters');
+      expect(programme.studyType).toBe('taught');
+      expect(programme.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(3);
+      expect(programme.requirements.sourceUrl).toBe(sourceUrl);
+    }
+  });
+
   it('parses every row and keeps programme keys aligned with the merge key', () => {
     for (const row of verifiedAdmissionsProgrammes) {
       const parsed = AdmissionsProgrammeSchema.parse(row);
