@@ -23,7 +23,7 @@ export const expandedAdmissionsProgrammes20: AdmissionsProgramme[] = [
     programme: 'MPhil in Economics',
     subject: '经济学',
     studyType: 'research',
-    studyMode: '全日制 2 年',
+    studyMode: '全日制 21 个月',
     durationMonths: 21,
     tuitionText: '2027/28：Home £29,130/年；Overseas £34,850/年',
     currency: 'GBP',

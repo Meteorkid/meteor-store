@@ -45,8 +45,14 @@ function tuitionLabel(programme: ProgrammeCard, copy: WorkspaceCopy): string {
 
 function typeLabel(programme: ProgrammeCard, copy: WorkspaceCopy): string {
   const type = programme.studyType === 'research' ? copy.shortlist.typeResearch : copy.shortlist.typeTaught;
+  const mode = programme.studyMode?.trim();
   const months = programme.details?.durationMonths;
-  return months ? `${type} · ${copy.shortlist.duration.replace('{months}', String(months))}` : `${type}${programme.studyMode ? ` · ${programme.studyMode}` : ''}`;
+  // studyMode 是经过官网核验的完整口径，含年限/月数时优先展示；
+  // durationMonths 只在 studyMode 尚未写入学制时兜底，避免同一项目在项目卡
+  // 写“1–2 年”、短名单却写成固定“12 个月”。
+  const modeHasDuration = mode ? /(年|个月|month|year)/i.test(mode) : false;
+  if (mode && modeHasDuration) return `${type} · ${mode}`;
+  return months ? `${type} · ${copy.shortlist.duration.replace('{months}', String(months))}` : `${type}${mode ? ` · ${mode}` : ''}`;
 }
 
 export default function ShortlistPanel({

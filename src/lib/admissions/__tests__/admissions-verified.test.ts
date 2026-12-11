@@ -147,7 +147,7 @@ describe('verified admissions content', () => {
     const imperialEconomics = verifiedAdmissionsProgrammes.find(item => item.key === 'p_uk_mstrqd')!;
     expect(imperialEconomics.programme).toBe('MSc Economics & Strategy for Business');
     expect(imperialEconomics.tuitionText).toContain('£48,000');
-    expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_uk_ad63em' && item.studyMode === '全日制 2 年')).toBe(true);
+    expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_uk_ad63em' && item.studyMode === '全日制 21 个月')).toBe(true);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_uk_mru4uy' && item.studyMode === '全日制 9 个月')).toBe(true);
     expect(verifiedAdmissionsProgrammes.find(item => item.key === 'p_uk_mru4uy')?.tuitionText).toContain('46,128');
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_uk_s5rx18' && item.tuitionText.includes('43,100'))).toBe(true);
@@ -226,6 +226,8 @@ describe('verified admissions content', () => {
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_uk_tl2scj' && item.university === 'Imperial College London' && item.programme === 'MSc Finance')).toBe(true);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_uk_uc3mhg' && item.university === 'London School of Economics and Political Science' && item.programme === 'MSc Finance')).toBe(true);
     expect(verifiedAdmissionsProgrammes.some(item => item.key === 'p_uk_8ljkd6' && item.university === 'University College London' && item.programme === 'MSc Finance')).toBe(true);
+    expect(verifiedAdmissionsProgrammes.find(item => item.key === 'p_uk_uc3mhg')?.studyMode).toBe('全日制 10 个月');
+    expect(verifiedAdmissionsProgrammes.find(item => item.key === 'p_uk_8ljkd6')?.studyMode).toBe('全日制 11 个月');
     for (const key of ['p_uk_1rk7tve', 'p_uk_1me0dz1', 'p_uk_1lb2sb8']) {
       const ucl = verifiedAdmissionsProgrammes.find(item => item.key === key)!;
       expect(ucl.requirements.english?.length ?? 0).toBeGreaterThanOrEqual(4);
