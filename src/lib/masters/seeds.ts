@@ -50,12 +50,12 @@ export const mastersSeeds: MastersRoundInput[] = [
   }),
   seed('nus-mcomp-infosec-2027-august', 'singapore', {
     ...base, university: '新加坡国立大学', programme: 'Master of Computing（Infocomm Security Specialisation）',
-    subject: '计算机与信息安全', studyMode: '待核验（本申请页未注明修读模式及学制）', intakeLabel: '2027年8月入学',
+    subject: '计算机与信息安全', studyMode: '全日制 1.5 年；兼读制 2.5 年', intakeLabel: '2027年8月入学',
     applicantGroup: 'MComp with Specialisations申请者，含国际申请者；本记录为信息安全方向', roundName: '8月入学申请期',
     opensOn: '2026-10-01', openingState: 'scheduled', openingNote: '官方申请表明确开放日2026-10-01。',
     deadlineOn: '2027-01-31', deadlineText: '31 January 2027（未公布具体时刻和时区）',
     officialUrl: 'https://www.comp.nus.edu.sg/programmes/pg/misc/application/',
-    sourceNote: '官方申请期为2026-10-01至2027-01-31，对应8月入学。须在截止前提交完整申请并缴费；国际申请者材料要求单列。未将此日期当作奖学金期限，未擅自补时区或23:59。',
+    sourceNote: '官方申请期为2026-10-01至2027-01-31，对应8月入学。官方项目页明确全日制 1.5 年、兼读制 2.5 年。须在截止前提交完整申请并缴费；国际申请者材料要求单列。未将此日期当作奖学金期限，未擅自补时区或23:59。',
   }),
   seed('oxford-advanced-cs-2027-final', 'uk', {
     ...base, university: 'University of Oxford', programme: 'MSc in Advanced Computer Science',

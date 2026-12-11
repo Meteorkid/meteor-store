@@ -171,7 +171,7 @@ const coreAdmissionsProgrammes: AdmissionsProgramme[] = [
     programme: 'Master of Computing（Infocomm Security Specialisation）',
     subject: '计算机科学',
     studyType: 'taught',
-    studyMode: '全日制',
+    studyMode: '全日制 1.5 年；兼读制 2.5 年',
     durationMonths: 18,
     tuitionText: '2027/28 入学 S$69,215（含 9% GST）',
     currency: 'SGD',
