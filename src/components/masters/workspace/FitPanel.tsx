@@ -5,7 +5,7 @@ import type { AdmissionsProfile } from '@/lib/admissions/workspace-types';
 import { evaluateFit, fitStatusLabel, type FitResult, type FitStatus } from '@/lib/admissions/fit';
 import type { ShortlistEntry } from './ShortlistPanel';
 import { Badge, EmptyState, Field, SectionHeading, buttonClass, inputClass, nextDeadlineLabel, primaryButtonClass, programmeName } from './ui';
-import { workspaceDeadlineKindLabel, type WorkspaceCopy } from './text';
+import { shouldShowRequirementText, workspaceDeadlineKindLabel, type WorkspaceCopy } from './text';
 
 interface Props {
   profile: AdmissionsProfile | null;
@@ -102,7 +102,7 @@ function CheckRow({ check, copy, locale }: { check: FitResult['checks'][number];
     </div>
     <div className="mt-1 grid gap-1 t-footnote leading-5 text-white/50 sm:grid-cols-2">
       {check.actual && <p><span className="text-white/35">{copy.fit.actual}: </span>{check.actual}</p>}
-      {check.required && (locale === 'zh'
+      {check.required && (shouldShowRequirementText(check.required, locale)
         ? <p><span className="text-white/35">{copy.fit.required}: </span>{check.required}</p>
         : <p className="text-violet-200/65">{copy.fit.requirementInChinese}</p>)}
     </div>

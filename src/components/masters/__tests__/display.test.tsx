@@ -6,7 +6,7 @@ import MastersHub from '../MastersHub';
 import MastersCalendar from '../MastersCalendar';
 import MastersTimeline from '../MastersTimeline';
 import { mastersText } from '../text';
-import { workspaceDeadlineKindLabel, workspaceText } from '../workspace/text';
+import { shouldShowRequirementText, workspaceDeadlineKindLabel, workspaceText } from '../workspace/text';
 import { mastersCalendarHue } from '@/lib/masters/calendar';
 import { roundFixture, watchFixture } from './fixtures';
 
@@ -18,6 +18,9 @@ describe('申请日历展示', () => {
   it('英文工作台的要求降级文案不含中文，并指向官方原文', () => {
     expect(workspaceText.en.fit.requirementInChinese).toContain('official requirement page');
     expect(workspaceText.en.fit.requirementInChinese).not.toMatch(/[\u4e00-\u9fff]/);
+    expect(shouldShowRequirementText('IELTS 6.5', 'en')).toBe(true);
+    expect(shouldShowRequirementText('一等荣誉学位', 'en')).toBe(false);
+    expect(shouldShowRequirementText('一等荣誉学位', 'zh')).toBe(true);
   });
 
   it('工作台截止标签按事件类型区分，不把奖学金轮写成普通截止', () => {

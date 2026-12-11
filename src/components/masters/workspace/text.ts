@@ -434,6 +434,10 @@ export const workspaceText = {
 type DeepWiden<T> = T extends string ? string : T extends number ? number : T extends boolean ? boolean : T extends readonly (infer U)[] ? DeepWiden<U>[] : { [K in keyof T]: DeepWiden<T[K]> };
 export type WorkspaceCopy = DeepWiden<typeof workspaceText.zh>;
 
+export function shouldShowRequirementText(required: string, locale: 'zh' | 'en') {
+  return locale === 'zh' || !/[\u4e00-\u9fff]/.test(required);
+}
+
 export function workspaceDeadlineKindLabel(
   copy: WorkspaceCopy,
   eventType: MastersRound['details']['eventType'] | null | undefined,
