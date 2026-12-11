@@ -118,6 +118,7 @@ export default function ShortlistPanel({
                   <Badge tone="neutral">{copy.shortlist.rounds.replace('{count}', String(programme.rounds.length))}</Badge>
                   {programme.details?.isDemo && <Badge tone="violet">{copy.common.demo}</Badge>}
                 </div>
+                {programme.nextRound?.details.applicantGroup && <p className="mt-2 t-footnote leading-5 text-white/40">{copy.common.applicant}: {programme.nextRound.details.applicantGroup}</p>}
                 <div className="mt-3 grid gap-2 sm:grid-cols-[9rem_minmax(0,1fr)]">
                   <label className="block">
                     <span className="block t-footnote text-white/45">{copy.shortlist.priority}</span>
