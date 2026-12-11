@@ -58,7 +58,6 @@ export const INTAKE_EN_EXTRA: Record<string, string> = {
   '2027 年 1 月 / 7 月': 'January / July 2027',
   '2027 年多个入学时间': 'Multiple 2027 entry points',
   '2027 年 7–12 月入学': 'July–December 2027 entry',
-  '2027 年 8 月入学': 'August 2027 entry',
   '2027 年研究期 1–4': 'Research Periods 1–4, 2027',
   '2027 年秋季入学': 'Fall 2027 entry',
   '2027/28 入学': '2027/28 entry',
@@ -124,8 +123,6 @@ export const ROUND_NAME_EN_EXTRA: Record<string, string> = {
 };
 
 export const DEADLINE_TEXT_EN_EXTRA: Record<string, string> = {
-  '2027-01-31（2027 年 8 月入学申请截止）':
-    '31 January 2027 (August 2027 entry application deadline)',
   '2027-01-17（2027 奖学金轮次 3；2027 年 7–12 月入学）':
     '17 January 2027 (2027 scholarship round 3; July–December 2027 entry)',
   '2027-04-25（2027 奖学金轮次 4；2027 年 7–12 月入学）':
@@ -237,8 +234,6 @@ export const SUBJECT_EN_EXTRA: Record<string, string> = {
 };
 
 export const APPLICANT_GROUP_EN_EXTRA: Record<string, string> = {
-  '2027 年 8 月入学的 SMU PhD in Computer Science 申请者':
-    'SMU PhD in Computer Science applicants for August 2027 entry',
   '2027 年 7–12 月入学的 DR-PHILEIT 申请者（含 MRS / CIS PhD Scholarship）':
     'DR-PHILEIT applicants for July–December 2027 entry (including MRS / CIS PhD Scholarship consideration)',
   '2027 年入学的计算机科学博士申请者': 'Computer Science PhD applicants for 2027 entry',
@@ -293,8 +288,6 @@ export const APPLICANT_GROUP_EN_EXTRA: Record<string, string> = {
 };
 
 export const OPENING_NOTE_EN_EXTRA: Record<string, string> = {
-  'SMU SCIS Online Application 页：AY2027-28 Term 1 于 2026-08-01 开放。':
-    'SMU SCIS Online Application: AY2027-28 Term 1 opened on 1 August 2026.',
   '官方 2027 奖学金轮次表只列截止日，未列开放日。':
     'The official 2027 scholarship round table lists closing dates only, not opening dates.',
   'Adelaide University 2027 博士申请已开放；官网列 1 月、7 月两个开学节点。':
