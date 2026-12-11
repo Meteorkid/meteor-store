@@ -81,7 +81,7 @@ export default function ListeningQuestions({ lesson, answers, onChange, scope, g
     if (!inline) {
       /* 换行答案做成「题号格子 + 输入区」一整块：题号不再是浮在框外的两个数字，
        * 而是嵌在字段左侧的分隔格里，卡片里看过去只有一条干净的输入行。 */
-      return <span className="block w-full scroll-mt-24" data-listening-q={number}>
+      return <span className="block w-full scroll-mt-44" data-listening-q={number}>
         <span className={`flex w-full items-stretch overflow-hidden rounded-lg border transition-colors ${fieldTone(result)} ${graded ? '' : 'focus-within:border-violet-300/70'}`}>
           <span aria-hidden="true" className="flex w-9 shrink-0 select-none items-center justify-center border-r border-white/10 bg-white/[0.04] text-[11px] font-semibold tabular-nums text-white/45">{number}</span>
           <input
@@ -94,7 +94,7 @@ export default function ListeningQuestions({ lesson, answers, onChange, scope, g
         {result && !result.correct && <span className="mt-1 block text-xs text-emerald-200">{copy.correctAnswer} · {result.accepted}</span>}
       </span>;
     }
-    return <span className="inline-flex items-center gap-1 align-baseline scroll-mt-24" data-listening-q={number}>
+    return <span className="inline-flex items-center gap-1 align-baseline scroll-mt-44" data-listening-q={number}>
       <span aria-hidden="true" className="text-[11px] font-semibold tabular-nums text-white/45">{number}</span>
       <input
         type="text" value={value} disabled={disabled} autoComplete="off" spellCheck={false}
@@ -174,14 +174,14 @@ export default function ListeningQuestions({ lesson, answers, onChange, scope, g
           : <dl className="space-y-2">
             {section.rows.map((row, rowIndex) => <div key={rowIndex} className="grid gap-x-3 gap-y-1 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] sm:items-baseline">
               <dt className="text-[15px] leading-7 text-white/75">{lead(row.lead)}</dt>
-              <dd className="space-y-1 text-[15px] leading-8">{row.cells.map((cell, cellIndex) => <div key={cellIndex}>{segments(cell)}</div>)}</dd>
+              <dd className="space-y-1 text-[15px] leading-8">{row.cells.map((cell, cellIndex) => <div key={cellIndex}>{segments(cell, !(cell.length === 1 && 'blank' in cell[0]))}</div>)}</dd>
             </div>)}
           </dl>)}
         {section.kind === 'choice-single' && <div className="space-y-4">
           {section.questions.map(question => {
             const result = graded ? resultOf(grade, question.number) : undefined;
             const chosen = answers[String(question.number)] ?? '';
-            return <fieldset key={question.number} data-listening-q={question.number} disabled={disabled || !inScope(question.number)} className={`scroll-mt-24 ${inScope(question.number) ? '' : 'opacity-50'}`}>
+            return <fieldset key={question.number} data-listening-q={question.number} disabled={disabled || !inScope(question.number)} className={`scroll-mt-44 ${inScope(question.number) ? '' : 'opacity-50'}`}>
               <legend className="mb-2 text-[15px] font-medium leading-7 text-white/90">
                 <span className="mr-2 inline-flex min-w-6 justify-center rounded bg-white/10 px-1 text-xs font-semibold tabular-nums text-white/70">{question.number}</span>
                 {question.stem}
@@ -203,7 +203,7 @@ export default function ListeningQuestions({ lesson, answers, onChange, scope, g
         </div>}
         {section.kind === 'choice-multiple' && (() => {
           const picked = selectedLetters(numbers);
-          return <fieldset disabled={disabled} data-listening-q={numbers[0]} className="scroll-mt-24">
+          return <fieldset disabled={disabled} data-listening-q={numbers[0]} className="scroll-mt-44">
             <legend className="mb-2 text-[15px] font-medium leading-7 text-white/90">{section.stem}</legend>
             <div className="mb-2 flex items-center gap-2 text-[11px] text-white/55">
               <span>{copy.selectCount(section.select)}</span>
@@ -239,7 +239,7 @@ export default function ListeningQuestions({ lesson, answers, onChange, scope, g
           <div className="space-y-2">
             {section.items.map(item => {
               const result = graded ? resultOf(grade, item.number) : undefined;
-              return <div key={item.number} data-listening-q={item.number} className="flex scroll-mt-24 flex-col gap-1.5 rounded-lg border border-white/10 px-3 py-2 sm:flex-row sm:items-center sm:justify-between">
+              return <div key={item.number} data-listening-q={item.number} className="flex scroll-mt-44 flex-col gap-1.5 rounded-lg border border-white/10 px-3 py-2 sm:flex-row sm:items-center sm:justify-between">
                 <span className="min-w-0 text-[14px] leading-6 text-white/85">
                   <span className="mr-2 inline-flex min-w-6 justify-center rounded bg-white/10 px-1 text-xs font-semibold tabular-nums text-white/70">{item.number}</span>
                   {item.text}
