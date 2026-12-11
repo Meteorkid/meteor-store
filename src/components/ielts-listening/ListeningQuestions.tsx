@@ -78,14 +78,30 @@ export default function ListeningQuestions({ lesson, answers, onChange, scope, g
     /* 手机上的填空框按「一行一个答案」来设计：卡片里给到 44px 高、至少 5.5rem 宽，
      * 手指按下去是整块可点区域，而不是 36px 的小方块；
      * 句子中间的内联空仍然跟随文字宽度，不把行高撑开。 */
-    return <span className={`inline-flex items-center gap-1 ${inline ? 'align-baseline' : 'w-full'}`}>
+    if (!inline) {
+      /* 换行答案做成「题号格子 + 输入区」一整块：题号不再是浮在框外的两个数字，
+       * 而是嵌在字段左侧的分隔格里，卡片里看过去只有一条干净的输入行。 */
+      return <span className="block w-full">
+        <span className={`flex w-full items-stretch overflow-hidden rounded-lg border transition-colors ${fieldTone(result)} ${graded ? '' : 'focus-within:border-violet-300/70'}`}>
+          <span aria-hidden="true" className="flex w-9 shrink-0 select-none items-center justify-center border-r border-white/10 bg-white/[0.04] text-[11px] font-semibold tabular-nums text-white/45">{number}</span>
+          <input
+            type="text" value={value} disabled={disabled} autoComplete="off" spellCheck={false}
+            aria-label={copy.wrongBadge(number)}
+            onChange={event => setValue(number, event.target.value)}
+            className="h-11 min-w-0 flex-1 bg-transparent px-3 text-base leading-6 text-white outline-none"
+          />
+        </span>
+        {result && !result.correct && <span className="mt-1 block text-xs text-emerald-200">{copy.correctAnswer} · {result.accepted}</span>}
+      </span>;
+    }
+    return <span className="inline-flex items-center gap-1 align-baseline">
       <span aria-hidden="true" className="text-[11px] font-semibold tabular-nums text-white/45">{number}</span>
       <input
         type="text" value={value} disabled={disabled} autoComplete="off" spellCheck={false}
         aria-label={copy.wrongBadge(number)}
         onChange={event => setValue(number, event.target.value)}
-        style={inline ? { width: `${Math.min(22, Math.max(7, value.length + 2))}ch` } : undefined}
-        className={`max-w-full rounded-md border px-2.5 py-1 text-base leading-6 text-white outline-none transition-colors ${inline ? 'min-h-9' : 'h-11 flex-1 min-w-[5.5rem] bg-white/[0.05]'} ${fieldTone(result)} ${graded ? '' : 'focus:outline-1 focus:outline-violet-300/40'}`}
+        style={{ width: `${Math.min(22, Math.max(7, value.length + 2))}ch` }}
+        className={`min-h-9 max-w-full rounded-md border px-2.5 py-1 text-base leading-6 text-white outline-none transition-colors ${fieldTone(result)} ${graded ? '' : 'focus:outline-1 focus:outline-violet-300/40'}`}
       />
       {result && !result.correct && <span className="text-xs text-emerald-200">→ {result.accepted}</span>}
     </span>;
@@ -140,14 +156,17 @@ export default function ListeningQuestions({ lesson, answers, onChange, scope, g
               </table>
             </div>
             {/* 手机：34rem 的表格在 390px 屏上只能横向拖，题面会被切掉半边。
-             * 每行改成一张卡片，列名降级成 11px 的小标题，答案框占满整行。 */}
-            <ul className="space-y-2 sm:hidden">
-              {section.rows.map((row, rowIndex) => <li key={rowIndex} className="rounded-xl border border-white/10 bg-black/20 p-3">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/35">{columns[0]}</p>
-                <div className="mt-0.5 text-[15px] leading-6 text-white/85">{lead(row.lead) ?? <span className="text-white/30">—</span>}</div>
-                {row.cells.map((cell, cellIndex) => <div key={cellIndex} className="mt-2.5">
-                  <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/35">{columns[cellIndex + 1]}</p>
-                  <div className="text-[15px] leading-7 text-white/85">{segments(cell, false)}</div>
+             * 每行改成一张卡片，列名降到左侧当行标签（iOS 分组列表的样子），
+             * 值在右栏；整块只有一个外框，行与行之间是发丝线，不再层层套框。 */}
+            <ul className="divide-y divide-white/[0.07] overflow-hidden rounded-xl border border-white/10 bg-black/20 sm:hidden">
+              {section.rows.map((row, rowIndex) => <li key={rowIndex} className="px-3.5 py-3">
+                <div className="flex items-start gap-3">
+                  <p className="w-[4.25rem] shrink-0 pt-1 text-[11px] leading-5 tracking-[0.04em] text-white/40">{columns[0]}</p>
+                  <div className="min-w-0 flex-1 text-[15px] leading-6 text-white/90">{lead(row.lead) ?? <span className="text-white/30">—</span>}</div>
+                </div>
+                {row.cells.map((cell, cellIndex) => <div key={cellIndex} className="mt-1.5 flex items-start gap-3">
+                  <p className="w-[4.25rem] shrink-0 pt-1.5 text-[11px] leading-5 tracking-[0.04em] text-white/40">{columns[cellIndex + 1]}</p>
+                  <div className="min-w-0 flex-1 text-[15px] leading-7 text-white/90">{segments(cell, false)}</div>
                 </div>)}
               </li>)}
             </ul>
