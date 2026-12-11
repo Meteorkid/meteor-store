@@ -68,7 +68,7 @@ export const edinburghInformaticsPhdRounds: MastersRoundInput[] = pathways.map((
     studyType: 'research',
     studyMode: '全日制 3 年（兼读 6 年）',
     intakeLabel: '2027/28 学年（2027 年入学）',
-    applicantGroup: '2027 年入学的 Informatics PhD 申请者',
+    applicantGroup: '2027 年入学的 Informatics PhD 申请者；入学申请全年开放，2026-11-30 国际/Home 资助轮已过，2027 年初第二轮资助仅限 Home 申请者',
     roundName: '全年滚动申请（含资助轮）',
     eventType: 'application',
     opensOn: null,
