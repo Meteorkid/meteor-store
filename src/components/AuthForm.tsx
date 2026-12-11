@@ -4,6 +4,7 @@ import { useState, useCallback, type FormEvent } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link, useRouter } from '@/i18n/navigation';
 import { useAuth } from './AuthProvider';
+import SegmentedControl from './app/SegmentedControl';
 import SliderCaptcha from './SliderCaptcha';
 
 type Mode = 'login' | 'register';
@@ -212,7 +213,7 @@ export default function AuthForm({
         <h1 className="mb-2 text-2xl font-bold">{t('mfaTitle')}</h1>
         <p className="mb-8 text-sm text-gray-400">{t('mfaSubtitle')}</p>
         {error && (
-          <p className="mb-4 rounded-lg bg-red-500/10 px-4 py-2.5 text-sm text-red-400">{error}</p>
+          <p role="alert" className="mb-4 rounded-lg bg-red-500/10 px-4 py-2.5 text-sm text-red-400">{error}</p>
         )}
         <form onSubmit={handleMfaSubmit} className="space-y-4">
           <div>
@@ -221,8 +222,10 @@ export default function AuthForm({
             </label>
             <input
               id="auth-mfa-code"
+              name="code"
               type="text"
-              inputMode="text"
+              inputMode="numeric"
+              pattern="[0-9]*"
               autoComplete="one-time-code"
               required
               value={mfaCode}
@@ -319,27 +322,25 @@ export default function AuthForm({
 
   return (
     <div className={isTv ? 'w-full max-w-2xl' : 'w-full max-w-sm'}>
+      {/* 登录/注册是互斥的两档，用全站同一个分段控件：
+       * 选中块从一档滑到另一档，比两块各自变底色更像原生 App（iOS UISegmentedControl）。 */}
       {!isTv && (
-        <div className="mb-8 flex rounded-xl border border-white/10 bg-white/[0.03] p-1">
-          <button
-            type="button"
-            onClick={() => { setMode('login'); setError(''); setConfirmPassword(''); setCaptcha(null); }}
-            className={`flex-1 rounded-lg py-2 text-sm font-medium transition-all ${
-              mode === 'login' ? 'bg-white/10 text-white' : 'text-gray-500 hover:text-white'
-            }`}
-          >
-            {t('loginButton')}
-          </button>
-          <button
-            type="button"
-            onClick={() => { setMode('register'); setError(''); }}
-            className={`flex-1 rounded-lg py-2 text-sm font-medium transition-all ${
-              mode === 'register' ? 'bg-white/10 text-white' : 'text-gray-500 hover:text-white'
-            }`}
-          >
-            {t('registerButton')}
-          </button>
-        </div>
+        <SegmentedControl
+          label={`${t('loginButton')} / ${t('registerButton')}`}
+          className="mb-8"
+          value={mode}
+          options={[
+            { value: 'login', label: t('loginButton') },
+            { value: 'register', label: t('registerButton') },
+          ]}
+          onChange={(next) => {
+            if (next === mode) return;
+            setMode(next);
+            setError('');
+            setConfirmPassword('');
+            setCaptcha(null);
+          }}
+        />
       )}
 
       <h1 className={isTv ? 'mb-3 text-4xl font-bold tracking-[-0.03em]' : 'mb-2 text-2xl font-bold'}>
@@ -373,7 +374,10 @@ export default function AuthForm({
             </label>
             <input
               id="auth-name"
+              name="name"
               type="text"
+              autoComplete="nickname"
+              enterKeyHint="next"
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder={t('nicknamePlaceholder')}
@@ -386,9 +390,19 @@ export default function AuthForm({
           <label htmlFor="auth-email" className="mb-1.5 block text-sm font-medium text-gray-300">
             {t('emailLabel')}
           </label>
+          {/* autoComplete / inputMode / enterKeyHint 决定手机键盘长什么样：
+           * 邮箱键盘、不自动首字母大写、不纠错、回车键显示「下一项」。
+           * 缺了它们，安卓会给邮箱框自动大写和联想，密码管理器也认不出这是登录表单。 */}
           <input
             id="auth-email"
+            name="email"
             type="email"
+            inputMode="email"
+            autoComplete={mode === 'login' ? 'username' : 'email'}
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="next"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -404,7 +418,10 @@ export default function AuthForm({
           <div className="relative">
             <input
               id="auth-password"
+              name="password"
               type={showPassword ? 'text' : 'password'}
+              autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+              enterKeyHint={mode === 'register' ? 'next' : 'go'}
               required
               minLength={8}
               value={password}
@@ -438,7 +455,10 @@ export default function AuthForm({
             <div className="relative">
               <input
                 id="auth-confirm"
+                name="confirmPassword"
                 type={showConfirm ? 'text' : 'password'}
+                autoComplete="new-password"
+                enterKeyHint="go"
                 required
                 minLength={8}
                 value={confirmPassword}
@@ -466,7 +486,7 @@ export default function AuthForm({
         )}
 
         {error && (
-          <p className="rounded-lg bg-red-500/10 px-4 py-2.5 text-sm text-red-400">{error}</p>
+          <p role="alert" className="rounded-lg bg-red-500/10 px-4 py-2.5 text-sm text-red-400">{error}</p>
         )}
 
         {mode === 'register' && (
@@ -491,11 +511,17 @@ export default function AuthForm({
         <button
           type="submit"
           disabled={loading || (mode === 'register' && (!captcha || !agreed))}
+          aria-busy={loading || undefined}
           className={isTv
             ? 'w-full rounded-2xl bg-violet-600 py-4 text-lg font-semibold text-white transition-colors hover:bg-violet-500 disabled:opacity-50'
             : 'w-full rounded-xl bg-violet-600 py-3 text-sm font-semibold text-white transition-colors hover:bg-violet-500 disabled:opacity-50'}
         >
-          {loading ? t('processing') : mode === 'login' ? t('loginButton') : t('registerButton')}
+          {loading ? (
+            <span className="inline-flex items-center justify-center gap-2">
+              <Spinner />
+              {t('processing')}
+            </span>
+          ) : mode === 'login' ? t('loginButton') : t('registerButton')}
         </button>
       </form>
 
@@ -543,5 +569,16 @@ export default function AuthForm({
         </div>
       )}
     </div>
+  );
+}
+
+/** 提交中的转圈：按钮文字换成「正在登录…」的同时给个动效，
+ * 手机上网络慢时不会让人以为点空了又点一次。 */
+function Spinner() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 animate-spin motion-reduce:animate-none">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="2.5" strokeOpacity="0.25" />
+      <path d="M21 12a9 9 0 0 0-9-9" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+    </svg>
   );
 }

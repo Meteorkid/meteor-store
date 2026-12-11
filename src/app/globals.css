@@ -2105,6 +2105,19 @@ html[data-app-shell="on"] [class*="blur-["] {
   display: none !important;
 }
 
+/* 自动填充的底色：安卓 Chrome 和桌面 Chrome 都会把被填充的输入框刷成白底/淡黄底，
+ * 在一整套暗色主题里像贴了张纸条。系统底色改不掉，用一圈 1000px 的 inset 阴影盖住；
+ * 文字色必须单独声明——-webkit-text-fill-color 不继承 color，只改 color 的话填充后是黑字。 */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px var(--background) inset;
+  -webkit-text-fill-color: var(--foreground);
+  caret-color: var(--foreground);
+  transition: background-color 9999s ease-out 0s;
+}
+
 /* ── 6. 交互：按手机的方式响应手指 ─────────────────────────────────────
  * 三件事：安卓的点击灰块和 300ms 双击等待都要去掉、按下要有反馈、
  * 横向滑动的胶囊行不能被浏览器的「返回上一页」手势抢走。 */
