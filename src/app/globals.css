@@ -2365,8 +2365,10 @@ html[data-app-shell="on"] [data-chip-row] {
   scroll-snap-type: x proximity;
   scroll-padding-inline: 0.5rem;
   -webkit-overflow-scrolling: touch;
-  mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 20px), transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 20px), transparent 100%);
+  /* 渐隐区 20px 太窄，胶囊边框和半个字一起被硬切，看着像溢出 bug 而不是「还能往右」。
+   * 44px 让被切的那颗胶囊整体淡出，和右侧切边衔接得上。 */
+  mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 44px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 44px), transparent 100%);
 }
 html[data-app-shell="on"] [data-chip-row]::-webkit-scrollbar { display: none; }
 html[data-app-shell="on"] [data-chip-row] > * { flex: 0 0 auto; scroll-snap-align: start; }
