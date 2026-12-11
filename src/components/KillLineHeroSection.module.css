@@ -79,18 +79,23 @@
   border: 0;
 }
 
-/* 底部悬浮控制条：视图切换 + 家族筛选 + 图例 */
+/* 底部悬浮控制条：单行——视图切换 + 家族筛选 + 图例 + 计数 */
 .dock {
   position: relative;
   z-index: 3;
   grid-row: 2;
   box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 9px;
   width: calc(100% - 56px);
   max-width: 1320px;
-  margin: 0 auto clamp(12px, 2vh, 20px);
+  height: 44px;
+  margin: 0 auto clamp(10px, 1.6vh, 16px);
+  padding: 0 12px;
   border: 1px solid rgb(198 255 94 / .22);
   background: rgb(6 11 12 / .82);
-  box-shadow: 0 24px 70px rgb(0 0 0 / .45), inset 0 0 40px rgb(198 255 94 / .02);
+  box-shadow: 0 18px 50px rgb(0 0 0 / .42), inset 0 0 40px rgb(198 255 94 / .02);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
 }
@@ -98,34 +103,50 @@
   content: '';
   position: absolute;
   z-index: 1;
-  width: 12px;
-  height: 12px;
+  width: 10px;
+  height: 10px;
   pointer-events: none;
 }
 .dock::before { top: -1px; left: -1px; border-top: 1px solid var(--site-accent); border-left: 1px solid var(--site-accent); }
 .dock::after { right: -1px; bottom: -1px; border-right: 1px solid var(--site-accent); border-bottom: 1px solid var(--site-accent); }
-.panelTop, .panelBottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 9px 14px;
-  color: rgb(237 242 236 / .48);
+.dockTag {
+  flex: none;
+  color: var(--site-accent);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.dockCount {
+  flex: none;
+  color: var(--site-accent);
   font-family: var(--font-mono);
   font-size: 8px;
   letter-spacing: .1em;
-  text-transform: uppercase;
+  white-space: nowrap;
 }
-.panelTop { border-bottom: 1px solid rgb(198 255 94 / .14); }
-.panelTop > span:last-child, .panelBottom > span:first-child { color: var(--site-accent); }
-.familyBar {
+.legend {
   display: flex;
-  min-width: 0;
+  flex: none;
   align-items: center;
-  gap: 9px;
-  padding: 7px 12px;
-  border-bottom: 1px solid rgb(198 255 94 / .12);
-  background: rgb(4 9 9 / .45);
+  gap: 10px;
+  color: rgb(237 242 236 / .5);
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.legend > span { display: inline-flex; align-items: center; }
+.legend > span:nth-child(2) { color: #ff8a83; }
+.indexTag {
+  flex: none;
+  color: rgb(237 242 236 / .32);
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: .08em;
+  white-space: nowrap;
 }
 .familyLabel {
   flex: none;
@@ -141,7 +162,7 @@
   gap: 5px;
   min-width: 0;
   overflow-x: auto;
-  padding: 1px 12px 1px 1px;
+  padding: 1px 1px 1px 0;
   scrollbar-width: none;
   -ms-overflow-style: none;
   -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 92%, transparent 100%);
@@ -153,8 +174,8 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  min-height: 26px;
-  padding: 0 8px;
+  min-height: 24px;
+  padding: 0 7px;
   border: 1px solid rgb(237 242 236 / .13);
   background: rgb(255 255 255 / .02);
   color: rgb(237 242 236 / .48);
@@ -244,8 +265,6 @@
 }
 .liveDot { animation: signalPulse 2.4s ease-in-out infinite; }
 .redDot { background: #ff5a52; box-shadow: 0 0 9px rgb(255 90 82 / .7); }
-.panelBottom { border-top: 1px solid rgb(198 255 94 / .14); }
-.panelBottom > span:nth-child(2) { color: #ff8a83; }
 
 .chartGrid line { stroke: rgb(198 255 94 / .075); stroke-width: .7; }
 .axis { stroke: rgb(237 242 236 / .26); stroke-width: 1; }
@@ -302,15 +321,15 @@
     grid-row: auto;
     width: calc(100% - 40px);
     max-width: 680px;
-    margin: 14px auto 20px;
+    margin: 12px auto 18px;
   }
   .redField { top: 34%; right: -18%; width: 66%; }
 }
 @media (max-width: 520px) {
   .fieldLayer { width: calc(100% - 32px); height: 62vh; min-height: 360px; margin-top: 14px; }
-  .dock { width: calc(100% - 32px); margin: 12px auto 16px; }
-  .panelTop, .panelBottom { padding: 8px 12px; font-size: 7px; }
-  .familyBar { gap: 7px; padding: 6px 9px; }
+  .dock { width: calc(100% - 32px); height: 40px; gap: 5px; padding: 0 8px; margin: 10px auto 14px; }
+  .dockTag, .legend, .indexTag, .familyLabel { display: none; }
+  .dockCount { font-size: 7px; letter-spacing: .06em; }
   .familyLabel { font-size: 7px; letter-spacing: .1em; }
   .familyChip { min-height: 24px; padding: 0 6px; font-size: 7px; }
   .familyChip b { display: none; }

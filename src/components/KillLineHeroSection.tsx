@@ -138,59 +138,55 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
       </p>
 
       <div className={styles.dock} data-killline-dock>
-        <div className={styles.panelTop}>
-          <span>FIELD / 05</span>
-          <div className={styles.viewSwitch} role="group" aria-label={english ? 'View dimension' : '视图维度'}>
-            <button type="button" aria-label={english ? '3D perspective' : '三维透视'} aria-pressed={view === '3d'} onClick={() => setView('3d')}>
-              <b>3D</b>
-            </button>
-            <button type="button" aria-label={english ? '2D scatter' : '二维散点'} aria-pressed={view === '2d'} onClick={() => setView('2d')}>
-              <b>2D</b>
-            </button>
-          </div>
-          <span className={styles.liveState}>
-            {families.length ? `${visibleModelCount} / ${KILLLINE_MODEL_COUNT} MODELS` : `${KILLLINE_MODEL_COUNT} MODELS`}
-          </span>
+        <span className={styles.dockTag}>FIELD / 05</span>
+        <div className={styles.viewSwitch} role="group" aria-label={english ? 'View dimension' : '视图维度'}>
+          <button type="button" aria-label={english ? '3D perspective' : '三维透视'} aria-pressed={view === '3d'} onClick={() => setView('3d')}>
+            <b>3D</b>
+          </button>
+          <button type="button" aria-label={english ? '2D scatter' : '二维散点'} aria-pressed={view === '2d'} onClick={() => setView('2d')}>
+            <b>2D</b>
+          </button>
         </div>
-        <div className={styles.familyBar}>
-          <span className={styles.familyLabel}>{english ? 'FAMILY' : '家族'}</span>
-          <div className={styles.familyScroll} role="group" aria-label={english ? 'Filter by model family' : '按模型家族筛选'}>
+        <span className={styles.familyLabel}>{english ? 'FAMILY' : '家族'}</span>
+        <div className={styles.familyScroll} role="group" aria-label={english ? 'Filter by model family' : '按模型家族筛选'}>
+          <button
+            type="button"
+            className={styles.familyChip}
+            aria-pressed={families.length === 0}
+            onClick={() => setFamilies([])}
+          >
+            <span>{english ? 'ALL' : '全部'}</span><b>{KILLLINE_MODEL_COUNT}</b>
+          </button>
+          {familyStats.map(item => (
             <button
+              key={item.family}
               type="button"
               className={styles.familyChip}
-              aria-pressed={families.length === 0}
-              onClick={() => setFamilies([])}
+              aria-pressed={families.includes(item.family)}
+              aria-label={english ? `${item.family}, ${item.count} models` : `${item.family}，${item.count} 个模型`}
+              onClick={() => toggleFamily(item.family)}
             >
-              <span>{english ? 'ALL' : '全部'}</span><b>{KILLLINE_MODEL_COUNT}</b>
+              <i aria-hidden="true" style={{ backgroundColor: item.color }} />
+              <span>{item.family}</span><b>{item.count}</b>
             </button>
-            {familyStats.map(item => (
-              <button
-                key={item.family}
-                type="button"
-                className={styles.familyChip}
-                aria-pressed={families.includes(item.family)}
-                aria-label={english ? `${item.family}, ${item.count} models` : `${item.family}，${item.count} 个模型`}
-                onClick={() => toggleFamily(item.family)}
-              >
-                <i aria-hidden="true" style={{ backgroundColor: item.color }} />
-                <span>{item.family}</span><b>{item.count}</b>
-              </button>
-            ))}
-          </div>
-          <div className={styles.filterMode} role="group" aria-label={english ? 'Selection mode' : '筛选方式'}>
-            <button type="button" aria-pressed={filterMode === 'multi'} onClick={() => chooseMode('multi')}>
-              {english ? 'MULTI' : '多选'}
-            </button>
-            <button type="button" aria-pressed={filterMode === 'single'} onClick={() => chooseMode('single')}>
-              {english ? 'SINGLE' : '单选'}
-            </button>
-          </div>
+          ))}
         </div>
-        <div className={styles.panelBottom}>
+        <div className={styles.filterMode} role="group" aria-label={english ? 'Selection mode' : '筛选方式'}>
+          <button type="button" aria-pressed={filterMode === 'multi'} onClick={() => chooseMode('multi')}>
+            {english ? 'MULTI' : '多选'}
+          </button>
+          <button type="button" aria-pressed={filterMode === 'single'} onClick={() => chooseMode('single')}>
+            {english ? 'SINGLE' : '单选'}
+          </button>
+        </div>
+        <div className={styles.legend}>
           <span><i className={styles.limeDot} />SURVIVES</span>
           <span><i className={styles.redDot} />KILLED</span>
-          <span>INDEX ≥ 50</span>
         </div>
+        <span className={styles.indexTag}>INDEX ≥ 50</span>
+        <span className={styles.dockCount}>
+          {families.length ? `${visibleModelCount} / ${KILLLINE_MODEL_COUNT}` : KILLLINE_MODEL_COUNT} MODELS
+        </span>
       </div>
     </section>
   );
