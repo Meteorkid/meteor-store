@@ -20,7 +20,7 @@ function forbidden() {
  * 管理员查看举报列表。
  * 查询参数(均可选):
  *  - status=pending|resolved|dismissed
- *  - targetType=comment|post
+ *  - targetType=comment|post|danmaku
  *  - targetId=<id>  (必须配合 targetType 使用,定位到具体目标的举报)
  */
 export async function GET(req: NextRequest) {
@@ -32,7 +32,7 @@ export async function GET(req: NextRequest) {
   const targetId = req.nextUrl.searchParams.get('targetId');
 
   const validStatuses: ReportStatus[] = ['pending', 'resolved', 'dismissed'];
-  const validTargetTypes: ReportTargetType[] = ['comment', 'post'];
+  const validTargetTypes: ReportTargetType[] = ['comment', 'post', 'danmaku'];
   const status =
     statusParam && validStatuses.includes(statusParam as ReportStatus)
       ? (statusParam as ReportStatus)

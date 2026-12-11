@@ -1,4 +1,9 @@
-import { ROAST_PRIORITY_AREAS, getRoastLines, type RoastLine } from '@/data/roast';
+import {
+  ROAST_PRIORITY_AREAS,
+  getRoastLines,
+  type RoastArea,
+  type RoastLine,
+} from '@/data/roast';
 
 /**
  * 锐评弹幕的展示规则与抽样逻辑。
@@ -78,15 +83,38 @@ export function shouldShowRoast(pathname: string): boolean {
  * 洗牌后的完整牌堆。优先区（导航、首屏、首页、定价、产品、全站）各放两份，
  * 让第一次访问的人先看到容易共鸣的吐槽，而不是一上来就吐槽法务条款。
  *
+ * 传入 `area` 时只抽当前页面的区域，并用全站/导航文案补足批次：
+ * 页面越具体，吐槽越贴近当前内容；小区域（帮助 26 条、法务 14 条）也不会空场。
+ * 首页把 `home` 和 `hero` 合并，因为首屏与首页正文本来就是同一屏。
+ *
  * 中英文各有 1000 条，区域分布一致，所以优先级表是共用的。
  * 传入 `random` 是为了测试可复现；生产用 Math.random。
  */
-export function buildRoastDeck(locale = 'zh', random: () => number = Math.random): RoastLine[] {
+export function buildRoastDeck(
+  locale = 'zh',
+  random: () => number = Math.random,
+  area?: RoastArea,
+): RoastLine[] {
+  const source = getRoastLines(locale);
   const pool: RoastLine[] = [];
-  for (const line of getRoastLines(locale)) {
-    const priority = ROAST_PRIORITY_AREAS.indexOf(line.area);
-    const copies = priority >= 0 && priority < 6 ? 2 : 1;
-    for (let i = 0; i < copies; i += 1) pool.push(line);
+
+  if (area) {
+    const inArea = (line: RoastLine) => (
+      area === 'home' ? line.area === 'home' || line.area === 'hero' : line.area === area
+    );
+    const context = source.filter(inArea);
+    const filler = source.filter(line => line.area === 'global' || line.area === 'nav');
+    // 当前区域放多份，洗牌后更靠前；去重时仍只保留一条。
+    for (const line of context) {
+      pool.push(line, line, line);
+    }
+    for (const line of filler) pool.push(line);
+  } else {
+    for (const line of source) {
+      const priority = ROAST_PRIORITY_AREAS.indexOf(line.area);
+      const copies = priority >= 0 && priority < 6 ? 2 : 1;
+      for (let i = 0; i < copies; i += 1) pool.push(line);
+    }
   }
 
   for (let i = pool.length - 1; i > 0; i -= 1) {

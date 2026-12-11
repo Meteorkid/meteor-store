@@ -57,6 +57,7 @@ vi.mock('../db', () => ({
 }));
 
 import { countPendingReports, listReports } from '../reports';
+import { roastLines } from '@/data/roast';
 
 function compiledSql(condition: unknown): string {
   return new PgDialect().sqlToQuery(condition as Parameters<PgDialect['sqlToQuery']>[0]).sql;
@@ -109,5 +110,29 @@ describe('举报批量查询', () => {
       expect(compiledSql(condition)).toContain(' in (');
       expect(compiledSql(condition)).not.toContain('ANY');
     }
+  });
+
+  it('弹幕举报直接回查预置文案作为后台预览', async () => {
+    state.reportRows = [{
+      id: 'R3',
+      targetType: 'danmaku',
+      targetId: 'r001',
+      reason: 'other',
+      detail: '页面：/products',
+      status: 'pending',
+      reporterName: 'User',
+      reporterEmail: 'user@example.com',
+      createdAt: '2026-08-03T00:00:00.000Z',
+      resolvedAt: null,
+    }];
+
+    const rows = await listReports('pending');
+
+    expect(rows[0]).toMatchObject({
+      targetType: 'danmaku',
+      targetId: 'r001',
+      targetPreview: roastLines[0].text,
+      targetStatus: null,
+    });
   });
 });

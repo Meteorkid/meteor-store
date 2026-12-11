@@ -118,4 +118,50 @@ describe('createReport', () => {
     })).rejects.toThrow('只能举报已发布的文章');
     expect(state.insertedRows).toHaveLength(0);
   });
+
+  it('站方预置弹幕可以举报，并把页面路径写进详情', async () => {
+    const result = await createReport({
+      targetType: 'danmaku',
+      targetId: 'r001',
+      reporterId: 'U1',
+      reason: 'other',
+      detail: '这条不合适',
+      pagePath: '/products',
+    });
+
+    expect(result.id).toBeTruthy();
+    expect(state.insertedRows).toEqual([expect.objectContaining({
+      targetType: 'danmaku',
+      targetId: 'r001',
+      detail: '这条不合适\n页面：/products',
+      status: 'pending',
+    })]);
+  });
+
+  it('不存在的预置弹幕编号会被拒绝', async () => {
+    await expect(createReport({
+      targetType: 'danmaku',
+      targetId: 'r9999',
+      reporterId: 'U1',
+      reason: 'spam',
+    })).rejects.toThrow('被举报的弹幕不存在');
+    expect(state.insertedRows).toHaveLength(0);
+  });
+
+  it('观众弹幕会归一化成 feedback:id 并校验反馈类型', async () => {
+    state.currentRows = [{ id: 'FB123' }];
+
+    const result = await createReport({
+      targetType: 'danmaku',
+      targetId: 'viewer-FB123',
+      reporterId: 'U1',
+      reason: 'abuse',
+    });
+
+    expect(result.id).toBeTruthy();
+    expect(state.insertedRows).toEqual([expect.objectContaining({
+      targetType: 'danmaku',
+      targetId: 'feedback:FB123',
+    })]);
+  });
 });

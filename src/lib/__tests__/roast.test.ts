@@ -83,4 +83,19 @@ describe('锐评弹幕抽样', () => {
     const second = buildRoastDeck('zh', sequence()).map(line => line.id);
     expect(first).toEqual(second);
   });
+
+  it('按区域取牌时只保留当前区域和全站兜底', () => {
+    const deck = buildRoastDeck('zh', () => 0.42, 'docs');
+    expect(new Set(deck.map(line => line.id)).size).toBe(deck.length);
+    expect(deck.length).toBeGreaterThanOrEqual(ROAST_SERVER_BATCH_SIZE);
+    expect(deck.every(line => ['docs', 'global', 'nav'].includes(line.area))).toBe(true);
+    expect(deck.some(line => line.area === 'docs')).toBe(true);
+  });
+
+  it('首页区域同时取 home 和 hero', () => {
+    const deck = buildRoastDeck('zh', () => 0.42, 'home');
+    expect(deck.some(line => line.area === 'home')).toBe(true);
+    expect(deck.some(line => line.area === 'hero')).toBe(true);
+    expect(deck.every(line => ['home', 'hero', 'global', 'nav'].includes(line.area))).toBe(true);
+  });
 });

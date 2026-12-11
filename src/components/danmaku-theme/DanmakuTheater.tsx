@@ -6,6 +6,8 @@ import { useLocale, useTranslations } from 'next-intl';
 import { usePathname } from 'next/navigation';
 import { Link } from '@/i18n/navigation';
 import { ROAST_AREA_LABEL, ROAST_KIND_LABEL, type RoastLine } from '@/data/roast/types';
+import { getDanmakuArea } from '@/lib/danmaku-context';
+import { buildLoginHref } from '@/lib/login-return';
 import { useReducedMotion } from '@/lib/motion';
 import { isDanmakuStagePath } from '@/lib/danmaku-path';
 import { isHomepagePath } from '@/lib/homepage-path';
@@ -43,6 +45,15 @@ type FlightMotion = 'scroll' | 'spiral' | 'diagonal';
 type DanmakuFx = 'plain' | 'glow' | 'gradient' | 'outline' | 'tilt' | 'depth' | 'pulse' | 'extrude' | 'flip';
 type DanmakuTone = 'white' | 'yellow' | 'green' | 'cyan' | 'pink' | 'blue' | 'purple' | 'red' | 'orange' | 'lime' | 'ice' | 'magenta';
 type DanmakuSceneKind = 'rainbow' | 'red' | 'mono' | 'threeD' | 'spiral' | 'diagonal' | 'holo' | 'glitch' | 'editorial';
+type DanmakuReportReason = 'spam' | 'abuse' | 'nsfw' | 'illegal' | 'other';
+
+const REPORT_REASONS: readonly { value: DanmakuReportReason; label: string }[] = [
+  { value: 'spam', label: 'reportReasonSpam' },
+  { value: 'abuse', label: 'reportReasonAbuse' },
+  { value: 'nsfw', label: 'reportReasonNsfw' },
+  { value: 'illegal', label: 'reportReasonIllegal' },
+  { value: 'other', label: 'reportReasonOther' },
+];
 
 interface DanmakuScene {
   kind: DanmakuSceneKind;
@@ -403,7 +414,7 @@ interface Flight {
   mine: boolean;
 }
 
-const SEEN_KEY = 'meteor:danmaku:seen:v1';
+const SEEN_KEY_PREFIX = 'meteor:danmaku:seen:v2';
 const FIXED_ROWS = 9;
 const FIXED_HOLD_MS = 2800;
 const TOP_INSET = 56;
@@ -457,9 +468,13 @@ function nextScene(current: DanmakuScene): DanmakuScene {
   return { kind, mono };
 }
 
-function readSeen(): string[] {
+function seenStorageKey(scope: string): string {
+  return `${SEEN_KEY_PREFIX}:${scope}`;
+}
+
+function readSeen(scope: string): string[] {
   try {
-    const raw = sessionStorage.getItem(SEEN_KEY);
+    const raw = sessionStorage.getItem(seenStorageKey(scope));
     const parsed: unknown = raw ? JSON.parse(raw) : [];
     return Array.isArray(parsed) ? parsed.filter((id): id is string => typeof id === 'string').slice(-150) : [];
   } catch {
@@ -467,9 +482,9 @@ function readSeen(): string[] {
   }
 }
 
-function persistSeen(ids: string[]): void {
+function persistSeen(scope: string, ids: string[]): void {
   try {
-    sessionStorage.setItem(SEEN_KEY, JSON.stringify(ids.slice(-150)));
+    sessionStorage.setItem(seenStorageKey(scope), JSON.stringify(ids.slice(-150)));
   } catch {
     // 隐私模式不可写，忽略。
   }
@@ -481,6 +496,7 @@ export default function DanmakuTheater() {
   const pathname = usePathname();
   const stage = isDanmakuStagePath(pathname);
   const homepage = isHomepagePath(pathname);
+  const area = getDanmakuArea(pathname);
   const reducedMotion = useReducedMotion();
 
   const mounted = useSyncExternalStore(subscribeNothing, getMountedOnClient, getMountedOnServer);
@@ -506,6 +522,13 @@ export default function DanmakuTheater() {
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [error, setError] = useState('');
 
+  const [reportOpen, setReportOpen] = useState(false);
+  const [reportReason, setReportReason] = useState<DanmakuReportReason>('spam');
+  const [reportDetail, setReportDetail] = useState('');
+  const [reportStatus, setReportStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [reportError, setReportError] = useState('');
+  const [reportNeedLogin, setReportNeedLogin] = useState(false);
+
   const [draft, setDraft] = useState('');
   const [sending, setSending] = useState(false);
   const [sendState, setSendState] = useState<'idle' | 'sent' | 'error'>('idle');
@@ -518,6 +541,7 @@ export default function DanmakuTheater() {
   const memeKey = useRef(1);
   const bag = useRef<RoastLine[]>([]);
   const seen = useRef<string[]>([]);
+  const seenScope = useRef<string | null>(null);
   const measureCanvas = useRef<HTMLCanvasElement | null>(null);
   const lastTrigger = useRef<HTMLElement | null>(null);
   const listButton = useRef<HTMLButtonElement>(null);
@@ -527,6 +551,7 @@ export default function DanmakuTheater() {
   const sendTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const warmupUntil = useRef(0);
   const stageInitialized = useRef(false);
+  const contextKey = useRef<string | null>(null);
   const previousCount = useRef(settings.count);
 
   const mobile = viewport.width <= 760;
@@ -659,12 +684,44 @@ export default function DanmakuTheater() {
     return () => document.removeEventListener('visibilitychange', sync);
   }, []);
 
-  /* 拉一批文案；带上已看过的 id，刷新不重复 */
+  /* 切页/切区域时先把上一页的牌和正在飞的字收干净，再拉当前页面的文案。
+     否则从产品页跳到博客页，旧的产品吐槽还会在屏幕上飘十几秒。 */
+  useEffect(() => {
+    if (!mounted || !stage) return;
+    const key = `${locale}:${area}:${pathname}`;
+    if (contextKey.current === key) return;
+    contextKey.current = key;
+    setDeck([]);
+    setFlights([]);
+    setMemes([]);
+    bag.current = [];
+    warmupUntil.current = performance.now() + 900;
+    setSelected(null);
+    setListOpen(false);
+    setSettingsOpen(false);
+    setReportOpen(false);
+    setStatus('idle');
+    setError('');
+    setReportStatus('idle');
+    setReportError('');
+    setReportNeedLogin(false);
+  }, [area, locale, mounted, pathname, stage]);
+
+  /* 离开舞台页时清掉上下文，回到同一个舞台页也要重新取当前页面的牌。 */
+  useEffect(() => {
+    if (!stage) contextKey.current = null;
+  }, [stage]);
+
+  /* 拉一批文案；带上已看过的 id，刷新不重复；area 让内容跟着当前页面走 */
   useEffect(() => {
     if (!mounted || !stage) return;
     let cancelled = false;
-    if (seen.current.length === 0) seen.current = readSeen();
-    const params = new URLSearchParams({ lang: locale });
+    const scope = `${locale}:${area}`;
+    if (seenScope.current !== scope) {
+      seen.current = readSeen(scope);
+      seenScope.current = scope;
+    }
+    const params = new URLSearchParams({ lang: locale, area });
     if (seen.current.length > 0) params.set('exclude', seen.current.join(','));
     fetch(`/api/roast?${params.toString()}`)
       .then(response => (response.ok ? response.json() : Promise.reject(new Error('bad response'))))
@@ -672,6 +729,7 @@ export default function DanmakuTheater() {
         if (cancelled || !Array.isArray(data.lines)) return;
         setDeck(data.lines);
         bag.current = [];
+        warmupUntil.current = performance.now() + 900;
       })
       .catch(() => {
         // 彩蛋层拉不到就安静地不显示，不打断主流程。
@@ -679,11 +737,12 @@ export default function DanmakuTheater() {
     return () => {
       cancelled = true;
     };
-  }, [locale, mounted, stage]);
+  }, [area, locale, mounted, pathname, stage]);
 
   const rememberSeen = useCallback((id: string) => {
     seen.current = [...seen.current.filter(item => item !== id), id].slice(-150);
-    persistSeen(seen.current);
+    const scope = seenScope.current;
+    if (scope) persistSeen(scope, seen.current);
   }, []);
 
   /* 轨道数或区域变化时重建空闲表；已在飞的行让它们自然飞完，不闪断清屏 */
@@ -877,6 +936,12 @@ export default function DanmakuTheater() {
     setEmail('');
     setStatus('idle');
     setError('');
+    setReportOpen(false);
+    setReportReason('spam');
+    setReportDetail('');
+    setReportStatus('idle');
+    setReportError('');
+    setReportNeedLogin(false);
   }, []);
 
   const closeLine = useCallback(() => {
@@ -885,6 +950,12 @@ export default function DanmakuTheater() {
     setEmail('');
     setStatus('idle');
     setError('');
+    setReportOpen(false);
+    setReportReason('spam');
+    setReportDetail('');
+    setReportStatus('idle');
+    setReportError('');
+    setReportNeedLogin(false);
     requestAnimationFrame(() => {
       const target = lastTrigger.current;
       (target?.isConnected ? target : listButton.current)?.focus({ preventScroll: true });
@@ -1040,6 +1111,40 @@ export default function DanmakuTheater() {
     }
   };
 
+  const submitReport = async () => {
+    if (!selected || reportStatus === 'submitting') return;
+    setReportStatus('submitting');
+    setReportError('');
+    setReportNeedLogin(false);
+    const pagePath = pathname.replace(/^\/(?:zh|en)(?=\/|$)/, '') || '/';
+
+    try {
+      const response = await fetch('/api/reports', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          targetType: 'danmaku',
+          targetId: selected.id,
+          reason: reportReason,
+          detail: reportDetail.trim() || undefined,
+          pagePath,
+        }),
+      });
+      const data: { error?: string } = await response.json().catch(() => ({}));
+      if (response.status === 401) {
+        setReportStatus('error');
+        setReportNeedLogin(true);
+        setReportError(t('reportLogin'));
+        return;
+      }
+      if (!response.ok) throw new Error(data.error || t('reportError'));
+      setReportStatus('success');
+    } catch (submitError) {
+      setReportStatus('error');
+      setReportError(submitError instanceof Error ? submitError.message : t('reportError'));
+    }
+  };
+
   const fillPrompt = (prefix: string) => {
     setReply(current => (current.trim() ? current : locale === 'zh' ? `${prefix}：` : `${prefix}: `));
     textarea.current?.focus({ preventScroll: true });
@@ -1048,6 +1153,7 @@ export default function DanmakuTheater() {
   const panelLines = deck.length === 0
     ? []
     : Array.from({ length: Math.min(18, deck.length) }, (_, index) => deck[(listOffset + index) % deck.length]);
+  const loginReturn = pathname.replace(/^\/(?:zh|en)(?=\/|$)/, '') || '/';
 
   if (!mounted || !stage) return null;
 
@@ -1342,7 +1448,9 @@ export default function DanmakuTheater() {
             <header className={styles.panelHead}>
               <div>
                 <h2 id="danmaku-list-title" className={styles.panelTitle}>{t('panelTitle')}</h2>
-                <p className={styles.panelSub}>{t('panelSub')}</p>
+                <p className={styles.panelSub}>
+                  {t('panelSub')} · {t('contextLabel', { area: ROAST_AREA_LABEL[area][locale] })}
+                </p>
               </div>
               <button type="button" className={styles.iconButton} onClick={closeList} aria-label={t('close')}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" strokeLinecap="round" /></svg>
@@ -1405,9 +1513,25 @@ export default function DanmakuTheater() {
                     {ROAST_KIND_LABEL[selected.kind][locale]} · {ROAST_AREA_LABEL[selected.area][locale]}
                     <span className={styles.cardId}>{selected.id}</span>
                   </span>
-                  <button type="button" className={styles.iconButton} onClick={closeLine} aria-label={t('close')}>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" strokeLinecap="round" /></svg>
-                  </button>
+                  <div className={styles.cardHeadActions}>
+                    <button
+                      type="button"
+                      className={styles.reportTrigger}
+                      aria-expanded={reportOpen}
+                      aria-controls="danmaku-report-panel"
+                      onClick={() => {
+                        setReportOpen(open => !open);
+                        setReportStatus('idle');
+                        setReportError('');
+                        setReportNeedLogin(false);
+                      }}
+                    >
+                      {t('report')}
+                    </button>
+                    <button type="button" className={styles.iconButton} onClick={closeLine} aria-label={t('close')}>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" strokeLinecap="round" /></svg>
+                    </button>
+                  </div>
                 </header>
 
                 <h2 id="danmaku-card-title" className={styles.quote}>
@@ -1453,6 +1577,66 @@ export default function DanmakuTheater() {
                     {status === 'submitting' ? t('submitting') : t('submit')}
                   </button>
                 </div>
+
+                {reportOpen && (
+                  <section className={styles.reportPanel} id="danmaku-report-panel" aria-label={t('reportTitle')}>
+                    {reportStatus === 'success' ? (
+                      <p className={styles.reportSuccess} role="status">{t('reportSent')}</p>
+                    ) : (
+                      <>
+                        <p className={styles.reportTitle}>{t('reportTitle')}</p>
+                        <div className={styles.reportReasons} role="group" aria-label={t('reportReason')}>
+                          {REPORT_REASONS.map(reason => (
+                            <button
+                              key={reason.value}
+                              type="button"
+                              className={styles.reportReason}
+                              aria-pressed={reportReason === reason.value}
+                              onClick={() => setReportReason(reason.value)}
+                            >
+                              {t(reason.label)}
+                            </button>
+                          ))}
+                        </div>
+                        <label className={styles.reportField}>
+                          <span>{t('reportDetail')}</span>
+                          <textarea
+                            value={reportDetail}
+                            onChange={event => setReportDetail(event.target.value)}
+                            rows={3}
+                            maxLength={500}
+                            placeholder={t('reportPlaceholder')}
+                          />
+                        </label>
+                        {reportError && (
+                          <p className={styles.reportError} role="alert">
+                            {reportError}
+                            {reportNeedLogin && (
+                              <> <Link href={buildLoginHref(loginReturn)} className={styles.reportLogin}>{t('reportLoginCta')}</Link></>
+                            )}
+                          </p>
+                        )}
+                        <div className={styles.reportActions}>
+                          <button
+                            type="button"
+                            className={styles.reportCancel}
+                            onClick={() => setReportOpen(false)}
+                          >
+                            {t('reportCancel')}
+                          </button>
+                          <button
+                            type="button"
+                            className={styles.reportSubmit}
+                            onClick={submitReport}
+                            disabled={reportStatus === 'submitting'}
+                          >
+                            {reportStatus === 'submitting' ? t('reportSubmitting') : t('reportSubmit')}
+                          </button>
+                        </div>
+                      </>
+                    )}
+                  </section>
+                )}
               </form>
             )}
           </section>

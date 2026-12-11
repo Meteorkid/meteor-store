@@ -743,8 +743,19 @@ xcrun stapler validate X.dmg
   英文那套对着英文站的真实文案写，机翻会把语气磨平。
 - **改文案只动对应批次，不要重排 id。** id 会随反馈正文提交，重排等于丢掉历史上下文。
   改完跑 `src/data/__tests__/roast-danmaku.test.ts` 与 `roast-danmaku-en.test.ts`。
-- **1000 条不进客户端 bundle。** `/api/roast?lang=zh|en` 每次发 160 条，`exclude` 回传已看 id；
-  优先区各放两份再洗牌，第一屏不重样。客户端只认这个接口。
+- **1000 条不进客户端 bundle。** `/api/roast?lang=zh|en&area=home|product|blog|...` 每次发 160 条，
+  `exclude` 回传已看 id；优先区各放两份再洗牌，第一屏不重样。客户端只认这个接口。
+- **弹幕内容跟着页面走**：路由到区域的映射在 `src/lib/danmaku-context.ts`（`getDanmakuArea`），
+  首页合并 `home` + `hero`，产品/定价/博客/帮助/日刊/学习/法务各取自己的区域；
+  `/tv`、`/apps`、`/feedback` 等被 `isDanmakuStagePath` 隐藏的页面只做兜底映射，不会渲染。
+  小区域用 `global` + `nav` 补足批次。`DanmakuTheater` 在 `pathname` 变化时清空 deck/flights/memes、
+  重置预热并带 `area` 重新取数；已看记录按 `locale:area` 分桶（`meteor:danmaku:seen:v2:*`），
+  避免小区域被其它页面看过的 id 挤空。新增页面时先改 `getDanmakuArea`，不要只改 API。
+- **弹幕举报走现有 `reports` 表**：`targetType='danmaku'`。站方预置条的 `targetId` 是 `r001/e001`，
+  后台预览直接从锐评数据取文案；观众弹幕在服务层归一化成 `feedback:{feedbacks.id}`，
+  校验 `feedbacks.type='danmaku'`。`reports.target_type` 是 text，不需要迁移；
+  `/api/reports` 接收可选 `pagePath`，服务层把它附在 `detail` 尾部供管理员判断上下文。
+  后台 `/admin/reports` 的「弹幕」只显示预览，不给原文链接；举报入口在点击弹幕后的回复卡里。
 - **显示路径由 `src/lib/danmaku-path.ts` 的白名单决定**：首页、产品、博客列表/分区/标签、
   文档、日刊等是舞台；后台、账号、登录、结算、`/apps`、`/tv`、`/blog/p/`、投稿、收藏与 `/feedback` 一律安静。
   新增页面默认安静，别按“内容页”三个字想当然放开。
@@ -813,7 +824,8 @@ xcrun stapler validate X.dmg
   `src/lib/danmaku-ranking.ts`，同时认 `【锐评弹幕 rXXX】` 与 `【Roast eXXX】`。查询失败返回空数组，
   不带崩页面；排行是“哪句话戳到人”的信号，不是最新反馈列表。
 - 纯逻辑测试：`src/lib/__tests__/danmaku-layout.test.ts`、`danmaku-path.test.ts`、
-  `src/components/danmaku-theme/__tests__/settings.test.ts`；改轨道、路径或默认值必须让它们保持绿。
+  `danmaku-context.test.ts`、`src/components/danmaku-theme/__tests__/settings.test.ts`；
+  改轨道、路径、页面映射或默认值必须让它们保持绿。
 
 ### 头像对象存储（Cloudflare R2）
 

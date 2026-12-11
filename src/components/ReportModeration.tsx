@@ -7,7 +7,7 @@ import { runCancellableTask } from '@/lib/cancellable-task';
 
 interface AdminReport {
   id: string;
-  targetType: 'comment' | 'post';
+  targetType: 'comment' | 'post' | 'danmaku';
   targetId: string;
   reason: 'spam' | 'abuse' | 'nsfw' | 'illegal' | 'other';
   detail: string | null;
@@ -46,6 +46,7 @@ const reasonKey: Record<string, string> = {
 const targetTypeKey: Record<string, string> = {
   comment: 'targetComment',
   post: 'targetPost',
+  danmaku: 'targetDanmaku',
 };
 
 export default function ReportModeration() {
@@ -286,7 +287,7 @@ export default function ReportModeration() {
                 <p className="text-[0.9375rem] leading-relaxed text-white/80 line-clamp-3">
                   {report.targetPreview ?? t('targetNotFound')}
                 </p>
-                {report.targetPreview && (
+                {report.targetPreview && report.targetType !== 'danmaku' && (
                   <>
                     {report.targetType === 'comment' && <details className="mt-2"><summary className="cursor-pointer text-sm text-violet-200">{t('viewFullComment')}</summary><p className="mt-2 whitespace-pre-wrap break-words text-sm text-white/80">{report.targetPreview}</p></details>}
                     <Link

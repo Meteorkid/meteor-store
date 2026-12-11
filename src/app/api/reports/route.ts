@@ -5,10 +5,12 @@ import { rateLimit, getClientIp } from '@/lib/rate-limit';
 import { createReport, ReportError, type ReportReason, type ReportTargetType } from '@/lib/reports';
 
 const ReportSchema = z.object({
-  targetType: z.enum(['comment', 'post']),
+  targetType: z.enum(['comment', 'post', 'danmaku']),
   targetId: z.string().min(1).max(200),
   reason: z.enum(['spam', 'abuse', 'nsfw', 'illegal', 'other']),
   detail: z.string().trim().max(500).optional(),
+  /** 弹幕举报发生时的页面路径；其它类型忽略 */
+  pagePath: z.string().trim().max(200).optional(),
 });
 
 /**
@@ -50,6 +52,7 @@ export async function POST(req: NextRequest) {
       reporterId: session.userId,
       reason: parsed.data.reason as ReportReason,
       detail: parsed.data.detail,
+      pagePath: parsed.data.pagePath,
     });
     return NextResponse.json({ id });
   } catch (err) {

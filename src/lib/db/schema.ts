@@ -605,7 +605,7 @@ export const postSections = pgTable('post_sections', {
 export const feedbacks = pgTable('feedbacks', {
   id: text('id').primaryKey(),                        // FB{timestamp}{random}
   email: text('email'),                               // 可选
-  type: text('type').notNull(),                       // bug | feature | question | other
+  type: text('type').notNull(),                       // bug | feature | question | danmaku | other
   content: text('content').notNull(),
   status: text('status').default('pending').notNull(), // pending | resolved | dismissed
   resolverId: text('resolver_id'),
@@ -816,9 +816,9 @@ export const passReminders = pgTable('pass_reminders', {
 
 export const reports = pgTable('reports', {
   id: text('id').primaryKey(),
-  /** 'comment' = 评论；'post' = 读者投稿（数据库文章） */
-  targetType: text('target_type').notNull(), // comment | post
-  /** 评论 ID 或 posts.id */
+  /** 'comment' = 评论；'post' = 读者投稿；'danmaku' = 站方预置或观众弹幕 */
+  targetType: text('target_type').notNull(), // comment | post | danmaku
+  /** 评论 ID、posts.id、预置弹幕编号（r001/e001）或 feedback:{feedbacks.id} */
   targetId: text('target_id').notNull(),
   reporterId: text('reporter_id').notNull(),
   /** 预设原因：spam / abuse / nsfw / illegal / other */
