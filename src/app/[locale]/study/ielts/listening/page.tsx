@@ -62,9 +62,19 @@ export default async function ListeningLibraryPage({ params, searchParams }: {
       <p className="t-eyebrow text-violet-300">{copy.eyebrow}</p>
       <h1 className="mt-2 t-title-2 text-white">{copy.title}</h1>
       {typedLocale === 'zh' && <p lang="en" className="mt-1.5 text-lg font-medium text-white/55">IELTS Listening Library</p>}
-      <p className="mt-2 max-w-3xl t-body text-white/60">{copy.description}</p>
-      <p className="mt-2 t-footnote text-white/45">{copy.disclaimer}</p>
-      <div className="mt-5 flex flex-wrap items-center gap-2">
+      <details className="group mt-3 sm:hidden">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-xl border border-white/12 bg-white/5 px-3 text-sm text-white/70 [&::-webkit-details-marker]:hidden">
+          <span aria-hidden="true" className="text-xs text-white/40 transition-transform group-open:rotate-90">▶</span>
+          {copy.notesToggle}
+        </summary>
+        <div className="mt-2 space-y-2 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5">
+          <p className="t-footnote leading-6 text-white/60">{copy.description}</p>
+          <p className="t-footnote text-white/45">{copy.disclaimer}</p>
+        </div>
+      </details>
+      <p className="mt-2 hidden max-w-3xl t-body text-white/60 sm:block">{copy.description}</p>
+      <p className="mt-2 hidden t-footnote text-white/45 sm:block">{copy.disclaimer}</p>
+      <div className="mt-4 flex flex-wrap items-center gap-2 sm:mt-5">
         <span className="rounded-full border border-white/12 bg-white/5 px-3 py-1 text-xs text-white/70">{copy.testsCount(tests.length)}</span>
         <span className="rounded-full border border-white/12 bg-white/5 px-3 py-1 text-xs text-white/70">{copy.partsCount(lessons.length)}</span>
         <span className="rounded-full border border-white/12 bg-white/5 px-3 py-1 text-xs text-white/70">{copy.questionsCount(totalQuestions)}</span>
@@ -75,18 +85,18 @@ export default async function ListeningLibraryPage({ params, searchParams }: {
       </div>
     </header>
 
-    {visibleTests.map(test => <section key={test.slug} className="mt-10">
+    {visibleTests.map(test => <section key={test.slug} className="mt-7 sm:mt-10">
       <div className="mb-4">
         <h2 className="t-title-2 text-white">{test.title[typedLocale]}</h2>
         {typedLocale === 'zh' && <p lang="en" className="mt-1 text-sm font-medium text-white/45">{test.title.en}</p>}
         <p className="mt-1.5 max-w-3xl text-sm leading-6 text-white/55">{test.description[typedLocale]}</p>
       </div>
-      <div className="grid gap-3 md:grid-cols-2">
+      <div className="grid gap-2.5 sm:gap-3 md:grid-cols-2">
         {test.lessons.map(lesson => {
           const record = wrongByLesson.get(lesson.slug);
           const wrongNumbers = record?.wrongNumbers ?? [];
           const retryHref = wrongNumbers.length ? `/study/ielts/listening/${lesson.slug}?q=${wrongNumbers.join(',')}` : null;
-          return <article key={lesson.slug} className="flex min-w-0 flex-col rounded-2xl border border-white/10 bg-white/[0.04] p-4 transition-colors hover:border-white/20">
+          return <article key={lesson.slug} className="flex min-w-0 flex-col rounded-2xl border border-white/10 bg-white/[0.04] p-3.5 transition-colors hover:border-white/20 sm:p-4">
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-full bg-violet-400/15 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-violet-100">{copy.part(lesson.part)}</span>
               <span className="t-footnote text-white/45">{lesson.wordCount} words · {copy.minutes(estimateMinutes(lesson.wordCount))}</span>
@@ -94,18 +104,18 @@ export default async function ListeningLibraryPage({ params, searchParams }: {
             </div>
             <h3 className="mt-2 text-lg font-semibold leading-7 text-white">{lesson.title[typedLocale]}</h3>
             {typedLocale === 'zh' && <p lang="en" className="mt-1 text-sm font-medium text-white/50">{lesson.title.en}</p>}
-            <p className="mt-1.5 text-[13px] leading-6 text-white/60">{lesson.summary[typedLocale]}</p>
-            <ul className="mt-2.5 flex flex-wrap gap-1.5">{lesson.kinds.map(kind =>
+            <p className="mt-1.5 line-clamp-2 text-[13px] leading-6 text-white/60 sm:line-clamp-none">{lesson.summary[typedLocale]}</p>
+            <ul className="mt-2 flex flex-wrap gap-1.5">{lesson.kinds.map(kind =>
               <li key={kind} className="rounded-full border border-white/12 bg-white/5 px-2 py-0.5 text-[11px] text-white/65">{copy.kinds[kind]}</li>)}
             </ul>
-            {lesson.accent && <p className="mt-2 t-footnote text-white/40">{copy.accent} · {lesson.accent[typedLocale]}</p>}
-            <div className="mt-auto flex flex-wrap items-center gap-2 pt-3">
+            {lesson.accent && <p className="mt-1.5 t-footnote text-white/40">{copy.accent} · {lesson.accent[typedLocale]}</p>}
+            <div className="mt-auto flex flex-wrap items-center gap-2 pt-2.5">
               <Link href={`/study/ielts/listening/${lesson.slug}`}
-                className="inline-flex min-h-10 items-center rounded-xl border border-violet-300/40 bg-violet-400/15 px-3.5 text-sm font-semibold text-white transition-colors hover:bg-violet-400/25">
+                className="inline-flex min-h-11 items-center rounded-xl border border-violet-300/40 bg-violet-400/15 px-3.5 text-sm font-semibold text-white transition-colors hover:bg-violet-400/25">
                 {copy.start}
               </Link>
               {retryHref && <Link href={retryHref}
-                className="inline-flex min-h-10 items-center rounded-xl border border-amber-300/40 bg-amber-300/10 px-3 text-xs font-semibold text-amber-100 transition-colors hover:bg-amber-300/15">
+                className="inline-flex min-h-11 items-center rounded-xl border border-amber-300/40 bg-amber-300/10 px-3 text-xs font-semibold text-amber-100 transition-colors hover:bg-amber-300/15">
                 {copy.startWrong} · {wrongNumbers.length}
               </Link>}
               <span className="t-footnote text-white/40">
