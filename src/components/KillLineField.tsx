@@ -39,6 +39,9 @@ type ViewMode = '3d' | '2d';
 /** 相机预设：free 为轴测全景，其余三个各自正对一个切面。 */
 export type KillLineView = 'free' | 'front' | 'back' | 'top' | 'bottom' | 'left' | 'right';
 
+/** 斩杀体显示：选中模型、全部多档位模型轮廓、关闭。 */
+export type KillLineBodyMode = 'selected' | 'all' | 'off';
+
 export interface KillLineFieldHandle {
   setView: (view: KillLineView) => void;
 }
@@ -178,6 +181,7 @@ interface ArenaState {
   mode: ViewMode;
   preset: KillLineView;
   showSurfaces: boolean;
+  bodyMode: KillLineBodyMode;
   families: string[];
   yaw: number;
   pitch: number;
@@ -332,6 +336,34 @@ function hexToRgba(hex: string, alpha: number) {
   const green = (number >> 8) & 255;
   const blue = number & 255;
   return `rgba(${red}, ${green}, ${blue}, ${alpha})`;
+}
+
+function killBodyMetric(model: KillLineModel): { volume: number; span: string } | null {
+  const sorted = model.points
+    .slice()
+    .sort((a, b) => KILLLINE_EFFORTS.indexOf(a.effort) - KILLLINE_EFFORTS.indexOf(b.effort));
+  if (sorted.length < 2) return null;
+  const lastIndex = KILLLINE_EFFORTS.length - 1;
+  const normalizedCost = (cost: number) => clamp((Math.log10(cost) - LOG_MIN) / (LOG_MAX - LOG_MIN), 0, 1);
+  const normalizedScore = (score: number) => clamp((score - SCORE_MIN) / (SCORE_MAX - SCORE_MIN), 0, 1);
+  let volume = 0;
+  for (let index = 0; index < sorted.length - 1; index += 1) {
+    const from = sorted[index];
+    const to = sorted[index + 1];
+    const z0 = KILLLINE_EFFORTS.indexOf(from.effort) / lastIndex;
+    const z1 = KILLLINE_EFFORTS.indexOf(to.effort) / lastIndex;
+    const u0 = normalizedCost(from.cost);
+    const u1 = normalizedCost(to.cost);
+    const v0 = normalizedScore(from.score);
+    const v1 = normalizedScore(to.score);
+    const area = (t: number) => (1 - (u0 + (u1 - u0) * t)) * (v0 + (v1 - v0) * t);
+    // u/v 在档位间线性插值，截面积是二次函数；Simpson 对该段精确。
+    volume += ((z1 - z0) / 6) * (area(0) + 4 * area(0.5) + area(1));
+  }
+  return {
+    volume: clamp(volume * 100, 0, 100),
+    span: `${effortLabel(sorted[0].effort)}→${effortLabel(sorted[sorted.length - 1].effort)}`,
+  };
 }
 
 function bestPoint(model: KillLineModel) {
@@ -507,6 +539,7 @@ interface KillLineFieldProps {
   mode: ViewMode;
   families?: string[];
   showSurfaces?: boolean;
+  bodyMode?: KillLineBodyMode;
   preset?: KillLineView;
   onOrbit?: () => void;
 }
@@ -1027,7 +1060,7 @@ function draw2DScene(ctx: CanvasRenderingContext2D, state: ArenaState, models: K
 }
 
 const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(function KillLineField(
-  { mode, families = EMPTY_FAMILIES, showSurfaces = true, preset = 'free', onOrbit },
+  { mode, families = EMPTY_FAMILIES, showSurfaces = true, bodyMode = 'selected', preset = 'free', onOrbit },
   ref,
 ) {
   const english = useLocale() === 'en';
@@ -1040,6 +1073,7 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
     mode,
     preset: 'free',
     showSurfaces: true,
+    bodyMode: 'selected',
     families,
     yaw: -0.62,
     // 初始俯视角与 VIEW_ANGLES.free 保持一致，避免落在 PITCH_FLOOR 之外或把点位压扁。
@@ -1179,7 +1213,13 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
       ctx.stroke();
     };
 
-    const polygon = (points: ScreenPoint[], fill: string | null, stroke: string | null, dash?: number[]) => {
+    const polygon = (
+      points: ScreenPoint[],
+      fill: string | CanvasGradient | null,
+      stroke: string | null,
+      dash?: number[],
+      strokeWidth = 1,
+    ) => {
       if (!points.length) return;
       ctx.beginPath();
       ctx.moveTo(points[0].x, points[0].y);
@@ -1193,7 +1233,7 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
         ctx.save();
         if (dash) ctx.setLineDash(dash);
         ctx.strokeStyle = stroke;
-        ctx.lineWidth = 1;
+        ctx.lineWidth = strokeWidth;
         ctx.stroke();
         ctx.restore();
       }
@@ -1511,6 +1551,114 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
     // Vertical index axis 已合并到上方动态 Y 主轴
 
     const selectedModelId = state.selectedKey ? POINT_BY_KEY.get(state.selectedKey)?.model.id : null;
+    const selectedBodyModel = selectedModelId
+      ? KILLLINE_MODELS.find(model => model.id === selectedModelId) ?? null
+      : null;
+    const bodyVisible = state.bodyMode !== 'off' && Boolean(selectedBodyModel && selectedBodyModel.points.length > 1);
+    const allBodyModels = state.bodyMode === 'all'
+      ? KILLLINE_MODELS.filter(
+          model =>
+            model.points.length > 1 &&
+            (!state.families.length || state.families.includes(model.family)),
+        )
+      : [];
+
+    /**
+     * 单模型斩杀体：把「同档位下更贵、分更低」的支配区域沿 effort 扫成两张面。
+     * 成本面从轨迹向下延伸，指数面从轨迹向右延伸；两张面共用轨迹脊线。
+     * 全部体模式只画轮廓，不填充，避免 6 个体叠在一起盖住点位。
+     */
+    const drawKillBody = (model: KillLineModel, emphasized: boolean) => {
+      const sorted = model.points
+        .slice()
+        .sort((a, b) => KILLLINE_EFFORTS.indexOf(a.effort) - KILLLINE_EFFORTS.indexOf(b.effort));
+      const ridge = sorted.map(point => project(point.cost, point.score, KILLLINE_EFFORTS.indexOf(point.effort)));
+      const costEdge = sorted.map(point => project(point.cost, SCORE_MIN, KILLLINE_EFFORTS.indexOf(point.effort)));
+      const scoreEdge = sorted.map(point => project(COST_MAX, point.score, KILLLINE_EFFORTS.indexOf(point.effort)));
+      const color = KILLLINE_FAMILY_COLOR[model.family] ?? KILLLINE_FAMILY_COLOR.Other;
+      const midpoint = (items: ScreenPoint[]) => ({
+        x: items.reduce((sum, item) => sum + item.x, 0) / Math.max(1, items.length),
+        y: items.reduce((sum, item) => sum + item.y, 0) / Math.max(1, items.length),
+        depth: 0,
+      });
+      // 选中体用轴色区分两张面：成本面取 X 蓝，指数面取 Y 绿，和全局红色斩杀面分开。
+      const wallFill = emphasized
+        ? (() => {
+            const ridgeMid = midpoint(ridge);
+            const edgeMid = midpoint(costEdge);
+            const gradient = ctx.createLinearGradient(ridgeMid.x, ridgeMid.y, edgeMid.x, edgeMid.y);
+            gradient.addColorStop(0, hexToRgba(AXIS_COLOR.x, 0.16));
+            gradient.addColorStop(1, hexToRgba(AXIS_COLOR.x, 0.012));
+            return gradient;
+          })()
+        : null;
+      const scoreFill = emphasized
+        ? (() => {
+            const ridgeMid = midpoint(ridge);
+            const edgeMid = midpoint(scoreEdge);
+            const gradient = ctx.createLinearGradient(ridgeMid.x, ridgeMid.y, edgeMid.x, edgeMid.y);
+            gradient.addColorStop(0, hexToRgba(AXIS_COLOR.y, 0.13));
+            gradient.addColorStop(1, hexToRgba(AXIS_COLOR.y, 0.01));
+            return gradient;
+          })()
+        : null;
+
+      // 指数面：从轨迹向右铺到成本上限，表示「分数不高于该模型」的区域。
+      polygon(
+        [...ridge, ...scoreEdge.slice().reverse()],
+        scoreFill,
+        emphasized ? hexToRgba(AXIS_COLOR.y, 0.5) : hexToRgba(AXIS_COLOR.y, 0.42),
+        emphasized ? undefined : [3, 4],
+        emphasized ? 1.1 : 1.25,
+      );
+      // 成本面：从轨迹向下铺到指数下限，表示「成本不低于该模型」的区域。
+      polygon(
+        [...ridge, ...costEdge.slice().reverse()],
+        wallFill,
+        emphasized ? hexToRgba(AXIS_COLOR.x, 0.58) : hexToRgba(AXIS_COLOR.x, 0.46),
+        emphasized ? undefined : [3, 4],
+        emphasized ? 1.1 : 1.25,
+      );
+
+      if (!emphasized) return;
+
+      // 轨迹脊线：两张面的交线，也是模型自己的档位轨迹。先铺一层深色底再上色，
+      // 避免和全局红色斩杀面、网格线混在一起看不见。
+      ctx.save();
+      ctx.beginPath();
+      ridge.forEach((point, index) => {
+        if (index === 0) ctx.moveTo(point.x, point.y);
+        else ctx.lineTo(point.x, point.y);
+      });
+      ctx.strokeStyle = 'rgba(3,8,9,0.92)';
+      ctx.lineWidth = mobile ? 4 : 5;
+      ctx.stroke();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = mobile ? 2.2 : 2.8;
+      ctx.stroke();
+      // 浅色芯线：家族色在红色斩杀面和深底上容易糊，叠一条近白细线保证脊线始终可辨。
+      ctx.strokeStyle = 'rgba(244,255,224,0.88)';
+      ctx.lineWidth = mobile ? 0.9 : 1.15;
+      ctx.stroke();
+      for (const point of ridge) {
+        ctx.beginPath();
+        ctx.arc(point.x, point.y, mobile ? 2.6 : 3, 0, Math.PI * 2);
+        ctx.fillStyle = color;
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(point.x, point.y, mobile ? 1 : 1.2, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(244,255,224,0.95)';
+        ctx.fill();
+      }
+      ctx.restore();
+    };
+
+    for (const model of allBodyModels) {
+      if (model.id === selectedBodyModel?.id) continue;
+      drawKillBody(model, false);
+    }
+    if (bodyVisible && selectedBodyModel) drawKillBody(selectedBodyModel, true);
+
     const hoverKey = state.hoverKey;
 
     // Model tracks
@@ -1640,9 +1788,9 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
       const centerX = (safe.left + safe.right) / 2;
       const avgX = xs.reduce((sum, value) => sum + value, 0) / Math.max(1, xs.length);
       const side: 'left' | 'right' = avgX > centerX ? 'left' : 'right';
-      // 点云横向占比降到一半左右时，名字已经只能围着右侧点簇堆叠；此时改用整列图例。
-      // 默认轴测视角的横向占比约 0.58，仍让名字贴着点位，不会变成一张脱节名单。
-      const collapsed = spanX < plotWidth * 0.52;
+      // 只有点云真的被压成窄列（侧视/近侧视）才改用整列图例。
+      // 默认轴测视角实测横向占比约 0.49；阈值必须低于它，否则一进首屏就变成脱节名单。
+      const collapsed = spanX < plotWidth * 0.44;
       return collapsed ? { axis: 'y' as const, side } : null;
     })();
 
@@ -1899,6 +2047,13 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
   }, [showSurfaces, scheduleDraw]);
 
   useEffect(() => {
+    const state = stateRef.current;
+    if (state.bodyMode === bodyMode) return;
+    state.bodyMode = bodyMode;
+    scheduleDraw();
+  }, [bodyMode, scheduleDraw]);
+
+  useEffect(() => {
     stateRef.current.hoverKey = hover?.key ?? null;
     scheduleDraw();
   }, [hover, scheduleDraw]);
@@ -2138,6 +2293,8 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
   };
 
   const active = hover ?? selected;
+  // 体量只跟当前选中的斩杀体走；悬停到别的模型时不要显示一个对不上的数字。
+  const activeBody = selected && active?.key === selected.key ? killBodyMetric(selected.model) : null;
 
   return (
     <div ref={hostRef} className={styles.field} data-killline-field>
@@ -2149,8 +2306,8 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
         role="img"
         aria-label={
           english
-            ? '3D model value battlefield. X axis is cost per task, Y axis is composite index, and Z axis is reasoning effort. Drag to rotate, scroll or pinch to zoom, double-click to reset, click a point for details.'
-            : '三维模型价值战场。X 轴为每任务成本，Y 轴为综合指数，Z 轴为推理档位。拖拽旋转，滚轮或双指缩放，双击复位，点击模型查看详情。'
+            ? '3D model value battlefield. X axis is cost per task, Y axis is composite index, and Z axis is reasoning effort. Drag to rotate, scroll or pinch to zoom, double-click to reset, click a point for details and its kill body.'
+            : '三维模型价值战场。X 轴为每任务成本，Y 轴为综合指数，Z 轴为推理档位。拖拽旋转，滚轮或双指缩放，双击复位，点击模型查看详情与斩杀体。'
         }
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
@@ -2168,14 +2325,22 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
             <span style={{ color: AXIS_COLOR.y }}>Y · INDEX</span><b>{active.point.score}</b>
             <span style={{ color: AXIS_COLOR.x }}>X · COST / TASK</span><b>${active.point.cost < 1 ? active.point.cost.toFixed(2) : active.point.cost.toFixed(1)}</b>
             <span style={{ color: AXIS_COLOR.z }}>Z · EFFORT</span><b>{effortLabel(active.point.effort)}</b>
+            {activeBody ? (
+              <>
+                <span style={{ color: 'rgba(255,150,130,0.78)' }}>KILL BODY</span>
+                <b>VOL {activeBody.volume.toFixed(1)}</b>
+                <span style={{ color: 'rgba(255,150,130,0.62)' }}>SPAN</span>
+                <b>{activeBody.span}</b>
+              </>
+            ) : null}
           </div>
         </div>
       ) : (
         <div className={styles.hint}>
           {mode === '3d'
             ? preset === 'free'
-              ? english ? 'DRAG TO ORBIT · SCROLL TO ZOOM · DOUBLE-CLICK RESET' : '拖拽旋转 · 滚轮缩放 · 双击复位'
-              : english ? 'CLICK A MODEL · DRAG TO ORBIT' : '点击模型 · 拖拽可自由旋转'
+              ? english ? 'DRAG TO ORBIT · SCROLL TO ZOOM · CLICK A MODEL FOR ITS KILL BODY' : '拖拽旋转 · 滚轮缩放 · 点击模型看斩杀体'
+              : english ? 'CLICK A MODEL FOR ITS KILL BODY · DRAG TO ORBIT' : '点击模型看斩杀体 · 拖拽可自由旋转'
             : english ? 'CLICK A POINT FOR DETAILS' : '点击散点查看详情'}
         </div>
       )}

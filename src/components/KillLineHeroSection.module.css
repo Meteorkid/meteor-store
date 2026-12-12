@@ -351,6 +351,23 @@
 .planeToggle:hover { border-color: rgb(255 120 110 / .5); color: #ffd9d2; }
 .planeToggle[aria-pressed="true"] { border-color: rgb(255 120 110 / .62); background: rgb(255 90 82 / .16); color: #ffd9d2; }
 .planeToggle:focus-visible { outline: 1px solid #ff8a83; outline-offset: 2px; }
+.bodyToggle {
+  flex: none;
+  min-height: 28px;
+  padding: 0 8px;
+  border: 1px solid rgb(198 255 94 / .24);
+  background: rgb(198 255 94 / .05);
+  color: rgb(218 245 176 / .72);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: .04em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+.bodyToggle:hover { border-color: rgb(198 255 94 / .5); color: #eaffc4; }
+.bodyToggle[aria-pressed="true"] { border-color: rgb(198 255 94 / .58); background: rgb(198 255 94 / .12); color: #eaffc4; }
+.bodyToggle:focus-visible { outline: 1px solid var(--site-accent); outline-offset: 2px; }
 .liveDot, .limeDot, .redDot {
   display: inline-block;
   width: 5px;
