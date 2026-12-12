@@ -94,21 +94,29 @@ export default function ListeningQuestions({ lesson, answers, onChange, scope, g
         {result && !result.correct && <span className="mt-1 block text-xs text-emerald-200">{copy.correctAnswer} · {result.accepted}</span>}
       </span>;
     }
-    /* 句子中间的填空改成「下划线空位」：边框只留下一条底线，题号缩成上标，
-     * 输入框压到 30px 高，和 24px 行高的句子按同一基线排，不再把整段文字顶偏。 */
-    const inlineTone = result
-      ? result.correct ? 'border-emerald-400/70' : 'border-rose-400/70'
-      : 'border-white/35 focus:border-violet-300/85';
+    /* 句子中间的填空做成「纸面下划线」：线不挂在 input 的 border 上，
+     * 而是画在 input 自己的背景里、离底 6px——input 的基线天然比文字低 8px，
+     * 这样线正好落在文字基线下 2px，跟句子排在同一行，也不会被壳内 46px 的
+     * min-height 撑回方框（行内 style 才压得住那条全局规则）。 */
+    const inlineLine = result
+      ? result.correct ? 'rgb(52 211 153 / 0.72)' : 'rgb(251 113 133 / 0.72)'
+      : 'rgb(255 255 255 / 0.38)';
     return <span className="scroll-mt-44" data-listening-q={number}>
       <span aria-hidden="true" className="align-super text-[10px] font-semibold tabular-nums text-white/35">{number}</span>
       <input
         type="text" value={value} disabled={disabled} autoComplete="off" spellCheck={false}
         aria-label={copy.wrongBadge(number)}
         onChange={event => setValue(number, event.target.value)}
-        /* 壳内全局 `main input` 有 46px 的 min-height，类选择器压不住它，
-         * 这里的空位必须直接写行内高度，否则又会被撑回 46px 的方框。 */
-        style={{ width: `${Math.min(22, Math.max(7, value.length + 2))}ch`, height: 26, minHeight: 26 }}
-        className={`mx-0.5 inline-block max-w-full rounded-none border-0 border-b-2 bg-transparent px-1 pb-0 align-baseline text-[15px] leading-6 text-white outline-none transition-colors ${inlineTone}`}
+        style={{
+          width: `${Math.min(22, Math.max(7, value.length + 2))}ch`,
+          height: 26,
+          minHeight: 26,
+          paddingBottom: 6,
+          backgroundImage: `linear-gradient(to top, ${inlineLine} 0 2px, transparent 2px)`,
+          backgroundRepeat: 'no-repeat',
+          backgroundPosition: '0 100%',
+        }}
+        className="mx-0.5 inline-block max-w-full rounded-none border-0 bg-transparent px-1 align-baseline text-[15px] leading-6 text-white outline-none transition-colors focus:bg-white/[0.04]"
       />
       {result && !result.correct && <span className="text-xs text-emerald-200">→ {result.accepted}</span>}
     </span>;
