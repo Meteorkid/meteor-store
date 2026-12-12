@@ -99,14 +99,14 @@ export default function ListeningQuestions({ lesson, answers, onChange, scope, g
     const inlineTone = result
       ? result.correct ? 'border-emerald-400/70' : 'border-rose-400/70'
       : 'border-white/35 focus:border-violet-300/85';
-    return <span className="inline-flex items-baseline gap-0.5 align-baseline scroll-mt-44" data-listening-q={number}>
-      <span aria-hidden="true" className="relative -top-1.5 text-[10px] font-semibold leading-none tabular-nums text-white/35">{number}</span>
+    return <span className="scroll-mt-44" data-listening-q={number}>
+      <span aria-hidden="true" className="align-super text-[10px] font-semibold tabular-nums text-white/35">{number}</span>
       <input
         type="text" value={value} disabled={disabled} autoComplete="off" spellCheck={false}
         aria-label={copy.wrongBadge(number)}
         onChange={event => setValue(number, event.target.value)}
         style={{ width: `${Math.min(22, Math.max(7, value.length + 2))}ch` }}
-        className={`h-[30px] max-w-full rounded-none border-0 border-b-2 bg-transparent px-1 text-base text-white outline-none transition-colors ${inlineTone}`}
+        className={`mx-0.5 inline-block h-[26px] min-h-0 max-w-full rounded-none border-0 border-b-2 bg-transparent px-1 pb-0 align-baseline text-[15px] leading-6 text-white outline-none transition-colors ${inlineTone}`}
       />
       {result && !result.correct && <span className="text-xs text-emerald-200">→ {result.accepted}</span>}
     </span>;
