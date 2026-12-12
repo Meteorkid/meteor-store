@@ -105,8 +105,10 @@ export default function ListeningQuestions({ lesson, answers, onChange, scope, g
         type="text" value={value} disabled={disabled} autoComplete="off" spellCheck={false}
         aria-label={copy.wrongBadge(number)}
         onChange={event => setValue(number, event.target.value)}
-        style={{ width: `${Math.min(22, Math.max(7, value.length + 2))}ch` }}
-        className={`mx-0.5 inline-block h-[26px] min-h-0 max-w-full rounded-none border-0 border-b-2 bg-transparent px-1 pb-0 align-baseline text-[15px] leading-6 text-white outline-none transition-colors ${inlineTone}`}
+        /* 壳内全局 `main input` 有 46px 的 min-height，类选择器压不住它，
+         * 这里的空位必须直接写行内高度，否则又会被撑回 46px 的方框。 */
+        style={{ width: `${Math.min(22, Math.max(7, value.length + 2))}ch`, height: 26, minHeight: 26 }}
+        className={`mx-0.5 inline-block max-w-full rounded-none border-0 border-b-2 bg-transparent px-1 pb-0 align-baseline text-[15px] leading-6 text-white outline-none transition-colors ${inlineTone}`}
       />
       {result && !result.correct && <span className="text-xs text-emerald-200">→ {result.accepted}</span>}
     </span>;
