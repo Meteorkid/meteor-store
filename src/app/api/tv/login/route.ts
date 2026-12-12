@@ -28,9 +28,10 @@ function getDummyHash(): Promise<string> {
 
 type Locale = 'zh' | 'en';
 
-function redirectBack(locale: Locale, code: string) {
+function redirectBack(locale: Locale, code: string, next?: 'tv') {
   const url = new URL(`${getSiteUrl()}/${locale}/tv-lite`);
   url.searchParams.set('e', code);
+  if (next === 'tv') url.searchParams.set('next', 'tv');
   return NextResponse.redirect(url, 303);
 }
 
@@ -42,29 +43,30 @@ export async function POST(req: NextRequest) {
   const email = String(form?.get('email') ?? '').trim().toLowerCase();
   const password = String(form?.get('password') ?? '');
   const locale: Locale = form?.get('locale') === 'en' ? 'en' : 'zh';
+  const next = form?.get('next') === 'tv' ? 'tv' : undefined;
 
-  if (!email || !password) return redirectBack(locale, '1');
+  if (!email || !password) return redirectBack(locale, '1', next);
 
   const ip = getClientIp(req);
   const byIp = await rateLimit(`tv-login:ip:${ip}`, 10, 60_000, { failClosed: true, fallback: 'memory' });
-  if (byIp.limited) return redirectBack(locale, '4');
+  if (byIp.limited) return redirectBack(locale, '4', next);
 
   const byEmail = await rateLimit(`tv-login:email:${email}`, 10, 900_000, {
     failClosed: true,
     fallback: 'memory',
   });
-  if (byEmail.limited) return redirectBack(locale, '4');
+  if (byEmail.limited) return redirectBack(locale, '4', next);
 
   const rows = await db.select().from(users).where(eq(users.email, email)).limit(1);
   const user = rows[0];
 
   // 邮箱不存在时也跑一次 compare，避免用响应快慢枚举账号。
   const passwordMatches = await compare(password, user?.passwordHash ?? (await getDummyHash()));
-  if (!user || !passwordMatches) return redirectBack(locale, '1');
+  if (!user || !passwordMatches) return redirectBack(locale, '1', next);
 
-  if (!user.emailVerified) return redirectBack(locale, '3');
-  if (user.totpEnabled) return redirectBack(locale, '5');
-  if (!canAccessTv({ ...user, hasTvMembership: Boolean(user.tvMembershipGrantedAt) })) return redirectBack(locale, '2');
+  if (!user.emailVerified) return redirectBack(locale, '3', next);
+  if (user.totpEnabled) return redirectBack(locale, '5', next);
+  if (!canAccessTv({ ...user, hasTvMembership: Boolean(user.tvMembershipGrantedAt) })) return redirectBack(locale, '2', next);
 
   const token = await signSession(
     {
@@ -77,7 +79,7 @@ export async function POST(req: NextRequest) {
     TV_SESSION_MAX_AGE,
   );
 
-  const res = NextResponse.redirect(new URL(`${getSiteUrl()}/${locale}/tv-lite`), 303);
+  const res = NextResponse.redirect(new URL(`${getSiteUrl()}/${locale}/${next === 'tv' ? 'tv?tv=1' : 'tv-lite'}`), 303);
   res.cookies.set(SESSION_COOKIE_NAME, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',

@@ -2,12 +2,15 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { getTvPageSession } from '@/lib/tv-access';
 import { loadDirectMovies } from '@/lib/tv-direct-movies';
-import { loadDirectSeries } from '@/lib/tv-direct-series';
+import { loadDirectSeries, type DirectSeries } from '@/lib/tv-direct-series';
 import MeteorTvPage from '../page';
 import { tvSearchToken } from '@/lib/tv/search-index';
 
 vi.mock('next-intl/server', () => ({ setRequestLocale: vi.fn() }));
 vi.mock('next/navigation', () => ({
+  redirect: (url: string) => {
+    throw new Error(`redirect: ${url}`);
+  },
   notFound: () => {
     throw new Error('not found');
   },
@@ -39,6 +42,14 @@ const params = Promise.resolve({ locale: 'zh' });
 afterEach(() => vi.clearAllMocks());
 
 describe('Meteor TV direct film authorization', () => {
+  it('redirects a signed-out television to the dedicated pairing page without reading the catalogue', async () => {
+    vi.mocked(getTvPageSession).mockResolvedValue(null);
+    const searchParams = Promise.resolve({ tv: '1' });
+    await expect(MeteorTvPage({ params, searchParams })).rejects.toThrow('redirect: /zh/tv-lite?next=tv');
+    expect(loadDirectMovies).not.toHaveBeenCalled();
+    expect(loadDirectSeries).not.toHaveBeenCalled();
+  });
+
   it('keeps private movie sources out of the signed-out response', async () => {
     vi.mocked(getTvPageSession).mockResolvedValue(null);
     const html = renderToStaticMarkup(await MeteorTvPage({ params }));
@@ -67,6 +78,9 @@ describe('Meteor TV direct film authorization', () => {
     const searchParams = Promise.resolve({ film: tvSearchToken('tv-film-metropolis') });
     const html = renderToStaticMarkup(await MeteorTvPage({ params, searchParams }));
     expect(html).toContain('大都会');
+    expect(loadDirectMovies).toHaveBeenCalledTimes(1);
+    expect(loadDirectSeries).toHaveBeenCalledTimes(1);
+    expect(loadDirectSeries).toHaveBeenCalledWith('summary');
   });
 
   it('loads direct sources only after allowing a private session', async () => {
@@ -81,15 +95,15 @@ describe('Meteor TV direct film authorization', () => {
     const episodeUrl = 'https://media.example.test/episode.m3u8';
     const title = { zh: '样片', en: 'Example' };
     const posterUrl = '/tv/posters/series-example.webp';
-    vi.mocked(loadDirectSeries).mockReturnValue([{
-      id: 'series-example', title, posterUrl,
+    vi.mocked(loadDirectSeries).mockReturnValue(Array.from({ length: 601 }, (_, index): DirectSeries => ({
+      id: `series-${index}`, title, posterUrl, episodeNumbers: [1, 4],
       episodes: [{
-        id: 'series-example-ep-1', title, posterUrl, previewType: 'hls', previewUrl: episodeUrl, direct: true,
-        seriesId: 'series-example', episode: '1', episodeNumber: 1,
+        id: `series-${index}-ep-1`, title, posterUrl, previewType: 'hls', previewUrl: `${episodeUrl}?index=${index}`, direct: true,
+        seriesId: `series-${index}`, episode: '1', episodeNumber: 1,
       }],
-    }]);
+    })));
     const html = renderToStaticMarkup(await MeteorTvPage({ params }));
     expect(html).toContain(previewUrl);
-    expect(html).toContain(episodeUrl);
+    expect(html).toContain(`${episodeUrl}?index=600`);
   });
 });

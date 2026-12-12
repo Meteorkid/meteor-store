@@ -2430,8 +2430,14 @@
     font-size: 16px;
   }
 
+  .heroContent,
+  .heroPortraitStage .heroContent {
+    max-width: 1040px;
+  }
+
   .heroTitle {
-    font-size: clamp(64px, 5vw, 108px);
+    /* 1080p 电视上 100px 会把「· 第 1 集」挤到第二行；收一档让标题保持单行。 */
+    font-size: clamp(56px, 4vw, 100px);
   }
 
   .heroSummary {

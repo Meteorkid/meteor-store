@@ -50,6 +50,7 @@ export default function TvLiteView({
   pairCode,
   pairUrl,
   pairQr,
+  next,
 }: {
   lang: Lang;
   session: TvSession;
@@ -62,6 +63,8 @@ export default function TvLiteView({
   pairCode?: string;
   pairUrl?: string;
   pairQr?: string;
+  /** `tv` 表示登录后进入完整的 /tv 影院；空值仍停留在兼容页。 */
+  next?: 'tv';
 }) {
   const copy = tvText[lang];
 
@@ -69,7 +72,7 @@ export default function TvLiteView({
     const error = errorCode ? ERROR_TEXT[errorCode]?.[lang] : null;
 
     return (
-    <div className="tv-root tv-login-root" data-tv-version="1.7.0">
+    <div className="tv-root tv-login-root" data-tv-version="1.8.0">
       {!inlineAssets && <TvStyle />}
       <div className="tv-login-inner">
         <div className="tv-login-card">
@@ -121,6 +124,7 @@ export default function TvLiteView({
 
           <form method="post" action="/api/tv/login">
             <input type="hidden" name="locale" value={lang} />
+            {next === 'tv' && <input type="hidden" name="next" value="tv" />}
             <label className="tv-label" htmlFor="tv-email">
               {lang === 'zh' ? '邮箱' : 'Email'}
             </label>
@@ -173,7 +177,7 @@ export default function TvLiteView({
   ];
 
   return (
-  <div className="tv-root" data-tv-version="1.7.0">
+  <div className="tv-root" data-tv-version="1.8.0">
     {!inlineAssets && <TvStyle />}
 
     <header className="tv-top">

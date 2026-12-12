@@ -16,6 +16,29 @@
   if (doc.querySelector('.tv-login-root')) {
     var emailInput = doc.getElementById('tv-email');
     var passwordInput = doc.getElementById('tv-password');
+    // 只在扫码获批时跳转，避免轮询整页刷新抢走输入法或清空表单。
+    if (doc.querySelector('.tv-quick-code')) {
+      var polling = false;
+      var edited = false;
+      doc.addEventListener('input', function () { edited = true; });
+      var pairingTimer = window.setInterval(function () {
+        if (polling) return;
+        var xhr = new XMLHttpRequest();
+        xhr.open('GET', window.location.href);
+        xhr.setRequestHeader('X-Meteor-TV-Pairing', 'poll');
+        xhr.timeout = 8000;
+        xhr.onloadend = function () {
+          polling = false;
+          var state = xhr.getResponseHeader('X-Meteor-TV-Pairing');
+          if (state === 'approved' || (state === 'expired' && !edited)) {
+            window.clearInterval(pairingTimer);
+            window.location.reload();
+          }
+        };
+        polling = true;
+        xhr.send();
+      }, 4000);
+    }
     try {
       var savedEmail = window.localStorage.getItem('meteor-tv-email');
       if (emailInput && savedEmail && !emailInput.value) {

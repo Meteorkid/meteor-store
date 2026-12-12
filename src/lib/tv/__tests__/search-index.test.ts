@@ -8,6 +8,7 @@ vi.mock('@/lib/tv-direct-series', () => ({
     year: '2026',
     genres: [{ zh: '剧情', en: 'Drama' }],
     tags: [],
+    episodeNumbers: [1, 3, 12],
     episodes: [{ title: { zh: '第一集', en: 'Episode 1' } }],
   }],
 }));
@@ -37,7 +38,10 @@ describe('TV search index', () => {
     const series = english.find(entry => entry.id.startsWith('tv-direct-series-'));
     expect(series).toBeDefined();
     expect(series?.subtitle).not.toContain('集');
-    expect(series?.subtitle).toMatch(/episodes?/);
+    expect(series?.subtitle).toContain('3 episodes');
+    expect(series?.keywords).toContain('episode 12');
+    expect(series?.keywords).not.toContain('episode 2');
+    expect(resolveTvSearchToken('zh', tvSearchToken('tv-direct-series-series-example'))).toBe('示例剧集');
   });
 
   it('所有影视条目都不把标题塞进 query string', () => {

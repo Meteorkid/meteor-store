@@ -61,6 +61,7 @@ export default function LiveChannelDialog({ channel, locale, onClose }: {
   return (
     <dialog
       ref={dialogRef}
+      data-tv-live-dialog="1"
       className={styles.liveDialog}
       aria-labelledby="meteor-tv-live-channel-title"
       onClose={onClose}
@@ -87,7 +88,7 @@ export default function LiveChannelDialog({ channel, locale, onClose }: {
             <button ref={fullscreenControl} type="button" className={styles.liveDialogAction} onClick={() => void toggleFullscreen()}>
               {fullscreen ? (zh ? '退出全屏' : 'Exit fullscreen') : (zh ? '全屏' : 'Fullscreen')}
             </button>
-            <button type="button" className={`${styles.liveDialogAction} ${styles.liveDialogClose}`} onClick={() => void closePlayer()}>
+            <button data-tv-live-close type="button" className={`${styles.liveDialogAction} ${styles.liveDialogClose}`} onClick={() => void closePlayer()}>
               <svg className={styles.closeGlyph} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path d="M7 7l10 10M17 7 7 17" />
               </svg>

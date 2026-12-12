@@ -2,8 +2,8 @@ import { createHash } from 'node:crypto';
 import { tvFilms, tvFilmCollectionLabel } from '@/data/tv-films';
 import { createSearchEntry, type SearchEntry } from '@/lib/search-index';
 import type { Locale } from '@/i18n/routing';
-import { loadDirectMovies } from '@/lib/tv-direct-movies';
-import { loadDirectSeries } from '@/lib/tv-direct-series';
+import { loadDirectMovies, type DirectPlayFilm } from '@/lib/tv-direct-movies';
+import { loadDirectSeries, type DirectSeries } from '@/lib/tv-direct-series';
 
 const TV_COMMON_KEYWORDS = 'Meteor TV 影视 电影 影片 片库 剧集 电视剧 film movie cinema series';
 
@@ -29,13 +29,21 @@ function genresText(genres: readonly { zh: string; en: string }[] | undefined, l
  * 只接受本站生成的 base64url token；找不到就返回 null，由页面回退到空查询。
  * 函数本身不做授权判断——调用方必须先通过 `canAccessTv`。
  */
-export function resolveTvSearchToken(locale: Locale, token: string): string | null {
+export function resolveTvSearchToken(
+  locale: Locale,
+  token: string,
+  catalog?: { directFilms: DirectPlayFilm[]; directSeries: DirectSeries[] },
+): string | null {
   if (!/^[A-Za-z0-9_-]{8,64}$/.test(token)) return null;
-  try {
-    return getTvSearchEntries(locale).find(entry => tvSearchToken(entry.id) === token)?.title ?? null;
-  } catch {
-    return null;
-  }
+  // 直接复用当前授权目录，避免为单个深链重建全库拼音和关键词。
+  if (token === tvSearchToken('tv-page')) return 'Meteor TV';
+  const film = tvFilms.find(item => tvSearchToken(`tv-film-${item.id}`) === token);
+  if (film) return film.title[locale];
+  const directFilms = catalog?.directFilms ?? loadDirectMovies();
+  const direct = directFilms.find(item => tvSearchToken(`tv-direct-film-${item.id}`) === token);
+  if (direct) return direct.title[locale];
+  const series = catalog?.directSeries ?? loadDirectSeries('summary');
+  return series.find(item => tvSearchToken(`tv-direct-series-${item.id}`) === token)?.title[locale] ?? null;
 }
 
 /**
@@ -93,9 +101,9 @@ export function getTvSearchEntries(locale: Locale): SearchEntry[] {
     }));
   }
 
-  for (const series of loadDirectSeries()) {
+  for (const series of loadDirectSeries('summary')) {
     const title = series.title[locale];
-    const episodeTitles = series.episodes.flatMap(episode => [episode.title.zh, episode.title.en]);
+    const numbers = series.episodeNumbers ?? series.episodes.map(episode => episode.episodeNumber);
     entries.push(createSearchEntry(title, {
       id: `tv-direct-series-${series.id}`,
       title,
@@ -103,8 +111,8 @@ export function getTvSearchEntries(locale: Locale): SearchEntry[] {
         series.year,
         genresText(series.genres, locale),
         locale === 'en'
-          ? `${series.episodes.length} episode${series.episodes.length === 1 ? '' : 's'}`
-          : `${series.episodes.length} 集`,
+          ? `${numbers.length} episode${numbers.length === 1 ? '' : 's'}`
+          : `${numbers.length} 集`,
       ].filter(Boolean).join(' · '),
       group: '影视',
       href: tvHref(`tv-direct-series-${series.id}`),
@@ -112,7 +120,7 @@ export function getTvSearchEntries(locale: Locale): SearchEntry[] {
         series.title.zh, series.title.en, series.year ?? '',
         genresText(series.genres, 'zh'), genresText(series.genres, 'en'),
         genresText(series.tags, 'zh'), genresText(series.tags, 'en'),
-        ...episodeTitles,
+        ...numbers.map(number => `第 ${number} 集 Episode ${number}`),
         TV_COMMON_KEYWORDS,
       ].join(' ').toLowerCase(),
     }));

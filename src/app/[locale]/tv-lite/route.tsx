@@ -53,6 +53,20 @@ export async function GET(
   const locale = rawLocale === 'en' ? 'en' : 'zh';
   const errorCode = url.searchParams.get('e') ?? undefined;
   const pairParam = url.searchParams.get('pair');
+  const next = url.searchParams.get('next') === 'tv' ? 'tv' : undefined;
+  const destination = new URL(`${getSiteUrl()}/${locale}/${next ? 'tv?tv=1' : 'tv-lite'}`);
+
+  // 轮询只判断页面是否需要刷新。正式导航才消费配对码并写入会话。
+  if (request.headers.get('X-Meteor-TV-Pairing') === 'poll') {
+    const pairing = getTvPairing(pairParam);
+    return new Response(null, {
+      status: 204,
+      headers: {
+        'Cache-Control': 'private, no-store',
+        'X-Meteor-TV-Pairing': !pairing ? 'expired' : pairing.approvedBy ? 'approved' : 'waiting',
+      },
+    });
+  }
 
   // 手机已经批准了这台电视：在这里换一次正式会话，然后回到干净的登录页。
   // 先于 getSession 执行，因为电视此时还没有 cookie。
@@ -60,10 +74,10 @@ export async function GET(
   if (approved) {
     const current = await validateSession(approved);
     if (!current || !canAccessTv(current)) {
-      return NextResponse.redirect(new URL(`${getSiteUrl()}/${locale}/tv-lite?e=2`), 303);
+      return NextResponse.redirect(new URL(`${getSiteUrl()}/${locale}/tv-lite?e=2${next ? `&next=${next}` : ''}`), 303);
     }
     const token = await signSession(current, TV_SESSION_MAX_AGE);
-    const response = NextResponse.redirect(new URL(`${getSiteUrl()}/${locale}/tv-lite`), 303);
+    const response = NextResponse.redirect(destination, 303);
     response.cookies.set(SESSION_COOKIE_NAME, token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
@@ -80,6 +94,9 @@ export async function GET(
   if (session && !canAccessTv(session)) {
     return new Response('Forbidden', { status: 403 });
   }
+  if (session && next === 'tv') {
+    return NextResponse.redirect(destination, 303);
+  }
 
   let pairCode: string | undefined;
   if (!session) {
@@ -90,6 +107,7 @@ export async function GET(
       const target = new URL(`${getSiteUrl()}/${locale}/tv-lite`);
       target.searchParams.set('pair', pairing.code);
       if (errorCode) target.searchParams.set('e', errorCode);
+      if (next) target.searchParams.set('next', next);
       return NextResponse.redirect(target, 303);
     }
     pairCode = pairing.code;
@@ -126,6 +144,7 @@ export async function GET(
       pairCode={pairCode}
       pairUrl={pairUrl}
       pairQr={pairQr}
+      next={next}
     />,
   );
   const css = readPublic('tv-lite/tv.css');
@@ -141,7 +160,7 @@ export async function GET(
     '<meta name="color-scheme" content="dark">',
     '<meta name="robots" content="noindex,nofollow">',
     '<title>Meteor TV</title>',
-    pairCode && !errorCode ? '<meta http-equiv="refresh" content="4">' : '',
+    pairCode && !errorCode ? '<noscript><meta http-equiv="refresh" content="4"></noscript>' : '',
     `<style>${css}</style>`,
     '</head>',
     '<body>',

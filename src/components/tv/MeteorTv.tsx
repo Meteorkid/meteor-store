@@ -42,6 +42,7 @@ import {
 } from '@/lib/tv/watch-state';
 import type { DirectMovieSource, DirectPlayFilm } from '@/lib/tv-direct-movies';
 import type { DirectSeries, DirectSeriesEpisode } from '@/lib/tv-direct-series';
+import { episodeCount, indexWatchedEpisodes, isStarted, resolveEpisode, type WatchedEpisode } from './series-playback';
 import { matchesTvFilm, normalizeTvQuery, type TvSearchPhonetics } from './film-search';
 import { resolveTvNavigationState } from './search-navigation';
 import { getTvLibraryKind, getTvLibraryTags, matchesTvLibraryFilters, tvLibraryKinds, tvLibraryTagKey, type TvLibraryKind } from './library-filters';
@@ -92,8 +93,12 @@ type PlayerTapWithPointer = PlayerTap & { pointerType: string };
 type PlayerHoldStart = { pointerId: number; x: number; y: number };
 const PLAYBACK_RATES = [1, 1.25, 1.5, 2] as const;
 /** 触屏设备一律用站内全屏，避免浏览器把下滑手势当成退出原生全屏。 */
-function shouldUseCssFullscreen(): boolean {
+function shouldUseCssFullscreen(tvMode = false): boolean {
+  if (tvMode) return true;
   if (typeof window === 'undefined') return false;
+  // APK 的 WebView 通过全局标记进入电视壳；即使某次页面没带 ?tv=1，
+  // 也不要把全屏交给 Android 原生播放器（那一层会把页面自己的控制条藏掉）。
+  if ((window as Window & { __METEOR_TV__?: boolean }).__METEOR_TV__) return true;
   const coarse = window.matchMedia?.('(hover: none), (pointer: coarse)').matches ?? false;
   return coarse || (navigator.maxTouchPoints ?? 0) > 0;
 }
@@ -114,6 +119,7 @@ const HISTORY_META_KEY = 'meteor-tv-history-meta-v1';
 const RECENT_CHANNEL_KEY = 'meteor-tv-recent-channel-v1';
 const HERO_ROTATE_MS = 9000;
 const AMBIENT_IDLE_MS = 120_000;
+const HOME_SHELF_SIZE = 24;
 
 /** 排片和随机都发生在用户按键之后；集中在这里，避免在渲染路径直接取时间/随机数。 */
 function nowMs() {
@@ -127,12 +133,12 @@ function randomIndex(length: number) {
 type HistoryMap = Record<string, HistoryEntry>;
 type HistoryMeta = { clearedAt: number; removed: Record<string, number> };
 type SyncStatus = 'checking' | 'synced' | 'local';
-type HistoryItem = { film: PlayerFilm; value: HistoryEntry; progress: FilmProgress | undefined };
+type HistoryItem = { film: CardFilm; value: HistoryEntry; progress: FilmProgress | undefined };
 type RecentChannel = { channelId: TvChannelId; lastWatchedAt: number };
 
 type HeroFilmSlide = {
   kind: 'film';
-  film: PlayerFilm;
+  film: CardFilm;
   lastWatchedAt: number;
   source: 'recent' | 'recommend';
   progress?: FilmProgress;
@@ -279,10 +285,6 @@ function saveLocalWatchData(value: TvWatchData) {
   saveProgress(value.progress);
   saveHistory(value.history);
   saveHistoryMeta({ clearedAt: value.historyClearedAt, removed: value.historyRemoved });
-}
-
-function isStarted(value: FilmProgress | undefined): boolean {
-  return Boolean(value && value.current > 8 && value.current < value.duration - 8);
 }
 
 function progressPercent(value: FilmProgress | undefined): number {
@@ -441,7 +443,7 @@ function FilmCard<T extends LibraryFilm>({
   const poster = isOnDemand ? film.posterUrl : wide ? tvFilmHeroUrl(film) : tvFilmPosterUrl(film);
   const directMeta = isOnDemand ? [
     film.year,
-    isSeries ? copy.episodeCount(film.episodes.length) : undefined,
+    isSeries ? copy.episodeCount(episodeCount(film)) : undefined,
     ...(film.genres ?? []).slice(0, 2).map(genre => genre[locale]),
   ].filter(value => value != null).join(' · ') : '';
   const tags = isOnDemand ? (film.tags ?? []).slice(0, 2).map(tag => tag[locale]).join(' · ') : '';
@@ -513,7 +515,7 @@ function RankingCard({
   const summary = entry.reason || (film && 'summary' in film
     ? film.summary[locale]
     : film && 'episodes' in film
-      ? copy.rankingSeriesBlurb(film.episodes.length)
+      ? copy.rankingSeriesBlurb(episodeCount(film))
       : entry.summary || (film ? copy.rankingDirectBlurb : copy.rankingExternalBlurb));
   const credit = film && 'cast' in film
     ? film.cast.slice(0, 4).join(' / ')
@@ -523,7 +525,7 @@ function RankingCard({
       : '';
   const badge = film
     ? 'episodes' in film
-      ? copy.episodeCount(film.episodes.length)
+      ? copy.episodeCount(episodeCount(film))
       : 'collection' in film
         ? copy.licenseLabel(film.license)
         : copy.rankingPlayable
@@ -626,7 +628,13 @@ type PreviewFilm = Pick<TvFilm, 'id' | 'title'> & {
   tags?: readonly FilmLabel[];
 };
 type PlayerFilm = TvFilm | PreviewFilm;
-type LibraryFilm = PlayerFilm | DirectSeries;
+type CardFilm = PlayerFilm | WatchedEpisode;
+type LibraryFilm = CardFilm | DirectSeries;
+
+function isSeriesSelection(film: LibraryFilm): film is DirectSeries | WatchedEpisode | (PreviewFilm & { seriesId: string }) {
+  return 'episodes' in film || ('previewType' in film && Boolean(film.seriesId));
+}
+
 /** 连播台把直连电影包成 TvFilm 的形状，播放器仍走 previewUrl。 */
 type ChannelFilm = TvFilm & {
   previewType: 'hls';
@@ -663,7 +671,7 @@ function toChannelFilm(film: DirectPlayFilm | DirectSeriesEpisode, runtimeMinute
   };
 }
 
-export default function MeteorTv({ locale: rawLocale, previews = [], directFilms = [], directSeries = [], searchPhonetics, rankingData, initialQuery = '', initialTab }: {
+export default function MeteorTv({ locale: rawLocale, previews = [], directFilms = [], directSeries = [], searchPhonetics, rankingData, initialQuery = '', initialTab, tvMode = false }: {
   locale: string;
   previews?: PreviewFilm[];
   directFilms?: DirectPlayFilm[];
@@ -673,6 +681,8 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
   /** 全站搜索直达 TV 搜索页时带进来的查询词与 tab。 */
   initialQuery?: string;
   initialTab?: 'watch' | 'search';
+  /** APK/电视壳模式：强制站内全屏，保留页面自己的播放器控制层。 */
+  tvMode?: boolean;
 }) {
   const locale: 'zh' | 'en' = rawLocale === 'en' ? 'en' : 'zh';
   const copy = tvText[locale];
@@ -689,6 +699,9 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
   const [releaseYear, setReleaseYear] = useState<string | null>(null);
   const [libraryTags, setLibraryTags] = useState<string[]>([]);
   const [activeFilm, setActiveFilm] = useState<TvFilm | null>(null);
+  const [activeSeries, setActiveSeries] = useState<DirectSeries | null>(null);
+  const seriesDetailRequest = useRef<AbortController | null>(null);
+  const [seriesNotice, setSeriesNotice] = useState<'loading' | 'failed' | null>(null);
   const [liveChannel, setLiveChannel] = useState<TvLiveChannel | null>(null);
   const [tab, setTab] = useState<Tab>(initialNavigation.tab);
   const [navigationInput, setNavigationInput] = useState({ initialTab, initialQuery });
@@ -973,14 +986,15 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     }
     for (const series of directSeries) {
       if (typeof series.year !== 'number' || series.year < 2022) continue;
-      for (const episode of series.episodes) {
+      const episodes = activeSeries?.id === series.id ? activeSeries.episodes : series.episodes;
+      for (const episode of episodes) {
         push(toChannelFilm(episode, 45), series.year);
       }
     }
     return rows
       .sort((a, b) => b.year - a.year || a.order - b.order)
       .map(row => row.film);
-  }, [directFilms, directSeries]);
+  }, [activeSeries, directFilms, directSeries]);
   const channelPlaylist = channelQueue.length > 0 ? channelQueue : tvFilms;
 
   const activeChannel = getChannelById(activeChannelId);
@@ -1005,44 +1019,28 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
       }
     : rankingData.sources[rankingMode];
 
-  const seriesPlayback = useMemo(() => new Map(directSeries.map(series => {
-    let last: DirectSeriesEpisode | undefined;
-    let latest = 0;
-    for (const episode of series.episodes) {
-      const entry = history[episode.id];
-      const position = progress[episode.id];
-      if (!entry?.finished && !isStarted(position)) continue;
-      const updatedAt = Math.max(entry?.lastWatchedAt ?? 0, position?.updatedAt ?? 0);
-      if (updatedAt <= latest) continue;
-      latest = updatedAt;
-      last = episode;
-    }
-    const next = last && history[last.id]?.finished
-      ? series.episodes.find(episode => episode.episodeNumber > last.episodeNumber)
-      : null;
-    return [series.id, { last, resume: next ?? last ?? series.episodes[0], episodes: series.episodes }] as const;
-  })), [directSeries, history, progress]);
+  const seriesById = useMemo(() => new Map(directSeries.map(series => [series.id, series])), [directSeries]);
+  const { byEpisode, bySeries: seriesPlayback } = useMemo(
+    () => indexWatchedEpisodes(seriesById, history, progress),
+    [seriesById, history, progress],
+  );
 
   const recommendations = useMemo(() => {
     if (!progressReady) return [];
     const groupHistory = { ...history };
     const groupProgress = { ...progress };
-    for (const [id, { last }] of seriesPlayback) {
-      if (!last) continue;
-      if (history[last.id]) groupHistory[id] = history[last.id];
-      if (progress[last.id]) groupProgress[id] = progress[last.id];
+    for (const [id, { lastId }] of seriesPlayback) {
+      if (history[lastId]) groupHistory[id] = history[lastId];
+      if (progress[lastId]) groupProgress[id] = progress[lastId];
     }
     return rankTvRecommendations(libraryFilms, groupHistory, groupProgress, channelNow).slice(0, 9);
   }, [channelNow, history, libraryFilms, progress, progressReady, seriesPlayback]);
 
   const playbackById = useMemo(() => {
-    const catalog = new Map<string, PlayerFilm>();
+    const catalog = new Map<string, CardFilm>(byEpisode);
     for (const film of [...tvFilms, ...previews, ...directFilms]) catalog.set(film.id, film);
-    for (const { episodes } of directSeries) {
-      for (const episode of episodes) catalog.set(episode.id, episode);
-    }
     return catalog;
-  }, [previews, directFilms, directSeries]);
+  }, [byEpisode, previews, directFilms]);
 
   const recentHeroSlides = useMemo<HeroSlide[]>(() => {
     if (!progressReady) return [];
@@ -1108,7 +1106,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     }));
     const unseen = (film: LibraryFilm) => !recentIds.has(film.id)
       && !history[film.id]?.finished && !isStarted(progress[film.id])
-      && !seriesPlayback.get(film.id)?.last;
+      && !seriesPlayback.has(film.id);
     const picks = new Map(recommendations.filter(unseen).slice(0, 3).map(film => [film.id, film]));
     // 偏好不足时，优先从还没看过的点播电影、剧集和公版电影各挑一部。
     const pools = [directFilms, directSeries, [...heroFilms, ...tvFilms]].map(pool => pool.filter(unseen));
@@ -1278,9 +1276,11 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
 
   const nextSeriesEpisode = useCallback((film: PlayerFilm): DirectSeriesEpisode | null => {
     if (!('previewType' in film) || !film.seriesId || typeof film.episodeNumber !== 'number') return null;
-    const series = directSeries.find(item => item.id === film.seriesId);
+    const series = activeSeries?.id === film.seriesId
+      ? activeSeries
+      : seriesById.get(film.seriesId);
     return series?.episodes.find(episode => episode.episodeNumber > film.episodeNumber!) ?? null;
-  }, [directSeries]);
+  }, [activeSeries, seriesById]);
 
   const markFilmFinished = (film: PlayerFilm) => {
     const finishedAt = Date.now();
@@ -1319,20 +1319,31 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
   const activeProgress = activeFilm ? progress[activeFilm.id] : undefined;
   const ambientFilm = (ambientId && tvFilms.find(film => film.id === ambientId)) || featured;
 
+  const cancelSeriesRequest = () => {
+    seriesDetailRequest.current?.abort();
+    seriesDetailRequest.current = null;
+    setSeriesNotice(null);
+  };
+
+  useEffect(() => () => seriesDetailRequest.current?.abort(), [initialTab, initialQuery]);
+
+  useEffect(() => {
+    if (seriesNotice !== 'failed') return;
+    const timer = window.setTimeout(() => setSeriesNotice(null), 4500);
+    return () => window.clearTimeout(timer);
+  }, [seriesNotice]);
+
   const openFilm = (film: TvFilm) => {
+    cancelSeriesRequest();
     detailTriggerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setActiveFilm(film);
   };
 
-  const startFilm = (
+  const beginPlayback = (
     film: PlayerFilm,
     context: PlaybackContext = { kind: 'vod' },
     options: StartFilmOptions = {},
   ) => {
-    if (channelAdvanceTimerRef.current) {
-      window.clearTimeout(channelAdvanceTimerRef.current);
-      channelAdvanceTimerRef.current = null;
-    }
     if (playingFilm && videoRef.current) rememberProgress(playingFilm, videoRef.current, true);
     sourceResumeRef.current = null;
     setSourceIndex(0);
@@ -1368,14 +1379,73 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     if (options.hint) flashPlayerHint(options.hint);
   };
 
-  const openWatchedFilm = (film: LibraryFilm, trigger: HTMLButtonElement) => {
-    if ('episodes' in film) {
-      const episode = seriesPlayback.get(film.id)?.resume;
-      if (episode) {
-        detailTriggerRef.current = trigger;
-        startFilm(episode);
+  const startFilm = (
+    film: LibraryFilm,
+    context: PlaybackContext = { kind: 'vod' },
+    options: StartFilmOptions = {},
+  ) => {
+    cancelSeriesRequest();
+    // 手动点播切换时，原频道倒计时不能在分集请求期间抢回播放器。
+    if (channelAdvanceTimerRef.current) {
+      window.clearTimeout(channelAdvanceTimerRef.current);
+      channelAdvanceTimerRef.current = null;
+    }
+    if (!isSeriesSelection(film)) {
+      beginPlayback(film, context, options);
+      return;
+    }
+    const id = 'episodes' in film ? film.id : film.seriesId;
+    const summary = seriesById.get(id);
+    if (!summary) {
+      setSeriesNotice('failed');
+      return;
+    }
+    // 选中某集（包括历史、首页和连播台）时，始终尊重原始集号。
+    const episodeId = 'episodes' in film ? seriesPlayback.get(id)?.resumeId : film.id;
+    const playSelection = (series: DirectSeries) => {
+      const episode = resolveEpisode(series, id, episodeId);
+      if (!episode) {
+        setSeriesNotice('failed');
+        return;
       }
-    } else if ('previewType' in film) {
+      setSeriesNotice(null);
+      setActiveSeries(series);
+      beginPlayback(episode, context, options);
+    };
+    if (activeSeries?.id === id) {
+      playSelection(activeSeries);
+      return;
+    }
+    if (episodeCount(summary) === summary.episodes.length) {
+      playSelection(summary);
+      return;
+    }
+
+    const request = new AbortController();
+    seriesDetailRequest.current = request;
+    setSeriesNotice('loading');
+    const timeout = window.setTimeout(() => {
+      if (seriesDetailRequest.current !== request || request.signal.aborted) return;
+      request.abort();
+      setSeriesNotice('failed');
+    }, 15000);
+    void fetch(`/api/tv/episodes?id=${encodeURIComponent(id)}`, { cache: 'no-store', signal: request.signal })
+      .then(async response => {
+        if (!response.ok) throw new Error('Series unavailable');
+        const data = await response.json() as { series: DirectSeries };
+        if (!request.signal.aborted) playSelection(data.series);
+      })
+      .catch(() => {
+        if (!request.signal.aborted) setSeriesNotice('failed');
+      })
+      .finally(() => {
+        window.clearTimeout(timeout);
+        if (seriesDetailRequest.current === request) seriesDetailRequest.current = null;
+      });
+  };
+
+  const openWatchedFilm = (film: LibraryFilm, trigger: HTMLButtonElement) => {
+    if ('episodes' in film || 'previewType' in film) {
       detailTriggerRef.current = trigger;
       startFilm(film);
     } else {
@@ -1384,7 +1454,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
   };
 
   const cardProgress = (film: LibraryFilm) => 'episodes' in film
-    ? progress[seriesPlayback.get(film.id)?.resume?.id ?? '']
+    ? progress[seriesPlayback.get(film.id)?.resumeId ?? '']
     : progress[film.id];
 
   const markChannelRecent = useCallback((channel: TvChannel) => {
@@ -1447,6 +1517,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
   };
 
   const openRandom = () => {
+    cancelSeriesRequest();
     randomTriggerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     setRandomFilm(pickRandomFilm(randomMode));
     setRandomOpen(true);
@@ -1937,7 +2008,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     }
 
     // 触屏浏览器把下滑当成退出原生全屏；统一用站内全屏，保证只有 X 和退出按钮能离开。
-    if (shouldUseCssFullscreen()) {
+    if (shouldUseCssFullscreen(tvMode)) {
       nativeFullscreenRef.current = false;
       setFullscreen(true);
       revealChrome();
@@ -2131,6 +2202,12 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     }
   };
 
+  // 错误倒计时使用最新的播放入口，不能因进度更新而反复重置计时。
+  const startFilmRef = useRef(startFilm);
+  useEffect(() => {
+    startFilmRef.current = startFilm;
+  });
+
   useEffect(() => {
     if (!playbackError || !playingFilm) return;
     let next: PlayerFilm | null = null;
@@ -2157,7 +2234,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     if (!next) return;
     channelAdvanceTimerRef.current = window.setTimeout(() => {
       channelAdvanceTimerRef.current = null;
-      startFilm(next, context, { preservePlayerModes: true, hint });
+      startFilmRef.current(next, context, { preservePlayerModes: true, hint });
     }, 2200);
     return () => {
       if (channelAdvanceTimerRef.current) {
@@ -2413,6 +2490,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
   };
 
   const switchTab = (next: Tab) => {
+    cancelSeriesRequest();
     saveTabMemory();
     setTab(next);
     setClearConfirm(false);
@@ -2480,7 +2558,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
         const startedAt = previous?.startedAt ?? now;
         seekKeys.set(event.key, { startedAt, lastAt: now });
         seekBy((event.key === 'ArrowLeft' ? -1 : 1) * seekStepForHold(now - startedAt));
-      } else if (event.key === 'Enter' || event.key === ' ') {
+      } else if (event.key === 'Enter' || event.key === ' ' || event.key === 'MediaPlayPause' || event.keyCode === 179) {
         if (target?.closest('button,a')) return;
         event.preventDefault();
         togglePlay();
@@ -2519,6 +2597,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
   }, [ended, upNextFilm]);
 
   const closePlayer = () => {
+    cancelSeriesRequest();
     if (channelAdvanceTimerRef.current) {
       window.clearTimeout(channelAdvanceTimerRef.current);
       channelAdvanceTimerRef.current = null;
@@ -2568,7 +2647,12 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
       // 原生全屏的 Escape 由浏览器接管；CSS 伪全屏下也不把 Escape 当成关闭播放器。
-      if (document.fullscreenElement === playerRef.current || fullscreen) return;
+      if (document.fullscreenElement === playerRef.current) return;
+      // 站内全屏时返回键只唤出控制层；退出全屏必须点 X 或“退出全屏”。
+      if (fullscreen) {
+        revealChrome();
+        return;
+      }
       if (playingFilm) closePlayer();
       else setActiveFilm(null);
     };
@@ -2944,7 +3028,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
         blurb={copy.filmCount(directFilms.length)}
       />
       <div className={styles.rail} data-tv-rail="direct-films">
-        {directFilms.map(film => (
+        {directFilms.slice(0, HOME_SHELF_SIZE).map(film => (
           <FilmCard key={film.id} film={film} locale={locale} copy={copy}
             progress={progress[film.id]} onOpen={openWatchedFilm} />
         ))}
@@ -2960,7 +3044,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
         blurb={copy.seriesCount(directSeries.length)}
       />
       <div className={styles.rail} data-tv-rail="direct-series">
-        {directSeries.map(series => (
+        {directSeries.slice(0, HOME_SHELF_SIZE).map(series => (
           <FilmCard key={series.id} film={series} locale={locale} copy={copy}
             progress={cardProgress(series)} onOpen={openWatchedFilm} />
         ))}
@@ -2979,11 +3063,13 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     : [];
 
   const playingEpisodes = playingPreview?.seriesId
-    ? seriesPlayback.get(playingPreview.seriesId)?.episodes ?? []
+    ? (activeSeries?.id === playingPreview.seriesId
+        ? activeSeries.episodes
+        : seriesById.get(playingPreview.seriesId)?.episodes ?? [])
     : playingPreview?.episode ? previews.filter(item => item.episode) : [];
 
   return (
-    <div className={styles.tv} id="top" onFocusCapture={handleFocusCapture}>
+    <div className={styles.tv} id="top" data-tv-app="1" data-tv-shell={tvMode ? '1' : undefined} data-tv-version="1.8.0" onFocusCapture={handleFocusCapture}>
       <div className={styles.atmosphere} aria-hidden="true" />
       <div className={styles.ambient} aria-hidden="true">
         <img key={ambientFilm.id} src={tvFilmHeroUrl(ambientFilm)} alt="" />
@@ -3223,7 +3309,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                   const poster = direct ? film.posterUrl : tvFilmPosterUrl(film);
                   const metadata = [
                     film.year,
-                    series ? copy.episodeCount(film.episodes.length)
+                    series ? copy.episodeCount(episodeCount(film))
                       : direct ? film.genres?.[0]?.[locale] : tvFilmRuntime(film),
                   ].filter(Boolean).join(' · ');
                   return (
@@ -3351,6 +3437,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                     className={`${styles.channelChip} ${activeChannel.id === channel.id ? styles.channelChipActive : ''}`}
                     aria-pressed={activeChannel.id === channel.id}
                     onClick={() => {
+                      cancelSeriesRequest();
                       setActiveChannelId(channel.id);
                       setChannelNow(Date.now());
                     }}
@@ -3475,7 +3562,10 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                           <span className={styles.liveCardAction}>{channel.youtubeLiveId ? copy.liveInApp : copy.liveOfficial}</span>
                         </>;
                         return channel.youtubeLiveId
-                          ? <button key={channel.id} {...cardProps} type="button" onClick={() => setLiveChannel(channel)}>{content}</button>
+                          ? <button key={channel.id} {...cardProps} type="button" onClick={() => {
+                              cancelSeriesRequest();
+                              setLiveChannel(channel);
+                            }}>{content}</button>
                           : <a key={channel.id} {...cardProps} href={channel.officialUrl} target="_blank" rel="noreferrer">{content}</a>;
                       })}
                     </div>
@@ -3931,6 +4021,14 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
         </div>
       </main>
 
+      {seriesNotice && (
+        <div role="status" className={styles.playerHint} style={{ position: 'fixed', zIndex: 100 }}>
+          {seriesNotice === 'loading'
+            ? (locale === 'zh' ? '正在读取分集…' : 'Loading episodes…')
+            : (locale === 'zh' ? '未能加载该集，请重新选择。' : 'Could not load this episode. Select it again to retry.')}
+        </div>
+      )}
+
       {screensaver && (
         <div
           className={styles.screensaver}
@@ -3973,6 +4071,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
         >
           <div
             className={`glass-lg ${styles.detailSheet}`}
+            data-tv-detail="1"
             role="dialog"
             aria-modal="true"
             aria-labelledby="meteor-tv-detail-title"
@@ -3983,6 +4082,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
               ref={closeButtonRef}
               type="button"
               className={styles.closeButton}
+              data-tv-detail-close="1"
               onClick={() => setActiveFilm(null)}
               aria-label={copy.close}
             >
@@ -4112,6 +4212,8 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
         <div
           ref={playerRef}
           className={`${styles.playerBackdrop} ${fullscreen ? styles.playerFullscreen : ''} ${audioOnly ? styles.playerAudioOnly : ''} ${miniMode ? styles.playerMini : ''} ${floatingMini ? styles.playerFloating : ''}`}
+          data-tv-player="1"
+          data-tv-player-fullscreen={fullscreen ? '1' : '0'}
           role="dialog"
           aria-modal={miniMode || floatingMini ? undefined : true}
           aria-hidden={miniMode || undefined}
@@ -4229,6 +4331,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
               <button
                 type="button"
                 className={styles.playerClose}
+                data-tv-player-close="1"
                 onClick={closePlayer}
                 aria-label={copy.close}
               >

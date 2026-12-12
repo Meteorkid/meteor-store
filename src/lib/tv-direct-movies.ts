@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { directMovieOrigins, directMovies, type DirectMovie } from '@/data/tv-direct-movies';
 
@@ -15,6 +15,26 @@ export type DirectPlayFilm = Omit<DirectMovie, 'sourceOrigin'> & {
 };
 
 const sourcesFile = join(process.cwd(), '.tv-direct-movies.json');
+type SourceMap = Record<string, unknown>;
+let cachedSources: { version: string; sources: SourceMap } | undefined;
+
+// 同一份私有配置同时供电影、剧集与选集使用。发布会用原子替换更新文件，
+// 因此每次读取都核对文件身份和纳秒时间，不靠固定的过期时间保留旧线路。
+export function readDirectSources(): SourceMap | null {
+  try {
+    const stat = statSync(sourcesFile, { bigint: true });
+    const version = [stat.dev, stat.ino, stat.size, stat.mtimeNs, stat.ctimeNs].join(':');
+    if (cachedSources?.version === version) return cachedSources.sources;
+    cachedSources = undefined;
+    const sources: unknown = JSON.parse(readFileSync(sourcesFile, 'utf8'));
+    if (!sources || typeof sources !== 'object' || Array.isArray(sources)) return null;
+    cachedSources = { version, sources: sources as SourceMap };
+    return cachedSources.sources;
+  } catch {
+    cachedSources = undefined;
+    return null;
+  }
+}
 
 export function parseDirectMovieSources(
   value: unknown,
@@ -25,29 +45,38 @@ export function parseDirectMovieSources(
 
   const sources = value as Record<string, unknown>;
   return movies.flatMap(({ sourceOrigin, ...movie }) => {
-    if (!Object.hasOwn(sources, movie.id)) return [];
-    const raw = sources[movie.id];
-    if (typeof raw === 'string') {
-      const previewUrl = validatedSource(raw, origins, sourceOrigin);
-      return previewUrl ? [{ ...movie, previewType: 'hls', previewUrl, direct: true }] : [];
-    }
-
-    if (!Array.isArray(raw) || raw.length === 0) return [];
-    const lines: DirectMovieSource[] = [];
-    const seen = new Set<string>();
-    for (const [index, value] of raw.entries()) {
-      const line = parseLine(value, origins, index === 0 ? sourceOrigin : undefined, movie.id);
-      // 主线路仍须与原片源配置一致，备用线路只能来自播放器的已验证来源。
-      if (index === 0 && !line) return [];
-      if (!line || seen.has(line.url)) continue;
-      seen.add(line.url);
-      lines.push(line);
-    }
-    return [{
-      ...movie, previewType: 'hls', previewUrl: lines[0].url, direct: true,
-      ...(lines.length > 1 ? { sources: lines } : {}),
-    }];
+    const playback = parseDirectPlayback(sources, movie.id, sourceOrigin, origins);
+    return playback ? [{ ...movie, previewType: 'hls', direct: true, ...playback }] : [];
   });
+}
+
+export function parseDirectPlayback(
+  sources: SourceMap,
+  id: string,
+  sourceOrigin: string,
+  origins: readonly string[],
+  primaryOnly = false,
+): Pick<DirectPlayFilm, 'previewUrl' | 'sources'> | null {
+  if (!Object.hasOwn(sources, id)) return null;
+  const raw = sources[id];
+  if (typeof raw === 'string') {
+    const previewUrl = validatedSource(raw, origins, sourceOrigin);
+    return previewUrl ? { previewUrl } : null;
+  }
+  if (!Array.isArray(raw) || !raw.length) return null;
+  // 主线须匹配目录声明的来源。仅判断集号是否存在时，无需展开备用线路。
+  const primary = parseLine(raw[0], origins, sourceOrigin, id);
+  if (!primary) return null;
+  if (primaryOnly || raw.length === 1) return { previewUrl: primary.url };
+  const lines = [primary];
+  const seen = new Set([primary.url]);
+  for (let index = 1; index < raw.length; index++) {
+    const line = parseLine(raw[index], origins, undefined, id);
+    if (!line || seen.has(line.url)) continue;
+    seen.add(line.url);
+    lines.push(line);
+  }
+  return { previewUrl: primary.url, ...(lines.length > 1 ? { sources: lines } : {}) };
 }
 
 function validatedSource(value: unknown, origins: readonly string[], expectedOrigin?: string): string | null {
@@ -78,9 +107,5 @@ function parseLine(value: unknown, origins: readonly string[], expectedOrigin: s
 
 // 片源配置只供通过影院鉴权的服务端页面读取。
 export function loadDirectMovies(): DirectPlayFilm[] {
-  try {
-    return parseDirectMovieSources(JSON.parse(readFileSync(sourcesFile, 'utf8')), directMovies, directMovieOrigins);
-  } catch {
-    return [];
-  }
+  return parseDirectMovieSources(readDirectSources(), directMovies, directMovieOrigins);
 }

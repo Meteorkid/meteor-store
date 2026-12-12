@@ -1,8 +1,6 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { directMovieOrigins, type DirectMovie } from '@/data/tv-direct-movies';
+import { directMovieOrigins } from '@/data/tv-direct-movies';
 import { directSeriesDefinitions, type DirectSeriesDefinition } from '@/data/tv-direct-series';
-import { parseDirectMovieSources, type DirectPlayFilm } from './tv-direct-movies';
+import { parseDirectPlayback, readDirectSources, type DirectPlayFilm } from './tv-direct-movies';
 
 export type DirectSeriesEpisode = DirectPlayFilm & {
   seriesId: string;
@@ -12,49 +10,71 @@ export type DirectSeriesEpisode = DirectPlayFilm & {
 
 export type DirectSeries = Omit<DirectSeriesDefinition, 'episodes'> & {
   episodes: DirectSeriesEpisode[];
+  /** 目录摘要只展开首个有效分集，真实集号可不连续。 */
+  episodeNumbers?: number[];
 };
 
-const sourcesFile = join(process.cwd(), '.tv-direct-movies.json');
+type SeriesMode = 'full' | 'summary';
+const summaries = new WeakMap<Record<string, unknown>, DirectSeries[]>();
 
 export function parseDirectSeriesSources(
   value: unknown,
   definitions: readonly DirectSeriesDefinition[],
   origins: readonly string[],
+  mode: SeriesMode = 'full',
 ): DirectSeries[] {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return [];
+  const sources = value as Record<string, unknown>;
   return definitions.flatMap(({ episodes, ...series }) => {
-    const numbered = new Map<string, number>();
-    const catalog: DirectMovie[] = [];
+    const usableEpisodes: DirectSeriesEpisode[] = [];
+    const episodeNumbers: number[] | undefined = mode === 'summary' ? [] : undefined;
     const ordered = episodes.filter(item => Number.isSafeInteger(item.number) && item.number > 0)
       .sort((a, b) => a.number - b.number);
+    let previous = 0;
     for (const { number, sourceOrigin } of ordered) {
+      if (number === previous) continue;
+      previous = number;
       const id = `${series.id}-ep-${number}`;
-      if (numbered.has(id)) continue;
-      numbered.set(id, number);
-      catalog.push({
+      const numberOnly = mode === 'summary' && usableEpisodes.length > 0;
+      const playback = parseDirectPlayback(sources, id, sourceOrigin, origins, numberOnly);
+      if (!playback) continue;
+      episodeNumbers?.push(number);
+      if (numberOnly) continue;
+      usableEpisodes.push({
         ...series,
         id,
+        seriesId: series.id,
+        episode: String(number),
+        episodeNumber: number,
         title: {
           zh: `${series.title.zh} · 第 ${number} 集`,
           en: `${series.title.en} · Episode ${number}`,
         },
         genres: series.genres ? [...series.genres] : undefined,
         tags: series.tags ? [...series.tags] : undefined,
-        sourceOrigin,
+        previewType: 'hls',
+        direct: true,
+        ...playback,
       });
     }
-    const usableEpisodes = parseDirectMovieSources(value, catalog, origins).map(episode => {
-      const episodeNumber = numbered.get(episode.id)!;
-      return { ...episode, seriesId: series.id, episode: String(episodeNumber), episodeNumber };
-    });
-    return usableEpisodes.length ? [{ ...series, episodes: usableEpisodes }] : [];
+    if (!usableEpisodes.length) return [];
+    return [{ ...series, episodes: usableEpisodes, ...(episodeNumbers ? { episodeNumbers } : {}) }];
   });
 }
 
-// 剧集与电影共用私有片源配置，仍只在服务端授权后读取。
-export function loadDirectSeries(): DirectSeries[] {
-  try {
-    return parseDirectSeriesSources(JSON.parse(readFileSync(sourcesFile, 'utf8')), directSeriesDefinitions, directMovieOrigins);
-  } catch {
-    return [];
-  }
+// 保留旧调用方的全量结果。只有摘要可复用，换源时随源文件快照一起失效。
+export function loadDirectSeries(mode: SeriesMode = 'full'): DirectSeries[] {
+  const sources = readDirectSources();
+  if (!sources) return [];
+  const cached = mode === 'summary' && summaries.get(sources);
+  if (cached) return cached;
+  const result = parseDirectSeriesSources(sources, directSeriesDefinitions, directMovieOrigins, mode);
+  if (mode === 'summary') summaries.set(sources, result);
+  return result;
+}
+
+export function loadDirectSeriesById(id: string): DirectSeries | undefined {
+  const definition = directSeriesDefinitions.find(series => series.id === id);
+  if (!definition) return undefined;
+  return parseDirectSeriesSources(readDirectSources(), [definition], directMovieOrigins)[0];
 }

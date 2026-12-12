@@ -21,6 +21,26 @@ const series: DirectSeriesDefinition = {
 };
 
 describe('direct series sources', () => {
+  it('keeps every valid episode number in a summary, with only the first playable episode expanded', () => {
+    const sources = {
+      'series-example-ep-2': alternate + '/invalid.m3u8',
+      'series-example-ep-3': [
+        { label: { zh: '主线', en: 'Main' }, url: primary + '/three.m3u8' },
+        { label: { zh: '备用', en: 'Backup' }, url: alternate + '/alt.m3u8' },
+      ],
+      'series-example-ep-7': primary + '/seven.m3u8',
+      'series-example-ep-8': [{ label: { zh: '孤立' }, url: primary + '/eight.m3u8' }],
+    };
+    const definition = { ...series, episodes: [...series.episodes, { number: 8, sourceOrigin: primary }] };
+    const full = parseDirectSeriesSources(sources, [definition], [primary, alternate]);
+    const summaries = parseDirectSeriesSources(sources, [definition], [primary, alternate], 'summary');
+    expect(summaries[0].episodeNumbers).toEqual([3, 7]);
+    expect(summaries[0].episodes).toEqual([full[0].episodes[0]]);
+    expect(summaries[0].episodes[0].sources).toHaveLength(2);
+    expect(JSON.stringify(summaries)).not.toContain('/seven.m3u8');
+    expect(full[0].episodes.map(episode => episode.episodeNumber)).toEqual([3, 7]);
+  });
+
   it('groups validated episodes by real episode number and keeps their stable playback IDs', () => {
     const series2 = { ...series, id: 'series-independent' };
     const result = parseDirectSeriesSources({

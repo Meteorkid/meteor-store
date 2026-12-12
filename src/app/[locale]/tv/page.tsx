@@ -3,7 +3,7 @@ import { loadTvRankings } from '@/lib/tv-rankings';
 import { buildTvSearchPhonetics } from '@/lib/tv/search-phonetics';
 import { resolveTvSearchToken } from '@/lib/tv/search-index';
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
 import MeteorTv from '@/components/tv/MeteorTv';
 import { tvText } from '@/components/tv/text';
@@ -46,8 +46,12 @@ export default async function MeteorTvPage({ params, searchParams }: {
   const filmToken = typeof queryParams?.film === 'string' ? queryParams.film.slice(0, 64) : '';
   const legacyQuery = typeof queryParams?.q === 'string' ? queryParams.q.slice(0, 160) : '';
   const initialTab = (queryParams?.tab === 'search' || Boolean(filmToken)) ? 'search' as const : undefined;
+  // APK 从 /tv?tv=1 进入：未登录时走电视专用的原生表单/扫码登录，
+  // 登录成功后再回到完整影院，而不是把用户丢到带站点顶栏的网页登录页。
+  const tvMode = queryParams?.tv === '1' || queryParams?.tv === '16';
 
   const session = await getTvPageSession();
+  if (!session && tvMode) redirect(`/${locale}/tv-lite?next=tv`);
   const gateCopy = locale === 'en'
     ? {
         eyebrow: 'METEOR TV · PRIVATE SCREENING ROOM',
@@ -85,8 +89,11 @@ export default async function MeteorTvPage({ params, searchParams }: {
   }
   if (!canAccessTv(session)) notFound();
 
+  // 全库目录保留每部剧的有效集号。完整线路只在打开对应剧集时加载。
+  const directFilms = loadDirectMovies();
+  const directSeries = loadDirectSeries('summary');
   const initialQuery = (filmToken
-    ? resolveTvSearchToken(locale === 'en' ? 'en' : 'zh', filmToken)
+    ? resolveTvSearchToken(locale === 'en' ? 'en' : 'zh', filmToken, { directFilms, directSeries })
     : null) ?? legacyQuery;
 
   const previews = previewItems.filter(item => loadPreviewSource(item.id)).map(item => ({
@@ -97,15 +104,13 @@ export default async function MeteorTvPage({ params, searchParams }: {
     episode: /^feng-([123])$/.exec(item.id)?.[1],
   }));
 
-  const directFilms = loadDirectMovies();
-  const directSeries = loadDirectSeries();
   const searchPhonetics = buildTvSearchPhonetics([...tvFilms, ...directFilms, ...directSeries]);
   const rankingData = await loadTvRankings();
 
   return (
     <div className="min-h-screen bg-black text-white">
       <main>
-        <MeteorTv locale={locale} previews={previews} directFilms={directFilms} directSeries={directSeries} searchPhonetics={searchPhonetics} rankingData={rankingData} initialQuery={initialQuery} initialTab={initialTab} />
+        <MeteorTv locale={locale} previews={previews} directFilms={directFilms} directSeries={directSeries} searchPhonetics={searchPhonetics} rankingData={rankingData} initialQuery={initialQuery} initialTab={initialTab} tvMode={tvMode} />
       </main>
     </div>
   );
