@@ -28,7 +28,9 @@ export const expandedAdmissionsProgrammes3: AdmissionsProgramme[] = [
         { test: 'ielts', minimum: 6, note: '单项不低于 5.5' },
         { test: 'toefl', minimum: 80, note: '网考；新版 TOEFL 换算以官网为准' },
       ],
-      requiredBackground: [],
+      requiredBackground: [
+        '不限本科专业',
+      ],
       prerequisites: [
         '本科阶段至少修过一门微积分与代数课程',
         '至少修过一门计算机编程课程',
@@ -112,7 +114,9 @@ export const expandedAdmissionsProgrammes3: AdmissionsProgramme[] = [
         { test: 'ielts', minimum: 6.5, note: '学术类，总分 6.5' },
         { test: 'toefl', minimum: 79, note: '网考 79；新版 4.5' },
       ],
-      requiredBackground: [],
+      requiredBackground: [
+        '认可大学本科学位，通常需二等荣誉或平均 B；专业不限，非量化背景需统计、数学或编程基础',
+      ],
       prerequisites: [],
       manualHardRequirements: ['本科学位通常需二等荣誉或平均 B'],
       experience: '',
@@ -288,7 +292,9 @@ export const expandedAdmissionsProgrammes3: AdmissionsProgramme[] = [
       english: [
         { test: 'ielts', minimum: 6.5, note: '单项不低于 6.0' },
       ],
-      requiredBackground: [],
+      requiredBackground: [
+        '任何学科本科，平均分至少 60%；1.5 年制需 IT 相关背景或指定先修课',
+      ],
       prerequisites: [],
       manualHardRequirements: ['本科平均分至少 credit 60%'],
       experience: '',

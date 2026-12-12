@@ -22,6 +22,7 @@ const NEW_SEED_IDS = new Set([
   'hku-mdasc-2027-clearing',
   'cuhk-msccs-2027-main',
   'cityu-msccs-2027-main',
+  'cityu-mscai-2027-main',
   'cityu-mscds-2027-main',
   'polyu-mscdsa-2027-main',
   'nus-mcomp-cs-2027-august',

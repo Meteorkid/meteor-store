@@ -545,7 +545,9 @@ export const expandedAdmissionsProgrammes2: AdmissionsProgramme[] = [
         { test: 'toefl', minimum: 81, note: '写作/口语 19，阅读 16，听力 16' },
         { test: 'pte', minimum: 64, note: '单项不低于 60' },
       ],
-      requiredBackground: [],
+      requiredBackground: [
+        '任何学科本科学位，WAM 至少 65%',
+      ],
       other: [
         '任何学科的本科学位均可申请，WAM 至少 65%',
         '不满足先修课可通过 Melbourne 认可的单科课程补齐',
@@ -587,7 +589,9 @@ export const expandedAdmissionsProgrammes2: AdmissionsProgramme[] = [
       english: [
         { test: 'ielts', minimum: 6.5, note: 'ANU 研究生课程通用要求：阅读、写作、听力、口语均不低于 6.0' },
       ],
-      requiredBackground: [],
+      requiredBackground: [
+        '学士学位，GPA 至少 5.0/7；或 GPA 4.0/7 且有 3 年相关工作经验',
+      ],
       prerequisites: [],
       manualHardRequirements: [
         '学士学位，GPA 至少 5.0/7；或 GPA 4.0/7 且有 3 年相关工作经验',
@@ -671,7 +675,9 @@ export const expandedAdmissionsProgrammes2: AdmissionsProgramme[] = [
         { test: 'toefl', minimum: 87, note: '阅读 19，听力 19，写作 21，口语 19' },
         { test: 'pte', minimum: 64, note: '各项不低于 60' },
       ],
-      requiredBackground: [],
+      requiredBackground: [
+        '学士学位，GPA 5.0/7 或同等学历；学制按先前学历认定',
+      ],
       prerequisites: [],
       manualHardRequirements: [
         'GPA 5.0/7 或同等学历',
@@ -1032,7 +1038,9 @@ export const expandedAdmissionsProgrammes2: AdmissionsProgramme[] = [
       english: [
         { test: 'ielts', minimum: 6.5, note: '单项不低于 6.0' },
       ],
-      requiredBackground: [],
+      requiredBackground: [
+        '任何学科本科学位（AQF 7）或荣誉学位（AQF 8）',
+      ],
       prerequisites: [],
       manualHardRequirements: ['GPA 4.5/7 或同等学历'],
       experience: '',

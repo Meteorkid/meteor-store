@@ -96,7 +96,9 @@ const coreAdmissionsProgrammes: AdmissionsProgramme[] = [
         { test: 'ielts', minimum: 6, note: '单项不低于 5.5；成绩须在入学年 9 月 1 日前两年内' },
         { test: 'toefl', minimum: 80, note: '官网当前页面；新版 TOEFL 分数换算以官网为准' },
       ],
-      requiredBackground: [],
+      requiredBackground: [
+        '认可大学学士学位或同等学历；计算机科学或相关背景优先，但官网未列为硬性门槛',
+      ],
       prerequisites: [],
       experience: '',
       portfolio: '',

@@ -391,6 +391,16 @@ export const mastersSeeds: MastersRoundInput[] = [
     officialUrl: 'https://www.cityu.edu.hk/pg/taught-postgraduate-programmes/list',
     sourceNote: '城大 2027/28 硕士 programme list 与 programme search：MSc Computer Science（P53）2026-09-15 开放、2027-05-31 23:59 HKT 截止。同页 MSc Data Science 为 2027-03-31，未把两个项目日期混用；官方项目页另列英语与计算机背景要求。',
   }, '2026-12-09'),
+  seed('cityu-mscai-2027-main', 'hong-kong', {
+    ...base, university: '香港城市大学', programme: 'MSc in Artificial Intelligence',
+    subject: '人工智能', studyMode: '全日制 1 年；兼读制 2 年', intakeLabel: '2027/28 秋季（2027 年 9 月）',
+    applicantGroup: '该项目 2027/28 申请者，含非本地申请者', roundName: '申请截止',
+    opensOn: '2026-09-15', openingState: 'open', openingNote: '城大 2027/28 硕士申请于 2026-09-15 开始。',
+    deadlineOn: '2027-05-31', deadlineAt: '2027-05-31T23:59:00+08:00', deadlineTimeZone: 'Asia/Hong_Kong',
+    deadlineText: '2027-05-31 23:59 香港时间',
+    officialUrl: 'https://www.cityu.edu.hk/pg/programme/p75',
+    sourceNote: '城大 2027/28 硕士 programme list 与 programme search：MSc Artificial Intelligence（P75）2026-09-15 开放、2027-05-31 23:59 HKT 截止。P75 项目页当前仍标 2026 入学，学历与英语要求核对自 2026 入学页；未把 2026 截止日期套到 2027。',
+  }, '2026-12-12'),
   seed('cityu-mscds-2027-main', 'hong-kong', {
     ...base, university: '香港城市大学', programme: 'MSc in Data Science',
     subject: '数据科学', studyMode: 'Combined（全日制/兼读制）', intakeLabel: '2027/28 秋季（2027 年 9 月）',

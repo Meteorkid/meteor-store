@@ -94,6 +94,7 @@ const EXACT: Record<string, string> = {
   'MSc in Applied Mathematics and Data Science': '应用数学与数据科学硕士',
   'Master of Science in Data Analytics and Visualisation': '数据分析与可视化硕士',
   'MSc in Data Science and Machine Learning': '数据科学与机器学习理学硕士',
+  'MSc in Artificial Intelligence': '人工智能理学硕士',
   'MSc in Artificial Intelligence and Educational Technology': '人工智能与教育技术理学硕士',
   'MSc in Translation and Bilingual Communication': '翻译与双语传播理学硕士',
   'MA in Translation and Bilingual Communication': '翻译与双语传播文学硕士',

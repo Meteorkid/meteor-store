@@ -197,6 +197,7 @@ export const mastersCatalogue: readonly MastersCatalogueEntry[] = [
   ...school('hong-kong', '香港城市大学', 'City University of Hong Kong', 'https://www.cityu.edu.hk/pg/taught-postgraduate', HONG_KONG_INTAKE, '全日制 1 年', [
     ['MSc in Computer Science', '计算机科学'],
     ['MSc in Data Science', '数据科学'],
+    ['MSc in Artificial Intelligence', '人工智能', '全日制 1 年；兼读 2 年', 'taught', 'https://www.cityu.edu.hk/pg/programme/p75'],
     ['MSc in Finance', '金融'],
     ['Master of Business Administration', '工商管理'],
     ['Master of Laws', '法学'],

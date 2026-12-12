@@ -144,7 +144,9 @@ export const expandedAdmissionsProgrammes4: AdmissionsProgramme[] = [
         { test: 'ielts', minimum: 6, note: '单项不低于 5.5' },
         { test: 'toefl', minimum: 80, note: '网考 80；纸考 550' },
       ],
-      requiredBackground: [],
+      requiredBackground: [
+        '学士学位或同等学历，总平均分 C+（GPA 2.3/4）；具体背景以信息学院审核为准',
+      ],
       prerequisites: [],
       manualHardRequirements: [
         '具备学士学位或澳门大学认可的同等学历，总平均分达到 C+（GPA 2.3/4、20 分制 14、100 分制 70）',
@@ -188,7 +190,9 @@ export const expandedAdmissionsProgrammes4: AdmissionsProgramme[] = [
         { test: 'ielts', minimum: 6, note: '单项不低于 5.5' },
         { test: 'toefl', minimum: 80, note: '网考 80；纸考 550' },
       ],
-      requiredBackground: [],
+      requiredBackground: [
+        '学士学位或同等学历，总平均分 C+（GPA 2.3/4）；具体背景以人工智能与脑科学研究院审核为准',
+      ],
       prerequisites: [],
       manualHardRequirements: [
         '具备学士学位或澳门大学认可的同等学历，总平均分达到 C+（GPA 2.3/4、20 分制 14、100 分制 70）',
@@ -274,7 +278,9 @@ export const expandedAdmissionsProgrammes4: AdmissionsProgramme[] = [
         { test: 'ielts', minimum: 7.5, note: '单项不低于 7.0' },
         { test: 'toefl', minimum: 110, note: '听力 22 / 阅读 24 / 口语 25 / 写作 24；2026-01-21 后新版暂不接受' },
       ],
-      requiredBackground: [],
+      requiredBackground: [
+        '相当于英国一等荣誉学士学位；任何学科背景',
+      ],
       prerequisites: ['需证明微积分与矩阵代数基础', '需证明编程能力（计算机/数据科学课程或行业经验）'],
       manualHardRequirements: ['相当于英国一等荣誉学士学位；任何学科背景', '三封推荐信', '两篇各不超过 500 字的短文', '一篇不超过 2,000 字的写作样本'],
       experience: '',
