@@ -26,9 +26,8 @@ export const expandedAdmissionsProgrammes46: AdmissionsProgramme[] = [
         { test: 'ielts', minimum: 6.5, note: 'UWA HDR 英语要求：单项不低于 6.0；不接受 IELTS One Skill Retake 与 TOEFL Home Edition' },
       ],
       requiredBackground: [
-        'UWA 荣誉学士或同等学历，最后一年研究成分至少占 25%',
-        '或一年制 UWA 研究生学历，研究成分至少占一年总学分 25%',
-        '或以第一/主要作者发表的同行评审论文、职业研究经验、作品集等等价研究准备',
+        '荣誉学士（一等或二等一）或包含至少 25% 研究成分的硕士学历',
+        '或同等研究准备：以第一/主要作者发表的同行评审论文、职业研究经验、作品集等',
       ],
       prerequisites: [],
       manualHardRequirements: [
@@ -46,7 +45,7 @@ export const expandedAdmissionsProgrammes46: AdmissionsProgramme[] = [
       ],
       sourceUrl: 'https://www.uwa.edu.au/study/courses/master-of-philosophy',
       sourceNote:
-        '2026-12-12 复核 UWA Master of Philosophy 官方课程页与 UWA 2027 International Higher Degree Research 费用表：MPhil 为独立研究型学位，要求足够研究准备（荣誉学士/研究生学历研究成分至少 25%，或等价论文、职业经验、作品集）、WAM 与研究成分均至少 65、导师与资源接收；2027 国际生年费 A$55,300（课程代码 00710/IC-COMPSC，标准 48 学分/年）。英语采用 UWA HDR 要求 IELTS 6.5（单项 6.0）。官网未给固定申请截止日，未补造日期。',
+        '2026-12-12 复核 UWA Master of Philosophy 官方课程页与 UWA 2027 International Higher Degree Research 费用表：MPhil 为独立研究型学位，要求荣誉学士（一等/二等一）或含至少 25% 研究成分的硕士学历，或以论文、职业研究经验、作品集等等价研究准备；WAM 与研究成分均至少 65、导师与资源接收；2027 国际生年费 A$55,300（课程代码 00710/IC-COMPSC，标准 48 学分/年）。英语采用 UWA HDR 要求 IELTS 6.5（单项 6.0）。官网未给固定申请截止日，未补造日期。',
       verifiedOn: '2026-12-12',
       isDemo: false,
     },
