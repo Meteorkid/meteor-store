@@ -10,7 +10,7 @@ describe('硕士申请首批官方来源', () => {
     for (const round of mastersSeeds) {
       expect(MastersRoundInputSchema.safeParse(round).success, round.id).toBe(true);
       expect(round.status).toBe('draft');
-      expect(['2026-10-14', '2026-12-06', '2026-12-07', '2026-12-09', '2026-12-10', '2026-12-11']).toContain(round.verifiedOn);
+      expect(['2026-10-14', '2026-12-06', '2026-12-07', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12']).toContain(round.verifiedOn);
       expect(round.intakeYear).toBe(2027);
       expect(round.id).toBeTruthy();
       expect(round.details.sourceNote).toBeTruthy();
