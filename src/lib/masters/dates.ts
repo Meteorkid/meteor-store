@@ -18,7 +18,7 @@ function dateInTimeZone(now: Date, timeZone: string): string {
 export interface RoundTimingInput {
   status: MastersRound['status'];
   verifiedOn: string | null;
-  details: Pick<MastersRoundDetails, 'openingState' | 'deadlineStatus' | 'deadlineOn' | 'deadlineAt' | 'deadlineTimeZone' | 'opensOn' | 'rolling'>;
+  details: Pick<MastersRoundDetails, 'openingState' | 'deadlineStatus' | 'deadlineOn' | 'deadlineAt' | 'deadlineTimeZone' | 'opensOn' | 'rolling' | 'applicantGroup' | 'roundName'>;
 }
 
 export function getMastersRoundState(round: RoundTimingInput, now = new Date()): MastersRoundState {

@@ -205,6 +205,9 @@ export function mastersDeadlineLabel(round: { details: Pick<MastersRound['detail
 /** 只有官方明确关闭时才使用“已关闭”，日期推算不能替代官方状态。 */
 export function mastersStateLabel(round: RoundTimingInput, now: Date, locale: 'zh' | 'en'): string {
   const state = getMastersRoundState(round, now).state;
+  const localOnly = /仅限本地|本地申请人|国际生不适用/.test(`${round.details.applicantGroup} ${round.details.roundName}`);
+  if (localOnly && state === 'closed') return locale === 'zh' ? '本地轮次已截止' : 'Local round closed';
+  if (localOnly && (state === 'open' || state === 'closing')) return locale === 'zh' ? '仅限本地申请人' : 'Local applicants only';
   if (state === 'closed') {
     if (round.details.openingState === 'closed') return locale === 'zh' ? '官方已关闭' : 'Closed by the university';
     if (round.details.deadlineAt) return locale === 'zh' ? '截止时间已过' : 'Deadline time has passed';

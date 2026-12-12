@@ -78,6 +78,14 @@ describe('申请日历阅读与个人状态边界', () => {
     expect(mastersStateLabel({ ...round, details: { ...round.details, openingState: 'closed' } }, later, 'zh')).toBe('官方已关闭');
   });
 
+  it('本地生专属轮次不向国际生显示“开放中”', () => {
+    const round = roundFixture();
+    const local = { ...round, details: { ...round.details, applicantGroup: '本地申请人（国际生不适用）', roundName: '本地生奖学金轮次（仅限本地申请人）' } };
+    expect(mastersStateLabel(local, now, 'zh')).toBe('仅限本地申请人');
+    expect(mastersStateLabel(local, new Date('2026-12-02T04:00:00Z'), 'zh')).toBe('本地轮次已截止');
+    expect(mastersStateLabel(local, now, 'en')).toBe('Local applicants only');
+  });
+
   it('已核验截止但未知开放日时不冒充开放中', () => {
     const round = roundFixture();
     const unknownOpening = { ...round, details: { ...round.details, opensOn: null, openingState: 'unknown' as const } };
