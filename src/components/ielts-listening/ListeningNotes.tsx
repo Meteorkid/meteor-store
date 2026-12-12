@@ -70,7 +70,7 @@ export default function ListeningNotes({ kind, vocabulary, expressions, locale, 
           <span className="ml-auto rounded bg-white/8 px-1.5 py-0.5 text-[11px] text-white/55">{item.partOfSpeech}</span>
         </div>
         <p className="mt-1 line-clamp-2 text-[13px] leading-6 text-white/85">{item.meaning[locale]}</p>
-        {item.collocations.length > 0 && <p className="mt-1 truncate text-[11px] leading-5 text-white/40">{item.collocations.slice(0, 3).join(' · ')}</p>}
+        {item.collocations.length > 0 && <p className="mt-1 truncate text-[11px] leading-5 text-white/40 group-open:hidden">{item.collocations.slice(0, 3).join(' · ')}</p>}
       </>}>
         <p className="text-[12px] leading-6 text-white/60">{item.usage[locale]}</p>
         {item.collocations.length > 0 && <ul className="mt-2 flex flex-wrap gap-1.5">{item.collocations.map(collocation =>
