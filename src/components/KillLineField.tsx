@@ -575,10 +575,20 @@ function drawLabels(
     const rows = Math.ceil(n / columns);
     const perRow = denseAxis === 'y' ? columns : 1;
     const perCol = denseAxis === 'y' ? 1 : Math.ceil(n / columns);
-    const usableH = Math.max(1, bounds.bottom - bounds.top - boxHeight);
+    // 预留一行提示：侧视时名字和点位分离，需要告诉用户悬停/选中会画出对应连线。
+    const headerH = mobile ? 0 : 16;
+    const usableH = Math.max(1, bounds.bottom - bounds.top - boxHeight - headerH);
     const rowStep = usableH / Math.max(1, rows - 1);
     const colStep = denseAxis === 'y' ? (mobile ? 0 : 150) : Math.max(1, bounds.right - bounds.left) / Math.max(1, columns);
     const side = options.denseSide ?? 'left';
+    const legendLeft = Math.max(8, bounds.left + 4);
+
+    if (!mobile) {
+      ctx.font = `${fontSize}px ${MONO}`;
+      ctx.textAlign = 'left';
+      ctx.fillStyle = 'rgba(198,255,94,0.52)';
+      ctx.fillText('SIDE INDEX · HOVER TO LINK', legendLeft, bounds.top + 11);
+    }
 
     const layout = sorted.map((item, index) => {
       const text = item.model.name.replace('DeepSeek ', 'DS ');
@@ -588,9 +598,9 @@ function drawLabels(
       // 图例贴向点位相反的一侧：点簇在右就把名字排左，点簇在左就排右。
       const rawX = side === 'right'
         ? bounds.right - (columns - 1 - col) * colStep - textWidth - 4
-        : bounds.left + col * colStep + 4;
-      const x = clamp(rawX, bounds.left, Math.max(bounds.left, bounds.right - textWidth));
-      const y = clamp(bounds.top + boxHeight + row * rowStep, bounds.top + boxHeight, bounds.bottom);
+        : legendLeft + col * colStep;
+      const x = clamp(rawX, side === 'right' ? bounds.left : legendLeft, Math.max(bounds.left, bounds.right - textWidth));
+      const y = clamp(bounds.top + boxHeight + headerH + row * rowStep, bounds.top + boxHeight + headerH, bounds.bottom);
       return { item, text, textWidth, x, y };
     });
 
@@ -1630,16 +1640,16 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
       const centerX = (safe.left + safe.right) / 2;
       const avgX = xs.reduce((sum, value) => sum + value, 0) / Math.max(1, xs.length);
       const side: 'left' | 'right' = avgX > centerX ? 'left' : 'right';
-      // 只有点云真的压成一条窄竖列时才改用整列图例；普通轴测视角仍让名字贴着点位，
-      // 否则会变成一张与点位脱节的名单，反而更难读。
-      const collapsed = spanX < plotWidth * 0.32;
+      // 点云横向占比降到一半左右时，名字已经只能围着右侧点簇堆叠；此时改用整列图例。
+      // 默认轴测视角的横向占比约 0.58，仍让名字贴着点位，不会变成一张脱节名单。
+      const collapsed = spanX < plotWidth * 0.52;
       return collapsed ? { axis: 'y' as const, side } : null;
     })();
 
     // Labels：74 个模型全部标注；自由视角下锚点取最靠前的点，转动时自动换位，不会被后排点位遮住。
     drawLabels(
       ctx,
-      models.map(model => {
+      models.map((model, modelIndex) => {
         const sorted = model.points
           .slice()
           .sort((a, b) => KILLLINE_EFFORTS.indexOf(a.effort) - KILLLINE_EFFORTS.indexOf(b.effort));
@@ -1657,10 +1667,16 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
           }
           return { model, screen: chosenScreen };
         }
-        const middle = sorted[Math.floor((sorted.length - 1) / 2)];
+        // XZ/YZ 是轨迹面：6 个多档位模型如果都取中点，名字会全落在同一行/同一列。
+        // 按模型序号错开档位锚点，让名字沿各自轨迹分散，侧视时也能一眼对上线条。
+        const spreadTracks = plane === 'xz' || plane === 'yz';
+        const anchorIndex = spreadTracks
+          ? modelIndex % sorted.length
+          : Math.floor((sorted.length - 1) / 2);
+        const anchor = sorted[anchorIndex];
         return {
           model,
-          screen: project(middle.cost, middle.score, KILLLINE_EFFORTS.indexOf(middle.effort)),
+          screen: project(anchor.cost, anchor.score, KILLLINE_EFFORTS.indexOf(anchor.effort)),
         };
       }),
       {
@@ -1669,17 +1685,18 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
         mobile,
         dimKey: hoverKey,
         selectedModelId: selectedModelId ?? null,
-        // 自由视角转到侧向时，点位会缩成右侧一条竖列；此时把 74 个名字排到
-        // 左侧空白区，避免继续往右堆。判定依据是“点过半落在右侧 32% 且纵向铺开”。
-        denseAxis: !mobile ? denseLayout?.axis ?? null : null,
+        // 自由视角转到侧向时，点位会缩成一条窄列；此时把 74 个名字排到空白侧，
+        // 避免继续往右堆，并在图例顶部提示悬停/选中会画出对应连线。
+        // 只有自由旋转才可能把点云转成窄列；六个预设切面各有明确平面，必须让名字贴着轨迹。
+        denseAxis: !mobile && state.preset === 'free' ? denseLayout?.axis ?? null : null,
         denseSide: denseLayout?.side,
         bounds: {
           left: safe.left + 8,
           // 水平切面的 X 刻度在顶边，竖直切面的 X/Z 刻度在底边：留出轴标带，
-          // 避免模型名和刻度、斩杀面标签叠在一起。
+          // 避免模型名和刻度、斩杀面标签叠在一起。底面是翻转后的水平面，刻度在底边。
           top: safe.top + (isTopPreset ? 42 : 4),
           right: safe.right - 8,
-          bottom: safe.bottom - (isTopPreset ? 82 : 120),
+          bottom: safe.bottom - (state.preset === 'bottom' || !isTopPreset ? 120 : 82),
         },
         obstacles: [
           ...(mobile
