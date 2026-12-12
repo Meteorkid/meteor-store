@@ -136,7 +136,7 @@ const researchCatalogue: MastersCatalogueEntry[] = [
     ['Master of Philosophy (MPhil)', '研究型硕士（自选方向）', '全日制 1.5–2 年', 'research'],
   ]),
   ...researchSchool('australia', 'The Australian National University', 'The Australian National University', 'https://www.anu.edu.au/study/apply/postgraduate', AUSTRALIA_INTAKE, [
-    ['Master of Philosophy (MPhil)', '研究型硕士（自选方向）', '全日制 1.5–2 年', 'research'],
+    ['MPhil in Computer Science', '计算机科学', '全日制 2 年', 'research', 'https://programsandcourses.anu.edu.au/program/8714xmphil'],
   ]),
   ...researchSchool('australia', 'Monash University', 'Monash University', 'https://www.monash.edu/study/courses/postgraduate', AUSTRALIA_INTAKE, [
     ['Master of Philosophy (MPhil)', '研究型硕士（自选方向）', '全日制 1.5–2 年', 'research'],
