@@ -245,7 +245,7 @@ export const expandedAdmissionsProgrammes: AdmissionsProgramme[] = [
     },
     officialUrl: 'https://www.ntu.edu.sg/computing/admissions/graduate-programmes/detail/master-of-science-in-artificial-intelligence',
     sourceNote: '项目级要求来自 NTU MSAI 官方项目页；学院英语门槛另见 NTU  coursework guide。',
-    verifiedOn: VERIFIED_ON,
+    verifiedOn: '2026-12-11',
     isDemo: false,
   },
   {
