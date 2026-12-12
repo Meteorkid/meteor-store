@@ -129,8 +129,9 @@ export default function ListeningAnswerSheet({ numbers, answers, grade, locale }
                 const answered = Boolean((answers[String(number)] ?? '').trim());
                 const result = results.get(number);
                 const state = result === true ? labels.correct : result === false ? labels.wrong : answered ? labels.answered : labels.unanswered;
+                const value = (answers[String(number)] ?? '').trim();
                 return <button key={number} type="button" onClick={() => jump(number)} aria-label={stateLabel(number, state)}
-                  className={`grid h-11 place-items-center rounded-lg border text-sm font-semibold tabular-nums transition-colors ${
+                  className={`flex h-12 flex-col items-center justify-center gap-0.5 rounded-lg border px-1 transition-colors ${
                     result === true
                       ? 'border-emerald-300/45 bg-emerald-400/20 text-emerald-100'
                       : result === false
@@ -139,7 +140,12 @@ export default function ListeningAnswerSheet({ numbers, answers, grade, locale }
                           ? 'border-violet-300/45 bg-violet-500/25 text-white'
                           : 'border-white/12 bg-white/[0.06] text-white/60'
                   }`}>
-                  {number}
+                  <span className="text-sm font-semibold tabular-nums leading-none">{number}</span>
+                  {/* 真实答题卡会把写下的答案印在题号下面；手机上 6 列放得下 4–5 个字符，
+                   * 长答案截断，回到题面还能看全。 */}
+                  <span className={`max-w-full truncate text-[9px] leading-3 tabular-nums ${value ? 'opacity-80' : 'opacity-0'}`}>
+                    {value || '·'}
+                  </span>
                 </button>;
               })}
             </div>
