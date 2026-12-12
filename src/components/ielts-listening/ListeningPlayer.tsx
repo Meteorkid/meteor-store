@@ -33,6 +33,8 @@ interface Props {
   startIndex: number;
   onReady(api: ListeningPlayerApi): void;
   onActive(index: number | null): void;
+  /** 开考后已用时（秒），有值时在迷你条上显示，便于边答题边看节奏。 */
+  elapsedSec?: number | null;
 }
 
 const RATES = [0.9, 1, 1.1] as const;
@@ -60,7 +62,7 @@ function formatSeconds(value: number): string {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
-export default function ListeningPlayer({ audio, sentences, locale, startIndex, onReady, onActive }: Props) {
+export default function ListeningPlayer({ audio, sentences, locale, startIndex, onReady, onActive, elapsedSec }: Props) {
   const copy = listeningText[locale].practice;
   const playerLabel = listeningText[locale].practice.playerLabel;
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -411,7 +413,7 @@ export default function ListeningPlayer({ audio, sentences, locale, startIndex, 
             </button>
             <button type="button" onClick={handleTextTap} className="min-w-0 flex-1 text-left">
               <p className="truncate text-[13px] leading-5 text-white/85">{speaking ? (currentLine || copy.playingNow) : copy.miniPaused}</p>
-              {audio ? <p className="t-footnote tabular-nums text-white/45">{timeText} · {copy.rewindHint}</p> : null}
+              {audio ? <p className="truncate t-footnote tabular-nums text-white/45">{timeText}{elapsedSec ? ` · ${copy.elapsedInline(formatSeconds(elapsedSec))}` : ''} · {copy.rewindHint}</p> : null}
             </button>
             <button type="button" onClick={backToPlayer} aria-label={copy.backToPlayer}
               className="flex size-9 shrink-0 items-center justify-center rounded-full text-white/55 active:bg-white/10">

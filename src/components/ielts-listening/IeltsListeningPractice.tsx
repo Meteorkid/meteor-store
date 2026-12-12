@@ -212,7 +212,7 @@ export default function IeltsListeningPractice({ lesson, locale, requestedScope,
     </div>
 
     <ListeningPlayer audio={audio} sentences={statements} locale={locale} startIndex={startSentence}
-      onReady={onReady} onActive={onActive} />
+      elapsedSec={startedAt ? elapsed : null} onReady={onReady} onActive={onActive} />
 
     <ListeningQuestions lesson={lesson} answers={answers} onChange={setAnswers} scope={scope}
       graded={Boolean(grade)} grade={grade} locale={locale} disabled={Boolean(grade)} />
