@@ -24,6 +24,11 @@
   cursor: grabbing;
 }
 
+.canvas[data-mode="2d"] {
+  cursor: default;
+  touch-action: pan-y pinch-zoom;
+}
+
 .hint {
   position: absolute;
   left: 50%;
