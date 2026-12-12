@@ -9,8 +9,8 @@ import {
 
 describe('verified admissions content', () => {
   it('keeps verified programme and supervisor coverage explicit', () => {
-    expect(verifiedAdmissionsProgrammes).toHaveLength(176);
-    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(129);
+    expect(verifiedAdmissionsProgrammes).toHaveLength(178);
+    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(131);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(47);
     expect(verifiedAdmissionsSupervisors).toHaveLength(164);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(37);
@@ -549,7 +549,7 @@ describe('verified admissions content', () => {
 
   it('keeps six Hong Kong DS/BA/IT checklists on 2027 official pages', () => {
     const sources: Record<string, string> = {
-      p_hong_kong_1vmem6k: 'https://www.cb.cityu.edu.hk/programmes/mscbda/',
+      p_hong_kong_1vmem6k: 'https://www.cityu.edu.hk/en/pg/programme/program-list/2027/college-of-business/college-of-business/p84',
       p_hong_kong_1kxnqs9: 'https://www.ds.cityu.edu.hk/programmes/postgraduate-programmes/msds',
       p_hong_kong_1sb96s3: 'https://ar.hkbu.edu.hk/tpg-admissions/programmes/master-of-science-msc-in-data-analytics-and-artificial-intelligence',
       p_hong_kong_8f3guw: 'https://ar.hkbu.edu.hk/tpg-admissions/programmes/master-of-science-msc-in-information-technology-management',
@@ -562,7 +562,7 @@ describe('verified admissions content', () => {
       expect(programme.studyType).toBe('taught');
       expect(programme.requirements.sourceUrl).toBe(sourceUrl);
       expect(programme.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(3);
-      expect(programme.requirements.verifiedOn).toBe('2026-12-11');
+      expect(programme.requirements.verifiedOn).toBe(key === 'p_hong_kong_1vmem6k' ? '2026-12-12' : '2026-12-11');
     }
     const daai = verifiedAdmissionsProgrammes.find(item => item.key === 'p_hong_kong_1sb96s3')!;
     expect(daai.tuitionText).toContain('300,000');
