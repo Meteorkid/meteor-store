@@ -10557,6 +10557,896 @@ export const directMovies: readonly DirectMovie[] = [
     "posterUrl": "/tv/rankings/douban-5300054.jpg",
     "year": 2018,
     "sourceOrigin": "https://v1.ppqrrs.com"
+  },
+  {
+    "id": "rank-movie-1291844",
+    "title": {
+      "zh": "终结者2：审判日",
+      "en": "Terminator 2: Judgment Day"
+    },
+    "year": 1991,
+    "posterUrl": "/tv/rankings/douban-1291844.jpg",
+    "sourceOrigin": "https://yzzy.play-cdn13.com"
+  },
+  {
+    "id": "rank-movie-1292052",
+    "title": {
+      "zh": "肖申克的救赎",
+      "en": "The Shawshank Redemption"
+    },
+    "year": 1994,
+    "posterUrl": "/tv/rankings/douban-1292052.jpg",
+    "sourceOrigin": "https://vip.ffzy-play7.com"
+  },
+  {
+    "id": "rank-movie-1292679",
+    "title": {
+      "zh": "春光乍泄",
+      "en": "春光乍洩"
+    },
+    "year": 1997,
+    "posterUrl": "/tv/rankings/douban-1292679.jpg",
+    "sourceOrigin": "https://vip.ffzy-play7.com"
+  },
+  {
+    "id": "rank-movie-1292401",
+    "title": {
+      "zh": "真爱至上",
+      "en": "Love Actually"
+    },
+    "year": 2003,
+    "posterUrl": "/tv/rankings/douban-1292401.jpg",
+    "sourceOrigin": "https://yzzy.play-cdn2.com"
+  },
+  {
+    "id": "rank-movie-1294371",
+    "title": {
+      "zh": "摩登时代",
+      "en": "Modern Times"
+    },
+    "year": 1936,
+    "posterUrl": "/tv/rankings/douban-1294371.jpg",
+    "sourceOrigin": "https://yzzy.play-cdn2.com"
+  },
+  {
+    "id": "rank-movie-1291879",
+    "title": {
+      "zh": "罗生门",
+      "en": "羅生門"
+    },
+    "year": 1950,
+    "posterUrl": "/tv/rankings/douban-1291879.jpg",
+    "sourceOrigin": "https://yzzy.play-cdn3.com"
+  },
+  {
+    "id": "rank-movie-1292220",
+    "title": {
+      "zh": "情书",
+      "en": "Love Letter"
+    },
+    "year": 1995,
+    "posterUrl": "/tv/rankings/douban-1292220.jpg",
+    "sourceOrigin": "https://yzzy.play-cdn3.com"
+  },
+  {
+    "id": "rank-movie-1292274",
+    "title": {
+      "zh": "幸福终点站",
+      "en": "The Terminal"
+    },
+    "year": 2004,
+    "posterUrl": "/tv/rankings/douban-1292274.jpg",
+    "sourceOrigin": "https://yzzy.play-cdn3.com"
+  },
+  {
+    "id": "rank-movie-1294240",
+    "title": {
+      "zh": "教父3",
+      "en": "The Godfather: Part III"
+    },
+    "year": 1990,
+    "posterUrl": "/tv/rankings/douban-1294240.jpg",
+    "sourceOrigin": "https://vip.ffzy-play6.com"
+  },
+  {
+    "id": "rank-movie-1309055",
+    "title": {
+      "zh": "哈利·波特与火焰杯",
+      "en": "Harry Potter and the Goblet of Fire"
+    },
+    "year": 2005,
+    "posterUrl": "/tv/rankings/douban-1309055.jpg",
+    "sourceOrigin": "https://vip.ffzy-play6.com"
+  },
+  {
+    "id": "rank-movie-2051007",
+    "title": {
+      "zh": "哈利·波特与死亡圣器(上)",
+      "en": "Harry Potter and the Deathly Hallows: Part 1"
+    },
+    "year": 2010,
+    "posterUrl": "/tv/rankings/douban-2051007.jpg",
+    "sourceOrigin": "https://vip.ffzy-play6.com"
+  },
+  {
+    "id": "rank-movie-3011235",
+    "title": {
+      "zh": "哈利·波特与死亡圣器(下)",
+      "en": "Harry Potter and the Deathly Hallows: Part 2"
+    },
+    "year": 2011,
+    "posterUrl": "/tv/rankings/douban-3011235.jpg",
+    "sourceOrigin": "https://vip.ffzy-play6.com"
+  },
+  {
+    "id": "rank-movie-1828115",
+    "title": {
+      "zh": "色，戒",
+      "en": "色，戒"
+    },
+    "year": 2007,
+    "posterUrl": "/tv/rankings/douban-1828115.jpg",
+    "sourceOrigin": "https://yzzy.play-cdn17.com"
+  },
+  {
+    "id": "rank-movie-1295409",
+    "title": {
+      "zh": "纵横四海",
+      "en": "縱橫四海"
+    },
+    "year": 1991,
+    "posterUrl": "/tv/rankings/douban-1295409.jpg",
+    "sourceOrigin": "https://yzzy.play-cdn17.com"
+  },
+  {
+    "id": "rank-movie-3742360",
+    "title": {
+      "zh": "让子弹飞",
+      "en": "让子弹飞"
+    },
+    "year": 2010,
+    "posterUrl": "/tv/rankings/douban-3742360.jpg",
+    "sourceOrigin": "https://yzzy.play-cdn17.com"
+  },
+  {
+    "id": "rank-movie-25807345",
+    "title": {
+      "zh": "彗星来的那一夜",
+      "en": "Coherence"
+    },
+    "year": 2013,
+    "posterUrl": "/tv/rankings/douban-25807345.jpg",
+    "sourceOrigin": "https://yzzy21.playback-speed.com"
+  },
+  {
+    "id": "rank-movie-21360417",
+    "title": {
+      "zh": "恐怖直播",
+      "en": "더 테러 라이브"
+    },
+    "year": 2013,
+    "posterUrl": "/tv/rankings/douban-21360417.jpg",
+    "sourceOrigin": "https://vip.ffzy-online2.com"
+  },
+  {
+    "id": "rank-movie-1292268",
+    "title": {
+      "zh": "好家伙",
+      "en": "GoodFellas"
+    },
+    "year": 1990,
+    "posterUrl": "/tv/rankings/douban-1292268.jpg",
+    "sourceOrigin": "https://yzzy.play-cdn17.com"
+  },
+  {
+    "id": "rank-movie-1292337",
+    "title": {
+      "zh": "无人知晓",
+      "en": "誰も知らない"
+    },
+    "year": 2004,
+    "posterUrl": "/tv/rankings/douban-1292337.jpg",
+    "sourceOrigin": "https://vip.ffzy-play6.com"
+  },
+  {
+    "id": "rank-movie-1302827",
+    "title": {
+      "zh": "人工智能",
+      "en": "A.I. Artificial Intelligence"
+    },
+    "year": 2001,
+    "posterUrl": "/tv/rankings/douban-1302827.jpg",
+    "sourceOrigin": "https://vip.ffzy-play6.com"
+  },
+  {
+    "id": "rank-movie-1305487",
+    "title": {
+      "zh": "猫鼠游戏",
+      "en": "Catch Me If You Can"
+    },
+    "year": 2002,
+    "posterUrl": "/tv/rankings/douban-1305487.jpg",
+    "sourceOrigin": "https://vip.ffzy-play6.com"
+  },
+  {
+    "id": "rank-movie-1306861",
+    "title": {
+      "zh": "我是山姆",
+      "en": "I Am Sam"
+    },
+    "year": 2001,
+    "posterUrl": "/tv/rankings/douban-1306861.jpg",
+    "sourceOrigin": "https://vip.ffzy-play6.com"
+  },
+  {
+    "id": "rank-movie-1309163",
+    "title": {
+      "zh": "恋恋笔记本",
+      "en": "The Notebook"
+    },
+    "year": 2004,
+    "posterUrl": "/tv/rankings/douban-1309163.jpg",
+    "sourceOrigin": "https://vip.ffzy-play6.com"
+  },
+  {
+    "id": "tvmovie-b0fda11b4edaece3",
+    "title": {
+      "zh": "尸变",
+      "en": "尸变"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-b0fda11b4edaece3-source.webp",
+    "sourceOrigin": "https://cdn.vvvip-plays33.cc"
+  },
+  {
+    "id": "tvmovie-d756ab3c8ea9116d",
+    "title": {
+      "zh": "寒战1994",
+      "en": "寒战1994"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-d756ab3c8ea9116d-source.webp",
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "tvmovie-9a858253e816f0e5",
+    "title": {
+      "zh": "你行！你上！",
+      "en": "你行！你上！"
+    },
+    "year": 2025,
+    "posterUrl": "/tv/posters/direct-tvmovie-9a858253e816f0e5-source.jpg",
+    "sourceOrigin": "https://play.modujx11.com"
+  },
+  {
+    "id": "tvmovie-a742b6aad05808bd",
+    "title": {
+      "zh": "猎毒风暴2",
+      "en": "猎毒风暴2"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-a742b6aad05808bd-source.jpg",
+    "sourceOrigin": "https://cdn.yzzy30-play.com"
+  },
+  {
+    "id": "tvmovie-ed8b41d00deabceb",
+    "title": {
+      "zh": "辗转漂泊，打算一直单身吗？",
+      "en": "辗转漂泊，打算一直单身吗？"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-ed8b41d00deabceb-source.jpg",
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "tvmovie-371322ee083ccf0b",
+    "title": {
+      "zh": "补天",
+      "en": "补天"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-371322ee083ccf0b-source.jpg",
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "tvmovie-789b803b72d5dda5",
+    "title": {
+      "zh": "老千4：别西卜之歌",
+      "en": "老千4：别西卜之歌"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-789b803b72d5dda5-source.jpg",
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "tvmovie-7e9d4604e3f33f91",
+    "title": {
+      "zh": "血夜行",
+      "en": "血夜行"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-7e9d4604e3f33f91-source.jpg",
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "tvmovie-beb932b5854d43d5",
+    "title": {
+      "zh": "随便呐！我们赶快开始",
+      "en": "随便呐！我们赶快开始"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-beb932b5854d43d5-source.jpg",
+    "sourceOrigin": "https://player.yzzy37-play.vip"
+  },
+  {
+    "id": "tvmovie-c1ac47889c1e0bb3",
+    "title": {
+      "zh": "索命鬼妈",
+      "en": "索命鬼妈"
+    },
+    "year": 2025,
+    "posterUrl": "/tv/posters/direct-tvmovie-c1ac47889c1e0bb3-source.jpg",
+    "sourceOrigin": "https://svip.ryiplay18.com"
+  },
+  {
+    "id": "tvmovie-d233a2d475d9e0b3",
+    "title": {
+      "zh": "开往悬崖的火车",
+      "en": "开往悬崖的火车"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-d233a2d475d9e0b3-source.webp",
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "tvmovie-3a0b5aa2978f4f68",
+    "title": {
+      "zh": "狄仁杰之不死军",
+      "en": "狄仁杰之不死军"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-3a0b5aa2978f4f68-source.jpg",
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "tvmovie-9aae90f9806db9a1",
+    "title": {
+      "zh": "忍者战争 黑狐 VS 将军乃忍者",
+      "en": "忍者战争 黑狐 VS 将军乃忍者"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-9aae90f9806db9a1-source.jpg",
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "tvmovie-77cab8e22f5891be",
+    "title": {
+      "zh": "揭秘日",
+      "en": "揭秘日"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-77cab8e22f5891be-source.jpg",
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "tvmovie-6c8eb38b1addc638",
+    "title": {
+      "zh": "后室",
+      "en": "后室"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-6c8eb38b1addc638-source.webp",
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "tvmovie-4188913acc9d1470",
+    "title": {
+      "zh": "绵羊侦探团",
+      "en": "绵羊侦探团"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-4188913acc9d1470-source.webp",
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "tvmovie-598cc769fb374cd4",
+    "title": {
+      "zh": "星球大战：曼达洛人与古古",
+      "en": "星球大战：曼达洛人与古古"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-598cc769fb374cd4-source.webp",
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "tvmovie-d07c25b0cfc983d2",
+    "title": {
+      "zh": "10间敢死队",
+      "en": "10间敢死队"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-d07c25b0cfc983d2-source.jpg",
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "tvmovie-036bb60b7f4785b6",
+    "title": {
+      "zh": "调音师",
+      "en": "调音师"
+    },
+    "year": 2025,
+    "posterUrl": "/tv/posters/direct-tvmovie-036bb60b7f4785b6-source.jpg",
+    "sourceOrigin": "https://svip.ryiplay18.com"
+  },
+  {
+    "id": "tvmovie-b01ef52a992f8b97",
+    "title": {
+      "zh": "NO.1",
+      "en": "NO.1"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-b01ef52a992f8b97-source.jpg",
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "tvmovie-9c7a5e97dcc378bb",
+    "title": {
+      "zh": "寂静的朋友",
+      "en": "寂静的朋友"
+    },
+    "year": 2025,
+    "posterUrl": "/tv/posters/direct-tvmovie-9c7a5e97dcc378bb-source.webp",
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "tvmovie-85f13395eed3f176",
+    "title": {
+      "zh": "生日礼物",
+      "en": "生日礼物"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-85f13395eed3f176-source.webp",
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "tvmovie-747f6964260897de",
+    "title": {
+      "zh": "爱上透明的你",
+      "en": "爱上透明的你"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-747f6964260897de-source.jpg",
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "tvmovie-0f47c77d9f9c4f44",
+    "title": {
+      "zh": "美味的制作方法",
+      "en": "美味的制作方法"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-0f47c77d9f9c4f44-source.jpg",
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "tvmovie-b649e358dc54baeb",
+    "title": {
+      "zh": "火遮眼",
+      "en": "火遮眼"
+    },
+    "year": 2025,
+    "posterUrl": "/tv/posters/direct-tvmovie-b649e358dc54baeb-source.webp",
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "tvmovie-c90ef1cc865f40f7",
+    "title": {
+      "zh": "德瓦克先生，你相信天使吗？",
+      "en": "德瓦克先生，你相信天使吗？"
+    },
+    "year": 2025,
+    "posterUrl": "/tv/posters/direct-tvmovie-c90ef1cc865f40f7-source.webp",
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "tvmovie-d5aaa245795ca92e",
+    "title": {
+      "zh": "给阿嬷的情书",
+      "en": "给阿嬷的情书"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-d5aaa245795ca92e-source.jpg",
+    "sourceOrigin": "https://fengbao13.com"
+  },
+  {
+    "id": "tvmovie-cc2baf38d4840389",
+    "title": {
+      "zh": "夜行司机",
+      "en": "夜行司机"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-cc2baf38d4840389-source.jpg",
+    "sourceOrigin": "https://cdn.yzzy30-play.com"
+  },
+  {
+    "id": "tvmovie-72e70e7f924003d2",
+    "title": {
+      "zh": "幸福圣诞在迪士尼：愿望成真之旅",
+      "en": "幸福圣诞在迪士尼：愿望成真之旅"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-72e70e7f924003d2-source.jpg",
+    "sourceOrigin": "https://fengbao13.com"
+  },
+  {
+    "id": "tvmovie-cf3b260f3ab65114",
+    "title": {
+      "zh": "枕边秘密",
+      "en": "枕边秘密"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-cf3b260f3ab65114-source.webp",
+    "sourceOrigin": "https://player.yzzy37-play.vip"
+  },
+  {
+    "id": "tvmovie-0c817abf5043df92",
+    "title": {
+      "zh": "圣诞邪邻",
+      "en": "圣诞邪邻"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-0c817abf5043df92-source.jpg",
+    "sourceOrigin": "https://player.yzzyvip-35.com"
+  },
+  {
+    "id": "tvmovie-0ecd53d5eb23daa8",
+    "title": {
+      "zh": "鬼裙",
+      "en": "鬼裙"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-0ecd53d5eb23daa8-source.jpg",
+    "sourceOrigin": "https://player.yzzy37-play.vip"
+  },
+  {
+    "id": "tvmovie-408263f2aff61705",
+    "title": {
+      "zh": "手中鸟",
+      "en": "手中鸟"
+    },
+    "year": 2025,
+    "posterUrl": "/tv/posters/direct-tvmovie-408263f2aff61705-source.jpg",
+    "sourceOrigin": "https://cdn.yzzy30-play.com"
+  },
+  {
+    "id": "tvmovie-582832be010e18d8",
+    "title": {
+      "zh": "烽烟未尽",
+      "en": "烽烟未尽"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-582832be010e18d8-source.jpg",
+    "sourceOrigin": "https://cdn.yzzy30-play.com"
+  },
+  {
+    "id": "tvmovie-c0d8a7a61c5ff424",
+    "title": {
+      "zh": "晚安，晚安",
+      "en": "晚安，晚安"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-c0d8a7a61c5ff424-source.jpg",
+    "sourceOrigin": "https://cdn.yzzy30-play.com"
+  },
+  {
+    "id": "tvmovie-a95054477c01e3bb",
+    "title": {
+      "zh": "冥目",
+      "en": "冥目"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-a95054477c01e3bb-source.jpg",
+    "sourceOrigin": "https://player.yzzy37-play.vip"
+  },
+  {
+    "id": "tvmovie-9b059ba5c13ecb4e",
+    "title": {
+      "zh": "风雪同舟",
+      "en": "风雪同舟"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-9b059ba5c13ecb4e-source.jpg",
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "tvmovie-c294f179ae8bc5f9",
+    "title": {
+      "zh": "南洋秘术2",
+      "en": "南洋秘术2"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-c294f179ae8bc5f9-source.webp",
+    "sourceOrigin": "https://svip.ryiplay18.com"
+  },
+  {
+    "id": "tvmovie-6b6309b5a899f72e",
+    "title": {
+      "zh": "人格",
+      "en": "人格"
+    },
+    "year": 2025,
+    "posterUrl": "/tv/posters/direct-tvmovie-6b6309b5a899f72e-source.jpg",
+    "sourceOrigin": "https://svip.ryiplay18.com"
+  },
+  {
+    "id": "tvmovie-42af4fb217ed7423",
+    "title": {
+      "zh": "疯狂魔幻墨西哥",
+      "en": "疯狂魔幻墨西哥"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-42af4fb217ed7423-source.jpg",
+    "sourceOrigin": "https://vod.ffzy-bofang.com"
+  },
+  {
+    "id": "tvmovie-02206955cb53aa52",
+    "title": {
+      "zh": "陌生人：第三章",
+      "en": "陌生人：第三章"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-02206955cb53aa52-source.jpg",
+    "sourceOrigin": "https://svip.ryiplay18.com"
+  },
+  {
+    "id": "tvmovie-a687868f9bf0a6a4",
+    "title": {
+      "zh": "洗净",
+      "en": "洗净"
+    },
+    "year": 2025,
+    "posterUrl": "/tv/posters/direct-tvmovie-a687868f9bf0a6a4-source.jpg",
+    "sourceOrigin": "https://vod.ffzy-bofang.com"
+  },
+  {
+    "id": "tvmovie-64d30c730e76c94c",
+    "title": {
+      "zh": "士业武士～重振专家～",
+      "en": "士业武士～重振专家～"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-64d30c730e76c94c-source.jpg",
+    "sourceOrigin": "https://vod.ffzy-bofang.com"
+  },
+  {
+    "id": "tvmovie-be1feeac4e461a0b",
+    "title": {
+      "zh": "地下城的怪物先生",
+      "en": "地下城的怪物先生"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-be1feeac4e461a0b-source.jpg",
+    "sourceOrigin": "https://svip.ryiplay18.com"
+  },
+  {
+    "id": "tvmovie-a7816ac89c2c46f8",
+    "title": {
+      "zh": "消失的一方",
+      "en": "消失的一方"
+    },
+    "year": 2025,
+    "posterUrl": "/tv/posters/direct-tvmovie-a7816ac89c2c46f8-source.jpg",
+    "sourceOrigin": "https://vod.ffzy-bofang.com"
+  },
+  {
+    "id": "tvmovie-6e10f312d459ec75",
+    "title": {
+      "zh": "棕熊！！",
+      "en": "棕熊！！"
+    },
+    "year": 2025,
+    "posterUrl": "/tv/posters/direct-tvmovie-6e10f312d459ec75-source.jpg",
+    "sourceOrigin": "https://svip.ryiplay18.com"
+  },
+  {
+    "id": "tvmovie-c75fec3c9c080985",
+    "title": {
+      "zh": "蛇窝",
+      "en": "蛇窝"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-c75fec3c9c080985-source.png",
+    "sourceOrigin": "https://play.modujx17.com"
+  },
+  {
+    "id": "tvmovie-d655cae23d56e644",
+    "title": {
+      "zh": "杀我兄弟之人",
+      "en": "杀我兄弟之人"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-d655cae23d56e644-source.jpg",
+    "sourceOrigin": "https://v.fengbao14.com"
+  },
+  {
+    "id": "tvmovie-b14fdc4366b3bebe",
+    "title": {
+      "zh": "不洁之夜",
+      "en": "不洁之夜"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-b14fdc4366b3bebe-source.jpg",
+    "sourceOrigin": "https://v.fengbao14.com"
+  },
+  {
+    "id": "tvmovie-30c00cd5a7749cfb",
+    "title": {
+      "zh": "设计师",
+      "en": "设计师"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-30c00cd5a7749cfb-source.jpg",
+    "sourceOrigin": "https://v.fengbao14.com"
+  },
+  {
+    "id": "tvmovie-98be15b1dda287ce",
+    "title": {
+      "zh": "疍家风云",
+      "en": "疍家风云"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-98be15b1dda287ce-source.jpg",
+    "sourceOrigin": "https://svip.yzzy33-play.vip"
+  },
+  {
+    "id": "tvmovie-ab8a368cbe5bf5d2",
+    "title": {
+      "zh": "布偶奇遇记：棒棒礼物过佳节",
+      "en": "布偶奇遇记：棒棒礼物过佳节"
+    },
+    "year": 2026,
+    "posterUrl": "/tv/posters/direct-tvmovie-ab8a368cbe5bf5d2-source.jpg",
+    "sourceOrigin": "https://cdn.yzzy31-play.com"
+  },
+  {
+    "id": "tvmovie-32c960957653e93b",
+    "title": {
+      "zh": "私家侦探",
+      "en": "私家侦探"
+    },
+    "year": 2025,
+    "posterUrl": "/tv/posters/direct-tvmovie-32c960957653e93b-source.jpg",
+    "sourceOrigin": "https://cdn7.ryplay7.com"
+  },
+  {
+    "id": "tvmovie-a86f1a2dd00181c5",
+    "title": {
+      "zh": "浪逃鲨",
+      "en": "浪逃鲨"
+    },
+    "year": 2021,
+    "posterUrl": "/tv/posters/direct-tvmovie-a86f1a2dd00181c5-source.jpg",
+    "sourceOrigin": "https://cdn1.ryplay1.com"
+  },
+  {
+    "id": "tvmovie-6449972999495610",
+    "title": {
+      "zh": "盲山",
+      "en": "盲山"
+    },
+    "year": 2007,
+    "posterUrl": "/tv/posters/direct-tvmovie-6449972999495610-source.jpg",
+    "sourceOrigin": "https://cdn7.ryplay7.com"
+  },
+  {
+    "id": "tvmovie-ad4b6bbaefc40736",
+    "title": {
+      "zh": "十四和四十",
+      "en": "十四和四十"
+    },
+    "year": 2025,
+    "posterUrl": "/tv/posters/direct-tvmovie-ad4b6bbaefc40736-source.webp",
+    "sourceOrigin": "https://cdn7.ryplay7.com"
+  },
+  {
+    "id": "tvmovie-6e735179ca5e756c",
+    "title": {
+      "zh": "歪打正好",
+      "en": "歪打正好"
+    },
+    "year": 2025,
+    "posterUrl": "/tv/posters/direct-tvmovie-6e735179ca5e756c-source.webp",
+    "sourceOrigin": "https://cdn7.ryplay7.com"
+  },
+  {
+    "id": "tvmovie-0eae2889a1034c8f",
+    "title": {
+      "zh": "扫黑·决战",
+      "en": "扫黑·决战"
+    },
+    "year": 2021,
+    "posterUrl": "/tv/posters/direct-tvmovie-0eae2889a1034c8f-source.jpg",
+    "sourceOrigin": "https://cdn7.ryplay7.com"
+  },
+  {
+    "id": "tvmovie-bd973d03797693b3",
+    "title": {
+      "zh": "超新约全书",
+      "en": "超新约全书"
+    },
+    "year": 2015,
+    "posterUrl": "/tv/posters/direct-tvmovie-bd973d03797693b3-source.jpg",
+    "sourceOrigin": "https://cdn7.ryplay7.com"
+  },
+  {
+    "id": "tvmovie-674f67199968c532",
+    "title": {
+      "zh": "长大成人",
+      "en": "长大成人"
+    },
+    "year": 1997,
+    "posterUrl": "/tv/posters/direct-tvmovie-674f67199968c532-source.jpg",
+    "sourceOrigin": "https://svip.ryplay15.com"
+  },
+  {
+    "id": "tvmovie-b07b6fe708e98fac",
+    "title": {
+      "zh": "黄河见证",
+      "en": "黄河见证"
+    },
+    "year": 2016,
+    "posterUrl": "/tv/posters/direct-tvmovie-b07b6fe708e98fac-source.jpg",
+    "sourceOrigin": "https://svip.ryplay15.com"
+  },
+  {
+    "id": "tvmovie-ebf3f2a4d039eee1",
+    "title": {
+      "zh": "设计未来",
+      "en": "设计未来"
+    },
+    "year": 2014,
+    "posterUrl": "/tv/posters/direct-tvmovie-ebf3f2a4d039eee1-source.jpg",
+    "sourceOrigin": "https://svip.ryplay15.com"
+  },
+  {
+    "id": "tvmovie-59a81a10be6cf218",
+    "title": {
+      "zh": "恋恋有声",
+      "en": "恋恋有声"
+    },
+    "year": 2017,
+    "posterUrl": "/tv/posters/direct-tvmovie-59a81a10be6cf218-source.jpg",
+    "sourceOrigin": "https://svip.ryplay15.com"
+  },
+  {
+    "id": "tvmovie-558fe542a30c997b",
+    "title": {
+      "zh": "胭脂杀手",
+      "en": "胭脂杀手"
+    },
+    "year": 1983,
+    "posterUrl": "/tv/posters/direct-tvmovie-558fe542a30c997b-source.jpg",
+    "sourceOrigin": "https://svip.ryplay15.com"
+  },
+  {
+    "id": "tvmovie-be5951adc6dc4b3d",
+    "title": {
+      "zh": "城市战士",
+      "en": "城市战士"
+    },
+    "year": 2012,
+    "posterUrl": "/tv/posters/direct-tvmovie-be5951adc6dc4b3d-source.jpg",
+    "sourceOrigin": "https://svip.ryplay15.com"
+  },
+  {
+    "id": "tvmovie-84fe8e2ef143a08a",
+    "title": {
+      "zh": "六月与弓箭",
+      "en": "六月与弓箭"
+    },
+    "year": 2017,
+    "posterUrl": "/tv/posters/direct-tvmovie-84fe8e2ef143a08a-source.jpg",
+    "sourceOrigin": "https://svip.ryplay15.com"
   }
 ];
 
@@ -10681,5 +11571,167 @@ export const directMovieOrigins: readonly string[] = [
   "https://yyv6.qwe132456.cc",
   "https://yzzy.play-cdn18.com",
   "https://yzzy.play-cdn4.com",
-  "https://yzzy.play-cdn7.com"
+  "https://yzzy.play-cdn7.com",
+  "https://2.zhuihuidian.icu",
+  "https://bf.modujx13.com",
+  "https://bf.modujx14.com",
+  "https://bfeng10.com",
+  "https://bfeng11.com",
+  "https://cdn.power34play.vip",
+  "https://cdn.yzzy27-play.com",
+  "https://cdn.yzzy29-play.com",
+  "https://cdn1.ryplay1.com",
+  "https://cdn3.ryplay3.com",
+  "https://cdn7.ryplay7.com",
+  "https://cdn9.ryplay9.com",
+  "https://ckzy3.com",
+  "https://jimaoys84.com",
+  "https://jimaoys88.com",
+  "https://jimaoys90.com",
+  "https://jimaoys92.com",
+  "https://jimaoys94.com",
+  "https://mujizybf00.com",
+  "https://mujizybf02.com",
+  "https://mujizybf04.com",
+  "https://mujizybf08.com",
+  "https://p.bvvvvvvv7f.com",
+  "https://play.dyttzyv.com",
+  "https://play.maoyanplay.top",
+  "https://play.modujx13.com",
+  "https://play.modujx14.com",
+  "https://play.modujx15.com",
+  "https://play.phimgood.com",
+  "https://s3.bfllvip.com",
+  "https://setup.ffzy-ting.com",
+  "https://snv15.tscjzy.com",
+  "https://snv3.tscjzy.com",
+  "https://snv4.tscjzy.com",
+  "https://snv5.tscjzy.com",
+  "https://svip.dyttplay1.com",
+  "https://svip.jijiplay.com",
+  "https://svip.jijiplay14.com",
+  "https://svip.jijiplay16.com",
+  "https://svip.jijiplay18.com",
+  "https://svip.jijiplay19.com",
+  "https://svip.jijiplay2.com",
+  "https://svip.jijiplay6.com",
+  "https://svip.jijiplay8.com",
+  "https://svip.jijiplay9.com",
+  "https://svip.ryplay13.com",
+  "https://svip.ryplay15.com",
+  "https://svip.ryplay16.com",
+  "https://svip.xgplay12.com",
+  "https://svip.xgplay13.com",
+  "https://svip.xgplay14.com",
+  "https://svip.xgplay15.com",
+  "https://svip.xgplay16.com",
+  "https://svip.xgplay17.com",
+  "https://svip.xgplay18.com",
+  "https://svip.xgplay19.com",
+  "https://svip.xgplay20.com",
+  "https://svip.xgplay21.com",
+  "https://svip.xgplay4.com",
+  "https://svip.xgplay7.com",
+  "https://svip17.dibgrt.com",
+  "https://svip20.dibgrt.com",
+  "https://ukzy.ukubf3.com",
+  "https://v.baofeng9.com",
+  "https://v.cdnlz14.com",
+  "https://v.cdnlz21.com",
+  "https://v.cdnlz28.com",
+  "https://v.fengbao11.com",
+  "https://v.lzv22.com",
+  "https://v1.qqqrst.com",
+  "https://v1.wsyzym3u8.com",
+  "https://v1.wsyzyts.vip",
+  "https://v10.qqqrst.com",
+  "https://v10.wujinwsyts.com",
+  "https://v11.qqqrst.com",
+  "https://v11.wsyzym3u8.com",
+  "https://v11.wujinwsyts.com",
+  "https://v12.qqqrst.com",
+  "https://v12.wsyzym3u8.com",
+  "https://v12.wujinwsyts.com",
+  "https://v13.qqqrst.com",
+  "https://v13.wsyzym3u8.com",
+  "https://v13.wsyzyts.vip",
+  "https://v13.zuidazym3u8.com",
+  "https://v14.qqqrst.com",
+  "https://v14.wsyzym3u8.com",
+  "https://v14.wsyzyts.vip",
+  "https://v14.zuidazym3u8.com",
+  "https://v15.qqqrst.com",
+  "https://v15.wsyzym3u8.com",
+  "https://v15.wsyzyts.vip",
+  "https://v2.qqqrst.com",
+  "https://v2.wsyzym3u8.com",
+  "https://v2.wsyzyts.vip",
+  "https://v2.wujinwsyts.com",
+  "https://v2.zuidazym3u8.com",
+  "https://v3.qqqrst.com",
+  "https://v3.wsyzym3u8.com",
+  "https://v3.wsyzyts.vip",
+  "https://v3.zuidazym3u8.com",
+  "https://v4.qqqrst.com",
+  "https://v4.wsyzym3u8.com",
+  "https://v4.wsyzyts.vip",
+  "https://v4.zuidazym3u8.com",
+  "https://v5.qqqrst.com",
+  "https://v5.wsyzym3u8.com",
+  "https://v5.wsyzyts.vip",
+  "https://v5.zuidazym3u8.com",
+  "https://v6.qqqrst.com",
+  "https://v6.wsyzym3u8.com",
+  "https://v6.wsyzyts.vip",
+  "https://v6.zuidazym3u8.com",
+  "https://v7.zuidazym3u8.com",
+  "https://v8.qqqrst.com",
+  "https://v8.wsyzym3u8.com",
+  "https://v8.wujinwsyts.com",
+  "https://v8.zuidazym3u8.com",
+  "https://v9.qqqrst.com",
+  "https://v9.wsyzym3u8.com",
+  "https://v9.wujinwsyts.com",
+  "https://vip.dytt-broadcast.com",
+  "https://vip.dytt-cine.com",
+  "https://vip.dytt-cinema.com",
+  "https://vip.dytt-hot.com",
+  "https://vip.dytt-kan.com",
+  "https://vip.dytt-look.com",
+  "https://vip.dytt-luck.com",
+  "https://vip.dytt-network.com",
+  "https://vip.dytt-play.com",
+  "https://vip.dytt-see.com",
+  "https://vip.dytt-tv.com",
+  "https://vip.dytt-tvs.com",
+  "https://vip.ffzy-online2.com",
+  "https://vip.ffzy-play6.com",
+  "https://vip.ffzy-play7.com",
+  "https://vip.ffzy-play8.com",
+  "https://vip.lz-cdn9.com",
+  "https://vod.360zyx.vip",
+  "https://vod.feifei-online.com",
+  "https://vod2.maowushi.com",
+  "https://vvip.high26-playback.com",
+  "https://wjtsv11.wsyzyts.vip",
+  "https://wjtsv12.wsyzyts.vip",
+  "https://wjtsv7.wsyzyts.vip",
+  "https://wjtsv9.wsyzyts.vip",
+  "https://xgplay12.dibgrt.com",
+  "https://xgplay13.dibgrt.com",
+  "https://xgplay14.dibgrt.com",
+  "https://xgplay15.dibgrt.com",
+  "https://xgplay16.dibgrt.com",
+  "https://xgplay17.dibgrt.com",
+  "https://xgplay18.dibgrt.com",
+  "https://xgplay19.dibgrt.com",
+  "https://xgplay21.dibgrt.com",
+  "https://xgplay4.dibgrt.com",
+  "https://xgplay7.dibgrt.com",
+  "https://yzzy.play-cdn11.com",
+  "https://yzzy.play-cdn13.com",
+  "https://yzzy.play-cdn17.com",
+  "https://yzzy.play-cdn2.com",
+  "https://yzzy.play-cdn3.com",
+  "https://yzzy21.playback-speed.com"
 ];
