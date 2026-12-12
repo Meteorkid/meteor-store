@@ -755,6 +755,16 @@ export const mastersSeeds: MastersRoundInput[] = [
     officialUrl: 'https://www.unsw.edu.au/study/international-students/admissions-info',
     sourceNote: 'UNSW 官方 International Student Admissions 页：2027 Term 3 国际生 offshore 申请截止 2027-06-10；onshore 为 2027-08-12，不混入本记录。官方只给日期，未补时刻或时区；名额满可能提前关闭。',
   }, '2026-12-10'),
+  seed('sydney-mphil-eng-2027-rolling', 'australia', {
+    ...base, university: 'The University of Sydney', programme: 'Master of Philosophy (Engineering)',
+    subject: '计算机科学', studyMode: '全日制 1–2 年', studyType: 'research', intakeLabel: '2027 研究入学季（1/3/7/10 月）',
+    applicantGroup: '国际申请者（含中国学生），需先联系导师并获邀递交正式申请', roundName: '四个研究入学季（无统一截止日）',
+    openingState: 'open', openingNote: '悉尼大学官方 MPhil (Engineering) 页面列出 1 月、3 月、7 月、10 月四个研究入学季；需先联系导师并提交 EOI，获邀后再正式申请。',
+    deadlineStatus: 'unannounced', deadlineOn: null, deadlineText: '无统一截止日；按研究入学季滚动，建议提前数月提交，奖学金另有截止日',
+    rolling: true, mayCloseEarly: false,
+    officialUrl: 'https://www.sydney.edu.au/courses/courses/pr/master-of-philosophy-engineering.html',
+    sourceNote: '悉尼大学官方 2027 国际生 MPhil (Engineering) 页面：四个研究入学季为 1 月、3 月、7 月、10 月；需先联系导师并提交 EOI。官网未给统一课程申请截止日，未补造日期；奖学金截止日另计。',
+  }, '2026-12-13'),
   seed('sydney-msccs-2027-semester-1', 'australia', {
     ...base, university: 'The University of Sydney', programme: 'Master of Computer Science',
     subject: '计算机科学', studyMode: '全日制', intakeLabel: '2027 Semester 1（2027 年 2 月开学）',

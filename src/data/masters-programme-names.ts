@@ -54,6 +54,7 @@ const EXACT: Record<string, string> = {
   'Master of Chinese Medicine': '中医学硕士',
   'Master of Wine Business': '葡萄酒商业硕士',
   'Master of Philosophy': '哲学硕士（MPhil）',
+  'Master of Philosophy (Engineering)': '工程哲学硕士（MPhil）',
   'Master of Philosophy in Education': '教育学哲学硕士（MPhil）',
   'Master of Philosophy in Microelectronics': '微电子学哲学硕士（MPhil）',
   'Master of Engineering (by Research)': '工程硕士（研究型，MEng）',

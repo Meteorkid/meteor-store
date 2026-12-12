@@ -9,8 +9,8 @@ import {
 
 describe('verified admissions content', () => {
   it('keeps verified programme and supervisor coverage explicit', () => {
-    expect(verifiedAdmissionsProgrammes).toHaveLength(180);
-    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(133);
+    expect(verifiedAdmissionsProgrammes).toHaveLength(181);
+    expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(134);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(47);
     expect(verifiedAdmissionsSupervisors).toHaveLength(164);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(37);
@@ -616,7 +616,7 @@ describe('verified admissions content', () => {
     for (const row of verifiedAdmissionsProgrammes) {
       const parsed = AdmissionsProgrammeSchema.parse(row);
       expect(parsed.key).toBe(programmeKeyFor(parsed.region, parsed.university, parsed.programme, parsed.studyType));
-      expect(['2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12']).toContain(parsed.verifiedOn);
+      expect(['2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13']).toContain(parsed.verifiedOn);
       expect(parsed.isDemo).toBe(false);
       expect(parsed.requirements.isDemo).toBe(false);
       expect(parsed.requirements.sourceUrl.startsWith('https://')).toBe(true);

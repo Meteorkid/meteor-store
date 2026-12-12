@@ -122,6 +122,7 @@ const NEW_SEED_IDS = new Set([
   'ntu-meng-research-2027-august',
   'sit-meng-2027-rolling',
   'uwa-mphil-cs-2027-rolling',
+  'sydney-mphil-eng-2027-rolling',
 ]);
 
 async function main() {
