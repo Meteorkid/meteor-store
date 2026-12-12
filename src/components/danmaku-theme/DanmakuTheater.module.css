@@ -427,7 +427,7 @@
 .quickBar {
   position:relative; pointer-events:auto;
   display:flex; align-items:center; gap:6px;
-  width:min(548px,calc(100vw - 28px)); min-height:54px;
+  width:min(900px,calc(100vw - 28px)); min-height:54px;
   padding:6px 7px;
   border:1px solid rgb(251 114 153 / .3); border-radius:18px;
   background:rgb(7 10 17 / .9);
@@ -462,6 +462,7 @@
   transition:background-color .18s ease,color .18s ease;
 }
 .quickBar .toast,.quickBar .toastError { max-width:calc(100vw - 32px); white-space:normal; text-align:center; }
+.quickDock .settings { pointer-events:auto; }
 .quickOrb:focus-visible,.quickClose:focus-visible { outline:2px solid #ffd3df; outline-offset:3px; }
 
 @media (hover:hover) and (pointer:fine) {

@@ -35,7 +35,7 @@ import styles from './DanmakuTheater.module.css';
  * - 每 11–18 秒换一场「节目」：彩虹、红色风暴、单色场、3D、螺旋、斜向；新老弹幕一起换色；
  * - 时不时飘过「夯爆了」「我是酱板鸭」「爱你老己」这类梗贴纸，部分弹幕末尾还会带「（狗头）」式梗后缀；
  * - 底部控制栏只在首页首屏、随页面滚动：开关、发一条、弹幕列表、设置；发出去先入库，再把服务端 id 带回公屏；
- * - 非首页舞台、或首页控制栏滚出视口后，右下角出现低存在感悬浮球，点开变成长条输入，随时发弹幕；
+ * - 非首页舞台、或首页控制栏滚出视口后，右下角出现低存在感悬浮球，点开变成与首页一致的长条控制栏；
  * - 点任意一条暂停并打开回复卡，提交进 `/api/feedback` 同一个意见池；
  * - 飘动层对读屏和键盘隐藏，等价入口是控制栏里的「弹幕列表」。
  */
@@ -553,6 +553,7 @@ export default function DanmakuTheater() {
   const quickOrb = useRef<HTMLButtonElement>(null);
   const quickBar = useRef<HTMLDivElement>(null);
   const quickInput = useRef<HTMLInputElement>(null);
+  const quickSettingsButton = useRef<HTMLButtonElement>(null);
   const textarea = useRef<HTMLTextAreaElement>(null);
   const sendTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const warmupUntil = useRef(0);
@@ -587,14 +588,14 @@ export default function DanmakuTheater() {
         : TOP_INSET + (availableHeight - plan.areaHeight) / 2,
   );
 
-  // 面板只属于首页控制栏；离开首页后即使旧状态还在，也不让它浮到内页或继续暂停弹幕。
-  const listVisible = homepage && listOpen;
-  const settingsVisible = homepage && settingsOpen;
+  // 弹幕列表和设置可从首页控制栏或展开后的悬浮条打开；离开舞台页时立即收起。
+  const listVisible = stage && listOpen;
+  const settingsVisible = stage && settingsOpen;
   const paused = selected !== null || listVisible || pageHidden;
   // 悬浮发射器：非首页舞台一直可用；首页则等首屏那条控制栏滚出视口后再出现，
   // 避免和流内输入条同时出现。弹幕关着也保留入口，发送成功会自动打开弹幕。
-  const quickDockVisible = mounted && stage && !selected && !listOpen && !settingsOpen
-    && (!homepage || !homeBarVisible);
+  const quickDockVisible = mounted && stage && !selected && !listOpen
+    && (quickOpen || (!settingsOpen && (!homepage || !homeBarVisible)));
 
   /* 每隔十几秒换一种「节目」：彩虹、红色风暴、单色场、3D、螺旋、斜向。 */
   useEffect(() => {
@@ -1009,7 +1010,6 @@ export default function DanmakuTheater() {
 
   const openList = useCallback(() => {
     lastTrigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    setQuickOpen(false);
     setSettingsOpen(false);
     setListOpen(true);
     setListOffset(0);
@@ -1019,27 +1019,30 @@ export default function DanmakuTheater() {
     setListOpen(false);
     requestAnimationFrame(() => {
       const target = lastTrigger.current;
-      (target?.isConnected ? target : listButton.current)?.focus({ preventScroll: true });
+      if (target?.isConnected) target.focus({ preventScroll: true });
+      else (quickOpen ? quickInput.current : listButton.current)?.focus({ preventScroll: true });
     });
-  }, []);
+  }, [quickOpen]);
 
   const closeSettings = useCallback(() => {
     setSettingsOpen(false);
-    requestAnimationFrame(() => settingsButton.current?.focus({ preventScroll: true }));
-  }, []);
+    requestAnimationFrame(() => (quickOpen ? quickSettingsButton.current : settingsButton.current)?.focus({ preventScroll: true }));
+  }, [quickOpen]);
 
-  const toggleSettings = useCallback(() => {
-    setQuickOpen(false);
+  const toggleSettings = useCallback((fromQuick = false) => {
+    setQuickOpen(fromQuick);
     setSettingsOpen(value => !value);
   }, []);
 
   const openQuick = useCallback(() => {
     setSendState('idle');
     setSendError('');
+    setSettingsOpen(false);
     setQuickOpen(true);
   }, []);
 
   const closeQuick = useCallback(() => {
+    setSettingsOpen(false);
     setQuickOpen(false);
     requestAnimationFrame(() => quickOrb.current?.focus({ preventScroll: true }));
   }, []);
@@ -1100,7 +1103,7 @@ export default function DanmakuTheater() {
     if (!quickOpen) return;
     const onPointerDown = (event: PointerEvent) => {
       if (!(event.target instanceof Node)) return;
-      if (quickBar.current?.contains(event.target) || quickOrb.current?.contains(event.target)) return;
+      if (quickBar.current?.contains(event.target) || quickOrb.current?.contains(event.target) || settingsPanel.current?.contains(event.target)) return;
       setQuickOpen(false);
     };
     document.addEventListener('pointerdown', onPointerDown);
@@ -1236,6 +1239,95 @@ export default function DanmakuTheater() {
     ? []
     : Array.from({ length: Math.min(18, deck.length) }, (_, index) => deck[(listOffset + index) % deck.length]);
   const loginReturn = pathname.replace(/^\/(?:zh|en)(?=\/|$)/, '') || '/';
+
+  const settingsPanelNode = (
+    <div ref={settingsPanel} className={styles.settings} role="dialog" aria-label={t('settingsTitle')}>
+      <header className={styles.settingsHead}>
+        <strong>{t('settingsTitle')}</strong>
+        <button type="button" className={styles.iconButton} onClick={closeSettings} aria-label={t('close')}>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" strokeLinecap="round" /></svg>
+        </button>
+      </header>
+
+      <label className={styles.rangeRow}>
+        <span>{t('opacity')}</span>
+        <input
+          type="range"
+          min="20"
+          max="100"
+          step="5"
+          value={Math.round(settings.opacity * 100)}
+          onChange={event => updateSettings({ opacity: Number(event.target.value) / 100 })}
+        />
+        <em>{Math.round(settings.opacity * 100)}%</em>
+      </label>
+
+      <Segmented
+        label={t('fontSize')}
+        value={settings.fontSize}
+        options={[
+          ['small', t('fontSmall')],
+          ['medium', t('fontMedium')],
+          ['large', t('fontLarge')],
+        ]}
+        onChange={value => updateSettings({ fontSize: value as DanmakuSettings['fontSize'] })}
+      />
+      <Segmented
+        label={t('speed')}
+        value={settings.speed}
+        options={[
+          ['slow', t('speedSlow')],
+          ['normal', t('speedNormal')],
+          ['fast', t('speedFast')],
+        ]}
+        onChange={value => updateSettings({ speed: value as DanmakuSettings['speed'] })}
+      />
+      <Segmented
+        label={t('area')}
+        value={settings.area}
+        options={[
+          ['quarter', t('areaQuarter')],
+          ['half', t('areaHalf')],
+          ['threeQuarter', t('areaThreeQuarter')],
+          ['full', t('areaFull')],
+        ]}
+        onChange={value => updateSettings({ area: value as DanmakuSettings['area'] })}
+      />
+      <Segmented
+        label={t('align')}
+        value={settings.align}
+        options={[
+          ['top', t('alignTop')],
+          ['center', t('alignCenter')],
+          ['bottom', t('alignBottom')],
+        ]}
+        onChange={value => updateSettings({
+          align: value as DanmakuSettings['align'],
+          // 全屏时改位置没有视觉反馈；自动收成半屏，让「居中/靠上/靠下」立刻生效。
+          ...(settings.area === 'full' ? { area: 'half' as const } : {}),
+        })}
+      />
+      <Segmented
+        label={t('countLabel')}
+        value={String(settings.count)}
+        options={DANMAKU_COUNT_OPTIONS.map(count => [String(count), String(count)] as [string, string])}
+        onChange={value => updateSettings({ count: Number(value) })}
+      />
+      {mobile && <p className={styles.settingNote}>{t('countMobileNote', { max: DANMAKU_MOBILE_MAX_COUNT })}</p>}
+      <Segmented
+        label={t('density')}
+        value={settings.density}
+        options={[
+          ['sparse', t('densitySparse')],
+          ['normal', t('densityNormal')],
+          ['dense', t('densityDense')],
+        ]}
+        onChange={value => updateSettings({ density: value as DanmakuSettings['density'] })}
+      />
+
+      {reducedMotion && <p className={styles.reduceNote}>{t('reduceMotion')}</p>}
+    </div>
+  );
 
   if (!mounted || !stage) return null;
 
@@ -1405,7 +1497,7 @@ export default function DanmakuTheater() {
           ref={settingsButton}
           type="button"
           className={styles.barAction}
-          onClick={toggleSettings}
+          onClick={() => toggleSettings(false)}
           aria-label={t('settings')}
           aria-expanded={settingsOpen}
           aria-haspopup="dialog"
@@ -1435,11 +1527,11 @@ export default function DanmakuTheater() {
             type="button"
             className={styles.quickOrb}
             data-open={quickOpen ? 'true' : 'false'}
-            aria-label={t('barSend')}
+            aria-label={t('barLabel')}
             aria-expanded={quickOpen}
             aria-controls={quickOpen ? 'danmaku-quick-bar' : undefined}
             tabIndex={quickOpen ? -1 : undefined}
-            title={t('barSend')}
+            title={t('barLabel')}
             onClick={openQuick}
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
@@ -1456,12 +1548,19 @@ export default function DanmakuTheater() {
               role="region"
               aria-label={t('barLabel')}
             >
-              <span className={styles.quickMark} aria-hidden="true">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
+              <button
+                type="button"
+                className={styles.toggle}
+                aria-pressed={settings.enabled}
+                onClick={toggleEnabled}
+                title={settings.enabled ? t('toggleOff') : t('toggleOn')}
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
                   <path d="M4 5.5h16v10.5H9l-5 4V5.5Z" strokeLinejoin="round" />
                   <path d="M8 9.5h8M8 12.5h5" strokeLinecap="round" />
                 </svg>
-              </span>
+                <span>{settings.enabled ? t('on') : t('off')}</span>
+              </button>
 
               <form className={styles.quickComposer} onSubmit={submitOwn}>
                 <input
@@ -1484,6 +1583,37 @@ export default function DanmakuTheater() {
                 </button>
               </form>
 
+              <button
+                type="button"
+                className={styles.barAction}
+                onClick={openList}
+                aria-label={t('list')}
+                aria-haspopup="dialog"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+                  <path d="M4 7h16M4 12h16M4 17h10" strokeLinecap="round" />
+                </svg>
+                <span className={styles.actionLabel}>{t('list')}</span>
+              </button>
+
+              <button
+                ref={quickSettingsButton}
+                type="button"
+                className={styles.barAction}
+                onClick={() => toggleSettings(true)}
+                aria-label={t('settings')}
+                aria-expanded={settingsOpen}
+                aria-haspopup="dialog"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3.2" />
+                  <path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1" strokeLinecap="round" />
+                </svg>
+                <span className={styles.actionLabel}>{t('settings')}</span>
+              </button>
+
+              <span className={styles.count}>{t('count', { count: settings.enabled ? maxOnScreen : 0 })}</span>
+
               <button type="button" className={styles.quickClose} onClick={closeQuick} aria-label={t('close')}>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
                   <path d="m6 6 12 12M18 6 6 18" strokeLinecap="round" />
@@ -1497,98 +1627,12 @@ export default function DanmakuTheater() {
               )}
             </div>
           )}
+
+          {settingsVisible && (!homeBarSlot || !homeBarVisible) && settingsPanelNode}
         </div>
       )}
 
-      {settingsVisible && homeBarSlot && createPortal(
-        <div ref={settingsPanel} className={styles.settings} role="dialog" aria-label={t('settingsTitle')}>
-          <header className={styles.settingsHead}>
-            <strong>{t('settingsTitle')}</strong>
-            <button type="button" className={styles.iconButton} onClick={closeSettings} aria-label={t('close')}>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" strokeLinecap="round" /></svg>
-            </button>
-          </header>
-
-          <label className={styles.rangeRow}>
-            <span>{t('opacity')}</span>
-            <input
-              type="range"
-              min="20"
-              max="100"
-              step="5"
-              value={Math.round(settings.opacity * 100)}
-              onChange={event => updateSettings({ opacity: Number(event.target.value) / 100 })}
-            />
-            <em>{Math.round(settings.opacity * 100)}%</em>
-          </label>
-
-          <Segmented
-            label={t('fontSize')}
-            value={settings.fontSize}
-            options={[
-              ['small', t('fontSmall')],
-              ['medium', t('fontMedium')],
-              ['large', t('fontLarge')],
-            ]}
-            onChange={value => updateSettings({ fontSize: value as DanmakuSettings['fontSize'] })}
-          />
-          <Segmented
-            label={t('speed')}
-            value={settings.speed}
-            options={[
-              ['slow', t('speedSlow')],
-              ['normal', t('speedNormal')],
-              ['fast', t('speedFast')],
-            ]}
-            onChange={value => updateSettings({ speed: value as DanmakuSettings['speed'] })}
-          />
-          <Segmented
-            label={t('area')}
-            value={settings.area}
-            options={[
-              ['quarter', t('areaQuarter')],
-              ['half', t('areaHalf')],
-              ['threeQuarter', t('areaThreeQuarter')],
-              ['full', t('areaFull')],
-            ]}
-            onChange={value => updateSettings({ area: value as DanmakuSettings['area'] })}
-          />
-          <Segmented
-            label={t('align')}
-            value={settings.align}
-            options={[
-              ['top', t('alignTop')],
-              ['center', t('alignCenter')],
-              ['bottom', t('alignBottom')],
-            ]}
-            onChange={value => updateSettings({
-              align: value as DanmakuSettings['align'],
-              // 全屏时改位置没有视觉反馈；自动收成半屏，让「居中/靠上/靠下」立刻生效。
-              ...(settings.area === 'full' ? { area: 'half' as const } : {}),
-            })}
-          />
-          <Segmented
-            label={t('countLabel')}
-            value={String(settings.count)}
-            options={DANMAKU_COUNT_OPTIONS.map(count => [String(count), String(count)] as [string, string])}
-            onChange={value => updateSettings({ count: Number(value) })}
-          />
-          {mobile && <p className={styles.settingNote}>{t('countMobileNote', { max: DANMAKU_MOBILE_MAX_COUNT })}</p>}
-          <Segmented
-            label={t('density')}
-            value={settings.density}
-            options={[
-              ['sparse', t('densitySparse')],
-              ['normal', t('densityNormal')],
-              ['dense', t('densityDense')],
-            ]}
-            onChange={value => updateSettings({ density: value as DanmakuSettings['density'] })}
-          />
-
-          {reducedMotion && <p className={styles.reduceNote}>{t('reduceMotion')}</p>}
-        </div>,
-        homeBarSlot,
-      )}
+      {settingsVisible && homeBarSlot && homeBarVisible && createPortal(settingsPanelNode, homeBarSlot)}
 
       {listVisible && (
         <div className={styles.panelBackdrop} onClick={closeList}>
