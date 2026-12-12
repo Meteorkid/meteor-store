@@ -84,6 +84,8 @@ describe('申请日历阅读与个人状态边界', () => {
     expect(mastersStateLabel(local, now, 'zh')).toBe('仅限本地申请人');
     expect(mastersStateLabel(local, new Date('2026-12-02T04:00:00Z'), 'zh')).toBe('本地轮次已截止');
     expect(mastersStateLabel(local, now, 'en')).toBe('Local applicants only');
+    const localized = { ...round, details: { ...round.details, applicantGroup: 'Domestic applicants for Term 2, 2027 entry (not applicable to international applicants)', roundName: 'Term 2, 2027 scholarship round (domestic applicants only)' } };
+    expect(mastersStateLabel(localized, now, 'en')).toBe('Local applicants only');
   });
 
   it('已核验截止但未知开放日时不冒充开放中', () => {
