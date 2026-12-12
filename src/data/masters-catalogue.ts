@@ -351,6 +351,7 @@ export const mastersCatalogue: readonly MastersCatalogueEntry[] = [
   ...school('singapore', '南洋理工大学', 'Nanyang Technological University', 'https://www.ntu.edu.sg/education/graduate-programme', SINGAPORE_INTAKE, '全日制 1 年', [
     ['MSc in Cybersecurity (Applied Cybersecurity)', '网络安全', '全日制 1 年', 'taught', 'https://www.ntu.edu.sg/education/graduate-programme/master-of-science-in-cybersecurity-(applied-cybersecurity'],
     ['MSc in Blockchain', '金融科技', '全日制 1 年', 'taught', 'https://www.ntu.edu.sg/education/graduate-programme/master-of-science-in-blockchain'],
+    ['Master of Computing in Applied AI (MCAAI)', '应用人工智能', '全日制 1 年；兼读 2 年', 'taught', 'https://www.ntu.edu.sg/admissions/graduate/programme/master-of-computing-in-applied-ai-mcaai'],
     ['MSc in Artificial Intelligence', '人工智能'],
     ['Master of Business Administration', '工商管理'],
     ['MSc in Finance', '金融'],

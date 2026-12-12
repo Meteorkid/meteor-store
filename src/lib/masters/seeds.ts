@@ -890,6 +890,15 @@ export const mastersSeeds: MastersRoundInput[] = [
     officialUrl: 'https://www.ntu.edu.sg/education/graduate-programme/master-of-science-in-blockchain',
     sourceNote: 'NTU MSc in Blockchain 官方项目页：2027 年 8 月入学申请 2026-09-01 至 2027-02-26；官方只给日期，未补时刻时区。',
   }, '2026-12-12'),
+  seed('ntu-mcaai-2027-august', 'singapore', {
+    ...base, university: '南洋理工大学', programme: 'Master of Computing in Applied AI (MCAAI)',
+    subject: '应用人工智能', studyMode: '全日制 1 年；兼读制 2 年', intakeLabel: '2027 年 8 月入学（Semester 1）',
+    applicantGroup: '2027 年 8 月入学的授课型硕士申请者，含国际申请者', roundName: '2027 年 8 月入学申请',
+    opensOn: '2026-09-01', openingState: 'open', openingNote: 'NTU AY2027-28 授课型申请期表：CCDS 的 MCAAI 8 月入学 2026-09-01 开放。',
+    deadlineOn: '2027-02-26', deadlineText: '26 February 2027（官方仅列日期）',
+    officialUrl: 'https://www.ntu.edu.sg/admissions/graduate/programme/master-of-computing-in-applied-ai-mcaai',
+    sourceNote: 'NTU MCAAI 官方项目页与 AY2027-28 授课型申请期表：2027 年 8 月入学申请 2026-09-01 至 2027-02-26；官方只给日期，未补时刻时区。官网另有 11 月入学轮次，本条不混入。',
+  }, '2026-12-12'),
   seed('ntu-msc-ds-2027-august', 'singapore', {
     ...base, university: '南洋理工大学', programme: 'MSc in Data Science',
     subject: '数据科学', studyMode: '全日制 1 年', intakeLabel: '2027 年 8 月入学（Semester 1）',

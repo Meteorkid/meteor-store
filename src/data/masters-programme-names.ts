@@ -107,6 +107,7 @@ const EXACT: Record<string, string> = {
   'MSc in Advanced Computing': '高级计算理学硕士',
   'MSc in Cybersecurity (Applied Cybersecurity)': '网络安全理学硕士（应用网络安全方向）',
   'MSc in Blockchain': '区块链理学硕士',
+  'Master of Computing in Applied AI (MCAAI)': '应用人工智能计算硕士（MCAAI）',
   'MSc in Information Technology': '信息技术理学硕士',
   'MSc in Big Data Technology': '大数据技术理学硕士',
   'MSc in Business and Data Analytics': '商业与数据分析理学硕士',

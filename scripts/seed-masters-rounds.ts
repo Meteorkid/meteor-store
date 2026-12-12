@@ -103,6 +103,7 @@ const NEW_SEED_IDS = new Set([
   'kcl-advanced-computing-2027-rolling',
   'ntu-msc-ai-2027-august',
   'ntu-msc-cs-2027-august',
+  'ntu-mcaai-2027-august',
   'ntu-msc-ds-2027-august',
   'ntu-meng-research-2027-august',
 ]);
