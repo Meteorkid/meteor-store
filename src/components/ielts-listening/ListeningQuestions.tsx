@@ -38,10 +38,19 @@ function fieldTone(result: ListeningQuestionResult | undefined): string {
 }
 
 function optionTone(state: 'idle' | 'selected' | 'correct' | 'wrong'): string {
-  if (state === 'correct') return 'border-emerald-400/60 bg-emerald-400/10';
-  if (state === 'wrong') return 'border-rose-400/60 bg-rose-400/10';
-  if (state === 'selected') return 'border-violet-300/60 bg-violet-400/15';
-  return 'border-white/15 bg-white/[0.03] hover:border-white/35';
+  if (state === 'correct') return 'border-emerald-300/55 bg-emerald-400/[0.12]';
+  if (state === 'wrong') return 'border-rose-300/55 bg-rose-400/[0.12]';
+  if (state === 'selected') return 'border-violet-300/55 bg-violet-400/[0.14]';
+  return 'border-white/[0.12] bg-white/[0.025] hover:border-white/30';
+}
+
+/* 选项左侧的字母徽标：选中时整枚填成实心，和右边的小勾一起给出「已选」的
+ * 双通道反馈（颜色之外还有形状），色弱用户也能分辨。 */
+function optionBadge(state: 'idle' | 'selected' | 'correct' | 'wrong'): string {
+  if (state === 'correct') return 'border-emerald-300 bg-emerald-400 text-[#052e21]';
+  if (state === 'wrong') return 'border-rose-300 bg-rose-400 text-[#3b0716]';
+  if (state === 'selected') return 'border-violet-300 bg-violet-400 text-[#1b1026]';
+  return 'border-white/25 text-white/55';
 }
 
 
@@ -203,11 +212,14 @@ export default function ListeningQuestions({ lesson, answers, onChange, scope, g
               <div className="space-y-1.5">
                 {question.options.map(option => {
                   const state = result ? (option.key === result.accepted ? 'correct' : option.key === chosen ? 'wrong' : 'idle') : option.key === chosen ? 'selected' : 'idle';
-                  return <label key={option.key} className={`flex min-h-11 cursor-pointer items-start gap-2 rounded-lg border px-3 py-2.5 text-[14px] leading-6 transition-colors ${optionTone(state)}`}>
+                  return <label key={option.key} className={`flex min-h-12 cursor-pointer items-start gap-3 rounded-xl border px-3.5 py-3 text-[14px] leading-6 transition-colors ${optionTone(state)}`}>
                     <input type="radio" name={`listening-q-${question.number}`} value={option.key} checked={chosen === option.key}
                       onChange={() => setValue(question.number, option.key)} className="sr-only" />
-                    <span className={`mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full border text-[11px] font-bold ${state === 'selected' ? 'border-violet-200 text-violet-100' : state === 'correct' ? 'border-emerald-300 text-emerald-100' : 'border-white/30 text-white/60'}`}>{option.key}</span>
-                    <span className="min-w-0">{option.text}</span>
+                    <span className={`mt-px inline-flex size-6 shrink-0 items-center justify-center rounded-full border text-[11px] font-bold transition-colors ${optionBadge(state)}`}>{option.key}</span>
+                    <span className="min-w-0 flex-1">{option.text}</span>
+                    {state !== 'idle' && <svg aria-hidden="true" viewBox="0 0 20 20" className={`mt-1 size-4 shrink-0 ${state === 'wrong' ? 'text-rose-300' : state === 'correct' ? 'text-emerald-300' : 'text-violet-200'}`} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                      {state === 'wrong' ? <path d="M5 5l10 10M15 5L5 15" /> : <path d="M4 10.5l4 4 8-8.5" />}
+                    </svg>}
                   </label>;
                 })}
               </div>
@@ -235,11 +247,14 @@ export default function ListeningQuestions({ lesson, answers, onChange, scope, g
                 const result = graded ? resultOf(grade, numbers[0]) : undefined;
                 const expected = graded ? numbers.map(number => resultOf(grade, number)?.accepted) : [];
                 const state = result ? (expected.includes(option.key) ? 'correct' : chosen ? 'wrong' : 'idle') : chosen ? 'selected' : 'idle';
-                return <label key={option.key} className={`flex min-h-11 cursor-pointer items-start gap-2 rounded-lg border px-3 py-2.5 text-[14px] leading-6 transition-colors ${optionTone(state)}`}>
+                return <label key={option.key} className={`flex min-h-12 cursor-pointer items-start gap-3 rounded-xl border px-3.5 py-3 text-[14px] leading-6 transition-colors ${optionTone(state)}`}>
                   <input type="checkbox" checked={chosen} className="sr-only"
                     onChange={() => onChange(toggleMultipleAnswer(answers, numbers, section.select, option.key))} />
-                  <span className={`mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded border text-[11px] font-bold ${state === 'selected' ? 'border-violet-200 text-violet-100' : state === 'correct' ? 'border-emerald-300 text-emerald-100' : 'border-white/30 text-white/60'}`}>{chosen ? '✓' : option.key}</span>
-                  <span className="min-w-0"><span className="mr-1.5 font-semibold text-white/70">{option.key}</span>{option.text}</span>
+                  <span className={`mt-px inline-flex size-6 shrink-0 items-center justify-center rounded-full border text-[11px] font-bold transition-colors ${optionBadge(state)}`}>{chosen ? '✓' : option.key}</span>
+                  <span className="min-w-0 flex-1"><span className="mr-1.5 font-semibold text-white/70">{option.key}</span>{option.text}</span>
+                  {state !== 'idle' && <svg aria-hidden="true" viewBox="0 0 20 20" className={`mt-1 size-4 shrink-0 ${state === 'wrong' ? 'text-rose-300' : state === 'correct' ? 'text-emerald-300' : 'text-violet-200'}`} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                    {state === 'wrong' ? <path d="M5 5l10 10M15 5L5 15" /> : <path d="M4 10.5l4 4 8-8.5" />}
+                  </svg>}
                 </label>;
               })}
             </div>
