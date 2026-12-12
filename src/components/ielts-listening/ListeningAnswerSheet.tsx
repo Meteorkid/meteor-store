@@ -16,11 +16,12 @@ import styles from './ListeningAnswerSheet.module.css';
  *
  * 只在小屏出现：桌面上整页题面一屏能看完，再加一个悬浮按钮反而碍事。
  */
-export default function ListeningAnswerSheet({ numbers, answers, grade, locale }: {
+export default function ListeningAnswerSheet({ numbers, answers, grade, locale, onSubmit }: {
   numbers: number[];
   answers: Record<string, string>;
   grade: ListeningGrade | null;
   locale: ListeningLocale;
+  onSubmit(): void;
 }) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -159,9 +160,17 @@ export default function ListeningAnswerSheet({ numbers, answers, grade, locale }
             </div>
           </div>
           <div data-app-sheet-footer className="shrink-0 border-t border-white/10 px-5 pb-[calc(env(safe-area-inset-bottom)_+_1rem)] pt-3">
-            <button type="button" onClick={close} className="w-full rounded-xl bg-violet-600 px-4 py-3 text-sm font-semibold text-white">
-              {copy.answerSheetDone}
-            </button>
+            {/* 十题填满时，主按钮换成「提交」——不用再滑回页面底部找提交；
+             * 没答完仍回题面，避免用户以为答题卡里能空着交。 */}
+            {!grade && answeredCount === numbers.length
+              ? <button type="button" onClick={() => { setOpen(false); onSubmit(); }}
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-3 text-sm font-semibold text-[#052e21]">
+                  <svg aria-hidden="true" viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M4 10.5l4 4 8-8.5" /></svg>
+                  {copy.submitAction}
+                </button>
+              : <button type="button" onClick={close} className="w-full rounded-xl bg-violet-600 px-4 py-3 text-sm font-semibold text-white">
+                  {copy.answerSheetDone}
+                </button>}
           </div>
         </div>
       </div>,
