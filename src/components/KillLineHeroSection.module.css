@@ -435,7 +435,9 @@
   .familyChip b { display: none; }
   .filterMode button { min-height: 24px; padding: 0 5px; font-size: 7px; }
   .viewSwitch button { min-height: 24px; padding: 0 7px; font-size: 8px; }
-  .cutOnly { display: none; }
+  /* .viewSwitch button 自带 display:inline-flex，特异性比单个 .cutOnly 高；
+     必须写成后代选择器，否则 6 个切面按钮在手机上仍然全部挤出来。 */
+  .viewSwitch .cutOnly { display: none; }
   .facePicker { display: inline-flex; align-items: center; gap: 3px; flex: none; }
   .collapse { width: 20px; height: 20px; }
   .dockDot { right: 16px; bottom: 12px; width: 36px; height: 36px; }
