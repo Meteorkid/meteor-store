@@ -10497,6 +10497,66 @@ export const directMovies: readonly DirectMovie[] = [
     "posterUrl": "/tv/rankings/douban-1361276.jpg",
     "year": 1963,
     "sourceOrigin": "https://play.modujx16.com"
+  },
+  {
+    "id": "rank-movie-37824195",
+    "title": {
+      "zh": "疯了！我女友是女性主义者",
+      "en": "疯了！我女友是女性主义者"
+    },
+    "posterUrl": "/tv/posters/rank-movie-37824195.jpg",
+    "year": 2026,
+    "sourceOrigin": "https://player.yzzy37-play.vip"
+  },
+  {
+    "id": "rank-movie-35524329",
+    "title": {
+      "zh": "戴高乐之战：淬炼时代",
+      "en": "戴高乐之战：淬炼时代"
+    },
+    "posterUrl": "/tv/posters/rank-movie-35524329.jpg",
+    "year": 2026,
+    "sourceOrigin": "https://cdn.vvvip-plays33.cc"
+  },
+  {
+    "id": "rank-movie-37667015",
+    "title": {
+      "zh": "什么意思夫妇",
+      "en": "什么意思夫妇"
+    },
+    "posterUrl": "/tv/posters/rank-movie-37667015.jpg",
+    "year": 2026,
+    "sourceOrigin": "https://cdn.yzzy30-play.com"
+  },
+  {
+    "id": "rank-movie-25977027",
+    "title": {
+      "zh": "小姐",
+      "en": "아가씨"
+    },
+    "posterUrl": "/tv/rankings/douban-25977027.jpg",
+    "year": 2016,
+    "sourceOrigin": "https://vip.ffzy-online1.com"
+  },
+  {
+    "id": "rank-movie-26580232",
+    "title": {
+      "zh": "看不见的客人",
+      "en": "Contratiempo"
+    },
+    "posterUrl": "/tv/rankings/douban-26580232.jpg",
+    "year": 2016,
+    "sourceOrigin": "https://v1.ppqrrs.com"
+  },
+  {
+    "id": "rank-movie-5300054",
+    "title": {
+      "zh": "波西米亚狂想曲",
+      "en": "Bohemian Rhapsody"
+    },
+    "posterUrl": "/tv/rankings/douban-5300054.jpg",
+    "year": 2018,
+    "sourceOrigin": "https://v1.ppqrrs.com"
   }
 ];
 

@@ -538343,16 +538343,40 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
     ],
     "episodes": [
       {
+        "number": 1,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 2,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
         "number": 6,
         "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
+        "number": 7,
+        "sourceOrigin": "https://play.modujx11.com"
       },
       {
         "number": 8,
         "sourceOrigin": "https://v2.ppqrrs.com"
       },
       {
+        "number": 9,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 10,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
         "number": 11,
         "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
+        "number": 12,
+        "sourceOrigin": "https://play.modujx11.com"
       },
       {
         "number": 14,
@@ -538361,6 +538385,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 15,
         "sourceOrigin": "https://v2.ppqrrs.com"
+      },
+      {
+        "number": 17,
+        "sourceOrigin": "https://play.modujx11.com"
       },
       {
         "number": 19,
@@ -545952,6 +545980,10 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       }
     ],
     "episodes": [
+      {
+        "number": 8,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
       {
         "number": 10,
         "sourceOrigin": "https://v2.ppqrrs.com"
@@ -563768,6 +563800,94 @@ export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [
       {
         "number": 24,
         "sourceOrigin": "https://v2.ppqrrs.com"
+      }
+    ]
+  },
+  {
+    "id": "tvsource-ee6236b40c9c3e0d",
+    "title": {
+      "zh": "千秋赋",
+      "en": "千秋赋"
+    },
+    "posterUrl": "/tv/posters/direct-tvsource-ee6236b40c9c3e0d-source.webp",
+    "year": 2025,
+    "tags": [
+      {
+        "zh": "来源目录",
+        "en": "Source catalog"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 15,
+        "sourceOrigin": "https://play.modujx11.com"
+      }
+    ]
+  },
+  {
+    "id": "tvsource-76944659ab5f0262",
+    "title": {
+      "zh": "焚心",
+      "en": "焚心"
+    },
+    "posterUrl": "/tv/posters/direct-tvsource-76944659ab5f0262-source.webp",
+    "year": 2025,
+    "tags": [
+      {
+        "zh": "来源目录",
+        "en": "Source catalog"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 16,
+        "sourceOrigin": "https://play.modujx11.com"
+      },
+      {
+        "number": 21,
+        "sourceOrigin": "https://play.modujx11.com"
+      }
+    ]
+  },
+  {
+    "id": "tvsource-802b82b4de0e0c18",
+    "title": {
+      "zh": "五仙诡事录",
+      "en": "五仙诡事录"
+    },
+    "posterUrl": "/tv/posters/direct-tvsource-802b82b4de0e0c18-source.webp",
+    "year": 2025,
+    "tags": [
+      {
+        "zh": "来源目录",
+        "en": "Source catalog"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 20,
+        "sourceOrigin": "https://play.modujx11.com"
+      }
+    ]
+  },
+  {
+    "id": "tvsource-a2b21b72ab294708",
+    "title": {
+      "zh": "他的秘密",
+      "en": "他的秘密"
+    },
+    "posterUrl": "/tv/posters/direct-tvsource-a2b21b72ab294708-source.webp",
+    "year": 2025,
+    "tags": [
+      {
+        "zh": "来源目录",
+        "en": "Source catalog"
+      }
+    ],
+    "episodes": [
+      {
+        "number": 1,
+        "sourceOrigin": "https://cdn.ryplay11.com"
       }
     ]
   }
