@@ -666,6 +666,16 @@ export const mastersSeeds: MastersRoundInput[] = [
     officialUrl: 'https://www.uwa.edu.au/study/how-to-apply/international-applicants',
     sourceNote: 'UWA 官方 International Applicants 页：2027 Semester 2 国际生截止 2027-06-07；页面只给日期，未补时刻或时区。项目页确认 Master of Data Science 有 Semester 1/2 两个入学季。',
   }, '2026-12-10'),
+  seed('uwa-mphil-cs-2027-rolling', 'australia', {
+    ...base, university: 'The University of Western Australia', programme: 'MPhil in Computer Science',
+    subject: '计算机科学', studyMode: '全日制 2 年', studyType: 'research', intakeLabel: '2027 全年可入学',
+    applicantGroup: '已具备研究准备、联系到 UWA 导师的 MPhil 申请者，含国际申请者', roundName: '全年滚动申请',
+    openingState: 'open', openingNote: 'UWA 官方 HDR 资料写明 MPhil 全年可入学；需先确定导师与研究计划，具体提交时间由 Graduate Research School 确认。',
+    deadlineStatus: 'unannounced', deadlineOn: null, deadlineText: '无统一截止日；全年可入学，需先联系导师并获 GRS 确认',
+    rolling: true, mayCloseEarly: false,
+    officialUrl: 'https://www.uwa.edu.au/study/courses/master-of-philosophy',
+    sourceNote: 'UWA 官方 Master of Philosophy 页与 2027 国际 HDR 资料：MPhil 全年可入学、全日制 2 年、研究型；入学需足够研究准备、WAM 与研究成分至少 65、导师与资源接收。官网未给统一申请截止日，未补造日期。',
+  }, '2026-12-12'),
   seed('anu-mcomp-advanced-2027-semester-1', 'australia', {
     ...base, university: 'The Australian National University', programme: 'Master of Computing (Advanced)',
     subject: '计算机科学', studyMode: '全日制 2 年', intakeLabel: '2027 Semester 1（2027 年 2 月开学）',
