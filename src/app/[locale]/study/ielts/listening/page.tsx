@@ -52,10 +52,10 @@ export default async function ListeningLibraryPage({ params, searchParams }: {
   const wrongByLesson = new Map((overview?.wrongBook ?? []).map(entry => [entry.lessonSlug, entry] as const));
   const bestFull = Math.max(0, ...(overview?.wrongBook ?? []).map(entry => entry.bestFullScore ?? 0));
 
-  const boundaryClass = 'inline-flex min-h-10 items-center rounded-xl border border-white/10 px-4 text-sm font-semibold text-white/35';
-  const buttonClass = 'inline-flex min-h-10 items-center rounded-xl border border-white/10 px-4 text-sm font-semibold text-white/85 transition-colors hover:bg-white/10';
-  const numberClass = 'inline-flex min-h-10 items-center justify-center rounded-xl border border-white/10 px-3 text-sm font-semibold text-white/70 transition-colors hover:bg-white/10';
-  const currentClass = 'inline-flex min-h-10 items-center justify-center rounded-xl border border-violet-300/40 bg-violet-400/15 px-3 text-sm font-semibold text-white';
+  const boundaryClass = 'inline-flex min-h-11 items-center rounded-xl border border-white/10 px-4 text-sm font-semibold text-white/35';
+  const buttonClass = 'inline-flex min-h-11 items-center rounded-xl border border-white/10 px-4 text-sm font-semibold text-white/85 transition-colors hover:bg-white/10';
+  const numberClass = 'inline-flex min-h-11 items-center justify-center rounded-xl border border-white/10 px-3 text-sm font-semibold text-white/70 transition-colors hover:bg-white/10';
+  const currentClass = 'inline-flex min-h-11 items-center justify-center rounded-xl border border-violet-300/40 bg-violet-400/15 px-3 text-sm font-semibold text-white';
 
   return <div className="mx-auto max-w-6xl">
     <header className="border-b border-white/10 pb-5">
@@ -74,13 +74,16 @@ export default async function ListeningLibraryPage({ params, searchParams }: {
       </details>
       <p className="mt-2 hidden max-w-3xl t-body text-white/60 sm:block">{copy.description}</p>
       <p className="mt-2 hidden t-footnote text-white/45 sm:block">{copy.disclaimer}</p>
-      <div className="mt-4 flex flex-wrap items-center gap-2 sm:mt-5">
-        <span className="rounded-full border border-white/12 bg-white/5 px-3 py-1 text-xs text-white/70">{copy.testsCount(tests.length)}</span>
-        <span className="rounded-full border border-white/12 bg-white/5 px-3 py-1 text-xs text-white/70">{copy.partsCount(lessons.length)}</span>
-        <span className="rounded-full border border-white/12 bg-white/5 px-3 py-1 text-xs text-white/70">{copy.questionsCount(totalQuestions)}</span>
-        {bestFull > 0 && <span className="rounded-full border border-emerald-300/30 bg-emerald-400/10 px-3 py-1 text-xs text-emerald-100">{copy.best} {bestFull}/10</span>}
-        <Link href="/study/ielts/listening/records" className="ml-auto inline-flex min-h-10 items-center rounded-xl border border-white/20 px-4 text-sm text-white/85 transition-colors hover:bg-white/10">
-          {copy.recordsLabel}
+      <div className="mt-4 flex items-center gap-2 sm:mt-5">
+        <div className="-mx-1 flex min-w-0 flex-1 items-center gap-2 overflow-x-auto px-1 py-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <span className="shrink-0 rounded-full border border-white/12 bg-white/5 px-3 py-1 text-xs text-white/70">{copy.testsCount(tests.length)}</span>
+          <span className="shrink-0 rounded-full border border-white/12 bg-white/5 px-3 py-1 text-xs text-white/70">{copy.partsCount(lessons.length)}</span>
+          <span className="shrink-0 rounded-full border border-white/12 bg-white/5 px-3 py-1 text-xs text-white/70">{copy.questionsCount(totalQuestions)}</span>
+          {bestFull > 0 && <span className="shrink-0 rounded-full border border-emerald-300/30 bg-emerald-400/10 px-3 py-1 text-xs text-emerald-100">{copy.best} {bestFull}/10</span>}
+        </div>
+        <Link href="/study/ielts/listening/records" className="inline-flex min-h-11 shrink-0 items-center rounded-xl border border-white/20 px-3 text-sm text-white/85 transition-colors hover:bg-white/10 sm:px-4">
+          <span className="sm:hidden">{copy.recordsShort}</span>
+          <span className="hidden sm:inline">{copy.recordsLabel}</span>
         </Link>
       </div>
     </header>
