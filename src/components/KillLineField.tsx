@@ -20,7 +20,8 @@ const KILL_SCORE = 50;
 const KILL_COST = 4;
 const PITCH_LIMIT = Math.PI / 2 - 0.02;
 // 不允许从地面下方仰视：地板翻到头顶时坐标系会变得难以辨认
-const PITCH_FLOOR = -0.12;
+// 允许转到正下方：底面预设与自由旋转都需要越过地平线
+const PITCH_FLOOR = -PITCH_LIMIT;
 const ZOOM_MIN = 0.7;
 const ZOOM_MAX = 2.2;
 // 松手惯性的衰减时间常数（ms）与缩放缓动时间常数
@@ -36,7 +37,7 @@ const MONO = 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
 type ViewMode = '3d' | '2d';
 
 /** 相机预设：free 为轴测全景，其余三个各自正对一个切面。 */
-export type KillLineView = 'free' | 'top' | 'front';
+export type KillLineView = 'free' | 'front' | 'back' | 'top' | 'bottom' | 'left' | 'right';
 
 export interface KillLineFieldHandle {
   setView: (view: KillLineView) => void;
@@ -44,9 +45,21 @@ export interface KillLineFieldHandle {
 
 const VIEW_ANGLES: Record<KillLineView, { yaw: number; pitch: number }> = {
   free: { yaw: -0.62, pitch: 0.38 },
-  top: { yaw: 0, pitch: Math.PI / 2 - 0.02 },
   front: { yaw: 0, pitch: 0.015 },
+  back: { yaw: Math.PI, pitch: 0.015 },
+  top: { yaw: 0, pitch: Math.PI / 2 - 0.02 },
+  bottom: { yaw: 0, pitch: -Math.PI / 2 + 0.02 },
+  left: { yaw: -Math.PI / 2, pitch: 0.015 },
+  right: { yaw: Math.PI / 2, pitch: 0.015 },
 };
+
+/** 每个相机面实际对应的正交切面。 */
+export function killLineViewPlane(view: KillLineView): 'xy' | 'xz' | 'yz' | 'free' {
+  if (view === 'front' || view === 'back') return 'xy';
+  if (view === 'top' || view === 'bottom') return 'xz';
+  if (view === 'left' || view === 'right') return 'yz';
+  return 'free';
+}
 
 interface ScreenPoint {
   x: number;
@@ -525,6 +538,9 @@ function drawLabels(
     selectedModelId: string | null;
     bounds?: { left: number; top: number; right: number; bottom: number };
     obstacles?: { x: number; y: number; r: number }[];
+    /** 视角转到点位几乎排成一条线时，把标签铺到空白侧，避免全挤在点位旁边。 */
+    denseAxis?: 'x' | 'y' | null;
+    denseSide?: 'left' | 'right';
   },
 ) {
   const { width, height, mobile, dimKey, selectedModelId } = options;
@@ -546,6 +562,73 @@ function drawLabels(
     const diff = priority(b) - priority(a);
     return diff !== 0 ? diff : a.screen.y - b.screen.y;
   });
+
+  const denseAxis = options.denseAxis ?? null;
+  if (denseAxis) {
+    const n = ordered.length;
+    const sorted = ordered.slice().sort((a, b) =>
+      denseAxis === 'x' ? a.screen.x - b.screen.x || a.screen.y - b.screen.y : a.screen.y - b.screen.y || a.screen.x - b.screen.x,
+    );
+    // 侧视时在左侧空白区排成三列图例，不再画 74 条横穿全图的引线；
+    // 只有选中/悬停的模型才拉一条亮线，保留“名字—点位”的对应关系。
+    const columns = denseAxis === 'y' ? (mobile ? 1 : 2) : mobile ? 3 : 8;
+    const rows = Math.ceil(n / columns);
+    const perRow = denseAxis === 'y' ? columns : 1;
+    const perCol = denseAxis === 'y' ? 1 : Math.ceil(n / columns);
+    const usableH = Math.max(1, bounds.bottom - bounds.top - boxHeight);
+    const rowStep = usableH / Math.max(1, rows - 1);
+    const colStep = denseAxis === 'y' ? (mobile ? 0 : 150) : Math.max(1, bounds.right - bounds.left) / Math.max(1, columns);
+    const side = options.denseSide ?? 'left';
+
+    const layout = sorted.map((item, index) => {
+      const text = item.model.name.replace('DeepSeek ', 'DS ');
+      const textWidth = ctx.measureText(text).width;
+      const row = denseAxis === 'y' ? Math.floor(index / perRow) : index % perCol;
+      const col = denseAxis === 'y' ? index % perRow : Math.floor(index / perCol);
+      // 图例贴向点位相反的一侧：点簇在右就把名字排左，点簇在左就排右。
+      const rawX = side === 'right'
+        ? bounds.right - (columns - 1 - col) * colStep - textWidth - 4
+        : bounds.left + col * colStep + 4;
+      const x = clamp(rawX, bounds.left, Math.max(bounds.left, bounds.right - textWidth));
+      const y = clamp(bounds.top + boxHeight + row * rowStep, bounds.top + boxHeight, bounds.bottom);
+      return { item, text, textWidth, x, y };
+    });
+
+    for (const { item, x, y, textWidth } of layout) {
+      const isSelected = item.model.id === selectedModelId;
+      const isHovered = dimKey ? dimKey.startsWith(`${item.model.id}:`) : false;
+      // 侧视栅格里默认不画引线，否则 74 条线会把整张图糊住；选中/悬停时才连。
+      if (denseAxis === 'y' && !isSelected && !isHovered) continue;
+      const dimmed = Boolean(dimKey && !isHovered && !isSelected);
+      if (dimmed) continue;
+      const color = KILLLINE_FAMILY_COLOR[item.model.family] ?? KILLLINE_FAMILY_COLOR.Other;
+      const tx = x + textWidth / 2;
+      const ty = y - boxHeight / 2 + 1;
+      if (Math.hypot(tx - item.screen.x, ty - item.screen.y) < 12) continue;
+      ctx.beginPath();
+      ctx.moveTo(item.screen.x, item.screen.y);
+      ctx.lineTo(tx < item.screen.x ? x + textWidth + 2 : x - 2, ty);
+      ctx.strokeStyle = hexToRgba(color, isSelected || isHovered ? 0.62 : denseAxis === 'y' ? 0.14 : 0.22);
+      ctx.lineWidth = isSelected || isHovered ? 1.1 : 0.55;
+      ctx.stroke();
+    }
+
+    for (const { item, text, x, y } of layout) {
+      const isSelected = item.model.id === selectedModelId;
+      const isHovered = dimKey ? dimKey.startsWith(`${item.model.id}:`) : false;
+      const dimmed = Boolean(dimKey && !isHovered && !isSelected);
+      const color = KILLLINE_FAMILY_COLOR[item.model.family] ?? KILLLINE_FAMILY_COLOR.Other;
+      ctx.globalAlpha = dimmed ? 0.15 : 1;
+      ctx.font = font;
+      ctx.lineWidth = mobile ? 2 : 2.2;
+      ctx.strokeStyle = 'rgba(4,8,9,0.88)';
+      ctx.strokeText(text, x, y);
+      ctx.fillStyle = isSelected ? '#eaffc4' : hexToRgba(color, item.model.era === 'legacy' ? 0.8 : 1);
+      ctx.fillText(text, x, y);
+    }
+    ctx.restore();
+    return;
+  }
 
   const obstacles = options.obstacles ?? [];
   const coversPoint = (rect: LabelRect) =>
@@ -612,13 +695,15 @@ function drawLabels(
     }
 
     if (!best) {
-      // 密集区沿纵向找空行，优先向上，避免 74 条标签压成同一排
+      // 密集区先沿锚点所在列上下找空行：点位在画面上半部时向下铺，在下半部时向上铺，
+      // 只试 8 行就交给全画布扫描，否则 40 行会把 74 条标签全锁在点位旁边的一条窄带里。
       const columnX = clampX(
         anchor.x < width * 0.5 ? anchor.x + gap + 2 : anchor.x - textWidth - gap - 2,
         textWidth,
       );
-      for (let step = 1; step <= 40 && !best; step += 1) {
-        for (const sign of [-1, 1]) {
+      const verticalSigns: number[] = anchor.y < height * 0.38 ? [1, -1] : [-1, 1];
+      for (let step = 1; step <= 8 && !best; step += 1) {
+        for (const sign of verticalSigns) {
           const y = clampY(anchor.y + sign * step * (boxHeight + 1));
           const rect: LabelRect = { x: columnX - 2, y: y - boxHeight + 2, width: textWidth + 4, height: boxHeight + 1 };
           if (!overlaps(rect)) {
@@ -627,14 +712,37 @@ function drawLabels(
           }
         }
       }
-      // 再换列，横向展开
-      for (let column = 1; column <= 5 && !best; column += 1) {
-        for (const sign of [-1, 1]) {
-          const x = clampX(anchor.x + sign * (textWidth + gap + column * 14), textWidth);
-          for (let step = 0; step <= 24 && !best; step += 1) {
-            const y = clampY(anchor.y + (step % 2 === 0 ? 1 : -1) * Math.ceil(step / 2) * (boxHeight + 1));
-            const rect: LabelRect = { x: x - 2, y: y - boxHeight + 2, width: textWidth + 4, height: boxHeight + 1 };
-            if (!overlaps(rect)) best = { x, y, rect };
+
+      // 仍然放不下就扫全画布：以锚点为中心，先近后远、先上后下、先空的一侧后挤的一侧。
+      // 之前只从锚点向左右扩 5 列（约 70px），旋转到侧视时整簇点挤在右侧，
+      // 标签全被推到最右边；这里允许横跨整个画布去找空位，再用引线连回点位。
+      if (!best) {
+        const rowStep = boxHeight + 1;
+        const colStep = mobile ? 34 : 46;
+        const maxRow = Math.max(1, Math.floor((bounds.bottom - bounds.top - boxHeight) / rowStep));
+        const maxCol = Math.max(1, Math.floor((bounds.right - bounds.left) / colStep));
+        const anchorRow = clamp(Math.round((anchor.y - bounds.top - boxHeight) / rowStep), 0, maxRow);
+        const anchorCol = clamp(Math.round((anchor.x - bounds.left) / colStep), 0, maxCol);
+        const colSigns: number[] = anchor.x > width * 0.55 ? [-1, 1] : [1, -1];
+        const rowSigns: number[] = anchor.y < height * 0.38 ? [1, -1] : [-1, 1];
+        for (let dr = 0; dr <= maxRow && !best; dr += 1) {
+          for (const rowSign of rowSigns) {
+            const row = anchorRow + rowSign * dr;
+            if (row < 0 || row > maxRow) continue;
+            const y = clampY(bounds.top + boxHeight + row * rowStep);
+            for (let dc = 0; dc <= maxCol && !best; dc += 1) {
+              for (const colSign of colSigns) {
+                const col = anchorCol + colSign * dc;
+                if (col < 0 || col > maxCol) continue;
+                const x = clampX(bounds.left + col * colStep, textWidth);
+                const rect: LabelRect = { x: x - 2, y: y - boxHeight + 2, width: textWidth + 4, height: boxHeight + 1 };
+                if (!overlaps(rect)) {
+                  best = { x, y, rect };
+                  break;
+                }
+              }
+            }
+            if (best) break;
           }
         }
       }
@@ -999,11 +1107,14 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
       : KILLLINE_MODELS;
     // XZ 是成本 × 档位：只保留有多档位轨迹的模型，否则 68 个单档位模型会全部堆在
     // MAX 行上挤成一条线。全量点位由 XY / 2D 承担，XZ 专门看同一模型的档位成本。
-    const cutTop = state.mode === '3d' && state.preset === 'top';
-    const models = cutTop ? familyModels.filter(model => model.points.length > 1) : familyModels;
+    // XZ（成本×档位）与 YZ（指数×档位）都是轨迹面，只保留多档位模型；
+    // 否则 68 个单档位模型会全堆在 MAX 一行，既看不出轨迹也看不清标签。
+    const plane = killLineViewPlane(state.preset);
+    const tracksOnly = state.mode === '3d' && (plane === 'xz' || plane === 'yz');
+    const models = tracksOnly ? familyModels.filter(model => model.points.length > 1) : familyModels;
     const points = state.families.length
-      ? FIELD_POINTS.filter(point => state.families.includes(point.model.family) && (!cutTop || point.model.points.length > 1))
-      : cutTop
+      ? FIELD_POINTS.filter(point => state.families.includes(point.model.family) && (!tracksOnly || point.model.points.length > 1))
+      : tracksOnly
         ? FIELD_POINTS.filter(point => point.model.points.length > 1)
         : FIELD_POINTS;
 
@@ -1120,8 +1231,10 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
       corner(item[0], 0, item[1]).x < corner(best[0], 0, best[1]).x ? item : best,
     );
 
-    const isFrontPreset = state.preset === 'front';
-    const isTopPreset = state.preset === 'top';
+    // 六个面归成三类正交平面；前/后同属 XY，顶/底同属 XZ，左/右同属 YZ。
+    const isFrontPreset = plane === 'xy' && state.preset !== 'free';
+    const isTopPreset = plane === 'xz' && state.preset !== 'free';
+    const isBottomPreset = state.preset === 'bottom';
     const xAxisZ = isFrontPreset ? 0 : isTopPreset ? 0 : zFrontIndex;
     const xAxisY = isTopPreset ? 1 : 0;
     const zAxisX = isTopPreset ? 0 : xFrontIndex;
@@ -1182,7 +1295,11 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
       line(xStart, xTip, AXIS_COLOR.x, 1.8);
       arrowHead(ctx, xEnd, xTip, AXIS_COLOR.x, mobile ? 6 : 7.5);
       // XZ 俯视时 X 轴位于顶边，刻度和轴标朝上外侧放；其余视角朝下/外侧放
-      const xDir = isTopPreset ? { x: 0, y: -1 } : isFrontPreset ? { x: 0, y: 1 } : outwardFromFloor(project(1, boxY[xAxisY], boxZ[xAxisZ]));
+      const xDir = isTopPreset
+        ? { x: 0, y: isBottomPreset ? 1 : -1 }
+        : isFrontPreset
+          ? { x: 0, y: 1 }
+          : outwardFromFloor(project(1, boxY[xAxisY], boxZ[xAxisZ]));
       ctx.save();
       ctx.font = tickFont;
       ctx.fillStyle = 'rgba(205,225,245,0.88)';
@@ -1336,14 +1453,18 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
         ctx.restore();
       }
 
-      surfaceTag(
-        'KILL SURFACE · INDEX 50',
-        surfaceVisible ? surface[0] : project(COST_MIN, KILL_SCORE, 0),
-        'rgba(255,138,131,0.88)',
-        7,
-        surfaceVisible ? -9 : -8,
-      );
-      if (state.preset !== 'top') {
+      // 顶/底视角里 INDEX=50 被压成一条边线，文字会必然压住轴刻度；保留线和面，
+      // 文字只在有纵深的视角显示，避免底面上“KILL SURFACE”和 X 轴徽标叠在一起。
+      if (!isTopPreset) {
+        surfaceTag(
+          'KILL SURFACE · INDEX 50',
+          surface[0],
+          'rgba(255,138,131,0.88)',
+          7,
+          -9,
+        );
+      }
+      if (!isTopPreset) {
         const wallMid = project(KILL_COST, (SCORE_MIN + SCORE_MAX) / 2, 0);
         ctx.save();
         ctx.translate(clamp(wallMid.x - 8, 10, width - 10), clamp(wallMid.y, 60, height - 60));
@@ -1497,6 +1618,24 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
       });
     }
 
+    // 点云在屏幕上被压成一窄列时（侧视/接近侧视），改用整列图例；
+    // 否则 74 个名字只能沿着点簇继续往一侧堆，正是用户截图里的“全挤在右边”。
+    const denseLayout = (() => {
+      const plotWidth = Math.max(1, safe.right - safe.left);
+      const plotHeight = Math.max(1, safe.bottom - safe.top);
+      const xs = projected.map(point => point.screen.x);
+      const ys = projected.map(point => point.screen.y);
+      const spanX = Math.max(...xs) - Math.min(...xs);
+      const spanY = Math.max(...ys) - Math.min(...ys);
+      const centerX = (safe.left + safe.right) / 2;
+      const avgX = xs.reduce((sum, value) => sum + value, 0) / Math.max(1, xs.length);
+      const side: 'left' | 'right' = avgX > centerX ? 'left' : 'right';
+      // 只有点云真的压成一条窄竖列时才改用整列图例；普通轴测视角仍让名字贴着点位，
+      // 否则会变成一张与点位脱节的名单，反而更难读。
+      const collapsed = spanX < plotWidth * 0.32;
+      return collapsed ? { axis: 'y' as const, side } : null;
+    })();
+
     // Labels：74 个模型全部标注；自由视角下锚点取最靠前的点，转动时自动换位，不会被后排点位遮住。
     drawLabels(
       ctx,
@@ -1530,11 +1669,17 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
         mobile,
         dimKey: hoverKey,
         selectedModelId: selectedModelId ?? null,
+        // 自由视角转到侧向时，点位会缩成右侧一条竖列；此时把 74 个名字排到
+        // 左侧空白区，避免继续往右堆。判定依据是“点过半落在右侧 32% 且纵向铺开”。
+        denseAxis: !mobile ? denseLayout?.axis ?? null : null,
+        denseSide: denseLayout?.side,
         bounds: {
           left: safe.left + 8,
-          top: safe.top + 4,
+          // 水平切面的 X 刻度在顶边，竖直切面的 X/Z 刻度在底边：留出轴标带，
+          // 避免模型名和刻度、斩杀面标签叠在一起。
+          top: safe.top + (isTopPreset ? 42 : 4),
           right: safe.right - 8,
-          bottom: safe.bottom - 8,
+          bottom: safe.bottom - (isTopPreset ? 82 : 120),
         },
         obstacles: [
           ...(mobile

@@ -53,7 +53,9 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
   const planeModelCount = families.length
     ? effortModels.filter(model => families.includes(model.family)).length
     : effortModels.length;
-  const shownModelCount = cut === 'top' && view === '3d' ? planeModelCount : visibleModelCount;
+  // XZ / YZ 是档位轨迹面，只画多档位模型；计数必须跟着变，不能写 74 却只画 6 条。
+  const tracksOnly = cut === 'top' || cut === 'bottom' || cut === 'left' || cut === 'right';
+  const shownModelCount = view === '3d' && tracksOnly ? planeModelCount : visibleModelCount;
 
   const chooseMode = (next: 'multi' | 'single') => {
     setFilterMode(next);
@@ -170,27 +172,83 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
           <button
             type="button"
             className={styles.cutOnly}
-            aria-label={english ? 'XY section: cost by index' : 'XY 切面：成本 × 指数'}
-            title={english ? 'Cost × index, effort collapsed' : '成本 × 指数（压低档位）'}
+            aria-label={english ? 'XY front face: cost by index, from the high-effort side' : 'XY 前面：成本 × 指数，从高挡位一侧看'}
+            title={english ? 'XY front · cost × index' : 'XY 前面 · 成本 × 指数'}
             aria-pressed={view === '3d' && cut === 'front'}
             onClick={() => applyCut('front')}
           >
-            <b>XY</b>
+            <b>{english ? 'F' : '前'}</b>
           </button>
           <button
             type="button"
             className={styles.cutOnly}
-            aria-label={english ? 'XZ section: cost by effort, multi-effort models only' : 'XZ 切面：成本 × 档位，仅多档位模型'}
-            title={english ? 'Cost × effort, only models with several effort tiers' : '成本 × 档位，只显示有多档位轨迹的模型'}
+            aria-label={english ? 'XY back face: cost by index, from the low-effort side' : 'XY 后面：成本 × 指数，从低挡位一侧看'}
+            title={english ? 'XY back · cost × index' : 'XY 后面 · 成本 × 指数'}
+            aria-pressed={view === '3d' && cut === 'back'}
+            onClick={() => applyCut('back')}
+          >
+            <b>{english ? 'B' : '后'}</b>
+          </button>
+          <button
+            type="button"
+            className={styles.cutOnly}
+            aria-label={english ? 'XZ top face: cost by effort, multi-effort tracks only' : 'XZ 顶面：成本 × 档位，仅多档位轨迹'}
+            title={english ? 'XZ top · cost × effort · multi-effort only' : 'XZ 顶面 · 成本 × 档位 · 仅多档位轨迹'}
             aria-pressed={view === '3d' && cut === 'top'}
             onClick={() => applyCut('top')}
           >
-            <b>XZ</b>
+            <b>{english ? 'T' : '顶'}</b>
+          </button>
+          <button
+            type="button"
+            className={styles.cutOnly}
+            aria-label={english ? 'XZ bottom face: cost by effort, multi-effort tracks only' : 'XZ 底面：成本 × 档位，仅多档位轨迹'}
+            title={english ? 'XZ bottom · cost × effort · multi-effort only' : 'XZ 底面 · 成本 × 档位 · 仅多档位轨迹'}
+            aria-pressed={view === '3d' && cut === 'bottom'}
+            onClick={() => applyCut('bottom')}
+          >
+            <b>{english ? 'D' : '底'}</b>
+          </button>
+          <button
+            type="button"
+            className={styles.cutOnly}
+            aria-label={english ? 'YZ left face: index by effort, multi-effort tracks only, from the low-cost side' : 'YZ 左面：指数 × 档位，仅多档位轨迹，从低成本一侧看'}
+            title={english ? 'YZ left · index × effort · multi-effort only' : 'YZ 左面 · 指数 × 档位 · 仅多档位轨迹'}
+            aria-pressed={view === '3d' && cut === 'left'}
+            onClick={() => applyCut('left')}
+          >
+            <b>{english ? 'L' : '左'}</b>
+          </button>
+          <button
+            type="button"
+            className={styles.cutOnly}
+            aria-label={english ? 'YZ right face: index by effort, multi-effort tracks only, from the high-cost side' : 'YZ 右面：指数 × 档位，仅多档位轨迹，从高成本一侧看'}
+            title={english ? 'YZ right · index × effort · multi-effort only' : 'YZ 右面 · 指数 × 档位 · 仅多档位轨迹'}
+            aria-pressed={view === '3d' && cut === 'right'}
+            onClick={() => applyCut('right')}
+          >
+            <b>{english ? 'R' : '右'}</b>
           </button>
           <button type="button" aria-label={english ? '2D scatter' : '二维散点'} aria-pressed={view === '2d'} onClick={() => setView('2d')}>
             <b>2D</b>
           </button>
         </div>
+        <label className={styles.facePicker}>
+          <span>{english ? 'FACE' : '面'}</span>
+          <select
+            aria-label={english ? 'Choose a face' : '选择切面'}
+            value={cut}
+            onChange={event => applyCut(event.target.value as KillLineView)}
+          >
+            <option value="free">{english ? '3D' : '三维'}</option>
+            <option value="front">{english ? 'FRONT' : '前'}</option>
+            <option value="back">{english ? 'BACK' : '后'}</option>
+            <option value="top">{english ? 'TOP' : '顶'}</option>
+            <option value="bottom">{english ? 'BOTTOM' : '底'}</option>
+            <option value="left">{english ? 'LEFT' : '左'}</option>
+            <option value="right">{english ? 'RIGHT' : '右'}</option>
+          </select>
+        </label>
         <button
           type="button"
           className={`${styles.planeToggle} ${styles.cutOnly}`}
