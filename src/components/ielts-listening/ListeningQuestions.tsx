@@ -111,10 +111,9 @@ export default function ListeningQuestions({ lesson, answers, onChange, scope, g
           width: `${Math.min(22, Math.max(7, value.length + 2))}ch`,
           height: 26,
           minHeight: 26,
-          paddingBottom: 6,
           backgroundImage: `linear-gradient(to top, ${inlineLine} 0 2px, transparent 2px)`,
           backgroundRepeat: 'no-repeat',
-          backgroundPosition: '0 100%',
+          backgroundPosition: '0 calc(100% - 6px)',
         }}
         className="mx-0.5 inline-block max-w-full rounded-none border-0 bg-transparent px-1 align-baseline text-[15px] leading-6 text-white outline-none transition-colors focus:bg-white/[0.04]"
       />
