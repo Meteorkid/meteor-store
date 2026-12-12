@@ -73,9 +73,9 @@ export const expandedAdmissionsProgrammes: AdmissionsProgramme[] = [
       minimumGpa: null,
       gpaScale: null,
       english: [
-        { test: 'ielts', minimum: 6, note: '总分 6.0；达到 6.0 须通过学院英语面试，较高分可豁免' },
-        { test: 'toefl', minimum: 79, note: '2026-01-21 前考试；新分制 4（须面试）' },
-        { test: 'toefl', minimum: 4, note: '2026-01-21 起考试；须通过学院英语面试' },
+        { test: 'ielts', minimum: 6.5, note: '大学中央 P53 项目页写 6.5；CS 系招生页写 6.0（需学院英语面试），按 6.5 准备更稳' },
+        { test: 'toefl', minimum: 79, note: '2026-01-21 前考试；中央页与 CS 系页均列 79' },
+        { test: 'toefl', minimum: 4, note: '2026-01-21 起考试；CS 系页要求面试，中央页仍列 79，建议按 79 准备' },
       ],
       requiredBackground: [
         '计算机科学、信息技术、计算机工程、信息系统等计算学科本科',
@@ -87,6 +87,7 @@ export const expandedAdmissionsProgrammes: AdmissionsProgramme[] = [
       portfolio: '',
       other: [
         '2027 入学项目页尚未更新：P53 当前仍标 Year of Entry 2026；以下要求核对自 2026 入学页，2027 门槛以官网更新为准',
+        '英语门槛两页不一致：大学中央 P53 项目页写 IELTS 6.5 / TOEFL 79，CS 系招生页写 IELTS 6.0（需学院英语面试）；建议按 6.5 准备，并在申请前向学院确认',
         '大学英语六级 450 分可作为英语能力证明（项目页明确接受）',
         '不接受 Duolingo、GMAT、GRE、IELTS Indicator、TOEFL iBT Home Edition 等替代',
         '英语成绩两年内有效；以 CityUHK 研究生院最终审核为准',
@@ -94,11 +95,11 @@ export const expandedAdmissionsProgrammes: AdmissionsProgramme[] = [
       manualHardRequirements: [
         '认可大学计算机科学、信息技术、计算机工程、信息系统等计算学科本科；或同等学历',
         '电子工程、应用数学、制造工程、定量分析等相关学科本科，并具备适用 IT 工作经验',
-        'IELTS 6.0、TOEFL 79（2026-01-21 前）/ 4（之后），或中国内地 CET-6 450',
-        'IELTS 6.0 或 TOEFL 4 须通过学院英语面试；TOEFL 报告显示 79 或以上可豁免',
+        'IELTS 6.5（中央项目页；CS 系页 6.0 + 面试）、TOEFL 79（2026-01-21 前）/ 4（之后），或中国内地 CET-6 450',
+        '按大学中央 P53 项目页的 IELTS 6.5 准备；CS 系页的 6.0 需通过学院英语面试，存在冲突',
       ],
       sourceUrl: 'https://www.cs.cityu.edu.hk/academic-programmes/msc-computer-science/admissions',
-      sourceNote: '2026-12-12 复核 CityUHK MSc Computer Science：P53 招生页当前仍标 Year of Entry 2026，2027 页面尚未更新；学历、英语与面试条件核对自 2026 入学页，已在页面注明年份差异，未把 2026 截止日期套到 2027。',
+      sourceNote: '2026-12-12 复核 CityUHK MSc Computer Science：P53 招生页当前仍标 Year of Entry 2026，2027 页面尚未更新；学历与面试条件核对自 CS 系招生页（IELTS 6.0 + 面试），大学中央 P53 项目页写 IELTS 6.5 / TOEFL 79，两页存在冲突，已在要求中并列提示；未把 2026 截止日期套到 2027。',
       verifiedOn: '2026-12-11',
       isDemo: false,
     },
@@ -356,7 +357,7 @@ export const expandedAdmissionsProgrammes: AdmissionsProgramme[] = [
     studyType: 'taught',
     studyMode: '全日制 2 年；兼读制 4 年',
     durationMonths: 24,
-    tuitionText: '',
+    tuitionText: '2027 国际生 A$68,480/年；2 年指示总费 A$143,808',
     currency: 'AUD',
     requirements: {
       minimumGpa: 75,
@@ -377,6 +378,7 @@ export const expandedAdmissionsProgrammes: AdmissionsProgramme[] = [
       other: [
         '加权平均分 WAM 75%（墨尔本大学标准）或同等；其他院校按学校换算',
         '项目含研究训练成分；研究方向需有导师接收与项目容量',
+        '2027 国际生学费 A$68,480/年；标准 2 年（200 学分）指示总费 A$143,808',
       ],
       manualHardRequirements: [
         '计算机科学或同等相关学科的 AQF7 本科学位',
@@ -385,13 +387,13 @@ export const expandedAdmissionsProgrammes: AdmissionsProgramme[] = [
         '英语 Level 1：IELTS 6.5（单项 6.0）、TOEFL 81（写作 19、口语 19、阅读 16、听力 16）或 PTE 64（单项 60）',
       ],
       sourceUrl: 'https://handbook.unimelb.edu.au/2027/courses/mc-cs/entry-participation-requirements',
-      sourceNote: '2026-12-11 核对 Melbourne 2027 Handbook Master of Computer Science 与 Graduate English Level 1：学历、WAM、数学先修与英语分数逐条对应。',
+      sourceNote: '2026-12-12 复核 Melbourne 2027 Handbook Master of Computer Science 与 2027 International Fee Tables：学历、WAM、数学先修与英语分数逐条对应；2027 国际生学费 A$68,480/EFTSL，标准 2.0 EFTSL 指示总费 A$143,808。',
       verifiedOn: '2026-12-11',
       isDemo: false,
     },
     officialUrl: 'https://handbook.unimelb.edu.au/2027/courses/mc-cs/entry-participation-requirements',
-    sourceNote: '项目级要求与 2027 学制来自 Melbourne 2027 Handbook（全日制 24 个月、兼读制 48 个月）；英语分数为 Level 1 标准。',
-    verifiedOn: '2026-12-11',
+    sourceNote: '项目级要求与 2027 学制来自 Melbourne 2027 Handbook（全日制 24 个月、兼读制 48 个月）；2027/28 国际生学费来自 Melbourne 2027 International Fee Tables；英语分数为 Level 1 标准。',
+    verifiedOn: '2026-12-12',
     isDemo: false,
   },
   {
