@@ -1016,6 +1016,17 @@ export const mastersSeeds: MastersRoundInput[] = [
     officialUrl: 'https://www.ntu.edu.sg/admissions/graduate/radmissionguide',
     sourceNote: 'NTU 研究型课程招生指南：8 月入学申请 10 月 1 日至次年 1 月 31 日；CCDS 官方项目页确认 Master of Engineering (by Research)。该指南为校级研究型课程通用窗口，SCSE 项目页未另列不同日期；未套用到指南明确列出的例外学院。官方只给日期，未补时刻时区。',
   }, '2026-12-10'),
+  seed('sit-meng-2027-rolling', 'singapore', {
+    ...base, university: '新加坡理工大学', programme: 'Master of Engineering (Computer Science and Information Systems)',
+    subject: '计算机科学与信息系统', studyMode: '研究型 2 年（最长 4 年）；兼读制', studyType: 'research', intakeLabel: '2027 年 1/5/9 月入学',
+    applicantGroup: '已与企业确定研究项目、准备签署 RCA 的研究型硕士申请者，含国际申请者',
+    roundName: '滚动申请（每年 1/5/9 月入学）',
+    openingState: 'open', openingNote: 'SIT 研究型硕士每年 9 月、1 月、5 月三次入学；官方写申请窗口约为入学前 4 个月，申请前须先与企业导师及 SIT 教师确定项目并签署 Research Collaboration Agreement。',
+    deadlineStatus: 'unannounced', deadlineOn: null, deadlineText: '无统一截止日；按 1/5/9 月入学，建议入学前约 4 个月提交，需先签 RCA',
+    rolling: true, mayCloseEarly: false,
+    officialUrl: 'https://www.singaporetech.edu.sg/postgraduate/master-engineering',
+    sourceNote: 'SIT Master of Engineering 官方页：每年 9 月、1 月、5 月三个入学季；研究型申请须先与 SIT 教师及企业导师确定项目、签署 Research Collaboration Agreement，再经申请门户提交。SIT 研究生招生页列研究型三次入学；官方 SAF 资助页对 MEng 写申请窗口为入学前 4 个月。官方未给统一固定截止日，未补造具体日期。',
+  }, '2026-12-12'),
   seed('cityu-mscbis-mis-2027-main', 'hong-kong', {
     ...base, university: '香港城市大学', programme: 'MSc in Business Information Systems (Management of Intelligent Systems Stream)',
     subject: '商务信息系统', studyMode: '全日制 1 年；兼读 2 年', intakeLabel: '2027/28 秋季（2027 年 9 月）',

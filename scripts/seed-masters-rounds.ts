@@ -120,6 +120,7 @@ const NEW_SEED_IDS = new Set([
   'ntu-mcaai-2027-august',
   'ntu-msc-ds-2027-august',
   'ntu-meng-research-2027-august',
+  'sit-meng-2027-rolling',
 ]);
 
 async function main() {
