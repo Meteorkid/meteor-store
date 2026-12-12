@@ -1,4 +1,6 @@
 .tv {
+  /* 10-foot UI：左右至少留出约 4.4vw 的安全边，播放器控制条另按 5% 底部安全区处理。 */
+  --tv-safe-x: clamp(24px, 4.4vw, 84px);
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", system-ui, "Helvetica Neue", sans-serif;
   position: relative;
   min-height: 100vh;
@@ -22,10 +24,10 @@
   top: 0;
   z-index: 6;
   display: flex;
-  min-height: 88px;
+  min-height: 96px;
   align-items: center;
   gap: clamp(16px, 2.4vw, 40px);
-  padding: 0 clamp(20px, 4vw, 72px);
+  padding: 0 var(--tv-safe-x, 84px);
   background: linear-gradient(180deg, rgb(0 0 0 / .94) 0%, rgb(0 0 0 / .72) 62%, rgb(0 0 0 / 0) 100%);
   -webkit-backdrop-filter: blur(22px) saturate(1.4);
   backdrop-filter: blur(22px) saturate(1.4);
@@ -59,7 +61,7 @@
 
 .brandName {
   color: rgb(255 255 255 / .94);
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 650;
   letter-spacing: -.02em;
 }
@@ -69,9 +71,9 @@
   min-width: 0;
   align-items: center;
   margin-inline: auto;
-  gap: 3px;
+  gap: 4px;
   overflow-x: auto;
-  padding: 5px;
+  padding: 6px;
   border-radius: 999px;
   background:
     linear-gradient(180deg, rgb(255 255 255 / .11), rgb(255 255 255 / .045));
@@ -89,14 +91,14 @@
 }
 
 .tab {
-  min-height: 40px;
+  min-height: 48px;
   flex-shrink: 0;
   border: 0;
   border-radius: 999px;
-  padding: 0 18px;
+  padding: 0 20px;
   background: transparent;
-  color: rgb(255 255 255 / .58);
-  font-size: 16px;
+  color: rgb(255 255 255 / .62);
+  font-size: 18px;
   font-weight: 550;
   letter-spacing: -.01em;
   white-space: nowrap;
@@ -125,19 +127,19 @@
 
 .topbarMeta {
   display: inline-flex;
-  min-height: 40px;
+  min-height: 44px;
   flex-shrink: 0;
   align-items: center;
   border-radius: 999px;
-  padding: 0 18px;
+  padding: 0 20px;
   background:
     linear-gradient(180deg, rgb(255 255 255 / .12), rgb(255 255 255 / .045));
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / .18),
     inset 0 0 0 1px rgb(255 255 255 / .08),
     0 10px 26px rgb(0 0 0 / .28);
-  color: rgb(255 255 255 / .86);
-  font-size: 16px;
+  color: rgb(255 255 255 / .9);
+  font-size: 17px;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
   letter-spacing: .015em;
@@ -172,16 +174,13 @@
     radial-gradient(ellipse at 50% -10%, rgb(0 0 0 / .1) 0%, rgb(0 0 0 / .62) 55%, #000 100%);
 }
 
-/* 电视上不出现任何滚动条：焦点移动时它会闪一下，非常出戏。 */
-:global(html),
-:global(body),
+/* 电视上不出现任何滚动条：焦点移动时它会闪一下，非常出戏。
+   CSS Modules 的 pure 选择器不允许只含 :global(...)，所以作用域只落在 .tv 内。 */
 .tv,
 .tv * {
   scrollbar-width: none;
 }
 
-:global(html)::-webkit-scrollbar,
-:global(body)::-webkit-scrollbar,
 .tv::-webkit-scrollbar,
 .tv *::-webkit-scrollbar {
   width: 0;
@@ -318,7 +317,7 @@
   min-height: inherit;
   align-items: flex-end;
   margin: 0 auto;
-  padding: 0 clamp(20px, 4vw, 72px);
+  padding: 0 var(--tv-safe-x, 84px);
 }
 
 .heroContent {
@@ -350,8 +349,8 @@
 
 .heroKicker {
   margin: 0;
-  color: rgb(255 255 255 / .64);
-  font-size: 12px;
+  color: rgb(255 255 255 / .7);
+  font-size: 13px;
   text-shadow: 0 1px 10px rgb(0 0 0 / .8);
   font-weight: 650;
   letter-spacing: .2em;
@@ -370,8 +369,8 @@
 
 .heroMetaSolid {
   margin: 20px 0 0;
-  color: rgb(255 255 255 / .76);
-  font-size: 15px;
+  color: rgb(255 255 255 / .82);
+  font-size: 17px;
   font-variant-numeric: tabular-nums;
   letter-spacing: .01em;
   text-shadow: 0 1px 10px rgb(0 0 0 / .8);
@@ -382,9 +381,9 @@
   max-width: 640px;
   margin: 16px 0 0;
   overflow: hidden;
-  color: rgb(255 255 255 / .84);
-  font-size: 17px;
-  line-height: 1.7;
+  color: rgb(255 255 255 / .86);
+  font-size: 18px;
+  line-height: 1.72;
   text-shadow: 0 1px 12px rgb(0 0 0 / .75);
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
@@ -400,8 +399,8 @@
 .heroPager {
   position: absolute;
   z-index: 4;
-  right: clamp(20px, 4vw, 72px);
-  bottom: clamp(18px, 2.8vh, 30px);
+  right: var(--tv-safe-x, 84px);
+  bottom: clamp(22px, 3vh, 34px);
   display: flex;
   align-items: center;
   gap: 2px;
@@ -435,8 +434,8 @@
 
 .heroSideKicker {
   margin: 0;
-  color: rgb(255 255 255 / .38);
-  font-size: 10px;
+  color: rgb(255 255 255 / .48);
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: .18em;
   text-transform: uppercase;
@@ -445,7 +444,7 @@
 .heroSideTitle {
   margin: 7px 0 0;
   color: #fff;
-  font-size: clamp(18px, 1.55vw, 24px);
+  font-size: clamp(20px, 1.55vw, 26px);
   font-weight: 650;
   line-height: 1.2;
   letter-spacing: -.03em;
@@ -501,7 +500,7 @@
 .heroSideText strong {
   display: -webkit-box;
   overflow: hidden;
-  font-size: clamp(13px, 1vw, 16px);
+  font-size: clamp(14px, 1vw, 18px);
   font-weight: 650;
   line-height: 1.25;
   letter-spacing: -.02em;
@@ -511,8 +510,8 @@
 
 .heroSideText span {
   overflow: hidden;
-  color: rgb(255 255 255 / .52);
-  font-size: clamp(9px, .7vw, 11px);
+  color: rgb(255 255 255 / .62);
+  font-size: clamp(10px, .7vw, 13px);
   font-variant-numeric: tabular-nums;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -662,14 +661,14 @@
 .primaryButton,
 .secondaryButton {
   display: inline-flex;
-  min-height: 56px;
+  min-height: 60px;
   align-items: center;
   justify-content: center;
   gap: 10px;
   border: 0;
   border-radius: 999px;
-  padding: 0 30px;
-  font-size: 17px;
+  padding: 0 32px;
+  font-size: 18px;
   font-weight: 600;
   letter-spacing: -.01em;
   line-height: 1;
@@ -710,7 +709,7 @@
   width: 100%;
   max-width: 1760px;
   margin: 0 auto;
-  padding: 0 clamp(20px, 4vw, 72px) clamp(60px, 8vh, 110px);
+  padding: 0 var(--tv-safe-x, 84px) clamp(60px, 8vh, 110px);
 }
 
 .controls {
@@ -773,8 +772,8 @@
 .searchCount {
   margin-left: auto;
   flex-shrink: 0;
-  color: rgb(255 255 255 / .46);
-  font-size: 13px;
+  color: rgb(255 255 255 / .56);
+  font-size: 14px;
   letter-spacing: .01em;
 }
 
@@ -903,8 +902,8 @@
 
 .sectionEyebrow {
   margin: 0 0 6px;
-  color: rgb(255 255 255 / .45);
-  font-size: 11px;
+  color: rgb(255 255 255 / .52);
+  font-size: 12px;
   font-weight: 650;
   letter-spacing: .18em;
   text-transform: uppercase;
@@ -912,7 +911,7 @@
 
 .sectionTitle {
   margin: 0;
-  font-size: clamp(28px, 2.4vw, 40px);
+  font-size: clamp(30px, 2.5vw, 44px);
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -.03em;
@@ -921,20 +920,20 @@
 .sectionBlurb {
   max-width: 640px;
   margin: 8px 0 0;
-  color: rgb(255 255 255 / .48);
-  font-size: 14px;
+  color: rgb(255 255 255 / .56);
+  font-size: 15px;
   line-height: 1.6;
 }
 
 .ghostButton {
   flex-shrink: 0;
-  min-height: 40px;
+  min-height: 48px;
   border: 0;
   border-radius: 999px;
-  padding: 0 16px;
+  padding: 0 20px;
   background: rgb(255 255 255 / .08);
-  color: rgb(255 255 255 / .62);
-  font-size: 13px;
+  color: rgb(255 255 255 / .7);
+  font-size: 15px;
   transition: background-color 160ms ease, color 160ms ease;
 }
 
@@ -951,20 +950,19 @@
 .rail {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(180px, 214px);
-  gap: 20px;
+  grid-auto-columns: minmax(190px, 224px);
+  gap: 22px;
   margin-inline: -10px;
   overflow-x: auto;
   /* 上下留白给焦点放大，不然第一排会被裁掉一圈。 */
   padding: 14px 10px 30px;
-  scroll-padding-inline: 72px;
+  scroll-padding-inline: var(--tv-safe-x, 84px);
   scrollbar-width: none;
-  scroll-padding-inline: 10px;
   scroll-snap-type: x proximity;
 }
 
 .railWide {
-  grid-auto-columns: minmax(300px, 380px);
+  grid-auto-columns: minmax(280px, 340px);
 }
 
 .railWide::-webkit-scrollbar {
@@ -992,12 +990,16 @@
 
 .card:focus-visible {
   outline: none;
-  transform: scale(1.07);
+  /* 电视上白海报很容易吃掉纯白描边，所以用“白环 + 黑外环”的双层焦点。 */
+  transform: scale(1.055);
   z-index: 3;
 }
 
 .card:focus-visible .posterWrap {
-  box-shadow: 0 0 0 3px rgb(255 255 255 / .96), 0 34px 70px rgb(0 0 0 / .72);
+  box-shadow:
+    0 0 0 3px rgb(255 255 255 / .98),
+    0 0 0 8px rgb(0 0 0 / .58),
+    0 34px 70px rgb(0 0 0 / .72);
 }
 
 /* tvOS 的焦点高光：一道斜向镜头光扫过海报，再留一点顶部反射。 */
@@ -1095,14 +1097,14 @@
   top: 50%;
   left: 50%;
   display: grid;
-  width: 46px;
-  height: 46px;
+  width: 52px;
+  height: 52px;
   place-items: center;
   border: 0;
   border-radius: 50%;
-  background: rgb(255 255 255 / .22);
+  background: rgb(255 255 255 / .24);
   color: #fff;
-  font-size: 15px;
+  font-size: 17px;
   opacity: 0;
   transform: translate(-50%, -50%) scale(.86);
   -webkit-backdrop-filter: blur(16px) saturate(1.6);
@@ -1156,8 +1158,8 @@
 .cardText strong {
   display: block;
   overflow: hidden;
-  color: rgb(255 255 255 / .88);
-  font-size: 15px;
+  color: rgb(255 255 255 / .92);
+  font-size: 17px;
   font-weight: 600;
   line-height: 1.4;
   letter-spacing: -.01em;
@@ -1171,15 +1173,15 @@
   display: block;
   overflow: hidden;
   margin-top: 4px;
-  color: rgb(255 255 255 / .48);
-  font-size: 12px;
+  color: rgb(255 255 255 / .58);
+  font-size: 14px;
   letter-spacing: .01em;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .cardTags {
-  color: rgb(255 255 255 / .54);
+  color: rgb(255 255 255 / .62);
 }
 
 .continueItem {
@@ -1190,8 +1192,8 @@
 
 .continueTime {
   padding-left: 2px;
-  color: rgb(255 255 255 / .46);
-  font-size: 13px;
+  color: rgb(255 255 255 / .58);
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1638,7 +1640,7 @@
 
 .playerHint {
   position: absolute;
-  bottom: clamp(112px, 18vh, 170px);
+  bottom: clamp(140px, 19vh, 190px);
   left: 50%;
   z-index: 5;
   max-width: min(520px, 82%);
@@ -1649,8 +1651,8 @@
   background: rgb(16 16 19 / .7);
   -webkit-backdrop-filter: blur(20px) saturate(1.5);
   backdrop-filter: blur(20px) saturate(1.5);
-  color: rgb(255 255 255 / .9);
-  font-size: 12px;
+  color: rgb(255 255 255 / .92);
+  font-size: 14px;
   text-align: center;
   pointer-events: none;
 }
@@ -1665,7 +1667,7 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 20px;
-  padding: 24px 32px 60px;
+  padding: clamp(24px, 3.5vh, 44px) var(--tv-safe-x, 84px) 64px;
   background: linear-gradient(180deg, rgb(0 0 0 / .72), transparent);
   pointer-events: none;
 }
@@ -1695,7 +1697,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 10px clamp(14px, 1.2vw, 18px) clamp(10px, 1.2vw, 16px);
+  padding: clamp(24px, 4vh, 48px) var(--tv-safe-x, 84px) clamp(40px, 6vh, 64px);
   background: transparent;
   opacity: 0;
   pointer-events: none;
@@ -1763,7 +1765,7 @@
   height: 100%;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 0 clamp(44px, 5.5vw, 106px) clamp(52px, 9vh, 108px);
+  padding: 0 var(--tv-safe-x, 84px) clamp(52px, 9vh, 108px);
 }
 
 .upNextKicker {
@@ -1861,14 +1863,14 @@
 
 .playerClose {
   display: inline-flex;
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
   border: 0;
   border-radius: 50%;
-  background: rgb(255 255 255 / .12);
+  background: rgb(255 255 255 / .14);
   color: #fff;
   pointer-events: auto;
   -webkit-backdrop-filter: blur(14px);
@@ -1876,8 +1878,8 @@
 }
 
 .playerClose svg {
-  width: 17px;
-  height: 17px;
+  width: 20px;
+  height: 20px;
 }
 
 .playerClose:focus-visible {
@@ -1889,7 +1891,7 @@
 .playerChromeTop strong {
   display: block;
   overflow: hidden;
-  font-size: clamp(16px, 1.25vw, 20px);
+  font-size: clamp(20px, 1.35vw, 24px);
   font-weight: 600;
   line-height: 1.15;
   letter-spacing: -.015em;
@@ -1900,8 +1902,8 @@
 .playerChromeTop span {
   display: block;
   margin-top: 3px;
-  color: rgb(255 255 255 / .55);
-  font-size: 11px;
+  color: rgb(255 255 255 / .62);
+  font-size: 13px;
 }
 
 .playerPauseGlyph {
@@ -2000,8 +2002,8 @@
 
 .playerToggle {
   display: inline-flex;
-  width: 40px;
-  height: 40px;
+  width: 48px;
+  height: 48px;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
@@ -2013,8 +2015,8 @@
 }
 
 .playerToggle svg {
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
 }
 
 .playerToggle:focus-visible {
@@ -2024,8 +2026,8 @@
 
 .playerClock {
   flex-shrink: 0;
-  color: rgb(255 255 255 / .9);
-  font-size: 14px;
+  color: rgb(255 255 255 / .92);
+  font-size: 16px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -2415,19 +2417,21 @@
   }
 
   .railWide {
-    grid-auto-columns: minmax(360px, 460px);
+    /* 1080p 一屏完整露出 5 张 16:9 卡，而不是 4 张半。 */
+    grid-auto-columns: minmax(280px, 300px);
+    gap: 20px;
   }
 
   .cardText strong {
-    font-size: 18px;
+    font-size: 19px;
   }
 
   .cardMeta {
-    font-size: 13px;
+    font-size: 15px;
   }
 
   .tab {
-    font-size: 16px;
+    font-size: 18px;
   }
 
   .heroContent,
@@ -2752,6 +2756,10 @@
 }
 
 @media (max-width: 900px) {
+  .tv {
+    --tv-safe-x: 20px;
+  }
+
   .topbar {
     min-height: 64px;
     flex-wrap: wrap;
@@ -2848,7 +2856,7 @@
   }
 
   .playerChrome {
-    padding: calc(8px + env(safe-area-inset-top)) 12px calc(8px + env(safe-area-inset-bottom));
+    padding: clamp(16px, 3.2vh, 30px) var(--tv-safe-x, 84px) clamp(24px, 4.5vh, 44px);
   }
 
   .playerChromeTop {
@@ -2860,7 +2868,7 @@
   }
 
   .playerChromeTop span {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .playerClose {
@@ -2901,6 +2909,10 @@
 }
 
 @media (max-width: 560px) {
+  .tv {
+    --tv-safe-x: 16px;
+  }
+
   .topbar {
     min-height: 0;
     gap: 8px;
@@ -3028,11 +3040,11 @@
   }
 
   .playerTop {
-    padding: 18px 18px 44px;
+    padding: 16px var(--tv-safe-x, 84px) 40px;
   }
 
   .playerChrome {
-    padding: calc(6px + env(safe-area-inset-top)) 10px calc(6px + env(safe-area-inset-bottom));
+    padding: clamp(12px, 2.6vh, 22px) var(--tv-safe-x, 84px) clamp(20px, 4vh, 32px);
   }
 
   .playerChromeTop strong {
@@ -3040,7 +3052,7 @@
   }
 
   .playerChromeTop span {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .playerAudioCopy strong {
@@ -3077,7 +3089,7 @@
 }
 
 .previewRail {
-  padding: 22px clamp(16px, 5vw, 64px);
+  padding: 22px var(--tv-safe-x, 84px);
 }
 
 .previewItems {
@@ -3109,13 +3121,13 @@
 }
 
 .playerAction {
-  padding: 4px 6px;
+  padding: 8px 10px;
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: rgb(255 255 255 / .82);
+  color: rgb(255 255 255 / .88);
   font: inherit;
-  font-size: 14px;
+  font-size: 16px;
   cursor: pointer;
   transition: color 160ms ease;
 }
@@ -4739,20 +4751,116 @@
 }
 
 @media (min-width: 1600px) {
+  /* 10-foot 布局直接用满 .body 的安全区，不再把排行榜收成 1120px 的网页列。 */
   .rankingHeader,
   .rankingTabs,
   .rankingList {
-    max-width: 1120px;
+    max-width: none;
+  }
+
+  .rankingTitle {
+    font-size: 56px;
+  }
+
+  .rankingBlurb {
+    max-width: 880px;
+    font-size: 17px;
+  }
+
+  .rankingSource {
+    font-size: 12px;
+  }
+
+  .rankingTab {
+    min-height: 64px;
+    font-size: 22px;
   }
 
   .rankingCard {
-    grid-template-columns: 36px 132px minmax(0, 1fr);
-    gap: 20px;
-    padding: 14px;
+    grid-template-columns: 52px 180px minmax(0, 1fr);
+    gap: 28px;
+    border-radius: 22px;
+    padding: 20px;
+  }
+
+  .rankingNumber {
+    padding-top: 6px;
+    font-size: 18px;
   }
 
   .rankingCardTitle {
-    font-size: 20px;
+    font-size: 27px;
+  }
+
+  .rankingMeta {
+    margin-top: 7px;
+    font-size: 15px;
+  }
+
+  .rankingSummary {
+    max-width: 1040px;
+    margin-top: 9px;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  .rankingFooter {
+    margin-top: 12px;
+    font-size: 13px;
+  }
+
+  .rankingScore strong {
+    font-size: 28px;
+  }
+
+  .rankingScoreCount,
+  .rankingNoScore {
+    font-size: 12px;
+  }
+
+  .searchField {
+    height: 76px;
+    max-width: 1100px;
+    border-radius: 24px;
+    padding-inline: 28px;
+  }
+
+  .searchInput {
+    font-size: 24px;
+  }
+
+  .keyRow {
+    gap: 14px;
+  }
+
+  .key {
+    width: 96px;
+    height: 64px;
+    border-radius: 18px;
+    font-size: 22px;
+  }
+
+  .playerBar {
+    gap: 20px;
+  }
+
+  .playerToggle {
+    width: 56px;
+    height: 56px;
+  }
+
+  .playerToggle svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .playerClock {
+    font-size: 18px;
+  }
+
+  .playerAction {
+    padding: 10px 14px;
+    font-size: 18px;
   }
 }
 

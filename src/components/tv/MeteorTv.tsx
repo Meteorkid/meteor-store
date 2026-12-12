@@ -3003,7 +3003,8 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
       }
       if (rail && rail.scrollWidth > rail.clientWidth + 4) {
         const railRect = rail.getBoundingClientRect();
-        const pad = 72;
+        // 与 CSS 的 --tv-safe-x 同口径：1080p 约 84px，窄屏不低于 24px。
+        const pad = Math.min(84, Math.max(24, window.innerWidth * 0.044));
         if (rect.left < railRect.left + pad) {
           rail.scrollBy({ left: rect.left - railRect.left - pad, behavior: 'smooth' });
         } else if (rect.right > railRect.right - pad) {
