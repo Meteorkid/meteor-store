@@ -103,6 +103,8 @@ const EXACT: Record<string, string> = {
   'MSc in Computer and Information Engineering': '计算机与信息工程理学硕士',
   'MSc in Brain Computing and Artificial Intelligence': '脑计算与人工智能理学硕士',
   'MSc in FinTech and Digital Assets': '金融科技与数字资产理学硕士',
+  'MSc in Business Information Systems (Management of Intelligent Systems Stream)': '商务资讯系统理学硕士（智能系统管理方向）',
+  'MSc in Business Information Systems (Financial and Intelligent Technology Stream)': '商务资讯系统理学硕士（金融与智能科技方向）',
   'MSc in Artificial Intelligence and Educational Technology': '人工智能与教育技术理学硕士',
   'MSc in Translation and Bilingual Communication': '翻译与双语传播理学硕士',
   'MA in Translation and Bilingual Communication': '翻译与双语传播文学硕士',

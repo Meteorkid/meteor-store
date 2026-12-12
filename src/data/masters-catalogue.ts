@@ -206,6 +206,8 @@ export const mastersCatalogue: readonly MastersCatalogueEntry[] = [
     ['MSc in Computer and Information Engineering', '计算机与信息工程', '全日制 1 年；兼读 2 年', 'taught', 'https://www.cityu.edu.hk/en/pg/programme/program-list/2027/college-of-engineering/department-of-electrical-engineering/p59'],
     ['MSc in Brain Computing and Artificial Intelligence', '脑计算与人工智能', '全日制 1 年；兼读 2 年', 'taught', 'https://www.cityu.edu.hk/en/pg/programme/program-list/2027/college-of-biomedicine/department-of-neuroscience/p100'],
     ['MSc in FinTech and Digital Assets', '金融科技', '全日制 1 年', 'taught', 'https://www.cityu.edu.hk/en/pg/programme/program-list/2027/college-of-business/college-of-business/p94'],
+    ['MSc in Business Information Systems (Management of Intelligent Systems Stream)', '商务信息系统', '全日制 1 年；兼读 2 年', 'taught', 'https://www.cityu.edu.hk/en/pg/programme/program-list/2027/college-of-business/department-of-information-systems/p05a'],
+    ['MSc in Business Information Systems (Financial and Intelligent Technology Stream)', '商务信息系统', '全日制 1 年；兼读 2 年', 'taught', 'https://www.cityu.edu.hk/en/pg/programme/program-list/2027/college-of-business/department-of-information-systems/p05b'],
     ['MSc in Finance', '金融'],
     ['Master of Business Administration', '工商管理'],
     ['Master of Laws', '法学'],
