@@ -35,7 +35,7 @@ const nextConfig: NextConfig = {
   // immutable 长缓存——ID 不变，新构建会继续命中 CDN/浏览器里的旧 chunk，页面源码已更新
   // 但交互逻辑还是旧的（2026-12-12 斩杀线 2D 只在 XZ 切面后丢点位就是这个问题）。
   // 换 ID 会改变所有 `_next/static` 的查询串，强制拿到新产物。
-  deploymentId: 'static-20261212-killline3',
+  deploymentId: 'static-20261212-killline4',
   /*
    * 动态页面的 metadata 默认按流式输出，`meta description` 会落在 </head> 之后，
    * Lighthouse 和只读原始 HTML 的抓取器会当成“没有描述”。Googlebot 虽然执行 JS，

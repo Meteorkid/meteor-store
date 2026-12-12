@@ -720,7 +720,8 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
     showSurfaces: true,
     families,
     yaw: -0.62,
-    pitch: 0.34,
+    // 初始视角与 VIEW_ANGLES.free 保持一致；低角度会把 74 个模型压进底部一条带。
+    pitch: -0.52,
     zoom: 1,
     width: 0,
     height: 0,
