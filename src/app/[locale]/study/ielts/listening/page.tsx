@@ -25,8 +25,12 @@ function estimateMinutes(wordCount: number): number {
   return Math.max(2, Math.round(wordCount / 140));
 }
 
-function pageHref(page: number): string {
-  return page <= 1 ? '/study/ielts/listening' : `/study/ielts/listening?page=${page}`;
+function libraryHref(page: number, part: number): string {
+  const params = new URLSearchParams();
+  if (part > 0) params.set('part', String(part));
+  if (page > 1) params.set('page', String(page));
+  const query = params.toString();
+  return query ? `/study/ielts/listening?${query}` : '/study/ielts/listening';
 }
 
 export default async function ListeningLibraryPage({ params, searchParams }: {
@@ -43,7 +47,10 @@ export default async function ListeningLibraryPage({ params, searchParams }: {
   const totalQuestions = lessons.length * 10;
 
   const query = await searchParams;
+  const requestedPart = Number.parseInt(String(Array.isArray(query.part) ? query.part[0] : query.part ?? ''), 10);
+  const part = [1, 2, 3, 4].includes(requestedPart) ? requestedPart : 0;
   const { items: visibleTests, page, totalPages } = paginateListeningTests(tests, parseListeningPageParam(query.page));
+  const pageHref = (target: number) => libraryHref(target, part);
 
   const session = await getSession();
   const overview = session
@@ -86,6 +93,13 @@ export default async function ListeningLibraryPage({ params, searchParams }: {
           <span className="hidden sm:inline">{copy.recordsLabel}</span>
         </Link>
       </div>
+      {/* 按 Part 筛选：题库有 208 篇，手机上一张卡就是一屏，先缩到想练的那一类。 */}
+      <div className="-mx-1 mt-3 flex items-center gap-2 overflow-x-auto px-1 pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {[0, 1, 2, 3, 4].map(value => <Link key={value} href={libraryHref(1, value)} aria-current={part === value ? 'page' : undefined}
+          className={`inline-flex min-h-10 shrink-0 items-center rounded-full border px-3.5 text-[13px] font-semibold transition-colors ${part === value ? 'border-violet-300/45 bg-violet-400/15 text-white' : 'border-white/12 bg-white/[0.04] text-white/60 hover:bg-white/10'}`}>
+          {value === 0 ? copy.allParts : copy.part(value)}
+        </Link>)}
+      </div>
     </header>
 
     {visibleTests.map(test => <section key={test.slug} className="mt-7 sm:mt-10">
@@ -95,7 +109,7 @@ export default async function ListeningLibraryPage({ params, searchParams }: {
         <p className="mt-1.5 max-w-3xl text-sm leading-6 text-white/55">{test.description[typedLocale]}</p>
       </div>
       <div className="grid gap-2.5 sm:gap-3 md:grid-cols-2">
-        {test.lessons.map(lesson => {
+        {test.lessons.filter(lesson => part === 0 || lesson.part === part).map(lesson => {
           const record = wrongByLesson.get(lesson.slug);
           const wrongNumbers = record?.wrongNumbers ?? [];
           const retryHref = wrongNumbers.length ? `/study/ielts/listening/${lesson.slug}?q=${wrongNumbers.join(',')}` : null;
