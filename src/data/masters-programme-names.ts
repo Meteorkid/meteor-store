@@ -49,6 +49,7 @@ const EXACT: Record<string, string> = {
   'Master of Information Technology': '信息技术硕士',
   'Master of Artificial Intelligence': '人工智能硕士',
   'Master of Science in Computing': '计算科学理学硕士',
+  'Master of Science (Computer Science)': '计算机科学理学硕士（研究型）',
   'Master of Design': '设计硕士',
   'Master of Science': '理学硕士',
   'Master of Chinese Medicine': '中医学硕士',

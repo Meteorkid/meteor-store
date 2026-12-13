@@ -150,6 +150,9 @@ const researchCatalogue: MastersCatalogueEntry[] = [
   ...researchSchool('australia', 'The University of Western Australia', 'The University of Western Australia', 'https://www.uwa.edu.au/study/postgraduate', AUSTRALIA_INTAKE, [
     ['MPhil in Computer Science', '计算机科学', '全日制 2 年', 'research', 'https://www.uwa.edu.au/study/courses/master-of-philosophy'],
   ]),
+  ...researchSchool('australia', 'RMIT University', 'RMIT University', 'https://www.rmit.edu.au/study-with-us/levels-of-study/research-programs/masters-by-research', AUSTRALIA_INTAKE, [
+    ['Master of Science (Computer Science)', '计算机科学', '全日制 2 年；兼读 4 年', 'research', 'https://www.rmit.edu.au/study-with-us/levels-of-study/research-programs/masters-by-research/master-of-science-computer-science-mr221'],
+  ]),
 ];
 
 export const mastersCatalogue: readonly MastersCatalogueEntry[] = [

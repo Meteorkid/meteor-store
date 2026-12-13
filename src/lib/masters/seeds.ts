@@ -775,6 +775,16 @@ export const mastersSeeds: MastersRoundInput[] = [
     officialUrl: 'https://www.handbook.unsw.edu.au/research/programs/2027/2645',
     sourceNote: 'UNSW 2027 Handbook：2645 Engineering（MPhil）可在 Summer Term、Term 1、Term 2、Term 3 入学；申请前需联系导师。官网未给统一课程申请截止日，未补造日期；奖学金截止日另计。',
   }, '2026-12-13'),
+  seed('rmit-msc-cs-2027-rolling', 'australia', {
+    ...base, university: 'RMIT University', programme: 'Master of Science (Computer Science)',
+    subject: '计算机科学', studyMode: '全日制 2 年；兼读 4 年', studyType: 'research', intakeLabel: '2027 年连续申请、滚动入学',
+    applicantGroup: '国际申请者（含中国学生），需先联系拟任导师并提交研究计划', roundName: '连续申请（无统一课程截止日）',
+    openingState: 'open', openingNote: 'RMIT 官方项目页写明国际申请者全年可申请、连续入学；奖学金有独立截止日期。',
+    deadlineStatus: 'unannounced', deadlineOn: null, deadlineText: '无统一课程截止日；全年申请、滚动入学，奖学金截止日另计',
+    rolling: true, mayCloseEarly: false,
+    officialUrl: 'https://www.rmit.edu.au/study-with-us/levels-of-study/research-programs/masters-by-research/master-of-science-computer-science-mr221',
+    sourceNote: 'RMIT 官方 Master of Science (Computer Science) MR221 项目页：国际申请者全年开放、连续入学；官网未给统一课程申请截止日，未补造日期。申请前需与导师讨论课题并提交 2–5 页研究计划；奖学金截止日另计。',
+  }, '2026-12-13'),
   seed('sydney-mphil-eng-2027-rolling', 'australia', {
     ...base, university: 'The University of Sydney', programme: 'Master of Philosophy (Engineering)',
     subject: '计算机科学', studyMode: '全日制 1–2 年', studyType: 'research', intakeLabel: '2027 研究入学季（1/3/7/10 月）',
