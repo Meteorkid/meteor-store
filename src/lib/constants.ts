@@ -15,6 +15,13 @@ export function getSiteUrl(): string {
 /** 默认邮件发件人地址（可用 RESEND_FROM_EMAIL 覆盖） */
 export const SENDER_EMAIL = 'noreply@imagentx.top';
 
+/**
+ * 对外联系邮箱 —— 全站唯一数据源，页脚/FAQ/产品页明文展示都从这里取。
+ * 此前各处硬编码且页脚只有图标不显示地址，用户被 FAQ 告知「通过邮件联系」
+ * 却找不到邮箱。改邮箱只动这一行。
+ */
+export const CONTACT_EMAIL = 'meteor@stu.gpnu.edu.cn';
+
 /** 年付折扣率（月价 × 0.8 × 12 = 年价） */
 export const ANNUAL_DISCOUNT = 0.8;
 

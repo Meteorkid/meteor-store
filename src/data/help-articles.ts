@@ -333,11 +333,11 @@ export const helpArticles: HelpArticleMeta[] = [
     relatedSlugs: ['browse-and-compare-products', 'open-or-download-owned-product'],
     title: { zh: '如何免费获取产品', en: 'How to Claim a Free Product' },
     excerpt: {
-      zh: '找到免费或限免产品，点击入库，之后在"我的产品"中随时访问。',
+      zh: '找到免费产品，点击入库，之后在"我的产品"中随时访问。',
       en: 'Find free or limited-time-free products, claim them, and access them anytime from My Products.',
     },
     keywords: {
-      zh: ['免费', '限免', '入库', '获取', '我的产品'],
+      zh: ['免费', '免费领取', '入库', '获取', '我的产品'],
       en: ['free', 'limited free', 'claim', 'acquire', 'My Products'],
     },
   },

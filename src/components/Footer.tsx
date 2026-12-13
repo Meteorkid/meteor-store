@@ -5,7 +5,7 @@ import { Link } from '@/i18n/navigation';
 import { localizeProducts } from '@/data/products';
 import { selectProductLine } from '@/data/product-tracks';
 import type { Locale } from '@/i18n/routing';
-import { SHOW_PRICING } from '@/lib/constants';
+import { CONTACT_EMAIL, SHOW_PRICING } from '@/lib/constants';
 import FooterCopyright from './FooterCopyright';
 import BrandMark from './BrandMark';
 
@@ -33,7 +33,7 @@ interface FooterProps {
   showSocial?: boolean;
 }
 
-export default function Footer({ showSocial = false }: FooterProps) {
+export default function Footer(_props: FooterProps) {
   const t = useTranslations('Footer');
   const locale = useLocale() as Locale;
   // 页脚只列主线五款：12 条链接会把这一栏拉得比相邻栏长一倍，
@@ -59,19 +59,22 @@ export default function Footer({ showSocial = false }: FooterProps) {
               {t('tagline')}
             </p>
 
-            {showSocial && (
-              <div className="flex gap-4">
-                <a
-                  href="mailto:meteor@stu.gpnu.edu.cn"
-                  aria-label={t('email')}
-                  className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-secondary-foreground hover:bg-primary hover:text-primary-foreground transition-colors"
-                >
-                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                  </svg>
-                </a>
-              </div>
-            )}
+            {/* 联系邮箱全站明文展示：FAQ 让用户「通过邮件联系」，
+                页脚就必须能直接看到地址，不能只有图标、还只在首页出现 */}
+            <div className="flex items-center gap-3">
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                aria-label={t('email')}
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary text-secondary-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
+              >
+                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </a>
+              <a href={`mailto:${CONTACT_EMAIL}`} className="break-all text-sm text-white/75 underline-offset-4 transition-colors hover:text-white hover:underline">
+                {CONTACT_EMAIL}
+              </a>
+            </div>
           </div>
 
           {/* Products */}

@@ -48,7 +48,7 @@ describe('产品媒体与获取入口', () => {
     // 宣传片：原生控制条 + 不预载，说明文字同样留在播放器外
     expect(film).toHaveLength(1);
     expect(film[0]).toMatch(/<video[^>]*controls/);
-    expect(film[0]).toContain('preload="none"');
+    expect(film[0]).toContain('preload="metadata"'); // 只取时长，避免控件显示 0:00
     expect(film[0]).toContain('<figcaption');
     expect(film[0]).not.toContain('<button');
 

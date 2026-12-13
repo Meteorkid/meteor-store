@@ -243,7 +243,7 @@ export async function sendOrderConfirmation(data: OrderEmailData) {
           <p><strong>订单号：</strong>${orderId}</p>
           <p><strong>产品：</strong>${productName}</p>
           <p><strong>方案：</strong>${planName}</p>
-          <p><strong>${isFreeClaim ? '本次费用：' : '支付金额：'}</strong>${isFreeClaim ? '限时免费（¥0）' : `¥${data.amount}`}</p>
+          <p><strong>${isFreeClaim ? '本次费用：' : '支付金额：'}</strong>${isFreeClaim ? '免费领取（¥0）' : `¥${data.amount}`}</p>
         </div>
         ${data.softwareLicenses?.length ? data.softwareLicenses.map(license => `
         <div style="background: #f5f5f5; padding: 16px; border-radius: 8px; margin: 16px 0;">

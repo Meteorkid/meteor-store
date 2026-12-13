@@ -2,6 +2,7 @@ import type { Locale } from '@/i18n/routing';
 
 export interface FourRegionEntry {
   label: string;
+  description: string;
 }
 
 export interface FourRegionsCopy {
@@ -15,28 +16,29 @@ export interface FourRegionsCopy {
 }
 
 /**
- * 首页「四象分野」只保留四个入口和一个极短的星区名。
+ * 首页站内导航只用简单标签，点进去是什么一眼看懂。
  *
- * 四象不是营销卡，也不是需要读说明的分类系统；
- * 用户只需要一眼知道「作品、实验室、纪事、手册」各在哪。
+ * 四象与行星轨道的世界观故事统一放在 /story 讲，
+ * 首页不再要求访客先学会「青龙 = 作品」这类映射。
+ * entries 的 key 沿用四象 id，仅用于复用原有配色与星连线图形。
  */
 export const fourRegionsCopy: Record<Locale, FourRegionsCopy> = {
   zh: {
-    eyebrow: '四象分野',
+    eyebrow: '站内导航',
     entries: {
-      azureDragon: { label: '青龙 · 作品' },
-      blackTortoise: { label: '玄武 · 实验室' },
-      vermilionBird: { label: '朱雀 · 纪事' },
-      whiteTiger: { label: '白虎 · 手册' },
+      azureDragon: { label: '作品', description: '主线产品与下载' },
+      blackTortoise: { label: '实验室', description: '免费实验与小工具' },
+      vermilionBird: { label: '纪事', description: '文章与更新记录' },
+      whiteTiger: { label: '手册', description: '安装、激活与常见问题' },
     },
   },
   en: {
-    eyebrow: 'FOUR REGIONS',
+    eyebrow: 'Explore',
     entries: {
-      azureDragon: { label: 'Dragon · Work' },
-      blackTortoise: { label: 'Tortoise · Lab' },
-      vermilionBird: { label: 'Bird · Chronicle' },
-      whiteTiger: { label: 'Tiger · Manual' },
+      azureDragon: { label: 'Work', description: 'Flagship products & downloads' },
+      blackTortoise: { label: 'Lab', description: 'Free experiments & tools' },
+      vermilionBird: { label: 'Blog', description: 'Articles & updates' },
+      whiteTiger: { label: 'Help', description: 'Setup, activation & FAQ' },
     },
   },
 };

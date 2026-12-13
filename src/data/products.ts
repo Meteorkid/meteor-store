@@ -210,12 +210,12 @@ export const products: Product[] = [
     name: { zh: 'OmniCrawl', en: 'OmniCrawl' },
     tagline: { zh: '万能爬虫框架', en: 'Universal Web Crawler Framework' },
     description: {
-      zh: '基于 Scrapling + curl_cffi + Playwright 的全能爬虫框架，支持反反爬、浏览器指纹模拟、智能重试，让数据采集变得简单高效。',
-      en: 'An all-in-one crawler framework built on Scrapling + curl_cffi + Playwright, with anti-anti-bot detection, browser fingerprint emulation, and smart retries — making data collection simple and efficient.',
+      zh: '基于 Scrapling + curl_cffi + Playwright 的全能爬虫框架，支持多引擎切换、智能重试与代理轮换，让数据采集变得简单高效。',
+      en: 'An all-in-one crawler framework built on Scrapling + curl_cffi + Playwright, with multi-engine switching, smart retries, and proxy rotation — making data collection simple and efficient.',
     },
     features: [
       { zh: '多引擎支持：Scrapling、curl_cffi、Playwright 无缝切换', en: 'Multi-engine support: switch between Scrapling, curl_cffi, and Playwright seamlessly' },
-      { zh: '反反爬机制：自动绕过 Cloudflare、Akamai 等 WAF', en: 'Anti-anti-bot: automatically bypasses Cloudflare, Akamai, and other WAFs' },
+      { zh: '多引擎切换：按站点特性选 Scrapling / curl_cffi / Playwright', en: 'Multi-engine: pick Scrapling / curl_cffi / Playwright per site' },
       { zh: '浏览器指纹模拟：真实浏览器行为，降低封禁风险', en: 'Browser fingerprint emulation: real browser behavior to reduce ban risk' },
       { zh: '智能重试与代理轮换', en: 'Smart retries and proxy rotation' },
       { zh: '异步并发采集', en: 'Async concurrent crawling' },
@@ -231,7 +231,7 @@ export const products: Product[] = [
         period: '月',
         features: [
           { zh: '1,000 次 API 调用/月', en: '1,000 API calls/month' },
-          { zh: '基础反爬功能', en: 'Basic anti-bot features' },
+          { zh: '基础抓取功能', en: 'Basic crawling features' },
           { zh: '社区支持', en: 'Community support' },
           { zh: '单用户', en: 'Single user' },
         ],
@@ -245,7 +245,7 @@ export const products: Product[] = [
         period: '月',
         features: [
           { zh: '10,000 次 API 调用/月', en: '10,000 API calls/month' },
-          { zh: '高级反爬功能', en: 'Advanced anti-bot features' },
+          { zh: '高级抓取功能', en: 'Advanced crawling features' },
           { zh: '优先支持', en: 'Priority support' },
           { zh: '5 用户', en: '5 users' },
           { zh: 'API 文档', en: 'API documentation' },
@@ -260,7 +260,7 @@ export const products: Product[] = [
         period: '月',
         features: [
           { zh: '无限 API 调用', en: 'Unlimited API calls' },
-          { zh: '定制化反爬策略', en: 'Custom anti-bot strategies' },
+          { zh: '定制化抓取策略', en: 'Custom crawling strategies' },
           { zh: '专属技术支持', en: 'Dedicated technical support' },
           { zh: '无限用户', en: 'Unlimited users' },
           { zh: 'SLA 保障', en: 'SLA guarantee' },
@@ -589,8 +589,8 @@ export const products: Product[] = [
     name: { zh: 'XIsland', en: 'XIsland' },
     tagline: { zh: '面向 AI 的 macOS 灵动岛', en: 'macOS Dynamic Island for AI' },
     description: {
-      zh: '为所有 AI 编码代理打造的 macOS 灵动岛风格控制塔。Windows x64 版的源码与构建说明见 GitHub。',
-      en: 'A macOS Dynamic Island-style control tower for all your AI coding agents. Source code and build instructions for the Windows x64 version are available on GitHub.',
+      zh: '面向主流 AI 编码代理的 macOS 灵动岛风格控制塔，集成路线的验证状态逐条标注。Windows x64 版的源码与构建说明见 GitHub。',
+      en: 'A macOS Dynamic Island-style control tower for mainstream AI coding agents, with per-route verification status labeled honestly. Source code and build instructions for the Windows x64 version are available on GitHub.',
     },
     features: [
       { zh: 'Dynamic Island 风格界面', en: 'Dynamic Island-style interface' },
@@ -668,7 +668,7 @@ export const products: Product[] = [
       // 客户端拿码激活后不再受 14 天试用限制。
       {
         id: 'limited-free',
-        name: { zh: '限时免费', en: 'Limited-time free' },
+        name: { zh: '免费领取', en: 'Free to claim' },
         price: 0,
         originalPrice: 12,
         period: '买断',
@@ -813,7 +813,7 @@ export const products: Product[] = [
       // 同 XIsland：限时免费，领取后照常发放永久激活码。
       {
         id: 'limited-free',
-        name: { zh: '限时免费', en: 'Limited-time free' },
+        name: { zh: '免费领取', en: 'Free to claim' },
         price: 0,
         originalPrice: 9,
         period: '买断',

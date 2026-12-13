@@ -55,8 +55,8 @@ export const integrationSectionCopy = {
   eyebrow: { zh: 'Integrations', en: 'Integrations' },
   title: { zh: '代理集成路线', en: 'Agent integration routes' },
   intro: {
-    zh: 'XIsland 的集成广度是它的核心差异。以下 {total} 条路线覆盖主流 AI 编程代理与 IDE，其中 {verified} 条已完成真机验证，其余为契约测试通过、真机验收待完成。',
-    en: 'Integration breadth is what sets XIsland apart. These {total} routes cover the mainstream AI coding agents and IDEs. {verified} are verified end-to-end; the rest have passed contract tests and await real-client acceptance.',
+    zh: '以下 {total} 条路线覆盖主流 AI 编程代理与 IDE。验证状态如实标注：{verified} 条已完成真机验证，{partial} 条部分能力已验证，其余为契约测试通过、真机验收待完成。',
+    en: 'These {total} routes cover the mainstream AI coding agents and IDEs, with verification status labeled honestly: {verified} verified end-to-end, {partial} partially verified, the rest contract-tested and awaiting real-client acceptance.',
   },
   note: {
     zh: '我们如实标注每条路线的验证状态。配置文件存在不等于客户端会加载它并端到端可用，所以这里不做「已全面支持」的笼统声明。',

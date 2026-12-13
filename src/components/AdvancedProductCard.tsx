@@ -4,16 +4,19 @@ import { useRef, useEffect } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { LocalizedProduct } from '@/data/products';
 import { SHOW_PRICING, categoryColors, categoryLabels, categoryLabelsEn } from '@/lib/constants';
-import ProductVisual from './ProductVisual';
+import ProductVisual, { DARK_COVER_PRODUCT_IDS } from './ProductVisual';
+import { freeLicenseClaimLabel } from '@/data/free-license-offer';
 import ProductLogo from './ProductLogo';
 import TransitionLink from './TransitionLink';
 
 interface AdvancedProductCardProps {
   product: LocalizedProduct;
   freeLifetimeClaim?: boolean;
+  /** 最新版本发布日期（YYYY-MM-DD），服务端从 release 快照算好传入；无真实数据不传 */
+  releaseDate?: string;
 }
 
-export default function AdvancedProductCard({ product, freeLifetimeClaim = false }: AdvancedProductCardProps) {
+export default function AdvancedProductCard({ product, freeLifetimeClaim = false, releaseDate }: AdvancedProductCardProps) {
   const locale = useLocale();
   const t = useTranslations('ProductsPage');
   const cardRef = useRef<HTMLDivElement>(null);
@@ -67,7 +70,7 @@ export default function AdvancedProductCard({ product, freeLifetimeClaim = false
 
         <div className="relative">
           {/* 真实界面封面：与产品页一致的视觉呈现 */}
-          <ProductVisual product={product} showDemo className="mb-4" transitionName={`product-visual-${product.id}`} />
+          <ProductVisual product={product} showDemo caption={DARK_COVER_PRODUCT_IDS.has(product.id)} className="mb-4" transitionName={`product-visual-${product.id}`} />
 
           {/* Category badge */}
           <div
@@ -89,12 +92,30 @@ export default function AdvancedProductCard({ product, freeLifetimeClaim = false
             </div>
           </div>
 
+          {/* 决策信息：平台 / 版本 / 更新日期。数据里没有的字段不显示，不编造 */}
+          <div className="mb-4 flex flex-wrap items-center gap-1.5 text-[11px] text-white/55">
+            {product.platforms.slice(0, 3).map((platform) => (
+              <span key={platform} className="rounded-full bg-white/[0.06] px-2 py-0.5">{platform}</span>
+            ))}
+            {product.downloads?.find((d) => d.version)?.version && (
+              <span className="rounded-full bg-white/[0.06] px-2 py-0.5">v{product.downloads.find((d) => d.version)?.version}</span>
+            )}
+            {releaseDate && (
+              <span className="rounded-full bg-white/[0.06] px-2 py-0.5">{locale === 'en' ? `Updated ${releaseDate}` : `${releaseDate} 更新`}</span>
+            )}
+          </div>
+
           {/* Price + CTA row */}
           <div className="flex items-center justify-between">
             {SHOW_PRICING && (
               <div className="flex items-baseline gap-1">
                 {minPrice === 0 ? (
-                  <span className="text-emerald-400 font-semibold text-sm">{t(freeLifetimeClaim ? 'freeLifetimeClaim' : 'free')}</span>
+                  <span className="flex items-baseline gap-1.5">
+                    {freeLifetimeClaim && product.pricing.find((plan) => plan.originalPrice)?.originalPrice ? (
+                      <span className="text-sm text-white/35 line-through">¥{product.pricing.find((plan) => plan.originalPrice)?.originalPrice}</span>
+                    ) : null}
+                    <span className="text-emerald-400 font-semibold text-sm">{freeLifetimeClaim ? freeLicenseClaimLabel[locale as 'zh' | 'en'] : t('free')}</span>
+                  </span>
                 ) : (
                   <>
                     <span className="text-xl font-bold text-white">¥{minPrice}</span>

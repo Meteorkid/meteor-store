@@ -138,8 +138,15 @@ describe('首页星光首屏', () => {
       return [];
     };
     const hero = flatten(page.props.children).find(child => isValidElement(child) && child.type === HeroSection);
-    expect(isValidElement<{ orbitProducts: readonly OrbitProduct[] }>(hero) && hero.props.orbitProducts).toEqual(
+    const orbitProducts = isValidElement<{ orbitProducts: readonly OrbitProduct[] }>(hero) ? hero.props.orbitProducts : [];
+    expect(orbitProducts.map(({ id, name, tagline, logo }) => ({ id, name, tagline, logo }))).toEqual(
       products.map(({ id, name, tagline, logo }) => ({ id, name: name[locale], tagline: tagline[locale], logo })),
     );
+    // 点行星后要能说清给谁/解决什么/多少钱/什么平台：三字段必须齐
+    for (const product of orbitProducts) {
+      expect(product.description).toBeTruthy();
+      expect(product.priceLabel).toBeTruthy();
+      expect(product.platforms?.length).toBeGreaterThan(0);
+    }
   });
 });

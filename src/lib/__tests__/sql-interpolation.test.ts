@@ -49,5 +49,6 @@ describe('drizzle sql 模板的插值', () => {
 
     expect(offenders, `以下位置把 sql 插值套进了引号，会让参数绑定失效：\n${offenders.join('\n')}`)
       .toEqual([]);
-  });
+    // 全仓扫描型测试：单独跑约 0.4 秒，但全量并行时慢机器会超过默认 5 秒。
+  }, 30_000);
 });

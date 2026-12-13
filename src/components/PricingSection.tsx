@@ -1,5 +1,7 @@
 'use client';
 
+import { CONTACT_EMAIL } from '@/lib/constants';
+import { offerDeadlineLabel } from '@/data/free-license-offer';
 import { useTranslations, useLocale } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import PricingCard from './PricingCard';
@@ -153,6 +155,12 @@ export default function PricingSection({
           </div>
         </div>
 
+        <p className="mt-6 text-center text-sm text-white/60">
+          {locale === 'en'
+            ? `Discounted Pass prices and the free lifetime-license claim run until ${offerDeadlineLabel.en}.`
+            : `Pass 折扣价与免费领取永久授权活动至 ${offerDeadlineLabel.zh}截止。`}
+        </p>
+
         {/* 购买和管理员赠送的激活码统一到账户查看。 */}
         <div className="text-center mt-10 scroll-animate" style={{ animationDelay: '0.3s' }}>
           <Link
@@ -188,7 +196,7 @@ export default function PricingSection({
           <p className="text-muted-foreground">
             {t('enterprisePrompt')}
             <a
-              href="mailto:meteor@stu.gpnu.edu.cn"
+              href={`mailto:${CONTACT_EMAIL}`}
               className="ml-2 text-primary transition-colors hover:text-primary/80"
             >
               {t('enterpriseCta')}

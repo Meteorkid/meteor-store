@@ -1,7 +1,9 @@
 import { LocalizedProduct } from '@/data/products';
 import { MANSION_NAMES } from '@/data/celestial';
 import { SHOW_PRICING } from '@/lib/constants';
-import ProductVisual from '@/components/ProductVisual';
+import ProductVisual, { DARK_COVER_PRODUCT_IDS } from '@/components/ProductVisual';
+import { latestSnapshotRelease } from '@/data/product-changelog';
+import { freeLicenseClaimLabel } from '@/data/free-license-offer';
 import ProductLogo from '@/components/ProductLogo';
 import TransitionLink from '@/components/TransitionLink';
 import { getTranslations } from 'next-intl/server';
@@ -52,7 +54,7 @@ export default async function ProductCard({
       {/* Background gradient */}
       <div className={`absolute inset-0 bg-gradient-to-br ${product.gradient} opacity-0 group-hover:opacity-10 transition-opacity duration-300`} />
 
-      <ProductVisual product={product} showDemo priority={priority} transitionName={`product-visual-${product.id}`} />
+      <ProductVisual product={product} showDemo priority={priority} caption={DARK_COVER_PRODUCT_IDS.has(product.id)} transitionName={`product-visual-${product.id}`} />
 
       {(mansion || mansionLabel) && mansionRgb && (
         <span
@@ -90,6 +92,18 @@ export default async function ProductCard({
               {platform}
             </span>
           ))}
+          {product.downloads?.find((d) => d.version)?.version && (
+            <span className="rounded-full bg-white/[0.06] px-2.5 py-1 text-[11px] text-gray-400">
+              v{product.downloads.find((d) => d.version)?.version}
+            </span>
+          )}
+          {latestSnapshotRelease(product.id) && (
+            <span className="rounded-full bg-white/[0.06] px-2.5 py-1 text-[11px] text-gray-400">
+              {locale === 'en'
+                ? `Updated ${latestSnapshotRelease(product.id)?.published}`
+                : `${latestSnapshotRelease(product.id)?.published} 更新`}
+            </span>
+          )}
         </div>
 
         {/* Price / Coming soon */}
@@ -101,7 +115,7 @@ export default async function ProductCard({
                 {t(product.experienceUrl ? 'trialAvailable' : 'comingSoon')}
               </span>
             ) : minPrice === 0 ? (
-              <span className="text-success font-semibold">{t(hasLimitedFreeLicense(product) ? 'freeLifetimeClaim' : 'free')}</span>
+              <span className="text-success font-semibold">{hasLimitedFreeLicense(product) ? freeLicenseClaimLabel[locale as 'zh' | 'en'] : t('free')}</span>
             ) : (
               <>
                 <span className="text-2xl font-bold text-card-foreground">¥{minPrice}</span>

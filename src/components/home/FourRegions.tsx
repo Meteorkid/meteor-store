@@ -67,10 +67,11 @@ function RegionGlyph({ symbolId }: { symbolId: FourSymbolId }) {
 }
 
 /**
- * 首页「四象分野」：一条很薄的星区索引，不是四张内容卡。
+ * 首页站内导航：一条很薄的入口索引，不是四张内容卡。
  *
- * 只保留四个入口；每个入口用一个星连线图形和名称说明方向，
- * 具体介绍留给进入后的产品页、实验室、博客和帮助中心。
+ * 只用「作品 / 实验室 / 纪事 / 手册」这类简单标签，并写清点进去是什么；
+ * 四象与行星轨道的世界观故事统一放在 /story，这里不要求访客先学映射。
+ * 星连线图形与配色保留原样，仅作视觉区分。
  */
 export default function FourRegions({ locale }: { locale: Locale }) {
   const copy = fourRegionsCopy[locale];
@@ -86,6 +87,9 @@ export default function FourRegions({ locale }: { locale: Locale }) {
       aria-label={copy.eyebrow}
       className="relative border-y border-white/10 py-4 md:py-5"
     >
+      <h2 className="t-eyebrow mx-auto mb-2.5 w-full max-w-4xl px-4 text-center text-white/60">
+        {copy.eyebrow}
+      </h2>
       <nav
         aria-label={copy.eyebrow}
         className="mx-auto grid w-full max-w-4xl grid-cols-2 gap-2 px-4 md:grid-cols-4"
@@ -97,7 +101,7 @@ export default function FourRegions({ locale }: { locale: Locale }) {
               <Link
                 key={symbolId}
                 href={href}
-                className="group relative inline-flex min-h-11 w-full items-center justify-center gap-2.5 overflow-hidden rounded-lg border border-white/[0.09] bg-white/[0.025] px-3.5 py-2 text-[13px] font-medium text-white/70 outline-none transition-colors duration-200 hover:border-white/20 hover:bg-white/[0.06] hover:text-white focus-visible:ring-2 focus-visible:ring-violet-300 focus-visible:ring-offset-4 focus-visible:ring-offset-black"
+                className="group relative inline-flex min-h-11 w-full items-center gap-2.5 overflow-hidden rounded-lg border border-white/[0.09] bg-white/[0.025] px-3.5 py-2 text-left outline-none transition-colors duration-200 hover:border-white/20 hover:bg-white/[0.06] focus-visible:ring-2 focus-visible:ring-violet-300 focus-visible:ring-offset-4 focus-visible:ring-offset-black"
               >
                 <span
                   aria-hidden="true"
@@ -114,7 +118,14 @@ export default function FourRegions({ locale }: { locale: Locale }) {
                 >
                   <RegionGlyph symbolId={symbolId} />
                 </span>
-                <span className="whitespace-nowrap">{entry.label}</span>
+                <span className="min-w-0">
+                  <span className="block whitespace-nowrap text-[13px] font-medium text-white/80 transition-colors duration-200 group-hover:text-white">
+                    {entry.label}
+                  </span>
+                  <span className="block text-[11px] leading-snug text-white/60">
+                    {entry.description}
+                  </span>
+                </span>
               </Link>
             );
           })}

@@ -35,7 +35,7 @@ export interface PassPlan {
   celestialLabel: LocalizedText;
   /** 实际售价（折扣价），支付接口按这个收钱 */
   price: number;
-  /** 划线原价：促销期间展示，仅在定价卡上划线，不参与支付 */
+  /** 划线原价：促销期限跟随 free-license-offer.ts 的活动截止日期（站主 2026-12-13 确认 2026-12-31），页面须同时展示该期限。 */
   originalPrice?: number;
   /** 逻辑字段（'月'/'年'/'买断'），与 products.pricing.period 同一套取值，不双语化 */
   period: string;
