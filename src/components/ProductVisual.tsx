@@ -20,15 +20,6 @@ interface ProductVisualProps {
   caption?: boolean;
 }
 
-/** 封面平均亮度过低、在卡片尺寸下接近纯黑的产品（本地像素统计核对） */
-export const DARK_COVER_PRODUCT_IDS = new Set([
-  'claude-phone-control',
-  'cursor-source-analyzer',
-  'xisland',
-  'duocast',
-  'webgl-fluid-sim',
-]);
-
 export default function ProductVisual({
   product,
   priority = false,

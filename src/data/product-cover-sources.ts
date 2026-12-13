@@ -28,3 +28,16 @@ export const productCoverSources: Record<string, ProductCoverSource> = {
 export function getProductCoverSource(id: string, fallbackPoster?: string): ProductCoverSource {
   return productCoverSources[id] ?? { poster: fallbackPoster ?? `/products/${id}/cover.webp` };
 }
+
+/**
+ * 封面平均亮度过低、在卡片尺寸下接近纯黑的产品（本地像素统计核对）。
+ * 必须放在服务端安全模块：服务端组件从 'use client' 模块 import 非组件
+ * 导出只会拿到 client reference 代理，调用 .has() 会抛 TypeError 整页 500。
+ */
+export const DARK_COVER_PRODUCT_IDS = new Set([
+  'claude-phone-control',
+  'cursor-source-analyzer',
+  'xisland',
+  'duocast',
+  'webgl-fluid-sim',
+]);

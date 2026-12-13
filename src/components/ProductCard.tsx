@@ -1,7 +1,8 @@
 import { LocalizedProduct } from '@/data/products';
 import { MANSION_NAMES } from '@/data/celestial';
 import { SHOW_PRICING } from '@/lib/constants';
-import ProductVisual, { DARK_COVER_PRODUCT_IDS } from '@/components/ProductVisual';
+import ProductVisual from '@/components/ProductVisual';
+import { DARK_COVER_PRODUCT_IDS } from '@/data/product-cover-sources';
 import { latestSnapshotRelease } from '@/data/product-changelog';
 import { freeLicenseClaimLabel } from '@/data/free-license-offer';
 import ProductLogo from '@/components/ProductLogo';
