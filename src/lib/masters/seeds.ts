@@ -816,6 +816,17 @@ export const mastersSeeds: MastersRoundInput[] = [
     sourceNote: 'UOW 官方 Master of Philosophy - EIS (Computer Science) 2027 国际生页：2 年全日制、Wollongong、CRICOS 078366C / UOW 1352；2027 国际生 A$22,320/学期，两年合计 A$89,280。官网只列 2027 Autumn / Spring 开课，未给单一课程申请截止日；国际生截止按学校 key dates，未补造日期。',
   }, '2026-12-14'),
 
+  seed('uow-mphil-it-2027-rolling', 'australia', {
+    ...base, university: 'University of Wollongong', programme: 'Master of Philosophy - Faculty of Engineering and Information Sciences (Information Technology)',
+    subject: '信息技术', studyMode: '全日制 2 年；可兼读', studyType: 'research', intakeLabel: '2027 年 Autumn / Spring 两季入学',
+    applicantGroup: '国际申请者（含中国学生），需先联系潜在导师', roundName: '2027 年两季入学（国际生按 key dates）',
+    openingState: 'open', openingNote: 'UOW 官方 2027 项目页列出 Autumn 与 Spring 两季开课；国际生申请截止按学校 key dates。',
+    deadlineStatus: 'unannounced', deadlineOn: null, deadlineText: '无统一课程截止日；2027 年 Autumn / Spring 两季入学，国际生按 UOW key dates 申请',
+    rolling: false, mayCloseEarly: false,
+    officialUrl: 'https://www.uow.edu.au/study/courses/master-of-philosophy---eis/?major=44226&students=international&year=2027',
+    sourceNote: 'UOW 官方 Master of Philosophy - EIS (Information Technology) 2027 国际生页：2 年全日制、Wollongong、CRICOS 078366C / UOW 1352；2027 国际生 A$22,320/学期，两年合计 A$89,280。官网只列 2027 Autumn / Spring 开课，未给单一课程申请截止日；国际生截止按学校 key dates，未补造日期。',
+  }, '2026-12-14'),
+
   seed('sydney-mphil-eng-2027-rolling', 'australia', {
     ...base, university: 'The University of Sydney', programme: 'Master of Philosophy (Engineering)',
     subject: '计算机科学', studyMode: '全日制 1–2 年', studyType: 'research', intakeLabel: '2027 研究入学季（1/3/7/10 月）',

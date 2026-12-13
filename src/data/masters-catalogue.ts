@@ -159,6 +159,7 @@ const researchCatalogue: MastersCatalogueEntry[] = [
   ]),
   ...researchSchool('australia', 'University of Wollongong', 'University of Wollongong', 'https://www.uow.edu.au/study/courses/master-of-philosophy---eis/', AUSTRALIA_INTAKE, [
     ['Master of Philosophy - Faculty of Engineering and Information Sciences (Computer Science)', '计算机科学', '全日制 2 年；可兼读', 'research', 'https://www.uow.edu.au/study/courses/master-of-philosophy---eis/?major=44179&students=international&year=2027'],
+    ['Master of Philosophy - Faculty of Engineering and Information Sciences (Information Technology)', '信息技术', '全日制 2 年；可兼读', 'research', 'https://www.uow.edu.au/study/courses/master-of-philosophy---eis/?major=44226&students=international&year=2027'],
   ]),
 ];
 
