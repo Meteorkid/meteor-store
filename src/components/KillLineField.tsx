@@ -1073,7 +1073,7 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
     mode,
     preset: 'free',
     showSurfaces: true,
-    bodyMode: 'selected',
+    bodyMode,
     families,
     yaw: -0.62,
     // 初始俯视角与 VIEW_ANGLES.free 保持一致，避免落在 PITCH_FLOOR 之外或把点位压扁。
@@ -2294,7 +2294,7 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
 
   const active = hover ?? selected;
   // 体量只跟当前选中的斩杀体走；悬停到别的模型时不要显示一个对不上的数字。
-  const activeBody = selected && active?.key === selected.key ? killBodyMetric(selected.model) : null;
+  const activeBody = bodyMode !== 'off' && selected && active?.key === selected.key ? killBodyMetric(selected.model) : null;
 
   return (
     <div ref={hostRef} className={styles.field} data-killline-field>

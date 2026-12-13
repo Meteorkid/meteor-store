@@ -263,33 +263,37 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
             <option value="right">{english ? 'RIGHT' : '右'}</option>
           </select>
         </label>
-        <button
-          type="button"
-          className={`${styles.planeToggle} ${styles.cutOnly}`}
-          aria-label={english ? 'Show global kill surfaces' : '显示全局斩杀面'}
-          aria-pressed={showSurfaces}
-          onClick={() => setShowSurfaces(value => !value)}
-        >
-          {english ? 'SURFACE' : '斩杀面'}
-        </button>
-        <button
-          type="button"
-          className={styles.bodyToggle}
-          aria-label={
-            english
-              ? 'Kill body: selected model, all multi-effort outlines, or off'
-              : '斩杀体：选中模型、全部多档位模型轮廓、关闭'
-          }
-          title={
-            english
-              ? 'BODY SEL: selected model · BODY ALL: 6 multi-effort outlines · BODY OFF'
-              : '体·选：选中模型 · 体·全：6 个多档位模型轮廓 · 体·关'
-          }
-          aria-pressed={bodyMode !== 'off'}
-          onClick={cycleBodyMode}
-        >
-          {bodyLabel}
-        </button>
+        {view === '3d' ? (
+          <>
+            <button
+              type="button"
+              className={`${styles.planeToggle} ${styles.cutOnly}`}
+              aria-label={english ? 'Show global kill surfaces' : '显示全局斩杀面'}
+              aria-pressed={showSurfaces}
+              onClick={() => setShowSurfaces(value => !value)}
+            >
+              {english ? 'SURFACE' : '斩杀面'}
+            </button>
+            <button
+              type="button"
+              className={styles.bodyToggle}
+              aria-label={
+                english
+                  ? 'Kill body: selected model, all multi-effort outlines, or off'
+                  : '斩杀体：选中模型、全部多档位模型轮廓、关闭'
+              }
+              title={
+                english
+                  ? `BODY SEL: selected model · BODY ALL: ${planeModelCount} multi-effort outlines · BODY OFF`
+                  : `体·选：选中模型 · 体·全：${planeModelCount} 个多档位模型轮廓 · 体·关`
+              }
+              aria-pressed={bodyMode !== 'off'}
+              onClick={cycleBodyMode}
+            >
+              {bodyLabel}
+            </button>
+          </>
+        ) : null}
         <span className={styles.familyLabel}>{english ? 'FAMILY' : '家族'}</span>
         <div className={styles.familyScroll} role="group" aria-label={english ? 'Filter by model family' : '按模型家族筛选'}>
           <button
