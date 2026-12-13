@@ -4,6 +4,7 @@ import {
   type RoastArea,
   type RoastLine,
 } from '@/data/roast';
+import { getSeasonalRoastLines } from '@/data/roast/seasonal';
 
 /**
  * 锐评弹幕的展示规则与抽样逻辑。
@@ -89,13 +90,18 @@ export function shouldShowRoast(pathname: string): boolean {
  *
  * 中英文各有 1000 条，区域分布一致，所以优先级表是共用的。
  * 传入 `random` 是为了测试可复现；生产用 Math.random。
+ *
+ * 季节包默认不混入，避免 `roast.test.ts` 的「恰好 1000 条」口径被日历影响；
+ * API 层显式传 `{ seasonal: true }` 才加入当前月份的几句话。
  */
 export function buildRoastDeck(
   locale = 'zh',
   random: () => number = Math.random,
   area?: RoastArea,
+  options: { seasonal?: boolean } = {},
 ): RoastLine[] {
   const source = getRoastLines(locale);
+  const seasonal = options.seasonal ? getSeasonalRoastLines(locale === 'en' ? 'en' : 'zh') : [];
   const pool: RoastLine[] = [];
 
   if (area) {
@@ -109,12 +115,14 @@ export function buildRoastDeck(
       pool.push(line, line, line);
     }
     for (const line of filler) pool.push(line);
+    for (const line of seasonal) pool.push(line, line, line);
   } else {
     for (const line of source) {
       const priority = ROAST_PRIORITY_AREAS.indexOf(line.area);
       const copies = priority >= 0 && priority < 6 ? 2 : 1;
       for (let i = 0; i < copies; i += 1) pool.push(line);
     }
+    for (const line of seasonal) pool.push(line, line, line);
   }
 
   for (let i = pool.length - 1; i > 0; i -= 1) {

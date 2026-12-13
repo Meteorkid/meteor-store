@@ -45,6 +45,7 @@ describe('弹幕设置解析', () => {
       align: 'bottom',
       count: 500,
       density: 'dense',
+      sceneMode: 'wild',
     });
     expect(parsed).toEqual({
       enabled: false,
@@ -55,6 +56,7 @@ describe('弹幕设置解析', () => {
       align: 'bottom',
       count: 500,
       density: 'dense',
+      sceneMode: 'wild',
     });
   });
 });

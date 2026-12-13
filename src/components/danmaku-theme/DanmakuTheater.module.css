@@ -804,3 +804,88 @@
   .memeLayer { display:none; }
   .toggle,.composer,.send,.panelItem,.chip,.quickOrb,.quickClose { transition:none; }
 }
+
+/* 轻反应：只给站方预置弹幕，卡片打开时出现在引文下方。 */
+.reactions { display:flex; flex-wrap:wrap; gap:7px; margin-top:16px; }
+.reaction {
+  display:inline-flex; align-items:center; gap:6px;
+  min-height:34px; padding:0 11px;
+  border:1px solid rgb(255 255 255 / .13); border-radius:999px;
+  background:rgb(255 255 255 / .03); color:rgb(244 247 252 / .7);
+  font-size:12px; cursor:pointer;
+  transition:border-color .18s ease,background-color .18s ease,color .18s ease;
+}
+.reaction em {
+  min-width:1ch; font-style:normal; font-family:var(--font-mono);
+  font-size:10px; color:#ffd3df; text-align:right;
+}
+.reaction[aria-pressed='true'] {
+  border-color:rgb(251 114 153 / .55);
+  background:rgb(251 114 153 / .14);
+  color:#ffd3df;
+}
+.reaction:disabled { cursor:default; opacity:.62; }
+
+/* 列表面板顶部的本周热榜 */
+.hotBlock {
+  margin:0 0 14px; padding:12px 13px;
+  border:1px solid rgb(251 114 153 / .18); border-radius:12px;
+  background:linear-gradient(135deg,rgb(251 114 153 / .08),rgb(255 255 255 / .02));
+}
+.hotTitle {
+  margin:0 0 9px; font-size:11px; font-weight:700;
+  letter-spacing:.12em; text-transform:uppercase; color:#ffd3df;
+}
+.hotList { display:grid; gap:4px; }
+.hotItem {
+  display:grid; grid-template-columns:22px 1fr auto; align-items:center; gap:8px;
+  width:100%; padding:7px 4px; border:0; border-radius:7px;
+  background:transparent; color:#fff; text-align:left; cursor:pointer;
+}
+.hotRank { font-family:var(--font-mono); font-size:10px; color:rgb(244 247 252 / .38); }
+.hotText {
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  font-size:12px; color:rgb(244 247 252 / .78);
+}
+.hotCount { font-family:var(--font-mono); font-size:10px; color:#ffd3df; }
+
+/* 首次进入舞台的一次性提示：不常驻，只负责把人引到“点弹幕/悬浮球”。 */
+.firstHint {
+  position:fixed; left:50%; bottom:calc(88px + env(safe-area-inset-bottom)); z-index:116;
+  transform:translateX(-50%);
+  display:flex; align-items:center; gap:14px;
+  width:max-content; max-width:calc(100vw - 32px);
+  padding:11px 13px 11px 16px;
+  border:1px solid rgb(251 114 153 / .28); border-radius:999px;
+  background:rgb(7 10 17 / .92);
+  box-shadow:0 16px 42px rgb(0 0 0 / .46);
+  -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px);
+  color:rgb(244 247 252 / .78); font-size:12px; line-height:1.5;
+  animation:danmakuHudIn .3s ease;
+}
+.firstHint span { min-width:0; }
+.firstHint button:focus-visible { outline:2px solid #ffd3df; outline-offset:2px; }
+.firstHint button {
+  flex:none; min-height:28px; padding:0 11px;
+  border:1px solid rgb(251 114 153 / .42); border-radius:999px;
+  background:rgb(251 114 153 / .14); color:#ffd3df;
+  font-size:11px; font-weight:600; cursor:pointer;
+}
+
+@media (max-width:760px) {
+  .firstHint { bottom:calc(82px + env(safe-area-inset-bottom)); width:calc(100vw - 28px); max-width:none; border-radius:16px; font-size:11px; }
+  .reaction { min-height:38px; }
+  .hotItem { grid-template-columns:18px 1fr auto; }
+  .hotText { font-size:13px; }
+}
+@media (hover:hover) and (pointer:fine) {
+  .hotItem:hover { background:rgb(255 255 255 / .05); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .firstHint { animation:none; }
+  .reaction,.hotItem { transition:none; }
+}
+
+@media (prefers-reduced-transparency:reduce), (prefers-contrast:more) {
+  .firstHint { -webkit-backdrop-filter:none; backdrop-filter:none; background:#080c14; }
+}

@@ -21,8 +21,10 @@ import {
   DANMAKU_SPEED_PX,
   readDanmakuSettings,
   writeDanmakuSettings,
+  type DanmakuSceneMode,
   type DanmakuSettings,
 } from './settings';
+import { buildSceneScript, nextDirectedScene, sceneIntervalMs, type DanmakuSceneKind } from './scene';
 import styles from './DanmakuTheater.module.css';
 
 /**
@@ -32,9 +34,11 @@ import styles from './DanmakuTheater.module.css';
  * ExperienceAwareChrome 才会挂载本组件。学习的是 B 站弹幕的机制，不是皮肤：
  * - 滚动弹幕从右向左，轨道互不叠字；顶部/底部弹幕固定居中、短时停留；
  * - 字号、速度、不透明度、显示区域、垂直位置、同屏条数、密度都可调，默认全屏 300 条；
- * - 每 11–18 秒换一场「节目」：彩虹、红色风暴、单色场、3D、螺旋、斜向；新老弹幕一起换色；
+ * - 场景导演按页面剧本换幕：彩虹、红色风暴、单色场、3D、螺旋、斜向、全息、故障、黑金；新老弹幕一起换色；
+ * - 卡片可点同感/笑死/同意，列表顶部有本周热榜；举报成功后本机立即隐藏；
  * - 时不时飘过「夯爆了」「我是酱板鸭」「爱你老己」这类梗贴纸，部分弹幕末尾还会带「（狗头）」式梗后缀；
  * - 底部控制栏只在首页首屏、随页面滚动：开关、发一条、弹幕列表、设置；发出去先入库，再把服务端 id 带回公屏；
+ * - 首次进入给一次提示，之后不再打扰；帧率持续偏低时自动收敛同屏条数；
  * - 非首页舞台、或首页控制栏滚出视口后，右下角出现低存在感悬浮球，点开变成与首页一致的长条控制栏；
  * - 点任意一条暂停并打开回复卡，提交进 `/api/feedback` 同一个意见池；
  * - 飘动层对读屏和键盘隐藏，等价入口是控制栏里的「弹幕列表」。
@@ -45,8 +49,8 @@ type FlightMotion = 'scroll' | 'spiral' | 'diagonal';
 
 type DanmakuFx = 'plain' | 'glow' | 'gradient' | 'outline' | 'tilt' | 'depth' | 'pulse' | 'extrude' | 'flip';
 type DanmakuTone = 'white' | 'yellow' | 'green' | 'cyan' | 'pink' | 'blue' | 'purple' | 'red' | 'orange' | 'lime' | 'ice' | 'magenta';
-type DanmakuSceneKind = 'rainbow' | 'red' | 'mono' | 'threeD' | 'spiral' | 'diagonal' | 'holo' | 'glitch' | 'editorial';
 type DanmakuReportReason = 'spam' | 'abuse' | 'nsfw' | 'illegal' | 'other';
+type DanmakuReaction = 'like' | 'laugh' | 'agree';
 
 const REPORT_REASONS: readonly { value: DanmakuReportReason; label: string }[] = [
   { value: 'spam', label: 'reportReasonSpam' },
@@ -69,8 +73,13 @@ const MONO_TONES: readonly DanmakuTone[] = ['red', 'cyan', 'pink', 'yellow', 'wh
 const HOLO_TONES: readonly DanmakuTone[] = ['cyan', 'ice', 'blue', 'purple', 'pink', 'magenta', 'lime', 'white'];
 const GLITCH_TONES: readonly DanmakuTone[] = ['white', 'cyan', 'red', 'green', 'ice'];
 const EDITORIAL_TONES: readonly DanmakuTone[] = ['white', 'yellow', 'orange', 'ice'];
-const SCENE_KINDS: readonly DanmakuSceneKind[] = ['rainbow', 'red', 'mono', 'threeD', 'spiral', 'diagonal', 'holo', 'glitch', 'editorial'];
-const SCENE_LABELS: Partial<Record<DanmakuSceneKind, string>> = {
+const SCENE_LABELS: Record<DanmakuSceneKind, string> = {
+  rainbow: 'RAINBOW / 彩虹场',
+  red: 'RED ALERT / 红色风暴',
+  mono: 'MONO / 单色场',
+  threeD: '3D / 立体字',
+  spiral: 'SPIRAL / 螺旋',
+  diagonal: 'DIAGONAL / 斜向',
   holo: 'HOLO / 全息视界',
   glitch: 'GLITCH / 信号故障',
   editorial: 'EDITORIAL / 黑金编辑',
@@ -416,6 +425,9 @@ interface Flight {
 }
 
 const SEEN_KEY_PREFIX = 'meteor:danmaku:seen:v2';
+const HIDDEN_KEY = 'meteor:danmaku:hidden:v1';
+const REACTED_KEY = 'meteor:danmaku:reacted:v1';
+const FIRST_HINT_KEY = 'meteor:danmaku:first-hint:v1';
 const FIXED_ROWS = 9;
 const FIXED_HOLD_MS = 2800;
 const TOP_INSET = 56;
@@ -462,11 +474,14 @@ function pickSceneTone(scene: DanmakuScene, id: string): DanmakuTone {
   return pickDanmakuTone(id);
 }
 
-function nextScene(current: DanmakuScene): DanmakuScene {
-  const choices = SCENE_KINDS.filter(kind => kind !== current.kind);
-  const kind = choices[Math.floor(Math.random() * choices.length)];
-  const mono = MONO_TONES[Math.floor(Math.random() * MONO_TONES.length)];
-  return { kind, mono };
+function nextSceneInScript(
+  current: DanmakuScene,
+  script: readonly DanmakuSceneKind[],
+): DanmakuScene {
+  return {
+    kind: nextDirectedScene(current.kind, script),
+    mono: MONO_TONES[Math.floor(Math.random() * MONO_TONES.length)],
+  };
 }
 
 function seenStorageKey(scope: string): string {
@@ -491,6 +506,32 @@ function persistSeen(scope: string, ids: string[]): void {
   }
 }
 
+
+function readStringSet(key: string, limit = 60): string[] {
+  try {
+    const raw = localStorage.getItem(key);
+    const parsed: unknown = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed)
+      ? parsed.filter((item): item is string => typeof item === 'string').slice(-limit)
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+function persistStringSet(key: string, values: Iterable<string>, limit = 60): void {
+  try {
+    localStorage.setItem(key, JSON.stringify([...values].slice(-limit)));
+  } catch {
+    // 隐私模式不可写，只在本次会话生效。
+  }
+}
+
+/** 只有站方预置的 r/e 文案允许轻反应；用户自发的 feedback id 不参与排名。 */
+function isReactableLine(id: string): boolean {
+  return /^[re]\d{3}$/.test(id);
+}
+
 export default function DanmakuTheater() {
   const locale = useLocale() === 'en' ? 'en' : 'zh';
   const t = useTranslations('RoastDanmaku');
@@ -505,6 +546,13 @@ export default function DanmakuTheater() {
   const homeBarSlot = mounted && homepage ? document.getElementById('danmaku-home-bar') : null;
   const [settings, setSettings] = useState<DanmakuSettings>(readDanmakuSettings);
   const [scene, setScene] = useState<DanmakuScene>({ kind: 'rainbow', mono: 'red' });
+  const [qualityCap, setQualityCap] = useState<number | null>(null);
+  const [hiddenIds, setHiddenIds] = useState<string[]>([]);
+  const [firstHint, setFirstHint] = useState(false);
+  const [reactionCounts, setReactionCounts] = useState<Record<DanmakuReaction, number>>({ like: 0, laugh: 0, agree: 0 });
+  const [reacted, setReacted] = useState<string[]>([]);
+  const [reactionPending, setReactionPending] = useState<string | null>(null);
+  const [hotLines, setHotLines] = useState<(RoastLine & { count: number })[]>([]);
   const [viewport, setViewport] = useState(() => ({
     width: typeof window === 'undefined' ? 1440 : window.innerWidth,
     height: typeof window === 'undefined' ? 900 : window.innerHeight,
@@ -543,6 +591,7 @@ export default function DanmakuTheater() {
   const nextKey = useRef(1);
   const memeKey = useRef(1);
   const bag = useRef<RoastLine[]>([]);
+  const hidden = useRef<Set<string>>(new Set());
   const seen = useRef<string[]>([]);
   const seenScope = useRef<string | null>(null);
   const measureCanvas = useRef<HTMLCanvasElement | null>(null);
@@ -560,10 +609,16 @@ export default function DanmakuTheater() {
   const stageInitialized = useRef(false);
   const contextKey = useRef<string | null>(null);
   const previousCount = useRef(settings.count);
+  const hourlyKey = useRef<string | null>(null);
+  const forcedSceneUntil = useRef(0);
+  const emitRef = useRef<((line?: RoastLine, mine?: boolean, warmup?: boolean, force?: boolean) => boolean) | null>(null);
+  const selectedId = useRef<string | null>(null);
 
   const mobile = viewport.width <= 760;
   const fontPx = DANMAKU_FONT_PX[settings.fontSize] * (mobile ? 0.72 : 1);
-  const maxOnScreen = mobile ? Math.min(settings.count, DANMAKU_MOBILE_MAX_COUNT) : settings.count;
+  const maxOnScreen = mobile
+    ? Math.min(settings.count, DANMAKU_MOBILE_MAX_COUNT, qualityCap ?? Number.POSITIVE_INFINITY)
+    : Math.min(settings.count, qualityCap ?? Number.POSITIVE_INFINITY);
   // 控制栏在首页首屏的流内，不占固定视口；弹幕层在所有舞台页都铺到屏幕底部。
   const bottomInset = 16;
   const plan = useMemo(() => planDanmakuLanes({
@@ -592,12 +647,14 @@ export default function DanmakuTheater() {
   const listVisible = stage && listOpen;
   const settingsVisible = stage && settingsOpen;
   const paused = selected !== null || listVisible || pageHidden;
+  const sceneScript = useMemo(() => buildSceneScript(area, settings.sceneMode), [area, settings.sceneMode]);
+  const sceneStep = Math.max(0, sceneScript.indexOf(scene.kind));
   // 悬浮发射器：非首页舞台一直可用；首页则等首屏那条控制栏滚出视口后再出现，
   // 避免和流内输入条同时出现。弹幕关着也保留入口，发送成功会自动打开弹幕。
   const quickDockVisible = mounted && stage && !selected && !listOpen
     && (quickOpen || (!settingsOpen && (!homepage || !homeBarVisible)));
 
-  /* 每隔十几秒换一种「节目」：彩虹、红色风暴、单色场、3D、螺旋、斜向。 */
+  /* 场景导演：按当前页面的剧本换幕，不再每十几秒掷一次骰子。 */
   useEffect(() => {
     if (!mounted || !stage || !settings.enabled || reducedMotion) return;
     let stopped = false;
@@ -606,16 +663,101 @@ export default function DanmakuTheater() {
       if (stopped) return;
       timer = setTimeout(() => {
         if (stopped) return;
-        setScene(current => nextScene(current));
+        setScene(current => nextSceneInScript(current, sceneScript));
         schedule();
-      }, 11000 + Math.random() * 7000);
+      }, sceneIntervalMs(settings.sceneMode));
     };
     schedule();
     return () => {
       stopped = true;
       clearTimeout(timer);
     };
-  }, [mounted, reducedMotion, settings.enabled, stage]);
+  }, [mounted, reducedMotion, sceneScript, settings.enabled, settings.sceneMode, stage]);
+
+  /* 切页或切强度后，当前场景可能不在新剧本里；先落到第一幕，避免 HUD 与剧本对不上。 */
+  useEffect(() => {
+    if (Date.now() < forcedSceneUntil.current) return;
+    if (sceneScript.includes(scene.kind)) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- 剧本变化后同步到第一幕
+    setScene(current => ({ ...current, kind: sceneScript[0] }));
+  }, [scene.kind, sceneScript]);
+
+  /* 本地治理状态：举报过的弹幕、点过反应的按钮、首次提示，都只存在这台设备。 */
+  useEffect(() => {
+    const hiddenStored = readStringSet(HIDDEN_KEY, 120);
+    hidden.current = new Set(hiddenStored);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- 挂载后读 localStorage，避免 SSR 水合不一致
+    setHiddenIds(hiddenStored);
+    setReacted(readStringSet(REACTED_KEY, 120));
+  }, []);
+
+  useEffect(() => {
+    selectedId.current = selected?.id ?? null;
+  }, [selected]);
+
+  const dismissFirstHint = useCallback(() => {
+    setFirstHint(false);
+    persistStringSet(FIRST_HINT_KEY, ['1'], 1);
+  }, []);
+
+  /* 首次进入舞台页给一条一次性提示；不改变「输入条只在首页常驻」的规则。 */
+  useEffect(() => {
+    if (!mounted || !stage || !settings.enabled) return;
+    try {
+      if (localStorage.getItem(FIRST_HINT_KEY)) return;
+    } catch {
+      return;
+    }
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- 首次提示要等挂载后确认本地标记
+    setFirstHint(true);
+    const timer = setTimeout(dismissFirstHint, 8000);
+    return () => clearTimeout(timer);
+  }, [dismissFirstHint, mounted, settings.enabled, stage]);
+
+  /* 帧率自适应：连续两秒低于 42fps 就压到 120/160 条，恢复 52fps 以上再放开。 */
+  useEffect(() => {
+    if (!mounted || !stage || !settings.enabled || reducedMotion) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- 关掉弹幕/减少动态时立即解除限制
+      setQualityCap(null);
+      return;
+    }
+    let raf = 0;
+    let frames = 0;
+    let windowStart = performance.now();
+    let lowWindows = 0;
+    let highWindows = 0;
+    const tick = (now: number) => {
+      if (document.hidden) {
+        frames = 0;
+        windowStart = now;
+        lowWindows = 0;
+        highWindows = 0;
+      } else {
+        frames += 1;
+        const elapsed = now - windowStart;
+        if (elapsed >= 1000) {
+          const fps = (frames * 1000) / elapsed;
+          if (fps < 42) {
+            lowWindows += 1;
+            highWindows = 0;
+          } else if (fps > 52) {
+            highWindows += 1;
+            lowWindows = 0;
+          } else {
+            lowWindows = 0;
+            highWindows = 0;
+          }
+          if (lowWindows >= 2) setQualityCap(mobile ? 120 : 160);
+          if (highWindows >= 4) setQualityCap(null);
+          frames = 0;
+          windowStart = now;
+        }
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [mobile, mounted, reducedMotion, settings.enabled, stage]);
 
   /* 切场景时连已经在飞的字一起换色：否则红色场/彩虹场要等十几秒才看得出变化。 */
   useEffect(() => {
@@ -733,6 +875,7 @@ export default function DanmakuTheater() {
     const key = `${locale}:${area}:${pathname}`;
     if (contextKey.current === key) return;
     contextKey.current = key;
+    forcedSceneUntil.current = 0;
     setDeck([]);
     setFlights([]);
     setMemes([]);
@@ -772,7 +915,7 @@ export default function DanmakuTheater() {
       .then(response => (response.ok ? response.json() : Promise.reject(new Error('bad response'))))
       .then((data: { lines?: RoastLine[] }) => {
         if (cancelled || !Array.isArray(data.lines)) return;
-        setDeck(data.lines);
+        setDeck(data.lines.filter(line => !hidden.current.has(line.id)));
         bag.current = [];
         warmupUntil.current = performance.now() + 900;
       })
@@ -832,9 +975,18 @@ export default function DanmakuTheater() {
   }, [fontPx]);
 
   const takeLine = useCallback((): RoastLine | null => {
+    const pick = () => {
+      while (bag.current.length > 0) {
+        const line = bag.current.pop();
+        if (line && !hidden.current.has(line.id)) return line;
+      }
+      return null;
+    };
+    const fromBag = pick();
+    if (fromBag) return fromBag;
     if (deck.length === 0) return null;
-    if (bag.current.length === 0) bag.current = shuffle(deck);
-    return bag.current.pop() ?? null;
+    bag.current = shuffle(deck);
+    return pick();
   }, [deck]);
 
   const emit = useCallback((explicit?: RoastLine, mine = false, warmup = false, force = false): boolean => {
@@ -931,6 +1083,49 @@ export default function DanmakuTheater() {
     return true;
   }, [locale, maxOnScreen, measure, plan, rememberSeen, scene, settings.enabled, settings.speed, takeLine, viewport.width]);
 
+  useEffect(() => {
+    emitRef.current = emit;
+  }, [emit]);
+
+  /* 整点彩蛋：每小时 00 分来一场红色弹幕雨，当前标签可见才触发，一小时只触发一次。 */
+  useEffect(() => {
+    if (!mounted || !stage || !settings.enabled || reducedMotion) return;
+    let stopped = false;
+    const burstTimers: ReturnType<typeof setTimeout>[] = [];
+
+    const trigger = () => {
+      if (stopped || document.hidden) return;
+      const now = new Date();
+      if (now.getMinutes() !== 0 || now.getSeconds() > 15) return;
+      const key = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}-${now.getHours()}`;
+      if (hourlyKey.current === key) return;
+      hourlyKey.current = key;
+      forcedSceneUntil.current = Date.now() + 12_000;
+      setScene({ kind: 'red', mono: 'red' });
+      for (let index = 0; index < 4; index += 1) {
+        burstTimers.push(setTimeout(() => {
+          if (!stopped) emitRef.current?.(undefined, false, true, true);
+        }, index * 220));
+      }
+      // 12 秒后把导演权还给当前页面的剧本；红色场不会一直赖着不走。
+      burstTimers.push(setTimeout(() => {
+        if (stopped) return;
+        forcedSceneUntil.current = 0;
+        setScene(current => (
+          sceneScript.includes(current.kind) ? current : nextSceneInScript(current, sceneScript)
+        ));
+      }, 12_000));
+    };
+
+    trigger();
+    const interval = setInterval(trigger, 10_000);
+    return () => {
+      stopped = true;
+      clearInterval(interval);
+      burstTimers.forEach(clearTimeout);
+    };
+  }, [mounted, reducedMotion, sceneScript, settings.enabled, stage]);
+
   /* 发射循环：密度决定节拍，轨道全忙就跳过这一拍 */
   useEffect(() => {
     if (!mounted || !stage || !settings.enabled || reducedMotion || paused || deck.length === 0) return;
@@ -1007,6 +1202,90 @@ export default function DanmakuTheater() {
       (target?.isConnected ? target : listButton.current)?.focus({ preventScroll: true });
     });
   }, []);
+
+  /* 卡片打开时读三类反应计数；失败就保持 0，不影响回复/举报主流程。 */
+  useEffect(() => {
+    if (!selected || !isReactableLine(selected.id)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- 切换到不可反应的弹幕时清空计数
+      setReactionCounts({ like: 0, laugh: 0, agree: 0 });
+      return;
+    }
+    let cancelled = false;
+    setReactionCounts({ like: 0, laugh: 0, agree: 0 });
+    fetch(`/api/danmaku/reactions?ids=${encodeURIComponent(selected.id)}`)
+      .then(response => (response.ok ? response.json() : Promise.reject(new Error('bad response'))))
+      .then((data: { counts?: Partial<Record<DanmakuReaction, number>> }) => {
+        if (cancelled || !data.counts) return;
+        setReactionCounts({
+          like: Number(data.counts.like) || 0,
+          laugh: Number(data.counts.laugh) || 0,
+          agree: Number(data.counts.agree) || 0,
+        });
+      })
+      .catch(() => {
+        // 读不到计数就按 0 显示，反应按钮仍可尝试写入。
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [selected]);
+
+  const reactToLine = useCallback(async (reaction: DanmakuReaction) => {
+    if (!selected || !isReactableLine(selected.id) || reactionPending) return;
+    const targetId = selected.id;
+    const key = `${targetId}:${reaction}`;
+    if (reacted.includes(key)) return;
+
+    setReactionPending(key);
+    const nextReacted = [...reacted, key].slice(-120);
+    setReacted(nextReacted);
+    persistStringSet(REACTED_KEY, nextReacted, 120);
+    setReactionCounts(current => ({ ...current, [reaction]: current[reaction] + 1 }));
+
+    try {
+      const response = await fetch('/api/danmaku/reactions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: targetId, reaction }),
+      });
+      const data: { counts?: Partial<Record<DanmakuReaction, number>> } = await response.json().catch(() => ({}));
+      if (!response.ok || !data.counts) throw new Error('reaction failed');
+      if (selectedId.current !== targetId) return;
+      setReactionCounts({
+        like: Number(data.counts.like) || 0,
+        laugh: Number(data.counts.laugh) || 0,
+        agree: Number(data.counts.agree) || 0,
+      });
+    } catch {
+      // 写入失败就撤回乐观计数和本地「已点」标记，避免用户以为点上了。
+      if (selectedId.current === targetId) {
+        setReactionCounts(current => ({ ...current, [reaction]: Math.max(0, current[reaction] - 1) }));
+      }
+      const rolledBack = nextReacted.filter(item => item !== key);
+      setReacted(rolledBack);
+      persistStringSet(REACTED_KEY, rolledBack, 120);
+    } finally {
+      setReactionPending(null);
+    }
+  }, [reacted, reactionPending, selected]);
+
+  /* 列表打开时取本周热榜；热榜只返回站方预置文案。 */
+  useEffect(() => {
+    if (!listVisible) return;
+    let cancelled = false;
+    fetch(`/api/danmaku/reactions?top=1&lang=${locale}`)
+      .then(response => (response.ok ? response.json() : Promise.reject(new Error('bad response'))))
+      .then((data: { top?: (RoastLine & { count: number })[] }) => {
+        if (cancelled) return;
+        setHotLines(Array.isArray(data.top) ? data.top.filter(line => !hidden.current.has(line.id)) : []);
+      })
+      .catch(() => {
+        // 热榜失败不影响列表本身。
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [listVisible, locale]);
 
   const openList = useCallback(() => {
     lastTrigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -1197,7 +1476,8 @@ export default function DanmakuTheater() {
   };
 
   const submitReport = async () => {
-    if (!selected || reportStatus === 'submitting') return;
+    const target = selected;
+    if (!target || reportStatus === 'submitting') return;
     setReportStatus('submitting');
     setReportError('');
     setReportNeedLogin(false);
@@ -1209,7 +1489,7 @@ export default function DanmakuTheater() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           targetType: 'danmaku',
-          targetId: selected.id,
+          targetId: target.id,
           reason: reportReason,
           detail: reportDetail.trim() || undefined,
           pagePath,
@@ -1223,6 +1503,13 @@ export default function DanmakuTheater() {
         return;
       }
       if (!response.ok) throw new Error(data.error || t('reportError'));
+      // 举报成功就先把这条从本机舞台撤掉；管理员复核是另一条线，不让被举报内容继续飘。
+      hidden.current.add(target.id);
+      const nextHidden = [...hidden.current].slice(-120);
+      setHiddenIds(nextHidden);
+      persistStringSet(HIDDEN_KEY, nextHidden, 120);
+      setDeck(current => current.filter(line => line.id !== target.id));
+      setFlights(current => current.filter(flight => flight.line.id !== target.id));
       setReportStatus('success');
     } catch (submitError) {
       setReportStatus('error');
@@ -1235,9 +1522,13 @@ export default function DanmakuTheater() {
     textarea.current?.focus({ preventScroll: true });
   };
 
-  const panelLines = deck.length === 0
+  const visibleDeck = useMemo(
+    () => deck.filter(line => !hiddenIds.includes(line.id)),
+    [deck, hiddenIds],
+  );
+  const panelLines = visibleDeck.length === 0
     ? []
-    : Array.from({ length: Math.min(18, deck.length) }, (_, index) => deck[(listOffset + index) % deck.length]);
+    : Array.from({ length: Math.min(18, visibleDeck.length) }, (_, index) => visibleDeck[(listOffset + index) % visibleDeck.length]);
   const loginReturn = pathname.replace(/^\/(?:zh|en)(?=\/|$)/, '') || '/';
 
   const settingsPanelNode = (
@@ -1314,6 +1605,9 @@ export default function DanmakuTheater() {
         onChange={value => updateSettings({ count: Number(value) })}
       />
       {mobile && <p className={styles.settingNote}>{t('countMobileNote', { max: DANMAKU_MOBILE_MAX_COUNT })}</p>}
+      {qualityCap !== null && qualityCap < settings.count && (
+        <p className={styles.settingNote} role="status">{t('qualityNote', { count: maxOnScreen })}</p>
+      )}
       <Segmented
         label={t('density')}
         value={settings.density}
@@ -1324,6 +1618,17 @@ export default function DanmakuTheater() {
         ]}
         onChange={value => updateSettings({ density: value as DanmakuSettings['density'] })}
       />
+      <Segmented
+        label={t('sceneMode')}
+        value={settings.sceneMode}
+        options={[
+          ['auto', t('sceneAuto')],
+          ['restrained', t('sceneRestrained')],
+          ['wild', t('sceneWild')],
+        ]}
+        onChange={value => updateSettings({ sceneMode: value as DanmakuSceneMode })}
+      />
+      <p className={styles.settingNote}>{t('sceneNote')}</p>
 
       {reducedMotion && <p className={styles.reduceNote}>{t('reduceMotion')}</p>}
     </div>
@@ -1360,14 +1665,12 @@ export default function DanmakuTheater() {
             data-mono={scene.kind === 'mono' ? 'true' : 'false'}
             aria-hidden="true"
           >
-            {SCENE_LABELS[scene.kind] && (
-              <div key={scene.kind} className={styles.sceneHud} data-scene={scene.kind} aria-hidden="true">
-                <span className={styles.sceneHudIndex}>
-                  SCENE {String(SCENE_KINDS.indexOf(scene.kind) + 1).padStart(2, '0')}
-                </span>
-                <span className={styles.sceneHudName}>{SCENE_LABELS[scene.kind]}</span>
-              </div>
-            )}
+            <div key={scene.kind} className={styles.sceneHud} data-scene={scene.kind} aria-hidden="true">
+              <span className={styles.sceneHudIndex}>
+                DIRECTOR {String(sceneStep + 1).padStart(2, '0')}/{String(sceneScript.length).padStart(2, '0')}
+              </span>
+              <span className={styles.sceneHudName}>{SCENE_LABELS[scene.kind]}</span>
+            </div>
           {flights.map(item => {
             // 3D 场让屏幕上已有的字也一起立起来；单色场统一由场景色覆盖。
             const fx = scene.kind === 'threeD' ? pick3dFx(item.line.id) : item.fx;
@@ -1666,6 +1969,26 @@ export default function DanmakuTheater() {
               </button>
             </div>
 
+            {hotLines.length > 0 && (
+              <section className={styles.hotBlock} aria-label={t('hotTitle')}>
+                <p className={styles.hotTitle}>{t('hotTitle')}</p>
+                <div className={styles.hotList}>
+                  {hotLines.map((line, index) => (
+                    <button
+                      key={line.id}
+                      type="button"
+                      className={styles.hotItem}
+                      onClick={event => openLine(line, event.currentTarget)}
+                    >
+                      <span className={styles.hotRank}>{String(index + 1).padStart(2, '0')}</span>
+                      <span className={styles.hotText}>{line.text}</span>
+                      <span className={styles.hotCount}>{line.count}</span>
+                    </button>
+                  ))}
+                </div>
+              </section>
+            )}
+
             <div className={styles.panelList}>
               {panelLines.length === 0 ? (
                 <p className={styles.empty}>{t('empty')}</p>
@@ -1682,7 +2005,7 @@ export default function DanmakuTheater() {
 
             <footer className={styles.panelFoot}>
               <Link href="/feedback">{t('panelFoot')}</Link>
-              <span>{deck.length > 0 ? t('panelCount') : ''}</span>
+              <span>{visibleDeck.length > 0 ? t('panelCount') : ''}</span>
             </footer>
           </section>
         </div>
@@ -1735,6 +2058,33 @@ export default function DanmakuTheater() {
                 <h2 id="danmaku-card-title" className={styles.quote}>
                   {locale === 'zh' ? `「${selected.text}」` : selected.text}
                 </h2>
+
+                {isReactableLine(selected.id) && (
+                  <div className={styles.reactions} role="group" aria-label={t('reactions')}>
+                    {([
+                      ['like', '🙌', 'reactionLike'],
+                      ['laugh', '😂', 'reactionLaugh'],
+                      ['agree', '👍', 'reactionAgree'],
+                    ] as const).map(([reaction, emoji, label]) => {
+                      const key = `${selected.id}:${reaction}`;
+                      const picked = reacted.includes(key);
+                      return (
+                        <button
+                          key={reaction}
+                          type="button"
+                          className={styles.reaction}
+                          aria-pressed={picked}
+                          disabled={picked || reactionPending !== null}
+                          onClick={() => reactToLine(reaction)}
+                        >
+                          <span aria-hidden="true">{emoji}</span>
+                          <span>{t(label)}</span>
+                          <em>{reactionCounts[reaction]}</em>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
 
                 <div className={styles.chips}>
                   {[t('chip1'), t('chip2'), t('chip3')].map(chip => (
@@ -1838,6 +2188,13 @@ export default function DanmakuTheater() {
               </form>
             )}
           </section>
+        </div>
+      )}
+
+      {firstHint && settings.enabled && !selected && !listOpen && !settingsOpen && !quickOpen && (
+        <div className={styles.firstHint} role="status">
+          <span>{t('firstHint')}</span>
+          <button type="button" onClick={dismissFirstHint}>{t('firstHintClose')}</button>
         </div>
       )}
     </>
