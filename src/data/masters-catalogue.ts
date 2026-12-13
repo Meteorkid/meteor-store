@@ -145,7 +145,7 @@ const researchCatalogue: MastersCatalogueEntry[] = [
     ['Master of Philosophy (MPhil)', '研究型硕士（自选方向）', '全日制 1.5–2 年', 'research'],
   ]),
   ...researchSchool('australia', 'Adelaide University', 'Adelaide University', 'https://adelaide.edu.au/study/degrees/', AUSTRALIA_INTAKE, [
-    ['Master of Philosophy (MPhil)', '研究型硕士（自选方向）', '全日制 1.5–2 年', 'research'],
+    ['Master of Philosophy', '计算机科学', '全日制 2 年', 'research', 'https://adelaide.edu.au/study/degrees/master-of-philosophy/'],
   ]),
   ...researchSchool('australia', 'The University of Western Australia', 'The University of Western Australia', 'https://www.uwa.edu.au/study/postgraduate', AUSTRALIA_INTAKE, [
     ['MPhil in Computer Science', '计算机科学', '全日制 2 年', 'research', 'https://www.uwa.edu.au/study/courses/master-of-philosophy'],

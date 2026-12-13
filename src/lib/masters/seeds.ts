@@ -755,6 +755,16 @@ export const mastersSeeds: MastersRoundInput[] = [
     officialUrl: 'https://www.unsw.edu.au/study/international-students/admissions-info',
     sourceNote: 'UNSW 官方 International Student Admissions 页：2027 Term 3 国际生 offshore 申请截止 2027-06-10；onshore 为 2027-08-12，不混入本记录。官方只给日期，未补时刻或时区；名额满可能提前关闭。',
   }, '2026-12-10'),
+  seed('adelaide-mphil-2027-rolling', 'australia', {
+    ...base, university: 'Adelaide University', programme: 'Master of Philosophy',
+    subject: '计算机科学', studyMode: '全日制 2 年', studyType: 'research', intakeLabel: '2027 年 1 月 / 7 月入学',
+    applicantGroup: '国际申请者（含中国学生），需先确定导师组与研究项目', roundName: '2027 两次入学（无统一截止日）',
+    openingState: 'open', openingNote: 'Adelaide University 官方页面写明 2027 申请已开放、1 月与 7 月两次入学；录取取决于是否有合适导师组与资源。',
+    deadlineStatus: 'unannounced', deadlineOn: null, deadlineText: '无统一截止日；2027 年 1 月/7 月入学，建议提前联系导师并预留评审时间',
+    rolling: true, mayCloseEarly: false,
+    officialUrl: 'https://adelaide.edu.au/study/degrees/master-of-philosophy/',
+    sourceNote: 'Adelaide University 官方 Master of Philosophy 2027 国际生页面：2 年全日制、96 学分、1 月/7 月入学、2027 申请已开放；官网未给统一申请截止日，未补造日期。录取条件包括合适导师组与资源。',
+  }, '2026-12-13'),
   seed('sydney-mphil-eng-2027-rolling', 'australia', {
     ...base, university: 'The University of Sydney', programme: 'Master of Philosophy (Engineering)',
     subject: '计算机科学', studyMode: '全日制 1–2 年', studyType: 'research', intakeLabel: '2027 研究入学季（1/3/7/10 月）',

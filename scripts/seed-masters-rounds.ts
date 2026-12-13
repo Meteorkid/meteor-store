@@ -123,6 +123,7 @@ const NEW_SEED_IDS = new Set([
   'sit-meng-2027-rolling',
   'uwa-mphil-cs-2027-rolling',
   'sydney-mphil-eng-2027-rolling',
+  'adelaide-mphil-2027-rolling',
 ]);
 
 async function main() {
