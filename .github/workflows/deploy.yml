@@ -32,11 +32,14 @@ jobs:
       # 只监听服务器 127.0.0.1，所以照 deploy/deploy-local.sh 的做法：
       # SSH 隧道借用生产库/Redis，只读连接串从服务器 .env.production 读取，
       # 改写端口后经 $GITHUB_ENV 传给 Build。连接串全程掩码，绝不进日志。
-      - name: Open build tunnels to production DB/Redis (read-only)
+      - name: Open build tunnels and build (same step, tunnel must outlive build)
         env:
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
           DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          NEXT_PUBLIC_SITE_URL: ${{ secrets.NEXT_PUBLIC_SITE_URL }}
+          NEXT_PUBLIC_SHOW_PRICING: ${{ secrets.NEXT_PUBLIC_SHOW_PRICING }}
+          NEXT_PUBLIC_SENTRY_DSN: ${{ secrets.NEXT_PUBLIC_SENTRY_DSN }}
         run: |
           set -euo pipefail
           umask 077
@@ -85,19 +88,35 @@ jobs:
               exit 1
             fi
           done
-          {
-            echo "DATABASE_URL=$build_db_url"
-            echo "REDIS_URL=$build_redis_url"
-          } >> "$GITHUB_ENV"
-          echo "生产库/Redis 只读隧道已建立"
-
-      - name: Build (on runner, 内存充足不会 OOM)
-        env:
-          NEXT_PUBLIC_SITE_URL: ${{ secrets.NEXT_PUBLIC_SITE_URL }}
-          NEXT_PUBLIC_SHOW_PRICING: ${{ secrets.NEXT_PUBLIC_SHOW_PRICING }}
-          NEXT_PUBLIC_SENTRY_DSN: ${{ secrets.NEXT_PUBLIC_SENTRY_DSN }}
-        # 未配置可用的只读生产库通道时明确停止，不能发布空数据降级产物。
-        run: SKIP_TYPE_CHECK=1 bash deploy/build-verified.sh
+          export DATABASE_URL="$build_db_url"
+          export REDIS_URL="$build_redis_url"
+          echo "生产库/Redis 只读隧道已建立（与构建同一步，避免后台 ssh 被步骤清理）"
+          # 不泄密诊断：只输出端口连通性与连接参数名，绝不输出连接串
+          for port in 15432 16379; do
+            if (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null; then
+              exec 3>&- 3<&-
+              echo "诊断: 127.0.0.1:$port 可连通"
+            else
+              echo "诊断: 127.0.0.1:$port 不可连通" >&2
+              exit 1
+            fi
+          done
+          node --input-type=module <<'NODE'
+          import pg from 'pg';
+          const u = new URL(process.env.DATABASE_URL);
+          console.log('诊断: DATABASE_URL 参数名 =', [...u.searchParams.keys()].join(',') || '(无)');
+          const client = new pg.Client({ connectionString: process.env.DATABASE_URL, connectionTimeoutMillis: 10000 });
+          try {
+            await client.connect();
+            const r = await client.query("SHOW default_transaction_read_only");
+            console.log('诊断: pg 连接成功, default_transaction_read_only =', r.rows[0].default_transaction_read_only);
+          } catch (e) {
+            console.error('诊断: pg 连接失败, code =', e.code || '(无)', 'name =', e.name);
+            process.exitCode = 1;
+          } finally { await client.end().catch(() => {}); }
+          NODE
+          # 未配置可用的只读生产库通道时明确停止，不能发布空数据降级产物。
+          SKIP_TYPE_CHECK=1 bash deploy/build-verified.sh
 
       - name: Package .next
         run: |
