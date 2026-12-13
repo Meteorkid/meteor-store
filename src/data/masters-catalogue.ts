@@ -157,6 +157,9 @@ const researchCatalogue: MastersCatalogueEntry[] = [
     ['Master of Philosophy (Information Technology)', '信息技术', '全日制 2 年', 'research', 'https://www.qut.edu.au/courses/master-of-philosophy?international'],
     ['Master of Philosophy (Data Science)', '数据科学', '全日制 2 年', 'research', 'https://www.qut.edu.au/courses/master-of-philosophy?international'],
   ]),
+  ...researchSchool('australia', 'University of Wollongong', 'University of Wollongong', 'https://www.uow.edu.au/study/courses/master-of-philosophy---eis/', AUSTRALIA_INTAKE, [
+    ['Master of Philosophy - Faculty of Engineering and Information Sciences (Computer Science)', '计算机科学', '全日制 2 年；可兼读', 'research', 'https://www.uow.edu.au/study/courses/master-of-philosophy---eis/?major=44179&students=international&year=2027'],
+  ]),
 ];
 
 export const mastersCatalogue: readonly MastersCatalogueEntry[] = [
