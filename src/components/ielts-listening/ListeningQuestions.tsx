@@ -144,6 +144,8 @@ export default function ListeningQuestions({ lesson, answers, onChange, scope, g
   function sectionHeader(section: ListeningSection, index: number) {
     const numbers = sectionNumbers.get(index) ?? [];
     const wordLimit = section.kind === 'completion' ? section.wordLimit : null;
+    const answered = numbers.filter(number => (answers[String(number)] ?? '').trim()).length;
+    const done = numbers.length > 0 && answered >= numbers.length;
     return <div className="mb-3 space-y-2">
       <div className="flex flex-wrap items-center gap-2">
         <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-white/70">
@@ -151,6 +153,10 @@ export default function ListeningQuestions({ lesson, answers, onChange, scope, g
         </span>
         {wordLimit && <span className="rounded border border-white/15 px-2 py-0.5 text-[11px] tracking-wide text-white/60">{wordLimit}</span>}
         {section.kind === 'choice-multiple' && <span className="text-[11px] text-white/60">{copy.selectCount(section.select)}</span>}
+        {numbers.length > 0 && <span aria-label={copy.answeredBadge(answered, numbers.length)}
+          className={`ml-auto rounded-full border px-2 py-0.5 text-[11px] font-semibold tabular-nums ${done ? 'border-emerald-300/30 bg-emerald-400/10 text-emerald-100' : answered > 0 ? 'border-white/15 bg-white/[0.06] text-white/70' : 'border-white/10 text-white/40'}`}>
+          {copy.answeredBadge(answered, numbers.length)}
+        </span>}
       </div>
       <p className="text-[13px] leading-6 text-white/60">{section.instruction}</p>
     </div>;

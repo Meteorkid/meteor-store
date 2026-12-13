@@ -145,6 +145,7 @@ export default function ListeningTranscript({
     {indices.map(sentenceIndex => {
       const utterance = transcript[sentenceIndex];
       const badges = badgesAt.get(sentenceIndex) ?? [];
+      const startsTurn = sentenceIndex === 0 || transcript[sentenceIndex - 1]?.speaker !== utterance.speaker;
       const active = activeIndex === sentenceIndex;
       const tone = SPEAKER_TONES[(speakerIndex.get(utterance.speaker) ?? 0) % SPEAKER_TONES.length];
       return <li key={sentenceIndex} id={`sentence-${sentenceIndex + 1}`} data-sentence={sentenceIndex + 1}
@@ -156,13 +157,13 @@ export default function ListeningTranscript({
             {active ? <span aria-hidden="true" className={styles.eq}><span /><span /><span /></span> : <span aria-hidden="true">▶</span>}
           </button>
           <div className="min-w-0 flex-1">
-            <div className="mb-0.5 flex flex-wrap items-center gap-2">
-              <span className={`t-eyebrow ${tone}`}>{speakerLabel.get(utterance.speaker) ?? utterance.speaker}</span>
+            {(startsTurn || badges.length > 0) && <div className="mb-0.5 flex flex-wrap items-center gap-2">
+              {startsTurn && <span className={`t-eyebrow ${tone}`}>{speakerLabel.get(utterance.speaker) ?? utterance.speaker}</span>}
               {badges.map(answer => <span key={answer.number}
                 className={`rounded px-1.5 py-0.5 text-[11px] font-semibold ${graded ? (wrongNumbers.includes(answer.number) ? 'bg-rose-400/20 text-rose-100' : 'bg-emerald-400/20 text-emerald-100') : 'bg-white/10 text-white/60'}`}>
                 {copy.practice.wrongBadge(answer.number)}
               </span>)}
-            </div>
+            </div>}
             <p lang="en" data-word-sentence={sentenceIndex} className="text-[15px] leading-7 text-white/85">
               {renderWords(utterance, sentenceIndex)}
             </p>
