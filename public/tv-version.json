@@ -1,0 +1,13 @@
+{
+  "versionCode": 18,
+  "versionName": "1.9.1",
+  "apkUrl": "https://pub-bf20b073342b438aa6ebbdc8e1683ee1.r2.dev/app/meteor-tv-1.9.1.apk",
+  "sha256": "527a63318f6f23dc7ca0107a09cc2d58e75adf4a419142ae2519c563bbd50438",
+  "size": 33334,
+  "publishedAt": "2026-12-13",
+  "notes": [
+    "修复遥控器确定键与方向键焦点错位",
+    "片库与排行榜增量加载，减少首屏渲染",
+    "新增电视壳程序化焦点样式"
+  ]
+}

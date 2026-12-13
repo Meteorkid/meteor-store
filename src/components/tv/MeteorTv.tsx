@@ -3,7 +3,7 @@
 
 import type Hls from 'hls.js';
 import type { CSSProperties, PointerEvent as ReactPointerEvent, SyntheticEvent } from 'react';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import {
   tvFilms,
   tvFilmCollectionLabel,
@@ -120,6 +120,9 @@ const RECENT_CHANNEL_KEY = 'meteor-tv-recent-channel-v1';
 const HERO_ROTATE_MS = 9000;
 const AMBIENT_IDLE_MS = 120_000;
 const HOME_SHELF_SIZE = 24;
+/** 电视内存有限：片库和排行榜先渲染一屏多的卡片，按遥控器再增量补。 */
+const LIBRARY_PAGE_SIZE = 24;
+const RANKING_PAGE_SIZE = 60;
 
 /** 排片和随机都发生在用户按键之后；集中在这里，避免在渲染路径直接取时间/随机数。 */
 function nowMs() {
@@ -706,6 +709,17 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
   const [tab, setTab] = useState<Tab>(initialNavigation.tab);
   const [navigationInput, setNavigationInput] = useState({ initialTab, initialQuery });
   const [rankingMode, setRankingMode] = useState<RankingPeriod>('week');
+  const [libraryLimits, setLibraryLimits] = useState<Partial<Record<TvLibraryKind, number>>>({});
+  const [rankingLimit, setRankingLimit] = useState(RANKING_PAGE_SIZE);
+  const libraryFilterKey = `${libraryKind}|${decade ?? ''}|${releaseYear ?? ''}|${libraryTags.join('|')}`;
+
+  // 换筛选条件或榜单后重新从第一屏开始，不能把上一个筛选的展开数量带过去。
+  useEffect(() => {
+    setLibraryLimits({});
+  }, [libraryFilterKey]);
+  useEffect(() => {
+    setRankingLimit(RANKING_PAGE_SIZE);
+  }, [rankingMode]);
 
   // 从全站搜索再次跳到同一部 /tv 路由时，组件不会重新挂载；在渲染期同步
   // 外部导航状态，既覆盖 search → watch 的回退，也避免 effect 里的级联 setState。
@@ -1011,6 +1025,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     () => buildTvRanking(rankingData, libraryFilms, rankingMode),
     [libraryFilms, rankingData, rankingMode],
   );
+  const visibleRanking = rankingEntries.slice(0, rankingLimit);
   const rankingSource = rankingMode === 'classics'
     ? {
         ...rankingData.sources.classics,
@@ -1181,6 +1196,17 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     matchesTvLibraryFilters(film, { kind: libraryKind, decade, releaseYear, tags: libraryTags })
   ), [decade, libraryFilms, libraryKind, libraryTags, releaseYear]);
 
+  // 片库分组只算一次；渲染时按 kind 取，避免每帧重复遍历两千多部片。
+  const libraryByKind = useMemo(() => {
+    const groups = new Map<TvLibraryKind, RankingFilm[]>();
+    for (const kind of tvLibraryKinds) {
+      groups.set(kind, filteredFilms.filter(film => getTvLibraryKind(film) === kind));
+    }
+    return groups;
+  }, [filteredFilms]);
+
+  // 搜索框的每次按键都过滤两千多部片；结果可以晚一帧，输入不能卡。
+  const deferredQuery = useDeferredValue(normalizedQuery);
   const searchResults = useMemo(() => libraryFilms.filter(film => {
     const fields = [
       film.title.zh,
@@ -1193,8 +1219,8 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     } else {
       fields.push(film.originalTitle, film.director, ...film.cast, tvFilmCollectionLabel(film.collection, locale));
     }
-    return matchesTvFilm(normalizedQuery, fields, searchPhonetics?.[film.id]);
-  }), [libraryFilms, locale, normalizedQuery, searchPhonetics]);
+    return matchesTvFilm(deferredQuery, fields, searchPhonetics?.[film.id]);
+  }), [deferredQuery, libraryFilms, locale, searchPhonetics]);
 
   const continueWatching = useMemo(() => {
     if (!progressReady) return [];
@@ -2684,6 +2710,24 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     return () => window.removeEventListener('keydown', onKey);
   }, [playingFilm, activeFilm, liveChannel]);
 
+  // 遥控器/网页键盘的 Enter 兜底：APK 的合成键盘事件不会触发按钮原生 click，
+  // 不能只靠浏览器的默认行为。可操作元素统一在这里激活一次。
+  useEffect(() => {
+    if (playingFilm || activeFilm || activeSeries || liveChannel || randomOpen || clearConfirm) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Enter' || event.defaultPrevented) return;
+      const active = document.activeElement;
+      if (!(active instanceof HTMLElement) || active === document.body || active === document.documentElement) return;
+      if (active.matches('input, textarea, select')) return;
+      const target = active.closest<HTMLElement>('button, a[href], [role="button"], [data-tv-card]');
+      if (!target) return;
+      event.preventDefault();
+      target.click();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [playingFilm, activeFilm, activeSeries, liveChannel, randomOpen, clearConfirm]);
+
   const handleCardKeyNav = (event: KeyboardEvent) => {
     const key = event.key;
     if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(key)) return;
@@ -3671,8 +3715,11 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
               )}
 
               {tvLibraryKinds.map(kind => {
-                const films = filteredFilms.filter(film => getTvLibraryKind(film) === kind);
+                const films = libraryByKind.get(kind) ?? [];
                 if (films.length === 0) return null;
+                const limit = Math.min(films.length, libraryLimits[kind] ?? LIBRARY_PAGE_SIZE);
+                const visible = films.slice(0, limit);
+                const remaining = films.length - visible.length;
                 const headingId = `meteor-tv-library-${kind}-title`;
                 return (
                   <section key={kind} className={styles.section} aria-labelledby={headingId}>
@@ -3682,10 +3729,31 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                       blurb={kind === 'series' ? copy.seriesCount(films.length) : copy.filmCount(films.length)}
                     />
                     <div className={styles.rail} data-tv-rail={`library-${kind}`}>
-                      {films.map(film => (
+                      {visible.map(film => (
                         <FilmCard key={film.id} film={film} locale={locale} copy={copy}
                           progress={cardProgress(film)} onOpen={openWatchedFilm} />
                       ))}
+                      {remaining > 0 && (
+                        <button
+                          type="button"
+                          data-tv-card={`library-more-${kind}`}
+                          className={styles.moreCard}
+                          onClick={() => {
+                            const next = Math.min(films.length, limit + LIBRARY_PAGE_SIZE);
+                            setLibraryLimits(current => ({ ...current, [kind]: next }));
+                            // 新卡片挂载后再把焦点送过去；不能停在已经消失的“加载更多”上。
+                            window.setTimeout(() => {
+                              const rail = document.querySelector<HTMLElement>(`[data-tv-rail="library-${kind}"]`);
+                              const cards = rail ? Array.from(rail.querySelectorAll<HTMLElement>('[data-tv-card]')) : [];
+                              cards[Math.min(limit, cards.length - 1)]?.focus();
+                            }, 80);
+                          }}
+                        >
+                          <span className={styles.morePlus} aria-hidden="true">+</span>
+                          <strong>{copy.libraryMore}</strong>
+                          <span className={styles.moreCount}>{kind === 'series' ? copy.seriesCount(remaining) : copy.filmCount(remaining)}</span>
+                        </button>
+                      )}
                     </div>
                   </section>
                 );
@@ -3742,7 +3810,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
               </header>
               {rankingEntries.length > 0 ? (
                 <div className={styles.rankingList} aria-labelledby="meteor-tv-ranking-title">
-                  {rankingEntries.map(entry => (
+                  {visibleRanking.map(entry => (
                     <div key={entry.id} className={styles.rankingRow} data-tv-rail={`ranking-item-${entry.rank}`}>
                       <RankingCard
                         entry={entry}
@@ -3752,6 +3820,26 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                       />
                     </div>
                   ))}
+                  {rankingEntries.length > visibleRanking.length && (
+                    <div className={styles.rankingMoreRow} data-tv-rail="ranking-more">
+                      <button
+                        type="button"
+                        data-tv-card="ranking-more"
+                        className={styles.ghostButton}
+                        onClick={() => {
+                          const nextEntry = rankingEntries[rankingLimit];
+                          const next = Math.min(rankingEntries.length, rankingLimit + RANKING_PAGE_SIZE);
+                          setRankingLimit(next);
+                          window.setTimeout(() => {
+                            if (!nextEntry) return;
+                            document.querySelector<HTMLElement>(`[data-tv-rail="ranking-item-${nextEntry.rank}"] [data-tv-card]`)?.focus();
+                          }, 80);
+                        }}
+                      >
+                        {copy.rankingMore(rankingEntries.length - visibleRanking.length)}
+                      </button>
+                    </div>
+                  )}
                 </div>
               ) : (
                 <p className={styles.emptyNote}>{copy.collectionEmpty}</p>

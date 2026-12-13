@@ -4874,3 +4874,108 @@
     transform: none;
   }
 }
+
+/* 片库/排行榜的增量入口：保持一个海报位的大小，遥控器右键可以直接落上来。 */
+.moreCard {
+  display: flex;
+  min-height: 300px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px dashed rgb(255 255 255 / .24);
+  border-radius: 18px;
+  padding: 20px;
+  background: rgb(255 255 255 / .035);
+  color: #fff;
+  text-align: center;
+  transition: background-color 160ms ease, transform 220ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.moreCard:hover {
+  background: rgb(255 255 255 / .08);
+}
+
+.moreCard:focus-visible {
+  outline: none;
+  background: #fff;
+  color: #000;
+  transform: scale(1.03);
+}
+
+.moreCard strong {
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.moreCount {
+  color: currentColor;
+  font-size: 13px;
+  opacity: .62;
+}
+
+.morePlus {
+  font-size: 42px;
+  font-weight: 300;
+  line-height: 1;
+  opacity: .9;
+}
+
+.rankingMoreRow {
+  display: flex;
+  justify-content: center;
+  padding: 20px 0 56px;
+}
+
+/*
+ * APK 电视壳的性能模式：1080p WebView 上连续 blur / backdrop-filter
+ * 会把 GPU 占满，方向键和 OK 的反馈就变成“没反应”。
+ * 只在 ?tv=1 的壳里降级，普通浏览器不受影响。
+ */
+.tv[data-tv-shell='1'] .ambient {
+  display: none;
+}
+
+.tv[data-tv-shell='1'] .heroImage {
+  animation: none !important;
+}
+
+.tv[data-tv-shell='1'] .topbar {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: rgb(5 6 10 / .96);
+}
+
+.tv[data-tv-shell='1'] *,
+.tv[data-tv-shell='1'] *::before,
+.tv[data-tv-shell='1'] *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+
+/* Android TV 的遥控器按键由原生层合成，WebView 不会把程序化 .focus()
+   判定成 :focus-visible。电视壳里必须让 :focus 也有清晰的焦点反馈，
+   否则用户会看到“焦点不知道去哪了”，按 OK 像是在乱点。 */
+[data-tv-shell='1'] [data-tv-tab]:focus {
+  outline: none;
+  background: #fff;
+  color: #000;
+  transform: scale(1.04);
+}
+
+[data-tv-shell='1'] [data-tv-card]:focus:not([data-tv-tab]) {
+  outline: 3px solid rgb(255 255 255 / .96);
+  outline-offset: 3px;
+}
+
+[data-tv-shell='1'] input:focus,
+[data-tv-shell='1'] textarea:focus,
+[data-tv-shell='1'] select:focus {
+  outline: 3px solid rgb(255 255 255 / .96);
+  outline-offset: 2px;
+}
+
+[data-tv-shell='1'] [data-tv-ranking-card]:focus {
+  outline-offset: -3px;
+}
