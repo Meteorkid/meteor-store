@@ -17,6 +17,8 @@ const PALETTES = ['amber-mint', 'rose-sky', 'violet-gold', 'yellow-cyan'] as con
 type HighlightPalette = typeof PALETTES[number];
 const PALETTE_KEY = 'ielts:highlight-palette';
 const PALETTE_EVENT = 'ielts:highlight-palette-changed';
+const ONLY_HIGH_KEY = 'ielts:only-high';
+const ONLY_HIGH_EVENT = 'ielts:only-high-changed';
 const defaultPalette = () => PALETTES[0];
 
 function isPalette(value: string | null): value is HighlightPalette {
@@ -39,6 +41,19 @@ function subscribePalette(listener: () => void) {
   };
 }
 
+function readOnlyHigh() {
+  try { return window.localStorage.getItem(ONLY_HIGH_KEY) === '1'; } catch { return false; }
+}
+
+function subscribeOnlyHigh(listener: () => void) {
+  window.addEventListener('storage', listener);
+  window.addEventListener(ONLY_HIGH_EVENT, listener);
+  return () => {
+    window.removeEventListener('storage', listener);
+    window.removeEventListener(ONLY_HIGH_EVENT, listener);
+  };
+}
+
 interface Props { slug: string; locale: IeltsLocale; segments: IeltsSegment[]; alignment?: IeltsAlignment | null }
 type ActiveAlign = { segmentIndex: number; side: 'low' | 'high'; kind: 'zh' | 'en'; index: number };
 
@@ -51,6 +66,9 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
   const savedPalette = useSyncExternalStore(subscribePalette, readPalette, defaultPalette);
   const [temporaryPalette, setTemporaryPalette] = useState<HighlightPalette | null>(null);
   const palette = temporaryPalette ?? savedPalette;
+  const savedOnlyHigh = useSyncExternalStore(subscribeOnlyHigh, readOnlyHigh, () => false);
+  const [temporaryOnlyHigh, setTemporaryOnlyHigh] = useState<boolean | null>(null);
+  const onlyHigh = temporaryOnlyHigh ?? savedOnlyHigh;
   const noteButtons = useRef<Array<HTMLButtonElement | null>>([]);
   const settingsButtonRef = useRef<HTMLButtonElement>(null);
   const settingsCloseRef = useRef<HTMLButtonElement>(null);
@@ -91,6 +109,18 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
     } catch {
       // 浏览器禁止写入偏好时，当前阅读页仍可即时换色。
       setTemporaryPalette(value);
+    }
+  }
+
+  /** 复习模式：只留 8 分版。和配色一样记在本机，跨篇一致；隐私模式下本次阅读仍生效。 */
+  function toggleOnlyHigh() {
+    const next = !onlyHigh;
+    try {
+      window.localStorage.setItem(ONLY_HIGH_KEY, next ? '1' : '0');
+      setTemporaryOnlyHigh(null);
+      window.dispatchEvent(new Event(ONLY_HIGH_EVENT));
+    } catch {
+      setTemporaryOnlyHigh(next);
     }
   }
 
@@ -233,6 +263,10 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
 
   const secondaryFields = (
     <>
+      <button type="button" role="switch" aria-checked={onlyHigh}
+        onClick={() => { setLookup(null); toggleOnlyHigh(); }} className={styles.translationSwitch}>
+        <span aria-hidden="true" className={styles.switchTrack}><span /></span>{copy.onlyHigh}
+      </button>
       <button type="button" role="switch" aria-checked={wordLookupEnabled}
         onClick={() => { setLookup(null); setWordLookupEnabled(value => !value); }} className={styles.translationSwitch}>
         <span aria-hidden="true" className={styles.switchTrack}><span /></span>{copy.wordLookup}
@@ -262,7 +296,7 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
   );
 
   return (
-    <div className={styles.reader} data-highlight-palette={palette}>
+    <div className={styles.reader} data-highlight-palette={palette} data-only-high={onlyHigh ? 'true' : 'false'}>
       <div className={styles.toolbar} data-ielts-toolbar>
         <div className={styles.primaryControls}>
           <div role="group" aria-label={copy.readingMode} className={styles.modeGroup}>
@@ -291,7 +325,7 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
       </div>
       <div className={styles.legend}>
         {showChanges && <>
-          <span><span aria-hidden="true" className={styles.removed}>Aa</span> {copy.removedLegend}</span>
+          {!onlyHigh && <span><span aria-hidden="true" className={styles.removed}>Aa</span> {copy.removedLegend}</span>}
           <span><span aria-hidden="true" className={styles.added}>Aa</span> {copy.addedLegend}</span>
         </>}
         <span className={styles.hintLong}>{wordLookupEnabled ? copy.wordLookupHint : copy.translationHint}</span>
@@ -301,7 +335,7 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
 
       {view === 'full' ? (
         <div className={styles.fullEssays}>
-          {(['low', 'high'] as const).map(side => <section key={side} aria-label={side === 'low' ? copy.bandLowFull : copy.bandHighFull} className={styles.fullColumn}>
+          {(onlyHigh ? (['high'] as const) : (['low', 'high'] as const)).map(side => <section key={side} aria-label={side === 'low' ? copy.bandLowFull : copy.bandHighFull} className={styles.fullColumn}>
             <h3 className={styles.columnTitle} data-side={side}>{side === 'low' ? copy.bandLowFull : copy.bandHighFull}</h3>
             {paragraphs.map((indices, paragraphIndex) => <div key={paragraphIndex} className={styles.fullParagraph}>
               {showTranslations && hasTranslations ? indices.map(index => <div key={index} className={styles.bilingualSentence}>
@@ -325,7 +359,7 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
             <IeltsExpressionBlocks edits={expressionEditsForParagraph(segments, paragraphIndex + 1)}
               paragraph={paragraphIndex + 1} locale={locale} focus={focus} onLocate={locateExpression} />
             <div className={styles.columnHeadings} aria-hidden="true">
-              <span data-side="low">{copy.bandLowFull}</span><span data-side="high">{copy.bandHighFull}</span>
+              {!onlyHigh && <span data-side="low">{copy.bandLowFull}</span>}<span data-side="high">{copy.bandHighFull}</span>
             </div>
             {indices.map(index => {
               const segment = segments[index];
@@ -342,11 +376,11 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
                   </button>
                 </div>
                 <div className={styles.sentencePair}>
-                  <div className={`${styles.englishCell} ${styles.lowCell}`}>
+                  {!onlyHigh && <div className={`${styles.englishCell} ${styles.lowCell}`}>
                     <p className={styles.mobileLabel}>{copy.lowLabel}</p>
                     <p lang="en" className={styles.original} data-essay-side="low">{renderSentence(differences[index].low, 'low', index)}</p>
-                  </div>
-                  {showTranslations && hasTranslations && <div className={`${styles.translationCell} ${styles.lowTranslation}`}>{translation(index, 'low')}</div>}
+                  </div>}
+                  {!onlyHigh && showTranslations && hasTranslations && <div className={`${styles.translationCell} ${styles.lowTranslation}`}>{translation(index, 'low')}</div>}
                   <div className={`${styles.englishCell} ${styles.highCell}`}>
                     <p className={styles.mobileLabel} data-side="high">{copy.highLabel}</p>
                     <p lang="en" className={styles.revised} data-essay-side="high">{renderSentence(differences[index].high, 'high', index)}</p>

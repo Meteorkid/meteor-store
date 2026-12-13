@@ -82,6 +82,8 @@
 .reader .mobileLabel { margin: 0 0 0.45rem; color: var(--ielts-original-ink); font-size: 0.75rem; font-weight: 600; }
 .reader .mobileLabel[data-side='high'] { color: var(--ielts-upgrade-ink); }
 .highCell { margin-top: 1.3rem; }
+/* 只看 8 分版：5 分版整列收掉后，高分句就是这一对的第一块，不再和隐形内容拉开距离 */
+.reader[data-only-high='true'] .highCell { margin-top: 0; }
 .reader .translation { color: rgb(255 255 255 / 72%); font-family: var(--font-geist-sans), Arial, sans-serif; font-size: 0.875rem; font-weight: 400; line-height: 1.85; letter-spacing: 0.012em; padding-top: 0.65rem; overflow-wrap: anywhere; }
 .rowFooter { display: flex; align-items: center; justify-content: space-between; padding: 0.4rem 1rem 0.25rem; font-size: 0.75rem; color: rgb(255 255 255 / 65%); }
 .noteButton { display: inline-flex; align-items: center; gap: 0.65rem; padding: 0.25rem 0.4rem; }
@@ -111,6 +113,12 @@
   .rowFooter { padding-inline: 1.25rem; }
   .note { padding-inline: 1.25rem; }
   .fullEssays { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; }
+  /* 只看 8 分版：单列铺满，标题行、句对卡、全文都按一栏排 */
+  .reader[data-only-high='true'] .columnHeadings,
+  .reader[data-only-high='true'] .sentencePair,
+  .reader[data-only-high='true'] .fullEssays { grid-template-columns: minmax(0, 1fr); }
+  .reader[data-only-high='true'] .highCell,
+  .reader[data-only-high='true'] .highTranslation { grid-column: 1; }
 }
 @media (hover: hover) and (pointer: fine) {
   .modeButton:hover, .controlButton:hover, .noteButton:hover, .translationSwitch:hover { color: #fff; }
