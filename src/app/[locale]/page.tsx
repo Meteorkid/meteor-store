@@ -59,7 +59,6 @@ export default async function Home({
       name: product.name[language],
       tagline: product.tagline[language],
       logo: product.logo,
-      description: product.description[language],
       priceLabel,
       platforms: product.platforms,
     };

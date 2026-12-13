@@ -142,9 +142,9 @@ describe('首页星光首屏', () => {
     expect(orbitProducts.map(({ id, name, tagline, logo }) => ({ id, name, tagline, logo }))).toEqual(
       products.map(({ id, name, tagline, logo }) => ({ id, name: name[locale], tagline: tagline[locale], logo })),
     );
-    // 点行星后要能说清给谁/解决什么/多少钱/什么平台：三字段必须齐
+    // 点行星后只留一句话 tagline + 价格 + 平台，长介绍留在产品详情页，避免 dock 挤占行星画面
     for (const product of orbitProducts) {
-      expect(product.description).toBeTruthy();
+      expect(product.tagline).toBeTruthy();
       expect(product.priceLabel).toBeTruthy();
       expect(product.platforms?.length).toBeGreaterThan(0);
     }

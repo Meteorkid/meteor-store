@@ -17,8 +17,6 @@ export interface OrbitProduct {
   name: string;
   tagline: string;
   logo?: string;
-  /** 给谁、解决什么问题的一句话。 */
-  description?: string;
   /** 价格口径，如「当前免费领取永久授权 · 原价 ¥12」或「免费」。 */
   priceLabel?: string;
   platforms?: string[];
@@ -162,8 +160,7 @@ export default function OrbitHeroSection({ products }: { products: readonly Orbi
             </h2>
             {selected
               ? <>
-                  <p className="flex items-center gap-2"><ProductLogo src={selected.logo} size={20} /><span><strong>{selected.name}</strong> {selected.tagline}</span></p>
-                  {selected.description && <p className={styles.productDescription}>{selected.description}</p>}
+                  <p className={styles.productLine}><ProductLogo src={selected.logo} size={20} /><span><strong>{selected.name}</strong><span className={styles.tagline}>{selected.tagline}</span></span></p>
                   {(selected.priceLabel || selected.platforms?.length) && (
                     <p className={styles.productMeta}>
                       {selected.priceLabel && <span className={styles.priceLabel}>{selected.priceLabel}</span>}
@@ -182,7 +179,18 @@ export default function OrbitHeroSection({ products }: { products: readonly Orbi
                   </p>
                 </>}
           </div>
-          <div className={styles.actions}>
+          {selectedPlanet && selectedPlanet.products.length > 1 && (
+            <div className={styles.related} role="group" aria-label={english ? 'Products on this planet' : '这颗行星的产品'}>
+              {selectedPlanet.products.map(product => (
+                <button key={product.id} type="button" aria-pressed={selected?.id === product.id}
+                  onClick={() => setSelection({ planetId: selectedPlanet.id, productId: product.id })}>
+                  <span className="inline-flex items-center gap-1.5"><ProductLogo src={product.logo} size={18} />{product.name}</span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+        <div className={styles.actions}>
             <div className={styles.zoomControls} role="group" aria-label={english ? 'Camera zoom' : '镜头缩放'}>
               <button type="button" className={`${styles.reset} ${styles.zoomButton}`} aria-label={english ? 'Zoom out' : '缩小视图'}
                 disabled={!sceneAvailable} onClick={() => setZoomRequest({ factor: 1.25 })}>−</button>
@@ -211,17 +219,6 @@ export default function OrbitHeroSection({ products }: { products: readonly Orbi
               {selected ? (english ? 'View product' : '查看产品') : (english ? 'Browse products' : '浏览产品')}
             </Link>
           </div>
-          {selectedPlanet && selectedPlanet.products.length > 1 && (
-            <div className={styles.related} role="group" aria-label={english ? 'Products on this planet' : '这颗行星的产品'}>
-              {selectedPlanet.products.map(product => (
-                <button key={product.id} type="button" aria-pressed={selected?.id === product.id}
-                  onClick={() => setSelection({ planetId: selectedPlanet.id, productId: product.id })}>
-                  <span className="inline-flex items-center gap-1.5"><ProductLogo src={product.logo} size={18} />{product.name}</span>
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
       </div>
     </section>
   );
