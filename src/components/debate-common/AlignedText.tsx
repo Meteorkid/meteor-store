@@ -95,7 +95,7 @@ export default function AlignedText({
     toggle(index, token, event.currentTarget);
   }
 
-  function moveFocus(event: KeyboardEvent<HTMLSpanElement>, index: number) {
+  function moveFocus(event: KeyboardEvent<HTMLSpanElement>) {
     const scope = event.currentTarget.closest('[data-align-scope]');
     const words = Array.from(scope?.querySelectorAll<HTMLElement>(`[data-align-side="${side}"][data-align-token]`) ?? []);
     const current = words.indexOf(event.currentTarget);
@@ -116,18 +116,28 @@ export default function AlignedText({
       event.preventDefault();
       onSelect(null);
     } else if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
-      moveFocus(event, index);
+      moveFocus(event);
     }
   }
 
-  let cursor = 0;
-  let first = true;
-  const nodes = tokens.map((token, index) => {
-    if (!token) return null;
-    const at = text.indexOf(token, cursor);
-    if (at < 0) return null;
-    const gap = text.slice(cursor, at);
-    cursor = at + token.length;
+  // 先算好每个词在原文中的位置与间隔，再纯渲染：不在 map 回调里改游标变量，
+  // 避免 React Compiler 把渲染期赋值判为不纯。第一个可点词是 Tab 入口。
+  const placed = tokens.reduce<{ cursor: number; items: ({ token: string; index: number; gap: string } | null)[] }>(
+    (acc, token, index) => {
+      if (!token) return { cursor: acc.cursor, items: [...acc.items, null] };
+      const at = text.indexOf(token, acc.cursor);
+      if (at < 0) return { cursor: acc.cursor, items: [...acc.items, null] };
+      return {
+        cursor: at + token.length,
+        items: [...acc.items, { token, index, gap: text.slice(acc.cursor, at) }],
+      };
+    },
+    { cursor: 0, items: [] },
+  );
+  const firstInteractive = placed.items.findIndex(item => item && clickable[item.index]);
+  const nodes = placed.items.map(item => {
+    if (!item) return null;
+    const { token, index, gap } = item;
     const targets = links[index] ?? [];
     const interactive = clickable[index];
     if (!interactive) {
@@ -135,8 +145,7 @@ export default function AlignedText({
     }
     const selected = activeHere && selection?.side === side && selection.index === index;
     const counterpart = activeHere && selection?.side !== side && selection.targets.includes(index);
-    const tabIndex = first ? 0 : -1;
-    first = false;
+    const tabIndex = index === firstInteractive ? 0 : -1;
     const label = targets.length
       ? side === 'zh'
         ? `查看“${token}”在英文译文中的对应词`
@@ -182,7 +191,7 @@ export default function AlignedText({
       </Fragment>
     );
   });
-  const tail = text.slice(cursor);
+  const tail = text.slice(placed.cursor);
   return (
     <span lang={lang} className={className}>
       {nodes}

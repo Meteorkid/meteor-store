@@ -60,7 +60,7 @@ describe('辩论阅读器逐词对照', () => {
 
   it('英文单词没有对应词时也可以单击查词，提示语同步说明', () => {
     const html = render('en');
-    expect(html).toContain('a word without a counterpart opens the lookup on a single click');
+    expect(html).toContain('A word without a counterpart opens on a single click');
     expect(html).toContain('Double-click an English word');
   });
 

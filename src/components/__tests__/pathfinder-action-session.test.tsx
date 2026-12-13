@@ -59,6 +59,9 @@ const click = () => { ((button().props.onClick ?? button().props.onChange) as ()
 const settle = async () => { for (let index = 0; index < 8; index++) await Promise.resolve(); render(); };
 
 beforeEach(() => {
+  // usePathfinderToggle 在 effect 里监听 window 事件广播同页多实例状态；
+  // 测试环境是 node，需要给它一个真实的 EventTarget 才能验证监听/清理。
+  vi.stubGlobal('window', new EventTarget());
   runtime.user = { id: 'user-a' }; runtime.loading = false;
   runtime.states = []; runtime.refs = []; runtime.effects = []; runtime.pendingEffects = [];
   runtime.refreshAuth.mockClear(); runtime.refreshPage.mockClear();

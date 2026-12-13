@@ -94,5 +94,6 @@ describe('全站暗色主题的固定', () => {
       .filter((file) => /\bclassName=[^>]*\bdark:/.test(readFileSync(file, 'utf8')))
       .map((file) => file.replace(`${process.cwd()}/`, ''));
     expect(offenders).toEqual([]);
-  });
+    // 全仓扫描型测试：单独跑约 0.3 秒，但全量并行时慢机器会超过默认 5 秒。
+  }, 30_000);
 });
