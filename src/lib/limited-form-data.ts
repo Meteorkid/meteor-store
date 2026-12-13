@@ -9,6 +9,8 @@ export async function readLimitedFormData(
 ): Promise<LimitedFormDataResult> {
   const contentLength = Number(request.headers.get('content-length'));
   if (Number.isFinite(contentLength) && contentLength > maxBytes) {
+    // 提前拒绝也要取消请求体流，否则生产端继续写入已关闭的流会抛未处理异常。
+    await request.body?.cancel().catch(() => undefined);
     return { ok: false, reason: 'too_large' };
   }
   if (!request.body) return { ok: false, reason: 'invalid' };

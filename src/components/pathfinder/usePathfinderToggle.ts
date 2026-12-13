@@ -43,13 +43,15 @@ export function usePathfinderToggle({
 
   useEffect(() => {
     const onToggle = (event: Event) => {
-      const detail = (event as CustomEvent<{ endpoint: string; targetKey: string; value: boolean }>).detail;
-      if (!detail || detail.endpoint !== endpoint || detail.targetKey !== targetKey) return;
+      const detail = (event as CustomEvent<{ endpoint: string; targetKey: string; value: boolean; ownerId: string }>).detail;
+      // 广播必须带发起账号：A 的请求迟到返回时，页面可能已经切到 B，
+      // 不能把 A 的收藏状态写到 B 的控件上。
+      if (!detail || detail.endpoint !== endpoint || detail.targetKey !== targetKey || detail.ownerId !== ownerId) return;
       setState(current => (current.key === key ? { ...current, value: Boolean(detail.value) } : current));
     };
     window.addEventListener(TOGGLE_EVENT, onToggle);
     return () => window.removeEventListener(TOGGLE_EVENT, onToggle);
-  }, [endpoint, targetKey, key]);
+  }, [endpoint, targetKey, key, ownerId]);
 
   const toggle = async () => {
     if (loading || state.pending || request.current) return;
@@ -79,9 +81,11 @@ export function usePathfinderToggle({
       const data = await response.json();
       if (typeof data?.[responseField] !== 'boolean') throw new Error('Invalid action response');
       update({ value: data[responseField] });
-      window.dispatchEvent(new CustomEvent(TOGGLE_EVENT, {
-        detail: { endpoint, targetKey, value: data[responseField] },
-      }));
+      if (!controller.signal.aborted) {
+        window.dispatchEvent(new CustomEvent(TOGGLE_EVENT, {
+          detail: { endpoint, targetKey, value: data[responseField], ownerId },
+        }));
+      }
     } catch {
       update({ value: previous, error: 'failed' });
     } finally {

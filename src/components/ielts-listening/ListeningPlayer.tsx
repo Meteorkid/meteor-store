@@ -81,7 +81,9 @@ export default function ListeningPlayer({ audio, sentences, locale, startIndex, 
   const [started, setStarted] = useState(false);
   const [announce, setAnnounce] = useState('');
   const [scrubbing, setScrubbing] = useState(false);
-  const [portalHost, setPortalHost] = useState<HTMLElement | null>(null);
+  // 迷你条只在用户点过播放（started）后才出现，那时一定在浏览器里，
+  // 不需要用 effect 把 document.body 同步进 state。
+  const portalHost = typeof document === 'undefined' ? null : document.body;
 
   /** 当前句既给上层（原文高亮、生词出处），也给迷你条自己用；
    *  两处必须是同一个索引，否则会出现「原文高亮第 3 句、迷你条写第 5 句」。 */
@@ -89,8 +91,6 @@ export default function ListeningPlayer({ audio, sentences, locale, startIndex, 
     setActive(index);
     onActive(index);
   }, [onActive]);
-
-  useEffect(() => { setPortalHost(document.body); }, []);
 
   /* 迷你条只在「卡片整块滑出视口」时出现。阈值取 0.55 而不是 0：
    * 卡片还剩一半在屏幕上时冒出一条重复的控件，比没有更碍事。 */
@@ -248,8 +248,8 @@ export default function ListeningPlayer({ audio, sentences, locale, startIndex, 
 
   /* 单击回播放器、双击后退 5 秒：单击要等 280ms 再执行，
    * 否则第二次点按时页面已经滚走了，双击永远收不到。 */
-  const handleTextTap = () => {
-    const now = Date.now();
+  const handleTextTap = (event: React.MouseEvent) => {
+    const now = event.timeStamp;
     if (now - lastTap.current < 320) {
       lastTap.current = 0;
       if (tapTimer.current) { window.clearTimeout(tapTimer.current); tapTimer.current = null; }
@@ -259,11 +259,11 @@ export default function ListeningPlayer({ audio, sentences, locale, startIndex, 
     lastTap.current = now;
     tapTimer.current = window.setTimeout(() => {
       tapTimer.current = null;
-      backToPlayer();
+      backToPlayer(now + 280);
     }, 280);
   };
-  const backToPlayer = () => {
-    if (Date.now() - swipedAt.current < 400) return;
+  const backToPlayer = (now: number) => {
+    if (now - swipedAt.current < 400) return;
     sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
   const onMiniTouchStart = (event: React.TouchEvent) => {
@@ -281,7 +281,7 @@ export default function ListeningPlayer({ audio, sentences, locale, startIndex, 
     const base = active ?? startIndex;
     const next = Math.max(0, Math.min(sentences.length - 1, base + (dx < 0 ? 1 : -1)));
     if (next === base) return;
-    swipedAt.current = Date.now();
+    swipedAt.current = event.timeStamp;
     playFrom(next);
     setAnnounce(copy.sentenceNo(next + 1));
   };
@@ -415,7 +415,7 @@ export default function ListeningPlayer({ audio, sentences, locale, startIndex, 
               <p className="truncate text-[13px] leading-5 text-white/85">{speaking ? (currentLine || copy.playingNow) : copy.miniPaused}</p>
               {audio ? <p className="truncate t-footnote tabular-nums text-white/45">{timeText}{elapsedSec ? ` · ${copy.elapsedInline(formatSeconds(elapsedSec))}` : ''} · {copy.rewindHint}</p> : null}
             </button>
-            <button type="button" onClick={backToPlayer} aria-label={copy.backToPlayer}
+            <button type="button" onClick={event => backToPlayer(event.timeStamp)} aria-label={copy.backToPlayer}
               className="flex size-9 shrink-0 items-center justify-center rounded-full text-white/55 active:bg-white/10">
               <ChevronUpIcon />
             </button>

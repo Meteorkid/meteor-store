@@ -2331,26 +2331,6 @@ export const debateQuotes: Record<string, DebateQuote[]> = {
       noteEn: "Repetition paints the high-desire person as retreating when victory is uncertain, reversing addition from ambition into anxiety and setting up the case for pure pleasure under low desire.",
     },
   ],
-  "2023-pang-sweat-inquiry": [
-    {
-      zh: "很多时候是失去的痛感让我重新做了人生的价值排序。",
-      en: "Many times, it is the pain of loss that makes me re-order the values in life.",
-      noteZh: "这句把抽象的“成长”落到“痛感”与“价值排序”上，用因果句把失去转化为主动的重估，既回应对方“成长即获得”的预设，又为后文“标准太低”埋下伏笔。",
-      noteEn: "It grounds abstract \"growth\" in \"pain\" and \"re-ordering values,\" turning loss into active revaluation. The causal phrasing rebuts the opponent's premise that growth equals gain and sets up the later charge that their standard is too low.",
-    },
-    {
-      zh: "就像今天世界把我抛入了冷水，我的触觉让我知道这个水是冷的，我不知道我为什么进入了冷水，我不知道我要不要跳出这个冷水，我不知道在冷水里怎么生活。",
-      en: "Just like today the world throws me into cold water, my sense of touch lets me know the water is cold, I don't know why I entered the cold water, I don't know whether I should jump out of the cold water, I don't know how to live in the cold water.",
-      noteZh: "冷水比喻加三重“我不知道”的排比，把“仅感知到处境”与“真正理解并应对处境”切开；感知越具体，越显出对方成长标准的单薄，收束时“标准太低”的判词因此有了画面支撑。",
-      noteEn: "A cold-water metaphor plus a triple \"I don't know\" anaphora separates merely sensing a situation from understanding and coping with it. The more vivid the sensation, the thinner the opponent's standard looks, giving the closing verdict \"too low\" concrete backing.",
-    },
-    {
-      zh: "正是因为被丢掉了，丢到了冷水当中去，我才知道世界原来是有冷水的。因为还有一种幸存者偏差，是觉得世界的所有人都在享受冷水。",
-      en: "It is precisely because I was thrown into the cold water that I know the world has cold water. Because there is also a survivor bias, thinking that everyone in the world is enjoying cold water.",
-      noteZh: "承接冷水意象反打一耙：承认“知道有冷水”也算收获，却立刻用“幸存者偏差”指出这种认知的局限，把对方的让步转化为对其标准过低的又一佐证，转折干净有力。",
-      noteEn: "It picks up the cold-water image and turns it back: conceding that knowing cold water exists counts as gain, then invoking \"survivor bias\" to expose the limits of that knowledge, converting the opponent's concession into further proof their standard is too low. The turn is clean and forceful.",
-    },
-  ],
   "2023-pang-vs-chong": [
     {
       zh: "现实是一个没有意识的东西。引力今天在那里，它不是为了把你吸引在地球上而产生的，它只是恰恰出现了。",
@@ -3389,26 +3369,6 @@ export const debateQuotes: Record<string, DebateQuote[]> = {
       en: "From what moment did you stop believing that you had seen the fireworks?",
       noteZh: "以反问唤起听众的自我觉醒。",
       noteEn: "Uses a rhetorical question to awaken the audience's self-awareness.",
-    },
-  ],
-  "2025-pang-duo": [
-    {
-      zh: "在第二层公共服务均等化的背后，有一种观念认为男的是战士、女的是平民，所以要把女的保护起来、隔离起来。这不恰恰坐实了女性没有跟男性平等竞争的能力吗？",
-      en: "Behind the second layer of public-service equalization, there is an idea that men are warriors and women are civilians, so women must be protected and isolated. Doesn't that precisely confirm that women lack the ability to compete equally with men?",
-      noteZh: "先用“战士/平民”的二元比喻把保护主义观念具象化，再以反问收束，把“保护”翻转成“坐实无能”的指控，逻辑上完成归谬，语气上带锋芒。",
-      noteEn: "It first concretizes the protectionist idea through the warrior/civilian binary, then closes with a rhetorical question that flips 'protection' into proof of incapacity—a reductio with an edge.",
-    },
-    {
-      zh: "我认为，和我总算的女性长大，都是前辩人想告诉我，你们要去看男人在这个社会里的强大是什么样子，你要看女人在这个社会里强大是什么样子。",
-      en: "I think that growing up with the women I finally met, the former debaters wanted to tell me: you need to see what men's strength looks like in this society, and you need to see what women's strength looks like in this society.",
-      noteZh: "用“你要看……你要看……”的排比把个人成长经验升华为公共呼吁，两句结构对称、指向对照，把辩论从政策层面拉回到“看见”这一情感落点。",
-      noteEn: "The parallel 'you need to see… you need to see…' lifts personal growth into a public call; the symmetrical structure contrasts men's and women's strength and pulls the debate back to the emotional stake of being seen.",
-    },
-    {
-      zh: "其实外形的设计，它变成粉色，它就要收更多的钱。",
-      en: "Actually, the appearance design, when it turns pink, it charges more money.",
-      noteZh: "一句短促的观察把“粉色税”点破：颜色一变、价格就涨，用最日常的消费细节揭示性别定价的隐蔽机制，具体可感，胜过抽象控诉。",
-      noteEn: "A short observation exposes the 'pink tax': change the color, raise the price. A mundane consumer detail reveals the hidden mechanism of gendered pricing more vividly than abstract accusation.",
     },
   ],
   "2025-pang-entertainment": [

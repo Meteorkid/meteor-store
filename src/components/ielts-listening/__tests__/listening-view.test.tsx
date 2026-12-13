@@ -92,6 +92,6 @@ describe('ListeningQuestions 的 scope 收窄', () => {
     const grade = { score: 0, total: 10, results: lesson.answers.map(answer => ({ number: answer.number, correct: false, accepted: answer.accepted[0] })) };
     const html = renderToStaticMarkup(<ListeningQuestions lesson={lesson} answers={{ '1': 'wrong' }} onChange={() => {}}
       scope={null} graded grade={grade} locale="zh" />);
-    expect(html).toContain('→ Krause');
+    expect(html).toContain('正确答案 · Krause');
   });
 });
