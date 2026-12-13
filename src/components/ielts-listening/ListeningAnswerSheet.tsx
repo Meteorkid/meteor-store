@@ -24,17 +24,26 @@ export default function ListeningAnswerSheet({ numbers, answers, grade, locale, 
   onSubmit(): void;
 }) {
   const [open, setOpen] = useState(false);
+  const [onlyUnanswered, setOnlyUnanswered] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
   const handleRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
-  const close = useCallback(() => setOpen(false), []);
+  const close = useCallback(() => { setOpen(false); setOnlyUnanswered(false); }, []);
   useSheetDrag(sheetRef, handleRef, close, open);
 
   const copy = listeningText[locale].practice;
   const labels = locale === 'zh'
-    ? { answered: '已答', unanswered: '未答', correct: '答对', wrong: '答错' }
-    : { answered: 'Answered', unanswered: 'Not answered', correct: 'Correct', wrong: 'Wrong' };
+    ? {
+      answered: '已答', unanswered: '未答', correct: '答对', wrong: '答错',
+      filterAll: '全部', filterUnanswered: (n: number) => `未答 ${n}`,
+      continueAt: (n: number) => `继续答第 ${n} 题`, allAnswered: '这 10 题都答完了，可以直接提交', collapse: '暂时收起',
+    }
+    : {
+      answered: 'Answered', unanswered: 'Not answered', correct: 'Correct', wrong: 'Wrong',
+      filterAll: 'All', filterUnanswered: (n: number) => `${n} left`,
+      continueAt: (n: number) => `Continue with Q${n}`, allAnswered: 'All 10 answered — ready to submit', collapse: 'Not now',
+    };
   const stateLabel = (number: number, state: string) => locale === 'zh' ? `第 ${number} 题，${state}` : `Question ${number}, ${state}`;
 
   const results = useMemo(() => {
@@ -43,6 +52,10 @@ export default function ListeningAnswerSheet({ numbers, answers, grade, locale, 
     return map;
   }, [grade]);
   const answeredCount = numbers.filter(number => (answers[String(number)] ?? '').trim()).length;
+  const firstUnanswered = numbers.find(number => !(answers[String(number)] ?? '').trim());
+  const visibleNumbers = onlyUnanswered
+    ? numbers.filter(number => !(answers[String(number)] ?? '').trim())
+    : numbers;
 
   useEffect(() => {
     if (!open) return;
@@ -125,8 +138,21 @@ export default function ListeningAnswerSheet({ numbers, answers, grade, locale, 
               className="grid size-11 shrink-0 place-items-center rounded-full bg-white/10 text-lg text-white">×</button>
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-4">
-            <div className="grid grid-cols-6 gap-2">
-              {numbers.map(number => {
+            {!grade && numbers.length > 1 && <div role="group" aria-label={copy.answerSheet}
+              className="mb-3 flex gap-1 rounded-xl border border-white/10 bg-white/[0.04] p-1">
+              <button type="button" onClick={() => setOnlyUnanswered(false)} aria-pressed={!onlyUnanswered}
+                className={`min-h-11 flex-1 rounded-lg text-[13px] font-semibold transition-colors ${!onlyUnanswered ? 'bg-white/15 text-white' : 'text-white/55'}`}>
+                {labels.filterAll} <span className="tabular-nums text-white/45">{numbers.length}</span>
+              </button>
+              <button type="button" onClick={() => setOnlyUnanswered(true)} aria-pressed={onlyUnanswered}
+                className={`min-h-11 flex-1 rounded-lg text-[13px] font-semibold transition-colors ${onlyUnanswered ? 'bg-white/15 text-white' : 'text-white/55'}`}>
+                {labels.filterUnanswered(numbers.length - answeredCount)}
+              </button>
+            </div>}
+            {visibleNumbers.length === 0
+              ? <p className="rounded-xl border border-emerald-300/25 bg-emerald-400/[0.08] px-4 py-5 text-center text-[13px] leading-6 text-emerald-100">{labels.allAnswered}</p>
+              : <div className="grid grid-cols-6 gap-2">
+              {visibleNumbers.map(number => {
                 const answered = Boolean((answers[String(number)] ?? '').trim());
                 const result = results.get(number);
                 const state = result === true ? labels.correct : result === false ? labels.wrong : answered ? labels.answered : labels.unanswered;
@@ -149,7 +175,7 @@ export default function ListeningAnswerSheet({ numbers, answers, grade, locale, 
                   </span>
                 </button>;
               })}
-            </div>
+            </div>}
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-white/50">
               <span className="inline-flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-violet-500/60" />{labels.answered}</span>
               <span className="inline-flex items-center gap-1.5"><span className="size-2.5 rounded-sm border border-white/25" />{labels.unanswered}</span>
@@ -168,9 +194,19 @@ export default function ListeningAnswerSheet({ numbers, answers, grade, locale, 
                   <svg aria-hidden="true" viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M4 10.5l4 4 8-8.5" /></svg>
                   {copy.submitAction}
                 </button>
-              : <button type="button" onClick={close} className="w-full rounded-xl bg-violet-600 px-4 py-3 text-sm font-semibold text-white">
+              : grade ? <button type="button" onClick={close} className="min-h-12 w-full rounded-xl bg-violet-600 px-4 text-sm font-semibold text-white">
                   {copy.answerSheetDone}
+                </button>
+              : <>
+                {firstUnanswered !== undefined && <button type="button" onClick={() => jump(firstUnanswered)}
+                  className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-violet-600 px-4 text-sm font-semibold text-white">
+                  {labels.continueAt(firstUnanswered)}
+                  <svg aria-hidden="true" viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 10h11M11 5.5l4.5 4.5L11 14.5" /></svg>
                 </button>}
+                <button type="button" onClick={close} className="mt-1 min-h-11 w-full rounded-xl text-[13px] font-medium text-white/55">
+                  {labels.collapse}
+                </button>
+              </>}
           </div>
         </div>
       </div>,
