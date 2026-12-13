@@ -17,6 +17,11 @@ export interface OrbitProduct {
   name: string;
   tagline: string;
   logo?: string;
+  /** 给谁、解决什么问题的一句话。 */
+  description?: string;
+  /** 价格口径，如「当前免费领取永久授权 · 原价 ¥12」或「免费」。 */
+  priceLabel?: string;
+  platforms?: string[];
 }
 
 export default function OrbitHeroSection({ products }: { products: readonly OrbitProduct[] }) {
@@ -46,6 +51,9 @@ export default function OrbitHeroSection({ products }: { products: readonly Orbi
   }, [english, products]);
   const selectedPlanet = planets.find(planet => planet.id === selection?.planetId);
   const selected = selectedPlanet?.products.find(product => product.id === selection?.productId);
+  // 主产品在地球（见 orbit-products.ts：earth = xisland / xnook），名称以传入数据为准。
+  const earth = planets.find(planet => planet.id === 'earth');
+  const flagshipNames = earth?.products.map(product => product.name).join(' / ') || 'XIsland / XNook';
   const planetsRef = useRef<HTMLDivElement>(null);
   const catalogueRef = useRef<HTMLDetailsElement>(null);
 
@@ -153,8 +161,26 @@ export default function OrbitHeroSection({ products }: { products: readonly Orbi
               {selectedPlanet && !english && <>{' '}<span className={styles.originalName} lang="en">{selectedPlanet.originalName}</span></>}
             </h2>
             {selected
-              ? <p className="flex items-center gap-2"><ProductLogo src={selected.logo} size={20} /><span><strong>{selected.name}</strong> {selected.tagline}</span></p>
-              : <p>{english ? `${planets.length} planets · ${products.length} products` : `${planets.length} 颗行星 · ${products.length} 款产品`}</p>}
+              ? <>
+                  <p className="flex items-center gap-2"><ProductLogo src={selected.logo} size={20} /><span><strong>{selected.name}</strong> {selected.tagline}</span></p>
+                  {selected.description && <p className={styles.productDescription}>{selected.description}</p>}
+                  {(selected.priceLabel || selected.platforms?.length) && (
+                    <p className={styles.productMeta}>
+                      {selected.priceLabel && <span className={styles.priceLabel}>{selected.priceLabel}</span>}
+                      {selected.platforms?.map(platform => (
+                        <span key={platform} className={styles.platformPill}>{platform}</span>
+                      ))}
+                    </p>
+                  )}
+                </>
+              : <>
+                  <p>{english ? `${planets.length} planets · ${products.length} products` : `${planets.length} 颗行星 · ${products.length} 款产品`}</p>
+                  <p className={styles.flagshipHint}>
+                    {english
+                      ? `Flagships ${flagshipNames} live on ${earth?.name ?? 'Earth'} — select it to see them.`
+                      : `主产品 ${flagshipNames} 在${earth?.name ?? '地球'}，点${earth?.name ?? '地球'}查看。`}
+                  </p>
+                </>}
           </div>
           <div className={styles.actions}>
             <div className={styles.zoomControls} role="group" aria-label={english ? 'Camera zoom' : '镜头缩放'}>
@@ -167,7 +193,7 @@ export default function OrbitHeroSection({ products }: { products: readonly Orbi
               {english ? 'Overview' : '返回全景'}
             </button>
             <details ref={catalogueRef} className={styles.catalogue}>
-              <summary className={styles.reset}>{english ? 'All products' : '全部产品'}</summary>
+              <summary className={styles.reset}>{english ? 'Product index' : '产品索引'}</summary>
               <ul className={styles.productMenu} data-transparency-surface="panel">
                 {planets.flatMap(planet => planet.products.map(product => (
                   <li key={product.id}>

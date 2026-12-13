@@ -3,6 +3,8 @@
 import { useEffect, useRef } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
+import { FOUR_SYMBOLS, type FourSymbolId } from '@/data/celestial';
+import { orbitProductGroups } from '@/data/orbit-products';
 import localFont from 'next/font/local';
 
 const cursive = localFont({
@@ -129,6 +131,190 @@ function Feather({ className = '', style }: { className?: string; style?: React.
         strokeLinecap="round"
       />
     </svg>
+  );
+}
+
+/**
+ * 世界观故事：四象与行星轨道。
+ *
+ * 首页与导航只用简单标签（作品 / 实验室 / 纪事 / 手册），
+ * 这套命名背后的星图统一在这里讲，不挡在产品和帮助前面。
+ * 文案用组件内双语硬编码，沿用 four-regions-copy 的 { zh, en } 模式；
+ * 行星与产品的对应关系直接读 orbit-products.ts，避免两处写死后漂移。
+ */
+const WORLDVIEW_COPY = {
+  zh: {
+    eyebrow: '四象与行星轨道',
+    title: '这座小站的星图',
+    intro:
+      '站里其它地方只写简单的标签：作品、实验室、纪事、手册，点进去是什么，一眼就能看懂，不需要先学会一套世界观。这一节是留给好奇的人的——那些名字背后的星图，我在这里一次讲清。',
+    symbols: [
+      {
+        symbolId: 'azureDragon',
+        name: '青龙 · 作品',
+        href: '/products#core',
+        description:
+          '东方青龙，主生发。主线正在做的产品放在这里，是这座小站认真在卖、也一直在更新的那部分。',
+      },
+      {
+        symbolId: 'blackTortoise',
+        name: '玄武 · 实验室',
+        href: '/products#lab',
+        description:
+          '北方玄武，主收藏。做过的实验和免费小工具收在这里——不一定赚钱，但每一件都是真实需要时亲手做出来的。',
+      },
+      {
+        symbolId: 'vermilionBird',
+        name: '朱雀 · 纪事',
+        href: '/blog',
+        description: '南方朱雀。文章、记录与更新都在这里，是这座小站一路走来留下的字。',
+      },
+      {
+        symbolId: 'whiteTiger',
+        name: '白虎 · 手册',
+        href: '/docs',
+        description: '西方白虎。安装、激活与常见问题放在这里，遇到麻烦时先翻它。',
+      },
+    ],
+    mansions:
+      '四象每象七宿，合起来是完整的二十八宿。产品卡上的宿名也不是随机装饰：主线作品依次取青龙七宿，实验室作品依次取玄武七宿，宿名标的是它在星图里的位置与顺序，不是功能或价格等级。',
+    planetsTitle: '八颗行星，另一种看法',
+    planetsIntro:
+      '行星轨道是看这座小站的另一种方式：首页的行星轨道主题把产品放进太阳系，点选一颗行星，就能看到它轨道上的产品。由内到外，对应关系是这样的——行星归属只是导览分组，不代表功能或价格。',
+    closing:
+      '所以日常找东西，看简单标签就够了。星图留在这里，想听故事的时候再来。',
+  },
+  en: {
+    eyebrow: 'FOUR SYMBOLS & PLANETARY ORBITS',
+    title: 'The star chart behind this little shop',
+    intro:
+      'Everywhere else on this site uses plain labels — Work, Lab, Blog, Help — so you can tell where a link leads at a glance, without learning a worldview first. This section is for the curious: the star chart behind those names, told in one place.',
+    symbols: [
+      {
+        symbolId: 'azureDragon',
+        name: 'Azure Dragon · Work',
+        href: '/products#core',
+        description:
+          'The Azure Dragon of the East, symbol of growth. The flagship products live here — the part of the shop that is seriously for sale and always being updated.',
+      },
+      {
+        symbolId: 'blackTortoise',
+        name: 'Black Tortoise · Lab',
+        href: '/products#lab',
+        description:
+          'The Black Tortoise of the North, symbol of keeping. Past experiments and free little tools are collected here — not always profitable, but each one was built by hand when it was genuinely needed.',
+      },
+      {
+        symbolId: 'vermilionBird',
+        name: 'Vermilion Bird · Blog',
+        href: '/blog',
+        description:
+          'The Vermilion Bird of the South. Articles, notes, and updates live here — the words this little shop has left along the way.',
+      },
+      {
+        symbolId: 'whiteTiger',
+        name: 'White Tiger · Help',
+        href: '/docs',
+        description:
+          'The White Tiger of the West. Setup, activation, and common questions live here; check it first when something goes wrong.',
+      },
+    ],
+    mansions:
+      'Each symbol holds seven lunar mansions; together they make the complete twenty-eight. The mansion names on product cards are not random decoration either: flagship work takes the Azure Dragon’s seven mansions in order, lab work takes the Black Tortoise’s. A mansion marks a product’s place and order in the star chart, not its features or price tier.',
+    planetsTitle: 'Eight planets, another way to look',
+    planetsIntro:
+      'The planetary orbits are another way to see this shop: the Planetary Orbits theme on the home page places products in the solar system, and selecting a planet shows the products along its orbit. From the innermost out, the mapping is below — planet assignment is only a guide grouping, not a statement about features or price.',
+    closing:
+      'So for everyday browsing, the plain labels are enough. The star chart stays here, for whenever you feel like a story.',
+  },
+} as const satisfies Record<
+  'zh' | 'en',
+  {
+    eyebrow: string;
+    title: string;
+    intro: string;
+    symbols: Array<{ symbolId: FourSymbolId; name: string; href: string; description: string }>;
+    mansions: string;
+    planetsTitle: string;
+    planetsIntro: string;
+    closing: string;
+  }
+>;
+
+/** 产品 id 到展示名的映射（名称以 src/data/products.ts 为准）；未知 id 回退为 id 本身。 */
+const ORBIT_PRODUCT_NAMES: Record<string, string> = {
+  statux: 'Statux',
+  omnicrawl: 'OmniCrawl',
+  'ui-design-system': 'UI Design System',
+  xisland: 'XIsland',
+  xnook: 'XNook',
+  'claude-phone-control': 'Claude Phone Control',
+  'cursor-source-analyzer': 'Cursor Source Analyzer',
+  'ex-memory': 'Ex-Memory',
+  tollow: 'Tollow',
+  duocast: 'DuoCast',
+  maclike: 'MacLike',
+  'skeleton-anatomy': 'Skeleton Anatomy',
+  'selection-translator': 'SelectionTranslator',
+  'chakra-visualizer': 'Chakra Visualizer',
+  'webgl-fluid-sim': 'Floatlight',
+};
+
+function WorldviewSection({ locale }: { locale: 'zh' | 'en' }) {
+  const copy = WORLDVIEW_COPY[locale];
+
+  return (
+    <section aria-labelledby="story-worldview-title" className="mt-16 border-t border-white/10 pt-10">
+      <p className="t-eyebrow mb-1.5 text-purple-300/70">{copy.eyebrow}</p>
+      <h2 id="story-worldview-title" className="t-title-3 text-white">
+        {copy.title}
+      </h2>
+      <p className="mt-4 leading-relaxed text-white/75">{copy.intro}</p>
+
+      <div className="mt-6 grid gap-3 sm:grid-cols-2">
+        {copy.symbols.map((symbol) => {
+          const rgb = FOUR_SYMBOLS[symbol.symbolId].rgb;
+          return (
+            <Link
+              key={symbol.symbolId}
+              href={symbol.href}
+              className="group relative overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] p-4 outline-none transition-colors duration-200 hover:border-white/20 hover:bg-white/[0.06] focus-visible:ring-2 focus-visible:ring-violet-300 focus-visible:ring-offset-4 focus-visible:ring-offset-black"
+            >
+              <span
+                aria-hidden="true"
+                className="absolute inset-y-2 left-0 w-px opacity-70"
+                style={{ backgroundColor: `rgb(${rgb})` }}
+              />
+              <span className="block font-medium text-white/90 transition-colors duration-200 group-hover:text-white">
+                {symbol.name}
+              </span>
+              <span className="mt-1.5 block text-sm leading-relaxed text-white/65">
+                {symbol.description}
+              </span>
+            </Link>
+          );
+        })}
+      </div>
+
+      <p className="mt-6 leading-relaxed text-white/75">{copy.mansions}</p>
+
+      <h3 className="t-title-4 mt-10 text-white">{copy.planetsTitle}</h3>
+      <p className="mt-3 leading-relaxed text-white/75">{copy.planetsIntro}</p>
+      <ul className="mt-4 divide-y divide-white/[0.07] border-y border-white/[0.07]">
+        {orbitProductGroups.map((planet) => (
+          <li key={planet.id} className="flex items-baseline justify-between gap-4 py-2.5 text-sm">
+            <span className="shrink-0 font-medium text-white/85">{planet.name[locale]}</span>
+            <span className="text-right text-white/60">
+              {planet.productIds
+                .map((productId) => ORBIT_PRODUCT_NAMES[productId] ?? productId)
+                .join(locale === 'zh' ? '、' : ', ')}
+            </span>
+          </li>
+        ))}
+      </ul>
+
+      <p className="mt-6 leading-relaxed text-white/75">{copy.closing}</p>
+    </section>
   );
 }
 
@@ -263,6 +449,8 @@ export default function StoryLetter() {
           </div>
         </div>
       </div>
+
+      <WorldviewSection locale={locale} />
 
       <div className="mt-16 flex flex-col flex-wrap justify-center gap-4 sm:flex-row">
         <Link

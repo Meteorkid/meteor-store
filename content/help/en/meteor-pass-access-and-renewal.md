@@ -1,6 +1,6 @@
 ## What Meteor Pass covers
 
-Meteor Pass covers the five personal tools on the XIsland line. Tools added to that line while your Pass is active are included automatically. Lab projects and other standalone products are outside this scope.
+First, the honest part: the five existing tools on this line can all be obtained free right now — XIsland and XNook offer a free lifetime license to claim, and Statux, Claude Phone Control and Cursor Source Analyzer are already free. Meteor Pass does not buy those five; it buys **future tools added to this line** (included automatically while your Pass is active) plus **one unified license** instead of claiming each tool separately. Lab projects and other standalone products are outside this scope.
 
 Some tools on this line run in the browser; others are downloaded and installed, or activated with a license key in third-party software. Pass only answers whether you have access; it does not change how each tool is delivered.
 
@@ -13,6 +13,8 @@ Three plans are available on the homepage pricing section. Pricing is the same f
 | Monthly | ¥9 | ¥39 | 1 month |
 | Annual | ¥19 | ¥99 | 12 months |
 | Lifetime | ¥99 | ¥199 | Forever |
+
+Discounted prices run until 2026-12-31.
 
 Monthly covers you for a single billing cycle and works well if you are trying things out or only need access for a short window. Annual is the recommended plan — it averages about ¥1.6 per month and saves you 82% compared to paying monthly. Lifetime is a one-time purchase with no expiration or renewal ever.
 

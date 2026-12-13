@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
 import EasterEggs from '@/components/EasterEggs';
+import RouteProgress from '@/components/RouteProgress';
 import FilmGrain from '@/components/FilmGrain';
 import HeroCanvas from '@/components/HeroCanvas';
 import MeteorShower from '@/components/MeteorShower';
@@ -44,6 +45,8 @@ export default function ExperienceAwareChrome({ children }: { children: ReactNod
 
   return (
     <>
+      {/* 跳转进度条挂在持久布局上，跨路由不卸载；全屏体验页点击站内链接时同样需要反馈。 */}
+      <RouteProgress />
       {!fullscreenExperience && (
         <>
           <EasterEggs />

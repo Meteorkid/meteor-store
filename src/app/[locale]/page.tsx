@@ -8,7 +8,6 @@ import ProductShowcase from '@/components/ProductShowcase';
 import FourRegions from '@/components/home/FourRegions';
 import ProductDemo from '@/components/ProductDemo';
 import FeaturesSection from '@/components/FeaturesSection';
-import PartnersSection from '@/components/PartnersSection';
 import NewsletterSection from '@/components/NewsletterSection';
 import FAQSection from '@/components/FAQSection';
 import TerminalSection from '@/components/TerminalSection';
@@ -18,6 +17,8 @@ import BackToTop from '@/components/BackToTop';
 import { labProductIds, productLineIds } from '@/data/product-tracks';
 import { products } from '@/data/products';
 import { currentFreeLicenseOffers } from '@/lib/software-licenses/offers';
+import { freeLicenseClaimLabel } from '@/data/free-license-offer';
+import { latestSnapshotRelease } from '@/data/product-changelog';
 import { webAppCount } from '@/data/app-manifest';
 import { localizeHelpArticles } from '@/data/help-articles';
 import { SHOW_PRICING } from '@/lib/constants';
@@ -45,12 +46,30 @@ export default async function Home({
   setRequestLocale(locale);
   const language = locale === 'en' ? 'en' : 'zh';
   const freeLicenseOffers = currentFreeLicenseOffers(language);
-  const orbitProducts = products.map(({ id, name, tagline, logo }) => ({
-    id,
-    name: name[language],
-    tagline: tagline[language],
-    logo,
-  }));
+  const freeLicenseIds = new Set(freeLicenseOffers.map(offer => offer.id));
+  const orbitProducts = products.map((product) => {
+    const originalPrice = product.pricing.find(plan => plan.originalPrice)?.originalPrice;
+    const priceLabel = freeLicenseIds.has(product.id)
+      ? `${freeLicenseClaimLabel[language]}${originalPrice ? (language === 'en' ? ` · was ¥${originalPrice}` : ` · 原价 ¥${originalPrice}`) : ''}`
+      : product.status === 'coming_soon'
+        ? (language === 'en' ? 'Coming soon' : '即将上架')
+        : (language === 'en' ? 'Free' : '免费');
+    return {
+      id: product.id,
+      name: product.name[language],
+      tagline: product.tagline[language],
+      logo: product.logo,
+      description: product.description[language],
+      priceLabel,
+      platforms: product.platforms,
+    };
+  });
+  const releaseDates = Object.fromEntries(
+    products.flatMap((product) => {
+      const latest = latestSnapshotRelease(product.id);
+      return latest ? [[product.id, latest.published]] : [];
+    }),
+  );
 
   return (
     <div className={`${styles.home} min-h-screen text-foreground`}>
@@ -75,11 +94,8 @@ export default async function Home({
       {/* 四象分野：把站内四个方向做成一张可读的星图，而不是四张营销卡 */}
       <FourRegions locale={language} />
 
-      {/* Partners Section */}
-      <PartnersSection />
-
       {/* Products Section */}
-      <ProductShowcase freeLicenseIds={freeLicenseOffers.map(offer => offer.id)} />
+      <ProductShowcase freeLicenseIds={freeLicenseOffers.map(offer => offer.id)} releaseDates={releaseDates} />
 
       {/* Product Demo */}
       <ProductDemo />

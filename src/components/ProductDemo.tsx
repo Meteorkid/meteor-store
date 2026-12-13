@@ -10,43 +10,32 @@ const demos = [
     name: 'OmniCrawl',
     taglineKey: 'demo1Tagline',
     descKey: 'demo1Desc',
-    code: `import { Crawler } from 'omnicrawl';
+    href: '/products/omnicrawl',
+    // 真实形态是 Python 包 omnicrawl-core（见 products.ts quickstart），
+    // 此前这里写的是虚构的 JS API `new Crawler({ antiBot: true })`，已撤下。
+    code: `# Python 3.10+
+pip install omnicrawl-core
 
-const crawler = new Crawler({
-  targets: ['https://example.com/products'],
-  concurrency: 10,
-  antiBot: true,
-  parser: 'auto',
-});
-
-const results = await crawler.run();
-console.log(\`Crawled \${results.length} records\`);`,
+# 国内可用清华镜像
+pip install omnicrawl-core -i https://pypi.tuna.tsinghua.edu.cn/simple`,
     featureKeys: ['demo1Feature1', 'demo1Feature2', 'demo1Feature3', 'demo1Feature4'],
   },
   {
-    id: 'ex-memory',
-    name: 'Ex-Memory',
+    id: 'blog-api',
+    name: 'Blog API',
     taglineKey: 'demo2Tagline',
     descKey: 'demo2Desc',
+    href: '/docs/blog-publishing-api',
     workflowKeys: ['demo2Step1', 'demo2Step2', 'demo2Step3'],
     featureKeys: ['demo2Feature1', 'demo2Feature2', 'demo2Feature3', 'demo2Feature4'],
   },
   {
-    id: 'skeleton-anatomy',
-    name: 'Skeleton Anatomy',
+    id: 'statux',
+    name: 'Statux',
     taglineKey: 'demo3Tagline',
     descKey: 'demo3Desc',
-    code: `import { SkeletonViewer } from 'skeleton-anatomy';
-
-const viewer = new SkeletonViewer({
-  container: '#app',
-  quality: 'high',
-  annotations: true,
-});
-
-viewer.setAngle('lateral');
-viewer.highlight('femur');
-viewer.measure('tibia', 'fibula');`,
+    href: '/products/statux',
+    workflowKeys: ['demo3Step1', 'demo3Step2', 'demo3Step3'],
     featureKeys: ['demo3Feature1', 'demo3Feature2', 'demo3Feature3', 'demo3Feature4'],
   },
 ];
@@ -54,19 +43,19 @@ viewer.measure('tibia', 'fibula');`,
 export default function ProductDemo() {
   const t = useTranslations('ProductDemo');
   const [activeDemo, setActiveDemo] = useState(0);
-  const isExMemory = demos[activeDemo].id === 'ex-memory';
+  const isBlogApi = demos[activeDemo].id === 'blog-api';
 
   return (
     <section className="py-24">
       <div className="container mx-auto px-4">
         {/* Section header */}
         <div className="text-center mb-16 scroll-animate">
-          <p className="text-sm text-primary uppercase tracking-widest font-medium mb-4">{t(isExMemory ? 'memoryEyebrow' : 'eyebrow')}</p>
+          <p className="text-sm text-primary uppercase tracking-widest font-medium mb-4">{t(isBlogApi ? 'memoryEyebrow' : 'eyebrow')}</p>
           <h2 className="t-title-1 text-foreground mb-4">
-            {t(isExMemory ? 'memoryTitle' : 'title')}
+            {t(isBlogApi ? 'memoryTitle' : 'title')}
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            {t(isExMemory ? 'memorySubtitle' : 'subtitle')}
+            {t(isBlogApi ? 'memorySubtitle' : 'subtitle')}
           </p>
         </div>
 
@@ -99,7 +88,7 @@ export default function ProductDemo() {
                   <div className="w-3 h-3 rounded-full bg-[#febc2e]" />
                   <div className="w-3 h-3 rounded-full bg-[#28c840]" />
                 </div>
-                <span className="text-xs text-white/60 ml-2 font-mono">{demos[activeDemo].workflowKeys ? t('demo2WorkflowTitle') : `${demos[activeDemo].id}.ts`}</span>
+                <span className="text-xs text-white/60 ml-2 font-mono">{demos[activeDemo].workflowKeys ? t('demo2WorkflowTitle') : 'install.sh'}</span>
               </div>
 
               {demos[activeDemo].workflowKeys ? (
@@ -161,7 +150,7 @@ export default function ProductDemo() {
 
             {/* CTA */}
             <Link
-              href={`/products/${demos[activeDemo].id}`}
+              href={demos[activeDemo].href}
               className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-gradient-to-r from-purple-6 to-pink-6 text-white text-sm font-medium hover:opacity-90 transition-opacity"
             >
               {t('viewDocs')}

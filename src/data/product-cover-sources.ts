@@ -10,12 +10,20 @@ export interface ProductCoverSource {
   video?: string;
 }
 
-export const productCoverSources: Record<string, ProductCoverSource> = Object.fromEntries(
-  motionProductIds.map((id) => [id, {
-    poster: `/products/${id}/cover-motion.webp`,
-    video: `/products/${id}/cover-motion.mp4`,
-  }]),
-);
+export const productCoverSources: Record<string, ProductCoverSource> = {
+  ...Object.fromEntries(
+    motionProductIds.map((id) => [id, {
+      poster: `/products/${id}/cover-motion.webp`,
+      video: `/products/${id}/cover-motion.mp4`,
+    }]),
+  ),
+  // Cursor 的 cover-motion 海报平均亮度极低、亮像素仅 1%，卡片上几乎是黑块；
+  // 改用仓库已有的架构总览截图作海报（真实界面），短片仍播 cover-motion。
+  'cursor-source-analyzer': {
+    poster: '/products/cursor-source-analyzer/reference-overview.webp',
+    video: '/products/cursor-source-analyzer/cover-motion.mp4',
+  },
+};
 
 export function getProductCoverSource(id: string, fallbackPoster?: string): ProductCoverSource {
   return productCoverSources[id] ?? { poster: fallbackPoster ?? `/products/${id}/cover.webp` };

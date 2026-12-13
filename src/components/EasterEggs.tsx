@@ -251,11 +251,36 @@ export default function EasterEggs() {
     return () => clearTimeout(timer);
   }, [homepage]);
 
-  // 滚动到底奖励（首次）
+  // 滚动到底奖励（每会话首次）。
+  // 防误报：短页面一进站就贴着底部、路由切换时滚动位置被重置/恢复，
+  // 都会让旧逻辑在用户没滚动时触发。所以要求页面明显长于视口、
+  // 用户在本页实际向下滚动过足够距离，且路由变化后先冷却 1 秒。
   useEffect(() => {
     if (sessionStorage.getItem('meteor:bottom-rewarded')) return;
-    const onScroll = () => {
-      const nearBottom = window.innerHeight + window.scrollY >= document.body.scrollHeight - 8;
+    const armedAt = Date.now() + 1000;
+    let lastY = window.scrollY;
+    let cumulativeDown = 0;
+    // 曾明显位于底部之上：从页面中下部被恢复/锚点直达底部不算“滚到底”。
+    let sawAboveBottom = false;
+    const observe = () => {
+      const scrollHeight = Math.max(document.documentElement.scrollHeight, document.body?.scrollHeight ?? 0);
+      const requiredDown = Math.min(240, window.innerHeight * 0.4);
+      if (window.scrollY <= scrollHeight - window.innerHeight - requiredDown) {
+        sawAboveBottom = true;
+      }
+      return { scrollHeight, requiredDown };
+    };
+    observe();
+
+    const evaluate = () => {
+      if (Date.now() < armedAt) return;
+      // 冷却计时器与滚动事件可能先后评估，靠会话标记保证只触发一次。
+      if (sessionStorage.getItem('meteor:bottom-rewarded')) return;
+      const { scrollHeight, requiredDown } = observe();
+      // 短页面不触发：整页高度须明显大于视口。
+      if (scrollHeight <= window.innerHeight * 1.5) return;
+      if (!sawAboveBottom || cumulativeDown < requiredDown) return;
+      const nearBottom = window.innerHeight + window.scrollY >= scrollHeight - 8;
       if (!nearBottom) return;
       sessionStorage.setItem('meteor:bottom-rewarded', '1');
       window.removeEventListener('scroll', onScroll);
@@ -278,9 +303,22 @@ export default function EasterEggs() {
         setTimeout(() => streak.remove(), 1600);
       }
     };
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y > lastY) cumulativeDown += y - lastY;
+      lastY = y;
+      evaluate();
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    // 冷却期内就滚到底并停住时，冷却结束补评估一次；
+    // 没实际滚动过的话 cumulativeDown 为 0，评估自然不通过。
+    const cooldownTimer = setTimeout(evaluate, 1000);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      clearTimeout(cooldownTimer);
+    };
+    // 路由变化后重置累计滚动与冷却，重新评估当前页。
+  }, [pathname]);
 
   return null;
 }

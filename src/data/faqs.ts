@@ -44,13 +44,13 @@ export const faqItems: FaqMeta[] = [
   {
     id: 'support',
     question: { zh: '如何获取技术支持？', en: 'How to get technical support?' },
-    answer: { zh: '你可以通过邮件联系我们获取技术支持，我们会在 24 小时内回复。', en: 'You can contact us via email for technical support. We will reply within 24 hours.' },
+    answer: { zh: '发邮件到 meteor@stu.gpnu.edu.cn 即可获取技术支持，我们会在 24 小时内回复。', en: 'Email meteor@stu.gpnu.edu.cn for technical support. We will reply within 24 hours.' },
     commercial: false,
   },
   {
     id: 'enterprise',
     question: { zh: '是否支持企业购买？', en: 'Are enterprise purchases supported?' },
-    answer: { zh: '是的，我们提供企业版产品和批量购买优惠。请通过邮件联系我们获取定制方案。', en: 'Yes, we offer enterprise products and bulk purchase discounts. Please contact us via email for customized solutions.' },
+    answer: { zh: '是的，我们提供企业版产品和批量购买优惠。请发邮件到 meteor@stu.gpnu.edu.cn 获取定制方案。', en: 'Yes, we offer enterprise products and bulk purchase discounts. Email meteor@stu.gpnu.edu.cn for a customized solution.' },
     commercial: true,
   },
 ];

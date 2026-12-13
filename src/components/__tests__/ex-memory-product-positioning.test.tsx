@@ -21,7 +21,7 @@ vi.mock('@/components/TransitionLink', () => ({ default: 'a' }));
 vi.mock('@/components/Header', () => ({ default: () => null }));
 vi.mock('@/lib/auth', () => ({ getSession: async () => null }));
 vi.mock('@/components/Footer', () => ({ default: () => null }));
-vi.mock('@/components/ProductVisual', () => ({ default: () => null }));
+vi.mock('@/components/ProductVisual', () => ({ default: () => null, DARK_COVER_PRODUCT_IDS: new Set<string>() }));
 vi.mock('@/components/ProductGallery', () => ({ default: () => null }));
 vi.mock('@/components/InstallCommand', () => ({ default: () => null }));
 vi.mock('@/components/DownloadSection', () => ({ default: () => null }));

@@ -20,6 +20,7 @@ import ImageLightbox from '@/components/ImageLightbox';
 export default function ProductGallery({ product }: { product: LocalizedProduct }) {
   const t = useTranslations('ProductDetailPage');
   const [lightbox, setLightbox] = useState<{ src: string; alt: string; trigger: HTMLButtonElement } | null>(null);
+  const [filmFailed, setFilmFailed] = useState(false);
 
   const media = product.media;
   if (!media) return null;
@@ -41,20 +42,28 @@ export default function ProductGallery({ product }: { product: LocalizedProduct 
         {hasFilm && (
           <figure className="mb-6 overflow-hidden rounded-[1.5rem] border border-violet-500/20 bg-white/[0.03] p-2">
             <div className="relative aspect-video overflow-hidden rounded-[1.1rem] bg-zinc-950">
-              <video
-                // 海报帧先顶上，preload="none" 让首屏不为一段没人点的视频付流量
-                poster={media.demoPoster}
-                controls
-                muted
-                loop
-                playsInline
-                preload="none"
-                aria-label={t('demoAlt', { name: product.name })}
-                className="h-full w-full object-contain"
-              >
-                {media.demoWebm ? <source src={media.demoWebm} type="video/webm" /> : null}
-                <source src={media.demo} type="video/mp4" />
-              </video>
+              {filmFailed && media.demoPoster ? (
+                // 视频加载失败时海报图兜底，不留黑框假装能播
+                <Image src={media.demoPoster} alt={t('demoAlt', { name: product.name })} fill sizes="(min-width: 768px) 80vw, 100vw" className="object-contain" />
+              ) : (
+                <video
+                  // preload="metadata" 只取时长等元数据：控件不再显示 0:00，
+                  // 也不为没人点的视频下载整段流量。MP4 排在 WebM 前，
+                  // 避免浏览器选定 WebM 后解码失败无法回退。
+                  poster={media.demoPoster}
+                  controls
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  onError={() => setFilmFailed(true)}
+                  aria-label={t('demoAlt', { name: product.name })}
+                  className="h-full w-full object-contain"
+                >
+                  <source src={media.demo} type="video/mp4" />
+                  {media.demoWebm ? <source src={media.demoWebm} type="video/webm" /> : null}
+                </video>
+              )}
               <span className="pointer-events-none absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-violet-600/80 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur-sm">
                 <span className="relative flex h-2 w-2">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75" />

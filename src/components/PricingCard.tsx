@@ -11,6 +11,7 @@ import { buildLoginHref } from '@/lib/login-return';
 import { SOFTWARE_PRODUCT_IDS } from '@/lib/software-licenses/types';
 
 import { PASS_PRODUCT_ID, type PassPlanId } from '@/data/pass';
+import { freeLicenseBadgeLabel } from '@/data/free-license-offer';
 
 interface PricingCardProps {
   name: string;
@@ -179,7 +180,7 @@ export default function PricingCard({
               <span className="text-3xl font-bold text-emerald-400">{t('free')}</span>
               {originalPrice ? (
                 <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">
-                  {t('limitedFree')}
+                  {freeLicenseBadgeLabel[locale as 'zh' | 'en']}
                 </span>
               ) : null}
             </div>

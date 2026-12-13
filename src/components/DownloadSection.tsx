@@ -5,6 +5,7 @@ import { Link } from '@/i18n/navigation';
 import { SHOW_PRICING } from '@/lib/constants';
 import { hasLimitedFreeLicense } from '@/lib/software-licenses/offers';
 import DownloadCard from './DownloadCard';
+import { latestSnapshotRelease } from '@/data/product-changelog';
 
 /** 下载区里的引导链接：与页面其他次级链接同一套视觉，可被键盘聚焦。 */
 const licenseLinkClass =
@@ -88,7 +89,34 @@ export default async function DownloadSection({
     <section id="download" className="mb-20 scroll-mt-24">
       <p className="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-violet-300">Download</p>
       <h2 className="mb-3 text-2xl font-bold text-white md:text-3xl">{t('getTitle', { name: product.name })}</h2>
-      <p className="mb-8 text-gray-400">{t(hintKey)}</p>
+      <p className="mb-3 text-gray-400">{t(hintKey)}</p>
+      {latestSnapshotRelease(product.id) ? (
+        <p className="mb-8 text-sm text-white/50">
+          {t('latestRelease', {
+            tag: latestSnapshotRelease(product.id)?.tag ?? '',
+            date: latestSnapshotRelease(product.id)?.published ?? '',
+          })}
+        </p>
+      ) : (
+        <div className="mb-5" />
+      )}
+
+      {/*
+        开箱提示：安装包是 adhoc 签名，没做苹果公证，双击会被 Gatekeeper 拦。
+        这段以前只写在 GitHub README 里，从站外点进来的人看不到，
+        下载完就卡在「已损坏，无法打开」——那是整条漏斗里最贵的一次流失。
+        包名必须取自 product.macBundleName，与 DMG 里的实际名一致，写错一个字符就白搭。
+      */}
+      {product.macBundleName && downloads.some((download) => download.icon === 'dmg' || download.icon === 'zip') ? (
+        <div className="mb-6 rounded-2xl border border-amber-400/25 bg-amber-400/[0.06] p-5">
+          <p className="mb-2 text-sm font-semibold text-amber-200">{t('macInstallTitle')}</p>
+          <p className="mb-3 text-sm leading-6 text-gray-300">{t('macInstallBody')}</p>
+          <pre className="overflow-x-auto rounded-xl border border-white/10 bg-black/50 px-4 py-3 text-[13px] text-gray-200">
+            <code>{`xattr -cr "/Applications/${product.macBundleName}"`}</code>
+          </pre>
+          <p className="mt-3 text-sm leading-6 text-gray-400">{t('macInstallAlt')}</p>
+        </div>
+      ) : null}
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {downloads.map((dl, i) => {
@@ -138,22 +166,6 @@ export default async function DownloadSection({
         })}
       </div>
 
-      {/*
-        开箱提示：安装包是 adhoc 签名，没做苹果公证，双击会被 Gatekeeper 拦。
-        这段以前只写在 GitHub README 里，从站外点进来的人看不到，
-        下载完就卡在「已损坏，无法打开」——那是整条漏斗里最贵的一次流失。
-        包名必须取自 product.macBundleName，与 DMG 里的实际名一致，写错一个字符就白搭。
-      */}
-      {product.macBundleName && downloads.some((download) => download.icon === 'dmg' || download.icon === 'zip') ? (
-        <div className="mt-6 rounded-2xl border border-amber-400/25 bg-amber-400/[0.06] p-5">
-          <p className="mb-2 text-sm font-semibold text-amber-200">{t('macInstallTitle')}</p>
-          <p className="mb-3 text-sm leading-6 text-gray-300">{t('macInstallBody')}</p>
-          <pre className="overflow-x-auto rounded-xl border border-white/10 bg-black/50 px-4 py-3 text-[13px] text-gray-200">
-            <code>{`xattr -cr "/Applications/${product.macBundleName}"`}</code>
-          </pre>
-          <p className="mt-3 text-sm leading-6 text-gray-400">{t('macInstallAlt')}</p>
-        </div>
-      ) : null}
     </section>
   );
 }

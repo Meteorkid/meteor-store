@@ -7,7 +7,7 @@ import { Link } from '@/i18n/navigation';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ProductGallery from '@/components/ProductGallery';
-import ProductVisual from '@/components/ProductVisual';
+import ProductVisual, { DARK_COVER_PRODUCT_IDS } from '@/components/ProductVisual';
 import InstallCommand from '@/components/InstallCommand';
 import DownloadSection from '@/components/DownloadSection';
 import ProductDemoEmbed from '@/components/ProductDemoEmbed';
@@ -32,6 +32,8 @@ import { buildBreadcrumbSchema, buildProductSchema } from '@/lib/structured-data
 import { routing, type Locale } from '@/i18n/routing';
 import { isSoftwareLicensingEnabled } from '@/lib/software-licenses/config';
 import { hasLimitedFreeLicense } from '@/lib/software-licenses/offers';
+import { freeLicenseBannerTitle } from '@/data/free-license-offer';
+import { CONTACT_EMAIL } from '@/lib/constants';
 import { getSession } from '@/lib/auth';
 import { db } from '@/lib/db';
 import { orders } from '@/lib/db/schema';
@@ -151,21 +153,21 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
             <p className="mt-2 text-base text-violet-200">{product.tagline}</p>
             <p className="mt-3 max-w-xl text-[15px] leading-7 text-gray-400">{product.description}</p>
             <div className="mt-6 flex flex-wrap gap-2.5">
-              {primaryDownload ? (
-                <a href="#download" className="inline-flex items-center gap-2 rounded-full bg-violet-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-violet-500">
-                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
-                  {primaryDownload.label}
-                </a>
-              ) : null}
               {/* 开发者主要从 GitHub 找工具，产品页不给入口等于关掉唯一免费的发现渠道。 */}
               {(licenseClaimed || freeLicenseOffer) && (
                 <a
                   href={licenseClaimed ? '/account#software-licenses' : '#pricing'}
-                  className="inline-flex items-center gap-2 rounded-full border border-violet-400/40 bg-violet-500/10 px-5 py-2.5 text-sm font-semibold text-violet-100 transition-colors hover:bg-violet-500/20"
+                  className="inline-flex items-center gap-2 rounded-full bg-violet-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-violet-500"
                 >
                   {licenseClaimed ? t('licenseClaimOwnedCta') : t('claimLicenseCta')}
                 </a>
               )}
+              {primaryDownload ? (
+                <a href="#download" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10">
+                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                  {primaryDownload.label}
+                </a>
+              ) : null}
               {product.sourcePreview && (
                 <a
                   href={product.sourcePreview.url}
@@ -218,6 +220,14 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
             {primaryDownload && freeLicenseOffer && !licenseClaimed && (
               <p className="mt-3 text-sm leading-6 text-white/75">{t('trialClaimHint')}</p>
             )}
+            {product.macBundleName && primaryDownload && (
+              <p className="mt-2 text-sm leading-6 text-amber-200/90">
+                {locale === 'en'
+                  ? 'Heads-up before you download: this build is not notarized by Apple yet, so macOS may say it is “damaged”. The download section below shows the one-line fix.'
+                  : '下载前先知道：安装包还没做苹果公证，macOS 可能会提示「已损坏」。下方下载区有一行命令的解决方法。'}
+                {' '}<a href="#download" className="underline underline-offset-4">{locale === 'en' ? 'See how' : '看解决方法'}</a>
+              </p>
+            )}
             {product.id === 'ex-memory' && (
               <div className="mt-5 text-sm leading-relaxed text-white/70">
                 <p>{t('exMemorySetup')}</p>
@@ -234,7 +244,7 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
               </div>
             )}
           </div>
-          <ProductVisual product={product} priority className="shadow-[0_35px_100px_rgb(var(--site-glass-shadow)/0.28)]" transitionName={`product-visual-${product.id}`} />
+          <ProductVisual product={product} priority caption={DARK_COVER_PRODUCT_IDS.has(product.id)} className="shadow-[0_35px_100px_rgb(var(--site-glass-shadow)/0.28)]" transitionName={`product-visual-${product.id}`} />
         </section>
 
         <InstallCommand product={product} />
@@ -272,8 +282,7 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
           const loc = locale as Locale;
           const counts = countIntegrationsByStatus();
           const total = xislandIntegrations.length;
-          const verified = counts.verified + counts['contract-partial'];
-          const vars = { total, verified };
+          const vars = { total, verified: counts.verified, partial: counts['contract-partial'] };
           // 前 12 条常驻可见（覆盖主流代理），其余收进折叠区。
           // 用原生 <details> 而不是客户端 state：无 JS 也能展开，且不增加客户端包体。
           const primary = xislandIntegrations.slice(0, 12);
@@ -356,8 +365,8 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
           <section id="pricing" className="mb-16">
             <h2 className="mb-6 text-center text-2xl font-bold text-white">{t('pricing')}</h2>
             {freeLicenseOffer && <div className="mx-auto mb-6 max-w-2xl rounded-2xl border border-violet-400/20 bg-violet-500/5 p-5 text-center">
-              <p className="text-white">{locale === 'en' ? 'Limited-time free: claim a lifetime license, no payment needed.' : '限时免费：领取永久激活码，无需付款。'}</p>
-              <p className="mt-2 text-sm leading-relaxed text-white/70">{locale === 'en' ? 'Download and try every feature for 14 days. Claim the free plan below — the activation code is emailed to your registered address and also shown in your account. Up to 3 devices per product, with device unlinking.' : '下载后可先完整体验 14 天。在下方「限时免费」档领取，激活码会发到注册邮箱，也可在账户页查看。每款最多激活 3 台设备，支持解绑换机。'}</p>
+              <p className="text-white">{freeLicenseBannerTitle[locale as Locale]}</p>
+              <p className="mt-2 text-sm leading-relaxed text-white/70">{locale === 'en' ? 'One clear path: 1) Download and try every feature for 14 days — no login needed. 2) Sign in and claim the free lifetime code below; it is emailed to your registered address and shown in your account. 3) Enter the code in the app to keep using it after the trial. Up to 3 devices per product, with device unlinking.' : '一条清晰路径：① 下载后完整体验 14 天，无需登录；② 登录后在下方「免费领取」档领取永久激活码，激活码会发到注册邮箱，也可在账户页查看；③ 把激活码填入软件，试用结束后继续永久使用。每款最多激活 3 台设备，支持解绑换机。'}</p>
               <Link href="/pricing#compare" className="mt-3 inline-flex min-h-11 items-center text-violet-300 underline underline-offset-4">{locale === 'en' ? 'Compare a single license with Meteor Pass' : '比较单品授权与 Meteor Pass'}</Link>
             </div>}
             {product.status === 'coming_soon' ? (
@@ -430,10 +439,10 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
               </Link>
             )}
             <a
-              href="mailto:meteor@stu.gpnu.edu.cn"
+              href={`mailto:${CONTACT_EMAIL}`}
               className="rounded-full bg-white px-7 py-3 text-sm font-semibold text-black transition-colors hover:bg-gray-200"
             >
-              {t('contactMe')}
+              {t('contactMe')} · {CONTACT_EMAIL}
             </a>
           </div>
         </section>

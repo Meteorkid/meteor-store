@@ -59,6 +59,7 @@
 
 .marker {
   --diameter: var(--visual-diameter, var(--fallback-diameter));
+  --label-offset: max(18px, calc(var(--diameter) / 2 + 6px));
   position: absolute;
   z-index: 2;
   top: var(--projected-y, var(--fallback-y));
@@ -125,9 +126,24 @@
   pointer-events: none;
 }
 
-.planetName { top: calc(50% + max(18px, var(--diameter) / 2 + 6px)); }
+.planetName { top: calc(50% + var(--label-offset)); }
 .sunName { top: calc(100% + 5px); color: #ffce90; }
+.marker[aria-pressed='true'] { z-index: 3; }
 .marker[aria-pressed='true'] .planetName { color: #ffce90; }
+
+/* 土星环横向伸出星体之外且带倾角，默认偏移会让标签压在环上；
+   把标签推到环下方更远处（聚焦放大时封顶，避免推出画面），
+   并抬高整个按钮的层级，免得被相邻行星按钮盖住。 */
+.marker[data-orbit-planet='saturn'] {
+  z-index: 3;
+  --label-offset: clamp(30px, calc(var(--diameter) * .72 + 8px), calc(var(--diameter) / 2 + 30px));
+}
+.marker[data-orbit-planet='saturn'] .planetName { z-index: 2; background: rgb(5 7 13 / .92); }
+
+/* 全景时画面外的行星标签被 clamp 到边缘（见 orbit-renderer）：
+   虚线边框标明它不在真实位置，贴底边时标签翻到标记上方免得被裁掉。 */
+.marker[data-orbit-clamped] .planetName { border: 1px dashed rgb(255 207 143 / .45); }
+.marker[data-orbit-edge='bottom'] .planetName { top: auto; bottom: calc(50% + var(--label-offset)); }
 
 @media (min-width: 1024px) {
   .sky { mask-image: linear-gradient(to right, transparent, #000 13%); }
@@ -141,6 +157,6 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .marker:hover { z-index: 3; }
+  .marker:hover { z-index: 4; }
   .marker:hover:not(:focus-visible) { outline: 1px solid rgb(255 207 143 / .63); }
 }

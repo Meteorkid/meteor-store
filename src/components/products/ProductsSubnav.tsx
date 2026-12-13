@@ -95,10 +95,10 @@ export default function ProductsSubnav({
       data-products-subnav
       className="relative z-20 mx-auto w-full max-w-7xl px-4 pb-1 pt-3 md:pt-4"
     >
-      <div className="glass inline-flex max-w-full rounded-2xl p-1.5">
+      <div className="glass flex w-full max-w-full rounded-2xl p-1.5">
         <div
           ref={boxRef}
-          className="flex min-w-0 items-center overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [mask-image:linear-gradient(90deg,#000_0,#000_calc(100%_-_32px),transparent)] xl:[mask-image:none]"
+          className="flex min-w-0 items-center overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [mask-image:linear-gradient(90deg,#000_0,#000_calc(100%_-_32px),transparent)] md:flex-wrap md:justify-center md:overflow-visible md:[mask-image:none]"
         >
           {items.map((item, index) => {
             const current = active === item.id;

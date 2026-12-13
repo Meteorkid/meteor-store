@@ -85,6 +85,13 @@ function fromSnapshot(productId: ChangelogProductId): ReleaseEntry[] {
   }));
 }
 
+/** 快照里最新一条 release（版本 + 发布日期），供产品卡/下载区标注维护活跃度。仅快照，不发网络请求。 */
+export function latestSnapshotRelease(productId: string): { tag: string; published: string } | null {
+  if (!isChangelogProduct(productId)) return null;
+  const [latest] = fromSnapshot(productId);
+  return latest ? { tag: latest.tag, published: latest.published } : null;
+}
+
 /**
  * 取某个产品的 release 列表（按发布时间降序）。
  *
