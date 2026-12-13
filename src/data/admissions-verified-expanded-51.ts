@@ -22,8 +22,8 @@ export const expandedAdmissionsProgrammes51: AdmissionsProgramme[] = [
     tuitionText: '2027 国际生 A$45,600/年',
     currency: 'AUD',
     requirements: {
-      minimumGpa: 5,
-      gpaScale: 7,
+      minimumGpa: null,
+      gpaScale: null,
       english: [
         { test: 'ielts', minimum: 6.5, note: '听力、阅读、写作、口语均不低于 6.0' },
         { test: 'toefl', minimum: 79, note: '听力 16、阅读 16、写作 19、口语 19' },
@@ -35,6 +35,7 @@ export const expandedAdmissionsProgrammes51: AdmissionsProgramme[] = [
       ],
       prerequisites: [],
       manualHardRequirements: [
+        '相关学科荣誉学士可直接满足学历门槛；无荣誉学士者需普通学士 GPA 5.0/7 加院系认可的相关专业/研究经历',
         '录取取决于拟研究项目是否有合适导师与院系资源',
         '完成时间型论文（time-based thesis）与 IFN006 Advanced Information Research Skills',
         '英语 IELTS 6.5（单项 6.0）或 QUT 认可的同等成绩',
@@ -49,7 +50,7 @@ export const expandedAdmissionsProgrammes51: AdmissionsProgramme[] = [
       ],
       sourceUrl: 'https://www.qut.edu.au/courses/master-of-philosophy?international',
       sourceNote:
-        '2026-12-14 复核 QUT 官方 Master of Philosophy 国际生页：IF80、CRICOS 095410G、国际生 2 年、全年可入学；入学要求为相关荣誉学士，或普通学士 GPA 5.0/7 加相关专业/研究经历；IELTS 6.5（单项 6.0）、TOEFL 79（L16/R16/W19/S19）、PTE 59（L50/R50/W51/S54）。2027 国际生学费采用 QUT 2027 International Quick Guide 的 MPhil A$45,600/年；课程页同时列全校研究型区间 A$39,100–A$47,400，未把区间上限写成项目价。',
+        '2026-12-14 复核 QUT 官方 Master of Philosophy 国际生页：IF80、CRICOS 095410G、国际生 2 年、全年可入学；入学要求为相关荣誉学士，或普通学士 GPA 5.0/7 加相关专业/研究经历；5.0/7 仅适用于非荣誉学士路径，未把它写成所有申请人的统一门槛；IELTS 6.5（单项 6.0）、TOEFL 79（L16/R16/W19/S19）、PTE 59（L50/R50/W51/S54）。2027 国际生学费采用 QUT 2027 International Quick Guide 的 MPhil A$45,600/年；课程页同时列全校研究型区间 A$39,100–A$47,400，未把区间上限写成项目价。',
       verifiedOn: '2026-12-14',
       isDemo: false,
     },
@@ -71,8 +72,8 @@ export const expandedAdmissionsProgrammes51: AdmissionsProgramme[] = [
     tuitionText: '2027 国际生 A$45,600/年',
     currency: 'AUD',
     requirements: {
-      minimumGpa: 5,
-      gpaScale: 7,
+      minimumGpa: null,
+      gpaScale: null,
       english: [
         { test: 'ielts', minimum: 6.5, note: '听力、阅读、写作、口语均不低于 6.0' },
         { test: 'toefl', minimum: 79, note: '听力 16、阅读 16、写作 19、口语 19' },
@@ -84,6 +85,7 @@ export const expandedAdmissionsProgrammes51: AdmissionsProgramme[] = [
       ],
       prerequisites: [],
       manualHardRequirements: [
+        '相关学科荣誉学士可直接满足学历门槛；无荣誉学士者需普通学士 GPA 5.0/7 加院系认可的相关专业/研究经历',
         '录取取决于拟研究项目是否有合适导师与院系资源',
         '完成时间型论文（time-based thesis）与 IFN006 Advanced Information Research Skills',
         '英语 IELTS 6.5（单项 6.0）或 QUT 认可的同等成绩',
