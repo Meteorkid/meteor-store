@@ -333,6 +333,14 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
               const focused = focus !== 'all' && segment.focus.includes(focus);
               const noteId = `ielts-note-${index}`;
               return <div key={index} id={`ielts-sentence-${index}`} className={styles.sentenceCard} data-focused={focused} data-note-open={open} data-sentence-index={index}>
+                <div className={styles.pairHeader}>
+                  <span>{copy.sentenceLabel(index + 1)}</span>
+                  <button type="button" ref={element => { noteButtons.current[index] = element; }} className={styles.noteButton} aria-expanded={open} aria-controls={noteId}
+                    aria-label={`${copy.sentenceLabel(index + 1)} · ${copy.noteLabel}`}
+                    onClick={() => setOpenRows(current => current.includes(index) ? current.filter(item => item !== index) : [...current, index])}>
+                    {copy.noteLabel}<span aria-hidden="true">{open ? '−' : '+'}</span>
+                  </button>
+                </div>
                 <div className={styles.sentencePair}>
                   <div className={`${styles.englishCell} ${styles.lowCell}`}>
                     <p className={styles.mobileLabel}>{copy.lowLabel}</p>
@@ -344,14 +352,6 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
                     <p lang="en" className={styles.revised} data-essay-side="high">{renderSentence(differences[index].high, 'high', index)}</p>
                   </div>
                   {showTranslations && hasTranslations && <div className={`${styles.translationCell} ${styles.highTranslation}`}>{translation(index, 'high')}</div>}
-                </div>
-                <div className={styles.rowFooter}>
-                  <span>{copy.sentenceLabel(index + 1)}</span>
-                  <button type="button" ref={element => { noteButtons.current[index] = element; }} className={styles.noteButton} aria-expanded={open} aria-controls={noteId}
-                    aria-label={`${copy.sentenceLabel(index + 1)} · ${copy.noteLabel}`}
-                    onClick={() => setOpenRows(current => current.includes(index) ? current.filter(item => item !== index) : [...current, index])}>
-                    {copy.noteLabel}<span aria-hidden="true">{open ? '−' : '+'}</span>
-                  </button>
                 </div>
                 <div id={noteId} hidden={!open} className={styles.note}>
                   <div className={styles.focusTags}>{segment.focus.map(item => <span key={item}>{IELTS_FOCUS_LABELS[item][locale]}</span>)}</div>

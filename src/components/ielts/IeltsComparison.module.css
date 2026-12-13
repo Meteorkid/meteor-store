@@ -76,7 +76,8 @@
 .sentenceCard:last-child { border-bottom: 1px solid var(--reader-line); }
 .sentenceCard[data-focused='true'] { box-shadow: inset 3px 0 #bda5ee; }
 .sentenceCard[data-note-open='true'] { background: rgb(17 21 28 / 95%); }
-.sentencePair { display: grid; min-width: 0; padding: 1.25rem 1rem 0; }
+.pairHeader { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.7rem 1rem 0; font-size: 0.75rem; color: rgb(255 255 255 / 55%); }
+.sentencePair { display: grid; min-width: 0; padding: 0.35rem 1rem 0.85rem; }
 .englishCell, .translationCell { min-width: 0; }
 .reader .mobileLabel { margin: 0 0 0.45rem; color: var(--ielts-original-ink); font-size: 0.75rem; font-weight: 600; }
 .reader .mobileLabel[data-side='high'] { color: var(--ielts-upgrade-ink); }
