@@ -765,6 +765,16 @@ export const mastersSeeds: MastersRoundInput[] = [
     officialUrl: 'https://adelaide.edu.au/study/degrees/master-of-philosophy/',
     sourceNote: 'Adelaide University 官方 Master of Philosophy 2027 国际生页面：2 年全日制、96 学分、1 月/7 月入学、2027 申请已开放；官网未给统一申请截止日，未补造日期。录取条件包括合适导师组与资源。',
   }, '2026-12-13'),
+  seed('unsw-mphil-eng-2027-rolling', 'australia', {
+    ...base, university: 'UNSW Sydney', programme: 'Master of Philosophy (Engineering)',
+    subject: '计算机科学', studyMode: '全日制 1.5–2 年', studyType: 'research', intakeLabel: '2027 年 Summer / Term 1 / Term 2 / Term 3',
+    applicantGroup: '国际申请者（含中国学生），需先联系导师并确认 supervision', roundName: '四个入学季（无统一截止日）',
+    openingState: 'open', openingNote: 'UNSW 2027 Handbook 列出 Summer Term、Term 1、Term 2、Term 3 四个入学季；申请前需先联系潜在导师。',
+    deadlineStatus: 'unannounced', deadlineOn: null, deadlineText: '无统一截止日；按四个入学季滚动，奖学金有独立轮次与截止日期',
+    rolling: true, mayCloseEarly: false,
+    officialUrl: 'https://www.handbook.unsw.edu.au/research/programs/2027/2645',
+    sourceNote: 'UNSW 2027 Handbook：2645 Engineering（MPhil）可在 Summer Term、Term 1、Term 2、Term 3 入学；申请前需联系导师。官网未给统一课程申请截止日，未补造日期；奖学金截止日另计。',
+  }, '2026-12-13'),
   seed('sydney-mphil-eng-2027-rolling', 'australia', {
     ...base, university: 'The University of Sydney', programme: 'Master of Philosophy (Engineering)',
     subject: '计算机科学', studyMode: '全日制 1–2 年', studyType: 'research', intakeLabel: '2027 研究入学季（1/3/7/10 月）',

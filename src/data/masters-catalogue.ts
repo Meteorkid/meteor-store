@@ -133,7 +133,7 @@ const researchCatalogue: MastersCatalogueEntry[] = [
     ['Master of Philosophy (Engineering)', '计算机科学', '全日制 1–2 年', 'research', 'https://www.sydney.edu.au/courses/courses/pr/master-of-philosophy-engineering.html'],
   ]),
   ...researchSchool('australia', 'UNSW Sydney', 'UNSW Sydney', 'https://www.unsw.edu.au/study/postgraduate', AUSTRALIA_INTAKE, [
-    ['Master of Philosophy (MPhil)', '研究型硕士（自选方向）', '全日制 1.5–2 年', 'research'],
+    ['Master of Philosophy (Engineering)', '计算机科学', '全日制 1.5–2 年', 'research', 'https://www.handbook.unsw.edu.au/research/programs/2027/2645'],
   ]),
   ...researchSchool('australia', 'The Australian National University', 'The Australian National University', 'https://www.anu.edu.au/study/apply/postgraduate', AUSTRALIA_INTAKE, [
     ['MPhil in Computer Science', '计算机科学', '全日制 2 年', 'research', 'https://programsandcourses.anu.edu.au/program/8714xmphil'],
