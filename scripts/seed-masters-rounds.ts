@@ -126,6 +126,8 @@ const NEW_SEED_IDS = new Set([
   'adelaide-mphil-2027-rolling',
   'unsw-mphil-eng-2027-rolling',
   'rmit-msc-cs-2027-rolling',
+  'qut-mphil-it-2027-rolling',
+  'qut-mphil-ds-2027-rolling',
 ]);
 
 async function main() {

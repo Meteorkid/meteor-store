@@ -153,6 +153,10 @@ const researchCatalogue: MastersCatalogueEntry[] = [
   ...researchSchool('australia', 'RMIT University', 'RMIT University', 'https://www.rmit.edu.au/study-with-us/levels-of-study/research-programs/masters-by-research', AUSTRALIA_INTAKE, [
     ['Master of Science (Computer Science)', '计算机科学', '全日制 2 年；兼读 4 年', 'research', 'https://www.rmit.edu.au/study-with-us/levels-of-study/research-programs/masters-by-research/master-of-science-computer-science-mr221'],
   ]),
+  ...researchSchool('australia', 'Queensland University of Technology', 'Queensland University of Technology', 'https://www.qut.edu.au/courses/master-of-philosophy?international', AUSTRALIA_INTAKE, [
+    ['Master of Philosophy (Information Technology)', '信息技术', '全日制 2 年', 'research', 'https://www.qut.edu.au/courses/master-of-philosophy?international'],
+    ['Master of Philosophy (Data Science)', '数据科学', '全日制 2 年', 'research', 'https://www.qut.edu.au/courses/master-of-philosophy?international'],
+  ]),
 ];
 
 export const mastersCatalogue: readonly MastersCatalogueEntry[] = [
