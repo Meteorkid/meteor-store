@@ -28,6 +28,69 @@ jobs:
       - name: Install deps
         run: pnpm install --frozen-lockfile
 
+      # 构建期静态产物（sitemap / blog feed）必须读生产库，生产库与 Redis
+      # 只监听服务器 127.0.0.1，所以照 deploy/deploy-local.sh 的做法：
+      # SSH 隧道借用生产库/Redis，只读连接串从服务器 .env.production 读取，
+      # 改写端口后经 $GITHUB_ENV 传给 Build。连接串全程掩码，绝不进日志。
+      - name: Open build tunnels to production DB/Redis (read-only)
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          key_file="$(mktemp)"
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$key_file"
+          chmod 600 "$key_file"
+          ssh_opts=(-i "$key_file" -o IdentitiesOnly=yes -o BatchMode=yes
+            -o StrictHostKeyChecking=yes
+            -o "UserKnownHostsFile=$GITHUB_WORKSPACE/deploy/known_hosts"
+            -o ConnectTimeout=15)
+          remote_env="$(ssh "${ssh_opts[@]}" "$DEPLOY_USER@$DEPLOY_HOST" \
+            'cd /var/www/meteor-store && set -a && . ./.env.production >/dev/null 2>&1 && set +a && printf "%s\n%s" "$DATABASE_URL" "$REDIS_URL"')"
+          prod_db_url="$(printf '%s\n' "$remote_env" | sed -n '1p')"
+          prod_redis_url="$(printf '%s\n' "$remote_env" | sed -n '2p')"
+          unset remote_env
+          if [[ "$prod_db_url" != *"@127.0.0.1:5432"* ]]; then
+            echo "ERROR: 生产 DATABASE_URL 不是 127.0.0.1:5432，无法安全改写端口" >&2
+            exit 1
+          fi
+          if [[ "$prod_redis_url" != *"127.0.0.1:6379"* ]]; then
+            echo "ERROR: 生产 REDIS_URL 不是 127.0.0.1:6379，无法安全改写端口" >&2
+            exit 1
+          fi
+          build_db_url="${prod_db_url/@127.0.0.1:5432/@127.0.0.1:15432}"
+          build_redis_url="${prod_redis_url/127.0.0.1:6379/127.0.0.1:16379}"
+          echo "::add-mask::$prod_db_url"
+          echo "::add-mask::$prod_redis_url"
+          echo "::add-mask::$build_db_url"
+          echo "::add-mask::$build_redis_url"
+          ssh "${ssh_opts[@]}" -f -N \
+            -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 \
+            -L 15432:127.0.0.1:5432 -L 16379:127.0.0.1:6379 \
+            "$DEPLOY_USER@$DEPLOY_HOST"
+          for port in 15432 16379; do
+            ready=0
+            for _ in $(seq 1 30); do
+              if (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null; then
+                exec 3>&- 3<&-
+                ready=1
+                break
+              fi
+              sleep 1
+            done
+            if [[ "$ready" != "1" ]]; then
+              echo "ERROR: SSH 隧道端口 $port 未就绪" >&2
+              exit 1
+            fi
+          done
+          {
+            echo "DATABASE_URL=$build_db_url"
+            echo "REDIS_URL=$build_redis_url"
+          } >> "$GITHUB_ENV"
+          echo "生产库/Redis 只读隧道已建立"
+
       - name: Build (on runner, 内存充足不会 OOM)
         env:
           NEXT_PUBLIC_SITE_URL: ${{ secrets.NEXT_PUBLIC_SITE_URL }}
