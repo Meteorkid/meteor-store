@@ -118,7 +118,7 @@ jobs:
           } finally { await client.end().catch(() => {}); }
           NODE
           # 未配置可用的只读生产库通道时明确停止，不能发布空数据降级产物。
-          SKIP_TYPE_CHECK=1 bash deploy/build-verified.sh
+          METEOR_BUILD_DB_POOL_SIZE=6 SKIP_TYPE_CHECK=1 bash deploy/build-verified.sh
 
       - name: Package .next
         run: |
