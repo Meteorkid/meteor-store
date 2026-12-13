@@ -111,7 +111,9 @@ jobs:
             const r = await client.query("SHOW default_transaction_read_only");
             console.log('诊断: pg 连接成功, default_transaction_read_only =', r.rows[0].default_transaction_read_only);
           } catch (e) {
-            console.error('诊断: pg 连接失败, code =', e.code || '(无)', 'name =', e.name);
+            const m = String(e.message || '').toLowerCase();
+            const kw = ['password','authentication','ssl','certificate','timeout','terminated','does not exist','permission','no pg_hba','connection refused','econnreset','invalid','unsupported','sasl','scram'].filter(k => m.includes(k));
+            console.error('诊断: pg 连接失败, code =', e.code || '(无)', 'name =', e.name, '关键词 =', kw.join(',') || '(无)', 'msg长度 =', m.length);
             process.exitCode = 1;
           } finally { await client.end().catch(() => {}); }
           NODE
