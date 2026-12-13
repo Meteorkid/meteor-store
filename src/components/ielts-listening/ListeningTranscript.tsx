@@ -32,7 +32,7 @@ interface Props {
 const SPEAKER_TONES = ['text-sky-200', 'text-amber-200', 'text-violet-200', 'text-emerald-200', 'text-rose-200'];
 // 逐句视图里给每个说话人一条固定色条：对话来回扫一眼就能分清谁在说，
 // 又不像聊天气泡那样改变原文的排版顺序。
-const SPEAKER_RAILS = ['border-sky-300/35', 'border-amber-300/35', 'border-violet-300/35', 'border-emerald-300/35', 'border-rose-300/35'];
+const SPEAKER_RAILS = ['bg-sky-300/40', 'bg-amber-300/40', 'bg-violet-300/40', 'bg-emerald-300/40', 'bg-rose-300/40'];
 
 export default function ListeningTranscript({
   transcript, cast, answers, locale, scope, graded, wrongNumbers, activeIndex, view = 'lines', follow = true, onPlaySentence, onLookup, onDismissLookup,
@@ -155,7 +155,8 @@ export default function ListeningTranscript({
       const rail = SPEAKER_RAILS[speakerIdx % SPEAKER_RAILS.length];
       return <li key={sentenceIndex} id={`sentence-${sentenceIndex + 1}`} data-sentence={sentenceIndex + 1}
         aria-current={active ? 'true' : undefined}
-        className={`scroll-mt-28 rounded-xl border-l-[3px] px-2 py-2 transition-colors sm:px-3 ${startsTurn && sentenceIndex > 0 ? 'mt-2' : ''} ${active ? 'border-violet-300/80 bg-violet-400/[0.13]' : view === 'focus' && activeIndex != null ? `${rail} opacity-55` : rail}`}>
+        className={`relative scroll-mt-28 rounded-xl px-2 py-2 transition-colors sm:px-3 ${startsTurn && sentenceIndex > 0 ? 'mt-2' : ''} ${active ? 'bg-violet-400/[0.13]' : view === 'focus' && activeIndex != null ? 'opacity-55' : ''}`}>
+        <span aria-hidden="true" className={`absolute inset-y-2 left-0 w-[3px] rounded-full ${active ? 'bg-violet-300/80' : rail}`} />
         <div className="flex items-start gap-2">
           <button type="button" onClick={() => onPlaySentence(sentenceIndex)} aria-label={`${copy.practice.replay} · ${copy.practice.sentenceNo(sentenceIndex + 1)}`}
             className={`mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-full border text-xs transition-colors focus-visible:outline-2 focus-visible:outline-violet-300 ${active ? 'border-violet-300/60 bg-violet-400/20 text-white' : 'border-white/15 text-white/70 hover:bg-white/10'}`}>
