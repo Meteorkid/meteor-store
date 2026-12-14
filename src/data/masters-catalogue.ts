@@ -464,7 +464,7 @@ export const mastersCatalogue: readonly MastersCatalogueEntry[] = [
     ['MPhil in Economics', '经济学', '全日制 1 年', 'research'],
     ['Master of Laws', '法学'],
     ['MPhil in Education', '教育学', '全日制 1 年', 'research'],
-    ['MPhil in Engineering', '工程学', '全日制 1 年', 'research'],
+    ['MPhil in Engineering', '工程学', '全日制 1 年', 'research', 'https://www.postgraduate.study.cam.ac.uk/courses/directory/egegmpmeg'],
     ['MPhil in Public Health', '公共卫生', '全日制 1 年', 'research'],
     ['MPhil in History', '历史学', '全日制 1 年', 'research'],
     ['MPhil in Data Intensive Science', '数据科学', '全日制 10 个月'],

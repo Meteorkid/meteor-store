@@ -52,6 +52,7 @@ import { expandedAdmissionsProgrammes50 } from './admissions-verified-expanded-5
 import { expandedAdmissionsProgrammes51 } from './admissions-verified-expanded-51';
 import { expandedAdmissionsProgrammes52 } from './admissions-verified-expanded-52';
 import { expandedAdmissionsProgrammes53 } from './admissions-verified-expanded-53';
+import { expandedAdmissionsProgrammes54 } from './admissions-verified-expanded-54';
 import { researchAdmissionsSupervisors } from './admissions-supervisors-expanded';
 import { researchAdmissionsSupervisors2 } from './admissions-supervisors-expanded-2';
 import { researchAdmissionsSupervisors3 } from './admissions-supervisors-expanded-3';
@@ -559,6 +560,7 @@ export const verifiedAdmissionsProgrammes: AdmissionsProgramme[] = [
   ...expandedAdmissionsProgrammes51,
   ...expandedAdmissionsProgrammes52,
   ...expandedAdmissionsProgrammes53,
+  ...expandedAdmissionsProgrammes54,
 ];
 
 const coreAdmissionsSupervisors: AdmissionsSupervisor[] = [

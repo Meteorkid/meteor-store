@@ -131,6 +131,7 @@ const NEW_SEED_IDS = new Set([
   'uow-mphil-cs-2027-rolling',
   'uow-mphil-it-2027-rolling',
   'uq-mphil-2027-quarters',
+  'cambridge-mphil-engineering-2027-michaelmas',
 ]);
 
 async function main() {

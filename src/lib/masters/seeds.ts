@@ -827,6 +827,20 @@ export const mastersSeeds: MastersRoundInput[] = [
     sourceNote: 'UOW 官方 Master of Philosophy - EIS (Information Technology) 2027 国际生页：2 年全日制、Wollongong、CRICOS 078366C / UOW 1352；2027 国际生 A$22,320/学期，两年合计 A$89,280。官网只列 2027 Autumn / Spring 开课，未给单一课程申请截止日；国际生截止按学校 key dates，未补造日期。',
   }, '2026-12-14'),
 
+  seed('cambridge-mphil-engineering-2027-michaelmas', 'uk', {
+    ...base, university: 'University of Cambridge', programme: 'MPhil in Engineering',
+    subject: '工程学', studyMode: '全日制 12 个月；兼读 24 个月', studyType: 'research',
+    intakeLabel: '2027 年 Michaelmas（10 月开学）',
+    applicantGroup: '国际申请者（含中国学生），需提前联系导师并具备 ATAS 条件',
+    roundName: 'Michaelmas 2027 主轮',
+    openingState: 'open', opensOn: '2026-09-09',
+    openingNote: '官方课程页写明 2026-09-09 开放申请。',
+    deadlineStatus: 'confirmed', deadlineOn: '2027-05-13',
+    deadlineText: '2027-05-13（官网未列具体时刻；课程奖学金截止为 2026-12-08）',
+    rolling: false, mayCloseEarly: true,
+    officialUrl: 'https://www.postgraduate.study.cam.ac.uk/courses/directory/egegmpmeg',
+    sourceNote: 'Cambridge 官方课程页：2026-09-09 开放、2027-05-13 截止、2027-10-01 开学；课程奖学金 2026-12-08 截止，Gates Cambridge 美国轮 2026-10-14。官网未列截止时刻，未补造。',
+  }, '2026-12-14'),
   seed('uq-mphil-2027-quarters', 'australia', {
     ...base, university: 'The University of Queensland', programme: 'Master of Philosophy (MPhil)',
     subject: '研究型硕士（自选方向）', studyMode: '全日制 1.5–2 年；可兼读', studyType: 'research',
