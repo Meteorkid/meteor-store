@@ -60,12 +60,12 @@ function safeImageSrc(value: string): string | null {
   try {
     if (trimmed.startsWith('https://')) {
       const url = new URL(trimmed);
-      return url.protocol === 'https:' ? url.href : null;
+      return url.protocol === 'https:' ? encodeURI(url.href) : null;
     }
     if (trimmed.startsWith('/') && !trimmed.startsWith('//') && !trimmed.startsWith('/\\')) {
       const url = new URL(trimmed, 'https://meteor-store.invalid');
       return url.origin === 'https://meteor-store.invalid'
-        ? `${url.pathname}${url.search}${url.hash}`
+        ? encodeURI(`${url.pathname}${url.search}${url.hash}`)
         : null;
     }
   } catch {
