@@ -46,9 +46,11 @@ jobs:
         run: pnpm test
 
       - name: 构建
-        # 构建期不连数据库（页面都是静态生成），给占位值让 drizzle 的
-        # 惰性初始化不至于在 import 阶段抛错
+        # CI 没有数据库：占位 DATABASE_URL 让 drizzle 惰性初始化不抛错，
+        # ALLOW_EMPTY_BLOG_FEED_BUILD 让博客 feed 在构建期显式降级为空投稿
+        # （生产部署不设此变量，读不到投稿仍 fail-closed 中止发布）
         env:
           DATABASE_URL: postgres://ci:ci@localhost:5432/ci
           NEXT_PUBLIC_SITE_URL: https://www.imagentx.top
+          ALLOW_EMPTY_BLOG_FEED_BUILD: '1'
         run: pnpm build

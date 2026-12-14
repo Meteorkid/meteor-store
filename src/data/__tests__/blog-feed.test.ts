@@ -122,6 +122,26 @@ describe('getFeedPosts', () => {
       spy.mockRestore();
     }
   });
+
+  it('CI 显式 ALLOW_EMPTY_BLOG_FEED_BUILD 时构建期允许降级', async () => {
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const previousPhase = process.env.NEXT_PHASE;
+    const previousAllow = process.env.ALLOW_EMPTY_BLOG_FEED_BUILD;
+    process.env.NEXT_PHASE = 'phase-production-build';
+    process.env.ALLOW_EMPTY_BLOG_FEED_BUILD = '1';
+    getPublishedUserPosts.mockRejectedValue(new Error('connection refused'));
+
+    try {
+      const posts = await getFeedPosts('zh');
+      expect(posts.map((p) => p.slug)).toEqual(['file-new', 'file-old']);
+    } finally {
+      if (previousPhase === undefined) delete process.env.NEXT_PHASE;
+      else process.env.NEXT_PHASE = previousPhase;
+      if (previousAllow === undefined) delete process.env.ALLOW_EMPTY_BLOG_FEED_BUILD;
+      else process.env.ALLOW_EMPTY_BLOG_FEED_BUILD = previousAllow;
+      spy.mockRestore();
+    }
+  });
 });
 
 describe('getFeedTags', () => {
