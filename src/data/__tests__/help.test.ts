@@ -173,6 +173,13 @@ describe('帮助文章正文', () => {
     expect(getHelpArticle('zh', '../blog/secret')).toBeUndefined();
   });
 
+  it('路径穿越形式的 locale 不会读取文件', () => {
+    // help-panel 接口把 query 里的 locale 直接传入，运行时白名单必须挡住 ../
+    expect(getHelpArticle('../zh' as never, 'start-here')).toBeUndefined();
+    expect(getHelpArticle('../../content/help/zh' as never, 'start-here')).toBeUndefined();
+    expect(getHelpArticle('fr' as never, 'start-here')).toBeUndefined();
+  });
+
   it('正文图片具有替代文本，且本地图片位于对应文章目录并真实存在', () => {
     const imagePattern = /!\[([^\]]*)\]\(([^)\s]+)(?:\s+["'][^"']*["'])?\)/g;
 

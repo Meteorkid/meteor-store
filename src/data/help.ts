@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from 'fs';
-import { join } from 'path';
+import { join, resolve, sep } from 'path';
 import type { Locale } from '@/i18n/routing';
 import {
   findLocalizedHelpArticle,
@@ -18,11 +18,18 @@ export interface HelpArticle extends LocalizedHelpArticle {
 }
 
 export function getHelpArticle(locale: Locale, slug: string): HelpArticle | undefined {
+  // locale 有调用方直接取自 query 参数（help-panel），运行时必须白名单校验，
+  // 否则 `../` 可把读取路径带出 content/help（CodeQL js/path-injection）。
+  if (locale !== 'zh' && locale !== 'en') return undefined;
+
   const article = findLocalizedHelpArticle(slug, locale);
   if (!article) return undefined;
 
-  // 文件名只取自元数据白名单，外部 slug 不能参与路径拼接。
-  const filePath = join(CONTENT_DIR, locale, `${article.slug}.md`);
+  // 文件名只取自元数据白名单，外部 slug 不能参与路径拼接；
+  // 再做一次 resolve 后的包含校验兜底。
+  const localeDir = resolve(CONTENT_DIR, locale);
+  const filePath = resolve(localeDir, `${article.slug}.md`);
+  if (!filePath.startsWith(localeDir + sep)) return undefined;
   if (!existsSync(filePath)) return undefined;
 
   const content = readFileSync(filePath, 'utf8').trim();

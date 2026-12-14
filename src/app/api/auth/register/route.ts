@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { hash } from 'bcryptjs';
 import { db } from '@/lib/db';
@@ -66,7 +67,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: '邮箱验证服务暂不可用' }, { status: 503 });
   }
 
-  const id = `U${Date.now()}${Math.random().toString(36).slice(2, 6)}`;
+  const id = `U${Date.now()}${randomUUID().replace(/-/g, '').slice(0, 8)}`;
   const identity = { userId: id, email };
   const [verificationToken, resendTicket] = await Promise.all([
     createEmailVerificationToken(identity),

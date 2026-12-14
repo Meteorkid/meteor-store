@@ -120,7 +120,7 @@
       'error',
       function () {
         var fallback = video.getAttribute('data-fallback');
-        if (!fallback || fallbackTried) {
+        if (!fallback || !isSafeMediaUrl(fallback) || fallbackTried) {
           if (preview) toast('试播地址暂不可用');
           return;
         }
@@ -144,6 +144,14 @@
 
   function each(list, fn) {
     for (var i = 0; i < list.length; i++) fn(list[i], i);
+  }
+
+  // data-url 来自服务端渲染的片单，但仍只放行 http(s)/站内路径，
+  // 避免 DOM 属性里的 javascript:/data: 被当作媒体地址重新解释。
+  function isSafeMediaUrl(url) {
+    if (!url) return false;
+    if (/^https?:\/\//i.test(url)) return true;
+    return url.charAt(0) === '/' && url.charAt(1) !== '/' && url.charAt(1) !== '\\';
   }
 
   function openOverlay() {
@@ -409,7 +417,7 @@
 
   function openPlayer(btn) {
     var url = btn.getAttribute('data-url');
-    if (!url) return;
+    if (!url || !isSafeMediaUrl(url)) return;
     lastTrigger = btn;
     currentFilm = btn.getAttribute('data-play') || '';
     hidePlayer(true);
@@ -426,7 +434,7 @@
 
     fallbackTried = false;
     video.setAttribute('poster', btn.getAttribute('data-poster') || '');
-    video.setAttribute('data-fallback', btn.getAttribute('data-url-alt') || '');
+    video.setAttribute('data-fallback', isSafeMediaUrl(btn.getAttribute('data-url-alt')) ? btn.getAttribute('data-url-alt') : '');
     preview = btn.getAttribute('data-preview') === '1';
     if (btn.getAttribute('data-hls') === '1' && window.Hls && window.Hls.isSupported()) {
       hls = new window.Hls({ enableWorker: false });

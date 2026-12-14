@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { compare, hash } from 'bcryptjs';
 import { db } from '@/lib/db';
@@ -22,7 +23,7 @@ import { eq } from 'drizzle-orm';
  */
 let dummyHash: Promise<string> | null = null;
 function getDummyHash(): Promise<string> {
-  dummyHash ??= hash(`${Date.now()}-${Math.random()}`, 12);
+  dummyHash ??= hash(randomUUID(), 12);
   return dummyHash;
 }
 
