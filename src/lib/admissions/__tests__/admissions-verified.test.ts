@@ -12,12 +12,12 @@ describe('verified admissions content', () => {
     expect(verifiedAdmissionsProgrammes).toHaveLength(190);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(143);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(47);
-    expect(verifiedAdmissionsSupervisors).toHaveLength(164);
+    expect(verifiedAdmissionsSupervisors).toHaveLength(168);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(37);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd')).toHaveLength(127);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd')).toHaveLength(131);
     expect(verifiedAdmissionsSupervisors.filter(item => !item.programmeKey)).toHaveLength(0);
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'hong-kong')).toHaveLength(34);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'uk')).toHaveLength(74);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'uk')).toHaveLength(78);
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'australia')).toHaveLength(31);
     for (const id of ['ucl-cs-phd-david-barber', 'ntu-scse-phd-sinno-pan', 'melbourne-cis-phd-christopher-leckie']) {
       expect(verifiedAdmissionsSupervisors.some(item => item.id === id && item.verifiedOn === '2026-12-10')).toBe(true);
@@ -276,7 +276,7 @@ describe('verified admissions content', () => {
     expect(manchesterPhd.tuitionText).toContain('31,400');
     expect(manchesterPhd.requirements.english?.[0]?.minimum).toBe(6.5);
     expect(manchesterPhd.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(7);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_uk_1k2mqin')).toHaveLength(2);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_uk_1k2mqin')).toHaveLength(4);
     const kclPhd = verifiedAdmissionsProgrammes.find(item => item.key === 'p_uk_1mofdtj')!;
     expect(kclPhd.kind).toBe('phd');
     expect(kclPhd.programme).toBe('Computer Science Research MPhil/PhD');
@@ -437,7 +437,7 @@ describe('verified admissions content', () => {
     expect(uclPhd.tuitionText).toContain('待 UCL 公布');
     expect(uclPhd.requirements.english?.[0]?.minimum).toBe(6.5);
     expect(uclPhd.requirements.manualHardRequirements?.join(' ')).toContain('2027-01-08');
-    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_uk_sa62rv')).toHaveLength(3);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_uk_sa62rv')).toHaveLength(5);
     expect(programmeKeyFor('uk', uclPhd.university, uclPhd.programme, uclPhd.studyType)).toBe(uclPhd.key);
     expect(new Set(verifiedAdmissionsSupervisors.map(item => item.university))).toEqual(new Set([
       '香港大学',
@@ -632,7 +632,7 @@ describe('verified admissions content', () => {
       const parsed = AdmissionsSupervisorSchema.parse(row);
       expect(parsed.isDemo).toBe(false);
       expect(parsed.status).toBe('published');
-      expect(['2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11']).toContain(parsed.verifiedOn);
+      expect(['2026-12-06', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-15']).toContain(parsed.verifiedOn);
       expect(parsed.officialUrl.startsWith('https://')).toBe(true);
       expect(parsed.programmeKey === null || programmeKeys.has(parsed.programmeKey)).toBe(true);
       expect(parsed.contactNote.length).toBeGreaterThan(8);

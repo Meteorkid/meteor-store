@@ -73,6 +73,7 @@ import { researchAdmissionsSupervisors17 } from './admissions-supervisors-expand
 import { researchAdmissionsSupervisors18 } from './admissions-supervisors-expanded-18';
 import { researchAdmissionsSupervisors19 } from './admissions-supervisors-expanded-19';
 import { researchAdmissionsSupervisors20 } from './admissions-supervisors-expanded-20';
+import { researchAdmissionsSupervisors21 } from './admissions-supervisors-expanded-21';
 
 /**
  * 已核验的申请要求与导师内容。
@@ -928,6 +929,7 @@ export const verifiedAdmissionsSupervisors: AdmissionsSupervisor[] = [
   ...researchAdmissionsSupervisors18,
   ...researchAdmissionsSupervisors19,
   ...researchAdmissionsSupervisors20,
+  ...researchAdmissionsSupervisors21,
 ];
 
 export const verifiedAdmissionsSummary = {
