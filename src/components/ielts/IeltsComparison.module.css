@@ -31,12 +31,12 @@
 .original, .revised { overflow-wrap: anywhere; }
 .original {
   font-family: var(--font-geist-sans), Arial, sans-serif;
-  font-size: 1.0625rem; font-weight: 400; line-height: 1.9; letter-spacing: 0;
+  font-size: calc(1.0625rem * var(--reader-scale, 1)); font-weight: 400; line-height: 1.9; letter-spacing: 0;
   color: rgb(255 255 255 / 88%);
 }
 .revised {
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: 1.1875rem; font-weight: 400; line-height: 1.75; letter-spacing: 0.003em;
+  font-size: calc(1.1875rem * var(--reader-scale, 1)); font-weight: 400; line-height: 1.75; letter-spacing: 0.003em;
   color: rgb(255 255 255 / 95%);
 }
 .removed, .added {
@@ -84,7 +84,7 @@
 .highCell { margin-top: 1.3rem; }
 /* 只看 8 分版：5 分版整列收掉后，高分句就是这一对的第一块，不再和隐形内容拉开距离 */
 .reader[data-only-high='true'] .highCell { margin-top: 0; }
-.reader .translation { color: rgb(255 255 255 / 72%); font-family: var(--font-geist-sans), Arial, sans-serif; font-size: 0.875rem; font-weight: 400; line-height: 1.85; letter-spacing: 0.012em; padding-top: 0.65rem; overflow-wrap: anywhere; }
+.reader .translation { color: rgb(255 255 255 / 72%); font-family: var(--font-geist-sans), Arial, sans-serif; font-size: calc(0.875rem * var(--reader-scale, 1)); font-weight: 400; line-height: 1.85; letter-spacing: 0.012em; padding-top: 0.65rem; overflow-wrap: anywhere; }
 .rowFooter { display: flex; align-items: center; justify-content: space-between; padding: 0.4rem 1rem 0.25rem; font-size: 0.75rem; color: rgb(255 255 255 / 65%); }
 .noteButton { display: inline-flex; align-items: center; gap: 0.65rem; padding: 0.25rem 0.4rem; }
 .noteButton[aria-expanded='true'] { color: #ddd1f5; }
@@ -168,6 +168,22 @@
 .primaryActions { display: flex; align-items: center; gap: 0.75rem; margin-left: auto; }
 .settingsButton { display: none; }
 
+/* 字号四档：四颗等宽 A，底部同一条缝，
+ * 用字号本身表示档位（Books 的 Aa 菜单就是这个形状），不额外加文字。 */
+.fontRow { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.8125rem; color: rgb(255 255 255 / 70%); }
+.fontRowLabel { flex: none; }
+.fontGroup { display: inline-flex; align-items: flex-end; gap: 2px; padding: 3px; border: 1px solid var(--reader-line); border-radius: 0.6rem; background: rgb(255 255 255 / 3%); }
+.fontButton {
+  display: grid; place-items: center;
+  min-width: 38px; min-height: 44px; padding: 0 0.35rem;
+  border-radius: 0.4rem; line-height: 1; color: rgb(255 255 255 / 75%);
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.fontButton[aria-pressed='true'] { background: rgb(255 255 255 / 12%); color: #fff; font-weight: 600; }
+@media (hover: hover) and (pointer: fine) {
+  .fontButton:hover { color: #fff; }
+}
+
 .settingsRoot { position: fixed; inset: 0; z-index: 120; display: flex; align-items: flex-end; justify-content: center; }
 .settingsBackdrop { position: absolute; inset: 0; border: 0; background: rgb(0 0 0 / 60%); }
 .settingsSheet {
@@ -197,6 +213,7 @@
 .settingsFields .translationSwitch { flex-direction: row-reverse; justify-content: space-between; min-height: 52px; border-bottom: 1px solid rgb(255 255 255 / 7%); }
 .settingsFields .controlButton { display: flex; align-items: center; justify-content: space-between; min-height: 52px; text-align: left; text-decoration: none; border-bottom: 1px solid rgb(255 255 255 / 7%); color: #fff; }
 .settingsFields .focusLabel { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 52px; border-bottom: 1px solid rgb(255 255 255 / 7%); }
+.settingsFields .fontRow { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 52px; border-bottom: 1px solid rgb(255 255 255 / 7%); color: #fff; font-size: 0.875rem; }
 .settingsFields .palettePreview { display: none; }
 .settingsFields .focusSelect { flex: 0 1 58%; }
 
@@ -228,6 +245,21 @@
   .legend { gap: 0.3rem 0.9rem; padding-top: 0.6rem; font-size: 0.75rem; }
   .hintLong { display: none; }
   .hintCompact { display: inline; }
+}
+
+/* 段落抬头在本段内吸顶（Wikipedia App、多数阅读器的分节标题）：
+ * 读完一屏还能知道自己在第几段，换段时被下一段的抬头顶走，不需要 JS。
+ * 顶在工具条下沿，高度由 --ielts-toolbar-h 实时给出。 */
+@media (max-width: 767px) {
+  html[data-app-shell='on'] .paragraphHeader {
+    position: sticky;
+    top: calc(var(--app-subnav-offset, 0px) + var(--ielts-toolbar-h, 64px));
+    z-index: 10;
+    padding: 0.6rem 0 0.5rem;
+    background: var(--background);
+    /* 工具条收起动画有 220ms，留一点余量，别让正文从缝里透出来 */
+    box-shadow: 0 -10px 0 0 var(--background);
+  }
 }
 
 /* 表达块原本压在第一句前面（440px）。手机上先给句子，把「本段改写重点」

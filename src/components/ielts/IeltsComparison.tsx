@@ -1,6 +1,6 @@
 'use client';
 
-import { Fragment, useEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent, type MouseEvent } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type MouseEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { IELTS_FOCUS_LABELS, type IeltsFocus, type IeltsSegment } from '@/lib/ielts/types';
 import type { IeltsAlignment } from '@/lib/ielts/alignment';
@@ -19,6 +19,10 @@ const PALETTE_KEY = 'ielts:highlight-palette';
 const PALETTE_EVENT = 'ielts:highlight-palette-changed';
 const ONLY_HIGH_KEY = 'ielts:only-high';
 const ONLY_HIGH_EVENT = 'ielts:only-high-changed';
+/** 正文字号四档：0.94 略小、1 现状、1.08 / 1.18 逐级放大。倍数作用在两版英文与译文上。 */
+const FONT_SCALES = [0.94, 1, 1.08, 1.18] as const;
+const FONT_KEY = 'ielts:font-scale';
+const FONT_EVENT = 'ielts:font-scale-changed';
 const defaultPalette = () => PALETTES[0];
 
 function isPalette(value: string | null): value is HighlightPalette {
@@ -54,6 +58,23 @@ function subscribeOnlyHigh(listener: () => void) {
   };
 }
 
+/** 字号档位记在本机，和配色/只看 8 分版同一套约定；越界值夹回默认档。 */
+function readFontScale(): number {
+  try {
+    const value = Number(window.localStorage.getItem(FONT_KEY));
+    return Number.isInteger(value) && value >= 0 && value < FONT_SCALES.length ? value : 1;
+  } catch { return 1; }
+}
+
+function subscribeFontScale(listener: () => void) {
+  window.addEventListener('storage', listener);
+  window.addEventListener(FONT_EVENT, listener);
+  return () => {
+    window.removeEventListener('storage', listener);
+    window.removeEventListener(FONT_EVENT, listener);
+  };
+}
+
 interface Props { slug: string; locale: IeltsLocale; segments: IeltsSegment[]; alignment?: IeltsAlignment | null }
 type ActiveAlign = { segmentIndex: number; side: 'low' | 'high'; kind: 'zh' | 'en'; index: number };
 
@@ -69,6 +90,11 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
   const savedOnlyHigh = useSyncExternalStore(subscribeOnlyHigh, readOnlyHigh, () => false);
   const [temporaryOnlyHigh, setTemporaryOnlyHigh] = useState<boolean | null>(null);
   const onlyHigh = temporaryOnlyHigh ?? savedOnlyHigh;
+  const savedFontScale = useSyncExternalStore(subscribeFontScale, readFontScale, () => 1);
+  const [temporaryFontScale, setTemporaryFontScale] = useState<number | null>(null);
+  const fontScale = temporaryFontScale ?? savedFontScale;
+  const readerRef = useRef<HTMLDivElement>(null);
+  const toolbarRef = useRef<HTMLDivElement>(null);
   const noteButtons = useRef<Array<HTMLButtonElement | null>>([]);
   const settingsButtonRef = useRef<HTMLButtonElement>(null);
   const settingsCloseRef = useRef<HTMLButtonElement>(null);
@@ -123,6 +149,31 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
       setTemporaryOnlyHigh(next);
     }
   }
+
+  function changeFontScale(next: number) {
+    try {
+      window.localStorage.setItem(FONT_KEY, String(next));
+      setTemporaryFontScale(null);
+      window.dispatchEvent(new Event(FONT_EVENT));
+    } catch {
+      setTemporaryFontScale(next);
+    }
+  }
+
+  /**
+   * 段落标题在壳里吸顶（Wikipedia / 阅读器 App 的分节抬头），要贴在工具条下沿。
+   * 工具条高度随字号自适应变化，所以量一次写进 --ielts-toolbar-h，别写死像素。
+   */
+  useEffect(() => {
+    const toolbar = toolbarRef.current;
+    const root = readerRef.current;
+    if (!toolbar || !root) return;
+    const sync = () => root.style.setProperty('--ielts-toolbar-h', `${toolbar.offsetHeight}px`);
+    sync();
+    const observer = new ResizeObserver(sync);
+    observer.observe(toolbar);
+    return () => observer.disconnect();
+  }, []);
 
   function chooseWord(anchor: HTMLElement, word: string, segmentIndex: number, side: 'low' | 'high', wordIndex: number | null) {
     setLookup({ target: {
@@ -267,6 +318,15 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
         onClick={() => { setLookup(null); toggleOnlyHigh(); }} className={styles.translationSwitch}>
         <span aria-hidden="true" className={styles.switchTrack}><span /></span>{copy.onlyHigh}
       </button>
+      {/* 字号四档，取自 Books/Safari 的 Aa 菜单：只放大正文，不改 UI 字号 */}
+      <div className={styles.fontRow}>
+        <span className={styles.fontRowLabel}>{copy.fontSize}</span>
+        <div role="group" aria-label={copy.fontSize} className={styles.fontGroup}>
+          {FONT_SCALES.map((_, index) => <button key={index} type="button" aria-pressed={fontScale === index}
+            aria-label={copy.fontSizes[index]} onClick={() => changeFontScale(index)}
+            className={styles.fontButton} style={{ fontSize: `${0.6875 + index * 0.0625}rem` }}>A</button>)}
+        </div>
+      </div>
       <button type="button" role="switch" aria-checked={wordLookupEnabled}
         onClick={() => { setLookup(null); setWordLookupEnabled(value => !value); }} className={styles.translationSwitch}>
         <span aria-hidden="true" className={styles.switchTrack}><span /></span>{copy.wordLookup}
@@ -296,8 +356,9 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
   );
 
   return (
-    <div className={styles.reader} data-highlight-palette={palette} data-only-high={onlyHigh ? 'true' : 'false'}>
-      <div className={styles.toolbar} data-ielts-toolbar>
+    <div ref={readerRef} className={styles.reader} data-highlight-palette={palette} data-only-high={onlyHigh ? 'true' : 'false'}
+      style={{ '--reader-scale': String(FONT_SCALES[fontScale] ?? 1) } as CSSProperties}>
+      <div ref={toolbarRef} className={styles.toolbar} data-ielts-toolbar>
         <div className={styles.primaryControls}>
           <div role="group" aria-label={copy.readingMode} className={styles.modeGroup}>
             {(['segments', 'full'] as const).map(mode => <button key={mode} type="button" onClick={() => { setLookup(null); setView(mode); }} aria-pressed={view === mode} className={styles.modeButton}>
