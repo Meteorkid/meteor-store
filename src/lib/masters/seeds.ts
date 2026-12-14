@@ -827,6 +827,19 @@ export const mastersSeeds: MastersRoundInput[] = [
     sourceNote: 'UOW 官方 Master of Philosophy - EIS (Information Technology) 2027 国际生页：2 年全日制、Wollongong、CRICOS 078366C / UOW 1352；2027 国际生 A$22,320/学期，两年合计 A$89,280。官网只列 2027 Autumn / Spring 开课，未给单一课程申请截止日；国际生截止按学校 key dates，未补造日期。',
   }, '2026-12-14'),
 
+  seed('uq-mphil-2027-quarters', 'australia', {
+    ...base, university: 'The University of Queensland', programme: 'Master of Philosophy (MPhil)',
+    subject: '研究型硕士（自选方向）', studyMode: '全日制 1.5–2 年；可兼读', studyType: 'research',
+    intakeLabel: '2027 年四个研究季度（1 / 4 / 7 / 10 月）',
+    applicantGroup: '国际申请者（含中国学生），须先确认导师并先递交 EOI',
+    roundName: '2027 年研究季度滚动申请',
+    openingState: 'open', openingNote: 'UQ 官方说明研究型学位申请可随时提交；2027 年按四个研究季度入学。',
+    deadlineStatus: 'unannounced', deadlineOn: null,
+    deadlineText: '无统一课程截止日；2027 年按 RQ1（1 月）/ RQ2（4 月）/ RQ3（7 月）/ RQ4（10 月）入学，奖学金与具体项目另有截止，建议至少提前 6 个月申请',
+    rolling: true, mayCloseEarly: false,
+    officialUrl: 'https://study.uq.edu.au/study-options/programs/master-philosophy-7500',
+    sourceNote: 'UQ 官方 Master of Philosophy（7500）2027 页面：1.5–2 年、四个研究季度入学、须先联系导师并提交 EOI；UQ 申请日期页说明研究型学位可随时提交申请，奖学金与项目另有截止，签证按 12 周预估。官网未给单一课程截止日，未补造日期。',
+  }, '2026-12-14'),
   seed('sydney-mphil-eng-2027-rolling', 'australia', {
     ...base, university: 'The University of Sydney', programme: 'Master of Philosophy (Engineering)',
     subject: '计算机科学', studyMode: '全日制 1–2 年', studyType: 'research', intakeLabel: '2027 研究入学季（1/3/7/10 月）',
