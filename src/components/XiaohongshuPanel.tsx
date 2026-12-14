@@ -57,8 +57,20 @@ function parseTags(value: string): string[] {
 // 避免 javascript:/data: 等 scheme 被当作 href/src 重新解释（CodeQL js/xss-through-dom）。
 function safeImageSrc(value: string): string | null {
   const trimmed = value.trim();
-  if (trimmed.startsWith('https://')) return trimmed;
-  if (trimmed.startsWith('/') && !trimmed.startsWith('//') && !trimmed.startsWith('/\\')) return trimmed;
+  try {
+    if (trimmed.startsWith('https://')) {
+      const url = new URL(trimmed);
+      return url.protocol === 'https:' ? url.href : null;
+    }
+    if (trimmed.startsWith('/') && !trimmed.startsWith('//') && !trimmed.startsWith('/\\')) {
+      const url = new URL(trimmed, 'https://meteor-store.invalid');
+      return url.origin === 'https://meteor-store.invalid'
+        ? `${url.pathname}${url.search}${url.hash}`
+        : null;
+    }
+  } catch {
+    return null;
+  }
   return null;
 }
 
