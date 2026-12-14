@@ -99,7 +99,7 @@ export const expandedAdmissionsProgrammes52: AdmissionsProgramme[] = [
       isDemo: false,
     },
     officialUrl: 'https://www.uow.edu.au/study/courses/master-of-philosophy---eis/?major=44226&students=international&year=2027',
-    sourceNote: 'UOW 官方 2027 国际生项目页：信息技术方向 MPhil，学费、入学要求与英语要求均可逐条核对。',
+    sourceNote: 'UOW 官方 2027 国际生项目页：信息技术方向 MPhil，学费与英语要求可逐条核对；该方向页未单列学术入学要求，学术门槛引用同一课程代码 1352 的 MPhil - EIS 规则并已在说明中标注。',
     verifiedOn: '2026-12-14',
     isDemo: false,
   },
