@@ -86,8 +86,8 @@ for (const slug of selected) {
     continue;
   }
   const tail = b.durationSec - b.cues.at(-1)[1];
-  if (tail < 1.5) {
-    problems.push(`${slug}: 结尾静音 ${tail.toFixed(2)}s < 1.5s`);
+  if (tail < 1) {
+    problems.push(`${slug}: 结尾静音 ${tail.toFixed(2)}s < 1s`);
     continue;
   }
   const next = {

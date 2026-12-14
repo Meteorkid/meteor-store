@@ -98,7 +98,12 @@ export const getFeedPosts = cache(async (locale: Locale): Promise<FeedPost[]> =>
     // 运行时允许降级：少几篇投稿好过整个博客 500。
     // 但构建期不能降级——content/blog 已迁空，把「数据库失败」渲染成空 feed/
     // 旧 sitemap 再以退出码 0 发布，等于静默丢内容。让 next build 在这里失败。
-    if (process.env.NEXT_PHASE === 'phase-production-build') {
+    // CI 的构建验证没有数据库，靠 ALLOW_EMPTY_BLOG_FEED_BUILD=1 显式降级；
+    // 生产部署不设这个变量，仍然 fail-closed。
+    if (
+      process.env.NEXT_PHASE === 'phase-production-build' &&
+      process.env.ALLOW_EMPTY_BLOG_FEED_BUILD !== '1'
+    ) {
       console.error('读取投稿失败，构建中止，避免发布空博客', err);
       throw new Error('构建期无法读取博客投稿，拒绝生成空 feed/sitemap');
     }

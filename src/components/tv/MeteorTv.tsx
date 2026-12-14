@@ -714,12 +714,17 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
   const libraryFilterKey = `${libraryKind}|${decade ?? ''}|${releaseYear ?? ''}|${libraryTags.join('|')}`;
 
   // 换筛选条件或榜单后重新从第一屏开始，不能把上一个筛选的展开数量带过去。
-  useEffect(() => {
+  // 渲染期同步（与下方 navigationInput 同一模式），避免 effect 里的级联 setState。
+  const [prevLibraryFilterKey, setPrevLibraryFilterKey] = useState(libraryFilterKey);
+  if (prevLibraryFilterKey !== libraryFilterKey) {
+    setPrevLibraryFilterKey(libraryFilterKey);
     setLibraryLimits({});
-  }, [libraryFilterKey]);
-  useEffect(() => {
+  }
+  const [prevRankingMode, setPrevRankingMode] = useState(rankingMode);
+  if (prevRankingMode !== rankingMode) {
+    setPrevRankingMode(rankingMode);
     setRankingLimit(RANKING_PAGE_SIZE);
-  }, [rankingMode]);
+  }
 
   // 从全站搜索再次跳到同一部 /tv 路由时，组件不会重新挂载；在渲染期同步
   // 外部导航状态，既覆盖 search → watch 的回退，也避免 effect 里的级联 setState。
