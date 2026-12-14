@@ -126,7 +126,7 @@
         }
         fallbackTried = true;
         toast('主片源不可用，切换备用线路');
-        video.setAttribute('src', fallback);
+        video.setAttribute('src', encodeURI(fallback));
         try {
           video.load();
           video.play();
@@ -445,10 +445,10 @@
         var pending = video.play();
         if (pending && pending.catch) pending.catch(function () {});
       });
-      hls.loadSource(url);
+      hls.loadSource(encodeURI(url));
       hls.attachMedia(video);
     } else try {
-      video.setAttribute('src', url);
+      video.setAttribute('src', encodeURI(url));
       video.load();
       var pending = video.play();
       if (pending && pending.catch) pending.catch(function () {});
