@@ -105,6 +105,8 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
   const pointerStart = useRef<{ x: number; y: number; element: HTMLElement } | null>(null);
   const [showTranslations, setShowTranslations] = useState(false);
   const [openRows, setOpenRows] = useState<number[]>([]);
+  const [currentPair, setCurrentPair] = useState(0);
+  const [flashPair, setFlashPair] = useState<number | null>(null);
   const allNotesOpen = segments.length > 0 && segments.every((_, index) => openRows.includes(index));
   const hasTranslations = segments.some(segment => Boolean(segment.translationZh));
   const differences = useMemo(() => segments.map(segment => diffIeltsSentence(segment.low, segment.high)), [segments]);
@@ -174,6 +176,47 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
     observer.observe(toolbar);
     return () => observer.disconnect();
   }, []);
+
+  /**
+   * 手机上的句对步进器（底部 ‹ 3/13 ›）：13 对正文将近一万像素，
+   * 想回上一对要么盲滑，要么滚回顶部。用滚动位置算当前句对，点一下跳到相邻一对。
+   * 只在逐句模式出现——全文模式本来就没有「句对」的边界。
+   */
+  useEffect(() => {
+    if (view !== 'segments') return;
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const root = readerRef.current;
+      if (!root) return;
+      const toolbarHeight = Number.parseFloat(getComputedStyle(root).getPropertyValue('--ielts-toolbar-h')) || 64;
+      const line = toolbarHeight + 96;
+      let found = 0;
+      root.querySelectorAll<HTMLElement>('[data-sentence-index]').forEach(card => {
+        if (card.getBoundingClientRect().top <= line) found = Number(card.dataset.sentenceIndex ?? 0);
+      });
+      setCurrentPair(found);
+    };
+    const onScroll = () => { if (!frame) frame = window.requestAnimationFrame(measure); };
+    measure();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [view]);
+
+  function jumpToPair(index: number) {
+    const root = readerRef.current;
+    const card = root?.querySelector<HTMLElement>(`[data-sentence-index="${index}"]`);
+    if (!root || !card) return;
+    setLookup(null);
+    const toolbarHeight = Number.parseFloat(getComputedStyle(root).getPropertyValue('--ielts-toolbar-h')) || 64;
+    const top = card.getBoundingClientRect().top + window.scrollY - (toolbarHeight + 56);
+    window.scrollTo({ top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    setFlashPair(index);
+    window.setTimeout(() => setFlashPair(current => current === index ? null : current), 1200);
+  }
 
   function chooseWord(anchor: HTMLElement, word: string, segmentIndex: number, side: 'low' | 'high', wordIndex: number | null) {
     setLookup({ target: {
@@ -427,7 +470,8 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
               const open = openRows.includes(index);
               const focused = focus !== 'all' && segment.focus.includes(focus);
               const noteId = `ielts-note-${index}`;
-              return <div key={index} id={`ielts-sentence-${index}`} className={styles.sentenceCard} data-focused={focused} data-note-open={open} data-sentence-index={index}>
+              return <div key={index} id={`ielts-sentence-${index}`} className={styles.sentenceCard} data-focused={focused} data-note-open={open} data-sentence-index={index}
+                data-flash={flashPair === index ? 'true' : undefined}>
                 <div className={styles.pairHeader}>
                   <span>{copy.sentenceLabel(index + 1)}</span>
                   <button type="button" ref={element => { noteButtons.current[index] = element; }} className={styles.noteButton} aria-expanded={open} aria-controls={noteId}
@@ -456,6 +500,18 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
             })}
           </li>)}
         </ol>
+      )}
+      {/* 句对步进器：手机上翻一对不用盲滑，桌面本来就能并排看，不显示 */}
+      {view === 'segments' && segments.length > 3 && (
+        <div className={styles.pairStepper} data-pair-stepper>
+          <button type="button" className={styles.pairStepperButton} aria-label={copy.prevSentencePair}
+            disabled={currentPair <= 0} onClick={() => jumpToPair(currentPair - 1)}>‹</button>
+          <span className={styles.pairStepperIndex} aria-label={copy.sentencePairPosition(currentPair + 1, segments.length)}>
+            {currentPair + 1}<span aria-hidden="true"> / </span>{segments.length}
+          </span>
+          <button type="button" className={styles.pairStepperButton} aria-label={copy.nextSentencePair}
+            disabled={currentPair >= segments.length - 1} onClick={() => jumpToPair(currentPair + 1)}>›</button>
+        </div>
       )}
       {lookup && <IeltsWordLookupPanel
         key={`${lookup.target.kind}/${lookup.target.slug}/${lookup.target.kind === 'writing' ? `${lookup.target.segmentIndex}/${lookup.target.side}/${lookup.target.wordIndex ?? ''}` : lookup.target.kind === 'listening' ? lookup.target.sentenceIndex : lookup.target.segmentIndex}/${lookup.word}`}

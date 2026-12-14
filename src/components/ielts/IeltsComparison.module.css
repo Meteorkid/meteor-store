@@ -311,3 +311,56 @@
 @media (prefers-reduced-motion: reduce) {
   html[data-app-shell='on'] .progress { animation-duration: 0.01ms; }
 }
+
+/* 句对步进器：贴在底栏上方的一颗胶囊，‹ 3/13 ›。
+ * 手机长文里「上一对/下一对」是最高频的位移，读者 App（Books、微信读书）都会给；
+ * 桌面能并排看两栏，不需要，所以只在窄屏出现。 */
+.pairStepper {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom) + 1rem);
+  z-index: 40;
+  display: none;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 3px 4px;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 999px;
+  background: rgb(16 20 25 / 94%);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 45%);
+  transform: translateX(-50%);
+}
+@media (max-width: 767px) {
+  .pairStepper { display: flex; }
+  html[data-app-shell='on'] .pairStepper { bottom: calc(env(safe-area-inset-bottom) + 5.05rem); }
+}
+.pairStepperButton {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  min-height: 42px;
+  border-radius: 999px;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: #fff;
+}
+.pairStepperButton:disabled { color: rgb(255 255 255 / 28%); }
+@media (hover: hover) and (pointer: fine) {
+  .pairStepperButton:not(:disabled):hover { background: rgb(255 255 255 / 10%); }
+}
+.pairStepperIndex {
+  min-width: 3.2rem;
+  text-align: center;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: rgb(255 255 255 / 82%);
+}
+/* 跳转后目标卡片闪一下左缘，眼睛能立刻落在新位置上 */
+.sentenceCard[data-flash='true'] { animation: pair-flash 1.1s ease-out; }
+@keyframes pair-flash {
+  0% { box-shadow: inset 3px 0 #bda5ee, inset 0 0 0 1px rgb(189 165 238 / 55%); }
+  100% { box-shadow: inset 3px 0 transparent, inset 0 0 0 1px transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sentenceCard[data-flash='true'] { animation: none; }
+}
