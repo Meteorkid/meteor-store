@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { compare, hash } from 'bcryptjs';
 import { eq } from 'drizzle-orm';
@@ -18,7 +19,7 @@ import { limitMfaVerification, verifyUserTotpOrRecoveryCode } from '@/lib/admin-
 /** 邮箱不存在时消耗等量时间的假哈希，避免用响应快慢枚举账号（与 login 一致）。 */
 let dummyHash: Promise<string> | null = null;
 function getDummyHash(): Promise<string> {
-  dummyHash ??= hash(`${Date.now()}-${Math.random()}`, 12);
+  dummyHash ??= hash(randomUUID(), 12);
   return dummyHash;
 }
 
@@ -148,11 +149,11 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: '该邮箱已注册，请改用「绑定已有账号」' }, { status: 409 });
   }
 
-  const id = `U${Date.now()}${Math.random().toString(36).slice(2, 6)}`;
+  const id = `U${Date.now()}${randomUUID().replace(/-/g, '').slice(0, 8)}`;
   const [verificationToken, resendTicket, placeholderHash] = await Promise.all([
     createEmailVerificationToken({ userId: id, email }),
     createEmailVerificationResendTicket({ userId: id, email, locale }),
-    hash(`${Date.now()}-${Math.random()}`, 12),
+    hash(randomUUID(), 12),
   ]);
 
   try {

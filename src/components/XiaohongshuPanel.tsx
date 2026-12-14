@@ -53,6 +53,36 @@ function parseTags(value: string): string[] {
   return value.split(/[,，#\n]+/).map((item) => item.trim()).filter(Boolean);
 }
 
+// 图片与笔记链接都来自可编辑/可入库字段，渲染前只放行 https 或站内路径，
+// 避免 javascript:/data: 等 scheme 被当作 href/src 重新解释（CodeQL js/xss-through-dom）。
+function safeImageSrc(value: string): string | null {
+  const trimmed = value.trim();
+  try {
+    if (trimmed.startsWith('https://')) {
+      const url = new URL(trimmed);
+      return url.protocol === 'https:' ? encodeURI(url.href) : null;
+    }
+    if (trimmed.startsWith('/') && !trimmed.startsWith('//') && !trimmed.startsWith('/\\')) {
+      const url = new URL(trimmed, 'https://meteor-store.invalid');
+      return url.origin === 'https://meteor-store.invalid'
+        ? encodeURI(`${url.pathname}${url.search}${url.hash}`)
+        : null;
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+function safeHttpsUrl(value: string): string | null {
+  try {
+    const url = new URL(value.trim());
+    return url.protocol === 'https:' ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
 function statusLabel(status: XiaohongshuStatus, en: boolean): string {
   if (status === 'ready') return en ? 'Ready' : '待发';
   if (status === 'published') return en ? 'Published' : '已发布';
@@ -227,7 +257,7 @@ export default function XiaohongshuPanel({
   const issues = validateXhsNote({ title, body, tags, images, status });
   const titleCount = countChars(title);
   const bodyCount = countChars(body);
-  const publishedUrlValid = /^https:\/\/\S+$/i.test(publishedUrl.trim());
+  const safePublishedUrl = safeHttpsUrl(publishedUrl);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -914,7 +944,7 @@ export default function XiaohongshuPanel({
                       <div key={`${url}-${index}`} className="group relative overflow-hidden rounded-lg border border-white/10 bg-black/20">
                         <div className="aspect-[3/4]">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={url} alt={index === 0 ? t('封面图', 'Cover') : t(`配图 ${index + 1}`, `Image ${index + 1}`)} className="h-full w-full object-cover" />
+                          <img src={safeImageSrc(url) ?? undefined} alt={index === 0 ? t('封面图', 'Cover') : t(`配图 ${index + 1}`, `Image ${index + 1}`)} className="h-full w-full object-cover" />
                         </div>
                         {index === 0 && <span className="absolute left-1 top-1 rounded bg-violet-600/90 px-1.5 py-0.5 text-[10px] text-white">{t('封面', 'Cover')}</span>}
                         <div className="flex flex-wrap gap-1 p-1.5">
@@ -982,9 +1012,9 @@ export default function XiaohongshuPanel({
                   <p className="mt-1 text-[11px] leading-relaxed text-white/40">
                     {t('保存为“已发布”时写入；只作记录，不会抓取点赞或收藏。', 'Saved with “published” status; record only, no likes or saves are fetched.')}
                   </p>
-                  {status === 'published' && publishedUrlValid && (
+                  {status === 'published' && safePublishedUrl && (
                     <a
-                      href={publishedUrl}
+                      href={safePublishedUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="mt-2 inline-flex text-xs text-violet-200 underline underline-offset-2 hover:text-violet-100"
@@ -1016,7 +1046,7 @@ export default function XiaohongshuPanel({
                   <div className="aspect-[3/4]">
                     {images[0] ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={images[0]} alt={t('小红书封面预览', 'RedNote cover preview')} className="h-full w-full object-cover" />
+                      <img src={safeImageSrc(images[0]) ?? undefined} alt={t('小红书封面预览', 'RedNote cover preview')} className="h-full w-full object-cover" />
                     ) : (
                       <div className="flex h-full flex-col justify-between bg-[radial-gradient(circle_at_80%_12%,rgba(168,85,247,0.3),transparent_38%),linear-gradient(145deg,#101022,#09090f)] p-5">
                         <span className="text-[10px] font-semibold tracking-[0.2em] text-violet-200/70">METEOR STORE</span>
