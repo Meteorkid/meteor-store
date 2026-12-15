@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { tvFilms, tvFilmCollectionLabel } from '@/data/tv-films';
+import { officialTitles } from '@/data/tv-official-titles';
 import { createSearchEntry, type SearchEntry } from '@/lib/search-index';
 import type { Locale } from '@/i18n/routing';
 import { loadDirectMovies, type DirectPlayFilm } from '@/lib/tv-direct-movies';
@@ -37,6 +38,8 @@ export function resolveTvSearchToken(
   if (!/^[A-Za-z0-9_-]{8,64}$/.test(token)) return null;
   // 直接复用当前授权目录，避免为单个深链重建全库拼音和关键词。
   if (token === tvSearchToken('tv-page')) return 'Meteor TV';
+  const official = officialTitles.find(item => tvSearchToken(`tv-official-${item.id}`) === token);
+  if (official) return official.title[locale];
   const film = tvFilms.find(item => tvSearchToken(`tv-film-${item.id}`) === token);
   if (film) return film.title[locale];
   const directFilms = catalog?.directFilms ?? loadDirectMovies();
@@ -98,6 +101,16 @@ export function getTvSearchEntries(locale: Locale): SearchEntry[] {
         genresText(film.tags, 'zh'), genresText(film.tags, 'en'),
         TV_COMMON_KEYWORDS,
       ].join(' ').toLowerCase(),
+    }));
+  }
+
+  for (const item of officialTitles) {
+    const id = `tv-official-${item.id}`;
+    const title = locale === 'zh' ? `名侦探柯南：${item.title.zh}` : `Detective Conan: ${item.title.en}`;
+    entries.push(createSearchEntry(title, {
+      id, title, group: '影视', href: tvHref(id),
+      subtitle: [item.code, item.year, item.platform[locale], locale === 'zh' ? '站外页面' : 'External page'].join(' · '),
+      keywords: [item.title.zh, item.title.en, item.code, item.year, item.keywords, item.platform[locale]].join(' ').toLowerCase(),
     }));
   }
 

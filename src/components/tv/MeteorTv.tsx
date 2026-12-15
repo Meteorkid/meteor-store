@@ -43,12 +43,13 @@ import {
 import type { DirectMovieSource, DirectPlayFilm } from '@/lib/tv-direct-movies';
 import type { DirectSeries, DirectSeriesEpisode } from '@/lib/tv-direct-series';
 import { episodeCount, indexWatchedEpisodes, isStarted, resolveEpisode, type WatchedEpisode } from './series-playback';
-import { matchesTvFilm, normalizeTvQuery, type TvSearchPhonetics } from './film-search';
+import { matchesOfficialTitle, matchesTvFilm, normalizeTvQuery, type TvSearchPhonetics } from './film-search';
 import { resolveTvNavigationState } from './search-navigation';
 import { getTvLibraryKind, getTvLibraryTags, matchesTvLibraryFilters, tvLibraryKinds, tvLibraryTagKey, type TvLibraryKind } from './library-filters';
 import { rankTvRecommendations } from './tv-recommendations';
 import { buildTvRanking, type RankingEntry, type RankingFilm, type RankingPeriod } from './tv-ranking';
 import type { TvRankingData } from '@/data/tv-rankings';
+import type { OfficialTitle } from '@/data/tv-official-titles';
 import { qualityChoices, type QualityChoice } from './playback-quality';
 import { playbackSourceLabel, probePlaybackSource, type PlaybackSourceStatus } from './playback-source-status';
 import { tvText } from './text';
@@ -62,6 +63,7 @@ import {
   type PlayerVolumePreview,
 } from './player-gestures';
 import LiveChannelDialog from './LiveChannelDialog';
+import OfficialShelf from './OfficialShelf';
 import styles from './MeteorTv.module.css';
 
 type FilmProgress = TvProgressEntry;
@@ -674,11 +676,12 @@ function toChannelFilm(film: DirectPlayFilm | DirectSeriesEpisode, runtimeMinute
   };
 }
 
-export default function MeteorTv({ locale: rawLocale, previews = [], directFilms = [], directSeries = [], searchPhonetics, rankingData, initialQuery = '', initialTab, tvMode = false }: {
+export default function MeteorTv({ locale: rawLocale, previews = [], directFilms = [], directSeries = [], officialTitles = [], searchPhonetics, rankingData, initialQuery = '', initialTab, tvMode = false }: {
   locale: string;
   previews?: PreviewFilm[];
   directFilms?: DirectPlayFilm[];
   directSeries?: DirectSeries[];
+  officialTitles?: readonly OfficialTitle[];
   searchPhonetics?: TvSearchPhonetics;
   rankingData: TvRankingData;
   /** 全站搜索直达 TV 搜索页时带进来的查询词与 tab。 */
@@ -1175,7 +1178,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     const decadeCounts = new Map<number, number>();
     const years = new Set<number>();
     const tags = new Map<string, FilmLabel>();
-    for (const film of libraryFilms) {
+    for (const film of [...libraryFilms, ...officialTitles]) {
       if (typeof film.year === 'number') {
         years.add(film.year);
         const start = Math.floor(film.year / 10) * 10;
@@ -1195,7 +1198,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
       yearOptions: Array.from(years).sort((a, b) => a - b),
       tagOptions: [...featuredTags, ...otherTags],
     };
-  }, [libraryFilms, locale]);
+  }, [libraryFilms, locale, officialTitles]);
 
   const filteredFilms = useMemo(() => libraryFilms.filter(film =>
     matchesTvLibraryFilters(film, { kind: libraryKind, decade, releaseYear, tags: libraryTags })
@@ -1212,6 +1215,15 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
 
   // 搜索框的每次按键都过滤两千多部片；结果可以晚一帧，输入不能卡。
   const deferredQuery = useDeferredValue(normalizedQuery);
+  // 外部片单独立分组，不参与随机播放、连播、观看记录或推荐。
+  const officialResults = useMemo(() => {
+    if (tab === 'search' && deferredQuery) {
+      return officialTitles.filter(item => matchesOfficialTitle(item, deferredQuery, searchPhonetics));
+    }
+    if (tab !== 'library') return [];
+    return officialTitles.filter(item =>
+      matchesTvLibraryFilters(item, { kind: libraryKind, decade, releaseYear, tags: libraryTags }));
+  }, [tab, deferredQuery, officialTitles, searchPhonetics, libraryKind, decade, releaseYear, libraryTags]);
   const searchResults = useMemo(() => libraryFilms.filter(film => {
     const fields = [
       film.title.zh,
@@ -1340,6 +1352,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
   }, [history, progress, randomMode]);
 
   const isSearching = Boolean(normalizedQuery);
+  const showLocalResults = searchResults.length > 0 || officialResults.length === 0;
   const resultRows = useMemo(() => {
     const rows: LibraryFilm[][] = [];
     for (let index = 0; index < searchResults.length; index += 6) {
@@ -2423,7 +2436,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
         if (document.visibilityState !== 'visible') return;
         const active = document.activeElement;
         screensaverReturnFocus.current = active instanceof HTMLElement ? active : null;
-        setScreensaver(true);
+        if (!document.querySelector('dialog[data-tv-detail="official"][open]')) setScreensaver(true);
       }, AMBIENT_IDLE_MS);
     };
 
@@ -2550,7 +2563,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     const onKey = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return;
       const target = event.target;
-      if (target instanceof HTMLElement && target.closest('input,textarea,select,[contenteditable]')) return;
+      if (target instanceof HTMLElement && target.closest('input,textarea,select,[contenteditable],dialog')) return;
       const { key } = event;
       if (key !== 'Backspace' && !/^[a-z0-9]$/i.test(key)) return;
       event.preventDefault();
@@ -2737,7 +2750,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     const key = event.key;
     if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(key)) return;
     // 播放器自己处理方向键；详情浮层里只在浮层按钮之间走，不能穿透到背后的卡片。
-    if (playingFilm || liveChannel) return;
+    if (playingFilm || liveChannel || document.querySelector('dialog[data-tv-detail="official"][open]')) return;
     if (activeFilm) {
       const dialog = document.querySelector<HTMLElement>('[role="dialog"][aria-modal="true"]');
       const items = dialog
@@ -2879,6 +2892,18 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     const rect = current.getBoundingClientRect();
     const horizontal = key === 'ArrowLeft' || key === 'ArrowRight';
     const currentRailName = currentRail?.getAttribute('data-tv-rail') ?? '';
+
+    // 网页搜索单独展示外部片单时会按屏宽换行，先在同一列上下移动。
+    if (!horizontal && currentRail?.hasAttribute('data-tv-grid')) {
+      const columns = railCards.filter(card => card.offsetTop === railCards[0].offsetTop).length;
+      const index = railCards.indexOf(current);
+      const next = index + (key === 'ArrowDown' ? columns : -columns);
+      if (railCards[next]) {
+        event.preventDefault();
+        railCards[next].focus();
+        return;
+      }
+    }
 
     // 推荐列是竖向 rail：上下在 3 张卡之间走，左键回主视觉 CTA。
     if (currentRailName === 'hero-side') {
@@ -3025,7 +3050,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     }
     setAmbientId(card.getAttribute('data-tv-film'));
     // 排行榜是竖向列表，焦点移动时把整张卡留在顶栏下方，而不是让卡片停在屏幕外。
-    if (card.hasAttribute('data-tv-ranking-card')) {
+    if (card.hasAttribute('data-tv-ranking-card') || rail?.hasAttribute('data-tv-grid')) {
       const rect = card.getBoundingClientRect();
       if (rect.top < 104 || rect.bottom > window.innerHeight - 24) {
         card.scrollIntoView({ block: 'center', behavior: 'smooth' });
@@ -3034,7 +3059,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
     }
     // scrollIntoView 会被 rail 的横向滚动容器截住（overflow-x:auto 时另一轴也变成 auto），
     // 电视上表现为焦点移走了、画面却停在原地。这里显式算页面与 rail 的滚动量。
-    if (card.hasAttribute('data-tv-film')) {
+    if (card.hasAttribute('data-tv-film') || card.hasAttribute('data-tv-external')) {
       const rect = card.getBoundingClientRect();
       const bottomSafe = window.innerHeight - 140;
       const rail = card.closest<HTMLElement>('[data-tv-rail]');
@@ -3678,7 +3703,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                     aria-pressed={decade === null}
                   >
                     <strong>{copy.decadeAll}</strong>
-                    <span>{copy.decadeCount(libraryFilms.length)}</span>
+                    <span>{copy.decadeCount(libraryFilms.length + officialTitles.length)}</span>
                   </button>
                   {decadeOptions.map(option => (
                     <button
@@ -3719,6 +3744,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                 </section>
               )}
 
+              <OfficialShelf items={officialResults} locale={locale} tvMode={tvMode} search={false} />
               {tvLibraryKinds.map(kind => {
                 const films = libraryByKind.get(kind) ?? [];
                 if (films.length === 0) return null;
@@ -3764,7 +3790,7 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                 );
               })}
 
-              {filteredFilms.length === 0 && (
+              {filteredFilms.length === 0 && officialResults.length === 0 && (
                 <p className={styles.emptyNote}>{copy.collectionEmpty}</p>
               )}
             </>
@@ -3998,14 +4024,14 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
                     autoComplete="off"
                     maxLength={MAX_QUERY_LENGTH}
                   />
-                  {query && <span className={styles.searchCount} role="status">{copy.filmCount(searchResults.length)}</span>}
+                  {query && <span className={styles.searchCount} role="status">{copy.filmCount(searchResults.length + officialResults.length)}</span>}
                 </div>
               </div>
 
               <div className={styles.quickRow} data-tv-rail="quick" role="group" aria-label={copy.searchQuick}>
                 {(locale === 'zh'
-                  ? ['恐怖', '黑色电影', '科幻', '希区柯克', '默片']
-                  : ['Horror', 'Film Noir', 'Sci-Fi', 'Hitchcock', 'Silent']
+                  ? ['柯南剧场版', '恐怖', '黑色电影', '科幻', '希区柯克', '默片']
+                  : ['Conan Movies', 'Horror', 'Film Noir', 'Sci-Fi', 'Hitchcock', 'Silent']
                 ).map(term => (
                   <button
                     key={term}
@@ -4085,30 +4111,31 @@ export default function MeteorTv({ locale: rawLocale, previews = [], directFilms
               </div>
               )}
 
-              <section className={styles.section} aria-labelledby="meteor-tv-results-title">
-                <SectionHead
-                  id="meteor-tv-results-title"
-                  title={isSearching ? copy.resultsTitle : copy.all}
-                  blurb={copy.filmCount(searchResults.length)}
-                />
-                {resultRows.map((row, index) => (
-                  <div key={`results-${index}`} className={styles.rail} data-tv-rail={`results-${index}`}>
-                    {row.map(film => (
-                      <FilmCard
-                        key={film.id}
-                        film={film}
-                        locale={locale}
-                        copy={copy}
-                        progress={cardProgress(film)}
-                        onOpen={openWatchedFilm}
-                      />
-                    ))}
-                  </div>
-                ))}
-                {searchResults.length === 0 && (
-                  <p className={styles.emptyNote}>{copy.resultsEmpty}</p>
-                )}
-              </section>
+              <OfficialShelf items={officialResults} locale={locale} tvMode={tvMode} search grid={!showLocalResults} />
+              {showLocalResults && (
+                <section className={styles.section} aria-labelledby="meteor-tv-results-title">
+                  <SectionHead
+                    id="meteor-tv-results-title"
+                    title={isSearching ? copy.resultsTitle : copy.all}
+                    blurb={copy.filmCount(searchResults.length)}
+                  />
+                  {resultRows.map((row, index) => (
+                    <div key={`results-${index}`} className={styles.rail} data-tv-rail={`results-${index}`}>
+                      {row.map(film => (
+                        <FilmCard
+                          key={film.id}
+                          film={film}
+                          locale={locale}
+                          copy={copy}
+                          progress={cardProgress(film)}
+                          onOpen={openWatchedFilm}
+                        />
+                      ))}
+                    </div>
+                  ))}
+                  {searchResults.length === 0 && <p className={styles.emptyNote}>{copy.resultsEmpty}</p>}
+                </section>
+              )}
             </>
           )}
 

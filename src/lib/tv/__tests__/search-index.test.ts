@@ -18,6 +18,17 @@ import { getTvSearchEntries, resolveTvSearchToken, tvSearchToken } from '../sear
 describe('TV search index', () => {
   const entries = getTvSearchEntries('zh');
 
+  it('uses private, opaque links for official titles and never embeds provider URLs in the index', () => {
+    const official = entries.filter(entry => entry.id.startsWith('tv-official-'));
+    expect(official).toHaveLength(30);
+    for (const item of official) {
+      expect(item.href).toMatch(/^\/tv\?tab=search&film=[A-Za-z0-9_-]+$/);
+      expect(JSON.stringify(item)).not.toContain('https://');
+    }
+    expect(resolveTvSearchToken('zh', tvSearchToken('tv-official-conan-m06'))).toBe('贝克街的亡灵');
+    expect(resolveTvSearchToken('en', tvSearchToken('tv-official-conan-m06'))).toBe('The Phantom of Baker Street');
+  });
+
   it('片名深链使用不透明 token，不把标题写进 URL', () => {
     const film = entries.find(entry => entry.id === 'tv-film-metropolis');
     expect(film).toBeDefined();

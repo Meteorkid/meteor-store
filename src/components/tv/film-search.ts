@@ -1,3 +1,5 @@
+import type { OfficialTitle } from '@/data/tv-official-titles';
+
 export type TvSearchPhonetics = Readonly<Record<string, { initials: string; fullPinyin: string }>>;
 
 export function normalizeTvQuery(value: string) {
@@ -21,4 +23,17 @@ export function matchesTvFilm(
   if (!compactQuery) return false;
   return fields.some(field => compactTvSearch(field).includes(compactQuery))
     || Boolean(phonetics?.initials.includes(compactQuery) || phonetics?.fullPinyin.includes(compactQuery));
+}
+
+export function matchesOfficialTitle(item: OfficialTitle, query: string, phonetics?: TvSearchPhonetics) {
+  const prefix = /^(?:(?:名侦探)?柯南|(?:detective\s+)?conan|case closed)\s*(剧场版|电影|movies?)?[：:\s·-]*/.exec(query);
+  const name = query.slice(prefix?.[0].length ?? 0);
+  if (prefix?.[1] && item.kind === 'episode') return false;
+  if (prefix && !name) return true;
+  const code = /^m0*(\d+)$/.exec(name);
+  if (code) return item.kind !== 'episode' && Number(item.code.slice(1)) === Number(code[1]);
+  return matchesTvFilm(name, [
+    item.title.zh, item.title.en, item.keywords, item.platform.zh, item.platform.en,
+    ...item.genres.flatMap(genre => [genre.zh, genre.en]), String(item.year),
+  ], phonetics?.[item.id]);
 }

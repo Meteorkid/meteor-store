@@ -28,12 +28,15 @@ vi.mock('@/lib/tv-direct-movies', () => ({
 }));
 vi.mock('@/lib/tv-direct-series', () => ({ loadDirectSeries: vi.fn() }));
 vi.mock('@/components/tv/MeteorTv', () => ({
-  default: ({ directFilms, directSeries, initialQuery }: {
+  default: ({ directFilms, directSeries, initialQuery, officialTitles }: {
+    officialTitles?: { href: string }[];
     directFilms: { previewUrl: string }[];
     directSeries: { episodes: { previewUrl: string }[] }[];
     initialQuery?: string;
   }) => (
-    <p>{initialQuery} {[...directFilms, ...directSeries.flatMap(series => series.episodes)].map(film => film.previewUrl).join(' ')}</p>
+    <p>{initialQuery} {[...directFilms, ...directSeries.flatMap(series => series.episodes)].map(film => film.previewUrl).join(' ')}
+      {officialTitles?.map(item => item.href).join(' ')}
+    </p>
   ),
 }));
 
@@ -55,6 +58,8 @@ describe('Meteor TV direct film authorization', () => {
     const html = renderToStaticMarkup(await MeteorTvPage({ params }));
 
     expect(html).toContain('登录');
+    expect(html).not.toContain('/bangumi/');
+    expect(html).not.toContain('conan-movie.jp');
     expect(html).toContain('href="/zh/login?next=%2Ftv"');
     expect(loadDirectMovies).not.toHaveBeenCalled();
     expect(loadDirectSeries).not.toHaveBeenCalled();
@@ -78,6 +83,7 @@ describe('Meteor TV direct film authorization', () => {
     const searchParams = Promise.resolve({ film: tvSearchToken('tv-film-metropolis') });
     const html = renderToStaticMarkup(await MeteorTvPage({ params, searchParams }));
     expect(html).toContain('大都会');
+    expect(html).toContain('https://www.conan-movie.jp/2026/');
     expect(loadDirectMovies).toHaveBeenCalledTimes(1);
     expect(loadDirectSeries).toHaveBeenCalledTimes(1);
     expect(loadDirectSeries).toHaveBeenCalledWith('summary');

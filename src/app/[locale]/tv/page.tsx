@@ -1,4 +1,5 @@
 import { tvFilms } from '@/data/tv-films';
+import { officialTitles } from '@/data/tv-official-titles';
 import { loadTvRankings } from '@/lib/tv-rankings';
 import { buildTvSearchPhonetics } from '@/lib/tv/search-phonetics';
 import { resolveTvSearchToken } from '@/lib/tv/search-index';
@@ -104,13 +105,15 @@ export default async function MeteorTvPage({ params, searchParams }: {
     episode: /^feng-([123])$/.exec(item.id)?.[1],
   }));
 
-  const searchPhonetics = buildTvSearchPhonetics([...tvFilms, ...directFilms, ...directSeries]);
+  const searchPhonetics = buildTvSearchPhonetics([...tvFilms, ...directFilms, ...directSeries, ...officialTitles]);
   const rankingData = await loadTvRankings();
 
   return (
     <div className="min-h-screen bg-black text-white">
       <main>
-        <MeteorTv locale={locale} previews={previews} directFilms={directFilms} directSeries={directSeries} searchPhonetics={searchPhonetics} rankingData={rankingData} initialQuery={initialQuery} initialTab={initialTab} tvMode={tvMode} />
+        <MeteorTv locale={locale} previews={previews} directFilms={directFilms} directSeries={directSeries}
+          officialTitles={officialTitles} searchPhonetics={searchPhonetics} rankingData={rankingData}
+          initialQuery={initialQuery} initialTab={initialTab} tvMode={tvMode} />
       </main>
     </div>
   );

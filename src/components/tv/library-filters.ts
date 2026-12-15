@@ -1,9 +1,10 @@
 import type { TvFilm } from '@/data/tv-films';
+import type { OfficialTitle } from '@/data/tv-official-titles';
 import type { DirectPlayFilm } from '@/lib/tv-direct-movies';
 import type { DirectSeries } from '@/lib/tv-direct-series';
 import { normalizeTvQuery } from './film-search';
 
-type LibraryItem = TvFilm | DirectPlayFilm | DirectSeries;
+type LibraryItem = TvFilm | DirectPlayFilm | DirectSeries | OfficialTitle;
 type Label = TvFilm['genres'][number];
 
 export const tvLibraryKinds = ['movie', 'series', 'silent'] as const;
@@ -15,7 +16,7 @@ function isSilentLabel(label: Label) {
 }
 
 export function getTvLibraryKind(item: LibraryItem): TvLibraryKind {
-  if ('episodes' in item) return 'series';
+  if ('episodes' in item || ('kind' in item && item.kind === 'episode')) return 'series';
   if (('collection' in item && item.collection === 'silent') ||
       item.genres?.some(isSilentLabel) ||
       ('tags' in item && item.tags?.some(isSilentLabel))) return 'silent';
