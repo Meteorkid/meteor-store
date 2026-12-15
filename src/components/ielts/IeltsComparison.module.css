@@ -356,6 +356,112 @@
   font-variant-numeric: tabular-nums;
   color: rgb(255 255 255 / 82%);
 }
+/* 目录入口和翻页按钮之间一条细线：同一颗胶囊里两种粒度，粗看是一组 */
+.pairStepperDivider {
+  width: 1px;
+  height: 18px;
+  margin: 0 1px;
+  background: rgb(255 255 255 / 16%);
+}
+
+/* 段落目录抽屉：底部弹层 + 拖拽把手（Vaul / iOS 半屏抽屉的手势），
+ * 段落多于 3 段才值得给「按段跳」这条捷径，少于 3 段一屏就看完了。
+ * 当前段落左侧一条高亮竖条 + 右侧「当前」徽标，滚动时跟着句对变。 */
+.outlineRoot { position: fixed; inset: 0; z-index: 121; display: flex; align-items: flex-end; justify-content: center; }
+.outlineBackdrop { position: absolute; inset: 0; border: 0; background: rgb(0 0 0 / 62%); }
+.outlineSheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 520px;
+  max-height: 72dvh;
+  border-top: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 20px 20px 0 0;
+  background: #101419;
+  box-shadow: 0 -18px 60px rgb(0 0 0 / 40%);
+  transition: transform 180ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .outlineSheet { animation: settings-up 240ms cubic-bezier(0.32, 0.72, 0, 1); }
+}
+/* 把手和标题一起当拖拽区，touch-action 只锁纵向，横向手势不抢 */
+.outlineGrip {
+  flex: none;
+  padding: 8px 16px 6px;
+  touch-action: none;
+  cursor: grab;
+}
+.outlineHandle { display: block; width: 36px; height: 4px; margin: 0 auto 8px; border-radius: 999px; background: rgb(255 255 255 / 22%); }
+.outlineHeader { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--reader-line); }
+.outlineTitle { margin: 0; font-size: 1rem; font-weight: 600; color: #fff; }
+.outlineSummary { margin: 2px 0 0; font-size: 0.75rem; color: rgb(255 255 255 / 55%); }
+.outlineList {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: 4px 12px 0;
+  list-style: none;
+}
+.outlineRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 56px;
+  padding: 0 10px 0 0;
+  border-bottom: 1px solid rgb(255 255 255 / 7%);
+  text-align: left;
+  color: #fff;
+}
+.outlineRow:last-child { border-bottom: 0; }
+.outlineRow[aria-current='true'] {
+  border-radius: 0.6rem;
+  background: rgb(167 139 250 / 12%);
+  box-shadow: inset 2px 0 #bda5ee;
+}
+@media (hover: hover) and (pointer: fine) {
+  .outlineRow:hover { background: rgb(255 255 255 / 5%); }
+}
+.outlineNumber {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: rgb(255 255 255 / 6%);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: rgb(255 255 255 / 68%);
+}
+.outlineRow[aria-current='true'] .outlineNumber { background: rgb(255 255 255 / 12%); color: #fff; }
+.outlineText { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.outlineName { font-size: 0.9375rem; font-weight: 500; }
+.outlineMeta { font-size: 0.75rem; font-variant-numeric: tabular-nums; color: rgb(255 255 255 / 52%); }
+.outlineNow {
+  margin-left: auto;
+  flex: none;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgb(189 165 238 / 18%);
+  font-size: 0.6875rem;
+  letter-spacing: 0.02em;
+  color: #d8caf7;
+}
+.outlineHint {
+  flex: none;
+  margin: 0;
+  padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
+  font-size: 0.75rem;
+  color: rgb(255 255 255 / 45%);
+}
+/* 壳里底部有一条 56px 的常驻导航，抽屉贴着视口底就会把提示语和最后一段压在栏下 */
+@media (max-width: 767px) {
+  html[data-app-shell='on'] .outlineSheet { padding-bottom: 3.5rem; }
+}
 /* 跳转后目标卡片闪一下左缘，眼睛能立刻落在新位置上 */
 .sentenceCard[data-flash='true'] { animation: pair-flash 1.1s ease-out; }
 @keyframes pair-flash {

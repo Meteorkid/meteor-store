@@ -1,6 +1,6 @@
 'use client';
 
-import { Fragment, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type MouseEvent } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { IELTS_FOCUS_LABELS, type IeltsFocus, type IeltsSegment } from '@/lib/ielts/types';
 import type { IeltsAlignment } from '@/lib/ielts/alignment';
@@ -107,9 +107,16 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
   const [openRows, setOpenRows] = useState<number[]>([]);
   const [currentPair, setCurrentPair] = useState(0);
   const [flashPair, setFlashPair] = useState<number | null>(null);
+  const [outlineOpen, setOutlineOpen] = useState(false);
+  const [outlineDrag, setOutlineDrag] = useState(0);
+  const outlineButtonRef = useRef<HTMLButtonElement>(null);
+  const outlineCloseRef = useRef<HTMLButtonElement>(null);
+  const outlineListRef = useRef<HTMLOListElement>(null);
+  const outlineDragStart = useRef<number | null>(null);
   const allNotesOpen = segments.length > 0 && segments.every((_, index) => openRows.includes(index));
   const hasTranslations = segments.some(segment => Boolean(segment.translationZh));
   const differences = useMemo(() => segments.map(segment => diffIeltsSentence(segment.low, segment.high)), [segments]);
+  const currentParagraph = segments[currentPair]?.paragraph ?? 1;
   const paragraphs = useMemo(() => {
     const grouped: number[][] = [];
     segments.forEach((segment, index) => { (grouped[segment.paragraph - 1] ??= []).push(index); });
@@ -216,6 +223,29 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
     window.scrollTo({ top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     setFlashPair(index);
     window.setTimeout(() => setFlashPair(current => current === index ? null : current), 1200);
+  }
+
+  /**
+   * 段落目录（Books / 微信读书的「目录」抽屉）：13 对正文换成 5 段，
+   * 想跳到结尾段或回头核对第一段，按段比按对快得多。段落抬头在壳里吸顶，
+   * 所以落点只留工具条的高度，抬头会自己贴上去。
+   */
+  function jumpToParagraph(paragraphIndex: number) {
+    const root = readerRef.current;
+    const item = root?.querySelector<HTMLElement>(`[data-paragraph-index="${paragraphIndex}"]`);
+    setOutlineOpen(false);
+    setOutlineDrag(0);
+    if (!root || !item) return;
+    setLookup(null);
+    const toolbarHeight = Number.parseFloat(getComputedStyle(root).getPropertyValue('--ielts-toolbar-h')) || 64;
+    const top = item.getBoundingClientRect().top + window.scrollY - (toolbarHeight + 4);
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+    window.requestAnimationFrame(() => window.scrollTo({ top, behavior }));
+    const first = paragraphs[paragraphIndex]?.[0];
+    if (first !== undefined) {
+      setFlashPair(first);
+      window.setTimeout(() => setFlashPair(current => current === first ? null : current), 1200);
+    }
   }
 
   function chooseWord(anchor: HTMLElement, word: string, segmentIndex: number, side: 'low' | 'high', wordIndex: number | null) {
@@ -355,6 +385,54 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
     };
   }, [settingsOpen]);
 
+  /** 目录抽屉沿用设置弹层那套：锁滚动、Escape / 安卓返回关闭、关掉后焦点回到触发按钮。 */
+  useEffect(() => {
+    if (!outlineOpen) return;
+    const body = document.body;
+    const triggerEl = outlineButtonRef.current;
+    const previousOverflow = body.style.overflow;
+    body.style.overflow = 'hidden';
+    const focusTimer = window.requestAnimationFrame(() => outlineCloseRef.current?.focus({ preventScroll: true }));
+    // 段落多的篇目（20 段也有人写）把「当前」那一行滚到抽屉中间，打开就是自己在的位置
+    const list = outlineListRef.current;
+    const currentRow = list?.querySelector<HTMLElement>('[aria-current="true"]');
+    if (list && currentRow) list.scrollTop = Math.max(0, currentRow.offsetTop - list.clientHeight / 2);
+    const onKey = (event: globalThis.KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      event.stopPropagation();
+      setOutlineOpen(false);
+    };
+    const onAppBack = () => setOutlineOpen(false);
+    window.addEventListener('keydown', onKey, true);
+    window.addEventListener('app:back', onAppBack);
+    return () => {
+      window.cancelAnimationFrame(focusTimer);
+      body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKey, true);
+      window.removeEventListener('app:back', onAppBack);
+      triggerEl?.focus({ preventScroll: true });
+    };
+  }, [outlineOpen]);
+
+  /** 从把手往下拖 72px 就关闭，跟着手指走（Vaul 抽屉的手势），松手不到阈值弹回去。 */
+  function outlinePointerDown(event: ReactPointerEvent<HTMLDivElement>) {
+    outlineDragStart.current = event.clientY;
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+
+  function outlinePointerMove(event: ReactPointerEvent<HTMLDivElement>) {
+    if (outlineDragStart.current === null) return;
+    setOutlineDrag(Math.max(0, event.clientY - outlineDragStart.current));
+  }
+
+  function outlinePointerEnd(event: ReactPointerEvent<HTMLDivElement>) {
+    if (outlineDragStart.current === null) return;
+    const moved = event.clientY - outlineDragStart.current;
+    outlineDragStart.current = null;
+    if (moved > 72) setOutlineOpen(false);
+    setOutlineDrag(0);
+  }
+
   const secondaryFields = (
     <>
       <button type="button" role="switch" aria-checked={onlyHigh}
@@ -455,7 +533,7 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
         </div>
       ) : (
         <ol className={styles.paragraphList}>
-          {paragraphs.map((indices, paragraphIndex) => <li key={paragraphIndex} className={styles.paragraph}>
+          {paragraphs.map((indices, paragraphIndex) => <li key={paragraphIndex} className={styles.paragraph} data-paragraph-index={paragraphIndex}>
             <header className={styles.paragraphHeader}>
               <h3>{copy.paragraphLabel(paragraphIndex + 1)}</h3>
               <span>{copy.sentenceCount(indices.length)}</span>
@@ -511,6 +589,13 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
           </span>
           <button type="button" className={styles.pairStepperButton} aria-label={copy.nextSentencePair}
             disabled={currentPair >= segments.length - 1} onClick={() => jumpToPair(currentPair + 1)}>›</button>
+          <span aria-hidden="true" className={styles.pairStepperDivider} />
+          <button ref={outlineButtonRef} type="button" className={styles.pairStepperButton} aria-label={copy.outline}
+            aria-haspopup="dialog" aria-expanded={outlineOpen} onClick={() => setOutlineOpen(true)}>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+              <path d="M5 7h14M5 12h14M5 17h9" />
+            </svg>
+          </button>
         </div>
       )}
       {lookup && <IeltsWordLookupPanel
@@ -526,6 +611,45 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
               <button ref={settingsCloseRef} type="button" className={styles.settingsClose} onClick={() => setSettingsOpen(false)} aria-label={copy.closeSettings}>×</button>
             </div>
             <div className={styles.settingsFields}>{secondaryFields}</div>
+          </div>
+        </div>,
+        document.body,
+      )}
+      {outlineOpen && typeof document !== 'undefined' && createPortal(
+        <div className={styles.outlineRoot} data-pair-outline>
+          <button type="button" className={styles.outlineBackdrop} aria-label={copy.closeOutline} onClick={() => setOutlineOpen(false)} />
+          <div role="dialog" aria-modal="true" aria-label={copy.outline} className={styles.outlineSheet}
+            style={outlineDrag ? { transform: `translateY(${outlineDrag}px)`, transition: 'none' } : undefined}>
+            <div className={styles.outlineGrip} onPointerDown={outlinePointerDown} onPointerMove={outlinePointerMove}
+              onPointerUp={outlinePointerEnd} onPointerCancel={outlinePointerEnd}>
+              <span aria-hidden="true" className={styles.outlineHandle} />
+              <div className={styles.outlineHeader}>
+                <div>
+                  <h2 className={styles.outlineTitle}>{copy.outline}</h2>
+                  <p className={styles.outlineSummary}>{copy.outlineSummary(paragraphs.length, segments.length)}</p>
+                </div>
+                <button ref={outlineCloseRef} type="button" className={styles.settingsClose} onClick={() => setOutlineOpen(false)} aria-label={copy.closeOutline}>×</button>
+              </div>
+            </div>
+            <ol ref={outlineListRef} className={styles.outlineList}>
+              {paragraphs.map((indices, paragraphIndex) => {
+                const current = paragraphIndex + 1 === currentParagraph;
+                const first = indices[0] ?? 0;
+                const last = indices[indices.length - 1] ?? first;
+                return <li key={paragraphIndex}>
+                  <button type="button" className={styles.outlineRow} aria-current={current ? 'true' : undefined}
+                    onClick={() => jumpToParagraph(paragraphIndex)}>
+                    <span aria-hidden="true" className={styles.outlineNumber}>{paragraphIndex + 1}</span>
+                    <span className={styles.outlineText}>
+                      <span className={styles.outlineName}>{copy.paragraphLabel(paragraphIndex + 1)}</span>
+                      <span className={styles.outlineMeta}>{copy.pairRange(first + 1, last + 1)}</span>
+                    </span>
+                    {current && <span className={styles.outlineNow}>{copy.outlineCurrent}</span>}
+                  </button>
+                </li>;
+              })}
+            </ol>
+            <p className={styles.outlineHint}>{copy.outlineHint}</p>
           </div>
         </div>,
         document.body,
