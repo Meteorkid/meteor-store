@@ -125,7 +125,7 @@ const FileUpload: React.FC<FileUploadProps> = ({ onFileUpload, onBack }) => {
     // 这里只是简单提取文本，实际应该解析EPUB结构
     return {
       title: file.name.replace('.epub', ''),
-      content: content.replace(/<[^>]*>/g, '') // 移除HTML标签
+      content: (() => { let t = content; let prev: string; do { prev = t; t = t.replace(/<[^<>]*>/g, ''); } while (t !== prev); return t; })() // 移除HTML标签
     }
   }
 

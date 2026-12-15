@@ -82,7 +82,9 @@ export function extractHeadings(html: string): HelpHeading[] {
   while ((match = regex.exec(html)) !== null) {
     const level = parseInt(match[1].charAt(1), 10) as 2 | 3;
     const id = match[2];
-    const rawText = match[3].replace(/<[^>]*>/g, '');
+    let rawText = match[3];
+    let prevText: string;
+    do { prevText = rawText; rawText = rawText.replace(/<[^<>]*>/g, ''); } while (rawText !== prevText);
     headings.push({ level, id, text: rawText });
   }
   return headings;

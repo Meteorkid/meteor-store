@@ -24,7 +24,8 @@ export interface ShareLink {
   expiresAt?: Date
   maxDownloads?: number
   currentDownloads: number
-  password?: string
+  /** 分享密码的 SHA-256 哈希（以 token 为盐）；明文密码不落 localStorage */
+  passwordHash?: string
 }
 
 export interface ShareSettings {

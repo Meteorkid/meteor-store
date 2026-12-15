@@ -27,6 +27,7 @@ jobs:
       - uses: github/codeql-action/init@v3
         with:
           languages: javascript-typescript
+          config-file: ./.github/codeql/codeql-config.yml
           # security-extended：在默认查询集上追加安全相关规则
           queries: security-extended
 

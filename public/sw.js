@@ -96,6 +96,8 @@ self.addEventListener('fetch', (event) => {
 // 逃生舱：页面可以主动让 SW 注销并清干净，见 ServiceWorkerRegistrar 的 window.__meteorSwReset
 self.addEventListener('message', (event) => {
   if (event.data !== 'meteor-sw-reset') return;
+  // 只接受同源页面发来的重置指令
+  if (event.source && event.source.url && new URL(event.source.url).origin !== self.location.origin) return;
   event.waitUntil(
     self.registration
       .unregister()

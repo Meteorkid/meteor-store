@@ -114,7 +114,7 @@ function parseMust(html: string, url: string, now: Date) {
   const year = intakeYear(cycle[1], cycle[2]);
   if (!/截止日\s*18:00/.test(text) || !/招生日程均為北京時間/.test(text) || !/名額已滿之課程隨時截止/.test(text)) throw new Error('deadline_context_missing');
   // 只讀腳本中的資料字面量，不執行腳本；註解中的舊輪次和SPECIALS不屬於本輪證據。
-  const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(match => match[1]
+  const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)].map(match => match[1]
     .replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, ''));
   const arrays = scripts.flatMap(script => [...script.matchAll(/\bvar\s+ROUNDS\s*=\s*(\[[\s\S]*?\])\s*;/g)]);
   if (arrays.length !== 1) throw new Error('application_table_ambiguous');

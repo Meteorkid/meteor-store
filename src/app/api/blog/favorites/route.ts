@@ -39,7 +39,7 @@ export async function GET(req: NextRequest) {
       getFavoriteCounts(ids),
       getUserFavoriteStatuses(session?.userId ?? null, ids),
     ]);
-    const counts: Record<string, number> = {};
+    const counts: Record<string, number> = Object.create(null);
     for (const id of ids) counts[id] = countsMap.get(id) ?? 0;
     return NextResponse.json({
       counts,

@@ -47,7 +47,7 @@ class Logger {
   }
 
   private generateSessionId(): string {
-    return `session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
+    return `session_${Date.now()}_${crypto.randomUUID()}`
   }
 
   private loadStoredLogs(): void {

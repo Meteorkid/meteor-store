@@ -13,5 +13,12 @@
  * 改动此函数要同步跑 src/lib/__tests__/sanitize.test.ts 的回归用例。
  */
 export function sanitizeUserInput(input: string): string {
-  return input.replace(/<[^>]*>/g, '').trim();
+  // 反复剥离直到稳定，防止 <scr<script>ipt> 这类嵌套拼出新标签
+  let out = input;
+  let prev: string;
+  do {
+    prev = out;
+    out = out.replace(/<[^<>]*>/g, '');
+  } while (out !== prev);
+  return out.trim();
 }
