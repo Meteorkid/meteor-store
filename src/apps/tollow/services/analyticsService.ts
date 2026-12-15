@@ -628,15 +628,15 @@ class AnalyticsService {
 
   // 生成ID
   private generateSessionId(): string {
-    return `session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
+    return `session_${Date.now()}_${crypto.randomUUID()}`
   }
 
   private generateEventId(): string {
-    return `event_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
+    return `event_${Date.now()}_${crypto.randomUUID()}`
   }
 
   private generatePageViewId(): string {
-    return `pageview_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
+    return `pageview_${Date.now()}_${crypto.randomUUID()}`
   }
 
   // 更新会话活动

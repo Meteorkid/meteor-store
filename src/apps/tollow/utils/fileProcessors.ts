@@ -71,7 +71,7 @@ export class MultiFormatFileProcessor {
   private static async processEpubFile(file: File): Promise<ProcessedFile> {
     // 简化的EPUB处理，实际项目中可以使用epub.js等库
     const content = await this.readFileAsText(file)
-    const cleanContent = content.replace(/<[^>]*>/g, '') // 移除HTML标签
+    const cleanContent = (() => { let t = content; let prev: string; do { prev = t; t = t.replace(/<[^<>]*>/g, ''); } while (t !== prev); return t; })() // 移除HTML标签
     
     return {
       title: this.extractTitle(file.name),
@@ -160,10 +160,10 @@ export class MultiFormatFileProcessor {
       const arrayBuffer = await this.readFileAsArrayBuffer(file)
       // ODT是ZIP格式，包含XML文件，这里简化处理
       const content = await this.readFileAsText(file)
-      const cleanContent = content
-        .replace(/<[^>]*>/g, '') // 移除XML标签
-        .replace(/\s+/g, ' ') // 合并多个空格
-        .trim()
+      let stripped = content
+      let prevStripped: string
+      do { prevStripped = stripped; stripped = stripped.replace(/<[^<>]*>/g, '') } while (stripped !== prevStripped)
+      const cleanContent = stripped.replace(/\s+/g, ' ').trim()
       
       return {
         title: this.extractTitle(file.name),

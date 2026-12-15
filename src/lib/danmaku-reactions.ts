@@ -73,7 +73,7 @@ function emptyCounts(): { like: number; laugh: number; agree: number } {
 
 /** 读一批弹幕的三类计数；Redis 不可用时返回全 0，不影响弹幕本身。 */
 export async function getDanmakuReactionCounts(ids: string[]): Promise<DanmakuReactionCounts> {
-  const result: DanmakuReactionCounts = {};
+  const result: DanmakuReactionCounts = Object.create(null);
   for (const id of ids) result[id] = emptyCounts();
   if (ids.length === 0) return result;
 

@@ -62,7 +62,7 @@ export class SharingService {
         expiresAt: settings.expiresAt,
         maxDownloads: settings.maxDownloads,
         currentDownloads: 0,
-        password: settings.password
+        passwordHash: settings.password ? await this.hashPassword(settings.password, token) : undefined
       }
 
       // 保存到本地存储
@@ -134,8 +134,8 @@ export class SharingService {
         throw new Error('分享链接无效或已过期')
       }
 
-      // 检查密码
-      if (shareLink.password && shareLink.password !== password) {
+      // 检查密码（只比对哈希；旧版明文 password 字段不再接受，旧链接需重建）
+      if (shareLink.passwordHash && shareLink.passwordHash !== (password ? await this.hashPassword(password, token) : '')) {
         throw new Error('访问密码错误')
       }
 
@@ -272,13 +272,20 @@ export class SharingService {
    * 生成唯一ID
    */
   private static generateId(): string {
-    return Date.now().toString(36) + Math.random().toString(36).substr(2)
+    return crypto.randomUUID()
+  }
+
+  private static async hashPassword(password: string, salt: string): Promise<string> {
+    const data = new TextEncoder().encode(`${salt}:${password}`)
+    const digest = await crypto.subtle.digest('SHA-256', data)
+    return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('')
   }
 
   /**
    * 生成分享令牌
    */
   private static generateToken(): string {
-    return Math.random().toString(36).substr(2, 15)
+    const bytes = crypto.getRandomValues(new Uint8Array(24))
+    return [...bytes].map(b => b.toString(16).padStart(2, '0')).join('')
   }
 }

@@ -470,7 +470,7 @@ class SecurityService {
   // XSS检测
   private detectXSS(input: string): boolean {
     const xssPatterns = [
-      /<script[^>]*>.*?<\/script>/i,
+      /<script[^>]*>[\s\S]*?<\/script[^>]*>/i,
       /javascript:/i,
       /on\w+\s*=/i,
       /<iframe[^>]*>/i,
@@ -553,7 +553,7 @@ class SecurityService {
       /innerHTML\s*=/i,
       /outerHTML\s*=/i,
       /insertAdjacentHTML\s*\(/i,
-      /<script[^>]*>.*?<\/script>/i,
+      /<script[^>]*>[\s\S]*?<\/script[^>]*>/i,
     ]
 
     return maliciousPatterns.some(pattern => pattern.test(content))
