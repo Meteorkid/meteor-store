@@ -50,11 +50,28 @@ jobs:
             -o StrictHostKeyChecking=yes
             -o "UserKnownHostsFile=$GITHUB_WORKSPACE/deploy/known_hosts"
             -o ConnectTimeout=15)
+          # NEXT_PUBLIC_* 是构建期 inline 的，值必须与线上一致。仓库里没有配
+          # 对应 secrets（只有 DEPLOY_*），此前 Actions 构建拿到空串，
+          # NEXT_PUBLIC_SHOW_PRICING 为空 → SHOW_PRICING=false → /pricing 整页
+          # 404（2026-12-14 实测）。与 DATABASE_URL 同理，从服务器正确的
+          # .env.production 读；secrets 若将来配了非空值则优先用 secrets。
           remote_env="$(ssh "${ssh_opts[@]}" "$DEPLOY_USER@$DEPLOY_HOST" \
-            'cd /var/www/meteor-store && set -a && . ./.env.production >/dev/null 2>&1 && set +a && printf "%s\n%s" "$DATABASE_URL" "$REDIS_URL"')"
+            'cd /var/www/meteor-store && set -a && . ./.env.production >/dev/null 2>&1 && set +a && printf "%s\n%s\n%s\n%s\n%s" "$DATABASE_URL" "$REDIS_URL" "$NEXT_PUBLIC_SITE_URL" "$NEXT_PUBLIC_SHOW_PRICING" "$NEXT_PUBLIC_SENTRY_DSN"')"
           prod_db_url="$(printf '%s\n' "$remote_env" | sed -n '1p')"
           prod_redis_url="$(printf '%s\n' "$remote_env" | sed -n '2p')"
+          server_site_url="$(printf '%s\n' "$remote_env" | sed -n '3p')"
+          server_show_pricing="$(printf '%s\n' "$remote_env" | sed -n '4p')"
+          server_sentry_dsn="$(printf '%s\n' "$remote_env" | sed -n '5p')"
           unset remote_env
+          export NEXT_PUBLIC_SITE_URL="${NEXT_PUBLIC_SITE_URL:-$server_site_url}"
+          export NEXT_PUBLIC_SHOW_PRICING="${NEXT_PUBLIC_SHOW_PRICING:-$server_show_pricing}"
+          export NEXT_PUBLIC_SENTRY_DSN="${NEXT_PUBLIC_SENTRY_DSN:-$server_sentry_dsn}"
+          unset server_site_url server_show_pricing server_sentry_dsn
+          if [[ -n "$NEXT_PUBLIC_SENTRY_DSN" ]]; then
+            echo "::add-mask::$NEXT_PUBLIC_SENTRY_DSN"
+          fi
+          # 只打公开开关的生效值，便于部署后核对 /pricing 是否该 200
+          echo "构建期 NEXT_PUBLIC_SHOW_PRICING=${NEXT_PUBLIC_SHOW_PRICING:-（空）}"
           if [[ "$prod_db_url" != *"@127.0.0.1:5432"* ]]; then
             echo "ERROR: 生产 DATABASE_URL 不是 127.0.0.1:5432，无法安全改写端口" >&2
             exit 1
@@ -168,6 +185,15 @@ jobs:
             unset PREFLIGHT_SCRIPT
             # 直连 GitHub 官方源，不用第三方镜像（可投毒的供应链中间人）
             git remote set-url origin git@github.com:Meteorkid/meteor-store.git 2>/dev/null || true
+            # 服务器工作区可能有手工改动（如 next.config.ts 改 deploymentId），
+            # 会挡住 ff-only pull（2026-12-13/15 两次实测）。pull 前把已跟踪
+            # 文件的本地改动 stash 保底（不含未跟踪文件，不 pop，留在 stash
+            # 里可查可恢复），源码以 origin/main 为准与构建产物一致。
+            if [[ -n "$(git status --porcelain --untracked-files=no)" ]]; then
+              echo "服务器工作区有已跟踪文件本地改动，先 stash 保底："
+              git status --short --untracked-files=no
+              git stash push -m "actions-deploy-autostash-$(date +%Y%m%d%H%M%S)"
+            fi
             pull_succeeded=0
             for i in 1 2 3; do
               if git pull --ff-only origin main; then
