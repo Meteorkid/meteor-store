@@ -12,13 +12,13 @@ describe('verified admissions content', () => {
     expect(verifiedAdmissionsProgrammes).toHaveLength(190);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'masters')).toHaveLength(143);
     expect(verifiedAdmissionsProgrammes.filter(item => item.kind === 'phd')).toHaveLength(47);
-    expect(verifiedAdmissionsSupervisors).toHaveLength(168);
+    expect(verifiedAdmissionsSupervisors).toHaveLength(167);
     expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'masters')).toHaveLength(37);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd')).toHaveLength(131);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd')).toHaveLength(130);
     expect(verifiedAdmissionsSupervisors.filter(item => !item.programmeKey)).toHaveLength(0);
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'hong-kong')).toHaveLength(34);
     expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'uk')).toHaveLength(78);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'australia')).toHaveLength(31);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.region === 'australia')).toHaveLength(30);
     for (const id of ['ucl-cs-phd-david-barber', 'ntu-scse-phd-sinno-pan', 'melbourne-cis-phd-christopher-leckie']) {
       expect(verifiedAdmissionsSupervisors.some(item => item.id === id && item.verifiedOn === '2026-12-10')).toBe(true);
     }
@@ -63,7 +63,7 @@ describe('verified admissions content', () => {
     expect(anuPhd.tuitionText).toContain('58,925');
     expect(anuPhd.requirements.english?.[0]?.minimum).toBe(6.5);
     expect(anuPhd.requirements.manualHardRequirements?.length ?? 0).toBeGreaterThanOrEqual(5);
-    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_australia_1pjbq44')).toHaveLength(5);
+    expect(verifiedAdmissionsSupervisors.filter(item => item.kind === 'phd' && item.programmeKey === 'p_australia_1pjbq44')).toHaveLength(4);
     expect(verifiedAdmissionsSupervisors.some(item => item.id === 'anu-computing-stephen-gould' && item.acceptingStatus === 'accepting')).toBe(true);
     const adelaidePhd = verifiedAdmissionsProgrammes.find(item => item.key === 'p_australia_1u3ldji')!;
     expect(adelaidePhd.kind).toBe('phd');
