@@ -97,6 +97,7 @@ self.addEventListener('fetch', (event) => {
 self.addEventListener('message', (event) => {
   if (event.data !== 'meteor-sw-reset') return;
   // 只接受同源页面发来的重置指令
+  if (event.origin && event.origin !== self.location.origin) return;
   if (event.source && event.source.url && new URL(event.source.url).origin !== self.location.origin) return;
   event.waitUntil(
     self.registration

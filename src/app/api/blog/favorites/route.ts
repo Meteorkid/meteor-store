@@ -39,8 +39,10 @@ export async function GET(req: NextRequest) {
       getFavoriteCounts(ids),
       getUserFavoriteStatuses(session?.userId ?? null, ids),
     ]);
-    const counts: Record<string, number> = Object.create(null);
-    for (const id of ids) counts[id] = countsMap.get(id) ?? 0;
+    // Map + fromEntries：用户给的 id 作键时不触发 __proto__ 等原型键问题
+    const counts: Record<string, number> = Object.fromEntries(
+      ids.map((id) => [id, countsMap.get(id) ?? 0]),
+    );
     return NextResponse.json({
       counts,
       favorited: Array.from(favoritedSet),
