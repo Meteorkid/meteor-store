@@ -73,28 +73,30 @@ function emptyCounts(): { like: number; laugh: number; agree: number } {
 
 /** 读一批弹幕的三类计数；Redis 不可用时返回全 0，不影响弹幕本身。 */
 export async function getDanmakuReactionCounts(ids: string[]): Promise<DanmakuReactionCounts> {
-  const result: DanmakuReactionCounts = Object.create(null);
-  for (const id of ids) result[id] = emptyCounts();
-  if (ids.length === 0) return result;
+  // Map 收集、fromEntries 出对象：用户给的 id 作键时不触发 __proto__ 等原型键问题
+  const byId = new Map<string, { like: number; laugh: number; agree: number }>(
+    ids.map((id) => [id, emptyCounts()]),
+  );
+  if (ids.length === 0) return Object.fromEntries(byId);
 
   const redis = getRedis();
-  if (!redis) return result;
+  if (!redis) return Object.fromEntries(byId);
 
   try {
     const [like, laugh, agree] = await Promise.all(
       DANMAKU_REACTION_TYPES.map(type => redis.hmget(`${COUNTS_KEY_PREFIX}${type}`, ...ids)),
     );
     ids.forEach((id, index) => {
-      result[id] = {
+      byId.set(id, {
         like: Number(like[index]) || 0,
         laugh: Number(laugh[index]) || 0,
         agree: Number(agree[index]) || 0,
-      };
+      });
     });
   } catch (error) {
     console.error('[danmaku-reactions] read failed:', error);
   }
-  return result;
+  return Object.fromEntries(byId);
 }
 
 /** 原子自增：总数 hash + 本周 sorted set。返回该弹幕的最新总计数。 */
