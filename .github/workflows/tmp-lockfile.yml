@@ -2,7 +2,6 @@ name: tmp-lockfile
 on:
   push:
     branches: [deps/majors-20261215]
-    paths: [package.json]
 permissions:
   contents: write
 jobs:
