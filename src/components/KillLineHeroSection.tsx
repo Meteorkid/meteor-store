@@ -1,9 +1,10 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { KILLLINE_FAMILY_COLOR, KILLLINE_MODEL_COUNT, KILLLINE_MODELS } from '@/data/killline-models';
-import KillLineField, { type KillLineBodyMode, type KillLineFieldHandle, type KillLineView } from './KillLineField';
+import { KILLLINE_FAMILY_COLOR, KILLLINE_MODEL_COUNT, KILLLINE_MODELS, KILLLINE_PENDING, KILLLINE_POINT_COUNT, KILLLINE_SOURCE } from '@/data/killline-models';
+import { KILLLINE_COST_THRESHOLD, KILLLINE_SCORE_THRESHOLD } from '@/lib/killline-chart';
+import KillLineField, { killLineViewPlane, type KillLineBodyMode, type KillLineFieldHandle, type KillLineView } from './KillLineField';
 import styles from './KillLineHeroSection.module.css';
 
 const BODY_LABELS: Record<KillLineBodyMode, { en: string; zh: string }> = {
@@ -11,6 +12,8 @@ const BODY_LABELS: Record<KillLineBodyMode, { en: string; zh: string }> = {
   all: { en: 'BODY·ALL', zh: '体·全' },
   off: { en: 'BODY·OFF', zh: '体·关' },
 };
+
+type DataPanel = 'method' | 'release';
 
 interface KillLineHeroSectionProps {
   productCount: number;
@@ -30,7 +33,44 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
   const [dockOpen, setDockOpen] = useState(true);
   const [families, setFamilies] = useState<string[]>([]);
   const [filterMode, setFilterMode] = useState<'multi' | 'single'>('multi');
+  const [panel, setPanel] = useState<DataPanel | null>(null);
   const fieldRef = useRef<KillLineFieldHandle>(null);
+  const freeViewRef = useRef<HTMLButtonElement>(null);
+  const dockToggleRef = useRef<HTMLButtonElement>(null);
+  const restoreDockFocus = useRef(false);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const panelTriggerRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    if (!panel) return;
+    const onPointer = (event: PointerEvent) => {
+      const target = event.target;
+      if (target instanceof Element && !panelRef.current?.contains(target) && !target.closest('[data-killline-panel-trigger]')) setPanel(null);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setPanel(null);
+      panelTriggerRef.current?.focus({ preventScroll: true });
+    };
+    document.addEventListener('pointerdown', onPointer);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', onPointer);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [panel]);
+
+  useEffect(() => {
+    if (!restoreDockFocus.current) return;
+    dockToggleRef.current?.focus({ preventScroll: true });
+    restoreDockFocus.current = false;
+  }, [dockOpen]);
+
+  const toggleDock = () => {
+    restoreDockFocus.current = true;
+    setPanel(null);
+    setDockOpen(open => !open);
+  };
 
   /** 切面按钮：统一回到 3D，并把相机缓动到正对该平面的角度。 */
   const applyCut = (next: KillLineView) => {
@@ -39,11 +79,16 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
     fieldRef.current?.setView(next);
   };
 
+  const plane = view === '3d' ? killLineViewPlane(cut) : 'xy';
+  const tracksOnly = plane === 'xz' || plane === 'yz';
+  const availableModels = useMemo(
+    () => tracksOnly ? KILLLINE_MODELS.filter(model => model.points.length > 1) : KILLLINE_MODELS,
+    [tracksOnly],
+  );
   const familyStats = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const model of KILLLINE_MODELS) {
-      counts.set(model.family, (counts.get(model.family) ?? 0) + 1);
-    }
+    for (const model of KILLLINE_MODELS) counts.set(model.family, 0);
+    for (const model of availableModels) counts.set(model.family, (counts.get(model.family) ?? 0) + 1);
     return [...counts.entries()]
       .map(([family, count]) => ({
         family,
@@ -51,18 +96,11 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
         color: KILLLINE_FAMILY_COLOR[family] ?? KILLLINE_FAMILY_COLOR.Other,
       }))
       .sort((a, b) => b.count - a.count || a.family.localeCompare(b.family));
-  }, []);
+  }, [availableModels]);
 
-  const effortModels = useMemo(() => KILLLINE_MODELS.filter(model => model.points.length > 1), []);
-  const visibleModelCount = families.length
-    ? familyStats.filter(item => families.includes(item.family)).reduce((total, item) => total + item.count, 0)
-    : KILLLINE_MODEL_COUNT;
-  const planeModelCount = families.length
-    ? effortModels.filter(model => families.includes(model.family)).length
-    : effortModels.length;
-  // XZ / YZ 是档位轨迹面，只画多档位模型；计数必须跟着变，不能写 74 却只画 6 条。
-  const tracksOnly = cut === 'top' || cut === 'bottom' || cut === 'left' || cut === 'right';
-  const shownModelCount = view === '3d' && tracksOnly ? planeModelCount : visibleModelCount;
+  const shownModels = families.length ? availableModels.filter(model => families.includes(model.family)) : availableModels;
+  const shownModelCount = shownModels.length;
+  const planeModelCount = shownModels.filter(model => model.points.length > 1).length;
 
   const cycleBodyMode = () => {
     setBodyMode(current => (current === 'selected' ? 'all' : current === 'all' ? 'off' : 'selected'));
@@ -99,64 +137,6 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
       <div className={styles.redField} aria-hidden="true" />
 
       <div className={styles.fieldLayer} data-killline-field-layer>
-        <svg className={styles.chart} viewBox="0 0 620 440" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <linearGradient id="killline-fade" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#c6ff5e" stopOpacity=".055" />
-              <stop offset="1" stopColor="#c6ff5e" stopOpacity="0" />
-            </linearGradient>
-            <linearGradient id="killline-red" x1="0" y1="0" x2="1" y2="0">
-              <stop stopColor="#ff5a52" stopOpacity="0" />
-              <stop offset=".35" stopColor="#ff5a52" stopOpacity=".72" />
-              <stop offset=".7" stopColor="#ff5a52" stopOpacity=".72" />
-              <stop offset="1" stopColor="#ff5a52" stopOpacity="0" />
-            </linearGradient>
-            <filter id="killline-glow" x="-100%" y="-100%" width="300%" height="300%">
-              <feGaussianBlur stdDeviation="4" result="blur" />
-              <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-            </filter>
-          </defs>
-          <g className={styles.chartGrid}>
-            {[80, 140, 200, 260, 320, 380, 440, 500, 560].map(x => <line key={`x${x}`} x1={x} y1="28" x2={x} y2="374" />)}
-            {[64, 124, 184, 244, 304, 364].map(y => <line key={`y${y}`} x1="54" y1={y} x2="580" y2={y} />)}
-          </g>
-          <path d="M54 374V28M54 374H580" className={styles.axis} />
-          <path d="M54 286H580V374H286Z" fill="url(#killline-fade)" />
-          <path d="M404 286H580V374H404Z" fill="#ff5a52" fillOpacity=".075" />
-          <path d="M54 286H580" stroke="url(#killline-red)" strokeDasharray="5 7" className={styles.killLine} />
-          <path d="M76 340C124 328 154 330 188 310C224 288 242 282 276 270C322 252 348 246 386 218C426 188 454 176 494 158C522 146 546 142 570 128" className={styles.frontier} />
-          <g className={styles.points}>
-            <circle cx="102" cy="354" r="3.2" className={styles.mutedPoint} />
-            <circle cx="144" cy="338" r="2.4" className={styles.mutedPoint} />
-            <circle cx="184" cy="318" r="3.8" className={styles.limePoint} />
-            <circle cx="218" cy="326" r="2.3" className={styles.mutedPoint} />
-            <path d="M250 296l7 12h-14z" className={styles.limePoint} />
-            <circle cx="286" cy="284" r="2.8" className={styles.mutedPoint} />
-            <path d="M322 266l7 7-7 7-7-7z" className={styles.limePoint} />
-            <circle cx="354" cy="276" r="2.4" className={styles.mutedPoint} />
-            <path d="M390 242l7 12h-14z" className={styles.limePoint} />
-            <circle cx="430" cy="246" r="2.8" className={styles.mutedPoint} />
-            <path d="M462 204l7 7-7 7-7-7z" className={styles.limePoint} />
-            <circle cx="500" cy="180" r="3.1" className={styles.limePoint} />
-            <circle cx="540" cy="160" r="2.2" className={styles.mutedPoint} />
-          </g>
-          <g className={styles.killPoints}>
-            <circle cx="438" cy="326" r="3" />
-            <path d="M482 348l6 10h-12z" />
-            <circle cx="530" cy="338" r="2.4" />
-            <path d="M548 304l6 6-6 6-6-6z" />
-          </g>
-          <g className={styles.focusPoint}>
-            <circle cx="462" cy="204" r="14" className={styles.focusHalo} />
-            <circle cx="462" cy="204" r="5" className={styles.focusCore} />
-            <path d="M462 178v12M462 218v12M436 204h12M476 204h12" className={styles.crosshair} />
-          </g>
-          <text x="54" y="18" className={styles.axisLabel}>INDEX ↑</text>
-          <text x="580" y="400" textAnchor="end" className={styles.axisLabel}>COST / TASK →</text>
-          <text x="410" y="278" className={styles.killLabel}>KILL LINE / 50</text>
-          <text x="414" y="356" className={styles.zoneLabel}>KILL ZONE</text>
-          <text x="558" y="146" textAnchor="end" className={styles.surviveLabel}>SURVIVE</text>
-        </svg>
         <KillLineField
           ref={fieldRef}
           mode={view}
@@ -164,15 +144,25 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
           showSurfaces={showSurfaces}
           bodyMode={bodyMode}
           preset={cut}
+          dockOpen={dockOpen}
           onOrbit={() => setCut('free')}
         />
+        {shownModelCount === 0 ? (
+          <div className={styles.emptyState} role="status">
+            <p>{english ? 'No multi-effort tracks for the selected families.' : '当前家族在这个切面没有多档位轨迹。'}</p>
+            <button type="button" onClick={() => {
+              applyCut('free');
+              (freeViewRef.current ?? dockToggleRef.current)?.focus({ preventScroll: true });
+            }}>{english ? 'Show full 3D view' : '查看完整三维图'}</button>
+          </div>
+        ) : null}
       </div>
 
       <h1 id="home-killline-title" className={styles.srOnly}>{english ? 'KILL LINE' : '斩杀线'}</h1>
       <p className={styles.srOnly}>
         {english
-          ? 'What clears the line stays. A curated field of tools, applications and writing that survive the cut. '
-          : '不够好的，留在场外。这里只陈列越过斩杀线的工具、应用与文字。'}
+          ? 'Compare model benchmark scores, cost per task and reasoning effort. '
+          : '比较模型的综合指数、每任务成本和推理档位。'}
         {stats.map(stat => `${stat.label} ${stat.value}`).join(' · ')}
       </p>
 
@@ -180,7 +170,7 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
       <div className={styles.dock} id="killline-dock-panel" data-killline-dock>
         <span className={styles.dockTag}>FIELD / 05</span>
         <div className={styles.viewSwitch} role="group" aria-label={english ? 'View and cross section' : '视图与切面'}>
-          <button type="button" aria-label={english ? '3D axonometric view' : '三维轴测'} aria-pressed={view === '3d' && cut === 'free'} onClick={() => applyCut('free')}>
+          <button ref={freeViewRef} type="button" aria-label={english ? '3D axonometric view' : '三维轴测'} aria-pressed={view === '3d' && cut === 'free'} onClick={() => applyCut('free')}>
             <b>3D</b>
           </button>
           <button
@@ -247,7 +237,7 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
             <b>2D</b>
           </button>
         </div>
-        <label className={styles.facePicker}>
+        {view === '3d' ? <label className={styles.facePicker}>
           <span>{english ? 'FACE' : '面'}</span>
           <select
             aria-label={english ? 'Choose a face' : '选择切面'}
@@ -262,7 +252,7 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
             <option value="left">{english ? 'LEFT' : '左'}</option>
             <option value="right">{english ? 'RIGHT' : '右'}</option>
           </select>
-        </label>
+        </label> : null}
         {view === '3d' ? (
           <>
             <button
@@ -279,8 +269,8 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
               className={styles.bodyToggle}
               aria-label={
                 english
-                  ? 'Kill body: selected model, all multi-effort outlines, or off'
-                  : '斩杀体：选中模型、全部多档位模型轮廓、关闭'
+                  ? `Kill body mode: ${bodyMode}. Activate to cycle.`
+                  : `斩杀体模式：${bodyMode === 'selected' ? '选中模型' : bodyMode === 'all' ? '全部多档位模型' : '关闭'}。按下切换。`
               }
               title={
                 english
@@ -294,6 +284,7 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
             </button>
           </>
         ) : null}
+        <div className={styles.familyControls}>
         <span className={styles.familyLabel}>{english ? 'FAMILY' : '家族'}</span>
         <div className={styles.familyScroll} role="group" aria-label={english ? 'Filter by model family' : '按模型家族筛选'}>
           <button
@@ -302,7 +293,7 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
             aria-pressed={families.length === 0}
             onClick={() => setFamilies([])}
           >
-            <span>{english ? 'ALL' : '全部'}</span><b>{KILLLINE_MODEL_COUNT}</b>
+            <span>{english ? 'ALL' : '全部'}</span><b>{availableModels.length}</b>
           </button>
           {familyStats.map(item => (
             <button
@@ -326,34 +317,123 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
             {english ? 'SINGLE' : '单选'}
           </button>
         </div>
-        <div className={styles.legend}>
-          <span><i className={styles.limeDot} />SURVIVES</span>
-          <span><i className={styles.redDot} />KILLED</span>
         </div>
-        <span className={styles.indexTag}>INDEX ≥ 50</span>
-        <span className={styles.dockCount}>
-          {families.length || shownModelCount !== KILLLINE_MODEL_COUNT ? `${shownModelCount} / ${KILLLINE_MODEL_COUNT}` : KILLLINE_MODEL_COUNT} MODELS
-        </span>
-        <button
-          type="button"
-          className={styles.collapse}
-          aria-label={english ? 'Hide control bar' : '收起控制条'}
-          title={english ? 'Hide control bar' : '收起控制条'}
-          aria-expanded="true"
-          aria-controls="killline-dock-panel"
-          onClick={() => setDockOpen(false)}
-        >
-          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 7.5 6 4l3.5 3.5" /></svg>
-        </button>
+        <div className={styles.dockInfo}>
+          <button
+            type="button"
+            className={styles.methodToggle}
+            aria-expanded={panel === 'method'}
+            aria-controls={panel === 'method' ? 'killline-data-panel' : undefined}
+            data-killline-panel-trigger
+            onClick={event => {
+              panelTriggerRef.current = event.currentTarget;
+              setPanel(current => current === 'method' ? null : 'method');
+            }}
+          >
+            {english ? 'Data guide' : '数据口径'}
+          </button>
+          <button
+            type="button"
+            className={styles.pending}
+            aria-expanded={panel === 'release'}
+            aria-controls={panel === 'release' ? 'killline-data-panel' : undefined}
+            aria-label={english ? `New model: ${KILLLINE_PENDING.name}` : `新模型：${KILLLINE_PENDING.name}`}
+            data-killline-panel-trigger
+            onClick={event => {
+              panelTriggerRef.current = event.currentTarget;
+              setPanel(current => current === 'release' ? null : 'release');
+            }}
+          >
+            <i aria-hidden="true" />
+            {english ? 'New model' : '新模型'}
+          </button>
+          <span className={styles.dockCount} aria-live="polite">
+            {english ? `${shownModelCount}/${availableModels.length} models` : `${shownModelCount}/${availableModels.length} 个模型`}
+          </span>
+          <button
+            ref={dockToggleRef}
+            type="button"
+            className={styles.collapse}
+            aria-label={english ? 'Hide control bar' : '收起控制条'}
+            aria-expanded="true"
+            aria-controls="killline-dock-panel"
+            onClick={toggleDock}
+          >
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 7.5 6 4l3.5 3.5" /></svg>
+          </button>
+        </div>
+        {panel ? (
+          <div
+            ref={panelRef}
+            className={styles.dataPanel}
+            id="killline-data-panel"
+            role="region"
+            aria-label={panel === 'method' ? (english ? 'Chart methodology' : '图表数据口径') : KILLLINE_PENDING.name}
+          >
+            {panel === 'method' ? (
+              <>
+                <h2>{english ? 'Chart methodology' : '图表数据口径'}</h2>
+                <p>
+                  {english
+                    ? `Artificial Analysis ${KILLLINE_SOURCE.version} · ${KILLLINE_SOURCE.snapshot} snapshot · ${KILLLINE_MODEL_COUNT} models, ${KILLLINE_POINT_COUNT} measured configurations.`
+                    : `Artificial Analysis ${KILLLINE_SOURCE.version} · ${KILLLINE_SOURCE.snapshot} 快照 · ${KILLLINE_MODEL_COUNT} 个模型、${KILLLINE_POINT_COUNT} 个实测配置。`}
+                </p>
+                <p>
+                  {english
+                    ? 'X: weighted benchmark cost per task (USD, logarithmic). Y: Intelligence Index. Z: chart effort slots. Single configurations without a named effort level are placed in Max for display.'
+                    : 'X 轴为基准任务加权平均成本（美元，对数刻度），Y 轴为综合指数，Z 轴为图中档位。来源未标档的单一配置统一绘在 Max 槽位。'}
+                </p>
+                <p>
+                  {english
+                    ? `Site thresholds: index ≥ ${KILLLINE_SCORE_THRESHOLD} and cost ≤ $${KILLLINE_COST_THRESHOLD} per task. Red shading in 2D marks areas that miss either threshold. Red planes in 3D show the threshold boundaries. Marker colors identify model families.`
+                    : `本站演示门槛为指数 ≥ ${KILLLINE_SCORE_THRESHOLD} 且成本 ≤ $${KILLLINE_COST_THRESHOLD}/任务。二维红区表示至少一项未达标，三维红色切面标出门槛边界。散点颜色区分模型家族。`}
+                </p>
+                <p>
+                  {english
+                    ? 'The dashed frontier marks the strongest score available at each cost among visible points. Kill body volume is the percentage of the normalized chart box spanned by the model’s effort track.'
+                    : '虚线为当前可见点的性价比前沿。斩杀体体量是某模型的档位轨迹所围体积占归一化坐标箱的百分比。'}
+                </p>
+                <a href={KILLLINE_SOURCE.methodologyUrl} target="_blank" rel="noopener noreferrer">
+                  {english ? 'Artificial Analysis methodology ↗' : 'Artificial Analysis 评测方法 ↗'}
+                </a>
+              </>
+            ) : (
+              <>
+                <h2>{KILLLINE_PENDING.name}</h2>
+                <p>
+                  {KILLLINE_PENDING.release} · {english ? 'DeepSeek self-reported · compared with 1017' : 'DeepSeek 自测 · 对比 1017'}
+                </p>
+                <ul className={styles.pendingList}>
+                  {KILLLINE_PENDING.benchmarks.map(benchmark => (
+                    <li key={benchmark.label}>
+                      <span>{benchmark.label}</span>
+                      <b>{benchmark.value.toFixed(1)}</b>
+                      <em>{(benchmark.value - benchmark.previous).toLocaleString(english ? 'en' : 'zh', { signDisplay: 'always', minimumFractionDigits: 1, maximumFractionDigits: 1 })}</em>
+                    </li>
+                  ))}
+                </ul>
+                <p>
+                  {english
+                    ? 'OSWorld V2.1 uses the 82-task offline subset. THU-ResearchMath is a private 65-problem set. The 1214 release has no score and cost pair in this Artificial Analysis snapshot.'
+                    : 'OSWorld V2.1 使用 82 题离线子集，THU-ResearchMath 为 65 道私有测试题。当前 Artificial Analysis 快照没有 1214 的指数和成本坐标。'}
+                </p>
+                <a href={KILLLINE_PENDING.sourceUrl} target="_blank" rel="noopener noreferrer">
+                  {english ? 'DeepSeek model card ↗' : 'DeepSeek 官方模型卡 ↗'}
+                </a>
+              </>
+            )}
+          </div>
+        ) : null}
       </div>
       ) : (
         <button
+          ref={dockToggleRef}
           type="button"
           className={styles.dockDot}
           aria-label={english ? 'Show control bar' : '展开控制条'}
           title={english ? 'Show control bar' : '展开控制条'}
           aria-expanded="false"
-          onClick={() => setDockOpen(true)}
+          onClick={toggleDock}
         >
           <svg viewBox="0 0 16 16" aria-hidden="true">
             <rect x="3" y="4" width="10" height="1.6" />
