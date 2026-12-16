@@ -2,8 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { KILLLINE_FAMILY_COLOR, KILLLINE_MODEL_COUNT, KILLLINE_MODELS, KILLLINE_PENDING, KILLLINE_POINT_COUNT, KILLLINE_SOURCE } from '@/data/killline-models';
-import { KILLLINE_COST_THRESHOLD, KILLLINE_SCORE_THRESHOLD } from '@/lib/killline-chart';
+import { KILLLINE_DEEPSEEK_LINEAGE, KILLLINE_FAMILY_COLOR, KILLLINE_MODEL_COUNT, KILLLINE_MODELS, KILLLINE_NO_COST_COUNT, KILLLINE_PENDING, KILLLINE_POINT_COUNT, KILLLINE_SOURCE } from '@/data/killline-models';
+import { formatKillLineCost, KILLLINE_COST_THRESHOLD, KILLLINE_SCORE_THRESHOLD } from '@/lib/killline-chart';
 import KillLineField, { killLineViewPlane, type KillLineBodyMode, type KillLineFieldHandle, type KillLineView } from './KillLineField';
 import styles from './KillLineHeroSection.module.css';
 
@@ -168,7 +168,6 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
 
       {dockOpen ? (
       <div className={styles.dock} id="killline-dock-panel" data-killline-dock>
-        <span className={styles.dockTag}>FIELD / 05</span>
         <div className={styles.viewSwitch} role="group" aria-label={english ? 'View and cross section' : '视图与切面'}>
           <button ref={freeViewRef} type="button" aria-label={english ? '3D axonometric view' : '三维轴测'} aria-pressed={view === '3d' && cut === 'free'} onClick={() => applyCut('free')}>
             <b>3D</b>
@@ -284,39 +283,57 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
             </button>
           </>
         ) : null}
-        <div className={styles.familyControls}>
-        <span className={styles.familyLabel}>{english ? 'FAMILY' : '家族'}</span>
-        <div className={styles.familyScroll} role="group" aria-label={english ? 'Filter by model family' : '按模型家族筛选'}>
-          <button
-            type="button"
-            className={styles.familyChip}
-            aria-pressed={families.length === 0}
-            onClick={() => setFamilies([])}
-          >
-            <span>{english ? 'ALL' : '全部'}</span><b>{availableModels.length}</b>
-          </button>
-          {familyStats.map(item => (
+        <div className={styles.familyControls} data-selection={filterMode}>
+          <div className={styles.familyScroll} role="group" aria-label={english ? 'Filter by model family' : '按模型家族筛选'}>
             <button
-              key={item.family}
               type="button"
               className={styles.familyChip}
-              aria-pressed={families.includes(item.family)}
-              aria-label={english ? `${item.family}, ${item.count} models` : `${item.family}，${item.count} 个模型`}
-              onClick={() => toggleFamily(item.family)}
+              aria-pressed={families.length === 0}
+              onClick={() => setFamilies([])}
             >
-              <i aria-hidden="true" style={{ backgroundColor: item.color }} />
-              <span>{item.family}</span><b>{item.count}</b>
+              <span>{english ? 'ALL' : '全部'}</span><b>{availableModels.length}</b>
             </button>
-          ))}
-        </div>
-        <div className={styles.filterMode} role="group" aria-label={english ? 'Selection mode' : '筛选方式'}>
-          <button type="button" aria-pressed={filterMode === 'multi'} onClick={() => chooseMode('multi')}>
-            {english ? 'MULTI' : '多选'}
-          </button>
-          <button type="button" aria-pressed={filterMode === 'single'} onClick={() => chooseMode('single')}>
-            {english ? 'SINGLE' : '单选'}
-          </button>
-        </div>
+            {familyStats.map(item => (
+              <button
+                key={item.family}
+                type="button"
+                className={styles.familyChip}
+                aria-pressed={families.includes(item.family)}
+                aria-label={english ? `${item.family}, ${item.count} models` : `${item.family}，${item.count} 个模型`}
+                onClick={() => toggleFamily(item.family)}
+              >
+                <i aria-hidden="true" style={{ backgroundColor: item.color }} />
+                <span>{item.family}</span><b>{item.count}</b>
+              </button>
+            ))}
+          </div>
+          <label className={styles.familySelectWrap}>
+            <span className={styles.srOnly}>{english ? 'Model family' : '模型家族'}</span>
+            <select
+              className={styles.familySelect}
+              value={families.length === 1 ? families[0] : ''}
+              onChange={event => {
+                const next = event.target.value;
+                setFilterMode('single');
+                setFamilies(next ? [next] : []);
+              }}
+            >
+              <option value="">{english ? `ALL ${availableModels.length}` : `全部 ${availableModels.length}`}</option>
+              {familyStats.map(item => (
+                <option key={item.family} value={item.family}>
+                  {item.family} · {item.count}
+                </option>
+              ))}
+            </select>
+          </label>
+          <div className={styles.filterMode} role="group" aria-label={english ? 'Selection mode' : '筛选方式'}>
+            <button type="button" aria-pressed={filterMode === 'multi'} onClick={() => chooseMode('multi')}>
+              {english ? 'MULTI' : '多选'}
+            </button>
+            <button type="button" aria-pressed={filterMode === 'single'} onClick={() => chooseMode('single')}>
+              {english ? 'SINGLE' : '单选'}
+            </button>
+          </div>
         </div>
         <div className={styles.dockInfo}>
           <button
@@ -348,7 +365,7 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
             {english ? 'New model' : '新模型'}
           </button>
           <span className={styles.dockCount} aria-live="polite">
-            {english ? `${shownModelCount}/${availableModels.length} models` : `${shownModelCount}/${availableModels.length} 个模型`}
+            {shownModelCount}/{availableModels.length}<span>{english ? ' models' : ' 个模型'}</span>
           </span>
           <button
             ref={dockToggleRef}
@@ -375,13 +392,18 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
                 <h2>{english ? 'Chart methodology' : '图表数据口径'}</h2>
                 <p>
                   {english
-                    ? `Artificial Analysis ${KILLLINE_SOURCE.version} · ${KILLLINE_SOURCE.snapshot} snapshot · ${KILLLINE_MODEL_COUNT} models, ${KILLLINE_POINT_COUNT} measured configurations.`
-                    : `Artificial Analysis ${KILLLINE_SOURCE.version} · ${KILLLINE_SOURCE.snapshot} 快照 · ${KILLLINE_MODEL_COUNT} 个模型、${KILLLINE_POINT_COUNT} 个实测配置。`}
+                    ? `Artificial Analysis ${KILLLINE_SOURCE.version} · ${KILLLINE_SOURCE.snapshot} snapshot · ${KILLLINE_MODEL_COUNT} models, ${KILLLINE_POINT_COUNT} configurations including historical releases.`
+                    : `Artificial Analysis ${KILLLINE_SOURCE.version} · ${KILLLINE_SOURCE.snapshot} 快照 · ${KILLLINE_MODEL_COUNT} 个模型、${KILLLINE_POINT_COUNT} 个配置，含历史版本。`}
                 </p>
                 <p>
                   {english
                     ? 'X: weighted benchmark cost per task (USD, logarithmic). Y: Intelligence Index. Z: chart effort slots. Single configurations without a named effort level are placed in Max for display.'
                     : 'X 轴为基准任务加权平均成本（美元，对数刻度），Y 轴为综合指数，Z 轴为图中档位。来源未标档的单一配置统一绘在 Max 槽位。'}
+                </p>
+                <p>
+                  {english
+                    ? `${KILLLINE_NO_COST_COUNT} models have no published cost. Hollow points at the left edge are excluded from the value frontier.`
+                    : `${KILLLINE_NO_COST_COUNT} 个模型尚未公布成本，沿成本轴左端以空心点展示，计算性价比前沿时排除。`}
                 </p>
                 <p>
                   {english
@@ -412,6 +434,31 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
                     </li>
                   ))}
                 </ul>
+                <div className={styles.lineage}>
+                  <span>{english ? 'DEEPSEEK LINEAGE · AA COVERAGE' : 'DeepSeek 谱系 · AA 收录情况'}</span>
+                  <ul>
+                    {KILLLINE_DEEPSEEK_LINEAGE.map(row => (
+                      <li key={row.id} data-status={row.status}>
+                        <b>{row.name}</b>
+                        <em>{row.release}</em>
+                        <i>
+                          {row.status === 'pending'
+                            ? english ? 'PENDING' : '待评级'
+                            : row.status === 'legacy'
+                              ? english ? 'LEGACY' : '历史'
+                              : row.status === 'na'
+                                ? english ? 'INDEX N/A' : '指数 N/A'
+                                : `INDEX ${row.score} · ${formatKillLineCost(row.cost ?? 0, english)}`}
+                        </i>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <p>
+                  {english
+                    ? 'The chart includes two DeepSeek releases from this snapshot (1017 and V4 Pro 0813) and the historical V4 Pro 0423.'
+                    : '图中包含本期快照的 1017、V4 Pro 0813，以及保留的历史版 V4 Pro 0423。'}
+                </p>
                 <p>
                   {english
                     ? 'OSWorld V2.1 uses the 82-task offline subset. THU-ResearchMath is a private 65-problem set. The 1214 release has no score and cost pair in this Artificial Analysis snapshot.'

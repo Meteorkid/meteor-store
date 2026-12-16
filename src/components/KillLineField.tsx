@@ -13,6 +13,8 @@ import {
 import {
   formatKillLineCost,
   getKillLineFrontier,
+  getKillLineHit,
+  getKillLineLabels,
   KILLLINE_COST_THRESHOLD as KILL_COST,
   KILLLINE_SCORE_THRESHOLD as KILL_SCORE,
 } from '@/lib/killline-chart';
@@ -23,11 +25,10 @@ const SCORE_MAX = 70;
 const COST_MIN = 0.005;
 const COST_MAX = 30;
 const PITCH_LIMIT = Math.PI / 2 - 0.02;
-// 不允许从地面下方仰视：地板翻到头顶时坐标系会变得难以辨认
 // 允许转到正下方：底面预设与自由旋转都需要越过地平线
 const PITCH_FLOOR = -PITCH_LIMIT;
 const ZOOM_MIN = 0.7;
-const ZOOM_MAX = 2.2;
+const ZOOM_MAX = 3;
 // 松手惯性的衰减时间常数（ms）与缩放缓动时间常数
 const INERTIA_TAU = 320;
 const ZOOM_TAU = 90;
@@ -36,8 +37,9 @@ const PRESET_PERSPECTIVE = 0.02;
 const AXIS_COLOR = { x: '#78beff', y: '#c6ff5e', z: '#ffaa78' } as const;
 const LOG_MIN = Math.log10(COST_MIN);
 const LOG_MAX = Math.log10(COST_MAX);
+const logCost = (cost: number) => (cost > 0 ? Math.log10(cost) : LOG_MIN);
+const hasCost = (cost: number) => cost > 0;
 const MONO = 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
-
 type ViewMode = '3d' | '2d';
 
 /** 相机预设：free 为轴测全景，其余三个各自正对一个切面。 */
@@ -191,6 +193,10 @@ interface ArenaState {
   pitch: number;
   zoom: number;
   targetZoom: number;
+  panX: number;
+  panY: number;
+  targetPanX: number;
+  targetPanY: number;
   inertia: boolean;
   vYaw: number;
   vPitch: number;
@@ -227,6 +233,13 @@ const FIELD_POINTS: FieldPoint[] = KILLLINE_MODELS.flatMap(model =>
 );
 
 const POINT_BY_KEY = new Map(FIELD_POINTS.map(point => [point.key, point]));
+
+function focusedPoint(model: KillLineModel, state: ArenaState) {
+  const hovered = state.hoverKey ? POINT_BY_KEY.get(state.hoverKey) : undefined;
+  if (hovered?.model.id === model.id) return hovered;
+  const selected = state.selectedKey ? POINT_BY_KEY.get(state.selectedKey) : undefined;
+  return selected?.model.id === model.id ? selected : undefined;
+}
 
 function arrowHead(ctx: CanvasRenderingContext2D, from: ScreenPoint, to: ScreenPoint, color: string, size: number) {
   const angle = Math.atan2(to.y - from.y, to.x - from.x);
@@ -346,9 +359,9 @@ function killBodyMetric(model: KillLineModel): { volume: number; span: string } 
   const sorted = model.points
     .slice()
     .sort((a, b) => KILLLINE_EFFORTS.indexOf(a.effort) - KILLLINE_EFFORTS.indexOf(b.effort));
-  if (sorted.length < 2) return null;
+  if (sorted.length < 2 || sorted.some(point => !hasCost(point.cost))) return null;
   const lastIndex = KILLLINE_EFFORTS.length - 1;
-  const normalizedCost = (cost: number) => clamp((Math.log10(cost) - LOG_MIN) / (LOG_MAX - LOG_MIN), 0, 1);
+  const normalizedCost = (cost: number) => clamp((logCost(cost) - LOG_MIN) / (LOG_MAX - LOG_MIN), 0, 1);
   const normalizedScore = (score: number) => clamp((score - SCORE_MIN) / (SCORE_MAX - SCORE_MIN), 0, 1);
   let volume = 0;
   for (let index = 0; index < sorted.length - 1; index += 1) {
@@ -593,6 +606,42 @@ function drawShape(
   }
 }
 
+function drawModelMarker(
+  ctx: CanvasRenderingContext2D,
+  item: FieldPoint & { screen: ScreenPoint },
+  state: ArenaState,
+  radius: number,
+  dense: boolean,
+) {
+  const selected = item.key === state.selectedKey;
+  const hovered = item.key === state.hoverKey;
+  const legacy = item.model.era === 'legacy';
+  const missingCost = !hasCost(item.point.cost);
+  const dimmed = state.hoverKey && !hovered;
+  const outline = legacy || missingCost;
+  const color = hexToRgba(item.color, 0.95);
+  const fill = outline ? (missingCost ? 'rgba(6,10,14,0.86)' : 'rgba(6,10,14,0.82)') : color;
+  const opacity = legacy && !selected && !hovered ? (dense ? 0.42 : 0.6) : 1;
+
+  ctx.save();
+  ctx.globalAlpha = opacity * (dimmed ? 0.2 : 1);
+  const { x, y } = item.screen;
+  drawShape(
+    ctx, item.shape, x, y, radius,
+    selected ? item.color : fill,
+    selected ? '#f4ffe0' : outline ? color : 'rgba(5,7,10,0.72)',
+    selected ? 2 : outline ? 1.3 : 1,
+  );
+  if (selected || hovered) {
+    ctx.beginPath();
+    ctx.arc(x, y, radius + (state.mode === '2d' ? 5 : 6), 0, Math.PI * 2);
+    ctx.strokeStyle = selected ? 'rgba(198,255,94,0.72)' : 'rgba(255,255,255,0.48)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
 interface KillLineFieldProps {
   mode: ViewMode;
   families?: string[];
@@ -604,7 +653,6 @@ interface KillLineFieldProps {
 }
 
 const EMPTY_FAMILIES: string[] = [];
-
 
 interface LabelItem {
   model: KillLineModel;
@@ -618,7 +666,7 @@ interface LabelRect {
   height: number;
 }
 
-/** 标注始终水平并自动避让。窄屏优先显示选中项和已标记的模型，保留全部散点。 */
+/** 放大时逐步显示更多模型。标注只在锚点附近避让，防止引线横穿图表。 */
 function drawLabels(
   ctx: CanvasRenderingContext2D,
   items: LabelItem[],
@@ -626,16 +674,14 @@ function drawLabels(
     width: number;
     height: number;
     mobile: boolean;
+    zoom: number;
     dimKey?: string | null;
     selectedModelId: string | null;
     bounds?: { left: number; top: number; right: number; bottom: number };
     obstacles?: { x: number; y: number; r: number }[];
-    /** 视角转到点位几乎排成一条线时，把标签铺到空白侧，避免全挤在点位旁边。 */
-    denseAxis?: 'x' | 'y' | null;
-    denseSide?: 'left' | 'right';
   },
 ) {
-  const { width, height, mobile, dimKey, selectedModelId } = options;
+  const { width, height, mobile, dimKey, selectedModelId, zoom } = options;
   const rawBounds = options.bounds ?? { left: 4, top: 12, right: width - 4, bottom: height - 6 };
   // 画布外一律不画：DPR 缩放或安全区算偏时，标签会贴着右边缘被切开。
   const bounds = {
@@ -644,10 +690,10 @@ function drawLabels(
     right: Math.min(rawBounds.right, width - 6),
     bottom: Math.min(rawBounds.bottom, height - 6),
   };
-  const fontSize = mobile ? 9 : 8;
+  const fontSize = mobile ? 10 : 11;
   const font = `${fontSize}px ${MONO}`;
-  const boxHeight = fontSize + (mobile ? 3 : 4);
-  const gap = mobile ? 3 : 4;
+  const boxHeight = fontSize + (mobile ? 4 : 5);
+  const gap = mobile ? 4 : 6;
   const placed: LabelRect[] = [];
 
   ctx.save();
@@ -655,96 +701,11 @@ function drawLabels(
   ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';
 
-  const priority = (item: LabelItem) =>
-    (item.model.id === selectedModelId ? 2 : 0) + (dimKey?.startsWith(`${item.model.id}:`) ? 1 : 0);
-  const candidates = mobile && items.length > 12
-    ? items.filter(item => item.model.label || priority(item) > 0)
-    : items.slice();
-  const ordered = candidates.sort((a, b) => {
-    const diff = priority(b) - priority(a);
-    return diff !== 0 ? diff : a.screen.y - b.screen.y;
-  }).slice(0, mobile ? 12 : candidates.length);
-
-  const denseAxis = options.denseAxis ?? null;
-  if (denseAxis) {
-    const n = ordered.length;
-    const sorted = ordered.slice().sort((a, b) =>
-      denseAxis === 'x' ? a.screen.x - b.screen.x || a.screen.y - b.screen.y : a.screen.y - b.screen.y || a.screen.x - b.screen.x,
-    );
-    // 侧视时在左侧空白区排成三列图例，不再画几十条横穿全图的引线；
-    // 只有选中/悬停的模型才拉一条亮线，保留“名字—点位”的对应关系。
-    const columns = denseAxis === 'y' ? (mobile ? 1 : 2) : mobile ? 3 : 8;
-    const rows = Math.ceil(n / columns);
-    const perRow = denseAxis === 'y' ? columns : 1;
-    const perCol = denseAxis === 'y' ? 1 : Math.ceil(n / columns);
-    // 预留一行提示：侧视时名字和点位分离，需要告诉用户悬停/选中会画出对应连线。
-    const headerH = mobile ? 0 : 16;
-    const usableH = Math.max(1, bounds.bottom - bounds.top - boxHeight - headerH);
-    const rowStep = usableH / Math.max(1, rows - 1);
-    const colStep = denseAxis === 'y' ? (mobile ? 0 : 150) : Math.max(1, bounds.right - bounds.left) / Math.max(1, columns);
-    const side = options.denseSide ?? 'left';
-    const legendLeft = Math.max(8, bounds.left + 4);
-
-    if (!mobile) {
-      ctx.font = `${fontSize}px ${MONO}`;
-      ctx.textAlign = 'left';
-      ctx.fillStyle = 'rgba(198,255,94,0.52)';
-      ctx.fillText('SIDE INDEX · HOVER TO LINK', legendLeft, bounds.top + 11);
-    }
-
-    const layout = sorted.map((item, index) => {
-      const text = item.model.name.replace('DeepSeek ', 'DS ');
-      const textWidth = ctx.measureText(text).width;
-      const row = denseAxis === 'y' ? Math.floor(index / perRow) : index % perCol;
-      const col = denseAxis === 'y' ? index % perRow : Math.floor(index / perCol);
-      // 图例贴向点位相反的一侧：点簇在右就把名字排左，点簇在左就排右。
-      const rawX = side === 'right'
-        ? bounds.right - (columns - 1 - col) * colStep - textWidth - 4
-        : legendLeft + col * colStep;
-      const x = clamp(rawX, side === 'right' ? bounds.left : legendLeft, Math.max(bounds.left, bounds.right - textWidth));
-      const y = clamp(bounds.top + boxHeight + headerH + row * rowStep, bounds.top + boxHeight + headerH, bounds.bottom);
-      return { item, text, textWidth, x, y };
-    });
-
-    for (const { item, x, y, textWidth } of layout) {
-      const isSelected = item.model.id === selectedModelId;
-      const isHovered = dimKey ? dimKey.startsWith(`${item.model.id}:`) : false;
-      // 侧视栅格里默认不画引线，否则几十条线会把整张图糊住；选中/悬停时才连。
-      if (denseAxis === 'y' && !isSelected && !isHovered) continue;
-      const dimmed = Boolean(dimKey && !isHovered && !isSelected);
-      if (dimmed) continue;
-      const color = KILLLINE_FAMILY_COLOR[item.model.family] ?? KILLLINE_FAMILY_COLOR.Other;
-      const tx = x + textWidth / 2;
-      const ty = y - boxHeight / 2 + 1;
-      if (Math.hypot(tx - item.screen.x, ty - item.screen.y) < 12) continue;
-      ctx.beginPath();
-      ctx.moveTo(item.screen.x, item.screen.y);
-      ctx.lineTo(tx < item.screen.x ? x + textWidth + 2 : x - 2, ty);
-      ctx.strokeStyle = hexToRgba(color, isSelected || isHovered ? 0.62 : denseAxis === 'y' ? 0.14 : 0.22);
-      ctx.lineWidth = isSelected || isHovered ? 1.1 : 0.55;
-      ctx.stroke();
-    }
-
-    for (const { item, text, x, y } of layout) {
-      const isSelected = item.model.id === selectedModelId;
-      const isHovered = dimKey ? dimKey.startsWith(`${item.model.id}:`) : false;
-      const dimmed = Boolean(dimKey && !isHovered && !isSelected);
-      const color = KILLLINE_FAMILY_COLOR[item.model.family] ?? KILLLINE_FAMILY_COLOR.Other;
-      ctx.globalAlpha = dimmed ? 0.15 : 1;
-      ctx.font = font;
-      ctx.lineWidth = mobile ? 2 : 2.2;
-      ctx.strokeStyle = 'rgba(4,8,9,0.88)';
-      // 同一块深色底板，避免侧视图例压到点簇和引线上。
-      ctx.fillStyle = 'rgba(5,8,11,0.82)';
-      ctx.fillRect(x - 2, y - boxHeight + 2, ctx.measureText(text).width + 4, boxHeight + 1);
-      ctx.strokeText(text, x, y);
-      ctx.fillStyle = isSelected ? '#eaffc4' : hexToRgba(color, item.model.era === 'legacy' ? 0.8 : 1);
-      ctx.fillText(text, x, y);
-    }
-    ctx.restore();
-    return;
-  }
-
+  const inView = items.filter(({ screen }) =>
+    screen.x >= 0 && screen.x <= width && screen.y >= 0 && screen.y <= height,
+  );
+  const hoveredId = dimKey ? POINT_BY_KEY.get(dimKey)?.model.id : undefined;
+  const { candidates, limit } = getKillLineLabels(inView, width, zoom, selectedModelId, hoveredId);
   const obstacles = options.obstacles ?? [];
   const coversPoint = (rect: LabelRect) =>
     obstacles.some(obstacle => {
@@ -786,7 +747,8 @@ function drawLabels(
     [0, 1],
   ];
 
-  for (const item of ordered) {
+  for (const item of candidates) {
+    if (placed.length >= limit) break;
     const isSelected = item.model.id === selectedModelId;
     const isHovered = dimKey ? dimKey.startsWith(`${item.model.id}:`) : false;
     const text = item.model.name.replace('DeepSeek ', 'DS ');
@@ -809,80 +771,26 @@ function drawLabels(
       if (best) break;
     }
 
-    if (!best) {
-      // 密集区先沿锚点所在列上下找空行：点位在画面上半部时向下铺，在下半部时向上铺，
-      // 只试 8 行就交给全画布扫描，否则几十行会把全部标签锁在点位旁边的一条窄带里。
-      const columnX = clampX(
-        anchor.x < width * 0.5 ? anchor.x + gap + 2 : anchor.x - textWidth - gap - 2,
-        textWidth,
-      );
-      const verticalSigns: number[] = anchor.y < height * 0.38 ? [1, -1] : [-1, 1];
-      for (let step = 1; step <= 8 && !best; step += 1) {
-        for (const sign of verticalSigns) {
-          const y = clampY(anchor.y + sign * step * (boxHeight + 1));
-          const rect: LabelRect = { x: columnX - 2, y: y - boxHeight + 2, width: textWidth + 4, height: boxHeight + 1 };
-          if (!overlaps(rect)) {
-            best = { x: columnX, y, rect };
-            break;
-          }
-        }
-      }
-
-      // 仍然放不下就扫全画布：以锚点为中心，先近后远、先上后下、先空的一侧后挤的一侧。
-      // 之前只从锚点向左右扩 5 列（约 70px），旋转到侧视时整簇点挤在右侧，
-      // 标签全被推到最右边；这里允许横跨整个画布去找空位，再用引线连回点位。
-      if (!best) {
-        const rowStep = boxHeight + 1;
-        // 列步长放细：粗网格在正面/2D 的密集簇里找不到空位，会退化成互相压字。
-        const colStep = mobile ? 22 : 24;
-        const maxRow = Math.max(1, Math.floor((bounds.bottom - bounds.top - boxHeight) / rowStep));
-        const maxCol = Math.max(1, Math.floor((bounds.right - bounds.left) / colStep));
-        const anchorRow = clamp(Math.round((anchor.y - bounds.top - boxHeight) / rowStep), 0, maxRow);
-        const anchorCol = clamp(Math.round((anchor.x - bounds.left) / colStep), 0, maxCol);
-        const colSigns: number[] = anchor.x > width * 0.55 ? [-1, 1] : [1, -1];
-        const rowSigns: number[] = anchor.y < height * 0.38 ? [1, -1] : [-1, 1];
-        for (let dr = 0; dr <= maxRow && !best; dr += 1) {
-          for (const rowSign of rowSigns) {
-            const row = anchorRow + rowSign * dr;
-            if (row < 0 || row > maxRow) continue;
-            const y = clampY(bounds.top + boxHeight + row * rowStep);
-            for (let dc = 0; dc <= maxCol && !best; dc += 1) {
-              for (const colSign of colSigns) {
-                const col = anchorCol + colSign * dc;
-                if (col < 0 || col > maxCol) continue;
-                const x = clampX(bounds.left + col * colStep, textWidth);
-                const rect: LabelRect = { x: x - 2, y: y - boxHeight + 2, width: textWidth + 4, height: boxHeight + 1 };
-                if (!overlaps(rect)) {
-                  best = { x, y, rect };
-                  break;
-                }
-              }
-            }
-            if (best) break;
-          }
-        }
-      }
-    }
-
-    const crowded = !best;
-    if (!best) {
+    // 仅在锚点局部周围寻找无碰撞位置；放不下时只强制保留选中/悬停标签，其余跳过以消除压字与乱引线。
+    if (!best && (isSelected || isHovered)) {
       const x = clampX(anchor.x + gap, textWidth);
       const y = clampY(anchor.y - gap);
       best = { x, y, rect: { x: x - 2, y: y - boxHeight + 2, width: textWidth + 4, height: boxHeight + 1 } };
     }
+    if (!best) continue;
     placed.push(best.rect);
 
     const centerX = best.x + textWidth / 2;
     const centerY = best.y - boxHeight / 2 + 1;
     const distance = Math.hypot(centerX - anchor.x, centerY - anchor.y);
     const dimmed = Boolean(dimKey && !isHovered && !isSelected);
-    ctx.globalAlpha = dimmed ? 0.15 : crowded ? 0.62 : 1;
-    if (!dimmed && (distance > (mobile ? 15 : 20) || isSelected || isHovered)) {
+    ctx.globalAlpha = dimmed ? 0.15 : 1;
+    if (!dimmed && (distance > (mobile ? 18 : 24) || isSelected || isHovered)) {
       ctx.beginPath();
       ctx.moveTo(anchor.x, anchor.y);
       ctx.lineTo(centerX < anchor.x ? best.x + textWidth + 1 : best.x - 1, centerY);
-      ctx.strokeStyle = hexToRgba(color, isSelected || isHovered ? 0.7 : 0.42);
-      ctx.lineWidth = isSelected || isHovered ? 1.2 : 0.8;
+      ctx.strokeStyle = hexToRgba(color, isSelected || isHovered ? 0.72 : 0.36);
+      ctx.lineWidth = isSelected || isHovered ? 1.2 : 0.75;
       ctx.stroke();
     }
     // 深色底板：文字横跨网格线、轨迹线和点位时不再互相咬字，也不会产生白色光晕。
@@ -898,39 +806,65 @@ function drawLabels(
   ctx.restore();
 }
 
-function draw2DScene(ctx: CanvasRenderingContext2D, state: ArenaState, models: KillLineModel[], points: FieldPoint[]): HitPoint[] {
-  const { width, height } = state;
-  const mobile = width < 560;
-  const left = mobile ? 34 : 46;
-  const right = mobile ? 12 : 20;
+function scatterBounds(state: ArenaState) {
+  const mobile = state.width < 560;
+  const left = mobile ? 36 : 52;
   const top = state.safe.top + 8;
-  const plotWidth = Math.max(1, width - left - right);
-  // 从实测安全区留出轴名和刻度。移动端控制条位于图下，无需重复预留。
+  const plotWidth = Math.max(1, state.width - left - (mobile ? 14 : 24));
   const plotHeight = Math.max(1, state.safe.bottom - top - 34);
+  return { left, top, plotWidth, plotHeight, cx: left + plotWidth / 2, cy: top + plotHeight / 2 };
+}
+
+function clamp2DPan(state: ArenaState, x: number, y: number, zoom: number) {
+  const { plotWidth, plotHeight } = scatterBounds(state);
+  const maxX = plotWidth * (zoom - 1) / 2;
+  const maxY = plotHeight * (zoom - 1) / 2;
+  return { x: clamp(x, -maxX, maxX), y: clamp(y, -maxY, maxY) };
+}
+
+function draw2DScene(ctx: CanvasRenderingContext2D, state: ArenaState, models: KillLineModel[], points: FieldPoint[]): HitPoint[] {
+  const { width, height, zoom, panX, panY } = state;
+  const mobile = width < 560;
+  const { left, top, plotWidth, plotHeight, cx, cy } = scatterBounds(state);
   const hits: HitPoint[] = [];
 
-  const xFor = (cost: number) => left + ((Math.log10(cost) - LOG_MIN) / (LOG_MAX - LOG_MIN)) * plotWidth;
-  const yFor = (score: number) => top + (1 - (score - SCORE_MIN) / (SCORE_MAX - SCORE_MIN)) * plotHeight;
+  const baseX = (cost: number) => left + 6 + ((logCost(cost) - LOG_MIN) / (LOG_MAX - LOG_MIN)) * (plotWidth - 12);
+  const baseY = (score: number) => top + (1 - (score - SCORE_MIN) / (SCORE_MAX - SCORE_MIN)) * plotHeight;
+  const xFor = (cost: number) => cx + (baseX(cost) - cx) * zoom + panX;
+  const yFor = (score: number) => cy + (baseY(score) - cy) * zoom + panY;
   const project2D = (cost: number, score: number): ScreenPoint => ({ x: xFor(cost), y: yFor(score), depth: 0 });
 
   const costTicks = [0.03, 0.1, 0.3, 1, 3, 10, 30];
   const labelTicks = mobile ? [0.03, 0.3, 3, 30] : costTicks;
   const scoreTicks = [0, 10, 20, 30, 40, 50, 60, 70];
 
+  const rightEdge = left + plotWidth;
+  const bottomEdge = top + plotHeight;
+
+  // 2D 缩放与平移内容裁剪在坐标系内部，保证轴刻度与边框始终整洁。
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(left, top, plotWidth, plotHeight);
+  ctx.clip();
+
   ctx.save();
   ctx.strokeStyle = 'rgba(255,255,255,0.075)';
   ctx.lineWidth = 1;
   ctx.setLineDash([2, 5]);
   for (const cost of costTicks) {
+    const sx = xFor(cost);
+    if (sx < left - 1 || sx > rightEdge + 1) continue;
     ctx.beginPath();
-    ctx.moveTo(xFor(cost), top);
-    ctx.lineTo(xFor(cost), top + plotHeight);
+    ctx.moveTo(sx, top);
+    ctx.lineTo(sx, bottomEdge);
     ctx.stroke();
   }
   for (const score of scoreTicks) {
+    const sy = yFor(score);
+    if (sy < top - 1 || sy > bottomEdge + 1) continue;
     ctx.beginPath();
-    ctx.moveTo(left, yFor(score));
-    ctx.lineTo(left + plotWidth, yFor(score));
+    ctx.moveTo(left, sy);
+    ctx.lineTo(rightEdge, sy);
     ctx.stroke();
   }
   ctx.restore();
@@ -938,9 +872,6 @@ function draw2DScene(ctx: CanvasRenderingContext2D, state: ArenaState, models: K
   // 超过成本上限或低于指数下限的区块都着色，两个条件皆不满足时加深。
   const killX = xFor(KILL_COST);
   const killY = yFor(KILL_SCORE);
-  const rightEdge = left + plotWidth;
-  const bottomEdge = top + plotHeight;
-  // 两个斩杀面在平面上的投影：越过 COST=$4 或低于 INDEX=50 都算场外
   ctx.fillStyle = 'rgba(255,90,82,0.045)';
   ctx.fillRect(killX, top, rightEdge - killX, killY - top);
   ctx.fillRect(left, killY, killX - left, bottomEdge - killY);
@@ -951,12 +882,12 @@ function draw2DScene(ctx: CanvasRenderingContext2D, state: ArenaState, models: K
   ctx.strokeStyle = 'rgba(255,90,82,0.55)';
   ctx.beginPath();
   ctx.moveTo(left, killY);
-  ctx.lineTo(left + plotWidth, killY);
+  ctx.lineTo(rightEdge, killY);
   ctx.stroke();
   ctx.strokeStyle = 'rgba(255,146,116,0.42)';
   ctx.beginPath();
   ctx.moveTo(killX, top);
-  ctx.lineTo(killX, top + plotHeight);
+  ctx.lineTo(killX, bottomEdge);
   ctx.stroke();
   ctx.restore();
 
@@ -977,40 +908,17 @@ function draw2DScene(ctx: CanvasRenderingContext2D, state: ArenaState, models: K
   ctx.font = `700 ${mobile ? 7 : 8}px ${MONO}`;
   ctx.fillStyle = 'rgba(255,138,131,0.88)';
   ctx.textAlign = 'left';
-  ctx.fillText(`KILL LINE · INDEX ${KILL_SCORE}`, left + 6, killY - 7);
+  if (killY >= top && killY <= bottomEdge) {
+    ctx.fillText(`KILL LINE · INDEX ${KILL_SCORE}`, left + 6, clamp(killY - 7, top + 12, bottomEdge - 8));
+  }
   ctx.fillStyle = 'rgba(255,170,140,0.72)';
-  ctx.fillText(`KILL WALL · $${KILL_COST}`, clamp(killX + 5, left + 4, width - 64), top + 11);
+  if (killX >= left && killX <= rightEdge) {
+    ctx.fillText(`KILL WALL · $${KILL_COST}`, clamp(killX + 5, left + 4, rightEdge - 72), top + 11);
+  }
   ctx.fillStyle = 'rgba(255,138,131,0.5)';
-  ctx.fillText('KILL ZONE', Math.min(killX + 6, width - 62), top + plotHeight - 8);
-  ctx.restore();
-
-  // Axes
-  ctx.save();
-  ctx.strokeStyle = 'rgba(255,255,255,0.24)';
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(left, top);
-  ctx.lineTo(left, top + plotHeight);
-  ctx.lineTo(left + plotWidth, top + plotHeight);
-  ctx.stroke();
-  ctx.restore();
-
-  ctx.save();
-  ctx.font = `${mobile ? 7 : 8}px ${MONO}`;
-  ctx.fillStyle = 'rgba(183,193,200,0.72)';
-  ctx.textAlign = 'center';
-  for (const cost of labelTicks) {
-    ctx.fillText(cost < 0.1 ? `$${cost.toFixed(2)}` : cost < 1 ? `$${cost.toFixed(1)}` : `$${cost.toFixed(0)}`, xFor(cost), top + plotHeight + 16);
+  if (killX < rightEdge - 45 && killY < bottomEdge - 16) {
+    ctx.fillText('KILL ZONE', clamp(killX + 6, left + 6, rightEdge - 45), bottomEdge - 8);
   }
-  ctx.textAlign = 'right';
-  for (const score of scoreTicks) {
-    ctx.fillText(String(score), left - 8, yFor(score) + 3);
-  }
-  ctx.fillStyle = 'rgba(183,193,200,0.52)';
-  ctx.textAlign = 'left';
-  ctx.fillText('INDEX', left - 1, top - 7);
-  ctx.textAlign = 'right';
-  ctx.fillText('COST / TASK', left + plotWidth, top + plotHeight + 27);
   ctx.restore();
 
   const selectedModelId = state.selectedKey ? POINT_BY_KEY.get(state.selectedKey)?.model.id : null;
@@ -1024,14 +932,14 @@ function draw2DScene(ctx: CanvasRenderingContext2D, state: ArenaState, models: K
     const color = KILLLINE_FAMILY_COLOR[model.family] ?? KILLLINE_FAMILY_COLOR.Other;
     const sorted = model.points.slice().sort((a, b) => KILLLINE_EFFORTS.indexOf(a.effort) - KILLLINE_EFFORTS.indexOf(b.effort));
     ctx.save();
-    ctx.globalAlpha = hoverKey && !isHovered && !isSelected ? 0.22 : 1;
+    ctx.globalAlpha = hoverKey && !isHovered && !isSelected ? 0.18 : model.era === 'legacy' && !isSelected && !isHovered && models.length > 40 ? 0.45 : 1;
     ctx.beginPath();
     sorted.forEach((point, index) => {
       const screen = project2D(point.cost, point.score);
       if (index === 0) ctx.moveTo(screen.x, screen.y);
       else ctx.lineTo(screen.x, screen.y);
     });
-    ctx.strokeStyle = isSelected ? color : hexToRgba(color, 0.32);
+    ctx.strokeStyle = isSelected ? color : hexToRgba(color, 0.34);
     ctx.lineWidth = isSelected ? 2 : 1;
     ctx.stroke();
     ctx.restore();
@@ -1057,7 +965,7 @@ function draw2DScene(ctx: CanvasRenderingContext2D, state: ArenaState, models: K
     ctx.font = `${mobile ? 7 : 8}px ${MONO}`;
     ctx.fillStyle = 'rgba(198,255,94,0.72)';
     ctx.textAlign = 'right';
-    ctx.fillText('VALUE FRONTIER', Math.max(86, Math.min(last.x - 8, width - 8)), Math.max(12, last.y - 12));
+    ctx.fillText('VALUE FRONTIER', Math.max(left + 86, Math.min(last.x - 8, rightEdge - 8)), Math.max(top + 12, last.y - 12));
     ctx.restore();
   }
 
@@ -1070,56 +978,76 @@ function draw2DScene(ctx: CanvasRenderingContext2D, state: ArenaState, models: K
     return b.point.score - a.point.score;
   });
 
+  const denseCatalog = models.length > 40;
   for (const point of projected) {
-    const isSelected = point.key === state.selectedKey;
-    const isHovered = point.key === hoverKey;
-    const dimmed = hoverKey && !isHovered;
-    const legacy = point.model.era === 'legacy';
-    const radius = isSelected ? 7.2 : point.point.effort === 'max' ? 4.8 : 3.6;
     const screen = point.screen;
+    if (screen.x < left - 12 || screen.x > rightEdge + 12 || screen.y < top - 12 || screen.y > bottomEdge + 12) continue;
+    const isSelected = point.key === state.selectedKey;
+    const legacy = point.model.era === 'legacy';
+    const radius = isSelected
+      ? 7.2
+      : legacy && denseCatalog
+        ? 3.1
+        : point.point.effort === 'max'
+          ? 4.6
+          : 3.5;
 
-    ctx.save();
-    ctx.globalAlpha = (legacy && !isSelected ? 0.5 : 1) * (dimmed ? 0.2 : 1);
-    drawShape(
-      ctx,
-      point.shape,
-      screen.x,
-      screen.y,
-      radius,
-      legacy && !isSelected ? 'rgba(6,10,14,0.82)' : isSelected ? point.color : hexToRgba(point.color, 0.95),
-      isSelected ? '#f4ffe0' : legacy ? hexToRgba(point.color, 0.95) : 'rgba(5,7,10,0.72)',
-      isSelected ? 2 : legacy ? 1.5 : 1,
-    );
-    ctx.restore();
-
-    if (isSelected || isHovered) {
-      ctx.save();
-      ctx.globalAlpha = dimmed ? 0.2 : 1;
-      ctx.beginPath();
-      ctx.arc(screen.x, screen.y, radius + 5, 0, Math.PI * 2);
-      ctx.strokeStyle = isSelected ? 'rgba(198,255,94,0.72)' : 'rgba(255,255,255,0.48)';
-      ctx.lineWidth = 1;
-      ctx.stroke();
-      ctx.restore();
+    drawModelMarker(ctx, point, state, radius, denseCatalog);
+    if (screen.x >= left && screen.x <= rightEdge && screen.y >= top && screen.y <= bottomEdge) {
+      hits.push({ ...screen, key: point.key, model: point.model, point: point.point, radius });
     }
-
-    hits.push({ ...screen, key: point.key, model: point.model, point: point.point, radius });
   }
+
+  ctx.restore(); // 结束 2D 绘图区裁剪
+
+  // Axes（始终画在裁剪框外沿）
+  ctx.save();
+  ctx.strokeStyle = 'rgba(255,255,255,0.24)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(left, top);
+  ctx.lineTo(left, bottomEdge);
+  ctx.lineTo(rightEdge, bottomEdge);
+  ctx.stroke();
+  ctx.restore();
+
+  ctx.save();
+  ctx.font = `${mobile ? 7 : 8}px ${MONO}`;
+  ctx.fillStyle = 'rgba(183,193,200,0.72)';
+  ctx.textAlign = 'center';
+  for (const cost of labelTicks) {
+    const sx = xFor(cost);
+    if (sx < left + 4 || sx > rightEdge - 4) continue;
+    ctx.fillText(cost < 0.1 ? `$${cost.toFixed(2)}` : cost < 1 ? `$${cost.toFixed(1)}` : `$${cost.toFixed(0)}`, sx, bottomEdge + 16);
+  }
+  ctx.textAlign = 'right';
+  for (const score of scoreTicks) {
+    const sy = yFor(score);
+    if (sy < top + 2 || sy > bottomEdge + 2) continue;
+    ctx.fillText(String(score), left - 8, sy + 3);
+  }
+  ctx.fillStyle = 'rgba(183,193,200,0.52)';
+  ctx.textAlign = 'left';
+  ctx.fillText('INDEX', left - 1, top - 7);
+  ctx.textAlign = 'right';
+  ctx.fillText('COST / TASK', rightEdge, bottomEdge + 27);
+  ctx.restore();
 
   drawLabels(
     ctx,
     models.map(model => {
-      const point = bestPoint(model);
+      const point = focusedPoint(model, state)?.point ?? bestPoint(model);
       return { model, screen: project2D(point.cost, point.score) };
     }),
     {
       width,
       height,
       mobile,
+      zoom,
       dimKey: hoverKey,
       selectedModelId: selectedModelId ?? null,
-      bounds: { left: 4, top: state.safe.top, right: width - 4, bottom: top + plotHeight - 12 },
-      obstacles: mobile ? [] : projected.map(point => ({ x: point.screen.x, y: point.screen.y, r: 5 })),
+      bounds: { left: left + 4, top: top + 16, right: rightEdge - 4, bottom: bottomEdge - 8 },
+      obstacles: hits.map(hit => ({ x: hit.x, y: hit.y, r: mobile ? 2.5 : 5.5 })),
     },
   );
 
@@ -1147,6 +1075,10 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
     pitch: 0.38,
     zoom: 1,
     targetZoom: 1,
+    panX: 0,
+    panY: 0,
+    targetPanX: 0,
+    targetPanY: 0,
     inertia: false,
     vYaw: 0,
     vPitch: 0,
@@ -1173,6 +1105,7 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
   const [hover, setHover] = useState<ActivePoint | null>(null);
   const [selected, setSelected] = useState<ActivePoint | null>(null);
   const [canvasUnavailable, setCanvasUnavailable] = useState(false);
+
   const tipRef = useRef<HTMLDivElement>(null);
 
   /** 提示框跟着点走：旋转时每帧直接改样式，不经过 React。 */
@@ -1203,6 +1136,8 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
 
     const { width, height, yaw, pitch, zoom } = state;
     const mobile = width < 560;
+    const zoomed = String(zoom > 1.02);
+    if (canvas.dataset.zoomed !== zoomed) canvas.dataset.zoomed = zoomed;
     ctx.clearRect(0, 0, width, height);
     ctx.fillStyle = '#070c0d';
     ctx.fillRect(0, 0, width, height);
@@ -1235,7 +1170,7 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
 
     const shape = boxShape(mobile);
     const strength = state.preset === 'free' ? FREE_PERSPECTIVE : PRESET_PERSPECTIVE;
-    const { safe } = state;
+    const safe = state.safe;
     // 按全角度包络适配：尺寸不随旋转“呼吸”，也不会转着转着出框
     const scale = fitScale(safe, ENVELOPE[mobile ? 1 : 0], mobile) * zoom;
     const centerX = (safe.left + safe.right) / 2;
@@ -1246,7 +1181,7 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
     const sinPitch = Math.sin(pitch);
 
     const normalize = (cost: number, score: number, effortIndex: number) => ({
-      x: ((Math.log10(cost) - LOG_MIN) / (LOG_MAX - LOG_MIN)) * 2 - 1,
+      x: ((logCost(cost) - LOG_MIN) / (LOG_MAX - LOG_MIN)) * 2 - 1,
       y: ((score - SCORE_MIN) / (SCORE_MAX - SCORE_MIN)) * 2 - 1,
       z: (effortIndex / (KILLLINE_EFFORTS.length - 1)) * 2 - 1,
     });
@@ -1773,20 +1708,30 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
       screen: project(point.point.cost, point.point.score, point.effortIndex),
     })).sort((a, b) => a.screen.depth - b.screen.depth);
 
+    const denseCatalog = models.length > 40;
     for (const point of projected) {
       const isSelected = point.key === state.selectedKey;
       const isHovered = point.key === hoverKey;
       const dimmed = hoverKey && !isHovered;
       const legacy = point.model.era === 'legacy';
-      const radius = isSelected ? 8.4 : mobile ? (point.point.effort === 'max' ? 4.8 : 3.6) : point.point.effort === 'max' ? 5.8 : 4.4;
+      const radius = isSelected
+        ? 8.4
+        : legacy && denseCatalog
+          ? mobile ? 3.0 : 3.3
+          : mobile
+            ? (point.point.effort === 'max' ? 4.8 : 3.6)
+            : point.point.effort === 'max'
+              ? 5.6
+              : 4.2;
       const screen = point.screen;
 
-      if (!legacy || isSelected) {
+      // 仅在选中/悬停或少量模型筛选时画垂线，避免海量模型时满屏虚线干扰阅读。
+      if (isSelected || isHovered || (!denseCatalog && !legacy)) {
         const floor = project(point.point.cost, SCORE_MIN, point.effortIndex);
         ctx.save();
         ctx.globalAlpha = dimmed ? 0.16 : 1;
         ctx.setLineDash([2, 4]);
-        ctx.strokeStyle = hexToRgba(point.color, isSelected ? 0.24 : 0.1);
+        ctx.strokeStyle = hexToRgba(point.color, isSelected || isHovered ? 0.34 : 0.14);
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(screen.x, screen.y);
@@ -1795,31 +1740,9 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
         ctx.restore();
       }
 
-      ctx.save();
-      ctx.globalAlpha = (legacy && !isSelected ? 0.5 : 1) * (dimmed ? 0.24 : 1);
-      drawShape(
-        ctx,
-        point.shape,
-        screen.x,
-        screen.y,
-        radius,
-        legacy && !isSelected ? 'rgba(6,10,14,0.82)' : isSelected ? point.color : hexToRgba(point.color, 0.95),
-        isSelected ? '#f4ffe0' : legacy ? hexToRgba(point.color, 0.95) : 'rgba(5,7,10,0.72)',
-        isSelected ? 2 : legacy ? 1.5 : 1,
-      );
-      ctx.restore();
-
-      if (isSelected || isHovered) {
-        ctx.save();
-        ctx.globalAlpha = dimmed ? 0.2 : 1;
-        ctx.beginPath();
-        ctx.arc(screen.x, screen.y, radius + 6, 0, Math.PI * 2);
-        ctx.strokeStyle = isSelected ? 'rgba(198,255,94,0.72)' : 'rgba(255,255,255,0.48)';
-        ctx.lineWidth = 1;
-        ctx.stroke();
-        ctx.restore();
-      }
-
+      drawModelMarker(ctx, point, state, radius, denseCatalog);
+      // 缩放后仅允许键盘与指针选中画布内、控制栏上方的点。
+      if (screen.x < safe.left || screen.x > safe.right || screen.y < 0 || screen.y > safe.bottom) continue;
       hits.push({
         ...screen,
         key: point.key,
@@ -1829,25 +1752,12 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
       });
     }
 
-    // 点云在屏幕上被压成一窄列时（侧视/接近侧视），改用整列图例；
-    // 否则几十个名字只能沿着点簇继续往一侧堆，正是用户截图里的“全挤在右边”。
-    const denseLayout = (() => {
-      const plotWidth = Math.max(1, safe.right - safe.left);
-      const xs = projected.map(point => point.screen.x);
-      const spanX = Math.max(...xs) - Math.min(...xs);
-      const centerX = (safe.left + safe.right) / 2;
-      const avgX = xs.reduce((sum, value) => sum + value, 0) / Math.max(1, xs.length);
-      const side: 'left' | 'right' = avgX > centerX ? 'left' : 'right';
-      // 只有点云真的被压成窄列（侧视/近侧视）才改用整列图例。
-      // 默认轴测视角实测横向占比约 0.49；阈值必须低于它，否则一进首屏就变成脱节名单。
-      const collapsed = spanX < plotWidth * 0.44;
-      return collapsed ? { axis: 'y' as const, side } : null;
-    })();
-
-    // Labels：每个模型都标注；自由视角下锚点取最靠前的点，转动时自动换位，不会被后排点位遮住。
+    // 点选和悬停优先定位到实际档位，再为其余模型选择标签位置。
     drawLabels(
       ctx,
       models.map((model, modelIndex) => {
+        const active = focusedPoint(model, state);
+        if (active) return { model, screen: project(active.point.cost, active.point.score, active.effortIndex) };
         const sorted = model.points
           .slice()
           .sort((a, b) => KILLLINE_EFFORTS.indexOf(a.effort) - KILLLINE_EFFORTS.indexOf(b.effort));
@@ -1865,7 +1775,7 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
           }
           return { model, screen: chosenScreen };
         }
-        // XZ/YZ 是轨迹面：6 个多档位模型如果都取中点，名字会全落在同一行/同一列。
+        // XZ/YZ 是轨迹面，如果都取中点，名字会落在同一行或同一列。
         // 按模型序号错开档位锚点，让名字沿各自轨迹分散，侧视时也能一眼对上线条。
         const spreadTracks = plane === 'xz' || plane === 'yz';
         const anchorIndex = spreadTracks
@@ -1881,29 +1791,19 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
         width,
         height,
         mobile,
+        zoom,
         dimKey: hoverKey,
         selectedModelId: selectedModelId ?? null,
-        // 自由视角转到侧向时，点位会缩成一条窄列；此时把所有名字排到空白侧，
-        // 避免继续往右堆，并在图例顶部提示悬停/选中会画出对应连线。
-        // 只有自由旋转才可能把点云转成窄列；六个预设切面各有明确平面，必须让名字贴着轨迹。
-        denseAxis: !mobile && state.preset === 'free' ? denseLayout?.axis ?? null : null,
-        denseSide: denseLayout?.side,
         bounds: {
           left: safe.left + 8,
           // 水平切面的 X 刻度在顶边，竖直切面的 X/Z 刻度在底边：留出轴标带，
-          // 避免模型名和刻度、斩杀面标签叠在一起。底面是翻转后的水平面，刻度在底边。
+          // 避免模型名与底面的刻度重叠。
           top: safe.top + (isTopPreset ? 42 : 4),
           right: safe.right - 8,
           bottom: safe.bottom - (state.preset === 'bottom' || !isTopPreset ? 120 : 82),
         },
         obstacles: [
-          ...(mobile
-            ? []
-            : projected.map(point => ({
-                x: point.screen.x,
-                y: point.screen.y,
-                r: 7.5,
-              }))),
+          ...hits.map(hit => ({ x: hit.x, y: hit.y, r: mobile ? 2.5 : 7.5 })),
           ...axisBadges.map(badge => ({ x: badge.x, y: badge.y, r: 28 })),
         ],
       },
@@ -1947,6 +1847,19 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
       state.zoom = state.targetZoom;
     }
 
+    const dPanX = state.targetPanX - state.panX;
+    const dPanY = state.targetPanY - state.panY;
+    if (Math.abs(dPanX) > 0.25 || Math.abs(dPanY) > 0.25) {
+      const k = 1 - Math.exp(-dt / ZOOM_TAU);
+      state.panX += dPanX * k;
+      state.panY += dPanY * k;
+      active = true;
+    } else {
+      state.panX = state.targetPanX;
+      state.panY = state.targetPanY;
+    }
+
+
     draw();
     if (!active) state.lastFrameAt = 0;
     return active;
@@ -1957,6 +1870,8 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
     if (state.reducedMotion) {
       state.inertia = false;
       state.zoom = state.targetZoom;
+      state.panX = state.targetPanX;
+      state.panY = state.targetPanY;
     }
     if (frameRef.current !== null) return;
     const loop = (now: number) => {
@@ -2028,6 +1943,11 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
     state.height = Math.max(280, rect.height);
     state.dpr = dpr;
     state.safe = measureSafeRect(host, state.width, state.height);
+    if (state.mode === '2d') {
+      const pan = clamp2DPan(state, state.targetPanX, state.targetPanY, state.targetZoom);
+      state.panX = state.targetPanX = pan.x;
+      state.panY = state.targetPanY = pan.y;
+    }
     canvas.width = Math.round(state.width * dpr);
     canvas.height = Math.round(state.height * dpr);
     const ctx = canvas.getContext('2d');
@@ -2083,6 +2003,16 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
     const state = stateRef.current;
     if (state.mode === mode) return;
     state.mode = mode;
+    if (mode === '2d') {
+      if (cameraRef.current !== null) cancelAnimationFrame(cameraRef.current);
+      cameraRef.current = null;
+      state.inertia = false;
+      state.zoom = state.targetZoom = 1;
+    }
+    state.panX = 0;
+    state.panY = 0;
+    state.targetPanX = 0;
+    state.targetPanY = 0;
     state.hoverKey = null;
     state.selectedKey = null;
     setHover(null);
@@ -2130,42 +2060,50 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
     positionTip();
   }, [hover, selected, positionTip]);
 
-  const zoomBy = useCallback((factor: number) => {
+  const zoomTo = useCallback((value: number, focal?: { x: number; y: number }, immediate = false) => {
     const state = stateRef.current;
-    state.targetZoom = clamp(state.targetZoom * factor, ZOOM_MIN, ZOOM_MAX);
+    const next = clamp(value, state.mode === '2d' ? 1 : ZOOM_MIN, ZOOM_MAX);
+    if (next === state.targetZoom) return false;
+    if (state.mode === '2d') {
+      // 调整偏移，让鼠标或双指中点下的数据保持在原位。
+      const { cx, cy } = scatterBounds(state);
+      const ratio = next / state.targetZoom;
+      const x = (focal?.x ?? cx) - cx;
+      const y = (focal?.y ?? cy) - cy;
+      const pan = clamp2DPan(state, x + (state.targetPanX - x) * ratio, y + (state.targetPanY - y) * ratio, next);
+      state.targetPanX = pan.x;
+      state.targetPanY = pan.y;
+      if (immediate) {
+        state.panX = pan.x;
+        state.panY = pan.y;
+      }
+    }
+    state.targetZoom = next;
+    if (immediate && cameraRef.current === null) state.zoom = next;
     if (cameraRef.current === null) scheduleDraw();
+    return true;
   }, [scheduleDraw]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const onWheel = (event: WheelEvent) => {
-      if (stateRef.current.mode !== '3d' || !event.altKey || event.ctrlKey || event.metaKey) return;
-      event.preventDefault();
-      const delta = clamp(event.deltaMode === 1 ? event.deltaY * 16 : event.deltaY, -80, 80);
-      zoomBy(Math.exp(-delta * 0.0024));
+      if (!event.deltaY || event.metaKey || event.shiftKey) return;
+      const rect = canvas.getBoundingClientRect();
+      const delta = event.deltaMode === 1 ? event.deltaY * 16 : event.deltaY;
+      const sensitivity = event.ctrlKey ? 0.01 : 0.0024;
+      const factor = Math.exp(-clamp(delta, -80, 80) * sensitivity);
+      const focal = { x: event.clientX - rect.left, y: event.clientY - rect.top };
+      // 只消费实际改变倍率的滚轮事件，到达边界后可继续滚动网页。
+      if (zoomTo(stateRef.current.targetZoom * factor, focal)) event.preventDefault();
     };
     canvas.addEventListener('wheel', onWheel, { passive: false });
     return () => canvas.removeEventListener('wheel', onWheel);
-  }, [zoomBy]);
-
-  const pointAt = (x: number, y: number, touch = false) => {
-    const state = stateRef.current;
-    let best: HitPoint | null = null;
-    let distance = Infinity;
-    for (const hit of state.hits) {
-      const current = Math.hypot(hit.x - x, hit.y - y);
-      if (current <= Math.max(touch ? 16 : 10, hit.radius + 6) && current < distance) {
-        best = hit;
-        distance = current;
-      }
-    }
-    return best;
-  };
+  }, [zoomTo]);
 
   const updateHover = (x: number, y: number) => {
-    const hit = pointAt(x, y);
     const state = stateRef.current;
+    const hit = getKillLineHit(state.hits, x, y, state.selectedKey, 'hover');
     const key = hit?.key ?? null;
     if (key === state.hoverKey) return;
     state.hoverKey = key;
@@ -2206,7 +2144,7 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
     state.vPitch = 0;
 
     if (state.pointers.size > 1) {
-      if (state.pointers.size === 2 && state.mode === '3d') {
+      if (state.pointers.size === 2) {
         state.pinchDistance = pinchDistance(state);
         state.pinchZoom = state.targetZoom;
       }
@@ -2221,7 +2159,7 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
     state.lastX = event.clientX;
     state.lastY = event.clientY;
     state.lastMoveAt = event.timeStamp;
-    if (state.mode === '3d') event.currentTarget.classList.add(styles.grabbing);
+    if (state.mode === '3d' || state.zoom > 1.02) event.currentTarget.classList.add(styles.grabbing);
   };
 
   const handlePointerMove = (event: ReactPointerEvent<HTMLCanvasElement>) => {
@@ -2230,13 +2168,12 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
       state.pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     }
 
-    if (state.pointers.size >= 2 && state.mode === '3d') {
+    if (state.pointers.size >= 2) {
       if (state.pinchDistance > 0) {
-        state.targetZoom = clamp(state.pinchZoom * (pinchDistance(state) / state.pinchDistance), ZOOM_MIN, ZOOM_MAX);
-        if (cameraRef.current === null) {
-          state.zoom = state.targetZoom;
-          scheduleDraw();
-        }
+        const rect = event.currentTarget.getBoundingClientRect();
+        const [a, b] = [...state.pointers.values()];
+        const focal = { x: (a.x + b.x) / 2 - rect.left, y: (a.y + b.y) / 2 - rect.top };
+        zoomTo(state.pinchZoom * (pinchDistance(state) / state.pinchDistance), focal, true);
       }
       return;
     }
@@ -2250,11 +2187,25 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
     const startDx = event.clientX - state.startX;
     const startDy = event.clientY - state.startY;
     if (!state.moved && Math.hypot(startDx, startDy) > (touch ? 6 : 3)) {
-      // 纵向手势交给页面，只有确认开始旋转时才中断切面缓动。
-      if (touch && Math.abs(startDy) > Math.abs(startDx)) return;
+      // 3D 或未放大 2D 时，纵向手势交给页面滚动；放大后的 2D 支持自由拖拽平移。
+      if (touch && (state.mode === '3d' || state.zoom <= 1.02) && Math.abs(startDy) > Math.abs(startDx)) return;
       state.moved = true;
       state.hoverKey = null;
       setHover(null);
+    }
+    if (state.moved && state.mode === '2d' && state.zoom > 1.02) {
+      const dx = event.clientX - state.lastX;
+      const dy = event.clientY - state.lastY;
+      const clamped = clamp2DPan(state, state.targetPanX + dx, state.targetPanY + dy, state.targetZoom);
+      state.panX = clamped.x;
+      state.panY = clamped.y;
+      state.targetPanX = clamped.x;
+      state.targetPanY = clamped.y;
+      state.lastX = event.clientX;
+      state.lastY = event.clientY;
+      state.lastMoveAt = event.timeStamp;
+      scheduleDraw();
+      return;
     }
     if (state.moved && state.mode === '3d') {
       beginOrbit();
@@ -2322,8 +2273,7 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
     }
 
     if (event.pointerType === 'touch' && Math.hypot(event.clientX - state.startX, event.clientY - state.startY) > 6) return;
-    const hit = pointAt(position.x, position.y, event.pointerType === 'touch');
-    selectPoint(hit?.key === state.selectedKey ? null : hit);
+    selectPoint(getKillLineHit(state.hits, position.x, position.y, state.selectedKey, 'select', event.pointerType === 'touch'));
   };
 
   const handlePointerCancel = (event: ReactPointerEvent<HTMLCanvasElement>) => {
@@ -2353,6 +2303,7 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
   };
 
   const handleKeyDown = (event: ReactKeyboardEvent<HTMLCanvasElement>) => {
+    if (event.metaKey || event.ctrlKey) return;
     const state = stateRef.current;
     if (event.key === 'Escape') {
       selectPoint(null);
@@ -2372,11 +2323,9 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
       selectPoint(ordered[index]);
       return;
     }
-    if (state.mode !== '3d') return;
-
     if (event.key === '+' || event.key === '=' || event.key === '-' || event.key === '_') {
       event.preventDefault();
-      zoomBy(event.key === '+' || event.key === '=' ? 1.12 : 1 / 1.12);
+      zoomTo(state.targetZoom * (event.key === '+' || event.key === '=' ? 1.2 : 1 / 1.2));
       return;
     }
     if (event.key === '0' || event.key === 'Home') {
@@ -2384,6 +2333,7 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
       resetView();
       return;
     }
+    if (state.mode !== '3d') return;
     if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
 
     event.preventDefault();
@@ -2397,6 +2347,14 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
   };
 
   const resetView = () => {
+    const state = stateRef.current;
+    state.targetPanX = 0;
+    state.targetPanY = 0;
+    if (state.mode === '2d') {
+      state.targetZoom = 1;
+      scheduleDraw();
+      return;
+    }
     onOrbit?.();
     animateCamera('free');
   };
@@ -2415,8 +2373,8 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
       ? '3D model chart. Axes: cost per task, composite index, reasoning effort. Arrow keys orbit, plus and minus zoom, Home resets, Page Up and Page Down select a point, Escape clears selection.'
       : '三维模型图。坐标为每任务成本、综合指数和推理档位。方向键旋转，加减键缩放，Home 复位，Page Up 和 Page Down 选点，Esc 清除选择。'
     : english
-      ? '2D model scatter plot. Horizontal axis: cost per task. Vertical axis: composite index. Page Up and Page Down select a point, Escape clears selection.'
-      : '二维模型散点图。横轴为每任务成本，纵轴为综合指数。Page Up 和 Page Down 选点，Esc 清除选择。';
+      ? '2D model scatter plot. Horizontal axis: cost per task. Vertical axis: composite index. Plus and minus zoom, Home resets. Page Up and Page Down select a point, Escape clears selection.'
+      : '二维模型散点图。横轴为每任务成本，纵轴为综合指数。加减键缩放，Home 复位。Page Up 和 Page Down 选点，Esc 清除选择。';
 
   return (
     <div ref={hostRef} className={styles.field} data-killline-field>
@@ -2428,19 +2386,25 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
         aria-hidden={canvasUnavailable || undefined}
         role="img"
         aria-label={chartLabel}
-        aria-keyshortcuts={is3D ? 'ArrowLeft ArrowRight ArrowUp ArrowDown Home PageUp PageDown Escape' : 'PageUp PageDown Escape'}
+        aria-keyshortcuts={is3D ? 'ArrowLeft ArrowRight ArrowUp ArrowDown + - 0 Home PageUp PageDown Escape' : '+ - 0 Home PageUp PageDown Escape'}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerCancel}
         onPointerLeave={handlePointerLeave}
-        onDoubleClick={is3D ? resetView : undefined}
+        onDoubleClick={event => {
+          const rect = event.currentTarget.getBoundingClientRect();
+          const state = stateRef.current;
+          const hit = getKillLineHit(state.hits, event.clientX - rect.left, event.clientY - rect.top, state.selectedKey, 'hover');
+          if (hit && state.hits.some(other => other.key !== hit.key && other.x === hit.x && other.y === hit.y)) return;
+          resetView();
+        }}
         onKeyDown={handleKeyDown}
       />
       <div className={styles.srOnly} role="status">
         {visiblePoint(selected) && selected ? (
           <>
-            {selected.model.name} · {english ? 'Index' : '综合指数'} {selected.point.score} · {english ? 'Cost per task' : '每任务成本'} {formatKillLineCost(selected.point.cost)} · {english ? 'Chart effort slot' : '图中档位'} {effortLabel(selected.point.effort)}
+            {selected.model.name} · {english ? 'Index' : '综合指数'} {selected.point.score} · {english ? 'Cost per task' : '每任务成本'} {formatKillLineCost(selected.point.cost, english)} · {english ? 'Chart effort slot' : '图中档位'} {effortLabel(selected.point.effort)}
           </>
         ) : null}
       </div>
@@ -2454,7 +2418,7 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
           <div className={styles.tipMeta}>{active.model.family} · {active.model.release}</div>
           <div className={styles.tipGrid}>
             <span style={{ color: AXIS_COLOR.y }}>{english ? 'Index' : '综合指数'}</span><b>{active.point.score}</b>
-            <span style={{ color: AXIS_COLOR.x }}>{english ? 'Cost / task' : '每任务成本'}</span><b>{formatKillLineCost(active.point.cost)}</b>
+            <span style={{ color: AXIS_COLOR.x }}>{english ? 'Cost / task' : '每任务成本'}</span><b>{formatKillLineCost(active.point.cost, english)}</b>
             <span style={{ color: AXIS_COLOR.z }}>{english ? 'Chart effort slot' : '图中档位'}</span><b>{effortLabel(active.point.effort)}</b>
             {activeBody ? (
               <>
@@ -2471,14 +2435,21 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
           {is3D ? (
             <>
               <span className={styles.desktopHint}>
-                {english ? 'Drag to orbit · Alt + wheel to zoom · Click a point for details' : '拖拽旋转 · Alt + 滚轮缩放 · 点击数据点看详情'}
+                {english ? 'Drag to orbit · Scroll to zoom · Double-click to reset' : '拖动旋转 · 滚轮缩放 · 双击复位'}
               </span>
               <span className={styles.touchHint}>
                 {english ? 'Swipe sideways to orbit · Pinch to zoom · Tap a point' : '横向拖动旋转 · 双指缩放 · 轻点数据点'}
               </span>
             </>
           ) : (
-            english ? 'Select a point for details' : '选择散点查看详情'
+            <>
+              <span className={styles.desktopHint}>
+                {english ? 'Scroll to zoom · Drag to pan · Double-click to reset' : '滚轮缩放 · 放大后拖动平移 · 双击复位'}
+              </span>
+              <span className={styles.touchHint}>
+                {english ? 'Pinch to zoom · Drag when zoomed · Tap a point' : '双指缩放 · 放大后可拖动 · 轻点数据点'}
+              </span>
+            </>
           )}
         </div>
       )}
