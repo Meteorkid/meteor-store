@@ -618,6 +618,8 @@ bucket 完全隔离。服务层在
 
 #### 后台检查与同步产品更新
 
+- SelectWrite 沿用产品 ID `selection-translator`。改名时同步产品目录、首页文案及行星入口，并把素材纳入版本控制。
+
 - `/admin/product-updates` 使用两步流程：先检查并保存一小时有效的快照，再点击“一键同步”。不启用定时同步，也不恢复已暂停的每日巡检。
 - 固定来源与平台位于 `src/lib/product-updates/discovery.ts`。仅处理已登记的 XIsland/XNook macOS DMG、Statux macOS 两种独立包、omnicrawl-core PyPI、DuoCast macOS arm64 ZIP；npm/Web/Docker/helper Beta/Windows 预览不混入。ZIP会在内存中校验中央目录、单一应用边界和带`__TEXT`段/完整load commands的arm64 Mach-O，拒绝加密、ZIP64、Unicode Path Extra、符号链接、路径穿越与超限解压。相同版本不同 SHA 一律阻止覆盖。
 - 产品价格、`gated` 和下载 `id` 仍来自 `products.ts`。版本、SHA、私有对象 key 由 `data/product-updates/catalog.json` 严格白名单覆盖；产品页与下载 API 共用 `catalog.ts` 实时读取，无需重建。不要另加静态下载读取路径。

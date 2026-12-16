@@ -255,7 +255,7 @@ const ORBIT_PRODUCT_NAMES: Record<string, string> = {
   duocast: 'DuoCast',
   maclike: 'MacLike',
   'skeleton-anatomy': 'Skeleton Anatomy',
-  'selection-translator': 'SelectionTranslator',
+  'selection-translator': 'SelectWrite',
   'chakra-visualizer': 'Chakra Visualizer',
   'webgl-fluid-sim': 'Floatlight',
 };
