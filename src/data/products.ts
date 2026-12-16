@@ -1123,9 +1123,9 @@ export const products: Product[] = [
         id: 'windows-x64',
         label: { zh: 'Windows x64 便携版', en: 'Windows x64 portable' },
         icon: 'zip',
-        url: 'https://github.com/Meteorkid/duocast/releases/download/v0.1.4-windows/DuoCast-v0.1.4-win-x64-portable.zip',
-        version: '0.1.4',
-        sha256: '3c7acae4c732b89349ff4b3b8a6ca524cf299fc11bed55acb81184ac510829d1',
+        url: 'https://github.com/Meteorkid/duocast/releases/download/v0.1.18-windows/DuoCast-v0.1.18-win-x64-portable.zip',
+        version: '0.1.18',
+        sha256: 'e2adcb1ec1e31b102251f2a8670c23ddc2173409d90236e12e24b455ccc611d9',
         note: {
           zh: 'Windows 10/11 x64，解压后运行 DuoCast.exe。内置 .NET 运行时，未签名。',
           en: 'Windows 10/11 x64. Extract and run DuoCast.exe. Bundles the .NET runtime and is unsigned.',

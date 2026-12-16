@@ -1,6 +1,14 @@
 {
  "xisland": [
   {
+   "tag": "v2.4.2",
+   "name": "X Island v2.4.2 — 深浅主题外观与摘要卡片视觉优化",
+   "published": "2026-12-15",
+   "url": "https://github.com/Meteorkid/XIsland/releases/tag/v2.4.2",
+   "prerelease": false,
+   "summary": "深浅主题的摘要卡片调整了底色、边框与阴影，移除了回顾区域的蓝色光晕。"
+  },
+  {
    "tag": "v2.0.18",
    "name": "X Island v2.0.18 — 审批任务图 MCP 与自动接入",
    "published": "2026-11-06",
@@ -322,6 +330,14 @@
   }
  ],
  "xnook": [
+  {
+   "tag": "v1.6.2",
+   "name": "XNook macOS 1.6.2",
+   "published": "2026-12-08",
+   "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.6.2",
+   "prerelease": false,
+   "summary": "需要重新绑定设备时，桌面会保留激活入口并自动聚焦输入框。激活成功后恢复小岛显示，网络短暂中断时继续在后台重试。"
+  },
   {
    "tag": "v1.3.30",
    "name": "X Nook v1.3.30 — 日历连续跨月滚动",
