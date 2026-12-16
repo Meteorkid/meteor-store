@@ -113,6 +113,7 @@
 ### 材质与颜色
 
 - **斩杀线的性价比前沿**：二维和三维共用同一计算。同价先按指数降序，再剔除被支配点；双门槛和任务成本单位从数据口径入口说明。
+- 斩杀线只精简可见标签，保留全部模型点。成本为 0 代表未公布，排除在前沿之外。
 - **全站主题均为暗色，不跟随系统深浅色。** 可选经典紫夜、星云星海、黑洞视界和行星轨道；主题标识由
   `src/lib/appearance.ts` 统一维护，账号外观接口和首屏使用同一名单。不要加 `@media (prefers-color-scheme: light)`、
   也不要加 `dark:` 变体——整套设计（玻璃、光晕、流星、粒子、`text-white/60` 的对比度基线）
@@ -617,6 +618,8 @@ bucket 完全隔离。服务层在
   那里渲染的是应用本体，藏在客户端等于没藏
 
 #### 后台检查与同步产品更新
+
+- SelectWrite 沿用产品 ID `selection-translator`。改名时同步产品目录、首页文案及行星入口，并把素材纳入版本控制。
 
 - `/admin/product-updates` 使用两步流程：先检查并保存一小时有效的快照，再点击“一键同步”。不启用定时同步，也不恢复已暂停的每日巡检。
 - 固定来源与平台位于 `src/lib/product-updates/discovery.ts`。仅处理已登记的 XIsland/XNook macOS DMG、Statux macOS 两种独立包、omnicrawl-core PyPI、DuoCast macOS arm64 ZIP；npm/Web/Docker/helper Beta/Windows 预览不混入。ZIP会在内存中校验中央目录、单一应用边界和带`__TEXT`段/完整load commands的arm64 Mach-O，拒绝加密、ZIP64、Unicode Path Extra、符号链接、路径穿越与超限解压。相同版本不同 SHA 一律阻止覆盖。

@@ -23,9 +23,9 @@ describe('DuoCast 产品目录', () => {
     expect(duocast.platforms).toEqual(['macOS 14.2+', 'Apple Silicon', 'Windows']);
     expect(duocast.downloads).toHaveLength(2);
     expect(duocast.downloads?.find(download => download.id === 'windows-x64')).toMatchObject({
-      version: '0.1.4',
-      url: 'https://github.com/Meteorkid/duocast/releases/download/v0.1.4-windows/DuoCast-v0.1.4-win-x64-portable.zip',
-      sha256: '3c7acae4c732b89349ff4b3b8a6ca524cf299fc11bed55acb81184ac510829d1',
+      version: '0.1.18',
+      url: 'https://github.com/Meteorkid/duocast/releases/download/v0.1.18-windows/DuoCast-v0.1.18-win-x64-portable.zip',
+      sha256: 'e2adcb1ec1e31b102251f2a8670c23ddc2173409d90236e12e24b455ccc611d9',
     });
     expect(duocast.downloads![0]).toMatchObject({
       id: 'macos-arm64',

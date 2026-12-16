@@ -54,9 +54,7 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background:
-    radial-gradient(120% 78% at 6% 2%, rgb(4 7 8 / .94) 0%, rgb(4 7 8 / .62) 34%, transparent 62%),
-    linear-gradient(180deg, rgb(4 7 8 / .35) 0%, transparent 26%);
+  background: linear-gradient(180deg, rgb(4 7 8 / .15), transparent 22%);
 }
 .srOnly {
   position: absolute;
@@ -112,7 +110,7 @@
   padding: 0;
   border: 1px solid rgb(237 242 236 / .12);
   background: transparent;
-  color: rgb(237 242 236 / .4);
+  color: rgb(237 242 236 / .66);
   cursor: pointer;
   transition: border-color 150ms ease, color 150ms ease;
 }
@@ -152,7 +150,7 @@
   background: var(--site-accent);
   color: #071006;
   font-family: var(--font-mono);
-  font-size: 7px;
+  font-size: 10px;
   letter-spacing: .02em;
   line-height: 1.4;
 }
@@ -161,15 +159,6 @@
 @keyframes dockDotIn {
   from { opacity: 0; transform: translateY(6px) scale(.86); }
   to { opacity: 1; transform: none; }
-}
-.dockTag {
-  flex: none;
-  color: var(--site-accent);
-  font-family: var(--font-mono);
-  font-size: 8px;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  white-space: nowrap;
 }
 .dockCount {
   flex: none;
@@ -290,14 +279,6 @@
   text-underline-offset: .2em;
   cursor: pointer;
 }
-.familyLabel {
-  flex: none;
-  color: rgb(237 242 236 / .42);
-  font-family: var(--font-mono);
-  font-size: 8px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
 .familyScroll {
   display: flex;
   flex: 1 1 auto;
@@ -318,9 +299,9 @@
   padding: 0 7px;
   border: 1px solid rgb(237 242 236 / .13);
   background: rgb(255 255 255 / .02);
-  color: rgb(237 242 236 / .48);
+  color: rgb(237 242 236 / .72);
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: .03em;
   line-height: 1;
   white-space: nowrap;
@@ -335,7 +316,7 @@
   border-radius: 50%;
 }
 .familyChip b {
-  color: rgb(237 242 236 / .3);
+  color: rgb(237 242 236 / .64);
   font-size: 9px;
   font-weight: 400;
 }
@@ -359,9 +340,9 @@
   padding: 0 7px;
   border: 0;
   background: transparent;
-  color: rgb(237 242 236 / .42);
+  color: rgb(237 242 236 / .7);
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: .04em;
   cursor: pointer;
 }
@@ -384,7 +365,7 @@
   padding: 0 8px;
   border: 0;
   background: transparent;
-  color: rgb(237 242 236 / .42);
+  color: rgb(237 242 236 / .7);
   font-family: var(--font-mono);
   font-size: 9px;
   letter-spacing: .04em;
@@ -397,9 +378,9 @@
 .viewSwitch button:focus-visible { outline: 1px solid var(--site-accent); outline-offset: 2px; }
 .facePicker { display: none; }
 .facePicker span {
-  color: rgb(237 242 236 / .42);
+  color: rgb(237 242 236 / .7);
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: .08em;
 }
 .facePicker select {
@@ -422,7 +403,7 @@
   background: rgb(255 90 82 / .06);
   color: rgb(255 173 160 / .76);
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: .04em;
   white-space: nowrap;
   cursor: pointer;
@@ -439,7 +420,7 @@
   background: rgb(198 255 94 / .05);
   color: rgb(218 245 176 / .72);
   font-family: var(--font-mono);
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: .04em;
   white-space: nowrap;
   cursor: pointer;
@@ -450,9 +431,6 @@
 .bodyToggle:focus-visible { outline: 1px solid var(--site-accent); outline-offset: 2px; }
 @media (max-width: 1180px) {
   .hero { min-height: max(660px, calc(100svh - 64px)); }
-}
-@media (max-width: 1020px) {
-  .dockTag, .familyLabel { display: none; }
 }
 @media (max-width: 900px) {
   .hero {
@@ -516,7 +494,67 @@
   .dockCount { font-size: 10px; }
   .methodToggle, .pending { padding-inline: 6px; }
 }
+@media (max-width: 360px) {
+  .dock { gap: 4px; padding-inline: 5px; }
+  .dockCount span { display: none; }
+  .facePicker select { max-width: 62px; }
+  .dock .planeToggle, .dock .bodyToggle { font-size: 10px; padding-inline: 2px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .dockDot { animation: none; }
   .dock button { transition: none; }
+}
+
+/* 手机单选时使用原生下拉，多选保留可横向滚动的家族按钮。 */
+.familySelectWrap { display: none; }
+.familySelect {
+  min-width: 0;
+  width: 100%;
+  height: 24px;
+  padding: 0 4px;
+  border: 1px solid rgb(237 242 236 / .14);
+  border-radius: 2px;
+  background: rgb(9 13 14 / .9);
+  color: rgb(237 242 236 / .72);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.lineage {
+  margin: 7px 0 2px;
+  padding-top: 7px;
+  border-top: 1px dashed rgb(237 242 236 / .12);
+}
+.lineage > span {
+  display: block;
+  margin-bottom: 4px;
+  color: rgb(237 242 236 / .68);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .12em;
+}
+.lineage ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.lineage li {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+.lineage li b { flex: 1; color: #eaf7ff; font-size: 11px; font-weight: 600; }
+.lineage li em { flex: none; color: rgb(237 242 236 / .68); font-style: normal; }
+.lineage li i { margin-inline-start: auto; color: #c6ff5e; font-style: normal; }
+.lineage li[data-status="pending"] i { color: #ffc857; }
+.lineage li[data-status="legacy"] i { color: rgb(237 242 236 / .66); }
+.lineage li[data-status="na"] b { color: rgb(237 242 236 / .7); font-weight: 500; }
+.lineage li[data-status="na"] i { color: #ff8a83; }
+
+@media (max-width: 560px) {
+  .familyControls[data-selection="single"] .familyScroll { display: none; }
+  .familyControls[data-selection="single"] .familySelectWrap {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .familySelect { height: 44px; font-size: 13px; }
 }

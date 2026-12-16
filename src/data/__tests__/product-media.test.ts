@@ -17,6 +17,16 @@ const publicPath = (url: string) => resolve(process.cwd(), 'public', url.replace
 
 const withMedia = products.filter((product) => product.media);
 
+it('SelectWrite 使用当前品牌，并保留既有下载入口', () => {
+  const product = products.find(item => item.id === 'selection-translator');
+  expect(product?.name).toEqual({ zh: 'SelectWrite', en: 'SelectWrite' });
+  expect(product?.github).toBe('https://github.com/Meteorkid/SelectWrite');
+  expect(product?.downloads?.[0]).toMatchObject({
+    id: 'macos-arm64',
+    url: expect.stringMatching(/^https:\/\/github\.com\/Meteorkid\/SelectWrite\/releases\/download\/v[\d.]+\/SelectWrite-[\d.]+\.zip$/),
+  });
+});
+
 describe('产品页媒体', () => {
   it('每款产品有独立的方形 WebP 图标', async () => {
     for (const product of products) {

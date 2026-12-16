@@ -26,7 +26,15 @@
 
 .canvas[data-mode="2d"] {
   cursor: default;
-  touch-action: pan-y pinch-zoom;
+}
+
+.canvas[data-mode="2d"][data-zoomed="true"] {
+  cursor: grab;
+  touch-action: none;
+}
+
+.canvas[data-mode="2d"][data-zoomed="true"].grabbing {
+  cursor: grabbing;
 }
 
 .hint {

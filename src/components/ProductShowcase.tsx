@@ -9,11 +9,10 @@ import type { Locale } from '@/i18n/routing';
 
 /**
  * 首页产品区 —— 按站主 2026-12 的意见重组：
- * 核心产品 XNook / XIsland / SelectionTranslator / DuoCast，
+ * 核心产品 XNook / XIsland / SelectWrite / DuoCast，
  * 加上好玩的 Skeleton Anatomy / Chakra Visualizer / Floatlight。
  * 其余产品在 /products 完整列出，首页不再按工具线叙事堆叠。
- * 注：站主口述的「SelectWrite」在仓库中不存在，最接近的是
- * SelectionTranslator（划词翻译），先按它展示，待站主确认。
+ * SelectWrite 沿用 selection-translator 的稳定产品 id，避免订单、权益与下载入口失效。
  */
 const CORE_PRODUCT_IDS = ['xnook', 'xisland', 'selection-translator', 'duocast'] as const;
 const FUN_PRODUCT_IDS = ['skeleton-anatomy', 'chakra-visualizer', 'webgl-fluid-sim'] as const;
