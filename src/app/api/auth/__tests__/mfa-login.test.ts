@@ -28,7 +28,7 @@ describe('MFA登录后的管理员显示状态', () => {
     mocks.user.totpEnabled = enabled;
     const response = await POST(request());
     expect(response.status).toBe(200);
-    expect((await response.json()).user).toMatchObject({ id: 'U1', emailVerified: true, isAdmin: true });
+    expect((await response.json()).user).toMatchObject({ id: 'U1', emailVerified: true, isAdmin: true, canAccessTv: true });
     expect(mocks.createSession.mock.calls[0][0]).not.toHaveProperty('isAdmin');
   });
   it('普通用户登录成功也不会得到管理员标记', async () => {

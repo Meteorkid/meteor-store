@@ -13,10 +13,20 @@ afterEach(() => {
 });
 
 describe('Meteor TV access', () => {
-  it('denies administrators outside the designated TV account', () => {
+  it('allows verified administrators alongside the designated TV account', () => {
     vi.stubEnv('ADMIN_EMAILS', 'admin@example.com');
     vi.stubEnv('TV_EMAILS', 'tv@example.com');
-    expect(canAccessTv({ email: 'admin@example.com', emailVerified: true })).toBe(false);
+    expect(canAccessTv({ email: 'admin@example.com', emailVerified: true })).toBe(true);
+  });
+
+  it('checks the current administrator list and rejects unverified or removed administrators', () => {
+    vi.stubEnv('TV_EMAILS', 'tv@example.com');
+    vi.stubEnv('ADMIN_EMAILS', ' Admin@Example.com ');
+    const admin = { email: 'admin@example.com', emailVerified: true, hasTvMembership: false };
+    expect(canAccessTv(admin)).toBe(true);
+    expect(canAccessTv({ ...admin, emailVerified: false })).toBe(false);
+    vi.stubEnv('ADMIN_EMAILS', '');
+    expect(canAccessTv({ ...admin, hasTvMembership: true })).toBe(false);
   });
 
   it('allows the dedicated TV account without making it an admin', () => {
@@ -41,12 +51,12 @@ describe('Meteor TV access', () => {
     expect(canAccessTv(null)).toBe(false);
   });
 
-  it('denies everyone when TV_EMAILS is empty', () => {
+  it('keeps verified administrator access when TV_EMAILS is empty', () => {
     vi.stubEnv('ADMIN_EMAILS', 'admin@example.com');
     vi.stubEnv('TV_EMAILS', ' , ');
     expect(getTvEmails()).toEqual([]);
     expect(canAccessTv({ email: 'tv@example.com', emailVerified: true })).toBe(false);
-    expect(canAccessTv({ email: 'admin@example.com', emailVerified: true })).toBe(false);
+    expect(canAccessTv({ email: 'admin@example.com', emailVerified: true })).toBe(true);
   });
 
   it('会员资格不能替代指定电视账号', () => {

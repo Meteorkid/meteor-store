@@ -52,6 +52,12 @@ describe('当前账号 API', () => {
     expect(mocks.isAdminSession).toHaveBeenCalledWith(session);
   });
 
+  it('管理员刷新账号信息时保留影院入口', async () => {
+    mocks.isAdminSession.mockReturnValue(true);
+    const response = await GET();
+    expect((await response.json()).user).toMatchObject({ isAdmin: true, canAccessTv: true });
+  });
+
   it('非专用账号即使获赠会员也不能获得影院入口', async () => {
     mocks.getSession.mockResolvedValue({ ...session, hasTvMembership: true });
     const response = await GET();
