@@ -3,11 +3,12 @@ import { and, eq, inArray, isNull, or, sql } from 'drizzle-orm';
 import { db } from '@/lib/db';
 import { inviteCodes, inviteRedemptions, licenseKeys, orders, softwareLicenseCodes, softwareLicenseDevices, softwareLicenseTrials } from '@/lib/db/schema';
 import { PASS_PRODUCT_ID, findPassPlan } from '@/data/pass';
+import { MAC_DESKTOP_BUNDLE_PRODUCT_IDS, MAC_DESKTOP_BUNDLE_ID, findMacDesktopBundlePlan } from '@/data/mac-desktop-bundle';
 import { activeGiftRecipientConstraint } from '@/lib/order-ownership';
 import { isSoftwareLicensingEnabled } from './config';
 import { getSoftwareSigningKey, OFFLINE_LEASE_SECONDS, signSoftwareLease, TRIAL_SECONDS } from './lease';
 import { calculateSoftwareCoverage, requireActiveCoverage, softwareProductName } from './policy';
-import { SOFTWARE_PRODUCT_IDS, SoftwareLicenseError, type SoftwareLicenseCodeView, type SoftwareLicenseDeviceView, type SoftwareLicenseKind, type SoftwareLeaseResponse, type SoftwareProductId } from './types';
+import { PAID_SOFTWARE_PRODUCT_IDS, SOFTWARE_PRODUCT_IDS, SoftwareLicenseError, type SoftwareLicenseCodeView, type SoftwareLicenseDeviceView, type SoftwareLicenseKind, type SoftwareLeaseResponse, type SoftwareProductId } from './types';
 
 type QueryDb = Pick<typeof db, 'select' | 'insert' | 'update' | 'delete' | 'execute'>;
 const canonicalEmail = (email: string) => email.trim().toLowerCase();
@@ -24,8 +25,19 @@ async function lock(q: QueryDb, value: string) {
 }
 
 function coveredProducts(productId: string): SoftwareProductId[] {
-  return productId === PASS_PRODUCT_ID ? [...SOFTWARE_PRODUCT_IDS]
-    : SOFTWARE_PRODUCT_IDS.filter((id) => id === productId);
+  // Pass 只覆盖 XIsland 付费工具线当前两款，不能因统一底座扩到 15 款就误发实验室产品。
+  if (productId === PASS_PRODUCT_ID) return [...PAID_SOFTWARE_PRODUCT_IDS];
+  if (productId === MAC_DESKTOP_BUNDLE_ID) return [...MAC_DESKTOP_BUNDLE_PRODUCT_IDS];
+  return SOFTWARE_PRODUCT_IDS.filter((id) => id === productId);
+}
+
+function orderKind(order: typeof orders.$inferSelect): SoftwareLicenseKind | undefined {
+  if (order.productId === PASS_PRODUCT_ID) return findPassPlan(order.billingPeriod)?.id;
+  if (order.productId === MAC_DESKTOP_BUNDLE_ID) return findMacDesktopBundlePlan(order.billingPeriod)?.id;
+  // 旗舰单品与历史单品按买断承接；其它产品的新付费档按 billingPeriod 发限期码。
+  if ((PAID_SOFTWARE_PRODUCT_IDS as readonly string[]).includes(order.productId)) return 'lifetime';
+  return order.amountCny > 0 && ['monthly','annual','lifetime'].includes(order.billingPeriod)
+    ? order.billingPeriod as SoftwareLicenseKind : 'lifetime';
 }
 
 async function rowsForOwner(q: QueryDb, email: string, productId?: SoftwareProductId) {
@@ -93,7 +105,7 @@ async function issueOrderCodes(orderId: string): Promise<{ owner: string; source
     const [order] = await tx.select().from(orders).where(and(eq(orders.id, orderId), activeGiftRecipientConstraint())).limit(1);
     if (!order || order.status !== 'paid' || coveredProducts(order.productId).length === 0) return;
     // 旧单品一直按买断承接，不能把历史 billing_period=monthly 误解为限期。
-    const kind = order.productId === PASS_PRODUCT_ID ? findPassPlan(order.billingPeriod)?.id : 'lifetime';
+    const kind = orderKind(order);
     if (!kind) throw new SoftwareLicenseError('invalid_source', '订单套餐无法识别，请联系支持', 409);
     const grantedAt = order.paidAt ?? (order.deliveryStatus === 'not_required' ? order.createdAt : null);
     if (!grantedAt) throw new SoftwareLicenseError('invalid_source', '订单付款时间缺失，请联系支持', 409);
@@ -119,7 +131,8 @@ async function issueInviteCodes(licenseKey: string): Promise<{ owner: string; so
       .from(licenseKeys).innerJoin(inviteRedemptions, eq(inviteRedemptions.licenseKey, licenseKeys.key))
       .innerJoin(inviteCodes, eq(inviteCodes.id, inviteRedemptions.inviteCodeId)).where(eq(licenseKeys.key, licenseKey)).limit(1);
     if (!row || row.parent.status !== 'active' || coveredProducts(row.parent.productId).length === 0) return;
-    const kind = row.parent.productId === PASS_PRODUCT_ID ? findPassPlan(row.invite.planId)?.id : 'lifetime';
+    const kind = row.parent.productId === PASS_PRODUCT_ID ? findPassPlan(row.invite.planId)?.id
+      : row.parent.productId === MAC_DESKTOP_BUNDLE_ID ? findMacDesktopBundlePlan(row.invite.planId)?.id : 'lifetime';
     if (!kind) throw new SoftwareLicenseError('invalid_source', '赠送套餐无法识别，请联系支持', 409);
     await issueChildren(tx, row.parent, 'invite', kind, row.redeemedAt);
     owner = row.parent.email; sourceId = row.parent.id;
@@ -130,7 +143,7 @@ async function issueInviteCodes(licenseKey: string): Promise<{ owner: string; so
 async function hydrateOwnerSources(email: string) {
   const paidOrders = await db.select({ id: orders.id }).from(orders).where(and(
     sql`lower(${orders.email}) = ${canonicalEmail(email)}`, eq(orders.status, 'paid'),
-    inArray(orders.productId, [...SOFTWARE_PRODUCT_IDS, PASS_PRODUCT_ID]),
+    inArray(orders.productId, [...SOFTWARE_PRODUCT_IDS, PASS_PRODUCT_ID, MAC_DESKTOP_BUNDLE_ID]),
     activeGiftRecipientConstraint(),
   ));
   for (const order of paidOrders) {
@@ -201,7 +214,7 @@ export async function grantSoftwareLicenses(input: {
       sourceId = parent.id; return;
     }
     const timestamp = nowISO();
-    [parent] = await tx.insert(licenseKeys).values({ id: randomUUID(), orderId, productId: input.productIds.length === 1 ? input.productIds[0] : PASS_PRODUCT_ID,
+    [parent] = await tx.insert(licenseKeys).values({ id: randomUUID(), orderId, productId: input.productIds.length === 1 ? input.productIds[0] : [...input.productIds].sort().join(',') === [...MAC_DESKTOP_BUNDLE_PRODUCT_IDS].sort().join(',') ? MAC_DESKTOP_BUNDLE_ID : 'software-license-grant',
       planName: input.kind, email, key: `MC-${randomBytes(12).toString('hex').toUpperCase()}`, status: 'active', createdAt: timestamp }).returning();
     await issueChildren(tx, parent, 'gift', input.kind, timestamp, [...new Set(input.productIds)]);
     sourceId = parent.id;

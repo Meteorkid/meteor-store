@@ -4,6 +4,7 @@
  */
 import { products, type Product } from '@/data/products';
 import { PASS_NAME, PASS_PRODUCT_ID } from '@/data/pass';
+import { MAC_DESKTOP_BUNDLE_ID, MAC_DESKTOP_BUNDLE_NAME } from '@/data/mac-desktop-bundle';
 import type { LocalizedText } from '@/data/blog-sections';
 
 /**
@@ -29,5 +30,6 @@ export interface Purchasable {
  */
 export function findPurchasable(id: string): Purchasable | undefined {
   if (id === PASS_PRODUCT_ID) return { id: PASS_PRODUCT_ID, name: PASS_NAME };
+  if (id === MAC_DESKTOP_BUNDLE_ID) return { id: MAC_DESKTOP_BUNDLE_ID, name: MAC_DESKTOP_BUNDLE_NAME };
   return findProduct(id);
 }

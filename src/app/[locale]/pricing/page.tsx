@@ -34,6 +34,8 @@ export async function generateMetadata({
  * 不新增第二套定价数据。关闭定价（SHOW_PRICING=false）时整页 404，与首页
  * 不渲染定价区块的行为保持一致。
  */
+export const dynamic = 'force-dynamic';
+
 export default async function PricingPage({
   params,
 }: {
@@ -57,7 +59,7 @@ export default async function PricingPage({
         <div className="mx-auto w-full max-w-7xl px-4 py-8 md:py-10">
           <PricingSection
             productCount={productLineIds.length}
-            freeLicenseOffers={currentFreeLicenseOffers(locale === 'en' ? 'en' : 'zh')}
+            freeLicenseOffers={await currentFreeLicenseOffers(locale === 'en' ? 'en' : 'zh')}
             cosmic
             showHeader={false}
           />

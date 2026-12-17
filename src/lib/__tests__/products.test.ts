@@ -64,7 +64,7 @@ describe('产品公开下载源', () => {
 
     /**
      * 付费产品在源码里保持 `gated: true`，线上由 `catalog.withDownloads()` 在
-     * `SOFTWARE_LICENSE_ENABLED=true` 时放开成「免费下载 + 14 天试用」。
+     * `SOFTWARE_LICENSE_ENABLED=true` 时放开成「免费下载 + 7 天试用」。
      *
      * 两者不能同时写死：源码默认放开，开关一关就等于白送完整版；
      * 源码默认门控，开关一开用户才能先试用再决定买不买。

@@ -4,6 +4,8 @@ import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { SHOW_PRICING } from '@/lib/constants';
 import { hasLimitedFreeLicense } from '@/lib/software-licenses/offers';
+import { isSoftwareLicensingEnabled } from '@/lib/software-licenses/config';
+import { PAID_SOFTWARE_PRODUCT_IDS } from '@/lib/software-licenses/types';
 import DownloadCard from './DownloadCard';
 import { latestSnapshotRelease } from '@/data/product-changelog';
 
@@ -65,10 +67,12 @@ const iconMap: Record<string, { svg: ReactNode; color: string }> = {
 export default async function DownloadSection({
   product,
   licenseClaimed = false,
+  siteFreeEnabled = false,
 }: {
   product: LocalizedProduct;
   /** 当前账号是否已领过这款软件的永久激活码；由产品页查库后传入，组件本身不碰会话。 */
   licenseClaimed?: boolean;
+  siteFreeEnabled?: boolean;
 }) {
   // 过滤掉 GitHub 图标项（商业策略调整后不再对外暴露 GitHub 源码链接）
   const downloads = product.downloads?.filter((d) => d.icon !== 'github') ?? [];
@@ -77,10 +81,12 @@ export default async function DownloadSection({
   const t = await getTranslations('ProductDetailPage');
   /**
    * 「下载即用、永久使用要激活码」的桌面软件才提示领码。
-   * 线上 SOFTWARE_LICENSE_ENABLED=true 时 DMG 才放开成免费下载 + 14 天试用，
+   * 线上 SOFTWARE_LICENSE_ENABLED=true 时 DMG 才放开成免费下载 + 7 天试用，
    * 开关关掉就跟着沉默，免得指一个不存在的入口。
    */
-  const showLicenseHint = licenseClaimed || (SHOW_PRICING && hasLimitedFreeLicense(product));
+  const showLicenseHint = licenseClaimed || (SHOW_PRICING && isSoftwareLicensingEnabled()
+    && (hasLimitedFreeLicense(product, siteFreeEnabled)
+      || (PAID_SOFTWARE_PRODUCT_IDS as readonly string[]).includes(product.id)));
   const hintKey = downloads.every((download) => download.icon === 'pypi' || download.icon === 'npm')
     ? 'downloadHintPackage'
     : downloads.some((download) => download.gated) ? 'downloadHintGated' : 'downloadHint';
@@ -138,7 +144,7 @@ export default async function DownloadSection({
               />
               {/*
                 领取入口原本只在下方「定价方案」的免费档里，而页面顶部的主按钮直接
-                把人锚点跳到本区块——下载完就以为流程结束了，装好发现只能试用 14 天，
+                把人锚点跳到本区块——下载完就以为流程结束了，装好发现只能试用 7 天，
                 回头再找入口也找不到。这句把两条路接上，紧贴卡片、不额外占一屏。
                 已领过就改成指路账户页，否则会引发重复领取的疑问。
               */}
@@ -152,7 +158,7 @@ export default async function DownloadSection({
                           </Link>
                         ),
                       })
-                    : t.rich('licenseClaimNudge', {
+                    : t.rich(siteFreeEnabled ? 'licenseClaimNudge' : 'licenseBuyNudge', {
                         claim: chunks => (
                           <Link href={`/products/${product.id}#pricing`} className={licenseLinkClass}>
                             {chunks}

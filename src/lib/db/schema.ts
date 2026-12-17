@@ -298,7 +298,7 @@ export const orders = pgTable('orders', {
   email: text('email').notNull(),
   /** 下单时的登录用户 id。可为空（游客直接填邮箱下单）。有值时用于付费门控 / 授权查询。 */
   userId: text('user_id'),
-  amountCny: integer('amount_cny').notNull(),          // 199（元）
+  amountCny: numeric('amount_cny', { precision: 10, scale: 2, mode: 'number' }).notNull(), // 元，支持 ¥12.9
   paymentMethod: text('payment_method').notNull(),     // 'alipay' | 'wechat'
   status: text('status').default('pending').notNull(), // pending | paid | failed | refunded
   alipayTradeNo: text('alipay_trade_no'),              // 支付宝交易号
@@ -492,7 +492,7 @@ export const softwareLicenseCodes = pgTable('software_license_codes', {
 }, (t) => [
   uniqueIndex('software_codes_source_product_idx').on(t.sourceLicenseId, t.productId),
   index('software_codes_email_product_idx').on(t.email, t.productId),
-  check('software_codes_product_check', sql`${t.productId} IN ('xnook', 'xisland')`),
+  check('software_codes_product_check', sql`${t.productId} IN ('omnicrawl','ex-memory','skeleton-anatomy','ui-design-system','statux','xisland','tollow','xnook','chakra-visualizer','webgl-fluid-sim','claude-phone-control','cursor-source-analyzer','duocast','maclike','selection-translator')`),
   check('software_codes_kind_check', sql`${t.kind} IN ('monthly', 'annual', 'lifetime')`),
   check('software_codes_source_check', sql`${t.sourceType} IN ('order', 'invite', 'gift')`),
 ]);
@@ -611,6 +611,15 @@ export const feedbacks = pgTable('feedbacks', {
   resolverId: text('resolver_id'),
   resolvedAt: text('resolved_at'),
   createdAt: text('created_at').notNull(),
+});
+
+
+/** 站点级运营开关；全站限免状态以数据库为准，不靠环境变量或前端状态。 */
+export const siteSettings = pgTable('site_settings', {
+  key: text('key').primaryKey(),
+  value: jsonb('value').$type<Record<string, unknown>>().notNull(),
+  updatedBy: text('updated_by'),
+  updatedAt: text('updated_at').notNull(),
 });
 
 /**

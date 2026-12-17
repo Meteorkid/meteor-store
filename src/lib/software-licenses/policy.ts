@@ -25,6 +25,14 @@ export function requireActiveCoverage(coverage: SoftwareCoverage | null, now: Da
   return coverage;
 }
 
+const SOFTWARE_PRODUCT_NAMES: Record<SoftwareProductId, string> = {
+  omnicrawl: 'OmniCrawl', 'ex-memory': 'Ex-Memory', 'skeleton-anatomy': 'Skeleton Anatomy',
+  'ui-design-system': 'UI Design System', statux: 'Statux', xisland: 'XIsland', tollow: 'Tollow',
+  xnook: 'XNook', 'chakra-visualizer': 'Chakra Visualizer', 'webgl-fluid-sim': 'Floatlight',
+  'claude-phone-control': 'Claude Phone Control', 'cursor-source-analyzer': 'Cursor Source Analyzer',
+  duocast: 'DuoCast', maclike: 'MacLike', 'selection-translator': 'SelectWrite',
+};
+
 export function softwareProductName(productId: SoftwareProductId): string {
-  return productId === 'xnook' ? 'XNook' : 'XIsland';
+  return SOFTWARE_PRODUCT_NAMES[productId];
 }

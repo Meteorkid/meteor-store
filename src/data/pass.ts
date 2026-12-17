@@ -35,7 +35,7 @@ export interface PassPlan {
   celestialLabel: LocalizedText;
   /** 实际售价（折扣价），支付接口按这个收钱 */
   price: number;
-  /** 划线原价：促销期限跟随 free-license-offer.ts 的活动截止日期（站主 2026-12-13 确认 2026-12-31），页面须同时展示该期限。 */
+  /** 历史划线价字段保留兼容；当前定价不展示虚假原价。 */
   originalPrice?: number;
   /** 逻辑字段（'月'/'年'/'买断'），与 products.pricing.period 同一套取值，不双语化 */
   period: string;
@@ -50,8 +50,7 @@ export const passPlans: PassPlan[] = [
     id: 'monthly',
     name: { zh: '月付', en: 'Monthly' },
     celestialLabel: { zh: '月相一轮', en: 'One lunar cycle' },
-    price: 9,
-    originalPrice: 39,
+    price: 6.9,
     period: '月',
     durationMonths: 1,
     features: [
@@ -65,14 +64,13 @@ export const passPlans: PassPlan[] = [
     id: 'annual',
     name: { zh: '年付', en: 'Annual' },
     celestialLabel: { zh: '斗转一周', en: 'One turn of the Dipper' },
-    price: 19,
-    originalPrice: 99,
+    price: 23.9,
     period: '年',
     durationMonths: 12,
     popular: true,
     features: [
       { zh: '月付的全部权益', en: 'Everything in Monthly' },
-      { zh: '平均每月 ¥1.6，比月付省 82%', en: '¥1.6/month on average — 82% less than monthly' },
+      { zh: '平均每月约 ¥2.0，比连续月付省约 71%', en: 'About ¥2.0/month on average — about 71% less than paying monthly' },
       { zh: '优先邮件支持', en: 'Priority email support' },
       { zh: '一次付清，全年不再扣费', en: 'One payment, covers the whole year' },
     ],
@@ -81,8 +79,7 @@ export const passPlans: PassPlan[] = [
     id: 'lifetime',
     name: { zh: '买断', en: 'Lifetime' },
     celestialLabel: { zh: '长明不息', en: 'Everlasting light' },
-    price: 99,
-    originalPrice: 199,
+    price: 43,
     period: '买断',
     durationMonths: null,
     features: [

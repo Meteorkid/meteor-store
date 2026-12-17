@@ -2,7 +2,7 @@ import { createPrivateKey, createPublicKey, sign, type KeyObject } from 'node:cr
 import { SoftwareLicenseError, type SoftwareLeasePayload } from './types';
 
 export const OFFLINE_LEASE_SECONDS = 7 * 24 * 60 * 60;
-export const TRIAL_SECONDS = 14 * 24 * 60 * 60;
+export const TRIAL_SECONDS = 7 * 24 * 60 * 60;
 
 export function getSoftwareSigningKey(): KeyObject {
   const pem = process.env.SOFTWARE_LICENSE_PRIVATE_KEY?.replace(/\\n/g, '\n');

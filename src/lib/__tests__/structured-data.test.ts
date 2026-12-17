@@ -69,16 +69,16 @@ describe('buildProductSchema', () => {
     expect(duocast.operatingSystem).not.toContain('14.2');
   });
 
-  it('价格按字符串输出（schema.org 要求），当前限免即免费', () => {
+  it('价格按字符串输出（schema.org 要求），默认付费不再声明免费', () => {
     const schema = buildProductSchema({
       product: realProduct('xisland'),
       locale: 'zh',
       showPricing: true,
     });
-    expect(schema.offers?.price).toBe('0');
+    expect(schema.offers?.price).toBe('12.9');
     expect(typeof schema.offers?.price).toBe('string');
     expect(schema.offers?.priceCurrency).toBe('CNY');
-    expect(schema.isAccessibleForFree).toBe(true);
+    expect(schema.isAccessibleForFree).toBe(false);
   });
 
   it('定价关闭时不下发 offer —— 不能声明页面上不存在的价格', () => {

@@ -525,9 +525,9 @@ Footer 和内容列；后台页面**只写自己的正文**，不要再各自套
 
 | 档位 | plan id | 价格 | 有效期 |
 |------|---------|------|--------|
-| 月付 | `monthly` | ¥9/月（原价 ¥39） | 1 个月 |
-| 年付 | `annual` | ¥19/年（原价 ¥99） | 12 个月 |
-| 买断 | `lifetime` | ¥99（原价 ¥199） | 永久 |
+| 月付 | `monthly` | ¥6.9/月 | 1 个月 |
+| 年付 | `annual` | ¥23.9/年 | 12 个月 |
+| 买断 | `lifetime` | ¥43 | 永久 |
 
 - **Pass 不进 `products` 数组**：它不是产品，没有产品页、不进 sitemap、`/apps/meteor-pass` 是 404。
   `findProduct` 只认真实产品；订单页 / 成功页 / 确认邮件这些「要显示买了什么」的地方用 `findPurchasable`
@@ -584,7 +584,7 @@ Footer 和内容列；后台页面**只写自己的正文**，不要再各自套
 当前状态（2026-09，产品线收缩后）：**实验室七款一律 ¥0**，原价全部挪进 `originalPrice`
 划线展示（见上一节的产品线表）。主线里 `statux` / `claude-phone-control` /
 `cursor-source-analyzer` 公开免费（statux 安装包不门控，不登录也能下）；
-`xnook` 纯付费（¥9 买断，安装包走 R2 门控）；`xisland` 免费档 + ¥12 买断，安装包走 R2 门控。
+`xnook` ¥9.9 买断、`xisland` ¥12.9 买断，安装包走 R2 门控；Mac 桌面效率包 ¥9.9/年、¥16.9 买断，SelectWrite 免费开源附赠。全站限免由数据库 `site_settings` 开关控制（管理员 `/admin/commerce`），默认关闭，切换自动公告+审计；全部软件 7 天试用、激活码直接在软件内激活，不做兑换码。
 
 ### 安装包分发（Cloudflare R2 + 预签名 URL）
 

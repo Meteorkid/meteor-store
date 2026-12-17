@@ -171,7 +171,7 @@ describe('创建支付订单', () => {
     expect(inserted[0]).toMatchObject({
       productId: 'meteor-pass',
       planName: '年付',
-      amountCny: 19,
+      amountCny: 23.9,
       billingPeriod: 'annual',
     });
   });
@@ -195,7 +195,7 @@ describe('创建支付订单', () => {
 
     expect(response.status).toBe(200);
     expect(inserted[0]).toMatchObject({
-      amountCny: 9,
+      amountCny: 6.9,
       billingPeriod: 'monthly',
     });
   });
@@ -266,7 +266,7 @@ describe('创建支付订单', () => {
     expect(inserted[0]).toMatchObject({
       productId: 'meteor-pass',
       planName: '买断',
-      amountCny: 99,
+      amountCny: 43,
       billingPeriod: 'lifetime',
     });
   });

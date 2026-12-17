@@ -61,7 +61,7 @@ export const alternativeProducts: AlternativeProduct[] = [
       en: '30 counts integration routes: 29 contract-tested only, 1 partially verified on a real client',
     },
     license: { zh: '分层许可，非开源', en: 'Layered licence, not open source' },
-    pricing: { zh: '14 天试用后需授权', en: '14-day trial, then a licence' },
+    pricing: { zh: '7 天试用后需授权', en: '7-day trial, then a licence' },
     version: '2.0.18',
     released: '2026-11-06',
     bestFor: {
@@ -230,8 +230,8 @@ export const alternativesPageCopy = {
       en: 'Not open source. It uses a layered licence that is not OSI-approved, so it cannot be reused or redistributed the way open-source projects can. If you need to change the code, look at Open Island or Ping Island instead.',
     },
     {
-      zh: '要付费。14 天试用之后需要授权；上面五款里有四款免费开源。',
-      en: 'It costs money. After a 14-day trial a licence is required; four of the five others are free and open source.',
+      zh: '要付费。7 天试用之后需要授权；上面五款里有四款免费开源。',
+      en: 'It costs money. After a 7-day trial a licence is required; four of the five others are free and open source.',
     },
   ],
   pickerTitle: { zh: '按你的情况选', en: 'Pick by your situation' },

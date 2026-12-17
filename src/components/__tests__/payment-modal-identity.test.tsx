@@ -18,7 +18,7 @@ describe('购买邮箱与已验证身份一致', () => {
     expect(render()).toContain('verifiedAccountRequired');
     expect(render()).toMatch(/<button[^>]*disabled=""/);
   });
-  it('其他产品保留原邮箱输入方式', () => {
-    expect(render('omnicrawl')).not.toMatch(/<input[^>]*readOnly/);
+  it('全部软件产品订单都锁定账户邮箱', () => {
+    expect(render('omnicrawl')).toMatch(/<input[^>]*readOnly=""/i);
   });
 });

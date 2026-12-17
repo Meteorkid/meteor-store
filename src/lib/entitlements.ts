@@ -10,6 +10,7 @@ import {
   type PassPlanId,
 } from '@/data/pass';
 import { findProduct } from './products';
+import { MAC_DESKTOP_BUNDLE_PRODUCT_IDS, MAC_DESKTOP_BUNDLE_ID, MAC_DESKTOP_BUNDLE_NAME } from '@/data/mac-desktop-bundle';
 import { isAdminEmail } from './admin';
 import { purchasedOrderEmailMatch } from './order-ownership';
 import {
@@ -233,12 +234,11 @@ export async function getUserEntitlementSummary(
   // 单品授权：同一产品的多条授权取最新一次
   const owned = new Map<string, Entitlement>();
   const passGrants: Grant[] = [];
+  const bundleGrants: Grant[] = [];
 
   for (const grant of grants) {
-    if (grant.productId === PASS_PRODUCT_ID) {
-      passGrants.push(grant);
-      continue;
-    }
+    if (grant.productId === PASS_PRODUCT_ID) { passGrants.push(grant); continue; }
+    if (grant.productId === MAC_DESKTOP_BUNDLE_ID) { bundleGrants.push(grant); continue; }
     const existing = owned.get(grant.productId);
     const planId = grant.productId === TOLLOW_PRODUCT_ID
       ? normalizeTollowPlanId(grant.planId, grant.planName)
@@ -267,6 +267,16 @@ export async function getUserEntitlementSummary(
       viaPass: false,
       passPlanId: null,
     });
+  }
+
+  const bundle = accumulatePass(bundleGrants);
+  const bundleActive = bundle !== null && (bundle.lifetime || (bundle.expiresAt !== null && new Date(bundle.expiresAt).getTime() > Date.now()));
+  if (bundle && bundleActive) {
+    for (const productId of MAC_DESKTOP_BUNDLE_PRODUCT_IDS) {
+      if (owned.has(productId)) continue;
+      const product = findProduct(productId);
+      owned.set(productId, { productId, productName: product?.name.zh ?? productId, planName: MAC_DESKTOP_BUNDLE_NAME.zh, planId: bundle.planId, billingPeriod: bundle.billingPeriod, paidAt: bundle.grantedAt, expiresAt: bundle.expiresAt, viaPass: false, passPlanId: null });
+    }
   }
 
   // Pass：展开成尚未被完整单品授权覆盖的全部产品；Tollow Free 要提升为 Pro

@@ -120,9 +120,9 @@ export default function PricingCard({
 
     if (passStatusState !== 'ready') return;
 
-    if (productId === PASS_PRODUCT_ID || SOFTWARE_PRODUCT_IDS.some(id => id === productId)) {
+    if ((productId === PASS_PRODUCT_ID || productId === 'mac-desktop-bundle' || SOFTWARE_PRODUCT_IDS.some(id => id === productId))) {
       if (!user?.id) {
-        router.push(buildLoginHref(productId === PASS_PRODUCT_ID ? '/pricing' : `/products/${productId}#pricing`));
+        router.push(buildLoginHref((productId === PASS_PRODUCT_ID || productId === 'mac-desktop-bundle') ? '/pricing' : `/products/${productId}#pricing`));
         return;
       }
       if (!user.emailVerified) {
@@ -206,7 +206,7 @@ export default function PricingCard({
               </div>
               {isAnnual && basePrice && (
                 <p className="text-sm text-emerald-400 mt-1">
-                  {t('perYear', { amount: Math.floor(basePrice * ANNUAL_DISCOUNT * 12) })}
+                  {t('perYear', { amount: Math.round(basePrice * ANNUAL_DISCOUNT * 12 * 100) / 100 })}
                 </p>
               )}
             </>

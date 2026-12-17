@@ -41,7 +41,7 @@ export default function PaymentModal({
   const t = useTranslations('PaymentModal');
   const locale = useLocale();
   const { user } = useAuth();
-  const requiresAccount = productId === PASS_PRODUCT_ID || SOFTWARE_PRODUCT_IDS.some(id => id === productId);
+  const requiresAccount = (productId === PASS_PRODUCT_ID || productId === 'mac-desktop-bundle' || SOFTWARE_PRODUCT_IDS.some(id => id === productId));
   const ownerId = requiresAccount ? user?.id ?? null : null;
   const verifiedAccount = !!user?.id && user.emailVerified === true;
   const purchaseIdentity = requiresAccount ? JSON.stringify([ownerId, user?.email.trim().toLowerCase() ?? null, verifiedAccount]) : '';

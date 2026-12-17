@@ -8,6 +8,7 @@ vi.mock('@/i18n/navigation', () => ({ Link: 'a', useRouter: () => ({ push: vi.fn
 vi.mock('../AuthProvider', () => ({ useAuth: () => ({ user: { id: 'owner-a' }, loading: false }) }));
 vi.mock('../PaymentModal', () => ({ default: (props: unknown) => { mocks.paymentModal(props); return null; } }));
 vi.mock('../RedeemDialog', () => ({ default: () => null }));
+vi.mock('@/lib/free-license', () => ({ isSiteFreeLicenseEnabled: async () => true }));
 
 import PricingSection from '../PricingSection';
 import ProductPricingCards from '../ProductPricingCards';
@@ -24,20 +25,20 @@ beforeEach(() => {
 const renderPricing = () => renderToStaticMarkup(<PricingSection productCount={5} />);
 
 describe('真实会员状态驱动购买引导', () => {
-  it('仅给当前可领取永久码的单品入口，并从 Pass 实际售价生成对照', () => {
+  it('仅给当前可领取永久码的单品入口，并从 Pass 实际售价生成对照', async () => {
     vi.stubEnv('SOFTWARE_LICENSE_ENABLED', 'true');
     try {
-      const offers = currentFreeLicenseOffers('zh');
+      const offers = await currentFreeLicenseOffers('zh');
       expect(offers.map(offer => offer.id)).toEqual(['xisland', 'xnook']);
       const html = renderToStaticMarkup(<PricingSection productCount={5} freeLicenseOffers={offers} />);
       expect(html).toContain('<table id="compare"');
       for (const offer of offers) expect(html).toContain(`href="/products/${offer.id}#pricing"`);
       for (const plan of passPlans) expect(html).toContain(`¥${plan.price} · PricingSection.activation_${plan.id}`);
       const original = localizeProduct(products.find(product => product.id === 'xisland')!, 'zh');
-      expect(hasLimitedFreeLicense({ ...original, pricing: original.pricing.map(plan => ({ ...plan, price: 12 })) })).toBe(false);
-      expect(hasLimitedFreeLicense({ ...original, status: 'coming_soon' })).toBe(false);
+      expect(hasLimitedFreeLicense(original, false)).toBe(false); expect(hasLimitedFreeLicense(original, true)).toBe(true);
+      expect(hasLimitedFreeLicense({ ...original, status: 'coming_soon' }, true)).toBe(false);
       vi.stubEnv('SOFTWARE_LICENSE_ENABLED', 'false');
-      expect(currentFreeLicenseOffers('en')).toEqual([]);
+      expect(await currentFreeLicenseOffers('en')).toEqual([]);
       expect(renderPricing()).not.toContain('id="compare"');
     } finally {
       vi.unstubAllEnvs();
@@ -46,6 +47,8 @@ describe('真实会员状态驱动购买引导', () => {
   it('期限展示改名仍通过稳定套餐ID下单，保留历史名称兼容', () => {
     renderPricing();
     expect(mocks.paymentModal.mock.calls.map(([props]) => ({ planId: props.planId, planName: props.planName }))).toEqual([
+      { planId: 'annual', planName: '年付' },
+      { planId: 'lifetime', planName: '买断' },
       { planId: 'monthly', planName: 'PricingSection.activation_monthly' },
       { planId: 'annual', planName: 'PricingSection.activation_annual' },
       { planId: 'lifetime', planName: 'PricingSection.activation_lifetime' },
@@ -64,7 +67,7 @@ describe('真实会员状态驱动购买引导', () => {
     const html = renderPricing();
     expect(html).toContain('PricingCard.renew');
     expect(html).toContain('PricingCard.upgrade');
-    expect(html).not.toContain('PricingCard.buyNow');
+    expect(html.match(/PricingCard\.buyNow/g)).toHaveLength(2); // 仅效率包两档，Pass 不可误买
     expect(html.match(/<button[^>]* disabled=""/g) ?? []).toHaveLength(0);
   });
 
@@ -79,7 +82,7 @@ describe('真实会员状态驱动购买引导', () => {
     mocks.pass.mockReturnValue({ status: null, loading: phase === 'loading', error: phase === 'failed' ? 'failed' : null, retry: vi.fn() });
     const html = renderPricing();
     expect(html.match(/<button[^>]* disabled=""/g)).toHaveLength(3);
-    expect(html).not.toContain('PricingCard.buyNow');
+    expect(html.match(/PricingCard\.buyNow/g)).toHaveLength(2); // 仅效率包两档，Pass 不可误买
     expect(html).toContain(`PassStatus.${phase === 'loading' ? 'checking' : 'unavailable'}`);
     if (phase === 'failed') { expect(html).toContain('PassStatus.failed'); expect(html).toContain('PassStatus.retry'); }
   });

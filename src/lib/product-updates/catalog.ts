@@ -114,8 +114,8 @@ function withDownloads(product: Product, catalog: ReleaseCatalog): Product {
       if (trialDownload && download.gated) {
         resolved.gated = false;
         resolved.note = {
-          zh: '免费下载，完整试用 14 天。试用结束后可用激活码继续使用。',
-          en: 'Free download with a 14-day full trial. After the trial, enter an activation code to continue.',
+          zh: '免费下载，完整试用 7 天。试用结束后可用激活码继续使用。',
+          en: 'Free download with a 7-day full trial. After the trial, enter an activation code to continue.',
         };
       }
       return resolved;

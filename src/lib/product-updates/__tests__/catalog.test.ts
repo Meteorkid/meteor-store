@@ -37,7 +37,7 @@ afterEach(async () => {
 });
 
 describe('动态下载目录', () => {
-  it('启用软件授权后放开采纳下载，并且保留限时免费的零元档', async () => {
+  it('启用软件授权后放开采纳下载，默认付费档不再保留零元档', async () => {
     vi.stubEnv('SOFTWARE_LICENSE_ENABLED', 'true');
     for (const id of ['xnook', 'xisland']) {
       const product = await getProductWithCurrentDownloads(id);
@@ -49,8 +49,9 @@ describe('动态下载目录', () => {
         expect(preview?.url).toContain('/releases/download/windows-v0.5.1/');
         expect(preview?.note?.zh).toContain('WebView2');
       }
-      // 限免是运营策略：零元档必须保留，否则定价区会变成空白、用户也领不到码
-      expect(product!.pricing.some(plan => plan.price === 0)).toBe(true);
+      // 默认已结束限免：付费档保留真实价格，全站限免走 site_settings 开关而非零元档
+      expect(product!.pricing.some(plan => plan.price === 0)).toBe(false);
+      expect(product!.pricing.some(plan => plan.price === (id === 'xisland' ? 12.9 : 9.9))).toBe(true);
       expect(products.find(item => item.id === id)!.downloads![0].gated).toBe(true);
     }
     expect(await getProductWithCurrentDownloads('statux')).toEqual(products.find(item => item.id === 'statux'));

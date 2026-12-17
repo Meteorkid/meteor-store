@@ -110,10 +110,10 @@ export default function AdvancedProductCard({ product, freeLifetimeClaim = false
           <div className="flex items-center justify-between">
             {SHOW_PRICING && (
               <div className="flex items-baseline gap-1">
-                {minPrice === 0 ? (
+                {freeLifetimeClaim || minPrice === 0 ? (
                   <span className="flex items-baseline gap-1.5">
-                    {freeLifetimeClaim && product.pricing.find((plan) => plan.originalPrice)?.originalPrice ? (
-                      <span className="text-sm text-white/35 line-through">¥{product.pricing.find((plan) => plan.originalPrice)?.originalPrice}</span>
+                    {freeLifetimeClaim && minPrice ? (
+                      <span className="text-sm text-white/35 line-through">¥{minPrice}</span>
                     ) : null}
                     <span className="text-emerald-400 font-semibold text-sm">{freeLifetimeClaim ? freeLicenseClaimLabel[locale as 'zh' | 'en'] : t('free')}</span>
                   </span>

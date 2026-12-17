@@ -1,13 +1,13 @@
 'use client';
 
 import { CONTACT_EMAIL } from '@/lib/constants';
-import { offerDeadlineLabel } from '@/data/free-license-offer';
 import { useTranslations, useLocale } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import PricingCard from './PricingCard';
 import { usePassStatus } from './usePassStatus';
 import PassStatusNotice from './PassStatusNotice';
 import { PASS_NAME, PASS_PRODUCT_ID, passPlans } from '@/data/pass';
+import { MAC_DESKTOP_BUNDLE_ID, MAC_DESKTOP_BUNDLE_NAME, macDesktopBundlePlans } from '@/data/mac-desktop-bundle';
 import type { Locale } from '@/i18n/routing';
 
 interface PricingSectionProps {
@@ -115,6 +115,19 @@ export default function PricingSection({
           </table>
         )}
 
+        <div className="relative mx-auto mb-12 max-w-5xl">
+          <h3 className="mb-3 text-center text-2xl font-bold text-white">{MAC_DESKTOP_BUNDLE_NAME[locale]}</h3>
+          <p className="mx-auto mb-6 max-w-2xl text-center text-sm leading-relaxed text-white/65">
+            {locale === 'en' ? 'XIsland + XNook activation codes, with SelectWrite included free (Apache-2.0 open source), setup help, updates, and support. Paid main line; lab and open-source products remain free.' : 'XIsland + XNook 激活码，SelectWrite 免费附赠（Apache-2.0 开源），含安装配置、更新与售后。这是付费主线；实验室与开源产品仍免费。'}
+          </p>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8">
+            {macDesktopBundlePlans.map(plan => (
+              <PricingCard key={plan.id} name={plan.name[locale]} price={freeLicenseOffers.length ? 0 : plan.price} originalPrice={freeLicenseOffers.length ? plan.price : undefined} period={plan.id === 'annual' ? t('periodAnnual') : undefined} features={plan.features.map(f => f[locale])} isPopular={plan.popular} productId={MAC_DESKTOP_BUNDLE_ID} productName={MAC_DESKTOP_BUNDLE_NAME[locale]} planId={plan.id} claimDoneHref="/account#software-licenses" />
+            ))}
+          </div>
+          <p className="mt-4 text-center text-sm text-white/60">{locale === 'en' ? 'Singles: XIsland ¥12.9 lifetime · XNook ¥9.9 lifetime. All software includes a 7-day trial; enter the activation code directly in the app — no redemption code.' : '单品：XIsland ¥12.9 买断 · XNook ¥9.9 买断。全部软件 7 天试用；激活码直接在软件内激活，不另设兑换码。'}</p>
+        </div>
+
         {/* Pass 三档 —— cosmic 模式下背景铺一片星座星图：
             三档作为星座的三颗主星，星轨连线横向贯穿，玻璃卡背后透出夜空。
             连线是纯装饰，不承载交互，prefers-reduced-motion 下不播动画。 */}
@@ -156,9 +169,9 @@ export default function PricingSection({
         </div>
 
         <p className="mt-6 text-center text-sm text-white/60">
-          {locale === 'en'
-            ? `Discounted Pass prices and the free lifetime-license claim run until ${offerDeadlineLabel.en}.`
-            : `Pass 折扣价与免费领取永久授权活动至 ${offerDeadlineLabel.zh}截止。`}
+          {freeLicenseOffers.length
+            ? (locale === 'en' ? 'Site-wide free licensing is on; claimed lifetime codes remain valid after it ends.' : '全站限免开启中；已领取的永久激活码在活动结束后继续有效。')
+            : (locale === 'en' ? 'Meteor Pass covers the XIsland tool line and future tools on that line; lab and open-source products remain free.' : 'Meteor Pass 覆盖 XIsland 工具线及该线未来工具；实验室与开源产品保持免费。')}
         </p>
 
         {/* 购买和管理员赠送的激活码统一到账户查看。 */}

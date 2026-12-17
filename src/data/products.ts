@@ -663,14 +663,10 @@ export const products: Product[] = [
       ],
     },
     pricing: [
-      // 限时免费：价格直接置 0，原价留在 originalPrice 里只用于划线展示。
-      // 领取走 /api/claim，会写一条 ¥0 已支付订单并**照常发放永久激活码**（邮件 + 账户页），
-      // 客户端拿码激活后不再受 14 天试用限制。
       {
-        id: 'limited-free',
-        name: { zh: '免费领取', en: 'Free to claim' },
-        price: 0,
-        originalPrice: 12,
+        id: 'lifetime',
+        name: { zh: '永久买断', en: 'Lifetime' },
+        price: 12.9,
         period: '买断',
         features: [
           { zh: '永久激活，最多 3 台设备', en: 'Lifetime activation, up to 3 devices' },
@@ -695,18 +691,18 @@ export const products: Product[] = [
          *
          * 线上版本由目录文件覆盖（当前 2.0.15）；这里只在目录文件缺失或损坏时生效。
          * 曾经这里是 1.13.0（2026-08-15 构建，早于 MSL1 授权协议），一旦目录读失败就会
-         * 静默回退到那个没有任何授权校验的旧包 —— 页面写着"14 天试用"，下发的却是永久版。
+         * 静默回退到那个没有任何授权校验的旧包 —— 页面写着"7 天试用"，下发的却是永久版。
          */
         r2Key: 'releases/xisland/2.0.15/XIsland-2.0.15.dmg',
         icon: 'dmg',
         /**
          * 默认门控：付费产品的安装包理应只给已授权用户。
          * `SOFTWARE_LICENSE_ENABLED=true` 时 `catalog.withDownloads()` 会在运行时
-         * 把 XIsland/XNook 改成 `gated: false` 并换成 14 天试用说明 —— 线上正是这个状态，
+         * 把 XIsland/XNook 改成 `gated: false` 并换成 7 天试用说明 —— 线上正是这个状态，
          * 所以「免费下载 + 到期锁功能」由开关表达，不在这里写死。
          */
         gated: true,
-        note: { zh: '免费下载，完整试用 14 天', en: 'Free download, 14-day full trial' },
+        note: { zh: '免费下载，完整试用 7 天', en: 'Free download, 7-day full trial' },
         version: '2.0.15',
         sha256: '860baa66321a225f272f7d87b41fa65b57e78cfb3764f524b45c0e065371d61d',
       },
@@ -810,12 +806,10 @@ export const products: Product[] = [
       { zh: '低资源占用', en: 'Low resource usage' },
     ],
     pricing: [
-      // 同 XIsland：限时免费，领取后照常发放永久激活码。
       {
-        id: 'limited-free',
-        name: { zh: '免费领取', en: 'Free to claim' },
-        price: 0,
-        originalPrice: 9,
+        id: 'lifetime',
+        name: { zh: '永久买断', en: 'Lifetime' },
+        price: 9.9,
         period: '买断',
         features: [
           { zh: '永久激活，最多 3 台设备', en: 'Lifetime activation, up to 3 devices' },
@@ -833,12 +827,12 @@ export const products: Product[] = [
         // 兜底默认值：线上真实版本由 data/product-updates/catalog.json 覆盖为 1.3.30。
         r2Key: 'releases/xnook/1.3.30/XNook-1.3.30.dmg',
         icon: 'dmg',
-        // 同 XIsland：默认门控，线上由 SOFTWARE_LICENSE_ENABLED 放开为 14 天试用；
+        // 同 XIsland：默认门控，线上由 SOFTWARE_LICENSE_ENABLED 放开为 7 天试用；
         // 这里同时是兜底默认值，线上真实版本由 catalog.json 覆盖为 1.3.30。
         // 1.3.30（2026-10-30）已把真实 Ed25519 公钥注入 Info.plist，
         // 源码里的占位符只影响未经 build.sh 注入的调试构建。
         gated: true,
-        note: { zh: '免费下载，完整试用 14 天', en: 'Free download, 14-day full trial' },
+        note: { zh: '免费下载，完整试用 7 天', en: 'Free download, 7-day full trial' },
         version: '1.3.30',
         sha256: 'febcd0db52a56a48f416aed3e99f9630cffcdb5416751487f0f20e01e27fa84e',
       },

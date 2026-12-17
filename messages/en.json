@@ -369,7 +369,7 @@
     "groupFreeNote": "Open source and free — the fastest way to get a feel for the line",
     "labTitle": "The Lab",
     "trialAvailable": "Online trial · Beta",
-    "freeLifetimeClaim": "Free lifetime license until 2026-12-31",
+    "freeLifetimeClaim": "Free lifetime license during site-wide promotion",
     "sectionNav": "Product index",
     "navLine": "Main line",
     "navLab": "The lab",
@@ -1005,7 +1005,8 @@
     "downloadRefresh": "Refresh account",
     "downloadHintGated": "Sign in to download. If you have not unlocked this product, choose a plan below.",
     "downloadHintPackage": "Open the package page below for installation instructions.",
-    "licenseClaimNudge": "To keep this app, sign in and <claim>claim a free lifetime code</claim>. You can start with the 14-day trial.",
+    "licenseClaimNudge": "To keep this app, sign in and <claim>claim a free lifetime code</claim>. You can start with the 7-day trial.",
+    "licenseBuyNudge": "Try it free for 7 days, then <claim>buy a lifetime activation code</claim> to keep it.",
     "licenseClaimOwned": "Lifetime license claimed. <account>View it in your account</account>.",
     "claimLicenseCta": "Claim free license",
     "licenseClaimOwnedCta": "View my license",
@@ -1022,7 +1023,7 @@
     "exMemorySetup": "After signing in, open Model settings to save your own chat and embedding API keys, providers, and models for this account. Then import an example or chat records. Chat supports OpenAI-compatible, Anthropic Messages, and Google Gemini APIs; embedding supports OpenAI-compatible and Google Gemini APIs. Each API format supports a custom public HTTPS base URL. Model requests are billed to your accounts by the selected providers; this site does not supply model credits.",
     "exMemoryTrialAvailableDesc": "Ex-Memory is free to access online with your own model API keys after sign-in. Plan purchases and free claims are not available. Model usage is billed to your accounts by the selected providers.",
     "exMemoryStartDesc": "Sign in → Configure account model settings → Import a fictional example or your own or authorized records → Start chatting and correcting memories.",
-    "trialClaimHint": "Try it for 14 days. Sign in to claim a free lifetime code for this app — yours to keep."
+    "trialClaimHint": "Try it for 7 days. Sign in to claim a free lifetime code for this app — yours to keep."
   },
   "ExMemoryExperiencePage": {
     "title": "Try Ex-Memory Online",
@@ -1871,7 +1872,7 @@
     "downloadFree": "Download free",
     "claiming": "Adding…",
     "claimFailed": "Could not add it, please try again",
-    "limitedFree": "Free until 2026-12-31",
+    "limitedFree": "Site-wide free",
     "discount": "Sale",
     "renew": "Renew",
     "upgrade": "Upgrade",

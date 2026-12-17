@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server';
+import { SOFTWARE_PRODUCT_IDS } from '@/lib/software-licenses/types';
 import { Link } from '@/i18n/navigation';
 import { eq } from 'drizzle-orm';
 import Header from '@/components/Header';
@@ -65,7 +66,7 @@ export default async function SuccessPage({ searchParams, params }: SuccessPageP
 
   const product = order ? findPurchasable(order.productId) : null;
   const softwareLicenses = order ? await getSoftwareCodesByOrderId(order.id) : [];
-  const softwareOrder = order && isSoftwareLicensingEnabled() && ['xnook', 'xisland', 'meteor-pass'].includes(order.productId);
+  const softwareOrder = order && isSoftwareLicensingEnabled() && [...SOFTWARE_PRODUCT_IDS, 'meteor-pass', 'mac-desktop-bundle'].includes(order.productId);
 
   return (
     <div className="min-h-screen bg-black text-white">

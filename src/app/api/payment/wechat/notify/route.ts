@@ -62,7 +62,7 @@ export async function POST(request: NextRequest) {
 
     // 4. 已支付订单：幂等处理，但仍校验金额（纵深防御）
     if (order.status === 'paid') {
-      const expectedAmount = order.amountCny * 100;
+      const expectedAmount = Math.round(order.amountCny * 100);
       if (total !== expectedAmount) {
         console.error('Wechat notify: amount mismatch on paid order', {
           orderId: outTradeNo,
@@ -82,7 +82,7 @@ export async function POST(request: NextRequest) {
     }
 
     // 5. 校验金额
-    const expectedAmount = order.amountCny * 100;
+    const expectedAmount = Math.round(order.amountCny * 100);
     if (total !== expectedAmount) {
       console.error('Wechat notify: amount mismatch', { expected: expectedAmount, received: total });
       void sendAdminAlert('微信通知金额不一致', {
