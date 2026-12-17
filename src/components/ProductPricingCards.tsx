@@ -30,7 +30,7 @@ export default function ProductPricingCards({ plans, productId, productName, isA
   return (
     <div className="mx-auto max-w-5xl">
       <PassStatusNotice error={pass.error} onRetry={pass.retry} />
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+      <div className={`grid grid-cols-1 gap-6 ${plans.length === 1 && plans[0].price > 0 ? 'mx-auto max-w-sm' : 'md:grid-cols-3'}`}>
       {plans.map((plan, index) => (
         <PricingCard
           key={plan.name}

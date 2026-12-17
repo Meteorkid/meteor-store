@@ -27,7 +27,7 @@ import {
 } from '@/data/xisland-integrations';
 import { getProductWithCurrentDownloads } from '@/lib/product-updates/catalog';
 import { isChangelogProduct } from '@/data/product-changelog';
-import { ANNUAL_DISCOUNT, SHOW_PRICING, SITE_URL } from '@/lib/constants';
+import { ANNUAL_DISCOUNT, CONTACT_EMAIL, SHOW_PRICING, SITE_URL } from '@/lib/constants';
 import { buildOpenGraphMetadata, safeJsonLd } from '@/lib/seo';
 import { buildBreadcrumbSchema, buildProductSchema } from '@/lib/structured-data';
 import { routing, type Locale } from '@/i18n/routing';
@@ -36,7 +36,6 @@ import { hasLimitedFreeLicense } from '@/lib/software-licenses/offers';
 import { isSiteFreeLicenseEnabled } from '@/lib/free-license';
 import { isSoftwareProductId } from '@/lib/software-licenses/types';
 import { freeLicenseBannerTitle } from '@/data/free-license-offer';
-import { CONTACT_EMAIL } from '@/lib/constants';
 import { getSession } from '@/lib/auth';
 import { db } from '@/lib/db';
 import { orders } from '@/lib/db/schema';
@@ -89,6 +88,7 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
   // 面包屑的文字必须与页面上真实可见的导航一致，所以直接复用 Header 的译名，
   // 而不是在产品页再写一套「产品/首页」——两处一旦不同步，结构化数据就在说谎
   const tNav = await getTranslations({ locale, namespace: 'Header' });
+  const student = await getTranslations({ locale, namespace: 'StudentPage' });
   const { annual } = await searchParams;
   const raw = await getProductWithCurrentDownloads(id);
   if (!raw) notFound();
@@ -102,6 +102,25 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
   const freeLicenseOffer = SHOW_PRICING && hasLimitedFreeLicense(product, await isSiteFreeLicenseEnabled());
   // 领过码就把下载区的引导换成「去账户页查看」，不再劝人重复领取一次。
   const licenseClaimed = softwareTrial ? await hasClaimedLicense(id) : false;
+  const studentSubject = encodeURIComponent(`${student('emailSubject')} · ${product.name}`);
+  const studentLink = 'inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2';
+  const studentActions = (
+    <>
+      <Link href="/student" className={`${studentLink} font-semibold text-[color:var(--site-accent)]`}>
+        <svg aria-hidden="true" className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round">
+          <path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v5c3.5 3 8.5 3 12 0v-5M22 9v6" />
+        </svg>
+        {student('title')} <span className="hidden min-[360px]:inline" aria-hidden="true">→</span>
+      </Link>
+      <a href={`mailto:${CONTACT_EMAIL}?subject=${studentSubject}`} className={`${studentLink} text-white/85`}>
+        <svg aria-hidden="true" className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round">
+          <rect x="2.5" y="5" width="19" height="14" rx="3" />
+          <path d="m3 7 9 6 9-6" />
+        </svg>
+        {student('emailMe')}
+      </a>
+    </>
+  );
 
   // 产品实体 + 面包屑。价格是否下发跟着 SHOW_PRICING 走，见 structured-data.ts 的说明。
   const productSchema = buildProductSchema({
@@ -155,6 +174,10 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
             </div>
             <p className="mt-2 text-base text-violet-200">{product.tagline}</p>
             <p className="mt-3 max-w-xl text-[15px] leading-7 text-gray-400">{product.description}</p>
+            <aside aria-label={student('title')} className="mt-4 max-w-xl rounded-2xl border border-[var(--site-border)] bg-[var(--site-choice)] px-3 pb-3 min-[360px]:px-4">
+              <div className="flex flex-wrap items-center justify-between gap-x-2">{studentActions}</div>
+              <p className="text-sm leading-6 text-pretty text-white/80">{student('productHint')}</p>
+            </aside>
             <div className="mt-6 flex flex-wrap gap-2.5">
               {/* 开发者主要从 GitHub 找工具，产品页不给入口等于关掉唯一免费的发现渠道。 */}
               {(licenseClaimed || freeLicenseOffer) && (
@@ -365,7 +388,7 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
         {SHOW_PRICING && (
           <>
           <PassOwnedBadge />
-          <section id="pricing" className="mb-16">
+          <section id="pricing" className="mb-16 scroll-mt-20">
             <h2 className="mb-6 text-center text-2xl font-bold text-white">{t('pricing')}</h2>
             {freeLicenseOffer && <div className="mx-auto mb-6 max-w-2xl rounded-2xl border border-violet-400/20 bg-violet-500/5 p-5 text-center">
               <p className="text-white">{freeLicenseBannerTitle[locale as Locale]}</p>
@@ -391,6 +414,13 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
                   : '开源说明：源码仍按其开源许可证提供；如有付费项，收费的是官方构建、授权、安装配置、更新与售后，不锁源码。'}</p>
               )}
             </div>
+            {/* 从登录页直接回到 #pricing 时也能在付款前看到入口。 */}
+            {!freeLicenseOffer && product.pricing.some(plan => plan.price > 0) && (
+              <div className="mb-4 flex flex-col items-center justify-center gap-x-5 text-sm text-white/85 sm:flex-row">
+                <span>{student('beforePurchase')}</span>
+                <div className="flex flex-wrap items-center justify-center gap-x-4">{studentActions}</div>
+              </div>
+            )}
             <ProductPricingCards
               plans={product.pricing.map((plan) => ({
                 id: plan.id,

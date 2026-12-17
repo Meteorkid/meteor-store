@@ -586,6 +586,8 @@ Footer 和内容列；后台页面**只写自己的正文**，不要再各自套
 `cursor-source-analyzer` 公开免费（statux 安装包不门控，不登录也能下）；
 `xnook` ¥9.9 买断、`xisland` ¥12.9 买断，安装包走 R2 门控；Mac 桌面效率包 ¥9.9/年、¥16.9 买断，SelectWrite 免费开源附赠。全站限免由数据库 `site_settings` 开关控制（管理员 `/admin/commerce`），默认关闭，切换自动公告+审计；全部软件 7 天试用、激活码直接在软件内激活，不做兑换码。
 
+学生身份验证只绑定账号，不自动发放全部付费授权。每个产品首屏保留本地化的 `/student` 和 `CONTACT_EMAIL` 入口，实际收费时才在购买区再次提醒。
+
 ### 安装包分发（Cloudflare R2 + 预签名 URL）
 
 安装包放在**独立的私有 bucket**（`R2_RELEASE_BUCKET`），与头像/博客图片的公开
