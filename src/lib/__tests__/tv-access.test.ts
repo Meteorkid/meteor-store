@@ -13,10 +13,10 @@ afterEach(() => {
 });
 
 describe('Meteor TV access', () => {
-  it('allows the admin account', () => {
+  it('denies administrators outside the designated TV account', () => {
     vi.stubEnv('ADMIN_EMAILS', 'admin@example.com');
     vi.stubEnv('TV_EMAILS', 'tv@example.com');
-    expect(canAccessTv({ email: 'admin@example.com', emailVerified: true })).toBe(true);
+    expect(canAccessTv({ email: 'admin@example.com', emailVerified: true })).toBe(false);
   });
 
   it('allows the dedicated TV account without making it an admin', () => {
@@ -24,6 +24,13 @@ describe('Meteor TV access', () => {
     vi.stubEnv('TV_EMAILS', 'tv@example.com');
     expect(canAccessTv({ email: 'tv@example.com', emailVerified: true })).toBe(true);
     expect(isTvEmail('TV@Example.com')).toBe(true);
+  });
+
+  it('fails closed for multiple addresses even when the user has a grant', () => {
+    vi.stubEnv('TV_EMAILS', 'one@example.com, two@example.com');
+    for (const email of getTvEmails()) {
+      expect(canAccessTv({ email, emailVerified: true, hasTvMembership: true })).toBe(false);
+    }
   });
 
   it('rejects unverified and unrelated accounts', () => {
@@ -34,19 +41,21 @@ describe('Meteor TV access', () => {
     expect(canAccessTv(null)).toBe(false);
   });
 
-  it('falls back to admins when TV_EMAILS is empty', () => {
+  it('denies everyone when TV_EMAILS is empty', () => {
     vi.stubEnv('ADMIN_EMAILS', 'admin@example.com');
     vi.stubEnv('TV_EMAILS', ' , ');
     expect(getTvEmails()).toEqual([]);
     expect(canAccessTv({ email: 'tv@example.com', emailVerified: true })).toBe(false);
-    expect(canAccessTv({ email: 'admin@example.com', emailVerified: true })).toBe(true);
+    expect(canAccessTv({ email: 'admin@example.com', emailVerified: true })).toBe(false);
   });
 
-  it('允许已验证的电视会员，未验证或没有 TV 授权的普通账号不能访问', () => {
+  it('会员资格不能替代指定电视账号', () => {
     vi.stubEnv('ADMIN_EMAILS', '');
     vi.stubEnv('TV_EMAILS', '');
     const member = { email: 'member@example.com', emailVerified: true, hasTvMembership: true };
-    expect(canAccessTv(member)).toBe(true);
+    expect(canAccessTv(member)).toBe(false);
+    vi.stubEnv('TV_EMAILS', 'tv@example.com');
+    expect(canAccessTv(member)).toBe(false);
     expect(canAccessTv({ ...member, emailVerified: false })).toBe(false);
     expect(canAccessTv({ ...member, hasTvMembership: false })).toBe(false);
   });

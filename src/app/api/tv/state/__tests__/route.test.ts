@@ -36,8 +36,9 @@ describe('TV 播放进度权限', () => {
     expect(saveTvWatchState).not.toHaveBeenCalled();
   });
 
-  it('电视会员可以读写自己的播放进度', async () => {
-    vi.mocked(getSession).mockResolvedValue({ ...user, hasTvMembership: true });
+  it('指定电视账号可以读写自己的播放进度', async () => {
+    vi.stubEnv('TV_EMAILS', user.email);
+    vi.mocked(getSession).mockResolvedValue({ ...user, hasTvMembership: false });
     const watchState = { ...emptyTvWatchData(), updatedAt: null };
     vi.mocked(getTvWatchState).mockResolvedValue(watchState);
     vi.mocked(saveTvWatchState).mockResolvedValue(watchState);

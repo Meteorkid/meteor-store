@@ -20,8 +20,8 @@ export const dynamic = 'force-dynamic';
 /**
  * Meteor TV 是私用放映室，不是公开内容页。
  *
- * 访问控制放在页面本身：未登录可跳转登录，电视会员、管理员和 `TV_EMAILS`
- * 中的电视专用账号可以进入，其余账号直接 404。
+ * 访问控制放在页面本身：未登录可跳转登录，仅允许 `TV_EMAILS`
+ * 中唯一且已验证的电视专用账号进入，其余账号直接 404。
  * 不要把它加进 Header 的公开导航、公开搜索索引和 sitemap；全站搜索里的
  * TV 单片由 API 在通过 `canAccessTv` 后单独追加，不能混进公共内容缓存。
  */
@@ -57,7 +57,7 @@ export default async function MeteorTvPage({ params, searchParams }: {
     ? {
         eyebrow: 'METEOR TV · PRIVATE SCREENING ROOM',
         title: 'Meteor TV',
-        body: 'A private screening room for the owner and the TV account. Sign in to continue.',
+        body: 'A private screening room for the designated TV account. Sign in to continue.',
         features: ['Curated films', 'No autoplay feed', 'Watch progress is remembered'],
         login: 'Sign in',
         back: 'Back to home',
@@ -65,7 +65,7 @@ export default async function MeteorTvPage({ params, searchParams }: {
     : {
         eyebrow: 'METEOR TV · 私人放映室',
         title: 'Meteor TV',
-        body: '这是店主与电视账号专用的私人放映室，登录后继续。',
+        body: '这是指定电视账号专用的私人放映室，登录后继续。',
         features: ['精选电影片库', '没有自动播放推荐流', '记住每一部看到哪里'],
         login: '登录',
         back: '返回首页',

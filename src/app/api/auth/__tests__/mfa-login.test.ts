@@ -35,14 +35,14 @@ describe('MFA登录后的管理员显示状态', () => {
     vi.stubEnv('ADMIN_EMAILS', 'other@example.test');
     expect((await (await POST(request())).json()).user.isAdmin).toBe(false);
   });
-  it.each([true, false])('MFA 两个成功分支都按当前数据库判定 TV 入口（totpEnabled=%s）', async enabled => {
+  it.each([true, false])('MFA 两个成功分支都不会因会员资格放开 TV 入口（totpEnabled=%s）', async enabled => {
     vi.stubEnv('ADMIN_EMAILS', '');
     vi.stubEnv('TV_EMAILS', '');
     mocks.user.totpEnabled = enabled;
     mocks.user.tvMembershipGrantedAt = '2026-12-05T00:00:00Z';
     const response = await POST(request());
     expect(response.status).toBe(200);
-    expect((await response.json()).user).toMatchObject({ isAdmin: false, canAccessTv: true });
+    expect((await response.json()).user).toMatchObject({ isAdmin: false, canAccessTv: false });
     expect(mocks.createSession.mock.calls[0][0]).not.toHaveProperty('hasTvMembership');
     expect(mocks.createSession.mock.calls[0][0]).not.toHaveProperty('canAccessTv');
   });
