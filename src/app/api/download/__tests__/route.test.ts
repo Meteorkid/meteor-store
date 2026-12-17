@@ -1,3 +1,6 @@
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { NextRequest } from 'next/server';
 import { products } from '@/data/products';
@@ -102,6 +105,36 @@ describe('安装包下载', () => {
       'releases/duocast/0.1.1/DuoCast-0.1.1-macOS-arm64.zip',
       'DuoCast-0.1.1-macOS-arm64.zip',
     );
+  });
+
+  it.each([
+    ['duocast', 'windows-x64', '0.1.19', 'DuoCast-v0.1.19-win-x64-portable.zip'],
+    ['selection-translator', 'macos-arm64', '1.0.2', 'SelectWrite-1.0.2.zip'],
+    ['maclike', 'windows-x64', '1.20.1', 'MacLike-Core-v1.20.1.zip'],
+  ])('%s 同一下载入口从官方外链切到已校验的新对象，游客无需登录', async (id, file, version, name) => {
+    const directory = await mkdtemp(path.join(tmpdir(), 'download-route-'));
+    vi.stubEnv('PRODUCT_UPDATES_DIR', directory);
+    try {
+      const catalog = await vi.importActual<typeof import('@/lib/product-updates/catalog')>('@/lib/product-updates/catalog');
+      getProductWithCurrentDownloads.mockImplementation(catalog.getProductWithCurrentDownloads);
+      const { GET } = await import('../[productId]/route');
+      const previous = await GET(...get(id, file));
+      expect(previous.headers.get('location')).toMatch(/^https:\/\/github\.com\/Meteorkid\//);
+      const r2Key = `releases/${id}/${version}/${name}`;
+      await catalog.writeCatalog({
+        version: 1, updatedAt: new Date().toISOString(),
+        downloads: { [id]: { [file]: { version, sha256: 'a'.repeat(64), r2Key } } },
+      }, (await catalog.readCurrentCatalog()).revision);
+      const updated = await GET(...get(id, file));
+      expect(updated.status).toBe(302);
+      expect(updated.headers.get('location')).toBe('https://r2.example.com/signed?sig=abc');
+      expect(updated.headers.get('cache-control')).toBe('no-store');
+      expect(createSignedReleaseUrl).toHaveBeenCalledExactlyOnceWith(r2Key, name);
+      expect(getSession).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllEnvs();
+      await rm(directory, { recursive: true, force: true });
+    }
   });
 
   it('门控条目未登录时 401，不签发任何链接', async () => {

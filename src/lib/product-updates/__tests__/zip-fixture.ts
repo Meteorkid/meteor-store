@@ -86,7 +86,7 @@ export function makeZip(entries: ZipFixtureEntry[]): Buffer {
   return Buffer.concat([...localParts, central, end]);
 }
 
-export function duoCastZip(cpu = 0x0100000c, descriptorSignature = true): Buffer {
+function machO(cpu: number): Buffer {
   const macho = Buffer.alloc(104);
   macho.writeUInt32LE(0xfeedfacf, 0);
   macho.writeUInt32LE(cpu, 4);
@@ -96,12 +96,44 @@ export function duoCastZip(cpu = 0x0100000c, descriptorSignature = true): Buffer
   macho.writeUInt32LE(0x19, 32);
   macho.writeUInt32LE(72, 36);
   macho.write('__TEXT', 40, 'ascii');
+  return macho;
+}
+
+export function duoCastZip(cpu = 0x0100000c, descriptorSignature = true): Buffer {
   return makeZip([
     { name: 'DuoCast.app/', data: Buffer.alloc(0), compression: 0 },
     { name: 'DuoCast.app/Contents/Info.plist', data: Buffer.from('<plist><dict/></plist>'), descriptor: true, descriptorSignature },
-    { name: 'DuoCast.app/Contents/MacOS/DuoCast', data: macho, descriptor: true, descriptorSignature },
+    { name: 'DuoCast.app/Contents/MacOS/DuoCast', data: machO(cpu), descriptor: true, descriptorSignature },
     { name: '__MACOSX/', data: Buffer.alloc(0), compression: 0 },
     { name: '__MACOSX/DuoCast.app/Contents/._Info.plist', data: Buffer.from('metadata') },
   ]);
 }
 
+export function selectWriteZip(link = 'B', extras: ZipFixtureEntry[] = []): Buffer {
+  const contents = 'SelectionTranslator.app/Contents/';
+  const sparkle = contents + 'Frameworks/Sparkle.framework/';
+  return makeZip([
+    { name: contents + 'Info.plist', data: Buffer.from('<plist><dict/></plist>') },
+    { name: contents + 'MacOS/SelectionTranslator', data: machO(0x0100000c) },
+    { name: sparkle + 'Versions/B/', data: Buffer.alloc(0), compression: 0 },
+    { name: sparkle + 'Versions/B/Sparkle', data: Buffer.from('framework') },
+    { name: sparkle + 'Versions/Current', data: Buffer.from(link), mode: 0o120777 },
+    { name: sparkle + 'Sparkle', data: Buffer.from('Versions/Current/Sparkle'), mode: 0o120777 },
+    ...extras,
+  ]);
+}
+
+export function windowsZip(stem = 'DuoCast', machine = 0x8664, extras: ZipFixtureEntry[] = []): Buffer {
+  const pe = Buffer.alloc(512);
+  pe.write('MZ');
+  pe.writeUInt32LE(128, 60);
+  pe.write('PE', 128);
+  pe.writeUInt16LE(machine, 132);
+  pe.writeUInt16LE(0x20b, 152);
+  return makeZip([
+    { name: stem + '.exe', data: pe },
+    { name: stem + '.dll', data: Buffer.from('program') },
+    { name: stem + '.runtimeconfig.json', data: Buffer.from('{}') },
+    ...extras,
+  ]);
+}

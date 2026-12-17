@@ -68,6 +68,23 @@ describe('产品更新服务（隔离检查来源和后台启动）', () => {
     expect((await getProductUpdateState()).job).toBeNull();
   });
 
+  it('初始状态有八个渠道，DuoCast 只将可更新的平台排入同步任务', async () => {
+    const state = await getProductUpdateState();
+    expect(state.current).toHaveLength(8);
+    expect(state.current.filter(item => item.productId === 'duocast')).toMatchObject([
+      { name: 'DuoCast · macOS', platform: 'macos', downloads: [{ id: 'macos-arm64' }] },
+      { name: 'DuoCast · Windows', platform: 'windows', downloads: [{ id: 'windows-x64' }] },
+    ]);
+    const base = { ...updateRow(), productId: 'duocast', name: 'DuoCast', channel: 'github-stable' as const, link: undefined };
+    vi.mocked(discoverProductUpdates).mockResolvedValue([
+      { ...base, platform: 'macos', status: 'current' }, { ...base, platform: 'windows', status: 'update' },
+    ]);
+    const check = await checkProductUpdates();
+    const job = await startProductUpdateSync(check.id);
+    expect(job.rows).toMatchObject([{ productId: 'duocast', platform: 'windows', status: 'pending' }]);
+    expect(spawn).toHaveBeenCalledTimes(1);
+  });
+
   it.each(['../catalog.json', '', 'not-a-uuid'])('无效检查编号 %j 在启动前拒绝', async (id) => {
     await expect(startProductUpdateSync(id)).rejects.toMatchObject({ status: 400 });
     expect(spawn).not.toHaveBeenCalled();

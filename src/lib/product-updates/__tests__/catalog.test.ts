@@ -56,10 +56,13 @@ describe('动态下载目录', () => {
     expect(await getProductWithCurrentDownloads('statux')).toEqual(products.find(item => item.id === 'statux'));
   });
 
-  it('无文件时列出五个登记下载产品，并且不写文件', async () => {
+  it('无文件时仅列出七个产品的登记渠道，不写文件或纳入预览版', async () => {
     const state = await readCurrentCatalog({ directory });
     expect(state.catalogError).toBe(false);
-    expect(state.current.map((product) => product.productId).sort()).toEqual(['duocast', 'omnicrawl', 'statux', 'xisland', 'xnook']);
+    expect(state.current.map(product => product.productId).sort()).toEqual([
+      'duocast', 'maclike', 'omnicrawl', 'selection-translator', 'statux', 'xisland', 'xnook',
+    ]);
+    expect(state.current.find(item => item.productId === 'xnook')?.downloads.map(file => file.id)).toEqual(['dmg']);
     expect(state.catalog.downloads).toEqual({});
     expect(state.revision).toMatch(/^[a-f0-9]{64}$/);
     expect(await readdir(directory)).toEqual([]);
@@ -94,12 +97,30 @@ describe('动态下载目录', () => {
     expect(await getProductWithCurrentDownloads('xnook')).toEqual(products.find((product) => product.id === 'xnook'));
   });
 
-  it('DuoCast ZIP 只覆盖已登记的 macos-arm64 下载', async () => {
+  it('只同步 DuoCast macOS 时保留原 Windows 下载', async () => {
     await save(catalog({ duocast: { 'macos-arm64': duoCast() } }));
+    expect((await getProductWithCurrentDownloads('duocast'))?.downloads?.[1]).toEqual(products.find(item => item.id === 'duocast')?.downloads?.[1]);
     expect((await getProductWithCurrentDownloads('duocast'))?.downloads?.[0]).toMatchObject({
       id: 'macos-arm64', version: '0.1.2',
       r2Key: 'releases/duocast/0.1.2/DuoCast-0.1.2-macOS-arm64.zip',
     });
+  });
+
+  it.each([
+    ['duocast', 'windows-x64', '0.1.19', 'DuoCast-v0.1.19-win-x64-portable.zip'],
+    ['selection-translator', 'macos-arm64', '1.0.2', 'SelectWrite-1.0.2.zip'],
+    ['maclike', 'windows-x64', '1.20.1', 'MacLike-Core-v1.20.1.zip'],
+  ])('%s 已同步的文件改用私有对象，旧 GitHub 地址不再优先，其他平台不变', async (id, fileId, version, name) => {
+    const original = structuredClone(products.find(item => item.id === id)!);
+    const download = original.downloads!.find(file => file.id === fileId)!;
+    expect(download.url).toContain('https://github.com/Meteorkid/');
+    const override = { version, sha256, r2Key: `releases/${id}/${version}/${name}` };
+    await save(catalog({ [id]: { [fileId]: override } }));
+    const result = await getProductWithCurrentDownloads(id);
+    expect(result!.downloads).toEqual(original.downloads!.map(file =>
+      file.id === fileId ? { ...file, ...override, url: undefined } : file));
+    expect(result!.downloads!.find(file => file.id === fileId)?.url).toBeUndefined();
+    expect(products.find(item => item.id === id)).toEqual(original);
   });
 
   it('损坏目录与文件缺失有区别，公共读取安全回落，不能覆盖损坏目录', async () => {
@@ -127,6 +148,9 @@ describe('动态下载目录', () => {
     ['带 v 版本', catalog({ xisland: { dmg: island('v2.1.0') } })],
     ['非法 SHA', catalog({ xisland: { dmg: island('2.1.0', 'not-a-hash') } })],
     ['DuoCast 错误对象名', catalog({ duocast: { 'macos-arm64': { ...duoCast(), r2Key: 'releases/duocast/0.1.2/DuoCast-0.1.2.zip' } } })],
+    ['DuoCast 跨平台对象', catalog({ duocast: { 'windows-x64': duoCast('0.2.0') } })],
+    ['MacLike 项目包', catalog({ maclike: { 'windows-x64': { version: '1.20.1', sha256, r2Key: 'releases/maclike/1.20.1/MacLike-Project-v1.20.1.zip' } } })],
+    ['SelectWrite 错误的产品路径', catalog({ 'selection-translator': { 'macos-arm64': { version: '1.1.0', sha256, r2Key: 'releases/selectwrite/1.1.0/SelectWrite-1.1.0.zip' } } })],
     ['错误 PyPI 包', catalog({ omnicrawl: { pypi: { version: '1.2.3', url: 'https://pypi.org/project/omnicrawl/' } } })],
     ['PyPI 用户名', catalog({ omnicrawl: { pypi: { version: '1.2.3', url: 'https://evil@pypi.org/project/omnicrawl-core/' } } })],
     ['PyPI 查询串', catalog({ omnicrawl: { pypi: { version: '1.2.3', url: 'https://pypi.org/project/omnicrawl-core/?next=evil' } } })],

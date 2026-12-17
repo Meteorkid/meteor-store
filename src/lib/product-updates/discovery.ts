@@ -1,20 +1,7 @@
 import type { CurrentDownload, CurrentProduct, ProductUpdateRow, ReleaseAsset } from './types';
+import { githubSource, githubSources, updateTargets, type AssetRule, type GitHubSource } from './registry.ts';
 
 type FetchOptions = { fetcher?: typeof fetch };
-type AssetRule = { fileId: string; architecture: ReleaseAsset['architecture']; name: (version: string) => string };
-type GitHubSource = { productId: string; repository: string; assets: AssetRule[] };
-
-const githubSources: GitHubSource[] = [
-  { productId: 'xisland', repository: 'XIsland', assets: [{ fileId: 'dmg', architecture: 'macos-arm64', name: version => `XIsland-${version}.dmg` }] },
-  { productId: 'xnook', repository: 'XNook', assets: [{ fileId: 'dmg', architecture: 'macos-arm64', name: version => `XNook-${version}.dmg` }] },
-  { productId: 'statux', repository: 'statux', assets: [
-    { fileId: 'macos-arm64', architecture: 'macos-arm64', name: () => 'statux-darwin-arm64' },
-    { fileId: 'macos-x64', architecture: 'macos-x64', name: () => 'statux-darwin-x64' },
-  ] },
-  { productId: 'duocast', repository: 'duocast', assets: [
-    { fileId: 'macos-arm64', architecture: 'macos-arm64', name: version => `DuoCast-${version}-macOS-arm64.zip` },
-  ] },
-];
 const PYPI_PACKAGE = 'omnicrawl-core';
 const PYPI_URL = `https://pypi.org/project/${PYPI_PACKAGE}/`;
 const MAX_JSON_BYTES = 2 * 1024 * 1024;
@@ -31,6 +18,15 @@ class SourceError extends Error {
   }
 }
 
+export class GitHubRateLimitError extends SourceError {
+  readonly retryAt?: string;
+
+  constructor(retryAt?: string) {
+    super('GitHub 发布查询已达限额，请稍后重试。', 'error');
+    this.retryAt = retryAt;
+  }
+}
+
 function record(value: unknown): Record<string, unknown> {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new SourceError('官方来源返回了无效数据。');
   return value as Record<string, unknown>;
@@ -41,6 +37,14 @@ function stableVersion(value: unknown): string {
     throw new SourceError('版本不是受支持的正式版本；预览版、测试版和非标准版本不会同步。');
   }
   return value.replace(/^v/, '');
+}
+
+function tagVersion(source: GitHubSource, tag: unknown): string {
+  if (!source.tagSuffix) return stableVersion(tag);
+  if (typeof tag !== 'string' || !tag.startsWith('v') || !tag.endsWith(source.tagSuffix)) {
+    throw new SourceError('发布标签与登记平台不匹配。');
+  }
+  return stableVersion(tag.slice(0, -source.tagSuffix.length));
 }
 
 function compareVersions(a: string, b: string): number {
@@ -74,12 +78,25 @@ export function approvedAssetUrl(value: string): boolean {
   if (url.hostname !== 'github.com' || url.search) return false;
   const parts = url.pathname.split('/');
   if (parts.length !== 7 || parts[1] !== 'Meteorkid' || parts[3] !== 'releases' || parts[4] !== 'download') return false;
-  const source = githubSources.find(entry => entry.repository === parts[2]);
-  if (!source) return false;
-  try {
-    const version = stableVersion(parts[5]);
-    return source.assets.some(asset => parts[6] === asset.name(version) || parts[6] === `${asset.name(version)}.sha256`);
-  } catch { return false; }
+  return githubSources.some(source => {
+    if (source.repository !== parts[2]) return false;
+    try {
+      const version = tagVersion(source, parts[5]);
+      return source.checksums?.(version) === parts[6] ||
+        source.assets.some(asset => parts[6] === asset.name(version) || parts[6] === `${asset.name(version)}.sha256`);
+    } catch { return false; }
+  });
+}
+
+function githubRateLimit(response: Response): GitHubRateLimitError | undefined {
+  const exhausted = response.headers.get('x-ratelimit-remaining') === '0';
+  const delay = Number(response.headers.get('retry-after'));
+  if (response.status !== 429 && !(response.status === 403 && (exhausted || delay > 0))) return;
+  const reset = exhausted ? Number(response.headers.get('x-ratelimit-reset')) * 1000 : 0;
+  const now = Date.now();
+  const retry = Math.max(Number.isFinite(reset) ? reset : 0, Number.isFinite(delay) ? now + delay * 1000 : 0);
+  const retryAt = retry > now && retry <= now + 86_400_000 ? new Date(retry).toISOString() : undefined;
+  return new GitHubRateLimitError(retryAt);
 }
 
 async function readRemote(url: string, fetcher: typeof fetch, maximum: number, followAssetRedirects = false): Promise<string> {
@@ -89,9 +106,15 @@ async function readRemote(url: string, fetcher: typeof fetch, maximum: number, f
     let target = url;
     for (let redirects = 0; redirects <= 3; redirects++) {
       if (followAssetRedirects && !approvedAssetUrl(target)) throw new SourceError('官方资产地址不在允许范围内。');
+      // 只向固定仓库的 API 查询发送服务端只读授权，校验文件、CDN 和 PyPI 不携带。
+      const githubApi = !followAssetRedirects && target.startsWith('https://api.github.com/repos/Meteorkid/');
+      const headers: Record<string, string> = {
+        Accept: followAssetRedirects ? 'text/plain' : 'application/json', 'User-Agent': 'Meteor-Store-Product-Updates',
+      };
+      const token = githubApi && process.env.GITHUB_TOKEN?.trim();
+      if (token) headers.Authorization = `Bearer ${token}`;
       const response = await fetcher(target, {
-        redirect: 'manual', signal: controller.signal, cache: 'no-store',
-        headers: { Accept: followAssetRedirects ? 'text/plain' : 'application/json', 'User-Agent': 'Meteor-Store-Product-Updates' },
+        redirect: 'manual', signal: controller.signal, cache: 'no-store', headers,
       });
       if (response.status >= 300 && response.status < 400) {
         await response.body?.cancel();
@@ -102,6 +125,8 @@ async function readRemote(url: string, fetcher: typeof fetch, maximum: number, f
       }
       if (!response.ok) {
         await response.body?.cancel();
+        const limit = githubApi && githubRateLimit(response);
+        if (limit) throw limit;
         throw new SourceError(`官方来源请求失败（HTTP ${response.status}）。`, 'error');
       }
       const contentLength = response.headers.get('content-length');
@@ -143,7 +168,7 @@ async function readJson(url: string, fetcher: typeof fetch): Promise<Record<stri
 
 function githubUrl(source: GitHubSource): string { return `https://github.com/Meteorkid/${source.repository}`; }
 
-function releaseVersion(release: Record<string, unknown>): string {
+function releaseVersion(source: GitHubSource, release: Record<string, unknown>): string {
   if (release.draft !== false || release.prerelease !== false ||
       (typeof release.name === 'string' && /(?:^|[\s._()-])(?:alpha|beta|rc\d*|preview|pre-release|prerelease|nightly|snapshot|canary)(?:$|[\s._()-])/i.test(release.name))) {
     throw new SourceError('来源是草稿或预览发布，不能同步到正式下载。');
@@ -151,11 +176,11 @@ function releaseVersion(release: Record<string, unknown>): string {
   if (!positiveInteger(release.id) || typeof release.published_at !== 'string' || !Number.isFinite(Date.parse(release.published_at))) {
     throw new SourceError('官方发布缺少有效的发布标识或发布时间。');
   }
-  return stableVersion(release.tag_name);
+  return tagVersion(source, release.tag_name);
 }
 
 async function releaseAssets(source: GitHubSource, release: Record<string, unknown>, rules: AssetRule[], fetcher: typeof fetch): Promise<ReleaseAsset[]> {
-  const version = releaseVersion(release);
+  const version = releaseVersion(source, release);
   if (!Array.isArray(release.assets)) throw new SourceError('官方发布没有资产列表。');
   const assets = release.assets.map(record);
   const pick = (name: string) => {
@@ -176,12 +201,18 @@ async function releaseAssets(source: GitHubSource, release: Record<string, unkno
       if (typeof asset.digest !== 'string' || !/^sha256:[a-f0-9]{64}$/i.test(asset.digest)) throw new SourceError('官方资产没有有效的 SHA-256 校验值。');
       sha256 = asset.digest.slice(7).toLowerCase();
     } else {
-      const sidecar = pick(`${name}.sha256`);
+      const checksumName = `${name}.sha256`;
+      const manifest = assets.some(item => item.name === checksumName) ? undefined : source.checksums?.(version);
+      const sidecar = pick(manifest ?? checksumName);
       if ((sidecar.size as number) > MAX_SIDECAR_BYTES) throw new SourceError('官方 SHA-256 校验文件超过允许大小。');
       const text = (await readRemote(sidecar.browser_download_url as string, fetcher, MAX_SIDECAR_BYTES, true)).trim();
-      const match = /^([a-f0-9]{64})(?:[ \t]+\*?([^\r\n]+))?$/i.exec(text);
-      if (!match || (match[2] !== undefined && match[2] !== name)) throw new SourceError('官方 SHA-256 校验文件没有精确匹配安装包。');
-      sha256 = match[1].toLowerCase();
+      const matches: string[] = [];
+      for (const line of manifest ? text.split(/\r?\n/) : [text]) {
+        const match = /^([a-f0-9]{64})(?:[ \t]+\*?([^\r\n]+))?$/i.exec(line);
+        if (match && (match[2] === name || (!manifest && !match[2]))) matches.push(match[1]);
+      }
+      if (matches.length !== 1) throw new SourceError('官方 SHA-256 校验文件没有精确匹配安装包。');
+      sha256 = matches[0].toLowerCase();
     }
     return { fileId: rule.fileId, name, url: asset.browser_download_url as string, sha256, bytes: asset.size as number, architecture: rule.architecture, assetId: asset.id as number };
   }));
@@ -192,24 +223,51 @@ function baseline(downloads: CurrentDownload[]): string | null {
   return versions.length === 1 && versions[0] ? versions[0] : null;
 }
 
-async function inspectGitHub(product: CurrentProduct, source: GitHubSource, row: ProductUpdateRow, fetcher: typeof fetch): Promise<void> {
+/** DuoCast 的 latest 只代表其中一个平台，另一个平台沿发布历史查找。 */
+async function latestForPlatform(source: GitHubSource, fetcher: typeof fetch, latest: Record<string, unknown>) {
+  if (source.productId !== 'duocast') return latest;
+  const windows = source.platform === 'windows';
+  if (String(latest.tag_name).endsWith('-windows') === windows) return latest;
+
+  const releasesUrl = `https://api.github.com/repos/Meteorkid/${source.repository}/releases`;
+  // GitHub 按发布时间分页，修订旧版本可能排在更高版本前面。
+  let best: { version: string; release: Record<string, unknown> } | undefined;
+  for (let page = 1; page <= 10; page++) {
+    const url = `${releasesUrl}?per_page=30${page > 1 ? `&page=${page}` : ''}`;
+    const history: unknown = JSON.parse(await readRemote(url, fetcher, MAX_JSON_BYTES));
+    if (!Array.isArray(history)) throw new SourceError('官方来源返回了无效数据。', 'error');
+    for (const release of history.map(record)) {
+      try {
+        const version = releaseVersion(source, release);
+        if (!best || compareVersions(version, best.version) > 0) best = { version, release };
+      } catch (error) {
+        if (!(error instanceof SourceError)) throw error;
+      }
+    }
+    if (history.length < 30) break;
+  }
+  if (best) return best.release;
+  throw new SourceError('没有找到该平台的正式发布。');
+}
+
+async function inspectGitHub(
+  product: CurrentProduct,
+  source: GitHubSource,
+  row: ProductUpdateRow,
+  fetcher: typeof fetch,
+  latestByRepo: Map<string, Promise<Record<string, unknown>>>,
+): Promise<void> {
   const rules = source.assets.filter(rule => product.downloads.some(download => download.id === rule.fileId));
   const downloads = product.downloads.filter(download => rules.some(rule => rule.fileId === download.id));
   row.currentVersion = baseline(downloads);
   if (!rules.length || downloads.length !== rules.length) throw new SourceError('没有唯一的已登记下载条目，不会新增或替换其他平台。');
-  const releasesUrl = `https://api.github.com/repos/Meteorkid/${source.repository}/releases`;
-  let release = await readJson(`${releasesUrl}/latest`, fetcher);
-  // DuoCast 的 Windows 独立发布可以占据 GitHub latest，后台仍检查已登记的 macOS 渠道。
-  if (source.productId === 'duocast' && /^v[0-9]+\.[0-9]+\.[0-9]+-windows$/.test(String(release.tag_name))) {
-    const history: unknown = JSON.parse(await readRemote(`${releasesUrl}?per_page=30`, fetcher, MAX_JSON_BYTES));
-    if (!Array.isArray(history)) throw new SourceError('官方来源返回了无效数据。', 'error');
-    const candidates = history.map(record).filter(item =>
-      item.draft === false && item.prerelease === false && /^v?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(String(item.tag_name)),
-    );
-    candidates.sort((a, b) => compareVersions(String(b.tag_name), String(a.tag_name)));
-    if (candidates.length) release = candidates[0];
+  let latest = latestByRepo.get(source.repository);
+  if (!latest) {
+    latest = readJson(`https://api.github.com/repos/Meteorkid/${source.repository}/releases/latest`, fetcher);
+    latestByRepo.set(source.repository, latest);
   }
-  row.latestVersion = releaseVersion(release);
+  const release = await latestForPlatform(source, fetcher, await latest);
+  row.latestVersion = releaseVersion(source, release);
   row.releaseId = release.id as number;
   row.tag = release.tag_name as string;
   row.sourceUrl = `${githubUrl(source)}/releases/tag/${row.tag}`;
@@ -269,19 +327,22 @@ async function inspectPyPI(product: CurrentProduct, row: ProductUpdateRow, fetch
 
 export async function discoverProductUpdates(current: CurrentProduct[], options: FetchOptions = {}): Promise<ProductUpdateRow[]> {
   const fetcher = options.fetcher ?? fetch;
-  return Promise.all(current.filter(product => product.productId === 'omnicrawl' || githubSources.some(source => source.productId === product.productId)).map(async product => {
-    const source = githubSources.find(entry => entry.productId === product.productId);
+  const latestByRepo = new Map<string, Promise<Record<string, unknown>>>();
+  const targets = updateTargets(current).filter(product => product.productId === 'omnicrawl' || githubSource(product));
+  return Promise.all(targets.map(async product => {
+    const source = githubSource(product);
     const row: ProductUpdateRow = {
-      productId: product.productId, name: product.name, channel: source ? 'github-stable' : 'pypi',
+      productId: product.productId, platform: product.platform, name: product.name, channel: source ? 'github-stable' : 'pypi',
       currentVersion: null, latestVersion: null, status: 'error', message: '',
       sourceUrl: source ? `${githubUrl(source)}/releases` : PYPI_URL, publishedAt: null, assets: [],
     };
     try {
-      if (source) await inspectGitHub(product, source, row, fetcher);
+      if (source) await inspectGitHub(product, source, row, fetcher, latestByRepo);
       else await inspectPyPI(product, row, fetcher);
     } catch (error) {
       row.status = error instanceof SourceError ? error.status : 'error';
       row.message = error instanceof SourceError ? error.message : '无法检查官方来源，请稍后重试。';
+      if (error instanceof GitHubRateLimitError) row.retryAt = error.retryAt;
     }
     return row;
   }));
@@ -291,14 +352,14 @@ export async function discoverProductUpdates(current: CurrentProduct[], options:
 export async function verifyInspectedRow(row: ProductUpdateRow, options: FetchOptions = {}): Promise<void> {
   const fetcher = options.fetcher ?? fetch;
   if (row.status !== 'update') throw new SourceError('该检查项不能同步。');
-  const source = githubSources.find(entry => entry.productId === row.productId);
+  const source = githubSource(row);
   if (source) {
-    if (row.channel !== 'github-stable' || !positiveInteger(row.releaseId) || !row.tag || stableVersion(row.tag) !== row.latestVersion ||
+    if (row.channel !== 'github-stable' || !positiveInteger(row.releaseId) || !row.tag || tagVersion(source, row.tag) !== row.latestVersion ||
         row.sourceUrl !== `${githubUrl(source)}/releases/tag/${row.tag}` || !row.assets.length || row.link) throw new SourceError('检查快照不符合固定发布规则。');
     const rules = source.assets.filter(rule => row.assets.some(asset => asset.fileId === rule.fileId));
     if (rules.length !== row.assets.length) throw new SourceError('检查快照包含未登记或重复的平台。');
     const release = await readJson(`https://api.github.com/repos/Meteorkid/${source.repository}/releases/${row.releaseId}`, fetcher);
-    if (release.id !== row.releaseId || release.tag_name !== row.tag || releaseVersion(release) !== row.latestVersion) throw new SourceError('检查后的官方发布已变化，请重新检查。');
+    if (release.id !== row.releaseId || release.tag_name !== row.tag || releaseVersion(source, release) !== row.latestVersion) throw new SourceError('检查后的官方发布已变化，请重新检查。');
     const assets = await releaseAssets(source, release, rules, fetcher);
     for (const asset of assets) {
       const inspected = row.assets.find(candidate => candidate.fileId === asset.fileId)!;

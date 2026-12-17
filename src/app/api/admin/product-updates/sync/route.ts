@@ -51,7 +51,7 @@ export async function POST(request: NextRequest) {
     const job = await startProductUpdateSync(parsed.data.checkId);
     await logAdminAction(session, {
       action: 'product-updates.sync', targetType: 'product-update-job', targetId: job.id,
-      detail: { checkId: job.checkId, products: job.rows.length }, ip,
+      detail: { checkId: job.checkId, products: new Set(job.rows.map(row => row.productId)).size, channels: job.rows.length }, ip,
     });
     return privateJson({ userId: session.userId, job }, 202);
   } catch (error) {

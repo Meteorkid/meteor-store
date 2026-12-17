@@ -507,8 +507,8 @@ Footer 和内容列；后台页面**只写自己的正文**，不要再各自套
 
 ### DuoCast 上架边界
 
-- DuoCast为独立免费lab工具，提供 macOS 14.2+ Apple Silicon 和 Windows 10/11 x64 便携版。macOS 包 ad-hoc 签名、未经 Apple 公证；Windows 包链接到官方 GitHub Release。仓库未声明开源许可证，不标 MIT。
-- 下载使用稳定ID`macos-arm64`及私有R2短时签名，无需登录；后台产品更新控制台已登记官方`DuoCast-{version}-macOS-arm64.zip`，同步前会校验单一`DuoCast.app`、Info.plist与内部arm64主程序。安装与权限帮助为`duocast-first-play`。
+- DuoCast 为独立免费 lab 工具，提供 macOS 14.2+ Apple Silicon 和 Windows 10/11 x64 便携版。macOS 包 ad-hoc 签名、未经 Apple 公证，Windows 包未签名。仓库未声明开源许可证，不标 MIT。
+- 下载 ID 固定为 `macos-arm64` 和 `windows-x64`，无需登录。两端独立发版，后台按产品和平台区分检查与任务进度。同仓库的 GitHub latest 只代表其中一端，另一端要查发布历史。安装与权限帮助为 `duocast-first-play`。
 - 追加展示顺序不改变首页布局和主线产品顺序；封面基于真实界面做参数操作示意，第三槽始终等待设备，不能伪装实测三台设备同时播放。
 - 运行期Pass当前保留历史12款展开；新增的独立免费工具 `duocast`、`maclike`、`selection-translator` 在 `entitlements.ts` 的排除表中，不能借新增产品收回其他历史权益。显式免费入库记录仍保留。
 
@@ -622,7 +622,8 @@ bucket 完全隔离。服务层在
 - SelectWrite 沿用产品 ID `selection-translator`。改名时同步产品目录、首页文案及行星入口，并把素材纳入版本控制。
 
 - `/admin/product-updates` 使用两步流程：先检查并保存一小时有效的快照，再点击“一键同步”。不启用定时同步，也不恢复已暂停的每日巡检。
-- 固定来源与平台位于 `src/lib/product-updates/discovery.ts`。仅处理已登记的 XIsland/XNook macOS DMG、Statux macOS 两种独立包、omnicrawl-core PyPI、DuoCast macOS arm64 ZIP；npm/Web/Docker/helper Beta/Windows 预览不混入。ZIP会在内存中校验中央目录、单一应用边界和带`__TEXT`段/完整load commands的arm64 Mach-O，拒绝加密、ZIP64、Unicode Path Extra、符号链接、路径穿越与超限解压。相同版本不同 SHA 一律阻止覆盖。
+- GitHub 来源、架构及文件名统一登记在 `src/lib/product-updates/registry.ts`。仅处理 XIsland/XNook macOS DMG、Statux 两种 macOS 独立包、DuoCast 双平台、SelectWrite macOS、MacLike Windows Core 和 omnicrawl-core PyPI。预览、源码、项目包不参与。相同版本不同 SHA 一律阻止覆盖。
+- ZIP 在内存校验目录、解压大小和主程序架构。SelectWrite 保留 `SelectionTranslator.app`，只允许 Sparkle 框架登记的相对链接。外链下载同步成私有对象时必须去掉旧 `url`，否则下载 API 仍会重定向到旧包。
 - 产品价格、`gated` 和下载 `id` 仍来自 `products.ts`。版本、SHA、私有对象 key 由 `data/product-updates/catalog.json` 严格白名单覆盖；产品页与下载 API 共用 `catalog.ts` 实时读取，无需重建。不要另加静态下载读取路径。
 - 同步由 `scripts/product-update-worker.sh` 取得 OS 文件锁后运行 Node 22 worker，逐项复核发布记录、下载校验、R2 `IfNoneMatch: '*'` 写入及完整回读；确认成功后原子切换目录，失败项保留原下载。不要直接从 API 执行大包上传。
 - 状态目录 700、文件 600，保留最近 20 份历史目录和旧 R2 对象。部署前确认没有 queued/running 任务，并备份该目录；回滚代码时同步评估版本目录。操作见 `docs/process/product-update-console.md`。数据库备份不包含这份运行目录。

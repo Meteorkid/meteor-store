@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
 import { useAuth } from '@/components/AuthProvider';
+import { updateKey } from '@/lib/product-updates/registry';
 import type { ProductUpdateCheck, ProductUpdateJob, ProductUpdateState } from '@/lib/product-updates/types';
 
 const text = {
@@ -11,9 +12,10 @@ const text = {
     boundary: '仅同步已登记的稳定安装包与 PyPI 包链接。检查不会更改网站下载，也不会启用定时同步。',
     check: '检查产品更新', checking: '正在检查…', sync: '一键同步', syncing: '正在启动同步…',
     loading: '正在读取产品更新状态…', retry: '重新读取状态', empty: '先检查产品更新，查看可同步的官方版本。',
+    retryAt: '可重新检查时间',
     current: '当前下载版本', latest: '官方最新版本', checkedAt: '检查时间', publishedAt: '官方发布时间',
     source: '官方来源', files: '文件与校验信息', currentFiles: '当前下载', size: '大小', architecture: '架构',
-    unknown: '尚未检查', updates: '个产品可同步', noUpdates: '本次检查没有可同步的更新。',
+    unknown: '尚未检查', updates: (count: number) => `${count} 个下载渠道可同步`, noUpdates: '本次检查没有可同步的更新。',
     previousCheck: '上次检查结果（需重新检查）', previousLatest: '上次检查的官方版本',
     stale: '下载目录已发生变化，请重新检查后再同步。', expired: '检查结果已超过一小时，请重新检查。',
     validity: '检查结果一小时内有效；同步前会再次核验同一版本与文件。',
@@ -22,7 +24,7 @@ const text = {
     refreshing: '同步任务会继续在后台运行，此处每两秒更新进度。',
     failed: '暂时无法读取状态，请重试。', requestFailed: '操作失败，请稍后重试。',
     conflict: '检查结果已失效或已有同步任务，请重新读取状态后再检查。', limited: '操作过于频繁，请稍后重试。',
-    forbidden: '当前账号已无管理权限，请刷新页面。', partial: '部分产品同步失败，失败项继续保留原下载。',
+    forbidden: '当前账号已无管理权限，请刷新页面。', partial: '部分渠道同步失败，失败项继续保留原下载。',
     complete: '同步已完成，当前下载版本已刷新。', jobFailed: '同步失败，原下载保持可用。',
     status: { update: '可更新', current: '已是最新', blocked: '暂不可同步', error: '来源检查失败' },
     jobStatus: { queued: '等待启动', running: '同步中', completed: '同步完成', partial: '部分完成', failed: '同步失败' },
@@ -35,9 +37,10 @@ const text = {
     boundary: 'Only registered stable installers and PyPI package links are included. Checking does not change downloads or enable scheduled syncing.',
     check: 'Check product updates', checking: 'Checking…', sync: 'Sync all updates', syncing: 'Starting sync…',
     loading: 'Loading product updates…', retry: 'Reload status', empty: 'Check product updates to review available official releases.',
+    retryAt: 'Check again after',
     current: 'Current download', latest: 'Latest official version', checkedAt: 'Checked', publishedAt: 'Official release date',
     source: 'Official source', files: 'Files and checksums', currentFiles: 'Current downloads', size: 'Size', architecture: 'Architecture',
-    unknown: 'Not checked', updates: 'products ready to sync', noUpdates: 'This check found no updates ready to sync.',
+    unknown: 'Not checked', updates: (count: number) => `${count} download channel${count === 1 ? '' : 's'} ready to sync`, noUpdates: 'This check found no updates ready to sync.',
     previousCheck: 'Previous check (check again)', previousLatest: 'Official version at last check',
     stale: 'The download catalog has changed. Check again before syncing.', expired: 'This check is more than one hour old. Check again.',
     validity: 'Checks are valid for one hour. The same release and files are verified again before syncing.',
@@ -46,7 +49,7 @@ const text = {
     refreshing: 'The job continues in the background. Progress refreshes every two seconds.',
     failed: 'Status is temporarily unavailable. Please retry.', requestFailed: 'The request failed. Please try again.',
     conflict: 'The check is no longer valid or another sync is active. Reload status and check again.', limited: 'Too many requests. Please try again shortly.',
-    forbidden: 'This account no longer has admin access. Refresh the page.', partial: 'Some products failed to sync. Their existing downloads remain available.',
+    forbidden: 'This account no longer has admin access. Refresh the page.', partial: 'Some download channels failed to sync. Their existing downloads remain available.',
     complete: 'Sync completed. Current download versions have been refreshed.', jobFailed: 'Sync failed. Existing downloads remain available.',
     status: { update: 'Update available', current: 'Up to date', blocked: 'Sync blocked', error: 'Source check failed' },
     jobStatus: { queued: 'Queued', running: 'Syncing', completed: 'Completed', partial: 'Partially completed', failed: 'Failed' },
@@ -57,6 +60,9 @@ const text = {
 };
 
 const englishReasons: Record<string, string> = {
+  'GitHub 发布查询已达限额，请稍后重试。': 'GitHub release checks are rate limited. Please try again later.',
+  '发布标签与登记平台不匹配。': 'The release tag does not match the registered platform.',
+  '没有找到该平台的正式发布。': 'No stable release was found for this platform.',
   '官方来源返回了无效数据。': 'The official source returned invalid data.',
   '版本不是受支持的正式版本；预览版、测试版和非标准版本不会同步。': 'This is not a supported stable version. Preview, beta, and nonstandard versions cannot be synced.',
   '官方资产地址不在允许范围内。': 'The official asset URL is outside the allowed source list.',
@@ -234,6 +240,9 @@ function ProductUpdatesContent({ userId, initialState }: { userId: string; initi
   const formatTime = (value: string | null | undefined) => value && Number.isFinite(Date.parse(value)) ? new Intl.DateTimeFormat(locale === 'en' ? 'en-US' : 'zh-CN', {
     dateStyle: 'medium', timeStyle: 'medium', timeZone: 'Asia/Shanghai',
   }).format(new Date(value)) : '—';
+  const retryTime = (value?: string) => value && (
+    <p className="mt-2 t-footnote text-amber-100">{copy.retryAt} · UTC+8: <time dateTime={value}>{formatTime(value)}</time></p>
+  );
   const formatBytes = (bytes: number) => `${new Intl.NumberFormat(locale === 'en' ? 'en-US' : 'zh-CN', { maximumFractionDigits: 1 }).format(bytes / 1024 / 1024)} MiB`;
   const messageText = (message: string, fallback: string) => {
     if (locale === 'zh') return message || fallback;
@@ -268,7 +277,7 @@ function ProductUpdatesContent({ userId, initialState }: { userId: string; initi
       <div className="my-6 space-y-2 t-footnote text-white/70" aria-live="polite">
         {check ? <>
           <p>{copy.checkedAt} · UTC+8: {formatTime(check.checkedAt)}</p>
-          <p>{historical ? copy.previousCheck : updateCount > 0 ? `${updateCount} ${copy.updates}` : copy.noUpdates}</p>
+          <p>{historical ? copy.previousCheck : updateCount > 0 ? copy.updates(updateCount) : copy.noUpdates}</p>
           <p className={stale || expired ? 'text-amber-100' : ''}>{stale ? copy.stale : expired ? copy.expired : copy.validity}</p>
         </> : <p>{copy.empty}</p>}
       </div>
@@ -283,17 +292,18 @@ function ProductUpdatesContent({ userId, initialState }: { userId: string; initi
           <div><dt className="text-white/60">{copy.finishedAt} · UTC+8</dt><dd className="mt-1">{formatTime(state.job.finishedAt)}</dd></div>
         </dl>
         <ul className="mt-5 divide-y divide-white/10">
-          {state.job.rows.map(row => <li key={row.productId} className="py-3">
-            <div className="flex flex-wrap justify-between gap-2 text-sm"><span>{state.current.find(product => product.productId === row.productId)?.name ?? row.productId}</span><span className={row.status === 'failed' ? 'text-amber-100' : 'text-white/70'}>{copy.progress[row.status]}</span></div>
+          {state.job.rows.map(row => <li key={updateKey(row)} className="py-3">
+            <div className="flex flex-wrap justify-between gap-2 text-sm"><span>{state.current.find(product => updateKey(product) === updateKey(row))?.name ?? row.productId}</span><span className={row.status === 'failed' ? 'text-amber-100' : 'text-white/70'}>{copy.progress[row.status]}</span></div>
             {row.message && <p className="mt-1 break-words t-footnote text-white/60">{messageText(row.message, copy.progress[row.status])}</p>}
+            {retryTime(row.retryAt)}
           </li>)}
         </ul>
       </section>}
       <div className="space-y-4">
         {state.current.map(product => {
-          const row = check?.rows.find(item => item.productId === product.productId);
+          const row = check?.rows.find(item => updateKey(item) === updateKey(product));
           const currentVersion = [...new Set(product.downloads.map(download => download.version).filter(Boolean))].join(' / ') || '—';
-          return <section key={product.productId} aria-label={product.name} className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.02] p-5 sm:p-6">
+          return <section key={updateKey(product)} aria-label={product.name} className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.02] p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="t-title-3">{product.name}</h2>
               <span className={`rounded-full px-3 py-1 text-xs font-medium ${row?.status === 'update' ? 'bg-violet-500/20 text-violet-200' : row?.status === 'current' ? 'bg-emerald-500/10 text-emerald-200' : row ? 'bg-amber-500/10 text-amber-100' : 'bg-white/5 text-white/70'}`}>{row ? `${historical ? `${copy.previousCheck}: ` : ''}${copy.status[row.status]}` : copy.unknown}</span>
             </div>
@@ -303,6 +313,7 @@ function ProductUpdatesContent({ userId, initialState }: { userId: string; initi
             </dl>
             {row && <>
               <p className="mt-4 break-words t-footnote text-white/70">{messageText(row.message, copy.rowMessage[row.status])}</p>
+              {retryTime(row.retryAt)}
               <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 t-footnote text-white/60">
                 <a href={row.sourceUrl} target="_blank" rel="noopener noreferrer" className="break-all text-violet-200 underline underline-offset-4">{copy.source} · {copy.channel[row.channel]}</a>
                 <p>{copy.publishedAt} · UTC+8: {formatTime(row.publishedAt)}</p>

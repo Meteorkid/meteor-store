@@ -112,6 +112,17 @@ describe('产品更新管理接口', () => {
     expect(mocks.audit).toHaveBeenCalledWith(expect.objectContaining({ userId: 'admin-a' }), expect.objectContaining({ action: 'product-updates.check', targetId: checkId }));
   });
 
+  it('DuoCast 两个渠道只算一个产品，检查和同步分别记录渠道数', async () => {
+    const rows = ['macos', 'windows'].map(platform => ({ productId: 'duocast', platform, status: 'update' }));
+    mocks.check.mockResolvedValue({ ...check, rows: [...rows, { productId: 'maclike', status: 'current' }] });
+    mocks.sync.mockResolvedValue({ ...job, rows });
+    expect((await CHECK(request('check'))).status).toBe(200);
+    expect((await SYNC(request('sync', { checkId }))).status).toBe(202);
+    expect(mocks.audit.mock.calls.map(call => call[1].detail)).toEqual([
+      { products: 2, channels: 3, updates: 2 }, { checkId, products: 1, channels: 2 },
+    ]);
+  });
+
   it('检查不接受客户端来源参数', async () => {
     const response = await CHECK(request('check', { url: 'https://evil.example' }));
     expect(response.status).toBe(400);
@@ -133,7 +144,7 @@ describe('产品更新管理接口', () => {
     expect(response.headers.get('cache-control')).toBe('no-store');
     expect(await response.json()).toEqual({ userId: 'admin-a', job });
     expect(mocks.sync).toHaveBeenCalledWith(checkId);
-    expect(mocks.audit).toHaveBeenCalledWith(expect.objectContaining({ userId: 'admin-a' }), expect.objectContaining({ action: 'product-updates.sync', targetId: 'job-1', detail: { checkId, products: 1 } }));
+    expect(mocks.audit).toHaveBeenCalledWith(expect.objectContaining({ userId: 'admin-a' }), expect.objectContaining({ action: 'product-updates.sync', targetId: 'job-1', detail: { checkId, products: 1, channels: 1 } }));
   });
 
   it.each([

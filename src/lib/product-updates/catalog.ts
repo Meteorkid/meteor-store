@@ -4,6 +4,7 @@ import path from 'node:path';
 import { products, type Product } from '../../data/products.ts';
 import type { CurrentDownload, CurrentProduct, DownloadOverride, ReleaseCatalog } from './types.ts';
 import { isSoftwareLicensingEnabled } from '../software-licenses/config.ts';
+import { registeredFiles } from './registry.ts';
 
 interface CatalogOptions {
   directory?: string;
@@ -14,13 +15,6 @@ const CATALOG_LIMIT = 64 * 1024;
 const HISTORY_LIMIT = 20;
 const STABLE_VERSION = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 const PYPI_VERSION = /^(0|[1-9]\d*)(\.(0|[1-9]\d*)){1,3}$/;
-const ALLOWED_FILES: Record<string, readonly string[]> = {
-  xisland: ['dmg'],
-  xnook: ['dmg'],
-  statux: ['macos-arm64', 'macos-x64'],
-  omnicrawl: ['pypi'],
-  duocast: ['macos-arm64'],
-};
 const writeQueues = new Map<string, Promise<void>>();
 
 function catalogDirectory(options: CatalogOptions): string {
@@ -68,14 +62,14 @@ function validateCatalog(value: unknown): ReleaseCatalog {
 
   const downloads: ReleaseCatalog['downloads'] = {};
   for (const [productId, files] of Object.entries(value.downloads)) {
-    const allowed = Object.hasOwn(ALLOWED_FILES, productId) ? ALLOWED_FILES[productId] : undefined;
-    if (!allowed || !isRecord(files)) throw new Error('下载目录包含未登记的产品');
+    const rules = registeredFiles(productId);
+    const pypi = productId === 'omnicrawl';
+    if ((!pypi && !rules.length) || !isRecord(files)) throw new Error('下载目录包含未登记的产品');
     const product = products.find((item) => item.id === productId);
     downloads[productId] = {};
     for (const [fileId, override] of Object.entries(files)) {
       const original = product?.downloads?.find((item) => item.id === fileId);
-      if (!allowed.includes(fileId) || !original || !isRecord(override)) throw new Error('下载目录包含未登记的文件');
-      const pypi = productId === 'omnicrawl';
+      if (!original || !isRecord(override)) throw new Error('下载目录包含未登记的文件');
       assertKeys(override, pypi ? ['version', 'url'] : ['version', 'sha256', 'r2Key']);
       if (typeof override.version !== 'string' || override.version.length > 64
           || !(pypi ? PYPI_VERSION : STABLE_VERSION).test(override.version)) {
@@ -83,13 +77,13 @@ function validateCatalog(value: unknown): ReleaseCatalog {
       }
       let normalized: DownloadOverride;
       if (pypi) {
+        if (fileId !== 'pypi') throw new Error('下载目录包含未登记的文件');
         if (override.url !== 'https://pypi.org/project/omnicrawl-core/') throw new Error('PyPI 地址不在允许范围内');
         normalized = { version: override.version, url: override.url };
       } else {
-        const fileName = productId === 'xisland' ? `XIsland-${override.version}.dmg`
-          : productId === 'xnook' ? `XNook-${override.version}.dmg`
-            : productId === 'duocast' ? `DuoCast-${override.version}-macOS-arm64.zip`
-              : fileId === 'macos-arm64' ? 'statux-darwin-arm64' : 'statux-darwin-x64';
+        const rule = rules.find(item => item.fileId === fileId);
+        if (!rule) throw new Error('下载目录包含未登记的文件');
+        const fileName = rule.name(override.version);
         if (typeof override.sha256 !== 'string' || !/^[a-f0-9]{64}$/i.test(override.sha256)
             || override.r2Key !== `releases/${productId}/${override.version}/${fileName}`) {
           throw new Error('下载对象路径或 SHA-256 不正确');
@@ -112,29 +106,32 @@ function withDownloads(product: Product, catalog: ReleaseCatalog): Product {
     // 早先过滤是为了挡住「免费入库换永久权益」绕过试用；现在运营策略是**限时免费**，
     // 零元档是有意的，领取会写 ¥0 订单并照常发永久激活码（见 /api/claim）。
     // 若这里继续过滤，定价区会被清空成一片空白——用户既看不到价格也领不到码。
-    downloads: product.downloads?.map((download) => ({
-      ...download,
-      ...catalog.downloads[product.id]?.[download.id],
-      ...(trialDownload && download.gated ? {
-        gated: false,
-        note: {
+    downloads: product.downloads?.map(download => {
+      const override = catalog.downloads[product.id]?.[download.id];
+      const resolved = { ...download, ...override };
+      // 下载路由优先使用 url。切到已验证的私有对象后，不能再跳回旧版 GitHub 链接。
+      if (override?.r2Key) delete resolved.url;
+      if (trialDownload && download.gated) {
+        resolved.gated = false;
+        resolved.note = {
           zh: '免费下载，完整试用 14 天。试用结束后可用激活码继续使用。',
           en: 'Free download with a 14-day full trial. After the trial, enter an activation code to continue.',
-        },
-      } : {}),
-    })),
+        };
+      }
+      return resolved;
+    }),
   };
 }
 
 function currentProducts(catalog: ReleaseCatalog): CurrentProduct[] {
-  return products.filter((product) => product.downloads?.length && Object.hasOwn(ALLOWED_FILES, product.id))
-    .map((product) => ({
-      productId: product.id,
-      name: product.name.zh,
-      downloads: withDownloads(product, catalog).downloads!.map(({ id, version, sha256, r2Key, url, gated }) => ({
-        id, version, sha256, r2Key, url, gated,
-      })),
-    }));
+  return products.flatMap(product => {
+    if (!product.downloads?.length) return [];
+    const rules = registeredFiles(product.id);
+    const downloads = withDownloads(product, catalog).downloads!
+      .filter(file => product.id === 'omnicrawl' ? file.id === 'pypi' : rules.some(rule => rule.fileId === file.id))
+      .map(({ id, version, sha256, r2Key, url, gated }) => ({ id, version, sha256, r2Key, url, gated }));
+    return downloads.length ? [{ productId: product.id, name: product.name.zh, downloads }] : [];
+  });
 }
 
 function stableJson(value: unknown): string {

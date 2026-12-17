@@ -4,11 +4,12 @@ import path from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { readCurrentCatalog, writeCatalog } from '../catalog.ts';
+import { verifyInspectedRow } from '../discovery.ts';
 import { runProductUpdateJob } from '../worker.ts';
 import { readStateFile, writeStateFile } from '../state.ts';
 import type { JobRecord } from '../state.ts';
 import type { ProductUpdateRow } from '../types';
-import { duoCastZip } from './zip-fixture';
+import { duoCastZip, windowsZip } from './zip-fixture';
 
 let directory: string;
 const body = Buffer.alloc(1024);
@@ -56,7 +57,7 @@ async function queue(rows = [row()]): Promise<JobRecord> {
   const record: JobRecord = {
     check: { id: randomUUID(), checkedAt: new Date().toISOString(), baseRevision: (await readCurrentCatalog()).revision, rows },
     job: { id: randomUUID(), checkId: '', status: 'queued', startedAt: new Date().toISOString(), updatedAt: new Date().toISOString(), finishedAt: null,
-      rows: rows.filter(row => row.status === 'update').map(row => ({ productId: row.productId, status: 'pending', message: '' })) }, pid: null,
+      rows: rows.filter(row => row.status === 'update').map(row => ({ productId: row.productId, platform: row.platform, status: 'pending', message: '' })) }, pid: null,
   };
   record.job.checkId = record.check.id;
   await writeStateFile('job', record);
@@ -139,6 +140,32 @@ describe('产品更新后台任务（隔离安装包与存储）', () => {
     });
     expect((await readStateFile<JobRecord>('job'))?.job.status).toBe('completed');
   });
+  it.each([true, false])('两个 DuoCast 渠道独立切换，Windows 回读成功为 %s', async success => {
+    const mac = { ...row('duocast'), platform: 'macos' as const };
+    const windows = windowsZip();
+    const name = 'DuoCast-v0.1.19-win-x64-portable.zip';
+    const releaseUrl = 'https://github.com/Meteorkid/duocast/releases';
+    const win: ProductUpdateRow = {
+      ...mac, platform: 'windows', currentVersion: '0.1.18', latestVersion: '0.1.19', releaseId: 43,
+      tag: 'v0.1.19-windows', sourceUrl: releaseUrl + '/tag/v0.1.19-windows',
+      assets: [{
+        name, fileId: 'windows-x64', architecture: 'windows-x64', assetId: 2, bytes: windows.length,
+        url: releaseUrl + '/download/v0.1.19-windows/' + name, sha256: createHash('sha256').update(windows).digest('hex'),
+      }],
+    };
+    const record = await queue([mac, win]);
+    const deps = dependencies();
+    deps.download.mockResolvedValueOnce(duocastBody).mockResolvedValueOnce(windows);
+    if (!success) deps.upload.mockResolvedValueOnce(undefined).mockRejectedValueOnce(new Error('read-back failed'));
+    await runProductUpdateJob(record.job.id, deps);
+    const { catalog } = await readCurrentCatalog();
+    expect(catalog.downloads.duocast['macos-arm64'].version).toBe('2.1.0');
+    expect(catalog.downloads.duocast['windows-x64']?.r2Key).toBe(success ? 'releases/duocast/0.1.19/' + name : undefined);
+    expect((await readStateFile<JobRecord>('job'))?.job).toMatchObject({
+      status: success ? 'completed' : 'partial',
+      rows: [{ platform: 'macos', status: 'synced' }, { platform: 'windows', status: success ? 'synced' : 'failed' }],
+    });
+  });
   it('hash错误阻止上传且不生成发布目录', async () => {
     const record = await queue(); const deps = dependencies(); deps.download.mockResolvedValue(Buffer.from('incorrect'));
     await runProductUpdateJob(record.job.id, deps);
@@ -154,6 +181,18 @@ describe('产品更新后台任务（隔离安装包与存储）', () => {
     expect(deps.download).not.toHaveBeenCalled();
     expect(await readFile(path.join(directory, 'job.json'), 'utf8')).not.toContain('PRIVATE');
     expect((await readStateFile<JobRecord>('job'))?.job.rows[0].message).toBe('官方发布复核失败，此产品保留原下载');
+    expect((await readCurrentCatalog()).catalog.downloads).toEqual({});
+  });
+  it('复核正式发布时遇到限流，进度保留重试时间，不下载或切换文件', async () => {
+    const record = await queue([row('duocast')]);
+    const deps = dependencies();
+    const fetcher = async () => new Response(null, { status: 403, headers: { 'retry-after': '90' } });
+    const now = Date.now();
+    await runProductUpdateJob(record.job.id, { ...deps, verifyRow: entry => verifyInspectedRow(entry, { fetcher }) });
+    const progress = (await readStateFile<JobRecord>('job'))!.job.rows[0];
+    expect(progress).toMatchObject({ status: 'failed', message: 'GitHub 发布查询已达限额，请稍后重试。' });
+    expect(Date.parse(progress.retryAt!)).toBeGreaterThanOrEqual(now + 90_000);
+    expect(deps.download).not.toHaveBeenCalled();
     expect((await readCurrentCatalog()).catalog.downloads).toEqual({});
   });
   it('启动前目录变更拒绝任务', async () => {
