@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { buildOpenGraphMetadata } from '@/lib/seo';
+import { CONTACT_EMAIL } from '@/lib/constants';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import Header from '@/components/Header';
@@ -52,10 +53,10 @@ export default async function StudentPage({
             <p className="text-sm leading-relaxed text-gray-300">
               {t('manualDescription')}
               <a
-                href={`mailto:meteor@stu.gpnu.edu.cn?subject=${encodeURIComponent(t('emailSubject'))}`}
+                href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t('emailSubject'))}`}
                 className="mx-1 underline decoration-amber-300/40 underline-offset-4 hover:decoration-amber-300"
               >
-                meteor@stu.gpnu.edu.cn
+                {CONTACT_EMAIL}
               </a>
               {t('manualAction')}
             </p>

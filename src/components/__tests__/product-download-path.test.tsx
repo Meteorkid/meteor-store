@@ -3,18 +3,32 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import ProductPage, { dynamic } from '@/app/[locale]/products/[id]/page';
 import LoginPage from '@/app/[locale]/login/page';
 import DownloadCard from '@/components/DownloadCard';
-import type { LocalizedProduct } from '@/data/products';
+import { products, type LocalizedProduct } from '@/data/products';
+import { CONTACT_EMAIL } from '@/lib/constants';
 import { readCurrentCatalog, writeCatalog } from '@/lib/product-updates/catalog';
+import zh from '../../../messages/zh.json';
+import en from '../../../messages/en.json';
 
-vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
-vi.mock('next-intl/server', () => ({
-  getTranslations: async () => (key: string) => key,
-  setRequestLocale: vi.fn(),
+const offer = vi.hoisted(() => ({ showPricing: true, free: false }));
+vi.mock('@/lib/constants', async original => ({
+  ...await original<typeof import('@/lib/constants')>(),
+  get SHOW_PRICING() { return offer.showPricing; },
 }));
+vi.mock('@/lib/free-license', () => ({ isSiteFreeLicenseEnabled: async () => offer.free }));
+vi.mock('@/lib/auth', () => ({ getSession: async () => null }));
+vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
+vi.mock('next-intl/server', async () => {
+  const { createTranslator } = await vi.importActual<typeof import('next-intl')>('next-intl');
+  return {
+    getTranslations: async ({ locale, namespace }: { locale: string; namespace: keyof typeof zh }) =>
+      createTranslator({ locale, messages: locale === 'en' ? en : zh, namespace }),
+    setRequestLocale: vi.fn(),
+  };
+});
 vi.mock('@/components/AuthProvider', () => ({ useAuth: () => ({ user: null }) }));
 vi.mock('@/i18n/navigation', () => ({
   Link: (props: AnchorHTMLAttributes<HTMLAnchorElement>) => <a {...props} />,
@@ -35,7 +49,7 @@ vi.mock('@/components/DownloadSection', () => ({
 }));
 vi.mock('@/components/ProductDemoEmbed', () => ({ default: () => null }));
 vi.mock('@/components/PassOwnedBadge', () => ({ default: () => null }));
-vi.mock('@/components/ProductPricingCards', () => ({ default: () => null }));
+vi.mock('@/components/ProductPricingCards', () => ({ default: () => <div data-testid="pricing-cards" /> }));
 vi.mock('@/components/AuthForm', () => ({
   default: ({ next, appName }: { next: string; appName?: string }) => <a href={next}>{appName ?? '登录后的目的地'}</a>,
 }));
@@ -53,6 +67,51 @@ function renderDownload(productId: string, gated: boolean) {
     />,
   );
 }
+
+describe('购买前的学生免费计划提示', () => {
+  afterEach(() => {
+    offer.showPricing = true;
+    offer.free = false;
+    vi.unstubAllEnvs();
+  });
+
+  async function renderProduct(id: string, locale: 'zh' | 'en') {
+    return renderToStaticMarkup(await ProductPage({ params: Promise.resolve({ id, locale }), searchParams: Promise.resolve({}) }));
+  }
+
+  it.each(['zh', 'en'] as const)('%s 全部产品首屏都有学生计划和带产品名的邮件入口，购买前也能看到提醒', async locale => {
+    const messages = (locale === 'en' ? en : zh).StudentPage;
+    for (const product of products) {
+      const html = await renderProduct(product.id, locale);
+      const hero = html.split('</section>')[0];
+      const email = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(messages.emailSubject + ' · ' + product.name[locale])}`;
+      expect(hero, product.id).toContain('href="/student"');
+      expect(hero).toContain(messages.title);
+      expect(hero).toContain(locale === 'zh' ? '学校邮箱' : 'school email');
+      expect(hero).toContain(email);
+      const pricing = html.split('id="pricing"')[1].split('data-testid="pricing-cards"')[0];
+      if (product.pricing.some(plan => plan.price > 0) && product.status !== 'coming_soon') {
+        expect(html).toContain('data-testid="pricing-cards"');
+        expect(pricing).toContain(messages.beforePurchase);
+        expect(pricing).toContain('href="/student"');
+        expect(pricing).toContain(email);
+      } else {
+        expect(pricing).not.toContain('href="/student"');
+      }
+    }
+  });
+
+  it.each([true, false])('全站限免或隐藏定价时仍保留首屏入口，不再提醒付款（显示定价 %s）', async showPricing => {
+    vi.stubEnv('SOFTWARE_LICENSE_ENABLED', 'true');
+    offer.showPricing = showPricing;
+    offer.free = true;
+    const html = await renderProduct('xisland', 'zh');
+    expect(html.match(/href="\/student"/g)).toHaveLength(1);
+    expect(html).not.toContain(zh.StudentPage.beforePurchase);
+    if (showPricing) expect(html).toContain('全站限免开启');
+    else expect(html).not.toContain('id="pricing"');
+  });
+});
 
 describe('产品下载与登录路径', () => {
   it.each([
