@@ -52,11 +52,11 @@ describe('当前账号 API', () => {
     expect(mocks.isAdminSession).toHaveBeenCalledWith(session);
   });
 
-  it('已获赠电视会员的用户刷新后看到入口标记', async () => {
+  it('非专用账号即使获赠会员也不能获得影院入口', async () => {
     mocks.getSession.mockResolvedValue({ ...session, hasTvMembership: true });
     const response = await GET();
     const { user } = await response.json();
-    expect(user.canAccessTv).toBe(true);
+    expect(user.canAccessTv).toBe(false);
     expect(user).not.toHaveProperty('hasTvMembership');
   });
 

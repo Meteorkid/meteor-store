@@ -40,7 +40,18 @@ describe('电视选集接口', () => {
     expect(files.statSync).not.toHaveBeenCalled();
   });
 
+  it('管理员和历史电视会员不能读取其他账号的分集目录', async () => {
+    vi.stubEnv('TV_EMAILS', 'designated@example.test');
+    vi.stubEnv('ADMIN_EMAILS', 'admin@example.test');
+    for (const email of ['admin@example.test', user.email]) {
+      vi.mocked(getSession).mockResolvedValue({ ...user, email });
+      expect((await GET(request('alpha'))).status).toBe(404);
+    }
+    expect(files.statSync).not.toHaveBeenCalled();
+  });
+
   it('无效或不存在的剧集 ID 不会触发片源读取', async () => {
+    vi.stubEnv('TV_EMAILS', user.email);
     vi.mocked(getSession).mockResolvedValue(user);
     expect((await GET(request(''))).status).toBe(400);
     expect((await GET(request('missing'))).status).toBe(404);
@@ -48,6 +59,7 @@ describe('电视选集接口', () => {
   });
 
   it('电影、首屏和选集共用当前快照，原子替换或读取失败后不串用旧版', async () => {
+    vi.stubEnv('TV_EMAILS', user.email);
     vi.mocked(getSession).mockResolvedValue(user);
     const version = { dev: 1, ino: 1, mtimeNs: 10, ctimeNs: 10, size: 200 };
     files.statSync.mockReturnValue(version);

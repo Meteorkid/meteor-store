@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
 
 const mocks = vi.hoisted(() => ({ feed: vi.fn(), limit: vi.fn(), session: vi.fn(), bodyMatches: vi.fn() }));
@@ -11,6 +11,8 @@ vi.mock('next/cache', () => ({
 }));
 import { GET as search } from '../search/route';
 import { GET as legacySearch } from '../sb3/search/route';
+
+afterEach(() => vi.unstubAllEnvs());
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -97,7 +99,8 @@ describe('search 正文与 TV 权限', () => {
     expect(result.results.some((item: { href: string }) => item.href === '/tv')).toBe(false);
   });
 
-  it('TV 会员能搜到页面入口和单片', async () => {
+  it('电视专用账号能搜到页面入口和单片', async () => {
+    vi.stubEnv('TV_EMAILS', 'tv@example.com');
     mocks.session.mockResolvedValue({
       email: 'tv@example.com', emailVerified: true, hasTvMembership: true,
     });
@@ -112,7 +115,8 @@ describe('search 正文与 TV 权限', () => {
     expect(mocks.bodyMatches).not.toHaveBeenCalled();
   });
 
-  it('TV 会员能搜到单片，并带 TV 搜索直达链接', async () => {
+  it('电视专用账号能搜到单片，并带 TV 搜索直达链接', async () => {
+    vi.stubEnv('TV_EMAILS', 'tv@example.com');
     mocks.session.mockResolvedValue({
       email: 'tv@example.com', emailVerified: true, hasTvMembership: true,
     });
