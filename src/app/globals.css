@@ -609,6 +609,11 @@ body {
   mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 88%, transparent 100%);
 }
 
+/* 只让目录入口高于可点击的弹幕和表情层（32、33），保留悬浮发射器（42）与站点导航（50）。 */
+html[data-theme="danmaku"] :is([data-products-subnav], [data-product-card]) {
+  z-index: 34;
+}
+
 .site-glow-top {
   background-image: radial-gradient(ellipse 80% 60% at 50% 0%, var(--site-glow-deep), transparent 55%), radial-gradient(ellipse 60% 40% at 50% 0%, var(--site-glow-accent), transparent 60%);
 }
