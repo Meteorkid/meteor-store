@@ -1,9 +1,42 @@
 import { expect, test, type Page } from '@playwright/test';
+import { products } from '../src/data/products';
+import { GUEST_THEME_KEY, THEME_COOKIE } from '../src/lib/appearance';
 
 // 公开页面交互验收只允许 GET；统计、遥测和业务写入均不发送。
 test.beforeEach(async ({ page }) => {
   await page.route('**/*', route => route.request().method() === 'GET' ? route.continue() : route.abort());
   await page.route('**/api/auth/me', route => route.fulfill({ json: { user: null } }));
+});
+
+test('产品目录的每张卡片都是完整的点击区域，封面四周保留内边距', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/zh/products', { waitUntil: 'domcontentloaded' });
+  const covers = page.locator('main [data-product-cover]');
+  await expect(covers).toHaveCount(products.length);
+  const broken = await covers.evaluateAll(elements => elements.filter(cover => {
+    const card = cover.closest('a');
+    if (!card || card.getClientRects().length !== 1) return true;
+    const outer = card.getBoundingClientRect();
+    const inner = cover.getBoundingClientRect();
+    return inner.left <= outer.left || inner.right >= outer.right ||
+      inner.top <= outer.top || inner.bottom >= outer.bottom;
+  }).map(cover => cover.getAttribute('data-product-cover')));
+  expect(broken).toEqual([]);
+});
+
+test('弹幕经过产品索引和卡片时仍能点击定位、打开详情', async ({ page, baseURL }) => {
+  await page.context().addCookies([{ name: THEME_COOKIE, value: 'danmaku', url: baseURL! }]);
+  await page.addInitScript(key => localStorage.setItem(key, 'danmaku'), GUEST_THEME_KEY);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/zh/products', { waitUntil: 'domcontentloaded' });
+  // 固定一条真实弹幕的命中范围，避免随机的轨道和速度导致测试偶尔漏掉重叠。
+  const line = '[data-scene][data-paused] > button:first-of-type';
+  await page.addStyleTag({ content: `${line} { inset: 0 !important; width: 100%; height: 100%; animation: none !important; transform: none !important; }` });
+  await expect(page.locator(line)).toBeVisible();
+  await page.locator('[data-product-link="xnook"]').click({ timeout: 5000 });
+  await expect(page).toHaveURL(/\/zh\/products#xnook$/);
+  await page.locator('[data-product-cover="xnook"]').click({ timeout: 5000 });
+  await expect(page).toHaveURL(/\/zh\/products\/xnook$/);
 });
 
 async function openProduct(page: Page) {
