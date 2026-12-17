@@ -94,11 +94,12 @@ describe('POST /api/auth/login', () => {
   });
 
   it.each([true, false])('登录响应立即包含正确的管理员入口标记：%s', async admin => {
+    vi.stubEnv('TV_EMAILS', 'tv@example.com');
     vi.stubEnv('ADMIN_EMAILS', admin ? 'user@example.com' : 'other@example.com');
     state.user = { ...state.user, emailVerified: true };
     const response = await POST(request());
     const body = await response.json();
-    expect(body.user).toMatchObject({ id: 'U1', emailVerified: true, isAdmin: admin });
+    expect(body.user).toMatchObject({ id: 'U1', emailVerified: true, isAdmin: admin, canAccessTv: admin });
     expect(body.user).not.toHaveProperty('passwordHash');
     expect(state.createdSessions[0]).not.toHaveProperty('isAdmin');
   });

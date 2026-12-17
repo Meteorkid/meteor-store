@@ -40,14 +40,25 @@ describe('电视选集接口', () => {
     expect(files.statSync).not.toHaveBeenCalled();
   });
 
-  it('管理员和历史电视会员不能读取其他账号的分集目录', async () => {
+  it('历史电视会员和普通用户均不能读取分集目录', async () => {
     vi.stubEnv('TV_EMAILS', 'designated@example.test');
     vi.stubEnv('ADMIN_EMAILS', 'admin@example.test');
-    for (const email of ['admin@example.test', user.email]) {
+    for (const email of ['other@example.test', user.email]) {
       vi.mocked(getSession).mockResolvedValue({ ...user, email });
       expect((await GET(request('alpha'))).status).toBe(404);
     }
     expect(files.statSync).not.toHaveBeenCalled();
+  });
+
+  it('已验证的管理员无须会员资格即可访问分集，取消管理员后立即失效', async () => {
+    vi.stubEnv('TV_EMAILS', 'designated@example.test');
+    vi.stubEnv('ADMIN_EMAILS', 'admin@example.test');
+    vi.mocked(getSession).mockResolvedValue({ ...user, email: 'admin@example.test', hasTvMembership: false });
+    files.statSync.mockReturnValue({ dev: 1, ino: 98, mtimeNs: 22, ctimeNs: 22, size: 150 });
+    files.readFileSync.mockReturnValue(JSON.stringify({ 'alpha-ep-2': 'https://media.example.test/second' }));
+    expect((await GET(request('alpha'))).status).toBe(200);
+    vi.stubEnv('ADMIN_EMAILS', '');
+    expect((await GET(request('alpha'))).status).toBe(404);
   });
 
   it('无效或不存在的剧集 ID 不会触发片源读取', async () => {
