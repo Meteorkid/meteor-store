@@ -43,7 +43,10 @@ export async function POST(request: NextRequest) {
     const check = await checkProductUpdates();
     await logAdminAction(session, {
       action: 'product-updates.check', targetType: 'product-update-check', targetId: check.id,
-      detail: { products: check.rows.length, updates: check.rows.filter(row => row.status === 'update').length }, ip,
+      detail: {
+        products: new Set(check.rows.map(row => row.productId)).size, channels: check.rows.length,
+        updates: check.rows.filter(row => row.status === 'update').length,
+      }, ip,
     });
     return privateJson({ userId: session.userId, check });
   } catch (error) {

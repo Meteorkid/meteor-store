@@ -6,7 +6,7 @@
 
 1. 点击「检查产品更新」。只保存检查结果，网站下载不变。
 2. 核对当前版本、官方版本、来源及文件校验信息。「暂不可同步」的项目不会进入同步。
-3. 点击「一键同步」，同步本次检查中可更新的产品。离开页面后后台任务仍继续，重新进入可看进度。
+3. 点击「一键同步」，同步本次检查中所有可更新的下载渠道。离开页面后后台任务仍继续，重新进入可看进度。
 4. 完成后产品页与下载 API 使用新目录。部分失败时成功项更新，失败项保留原下载；重新检查后再重试。
 
 检查一小时内有效，目录发生变化后必须重查。后台执行时会重新核验同一 release ID、tag、asset ID、文件名、大小与 SHA；不会把检查后新出现的版本偷偷带入这次同步。
@@ -21,15 +21,21 @@
 | XNook | `Meteorkid/XNook` GitHub Releases | 已登记的 macOS DMG |
 | Statux | `Meteorkid/statux` GitHub Releases | 已登记的 macOS arm64/x64 独立程序 |
 | OmniCrawl | PyPI `omnicrawl-core` | 已发布包的版本和安装链接，开发阶段单独提示 |
-| DuoCast | `Meteorkid/duocast` GitHub Releases | 已登记的 macOS arm64 ZIP；校验单一 `DuoCast.app` 与内部 arm64 主程序 |
+| DuoCast · macOS | `Meteorkid/duocast` | `vX.Y.Z` 的 `DuoCast-X.Y.Z-macOS-arm64.zip` |
+| DuoCast · Windows | `Meteorkid/duocast` | `vX.Y.Z-windows` 的 `DuoCast-vX.Y.Z-win-x64-portable.zip` |
+| SelectWrite | `Meteorkid/SelectWrite` | `SelectWrite-X.Y.Z.zip`，保留产品 ID `selection-translator` 和应用包名 `SelectionTranslator.app` |
+| MacLike | `Meteorkid/MacLike` | 只取 `MacLike-Core-vX.Y.Z.zip` 的 Windows x64 运行包，不取源码和 Project 包 |
 
-Statux npm、Web/Docker、Ex-Memory helper Beta、Windows 版本不参与这套同步。DuoCast 的 Windows 发布成为 GitHub latest 时，后台从发布历史检查 macOS 稳定版。ZIP 只接受已登记的 DuoCast 文件名、单一 `DuoCast.app` 顶层应用和带完整 `__TEXT` load command 的 arm64 Mach-O 主程序；加密 ZIP、ZIP64、Unicode Path Extra、额外顶层内容及解压后超过 128 MiB 的包会拒绝。相同版本但 SHA 不同会阻止同步，不能把它当成当前文件已损坏。签名公证状态不会因为同步而改变。
+七个产品共八个渠道。DuoCast 两端分别检查、同步及报告进度，GitHub latest 之外的另一端从发布历史查找。某一端失败仅保留该端原下载。Statux 的 Apple 芯片和 Intel 包仍须同时通过才切换。Statux npm、Web/Docker、Ex-Memory helper Beta 和 Windows 预览版不参与。
+
+GitHub 资产优先使用官方 SHA-256 摘要，缺失时只读精确配对的校验文件或登记的校验清单。同版不同 SHA 会停止更新。ZIP 逐项验证结构和 CRC，拒绝加密、ZIP64、Unicode Path Extra、路径穿越和超限解压。macOS 校验应用边界和 arm64 Mach-O 主程序，SelectWrite 仅放行登记的 Sparkle 框架相对链接。Windows 校验 x64 PE 主程序及配套的 DLL 和运行配置。解压总量最多 128 MiB，内置 .NET 的 DuoCast Windows 单独放宽到 256 MiB。同步不改变签名和公证状态。
 
 ## 运行要求与存储
 
 - 现有单个 PM2 fork、Node 22.18+；生产通过 Linux `flock`，macOS 隔离验收用系统 Python `fcntl`。Node 原生剥离 TS 类型运行 worker，不依赖构建缓存。
+- 发布记录查询可复用服务端只读 `GITHUB_TOKEN`，未配置时匿名查询。只有固定仓库的 GitHub API 接收授权。若 GitHub 限流，按面板提供的北京时间重新检查，避免连续点击。
 - `R2_ACCOUNT_ID`、`R2_ACCESS_KEY_ID`、`R2_SECRET_ACCESS_KEY`、`R2_RELEASE_BUCKET`、`R2_BUCKET` 从现有服务环境继承。安装包桶必须独立且保持私有。凭据不写入状态文件、API 或日志。
-- 二进制上限 128 MiB。单包下载至少给 10 分钟，大包按 16 KiB/s 加 30 秒计算；存储操作限时 5 分钟。任务时限至少 30 分钟，并覆盖本批各安装包的下载、存储及来源复核。仅访问固定官方发布地址及官方资产 CDN，不执行安装包。
+- 二进制上限 128 MiB。单包下载至少给 10 分钟，大包按 16 KiB/s（Windows 为 8 KiB/s）加 30 秒计算。存储操作限时 5 分钟。任务时限至少 30 分钟，并覆盖本批各安装包的下载、存储及来源复核。仅访问固定官方发布地址及官方资产 CDN，不执行安装包。
 - `PutObject IfNoneMatch: '*'` 禁止覆盖已有对象，412 时只允许完整回读确认内容相同的幂等复用。新写入对象同样完整回读 SHA 验证，之后才切换目录。
 - 价格、权限、fileId 从 `products.ts` 读取；动态目录只允许版本、SHA、固定私有对象路径或固定 PyPI URL。产品详情页与下载 API 共用读取层。
 - 默认私有目录 `data/product-updates/`（目录 700、文件 600），可通过仅服务端的 `PRODUCT_UPDATES_DIR` 配置。`catalog.json` 是生效目录；`check.json` 是上次检查；`job.json` 是任务状态；`worker.log` 是最近一次启动日志；`history/` 保留最多 20 份旧目录。旧 R2 安装包不删除。
@@ -43,7 +49,7 @@ Statux npm、Web/Docker、Ex-Memory helper Beta、Windows 版本不参与这套�
 
 首次同步前目录为空，可以备份后移走 `catalog.json` 回到静态基线。恢复比当前版本旧的目录属于人工回滚，日常同步接口会拒绝降级。
 
-目录 revision 包含当前允许产品的 fileId 集合，因此上线新增来源后，旧的四产品 `check.json` 会自然失效，必须重新检查。目录一旦写入 `duocast`，回滚到不含 DuoCast 白名单的旧代码会把整份目录判为损坏并退回静态基线；回滚包必须包含本次支持，或先备份并恢复到上一个合法目录。
+目录 revision 包含登记的下载 ID。上线新增渠道后，旧的 `check.json` 会失效，必须重新检查。首次同步前，新渠道保留原 GitHub 地址。同步成功后，原下载入口改为签发新对象的短时链接。若回滚目标代码尚未登记这些渠道，须先备份并恢复到兼容目录，否则旧代码会判整份目录无效并退回静态基线。
 
 自动同步只切换下载目录，不改产品说明、系统要求或帮助正文。DuoCast 帮助已改为使用产品页当前文件名，并把完整校验值指向对应 GitHub Release；若未来系统要求或签名状态变化，仍需人工检查文案。
 

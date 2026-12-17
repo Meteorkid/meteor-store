@@ -6,8 +6,12 @@ export interface CurrentDownload {
   url?: string;
   gated?: boolean;
 }
-export interface CurrentProduct {
+export interface UpdateTarget {
   productId: string;
+  /** 同一产品拥有独立版本线时使用。旧快照没有此字段。 */
+  platform?: 'macos' | 'windows';
+}
+export interface CurrentProduct extends UpdateTarget {
   name: string;
   downloads: CurrentDownload[];
 }
@@ -17,11 +21,10 @@ export interface ReleaseAsset {
   url: string;
   sha256: string;
   bytes: number;
-  architecture: 'macos-arm64' | 'macos-x64';
+  architecture: 'macos-arm64' | 'macos-x64' | 'windows-x64';
   assetId: number;
 }
-export interface ProductUpdateRow {
-  productId: string;
+export interface ProductUpdateRow extends UpdateTarget {
   name: string;
   channel: 'github-stable' | 'pypi';
   currentVersion: string | null;
@@ -30,6 +33,7 @@ export interface ProductUpdateRow {
   message: string;
   sourceUrl: string;
   publishedAt: string | null;
+  retryAt?: string;
   releaseId?: number;
   tag?: string;
   assets: ReleaseAsset[];
@@ -48,7 +52,11 @@ export interface ProductUpdateJob {
   startedAt: string;
   updatedAt: string;
   finishedAt: string | null;
-  rows: { productId: string; status: 'pending' | 'downloading' | 'uploading' | 'verified' | 'synced' | 'skipped' | 'failed'; message: string }[];
+  rows: (UpdateTarget & {
+    status: 'pending' | 'downloading' | 'uploading' | 'verified' | 'synced' | 'skipped' | 'failed';
+    message: string;
+    retryAt?: string;
+  })[];
   error?: string;
 }
 export interface DownloadOverride {

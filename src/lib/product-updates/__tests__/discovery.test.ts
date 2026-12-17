@@ -20,10 +20,10 @@ function current(productId = 'xisland', version = '1.13.0'): CurrentProduct {
   };
 }
 
-function githubRelease(repository = 'XIsland', version = '2.0.3') {
-  const names = repository === 'statux' ? ['statux-darwin-arm64', 'statux-darwin-x64']
+function githubRelease(repository = 'XIsland', version = '2.0.3', files?: string[]) {
+  const names = files ?? (repository === 'statux' ? ['statux-darwin-arm64', 'statux-darwin-x64']
     : repository === 'duocast' ? [`DuoCast-${version}-macOS-arm64.zip`]
-      : [`${repository}-${version}.dmg`];
+      : [`${repository}-${version}.dmg`]);
   return {
     id: 123, tag_name: `v${version}`, draft: false, prerelease: false, published_at: DATE,
     assets: names.map((name, index) => ({
@@ -53,7 +53,7 @@ async function inspect(body: unknown, product = current()): Promise<ProductUpdat
   return (await discoverProductUpdates([product], { fetcher: jsonFetcher(body) }))[0];
 }
 
-afterEach(() => { vi.useRealTimers(); });
+afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); });
 
 describe('产品官方更新发现', () => {
   it('模块可在工作进程的 Node 原生类型剥离模式下直接加载', () => {
@@ -97,6 +97,70 @@ describe('产品官方更新发现', () => {
     const [row] = await discoverProductUpdates([current('duocast', '0.1.0')], { fetcher });
     expect(row).toMatchObject({ status: 'update', latestVersion: '0.1.1', releaseId: 123, tag: 'v0.1.1' });
     expect(row.assets.map(asset => asset.fileId)).toEqual(['macos-arm64']);
+  });
+
+  it.each(['macos', 'windows'])('DuoCast 的 latest 指向 %s 时独立检查两端，按各自的发布 ID 复核', async latest => {
+    const mac = githubRelease('duocast', '0.1.1');
+    const windows = { ...githubRelease('duocast', '0.1.19-windows', ['DuoCast-v0.1.19-win-x64-portable.zip']), id: 456 };
+    const product = current('duocast', '0.1.0');
+    product.downloads.push({ id: 'windows-x64', version: '0.1.18', sha256: OLD_HASH });
+    const fetcher = vi.fn<typeof fetch>(async input => {
+      const url = String(input);
+      if (url.endsWith('/latest')) return Response.json(latest === 'macos' ? mac : windows);
+      if (url.endsWith('/123')) return Response.json(mac);
+      if (url.endsWith('/456')) return Response.json(windows);
+      return Response.json([windows, { ...windows, tag_name: 'v0.2.0-windows', prerelease: true }, mac]);
+    });
+    const rows = await discoverProductUpdates([product], { fetcher });
+    expect(fetcher).toHaveBeenCalledTimes(2);
+    expect(rows).toMatchObject([
+      { productId: 'duocast', platform: 'macos', status: 'update', latestVersion: '0.1.1', releaseId: 123, assets: [{ fileId: 'macos-arm64' }] },
+      { productId: 'duocast', platform: 'windows', status: 'update', latestVersion: '0.1.19', releaseId: 456, assets: [{ fileId: 'windows-x64' }] },
+    ]);
+    for (const row of rows) {
+      expect(approvedAssetUrl(row.assets[0].url)).toBe(true);
+      await verifyInspectedRow(row, { fetcher });
+    }
+    await expect(verifyInspectedRow({ ...rows[1], platform: 'macos' }, { fetcher })).rejects.toThrow();
+    expect(fetcher).toHaveBeenCalledTimes(4);
+  });
+
+  it('跨页比较 macOS 稳定版本，缺失的 Windows 便携包不会串到 macOS', async () => {
+    const mac = githubRelease('duocast', '0.1.1');
+    const windows = githubRelease('duocast', '0.1.40-windows', ['DuoCast-Source.zip']);
+    const product = current('duocast', '0.1.0');
+    product.downloads.push({ id: 'windows-x64', version: '0.1.18', sha256: OLD_HASH });
+    const fetcher = vi.fn<typeof fetch>(async input => {
+      if (String(input).endsWith('/latest')) return Response.json(windows);
+      const first = [...Array(29).fill(windows), githubRelease('duocast', '0.1.0')];
+      return Response.json(String(input).endsWith('&page=2') ? [mac] : first);
+    });
+    expect(await discoverProductUpdates([product], { fetcher })).toMatchObject([
+      { platform: 'macos', status: 'update', latestVersion: '0.1.1' },
+      { platform: 'windows', status: 'blocked', assets: [] },
+    ]);
+    expect(fetcher).toHaveBeenCalledTimes(3);
+  });
+
+  it.each([
+    ['selection-translator', 'macos-arm64', 'SelectWrite', '1.0.2', 'SelectWrite-1.0.2.zip', 'SelectWrite-1.0.2-SHA256SUMS.txt'],
+    ['maclike', 'windows-x64', 'MacLike', '1.20.1', 'MacLike-Core-v1.20.1.zip', 'SHA256SUMS.txt'],
+    ['duocast', 'windows-x64', 'duocast', '0.1.19-windows', 'DuoCast-v0.1.19-win-x64-portable.zip', 'SHA256SUMS.txt'],
+  ])('%s 只挑登记的正式文件，缺 digest 时校验清单必须唯一匹配', async (productId, id, repo, tag, name, manifest) => {
+    const product = { productId, name: repo, downloads: [{ id, version: '0.1.0', sha256: OLD_HASH }] };
+    const release = githubRelease(repo, tag, [name, manifest, `${repo}-Project-v${tag}.zip`]);
+    const official = await inspect(release, product);
+    expect(official).toMatchObject({ status: 'update', assets: [{ fileId: id, name, architecture: id, sha256: HASH }] });
+    expect(approvedAssetUrl(official.assets[0].url)).toBe(true);
+    expect(approvedAssetUrl(release.assets[2].browser_download_url)).toBe(false);
+    release.assets[0].digest = null;
+    let text = `${OLD_HASH}  other.zip\r\n${HASH} *${name}\r\n`;
+    const fetcher = vi.fn<typeof fetch>(async input => String(input).endsWith(manifest) ? new Response(text) : Response.json(release));
+    await verifyInspectedRow(official, { fetcher });
+    text += `${OLD_HASH}  ${name}\n`;
+    expect((await discoverProductUpdates([product], { fetcher }))[0].status).toBe('blocked');
+    release.assets.shift();
+    expect((await inspect(release, product)).status).toBe('blocked');
   });
 
   it('隔离单个来源失败并继续检查另一个产品，不泄漏原始异常 URL 或凭证', async () => {
@@ -222,6 +286,44 @@ describe('产品官方更新发现', () => {
     const release = githubRelease();
     release.assets[0].size = 128 * 1024 * 1024 + 1;
     expect((await inspect(release)).status).toBe('blocked');
+  });
+
+  it('服务端只读授权仅用于 GitHub 发布记录，校验清单、PyPI 和结果不带授权', async () => {
+    vi.stubEnv('GITHUB_TOKEN', 'fixture-readonly');
+    const release = githubRelease('MacLike', '1.20.1', ['MacLike-Core-v1.20.1.zip', 'SHA256SUMS.txt']);
+    release.assets[0].digest = null;
+    const fetcher = vi.fn<typeof fetch>(async input => {
+      if (String(input).startsWith('https://pypi.org/')) return Response.json(pypiRelease());
+      if (String(input).endsWith('SHA256SUMS.txt')) return new Response(`${HASH}  MacLike-Core-v1.20.1.zip`);
+      return Response.json(release);
+    });
+    const maclike = { productId: 'maclike', name: 'MacLike', downloads: [{ id: 'windows-x64', version: '1.20.0', sha256: OLD_HASH }] };
+    const rows = await discoverProductUpdates([maclike, current('omnicrawl')], { fetcher });
+    await verifyInspectedRow(rows[0], { fetcher });
+    expect(fetcher).toHaveBeenCalledTimes(5);
+    for (const [url, init] of fetcher.mock.calls) {
+      const isApi = String(url).startsWith('https://api.github.com/repos/Meteorkid/');
+      expect(new Headers(init?.headers).get('authorization')).toBe(isApi ? 'Bearer fixture-readonly' : null);
+    }
+    expect(JSON.stringify(rows)).not.toContain('fixture-readonly');
+  });
+
+  it('发布查询限流只显示重试时间，普通 HTTP 403 不误报额度不足', async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(DATE));
+    const retryAt = new Date(Date.now() + 90_000).toISOString();
+    for (const headers of [
+      new Headers({ 'x-ratelimit-remaining': '0', 'x-ratelimit-reset': String(Date.parse(retryAt) / 1000) }),
+      new Headers({ 'retry-after': '90' }),
+    ]) {
+      const fetcher = vi.fn<typeof fetch>(async () => new Response('error', { status: 403, headers }));
+      const [row] = await discoverProductUpdates([current()], { fetcher });
+      expect(row).toMatchObject({ status: 'error', retryAt, message: 'GitHub 发布查询已达限额，请稍后重试。' });
+      expect(fetcher).toHaveBeenCalledOnce();
+    }
+    const [row] = await discoverProductUpdates([current()], { fetcher: async () => new Response(null, { status: 403 }) });
+    expect(row.message).toContain('HTTP 403');
+    expect(row.retryAt).toBeUndefined();
   });
 
   it('API 重定向到内网时停止，不读取 Location 指向的地址', async () => {

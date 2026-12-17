@@ -66,6 +66,23 @@ describe('产品更新面板服务端首屏', () => {
     expect(syncButton(html)).toContain(' disabled=""');
   });
 
+  it('GitHub 限流时说明重新检查时间，不允许同步失败项', () => {
+    const state = fixture();
+    const retryAt = '2026-10-22T02:45:00.000Z';
+    Object.assign(state.check!.rows[0], { status: 'error', message: 'GitHub 发布查询已达限额，请稍后重试。', retryAt });
+    const html = render(state);
+    expect(html).toContain('可重新检查时间');
+    expect(html).toContain('10:45:00');
+    expect(syncButton(html)).toContain(' disabled=""');
+    mocks.locale.mockReturnValue('en');
+    expect(render(state)).toContain('Check again after');
+    expect(render(state)).toContain('GitHub release checks are rate limited.');
+    state.check = null;
+    state.job = job('failed');
+    state.job.rows = [{ productId: 'xisland', status: 'failed', message: 'GitHub 发布查询已达限额，请稍后重试。', retryAt }];
+    expect(render(state)).toContain('Check again after');
+  });
+
   it('检查所用目录已变化时必须重查', () => {
     const state = fixture();
     state.currentRevision = 'revision-2';
@@ -74,7 +91,7 @@ describe('产品更新面板服务端首屏', () => {
     expect(html).toContain('1.0.1');
     expect(html).toContain('下载目录已发生变化');
     expect(html).toContain('上次检查结果（需重新检查）');
-    expect(html).not.toContain('1 个产品可同步');
+    expect(html).not.toContain('1 个下载渠道可同步');
     expect(syncButton(html)).not.toContain('(1)');
     expect(syncButton(html)).toContain(' disabled=""');
   });
@@ -110,8 +127,35 @@ describe('产品更新面板服务端首屏', () => {
     state.job.rows = statuses.map(status => ({ productId: status, status, message: '' }));
     const html = render(state);
     for (const label of ['等待处理', '正在下载', '正在上传', '校验通过', '已同步', '已跳过', '失败']) expect(html).toContain(label);
-    expect(html).toContain('部分产品同步失败，失败项继续保留原下载');
+    expect(html).toContain('部分渠道同步失败，失败项继续保留原下载');
     expect(html).not.toContain('同步已完成，当前下载版本已刷新');
+  });
+
+  it('DuoCast 两个平台分别展示版本、可更新数量和同步进度', () => {
+    const state = fixture();
+    state.current = [
+      { productId: 'duocast', platform: 'macos', name: 'DuoCast · macOS', downloads: [{ id: 'macos-arm64', version: '0.1.1' }] },
+      { productId: 'duocast', platform: 'windows', name: 'DuoCast · Windows', downloads: [{ id: 'windows-x64', version: '0.1.18' }] },
+    ];
+    const base = { ...state.check!.rows[0], productId: 'duocast', assets: [], message: '' };
+    state.check!.rows = [
+      { ...base, platform: 'windows', latestVersion: '0.1.19', status: 'update' },
+      { ...base, platform: 'macos', latestVersion: '0.1.1', status: 'current' },
+    ];
+    state.job = job('partial');
+    state.job.rows = [
+      { productId: 'duocast', platform: 'macos', status: 'synced', message: '' },
+      { productId: 'duocast', platform: 'windows', status: 'failed', message: '' },
+    ];
+    const html = render(state);
+    const section = (label: string) => html.split(`aria-label="DuoCast · ${label}"`)[1].split('</section>')[0];
+    expect(section('macOS')).toContain('已是最新');
+    expect(section('macOS')).not.toContain('0.1.19');
+    expect(section('Windows')).toContain('可更新');
+    expect(section('Windows')).toContain('0.1.19');
+    expect(html).toContain('1 个下载渠道可同步');
+    expect(html).toMatch(/DuoCast · macOS<\/span><span[^>]*>已同步/);
+    expect(html).toMatch(/DuoCast · Windows<\/span><span[^>]*>失败/);
   });
 
   it('目录损坏时显示基础版本并禁用同步', () => {
@@ -127,6 +171,7 @@ describe('产品更新面板服务端首屏', () => {
     const html = render();
     expect(html).toContain('Check product updates');
     expect(html).toContain('Sync all updates');
+    expect(html).toContain('1 download channel ready to sync');
     expect(html).toContain('Update available');
     expect(html).toContain('Files and checksums');
     expect(html).not.toContain('已找到正式发布文件');

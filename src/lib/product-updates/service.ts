@@ -4,6 +4,7 @@ import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 import { readCurrentCatalog } from './catalog.ts';
 import { discoverProductUpdates } from './discovery.ts';
+import { updateTargets } from './registry.ts';
 import { isActiveJob, prepareDirectory, readJob, readStateFile, writeStateFile } from './state.ts';
 import type { JobRecord } from './state.ts';
 import type { ProductUpdateCheck, ProductUpdateJob, ProductUpdateState } from './types';
@@ -26,7 +27,7 @@ export async function getProductUpdateState(): Promise<ProductUpdateState> {
     const [catalog, check, record] = await Promise.all([
       readCurrentCatalog(), readStateFile<ProductUpdateCheck>('check'), readJob(),
     ]);
-    return { current: catalog.current, currentRevision: catalog.revision, catalogError: catalog.catalogError, check, job: record?.job ?? null };
+    return { current: updateTargets(catalog.current), currentRevision: catalog.revision, catalogError: catalog.catalogError, check, job: record?.job ?? null };
   });
 }
 
@@ -58,7 +59,7 @@ export async function startProductUpdateSync(checkId: string): Promise<ProductUp
     const now = new Date().toISOString();
     const job: ProductUpdateJob = {
       id: randomUUID(), checkId, status: 'queued', startedAt: now, updatedAt: now, finishedAt: null,
-      rows: updates.map(row => ({ productId: row.productId, status: 'pending', message: '等待同步' })),
+      rows: updates.map(row => ({ productId: row.productId, platform: row.platform, status: 'pending', message: '等待同步' })),
     };
     const record: JobRecord = { job, check, pid: null };
     const directory = await prepareDirectory();

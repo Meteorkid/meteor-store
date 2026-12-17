@@ -1,5 +1,6 @@
 import { inflateRawSync } from 'node:zlib';
 import type { ReleaseAsset } from './types';
+import { githubSources } from './registry.ts';
 
 const MAX_ZIP_ENTRIES = 1024;
 const MAX_ZIP_CENTRAL = 4 * 1024 * 1024;
@@ -13,7 +14,16 @@ const ZIP_END_OF_CENTRAL_DIRECTORY = 0x06054b50;
 const ZIP64_END_OF_CENTRAL_DIRECTORY = 0x06064b50;
 const ZIP64_LOCATOR = 0x07064b50;
 const DATA_DESCRIPTOR = 0x08074b50;
-const DUOCAST_ZIP = /^DuoCast-(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)-macOS-arm64\.zip$/;
+const SPARKLE = 'SelectionTranslator.app/Contents/Frameworks/Sparkle.framework/';
+// SelectWrite 保留原应用包名。只识别随包 Sparkle.framework 的固定相对链接。
+const sparkleLinks = new Map([
+  ['Versions/Current', 'B'],
+  ['Autoupdate', 'Versions/Current/Autoupdate'],
+  ['Resources', 'Versions/Current/Resources'],
+  ['Sparkle', 'Versions/Current/Sparkle'],
+  ['Updater.app', 'Versions/Current/Updater.app'],
+  ['XPCServices', 'Versions/Current/XPCServices'],
+]);
 
 const CRC32_TABLE = (() => {
   const table = new Uint32Array(256);
@@ -36,6 +46,7 @@ interface ZipEntry {
   compressedSize: number;
   uncompressedSize: number;
   localOffset: number;
+  linkTarget?: string;
   data?: Buffer;
 }
 
@@ -89,7 +100,7 @@ function validateZipName(name: string): { isDirectory: boolean } {
   return { isDirectory };
 }
 
-function readLocalEntry(buffer: Buffer, entry: ZipEntry, centralOffset: number): number {
+function readLocalEntry(buffer: Buffer, entry: ZipEntry, centralOffset: number, executable: string): number {
   const offset = entry.localOffset;
   if (offset + 30 > centralOffset || buffer.readUInt32LE(offset) !== ZIP_LOCAL_HEADER) return zipError();
   const flags = buffer.readUInt16LE(offset + 6);
@@ -135,7 +146,6 @@ function readLocalEntry(buffer: Buffer, entry: ZipEntry, centralOffset: number):
 
   if (entry.isDirectory) {
     if (entry.compressedSize !== 0 || entry.uncompressedSize !== 0 || entry.crc32 !== 0) return zipError();
-    entry.data = Buffer.alloc(0);
     return recordEnd;
   }
   const compressed = buffer.subarray(dataStart, dataEnd);
@@ -148,11 +158,13 @@ function readLocalEntry(buffer: Buffer, entry: ZipEntry, centralOffset: number):
     return zipError();
   }
   if (data.length !== entry.uncompressedSize || crc32(data) !== entry.crc32) return zipError();
-  entry.data = data;
+  if (entry.linkTarget && !data.equals(Buffer.from(entry.linkTarget))) return zipError('ZIP 的 Sparkle 链接目标不正确');
+  // 每个文件都核对 CRC，但只保留主程序，避免常驻一整份解压后的 Windows 运行时。
+  if (entry.name === executable) entry.data = data;
   return recordEnd;
 }
 
-function readZipEntries(buffer: Buffer): Map<string, ZipEntry> {
+function readZipEntries(buffer: Buffer, executable: string, maxBytes = MAX_ZIP_UNCOMPRESSED): Map<string, ZipEntry> {
   if (buffer.length < 22 || buffer.readUInt32LE(0) !== ZIP_LOCAL_HEADER) return zipError();
   const end = findZipEnd(buffer);
   if (end >= 20 && (buffer.readUInt32LE(end - 20) === ZIP64_LOCATOR
@@ -192,39 +204,54 @@ function readZipEntries(buffer: Buffer): Map<string, ZipEntry> {
     const flagMask = 0x0008 | 0x0800 | (compression === 8 ? 0x0006 : 0);
     if ((flags & ~flagMask) !== 0 || ![0, 8].includes(compression)) return zipError();
     const unixFileType = (externalAttributes >>> 16) & 0o170000;
-    if ((versionMadeBy >>> 8) === 3 && ![0, 0o040000, 0o100000].includes(unixFileType)) {
-      return zipError(unixFileType === 0o120000 ? 'ZIP 包含符号链接' : 'ZIP 包含特殊文件');
-    }
+    const unix = (versionMadeBy >>> 8) === 3;
     assertSafeExtra(buffer, extraStart, extraLength);
     const nameBytes = buffer.subarray(nameStart, extraStart);
     const name = nameBytes.toString('ascii');
     if (Buffer.from(name, 'ascii').compare(nameBytes) !== 0) return zipError();
     const { isDirectory } = validateZipName(name);
+    let linkTarget: string | undefined;
+    if (unixFileType === 0o120000) {
+      if (unix && executable === 'SelectionTranslator.app/Contents/MacOS/SelectionTranslator' && name.startsWith(SPARKLE)) {
+        linkTarget = sparkleLinks.get(name.slice(SPARKLE.length));
+      }
+      if (!linkTarget || uncompressedSize !== linkTarget.length) return zipError('ZIP 包含未登记的符号链接');
+    } else if (unix && ![0, 0o040000, 0o100000].includes(unixFileType)) {
+      return zipError('ZIP 包含特殊文件');
+    }
     if ((unixFileType === 0o040000) !== isDirectory && unixFileType !== 0) return zipError();
-    const foldedName = name.toLocaleLowerCase('en-US');
-    if (folded.has(foldedName) || entries.has(name)) return zipError();
+    const foldedName = name.toLowerCase();
+    if (folded.has(foldedName)) return zipError();
     if (uncompressedSize > MAX_ZIP_ENTRY) return zipError();
     totalUncompressed += uncompressedSize;
-    if (totalUncompressed > MAX_ZIP_UNCOMPRESSED || localOffset >= centralOffset) return zipError();
+    if (totalUncompressed > maxBytes || localOffset >= centralOffset) return zipError();
     folded.add(foldedName);
     entries.set(name, {
       name, isDirectory, flags, compression, crc32: entryCrc,
-      compressedSize, uncompressedSize, localOffset,
+      compressedSize, uncompressedSize, localOffset, linkTarget,
     });
     cursor = next;
   }
   if (cursor !== end) return zipError();
 
   for (const entry of entries.values()) {
-    if (entry.isDirectory) continue;
-    for (const other of entries.keys()) {
-      if (other !== entry.name && other.startsWith(entry.name + '/')) return zipError();
+    if (entry.linkTarget) {
+      const destination = entry.linkTarget === 'B' ? 'Versions/B' : entry.linkTarget.replace('Versions/Current/', 'Versions/B/');
+      if (!entries.has(SPARKLE + destination) && !entries.has(SPARKLE + destination + '/')) return zipError('ZIP 的 Sparkle 链接目标不存在');
+      if (entry.linkTarget !== 'B' && !entries.get(SPARKLE + 'Versions/Current')?.linkTarget) return zipError('ZIP 缺少 Sparkle 版本链接');
+    }
+    const bare = entry.name.replace(/\/$/, '').toLowerCase();
+    if (entry.isDirectory && folded.has(bare)) return zipError();
+    const parts = bare.split('/');
+    while (parts.length > 1) {
+      parts.pop();
+      if (folded.has(parts.join('/'))) return zipError();
     }
   }
 
   const ranges: { start: number; end: number }[] = [];
   for (const entry of entries.values()) {
-    ranges.push({ start: entry.localOffset, end: readLocalEntry(buffer, entry, centralOffset) });
+    ranges.push({ start: entry.localOffset, end: readLocalEntry(buffer, entry, centralOffset, executable) });
   }
   ranges.sort((left, right) => left.start - right.start);
   let recordsEnd = 0;
@@ -236,21 +263,54 @@ function readZipEntries(buffer: Buffer): Map<string, ZipEntry> {
   return entries;
 }
 
-export function assertDuoCastZip(buffer: Buffer, asset: ReleaseAsset): void {
-  if (!DUOCAST_ZIP.test(asset.name) || asset.architecture !== 'macos-arm64') {
-    return zipError('ZIP 安装包不是已登记的 DuoCast arm64 构建');
+export function assertRegisteredZip(buffer: Buffer, asset: ReleaseAsset): void {
+  const version = asset.name.match(/(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)/)?.[0];
+  if (!version) return zipError('ZIP 安装包缺少版本');
+  const source = githubSources.find(item => item.assets.some(rule =>
+    rule.fileId === asset.fileId && rule.architecture === asset.architecture && rule.name(version) === asset.name,
+  ));
+  if (!source) return zipError('ZIP 安装包不符合已登记的文件名或架构');
+  if (asset.architecture === 'windows-x64') {
+    return assertWindowsZip(buffer, source.productId, version);
   }
-  const entries = readZipEntries(buffer);
+  assertMacZip(buffer, source.productId === 'selection-translator' ? 'SelectionTranslator' : 'DuoCast');
+}
+
+function assertWindowsZip(buffer: Buffer, productId: string, version: string): void {
+  const macLike = productId === 'maclike';
+  const prefix = macLike ? `MacLike-Core-v${version}/` : '';
+  const stem = prefix + (macLike ? 'MacLikeCore' : 'DuoCast');
+  const executable = stem + '.exe';
+  // DuoCast 的 Windows 便携版内含 .NET 运行时，正式包解压后约 146 MiB。
+  const entries = readZipEntries(buffer, executable, macLike ? MAX_ZIP_UNCOMPRESSED : 256 * 1024 * 1024);
   for (const name of entries.keys()) {
-    if (name !== '__MACOSX/' && !name.startsWith('DuoCast.app/') && !name.startsWith('__MACOSX/DuoCast.app/')) {
+    if (!name.startsWith(prefix)) return zipError('ZIP 包含预期应用之外的顶层内容');
+  }
+  if (!entries.get(stem + '.dll')?.uncompressedSize || !entries.get(stem + '.runtimeconfig.json')?.uncompressedSize) {
+    return zipError('ZIP 缺少 Windows 程序运行文件');
+  }
+  const program = entries.get(executable)?.data;
+  if (!program || program.length < 64 || program.readUInt16LE(0) !== 0x5a4d) return zipError('ZIP 缺少 Windows 主程序');
+  const pe = program.readUInt32LE(60);
+  if (pe < 64 || pe + 26 > program.length || program.readUInt32LE(pe) !== 0x4550 ||
+      program.readUInt16LE(pe + 4) !== 0x8664 || program.readUInt16LE(pe + 24) !== 0x20b) {
+    return zipError('ZIP 内应用不是 Windows x64 可执行文件');
+  }
+}
+
+function assertMacZip(buffer: Buffer, appName: string): void {
+  const root = `${appName}.app/`;
+  const executable = `${root}Contents/MacOS/${appName}`;
+  const entries = readZipEntries(buffer, executable);
+  for (const name of entries.keys()) {
+    if (name !== '__MACOSX/' && !name.startsWith(root) && !name.startsWith('__MACOSX/' + root)) {
       return zipError('ZIP 包含预期应用之外的顶层内容');
     }
   }
-  const executable = entries.get('DuoCast.app/Contents/MacOS/DuoCast');
-  if (!executable || !entries.has('DuoCast.app/Contents/Info.plist')) {
-    return zipError('ZIP 缺少 DuoCast 应用主程序或 Info.plist');
+  if (!entries.has(executable) || !entries.get(root + 'Contents/Info.plist')?.uncompressedSize) {
+    return zipError('ZIP 缺少应用主程序或 Info.plist');
   }
-  const macho = executable.data;
+  const macho = entries.get(executable)?.data;
   if (!macho || macho.length < 32 || macho.readUInt32LE(0) !== 0xfeedfacf
       || macho.readUInt32LE(4) !== 0x0100000c || macho.readUInt32LE(12) !== 2) {
     return zipError('ZIP 内应用不是 arm64 macOS 可执行文件');

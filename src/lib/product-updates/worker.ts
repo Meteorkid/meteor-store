@@ -1,5 +1,6 @@
 import { readCurrentCatalog, writeCatalog } from './catalog.ts';
-import { verifyInspectedRow } from './discovery.ts';
+import { GitHubRateLimitError, verifyInspectedRow } from './discovery.ts';
+import { updateKey } from './registry.ts';
 import { ARTIFACT_STORAGE_TIMEOUT_MS, artifactDownloadTimeoutMs, assertArtifact, downloadArtifact, uploadVerifiedArtifact } from './artifact.ts';
 import { processIdentity, readStateFile, writeStateFile } from './state.ts';
 import type { JobRecord } from './state.ts';
@@ -25,7 +26,7 @@ export async function runProductUpdateJob(id: string, dependencies: Partial<Work
   const updates = check.rows.filter(row => row.status === 'update');
   // 按顺序同步，任务时限需覆盖每个包的下载与存储，并为来源复核和目录写入留时间。
   const jobBudgetMs = updates.reduce((total, row) => total + 60_000 + row.assets.reduce(
-    (assetTotal, asset) => assetTotal + artifactDownloadTimeoutMs(asset.bytes) + ARTIFACT_STORAGE_TIMEOUT_MS, 0
+    (assetTotal, asset) => assetTotal + artifactDownloadTimeoutMs(asset) + ARTIFACT_STORAGE_TIMEOUT_MS, 0
   ), 60_000);
   const signal = AbortSignal.timeout(Math.max(30 * 60_000, jobBudgetMs));
   async function save() {
@@ -45,7 +46,7 @@ export async function runProductUpdateJob(id: string, dependencies: Partial<Work
     const catalog = structuredClone(base.catalog);
     let verified = 0;
     for (const row of updates) {
-      const progress = job.rows.find(item => item.productId === row.productId);
+      const progress = job.rows.find(item => updateKey(item) === updateKey(row));
       if (!progress) throw new Error('任务与检查记录不一致');
       let phase: keyof typeof failureMessages = 'source';
       try {
@@ -77,6 +78,9 @@ export async function runProductUpdateJob(id: string, dependencies: Partial<Work
         // 仅保存固定文案，避免把 GitHub 签名跳转地址或存储凭据写进状态。
         if (signal.aborted) {
           progress.message = '同步超过本次任务时限，此产品保留原下载';
+        } else if (phase === 'source' && error instanceof GitHubRateLimitError) {
+          progress.message = error.message;
+          progress.retryAt = error.retryAt;
         } else if (phase === 'download' && error instanceof Error && error.name === 'TimeoutError') {
           progress.message = '下载安装包超时，此产品保留原下载';
         } else {
