@@ -11,6 +11,8 @@ vi.mock('@/lib/auth', () => ({ getSession: () => getSession() }));
 
 /** 桌面软件要走履约发码；单测里替掉，避免真的去打数据库和发邮件 */
 const fulfillOrder = vi.fn();
+const freeEnabled = vi.fn(async () => true);
+vi.mock('@/lib/free-license', () => ({ isSiteFreeLicenseEnabled: () => freeEnabled() }));
 vi.mock('@/lib/order-fulfillment', () => ({ fulfillOrder: (...args: unknown[]) => fulfillOrder(...args) }));
 
 /** select 返回的「已有订单」，空数组表示还没入库过 */
@@ -42,7 +44,7 @@ function post(body: unknown): NextRequest {
 
 describe('免费入库', () => {
   afterEach(() => vi.unstubAllEnvs());
-  it('限时免费期间 XIsland 领取写入待履约订单，并照常发放永久激活码', async () => {
+  it('全站限免开启期间 XIsland 领取写入待履约订单，并照常发放永久激活码', async () => {
     vi.stubEnv('SOFTWARE_LICENSE_ENABLED', 'true');
     fulfillOrder.mockResolvedValue({ status: 'emailed' });
     const { POST } = await import('../route');
@@ -52,7 +54,7 @@ describe('免费入库', () => {
     expect(inserted).toHaveLength(1);
     expect(inserted[0]).toMatchObject({
       productId: 'xisland',
-      planId: 'limited-free',
+      planId: 'site-free-lifetime',
       amountCny: 0,
       status: 'paid',
       billingPeriod: 'lifetime',
@@ -82,6 +84,7 @@ describe('免费入库', () => {
     fulfillOrder.mockResolvedValue({ status: 'skipped' });
   });
 
+  it('全站限免关闭时服务端拒绝付费软件免费领取', async () => { freeEnabled.mockResolvedValueOnce(false); const { POST } = await import('../route'); const response = await POST(post({ productId: 'xisland' })); expect(response.status).toBe(403); expect(inserted).toHaveLength(0); });
   it('未登录时拒绝：授权要绑定到账号', async () => {
     getSession.mockResolvedValue(null);
     const { POST } = await import('../route');

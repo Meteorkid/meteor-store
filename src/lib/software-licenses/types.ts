@@ -1,5 +1,15 @@
-export const SOFTWARE_PRODUCT_IDS = ['xnook', 'xisland'] as const;
+export const SOFTWARE_PRODUCT_IDS = [
+  'omnicrawl', 'ex-memory', 'skeleton-anatomy', 'ui-design-system', 'statux',
+  'xisland', 'tollow', 'xnook', 'chakra-visualizer', 'webgl-fluid-sim',
+  'claude-phone-control', 'cursor-source-analyzer', 'duocast', 'maclike',
+  'selection-translator',
+] as const;
+/** 付费主线：全站限免只覆盖这两款，实验室/开源产品本来免费。 */
+export const PAID_SOFTWARE_PRODUCT_IDS = ['xisland', 'xnook'] as const;
 export type SoftwareProductId = typeof SOFTWARE_PRODUCT_IDS[number];
+export function isSoftwareProductId(value: string): value is SoftwareProductId {
+  return (SOFTWARE_PRODUCT_IDS as readonly string[]).includes(value);
+}
 export type SoftwareLicenseKind = 'monthly' | 'annual' | 'lifetime';
 
 export interface SoftwareLicenseCodeView {

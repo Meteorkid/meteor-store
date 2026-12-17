@@ -8,7 +8,9 @@ import { findProduct } from '@/lib/products';
 import { rateLimit, getClientIp } from '@/lib/rate-limit';
 import { assertMatchingOrigin } from '@/lib/csrf';
 import { isSoftwareLicensingEnabled } from '@/lib/software-licenses/config';
-import { SOFTWARE_PRODUCT_IDS } from '@/lib/software-licenses/types';
+import { PAID_SOFTWARE_PRODUCT_IDS, SOFTWARE_PRODUCT_IDS } from '@/lib/software-licenses/types';
+import { MAC_DESKTOP_BUNDLE_ID } from '@/data/mac-desktop-bundle';
+import { isSiteFreeLicenseEnabled } from '@/lib/free-license';
 
 /**
  * 免费入库 —— 把带 ¥0 档位的产品记进当前账号。
@@ -25,7 +27,7 @@ import { SOFTWARE_PRODUCT_IDS } from '@/lib/software-licenses/types';
  * 又能通过授权判定里「未交付订单不查授权码状态」那条。
  *
  * 桌面软件（XIsland / XNook）不同：它们在限时免费期间也要发**永久激活码**，
- * 否则用户装完只能试用 14 天。这类订单写成 'pending' 并立即走 fulfillOrder ——
+ * 否则用户装完只能试用 7 天。这类订单写成 'pending' 并立即走 fulfillOrder ——
  * 与付费订单同一条履约路径：建 MC- 主授权 → 生成软件子码 → 发确认邮件 →
  * 标记 'emailed'。失败时订单留在 pending，由 delivery-retry 继续重试，不会丢单。
  */
@@ -49,28 +51,31 @@ export async function POST(request: NextRequest) {
   const body = await request.json().catch(() => null);
   const productId = typeof body?.productId === 'string' ? body.productId : '';
 
-  const product = findProduct(productId);
-  if (!product) {
+  const isBundle = productId === MAC_DESKTOP_BUNDLE_ID;
+  const product = isBundle ? null : findProduct(productId);
+  if (!isBundle && !product) {
     return NextResponse.json({ error: '产品不存在' }, { status: 400 });
   }
-
-  // 即将上架的产品暂不出售，任何档位都不能领取
-  if (product.status === 'coming_soon') {
+  if (product?.status === 'coming_soon') {
     return NextResponse.json({ error: '该产品即将上架，暂未开放' }, { status: 400 });
   }
-
-  // 能不能免费拿只看当前价：限免产品的原价留在 originalPrice 里，不参与判断
-  const freeTier = product.pricing.find((tier) => tier.price === 0);
+  const isPaid = isBundle || (PAID_SOFTWARE_PRODUCT_IDS as readonly string[]).includes(productId);
+  if (isPaid && !(await isSiteFreeLicenseEnabled())) {
+    return NextResponse.json({ error: '全站限免未开启，该付费软件请购买后使用' }, { status: 403 });
+  }
+  const freeTier = isPaid
+    ? { id: 'site-free-lifetime', name: { zh: '全站限免永久授权' } }
+    : product!.pricing.find((tier) => tier.price === 0);
   if (!freeTier) {
     return NextResponse.json({ error: '该产品没有免费档，请购买后使用' }, { status: 400 });
   }
 
   // 桌面软件：需要发激活码，走完整履约；其余站内应用不需要交付物
-  const needsDelivery = isSoftwareLicensingEnabled() && SOFTWARE_PRODUCT_IDS.some(id => id === productId);
+  const needsDelivery = isSoftwareLicensingEnabled() && (isBundle || SOFTWARE_PRODUCT_IDS.some(id => id === productId));
 
   // 幂等：已经拥有就直接返回成功，重复点击不该堆出一串 ¥0 订单
   const [existing] = await db
-    .select({ id: orders.id })
+    .select({ id: orders.id, billingPeriod: orders.billingPeriod })
     .from(orders)
     .where(
       and(
@@ -81,7 +86,7 @@ export async function POST(request: NextRequest) {
     )
     .limit(1);
 
-  if (existing) {
+  if (existing && (!isPaid || existing.billingPeriod === 'lifetime')) {
     return NextResponse.json({ success: true, alreadyOwned: true });
   }
 

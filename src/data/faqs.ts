@@ -30,6 +30,12 @@ export const faqItems: FaqMeta[] = [
     commercial: true,
   },
   {
+    id: 'trial-activation',
+    question: { zh: '试用和激活码怎么用？', en: 'How do trials and activation codes work?' },
+    answer: { zh: '全部软件可试用 7 天。购买或领取后拿到的是对应软件激活码，直接在软件内激活，不另设兑换码；也可在账户页查看激活码、解绑设备。实验室与开源产品保持免费，开源源码仍按其许可证提供。', en: 'All software includes a 7-day trial. You receive the activation code for that software and enter it directly in the app — there is no separate redemption code. You can also view codes and unlink devices in your account. Lab and open-source products remain free, and source code remains under its licence.' },
+    commercial: true,
+  },
+  {
     id: 'refund',
     question: { zh: '是否支持退款？', en: 'Are refunds supported?' },
     answer: { zh: '支持。未实际使用的误购可在付款后 7 天内申请；未交付、重复扣款或重大功能缺陷等情形按退款政策处理。', en: 'Yes. An unused mistaken purchase may be refunded within 7 days; non-delivery, duplicate charges, and major defects are handled under the Refund Policy.' },

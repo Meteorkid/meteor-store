@@ -1,4 +1,5 @@
 import { formatDotDateTime } from '@/lib/date-format';
+import { SOFTWARE_PRODUCT_IDS } from '@/lib/software-licenses/types';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { notFound } from 'next/navigation';
@@ -51,7 +52,7 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
   const product = findPurchasable(order.productId);
   const [license] = await db.select().from(licenseKeys).where(eq(licenseKeys.orderId, orderId)).limit(1);
   const softwareLicenses = await getSoftwareCodesByOrderId(orderId);
-  const softwareOrder = isSoftwareLicensingEnabled() && ['xnook', 'xisland', 'meteor-pass'].includes(order.productId);
+  const softwareOrder = isSoftwareLicensingEnabled() && [...SOFTWARE_PRODUCT_IDS, 'meteor-pass', 'mac-desktop-bundle'].includes(order.productId);
 
   const statusMap: Record<string, { label: string; color: string }> = {
     paid: { label: t('statusPaid'), color: 'text-green-400' },

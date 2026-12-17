@@ -7,6 +7,7 @@ import { getSession } from '@/lib/auth';
 import { fulfillOrder } from '@/lib/order-fulfillment';
 import { getClientIp, rateLimit } from '@/lib/rate-limit';
 import { assertMatchingOrigin } from '@/lib/csrf';
+import { getSiteFreeLicenseState, setSiteFreeLicenseEnabled } from '@/lib/free-license';
 
 const ActionSchema = z.discriminatedUnion('action', [
   z.object({
@@ -18,6 +19,7 @@ const ActionSchema = z.discriminatedUnion('action', [
     licenseId: z.string().min(1).max(100),
     status: z.enum(['active', 'revoked']),
   }),
+  z.object({ action: z.literal('set-site-free-license'), enabled: z.boolean() }),
   z.object({
     action: z.literal('refund-order'),
     orderId: z.string().uuid(),
@@ -31,7 +33,7 @@ function forbidden() {
 export async function GET() {
   const session = await getSession();
   if (!session || !isAdminSession(session)) return forbidden();
-  return NextResponse.json(await listCommerceOperations(), { headers: { 'Cache-Control': 'no-store' } });
+  return NextResponse.json({ ...(await listCommerceOperations()), freeLicense: await getSiteFreeLicenseState() }, { headers: { 'Cache-Control': 'no-store' } });
 }
 
 export async function PATCH(req: NextRequest) {
@@ -53,6 +55,15 @@ export async function PATCH(req: NextRequest) {
     return NextResponse.json({ error: '参数无效' }, { status: 400 });
   }
 
+  if (parsed.data.action === 'set-site-free-license') {
+    try {
+      const result = await setSiteFreeLicenseEnabled({ enabled: parsed.data.enabled, adminId: session.userId, adminEmail: session.email, ip });
+      return NextResponse.json({ success: true, ...result }, { headers: { 'Cache-Control': 'no-store' } });
+    } catch (error) {
+      console.error('site free license toggle failed:', error);
+      return NextResponse.json({ error: '限免状态切换失败，状态与公告均未变更，请检查数据库迁移后重试' }, { status: 502 });
+    }
+  }
   if (parsed.data.action === 'retry-delivery') {
     const result = await fulfillOrder(parsed.data.orderId);
     if (result.status === 'skipped') {

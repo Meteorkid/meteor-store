@@ -31,6 +31,7 @@ interface ProductCardProps {
   mansionRgb?: string;
   /** English pages use the standard mansion translation in the badge and tooltip. */
   locale?: 'zh' | 'en';
+  siteFreeEnabled?: boolean;
 }
 
 export default async function ProductCard({
@@ -43,6 +44,7 @@ export default async function ProductCard({
   mansionTotal = 7,
   mansionRgb,
   locale = 'zh',
+  siteFreeEnabled = false,
 }: ProductCardProps) {
   const t = await getTranslations('ProductsPage');
   const minPrice = SHOW_PRICING ? Math.min(...product.pricing.map(p => p.price)) : 0;
@@ -115,8 +117,8 @@ export default async function ProductCard({
                 <span aria-hidden className="inline-block h-1.5 w-1.5 rounded-full bg-violet-400" />
                 {t(product.experienceUrl ? 'trialAvailable' : 'comingSoon')}
               </span>
-            ) : minPrice === 0 ? (
-              <span className="text-success font-semibold">{hasLimitedFreeLicense(product) ? freeLicenseClaimLabel[locale as 'zh' | 'en'] : t('free')}</span>
+            ) : hasLimitedFreeLicense(product, siteFreeEnabled) ? (<><span className="text-lg text-white/30 line-through">¥{minPrice}</span><span className="text-success font-semibold">{freeLicenseClaimLabel[locale as 'zh' | 'en']}</span></>) : minPrice === 0 ? (
+              <span className="text-success font-semibold">{hasLimitedFreeLicense(product, siteFreeEnabled) ? freeLicenseClaimLabel[locale as 'zh' | 'en'] : t('free')}</span>
             ) : (
               <>
                 <span className="text-2xl font-bold text-card-foreground">¥{minPrice}</span>

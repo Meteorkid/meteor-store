@@ -37,6 +37,8 @@ export async function generateMetadata({
   };
 }
 
+export const dynamic = 'force-dynamic';
+
 export default async function Home({
   params,
 }: {
@@ -45,15 +47,15 @@ export default async function Home({
   const { locale } = await params;
   setRequestLocale(locale);
   const language = locale === 'en' ? 'en' : 'zh';
-  const freeLicenseOffers = currentFreeLicenseOffers(language);
+  const freeLicenseOffers = await currentFreeLicenseOffers(language);
   const freeLicenseIds = new Set(freeLicenseOffers.map(offer => offer.id));
   const orbitProducts = products.map((product) => {
-    const originalPrice = product.pricing.find(plan => plan.originalPrice)?.originalPrice;
+    const paidPrice = Math.min(...product.pricing.map(plan => plan.price));
     const priceLabel = freeLicenseIds.has(product.id)
-      ? `${freeLicenseClaimLabel[language]}${originalPrice ? (language === 'en' ? ` · was ¥${originalPrice}` : ` · 原价 ¥${originalPrice}`) : ''}`
+      ? `${freeLicenseClaimLabel[language]} · ${language === 'en' ? `was ¥${paidPrice}` : `原价 ¥${paidPrice}`}`
       : product.status === 'coming_soon'
         ? (language === 'en' ? 'Coming soon' : '即将上架')
-        : (language === 'en' ? 'Free' : '免费');
+        : paidPrice > 0 ? `¥${paidPrice}` : (language === 'en' ? 'Free' : '免费');
     return {
       id: product.id,
       name: product.name[language],

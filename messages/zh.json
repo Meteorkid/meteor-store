@@ -369,7 +369,7 @@
     "groupFreeNote": "开源免费，装上就能用 —— 也是了解这条线最快的方式",
     "labTitle": "实验室",
     "trialAvailable": "在线试用 · Beta",
-    "freeLifetimeClaim": "2026 年 12 月 31 日前免费领取永久授权",
+    "freeLifetimeClaim": "全站限免开启时免费领取永久授权",
     "sectionNav": "作品索引",
     "navLine": "主线工具",
     "navLab": "实验室",
@@ -1005,7 +1005,7 @@
     "downloadRefresh": "刷新账号",
     "downloadHintGated": "登录后下载；尚未获取此产品时，可在下方选择方案。",
     "downloadHintPackage": "通过下方的软件包页面查看安装说明。",
-    "licenseClaimNudge": "想永久使用这款软件？登录后<claim>免费领永久码</claim>，也可先下载试用 14 天。",
+    "licenseClaimNudge": "想永久使用这款软件？登录后<claim>免费领永久码</claim>，也可先下载试用 7 天。",
     "licenseClaimOwned": "已领取永久激活码，<account>去账户页查看</account>。",
     "claimLicenseCta": "免费领取激活码",
     "licenseClaimOwnedCta": "查看我的激活码",
@@ -1022,7 +1022,7 @@
     "exMemorySetup": "登录后，先在「模型设置」中为本账号配置自己的对话与文本向量 API Key、服务商和模型，再导入示例或聊天资料。对话支持 OpenAI 兼容、Anthropic Messages 和 Google Gemini 接口；文本向量支持 OpenAI 兼容和 Google Gemini 接口。各接口格式均可配置自定义公网 HTTPS API 基础地址。模型调用由所选服务商按你的账户计费，本站不代供模型额度。",
     "exMemoryTrialAvailableDesc": "Ex-Memory 免费开放在线体验，登录后使用自己的模型 API Key。方案购买与免费入库暂未开放；模型费用由所选服务商按你的账户计费。",
     "exMemoryStartDesc": "登录 → 配置账号模型设置 → 导入虚构示例或本人、已获授权的资料 → 开始对话与纠正记忆。",
-    "trialClaimHint": "可先试用 14 天。登录即可领取这款软件的永久激活码，领取后永久可用。"
+    "trialClaimHint": "可先试用 7 天。登录即可领取这款软件的永久激活码，领取后永久可用。"
   },
   "ExMemoryExperiencePage": {
     "title": "Ex-Memory 在线体验",
@@ -1871,7 +1871,7 @@
     "downloadFree": "免费下载",
     "claiming": "入库中…",
     "claimFailed": "入库失败，请稍后重试",
-    "limitedFree": "限时免费至 2026-12-31",
+    "limitedFree": "全站限免中",
     "discount": "折扣",
     "renew": "续订",
     "upgrade": "升级",

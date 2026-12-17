@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { SOFTWARE_PRODUCT_IDS } from '@/lib/software-licenses/types';
 import Image from 'next/image';
 import { eq, desc, sql } from 'drizzle-orm';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -91,7 +92,7 @@ export default async function AccountPage({
   const comp = profileCompleteness(user);
   const displayName = user.name || user.email.split('@')[0];
   const softwareEnabled = isSoftwareLicensingEnabled();
-  const legacyKeys = softwareEnabled ? keys.filter(key => !['xnook', 'xisland', 'meteor-pass'].includes(key.productId)) : keys;
+  const legacyKeys = softwareEnabled ? keys.filter(key => ![...SOFTWARE_PRODUCT_IDS, 'meteor-pass', 'mac-desktop-bundle'].includes(key.productId)) : keys;
   const initial = displayName[0]?.toUpperCase() ?? '?';
 
   const isAdmin = isAdminSession(session);

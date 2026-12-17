@@ -29,7 +29,7 @@ export async function POST(request: NextRequest) {
   if (!session || !isAdminSession(session)) return privateJson({ error: 'Not found' }, { status: 404 });
   if (request.headers.get('X-Software-License-User') !== session.userId) return privateJson({ error: '账号已变化，请刷新后重试', code: 'session_changed' }, { status: 409 });
   try {
-    const input = await parseSoftwareBody(request, z.object({ email: z.string().trim().email().max(254), recipientUserId: z.string().min(1).max(100).optional(), productIds: z.array(z.enum(SOFTWARE_PRODUCT_IDS)).min(1).max(2),
+    const input = await parseSoftwareBody(request, z.object({ email: z.string().trim().email().max(254), recipientUserId: z.string().min(1).max(100).optional(), productIds: z.array(z.enum(SOFTWARE_PRODUCT_IDS)).min(1).max(SOFTWARE_PRODUCT_IDS.length),
       kind: z.enum(['monthly', 'annual', 'lifetime']), memo: z.string().trim().max(500).optional(), requestId: z.string().uuid() }));
     if (input.recipientUserId) {
       const [recipient] = await db.select({ id: users.id, email: users.email }).from(users)

@@ -456,6 +456,13 @@
       "when": 1796465502557,
       "tag": "0064_dapper_firebird",
       "breakpoints": true
+    },
+    {
+      "idx": 65,
+      "version": "7",
+      "when": 1797494135041,
+      "tag": "0065_commerce_pricing_free_toggle",
+      "breakpoints": true
     }
   ]
 }

@@ -6,6 +6,9 @@ import { createAlipayOrder, createAlipayMobileOrder, isAlipayConfigured } from '
 import { createWechatOrder, isWechatConfigured } from '@/lib/wechat';
 import { findProduct } from '@/lib/products';
 import { PASS_NAME, PASS_PRODUCT_ID, findPassPlan } from '@/data/pass';
+import { MAC_DESKTOP_BUNDLE_ID, MAC_DESKTOP_BUNDLE_NAME, findMacDesktopBundlePlan } from '@/data/mac-desktop-bundle';
+import { PAID_SOFTWARE_PRODUCT_IDS, SOFTWARE_PRODUCT_IDS } from '@/lib/software-licenses/types';
+import { isSiteFreeLicenseEnabled } from '@/lib/free-license';
 import { db } from '@/lib/db';
 import { orders } from '@/lib/db/schema';
 import { rateLimit, getClientIp } from '@/lib/rate-limit';
@@ -73,10 +76,13 @@ export async function POST(request: NextRequest) {
     }
 
     const { productName, planId, planName, email, isMobile, isAnnual, paymentMethod } = parsed.data;
+    if ((productName === MAC_DESKTOP_BUNDLE_ID || (PAID_SOFTWARE_PRODUCT_IDS as readonly string[]).includes(productName)) && await isSiteFreeLicenseEnabled()) {
+      return NextResponse.json({ error: '全站限免开启中，请免费领取永久激活码，不要重复付款' }, { status: 409 });
+    }
     const session = await getSession();
     // 新客户端按邮箱合并续费和设备额度，邮箱必须由下单者证明拥有。
     // 否则游客填他人邮箱购买短期码后，可能继承该邮箱的历史永久授权。
-    if (isSoftwareLicensingEnabled() && ['xnook', 'xisland', PASS_PRODUCT_ID].includes(productName)) {
+    if (isSoftwareLicensingEnabled() && [...SOFTWARE_PRODUCT_IDS, PASS_PRODUCT_ID, MAC_DESKTOP_BUNDLE_ID].includes(productName)) {
       if (!session?.emailVerified) {
         return NextResponse.json({ error: '请先登录并验证邮箱后购买激活码' }, { status: 401 });
       }
@@ -104,6 +110,11 @@ export async function POST(request: NextRequest) {
       resolvedPlanId = plan.id;
       resolvedPlanName = plan.name.zh;
       subjectName = PASS_NAME.zh;
+    } else if (productName === MAC_DESKTOP_BUNDLE_ID) {
+      const plan = findMacDesktopBundlePlan(planId ?? planName);
+      if (!plan) return NextResponse.json({ error: '方案不存在' }, { status: 400 });
+      priceCNY = plan.price; billingPeriod = plan.id; resolvedPlanId = plan.id;
+      resolvedPlanName = plan.name.zh; subjectName = MAC_DESKTOP_BUNDLE_NAME.zh;
     } else {
       // 从产品目录查找（单次查找，避免冗余）
       const product = findProduct(productName);
@@ -140,7 +151,7 @@ export async function POST(request: NextRequest) {
 
       // 计算实际价格：年付月付方案时应用折扣 × 12 个月
       priceCNY = validAnnual
-        ? Math.floor(tier.price * ANNUAL_DISCOUNT * 12)
+        ? Math.round(tier.price * ANNUAL_DISCOUNT * 12 * 100) / 100
         : tier.price;
       billingPeriod = validAnnual
         ? 'annual'

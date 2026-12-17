@@ -33,6 +33,8 @@ import { buildBreadcrumbSchema, buildProductSchema } from '@/lib/structured-data
 import { routing, type Locale } from '@/i18n/routing';
 import { isSoftwareLicensingEnabled } from '@/lib/software-licenses/config';
 import { hasLimitedFreeLicense } from '@/lib/software-licenses/offers';
+import { isSiteFreeLicenseEnabled } from '@/lib/free-license';
+import { isSoftwareProductId } from '@/lib/software-licenses/types';
 import { freeLicenseBannerTitle } from '@/data/free-license-offer';
 import { CONTACT_EMAIL } from '@/lib/constants';
 import { getSession } from '@/lib/auth';
@@ -96,8 +98,8 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
   const trialHref = getAppTrialHref(product.id);
   const experienceLabel = t(getBrowserExperience(product)?.requiresLogin && !(await getSession()) ? 'loginToExperience' : 'onlineExperience');
   const primaryDownload = product.downloads?.find((download) => download.icon !== 'github');
-  const softwareTrial = isSoftwareLicensingEnabled() && (id === 'xnook' || id === 'xisland');
-  const freeLicenseOffer = SHOW_PRICING && hasLimitedFreeLicense(product);
+  const softwareTrial = isSoftwareLicensingEnabled() && isSoftwareProductId(id);
+  const freeLicenseOffer = SHOW_PRICING && hasLimitedFreeLicense(product, await isSiteFreeLicenseEnabled());
   // 领过码就把下载区的引导换成「去账户页查看」，不再劝人重复领取一次。
   const licenseClaimed = softwareTrial ? await hasClaimedLicense(id) : false;
 
@@ -250,7 +252,7 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
 
         <InstallCommand product={product} />
 
-        <DownloadSection product={product} licenseClaimed={licenseClaimed} />
+        <DownloadSection product={product} licenseClaimed={licenseClaimed} siteFreeEnabled={freeLicenseOffer} />
 
         {/* 更新日志入口。放在下载区之后而不是导航里：它是「装完之后」才会看的页面，
             放在这里既不抢首屏，也让爬虫有一条从产品页直达的路径。 */}
@@ -367,7 +369,7 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
             <h2 className="mb-6 text-center text-2xl font-bold text-white">{t('pricing')}</h2>
             {freeLicenseOffer && <div className="mx-auto mb-6 max-w-2xl rounded-2xl border border-violet-400/20 bg-violet-500/5 p-5 text-center">
               <p className="text-white">{freeLicenseBannerTitle[locale as Locale]}</p>
-              <p className="mt-2 text-sm leading-relaxed text-white/70">{locale === 'en' ? 'One clear path: 1) Download and try every feature for 14 days — no login needed. 2) Sign in and claim the free lifetime code below; it is emailed to your registered address and shown in your account. 3) Enter the code in the app to keep using it after the trial. Up to 3 devices per product, with device unlinking.' : '一条清晰路径：① 下载后完整体验 14 天，无需登录；② 登录后在下方「免费领取」档领取永久激活码，激活码会发到注册邮箱，也可在账户页查看；③ 把激活码填入软件，试用结束后继续永久使用。每款最多激活 3 台设备，支持解绑换机。'}</p>
+              <p className="mt-2 text-sm leading-relaxed text-white/70">{locale === 'en' ? 'One clear path: 1) Download and try every feature for 7 days — no login needed. 2) Sign in and claim the free lifetime code below; it is emailed to your registered address and shown in your account. 3) Enter the code in the app to keep using it after the trial. Up to 3 devices per product, with device unlinking.' : '一条清晰路径：① 下载后完整体验 7 天，无需登录；② 登录后在下方「免费领取」档领取永久激活码，激活码会发到注册邮箱，也可在账户页查看；③ 把激活码填入软件，试用结束后继续永久使用。每款最多激活 3 台设备，支持解绑换机。'}</p>
               <Link href="/pricing#compare" className="mt-3 inline-flex min-h-11 items-center text-violet-300 underline underline-offset-4">{locale === 'en' ? 'Compare a single license with Meteor Pass' : '比较单品授权与 Meteor Pass'}</Link>
             </div>}
             {product.status === 'coming_soon' ? (
@@ -379,13 +381,23 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
               </div>
             ) : (
               <>
+            <div className="mx-auto mb-6 max-w-2xl rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-center text-sm leading-relaxed text-white/75">
+              {locale === 'en'
+                ? '7-day trial and activation: try the software for 7 days, then enter the activation code directly in the app. There is no separate redemption code. You can also view codes and unlink devices in your account.'
+                : '7 天试用与激活：先完整试用 7 天，之后把激活码直接填入软件即可；不另设兑换码。也可以在账户页查看激活码、解绑设备。'}
+              {(product.license === 'mit' || product.license === 'apache-2.0') && (
+                <p className="mt-2">{locale === 'en'
+                  ? 'Open-source note: the source remains available under its open-source license. Any paid option covers the official build, licensing, setup help, updates, and support — it does not lock the source code.'
+                  : '开源说明：源码仍按其开源许可证提供；如有付费项，收费的是官方构建、授权、安装配置、更新与售后，不锁源码。'}</p>
+              )}
+            </div>
             <ProductPricingCards
               plans={product.pricing.map((plan) => ({
                 id: plan.id,
                 name: plan.name,
-                price: isAnnual && plan.period === '月' ? Math.floor(plan.price * ANNUAL_DISCOUNT) : plan.price,
+                price: freeLicenseOffer ? 0 : isAnnual && plan.period === '月' ? Math.round(plan.price * ANNUAL_DISCOUNT * 100) / 100 : plan.price,
                 basePrice: plan.price,
-                originalPrice: plan.originalPrice,
+                originalPrice: freeLicenseOffer ? plan.price : plan.originalPrice,
                 period: isAnnual && plan.period === '月'
                   ? t('periodMonthlyAnnual')
                   : plan.period === '月'
@@ -401,9 +413,9 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
               isAnnual={isAnnual && product.pricing.some((p) => p.period === '月')}
               // 桌面软件（XIsland / XNook）领取的是永久激活码，去账户页的激活码面板取；
               // 其余可直接下载的产品仍然只把用户带到下载区，不逼他先登录。
-              claimDoneHref={product.id === 'xisland' || product.id === 'xnook' ? '/account#software-licenses' : undefined}
+              claimDoneHref={isSoftwareProductId(product.id) ? '/account#software-licenses' : undefined}
               downloadAnchor={
-                product.id !== 'xisland' && product.id !== 'xnook' && product.downloads?.some((d) => !d.gated)
+                product.downloads?.some((d) => !d.gated)
                   ? '#download'
                   : undefined
               }

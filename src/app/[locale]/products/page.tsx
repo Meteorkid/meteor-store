@@ -11,6 +11,7 @@ import { flagshipProductIds, selectLabProducts, selectProductLine } from '@/data
 import { FOUR_SYMBOLS } from '@/data/celestial';
 import type { Locale } from '@/i18n/routing';
 import { buildOpenGraphMetadata } from '@/lib/seo';
+import { isSiteFreeLicenseEnabled } from '@/lib/free-license';
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -32,10 +33,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  * 星图、二十八宿与设计语言已经搬到 /story/design；
  * 这里保留产品卡与必要的分类入口，让访客第一眼看到东西本身。
  */
+export const dynamic = 'force-dynamic';
+
 export default async function ProductsPage({ params }: Props) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'ProductsPage' });
 
+  const siteFreeEnabled = await isSiteFreeLicenseEnabled();
   const all = products.map((product) => localizeProduct(product, locale as Locale));
   const line = selectProductLine(all);
   const lab = selectLabProducts(all);
@@ -105,7 +109,7 @@ export default async function ProductsPage({ params }: Props) {
             <div className="mb-10 grid grid-cols-1 gap-7 md:grid-cols-2">
               {flagship.map((product) => (
                 <div key={product.id} id={product.id} className="scroll-mt-28">
-                  <ProductCard product={product} priority locale={locale as Locale} />
+                  <ProductCard product={product} priority locale={locale as Locale} siteFreeEnabled={siteFreeEnabled} />
                 </div>
               ))}
             </div>
@@ -115,7 +119,7 @@ export default async function ProductsPage({ params }: Props) {
               <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
                 {funnel.map((product) => (
                   <div key={product.id} id={product.id} className="scroll-mt-28">
-                    <ProductCard product={product} locale={locale as Locale} />
+                    <ProductCard product={product} locale={locale as Locale} siteFreeEnabled={siteFreeEnabled} />
                   </div>
                 ))}
               </div>
@@ -150,7 +154,7 @@ export default async function ProductsPage({ params }: Props) {
             <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
               {lab.map((product) => (
                 <div key={product.id} id={product.id} className="scroll-mt-28">
-                  <ProductCard product={product} locale={locale as Locale} />
+                  <ProductCard product={product} locale={locale as Locale} siteFreeEnabled={siteFreeEnabled} />
                 </div>
               ))}
             </div>

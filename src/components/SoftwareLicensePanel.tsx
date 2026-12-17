@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { useAuth } from './AuthProvider';
 import SoftwareLicenseList from './SoftwareLicenseList';
-import type { SoftwareLicenseCodeView, SoftwareLicenseDeviceView, SoftwareLicenseKind } from '@/lib/software-licenses/types';
+import { SOFTWARE_PRODUCT_IDS, type SoftwareLicenseCodeView, type SoftwareLicenseDeviceView, type SoftwareLicenseKind } from '@/lib/software-licenses/types';
+const PRODUCT_NAMES: Record<string,string> = {'omnicrawl':'OmniCrawl','ex-memory':'Ex-Memory','skeleton-anatomy':'Skeleton Anatomy','ui-design-system':'UI Design System','statux':'Statux','xisland':'XIsland','tollow':'Tollow','xnook':'XNook','chakra-visualizer':'Chakra Visualizer','webgl-fluid-sim':'Floatlight','claude-phone-control':'Claude Phone Control','cursor-source-analyzer':'Cursor Source Analyzer','duocast':'DuoCast','maclike':'MacLike','selection-translator':'SelectWrite'};
 
 type LicenseData = { ownerId: string; email: string; licenses: SoftwareLicenseCodeView[]; devices: SoftwareLicenseDeviceView[] };
 const controlClass = 'rounded-lg border border-white/20 bg-black px-3 py-2 text-sm text-white focus-visible:outline-2 focus-visible:outline-violet-300';
@@ -75,7 +76,7 @@ export default function SoftwareLicensePanel({ ownerId, locale, admin = false, r
   async function grant(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!currentOwner || busy) return;
-    const fields = { email: recipientEmail, ...(recipientId ? { recipientUserId: recipientId } : {}), productIds: product === 'both' ? ['xnook', 'xisland'] : [product], kind, memo: memo.trim() };
+    const fields = { email: recipientEmail, ...(recipientId ? { recipientUserId: recipientId } : {}), productIds: product === 'both' ? ['xisland', 'xnook'] : product === 'all' ? [...SOFTWARE_PRODUCT_IDS] : [product], kind, memo: memo.trim() };
     const signature = JSON.stringify([currentOwner, fields]);
     const requestId = pendingGiftRequests.get(signature) ?? crypto.randomUUID();
     pendingGiftRequests.set(signature, requestId);
@@ -118,8 +119,8 @@ export default function SoftwareLicensePanel({ ownerId, locale, admin = false, r
     <section id={recipientId ? `software-licenses-${recipientId}` : 'software-licenses'} className="mb-8 rounded-3xl border border-white/10 bg-white/[0.02] p-6 md:p-8">
       <h2 className="t-title-3">{admin ? (en ? 'Gift software licenses' : '赠送软件激活码') : (en ? 'Software licenses & devices' : '软件激活码与设备')}</h2>
       <p className="mt-2 mb-5 text-sm leading-relaxed text-white/70">
-        {en ? 'XNook and XIsland · Up to 3 devices per product. Renewals keep the same device slots. Unlinked offline devices stop working when their current offline permit expires (up to 7 days).'
-          : 'XNook 与 XIsland：每款软件最多同时激活 3 台设备，续费沿用设备名额。解绑后，离线设备将在当前离线许可到期时停止使用，最长 7 天。'}
+        {en ? 'All software · Up to 3 devices per product. Renewals keep the same device slots. Unlinked offline devices stop working when their current offline permit expires (up to 7 days).'
+          : '全部软件：每款最多同时激活 3 台设备，续费沿用设备名额。解绑后，离线设备将在当前离线许可到期时停止使用，最长 7 天。'}
       </p>
       {!currentOwner ? <p className="text-sm text-white/70">{en ? 'Sign in with a verified email to view licenses.' : '请使用已验证邮箱的账号登录后查看授权。'}</p> : <>
         {admin && recipient && !recipient.emailVerified && <p className="mb-4 text-sm text-amber-200">{en ? 'This account has not verified its email. The recipient must verify it before viewing codes in their account.' : '此账号尚未验证邮箱，接收人验证邮箱后才能在账户页查看激活码。'}</p>}
@@ -129,7 +130,7 @@ export default function SoftwareLicensePanel({ ownerId, locale, admin = false, r
           </label>
           <label className="text-sm text-white/80">{en ? 'Software' : '软件'}
             <select value={product} onChange={event => setProduct(event.target.value)} className={`${controlClass} mt-1 w-full`}>
-              <option value="both">XNook + XIsland</option><option value="xnook">XNook</option><option value="xisland">XIsland</option>
+              <option value="both">Mac 桌面效率包（XIsland + XNook）</option><option value="all">全部 15 款软件</option>{SOFTWARE_PRODUCT_IDS.map(id => <option key={id} value={id}>{PRODUCT_NAMES[id]}</option>)}
             </select>
           </label>
           <label className="text-sm text-white/80">{en ? 'Duration' : '授权期限'}
