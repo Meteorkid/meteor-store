@@ -141,7 +141,7 @@ describe('产品媒体与获取入口', () => {
     vi.stubEnv('SOFTWARE_LICENSE_ENABLED', 'true');
     try {
       const messages = locale === 'zh' ? zh.ProductDetailPage : en.ProductDetailPage;
-      const nudgeText = messages.licenseClaimNudge.replace(/<\/?claim>/g, '');
+      const nudgeText = messages.licenseBuyNudge.replace(/<\/?claim>/g, '');
       const ownedText = messages.licenseClaimOwned.replace(/<\/?account>/g, '');
 
       const html = renderToStaticMarkup(await DownloadSection({ product: product('xisland') }));

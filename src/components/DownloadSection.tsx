@@ -4,6 +4,8 @@ import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { SHOW_PRICING } from '@/lib/constants';
 import { hasLimitedFreeLicense } from '@/lib/software-licenses/offers';
+import { isSoftwareLicensingEnabled } from '@/lib/software-licenses/config';
+import { PAID_SOFTWARE_PRODUCT_IDS } from '@/lib/software-licenses/types';
 import DownloadCard from './DownloadCard';
 import { latestSnapshotRelease } from '@/data/product-changelog';
 
@@ -82,7 +84,9 @@ export default async function DownloadSection({
    * 线上 SOFTWARE_LICENSE_ENABLED=true 时 DMG 才放开成免费下载 + 7 天试用，
    * 开关关掉就跟着沉默，免得指一个不存在的入口。
    */
-  const showLicenseHint = licenseClaimed || (SHOW_PRICING && hasLimitedFreeLicense(product, siteFreeEnabled));
+  const showLicenseHint = licenseClaimed || (SHOW_PRICING && isSoftwareLicensingEnabled()
+    && (hasLimitedFreeLicense(product, siteFreeEnabled)
+      || (PAID_SOFTWARE_PRODUCT_IDS as readonly string[]).includes(product.id)));
   const hintKey = downloads.every((download) => download.icon === 'pypi' || download.icon === 'npm')
     ? 'downloadHintPackage'
     : downloads.some((download) => download.gated) ? 'downloadHintGated' : 'downloadHint';
@@ -154,7 +158,7 @@ export default async function DownloadSection({
                           </Link>
                         ),
                       })
-                    : t.rich('licenseClaimNudge', {
+                    : t.rich(siteFreeEnabled ? 'licenseClaimNudge' : 'licenseBuyNudge', {
                         claim: chunks => (
                           <Link href={`/products/${product.id}#pricing`} className={licenseLinkClass}>
                             {chunks}

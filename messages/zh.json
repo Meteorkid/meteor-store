@@ -1006,6 +1006,7 @@
     "downloadHintGated": "登录后下载；尚未获取此产品时，可在下方选择方案。",
     "downloadHintPackage": "通过下方的软件包页面查看安装说明。",
     "licenseClaimNudge": "想永久使用这款软件？登录后<claim>免费领永久码</claim>，也可先下载试用 7 天。",
+    "licenseBuyNudge": "先下载试用 7 天，想永久使用可<claim>购买激活码</claim>。",
     "licenseClaimOwned": "已领取永久激活码，<account>去账户页查看</account>。",
     "claimLicenseCta": "免费领取激活码",
     "licenseClaimOwnedCta": "查看我的激活码",

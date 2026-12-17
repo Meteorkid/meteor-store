@@ -32,7 +32,7 @@ describe('账号管理的定向赠码入口', () => {
     expect(html).toMatch(/<input[^>]*readOnly=""[^>]*value="recipient@example.test"/i);
     expect(html).toContain('此账号尚未验证邮箱');
     expect(html).toContain('software-licenses-target');
-    expect(html).toContain('XNook + XIsland');
+    expect(html).toContain('Mac 桌面效率包（XIsland + XNook）');
     expect(html).toContain('一个月');
     expect(html).toContain('一年');
     expect(html).toContain('永久');
