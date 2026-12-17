@@ -3,7 +3,7 @@ import { and, eq, inArray, isNull, or, sql } from 'drizzle-orm';
 import { db } from '@/lib/db';
 import { inviteCodes, inviteRedemptions, licenseKeys, orders, softwareLicenseCodes, softwareLicenseDevices, softwareLicenseTrials } from '@/lib/db/schema';
 import { PASS_PRODUCT_ID, findPassPlan } from '@/data/pass';
-import { MAC_DESKTOP_BUNDLE_COVERED_PRODUCT_IDS, MAC_DESKTOP_BUNDLE_ID, findMacDesktopBundlePlan } from '@/data/mac-desktop-bundle';
+import { MAC_DESKTOP_BUNDLE_PRODUCT_IDS, MAC_DESKTOP_BUNDLE_ID, findMacDesktopBundlePlan } from '@/data/mac-desktop-bundle';
 import { activeGiftRecipientConstraint } from '@/lib/order-ownership';
 import { isSoftwareLicensingEnabled } from './config';
 import { getSoftwareSigningKey, OFFLINE_LEASE_SECONDS, signSoftwareLease, TRIAL_SECONDS } from './lease';
@@ -27,7 +27,7 @@ async function lock(q: QueryDb, value: string) {
 function coveredProducts(productId: string): SoftwareProductId[] {
   // Pass 只覆盖 XIsland 付费工具线当前两款，不能因统一底座扩到 15 款就误发实验室产品。
   if (productId === PASS_PRODUCT_ID) return [...PAID_SOFTWARE_PRODUCT_IDS];
-  if (productId === MAC_DESKTOP_BUNDLE_ID) return [...MAC_DESKTOP_BUNDLE_COVERED_PRODUCT_IDS];
+  if (productId === MAC_DESKTOP_BUNDLE_ID) return [...MAC_DESKTOP_BUNDLE_PRODUCT_IDS];
   return SOFTWARE_PRODUCT_IDS.filter((id) => id === productId);
 }
 
@@ -214,7 +214,7 @@ export async function grantSoftwareLicenses(input: {
       sourceId = parent.id; return;
     }
     const timestamp = nowISO();
-    [parent] = await tx.insert(licenseKeys).values({ id: randomUUID(), orderId, productId: input.productIds.length === 1 ? input.productIds[0] : [...input.productIds].sort().join(',') === [...MAC_DESKTOP_BUNDLE_COVERED_PRODUCT_IDS].sort().join(',') ? MAC_DESKTOP_BUNDLE_ID : 'software-license-grant',
+    [parent] = await tx.insert(licenseKeys).values({ id: randomUUID(), orderId, productId: input.productIds.length === 1 ? input.productIds[0] : [...input.productIds].sort().join(',') === [...MAC_DESKTOP_BUNDLE_PRODUCT_IDS].sort().join(',') ? MAC_DESKTOP_BUNDLE_ID : 'software-license-grant',
       planName: input.kind, email, key: `MC-${randomBytes(12).toString('hex').toUpperCase()}`, status: 'active', createdAt: timestamp }).returning();
     await issueChildren(tx, parent, 'gift', input.kind, timestamp, [...new Set(input.productIds)]);
     sourceId = parent.id;

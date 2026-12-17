@@ -16,6 +16,7 @@ export interface MacDesktopBundlePlan {
   period: '年' | '买断';
   durationMonths: number | null;
   features: LocalizedText[];
+  popular?: boolean;
 }
 
 export const macDesktopBundlePlans: MacDesktopBundlePlan[] = [
@@ -37,6 +38,7 @@ export const macDesktopBundlePlans: MacDesktopBundlePlan[] = [
     price: 16.9,
     period: '买断',
     durationMonths: null,
+    popular: true,
     features: [
       { zh: 'XIsland + XNook 永久激活授权，每款最多 3 台设备', en: 'Lifetime XIsland + XNook activation, up to 3 devices each' },
       { zh: 'SelectWrite 免费开源附赠（Apache-2.0）', en: 'SelectWrite included free and open source (Apache-2.0)' },

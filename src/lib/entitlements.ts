@@ -10,7 +10,7 @@ import {
   type PassPlanId,
 } from '@/data/pass';
 import { findProduct } from './products';
-import { MAC_DESKTOP_BUNDLE_COVERED_PRODUCT_IDS, MAC_DESKTOP_BUNDLE_ID, MAC_DESKTOP_BUNDLE_NAME } from '@/data/mac-desktop-bundle';
+import { MAC_DESKTOP_BUNDLE_PRODUCT_IDS, MAC_DESKTOP_BUNDLE_ID, MAC_DESKTOP_BUNDLE_NAME } from '@/data/mac-desktop-bundle';
 import { isAdminEmail } from './admin';
 import { purchasedOrderEmailMatch } from './order-ownership';
 import {
@@ -272,7 +272,7 @@ export async function getUserEntitlementSummary(
   const bundle = accumulatePass(bundleGrants);
   const bundleActive = bundle !== null && (bundle.lifetime || (bundle.expiresAt !== null && new Date(bundle.expiresAt).getTime() > Date.now()));
   if (bundle && bundleActive) {
-    for (const productId of MAC_DESKTOP_BUNDLE_COVERED_PRODUCT_IDS) {
+    for (const productId of MAC_DESKTOP_BUNDLE_PRODUCT_IDS) {
       if (owned.has(productId)) continue;
       const product = findProduct(productId);
       owned.set(productId, { productId, productName: product?.name.zh ?? productId, planName: MAC_DESKTOP_BUNDLE_NAME.zh, planId: bundle.planId, billingPeriod: bundle.billingPeriod, paidAt: bundle.grantedAt, expiresAt: bundle.expiresAt, viaPass: false, passPlanId: null });
