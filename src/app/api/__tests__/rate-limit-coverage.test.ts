@@ -20,6 +20,7 @@ const EXEMPT: Record<string, string> = {
   'tv/route.ts': 'tv/logout 的历史兼容别名，只清除电视端会话',
   'payment/alipay/notify/route.ts': '支付宝带验签的回调，限流会误伤其失败重试',
   'payment/wechat/notify/route.ts': '微信带验签的回调，限流会误伤其失败重试',
+  'webhooks/creem/route.ts': 'Creem 带 HMAC 验签的回调，限流会误伤其失败重试',
 };
 
 /** 需要跨入口共用同一限流 key 的少数路由；测试同时钉住路由调用和 guard 内的真实 rateLimit。 */

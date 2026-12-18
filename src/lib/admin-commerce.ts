@@ -11,6 +11,8 @@ export async function listCommerceOperations() {
       planName: orders.planName,
       email: orders.email,
       amountCny: orders.amountCny,
+      currency: orders.currency,
+      amountMinor: orders.amountMinor,
       status: orders.status,
       deliveryStatus: orders.deliveryStatus,
       paymentMethod: orders.paymentMethod,

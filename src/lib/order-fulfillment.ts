@@ -55,7 +55,10 @@ export async function fulfillOrder(orderId: string): Promise<FulfillmentResult> 
       orderId: order.id,
       productId: order.productId,
       planName: order.planName,
-      amount: order.amountCny,
+      amount: order.currency && order.amountMinor !== null
+        ? order.amountMinor / 100
+        : order.amountCny ?? 0,
+      currency: order.currency ?? undefined,
       licenseKey,
       softwareLicenses,
       accessToken: order.accessToken,

@@ -60,7 +60,7 @@ export async function POST(request: NextRequest) {
     // 4. 已支付订单：幂等处理，但仍校验金额（纵深防御）
     if (order.status === 'paid') {
       // 纵深防御：即使已支付，也校验金额一致性
-      const expectedAmountPaid = order.amountCny.toFixed(2);
+      const expectedAmountPaid = (order.amountCny ?? 0).toFixed(2);
       if (total_amount !== expectedAmountPaid) {
         console.error('Alipay notify: amount mismatch on paid order', {
           orderId: out_trade_no,
@@ -82,7 +82,7 @@ export async function POST(request: NextRequest) {
     }
 
     // 5. 校验金额
-    const expectedAmount = order.amountCny.toFixed(2);
+    const expectedAmount = (order.amountCny ?? 0).toFixed(2);
     if (total_amount !== expectedAmount) {
       console.error('Alipay notify: amount mismatch', { expected: expectedAmount, received: total_amount });
       void sendAdminAlert('支付宝通知金额不一致', {

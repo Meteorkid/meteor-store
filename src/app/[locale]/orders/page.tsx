@@ -13,6 +13,7 @@ import { findPurchasable } from '@/lib/products';
 import { accountOrderHistoryCondition } from '@/lib/order-ownership';
 import { PASS_GIFT_PAYMENT_METHOD } from '@/data/pass';
 import type { Locale } from '@/i18n/routing';
+import { formatOrderAmount } from '@/lib/order-amount';
 
 export const dynamic = 'force-dynamic';
 
@@ -39,6 +40,8 @@ export default async function OrdersPage({ params }: { params: Promise<{ locale:
       productId: orders.productId,
       planName: orders.planName,
       amountCny: orders.amountCny,
+      currency: orders.currency,
+      amountMinor: orders.amountMinor,
       paymentMethod: orders.paymentMethod,
       status: orders.status,
       deliveryStatus: orders.deliveryStatus,
@@ -102,7 +105,7 @@ export default async function OrdersPage({ params }: { params: Promise<{ locale:
                         </p>
                         <p className="t-footnote mt-1 truncate font-mono text-white/35">{order.id}</p>
                       </div>
-                      <span className="text-sm font-medium text-white/80">{isGift ? (locale === 'en' ? 'Staff gift' : '后台赠送') : `¥${order.amountCny}`}</span>
+                      <span className="text-sm font-medium text-white/80">{isGift ? (locale === 'en' ? 'Staff gift' : '后台赠送') : formatOrderAmount(order)}</span>
                     </div>
                     <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-xs text-white/50">
                       {!isGift && <>
