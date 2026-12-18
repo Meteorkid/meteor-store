@@ -4,13 +4,16 @@ import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { formatAdminTimestamp } from '@/lib/admin-date';
 import { PASS_GIFT_PAYMENT_METHOD } from '@/data/pass';
+import { formatOrderAmount } from '@/lib/order-amount';
 
 interface CommerceOrder {
   id: string;
   productId: string;
   planName: string;
   email: string;
-  amountCny: number;
+  amountCny: number | null;
+  currency?: string | null;
+  amountMinor?: number | null;
   paymentMethod: string;
   status: string;
   deliveryStatus: string;
@@ -163,7 +166,7 @@ export default function CommerceManager({
                       <p className="t-footnote mt-1 break-all sm:truncate text-white/45">{order.email}</p>
                       <p className="t-footnote mt-1 break-all sm:truncate font-mono text-white/30">{order.id}</p>
                     </div>
-                    <span className="font-medium text-white/80">{isGift ? (locale === 'en' ? 'Staff gift' : '后台赠送') : `¥${order.amountCny}`}</span>
+                    <span className="font-medium text-white/80">{isGift ? (locale === 'en' ? 'Staff gift' : '后台赠送') : formatOrderAmount(order)}</span>
                   </div>
                   <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-white/50">
                     {!isGift && <>

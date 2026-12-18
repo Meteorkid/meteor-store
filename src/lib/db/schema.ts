@@ -298,8 +298,17 @@ export const orders = pgTable('orders', {
   email: text('email').notNull(),
   /** 下单时的登录用户 id。可为空（游客直接填邮箱下单）。有值时用于付费门控 / 授权查询。 */
   userId: text('user_id'),
-  amountCny: numeric('amount_cny', { precision: 10, scale: 2, mode: 'number' }).notNull(), // 元，支持 ¥12.9
-  paymentMethod: text('payment_method').notNull(),     // 'alipay' | 'wechat'
+  // 人民币订单金额（元，支持 ¥12.9）；海外 Creem 美元订单为 null，金额看 currency+amountMinor，禁止把美元塞进本字段。
+  amountCny: numeric('amount_cny', { precision: 10, scale: 2, mode: 'number' }),
+  paymentMethod: text('payment_method').notNull(),     // 'alipay' | 'wechat' | 'creem'
+  /** 支付服务商：'creem' 等；历史订单为 null，按 paymentMethod 理解。 */
+  paymentProvider: text('payment_provider'),
+  /** 外部订单号（Creem order id），webhook 幂等与对账锚点；唯一，历史订单为 null。 */
+  externalOrderId: text('external_order_id').unique(),
+  /** 原币种（ISO 4217，如 'USD'）；人民币历史订单为 null。 */
+  currency: text('currency'),
+  /** 原币种最小单位金额（如 USD 499 = $4.99），不换算冒充人民币。 */
+  amountMinor: integer('amount_minor'),
   status: text('status').default('pending').notNull(), // pending | paid | failed | refunded
   alipayTradeNo: text('alipay_trade_no'),              // 支付宝交易号
   paidAt: text('paid_at'),                             // ISO 时间

@@ -78,7 +78,9 @@ export interface AdminUserDetail {
     id: string;
     productId: string;
     planName: string;
-    amountCny: number;
+    amountCny: number | null;
+    currency: string | null;
+    amountMinor: number | null;
     paymentMethod: string;
     status: string;
     deliveryStatus: string;
@@ -455,6 +457,8 @@ export async function getAdminUserDetail(userId: string): Promise<AdminUserDetai
         productId: orders.productId,
         planName: orders.planName,
         amountCny: orders.amountCny,
+        currency: orders.currency,
+        amountMinor: orders.amountMinor,
         paymentMethod: orders.paymentMethod,
         status: orders.status,
         deliveryStatus: orders.deliveryStatus,

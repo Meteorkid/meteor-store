@@ -15,6 +15,7 @@ import type { Locale } from '@/i18n/routing';
 import SoftwareLicenseList from '@/components/SoftwareLicenseList';
 import { getSoftwareCodesByOrderId } from '@/lib/software-licenses/service';
 import { isSoftwareLicensingEnabled } from '@/lib/software-licenses/config';
+import { formatOrderAmount } from '@/lib/order-amount';
 
 interface SuccessPageProps {
   searchParams: Promise<{ orderId?: string }>;
@@ -98,7 +99,7 @@ export default async function SuccessPage({ searchParams, params }: SuccessPageP
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-gray-400">{t('amount')}</span>
-                  <span className="text-white">¥{order.amountCny}</span>
+                  <span className="text-white">{formatOrderAmount(order)}</span>
                 </div>
               </div>
 

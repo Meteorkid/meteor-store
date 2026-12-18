@@ -7,6 +7,7 @@ import mobile from './admin/AdminMobile.module.css';
 import { useAdminEditorFocus } from './admin/useAdminEditorFocus';
 import { PASS_GIFT_PAYMENT_METHOD } from '@/data/pass';
 import { formatAdminDate, formatAdminTimestamp } from '@/lib/admin-date';
+import { formatOrderAmount } from '@/lib/order-amount';
 import type {
   AdminRosterEntry,
   AdminUserDetail,
@@ -797,7 +798,7 @@ function UserRow({
             <>
               <DetailBlock title={t('detailOrders')} empty={t('detailEmpty')} rows={detail.orders.map((o) => ({
                 key: o.id,
-                main: `${o.productId} · ${o.planName} · ${o.paymentMethod === PASS_GIFT_PAYMENT_METHOD ? t('giftOrder') : `¥${o.amountCny}`}`,
+                main: `${o.productId} · ${o.planName} · ${o.paymentMethod === PASS_GIFT_PAYMENT_METHOD ? t('giftOrder') : formatOrderAmount(o)}`,
                 meta: `${o.status} / ${o.deliveryStatus} · ${formatDateTime(o.paidAt ?? o.createdAt, locale)}`,
               }))} />
               <DetailBlock title={t('detailLicenses')} empty={t('detailEmpty')} rows={detail.licenses.map((l) => ({

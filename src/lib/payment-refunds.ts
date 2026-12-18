@@ -15,7 +15,7 @@ const timestamp = () => new Date().toISOString();
 const interval = (method: string) => method === 'alipay' ? 10_000 : 60_000;
 
 function confirmedFullRefund(attempt: Attempt, order: Pick<Order, 'amountCny'>): boolean {
-  return attempt.status === 'SUCCESS' && !attempt.needsReview && attempt.refundAmount === Math.round(order.amountCny * 100) && attempt.totalAmount === Math.round(order.amountCny * 100);
+  return attempt.status === 'SUCCESS' && !attempt.needsReview && attempt.refundAmount === Math.round((order.amountCny ?? 0) * 100) && attempt.totalAmount === Math.round((order.amountCny ?? 0) * 100);
 }
 
 export function getPaymentRefundSummary(order: Pick<Order, 'id' | 'amountCny' | 'paymentMethod' | 'status'>, attempts: Attempt[]) {
@@ -56,7 +56,7 @@ async function applySnapshot(refund: Snapshot) {
     if (existing?.status === 'CLOSED' && refund.refundStatus !== 'SUCCESS') return { attempt: existing, changed: false };
     if (existing?.status === 'ABNORMAL' && refund.refundStatus === 'PROCESSING') return { attempt: existing, changed: false };
     const attempts = await tx.select().from(paymentRefundAttempts).where(eq(paymentRefundAttempts.orderId, order.id));
-    const full = refund.refundAmount === Math.round(order.amountCny * 100) && refund.totalAmount === Math.round(order.amountCny * 100);
+    const full = refund.refundAmount === Math.round((order.amountCny ?? 0) * 100) && refund.totalAmount === Math.round((order.amountCny ?? 0) * 100);
     const needsReview = !full || refund.refundStatus === 'ABNORMAL' || (!existing && !attempts.some(item => confirmedFullRefund(item, order)) && order.status === 'refunded' && refund.refundStatus !== 'SUCCESS');
     const values = { status: refund.refundStatus, refundAmount: refund.refundAmount, totalAmount: refund.totalAmount,
       refundId: refund.refundId || existing?.refundId || null, needsReview, updatedAt: timestamp() };
@@ -109,12 +109,12 @@ async function sendAttempt(order: Order, attempt: Attempt): Promise<'refunded' |
   let snapshot: Snapshot;
   try {
     if (attempt.paymentMethod === 'wechat') {
-      const result = await refundWechatOrder({ outTradeNo: order.id, transactionId: order.alipayTradeNo!, outRefundNo: attempt.requestNo, refundAmountCny: order.amountCny });
+      const result = await refundWechatOrder({ outTradeNo: order.id, transactionId: order.alipayTradeNo!, outRefundNo: attempt.requestNo, refundAmountCny: order.amountCny ?? 0 });
       if (!result.success) return outcome(await markRequestFailure(attempt, 'REJECTED'));
       snapshot = { paymentMethod: 'wechat', outTradeNo: order.id, transactionId: order.alipayTradeNo!, requestNo: attempt.requestNo,
         refundStatus: result.refundStatus, refundAmount: attempt.refundAmount, totalAmount: attempt.totalAmount, refundId: result.refundId ?? '' };
     } else {
-      const result = await refundAlipayOrder({ outTradeNo: order.id, tradeNo: order.alipayTradeNo!, outRequestNo: attempt.requestNo, refundAmount: order.amountCny });
+      const result = await refundAlipayOrder({ outTradeNo: order.id, tradeNo: order.alipayTradeNo!, outRequestNo: attempt.requestNo, refundAmount: order.amountCny ?? 0 });
       if (!result.success) return outcome(await markRequestFailure(attempt, 'REJECTED'));
       if (!result.fundChange) return outcome(await markRequestFailure(attempt, 'UNKNOWN'));
       snapshot = { paymentMethod: 'alipay', outTradeNo: order.id, transactionId: order.alipayTradeNo!, requestNo: attempt.requestNo,
@@ -143,14 +143,14 @@ export async function requestPaymentRefund(orderId: string): Promise<'refunded' 
         if (order.paymentMethod !== 'alipay') return { result: 'processing' as const };
         // 老接口未传out_request_no，渠道默认使用orderId；此记录永远只查不重发。
         [attempt] = await tx.insert(paymentRefundAttempts).values({ requestNo: order.id, orderId: order.id, paymentMethod: 'alipay', source: 'legacy', status: 'UNKNOWN',
-          refundAmount: Math.round(order.amountCny * 100), totalAmount: Math.round(order.amountCny * 100), needsReview: true, createdAt: now, updatedAt: now }).returning();
+          refundAmount: Math.round((order.amountCny ?? 0) * 100), totalAmount: Math.round((order.amountCny ?? 0) * 100), needsReview: true, createdAt: now, updatedAt: now }).returning();
         return { result: 'processing' as const };
       }
       if (order.status !== 'paid') return { result: 'skipped' as const };
       if (!order.alipayTradeNo) throw new Error('订单缺少支付交易号，无法原路退款');
       // 全额Alipay沿用旧接口省略请求号时的orderId，兼容旧超时但渠道可能已退款的记录。
       [attempt] = await tx.insert(paymentRefundAttempts).values({ requestNo: order.paymentMethod === 'alipay' ? order.id : `MSR-${randomUUID()}`, orderId: order.id, paymentMethod: order.paymentMethod, status: 'REQUESTING', source: 'api',
-        refundAmount: Math.round(order.amountCny * 100), totalAmount: Math.round(order.amountCny * 100), needsReview: false, lastRequestedAt: now, createdAt: now, updatedAt: now }).returning();
+        refundAmount: Math.round((order.amountCny ?? 0) * 100), totalAmount: Math.round((order.amountCny ?? 0) * 100), needsReview: false, lastRequestedAt: now, createdAt: now, updatedAt: now }).returning();
       return { order, attempt, action: 'send' as const };
     }
     if (attempt.needsReview && attempt.status !== 'ABNORMAL' && attempt.source !== 'legacy') return { result: 'processing' as const };

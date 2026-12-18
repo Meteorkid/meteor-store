@@ -36,7 +36,7 @@ function orderKind(order: typeof orders.$inferSelect): SoftwareLicenseKind | und
   if (order.productId === MAC_DESKTOP_BUNDLE_ID) return findMacDesktopBundlePlan(order.billingPeriod)?.id;
   // 旗舰单品与历史单品按买断承接；其它产品的新付费档按 billingPeriod 发限期码。
   if ((PAID_SOFTWARE_PRODUCT_IDS as readonly string[]).includes(order.productId)) return 'lifetime';
-  return order.amountCny > 0 && ['monthly','annual','lifetime'].includes(order.billingPeriod)
+  return (order.amountCny ?? 0) > 0 && ['monthly','annual','lifetime'].includes(order.billingPeriod)
     ? order.billingPeriod as SoftwareLicenseKind : 'lifetime';
 }
 
