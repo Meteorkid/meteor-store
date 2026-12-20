@@ -102,6 +102,8 @@ class IntakeTests(unittest.TestCase):
             helpers = (publisher.read_json, publisher.atomic)
             ledger = refresh(db_path, "nunu", root, *helpers, limit=1)
             initial = ledger.read_bytes()
+            checkpoint = publisher.read_json(root / "intake-checkpoint.json")
+            self.assertEqual((checkpoint["rowid"], checkpoint["snapshotLastRowid"]), (1, 4))
             with ledger.open("ab") as tail:
                 tail.write(b"interrupted uncommitted bytes")
             with sqlite3.connect(db_path) as db:

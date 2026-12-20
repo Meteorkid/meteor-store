@@ -81,7 +81,8 @@ def refresh_intake(path: Path, site: str, directory: Path, read_json, atomic, li
         if [after.st_dev, after.st_ino] != identity:
             raise RuntimeError("旧站 SQLite 在增量导出期间被替换")
         offset = offset if count == limit else upper
-        updated = {**previous, "rowid": offset, "anchor": cursor_anchor(db, offset), "bytes": committed}
+        updated = {**previous, "rowid": offset, "anchor": cursor_anchor(db, offset),
+                   "bytes": committed, "snapshotLastRowid": upper}
         if updated != previous:
             atomic(stored, updated)
     return spool

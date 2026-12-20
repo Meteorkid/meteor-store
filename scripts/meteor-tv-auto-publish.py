@@ -296,8 +296,14 @@ def tick(config: dict, root: Path, state_path: Path, coordinator: dict, source: 
         if source == "cms":
             atomic(root / "scan-progress.json", status)
         print(json.dumps(status, ensure_ascii=False), flush=True)
-    source_progress(root, source, {**status, "status": "readback" if summary["candidates"] else "scanned",
-                                  "retryAt": 0, "atSnapshotEnd": summary["scannedToSnapshotEnd"]})
+    progress = {**status, "status": "readback" if summary["candidates"] else "scanned",
+                "retryAt": 0, "atSnapshotEnd": summary["scannedToSnapshotEnd"]}
+    if spec["format"] == "intake-sqlite":
+        exported = read_json(source_dir / "intake-checkpoint.json", {})
+        if "snapshotLastRowid" in exported:
+            progress.update({"intakeRowidThrough": exported["rowid"], "intakeSnapshotLastRowid": exported["snapshotLastRowid"],
+                             "intakeAtSnapshotEnd": exported["rowid"] == exported["snapshotLastRowid"]})
+    source_progress(root, source, progress)
     state.update({"pendingBatch": None, "atSnapshotEnd": summary["scannedToSnapshotEnd"], "failures": 0, "retryAt": 0})
     atomic(state_path, coordinator)
 
