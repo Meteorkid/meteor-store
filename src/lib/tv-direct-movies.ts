@@ -1,5 +1,8 @@
 import { directMovieOrigins, directMovies, type DirectMovie } from '@/data/tv-direct-movies';
 import { getDirectSourceStore } from './tv-direct-source-store';
+import {
+  isManagedOrigin, isManagedPoster, isManagedRecord, isManagedWorkId, readManagedHeader,
+} from './tv-managed-catalogue';
 
 export type DirectMovieSource = {
   label: { zh: string; en: string };
@@ -96,12 +99,25 @@ function parseLine(value: unknown, origins: readonly string[], expectedOrigin: s
 const definitions = new Map(directMovies.map(movie => [movie.id, movie]));
 let summaryCache: { version: string; movies: DirectPlayFilm[] } | undefined;
 
+function managedMovie(id: string, raw: unknown): DirectMovie | undefined {
+  if (!isManagedWorkId(id) || !isManagedRecord(raw) || !isManagedOrigin(raw.sourceOrigin)) return undefined;
+  const header = readManagedHeader(raw, id);
+  if (!header || !isManagedPoster(header.posterUrl)) return undefined;
+  return { ...header, sourceOrigin: raw.sourceOrigin };
+}
+
 export function loadDirectMovies(): DirectPlayFilm[] {
   const store = getDirectSourceStore();
   if (!store) return [];
   const version = store.version;
   if (summaryCache?.version === version) return summaryCache.movies;
-  const movies = directMovies.flatMap(({ sourceOrigin, ...movie }) => {
+  const catalogue = [...directMovies];
+  for (const [id, value] of store.managedCatalogue?.('movie') ?? []) {
+    if (definitions.has(id)) continue;
+    const movie = managedMovie(id, value);
+    if (movie) catalogue.push(movie);
+  }
+  const movies = catalogue.flatMap(({ sourceOrigin, ...movie }) => {
     const primary = store.primaries(movie.id).get(movie.id);
     const playback = parseDirectPlaybackValue(primary, movie.id, sourceOrigin, directMovieOrigins);
     return playback ? [{ ...movie, previewType: 'hls' as const, direct: true as const, ...playback }] : [];
@@ -111,10 +127,13 @@ export function loadDirectMovies(): DirectPlayFilm[] {
 }
 
 export function loadDirectMovieById(id: string): DirectPlayFilm | undefined {
-  const definition = definitions.get(id);
+  const compiled = definitions.get(id);
+  if (!compiled && !isManagedWorkId(id)) return undefined;
+  const store = getDirectSourceStore();
+  if (!store) return undefined;
+  const definition = compiled ?? managedMovie(id, store.getManagedWork?.('movie', id));
   if (!definition) return undefined;
   const { sourceOrigin, ...movie } = definition;
-  const store = getDirectSourceStore();
-  const playback = parseDirectPlaybackValue(store?.get(id), id, sourceOrigin, directMovieOrigins);
+  const playback = parseDirectPlaybackValue(store.get(id), id, sourceOrigin, directMovieOrigins);
   return playback ? { ...movie, previewType: 'hls', direct: true, ...playback } : undefined;
 }

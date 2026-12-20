@@ -1,10 +1,13 @@
 import { NextRequest } from 'next/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { getSession } from '@/lib/auth';
+import { loadDirectMovies } from '@/lib/tv-direct-movies';
 import { loadDirectSeries } from '@/lib/tv-direct-series';
 import { GET } from '../route';
 
-const store = vi.hoisted(() => ({ open: vi.fn(), get: vi.fn(), primaries: vi.fn() }));
+const store = vi.hoisted(() => ({
+  open: vi.fn(), get: vi.fn(), primaries: vi.fn(), managedCatalogue: vi.fn(), getManagedWork: vi.fn(),
+}));
 vi.mock('@/lib/tv-direct-source-store', () => ({ getDirectSourceStore: store.open }));
 vi.mock('@/lib/auth', () => ({ getSession: vi.fn() }));
 vi.mock('@/data/tv-direct-movies', () => ({
@@ -16,7 +19,7 @@ vi.mock('@/data/tv-direct-movies', () => ({
 }));
 vi.mock('@/data/tv-direct-series', () => ({
   directSeriesDefinitions: ['alpha', 'beta'].map(id => ({
-    id, title: { zh: id, en: id }, posterUrl: '/tv/test.jpg',
+    id, title: { zh: id, en: id }, posterUrl: '/tv/test.jpg', year: 2025,
     episodes: [2, 4, 8].map(number => ({ number, sourceOrigin: 'https://media.example.test' })),
   })),
 }));
@@ -24,8 +27,18 @@ vi.mock('@/data/tv-direct-series', () => ({
 const user = { userId: 'one', email: 'member@example.test', emailVerified: true as const, hasTvMembership: true };
 const request = (id: string, extra = '') => new NextRequest('http://localhost/api/tv/episodes?id=' + id + extra);
 
-function sourceSnapshot(version: string, rows: Record<string, string | { label: { zh: string; en: string }; url: string }[]>) {
-  store.open.mockReturnValue({ version, get: store.get, primaries: store.primaries });
+function sourceSnapshot(
+  version: string,
+  rows: Record<string, string | { label: { zh: string; en: string }; url: string }[]>,
+  managed: Partial<Record<'movie' | 'series', Record<string, unknown>>> = {},
+) {
+  store.open.mockReturnValue({
+    version, get: store.get, primaries: store.primaries,
+    managedCatalogue: store.managedCatalogue, getManagedWork: store.getManagedWork,
+  });
+  store.managedCatalogue.mockImplementation((kind: 'movie' | 'series') =>
+    new Map(Object.entries(managed[kind] ?? {})));
+  store.getManagedWork.mockImplementation((kind: 'movie' | 'series', id: string) => managed[kind]?.[id]);
   store.get.mockImplementation((id: string) => rows[id]);
   store.primaries.mockImplementation((id: string) => new Map(Object.entries(rows)
     .filter(([key]) => key === id || key.startsWith(id + '-ep-'))
@@ -70,15 +83,20 @@ describe('电视选集接口', () => {
   it('无效或不存在的作品、集号及互斥查询不触发片源读取', async () => {
     vi.stubEnv('TV_EMAILS', user.email);
     vi.mocked(getSession).mockResolvedValue(user);
+    sourceSnapshot('invalid', {});
     expect((await GET(request(''))).status).toBe(400);
     expect((await GET(request('missing'))).status).toBe(404);
-    expect((await GET(request('alpha', '&episode=1'))).status).toBe(404);
     expect((await GET(request('alpha', '&episode=2.0'))).status).toBe(400);
     expect((await GET(request('alpha', '&episode=9007199254740992'))).status).toBe(400);
     expect((await GET(request('alpha', '&episode=2&movie=1'))).status).toBe(400);
     expect((await GET(request('alpha', '&episode=2&view=summary'))).status).toBe(400);
     expect((await GET(request('alpha', '&view=full'))).status).toBe(400);
     expect(store.open).not.toHaveBeenCalled();
+    // 合法但未登记的剧集可以查询托管定义，仍不会读取任何媒体线路。
+    expect((await GET(request('alpha', '&episode=1'))).status).toBe(404);
+    expect(store.getManagedWork.mock.calls).toEqual([['series', 'alpha']]);
+    expect(store.get).not.toHaveBeenCalled();
+    expect(store.primaries).not.toHaveBeenCalled();
   });
 
   it('精确选集只读取一个分集，保留不同备用线路并过滤重复地址', async () => {
@@ -164,5 +182,93 @@ describe('电视选集接口', () => {
     const body = await response.json();
     expect(body.series.episodes.map((episode: { episodeNumber: number }) => episode.episodeNumber)).toEqual([4, 8]);
     expect(store.get.mock.calls).toEqual([['alpha-ep-2'], ['alpha-ep-4'], ['alpha-ep-8']]);
+  });
+
+  it('仅同一作品年份和封面可补集，原有集号和主线路照旧', async () => {
+    vi.stubEnv('TV_EMAILS', user.email);
+    vi.mocked(getSession).mockResolvedValue(user);
+    const rows = {
+      'alpha-ep-2': 'https://media.example.test/second',
+      'alpha-ep-6': 'https://alt.example.test/sixth',
+      'beta-ep-6': 'https://alt.example.test/rejected-sixth',
+    };
+    const alpha = {
+      id: 'alpha', title: { zh: 'alpha', en: 'alpha' }, year: 2025, posterUrl: '/tv/test.jpg',
+      episodes: [
+        { number: 2, sourceOrigin: 'https://alt.example.test' },
+        { number: 6, sourceOrigin: 'https://alt.example.test' },
+      ],
+    };
+    sourceSnapshot('managed-before', rows);
+    expect(loadDirectSeries('summary')[0].episodeNumbers).toEqual([2]);
+    sourceSnapshot('managed-after', rows, {
+      series: {
+        alpha,
+        beta: {
+          ...alpha, id: 'beta', title: { zh: 'beta', en: 'beta' }, year: 2024,
+        },
+      },
+    });
+    expect(loadDirectSeries('summary').map(series => series.episodeNumbers)).toEqual([[2, 6]]);
+    const response = await GET(request('alpha', '&episode=6'));
+    expect(await response.json()).toMatchObject({ episode: { id: 'alpha-ep-6', previewUrl: rows['alpha-ep-6'] } });
+    const original = await GET(request('alpha', '&episode=2'));
+    expect(await original.json()).toMatchObject({ episode: { id: 'alpha-ep-2', previewUrl: rows['alpha-ep-2'] } });
+    expect((await GET(request('beta', '&episode=6'))).status).toBe(404);
+  });
+
+  it('直接查询托管的新剧和电影，拒绝站外封面和未知主线路来源', async () => {
+    vi.stubEnv('TV_EMAILS', user.email);
+    vi.mocked(getSession).mockResolvedValue(user);
+    const posterUrl = `/tv/posters/automated/${'a'.repeat(64)}.webp`;
+    const cinema = { title: { zh: '新片', en: 'New Film' }, year: 2025, posterUrl };
+    const sourceOrigin = 'https://media.example.test';
+    sourceSnapshot('managed-item', {
+      'auto-movie': 'https://media.example.test/movie',
+      'auto-series-ep-7': 'https://media.example.test/episode',
+      'auto-unsafe': 'https://media.example.test/unsafe',
+      'auto-unknown-origin': 'https://media.example.test/unknown-origin',
+    }, {
+      movie: {
+        'auto-movie': { ...cinema, id: 'auto-movie', sourceOrigin },
+        'auto-unsafe': { ...cinema, id: 'auto-unsafe', sourceOrigin, posterUrl: 'https://outside.example.test/poster' },
+        'auto-unknown-origin': { ...cinema, id: 'auto-unknown-origin', sourceOrigin: 'https://unknown.example.test' },
+      },
+      series: {
+        'auto-series': { ...cinema, id: 'auto-series', episodes: [{ number: 7, sourceOrigin }] },
+      },
+    });
+    const film = await GET(request('auto-movie', '&movie=1'));
+    expect(await film.json()).toMatchObject({ movie: { id: 'auto-movie', posterUrl } });
+    const episode = await GET(request('auto-series', '&episode=7'));
+    expect(await episode.json()).toMatchObject({ episode: { id: 'auto-series-ep-7', posterUrl } });
+    expect((await GET(request('auto-unsafe', '&movie=1'))).status).toBe(404);
+    expect((await GET(request('auto-unknown-origin', '&movie=1'))).status).toBe(404);
+    expect(store.managedCatalogue).not.toHaveBeenCalled();
+    expect(store.get.mock.calls).toEqual([['auto-movie'], ['auto-series-ep-7']]);
+  });
+
+  it('托管目录已登记的作品在首线事务提交前不会出现在片库或选集', async () => {
+    vi.stubEnv('TV_EMAILS', user.email);
+    vi.mocked(getSession).mockResolvedValue(user);
+    const posterUrl = `/tv/posters/automated/${'b'.repeat(64)}.webp`;
+    const metadata = { title: { zh: '片名', en: 'Title' }, year: 2025, posterUrl };
+    const sourceOrigin = 'https://media.example.test';
+    const managed = {
+      movie: { 'auto-movie': { ...metadata, id: 'auto-movie', sourceOrigin } },
+      series: { 'auto-series': { ...metadata, id: 'auto-series', episodes: [{ number: 2, sourceOrigin }] } },
+    };
+    sourceSnapshot('metadata-only', {}, managed);
+    expect(loadDirectMovies()).toEqual([]);
+    expect(loadDirectSeries()).toEqual([]);
+    expect((await GET(request('auto-movie', '&movie=1'))).status).toBe(404);
+    expect((await GET(request('auto-series', '&episode=2'))).status).toBe(404);
+
+    sourceSnapshot('primary-committed', {
+      'auto-movie': 'https://media.example.test/movie',
+      'auto-series-ep-2': 'https://media.example.test/episode',
+    }, managed);
+    expect(loadDirectMovies().map(movie => movie.id)).toEqual(['auto-movie']);
+    expect(loadDirectSeries().map(series => series.episodeNumbers)).toEqual([[2]]);
   });
 });

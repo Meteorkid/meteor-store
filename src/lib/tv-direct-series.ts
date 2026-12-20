@@ -2,6 +2,9 @@ import { directMovieOrigins } from '@/data/tv-direct-movies';
 import { directSeriesDefinitions, type DirectSeriesDefinition } from '@/data/tv-direct-series';
 import { parseDirectPlayback, parseDirectPlaybackValue, type DirectPlayFilm } from './tv-direct-movies';
 import { getDirectSourceStore } from './tv-direct-source-store';
+import {
+  isManagedOrigin, isManagedPoster, isManagedRecord, isManagedWorkId, readManagedHeader,
+} from './tv-managed-catalogue';
 
 export type DirectSeriesEpisode = DirectPlayFilm & {
   seriesId: string;
@@ -21,6 +24,28 @@ type PlaybackLookup = (id: string, origin: string) => ReturnType<typeof parseDir
 
 const definitions = new Map(directSeriesDefinitions.map(series => [series.id, series]));
 let cachedSummary: { version: string; result: DirectSeries[] } | undefined;
+
+function withManagedEpisodes(id: string, raw: unknown): DirectSeriesDefinition | undefined {
+  const compiled = definitions.get(id);
+  if (!isManagedRecord(raw) || !Array.isArray(raw.episodes)) return compiled;
+  const header = readManagedHeader(raw, id);
+  if (!header) return compiled;
+  if (compiled) {
+    if (header.title.zh !== compiled.title.zh || header.title.en !== compiled.title.en ||
+        header.year !== compiled.year || header.posterUrl !== compiled.posterUrl) return compiled;
+  } else if (!isManagedWorkId(id) || !isManagedPoster(header.posterUrl)) {
+    return undefined;
+  }
+  const episodes = [...(compiled?.episodes ?? [])];
+  const numbers = new Set(episodes.map(episode => episode.number));
+  for (const row of raw.episodes) {
+    if (!isManagedRecord(row) || typeof row.number !== 'number' || !Number.isSafeInteger(row.number) ||
+        row.number <= 0 || numbers.has(row.number) || !isManagedOrigin(row.sourceOrigin)) continue;
+    episodes.push({ number: row.number, sourceOrigin: row.sourceOrigin });
+    numbers.add(row.number);
+  }
+  return episodes.length ? { ...(compiled ?? header), episodes } : undefined;
+}
 
 function episodeResult(
   series: SeriesHeader,
@@ -106,7 +131,12 @@ export function loadDirectSeries(mode: 'summary' = 'summary'): DirectSeries[] {
   }
   const version = store.version;
   if (cachedSummary?.version === version) return cachedSummary.result;
-  const result = directSeriesDefinitions.flatMap(definition => {
+  const catalogue = new Map(definitions);
+  for (const [id, raw] of store.managedCatalogue?.('series') ?? []) {
+    const definition = withManagedEpisodes(id, raw);
+    if (definition) catalogue.set(id, definition);
+  }
+  const result = [...catalogue.values()].flatMap(definition => {
     const summary = summarizeSeries(definition, store, mode);
     return summary ? [summary] : [];
   });
@@ -115,10 +145,11 @@ export function loadDirectSeries(mode: 'summary' = 'summary'): DirectSeries[] {
 }
 
 export function loadDirectSeriesById(id: string, mode: SeriesMode = 'full'): DirectSeries | undefined {
-  const definition = definitions.get(id);
-  if (!definition) return undefined;
+  if (!definitions.has(id) && !isManagedWorkId(id)) return undefined;
   const store = getDirectSourceStore();
   if (!store) return undefined;
+  const definition = withManagedEpisodes(id, store.getManagedWork?.('series', id));
+  if (!definition) return undefined;
   if (mode === 'summary') return summarizeSeries(definition, store);
   // 旧客户端可读取单部剧的详细选集，查询仍限制在该剧的已知集号。
   return readSeries(definition, (key, origin) =>
@@ -126,13 +157,17 @@ export function loadDirectSeriesById(id: string, mode: SeriesMode = 'full'): Dir
 }
 
 export function loadDirectEpisode(id: string, number: number): DirectSeriesEpisode | undefined {
-  const definition = definitions.get(id);
-  if (!definition || !Number.isSafeInteger(number) || number <= 0) return undefined;
+  const compiled = definitions.get(id);
+  if ((!compiled && !isManagedWorkId(id)) || !Number.isSafeInteger(number) || number <= 0) return undefined;
+  const store = getDirectSourceStore();
+  if (!store) return undefined;
+  const definition = compiled?.episodes.some(episode => episode.number === number)
+    ? compiled
+    : withManagedEpisodes(id, store.getManagedWork?.('series', id));
+  if (!definition) return undefined;
   const { episodes, ...series } = definition;
   const wanted = episodes.find(episode => episode.number === number);
   if (!wanted) return undefined;
-  const store = getDirectSourceStore();
-  if (!store) return undefined;
   const key = `${id}-ep-${number}`;
   const playback = parseDirectPlaybackValue(store.get(key), key, wanted.sourceOrigin, directMovieOrigins);
   return playback ? episodeResult(series, key, number, playback) : undefined;

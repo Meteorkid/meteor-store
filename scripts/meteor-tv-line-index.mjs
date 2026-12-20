@@ -196,7 +196,7 @@ function arrayConstant(text, name) {
   return JSON.parse(rest.slice(0, end.index + 1));
 }
 
-function loadCatalogue(root) {
+function loadCatalogue(root, db = null) {
   const moviesText = readFileSync(join(root, 'src/data/tv-direct-movies.ts'), 'utf8');
   const jsonPath = join(root, 'src/data/tv-direct-series.json');
   const indexedCatalogue = existsSync(jsonPath);
@@ -212,7 +212,200 @@ function loadCatalogue(root) {
   const origins = new Set(arrayConstant(moviesText, 'directMovieOrigins'));
   const catalogueSha256 = digest(moviesText + '\0' + seriesText + (moviesDataText ? '\0' + moviesDataText : ''));
   const posters = new Map();
-  return { root, movies, series, origins, catalogueSha256, posters };
+  const catalogue = { root, movies, series, origins, catalogueSha256, posters, managedMovies: new Set(), managedEpisodes: new Map() };
+  if (db && hasManagedCatalogue(db)) mergeManagedCatalogue(catalogue, db);
+  return catalogue;
+}
+
+function hasManagedCatalogue(db) {
+  return Boolean(db.prepare("SELECT 1 FROM sqlite_schema WHERE type = 'table' AND name = 'managed_catalogue'").get());
+}
+
+function hasSameIdentity(old, incoming) {
+  return old.id === incoming.id && old.title.zh === incoming.title.zh && old.title.en === incoming.title.en
+    && old.year === incoming.year && old.posterUrl === incoming.posterUrl;
+}
+
+function mergeManagedCatalogue(catalogue, db) {
+  const rows = db.prepare('SELECT work_id, kind, payload FROM managed_catalogue ORDER BY work_id').iterate();
+  for (const row of rows) {
+    const item = JSON.parse(row.payload);
+    assert(item.id === row.work_id, '托管目录 ID 与索引不一致');
+    if (row.kind === 'movie') {
+      if (catalogue.movies.has(item.id) || catalogue.series.has(item.id)) continue;
+      catalogue.movies.set(item.id, item);
+      catalogue.managedMovies.add(item.id);
+      continue;
+    }
+    assert(row.kind === 'series', '托管目录作品类别不正确');
+    if (catalogue.movies.has(item.id)) continue;
+    const old = catalogue.series.get(item.id);
+    if (old && !hasSameIdentity(old, item)) continue;
+    const merged = new Map(old?.episodes ?? []);
+    const managed = new Set();
+    for (const { number, sourceOrigin } of item.episodes) {
+      if (merged.has(number)) continue;
+      merged.set(number, sourceOrigin);
+      managed.add(number);
+    }
+    catalogue.series.set(item.id, { ...(old ?? item), episodes: merged });
+    if (managed.size) catalogue.managedEpisodes.set(item.id, managed);
+  }
+}
+
+// 动态目录摘要只引用本候选包实际使用的作品集号，其他批新增作品或分集不影响续跑。
+async function importCatalogueDigest(catalogue, input) {
+  if (!catalogue.managedMovies.size && !catalogue.managedEpisodes.size) return catalogue.catalogueSha256;
+  const referenced = new Map();
+  for await (const { row } of candidateRows(input)) {
+    const { workId, kind, key, episode } = row;
+    const work = kind === 'movie' && key === workId && catalogue.managedMovies.has(workId)
+      ? catalogue.movies.get(workId)
+      : kind === 'series' && key === `${workId}-ep-${episode}` && catalogue.managedEpisodes.get(workId)?.has(episode)
+        ? catalogue.series.get(workId) : null;
+    if (!work || referenced.has(key)) continue;
+    referenced.set(key, [kind, workId, work.title.zh, work.title.en, work.year, work.posterUrl,
+      kind === 'movie' ? work.sourceOrigin : work.episodes.get(episode)]);
+  }
+  if (!referenced.size) return catalogue.catalogueSha256;
+  return digest(catalogue.catalogueSha256 + '\0' + JSON.stringify([...referenced].sort(([a], [b]) => a < b ? -1 : 1)));
+}
+
+function isObject(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+function localized(value) {
+  assert(isObject(value) && [value.zh, value.en].every(text => typeof text === 'string' && text.trim().length > 0
+    && text.length <= 512 && !/[\u0000-\u001f\u007f]/.test(text)), '作品双语字段格式不正确');
+  return { zh: value.zh, en: value.en };
+}
+
+function registerDefinition(value) {
+  assert(isObject(value) && (value.kind === 'movie' || value.kind === 'series')
+    && isObject(value.definition), '作品登记项格式不正确');
+  const { kind, definition } = value;
+  const { id, title, year, posterUrl, genres, tags } = definition;
+  assert(typeof id === 'string' && /^[A-Za-z0-9][A-Za-z0-9_-]{0,119}$/.test(id)
+    && Number.isSafeInteger(year) && year >= 1880 && year <= 9999
+    && typeof posterUrl === 'string', '作品登记 ID、年份或封面格式不正确');
+  const item = { id, title: localized(title), year, posterUrl };
+  for (const [key, entries] of [['genres', genres], ['tags', tags]]) {
+    if (entries === undefined) continue;
+    assert(Array.isArray(entries), '作品标签须为双语数组');
+    item[key] = entries.map(localized);
+  }
+  if (kind === 'movie') {
+    assert(typeof definition.sourceOrigin === 'string', '电影缺少主线路域名');
+    item.sourceOrigin = definition.sourceOrigin;
+  } else {
+    assert(Array.isArray(definition.episodes) && definition.episodes.length > 0, '剧集缺少分集定义');
+    const episodes = new Map();
+    for (const ep of definition.episodes) {
+      assert(isObject(ep) && Number.isSafeInteger(ep.number) && ep.number > 0
+        && typeof ep.sourceOrigin === 'string' && !episodes.has(ep.number), '分集编号或主线路域名不正确');
+      episodes.set(ep.number, ep.sourceOrigin);
+    }
+    item.episodes = [...episodes].sort(([a], [b]) => a - b)
+      .map(([number, sourceOrigin]) => ({ number, sourceOrigin }));
+  }
+  return { kind, item };
+}
+
+function verifyManagedPoster(catalogue, poster) {
+  const match = /^\/tv\/posters\/automated\/([a-f0-9]{64})\.webp$/.exec(poster);
+  assert(match, '新增作品需要基于内容摘要的同站 WebP 封面');
+  if (catalogue.posters.has(poster)) return;
+  const path = join(catalogue.root, 'public', poster);
+  const info = lstatSync(path, { throwIfNoEntry: false });
+  assert(info?.isFile() && info.size >= 20 && info.size <= 8 * 1024 * 1024, '新增封面文件无效');
+  const bytes = readFileSync(path);
+  assert(bytes.toString('ascii', 0, 4) === 'RIFF' && bytes.readUInt32LE(4) === bytes.length - 8
+    && bytes.toString('ascii', 8, 12) === 'WEBP' && ['VP8 ', 'VP8L', 'VP8X'].includes(bytes.toString('ascii', 12, 16))
+    && digest(bytes) === match[1], '新增封面不符合 WebP 格式或摘要');
+  catalogue.posters.set(poster, true);
+}
+
+function register(options) {
+  const input = readFileSync(options.input);
+  const inputSha256 = digest(input);
+  if (options.sha256) assert(inputSha256 === options.sha256, '登记文件摘要与预期不一致');
+  const definitions = JSON.parse(input.toString('utf8'));
+  assert(Array.isArray(definitions), '登记文件必须为作品数组');
+  const db = openIndex(options.db, true);
+  try {
+    return transaction(db, () => {
+      const catalogue = loadCatalogue(options.catalog);
+      db.exec(`CREATE TABLE IF NOT EXISTS managed_catalogue(
+        work_id TEXT PRIMARY KEY,kind TEXT NOT NULL CHECK(kind IN ('movie','series')),payload TEXT NOT NULL
+      ) WITHOUT ROWID`);
+      const get = db.prepare('SELECT kind, payload FROM managed_catalogue WHERE work_id = ?');
+      const put = db.prepare(`INSERT INTO managed_catalogue(work_id,kind,payload) VALUES(?,?,?)
+        ON CONFLICT(work_id) DO UPDATE SET payload=excluded.payload`);
+      const result = { mode: 'register', inputSha256, candidateWorks: definitions.length,
+        changedWorks: 0, newWorks: 0, addedEpisodes: 0, readbackWorks: 0 };
+      const seen = new Set();
+      for (const definition of definitions) {
+        const { kind, item } = registerDefinition(definition);
+        assert(!seen.has(item.id), '登记文件含重复作品 ID');
+        seen.add(item.id);
+        const compiled = catalogue.series.get(item.id), stored = get.get(item.id);
+        const prior = stored ? JSON.parse(stored.payload) : null;
+        assert(!catalogue.movies.has(item.id) && (!compiled || kind === 'series')
+          && (!stored || stored.kind === kind), '不允许替换已有作品类别或电影目录');
+        if (compiled) {
+          assert(hasSameIdentity(compiled, item), '扩充现有分集必须与原作品信息一致');
+          const poster = lstatSync(join(catalogue.root, 'public', compiled.posterUrl), { throwIfNoEntry: false });
+          assert(poster?.isFile(), '已有作品封面文件缺失');
+        } else {
+          assert(/^auto-[a-z0-9][a-z0-9-]{0,114}$/.test(item.id), '新增作品 ID 必须以 auto- 开头');
+          verifyManagedPoster(catalogue, item.posterUrl);
+        }
+        assert(!prior || hasSameIdentity(prior, item), '不允许修改托管作品的身份或封面');
+        let payload = prior ?? item;
+        let count = 0;
+        if (kind === 'movie') {
+          assert(catalogue.origins.has(item.sourceOrigin) && (!prior || prior.sourceOrigin === item.sourceOrigin),
+            '电影主线路域名不允许或与原登记冲突');
+        } else {
+          const additions = new Map(prior?.episodes.map(ep => [ep.number, ep.sourceOrigin]) ?? []);
+          for (const { number, sourceOrigin } of item.episodes) {
+            assert(catalogue.origins.has(sourceOrigin), '分集主线路域名不允许');
+            const current = compiled?.episodes.get(number) ?? additions.get(number);
+            if (current !== undefined) {
+              assert(current === sourceOrigin, '不允许改变既有分集的主线路域名');
+            } else {
+              additions.set(number, sourceOrigin);
+              count++;
+            }
+          }
+          if (!prior && !count) {
+            result.readbackWorks++;
+            continue;
+          }
+          payload = {
+            ...payload,
+            ...compiled,
+            episodes: [...additions].map(([number, sourceOrigin]) => ({ number, sourceOrigin })),
+          };
+        }
+        const serialized = JSON.stringify(payload);
+        if (stored?.payload !== serialized) {
+          put.run(item.id, kind, serialized);
+          result.changedWorks++;
+          result.addedEpisodes += count;
+          if (!stored && !compiled) result.newWorks++;
+        }
+        const readback = get.get(item.id);
+        assert(readback?.kind === kind && readback.payload === serialized, '目录登记回读不一致');
+        result.readbackWorks++;
+      }
+      if (result.changedWorks) db.prepare('UPDATE catalog_revision SET revision = revision + 1').run();
+      return result;
+    });
+  } finally {
+    db.close();
+  }
 }
 
 function approvedUrl(raw, origins) {
@@ -353,11 +546,12 @@ function aggregate(db, id, mode) {
 }
 
 async function importLines(options) {
-  const catalogue = loadCatalogue(options.catalog);
   const sourceDigest = await candidateDigest(options);
-  const identity = digest(sourceDigest + ':' + catalogue.catalogueSha256);
   const db = openIndex(options.db, true);
   try {
+    const catalogue = loadCatalogue(options.catalog, db);
+    const catalogueSha256 = await importCatalogueDigest(catalogue, options.input);
+    const identity = digest(sourceDigest + ':' + catalogueSha256);
     const queries = {
       progress: db.prepare('SELECT phase, through_line FROM line_imports WHERE id = ?'),
       get: db.prepare('SELECT payload, work_id, position, primary_url FROM line_sets WHERE key = ?'),
@@ -368,7 +562,7 @@ async function importLines(options) {
       update: db.prepare('UPDATE line_imports SET phase = ?, through_line = ? WHERE id = ?'),
     };
     db.prepare('INSERT OR IGNORE INTO line_imports(id, source_sha256, catalogue_sha256) VALUES (?,?,?)')
-      .run(identity, sourceDigest, catalogue.catalogueSha256);
+      .run(identity, sourceDigest, catalogueSha256);
     const start = queries.progress.get(identity);
     let batchesRun = 0;
     for (let phase = start.phase; phase < 2; phase++) {
@@ -403,11 +597,12 @@ async function importLines(options) {
 }
 
 async function verify(options) {
-  const catalogue = loadCatalogue(options.catalog);
   const sourceDigest = await candidateDigest(options);
-  const identity = digest(sourceDigest + ':' + catalogue.catalogueSha256);
   const db = openIndex(options.db, false);
   try {
+    const catalogue = loadCatalogue(options.catalog, db);
+    const catalogueSha256 = await importCatalogueDigest(catalogue, options.input);
+    const identity = digest(sourceDigest + ':' + catalogueSha256);
     const progress = aggregate(db, identity, 'verify');
     const integrity = db.prepare('PRAGMA integrity_check').get().integrity_check;
     assert.equal(integrity, 'ok');
@@ -435,8 +630,8 @@ async function verify(options) {
 
 function cli(argv) {
   const mode = argv[0];
-  if (!['migrate', 'import', 'verify'].includes(mode)) {
-    throw new Error('使用方式：meteor-tv-line-index.mjs migrate|import|verify --db <文件> [--json <旧清单> | --input <候选.jsonl.gz> --catalog <项目根目录>]');
+  if (!['migrate', 'register', 'import', 'verify'].includes(mode)) {
+    throw new Error('使用方式：meteor-tv-line-index.mjs migrate|register|import|verify --db <文件> [--json <旧清单> | --input <登记.json 或候选.jsonl.gz> --catalog <项目根目录>]');
   }
   const { values } = parseArgs({ args: argv.slice(1), options: {
     db: { type: 'string' }, json: { type: 'string' }, sha256: { type: 'string' },
@@ -457,7 +652,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   process.umask(0o077);
   try {
     const options = cli(process.argv.slice(2));
-    const result = options.mode === 'migrate' ? migrate(options) : options.mode === 'import' ? await importLines(options) : await verify(options);
+    const commands = { migrate, register, import: importLines, verify };
+    const result = await commands[options.mode](options);
     atomicReceipt(options.receipt, result);
     console.log(JSON.stringify(result));
     if (options.mode === 'verify' && (!result.completed || Object.keys(result.missing).length > 0)) process.exitCode = 2;
