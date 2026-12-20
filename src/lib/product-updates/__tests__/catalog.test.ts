@@ -109,7 +109,7 @@ describe('动态下载目录', () => {
 
   it.each([
     ['duocast', 'windows-x64', '0.1.19', 'DuoCast-v0.1.19-win-x64-portable.zip'],
-    ['selection-translator', 'macos-arm64', '1.0.2', 'SelectWrite-1.0.2.zip'],
+    ['selection-translator', 'macos-arm64', '1.0.3', 'SelectWrite-1.0.3.zip'],
     ['maclike', 'windows-x64', '1.20.1', 'MacLike-Core-v1.20.1.zip'],
   ])('%s 已同步的文件改用私有对象，旧 GitHub 地址不再优先，其他平台不变', async (id, fileId, version, name) => {
     const original = structuredClone(products.find(item => item.id === id)!);
