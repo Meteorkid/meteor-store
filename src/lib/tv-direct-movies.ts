@@ -1,6 +1,5 @@
-import { readFileSync, statSync } from 'node:fs';
-import { join } from 'node:path';
 import { directMovieOrigins, directMovies, type DirectMovie } from '@/data/tv-direct-movies';
+import { getDirectSourceStore } from './tv-direct-source-store';
 
 export type DirectMovieSource = {
   label: { zh: string; en: string };
@@ -14,27 +13,7 @@ export type DirectPlayFilm = Omit<DirectMovie, 'sourceOrigin'> & {
   sources?: DirectMovieSource[];
 };
 
-const sourcesFile = join(process.cwd(), '.tv-direct-movies.json');
 type SourceMap = Record<string, unknown>;
-let cachedSources: { version: string; sources: SourceMap } | undefined;
-
-// 同一份私有配置同时供电影、剧集与选集使用。发布会用原子替换更新文件，
-// 因此每次读取都核对文件身份和纳秒时间，不靠固定的过期时间保留旧线路。
-export function readDirectSources(): SourceMap | null {
-  try {
-    const stat = statSync(sourcesFile, { bigint: true });
-    const version = [stat.dev, stat.ino, stat.size, stat.mtimeNs, stat.ctimeNs].join(':');
-    if (cachedSources?.version === version) return cachedSources.sources;
-    cachedSources = undefined;
-    const sources: unknown = JSON.parse(readFileSync(sourcesFile, 'utf8'));
-    if (!sources || typeof sources !== 'object' || Array.isArray(sources)) return null;
-    cachedSources = { version, sources: sources as SourceMap };
-    return cachedSources.sources;
-  } catch {
-    cachedSources = undefined;
-    return null;
-  }
-}
 
 export function parseDirectMovieSources(
   value: unknown,
@@ -58,7 +37,16 @@ export function parseDirectPlayback(
   primaryOnly = false,
 ): Pick<DirectPlayFilm, 'previewUrl' | 'sources'> | null {
   if (!Object.hasOwn(sources, id)) return null;
-  const raw = sources[id];
+  return parseDirectPlaybackValue(sources[id], id, sourceOrigin, origins, primaryOnly);
+}
+
+export function parseDirectPlaybackValue(
+  raw: unknown,
+  id: string,
+  sourceOrigin: string,
+  origins: readonly string[],
+  primaryOnly = false,
+): Pick<DirectPlayFilm, 'previewUrl' | 'sources'> | null {
   if (typeof raw === 'string') {
     const previewUrl = validatedSource(raw, origins, sourceOrigin);
     return previewUrl ? { previewUrl } : null;
@@ -105,7 +93,28 @@ function parseLine(value: unknown, origins: readonly string[], expectedOrigin: s
   return zh && en && url ? { label: { zh, en }, url } : null;
 }
 
-// 片源配置只供通过影院鉴权的服务端页面读取。
+const definitions = new Map(directMovies.map(movie => [movie.id, movie]));
+let summaryCache: { version: string; movies: DirectPlayFilm[] } | undefined;
+
 export function loadDirectMovies(): DirectPlayFilm[] {
-  return parseDirectMovieSources(readDirectSources(), directMovies, directMovieOrigins);
+  const store = getDirectSourceStore();
+  if (!store) return [];
+  const version = store.version;
+  if (summaryCache?.version === version) return summaryCache.movies;
+  const movies = directMovies.flatMap(({ sourceOrigin, ...movie }) => {
+    const primary = store.primaries(movie.id).get(movie.id);
+    const playback = parseDirectPlaybackValue(primary, movie.id, sourceOrigin, directMovieOrigins);
+    return playback ? [{ ...movie, previewType: 'hls' as const, direct: true as const, ...playback }] : [];
+  });
+  summaryCache = { version, movies };
+  return movies;
+}
+
+export function loadDirectMovieById(id: string): DirectPlayFilm | undefined {
+  const definition = definitions.get(id);
+  if (!definition) return undefined;
+  const { sourceOrigin, ...movie } = definition;
+  const store = getDirectSourceStore();
+  const playback = parseDirectPlaybackValue(store?.get(id), id, sourceOrigin, directMovieOrigins);
+  return playback ? { ...movie, previewType: 'hls', direct: true, ...playback } : undefined;
 }

@@ -35,8 +35,10 @@ describe('direct series sources', () => {
     const full = parseDirectSeriesSources(sources, [definition], [primary, alternate]);
     const summaries = parseDirectSeriesSources(sources, [definition], [primary, alternate], 'summary');
     expect(summaries[0].episodeNumbers).toEqual([3, 7]);
-    expect(summaries[0].episodes).toEqual([full[0].episodes[0]]);
-    expect(summaries[0].episodes[0].sources).toHaveLength(2);
+    expect(summaries[0].episodes).toHaveLength(1);
+    expect(summaries[0].episodes[0]).toMatchObject({ episodeNumber: 3, previewUrl: primary + '/three.m3u8' });
+    expect(summaries[0].episodes[0].sources).toBeUndefined();
+    expect(full[0].episodes[0].sources).toHaveLength(2);
     expect(JSON.stringify(summaries)).not.toContain('/seven.m3u8');
     expect(full[0].episodes.map(episode => episode.episodeNumber)).toEqual([3, 7]);
   });
