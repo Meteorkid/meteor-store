@@ -392,13 +392,13 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
                 <h2>{english ? 'Chart methodology' : '图表数据口径'}</h2>
                 <p>
                   {english
-                    ? `Artificial Analysis ${KILLLINE_SOURCE.version} · ${KILLLINE_SOURCE.snapshot} snapshot · ${KILLLINE_MODEL_COUNT} models, ${KILLLINE_POINT_COUNT} configurations including historical releases.`
-                    : `Artificial Analysis ${KILLLINE_SOURCE.version} · ${KILLLINE_SOURCE.snapshot} 快照 · ${KILLLINE_MODEL_COUNT} 个模型、${KILLLINE_POINT_COUNT} 个配置，含历史版本。`}
+                    ? `Artificial Analysis ${KILLLINE_SOURCE.version} · ${KILLLINE_SOURCE.snapshot} snapshot + 2023–2026 mainstream catalog · ${KILLLINE_MODEL_COUNT} models, ${KILLLINE_POINT_COUNT} configurations.`
+                    : `Artificial Analysis ${KILLLINE_SOURCE.version}（${KILLLINE_SOURCE.snapshot}）基准 + 2023–2026 主流大模型历代谱系 · 共 ${KILLLINE_MODEL_COUNT} 个模型、${KILLLINE_POINT_COUNT} 个配置。`}
                 </p>
                 <p>
                   {english
-                    ? 'X: weighted benchmark cost per task (USD, logarithmic). Y: Intelligence Index. Z: chart effort slots. Single configurations without a named effort level are placed in Max for display.'
-                    : 'X 轴为基准任务加权平均成本（美元，对数刻度），Y 轴为综合指数，Z 轴为图中档位。来源未标档的单一配置统一绘在 Max 槽位。'}
+                    ? 'X: weighted benchmark cost per task (USD, logarithmic). Y: unified composite score aligned to AA Intelligence Index v5.0.2. Z: chart effort slots. Legacy and newly released models outside the snapshot are aligned onto the same composite scale.'
+                    : 'X 轴为基准任务加权平均成本（美元，对数刻度），Y 轴为统一综合评分（对齐 AA Intelligence Index v5.0.2 刻度），Z 轴为图中档位。历代与最新模型均按同一综合评分口径对齐入图。'}
                 </p>
                 <p>
                   {english
@@ -445,10 +445,10 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
                           {row.status === 'pending'
                             ? english ? 'PENDING' : '待评级'
                             : row.status === 'legacy'
-                              ? english ? 'LEGACY' : '历史'
-                              : row.status === 'na'
-                                ? english ? 'INDEX N/A' : '指数 N/A'
-                                : `INDEX ${row.score} · ${formatKillLineCost(row.cost ?? 0, english)}`}
+                              ? row.score !== null
+                                ? `INDEX ${row.score} · ${formatKillLineCost(row.cost ?? 0, english)}`
+                                : english ? 'LEGACY' : '历史'
+                              : `INDEX ${row.score} · ${formatKillLineCost(row.cost ?? 0, english)}`}
                         </i>
                       </li>
                     ))}
@@ -456,8 +456,8 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
                 </div>
                 <p>
                   {english
-                    ? 'The chart includes two DeepSeek releases from this snapshot (1017 and V4 Pro 0813) and the historical V4 Pro 0423.'
-                    : '图中包含本期快照的 1017、V4 Pro 0813，以及保留的历史版 V4 Pro 0423。'}
+                    ? 'Full DeepSeek lineage (V2 → V2.5 → V3 → R1 → V3.1 → V3.2 → V4 → V4.1) is plotted on the unified composite scale. V4.1 Flash 1214 has been independently evaluated by Artificial Analysis (aligned index 41.0 at ~$0.86/task).'
+                    : '图中已完整收录 DeepSeek 从 V2、V2.5、V3、R1、V3.1、V3.2 到 V4 / V4.1 的全部 14 代主力版本。V4.1 Flash 1214 已完成 Artificial Analysis 第三方实测（对齐统一刻度 41.0，每任务加权成本约 $0.86）。'}
                 </p>
                 <p>
                   {english

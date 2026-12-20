@@ -41,7 +41,7 @@ export function getKillLineLabels<T extends { model: KillLineModel }>(
   hoveredId?: string,
 ) {
   const base = width < 560 ? 5 : width < 1000 ? 8 : 12;
-  const limit = Math.round(base * Math.min(zoom, 2.5));
+  const limit = Math.round(base * Math.min(zoom, 5));
   const priority = ({ model }: T) => {
     if (model.id === selectedId) return 3;
     if (model.id === hoveredId) return 2;

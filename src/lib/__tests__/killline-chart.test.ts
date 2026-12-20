@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { KILLLINE_MODELS, KILLLINE_POINT_COUNT } from '@/data/killline-models';
+import { KILLLINE_FAMILY_COLOR, KILLLINE_FAMILY_SHAPE, KILLLINE_MODELS, KILLLINE_POINT_COUNT } from '@/data/killline-models';
 import { formatKillLineCost, getKillLineFrontier, getKillLineHit, getKillLineLabels } from '../killline-chart';
 
 describe('getKillLineFrontier', () => {
@@ -45,9 +45,17 @@ describe('斩杀线标注', () => {
     expect(getKillLineLabels(items, 390, 1).limit).toBe(5);
     expect(desktop.candidates.length).toBeGreaterThan(desktop.limit);
     expect(getKillLineLabels(items, 1440, 2).limit).toBeGreaterThan(desktop.limit);
-    expect(KILLLINE_MODELS).toHaveLength(101);
-    expect(KILLLINE_POINT_COUNT).toBe(163);
-    expect(new Set(items.map(item => item.model.id)).size).toBe(101);
+    expect(KILLLINE_MODELS.length).toBeGreaterThanOrEqual(205);
+    expect(KILLLINE_POINT_COUNT).toBeGreaterThan(KILLLINE_MODELS.length);
+    expect(new Set(items.map(item => item.model.id)).size).toBe(KILLLINE_MODELS.length);
+    for (const model of KILLLINE_MODELS) {
+      expect(KILLLINE_FAMILY_COLOR[model.family], `missing color for ${model.family}`).toBeTruthy();
+      expect(KILLLINE_FAMILY_SHAPE[model.family], `missing shape for ${model.family}`).toBeTruthy();
+    }
+    expect(KILLLINE_MODELS.filter(model => model.family === 'DeepSeek').length).toBeGreaterThanOrEqual(14);
+    for (const latestId of ['gemini-helium', 'mistral-5-flash-preview', 'mistral-5-nano-preview', 'muse-glimmer-1-5', 'deepseek-v4-1-flash-1214']) {
+      expect(KILLLINE_MODELS.some(model => model.id === latestId), `missing latest model ${latestId}`).toBe(true);
+    }
   });
 
   it('优先保留选中与悬停项，筛选到少量模型时显示全部', () => {

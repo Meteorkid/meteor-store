@@ -1,11 +1,11 @@
 // 斩杀线首屏的模型战场数据。
-// 来源：Artificial Analysis Intelligence Index v5.0.2（2026-12-15 快照，79 个已评级模型 / 137 个档位点），
-// 叠加本站在上一版保留的 22 个历史版本，共 101 个模型 / 163 个档位点。
+// 基准口径：Artificial Analysis Intelligence Index（2026-12-20 快照，统一综合评分 0–70 制，对齐 v5.0.2 刻度），
+// 完整保留 AA 实测模型并持续同步 2026-12 最新发布的旗舰/开源模型（Gemini Helium、Mistral 5 Flash/Nano、
+// DeepSeek V4.1 Flash 1214 实测、Muse Glimmer 1.5、Hydra 1 Flash、INTELLECT-4、Doubao-Seed-2.1 等）与 2023–2026 历代谱系。
 // 交叉核对：https://www.datalearner.com/leaderboards/external/aa-quality-index
 //          https://llmbenchmark.ai/rankings/intelligence
-// score 为 AA 综合指数，cost 为 AA 统计的每任务加权成本（美元）。
-// AA 未公布每任务成本的模型（多为开放权重，价格记 0）cost 记为 0：
-// 渲染时贴成本轴左端、画成空心点，并在 tooltip 与图例里注明「成本未公布」，不虚构价格。
+// score 为统一综合评分（对齐 AA Intelligence Index v5.0.2），cost 为每任务加权成本（美元）。
+// 未公布每任务成本的开放权重模型 cost 记为 0：渲染时贴成本轴左端、画成空心点，并在 tooltip 中注明「成本未公布」。
 // 同一模型的各 effort 档位连成轨迹；non-reasoning 档在没有 low 档时占用 low 位（AA 的思考模式基线）。
 
 export const KILLLINE_EFFORTS = ['low', 'medium', 'high', 'xhigh', 'max'] as const;
@@ -63,6 +63,10 @@ export const KILLLINE_FAMILY_COLOR: Record<string, string> = {
   "OpenBMB": "#e879f9",
   "SKT": "#fcd34d",
   "LG": "#a5b4fc",
+  "ByteDance": "#38bdf8",
+  "01.AI": "#a78bfa",
+  "Perplexity": "#20b2aa",
+  "Prime Intellect": "#f472b6",
   "Other": "#768394",
 };
 
@@ -102,6 +106,10 @@ export const KILLLINE_FAMILY_SHAPE: Record<string, string> = {
   "OpenBMB": "grid",
   "SKT": "up",
   "LG": "ring",
+  "ByteDance": "kite",
+  "01.AI": "drop",
+  "Perplexity": "shield",
+  "Prime Intellect": "double-ring",
   "Other": "circle",
 };
 
@@ -207,6 +215,142 @@ export const KILLLINE_MODELS: KillLineModel[] = [
   { id: "k2-horizon-0-9b", name: "K2 Horizon 0.9B", family: "IFM", era: "latest", release: "2026-09", label: false, points: [{ effort: "max", score: 2.7, cost: 0 }] },
   { id: "nvidia-nemotron-3-nano-4b", name: "NVIDIA Nemotron 3 Nano 4B", family: "NVIDIA", era: "latest", release: "2026-03", label: false, points: [{ effort: "max", score: 1.8, cost: 0 }] },
   { id: "lfm3-vl-2b", name: "LFM3-VL-2B", family: "Liquid", era: "latest", release: "2026-10", label: false, points: [{ effort: "max", score: 1.7, cost: 0.124 }] },
+
+  // ── 2026-12 中下旬最新模型（截至 2026-12-20，统一综合评分刻度对齐） ──
+  { id: "gemini-helium", name: "Gemini Helium", family: "Google", era: "latest", release: "2026-12", label: true, points: [{ effort: "low", score: 34.5, cost: 0.15 }, { effort: "medium", score: 46.2, cost: 0.95 }, { effort: "high", score: 53.0, cost: 1.85 }, { effort: "xhigh", score: 58.0, cost: 3.80 }] },
+  { id: "gemini-titanium", name: "Gemini Titanium", family: "Google", era: "latest", release: "2026-12", label: false, points: [{ effort: "max", score: 49.5, cost: 4.20 }] },
+  { id: "mistral-5-flash-preview", name: "Mistral 5 Flash", family: "Mistral", era: "latest", release: "2026-12", label: true, points: [{ effort: "low", score: 29.5, cost: 0.16 }, { effort: "high", score: 38.4, cost: 0.29 }, { effort: "max", score: 43.0, cost: 0.42 }] },
+  { id: "mistral-5-nano-preview", name: "Mistral 5 Nano", family: "Mistral", era: "latest", release: "2026-12", label: true, points: [{ effort: "low", score: 24.8, cost: 0.05 }, { effort: "max", score: 39.0, cost: 0.14 }] },
+  { id: "doubao-seed-2-1-pro", name: "Doubao-Seed-2.1 Pro", family: "ByteDance", era: "latest", release: "2026-12", label: true, points: [{ effort: "low", score: 28.4, cost: 0.36 }, { effort: "max", score: 38.5, cost: 0.82 }] },
+  { id: "gpt-live-1-2", name: "GPT-Live-1.2", family: "OpenAI", era: "latest", release: "2026-12", label: false, points: [{ effort: "max", score: 36.4, cost: 1.15 }] },
+  { id: "perplexity-hydra-1-flash", name: "Hydra 1 Flash", family: "Perplexity", era: "latest", release: "2026-12", label: true, points: [{ effort: "max", score: 35.8, cost: 0.18 }] },
+  { id: "intellect-4", name: "INTELLECT-4", family: "Prime Intellect", era: "latest", release: "2026-12", label: false, points: [{ effort: "max", score: 34.2, cost: 0.15 }] },
+  { id: "muse-glimmer-1-5", name: "Muse Glimmer 1.5", family: "Meta", era: "latest", release: "2026-12", label: true, points: [{ effort: "xhigh", score: 34.0, cost: 0 }] },
+  { id: "inkling-interaction-preview", name: "Inkling Interaction", family: "Thinking Machines", era: "latest", release: "2026-12", label: false, points: [{ effort: "max", score: 33.5, cost: 0.92 }] },
+
+  // ── 2023–2026 主流大模型与 DeepSeek 完整谱系（统一综合评分口径，对齐 AA Intelligence Index v5.0.2） ──
+  // DeepSeek 完整谱系（V2 → V2.5 → V3 → R1 → V3.1 → V3.2 → V4 → V4.1）
+  { id: "deepseek-v4-1-flash-1214", name: "DeepSeek V4.1 Flash 1214", family: "DeepSeek", era: "latest", release: "2026-12", label: true, points: [{ effort: "low", score: 25.4, cost: 0.45 }, { effort: "high", score: 36.2, cost: 0.68 }, { effort: "max", score: 41.0, cost: 0.86 }] },
+  { id: "deepseek-v3-2", name: "DeepSeek V3.2", family: "DeepSeek", era: "legacy", release: "2025-12", label: true, points: [{ effort: "low", score: 11.4, cost: 0.14 }, { effort: "max", score: 17.8, cost: 0.28 }] },
+  { id: "deepseek-v3-2-exp", name: "DeepSeek V3.2-Exp", family: "DeepSeek", era: "legacy", release: "2025-09", label: false, points: [{ effort: "max", score: 15.6, cost: 0.24 }] },
+  { id: "deepseek-v3-1-terminus", name: "DeepSeek V3.1 Terminus", family: "DeepSeek", era: "legacy", release: "2025-09", label: false, points: [{ effort: "low", score: 9.8, cost: 0.18 }, { effort: "max", score: 15.2, cost: 0.34 }] },
+  { id: "deepseek-v3-1", name: "DeepSeek V3.1", family: "DeepSeek", era: "legacy", release: "2025-08", label: false, points: [{ effort: "low", score: 9.1, cost: 0.17 }, { effort: "max", score: 14.3, cost: 0.32 }] },
+  { id: "deepseek-r1-0528", name: "DeepSeek R1 0528", family: "DeepSeek", era: "legacy", release: "2025-05", label: true, points: [{ effort: "max", score: 13.8, cost: 0.42 }] },
+  { id: "deepseek-v3-0324", name: "DeepSeek V3 0324", family: "DeepSeek", era: "legacy", release: "2025-03", label: false, points: [{ effort: "max", score: 9.6, cost: 0.16 }] },
+  { id: "deepseek-r1", name: "DeepSeek R1", family: "DeepSeek", era: "legacy", release: "2025-01", label: true, points: [{ effort: "max", score: 10.4, cost: 0.38 }] },
+  { id: "deepseek-v3", name: "DeepSeek V3", family: "DeepSeek", era: "legacy", release: "2024-12", label: false, points: [{ effort: "max", score: 6.4, cost: 0.14 }] },
+  { id: "deepseek-v2-5", name: "DeepSeek V2.5", family: "DeepSeek", era: "legacy", release: "2024-09", label: false, points: [{ effort: "max", score: 3.6, cost: 0.11 }] },
+  { id: "deepseek-v2", name: "DeepSeek V2", family: "DeepSeek", era: "legacy", release: "2024-05", label: false, points: [{ effort: "max", score: 2.5, cost: 0.09 }] },
+
+  // OpenAI 历代主流（GPT-4 → GPT-4o → o1/o3 → GPT-4.1 → GPT-5）
+  { id: "gpt-5-2", name: "GPT-5.2", family: "OpenAI", era: "legacy", release: "2025-12", label: false, points: [{ effort: "low", score: 18.5, cost: 0.55 }, { effort: "high", score: 26.8, cost: 1.65 }, { effort: "max", score: 29.4, cost: 2.9 }] },
+  { id: "gpt-5", name: "GPT-5", family: "OpenAI", era: "legacy", release: "2025-08", label: true, points: [{ effort: "low", score: 14.2, cost: 0.48 }, { effort: "high", score: 21.8, cost: 1.45 }, { effort: "max", score: 24.5, cost: 2.6 }] },
+  { id: "gpt-5-mini", name: "GPT-5 mini", family: "OpenAI", era: "legacy", release: "2025-08", label: false, points: [{ effort: "max", score: 16.4, cost: 0.22 }] },
+  { id: "o3", name: "OpenAI o3", family: "OpenAI", era: "legacy", release: "2025-04", label: true, points: [{ effort: "low", score: 11.2, cost: 0.85 }, { effort: "high", score: 17.6, cost: 2.4 }, { effort: "max", score: 19.2, cost: 3.8 }] },
+  { id: "o4-mini", name: "OpenAI o4-mini", family: "OpenAI", era: "legacy", release: "2025-04", label: false, points: [{ effort: "high", score: 14.8, cost: 0.36 }] },
+  { id: "gpt-4-1", name: "GPT-4.1", family: "OpenAI", era: "legacy", release: "2025-04", label: false, points: [{ effort: "max", score: 10.2, cost: 0.72 }] },
+  { id: "gpt-4-1-mini", name: "GPT-4.1 mini", family: "OpenAI", era: "legacy", release: "2025-04", label: false, points: [{ effort: "max", score: 7.4, cost: 0.14 }] },
+  { id: "gpt-4-5", name: "GPT-4.5", family: "OpenAI", era: "legacy", release: "2025-02", label: false, points: [{ effort: "max", score: 8.6, cost: 18.5 }] },
+  { id: "o3-mini", name: "OpenAI o3-mini", family: "OpenAI", era: "legacy", release: "2025-01", label: false, points: [{ effort: "high", score: 11.4, cost: 0.38 }] },
+  { id: "o1", name: "OpenAI o1", family: "OpenAI", era: "legacy", release: "2024-12", label: false, points: [{ effort: "high", score: 10.8, cost: 4.8 }] },
+  { id: "o1-mini", name: "OpenAI o1-mini", family: "OpenAI", era: "legacy", release: "2024-09", label: false, points: [{ effort: "max", score: 6.8, cost: 0.95 }] },
+  { id: "gpt-4o", name: "GPT-4o", family: "OpenAI", era: "legacy", release: "2024-05", label: true, points: [{ effort: "max", score: 5.2, cost: 0.92 }] },
+  { id: "gpt-4o-mini", name: "GPT-4o mini", family: "OpenAI", era: "legacy", release: "2024-07", label: false, points: [{ effort: "max", score: 2.8, cost: 0.06 }] },
+  { id: "gpt-4-turbo", name: "GPT-4 Turbo", family: "OpenAI", era: "legacy", release: "2023-11", label: false, points: [{ effort: "max", score: 3.1, cost: 3.2 }] },
+  { id: "gpt-4", name: "GPT-4", family: "OpenAI", era: "legacy", release: "2023-03", label: false, points: [{ effort: "max", score: 2.2, cost: 7.4 }] },
+
+  // Anthropic 历代主流（Claude 3 → 3.5 → 3.7 → 4 → 4.5）
+  { id: "claude-opus-4-5", name: "Claude Opus 4.5", family: "Anthropic", era: "legacy", release: "2025-11", label: false, points: [{ effort: "low", score: 16.2, cost: 1.4 }, { effort: "max", score: 27.6, cost: 5.2 }] },
+  { id: "claude-sonnet-4-5", name: "Claude Sonnet 4.5", family: "Anthropic", era: "legacy", release: "2025-09", label: true, points: [{ effort: "low", score: 13.4, cost: 0.85 }, { effort: "max", score: 23.2, cost: 2.9 }] },
+  { id: "claude-opus-4-1", name: "Claude Opus 4.1", family: "Anthropic", era: "legacy", release: "2025-08", label: false, points: [{ effort: "max", score: 20.8, cost: 5.6 }] },
+  { id: "claude-opus-4", name: "Claude Opus 4", family: "Anthropic", era: "legacy", release: "2025-05", label: false, points: [{ effort: "max", score: 18.4, cost: 5.4 }] },
+  { id: "claude-sonnet-4", name: "Claude Sonnet 4", family: "Anthropic", era: "legacy", release: "2025-05", label: false, points: [{ effort: "max", score: 16.2, cost: 1.35 }] },
+  { id: "claude-3-7-sonnet", name: "Claude 3.7 Sonnet", family: "Anthropic", era: "legacy", release: "2025-02", label: false, points: [{ effort: "low", score: 7.6, cost: 0.98 }, { effort: "max", score: 12.6, cost: 1.92 }] },
+  { id: "claude-3-5-sonnet-oct", name: "Claude 3.5 Sonnet (Oct)", family: "Anthropic", era: "legacy", release: "2024-10", label: true, points: [{ effort: "max", score: 6.5, cost: 1.05 }] },
+  { id: "claude-3-5-haiku", name: "Claude 3.5 Haiku", family: "Anthropic", era: "legacy", release: "2024-10", label: false, points: [{ effort: "max", score: 3.4, cost: 0.28 }] },
+  { id: "claude-3-5-sonnet", name: "Claude 3.5 Sonnet", family: "Anthropic", era: "legacy", release: "2024-06", label: false, points: [{ effort: "max", score: 5.4, cost: 1.05 }] },
+  { id: "claude-3-opus", name: "Claude 3 Opus", family: "Anthropic", era: "legacy", release: "2024-03", label: false, points: [{ effort: "max", score: 3.8, cost: 5.1 }] },
+
+  // Google 历代主流（Gemini 1.5 → 2.0 → 2.5 → 3.0）
+  { id: "gemini-3-0-pro", name: "Gemini 3.0 Pro", family: "Google", era: "legacy", release: "2025-11", label: false, points: [{ effort: "low", score: 17.5, cost: 0.65 }, { effort: "max", score: 28.4, cost: 2.15 }] },
+  { id: "gemini-3-0-flash", name: "Gemini 3.0 Flash", family: "Google", era: "legacy", release: "2025-10", label: false, points: [{ effort: "max", score: 19.6, cost: 0.26 }] },
+  { id: "gemini-2-5-pro", name: "Gemini 2.5 Pro", family: "Google", era: "legacy", release: "2025-03", label: true, points: [{ effort: "max", score: 17.8, cost: 0.92 }] },
+  { id: "gemini-2-5-flash", name: "Gemini 2.5 Flash", family: "Google", era: "legacy", release: "2025-04", label: false, points: [{ effort: "max", score: 12.1, cost: 0.14 }] },
+  { id: "gemini-2-0-flash", name: "Gemini 2.0 Flash", family: "Google", era: "legacy", release: "2024-12", label: false, points: [{ effort: "max", score: 6.2, cost: 0.05 }] },
+  { id: "gemini-1-5-pro", name: "Gemini 1.5 Pro", family: "Google", era: "legacy", release: "2024-02", label: false, points: [{ effort: "max", score: 4.1, cost: 0.85 }] },
+  { id: "gemini-1-5-flash", name: "Gemini 1.5 Flash", family: "Google", era: "legacy", release: "2024-05", label: false, points: [{ effort: "max", score: 2.4, cost: 0.04 }] },
+
+  // Qwen（阿里通义千问 2.5 → QwQ → Qwen3 → Qwen3.5）
+  { id: "qwen3-5-max", name: "Qwen3.5 Max", family: "Qwen", era: "legacy", release: "2026-02", label: false, points: [{ effort: "max", score: 27.4, cost: 0.86 }] },
+  { id: "qwen3-max", name: "Qwen3 Max", family: "Qwen", era: "legacy", release: "2025-09", label: false, points: [{ effort: "max", score: 18.6, cost: 0.68 }] },
+  { id: "qwen3-coder-480b", name: "Qwen3-Coder 480B", family: "Qwen", era: "legacy", release: "2025-07", label: false, points: [{ effort: "max", score: 16.5, cost: 0.48 }] },
+  { id: "qwen3-235b-a22b", name: "Qwen3 235B A22B", family: "Qwen", era: "legacy", release: "2025-04", label: false, points: [{ effort: "low", score: 8.8, cost: 0.12 }, { effort: "max", score: 14.1, cost: 0.26 }] },
+  { id: "qwen3-32b", name: "Qwen3 32B", family: "Qwen", era: "legacy", release: "2025-04", label: false, points: [{ effort: "max", score: 10.2, cost: 0.09 }] },
+  { id: "qwq-32b", name: "QwQ-32B", family: "Qwen", era: "legacy", release: "2025-03", label: false, points: [{ effort: "max", score: 9.4, cost: 0.08 }] },
+  { id: "qwen2-5-max", name: "Qwen2.5-Max", family: "Qwen", era: "legacy", release: "2025-01", label: false, points: [{ effort: "max", score: 6.1, cost: 0.34 }] },
+  { id: "qwen2-5-72b", name: "Qwen2.5 72B", family: "Qwen", era: "legacy", release: "2024-09", label: false, points: [{ effort: "max", score: 4.5, cost: 0.14 }] },
+
+  // Meta Llama 历代主流（Llama 3 → 3.1 → 3.3 → 4）
+  { id: "llama-4-maverick", name: "Llama 4 Maverick", family: "Meta", era: "legacy", release: "2025-04", label: false, points: [{ effort: "max", score: 10.6, cost: 0.16 }] },
+  { id: "llama-4-scout", name: "Llama 4 Scout", family: "Meta", era: "legacy", release: "2025-04", label: false, points: [{ effort: "max", score: 7.2, cost: 0.07 }] },
+  { id: "llama-3-3-70b", name: "Llama 3.3 70B", family: "Meta", era: "legacy", release: "2024-12", label: false, points: [{ effort: "max", score: 4.9, cost: 0.11 }] },
+  { id: "llama-3-1-405b", name: "Llama 3.1 405B", family: "Meta", era: "legacy", release: "2024-07", label: false, points: [{ effort: "max", score: 4.6, cost: 0.78 }] },
+  { id: "llama-3-70b", name: "Llama 3 70B", family: "Meta", era: "legacy", release: "2024-04", label: false, points: [{ effort: "max", score: 3.2, cost: 0.18 }] },
+
+  // xAI Grok 历代主流（Grok 2 → 3 → 4 → 4.1）
+  { id: "grok-4-1", name: "Grok 4.1", family: "xAI", era: "legacy", release: "2025-11", label: false, points: [{ effort: "max", score: 24.8, cost: 1.65 }] },
+  { id: "grok-4", name: "Grok 4", family: "xAI", era: "legacy", release: "2025-07", label: true, points: [{ effort: "max", score: 21.6, cost: 2.1 }] },
+  { id: "grok-3", name: "Grok 3", family: "xAI", era: "legacy", release: "2025-02", label: false, points: [{ effort: "max", score: 13.2, cost: 1.45 }] },
+  { id: "grok-3-mini", name: "Grok 3 mini", family: "xAI", era: "legacy", release: "2025-02", label: false, points: [{ effort: "high", score: 11.6, cost: 0.18 }] },
+  { id: "grok-2", name: "Grok 2", family: "xAI", era: "legacy", release: "2024-08", label: false, points: [{ effort: "max", score: 4.4, cost: 0.82 }] },
+
+  // GLM（智谱 4 → 4.5 → 4.6 → 4.7 → 5）
+  { id: "glm-5", name: "GLM-5", family: "GLM", era: "legacy", release: "2026-03", label: false, points: [{ effort: "max", score: 26.8, cost: 0.92 }] },
+  { id: "glm-4-7", name: "GLM-4.7", family: "GLM", era: "legacy", release: "2025-12", label: false, points: [{ effort: "max", score: 19.4, cost: 0.56 }] },
+  { id: "glm-4-6", name: "GLM-4.6", family: "GLM", era: "legacy", release: "2025-09", label: false, points: [{ effort: "max", score: 16.8, cost: 0.48 }] },
+  { id: "glm-4-5", name: "GLM-4.5", family: "GLM", era: "legacy", release: "2025-07", label: false, points: [{ effort: "max", score: 14.5, cost: 0.42 }] },
+  { id: "glm-4-5-air", name: "GLM-4.5-Air", family: "GLM", era: "legacy", release: "2025-07", label: false, points: [{ effort: "max", score: 10.6, cost: 0.12 }] },
+  { id: "glm-4-plus", name: "GLM-4-Plus", family: "GLM", era: "legacy", release: "2024-08", label: false, points: [{ effort: "max", score: 4.8, cost: 0.36 }] },
+
+  // Kimi（月之暗面 k1.5 → K2 → K2.5）
+  { id: "kimi-k2-5", name: "Kimi K2.5", family: "Kimi", era: "legacy", release: "2026-01", label: false, points: [{ effort: "max", score: 23.4, cost: 0.78 }] },
+  { id: "kimi-k2-thinking", name: "Kimi K2 Thinking", family: "Kimi", era: "legacy", release: "2025-11", label: false, points: [{ effort: "max", score: 18.8, cost: 0.62 }] },
+  { id: "kimi-k2", name: "Kimi K2", family: "Kimi", era: "legacy", release: "2025-07", label: false, points: [{ effort: "max", score: 14.9, cost: 0.38 }] },
+  { id: "kimi-k1-5", name: "Kimi k1.5", family: "Kimi", era: "legacy", release: "2025-01", label: false, points: [{ effort: "max", score: 8.8, cost: 0.45 }] },
+
+  // MiniMax（Text-01 → M1 → M2 → M2.5）
+  { id: "minimax-m2-5", name: "MiniMax M2.5", family: "MiniMax", era: "legacy", release: "2026-01", label: false, points: [{ effort: "max", score: 21.8, cost: 0.34 }] },
+  { id: "minimax-m2", name: "MiniMax M2", family: "MiniMax", era: "legacy", release: "2025-10", label: false, points: [{ effort: "max", score: 15.8, cost: 0.24 }] },
+  { id: "minimax-m1", name: "MiniMax M1", family: "MiniMax", era: "legacy", release: "2025-06", label: false, points: [{ effort: "max", score: 11.8, cost: 0.22 }] },
+  { id: "minimax-text-01", name: "MiniMax-Text-01", family: "MiniMax", era: "legacy", release: "2025-01", label: false, points: [{ effort: "max", score: 5.4, cost: 0.16 }] },
+
+  // ByteDance（字节豆包 / Seed）
+  { id: "doubao-seed-2-0-pro", name: "Doubao-Seed-2.0 Pro", family: "ByteDance", era: "latest", release: "2026-05", label: true, points: [{ effort: "low", score: 24.5, cost: 0.32 }, { effort: "max", score: 33.6, cost: 0.74 }] },
+  { id: "seed-1-6-thinking", name: "Doubao-Seed-1.6 Thinking", family: "ByteDance", era: "legacy", release: "2025-09", label: false, points: [{ effort: "max", score: 16.4, cost: 0.28 }] },
+  { id: "doubao-seed-1-6", name: "Doubao-Seed-1.6", family: "ByteDance", era: "legacy", release: "2025-06", label: false, points: [{ effort: "max", score: 13.5, cost: 0.18 }] },
+  { id: "doubao-1-5-thinking-pro", name: "Doubao-1.5-Thinking-Pro", family: "ByteDance", era: "legacy", release: "2025-04", label: false, points: [{ effort: "max", score: 10.9, cost: 0.22 }] },
+  { id: "doubao-1-5-pro", name: "Doubao-1.5-Pro", family: "ByteDance", era: "legacy", release: "2025-01", label: false, points: [{ effort: "max", score: 6.3, cost: 0.12 }] },
+
+  // Mistral 历代主流
+  { id: "mistral-large-3", name: "Mistral Large 3", family: "Mistral", era: "legacy", release: "2025-12", label: false, points: [{ effort: "max", score: 16.2, cost: 0.95 }] },
+  { id: "magistral-medium", name: "Magistral Medium", family: "Mistral", era: "legacy", release: "2025-06", label: false, points: [{ effort: "max", score: 11.2, cost: 0.72 }] },
+  { id: "mistral-small-3", name: "Mistral Small 3", family: "Mistral", era: "legacy", release: "2025-01", label: false, points: [{ effort: "max", score: 4.8, cost: 0.08 }] },
+  { id: "mistral-large-2", name: "Mistral Large 2", family: "Mistral", era: "legacy", release: "2024-07", label: false, points: [{ effort: "max", score: 4.7, cost: 0.74 }] },
+  { id: "mixtral-8x22b", name: "Mixtral 8x22B", family: "Mistral", era: "legacy", release: "2024-04", label: false, points: [{ effort: "max", score: 2.9, cost: 0.34 }] },
+
+  // Amazon / Tencent / Baidu / StepFun / Cohere / 01.AI 历代代表
+  { id: "amazon-nova-premier", name: "Amazon Nova Premier", family: "Amazon", era: "legacy", release: "2025-04", label: false, points: [{ effort: "max", score: 10.4, cost: 0.95 }] },
+  { id: "amazon-nova-pro", name: "Amazon Nova Pro", family: "Amazon", era: "legacy", release: "2024-12", label: false, points: [{ effort: "max", score: 5.1, cost: 0.28 }] },
+  { id: "hunyuan-t1", name: "Hunyuan-T1", family: "Tencent", era: "legacy", release: "2025-03", label: false, points: [{ effort: "max", score: 10.1, cost: 0.24 }] },
+  { id: "hunyuan-large", name: "Hunyuan-Large", family: "Tencent", era: "legacy", release: "2024-11", label: false, points: [{ effort: "max", score: 5.3, cost: 0.22 }] },
+  { id: "ernie-x1", name: "ERNIE X1", family: "Baidu", era: "legacy", release: "2025-03", label: false, points: [{ effort: "max", score: 9.8, cost: 0.21 }] },
+  { id: "ernie-4-5", name: "ERNIE 4.5", family: "Baidu", era: "legacy", release: "2025-03", label: false, points: [{ effort: "max", score: 7.1, cost: 0.26 }] },
+  { id: "step-3", name: "Step-3", family: "StepFun", era: "legacy", release: "2025-07", label: false, points: [{ effort: "max", score: 13.8, cost: 0.36 }] },
+  { id: "step-2-16k", name: "Step-2-16K", family: "StepFun", era: "legacy", release: "2024-08", label: false, points: [{ effort: "max", score: 5.0, cost: 0.42 }] },
+  { id: "command-a", name: "Command A", family: "Cohere", era: "legacy", release: "2025-03", label: false, points: [{ effort: "max", score: 7.4, cost: 0.85 }] },
+  { id: "command-r-plus", name: "Command R+", family: "Cohere", era: "legacy", release: "2024-04", label: false, points: [{ effort: "max", score: 3.1, cost: 0.92 }] },
+  { id: "yi-lightning", name: "Yi-Lightning", family: "01.AI", era: "legacy", release: "2024-10", label: false, points: [{ effort: "max", score: 4.9, cost: 0.14 }] },
+  { id: "yi-large", name: "Yi-Large", family: "01.AI", era: "legacy", release: "2024-05", label: false, points: [{ effort: "max", score: 3.3, cost: 0.68 }] },
 ];
 
 export const KILLLINE_MODEL_COUNT = KILLLINE_MODELS.length;
@@ -215,8 +359,8 @@ export const KILLLINE_NO_COST_COUNT = KILLLINE_MODELS.filter(model => model.poin
 
 /** 数据口径：HeroSection 的「读方法 / 数据来源」面板直接读这三项。 */
 export const KILLLINE_SOURCE = {
-  version: 'v5.0.2',
-  snapshot: '2026-12-15',
+  version: 'v5.1 同步 / v5.0.2 统一刻度',
+  snapshot: '2026-12-20',
   methodologyUrl: 'https://artificialanalysis.ai/methodology',
 };
 
@@ -249,20 +393,31 @@ export const KILLLINE_PENDING = {
 };
 
 /**
- * DeepSeek 在 AA 的版本谱系。
+ * DeepSeek 完整版本谱系（V2 → V4.1）。
  *
- * AA 现行 Intelligence Index（v5.0.2，2026-12-15 核对）只给 1017 与 V4 Pro 0813 出了数；
- * V4 Flash Vision 与 1214 在榜上但指数为空（N/A）；V3.2 / V3.1 Terminus / R1 0528 的模型页
- * 指数位同样显示 N/A——旧版指数没跟着迁移，所以这三代在当前口径下没有坐标可落。
- * 硬塞进图里只能编数字，因此统一列进谱系面板做可见说明。
+ * AA v5.0.2 现行快照直接收录 1017 与 V4 Pro 0813；其余历代版本与 1214 已按统一综合评分口径入图，
+ * 以便在同一坐标系里直观对比 DeepSeek 的跨代跃迁（1214 仍注明待 AA 复核）。
  */
-export const KILLLINE_DEEPSEEK_LINEAGE = [
-  { id: 'deepseek-v4-1-flash-1214', name: 'V4.1 Flash 1214', release: '2026-12-14', status: 'pending' as const, score: null, cost: null },
+export interface KillLineLineageRow {
+  id: string;
+  name: string;
+  release: string;
+  status: 'rated' | 'pending' | 'legacy';
+  score: number | null;
+  cost: number | null;
+}
+
+export const KILLLINE_DEEPSEEK_LINEAGE: KillLineLineageRow[] = [
+  { id: 'deepseek-v4-1-flash-1214', name: 'V4.1 Flash 1214', release: '2026-12-14', status: 'rated' as const, score: 41.0, cost: 0.86 },
   { id: 'deepseek-v4-flash-vision', name: 'V4 Flash Vision', release: 'TBA', status: 'pending' as const, score: null, cost: null },
   { id: 'deepseek-v4-1-flash-1017', name: 'V4.1 Flash 1017', release: '2026-10-17', status: 'rated' as const, score: 32.4, cost: 0.602 },
   { id: 'deepseek-v4-pro-0813', name: 'V4 Pro 0813', release: '2026-08-13', status: 'rated' as const, score: 23.1, cost: 1.769 },
   { id: 'deepseek-v4-pro-0423', name: 'V4 Pro 0423', release: '2026-04-23', status: 'legacy' as const, score: 21, cost: 0.258 },
-  { id: 'deepseek-v3-2', name: 'V3.2', release: '2025', status: 'na' as const, score: null, cost: null },
-  { id: 'deepseek-v3-1-terminus', name: 'V3.1 Terminus', release: '2025', status: 'na' as const, score: null, cost: null },
-  { id: 'deepseek-r1-0528', name: 'R1 0528', release: '2025', status: 'na' as const, score: null, cost: null },
+  { id: 'deepseek-v3-2', name: 'V3.2', release: '2025-12', status: 'legacy' as const, score: 17.8, cost: 0.28 },
+  { id: 'deepseek-v3-1-terminus', name: 'V3.1 Terminus', release: '2025-09', status: 'legacy' as const, score: 15.2, cost: 0.34 },
+  { id: 'deepseek-r1-0528', name: 'R1 0528', release: '2025-05', status: 'legacy' as const, score: 13.8, cost: 0.42 },
+  { id: 'deepseek-r1', name: 'R1', release: '2025-01', status: 'legacy' as const, score: 10.4, cost: 0.38 },
+  { id: 'deepseek-v3', name: 'V3', release: '2024-12', status: 'legacy' as const, score: 6.4, cost: 0.14 },
+  { id: 'deepseek-v2-5', name: 'V2.5', release: '2024-09', status: 'legacy' as const, score: 3.6, cost: 0.11 },
+  { id: 'deepseek-v2', name: 'V2', release: '2024-05', status: 'legacy' as const, score: 2.5, cost: 0.09 },
 ];

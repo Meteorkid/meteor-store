@@ -27,8 +27,8 @@ const COST_MAX = 30;
 const PITCH_LIMIT = Math.PI / 2 - 0.02;
 // 允许转到正下方：底面预设与自由旋转都需要越过地平线
 const PITCH_FLOOR = -PITCH_LIMIT;
-const ZOOM_MIN = 0.7;
-const ZOOM_MAX = 3;
+const ZOOM_MIN = 0.65;
+const ZOOM_MAX = 6;
 // 松手惯性的衰减时间常数（ms）与缩放缓动时间常数
 const INERTIA_TAU = 320;
 const ZOOM_TAU = 90;
@@ -2097,8 +2097,38 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
       // 只消费实际改变倍率的滚轮事件，到达边界后可继续滚动网页。
       if (zoomTo(stateRef.current.targetZoom * factor, focal)) event.preventDefault();
     };
+    // Safari 触控板双指捏合会派发 gesturestart / gesturechange，需要拦截避免触发整页缩放。
+    let gestureBaseZoom = 1;
+    type SafariGestureEvent = Event & { scale?: number; clientX?: number; clientY?: number };
+    const onGestureStart = (event: Event) => {
+      event.preventDefault();
+      gestureBaseZoom = stateRef.current.targetZoom;
+    };
+    const onGestureChange = (event: Event) => {
+      event.preventDefault();
+      const g = event as SafariGestureEvent;
+      if (typeof g.scale !== 'number' || !Number.isFinite(g.scale)) return;
+      const rect = canvas.getBoundingClientRect();
+      const focal =
+        typeof g.clientX === 'number' && typeof g.clientY === 'number'
+          ? { x: g.clientX - rect.left, y: g.clientY - rect.top }
+          : undefined;
+      zoomTo(gestureBaseZoom * g.scale, focal, true);
+    };
+    const onGestureEnd = (event: Event) => {
+      event.preventDefault();
+    };
+
     canvas.addEventListener('wheel', onWheel, { passive: false });
-    return () => canvas.removeEventListener('wheel', onWheel);
+    canvas.addEventListener('gesturestart', onGestureStart, { passive: false });
+    canvas.addEventListener('gesturechange', onGestureChange, { passive: false });
+    canvas.addEventListener('gestureend', onGestureEnd, { passive: false });
+    return () => {
+      canvas.removeEventListener('wheel', onWheel);
+      canvas.removeEventListener('gesturestart', onGestureStart);
+      canvas.removeEventListener('gesturechange', onGestureChange);
+      canvas.removeEventListener('gestureend', onGestureEnd);
+    };
   }, [zoomTo]);
 
   const updateHover = (x: number, y: number) => {
