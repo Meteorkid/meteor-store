@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { DirectSeries, DirectSeriesEpisode } from '@/lib/tv-direct-series';
-import { episodeCount, indexWatchedEpisodes, resolveEpisode } from '../series-playback';
+import { episodeCount, episodeReference, fetchDirectPlayback, getEpisodeNumbers, indexWatchedEpisodes, selectedEpisodeNumber } from '../series-playback';
 
 const seriesId = 'demo-ep-story';
 const title = { zh: '剧目', en: 'Show' };
@@ -52,8 +52,8 @@ describe('TV series summary playback', () => {
     const { bySeries } = indexWatchedEpisodes(catalog, { [seven.id]: { lastWatchedAt: 9, finished: true } }, {});
     const resumeId = bySeries.get(seriesId)?.resumeId;
     expect(resumeId).toBe(twenty.id);
-    expect(resolveEpisode(full, seriesId, resumeId)).toBe(twenty);
-    expect(resolveEpisode(full, seriesId, seven.id)).toBe(seven);
+    expect(selectedEpisodeNumber(summary, resumeId)).toBe(20);
+    expect(selectedEpisodeNumber(summary, seven.id)).toBe(7);
   });
 
   it('supports older complete catalogs and preserves a newer replay position', () => {
@@ -67,11 +67,37 @@ describe('TV series summary playback', () => {
   });
 
   it('uses the first available episode for a new viewer and rejects mismatched or removed episodes', () => {
-    expect(resolveEpisode(full, seriesId)).toBe(full.episodes[0]);
-    expect(resolveEpisode(full, 'another-series', seven.id)).toBeUndefined();
-    expect(resolveEpisode(undefined, seriesId)).toBeUndefined();
-    expect(resolveEpisode({ ...full, episodes: [{ ...seven, previewUrl: '' }] }, seriesId)).toBeUndefined();
-    expect(resolveEpisode(full, seriesId, makeEpisode(8).id)).toBeUndefined();
-    expect(resolveEpisode({ ...full, episodes: [{ ...seven, seriesId: 'other' }] }, seriesId)).toBeUndefined();
+    expect(getEpisodeNumbers(summary)).toEqual(numbers);
+    expect(getEpisodeNumbers(full)).toEqual(numbers);
+    expect(selectedEpisodeNumber(summary)).toBe(4);
+    expect(selectedEpisodeNumber(summary, 'another-series-ep-7')).toBeUndefined();
+    expect(selectedEpisodeNumber(summary, makeEpisode(8).id)).toBeUndefined();
+    expect(episodeReference(summary, 7)).toMatchObject({ id: seven.id, seriesId, episode: '7' });
+    expect(episodeReference(summary, 7)).not.toHaveProperty('previewUrl');
+  });
+
+  it('requests only the selected episode and preserves the server-provided alternate lines', async () => {
+    const controller = new AbortController();
+    const episode = { ...twenty, sources: [{ url: twenty.previewUrl + '?backup=1', label: { zh: '备用', en: 'Backup' } }] };
+    const request = vi.fn<typeof fetch>().mockResolvedValue(Response.json({ episode }));
+
+    await expect(fetchDirectPlayback(seriesId, 20, controller.signal, request)).resolves.toEqual(episode);
+    expect(request).toHaveBeenCalledExactlyOnceWith(`/api/tv/episodes?id=${seriesId}&episode=20`, {
+      cache: 'no-store',
+      signal: controller.signal,
+    });
+  });
+
+  it('requests a movie by ID and rejects a reply for the wrong work or episode', async () => {
+    const { signal } = new AbortController();
+    const request = vi.fn<typeof fetch>()
+      .mockResolvedValueOnce(Response.json({ movie: { ...seven, id: 'chosen-film' } }))
+      .mockResolvedValueOnce(Response.json({ episode: seven }))
+      .mockResolvedValueOnce(Response.json({ error: 'not-found' }, { status: 404 }));
+
+    await expect(fetchDirectPlayback('chosen-film', undefined, signal, request)).resolves.toMatchObject({ id: 'chosen-film' });
+    expect(request).toHaveBeenNthCalledWith(1, '/api/tv/episodes?id=chosen-film&movie=1', { cache: 'no-store', signal });
+    await expect(fetchDirectPlayback(seriesId, 20, signal, request)).rejects.toThrow('Unexpected playback metadata');
+    await expect(fetchDirectPlayback(seriesId, 20, signal, request)).rejects.toThrow('Playback metadata unavailable');
   });
 });
