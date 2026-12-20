@@ -7,19 +7,36 @@ import ProductLogo from './ProductLogo';
 
 type Offer = typeof CREEM_PRODUCTS[number];
 
+// 来自 Meteor Store 正式店铺的 Products → Copy link，和 webhook 白名单逐项核对。
 const details = {
-  xnook: { title: 'XNook', summary: 'Quick access to files, media and everyday Mac tools.' },
-  xisland: { title: 'XIsland', summary: 'Monitor coding agents and respond to approval requests on your Mac.' },
-  'mac-desktop-bundle': { title: 'Mac Desktop Efficiency Bundle', summary: 'Both XNook and XIsland, with a separate activation code for each app.' },
-  'meteor-pass': { title: 'Meteor Pass', summary: 'Both desktop apps plus future personal tools in the XIsland line.' },
-} satisfies Record<Offer['productId'], { title: string; summary: string }>;
+  xnook: {
+    title: 'XNook',
+    summary: 'Quick access to files, media and everyday Mac tools.',
+    shareUrl: 'https://www.creem.io/payment/prod_77EzXudqd58Jt7kPnURIAZ',
+  },
+  xisland: {
+    title: 'XIsland',
+    summary: 'Monitor coding agents and respond to approval requests on your Mac.',
+    shareUrl: 'https://www.creem.io/payment/prod_4dxMFOdEesfuv45Lb4Rczu',
+  },
+  'mac-desktop-bundle': {
+    title: 'Mac Desktop Efficiency Bundle',
+    summary: 'Both XNook and XIsland, with a separate activation code for each app.',
+    shareUrl: 'https://www.creem.io/payment/prod_1BKh1AqkaoTrbUZOmPX0RP',
+  },
+  'meteor-pass': {
+    title: 'Meteor Pass',
+    summary: 'Both desktop apps plus future personal tools in the XIsland line.',
+    shareUrl: 'https://www.creem.io/payment/prod_2a96xb88Kb3VqtnkrhAJar',
+  },
+} satisfies Record<Offer['productId'], { title: string; summary: string; shareUrl: string }>;
 
-// 只接受店铺实际提供的 Share 地址，不用产品 ID 生成兜底链接。
+// 环境变量显式置空即停用。覆盖值错误时也不回退，防止误开放或串产品。
 function paymentLink(offer: Offer): string | undefined {
   const key = offer.productId.toUpperCase().replaceAll('-', '_');
-  const value = process.env[`CREEM_PAYMENT_LINK_${key}`]?.trim();
-  if (!value || !/^https:\/\/(?:www\.)?creem\.io\/payment\/prod_[a-zA-Z0-9]+\/?$/.test(value)) return;
-  if (new URL(value).pathname.replace(/\/$/, '') === `/payment/${offer.creemProductId}`) return value;
+  const value = (process.env[`CREEM_PAYMENT_LINK_${key}`] ?? details[offer.productId].shareUrl).trim();
+  const id = /^https:\/\/(?:www\.)?creem\.io\/payment\/(prod_[a-zA-Z0-9]+)\/?$/.exec(value)?.[1];
+  return id === offer.creemProductId ? value : undefined;
 }
 
 function OfferMark({ id }: { id: Offer['productId'] }) {
