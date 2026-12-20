@@ -117,3 +117,78 @@ test('automatic plans preserve exact editions, publish verified keys and resume 
   assert.equal(secondLine.workId,firstLines.at(-1).workId);
   assert.equal(publish(secondBatch).offset,Buffer.byteLength(frozen+growing+'\n'));
 });
+
+test('yearless records need two distinct readback anchors in one source work and one known edition', () => {
+  const folder = mkdtempSync(join(tmpdir(), 'meteor-tv-yearless-'));
+  onTestFinished(() => rmSync(folder, { recursive: true, force: true }));
+  const root = join(folder, 'catalogue');
+  const config = join(root, 'src/data');
+  const publicPosters = join(root, 'public/tv/posters');
+  mkdirSync(config, { recursive: true });
+  mkdirSync(publicPosters, { recursive: true });
+  writeFileSync(join(publicPosters, 'legacy.webp'), 'existing poster fixture');
+  put(join(config, 'tv-direct-series.json'), [
+    ['first', '同名剧', 2024], ['remake', '同名剧', 2025], ['other', '另一个作品', 2024],
+  ].map(([id, zh, year]) => ({ id, year, title: { zh, en: zh }, posterUrl: poster,
+    episodes: [1, 2, 3].map(number => ({ number, sourceOrigin: primary })) })));
+  put(join(config, 'tv-direct-movies.json'), []);
+  writeFileSync(join(config, 'tv-direct-movies.ts'),
+    `export const directMovieOrigins: readonly string[] = [\n"${primary}","${reserve}"\n];\n`);
+  const database = join(folder, 'index.sqlite3'), original = join(folder, 'old.json');
+  const url = name => primary + '/' + name + '.m3u8';
+  put(original, { 'first-ep-1': url('a1'), 'first-ep-2': url('a2'),
+    'remake-ep-1': url('b1'), 'remake-ep-2': url('b2'), 'other-ep-2': url('b2') });
+  cli(index, 'migrate', '--db', database, '--json', original);
+  const ledger = join(folder, 'source.jsonl');
+  const proof = (id, n, name, source = 'fixture') => row('同名剧', null, n, url(name), { source, sourceWorkId: id });
+  writeFileSync(ledger, ndjson([
+    proof('valid', 3, 'selected'),
+    proof('single', 3, 'one-episode-only'),
+    proof('split', 3, 'two-sources-do-not-combine'),
+    proof('conflict', 3, 'two-editions'),
+    proof('reused', 3, 'shared-url'),
+    proof('valid', 1, 'a1'), proof('valid', 2, 'a2'),
+    proof('single', 1, 'a1'), proof('single', 1, 'a1'),
+    proof('split', 1, 'a1'), proof('split', 2, 'a2', 'independent-source'),
+    proof('conflict', 1, 'a1'), proof('conflict', 2, 'a2'), proof('conflict', 1, 'b1'),
+    proof('reused', 1, 'b1'), proof('reused', 2, 'b2'),
+    { ...proof('valid', 3, 'explicit-weird-year'), year: '2024 or later' },
+    { ...proof('valid', 3, 'trailer'), episode_label: '预告' },
+    { ...proof('valid', 3, 'wrong-title'), title: '另一个作品' },
+  ]));
+  const checkpoint = join(folder, 'checkpoint.json');
+  const args = out => ['plan', '--out', out, '--catalog', root, '--index', database, '--ledger', ledger, '--checkpoint', checkpoint];
+  assert.equal(cli(matcher, ...args(join(folder, 'disabled'))).candidates, 0);
+  const out = join(folder, 'enabled');
+  const summary = cli(matcher, ...args(out), '--use-yearless-anchors');
+  assert.equal(summary.candidates, 1);
+  assert.equal(summary.firstEpisodes, 1);
+  assert.equal(summary.counters.yearless_matched, 3);
+  const selected = JSON.parse(gunzipSync(readFileSync(join(out, 'candidates.ndjson.gz'))).toString());
+  assert.deepEqual([selected.workId, selected.year, selected.episode, selected.url], ['first', 2024, 3, url('selected')]);
+  const bounded = cli(matcher, ...args(join(folder, 'bounded')), '--use-yearless-anchors', '--max-lines', '1');
+  assert.equal(bounded.candidates, 1);
+  assert.ok(bounded.toOffset < summary.toOffset);
+
+  writeFileSync(ledger, ndjson([proof('later', 3, 'replayed'), proof('later', 1, 'a1')]));
+  const held = join(folder, 'held');
+  const heldSummary = cli(matcher, ...args(held), '--use-yearless-anchors');
+  assert.equal(heldSummary.candidates, 0);
+  cli(matcher, 'advance', '--checkpoint', checkpoint, '--out', held);
+  const idle = cli(matcher, ...args(join(folder, 'idle')), '--use-yearless-anchors');
+  assert.equal(idle.fromOffset, heldSummary.toOffset);
+  assert.equal(idle.counters.scanned, 0);
+  appendFileSync(ledger, ndjson([proof('later', 2, 'a2')]));
+  const replayed = cli(matcher, ...args(join(folder, 'replayed')), '--use-yearless-anchors');
+  assert.equal(replayed.fromOffset, 0);
+  assert.equal(replayed.candidates, 1);
+
+  writeFileSync(ledger, ndjson([
+    row('同名剧', 2024, 3, url('known-failure'), { status: 'failed' }),
+    row('同名剧', 2024, 3, '', { status: 'verified' }),
+    row('同名剧', 2024, 3, url('successful-capture'), { status: 'verified' }),
+  ]));
+  const captured = cli(matcher, ...args(join(folder, 'captured')), '--require-captured-url');
+  assert.equal(captured.counters.capture_failed, 2);
+  assert.equal(captured.candidates, 1);
+});

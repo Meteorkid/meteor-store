@@ -268,6 +268,106 @@ function asUrls(payload){
   return typeof entity==='string'?[entity]:Array.isArray(entity)?entity.map(value=>value?.url):[];
 }
 
+function findReusedUrls(db, seenUrls, origins) {
+  const conflicts = new Set();
+  if (!db || !seenUrls.size) return conflicts;
+  for (const row of db.prepare('SELECT key,payload FROM line_sets').iterate()) {
+    for (const raw of asUrls(row.payload)) {
+      const canonical = normalizedUrl(raw, origins)?.href;
+      const selected = seenUrls.get(canonical);
+      if (selected && selected !== row.key) conflicts.add(canonical);
+    }
+  }
+  return conflicts;
+}
+
+function noYear(value) {
+  return value == null || (typeof value === 'string' && value.trim() === '');
+}
+
+function usableCapture(row, options) {
+  return !options['require-captured-url'] || (row.status === 'verified' && typeof row.url === 'string' && row.url.length > 0);
+}
+
+function anchorInputs(ledger, snapshot, index, catalogueRevision) {
+  const members = index ? [index, index + '-wal'].map(path => {
+    const info = statSync(path, { throwIfNoEntry: false });
+    return info && [info.dev, info.ino, info.size, info.mtimeMs];
+  }) : [];
+  return fingerprint([snapshot.dev, snapshot.ino, snapshot.size, anchorFor(ledger, snapshot.size),
+    catalogueRevision, members]);
+}
+
+function yearlessIdentity(row) {
+  const source = safeSource(row.source), id = row.sourceWorkId, title = norm(row.title);
+  const number = String(row.episode ?? '');
+  // 适配器应从明确的正片选集读取集号，不能把线路号、标题中的数字或非正片转成集号。
+  if (!source || !title || typeof id !== 'string' || !/^[^\s\p{C}]{1,256}$/u.test(id)
+    || !/^\d{1,5}$/u.test(number) || Number(number) < 1 || Number(number) > 10000
+    || trailer.test(String(row.episode_label ?? ''))
+    || (row.entry_kind && row.entry_kind !== 'main')) return;
+  return { group: norm(source) + '\0' + id, title, episode: Number(number) };
+}
+
+async function yearlessMatches(options, snapshot, catalogue, db, readExisting) {
+  const matches = new Map();
+  if (!options['use-yearless-anchors'] || !db) return matches;
+  const byTitle = new Map();
+  for (const item of catalogue.workById.values()) {
+    if (item.kind !== 'series' || !item.definition.episodes?.length) continue;
+    const definition = item.definition;
+    const episodes = new Map(definition.episodes.map(ep => [ep.number, ep]));
+    const names = new Set([norm(definition.title.zh), norm(definition.title.en)].filter(Boolean));
+    for (const name of names) {
+      const versions = byTitle.get(name) ?? [];
+      versions.push({ item, episodes });
+      byTitle.set(name, versions);
+    }
+  }
+  const anchorsByUrl = new Map(), usedKeys = new Map();
+  // 一个来源的同一作品可以跨批次。锚点从本次冻结的账本快照读取，发布断点仍只推进本批处理范围。
+  for await (const { raw } of ledgerLines(options.ledger, 0, snapshot.size, snapshot)) {
+    let row;
+    try { row = JSON.parse(raw); } catch { continue; }
+    if (!row || !usableCapture(row, options) || !noYear(row.year)) continue;
+    const identity = yearlessIdentity(row);
+    const versions = identity && byTitle.get(identity.title);
+    if (!versions) continue;
+    const href = normalizedUrl(row.url, catalogue.origins)?.href;
+    if (!href) continue;
+    for (const version of versions) {
+      const ep = version.episodes.get(identity.episode);
+      if (!ep) continue;
+      const key = version.item.definition.id + '-ep-' + identity.episode;
+      const old = readExisting(key);
+      if (old.origin !== ep.sourceOrigin || !old.urls.has(href)) continue;
+      const anchors = anchorsByUrl.get(href) ?? new Map();
+      anchors.set(identity.group, { identity, version });
+      anchorsByUrl.set(href, anchors);
+      if (!usedKeys.has(href)) usedKeys.set(href, key);
+    }
+  }
+  const ambiguousUrls = findReusedUrls(db, usedKeys, catalogue.origins);
+  const groups = new Map();
+  for (const [href, anchors] of anchorsByUrl) {
+    if (ambiguousUrls.has(href)) continue;
+    for (const { identity, version } of anchors.values()) {
+      const id = version.item.definition.id;
+      const versions = groups.get(identity.group) ?? new Map();
+      const known = versions.get(id) ?? { item: version.item, episodes: new Set() };
+      known.episodes.add(identity.episode);
+      versions.set(id, known);
+      groups.set(identity.group, versions);
+    }
+  }
+  for (const [group, versions] of groups) {
+    if (versions.size !== 1) continue;
+    const proof = versions.values().next().value;
+    if (proof.episodes.size >= 2) matches.set(group, proof);
+  }
+  return matches;
+}
+
 async function plan(options) {
   mkdirSync(options.out,{mode:0o700}); // Existing output is a valid resumable batch, never replace it here.
   const assets=join(options.out,'assets');mkdirSync(assets,{mode:0o700});
@@ -279,25 +379,23 @@ async function plan(options) {
   const device={dev:String(b.dev),ino:String(b.ino)};
   const catalogue=getCatalogue(options.catalog,db);
   const {titles,evidence}=prepareSeeds(options.seed,catalogue);
-  const revision=sha(evidence+'\0'+catalogue.staticFingerprint);
-  const unchanged=state&&state.dev===device.dev&&state.ino===device.ino&&state.revision===revision
-    &&state.offset<=b.size&&anchorFor(options.ledger,state.offset)===state.anchor;
-  const retries=unchanged&&state.offset===b.size&&state.coverRetryAfter&&Date.now()>=state.coverRetryAfter;
-  const start=unchanged&&!retries?state.offset:0;
-  const end=Math.min(start+options.scanBytes,b.size);
+  const baseRevision = evidence + '\0' + catalogue.staticFingerprint
+    + (options['require-captured-url'] ? '\0require-captured-v1' : '');
+  const useAnchors = options['use-yearless-anchors'];
   const candidates=new Map(), assetsById=new Map(),seenUrls=new Map(),conflicts=new Set(),seenEpisodes=new Map();
   const caps = new Map(), feedAnchors = new Map();
   const counters={scanned:0,malformed_row:0,missing_year_or_title:0,unmatched:0,ambiguous:0,
+    yearless_without_anchor:0,yearless_matched:0,capture_failed:0,
     incomplete_edition:0,missing_gap_anchors:0,no_public_artwork:0,invalid_episode:0,unsupported_origin:0,
     already_enrolled:0,invalid_enrolled_primary:0,primary_candidate_absent:0,
     same_key_duplicate:0,cross_key_reuse:0,batch_limited:0};
   const context={blockedHosts:new Set(),lastFetch:new Map(),fetches:0};
-  let checkpoint=start;
   try{
     const get = db?.prepare('SELECT payload, primary_url FROM line_sets WHERE key = ?');
     const enrolled = new Map();
     const readExisting = key => {
       if (!enrolled.has(key)) {
+        if (enrolled.size >= 32768) enrolled.clear();
         const previous = get?.get(key);
         const urls = previous ? asUrls(previous.payload).map(url => normalizedUrl(url, catalogue.origins)?.href).filter(Boolean) : [];
         enrolled.set(key, {
@@ -308,18 +406,49 @@ async function plan(options) {
       }
       return enrolled.get(key);
     };
+    const anchorRevision = useAnchors ? anchorInputs(options.ledger, b, options.index, baseRevision) : null;
+    const alreadyAtEnd = useAnchors && state?.offset === b.size && state.yearlessInputs === anchorRevision
+      && !(state.coverRetryAfter && Date.now() >= state.coverRetryAfter);
+    const yearless = useAnchors && !alreadyAtEnd ? await yearlessMatches(options, b, catalogue, db, readExisting) : new Map();
+    const proof = alreadyAtEnd ? state.yearlessProof : useAnchors
+      ? fingerprint([...yearless].map(([group, value]) => [group, value.item.definition.id]).sort()) : null;
+    // 新锚点可以让上一轮暂缓的记录具备发布条件，更新证据后从头回放并复用线上去重。
+    const revision = sha(useAnchors ? baseRevision + '\0yearless-v1\0' + proof : baseRevision);
+    const unchanged=state&&state.dev===device.dev&&state.ino===device.ino&&state.revision===revision
+      &&state.offset<=b.size&&anchorFor(options.ledger,state.offset)===state.anchor;
+    const retries=unchanged&&state.offset===b.size&&state.coverRetryAfter&&Date.now()>=state.coverRetryAfter;
+    const start=unchanged&&!retries?state.offset:0;
+    const end=Math.min(start+options.scanBytes,b.size);
+    let checkpoint=start;
     for await(const {raw,next} of ledgerLines(options.ledger,start,end,b)){
       checkpoint=next;
       counters.scanned++;
       let row;
       try{row=JSON.parse(raw);}catch{counters.malformed_row++;continue;}
       if(!row||typeof row!=='object'||Array.isArray(row)){counters.malformed_row++;continue;}
+      if (!usableCapture(row, options)) { counters.capture_failed++; continue; }
       const key=keyForTitle(row.title,stringYear(row.year));
-      if(!key){counters.missing_year_or_title++;continue;}
-      const bucket=titles.get(key);
-      if(!bucket){counters.unmatched++;continue;}
-      if(bucket.size!==1){counters.ambiguous++;continue;}
-      const item=bucket.values().next().value, d=item.definition;
+      let item, anchored;
+      if (key) {
+        const bucket = titles.get(key);
+        if (!bucket) { counters.unmatched++; continue; }
+        if (bucket.size !== 1) { counters.ambiguous++; continue; }
+        item = bucket.values().next().value;
+      } else if (options['use-yearless-anchors'] && noYear(row.year) && norm(row.title)) {
+        const identity = yearlessIdentity(row);
+        anchored = identity && yearless.get(identity.group);
+        const title = anchored?.item.definition.title;
+        if (!title || ![norm(title.zh), norm(title.en)].includes(identity.title)) {
+          counters.yearless_without_anchor++;
+          continue;
+        }
+        item = anchored.item;
+        counters.yearless_matched++;
+      } else {
+        counters.missing_year_or_title++;
+        continue;
+      }
+      const d = item.definition;
       if(trailer.test(String(row.episode_label??''))){counters.invalid_episode++;continue;}
       const n=Number(row.episode??0);
       if(item.kind==='movie'?n!==0:(!Number.isSafeInteger(n)||n<=0||n>10000)){
@@ -349,6 +478,11 @@ async function plan(options) {
       }
       const source = safeSource(row.source);
       const feed = source ? d.id + '\0' + norm(source) : '';
+      if (anchored && feed) {
+        const knownEpisodes = feedAnchors.get(feed) ?? new Set();
+        for (const n of anchored.episodes) knownEpisodes.add(n);
+        feedAnchors.set(feed, knownEpisodes);
+      }
       if (old.urls.has(url.href)) {
         if (known && feed) {
           const anchored = feedAnchors.get(feed) ?? new Set();
@@ -387,16 +521,7 @@ async function plan(options) {
       if(candidates.size>=options.maxLines){counters.batch_limited++;break;}
     }
     // A URL already bound to a different episode is not evidence of an independent alternative.
-    if(db&&candidates.size){
-      const query=db.prepare('SELECT key,payload FROM line_sets');
-      for(const row of query.iterate()){
-        for(const raw of asUrls(row.payload)){
-          const canonical=normalizedUrl(raw,catalogue.origins)?.href;
-          const selected=canonical&&seenUrls.get(canonical);
-          if(selected&&selected!==row.key)conflicts.add(canonical);
-        }
-      }
-    }
+    for (const href of findReusedUrls(db, seenUrls, catalogue.origins)) conflicts.add(href);
     const unambiguous = [...candidates.values()].filter(line => {
       if (!conflicts.has(line.canonical)) return true;
       counters.cross_key_reuse++;
@@ -467,7 +592,8 @@ async function plan(options) {
       ? unchanged&&!retries&&state.coverRetryAfter||Date.now()+3600000
       : unchanged&&!retries?state.coverRetryAfter??null:null;
     const consumed={...device,revision,offset:checkpoint,anchor:anchorFor(options.ledger,checkpoint),
-      scannedInPass:(unchanged&&!retries?state.scannedInPass:0)+counters.scanned,coverRetryAfter:retryAfter};
+      scannedInPass:(unchanged&&!retries?state.scannedInPass:0)+counters.scanned,coverRetryAfter:retryAfter,
+      ...(useAnchors && { yearlessInputs: anchorRevision, yearlessProof: proof })};
     const summary={
       ledgerBytes:b.size,fromOffset:start,toOffset:checkpoint,candidates:input.length,uniqueKeys:uniqueKeys.size,
       newWorks,firstEpisodeKeys,firstEpisodes:firstEpisodeKeys,existingMissingEpisodeKeys,
@@ -512,6 +638,8 @@ function parseCli(argv){
   const {values}=parseArgs({args:argv.slice(1),options:{
     out:{type:'string'},checkpoint:{type:'string'},catalog:{type:'string'},ledger:{type:'string'},index:{type:'string'},
     seed:{type:'string',multiple:true},'art-cache':{type:'string'},receipt:{type:'string'},
+    'use-yearless-anchors':{type:'boolean'},
+    'require-captured-url':{type:'boolean'},
     'scan-bytes':{type:'string'},'max-lines':{type:'string'},'max-cover-fetches':{type:'string'},
   }});
   assert(values.out&&values.checkpoint,'--out 和 --checkpoint 是必需参数');

@@ -20,8 +20,15 @@ import time
 import unicodedata
 from pathlib import Path
 
+from meteor_tv_legacy_ledger import SITES, refresh_intake
+
 PRIVATE = 0o600
 POSTER_NAME = re.compile(r"[a-f0-9]{64}\.webp")
+ALTERNATE_FORMATS = {"montage": "ndjson", "public-page": "ndjson", **dict.fromkeys(SITES, "intake-sqlite")}
+MATCH_PENDING = {
+    "missing_year_or_title", "yearless_without_anchor", "unmatched", "ambiguous",
+    "incomplete_edition", "missing_gap_anchors", "no_public_artwork", "primary_candidate_absent",
+}
 
 
 def read_json(path: Path, default=None):
@@ -76,7 +83,7 @@ def publish(config: dict, batch: Path) -> dict:
     args = [
         "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", "-o", "ServerAliveInterval=15",
         "-o", "ServerAliveCountMax=4", "-o", "StrictHostKeyChecking=yes",
-        "-o", f"UserKnownHostsFile={config['knownHosts']}",
+        "-o", f"UserKnownHostsFile={shlex.quote(config['knownHosts'])}",
     ]
     host = config["server"]
     ssh = ["/usr/bin/ssh", *args, host]
@@ -157,27 +164,36 @@ def raw_remaining(config: dict, defs: list, root: Path) -> int:
     return config["rawRemainingAtStart"] - matched
 
 
-def report(config: dict, root: Path, batch: Path, proof: dict) -> None:
-    remaining = raw_remaining(config, read_json(batch / "definitions.json"), root)
+def scan_counts(phase: dict) -> dict:
+    counters = phase.get("counters", {})
+    return {"scanned": counters.get("scanned", 0),
+            "pendingMatchRows": sum(counters.get(reason, 0) for reason in MATCH_PENDING), "held": counters}
+
+
+def report(config: dict, root: Path, batch: Path, proof: dict, source: str) -> dict:
+    definitions = read_json(batch / "definitions.json") if source == "cms" else []
+    remaining = raw_remaining(config, definitions, root)
     checked = proof["verified"]
     registered = proof["registered"]
     totals = proof["totals"]
     phase = read_json(batch / "summary.json")
     report_value = {
-        "batch": batch.name, "at": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
+        "batch": batch.name, "source": source, "at": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
         "oldSeriesMissingEpisodesAdded": phase.get("existingMissingEpisodeKeys", 0),
         "firstKeys": checked["firstKeys"], "newWorksRegistered": registered.get("newWorks", 0),
         "addedLines": checked["addedLines"], "readbackKeys": checked["readbackKeys"],
         "cumulativeLines": totals["lines"], "rawOnFrozenSnapshotStillUnmatched": remaining,
         "ledgerThrough": phase["toOffset"], "release": proof["release"],
+        **scan_counts(phase),
     }
     atomic(batch / "published-summary.json", report_value)
     atomic(root / "latest.json", report_value)
     with (root / "latest.md").open("w", encoding="utf-8") as out:
         out.write('# Meteor TV 最近一批自动发布\n\n')
-        out.write(f'{report_value["at"]} 完成生产回读。候选以同集地址去重，原始快照统计包含重复行。\n\n')
+        out.write(f'{report_value["at"]} 完成 {source} 批次生产回读。候选以同集地址去重，原始快照统计包含重复行。\n\n')
         out.write("| 统计 | 数量 |\n|---|---:|\n")
         for title, field in [
+            ("本批扫描原始行", "scanned"), ("本批待匹配原始行", "pendingMatchRows"),
             ("已有剧缺集", "oldSeriesMissingEpisodesAdded"), ("首次配置线路的分集或电影", "firstKeys"),
             ("新建作品", "newWorksRegistered"), ("新增上线线路", "addedLines"), ("回读作品或分集键", "readbackKeys"),
             ("累计上线线路", "cumulativeLines"), ("旧快照仍待匹配原始行", "rawOnFrozenSnapshotStillUnmatched"),
@@ -185,20 +201,63 @@ def report(config: dict, root: Path, batch: Path, proof: dict) -> None:
             out.write(f'| {title} | {report_value[field]:,} |\n')
         out.write("\nSQLite 完整性检查通过。按安排跳过实播复验。\n")
     print(json.dumps(report_value, ensure_ascii=False), flush=True)
+    return report_value
 
 
-def tick(config: dict, root: Path, state_path: Path, state: dict) -> None:
+def configured_sources(config: dict) -> dict:
+    sources = {"cms": {"path": config["ledger"], "format": "ndjson"}}
+    for entry in config.get("alternateLedgers", []):
+        source = entry["id"]
+        if source in sources or source not in ALTERNATE_FORMATS or entry["format"] != ALTERNATE_FORMATS[source]:
+            raise ValueError("补充账本的来源、格式或重复配置无效")
+        if not isinstance(entry.get("path"), str) or not Path(entry["path"]).is_absolute():
+            raise ValueError("补充账本必须使用绝对路径")
+        sources[source] = entry
+    return sources
+
+
+def source_state(state: dict, source: str) -> dict:
+    # 顶层继续精确承载旧版 CMS 待发布批次与退避时间。
+    return state if source == "cms" else state.setdefault("alternateSources", {}).setdefault(source, {})
+
+
+def next_source(sources: dict, state: dict, now: float) -> str | None:
+    ids = list(sources)
+    last = state.get("lastSource")
+    start = ids.index(last) + 1 if last in sources else 0
+    for source in ids[start:] + ids[:start]:
+        if source_state(state, source).get("retryAt", 0) <= now:
+            return source
+    return None
+
+
+def source_progress(root: Path, source: str, status: dict) -> None:
+    progress = root / "source-progress.json"
+    current = read_json(progress, {})
+    current[source] = status if "batch" in status else {**current.get(source, {}), **status}
+    atomic(progress, current)
+
+
+def tick(config: dict, root: Path, state_path: Path, coordinator: dict, source: str, spec: dict) -> None:
+    state = source_state(coordinator, source)
     cli = [config["node"], config["matcher"]]
     active_seed = root / "seed-active.json"
     next_seed = root / "seed-next.json"
-    checker = root / "checkpoint.json"
+    source_dir = root / "sources" / source
+    source_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
+    checker = (root if source == "cms" else source_dir) / "checkpoint.json"
     backlog = root / "batches"
     backlog.mkdir(exist_ok=True, mode=0o700)
     pending = state.get("pendingBatch")
     if pending:
         batch = backlog / pending
     else:
-        if not active_seed.exists() or state.get("atSnapshotEnd") or not next_seed.exists():
+        ledger = Path(spec["path"])
+        if not ledger.is_file():
+            raise FileNotFoundError("配置的离线账本不存在或不是文件")
+        if spec["format"] == "intake-sqlite":
+            ledger = refresh_intake(ledger, source, source_dir, read_json, atomic)
+        if not active_seed.exists() or not next_seed.exists() or (source == "cms" and state.get("atSnapshotEnd")):
             run([config["node"], config["artwork"], "--source", config["metadataReferences"],
                  "--catalog", config["catalog"], "--dependencies", config["dependencies"],
                  "--cache", str(root / "artwork-cache"), "--output", str(next_seed), "--limit", "40",
@@ -208,12 +267,16 @@ def tick(config: dict, root: Path, state_path: Path, state: dict) -> None:
         name = dt.datetime.now().strftime("%Y%m%d-%H%M%S-%f")
         batch = backlog / name
         extra = ["--seed", config["extensionsSeed"]] if Path(config.get("extensionsSeed", "/dev/null")).is_file() else []
+        if spec["format"] == "intake-sqlite":
+            extra.append("--use-yearless-anchors")
+        elif source == "montage":
+            extra.append("--require-captured-url")
         run([*cli, "plan", "--catalog", config["catalog"], "--index", config["index"],
-             "--ledger", config["ledger"], "--out", str(batch), "--checkpoint", str(checker),
+             "--ledger", str(ledger), "--out", str(batch), "--checkpoint", str(checker),
              "--seed", str(active_seed), *extra, "--scan-bytes", "536870912", "--max-lines", "8000",
              "--max-cover-fetches", "0"], timeout=1200)
         state.update({"pendingBatch": name, "atSnapshotEnd": False})
-        atomic(state_path, state)
+        atomic(state_path, coordinator)
 
     summary = read_json(batch / "summary.json")
     target = [*cli, "advance", "--out", str(batch), "--checkpoint", str(checker)]
@@ -223,17 +286,48 @@ def tick(config: dict, root: Path, state_path: Path, state: dict) -> None:
         receipt = batch / "verified.json"
         atomic(receipt, published["verified"])
         run([*target, "--receipt", str(receipt)])
-        report(config, root, batch, published)
+        status = report(config, root, batch, published, source)
     else:
         run(target)
         status = {
-            "batch": batch.name, "addedLines": 0, "ledgerThrough": summary["toOffset"],
-            "scanned": summary["counters"].get("scanned", 0), "held": summary.get("counters", {}),
+            "batch": batch.name, "source": source, "addedLines": 0, "ledgerThrough": summary["toOffset"],
+            **scan_counts(summary),
         }
-        atomic(root / "scan-progress.json", status)
+        if source == "cms":
+            atomic(root / "scan-progress.json", status)
         print(json.dumps(status, ensure_ascii=False), flush=True)
+    progress = {**status, "status": "readback" if summary["candidates"] else "scanned",
+                "retryAt": 0, "atSnapshotEnd": summary["scannedToSnapshotEnd"]}
+    if spec["format"] == "intake-sqlite":
+        exported = read_json(source_dir / "intake-checkpoint.json", {})
+        if "snapshotLastRowid" in exported:
+            progress.update({"intakeRowidThrough": exported["rowid"], "intakeSnapshotLastRowid": exported["snapshotLastRowid"],
+                             "intakeAtSnapshotEnd": exported["rowid"] == exported["snapshotLastRowid"]})
+    source_progress(root, source, progress)
     state.update({"pendingBatch": None, "atSnapshotEnd": summary["scannedToSnapshotEnd"], "failures": 0, "retryAt": 0})
-    atomic(state_path, state)
+    atomic(state_path, coordinator)
+
+
+def run_next(config: dict, root: Path, state_path: Path) -> None:
+    coordinator = read_json(state_path, {})
+    sources = configured_sources(config)
+    source = next_source(sources, coordinator, time.time())
+    if source is None:
+        return
+    coordinator["lastSource"] = source
+    atomic(state_path, coordinator)
+    try:
+        tick(config, root, state_path, coordinator, source, sources[source])
+    except Exception as error:
+        coordinator = read_json(state_path, coordinator)
+        state = source_state(coordinator, source)
+        delay = min(900, 60 * (2 ** min(state.get("failures", 0), 4)))
+        state["retryAt"] = int(time.time() + delay)
+        state["failures"] = state.get("failures", 0) + 1
+        atomic(state_path, coordinator)
+        source_progress(root, source, {"status": "missingInput" if isinstance(error, FileNotFoundError) else "retry",
+                                      "retryAt": state["retryAt"]})
+        print(f"{source} 保留当前批次，{delay} 秒后重试。{error}", flush=True)
 
 
 def main() -> None:
@@ -247,18 +341,7 @@ def main() -> None:
     try:
         with (root / "runner.lock").open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            state = read_json(state_path, {})
-            if state.get("retryAt", 0) > time.time():
-                return
-            try:
-                tick(config, root, state_path, state)
-            except Exception as error:
-                state = read_json(state_path, state)
-                delay = min(900, 60 * (2 ** min(state.get("failures", 0), 4)))
-                state["retryAt"] = int(time.time() + delay)
-                state["failures"] = state.get("failures", 0) + 1
-                atomic(state_path, state)
-                print(f"保留当前批次，{delay} 秒后重试。{error}", flush=True)
+            run_next(config, root, state_path)
     except BlockingIOError:
         return
 
