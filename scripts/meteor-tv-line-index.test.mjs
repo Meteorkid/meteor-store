@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -97,4 +98,86 @@ test.each(['json', 'legacy TS'])('%s catalogue preserves ordered lines across mi
   assert.equal(readback.present, 5);
   assert.deepEqual(readback.missing, {});
   assert.equal(readback.integrity, 'ok');
+});
+
+test('managed registration is append-only and unrelated catalogue additions preserve an import checkpoint', () => {
+  const root = mkdtempSync(join(tmpdir(), 'meteor-tv-managed-test-'));
+  onTestFinished(() => rmSync(root, { recursive: true, force: true }));
+  catalog(root, 'json');
+  const old = join(root, 'old.json');
+  const dbPath = join(root, 'index.sqlite3');
+  writeFileSync(old, '{}');
+  cli('migrate', '--db', dbPath, '--json', old);
+  const args = ['--catalog', root, '--db', dbPath];
+  const file = join(root, 'definitions.json');
+  const register = (...rows) => {
+    writeFileSync(file, JSON.stringify(rows));
+    return cli('register', ...args, '--input', file);
+  };
+  const candidates = rows => {
+    const file = join(root, rows[0].key + '.jsonl.gz');
+    writeFileSync(file, gzipSync(rows.map(row => JSON.stringify(row)).join('\n') + '\n'));
+    return [...args, '--input', file, '--batch-size', '1'];
+  };
+  const line = (definition, kind, number, url) => ({
+    workId: definition.id, key: kind === 'series' ? `${definition.id}-ep-${number}` : definition.id,
+    title: definition.title.zh, poster: definition.posterUrl, year: definition.year, kind, episode: number, url,
+  });
+
+  // 已有只引用静态目录的任务仍可使用原回执。
+  const legacy = candidates([line(cover, 'series', 1, `${primary}/old.m3u8`)]);
+  const legacyReceipt = cli('import', ...legacy);
+  const posterBytes = Buffer.from('UklGRh4AAABXRUJQVlA4TBEAAAAvAAAAAAfQ//73v/+BiOh/AAA=', 'base64');
+  const sha = createHash('sha256').update(posterBytes).digest('hex');
+  const managedPoster = `/tv/posters/automated/${sha}.webp`;
+  mkdirSync(join(root, 'public/tv/posters/automated'), { recursive: true });
+  writeFileSync(join(root, 'public', managedPoster), posterBytes);
+  const series = { id: 'auto-newseries', year: 2026, title: { zh: '新剧', en: 'New series' }, posterUrl: managedPoster,
+    episodes: [{ number: 1, sourceOrigin: primary }] };
+  const movie = { id: 'auto-newmovie', year: 2025, title: { zh: '新电影', en: 'New film' }, posterUrl: managedPoster,
+    sourceOrigin: primary };
+  const extension = { ...cover, episodes: [{ number: 3, sourceOrigin: primary }] };
+  const definitions = [
+    { kind: 'series', definition: extension }, { kind: 'series', definition: series }, { kind: 'movie', definition: movie },
+  ];
+  const placed = register(...definitions);
+  assert.equal(placed.changedWorks, 3);
+  assert.equal(placed.newWorks, 2);
+  assert.equal(placed.addedEpisodes, 2);
+  assert.equal(placed.readbackWorks, 3);
+  assert.equal(register(...definitions).changedWorks, 0);
+
+  const input = candidates([
+    line(series, 'series', 1, `${primary}/managed-episode.m3u8`),
+    line(cover, 'series', 3, `${primary}/extended-episode.m3u8`),
+    line(movie, 'movie', null, `${primary}/managed-movie.m3u8`),
+    line(series, 'series', 1, `${alternate}/managed-episode.m3u8`),
+  ]);
+  const partial = cli('import', ...input, '--max-batches', '1');
+  assert.equal(partial.completed, false);
+  assert.equal(partial.lastLine, 1);
+  assert.equal(register({ kind: 'series', definition: { ...series, episodes: [{ number: 2, sourceOrigin: primary }] } }).addedEpisodes, 1);
+  const resumed = cli('import', ...input);
+  assert.equal(resumed.catalogueSha256, partial.catalogueSha256);
+  assert.equal(resumed.addedLines, 4);
+  assert.equal(resumed.readbackKeys, 3);
+  assert.equal(resumed.firstKeys, 3);
+  assert.deepEqual(cli('verify', ...input).missing, {});
+  assert.equal(cli('verify', ...legacy).catalogueSha256, legacyReceipt.catalogueSha256);
+
+  const db = new DatabaseSync(dbPath, { readOnly: true });
+  try {
+    const before = db.prepare('SELECT revision FROM catalog_revision').get().revision;
+    assert.throws(() => register(
+      { kind: 'series', definition: { ...series, episodes: [{ number: 4, sourceOrigin: primary }] } },
+      { kind: 'series', definition: { ...cover, episodes: [{ number: 1, sourceOrigin: alternate }] } },
+    ), /不允许改变既有分集/);
+    assert.equal(db.prepare('SELECT revision FROM catalog_revision').get().revision, before);
+    const recorded = JSON.parse(db.prepare('SELECT payload FROM managed_catalogue WHERE work_id = ?').get(series.id).payload);
+    assert.deepEqual(recorded.episodes.map(ep => ep.number), [1, 2]);
+    assert.throws(() => register({ kind: 'movie', definition: { ...movie, id: 'auto-missing-poster',
+      posterUrl: '/tv/posters/automated/' + 'a'.repeat(64) + '.webp' } }), /新增封面文件无效/);
+  } finally {
+    db.close();
+  }
 });

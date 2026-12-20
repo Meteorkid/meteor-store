@@ -104,3 +104,4 @@ promo/
 /.tv-direct-movies.json
 /.tv-direct-lines.sqlite3
 /.tv-direct-lines.sqlite3-*
+/public/tv/posters/automated/

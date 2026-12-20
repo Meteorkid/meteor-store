@@ -78,4 +78,25 @@ describe('索引按作品和集号读取', () => {
     expect(store.version).toBe(afterPrimary);
     expect(store.get('show-ep-2')).toEqual(alternate);
   });
+
+  it('兼容没有托管表的旧库，建表后同一连接可按类型和作品读取', () => {
+    const { writer, store } = fixture();
+    expect(store.managedCatalogue('series').size).toBe(0);
+    expect(store.getManagedWork('movie', 'auto-movie')).toBeUndefined();
+    const oldVersion = store.version;
+
+    writer.exec(`CREATE TABLE managed_catalogue (
+      work_id TEXT PRIMARY KEY, kind TEXT NOT NULL, payload TEXT NOT NULL
+    ) WITHOUT ROWID`);
+    const insert = writer.prepare('INSERT INTO managed_catalogue VALUES (?, ?, ?)');
+    insert.run('auto-series', 'series', '{"id":"auto-series","episodes":[]}');
+    insert.run('auto-movie', 'movie', '{"id":"auto-movie"}');
+    insert.run('auto-corrupt', 'series', 'invalid JSON');
+
+    expect(store.version).not.toBe(oldVersion);
+    expect([...store.managedCatalogue('series')]).toEqual([['auto-series', { id: 'auto-series', episodes: [] }]]);
+    expect(store.getManagedWork('movie', 'auto-movie')).toEqual({ id: 'auto-movie' });
+    expect(store.getManagedWork('series', 'auto-movie')).toBeUndefined();
+    expect(store.getManagedWork('series', 'auto-corrupt')).toBeUndefined();
+  });
 });
