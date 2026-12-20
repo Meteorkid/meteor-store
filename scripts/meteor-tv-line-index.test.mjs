@@ -18,7 +18,7 @@ const firstKey = `${seriesId}-ep-1`;
 const secondKey = `${seriesId}-ep-2`;
 const cli = (...args) => JSON.parse(execFileSync(process.execPath, ['--disable-warning=ExperimentalWarning', script, ...args], { encoding: 'utf8' }));
 
-function catalog(root) {
+function catalog(root, format) {
   mkdirSync(join(root, 'src/data'), { recursive: true });
   mkdirSync(join(root, 'public/tv/posters'), { recursive: true });
   writeFileSync(join(root, 'public', posterUrl), '');
@@ -29,13 +29,17 @@ export const directMovieOrigins: readonly string[] = [
   "${primary}", "${alternate}"
 ];`);
   const work = { ...cover, episodes: [1, 2].map(number => ({ number, sourceOrigin: primary })) };
-  writeFileSync(join(root, 'src/data/tv-direct-series.ts'),
-    `export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [\n${JSON.stringify(work)}\n];`);
+  if (format === 'json') {
+    writeFileSync(join(root, 'src/data/tv-direct-series.json'), JSON.stringify([work]));
+  } else {
+    writeFileSync(join(root, 'src/data/tv-direct-series.ts'),
+      `export const directSeriesDefinitions: readonly DirectSeriesDefinition[] = [\n${JSON.stringify(work)}\n];`);
+  }
 }
 
-test('migrates the legacy payload exactly and batch resume adds all distinct eligible lines in order', () => {
+test.each(['json', 'legacy TS'])('%s catalogue preserves ordered lines across migration and resumed imports', (format) => {
   const root = mkdtempSync(join(tmpdir(), 'meteor-tv-index-test-'));
-  catalog(root);
+  catalog(root, format);
   const oldA = { url: `${primary}/original.m3u8`, label: { zh: '首选', en: 'Original' } };
   const oldB = { url: `${alternate}/original.m3u8`, label: { zh: '备用', en: 'Alternate' } };
   const hiddenKey = `${seriesId}-ep-9`;

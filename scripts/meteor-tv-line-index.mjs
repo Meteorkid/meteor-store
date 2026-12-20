@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict';
 import { createHash, randomUUID } from 'node:crypto';
-import { closeSync, createReadStream, linkSync, lstatSync, openSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { closeSync, createReadStream, existsSync, linkSync, lstatSync, openSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { createInterface } from 'node:readline';
 import { DatabaseSync } from 'node:sqlite';
@@ -198,9 +198,12 @@ function arrayConstant(text, name) {
 
 function loadCatalogue(root) {
   const moviesText = readFileSync(join(root, 'src/data/tv-direct-movies.ts'), 'utf8');
-  const seriesText = readFileSync(join(root, 'src/data/tv-direct-series.ts'), 'utf8');
+  const jsonPath = join(root, 'src/data/tv-direct-series.json');
+  const indexedCatalogue = existsSync(jsonPath);
+  const seriesText = readFileSync(indexedCatalogue ? jsonPath : join(root, 'src/data/tv-direct-series.ts'), 'utf8');
+  const seriesData = indexedCatalogue ? JSON.parse(seriesText) : arrayConstant(seriesText, 'directSeriesDefinitions');
   const movies = new Map(arrayConstant(moviesText, 'directMovies').map(work => [work.id, work]));
-  const series = new Map(arrayConstant(seriesText, 'directSeriesDefinitions').map(work => [work.id, {
+  const series = new Map(seriesData.map(work => [work.id, {
     ...work, episodes: new Map(work.episodes.map(episode => [episode.number, episode.sourceOrigin])),
   }]));
   const origins = new Set(arrayConstant(moviesText, 'directMovieOrigins'));
