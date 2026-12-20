@@ -22,9 +22,10 @@ function catalog(root, format) {
   mkdirSync(join(root, 'src/data'), { recursive: true });
   mkdirSync(join(root, 'public/tv/posters'), { recursive: true });
   writeFileSync(join(root, 'public', posterUrl), '');
+  const movie = { id: 'movie', title: { zh: '电影样本', en: 'Sample Movie' }, posterUrl, year: 2020, sourceOrigin: primary };
+  if (format === 'json') writeFileSync(join(root, 'src/data/tv-direct-movies.json'), JSON.stringify([movie]));
   writeFileSync(join(root, 'src/data/tv-direct-movies.ts'), `
-export const directMovies: readonly DirectMovie[] = [
-];
+${format === 'json' ? '' : `export const directMovies: readonly DirectMovie[] = [\n${JSON.stringify(movie)}\n];`}
 export const directMovieOrigins: readonly string[] = [
   "${primary}", "${alternate}"
 ];`);

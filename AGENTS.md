@@ -1727,7 +1727,7 @@ pg_dump 的版本**必须不低于服务端**，否则直接拒绝连接。装 P
 ## Meteor TV
 
 - 影院首屏只查 SQLite 索引中的主线与有效集号，播放时按作品及集号读取完整线路。发布前先验证索引迁移，旧 JSON 仅用于回滚。核验电视登录回跳、非首集续播和大目录下的首屏渲染。
-- 大型剧集目录的数据维护在 `src/data/tv-direct-series.json`。影院运行时和 SQLite 导入脚本读取同一份目录，防止大型 TypeScript 字面量在构建时触发 TS2590。
+- 剧集与电影目录分别维护在 `src/data/tv-direct-series.json` 和 `src/data/tv-direct-movies.json`。影院运行时和 SQLite 导入脚本读取同一份目录，防止大型 TypeScript 字面量在构建时触发 TS2590。
 
 ## 联系方式
 

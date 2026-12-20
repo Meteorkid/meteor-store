@@ -202,12 +202,15 @@ function loadCatalogue(root) {
   const indexedCatalogue = existsSync(jsonPath);
   const seriesText = readFileSync(indexedCatalogue ? jsonPath : join(root, 'src/data/tv-direct-series.ts'), 'utf8');
   const seriesData = indexedCatalogue ? JSON.parse(seriesText) : arrayConstant(seriesText, 'directSeriesDefinitions');
-  const movies = new Map(arrayConstant(moviesText, 'directMovies').map(work => [work.id, work]));
+  const moviesJsonPath = join(root, 'src/data/tv-direct-movies.json');
+  const moviesDataText = existsSync(moviesJsonPath) ? readFileSync(moviesJsonPath, 'utf8') : null;
+  const moviesData = moviesDataText ? JSON.parse(moviesDataText) : arrayConstant(moviesText, 'directMovies');
+  const movies = new Map(moviesData.map(work => [work.id, work]));
   const series = new Map(seriesData.map(work => [work.id, {
     ...work, episodes: new Map(work.episodes.map(episode => [episode.number, episode.sourceOrigin])),
   }]));
   const origins = new Set(arrayConstant(moviesText, 'directMovieOrigins'));
-  const catalogueSha256 = digest(moviesText + '\0' + seriesText);
+  const catalogueSha256 = digest(moviesText + '\0' + seriesText + (moviesDataText ? '\0' + moviesDataText : ''));
   const posters = new Map();
   return { root, movies, series, origins, catalogueSha256, posters };
 }
