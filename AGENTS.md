@@ -521,8 +521,7 @@ Footer 和内容列；后台页面**只写自己的正文**，不要再各自套
 外加一个 `FeaturesComparison` 渲染完全虚构的 Basic/Pro/Enterprise——
 两个都和后端的真实模型对不上，已删除，**不要再加回来**。
 
-价格与权益的唯一数据源是 [src/data/pass.ts](file:///Users/meteor/github/meteor-store/src/data/pass.ts)，
-**改价只动这一个文件**：
+[src/data/pass.ts](file:///Users/meteor/github/meteor-store/src/data/pass.ts) 定义 Pass 权益、期限及默认价。运行时改价使用 `/admin/pricing`，按币种、产品和档位写入 `site_settings`，与 `admin_audit_logs` 同事务提交。下表为无覆盖时的默认价。
 
 | 档位 | plan id | 价格 | 有效期 |
 |------|---------|------|--------|
@@ -591,6 +590,7 @@ Footer 和内容列；后台页面**只写自己的正文**，不要再各自套
 
 ### Creem 海外订单
 
+- 修改购买入口时同步验证页面报价、下单、限免和改价前订单重投。不要用任意单品的限免状态决定效率包价格，也不要把历史低价永久加入回调白名单。
 - 英文定价页仅使用逐产品核对的正式 Share 链接。美元标价比对 `order.amount`，实付记 `order.amount_paid`，人民币列留空。退款只能同币种对比 `refund_amount` 和 `transaction.amount_paid`，无法确认时保留授权并告警。
 - 支付和软件授权的隔离数据库需加载 `0066_creem_orders.sql`，不可用线上数据库跑测试。上线核对见 `docs/process/creem-launch.md`。
 
@@ -632,7 +632,7 @@ bucket 完全隔离。服务层在
 - `/admin/product-updates` 使用两步流程：先检查并保存一小时有效的快照，再点击“一键同步”。不启用定时同步，也不恢复已暂停的每日巡检。
 - GitHub 来源、架构及文件名统一登记在 `src/lib/product-updates/registry.ts`。仅处理 XIsland/XNook macOS DMG、Statux 两种 macOS 独立包、DuoCast 双平台、SelectWrite macOS、MacLike Windows Core 和 omnicrawl-core PyPI。预览、源码、项目包不参与。相同版本不同 SHA 一律阻止覆盖。
 - ZIP 在内存校验目录、解压大小和主程序架构。SelectWrite 保留 `SelectionTranslator.app`，只允许 Sparkle 框架登记的相对链接。外链下载同步成私有对象时必须去掉旧 `url`，否则下载 API 仍会重定向到旧包。
-- 产品价格、`gated` 和下载 `id` 仍来自 `products.ts`。版本、SHA、私有对象 key 由 `data/product-updates/catalog.json` 严格白名单覆盖；产品页与下载 API 共用 `catalog.ts` 实时读取，无需重建。不要另加静态下载读取路径。
+- 产品默认价、`gated` 和下载 `id` 来自 `products.ts`，售价叠加 `src/lib/pricing/store.ts` 的动态报价。版本、SHA、私有对象 key 由 `data/product-updates/catalog.json` 严格白名单覆盖；产品页与下载 API 共用 `catalog.ts` 实时读取，无需重建。不要另加静态下载读取路径。
 - 同步由 `scripts/product-update-worker.sh` 取得 OS 文件锁后运行 Node 22 worker，逐项复核发布记录、下载校验、R2 `IfNoneMatch: '*'` 写入及完整回读；确认成功后原子切换目录，失败项保留原下载。不要直接从 API 执行大包上传。
 - 状态目录 700、文件 600，保留最近 20 份历史目录和旧 R2 对象。部署前确认没有 queued/running 任务，并备份该目录；回滚代码时同步评估版本目录。操作见 `docs/process/product-update-console.md`。数据库备份不包含这份运行目录。
 - `PRODUCT_UPDATES_DIR` 仅用于服务器路径配置或隔离测试，不能由请求传入。当前服务排队模型适用于现有单 PM2 fork；扩容前改为跨进程统一队列。

@@ -83,7 +83,7 @@ export default function PricingCard({
   const handleClaim = async () => {
     if (!productId) return;
     if (!user) {
-      router.push(buildLoginHref(`/products/${productId}#pricing`));
+      router.push(buildLoginHref(productId === 'mac-desktop-bundle' ? '/pricing#bundle' : `/products/${productId}#pricing`));
       return;
     }
     setClaiming(true);
@@ -173,9 +173,9 @@ export default function PricingCard({
         {/* Price */}
         <div className="mb-6">
           {price === 0 ? (
-            <div className="flex items-baseline gap-2">
+            <div className="flex flex-wrap items-baseline gap-2">
               {originalPrice ? (
-                <span className="text-lg text-white/30 line-through">¥{originalPrice}</span>
+                <span className="text-lg text-white/65 line-through">¥{originalPrice}</span>
               ) : null}
               <span className="text-3xl font-bold text-emerald-400">{t('free')}</span>
               {originalPrice ? (
@@ -186,9 +186,9 @@ export default function PricingCard({
             </div>
           ) : (
             <>
-              <div className="flex items-baseline gap-2">
+              <div className="flex flex-wrap items-baseline gap-2">
                 {originalPrice ? (
-                  <span className="text-lg text-white/30 line-through">¥{originalPrice}</span>
+                  <span className="text-lg text-white/65 line-through">¥{originalPrice}</span>
                 ) : null}
                 <div className="flex items-baseline gap-1">
                   <span className="text-3xl font-bold text-white">¥{price}</span>

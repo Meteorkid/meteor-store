@@ -18,7 +18,7 @@ vi.mock('@/lib/constants', async original => ({
   ...await original<typeof import('@/lib/constants')>(),
   get SHOW_PRICING() { return offer.showPricing; },
 }));
-vi.mock('@/lib/free-license', () => ({ isSiteFreeLicenseEnabled: async () => offer.free }));
+vi.mock('@/lib/pricing/store', () => ({ storefrontPrices: async () => ({ siteFree: offer.free, freeIds: [], cny: {}, unavailable: [] }) }));
 vi.mock('@/lib/auth', () => ({ getSession: async () => null }));
 vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
 vi.mock('next-intl/server', async () => {

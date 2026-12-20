@@ -3,6 +3,7 @@ import { and, eq } from 'drizzle-orm';
 import { db } from '@/lib/db';
 import { licenseKeys, orders } from '@/lib/db/schema';
 import { findCreemProduct, isFullCreemReversal, parseCreemEvent, verifyCreemSignature, type CreemEvent } from '@/lib/creem';
+import { matchesCreemPrice } from '@/lib/pricing/checkout';
 import { revokeUncoveredOrderDevices } from '@/lib/software-licenses/service';
 import { sendAdminAlert } from '@/lib/email';
 import { fulfillOrder } from '@/lib/order-fulfillment';
@@ -62,7 +63,15 @@ function findCreemOrder(externalOrderId: string) {
 async function processPayment(event: Exclude<CreemEvent, { kind: 'ignored' }>) {
   if (event.kind === 'checkout.completed') {
     const mapping = findCreemProduct(event.creemProductId);
-    if (!mapping || event.currency !== mapping.currency || event.amountMinor !== mapping.amountMinor) {
+    const knownProduct = mapping && event.currency === mapping.currency;
+    const match = knownProduct && await matchesCreemPrice(mapping.productId, event);
+    if (match !== true && knownProduct) {
+      // 原单已落库时，重投必须按原单的产品、币种、实付、邮箱核对。绝不按新价重建旧单。
+      const [saved] = await findCreemOrder(event.externalOrderId);
+      if (saved) return resumeDelivery(saved, mapping.productId, event);
+    }
+    if (match === 'pending') return NextResponse.json({ error: 'price sync pending' }, { status: 503 });
+    if (!mapping || !match) {
       console.error('Creem webhook: product/amount not in whitelist', {
         externalOrderId: event.externalOrderId,
         creemProductId: event.creemProductId,
@@ -100,35 +109,10 @@ async function processPayment(event: Exclude<CreemEvent, { kind: 'ignored' }>) {
       createdAt: now,
     }).onConflictDoNothing({ target: orders.externalOrderId }).returning({ id: orders.id });
 
-    let orderId = inserted[0]?.id;
-    if (!orderId) {
-      const [saved] = await findCreemOrder(event.externalOrderId);
-      if (!saved) return NextResponse.json({ error: 'order unavailable' }, { status: 503 });
-      if (saved.productId !== mapping.productId ||
-          saved.currency !== event.currency || saved.amountMinor !== event.paidAmountMinor || saved.email !== event.email) {
-        void sendAdminAlert('Creem 重放与原订单不一致', { orderId: saved.id });
-        return NextResponse.json({ error: 'order conflict' }, { status: 409 });
-      }
-      if (saved.status !== 'paid' || saved.deliveryStatus === 'emailed') {
-        return NextResponse.json({ received: true, duplicate: true });
-      }
-      orderId = saved.id;
-    }
-
-    // 并发回调由原子认领兜底。发信失败时保留原订单和码，允许 Creem 重新投递。
-    const result = await fulfillOrder(orderId);
-    if (result.status === 'failed') {
-      void sendAdminAlert('Creem 订单交付失败，等待重试', { orderId });
-      return NextResponse.json({ error: 'delivery failed' }, { status: 503 });
-    }
-    if (result.status === 'skipped') {
-      // 另一进程可能在认领后退出。尚未完成的交付不能向 Creem 确认成功。
-      const [current] = await findCreemOrder(event.externalOrderId);
-      if (!current || (current.status === 'paid' && current.deliveryStatus !== 'emailed')) {
-        return NextResponse.json({ error: 'delivery pending' }, { status: 503 });
-      }
-    }
-    return NextResponse.json({ received: true });
+    if (inserted[0]) return deliver(inserted[0].id, event.externalOrderId);
+    const [saved] = await findCreemOrder(event.externalOrderId);
+    if (!saved) return NextResponse.json({ error: 'order unavailable' }, { status: 503 });
+    return resumeDelivery(saved, mapping.productId, event);
   }
 
   // refund.created / dispute.created
@@ -170,4 +154,33 @@ async function processPayment(event: Exclude<CreemEvent, { kind: 'ignored' }>) {
     await revokeUncoveredOrderDevices(tx, order);
   });
   return NextResponse.json({ received: true, refunded: true });
+}
+
+function resumeDelivery(saved: typeof orders.$inferSelect, productId: string, event: Extract<CreemEvent, { kind: 'checkout.completed' }>) {
+  if (saved.productId !== productId || saved.currency !== event.currency ||
+      saved.amountMinor !== event.paidAmountMinor || saved.email !== event.email) {
+    void sendAdminAlert('Creem 重放与原订单不一致', { orderId: saved.id });
+    return NextResponse.json({ error: 'order conflict' }, { status: 409 });
+  }
+  if (saved.status !== 'paid' || saved.deliveryStatus === 'emailed') {
+    return NextResponse.json({ received: true, duplicate: true });
+  }
+  return deliver(saved.id, event.externalOrderId);
+}
+
+async function deliver(orderId: string, externalOrderId: string) {
+  // 并发回调由原子认领兜底。发信失败时保留原订单和码，允许 Creem 重新投递。
+  const result = await fulfillOrder(orderId);
+  if (result.status === 'failed') {
+    void sendAdminAlert('Creem 订单交付失败，等待重试', { orderId });
+    return NextResponse.json({ error: 'delivery failed' }, { status: 503 });
+  }
+  if (result.status === 'skipped') {
+    // 另一进程可能在认领后退出。尚未完成的交付不能向 Creem 确认成功。
+    const [current] = await findCreemOrder(externalOrderId);
+    if (!current || (current.status === 'paid' && current.deliveryStatus !== 'emailed')) {
+      return NextResponse.json({ error: 'delivery pending' }, { status: 503 });
+    }
+  }
+  return NextResponse.json({ received: true });
 }

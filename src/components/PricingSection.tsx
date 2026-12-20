@@ -1,5 +1,6 @@
 'use client';
 
+import { priceKey, type CnyPrices } from '@/lib/pricing/model';
 import { CONTACT_EMAIL } from '@/lib/constants';
 import { useTranslations, useLocale } from 'next-intl';
 import { Link } from '@/i18n/navigation';
@@ -13,6 +14,9 @@ import type { Locale } from '@/i18n/routing';
 interface PricingSectionProps {
   /** Pass 覆盖的主产品线工具数（见 product-tracks.ts 的 productLineIds） */
   productCount: number;
+  prices?: CnyPrices;
+  unavailable?: string[];
+  bundleFree?: boolean;
   freeLicenseOffers?: { id: string; name: string }[];
   /**
    * 星座星图模式：三档作为星座的三颗主星，星轨连线横向贯穿卡片。
@@ -31,7 +35,7 @@ interface PricingSectionProps {
  *
  * 这里**不再**拼接不同产品的档位当成方案卖——那样价格没有梯度、
  * 月价和年价还会并排出现。想单买某个应用的人走产品页，这里只给一个入口。
- * 价格与权益全部来自 src/data/pass.ts，改价只动那一个文件。
+ * 只接收服务端公开报价，不将后台设置和操作人信息发给浏览器。
  *
  * 数量由服务端算好传进来：客户端组件 import products 会把 800 行的
  * 产品目录（含双语描述与 features）整个打进客户端 bundle，只为数个数不划算。
@@ -42,6 +46,9 @@ interface PricingSectionProps {
  */
 export default function PricingSection({
   productCount,
+  prices = {},
+  unavailable = [],
+  bundleFree = false,
   freeLicenseOffers = [],
   cosmic = false,
   showHeader = true,
@@ -49,6 +56,17 @@ export default function PricingSection({
   const t = useTranslations('PricingSection');
   const locale = useLocale() as Locale;
   const pass = usePassStatus();
+  const plans = passPlans.map(plan => ({ ...plan, ...prices[priceKey('CNY', PASS_PRODUCT_ID, plan.id)] }));
+  const bundle = macDesktopBundlePlans.map(plan => ({ ...plan, ...prices[priceKey('CNY', MAC_DESKTOP_BUNDLE_ID, plan.id)] }));
+  const monthly = plans.find(plan => plan.id === 'monthly')!.price;
+  const annual = plans.find(plan => plan.id === 'annual')!.price;
+  const savings = Math.round((1 - annual / (monthly * 12)) * 100);
+  const singlePrice = (id: string) => {
+    if (unavailable.includes(id)) return locale === 'en' ? 'Unavailable' : '暂不可用';
+    if (freeLicenseOffers.some(offer => offer.id === id)) return locale === 'en' ? 'Free' : '免费';
+    const price = prices[priceKey('CNY', id, 'lifetime')];
+    return price ? `¥${price.price}` : '';
+  };
 
   return (
     <section id="pricing" className={showHeader ? 'py-20' : 'pb-20'} aria-labelledby={showHeader ? undefined : 'pricing-heading'}>
@@ -83,7 +101,7 @@ export default function PricingSection({
                 <td>{t('compareClaimCost')}</td>
                 <td>
                   <ul className="flex flex-wrap gap-x-3 gap-y-1">
-                    {passPlans.map(plan => (
+                    {plans.map(plan => (
                       <li key={plan.id}>¥{plan.price} · {t(`activation_${plan.id}`)}</li>
                     ))}
                   </ul>
@@ -115,17 +133,33 @@ export default function PricingSection({
           </table>
         )}
 
-        <div className="relative mx-auto mb-12 max-w-5xl">
+        <div id="bundle" className="relative mx-auto mb-12 max-w-5xl scroll-mt-24">
           <h3 className="mb-3 text-center text-2xl font-bold text-white">{MAC_DESKTOP_BUNDLE_NAME[locale]}</h3>
           <p className="mx-auto mb-6 max-w-2xl text-center text-sm leading-relaxed text-white/65">
             {locale === 'en' ? 'XIsland + XNook activation codes, with SelectWrite included free (Apache-2.0 open source), setup help, updates, and support. Paid main line; lab and open-source products remain free.' : 'XIsland + XNook 激活码，SelectWrite 免费附赠（Apache-2.0 开源），含安装配置、更新与售后。这是付费主线；实验室与开源产品仍免费。'}
           </p>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8">
-            {macDesktopBundlePlans.map(plan => (
-              <PricingCard key={plan.id} name={plan.name[locale]} price={freeLicenseOffers.length ? 0 : plan.price} originalPrice={freeLicenseOffers.length ? plan.price : undefined} period={plan.id === 'annual' ? t('periodAnnual') : undefined} features={plan.features.map(f => f[locale])} isPopular={plan.popular} productId={MAC_DESKTOP_BUNDLE_ID} productName={MAC_DESKTOP_BUNDLE_NAME[locale]} planId={plan.id} claimDoneHref="/account#software-licenses" />
+          {unavailable.includes(MAC_DESKTOP_BUNDLE_ID) ? (
+            <p role="status" className="text-center text-white/70">{locale === 'en' ? 'This offer is temporarily unavailable.' : '此方案暂不可用，请稍后重试。'}</p>
+          ) : <div className={bundleFree ? 'mx-auto max-w-sm' : 'grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8'}>
+            {bundle.filter(plan => !bundleFree || plan.id === 'lifetime').map(plan => (
+              <PricingCard
+                key={plan.id} name={plan.name[locale]} price={bundleFree ? 0 : plan.price}
+                originalPrice={bundleFree ? plan.price : plan.originalPrice}
+                period={plan.id === 'annual' ? t('periodAnnual') : undefined}
+                features={plan.features.map(f => f[locale])} isPopular={plan.popular}
+                productId={MAC_DESKTOP_BUNDLE_ID} productName={MAC_DESKTOP_BUNDLE_NAME[locale]}
+                planId={plan.id} claimDoneHref="/account#software-licenses"
+              />
             ))}
-          </div>
-          <p className="mt-4 text-center text-sm text-white/60">{locale === 'en' ? 'Singles: XIsland ¥12.9 lifetime · XNook ¥9.9 lifetime. All software includes a 7-day trial; enter the activation code directly in the app — no redemption code.' : '单品：XIsland ¥12.9 买断 · XNook ¥9.9 买断。全部软件 7 天试用；激活码直接在软件内激活，不另设兑换码。'}</p>
+          </div>}
+          <p className="mt-4 text-center text-sm text-white/70">
+            {['xisland', 'xnook'].map(id => (
+              <Link key={id} href={`/products/${id}#pricing`} className="mr-4 inline-flex min-h-11 items-center gap-1 underline underline-offset-4">
+                {id === 'xisland' ? 'XIsland' : 'XNook'} {singlePrice(id)}
+              </Link>
+            ))}
+            {locale === 'en' ? '7-day trial. Activate directly in the app.' : '全部软件 7 天试用，激活码直接在软件内使用。'}
+          </p>
         </div>
 
         {/* Pass 三档 —— cosmic 模式下背景铺一片星座星图：
@@ -136,7 +170,7 @@ export default function PricingSection({
           <PassStatusNotice error={pass.error} onRetry={pass.retry} />
 
           <div className={`grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8 lg:grid-cols-3 ${cosmic ? 'md:pl-0' : ''}`}>
-            {passPlans.map((plan, index) => (
+            {plans.map((plan, index) => (
               <div
                 key={plan.id}
                 className="scroll-animate"
@@ -155,7 +189,12 @@ export default function PricingSection({
                         ? t('periodAnnual')
                         : undefined
                   }
-                  features={plan.features.map((feature) => feature[locale])}
+                  features={[
+                    ...plan.features.map(feature => feature[locale]),
+                    ...(plan.id === 'annual' && savings > 0 ? [locale === 'en'
+                      ? `Save about ${savings}% compared with 12 monthly payments`
+                      : `比连续月付 12 个月省约 ${savings}%`] : []),
+                  ]}
                   isPopular={plan.popular}
                   productId={PASS_PRODUCT_ID}
                   productName={PASS_NAME[locale]}
@@ -169,8 +208,8 @@ export default function PricingSection({
         </div>
 
         <p className="mt-6 text-center text-sm text-white/60">
-          {freeLicenseOffers.length
-            ? (locale === 'en' ? 'Site-wide free licensing is on; claimed lifetime codes remain valid after it ends.' : '全站限免开启中；已领取的永久激活码在活动结束后继续有效。')
+          {freeLicenseOffers.length || bundleFree
+            ? (locale === 'en' ? 'Lifetime codes claimed during a free offer remain valid after it ends.' : '限免期间领取的永久激活码在活动结束后继续有效。')
             : (locale === 'en' ? 'Meteor Pass covers the XIsland tool line and future tools on that line; lab and open-source products remain free.' : 'Meteor Pass 覆盖 XIsland 工具线及该线未来工具；实验室与开源产品保持免费。')}
         </p>
 

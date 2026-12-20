@@ -10,7 +10,8 @@ import { assertMatchingOrigin } from '@/lib/csrf';
 import { isSoftwareLicensingEnabled } from '@/lib/software-licenses/config';
 import { PAID_SOFTWARE_PRODUCT_IDS, SOFTWARE_PRODUCT_IDS } from '@/lib/software-licenses/types';
 import { MAC_DESKTOP_BUNDLE_ID } from '@/data/mac-desktop-bundle';
-import { isSiteFreeLicenseEnabled } from '@/lib/free-license';
+import { storefrontPrices } from '@/lib/pricing/store';
+import { isFreeProduct } from '@/lib/pricing/model';
 
 /**
  * 免费入库 —— 把带 ¥0 档位的产品记进当前账号。
@@ -60,11 +61,16 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: '该产品即将上架，暂未开放' }, { status: 400 });
   }
   const isPaid = isBundle || (PAID_SOFTWARE_PRODUCT_IDS as readonly string[]).includes(productId);
-  if (isPaid && !(await isSiteFreeLicenseEnabled())) {
-    return NextResponse.json({ error: '全站限免未开启，该付费软件请购买后使用' }, { status: 403 });
+  if (isPaid) {
+    const prices = await storefrontPrices();
+    if (!prices) return NextResponse.json({ error: '暂时无法核对限免状态' }, { status: 503 });
+    if (!isFreeProduct(productId, prices.siteFree, prices.freeIds)) {
+      return NextResponse.json({ error: '该软件当前不在限免范围内' }, { status: 403 });
+    }
+    if (!isSoftwareLicensingEnabled()) return NextResponse.json({ error: '授权服务暂不可用' }, { status: 503 });
   }
   const freeTier = isPaid
-    ? { id: 'site-free-lifetime', name: { zh: '全站限免永久授权' } }
+    ? { id: 'site-free-lifetime', name: { zh: '限免永久授权' } }
     : product!.pricing.find((tier) => tier.price === 0);
   if (!freeTier) {
     return NextResponse.json({ error: '该产品没有免费档，请购买后使用' }, { status: 400 });
@@ -82,6 +88,7 @@ export async function POST(request: NextRequest) {
         eq(orders.productId, productId),
         eq(orders.userId, session.userId),
         eq(orders.status, 'paid'),
+        isPaid ? eq(orders.billingPeriod, 'lifetime') : undefined,
       ),
     )
     .limit(1);

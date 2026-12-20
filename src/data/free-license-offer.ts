@@ -11,10 +11,10 @@ export const FREE_LICENSE_OFFER = {
 
 export const offerDeadlineLabel: LocalizedText = { zh: '', en: '' };
 export const freeLicenseClaimLabel: LocalizedText = {
-  zh: '全站限免中：免费领取永久激活码',
-  en: 'Site-wide free: claim a lifetime activation code',
+  zh: '限时免费领取永久激活码',
+  en: 'Claim a free lifetime activation code',
 };
-export const freeLicenseBadgeLabel: LocalizedText = { zh: '全站限免', en: 'Site-wide free' };
+export const freeLicenseBadgeLabel: LocalizedText = { zh: '限时免费', en: 'Free offer' };
 export const freeLicenseBannerTitle: LocalizedText = {
   zh: '全站限免开启：免费领取永久激活码，无需付款。',
   en: 'Site-wide free licensing is on: claim a lifetime activation code — no payment needed.',

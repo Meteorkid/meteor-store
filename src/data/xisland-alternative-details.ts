@@ -41,8 +41,8 @@ export const alternativeDetails: AlternativeDetail[] = [
       en: 'Both XIsland and Vibe Island claim 30 AI coding agents, so where is the difference? Licence, pricing, UI languages, approval context and remote management, with a concrete recommendation.',
     },
     verdict: {
-      zh: '代理数量不是差异点——两家都写 30 个。真正的取舍是：它闭源、一次性 $19.99、用户更多更成熟；我们分层许可、目前免费领取、界面支持五种语言，并且提供审批上下文图谱与 SSH 远程管理。',
-      en: 'Agent count is not the differentiator — both claim 30. The real trade-off: it is closed source at a one-time $19.99 with a larger, more established user base; ours uses a layered licence, is currently ¥12.9 for a lifetime licence, ships five UI languages, and adds an approval context graph plus SSH remote management.',
+      zh: '代理数量不是差异点——两家都写 30 个。真正的取舍是：它闭源、一次性 $19.99、用户更多更成熟；我们采用分层许可，提供 7 天试用，界面支持五种语言，并且提供审批上下文图谱与 SSH 远程管理。',
+      en: 'Agent count is not the differentiator — both claim 30. The real trade-off: it is closed source at a one-time $19.99 with a larger, more established user base; ours uses a layered licence, offers a 7-day trial, ships five UI languages, and adds an approval context graph plus SSH remote management.',
     },
     sections: [
       {
@@ -55,8 +55,8 @@ export const alternativeDetails: AlternativeDetail[] = [
       {
         heading: { zh: '许可与价格：一个是买成品，一个是买路线图', en: 'Licence and price: buying a product vs buying a roadmap' },
         body: {
-          zh: 'Vibe Island 是闭源商业软件，一次性 $19.99 绑定 1 台 Mac，含 1 年更新——你买的是当下就能用的成熟版本。XIsland 采用分层许可（非 OSI 开源），7 天试用后需要授权，目前永久买断 ¥12.9。如果你需要能改代码、能二次分发，两家都不合适，去看 Apache-2.0 的 Ping Island 或 GPL-3.0 的 Open Island。',
-          en: 'Vibe Island is closed-source commercial software: a one-time $19.99 per Mac with one year of updates — you are buying a mature build that works today. XIsland uses a layered licence (not OSI-approved), requires a licence after a 7-day trial, and is currently ¥12.9 for a lifetime licence. If you need to modify or redistribute the code, neither fits: look at Apache-2.0 Ping Island or GPL-3.0 Open Island.',
+          zh: 'Vibe Island 是闭源商业软件，一次性 $19.99 绑定 1 台 Mac，含 1 年更新——你买的是当下就能用的成熟版本。XIsland 采用分层许可（非 OSI 开源），7 天试用后需要授权，永久买断价以产品页为准。如果你需要能改代码、能二次分发，两家都不合适，去看 Apache-2.0 的 Ping Island 或 GPL-3.0 的 Open Island。',
+          en: 'Vibe Island is closed-source commercial software: a one-time $19.99 per Mac with one year of updates — you are buying a mature build that works today. XIsland uses a layered licence (not OSI-approved), requires a licence after a 7-day trial, and lists the current lifetime price on the product page. If you need to modify or redistribute the code, neither fits: look at Apache-2.0 Ping Island or GPL-3.0 Open Island.',
         },
       },
       {

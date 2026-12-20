@@ -184,6 +184,7 @@ export default function PaymentModal({
           planName,
           paymentMethod,
           email: purchaseEmail,
+          expectedAmountMinor: isAnnual ? Math.round(basePrice * ANNUAL_DISCOUNT * 12 * 100) : Math.round(price * 100),
           isMobile,
           isAnnual,
         }),
@@ -193,7 +194,7 @@ export default function PaymentModal({
       if (epoch !== requestEpoch.current.value || controller.signal.aborted) return;
 
       if (!data.success) {
-        setError(t('paymentFailed', { error: data.error }));
+        setError(data.code === 'PRICE_CHANGED' ? t('priceChanged') : t('paymentFailed', { error: data.error }));
         setLoading(false);
         return;
       }
@@ -284,7 +285,7 @@ export default function PaymentModal({
                   <span className="text-gray-400">{t('perMonthTimes12')}</span>
                 </div>
                 <div className="mt-1 text-lg font-semibold text-green-400">
-                  = ¥{Math.floor(basePrice * ANNUAL_DISCOUNT * 12)}{t('perYear')}
+                  = ¥{Math.round(basePrice * ANNUAL_DISCOUNT * 12 * 100) / 100}{t('perYear')}
                 </div>
               </div>
             ) : (

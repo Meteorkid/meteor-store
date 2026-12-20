@@ -3,6 +3,7 @@
 import { useTranslations, useLocale } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import AdvancedProductCard from './AdvancedProductCard';
+import { priceProduct, type CnyPrices } from '@/lib/pricing/model';
 import { localizeProducts } from '@/data/products';
 import { labProductIds } from '@/data/product-tracks';
 import type { Locale } from '@/i18n/routing';
@@ -19,16 +20,20 @@ const FUN_PRODUCT_IDS = ['skeleton-anatomy', 'chakra-visualizer', 'webgl-fluid-s
 
 export default function ProductShowcase({
   freeLicenseIds,
+  prices = {},
+  unavailable = [],
   releaseDates = {},
 }: {
   freeLicenseIds: string[];
+  prices?: CnyPrices | null;
+  unavailable?: string[];
   /** 产品 id -> 最新版本发布日期，服务端从 release 快照算好传入 */
   releaseDates?: Record<string, string>;
 }) {
   const t = useTranslations('ProductShowcase');
   const locale = useLocale() as Locale;
 
-  const all = localizeProducts(locale);
+  const all = localizeProducts(locale).map(product => priceProduct(product, prices ?? {}));
   const byId = new Map(all.map((product) => [product.id, product]));
   const pick = (ids: readonly string[]) =>
     ids.flatMap((id) => {
@@ -54,6 +59,7 @@ export default function ProductShowcase({
             <AdvancedProductCard
               key={product.id}
               product={product}
+              pricesAvailable={prices != null && !unavailable.includes(product.id)}
               freeLifetimeClaim={freeLicenseIds.includes(product.id)}
               releaseDate={releaseDates[product.id]}
             />
@@ -68,6 +74,7 @@ export default function ProductShowcase({
             <AdvancedProductCard
               key={product.id}
               product={product}
+              pricesAvailable={prices != null && !unavailable.includes(product.id)}
               releaseDate={releaseDates[product.id]}
             />
           ))}

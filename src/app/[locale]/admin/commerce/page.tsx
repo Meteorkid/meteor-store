@@ -8,6 +8,7 @@ import { getAdminPageSession } from '@/lib/admin-session';
 import SoftwareLicensePanel from '@/components/SoftwareLicensePanel';
 import { isSoftwareLicensingEnabled } from '@/lib/software-licenses/config';
 import FreeLicenseToggle from '@/components/FreeLicenseToggle';
+import { Link } from '@/i18n/navigation';
 import { getSiteFreeLicenseState } from '@/lib/free-license';
 
 export const dynamic = 'force-dynamic';
@@ -33,7 +34,12 @@ export default async function AdminCommercePage({ params }: { params: Promise<{ 
   return (
     <>
       <header className="mb-8">
-        <h1 className="t-title-2">{t('title')}</h1>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h1 className="t-title-2">{t('title')}</h1>
+          <Link href="/admin/pricing" className="inline-flex min-h-11 items-center text-sm font-semibold text-[color:var(--site-accent)]">
+            {locale === 'en' ? 'Manage prices' : '价格管理'} →
+          </Link>
+        </div>
         <p className="mt-2 text-sm text-white/55">{t('description')}</p>
       </header>
       <div className="mt-8">

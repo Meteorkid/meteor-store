@@ -1,7 +1,8 @@
 import { products, type Product } from '@/data/products';
 import { FREE_LICENSE_OFFER } from '@/data/free-license-offer';
 import type { Locale } from '@/i18n/routing';
-import { isSiteFreeLicenseEnabled } from '@/lib/free-license';
+import { isFreeProduct } from '@/lib/pricing/model';
+import { MAC_DESKTOP_BUNDLE_ID } from '@/data/mac-desktop-bundle';
 import { isSoftwareLicensingEnabled } from './config';
 
 type OfferProduct = Pick<Product, 'id' | 'status'>;
@@ -12,8 +13,11 @@ export function hasLimitedFreeLicense(product: OfferProduct, siteFreeEnabled = f
     && FREE_LICENSE_OFFER.productIds.some(id => id === product.id);
 }
 
-export async function currentFreeLicenseOffers(locale: Locale) {
-  const enabled = await isSiteFreeLicenseEnabled();
-  return products.filter(product => hasLimitedFreeLicense(product, enabled))
-    .map(product => ({ id: product.id, name: product.name[locale] }));
+export function currentFreeLicenseOffers(locale: Locale, prices: { siteFree: boolean; freeIds: string[] } | null) {
+  const free = (id: string) => !!prices && isFreeProduct(id, prices.siteFree, prices.freeIds);
+  return {
+    freeLicenseOffers: products.filter(product => hasLimitedFreeLicense(product, free(product.id)))
+      .map(product => ({ id: product.id, name: product.name[locale] })),
+    bundleFree: isSoftwareLicensingEnabled() && free(MAC_DESKTOP_BUNDLE_ID),
+  };
 }

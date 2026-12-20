@@ -1249,6 +1249,7 @@
     "comments": "评论管理",
     "reports": "举报管理",
     "feedback": "反馈管理",
+    "pricing": "价格管理",
     "commerce": "订单与授权",
     "announcements": "公告管理",
     "inviteCodes": "邀请码",
@@ -1770,6 +1771,7 @@
     "wishRecorded": "愿望已记录：祝你和店主都心想事成 ☄"
   },
   "PaymentModal": {
+    "priceChanged": "价格已更新，请刷新页面后确认新价格。",
     "dialogAriaLabel": "支付",
     "closeAriaLabel": "关闭",
     "selectPaymentMethod": "选择支付方式",

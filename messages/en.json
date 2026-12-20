@@ -1249,6 +1249,7 @@
     "comments": "Comments",
     "reports": "Reports",
     "feedback": "Feedback",
+    "pricing": "Manage prices",
     "commerce": "Orders & Licenses",
     "announcements": "Announcements",
     "inviteCodes": "Invite Codes",
@@ -1770,6 +1771,7 @@
     "wishRecorded": "Wish recorded: may you and the owner both get what you wish for ☄"
   },
   "PaymentModal": {
+    "priceChanged": "The price changed. Refresh this page to review the new price before paying.",
     "dialogAriaLabel": "Payment",
     "closeAriaLabel": "Close",
     "selectPaymentMethod": "Select Payment Method",
