@@ -779,8 +779,8 @@
   },
   "PricingPage": {
     "eyebrow": "Pricing",
-    "title": "Meteor Pass · the XIsland line pass",
-    "description": "All {count} current tools can be had for free right now. Meteor Pass buys future tools on this line, included automatically, plus one license covering the whole line. Choose a month, a year, or lifetime access."
+    "title": "Choose your license",
+    "description": "Compare lifetime licenses in USD or scroll down for plans in CNY. Lab and open-source tools remain free."
   },
   "StoryPage": {
     "title": "A Letter from the Store Owner",

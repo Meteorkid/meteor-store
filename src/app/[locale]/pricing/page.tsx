@@ -5,6 +5,7 @@ import { getTranslations } from 'next-intl/server';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PricingSection from '@/components/PricingSection';
+import CreemPricing from '@/components/CreemPricing';
 import { SectionMasthead } from '@/components/section/SectionPage';
 import { productLineIds } from '@/data/product-tracks';
 import { SHOW_PRICING } from '@/lib/constants';
@@ -29,10 +30,8 @@ export async function generateMetadata({
 /**
  * Meteor Pass 的独立定价页。
  *
- * 定价入口统一指向这里，不再整页跳回首页再锚点下滑。展示内容直接复用首页的
- * PricingSection（全站唯一定价区块），价格与权益仍只由 src/data/pass.ts 决定，
- * 不新增第二套定价数据。关闭定价（SHOW_PRICING=false）时整页 404，与首页
- * 不渲染定价区块的行为保持一致。
+ * 人民币方案复用首页的 PricingSection。英文页另有 Creem 美元单次付款区，
+ * 价格与回调共用白名单。关闭定价时整页 404。
  */
 export const dynamic = 'force-dynamic';
 
@@ -46,6 +45,7 @@ export default async function PricingPage({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'PricingPage' });
 
+  const freeLicenseOffers = await currentFreeLicenseOffers(locale === 'en' ? 'en' : 'zh');
   return (
     <div className="min-h-screen bg-black text-white">
       <Header />
@@ -57,9 +57,15 @@ export default async function PricingPage({
         />
 
         <div className="mx-auto w-full max-w-7xl px-4 py-8 md:py-10">
+          {locale === 'en' && (
+            <>
+              <CreemPricing freeLicensing={freeLicenseOffers.length > 0} />
+              <h2 className="t-title-2 mb-6 border-t border-white/10 pt-9 text-center">Plans in CNY</h2>
+            </>
+          )}
           <PricingSection
             productCount={productLineIds.length}
-            freeLicenseOffers={await currentFreeLicenseOffers(locale === 'en' ? 'en' : 'zh')}
+            freeLicenseOffers={freeLicenseOffers}
             cosmic
             showHeader={false}
           />

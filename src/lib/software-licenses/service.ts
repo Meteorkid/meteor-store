@@ -72,6 +72,23 @@ function coverageForRows(rows: CodeRow[], productId: SoftwareProductId) {
   })));
 }
 
+/** 设备按账号和产品共享。只撤销本单覆盖且退款后不再有其他有效授权的设备。 */
+export async function revokeUncoveredOrderDevices(tx: QueryDb, order: Pick<typeof orders.$inferSelect, 'email' | 'productId'>) {
+  const email = canonicalEmail(order.email);
+  for (const productId of coveredProducts(order.productId).sort()) {
+    await lock(tx, `software-owner:${email}:${productId}`);
+    const coverage = coverageForRows(await rowsForOwner(tx, email, productId), productId);
+    if (coverage && (!coverage.expiresAt || Date.parse(coverage.expiresAt) > Date.now())) continue;
+    await tx.update(softwareLicenseDevices)
+      .set({ status: 'revoked', revokedAt: nowISO() })
+      .where(and(
+        eq(softwareLicenseDevices.productId, productId),
+        eq(softwareLicenseDevices.email, email),
+        eq(softwareLicenseDevices.status, 'active'),
+      ));
+  }
+}
+
 function codeViews(rows: CodeRow[], now = new Date()): SoftwareLicenseCodeView[] {
   return rows.map((row) => {
     const { code } = row;

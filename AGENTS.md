@@ -589,6 +589,11 @@ Footer 和内容列；后台页面**只写自己的正文**，不要再各自套
 
 学生身份验证只绑定账号，不自动发放全部付费授权。每个产品首屏保留本地化的 `/student` 和 `CONTACT_EMAIL` 入口，实际收费时才在购买区再次提醒。
 
+### Creem 海外订单
+
+- 英文定价页仅使用逐产品核对的正式 Share 链接。美元标价比对 `order.amount`，实付记 `order.amount_paid`，人民币列留空。退款只能同币种对比 `refund_amount` 和 `transaction.amount_paid`，无法确认时保留授权并告警。
+- 支付和软件授权的隔离数据库需加载 `0066_creem_orders.sql`，不可用线上数据库跑测试。上线核对见 `docs/process/creem-launch.md`。
+
 ### 安装包分发（Cloudflare R2 + 预签名 URL）
 
 安装包放在**独立的私有 bucket**（`R2_RELEASE_BUCKET`），与头像/博客图片的公开

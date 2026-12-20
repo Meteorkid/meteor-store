@@ -15,95 +15,151 @@ export interface CreemProductMapping {
   amountMinor: number;
 }
 
-export const CREEM_PRODUCTS: readonly CreemProductMapping[] = [
+export const CREEM_PRODUCTS = [
   { creemProductId: 'prod_77EzXudqd58Jt7kPnURIAZ', productId: 'xnook', planName: 'Lifetime', currency: 'USD', amountMinor: 499 },
   { creemProductId: 'prod_4dxMFOdEesfuv45Lb4Rczu', productId: 'xisland', planName: 'Lifetime', currency: 'USD', amountMinor: 599 },
   { creemProductId: 'prod_1BKh1AqkaoTrbUZOmPX0RP', productId: MAC_DESKTOP_BUNDLE_ID, planName: 'Lifetime', currency: 'USD', amountMinor: 799 },
   { creemProductId: 'prod_2a96xb88Kb3VqtnkrhAJar', productId: PASS_PRODUCT_ID, planName: 'Lifetime', currency: 'USD', amountMinor: 999 },
-] as const;
+] as const satisfies readonly CreemProductMapping[];
 
 export function findCreemProduct(creemProductId: unknown): CreemProductMapping | undefined {
   if (typeof creemProductId !== 'string') return undefined;
   return CREEM_PRODUCTS.find((item) => item.creemProductId === creemProductId);
 }
 
-/** HMAC-SHA256 原始请求体验签，常量时间比较（官方文档：creem-signature 头）。 */
-export function verifyCreemSignature(rawBody: string, signature: string | null, secret: string | undefined): boolean {
-  if (!secret || !signature) return false;
-  const expected = createHmac('sha256', secret).update(rawBody).digest('hex');
-  const received = signature.trim().toLowerCase();
-  if (received.length !== expected.length) return false;
-  return timingSafeEqual(Buffer.from(received), Buffer.from(expected));
+/** 用原始请求体验签，只接受完整的十六进制摘要。 */
+export function verifyCreemSignature(rawBody: string | Uint8Array, signature: string | null, secret: string | undefined): boolean {
+  const hex = signature?.trim();
+  if (!secret?.trim() || !hex || !/^[0-9a-f]{64}$/i.test(hex)) return false;
+  const expected = createHmac('sha256', secret).update(rawBody).digest();
+  return timingSafeEqual(Buffer.from(hex, 'hex'), expected);
 }
 
 type JsonRecord = Record<string, unknown>;
 const record = (value: unknown): JsonRecord => (
   value && typeof value === 'object' && !Array.isArray(value) ? value as JsonRecord : {}
 );
-const str = (value: unknown): string | undefined => (
-  typeof value === 'string' && value.trim() ? value.trim() : undefined
+const str = (value: unknown) => typeof value === 'string' && value.trim() ? value.trim() : undefined;
+// 与 orders.amount_minor 的 PostgreSQL integer 范围一致。
+const money = (value: unknown) => (
+  typeof value === 'number' && Number.isSafeInteger(value) && value > 0 && value <= 2_147_483_647
+    ? value : undefined
 );
-const num = (value: unknown): number | undefined => (
-  typeof value === 'number' && Number.isFinite(value) ? value : undefined
-);
+const currency = (value: unknown) => {
+  const code = str(value)?.toUpperCase();
+  return code && /^[A-Z]{3}$/.test(code) ? code : undefined;
+};
 
-export type CreemEvent =
-  | {
-      kind: 'checkout.completed';
-      externalOrderId: string;
-      creemProductId: string;
-      email: string;
-      currency: string;
-      amountMinor: number;
-    }
-  | {
-      kind: 'refund.created' | 'dispute.created';
-      externalOrderId: string;
-      /** 退款金额（最小单位）与币种；缺失时按全额处理需人工核对，见路由。 */
-      refundAmountMinor?: number;
-      refundCurrency?: string;
-      /** 订单实付（同币种口径时可比）；缺失则无法判定全额/部分。 */
-      paidAmountMinor?: number;
-    }
-  | { kind: 'ignored'; eventType: string };
+// 同一引用可能是 ID 或展开对象，冲突时不能任取其中一个。
+function reference(...values: unknown[]): string | undefined {
+  const ids = values.filter(v => v != null).map(v => str(v) ?? str(record(v).id));
+  const first = ids[0];
+  return first && /^[a-zA-Z0-9_-]{1,128}$/.test(first) && ids.every(id => id === first) ? first : undefined;
+}
 
-/**
- * 防御式解析 Creem 事件体。官方文档样本字段：顶层 eventType + object；
- * checkout 对象含 order/product/customer 子对象，金额在 order.amount（最小单位）、
- * 币种 order.currency。沙盒联调时须以真实样本复核本解析（见方案验证清单）。
- */
+type Checkout = {
+  kind: 'checkout.completed';
+  externalOrderId: string;
+  creemProductId: string;
+  email: string;
+  currency: string;
+  amountMinor: number;
+  paidAmountMinor: number;
+};
+
+type Reversal = {
+  kind: 'refund.created' | 'dispute.created';
+  externalOrderId: string;
+  productId?: string;
+  refundAmountMinor?: number;
+  refundCurrency?: string;
+  paidAmountMinor?: number;
+  orderCurrency?: string;
+  orderPaidMinor?: number;
+  confirmedFull: boolean;
+};
+
+export type CreemEvent = Checkout | Reversal | { kind: 'ignored'; eventType: string };
+
+function parseCheckout(checkout: JsonRecord, order: JsonRecord): Checkout | null {
+  const product = record(checkout.product);
+  const customer = record(checkout.customer);
+  const externalOrderId = reference(checkout.order, checkout.order_id);
+  const creemProductId = reference(checkout.product, checkout.product_id, order.product, order.product_id);
+  const email = str(customer.email ?? checkout.customer_email ?? order.customer_email)?.toLowerCase();
+  const code = currency(order.currency);
+  if (!externalOrderId || !creemProductId || !email || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !code) return null;
+  if (checkout.status !== 'completed' || order.status !== 'paid' || checkout.subscription != null ||
+      (checkout.units != null && checkout.units !== 1) || order.type === 'recurring' ||
+      (checkout.customer != null && order.customer != null && !reference(checkout.customer, order.customer)) ||
+      (product.billing_type != null && product.billing_type !== 'onetime') ||
+      (product.currency != null && currency(product.currency) !== code)) return null;
+
+  // 仅销售固定标价的单件买断。订单金额以产品币种记账，不能把本地扣款的 fx_* 当成美元。
+  const amount = money(order.amount);
+  const paid = money(order.amount_paid);
+  const tax = order.tax_amount == null || order.tax_amount === 0 ? 0 : money(order.tax_amount);
+  if (!amount || !paid || tax === undefined || (order.discount_amount ?? 0) !== 0 ||
+      (product.price != null && amount !== money(product.price)) ||
+      (order.amount_due != null && paid !== money(order.amount_due))) return null;
+  const inclusive = paid === amount && tax <= paid;
+  const exclusive = paid === amount + tax;
+  if ((!inclusive && !exclusive) || (product.tax_mode === 'exclusive' && !exclusive)
+      || (product.tax_mode === 'inclusive' && !inclusive)) return null;
+
+  return { kind: 'checkout.completed', externalOrderId, creemProductId, email, currency: code, amountMinor: amount, paidAmountMinor: paid };
+}
+
+function parseReversal(kind: Reversal['kind'], object: JsonRecord, order: JsonRecord, transaction: JsonRecord): Reversal | null {
+  const externalOrderId = reference(object.order, object.order_id, transaction.order, transaction.order_id);
+  if (!externalOrderId) return null;
+  if (order.transaction != null && transaction.id != null && !reference(order.transaction, transaction.id)) return null;
+  const refund = kind === 'refund.created';
+  const refundAmountMinor = money(refund ? object.refund_amount : object.amount);
+  const refundCurrency = currency(refund ? object.refund_currency : object.currency);
+  // Creem 的退款和 transaction 使用扣款币种。order.amount_paid 仅用于与站内订单核对。
+  const paidAmountMinor = money(transaction.amount_paid);
+  const orderCurrency = currency(order.currency);
+  const orderPaidMinor = money(order.amount_paid);
+  const productRefs = [order.product, order.product_id, record(object.checkout).product];
+  const productId = reference(...productRefs);
+  const succeeded = refund
+    ? object.status === 'succeeded' && (transaction.status == null || transaction.status === 'refunded')
+    : transaction.status === 'chargeback';
+  const confirmedFull = succeeded && !!refundCurrency && refundCurrency === currency(transaction.currency)
+    && !!paidAmountMinor && refundAmountMinor === paidAmountMinor
+    && (transaction.refunded_amount == null || money(transaction.refunded_amount) === paidAmountMinor)
+    && (order.amount_paid == null || !!orderPaidMinor)
+    && (order.currency == null || !!orderCurrency)
+    && (order.fx_currency == null || currency(order.fx_currency) === refundCurrency)
+    && (order.fx_amount_paid == null || money(order.fx_amount_paid) === paidAmountMinor)
+    && (productId != null || productRefs.every(value => value == null));
+
+  return { kind, externalOrderId, productId, refundAmountMinor, refundCurrency, paidAmountMinor, orderCurrency, orderPaidMinor, confirmedFull };
+}
+
+/** 与 https://docs.creem.io/code/webhooks 对照。禁止用标价代替实付，或用订单币种推测退款币种。 */
 export function parseCreemEvent(payload: unknown): CreemEvent | null {
   const root = record(payload);
   const eventType = str(root.eventType) ?? str(root.event_type) ?? str(root.type);
   if (!eventType) return null;
   const object = record(root.object ?? root.data ?? root);
+  const order = record(object.order);
+  const transaction = record(object.transaction);
+  if ([root, object, order, transaction, record(object.product)].some(item =>
+    item.mode != null && item.mode !== 'prod' && item.mode !== 'live' && item.mode !== 'production')) return null;
 
-  if (eventType === 'checkout.completed') {
-    const order = record(object.order);
-    const product = record(object.product);
-    const customer = record(object.customer);
-    const externalOrderId = str(order.id) ?? str(object.order_id);
-    const creemProductId = str(product.id) ?? str(object.product_id) ?? str(order.product_id);
-    const email = str(customer.email) ?? str(object.customer_email) ?? str(order.customer_email);
-    const currency = (str(order.currency) ?? str(object.currency))?.toUpperCase();
-    const amountMinor = num(order.amount) ?? num(object.amount);
-    if (!externalOrderId || !creemProductId || !email || !currency || amountMinor === undefined) return null;
-    return { kind: 'checkout.completed', externalOrderId, creemProductId, email: email.toLowerCase(), currency, amountMinor };
-  }
-
-  if (eventType === 'refund.created' || eventType === 'dispute.created') {
-    const order = record(object.order);
-    const transaction = record(object.transaction);
-    const externalOrderId = str(order.id) ?? str(object.order_id) ?? str(transaction.order_id);
-    if (!externalOrderId) return null;
-    return {
-      kind: eventType,
-      externalOrderId,
-      refundAmountMinor: num(object.refund_amount) ?? num(object.amount),
-      refundCurrency: (str(object.refund_currency) ?? str(object.currency))?.toUpperCase(),
-      paidAmountMinor: num(transaction.amount_paid) ?? num(order.amount_paid),
-    };
-  }
-
+  if (eventType === 'checkout.completed') return parseCheckout(object, order);
+  if (eventType === 'refund.created' || eventType === 'dispute.created') return parseReversal(eventType, object, order, transaction);
   return { kind: 'ignored', eventType };
+}
+
+export function isFullCreemReversal(event: Reversal, order: { productId: string; currency: string | null; amountMinor: number | null }) {
+  if (!event.confirmedFull || !order.amountMinor || order.currency !== 'USD') return false;
+  if (event.productId && findCreemProduct(event.productId)?.productId !== order.productId) return false;
+  if (event.orderCurrency && event.orderCurrency !== order.currency) return false;
+  if (event.orderPaidMinor != null && event.orderPaidMinor !== order.amountMinor) return false;
+  return event.refundCurrency === order.currency
+    ? event.paidAmountMinor === order.amountMinor
+    : event.orderCurrency === order.currency && event.orderPaidMinor === order.amountMinor;
 }
