@@ -309,7 +309,27 @@ function yearlessIdentity(row) {
   return { group: norm(source) + '\0' + id, title, episode: Number(number) };
 }
 
-async function yearlessMatches(options, snapshot, catalogue, db, readExisting) {
+function intakeEligibility(db) {
+  if (!db) return () => true;
+  db.exec("PRAGMA busy_timeout = 8000");
+  const current = db.prepare(`
+    SELECT l.work_url, w.title, w.kind, l.episode_number, l.episode_label, l.media_url
+    FROM lines l JOIN works w ON w.site = l.site AND w.url = l.work_url
+    JOIN media m ON m.url = l.media_url
+    WHERE l.rowid = ? AND l.site = ? AND l.entry_kind = 'main' AND m.state <> 'withdrawn'
+  `);
+  return row => {
+    if (!Number.isSafeInteger(row.intakeRowid) || row.intakeRowid < 1 ||
+        !/^[a-f0-9]{64}$/u.test(row.intakeFingerprint ?? '') || typeof row.source !== 'string') return false;
+    const live = current.get(row.intakeRowid, row.source);
+    if (!live) return false;
+    const episode = live.kind === 'movie' ? 0 : live.episode_number;
+    return live.title === row.title && live.kind === row.kind && episode === row.episode &&
+      live.episode_label === row.episode_label && live.media_url === row.url && sha(live.work_url) === row.sourceWorkId;
+  };
+}
+
+async function yearlessMatches(options, snapshot, catalogue, db, readExisting, eligible) {
   const matches = new Map();
   if (!options['use-yearless-anchors'] || !db) return matches;
   const byTitle = new Map();
@@ -334,7 +354,7 @@ async function yearlessMatches(options, snapshot, catalogue, db, readExisting) {
     const versions = identity && byTitle.get(identity.title);
     if (!versions) continue;
     const href = normalizedUrl(row.url, catalogue.origins)?.href;
-    if (!href) continue;
+    if (!href || !eligible(row)) continue;
     for (const version of versions) {
       const ep = version.episodes.get(identity.episode);
       if (!ep) continue;
@@ -385,12 +405,23 @@ async function plan(options) {
   const candidates=new Map(), assetsById=new Map(),seenUrls=new Map(),conflicts=new Set(),seenEpisodes=new Map();
   const caps = new Map(), feedAnchors = new Map();
   const counters={scanned:0,malformed_row:0,missing_year_or_title:0,unmatched:0,ambiguous:0,
-    yearless_without_anchor:0,yearless_matched:0,capture_failed:0,
+    yearless_without_anchor:0,yearless_matched:0,capture_failed:0,intake_changed:0,
     incomplete_edition:0,missing_gap_anchors:0,no_public_artwork:0,invalid_episode:0,unsupported_origin:0,
     already_enrolled:0,invalid_enrolled_primary:0,primary_candidate_absent:0,
     same_key_duplicate:0,cross_key_reuse:0,batch_limited:0};
   const context={blockedHosts:new Set(),lastFetch:new Map(),fetches:0};
+  const intake = options['intake-source'] ? new DatabaseSync(options['intake-source'], {readOnly:true}) : null;
   try{
+    const intakeRejected = new Map();
+    const checkIntake = intakeEligibility(intake);
+    const eligible = row => {
+      if (checkIntake(row)) return true;
+      if (Number.isSafeInteger(row.intakeRowid) && row.intakeRowid > 0 &&
+          /^[a-f0-9]{64}$/u.test(row.intakeFingerprint ?? '')) {
+        intakeRejected.set(row.intakeRowid + ':' + row.intakeFingerprint, [row.intakeRowid, row.intakeFingerprint]);
+      }
+      return false;
+    };
     const get = db?.prepare('SELECT payload, primary_url FROM line_sets WHERE key = ?');
     const enrolled = new Map();
     const readExisting = key => {
@@ -409,7 +440,7 @@ async function plan(options) {
     const anchorRevision = useAnchors ? anchorInputs(options.ledger, b, options.index, baseRevision) : null;
     const alreadyAtEnd = useAnchors && state?.offset === b.size && state.yearlessInputs === anchorRevision
       && !(state.coverRetryAfter && Date.now() >= state.coverRetryAfter);
-    const yearless = useAnchors && !alreadyAtEnd ? await yearlessMatches(options, b, catalogue, db, readExisting) : new Map();
+    const yearless = useAnchors && !alreadyAtEnd ? await yearlessMatches(options, b, catalogue, db, readExisting, eligible) : new Map();
     const proof = alreadyAtEnd ? state.yearlessProof : useAnchors
       ? fingerprint([...yearless].map(([group, value]) => [group, value.item.definition.id]).sort()) : null;
     // 新锚点可以让上一轮暂缓的记录具备发布条件，更新证据后从头回放并复用线上去重。
@@ -427,6 +458,7 @@ async function plan(options) {
       try{row=JSON.parse(raw);}catch{counters.malformed_row++;continue;}
       if(!row||typeof row!=='object'||Array.isArray(row)){counters.malformed_row++;continue;}
       if (!usableCapture(row, options)) { counters.capture_failed++; continue; }
+      if (!eligible(row)) { counters.intake_changed++; continue; }
       const key=keyForTitle(row.title,stringYear(row.year));
       let item, anchored;
       if (key) {
@@ -516,6 +548,7 @@ async function plan(options) {
       candidates.set(token, {
         item, known, poster, episode:n, key:lineKey, canonical:url.href, origin:url.origin,
         declaredOrigin, enrolled:old.present, inferredGap, feed, source, url:row.url,
+        intakeRowid:row.intakeRowid, intakeFingerprint:row.intakeFingerprint,
         priority:item.kind==='series'&&!item.seed&&!old.present?0:item.kind==='series'?1:2,
       });
       if(candidates.size>=options.maxLines){counters.batch_limited++;break;}
@@ -573,7 +606,8 @@ async function plan(options) {
         const entry=definitions.get(d.id).definition;
         if(item.kind==='series'&&!entry.episodes.some(e=>e.number===episode))entry.episodes.push({number:episode,sourceOrigin:origin});
       }
-      input.push({kind:item.kind,key,workId:d.id,title:d.title.zh,year:d.year,poster,episode,url,source});
+      const intakeProof = intake ? {intakeRowid:line.intakeRowid, intakeFingerprint:line.intakeFingerprint} : {};
+      input.push({kind:item.kind,key,workId:d.id,title:d.title.zh,year:d.year,poster,episode,url,source,...intakeProof});
     }
     const usedAssets = new Set();
     for (const {definition} of definitions.values()) {
@@ -600,9 +634,12 @@ async function plan(options) {
       updateCount:input.length,scannedToSnapshotEnd:checkpoint>=b.size,posterRequests:context.fetches,
       inputSha256:sha(manifest),previousCheckpointSha256:fingerprint(state),checkpoint:consumed,counters,
     };
+    if (intakeRejected.size) {
+      writeFileSync(join(options.out, 'intake-rejected.json'), JSON.stringify([...intakeRejected.values()]), {mode:0o600});
+    }
     writeFileSync(join(options.out,'summary.json'),JSON.stringify(summary,null,2)+'\n',{mode:0o600});
     return summary;
-  } finally { db?.close(); }
+  } finally { intake?.close(); db?.close(); }
 }
 
 function advance(options) {
@@ -638,7 +675,7 @@ function parseCli(argv){
   const {values}=parseArgs({args:argv.slice(1),options:{
     out:{type:'string'},checkpoint:{type:'string'},catalog:{type:'string'},ledger:{type:'string'},index:{type:'string'},
     seed:{type:'string',multiple:true},'art-cache':{type:'string'},receipt:{type:'string'},
-    'use-yearless-anchors':{type:'boolean'},
+    'use-yearless-anchors':{type:'boolean'},'intake-source':{type:'string'},
     'require-captured-url':{type:'boolean'},
     'scan-bytes':{type:'string'},'max-lines':{type:'string'},'max-cover-fetches':{type:'string'},
   }});
