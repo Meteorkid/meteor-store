@@ -52,6 +52,8 @@ test('migrates the legacy payload exactly and batch resume adds all distinct eli
     rmSync(root, { recursive: true, force: true });
   });
   const get = db.prepare('SELECT * FROM line_sets WHERE key = ?');
+  const revision = db.prepare('SELECT revision FROM catalog_revision');
+  assert.equal(revision.get().revision, 2);
   assert.deepEqual(JSON.parse(get.get(firstKey).payload), legacy[firstKey]);
   assert.equal(JSON.parse(get.get('movie').payload), legacy.movie);
   assert.equal(get.get(hiddenKey).primary_url, null);
@@ -77,6 +79,7 @@ test('migrates the legacy payload exactly and batch resume adds all distinct eli
   assert.equal(imported.addedLines, 4);
   assert.equal(imported.readbackKeys, 2);
   assert.equal(imported.firstKeys, 1);
+  assert.equal(revision.get().revision, 3);
   assert.deepEqual(cli('import', ...args), imported);
   assert.equal(statSync(receipt).mode & 0o777, 0o600);
   assert.equal(readFileSync(receipt, 'utf8').includes('m3u8'), false);

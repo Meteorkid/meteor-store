@@ -16,15 +16,15 @@ export function openDirectSourceStore(file: string, identity = file): OpenStore 
     db.exec('PRAGMA busy_timeout=250; PRAGMA cache_size=-4096;');
     const schemaVersion = db.prepare('PRAGMA user_version').get()?.user_version;
     if (schemaVersion !== 1) throw new Error('Unsupported Meteor TV line index schema');
-    const version = db.prepare('PRAGMA data_version');
+    const version = db.prepare('SELECT revision FROM catalog_revision');
     const byKey = db.prepare('SELECT payload FROM line_sets WHERE key = ?');
     const byWork = db.prepare(
       'SELECT key, primary_url FROM line_sets WHERE work_id = ? AND primary_url IS NOT NULL ORDER BY position',
     );
     return {
       get version() {
-        // data_version 在其他连接提交后变化，WAL 批次无需等检查点。
-        return `${identity}:${version.get()?.data_version}`;
+        // 只在主线或集号变化时刷新目录。备用线路提交后可直接按集读取。
+        return `${identity}:${version.get()?.revision}`;
       },
       get(key) {
         const row = byKey.get(key);

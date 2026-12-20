@@ -15,7 +15,18 @@ const schema = `
     key TEXT PRIMARY KEY, work_id TEXT NOT NULL, position INTEGER NOT NULL,
     primary_url TEXT, payload TEXT NOT NULL
   ) WITHOUT ROWID;
-  CREATE INDEX line_sets_by_work ON line_sets(work_id, position);
+  CREATE INDEX line_sets_by_work ON line_sets(work_id, position, primary_url);
+  CREATE TABLE catalog_revision (revision INTEGER NOT NULL);
+  INSERT INTO catalog_revision VALUES (0);
+  CREATE TRIGGER line_sets_insert_primary AFTER INSERT ON line_sets
+    WHEN new.primary_url IS NOT NULL
+    BEGIN UPDATE catalog_revision SET revision = revision + 1; END;
+  CREATE TRIGGER line_sets_update_primary AFTER UPDATE OF primary_url ON line_sets
+    WHEN old.primary_url IS NOT new.primary_url
+    BEGIN UPDATE catalog_revision SET revision = revision + 1; END;
+  CREATE TRIGGER line_sets_delete_primary AFTER DELETE ON line_sets
+    WHEN old.primary_url IS NOT NULL
+    BEGIN UPDATE catalog_revision SET revision = revision + 1; END;
   CREATE TABLE line_imports (
     id TEXT PRIMARY KEY, source_sha256 TEXT NOT NULL, catalogue_sha256 TEXT NOT NULL,
     phase INTEGER NOT NULL DEFAULT 0, through_line INTEGER NOT NULL DEFAULT 0

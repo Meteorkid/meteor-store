@@ -28,7 +28,13 @@ function fixture() {
     CREATE TABLE line_sets (
       key TEXT PRIMARY KEY, work_id TEXT NOT NULL, position INTEGER NOT NULL, primary_url TEXT, payload TEXT NOT NULL
     ) WITHOUT ROWID;
-    CREATE INDEX line_sets_work_position ON line_sets(work_id, position);
+    CREATE INDEX line_sets_work_position ON line_sets(work_id, position, primary_url);
+    CREATE TABLE catalog_revision (revision INTEGER NOT NULL);
+    INSERT INTO catalog_revision VALUES (0);
+    CREATE TRIGGER line_sets_primary_insert AFTER INSERT ON line_sets
+      WHEN new.primary_url IS NOT NULL BEGIN UPDATE catalog_revision SET revision = revision + 1; END;
+    CREATE TRIGGER line_sets_primary_update AFTER UPDATE OF primary_url ON line_sets
+      WHEN old.primary_url IS NOT new.primary_url BEGIN UPDATE catalog_revision SET revision = revision + 1; END;
   `);
   store = openDirectSourceStore(file);
   return { writer, store };
@@ -62,5 +68,14 @@ describe('索引按作品和集号读取', () => {
     writer.exec('COMMIT');
     expect(store.version).not.toBe(before);
     expect(store.get('show-ep-2')).toBe('https://example.test/new.m3u8');
+
+    const afterPrimary = store.version;
+    const alternate = [{ url: 'https://example.test/new.m3u8', label: { zh: '主线', en: 'Main' } },
+      { url: 'https://example.test/backup.m3u8', label: { zh: '备用', en: 'Backup' } }];
+    writer.prepare('UPDATE line_sets SET payload = ? WHERE key = ?').run(
+      JSON.stringify(alternate), 'show-ep-2',
+    );
+    expect(store.version).toBe(afterPrimary);
+    expect(store.get('show-ep-2')).toEqual(alternate);
   });
 });
