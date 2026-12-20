@@ -257,7 +257,7 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
             <button
               type="button"
               className={`${styles.planeToggle} ${styles.cutOnly}`}
-              aria-label={english ? 'Show global kill surfaces' : '显示全局斩杀面'}
+              aria-label={english ? 'Show dynamic kill surfaces' : '显示动态斩杀面'}
               aria-pressed={showSurfaces}
               onClick={() => setShowSurfaces(value => !value)}
             >
@@ -282,7 +282,17 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
               {bodyLabel}
             </button>
           </>
-        ) : null}
+        ) : (
+          <button
+            type="button"
+            className={styles.planeToggle}
+            aria-label={english ? 'Show 2D kill line' : '显示二维斩杀线'}
+            aria-pressed={showSurfaces}
+            onClick={() => setShowSurfaces(value => !value)}
+          >
+            {english ? 'KILL LINE' : '斩杀线'}
+          </button>
+        )}
         <div className={styles.familyControls} data-selection={filterMode}>
           <div className={styles.familyScroll} role="group" aria-label={english ? 'Filter by model family' : '按模型家族筛选'}>
             <button

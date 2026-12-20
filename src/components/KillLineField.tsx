@@ -901,80 +901,83 @@ function draw2DScene(ctx: CanvasRenderingContext2D, state: ArenaState, models: K
     false,
   );
 
-  // 选中具体模型点后，斩杀线与斩杀区动态跟随该点坐标；未选点时显示默认参考门槛。
-  const activeCost = dynamicAnchor ? dynamicAnchor.point.cost : KILL_COST;
-  const activeScore = dynamicAnchor ? dynamicAnchor.point.score : KILL_SCORE;
-  const killX = xFor(activeCost);
-  const killY = yFor(activeScore);
-  if (dynamicAnchor) {
-    // 严格支配区域：成本 ≥ 当前模型 且 指数 ≤ 当前模型（右下角）
-    ctx.fillStyle = 'rgba(255,86,78,0.14)';
-    ctx.fillRect(killX, killY, rightEdge - killX, bottomEdge - killY);
-    ctx.strokeStyle = 'rgba(255,112,102,0.52)';
-    ctx.lineWidth = 1.2;
-    ctx.strokeRect(killX, killY, Math.max(0, rightEdge - killX), Math.max(0, bottomEdge - killY));
-  } else {
-    ctx.fillStyle = 'rgba(255,90,82,0.045)';
-    ctx.fillRect(killX, top, rightEdge - killX, killY - top);
-    ctx.fillRect(left, killY, killX - left, bottomEdge - killY);
-    ctx.fillStyle = 'rgba(255,90,82,0.09)';
-    ctx.fillRect(killX, killY, rightEdge - killX, bottomEdge - killY);
-  }
-  ctx.save();
-  ctx.setLineDash([4, 5]);
-  ctx.strokeStyle = dynamicAnchor ? 'rgba(255,110,100,0.72)' : 'rgba(255,90,82,0.55)';
-  ctx.beginPath();
-  ctx.moveTo(left, killY);
-  ctx.lineTo(rightEdge, killY);
-  ctx.stroke();
-  ctx.strokeStyle = dynamicAnchor ? 'rgba(255,156,120,0.62)' : 'rgba(255,146,116,0.42)';
-  ctx.beginPath();
-  ctx.moveTo(killX, top);
-  ctx.lineTo(killX, bottomEdge);
-  ctx.stroke();
-  ctx.restore();
+  // 2D 视图只展示清晰锐利的「斩杀线」（受顶部/底部斩杀线开关控制）：
+  // 选中模型点时动态以该点为原点画直角 L 形斩杀线；未选点时显示默认参考斩杀线。
+  if (state.showSurfaces) {
+    const activeCost = dynamicAnchor ? dynamicAnchor.point.cost : KILL_COST;
+    const activeScore = dynamicAnchor ? dynamicAnchor.point.score : KILL_SCORE;
+    const killX = xFor(activeCost);
+    const killY = yFor(activeScore);
 
-  // 斩杀交点
-  ctx.save();
-  ctx.beginPath();
-  ctx.arc(killX, killY, 5.5, 0, Math.PI * 2);
-  ctx.strokeStyle = 'rgba(255,138,131,0.9)';
-  ctx.lineWidth = 1.4;
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.arc(killX, killY, 2, 0, Math.PI * 2);
-  ctx.fillStyle = 'rgba(255,138,131,1)';
-  ctx.fill();
-  ctx.restore();
+    // 仅给真正被斩杀的右下角区域铺极轻的红底，保持二维画面干脆利落
+    ctx.fillStyle = dynamicAnchor ? 'rgba(255,86,78,0.11)' : 'rgba(255,90,82,0.065)';
+    ctx.fillRect(killX, killY, Math.max(0, rightEdge - killX), Math.max(0, bottomEdge - killY));
 
-  ctx.save();
-  ctx.font = `700 ${mobile ? 7 : 8}px ${MONO}`;
-  ctx.fillStyle = 'rgba(255,138,131,0.9)';
-  ctx.textAlign = 'left';
-  if (killY >= top && killY <= bottomEdge) {
-    ctx.fillText(
-      dynamicAnchor ? `INDEX ≤ ${activeScore}` : `KILL LINE · INDEX ${KILL_SCORE}`,
-      left + 6,
-      clamp(killY - 7, top + 12, bottomEdge - 8),
-    );
+    // 淡虚延长参考线（帮助对齐 X/Y 坐标刻度）
+    ctx.save();
+    ctx.setLineDash([3, 5]);
+    ctx.strokeStyle = dynamicAnchor ? 'rgba(255,112,102,0.34)' : 'rgba(255,90,82,0.28)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(left, killY);
+    ctx.lineTo(killX, killY);
+    ctx.moveTo(killX, top);
+    ctx.lineTo(killX, killY);
+    ctx.stroke();
+
+    // 主斩杀线：从交点向右（成本 ≥ c0）和向下（指数 ≤ s0）的醒目直角 L 形实线
+    ctx.setLineDash([]);
+    ctx.strokeStyle = dynamicAnchor ? 'rgba(255,104,94,0.92)' : 'rgba(255,108,98,0.78)';
+    ctx.lineWidth = dynamicAnchor ? 2 : 1.6;
+    ctx.beginPath();
+    ctx.moveTo(rightEdge, killY);
+    ctx.lineTo(killX, killY);
+    ctx.lineTo(killX, bottomEdge);
+    ctx.stroke();
+    ctx.restore();
+
+    // 斩杀线交点准星
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(killX, killY, 5.5, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(255,138,131,0.92)';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(killX, killY, 2, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,138,131,1)';
+    ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    ctx.font = `700 ${mobile ? 7 : 8}px ${MONO}`;
+    ctx.fillStyle = 'rgba(255,138,131,0.92)';
+    ctx.textAlign = 'left';
+    if (killY >= top && killY <= bottomEdge) {
+      ctx.fillText(
+        dynamicAnchor ? `KILL LINE · INDEX ≤ ${activeScore}` : `KILL LINE · INDEX ${KILL_SCORE}`,
+        clamp(killX + 8, left + 6, rightEdge - 110),
+        clamp(killY - 7, top + 12, bottomEdge - 8),
+      );
+    }
+    ctx.fillStyle = 'rgba(255,170,140,0.82)';
+    if (killX >= left && killX <= rightEdge) {
+      ctx.fillText(
+        dynamicAnchor ? `COST ≥ ${formatKillLineCost(activeCost)}` : `COST ≤ $${KILL_COST}`,
+        clamp(killX + 6, left + 4, rightEdge - 92),
+        clamp(killY + 13, top + 20, bottomEdge - 18),
+      );
+    }
+    ctx.fillStyle = 'rgba(255,138,131,0.72)';
+    if (killX < rightEdge - 60 && killY < bottomEdge - 20) {
+      ctx.fillText(
+        dynamicAnchor ? `KILLED · ${dominance.killedModelCount}` : 'KILL ZONE',
+        clamp(killX + 6, left + 6, rightEdge - 72),
+        bottomEdge - 8,
+      );
+    }
+    ctx.restore();
   }
-  ctx.fillStyle = 'rgba(255,170,140,0.78)';
-  if (killX >= left && killX <= rightEdge) {
-    ctx.fillText(
-      dynamicAnchor ? `COST ≥ ${formatKillLineCost(activeCost)}` : `KILL WALL · $${KILL_COST}`,
-      clamp(killX + 5, left + 4, rightEdge - 92),
-      top + 11,
-    );
-  }
-  ctx.fillStyle = 'rgba(255,138,131,0.68)';
-  if (killX < rightEdge - 60 && killY < bottomEdge - 16) {
-    ctx.fillText(
-      dynamicAnchor ? `KILLED · ${dominance.killedModelCount}` : 'KILL ZONE',
-      clamp(killX + 6, left + 6, rightEdge - 72),
-      bottomEdge - 8,
-    );
-  }
-  ctx.restore();
 
   const selectedModelId = state.selectedKey ? POINT_BY_KEY.get(state.selectedKey)?.model.id : null;
   const hoverKey = state.hoverKey;
@@ -1047,7 +1050,7 @@ function draw2DScene(ctx: CanvasRenderingContext2D, state: ArenaState, models: K
           ? 4.6
           : 3.5;
 
-    drawModelMarker(ctx, point, state, radius, denseCatalog, dominance.killedKeys.has(point.key));
+    drawModelMarker(ctx, point, state, radius, denseCatalog, state.showSurfaces && dominance.killedKeys.has(point.key));
     if (screen.x >= left && screen.x <= rightEdge && screen.y >= top && screen.y <= bottomEdge) {
       hits.push({ ...screen, key: point.key, model: point.model, point: point.point, radius });
     }
@@ -1885,7 +1888,7 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
         ctx.restore();
       }
 
-      drawModelMarker(ctx, point, state, radius, denseCatalog, dominance.killedKeys.has(point.key));
+      drawModelMarker(ctx, point, state, radius, denseCatalog, state.showSurfaces && dominance.killedKeys.has(point.key));
       // 缩放后仅允许键盘与指针选中画布内、控制栏上方的点。
       if (screen.x < safe.left || screen.x > safe.right || screen.y < 0 || screen.y > safe.bottom) continue;
       hits.push({
