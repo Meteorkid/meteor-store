@@ -12,6 +12,7 @@ import {
 } from '@/data/killline-models';
 import {
   formatKillLineCost,
+  getKillLineDominance,
   getKillLineFrontier,
   getKillLineHit,
   getKillLineLabels,
@@ -612,6 +613,7 @@ function drawModelMarker(
   state: ArenaState,
   radius: number,
   dense: boolean,
+  killed = false,
 ) {
   const selected = item.key === state.selectedKey;
   const hovered = item.key === state.hoverKey;
@@ -621,7 +623,11 @@ function drawModelMarker(
   const outline = legacy || missingCost;
   const color = hexToRgba(item.color, 0.95);
   const fill = outline ? (missingCost ? 'rgba(6,10,14,0.86)' : 'rgba(6,10,14,0.82)') : color;
-  const opacity = legacy && !selected && !hovered ? (dense ? 0.42 : 0.6) : 1;
+  const opacity = killed && !selected && !hovered
+    ? 0.34
+    : legacy && !selected && !hovered
+      ? (dense ? 0.42 : 0.6)
+      : 1;
 
   ctx.save();
   ctx.globalAlpha = opacity * (dimmed ? 0.2 : 1);
@@ -629,9 +635,20 @@ function drawModelMarker(
   drawShape(
     ctx, item.shape, x, y, radius,
     selected ? item.color : fill,
-    selected ? '#f4ffe0' : outline ? color : 'rgba(5,7,10,0.72)',
-    selected ? 2 : outline ? 1.3 : 1,
+    selected ? '#f4ffe0' : killed ? 'rgba(255,96,88,0.9)' : outline ? color : 'rgba(5,7,10,0.72)',
+    selected ? 2 : outline || killed ? 1.3 : 1,
   );
+  if (killed && !selected && !hovered) {
+    const cross = Math.max(2.6, radius * 0.65);
+    ctx.beginPath();
+    ctx.moveTo(x - cross, y - cross);
+    ctx.lineTo(x + cross, y + cross);
+    ctx.moveTo(x + cross, y - cross);
+    ctx.lineTo(x - cross, y + cross);
+    ctx.strokeStyle = 'rgba(255,102,94,0.82)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
   if (selected || hovered) {
     ctx.beginPath();
     ctx.arc(x, y, radius + (state.mode === '2d' ? 5 : 6), 0, Math.PI * 2);
@@ -869,29 +886,55 @@ function draw2DScene(ctx: CanvasRenderingContext2D, state: ArenaState, models: K
   }
   ctx.restore();
 
-  // 超过成本上限或低于指数下限的区块都着色，两个条件皆不满足时加深。
-  const killX = xFor(KILL_COST);
-  const killY = yFor(KILL_SCORE);
-  ctx.fillStyle = 'rgba(255,90,82,0.045)';
-  ctx.fillRect(killX, top, rightEdge - killX, killY - top);
-  ctx.fillRect(left, killY, killX - left, bottomEdge - killY);
-  ctx.fillStyle = 'rgba(255,90,82,0.09)';
-  ctx.fillRect(killX, killY, rightEdge - killX, bottomEdge - killY);
+  const selectedAnchor = state.selectedKey ? POINT_BY_KEY.get(state.selectedKey) ?? null : null;
+  const dynamicAnchor = selectedAnchor && hasCost(selectedAnchor.point.cost) ? selectedAnchor : null;
+  const dominance = getKillLineDominance(
+    dynamicAnchor
+      ? {
+          modelId: dynamicAnchor.model.id,
+          cost: dynamicAnchor.point.cost,
+          score: dynamicAnchor.point.score,
+          effortIndex: dynamicAnchor.effortIndex,
+        }
+      : null,
+    points,
+    false,
+  );
+
+  // 选中具体模型点后，斩杀线与斩杀区动态跟随该点坐标；未选点时显示默认参考门槛。
+  const activeCost = dynamicAnchor ? dynamicAnchor.point.cost : KILL_COST;
+  const activeScore = dynamicAnchor ? dynamicAnchor.point.score : KILL_SCORE;
+  const killX = xFor(activeCost);
+  const killY = yFor(activeScore);
+  if (dynamicAnchor) {
+    // 严格支配区域：成本 ≥ 当前模型 且 指数 ≤ 当前模型（右下角）
+    ctx.fillStyle = 'rgba(255,86,78,0.14)';
+    ctx.fillRect(killX, killY, rightEdge - killX, bottomEdge - killY);
+    ctx.strokeStyle = 'rgba(255,112,102,0.52)';
+    ctx.lineWidth = 1.2;
+    ctx.strokeRect(killX, killY, Math.max(0, rightEdge - killX), Math.max(0, bottomEdge - killY));
+  } else {
+    ctx.fillStyle = 'rgba(255,90,82,0.045)';
+    ctx.fillRect(killX, top, rightEdge - killX, killY - top);
+    ctx.fillRect(left, killY, killX - left, bottomEdge - killY);
+    ctx.fillStyle = 'rgba(255,90,82,0.09)';
+    ctx.fillRect(killX, killY, rightEdge - killX, bottomEdge - killY);
+  }
   ctx.save();
   ctx.setLineDash([4, 5]);
-  ctx.strokeStyle = 'rgba(255,90,82,0.55)';
+  ctx.strokeStyle = dynamicAnchor ? 'rgba(255,110,100,0.72)' : 'rgba(255,90,82,0.55)';
   ctx.beginPath();
   ctx.moveTo(left, killY);
   ctx.lineTo(rightEdge, killY);
   ctx.stroke();
-  ctx.strokeStyle = 'rgba(255,146,116,0.42)';
+  ctx.strokeStyle = dynamicAnchor ? 'rgba(255,156,120,0.62)' : 'rgba(255,146,116,0.42)';
   ctx.beginPath();
   ctx.moveTo(killX, top);
   ctx.lineTo(killX, bottomEdge);
   ctx.stroke();
   ctx.restore();
 
-  // 斩杀线：两面相交的那个点
+  // 斩杀交点
   ctx.save();
   ctx.beginPath();
   ctx.arc(killX, killY, 5.5, 0, Math.PI * 2);
@@ -906,18 +949,30 @@ function draw2DScene(ctx: CanvasRenderingContext2D, state: ArenaState, models: K
 
   ctx.save();
   ctx.font = `700 ${mobile ? 7 : 8}px ${MONO}`;
-  ctx.fillStyle = 'rgba(255,138,131,0.88)';
+  ctx.fillStyle = 'rgba(255,138,131,0.9)';
   ctx.textAlign = 'left';
   if (killY >= top && killY <= bottomEdge) {
-    ctx.fillText(`KILL LINE · INDEX ${KILL_SCORE}`, left + 6, clamp(killY - 7, top + 12, bottomEdge - 8));
+    ctx.fillText(
+      dynamicAnchor ? `INDEX ≤ ${activeScore}` : `KILL LINE · INDEX ${KILL_SCORE}`,
+      left + 6,
+      clamp(killY - 7, top + 12, bottomEdge - 8),
+    );
   }
-  ctx.fillStyle = 'rgba(255,170,140,0.72)';
+  ctx.fillStyle = 'rgba(255,170,140,0.78)';
   if (killX >= left && killX <= rightEdge) {
-    ctx.fillText(`KILL WALL · $${KILL_COST}`, clamp(killX + 5, left + 4, rightEdge - 72), top + 11);
+    ctx.fillText(
+      dynamicAnchor ? `COST ≥ ${formatKillLineCost(activeCost)}` : `KILL WALL · $${KILL_COST}`,
+      clamp(killX + 5, left + 4, rightEdge - 92),
+      top + 11,
+    );
   }
-  ctx.fillStyle = 'rgba(255,138,131,0.5)';
-  if (killX < rightEdge - 45 && killY < bottomEdge - 16) {
-    ctx.fillText('KILL ZONE', clamp(killX + 6, left + 6, rightEdge - 45), bottomEdge - 8);
+  ctx.fillStyle = 'rgba(255,138,131,0.68)';
+  if (killX < rightEdge - 60 && killY < bottomEdge - 16) {
+    ctx.fillText(
+      dynamicAnchor ? `KILLED · ${dominance.killedModelCount}` : 'KILL ZONE',
+      clamp(killX + 6, left + 6, rightEdge - 72),
+      bottomEdge - 8,
+    );
   }
   ctx.restore();
 
@@ -992,7 +1047,7 @@ function draw2DScene(ctx: CanvasRenderingContext2D, state: ArenaState, models: K
           ? 4.6
           : 3.5;
 
-    drawModelMarker(ctx, point, state, radius, denseCatalog);
+    drawModelMarker(ctx, point, state, radius, denseCatalog, dominance.killedKeys.has(point.key));
     if (screen.x >= left && screen.x <= rightEdge && screen.y >= top && screen.y <= bottomEdge) {
       hits.push({ ...screen, key: point.key, model: point.model, point: point.point, radius });
     }
@@ -1440,43 +1495,82 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
       ctx.restore();
     };
 
+    const selectedAnchor = state.selectedKey ? POINT_BY_KEY.get(state.selectedKey) ?? null : null;
+    const dynamicAnchor = selectedAnchor && hasCost(selectedAnchor.point.cost) ? selectedAnchor : null;
+    const dominance = getKillLineDominance(
+      dynamicAnchor
+        ? {
+            modelId: dynamicAnchor.model.id,
+            cost: dynamicAnchor.point.cost,
+            score: dynamicAnchor.point.score,
+            effortIndex: dynamicAnchor.effortIndex,
+          }
+        : null,
+      points,
+      true,
+    );
+
+    const activeScore = dynamicAnchor ? dynamicAnchor.point.score : KILL_SCORE;
+    const activeCost = dynamicAnchor ? dynamicAnchor.point.cost : KILL_COST;
+    const activeZ = dynamicAnchor ? dynamicAnchor.effortIndex : null;
+
     const surfaceVisible = state.preset !== 'top';
     if (state.showSurfaces) {
       const surface = [
-        project(COST_MIN, KILL_SCORE, 0),
-        project(COST_MAX, KILL_SCORE, 0),
-        project(COST_MAX, KILL_SCORE, zFar),
-        project(COST_MIN, KILL_SCORE, zFar),
+        project(COST_MIN, activeScore, 0),
+        project(COST_MAX, activeScore, 0),
+        project(COST_MAX, activeScore, zFar),
+        project(COST_MIN, activeScore, zFar),
       ];
       if (surfaceVisible) {
-        polygon(surface, 'rgba(255,90,82,0.05)', null);
+        polygon(surface, dynamicAnchor ? 'rgba(255,90,82,0.065)' : 'rgba(255,90,82,0.05)', null);
         for (const cost of [0.1, 0.3, 1, 3, 10]) {
-          line(project(cost, KILL_SCORE, 0), project(cost, KILL_SCORE, zFar), 'rgba(255,90,82,0.13)');
+          line(project(cost, activeScore, 0), project(cost, activeScore, zFar), 'rgba(255,90,82,0.13)');
         }
         for (let index = 1; index < KILLLINE_EFFORTS.length; index += 1) {
-          line(project(COST_MIN, KILL_SCORE, index), project(COST_MAX, KILL_SCORE, index), 'rgba(255,90,82,0.1)');
+          line(project(COST_MIN, activeScore, index), project(COST_MAX, activeScore, index), 'rgba(255,90,82,0.1)');
         }
-        polygon(surface, null, 'rgba(255,90,82,0.5)', [5, 5]);
+        polygon(surface, null, dynamicAnchor ? 'rgba(255,104,96,0.68)' : 'rgba(255,90,82,0.5)', [5, 5]);
       }
 
       const wall = [
-        project(KILL_COST, SCORE_MIN, 0),
-        project(KILL_COST, SCORE_MAX, 0),
-        project(KILL_COST, SCORE_MAX, zFar),
-        project(KILL_COST, SCORE_MIN, zFar),
+        project(activeCost, SCORE_MIN, 0),
+        project(activeCost, SCORE_MAX, 0),
+        project(activeCost, SCORE_MAX, zFar),
+        project(activeCost, SCORE_MIN, zFar),
       ];
-      polygon(wall, 'rgba(255,146,116,0.035)', null);
+      polygon(wall, dynamicAnchor ? 'rgba(255,146,116,0.05)' : 'rgba(255,146,116,0.035)', null);
       for (const score of [10, 20, 30, 40, 50, 60]) {
-        line(project(KILL_COST, score, 0), project(KILL_COST, score, zFar), 'rgba(255,146,116,0.12)');
+        line(project(activeCost, score, 0), project(activeCost, score, zFar), 'rgba(255,146,116,0.12)');
       }
       for (let index = 1; index < KILLLINE_EFFORTS.length; index += 1) {
-        line(project(KILL_COST, SCORE_MIN, index), project(KILL_COST, SCORE_MAX, index), 'rgba(255,146,116,0.08)');
+        line(project(activeCost, SCORE_MIN, index), project(activeCost, SCORE_MAX, index), 'rgba(255,146,116,0.08)');
       }
-      polygon(wall, null, 'rgba(255,146,116,0.4)', [3, 6]);
+      polygon(wall, null, dynamicAnchor ? 'rgba(255,160,126,0.6)' : 'rgba(255,146,116,0.4)', [3, 6]);
+
+      // 选中模型点后，沿第三个坐标（推理档位 Z）生成第三张正交斩杀切面。
+      if (activeZ !== null) {
+        const effortPlane = [
+          project(COST_MIN, SCORE_MIN, activeZ),
+          project(COST_MAX, SCORE_MIN, activeZ),
+          project(COST_MAX, SCORE_MAX, activeZ),
+          project(COST_MIN, SCORE_MAX, activeZ),
+        ];
+        polygon(effortPlane, 'rgba(255,178,120,0.045)', 'rgba(255,178,120,0.46)', [3, 5]);
+        if (!isTopPreset) {
+          surfaceTag(
+            `EFFORT ≥ ${effortLabel(dynamicAnchor!.point.effort)}`,
+            effortPlane[3],
+            'rgba(255,186,130,0.88)',
+            8,
+            12,
+          );
+        }
+      }
 
       {
-        const start = project(KILL_COST, KILL_SCORE, 0);
-        const end = project(KILL_COST, KILL_SCORE, zFar);
+        const start = project(activeCost, activeScore, 0);
+        const end = project(activeCost, activeScore, zFar);
         ctx.save();
         ctx.beginPath();
         ctx.moveTo(start.x, start.y);
@@ -1484,6 +1578,11 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
         ctx.strokeStyle = 'rgba(255,120,110,0.95)';
         ctx.lineWidth = 2.2;
         ctx.stroke();
+        if (activeZ !== null) {
+          const anchorScreen = project(activeCost, activeScore, activeZ);
+          line(project(activeCost, SCORE_MIN, activeZ), anchorScreen, 'rgba(255,156,120,0.72)', 1.4);
+          line(anchorScreen, project(COST_MAX, activeScore, activeZ), 'rgba(255,120,110,0.72)', 1.4);
+        }
         for (const [point, filled] of [[start, true], [end, false]] as [ScreenPoint, boolean][]) {
           ctx.beginPath();
           ctx.arc(point.x, point.y, 2.6, 0, Math.PI * 2);
@@ -1500,58 +1599,103 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
         ctx.restore();
       }
 
-      // 顶/底视角里 INDEX=50 被压成一条边线，文字会必然压住轴刻度；保留线和面，
-      // 文字只在有纵深的视角显示，避免底面上“KILL SURFACE”和 X 轴徽标叠在一起。
       if (!isTopPreset) {
         surfaceTag(
-          `KILL SURFACE · INDEX ${KILL_SCORE}`,
+          dynamicAnchor ? `INDEX ≤ ${activeScore}` : `KILL SURFACE · INDEX ${KILL_SCORE}`,
           surface[0],
-          'rgba(255,138,131,0.88)',
+          'rgba(255,138,131,0.9)',
           7,
           -9,
         );
       }
       if (!isTopPreset) {
-        const wallMid = project(KILL_COST, (SCORE_MIN + SCORE_MAX) / 2, 0);
+        const wallMid = project(activeCost, (SCORE_MIN + SCORE_MAX) / 2, 0);
         ctx.save();
         ctx.translate(clamp(wallMid.x - 8, 10, width - 10), clamp(wallMid.y, 60, height - 60));
         ctx.rotate(-Math.PI / 2);
         ctx.font = `700 ${mobile ? 7 : 8}px ${MONO}`;
-        ctx.fillStyle = 'rgba(255,170,140,0.75)';
+        ctx.fillStyle = 'rgba(255,170,140,0.82)';
         ctx.textAlign = 'center';
-        ctx.fillText(`KILL WALL · $${KILL_COST}`, 0, 0);
+        ctx.fillText(dynamicAnchor ? `COST ≥ ${formatKillLineCost(activeCost)}` : `KILL WALL · $${KILL_COST}`, 0, 0);
         ctx.restore();
       }
-      const crossing = project(KILL_COST, KILL_SCORE, zFar);
+      const crossing = project(activeCost, activeScore, activeZ ?? zFar);
       ctx.save();
       ctx.beginPath();
-      ctx.arc(crossing.x, crossing.y, state.preset === 'front' ? 4.5 : 2.6, 0, Math.PI * 2);
+      ctx.arc(crossing.x, crossing.y, state.preset === 'front' ? 4.5 : 3.2, 0, Math.PI * 2);
       ctx.strokeStyle = 'rgba(255,150,140,0.95)';
-      ctx.lineWidth = 1.4;
+      ctx.lineWidth = 1.5;
       ctx.stroke();
       ctx.restore();
-      surfaceTag('KILL LINE', crossing, 'rgba(255,150,140,0.95)', 8, 12);
+      surfaceTag(
+        dynamicAnchor ? `KILLED · ${dominance.killedModelCount}` : 'KILL LINE',
+        crossing,
+        'rgba(255,150,140,0.95)',
+        8,
+        12,
+      );
 
       // 成本超限区域的地面投影，俯视时仅画轮廓。
       polygon(
         [
-          project(KILL_COST, SCORE_MIN, 0),
-          project(COST_MAX, SCORE_MIN, 0),
+          project(activeCost, SCORE_MIN, activeZ ?? 0),
+          project(COST_MAX, SCORE_MIN, activeZ ?? 0),
           project(COST_MAX, SCORE_MIN, zFar),
-          project(KILL_COST, SCORE_MIN, zFar),
+          project(activeCost, SCORE_MIN, zFar),
         ],
-        state.preset === 'top' ? null : 'rgba(255,90,82,0.03)',
-        state.preset === 'top' ? 'rgba(255,90,82,0.16)' : null,
+        state.preset === 'top' ? null : 'rgba(255,90,82,0.04)',
+        state.preset === 'top' ? 'rgba(255,90,82,0.22)' : null,
       );
     }
 
-    // Vertical index axis 已合并到上方动态 Y 主轴
-
-    const selectedModelId = state.selectedKey ? POINT_BY_KEY.get(state.selectedKey)?.model.id : null;
+    const selectedModelId = selectedAnchor?.model.id ?? null;
     const selectedBodyModel = selectedModelId
       ? KILLLINE_MODELS.find(model => model.id === selectedModelId) ?? null
       : null;
-    const bodyVisible = state.bodyMode !== 'off' && Boolean(selectedBodyModel && selectedBodyModel.points.length > 1);
+
+    // 动态三维斩杀体：以选中点的三坐标 (cost, score, effort) 为顶点，
+    // 向更贵 (X→COST_MAX)、更低分 (Y→SCORE_MIN)、更高/同等档位 (Z→zFar) 围出被斩杀的支配长方体。
+    if (state.bodyMode !== 'off' && dynamicAnchor) {
+      const c0 = dynamicAnchor.point.cost;
+      const s0 = dynamicAnchor.point.score;
+      const z0 = dynamicAnchor.effortIndex;
+      const p000 = project(c0, SCORE_MIN, z0);
+      const p100 = project(COST_MAX, SCORE_MIN, z0);
+      const p110 = project(COST_MAX, s0, z0);
+      const p010 = project(c0, s0, z0);
+
+      if (z0 < zFar) {
+        const p001 = project(c0, SCORE_MIN, zFar);
+        const p101 = project(COST_MAX, SCORE_MIN, zFar);
+        const p111 = project(COST_MAX, s0, zFar);
+        const p011 = project(c0, s0, zFar);
+        const faces: { pts: ScreenPoint[]; fill: string; stroke: string | null }[] = [
+          // 顶面 Y = s0（指数斩杀边界）
+          { pts: [p010, p110, p111, p011], fill: 'rgba(255,92,84,0.16)', stroke: 'rgba(255,122,112,0.72)' },
+          // 左面 X = c0（成本斩杀边界）
+          { pts: [p000, p010, p011, p001], fill: 'rgba(255,134,102,0.14)', stroke: 'rgba(255,156,124,0.68)' },
+          // 前面 Z = z0（档位斩杀边界）
+          { pts: [p000, p100, p110, p010], fill: 'rgba(255,172,116,0.13)', stroke: 'rgba(255,186,132,0.64)' },
+          // 底面、右面、后面（箱体收口）
+          { pts: [p000, p100, p101, p001], fill: 'rgba(255,82,76,0.06)', stroke: 'rgba(255,104,96,0.22)' },
+          { pts: [p100, p110, p111, p101], fill: 'rgba(255,82,76,0.05)', stroke: 'rgba(255,104,96,0.2)' },
+          { pts: [p001, p101, p111, p011], fill: 'rgba(255,82,76,0.07)', stroke: 'rgba(255,104,96,0.26)' },
+        ];
+        faces.sort(
+          (a, b) =>
+            a.pts.reduce((sum, p) => sum + p.depth, 0) / 4 -
+            b.pts.reduce((sum, p) => sum + p.depth, 0) / 4,
+        );
+        for (const face of faces) {
+          polygon(face.pts, face.fill, face.stroke, undefined, 1.15);
+        }
+      } else {
+        // 位于 MAX 档位时，在 Z = MAX 切面上高亮画出被斩杀的支配矩形
+        polygon([p000, p100, p110, p010], 'rgba(255,92,84,0.18)', 'rgba(255,126,114,0.78)', undefined, 1.4);
+      }
+    }
+
+    const bodyVisible = state.bodyMode === 'all' && Boolean(selectedBodyModel && selectedBodyModel.points.length > 1);
     const allBodyModels = state.bodyMode === 'all'
       ? KILLLINE_MODELS.filter(
           model =>
@@ -1741,7 +1885,7 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
         ctx.restore();
       }
 
-      drawModelMarker(ctx, point, state, radius, denseCatalog);
+      drawModelMarker(ctx, point, state, radius, denseCatalog, dominance.killedKeys.has(point.key));
       // 缩放后仅允许键盘与指针选中画布内、控制栏上方的点。
       if (screen.x < safe.left || screen.x > safe.right || screen.y < 0 || screen.y > safe.bottom) continue;
       hits.push({
@@ -2397,7 +2541,33 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
   const tracksOnly = is3D && (plane === 'xz' || plane === 'yz');
   const visiblePoint = (point: ActivePoint | null) => point && (!tracksOnly || point.model.points.length > 1);
   const active = visiblePoint(hover) ? hover : visiblePoint(selected) ? selected : null;
-  // 体量只在三维展示，并且只跟当前选中的斩杀体走。
+  const visiblePointsForSummary = families.length
+    ? FIELD_POINTS.filter(point => families.includes(point.model.family) && (!tracksOnly || point.model.points.length > 1))
+    : tracksOnly
+      ? FIELD_POINTS.filter(point => point.model.points.length > 1)
+      : FIELD_POINTS;
+  const activeDominance = active && hasCost(active.point.cost)
+    ? (() => {
+        const effortIdx = KILLLINE_EFFORTS.indexOf(active.point.effort);
+        const summary = getKillLineDominance(
+          {
+            modelId: active.model.id,
+            cost: active.point.cost,
+            score: active.point.score,
+            effortIndex: effortIdx,
+          },
+          visiblePointsForSummary,
+          is3D,
+        );
+        const normCost = clamp((logCost(active.point.cost) - LOG_MIN) / (LOG_MAX - LOG_MIN), 0, 1);
+        const normScore = clamp((active.point.score - SCORE_MIN) / (SCORE_MAX - SCORE_MIN), 0, 1);
+        const normZ = effortIdx / (KILLLINE_EFFORTS.length - 1);
+        const spaceShare = is3D
+          ? (1 - normCost) * normScore * (1 - normZ) * 100
+          : (1 - normCost) * normScore * 100;
+        return { ...summary, spaceShare };
+      })()
+    : null;
   const activeBody = is3D && bodyMode !== 'off' && selected && active?.key === selected.key
     ? killBodyMetric(selected.model)
     : null;
@@ -2453,10 +2623,24 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
             <span style={{ color: AXIS_COLOR.y }}>{english ? 'Index' : '综合指数'}</span><b>{active.point.score}</b>
             <span style={{ color: AXIS_COLOR.x }}>{english ? 'Cost / task' : '每任务成本'}</span><b>{formatKillLineCost(active.point.cost, english)}</b>
             <span style={{ color: AXIS_COLOR.z }}>{english ? 'Chart effort slot' : '图中档位'}</span><b>{effortLabel(active.point.effort)}</b>
+            {activeDominance ? (
+              <>
+                <span style={{ color: 'rgba(255,112,102,0.92)' }}>{english ? 'Dominates' : '动态斩杀'}</span>
+                <b>
+                  {english
+                    ? `${activeDominance.killedModelCount} models (${activeDominance.killedPointCount})`
+                    : `${activeDominance.killedModelCount} 个模型（${activeDominance.killedPointCount} 配置）`}
+                </b>
+                <span style={{ color: 'rgba(255,150,130,0.85)' }}>
+                  {is3D
+                    ? english ? 'Kill box share' : '斩杀体占比'
+                    : english ? 'Kill area share' : '斩杀区占比'}
+                </span>
+                <b>{activeDominance.spaceShare.toFixed(1)}%</b>
+              </>
+            ) : null}
             {activeBody ? (
               <>
-                <span style={{ color: 'rgba(255,150,130,0.85)' }}>{english ? 'Chart volume' : '图域体积占比'}</span>
-                <b>{activeBody.volume.toFixed(1)}%</b>
                 <span style={{ color: 'rgba(255,150,130,0.75)' }}>{english ? 'Effort range' : '档位范围'}</span>
                 <b>{activeBody.span}</b>
               </>

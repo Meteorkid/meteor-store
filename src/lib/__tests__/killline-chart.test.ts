@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { KILLLINE_FAMILY_COLOR, KILLLINE_FAMILY_SHAPE, KILLLINE_MODELS, KILLLINE_POINT_COUNT } from '@/data/killline-models';
-import { formatKillLineCost, getKillLineFrontier, getKillLineHit, getKillLineLabels } from '../killline-chart';
+import {
+  formatKillLineCost,
+  getKillLineDominance,
+  getKillLineFrontier,
+  getKillLineHit,
+  getKillLineLabels,
+  isKillLineDominated,
+} from '../killline-chart';
 
 describe('getKillLineFrontier', () => {
   it('排除同价低分、同分高价及完全重复的点', () => {
@@ -77,5 +84,47 @@ describe('斩杀线点选', () => {
     expect(getKillLineHit([a, near, b], 24, 48, 'b', 'select')).toBeNull();
     expect(getKillLineHit([near, a, b], 26, 48, 'a', 'select')).toBe(near);
     expect(getKillLineHit([a, b], 90, 80, null, 'select')).toBeNull();
+  });
+});
+
+describe('动态斩杀判定', () => {
+  it('按选中点三坐标判定严格帕累托支配，并排除无成本点', () => {
+    const anchor = { cost: 1.0, score: 50, effortIndex: 2 };
+    // 更贵、分更低、档位更高 → 被斩杀
+    expect(isKillLineDominated(anchor, { cost: 2.0, score: 40, effortIndex: 4 }, true)).toBe(true);
+    // 同价同档位但分更低 → 被斩杀
+    expect(isKillLineDominated(anchor, { cost: 1.0, score: 45, effortIndex: 2 }, true)).toBe(true);
+    // 完全同坐标 → 不算严格更差
+    expect(isKillLineDominated(anchor, { cost: 1.0, score: 50, effortIndex: 2 }, true)).toBe(false);
+    // 3D 下档位更低（更省思考）→ 不被斩杀；2D 下忽略档位 → 被斩杀
+    expect(isKillLineDominated(anchor, { cost: 1.5, score: 45, effortIndex: 1 }, true)).toBe(false);
+    expect(isKillLineDominated(anchor, { cost: 1.5, score: 45, effortIndex: 1 }, false)).toBe(true);
+    // 更便宜或分更高 → 不被斩杀
+    expect(isKillLineDominated(anchor, { cost: 0.5, score: 40, effortIndex: 4 }, true)).toBe(false);
+    expect(isKillLineDominated(anchor, { cost: 2.0, score: 55, effortIndex: 4 }, true)).toBe(false);
+    // 未公布成本 → 不参与成本支配
+    expect(isKillLineDominated(anchor, { cost: 0, score: 10, effortIndex: 4 }, true)).toBe(false);
+    expect(isKillLineDominated({ cost: 0, score: 60, effortIndex: 0 }, { cost: 2, score: 10, effortIndex: 4 }, true)).toBe(false);
+  });
+
+  it('统计被斩杀的配置点与模型数时排除锚点所属模型自身', () => {
+    const points = [
+      { key: 'm1:high', model: { id: 'm1' }, point: { cost: 1.0, score: 50 }, effortIndex: 2 },
+      { key: 'm1:max', model: { id: 'm1' }, point: { cost: 2.0, score: 48 }, effortIndex: 4 },
+      { key: 'm2:max', model: { id: 'm2' }, point: { cost: 2.0, score: 40 }, effortIndex: 4 },
+      { key: 'm2:high', model: { id: 'm2' }, point: { cost: 1.2, score: 35 }, effortIndex: 2 },
+      { key: 'm3:low', model: { id: 'm3' }, point: { cost: 1.5, score: 30 }, effortIndex: 0 },
+    ];
+    const d3 = getKillLineDominance({ modelId: 'm1', cost: 1.0, score: 50, effortIndex: 2 }, points, true);
+    expect(d3.killedModelCount).toBe(1);
+    expect(d3.killedPointCount).toBe(2);
+    expect(d3.killedKeys.has('m1:max')).toBe(false);
+    expect(d3.killedKeys.has('m2:max')).toBe(true);
+    expect(d3.killedKeys.has('m3:low')).toBe(false);
+
+    const d2 = getKillLineDominance({ modelId: 'm1', cost: 1.0, score: 50, effortIndex: 2 }, points, false);
+    expect(d2.killedModelCount).toBe(2);
+    expect(d2.killedPointCount).toBe(3);
+    expect(d2.killedKeys.has('m3:low')).toBe(true);
   });
 });

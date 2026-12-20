@@ -84,3 +84,67 @@ export function getKillLineHit<T extends ChartHit>(
   if (action === 'hover') return group[current] ?? group[0];
   return group[current + 1] ?? null;
 }
+
+export interface DominatedCheckPoint {
+  cost: number;
+  score: number;
+  effortIndex: number;
+}
+
+/**
+ * 帕累托支配（斩杀）判定：
+ * 目标点成本不更低、综合分不更高（3D 下推理档位也不更低），且至少一项严格更差，即被锚点斩杀。
+ * 未公布成本（cost <= 0）的点不参与成本支配判定。
+ */
+export function isKillLineDominated(
+  anchor: DominatedCheckPoint,
+  target: DominatedCheckPoint,
+  includeEffort: boolean,
+): boolean {
+  if (anchor.cost <= 0 || target.cost <= 0) return false;
+  if (target.cost < anchor.cost || target.score > anchor.score) return false;
+  if (includeEffort) {
+    if (target.effortIndex < anchor.effortIndex) return false;
+    return target.cost > anchor.cost || target.score < anchor.score || target.effortIndex > anchor.effortIndex;
+  }
+  return target.cost > anchor.cost || target.score < anchor.score;
+}
+
+export interface KillLineDominanceSummary {
+  killedKeys: Set<string>;
+  killedPointCount: number;
+  killedModelCount: number;
+}
+
+/** 计算当前选中点在可见点集中斩杀的所有配置点与模型数（排除自身模型）。 */
+export function getKillLineDominance<
+  T extends { key: string; model: { id: string }; point: { cost: number; score: number }; effortIndex: number },
+>(
+  anchor: { modelId: string; cost: number; score: number; effortIndex: number } | null,
+  points: readonly T[],
+  includeEffort: boolean,
+): KillLineDominanceSummary {
+  const killedKeys = new Set<string>();
+  const killedModelIds = new Set<string>();
+  if (!anchor || anchor.cost <= 0) {
+    return { killedKeys, killedPointCount: 0, killedModelCount: 0 };
+  }
+  for (const item of points) {
+    if (item.model.id === anchor.modelId) continue;
+    if (
+      isKillLineDominated(
+        anchor,
+        { cost: item.point.cost, score: item.point.score, effortIndex: item.effortIndex },
+        includeEffort,
+      )
+    ) {
+      killedKeys.add(item.key);
+      killedModelIds.add(item.model.id);
+    }
+  }
+  return {
+    killedKeys,
+    killedPointCount: killedKeys.size,
+    killedModelCount: killedModelIds.size,
+  };
+}

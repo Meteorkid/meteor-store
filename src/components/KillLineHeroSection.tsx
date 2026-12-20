@@ -407,8 +407,8 @@ export default function KillLineHeroSection({ productCount, webAppCount, freeCou
                 </p>
                 <p>
                   {english
-                    ? `Site thresholds: index ≥ ${KILLLINE_SCORE_THRESHOLD} and cost ≤ $${KILLLINE_COST_THRESHOLD} per task. Red shading in 2D marks areas that miss either threshold. Red planes in 3D show the threshold boundaries. Marker colors identify model families.`
-                    : `本站演示门槛为指数 ≥ ${KILLLINE_SCORE_THRESHOLD} 且成本 ≤ $${KILLLINE_COST_THRESHOLD}/任务。二维红区表示至少一项未达标，三维红色切面标出门槛边界。散点颜色区分模型家族。`}
+                    ? `Click any model point to generate dynamic kill surfaces and a 3D kill volume from its (cost, index, effort) coordinates—marking every point it strictly dominates (higher cost, lower score, equal/higher effort). When nothing is selected, reference lines show index ≥ ${KILLLINE_SCORE_THRESHOLD} and cost ≤ $${KILLLINE_COST_THRESHOLD}.`
+                    : `点击任意模型点，即以该点的三坐标（成本、综合分、推理档位）实时生成动态斩杀面与三维斩杀体，并标出所有被其严格斩杀的模型（更贵、分更低且档位不更低）。未选点时显示默认参考线（指数 ≥ ${KILLLINE_SCORE_THRESHOLD}、成本 ≤ $${KILLLINE_COST_THRESHOLD}/任务）。`}
                 </p>
                 <p>
                   {english
