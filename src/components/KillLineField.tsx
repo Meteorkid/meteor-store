@@ -134,9 +134,9 @@ interface SafeRect {
   bottom: number;
 }
 
-/** 安全区：顶部留给提示条，底部让开悬浮的控制条（实测其位置）。 */
+/** 安全区：顶部保持呼吸感，底部让开悬浮的控制条（实测其位置）。 */
 function measureSafeRect(host: HTMLElement, width: number, height: number): SafeRect {
-  const safe: SafeRect = { left: 0, top: width < 560 ? 40 : 32, right: width, bottom: height - 8 };
+  const safe: SafeRect = { left: 0, top: width < 560 ? 28 : 18, right: width, bottom: height - 8 };
   const hostRect = host.getBoundingClientRect();
   const dock = host.closest('[data-killline-hero]')?.querySelector<HTMLElement>('[data-killline-dock]');
   if (dock) {
@@ -1105,6 +1105,7 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
   const [hover, setHover] = useState<ActivePoint | null>(null);
   const [selected, setSelected] = useState<ActivePoint | null>(null);
   const [canvasUnavailable, setCanvasUnavailable] = useState(false);
+  const [interacted, setInteracted] = useState(false);
 
   const tipRef = useRef<HTMLDivElement>(null);
 
@@ -2081,6 +2082,7 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
     state.targetZoom = next;
     if (immediate && cameraRef.current === null) state.zoom = next;
     if (cameraRef.current === null) scheduleDraw();
+    setInteracted(true);
     return true;
   }, [scheduleDraw]);
 
@@ -2158,6 +2160,7 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
       state.targetZoom = state.zoom;
     }
     state.inertia = false;
+    setInteracted(true);
     if (state.preset !== 'free') {
       state.preset = 'free';
       onOrbit?.();
@@ -2461,20 +2464,20 @@ const KillLineField = forwardRef<KillLineFieldHandle, KillLineFieldProps>(functi
           </div>
         </div>
       ) : (
-        <div className={styles.hint} aria-hidden="true">
+        <div className={styles.hint} data-dismissed={interacted ? 'true' : 'false'} aria-hidden="true">
           {is3D ? (
             <>
               <span className={styles.desktopHint}>
-                {english ? 'Drag to orbit · Scroll to zoom · Double-click to reset' : '拖动旋转 · 滚轮缩放 · 双击复位'}
+                {english ? 'Drag to orbit · Pinch / scroll to zoom · Double-click to reset' : '拖动旋转 · 双指/滚轮缩放 · 双击复位'}
               </span>
               <span className={styles.touchHint}>
-                {english ? 'Swipe sideways to orbit · Pinch to zoom · Tap a point' : '横向拖动旋转 · 双指缩放 · 轻点数据点'}
+                {english ? 'Swipe to orbit · Pinch to zoom · Tap a point' : '横向拖动旋转 · 双指缩放 · 轻点数据点'}
               </span>
             </>
           ) : (
             <>
               <span className={styles.desktopHint}>
-                {english ? 'Scroll to zoom · Drag to pan · Double-click to reset' : '滚轮缩放 · 放大后拖动平移 · 双击复位'}
+                {english ? 'Pinch / scroll to zoom · Drag to pan · Double-click to reset' : '双指/滚轮缩放 · 放大后拖动 · 双击复位'}
               </span>
               <span className={styles.touchHint}>
                 {english ? 'Pinch to zoom · Drag when zoomed · Tap a point' : '双指缩放 · 放大后可拖动 · 轻点数据点'}

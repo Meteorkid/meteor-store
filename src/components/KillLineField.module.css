@@ -39,22 +39,48 @@
 
 .hint {
   position: absolute;
-  inset-inline: 12px;
-  top: 10px;
-  bottom: auto;
+  top: 14px;
+  left: 16px;
   z-index: 2;
-  width: max-content;
-  max-width: calc(100% - 24px);
-  margin-inline: auto;
-  padding: 4px 8px;
-  color: rgb(237 242 236 / .74);
-  background: rgb(5 8 9 / .82);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: calc(100% - 32px);
+  padding: 5px 10px 5px 9px;
+  border: 1px solid rgb(198 255 94 / .16);
+  border-radius: 2px;
+  background: rgb(5 9 10 / .48);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: rgb(237 242 236 / .62);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10px;
+  letter-spacing: .04em;
   line-height: 1.4;
-  text-align: center;
+  text-align: left;
   text-transform: uppercase;
   pointer-events: none;
+  transition: opacity 280ms ease, transform 280ms ease;
+}
+
+.hint::before {
+  content: '';
+  flex: none;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--site-accent, #c6ff5e);
+  opacity: .75;
+}
+
+.hint[data-dismissed="true"] {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint { transition: none; }
+  .hint[data-dismissed="true"] { transform: none; }
 }
 
 .touchHint {
