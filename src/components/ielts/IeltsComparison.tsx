@@ -20,6 +20,9 @@ const PALETTE_KEY = 'ielts:highlight-palette';
 const PALETTE_EVENT = 'ielts:highlight-palette-changed';
 const ONLY_HIGH_KEY = 'ielts:only-high';
 const ONLY_HIGH_EVENT = 'ielts:only-high-changed';
+/** 遮住 8 分版自测：先看 5 分原句自己改，再点开对照（思路取自 Echo Loop 的复述遮罩）。 */
+const SELF_TEST_KEY = 'ielts:self-test';
+const SELF_TEST_EVENT = 'ielts:self-test-changed';
 /** 正文字号四档：0.94 略小、1 现状、1.08 / 1.18 逐级放大。倍数作用在两版英文与译文上。 */
 const FONT_SCALES = [0.94, 1, 1.08, 1.18] as const;
 const FONT_KEY = 'ielts:font-scale';
@@ -59,6 +62,19 @@ function subscribeOnlyHigh(listener: () => void) {
   };
 }
 
+function readSelfTest() {
+  try { return window.localStorage.getItem(SELF_TEST_KEY) === '1'; } catch { return false; }
+}
+
+function subscribeSelfTest(listener: () => void) {
+  window.addEventListener('storage', listener);
+  window.addEventListener(SELF_TEST_EVENT, listener);
+  return () => {
+    window.removeEventListener('storage', listener);
+    window.removeEventListener(SELF_TEST_EVENT, listener);
+  };
+}
+
 /** 字号档位记在本机，和配色/只看 8 分版同一套约定；越界值夹回默认档。 */
 function readFontScale(): number {
   try {
@@ -91,6 +107,10 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
   const savedOnlyHigh = useSyncExternalStore(subscribeOnlyHigh, readOnlyHigh, () => false);
   const [temporaryOnlyHigh, setTemporaryOnlyHigh] = useState<boolean | null>(null);
   const onlyHigh = temporaryOnlyHigh ?? savedOnlyHigh;
+  const savedSelfTest = useSyncExternalStore(subscribeSelfTest, readSelfTest, () => false);
+  const [temporarySelfTest, setTemporarySelfTest] = useState<boolean | null>(null);
+  const selfTestActive = (temporarySelfTest ?? savedSelfTest) && !onlyHigh;
+  const [revealedPairs, setRevealedPairs] = useState<number[]>([]);
   const savedFontScale = useSyncExternalStore(subscribeFontScale, readFontScale, () => 1);
   const [temporaryFontScale, setTemporaryFontScale] = useState<number | null>(null);
   const fontScale = temporaryFontScale ?? savedFontScale;
@@ -159,7 +179,40 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
     } catch {
       setTemporaryOnlyHigh(next);
     }
+    if (next) writeSelfTest(false);
   }
+
+  function writeSelfTest(value: boolean) {
+    try {
+      window.localStorage.setItem(SELF_TEST_KEY, value ? '1' : '0');
+      setTemporarySelfTest(null);
+      window.dispatchEvent(new Event(SELF_TEST_EVENT));
+    } catch {
+      setTemporarySelfTest(value);
+    }
+  }
+
+  /** 自测遮罩与「只看 8 分版」互斥：遮住的对象就是 8 分版，两个同时开没有意义。 */
+  function toggleSelfTest() {
+    const next = !selfTestActive;
+    writeSelfTest(next);
+    setRevealedPairs([]);
+    if (next) {
+      try {
+        window.localStorage.setItem(ONLY_HIGH_KEY, '0');
+        setTemporaryOnlyHigh(null);
+        window.dispatchEvent(new Event(ONLY_HIGH_EVENT));
+      } catch {
+        setTemporaryOnlyHigh(false);
+      }
+    }
+  }
+
+  const toggleReveal = (index: number, reveal: boolean) => {
+    setRevealedPairs(current => reveal
+      ? (current.includes(index) ? current : [...current, index])
+      : current.filter(item => item !== index));
+  };
 
   function changeFontScale(next: number) {
     try {
@@ -513,6 +566,10 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
         </select>
       </label>
       {view === 'segments' && <>
+        <button type="button" role="switch" aria-checked={selfTestActive}
+          onClick={() => { setLookup(null); toggleSelfTest(); }} className={styles.translationSwitch}>
+          <span aria-hidden="true" className={styles.switchTrack}><span /></span>{copy.selfTest}
+        </button>
         <label className={styles.focusLabel}>{copy.focusLabel}
           <select value={focus} onChange={event => setFocus(event.target.value as 'all' | IeltsFocus)} className={styles.focusSelect}>
             <option value="all">{copy.focusAll}</option>
@@ -527,7 +584,7 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
   );
 
   return (
-    <div ref={readerRef} className={styles.reader} data-highlight-palette={palette} data-only-high={onlyHigh ? 'true' : 'false'}
+    <div ref={readerRef} className={styles.reader} data-highlight-palette={palette} data-only-high={onlyHigh ? 'true' : 'false'} data-self-test={selfTestActive ? 'true' : 'false'}
       style={{ '--reader-scale': String(FONT_SCALES[fontScale] ?? 1) } as CSSProperties}>
       <div ref={toolbarRef} className={styles.toolbar} data-ielts-toolbar>
         <div className={styles.primaryControls}>
@@ -588,8 +645,9 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
               <h3>{copy.paragraphLabel(paragraphIndex + 1)}</h3>
               <span>{copy.sentenceCount(indices.length)}</span>
             </header>
-            <IeltsExpressionBlocks edits={expressionEditsForParagraph(segments, paragraphIndex + 1)}
-              paragraph={paragraphIndex + 1} locale={locale} focus={focus} onLocate={locateExpression} />
+            {/* 自测模式下收起「本段改写重点」：升级表达本身就是 8 分版的内容，先藏着才考得出来 */}
+            {!selfTestActive && <IeltsExpressionBlocks edits={expressionEditsForParagraph(segments, paragraphIndex + 1)}
+              paragraph={paragraphIndex + 1} locale={locale} focus={focus} onLocate={locateExpression} />}
             <div className={styles.columnHeadings} aria-hidden="true">
               {!onlyHigh && <span data-side="low">{copy.bandLowFull}</span>}<span data-side="high">{copy.bandHighFull}</span>
             </div>
@@ -598,8 +656,10 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
               const open = openRows.includes(index);
               const focused = focus !== 'all' && segment.focus.includes(focus);
               const noteId = `ielts-note-${index}`;
+              const selfTestHidden = selfTestActive && !revealedPairs.includes(index);
               return <div key={index} id={`ielts-sentence-${index}`} className={styles.sentenceCard} data-focused={focused} data-note-open={open} data-sentence-index={index}
-                data-flash={flashPair === index ? 'true' : undefined}>
+                data-flash={flashPair === index ? 'true' : undefined}
+                data-self-test={selfTestActive ? (selfTestHidden ? 'hidden' : 'revealed') : undefined}>
                 <div className={styles.pairHeader}>
                   <span>{copy.sentenceLabel(index + 1)}</span>
                   <button type="button" ref={element => { noteButtons.current[index] = element; }} className={styles.noteButton} aria-expanded={open} aria-controls={noteId}
@@ -616,9 +676,23 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
                   {!onlyHigh && showTranslations && hasTranslations && <div className={`${styles.translationCell} ${styles.lowTranslation}`}>{translation(index, 'low')}</div>}
                   <div className={`${styles.englishCell} ${styles.highCell}`}>
                     <p className={styles.mobileLabel} data-side="high">{copy.highLabel}</p>
-                    <p lang="en" className={styles.revised} data-essay-side="high">{renderSentence(differences[index].high, 'high', index)}</p>
+                    {selfTestHidden ? (
+                      <button type="button" className={styles.selfTestCover} onClick={() => toggleReveal(index, true)}
+                        aria-label={`${copy.sentenceLabel(index + 1)} · ${copy.selfTestReveal}`}>
+                        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" /><circle cx="12" cy="12" r="2.6" />
+                        </svg>
+                        <span className={styles.selfTestCoverTitle}>{copy.selfTestReveal}</span>
+                        <span className={styles.selfTestCoverHint}>{copy.selfTestCoverHint}</span>
+                      </button>
+                    ) : <>
+                      <p lang="en" className={styles.revised} data-essay-side="high">{renderSentence(differences[index].high, 'high', index)}</p>
+                      {selfTestActive && <button type="button" className={styles.selfTestHide} onClick={() => toggleReveal(index, false)}>
+                        <span aria-hidden="true">↺</span> {copy.selfTestHide}
+                      </button>}
+                    </>}
                   </div>
-                  {showTranslations && hasTranslations && <div className={`${styles.translationCell} ${styles.highTranslation}`}>{translation(index, 'high')}</div>}
+                  {showTranslations && hasTranslations && !selfTestHidden && <div className={`${styles.translationCell} ${styles.highTranslation}`}>{translation(index, 'high')}</div>}
                 </div>
                 <div id={noteId} hidden={!open} className={styles.note}>
                   <div className={styles.focusTags}>{segment.focus.map(item => <span key={item}>{IELTS_FOCUS_LABELS[item][locale]}</span>)}</div>

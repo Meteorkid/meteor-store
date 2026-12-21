@@ -84,6 +84,19 @@
 .highCell { margin-top: 1.3rem; }
 /* 只看 8 分版：5 分版整列收掉后，高分句就是这一对的第一块，不再和隐形内容拉开距离 */
 .reader[data-only-high='true'] .highCell { margin-top: 0; }
+/* 自测模式：8 分版先盖住，点开再对照；盖板按 44px 触控高度给足 */
+.selfTestCover {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.35rem;
+  width: 100%; min-height: 6.25rem; padding: 0.9rem 1rem;
+  border: 1px dashed var(--ielts-upgrade-border); border-radius: 0.85rem;
+  background: rgb(255 255 255 / 3%); color: var(--ielts-upgrade-ink); text-align: center; cursor: pointer;
+}
+.selfTestCoverTitle { font-size: 0.9375rem; font-weight: 600; line-height: 1.4; color: #fff; }
+.selfTestCoverHint { font-size: 0.75rem; line-height: 1.5; color: rgb(255 255 255 / 55%); }
+.selfTestHide {
+  display: inline-flex; align-items: center; gap: 0.3rem; min-height: 44px; margin-top: 0.35rem; padding: 0 0.25rem;
+  font-size: 0.8125rem; color: rgb(255 255 255 / 60%); text-decoration: underline; text-underline-offset: 0.3em; cursor: pointer;
+}
 .reader .translation { color: rgb(255 255 255 / 72%); font-family: var(--font-geist-sans), Arial, sans-serif; font-size: calc(0.875rem * var(--reader-scale, 1)); font-weight: 400; line-height: 1.85; letter-spacing: 0.012em; padding-top: 0.65rem; overflow-wrap: anywhere; }
 .rowFooter { display: flex; align-items: center; justify-content: space-between; padding: 0.4rem 1rem 0.25rem; font-size: 0.75rem; color: rgb(255 255 255 / 65%); }
 .noteButton { display: inline-flex; align-items: center; gap: 0.65rem; padding: 0.25rem 0.4rem; }
@@ -121,7 +134,8 @@
   .reader[data-only-high='true'] .highTranslation { grid-column: 1; }
 }
 @media (hover: hover) and (pointer: fine) {
-  .modeButton:hover, .controlButton:hover, .noteButton:hover, .translationSwitch:hover { color: #fff; }
+  .modeButton:hover, .controlButton:hover, .noteButton:hover, .translationSwitch:hover, .selfTestHide:hover { color: #fff; }
+  .selfTestCover:hover { background: rgb(255 255 255 / 6%); }
 }
 @media (prefers-reduced-motion: reduce) {
   .reader button, .switchTrack, .switchTrack > span { transition: none; transform: none; }
