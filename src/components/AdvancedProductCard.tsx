@@ -14,10 +14,11 @@ interface AdvancedProductCardProps {
   product: LocalizedProduct;
   freeLifetimeClaim?: boolean;
   /** 最新版本发布日期（YYYY-MM-DD），服务端从 release 快照算好传入；无真实数据不传 */
+  pricesAvailable?: boolean;
   releaseDate?: string;
 }
 
-export default function AdvancedProductCard({ product, freeLifetimeClaim = false, releaseDate }: AdvancedProductCardProps) {
+export default function AdvancedProductCard({ product, freeLifetimeClaim = false, pricesAvailable = true, releaseDate }: AdvancedProductCardProps) {
   const locale = useLocale();
   const t = useTranslations('ProductsPage');
   const cardRef = useRef<HTMLDivElement>(null);
@@ -108,7 +109,7 @@ export default function AdvancedProductCard({ product, freeLifetimeClaim = false
 
           {/* Price + CTA row */}
           <div className="flex items-center justify-between">
-            {SHOW_PRICING && (
+            {SHOW_PRICING && (pricesAvailable || minPrice === 0) && (
               <div className="flex items-baseline gap-1">
                 {freeLifetimeClaim || minPrice === 0 ? (
                   <span className="flex items-baseline gap-1.5">

@@ -7,8 +7,9 @@ import { createWechatOrder, isWechatConfigured } from '@/lib/wechat';
 import { findProduct } from '@/lib/products';
 import { PASS_NAME, PASS_PRODUCT_ID, findPassPlan } from '@/data/pass';
 import { MAC_DESKTOP_BUNDLE_ID, MAC_DESKTOP_BUNDLE_NAME, findMacDesktopBundlePlan } from '@/data/mac-desktop-bundle';
-import { PAID_SOFTWARE_PRODUCT_IDS, SOFTWARE_PRODUCT_IDS } from '@/lib/software-licenses/types';
-import { isSiteFreeLicenseEnabled } from '@/lib/free-license';
+import { SOFTWARE_PRODUCT_IDS } from '@/lib/software-licenses/types';
+import { storefrontPrices } from '@/lib/pricing/store';
+import { isFreeProduct, priceKey } from '@/lib/pricing/model';
 import { db } from '@/lib/db';
 import { orders } from '@/lib/db/schema';
 import { rateLimit, getClientIp } from '@/lib/rate-limit';
@@ -43,6 +44,7 @@ const PaymentSchema = z.object({
   email: z.string().email().max(254),
   isMobile: z.boolean().optional(),
   isAnnual: z.boolean().optional(),
+  expectedAmountMinor: z.number().int().positive().optional(),
 });
 
 // 创建支付订单
@@ -76,9 +78,6 @@ export async function POST(request: NextRequest) {
     }
 
     const { productName, planId, planName, email, isMobile, isAnnual, paymentMethod } = parsed.data;
-    if ((productName === MAC_DESKTOP_BUNDLE_ID || (PAID_SOFTWARE_PRODUCT_IDS as readonly string[]).includes(productName)) && await isSiteFreeLicenseEnabled()) {
-      return NextResponse.json({ error: '全站限免开启中，请免费领取永久激活码，不要重复付款' }, { status: 409 });
-    }
     const session = await getSession();
     // 新客户端按邮箱合并续费和设备额度，邮箱必须由下单者证明拥有。
     // 否则游客填他人邮箱购买短期码后，可能继承该邮箱的历史永久授权。
@@ -163,6 +162,21 @@ export async function POST(request: NextRequest) {
       resolvedPlanId = tier.id;
       resolvedPlanName = tier.name.zh;
       subjectName = product.name.zh;
+    }
+
+    if (priceCNY > 0) {
+      const prices = await storefrontPrices();
+      if (!prices) return NextResponse.json({ error: '暂时无法核对价格，请稍后再试' }, { status: 503 });
+      if (isFreeProduct(productName, prices.siteFree, prices.freeIds)) {
+        return NextResponse.json({ error: '此产品正在限免，请免费领取永久激活码' }, { status: 409 });
+      }
+      const current = prices.cny[priceKey('CNY', productName, resolvedPlanId)];
+      const expected = parsed.data.expectedAmountMinor ?? Math.round(priceCNY * 100);
+      if (current) priceCNY = current.price;
+      // 老页面以原档位作为报价，新页面提交展示金额。报价只用于冲突检查，绝不参与定价。
+      if (expected !== Math.round(priceCNY * 100)) {
+        return NextResponse.json({ code: 'PRICE_CHANGED', error: '价格已更新，请刷新页面后确认新价格' }, { status: 409 });
+      }
     }
 
     // 免费方案由产品页直接进入公开下载，不创建订单和授权码。

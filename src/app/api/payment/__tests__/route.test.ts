@@ -13,11 +13,12 @@ vi.mock('@/lib/rate-limit', () => ({
 }));
 
 const inserted: Record<string, unknown>[] = [];
+const priceRows: { key: string; value: unknown }[] = [];
 vi.mock('@/lib/db', () => ({
   db: {
     select: () => ({
       from: () => ({
-        where: () => ({ limit: async () => [] }),
+        where: () => ({ limit: async (count: number) => count > 1 ? priceRows : [] }),
       }),
     }),
     insert: () => ({
@@ -55,6 +56,7 @@ describe('创建支付订单', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     inserted.length = 0;
+    priceRows.length = 0;
     alipayConfigured.mockReturnValue(true);
     createDesktopOrder.mockResolvedValue('https://openapi.alipay.com/pay');
     wechatConfigured.mockReturnValue(true);
@@ -63,8 +65,40 @@ describe('创建支付订单', () => {
   });
   afterEach(() => vi.unstubAllEnvs());
 
-  // XIsland / XNook 已改为限时免费（定价卡直接走 /api/claim），下单链路只剩 Pass，
-  // 但「授权类产品必须验证邮箱」这条规则仍然必须守住。
+  it.each([
+    ['xisland', 'lifetime', 'wechat'], ['xnook', 'lifetime', 'alipay'],
+    ['mac-desktop-bundle', 'annual', 'alipay'], ['meteor-pass', 'monthly', 'wechat'],
+  ])('服务端按实时人民币报价创建 %s %s 的 %s 订单，拒绝过期报价', async (productName, planId, paymentMethod) => {
+    const { POST } = await import('../route');
+    priceRows.push({ key: `price:CNY:${productName}:${planId}`, value: {
+      revision: crypto.randomUUID(), terms: { regular: 1500, sale: 1201 },
+    } });
+    const make = (expectedAmountMinor?: number) => new Request('https://www.imagentx.top/api/payment', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ productName, planId, planName: planId, email: 'buyer@example.com', paymentMethod, expectedAmountMinor }),
+    }) as NextRequest;
+    createWechat.mockResolvedValue({ codeUrl: 'weixin://wxpay/bizpayurl?pr=fixture' });
+    expect((await POST(make(1))).status).toBe(409);
+    expect((await POST(make())).status).toBe(409);
+    expect(inserted).toHaveLength(0);
+    expect((await POST(make(1201))).status).toBe(200);
+    expect(inserted).toHaveLength(1);
+    expect(inserted[0]).toMatchObject({ productId: productName, planId, paymentMethod, amountCny: 12.01 });
+    if (paymentMethod === 'wechat') expect(createWechat).toHaveBeenCalledWith(expect.objectContaining({ amountCny: 12.01 }));
+    else expect(createDesktopOrder).toHaveBeenCalledWith(expect.objectContaining({ amount: 12.01 }));
+  });
+
+  it('单独限免只拦截对应的付费下单，失效配置不可降级到默认价', async () => {
+    const { POST } = await import('../route');
+    const make = (productName: string) => new Request('https://www.imagentx.top/api/payment', { method: 'POST',
+      body: JSON.stringify({ productName, planName: 'lifetime', planId: 'lifetime', paymentMethod: 'alipay', email: 'buyer@example.com' }) }) as NextRequest;
+    priceRows.push({ key: 'price:CNY:xisland:lifetime', value: { revision: crypto.randomUUID(), terms: { regular: 1290, free: true } } });
+    expect((await POST(make('xisland'))).status).toBe(409);
+    expect((await POST(make('xnook'))).status).toBe(200);
+    priceRows[0].value = { regular: 0 };
+    expect((await POST(make('xisland'))).status).toBe(503);
+    expect(inserted).toHaveLength(1);
+  });
   it.each(['meteor-pass'])('启用软件授权后 %s 下单必须验证邮箱', async (productName) => {
     vi.stubEnv('SOFTWARE_LICENSE_ENABLED', 'true');
     const { POST } = await import('../route');

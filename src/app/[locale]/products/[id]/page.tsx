@@ -33,7 +33,8 @@ import { buildBreadcrumbSchema, buildProductSchema } from '@/lib/structured-data
 import { routing, type Locale } from '@/i18n/routing';
 import { isSoftwareLicensingEnabled } from '@/lib/software-licenses/config';
 import { hasLimitedFreeLicense } from '@/lib/software-licenses/offers';
-import { isSiteFreeLicenseEnabled } from '@/lib/free-license';
+import { storefrontPrices } from '@/lib/pricing/store';
+import { isFreeProduct, priceProduct } from '@/lib/pricing/model';
 import { isSoftwareProductId } from '@/lib/software-licenses/types';
 import { freeLicenseBannerTitle } from '@/data/free-license-offer';
 import { getSession } from '@/lib/auth';
@@ -93,13 +94,16 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
   const raw = await getProductWithCurrentDownloads(id);
   if (!raw) notFound();
 
-  const product = localizeProduct(raw, locale as Locale);
+  const needsQuote = raw.pricing.some(tier => tier.price > 0);
+  const prices = SHOW_PRICING && needsQuote ? await storefrontPrices() : null;
+  const showPricing = SHOW_PRICING && (!needsQuote || (!!prices && !prices.unavailable.includes(id)));
+  const product = priceProduct(localizeProduct(raw, locale as Locale), prices?.cny ?? {});
   const isAnnual = annual === 'true';
   const trialHref = getAppTrialHref(product.id);
   const experienceLabel = t(getBrowserExperience(product)?.requiresLogin && !(await getSession()) ? 'loginToExperience' : 'onlineExperience');
   const primaryDownload = product.downloads?.find((download) => download.icon !== 'github');
   const softwareTrial = isSoftwareLicensingEnabled() && isSoftwareProductId(id);
-  const freeLicenseOffer = SHOW_PRICING && hasLimitedFreeLicense(product, await isSiteFreeLicenseEnabled());
+  const freeLicenseOffer = !!prices && hasLimitedFreeLicense(product, isFreeProduct(id, prices.siteFree, prices.freeIds));
   // 领过码就把下载区的引导换成「去账户页查看」，不再劝人重复领取一次。
   const licenseClaimed = softwareTrial ? await hasClaimedLicense(id) : false;
   const studentSubject = encodeURIComponent(`${student('emailSubject')} · ${product.name}`);
@@ -124,9 +128,9 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
 
   // 产品实体 + 面包屑。价格是否下发跟着 SHOW_PRICING 走，见 structured-data.ts 的说明。
   const productSchema = buildProductSchema({
-    product,
+    product: freeLicenseOffer ? { ...product, pricing: product.pricing.map(plan => ({ ...plan, price: 0 })) } : product,
     locale: locale as Locale,
-    showPricing: SHOW_PRICING,
+    showPricing,
     // 集成路线写进 featureList：页面上可见，措辞与页面一致（含验证状态）。
     // 其他产品没有这个概念，只给 XIsland 传。
     featureList:
@@ -385,13 +389,14 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
           </div>
         </section>
 
-        {SHOW_PRICING && (
+        {SHOW_PRICING && !showPricing && <p id="pricing" role="status">{locale === 'en' ? 'Prices are temporarily unavailable. Please refresh the page.' : '暂时无法获取价格，请刷新页面重试。'}</p>}
+        {showPricing && (
           <>
           <PassOwnedBadge />
           <section id="pricing" className="mb-16 scroll-mt-20">
             <h2 className="mb-6 text-center text-2xl font-bold text-white">{t('pricing')}</h2>
             {freeLicenseOffer && <div className="mx-auto mb-6 max-w-2xl rounded-2xl border border-violet-400/20 bg-violet-500/5 p-5 text-center">
-              <p className="text-white">{freeLicenseBannerTitle[locale as Locale]}</p>
+              <p className="text-white">{prices?.siteFree ? freeLicenseBannerTitle[locale as Locale] : locale === 'en' ? 'Claim a free lifetime activation code for this app.' : '本产品限时免费，可领取永久激活码。'}</p>
               <p className="mt-2 text-sm leading-relaxed text-white/70">{locale === 'en' ? 'One clear path: 1) Download and try every feature for 7 days — no login needed. 2) Sign in and claim the free lifetime code below; it is emailed to your registered address and shown in your account. 3) Enter the code in the app to keep using it after the trial. Up to 3 devices per product, with device unlinking.' : '一条清晰路径：① 下载后完整体验 7 天，无需登录；② 登录后在下方「免费领取」档领取永久激活码，激活码会发到注册邮箱，也可在账户页查看；③ 把激活码填入软件，试用结束后继续永久使用。每款最多激活 3 台设备，支持解绑换机。'}</p>
               <Link href="/pricing#compare" className="mt-3 inline-flex min-h-11 items-center text-violet-300 underline underline-offset-4">{locale === 'en' ? 'Compare a single license with Meteor Pass' : '比较单品授权与 Meteor Pass'}</Link>
             </div>}
@@ -445,7 +450,7 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
               // 其余可直接下载的产品仍然只把用户带到下载区，不逼他先登录。
               claimDoneHref={isSoftwareProductId(product.id) ? '/account#software-licenses' : undefined}
               downloadAnchor={
-                product.downloads?.some((d) => !d.gated)
+                !freeLicenseOffer && product.downloads?.some((d) => !d.gated)
                   ? '#download'
                   : undefined
               }

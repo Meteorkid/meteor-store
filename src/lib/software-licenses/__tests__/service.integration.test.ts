@@ -54,6 +54,8 @@ describe.skipIf(process.env.SOFTWARE_LICENSE_INTEGRATION !== '1')('软件授权�
       CREATE TABLE invite_codes (id text PRIMARY KEY,code text,product_id text,plan_id text,plan_name text,max_uses integer,used_count integer,memo text,expires_at text,created_by text,status text,created_at text);
       CREATE TABLE invite_redemptions (id text PRIMARY KEY,invite_code_id text,user_id text,license_key text,redeemed_at text);`);
     await pool.query(readFileSync(join(process.cwd(), 'drizzle/0051_software_licenses.sql'), 'utf8'));
+    await pool.query(readFileSync(join(process.cwd(), 'drizzle/0065_commerce_pricing_free_toggle.sql'), 'utf8'));
+    await pool.query(readFileSync(join(process.cwd(), 'drizzle/0032_add_admin_audit_logs_and_totp.sql'), 'utf8').split('--> statement-breakpoint')[0]);
     await pool.query(readFileSync(join(process.cwd(), 'drizzle/0066_creem_orders.sql'), 'utf8'));
   }, 30_000);
 
@@ -62,7 +64,7 @@ describe.skipIf(process.env.SOFTWARE_LICENSE_INTEGRATION !== '1')('软件授权�
     sendAlert.mockClear();
     vi.stubEnv('CREEM_WEBHOOK_SECRET', randomUUID());
     sendOrder.mockResolvedValue(undefined);
-    await pool.query('TRUNCATE software_license_devices, software_license_trials, software_license_codes, invite_redemptions, invite_codes, license_keys, orders, users CASCADE');
+    await pool.query('TRUNCATE site_settings, admin_audit_logs, software_license_devices, software_license_trials, software_license_codes, invite_redemptions, invite_codes, license_keys, orders, users CASCADE');
   });
   afterAll(async () => {
     await Promise.all(testPools.map(connectionPool => connectionPool.end()));
@@ -132,6 +134,45 @@ describe.skipIf(process.env.SOFTWARE_LICENSE_INTEGRATION !== '1')('软件授权�
     expect(sendOrder).toHaveBeenCalledOnce();
   });
 
+  it('调价后旧订单重试沿用旧金额和原码，未登记的旧价新单拒绝，已核对的折扣按实付退款', async () => {
+    const { writeEntry } = await import('@/lib/pricing/store');
+    const { slotByKey } = await import('@/lib/pricing/catalog');
+    const slot = slotByKey.get('price:USD:xnook:lifetime')!;
+    const old = paid(CREEM_PRODUCTS[0], 'ord_old');
+    sendOrder.mockRejectedValueOnce(new Error('fixture'));
+    expect((await deliver('checkout.completed', old)).status).toBe(503);
+    const at = new Date(Date.now() - 1000).toISOString();
+    const actor = { adminId: 'operator', adminEmail: 'admin@example.invalid', ip: '127.0.0.1' };
+    const published = await writeEntry(slot, 'initial', actor, current => ({
+      terms: { ...current.terms, regular: 699, sale: 599, discount: { id: 'dis_promo', code: 'MSPROMO' } },
+    }));
+    const pending = await writeEntry(slot, published.revision, actor, (current, startedAt) => ({
+      terms: current.terms,
+      pending: { terms: { regular: 719, enabled: true, link: current.terms.link }, startedAt, lastAttempt: startedAt, operationId: randomUUID() },
+    }));
+    expect((await deliver('checkout.completed', old)).status).toBe(200);
+    await writeEntry(slot, pending.revision, actor, current => ({ terms: current.terms }));
+    expect(sendOrder.mock.calls[1][0].softwareLicenses[0].code === sendOrder.mock.calls[0][0].softwareLicenses[0].code).toBe(true);
+    expect((await deliver('checkout.completed', paid(CREEM_PRODUCTS[0], 'ord_late_wrong'))).status).toBe(400);
+    const late = paid(CREEM_PRODUCTS[0], 'ord_late');
+    Object.assign(late.order, { created_at: at });
+    expect((await deliver('checkout.completed', late)).status).toBe(200);
+    const sale = paid(CREEM_PRODUCTS[0], 'ord_sale');
+    Object.assign(sale.order, { amount: 699, amount_paid: 699, amount_due: 699, discount_amount: 100, discount: 'dis_wrong' });
+    expect((await deliver('checkout.completed', sale)).status).toBe(400);
+    Object.assign(sale.order, { discount: 'dis_promo' });
+    expect((await deliver('checkout.completed', sale)).status).toBe(200);
+    const result = await deliver('refund.created', { status: 'succeeded', order: sale.order, refund_amount: 699, refund_currency: 'USD',
+      transaction: { amount_paid: 699, currency: 'USD', order: sale.order.id } });
+    expect(await result.json()).toMatchObject({ refunded: true });
+    const saved = (await pool.query('SELECT external_order_id,amount_minor,status FROM orders ORDER BY external_order_id')).rows;
+    expect(saved).toEqual([
+      { external_order_id: 'ord_late', amount_minor: 599, status: 'paid' },
+      { external_order_id: 'ord_old', amount_minor: 599, status: 'paid' },
+      { external_order_id: 'ord_sale', amount_minor: 699, status: 'refunded' },
+    ]);
+  });
+
   it('Creem 正在处理的订单要求重投，超时后可重新认领', async () => {
     const data = paid(CREEM_PRODUCTS[0], 'ord_interrupted');
     const stamp = new Date().toISOString();
@@ -173,7 +214,7 @@ describe.skipIf(process.env.SOFTWARE_LICENSE_INTEGRATION !== '1')('软件授权�
     expect(results.map((result) => result.status).sort()).toEqual(['created', 'existing']);
     expect(await grantAdminPass({ ...input, planId: planId === 'monthly' ? 'annual' : 'monthly' })).toEqual({ status: 'conflict' });
     const ledger = await pool.query('SELECT payment_method, amount_cny, delivery_status FROM orders');
-    expect(ledger.rows).toEqual([{ payment_method: 'gift', amount_cny: 0, delivery_status: 'not_required' }]);
+    expect(ledger.rows).toEqual([{ payment_method: 'gift', amount_cny: '0.00', delivery_status: 'not_required' }]);
 
     const entitlement = await getUserEntitlementSummary('recipient', email);
     expect(entitlement.activePass).toMatchObject({ planId });

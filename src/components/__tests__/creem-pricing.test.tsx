@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { generateKeyPairSync } from 'node:crypto';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { PRICE_SLOTS, readEntry, usdOffer } from '@/lib/pricing/catalog';
 import { CREEM_PRODUCTS } from '@/lib/creem';
 import CreemPricing from '../CreemPricing';
 import PricingPage from '@/app/[locale]/pricing/page';
@@ -9,7 +10,12 @@ vi.mock('@/i18n/navigation', () => ({ Link: 'a' }));
 vi.mock('@/components/Header', () => ({ default: () => null }));
 vi.mock('@/components/Footer', () => ({ default: () => null }));
 vi.mock('@/components/PricingSection', () => ({ default: () => <div id="pricing" /> }));
-vi.mock('@/lib/software-licenses/offers', () => ({ currentFreeLicenseOffers: async () => [] }));
+vi.mock('@/lib/software-licenses/offers', () => ({ currentFreeLicenseOffers: () => ({ freeLicenseOffers: [], bundleFree: false }) }));
+function defaultUsd() {
+  return Object.fromEntries(PRICE_SLOTS.filter(slot => slot.currency === 'USD')
+    .map(slot => [slot.productId, usdOffer(slot, readEntry(slot, undefined), 0)]));
+}
+vi.mock('@/lib/pricing/store', () => ({ storefrontPrices: async () => ({ siteFree: false, freeIds: [], unavailable: [], cny: {}, usd: defaultUsd() }) }));
 vi.mock('@/lib/constants', async original => ({
   ...await original<typeof import('@/lib/constants')>(), SHOW_PRICING: true,
 }));
@@ -17,7 +23,7 @@ vi.mock('next-intl/server', () => ({ getTranslations: async () => (key: string) 
 
 const keys = ['XNOOK', 'XISLAND', 'MAC_DESKTOP_BUNDLE', 'METEOR_PASS'];
 const links = keys.map(key => `CREEM_PAYMENT_LINK_${key}`);
-const render = (free = false) => renderToStaticMarkup(<CreemPricing freeLicensing={free} />);
+const render = (free = false) => renderToStaticMarkup(<CreemPricing prices={defaultUsd()} freeLicensing={free} />);
 
 afterEach(() => vi.unstubAllEnvs());
 
@@ -40,6 +46,7 @@ describe('英文定价页的 Creem 卡支付', () => {
     }
     expect(html.match(/<button[^>]* disabled=""/g)).toHaveLength(4);
     expect(html).not.toContain('creem.io/payment/');
+    expect(html).not.toContain('/api/payment/creem?');
   });
 
   function enableDelivery() {
@@ -66,7 +73,9 @@ describe('英文定价页的 Creem 卡支付', () => {
       const card = cards.find(item => item.includes(`>${title}</h3>`));
       expect(card).toContain(price);
       expect(card).toContain(`aria-label="Buy ${title}"`);
-      expect(card).toContain(`href="https://www.creem.io/payment/${id}"`);
+      const offer = CREEM_PRODUCTS.find(item => item.creemProductId === id)!;
+      expect(card).toContain(`href="/api/payment/creem?product=${offer.productId}&amp;amount=${offer.amountMinor}"`);
+      expect(defaultUsd()[offer.productId].url).toBe(`https://www.creem.io/payment/${id}`);
     }
     expect(html).not.toContain('fixture');
     expect(html).not.toContain('PRIVATE KEY');
@@ -79,14 +88,14 @@ describe('英文定价页的 Creem 卡支付', () => {
     const urls = CREEM_PRODUCTS.map(p => `https://www.creem.io/payment/${p.creemProductId}`);
     for (const wrong of ['', '   ', urls[1], urls[0] + '?units=2', urls[0] + '#other', urls[0].replace('www.', 'test.'), urls[0].replace('https:', 'http:'), urls[0].replace('creem.io', 'creem.io.invalid')]) {
       vi.stubEnv(links[0], wrong);
-      expect(render().match(/href="https:\/\/www\.creem\.io\/payment\//g)).toHaveLength(3);
-      expect(render()).not.toContain(urls[0]);
+      expect(render().match(/href="\/api\/payment\/creem\?/g)).toHaveLength(3);
+      expect(render()).not.toContain('product=xnook');
     }
     vi.stubEnv(links[0], urls[0]);
-    expect(render()).toContain(urls[0]);
-    expect(render(true)).not.toContain(urls[0]);
-    expect(render(true)).not.toContain(urls[2]);
-    expect(render(true)).toContain(urls[3]);
+    expect(render()).toContain('product=xnook');
+    expect(render(true)).not.toContain('product=xnook');
+    expect(render(true)).not.toContain('product=mac-desktop-bundle');
+    expect(render(true)).toContain('product=meteor-pass');
   });
 
   it.each([
@@ -95,6 +104,6 @@ describe('英文定价页的 Creem 卡支付', () => {
   ])('交付条件不满足时不下发付款链接 %s', (key, value) => {
     enableDelivery();
     vi.stubEnv(key, value);
-    expect(render()).not.toContain('creem.io/payment/');
+    expect(render()).not.toContain('/api/payment/creem?');
   });
 });

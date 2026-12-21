@@ -9,6 +9,7 @@ import CreemPricing from '@/components/CreemPricing';
 import { SectionMasthead } from '@/components/section/SectionPage';
 import { productLineIds } from '@/data/product-tracks';
 import { SHOW_PRICING } from '@/lib/constants';
+import { storefrontPrices } from '@/lib/pricing/store';
 import { currentFreeLicenseOffers } from '@/lib/software-licenses/offers';
 
 export async function generateMetadata({
@@ -36,16 +37,19 @@ export async function generateMetadata({
 export const dynamic = 'force-dynamic';
 
 export default async function PricingPage({
-  params,
+  params, searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams?: Promise<{ updated?: string }>;
 }) {
   if (!SHOW_PRICING) notFound();
 
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'PricingPage' });
 
-  const freeLicenseOffers = await currentFreeLicenseOffers(locale === 'en' ? 'en' : 'zh');
+  const updated = (await searchParams)?.updated === '1';
+  const prices = await storefrontPrices();
+  const { freeLicenseOffers, bundleFree } = currentFreeLicenseOffers(locale === 'en' ? 'en' : 'zh', prices);
   return (
     <div className="min-h-screen bg-black text-white">
       <Header />
@@ -57,18 +61,25 @@ export default async function PricingPage({
         />
 
         <div className="mx-auto w-full max-w-7xl px-4 py-8 md:py-10">
-          {locale === 'en' && (
+          {!prices && <p role="status" className="py-12 text-center">{locale === 'en' ? 'Prices are temporarily unavailable. Please refresh the page.' : '暂时无法获取价格，请刷新页面重试。'}</p>}
+          {prices && locale === 'en' && (
             <>
-              <CreemPricing freeLicensing={freeLicenseOffers.length > 0} />
+              {updated && <p role="status" className="mx-auto mb-4 max-w-6xl rounded-xl bg-white/10 p-4 text-sm text-white">
+                The price or payment options have changed. Review the current offer before continuing.
+              </p>}
+              <CreemPricing prices={prices.usd} freeLicensing={prices.siteFree} freeIds={prices.freeIds} unavailable={prices.unavailable} />
               <h2 className="t-title-2 mb-6 border-t border-white/10 pt-9 text-center">Plans in CNY</h2>
             </>
           )}
-          <PricingSection
+          {prices && <PricingSection
+            prices={prices.cny}
+            unavailable={prices.unavailable}
+            bundleFree={bundleFree}
             productCount={productLineIds.length}
             freeLicenseOffers={freeLicenseOffers}
             cosmic
             showHeader={false}
-          />
+          />}
         </div>
       </main>
       <Footer />

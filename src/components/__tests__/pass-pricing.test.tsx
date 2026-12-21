@@ -8,7 +8,6 @@ vi.mock('@/i18n/navigation', () => ({ Link: 'a', useRouter: () => ({ push: vi.fn
 vi.mock('../AuthProvider', () => ({ useAuth: () => ({ user: { id: 'owner-a' }, loading: false }) }));
 vi.mock('../PaymentModal', () => ({ default: (props: unknown) => { mocks.paymentModal(props); return null; } }));
 vi.mock('../RedeemDialog', () => ({ default: () => null }));
-vi.mock('@/lib/free-license', () => ({ isSiteFreeLicenseEnabled: async () => true }));
 
 import PricingSection from '../PricingSection';
 import ProductPricingCards from '../ProductPricingCards';
@@ -28,7 +27,7 @@ describe('真实会员状态驱动购买引导', () => {
   it('仅给当前可领取永久码的单品入口，并从 Pass 实际售价生成对照', async () => {
     vi.stubEnv('SOFTWARE_LICENSE_ENABLED', 'true');
     try {
-      const offers = await currentFreeLicenseOffers('zh');
+      const { freeLicenseOffers: offers } = currentFreeLicenseOffers('zh', { siteFree: true, freeIds: [] });
       expect(offers.map(offer => offer.id)).toEqual(['xisland', 'xnook']);
       const html = renderToStaticMarkup(<PricingSection productCount={5} freeLicenseOffers={offers} />);
       expect(html).toContain('<table id="compare"');
@@ -38,7 +37,7 @@ describe('真实会员状态驱动购买引导', () => {
       expect(hasLimitedFreeLicense(original, false)).toBe(false); expect(hasLimitedFreeLicense(original, true)).toBe(true);
       expect(hasLimitedFreeLicense({ ...original, status: 'coming_soon' }, true)).toBe(false);
       vi.stubEnv('SOFTWARE_LICENSE_ENABLED', 'false');
-      expect(await currentFreeLicenseOffers('en')).toEqual([]);
+      expect(currentFreeLicenseOffers('en', { siteFree: true, freeIds: [] })).toEqual({ freeLicenseOffers: [], bundleFree: false });
       expect(renderPricing()).not.toContain('id="compare"');
     } finally {
       vi.unstubAllEnvs();

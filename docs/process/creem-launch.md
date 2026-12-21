@@ -53,6 +53,19 @@
 - 邮件交付失败、认领尚未完成或退款先到找不到订单时返回 503。中断的交付在 10 分钟后可重新认领。优先核对原订单并重发原事件，禁止另建订单重新发码。若有疑问，先将对应变量显式置空并重新加载，再检查按钮是否已停用。删除变量会恢复内置地址。仅关闭站内入口不能阻止已经分享的链接继续收款，有必要时本人在 Creem 暂停相应商品，保留回调处理已付款和退款。
 - 部署前核对目标 main 提交、CI、磁盘和已验证备份。由 GitHub Runner 构建，禁止在 2 GB 生产机 build。发布后检查 PM2、健康端点、页面、静态资源和实际生效配置。异常则停开放链接，恢复兼容的应用产物和配置，保留订单、退款状态与 0066 数据。
 
+## 6. 后台价格管理
+
+从管理端「商业 → 价格管理」进入 `/zh/admin/pricing`。首次读取沿用上面的四个美元默认价和原有七个人民币默认价。管理端修改按币种、产品、档位独立生效，历史订单保留原金额。站点继续使用正式 Share 链接，点击 Buy 时 `GET /api/payment/creem` 会重新核对当前金额、链接开关、限免和交付条件。报价变化时返回英文定价页重新确认。
+
+- **人民币**　修改原价或优惠价，按需填写北京时间截止时间。留空则优惠一直有效，清空优惠价恢复原价。保存前检查变更摘要。用户持有旧报价时，支付接口返回 409 并提示刷新。服务端以数据库中的当前价创建支付宝或微信订单。
+- **限免**　XIsland、XNook 和效率包的永久档可单独开启免费领码，影响同一产品的两种币种。效率包限免时不再出售它的年付档。全站限免和单品限免任一个开启即生效。关闭限免不撤销已发授权。Pass 不参加此活动。
+- **美元**　仅在服务端安全配置 `CREEM_API_KEY`。密钥需能读取并修改正式店铺商品，管理定额优惠还需要相应的创建和撤销权限。它与回调验签密钥用途不同。配置缺失时不能修改美元金额，仍能暂停站内入口。实际开放收款还需要完成上面的交付和真实交易检查。
+- **同步**　先保存待核对目标并暂停单个链接，按固定商品 ID 读取 [Creem 商品](https://docs.creem.io/api-reference/endpoint/get-product)，核对正式模式、状态、美元和一次性计费。只有标价变化才[更新价格](https://docs.creem.io/api-reference/endpoint/update-product)并读回。优惠通过[固定金额优惠码](https://docs.creem.io/features/discounts)和 Share 参数生效，限定当前商品。提前更改优惠会撤销本站为该商品创建的上一活动码。已有其他渠道的促销须先人工核对，未经登记的优惠不会自动发码。
+- **故障处置**　同步中断会保留旧价和目标价，未确认的新价通知返回 503。等待 45 秒后可重试同一笔同步。目标有误时点击「核对 Creem 现价」，确认后再读一次，金额不一致则拒绝。恢复前还会[核对新旧优惠码](https://docs.creem.io/api-reference/endpoint/get-discount-code)，保留仍然有效的优惠映射。采用现价后保持链接关闭，不改动远端。请先在 Creem 检查未结束的优惠、已分享链接和待处理订单，再重新开放。历史订单依旧按原实付处理，删除历史记录会影响延迟回调核对。
+- **回退**　按最近调价记录重新保存正确的原价、优惠价和截止时间。不得只回滚网站代码或覆盖价格记录。切回旧版前先暂停付款，核实两端实际价格，保留能识别历史订单的回调处理能力。
+
+后台改价复用既有 `site_settings` 和 `admin_audit_logs`，不需要新增数据库迁移。隔离测试的授权库要执行 0065 和 0066，并包含管理员审计表。
+
 ### 字段核对依据
 
 按 [Creem Webhooks](https://docs.creem.io/code/webhooks) 核对原始字节 HMAC、重发与金额。标价使用 `order.amount`，实付按订单原币种的 `order.amount_paid`，核对 `amount_due` 和税额。扣款币种的退款只比较同币种 `refund_amount` 与 `transaction.amount_paid`。跨币种时不能拿美元标价直接比退款。另见 [Checkout Link](https://docs.creem.io/features/checkout/checkout-link)、[One Time Payments](https://docs.creem.io/features/one-time-payment) 和 [Resend 邮件幂等](https://resend.com/docs/dashboard/emails/idempotency-keys)。
@@ -62,7 +75,7 @@
 只在无真实服务凭据的隔离环境运行。集成测试需要可用的 PostgreSQL `initdb` 和 `pg_ctl`，自行创建临时 Unix 套接字实例。
 
 ```bash
-pnpm exec vitest run src/app/api/webhooks/creem src/lib/__tests__/creem.test.ts src/components/__tests__/creem-pricing.test.tsx src/lib/__tests__/order-fulfillment.test.ts src/lib/__tests__/email.test.ts src/app/api/payment src/app/api/__tests__/rate-limit-coverage.test.ts
-SOFTWARE_LICENSE_INTEGRATION=1 pnpm exec vitest run src/lib/software-licenses/__tests__/service.integration.test.ts src/lib/__tests__/payment-refunds.integration.test.ts --maxWorkers=1 --hookTimeout=30000
+pnpm exec vitest run src/app/api/admin/pricing src/lib/pricing src/app/api/webhooks/creem src/lib/__tests__/creem.test.ts src/components/__tests__/creem-pricing.test.tsx src/lib/__tests__/order-fulfillment.test.ts src/lib/__tests__/email.test.ts src/app/api/payment src/app/api/__tests__/rate-limit-coverage.test.ts
+SOFTWARE_LICENSE_INTEGRATION=1 pnpm exec vitest run src/lib/pricing src/lib/software-licenses/__tests__/service.integration.test.ts src/lib/__tests__/payment-refunds.integration.test.ts --maxWorkers=1 --hookTimeout=30000
 pnpm exec tsc --noEmit
 ```

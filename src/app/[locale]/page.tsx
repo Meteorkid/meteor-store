@@ -16,6 +16,8 @@ import CTASection from '@/components/CTASection';
 import BackToTop from '@/components/BackToTop';
 import { labProductIds, productLineIds } from '@/data/product-tracks';
 import { products } from '@/data/products';
+import { storefrontPrices } from '@/lib/pricing/store';
+import { priceKey } from '@/lib/pricing/model';
 import { currentFreeLicenseOffers } from '@/lib/software-licenses/offers';
 import { freeLicenseClaimLabel } from '@/data/free-license-offer';
 import { latestSnapshotRelease } from '@/data/product-changelog';
@@ -47,11 +49,14 @@ export default async function Home({
   const { locale } = await params;
   setRequestLocale(locale);
   const language = locale === 'en' ? 'en' : 'zh';
-  const freeLicenseOffers = await currentFreeLicenseOffers(language);
+  const prices = SHOW_PRICING ? await storefrontPrices() : null;
+  const { freeLicenseOffers, bundleFree } = currentFreeLicenseOffers(language, prices);
   const freeLicenseIds = new Set(freeLicenseOffers.map(offer => offer.id));
   const orbitProducts = products.map((product) => {
-    const paidPrice = Math.min(...product.pricing.map(plan => plan.price));
-    const priceLabel = freeLicenseIds.has(product.id)
+    const paidPrice = prices?.cny[priceKey('CNY', product.id, 'lifetime')]?.price ?? Math.min(...product.pricing.map(plan => plan.price));
+    const priceLabel = (!prices || prices.unavailable.includes(product.id)) && paidPrice > 0
+      ? (language === 'en' ? 'View details' : '查看详情')
+      : freeLicenseIds.has(product.id)
       ? `${freeLicenseClaimLabel[language]} · ${language === 'en' ? `was ¥${paidPrice}` : `原价 ¥${paidPrice}`}`
       : product.status === 'coming_soon'
         ? (language === 'en' ? 'Coming soon' : '即将上架')
@@ -96,7 +101,7 @@ export default async function Home({
       <FourRegions locale={language} />
 
       {/* Products Section */}
-      <ProductShowcase freeLicenseIds={freeLicenseOffers.map(offer => offer.id)} releaseDates={releaseDates} />
+      <ProductShowcase prices={prices?.cny ?? null} unavailable={prices?.unavailable} freeLicenseIds={freeLicenseOffers.map(offer => offer.id)} releaseDates={releaseDates} />
 
       {/* Product Demo */}
       <ProductDemo />
@@ -106,7 +111,7 @@ export default async function Home({
 
       {/* Pricing Section —— 全站唯一的定价区块。
           数量在服务端算，且只数主产品线：Pass 不覆盖实验室那七款（它们本来就免费） */}
-      {SHOW_PRICING && <PricingSection productCount={productLineIds.length} freeLicenseOffers={freeLicenseOffers} />}
+      {prices && <PricingSection prices={prices.cny} unavailable={prices.unavailable} bundleFree={bundleFree} productCount={productLineIds.length} freeLicenseOffers={freeLicenseOffers} />}
 
       {/* Newsletter Section */}
       <NewsletterSection />

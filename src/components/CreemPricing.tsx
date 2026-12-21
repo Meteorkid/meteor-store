@@ -1,43 +1,17 @@
 import { Link } from '@/i18n/navigation';
+import { isFreeProduct, priceLabels, type UsdPrice } from '@/lib/pricing/model';
 import { CREEM_PRODUCTS } from '@/lib/creem';
-import { isEmailDeliveryConfigured } from '@/lib/email';
-import { isSoftwareLicensingEnabled } from '@/lib/software-licenses/config';
-import { getSoftwareSigningKey } from '@/lib/software-licenses/lease';
+import { canDeliverCreem } from '@/lib/pricing/availability';
 import ProductLogo from './ProductLogo';
 
 type Offer = typeof CREEM_PRODUCTS[number];
 
-// 来自 Meteor Store 正式店铺的 Products → Copy link，和 webhook 白名单逐项核对。
-const details = {
-  xnook: {
-    title: 'XNook',
-    summary: 'Quick access to files, media and everyday Mac tools.',
-    shareUrl: 'https://www.creem.io/payment/prod_77EzXudqd58Jt7kPnURIAZ',
-  },
-  xisland: {
-    title: 'XIsland',
-    summary: 'Monitor coding agents and respond to approval requests on your Mac.',
-    shareUrl: 'https://www.creem.io/payment/prod_4dxMFOdEesfuv45Lb4Rczu',
-  },
-  'mac-desktop-bundle': {
-    title: 'Mac Desktop Efficiency Bundle',
-    summary: 'Both XNook and XIsland, with a separate activation code for each app.',
-    shareUrl: 'https://www.creem.io/payment/prod_1BKh1AqkaoTrbUZOmPX0RP',
-  },
-  'meteor-pass': {
-    title: 'Meteor Pass',
-    summary: 'Both desktop apps plus future personal tools in the XIsland line.',
-    shareUrl: 'https://www.creem.io/payment/prod_2a96xb88Kb3VqtnkrhAJar',
-  },
-} satisfies Record<Offer['productId'], { title: string; summary: string; shareUrl: string }>;
-
-// 环境变量显式置空即停用。覆盖值错误时也不回退，防止误开放或串产品。
-function paymentLink(offer: Offer): string | undefined {
-  const key = offer.productId.toUpperCase().replaceAll('-', '_');
-  const value = (process.env[`CREEM_PAYMENT_LINK_${key}`] ?? details[offer.productId].shareUrl).trim();
-  const id = /^https:\/\/(?:www\.)?creem\.io\/payment\/(prod_[a-zA-Z0-9]+)\/?$/.exec(value)?.[1];
-  return id === offer.creemProductId ? value : undefined;
-}
+const summaries: Record<Offer['productId'], string> = {
+  xnook: 'Quick access to files, media and everyday Mac tools.',
+  xisland: 'Monitor coding agents and respond to approval requests on your Mac.',
+  'mac-desktop-bundle': 'Both XNook and XIsland, with a separate activation code for each app.',
+  'meteor-pass': 'Both desktop apps plus future personal tools in the XIsland line.',
+};
 
 function OfferMark({ id }: { id: Offer['productId'] }) {
   if (id === 'meteor-pass') return (
@@ -51,19 +25,14 @@ function OfferMark({ id }: { id: Offer['productId'] }) {
   </div>;
 }
 
-function canDeliver(): boolean {
-  if (!process.env.CREEM_WEBHOOK_SECRET?.trim() || !isSoftwareLicensingEnabled() || !isEmailDeliveryConfigured()) return false;
-  try {
-    getSoftwareSigningKey();
-    return true;
-  } catch {
-    return false;
-  }
-}
-
 /** 服务端渲染：配置缺失、串产品或授权服务关闭时不下发付款链接。 */
-export default function CreemPricing({ freeLicensing }: { freeLicensing: boolean }) {
-  const ready = canDeliver();
+export default function CreemPricing({ freeLicensing, freeIds = [], prices, unavailable = [] }: {
+  freeLicensing: boolean;
+  freeIds?: string[];
+  unavailable?: string[];
+  prices: Record<string, UsdPrice>;
+}) {
+  const ready = canDeliverCreem();
   const button = 'mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-full px-4 text-sm font-semibold';
   return (
     <section id="international" aria-labelledby="international-title" className="mx-auto mb-12 max-w-6xl scroll-mt-24">
@@ -74,22 +43,29 @@ export default function CreemPricing({ freeLicensing }: { freeLicensing: boolean
       <p className="mt-2 text-sm leading-6 text-white/80">7-day free trial · Up to 3 devices per app · 180 days of support</p>
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {CREEM_PRODUCTS.map(offer => {
-          const { title, summary } = details[offer.productId];
-          const free = freeLicensing && offer.productId !== 'meteor-pass';
-          const link = ready && !free ? paymentLink(offer) : undefined;
+          const title = priceLabels[offer.productId].en;
+          const price = prices[offer.productId];
+          if (!price) return null;
+          const blocked = unavailable.includes(offer.productId);
+          const free = !blocked && isFreeProduct(offer.productId, freeLicensing, freeIds);
+          // 点击时再核对报价，避免已打开的旧标签页跳向涨价或已停用的收银台。
+          const link = ready && !blocked && !free && price.url
+            ? `/api/payment/creem?product=${offer.productId}&amount=${price.amount}`
+            : undefined;
           return (
             <article key={offer.productId} className="flex min-w-0 flex-col rounded-3xl border border-[var(--site-border)] bg-[var(--site-panel)] p-5">
               <div className="flex items-center gap-3 sm:flex-col sm:items-start">
                 <OfferMark id={offer.productId} />
                 <h3 className="t-title-4 text-balance">{title}</h3>
               </div>
-              <p className="mt-3 flex-1 text-sm leading-6 text-white/70">{summary}</p>
-              <p className="mt-5 flex items-baseline gap-2">
-                <span className="t-title-2 tabular-nums">${(offer.amountMinor / 100).toFixed(2)}</span>
+              <p className="mt-3 flex-1 text-sm leading-6 text-white/70">{summaries[offer.productId]}</p>
+              <p className="mt-5 flex flex-wrap items-baseline gap-2">
+                {!blocked && !free && !price.pending && price.original && <s className="text-white/65">${(price.original / 100).toFixed(2)}</s>}
+                <span className="t-title-2 tabular-nums">{blocked ? 'Unavailable' : free ? 'Free' : price.pending ? 'Updating…' : `$${(price.amount / 100).toFixed(2)}`}</span>
                 <span className="t-footnote text-white/70">Lifetime</span>
               </p>
               {free ? (
-                <a href="#compare" className={`${button} bg-[var(--site-choice)] text-white`}>View free licenses</a>
+                <a href={offer.productId === 'mac-desktop-bundle' ? '#bundle' : `/en/products/${offer.productId}#pricing`} className={`${button} bg-[var(--site-choice)] text-white`}>View free licenses</a>
               ) : link ? (
                 <a href={link} rel="noreferrer" aria-label={`Buy ${title}`} className={`${button} bg-[var(--site-accent)] text-black hover:brightness-110`}>Buy now</a>
               ) : (

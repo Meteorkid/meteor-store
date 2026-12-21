@@ -13,7 +13,7 @@ import type { LocalizedText } from './blog-sections';
  * 那些地方消费的是 `findProduct`，只认真实产品。需要「订单里可能出现的东西」
  * （支付校验、订单页、确认邮件）时用 `findPurchasable`。
  *
- * 改价只动这个文件：价格、时长、权益文案都在这里，前端与支付接口都从这里取。
+ * 这里保留默认价与权益，当前售价由服务端价格管理覆盖。
  *
  * **权益文案不要写得比实际交付更满**：站内只有一部分产品能在浏览器直接打开，
  * 其余是发放授权码。曾经写成「解锁全部站内应用 / 浏览器里直接用，无需下载」，
@@ -70,7 +70,6 @@ export const passPlans: PassPlan[] = [
     popular: true,
     features: [
       { zh: '月付的全部权益', en: 'Everything in Monthly' },
-      { zh: '平均每月约 ¥2.0，比连续月付省约 71%', en: 'About ¥2.0/month on average — about 71% less than paying monthly' },
       { zh: '优先邮件支持', en: 'Priority email support' },
       { zh: '一次付清，全年不再扣费', en: 'One payment, covers the whole year' },
     ],

@@ -65,6 +65,9 @@ type Checkout = {
   currency: string;
   amountMinor: number;
   paidAmountMinor: number;
+  orderedAt?: string;
+  discountId?: string;
+  discountMinor?: number;
 };
 
 type Reversal = {
@@ -95,19 +98,29 @@ function parseCheckout(checkout: JsonRecord, order: JsonRecord): Checkout | null
       (product.billing_type != null && product.billing_type !== 'onetime') ||
       (product.currency != null && currency(product.currency) !== code)) return null;
 
-  // 仅销售固定标价的单件买断。订单金额以产品币种记账，不能把本地扣款的 fx_* 当成美元。
+  // 只接收单件买断。订单金额以产品币种记账，不能把本地扣款的 fx_* 当成美元。
   const amount = money(order.amount);
   const paid = money(order.amount_paid);
   const tax = order.tax_amount == null || order.tax_amount === 0 ? 0 : money(order.tax_amount);
-  if (!amount || !paid || tax === undefined || (order.discount_amount ?? 0) !== 0 ||
+  const discount = order.discount_amount == null || order.discount_amount === 0 ? 0 : money(order.discount_amount);
+  const discountId = reference(order.discount, checkout.discount);
+  if (!amount || !paid || tax === undefined || discount === undefined || discount >= amount ||
+      (discount ? !discountId : order.discount != null || checkout.discount != null) ||
       (product.price != null && amount !== money(product.price)) ||
       (order.amount_due != null && paid !== money(order.amount_due))) return null;
-  const inclusive = paid === amount && tax <= paid;
-  const exclusive = paid === amount + tax;
+  const subtotal = amount - discount;
+  const inclusive = paid === subtotal && tax <= paid;
+  const exclusive = paid === subtotal + tax;
   if ((!inclusive && !exclusive) || (product.tax_mode === 'exclusive' && !exclusive)
       || (product.tax_mode === 'inclusive' && !inclusive)) return null;
 
-  return { kind: 'checkout.completed', externalOrderId, creemProductId, email, currency: code, amountMinor: amount, paidAmountMinor: paid };
+  const timestamp = str(order.created_at ?? checkout.created_at);
+  const orderedAt = timestamp && Number.isFinite(Date.parse(timestamp)) ? new Date(timestamp).toISOString() : undefined;
+  return {
+    kind: 'checkout.completed', externalOrderId, creemProductId, email, currency: code, amountMinor: amount, paidAmountMinor: paid,
+    ...(discount ? { discountId, discountMinor: discount } : {}),
+    ...(orderedAt ? { orderedAt } : {}),
+  };
 }
 
 function parseReversal(kind: Reversal['kind'], object: JsonRecord, order: JsonRecord, transaction: JsonRecord): Reversal | null {

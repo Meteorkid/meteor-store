@@ -64,6 +64,7 @@ export default function AdminNav({ counts }: { counts?: AdminBadgeCounts }) {
       title: t('groupCommerce'),
       items: [
         { href: '/admin/commerce', label: t('commerce') },
+        { href: '/admin/pricing', label: t('pricing') },
         { href: '/admin/product-updates', label: locale === 'en' ? 'Product updates' : '产品更新' },
       ],
     },

@@ -32,6 +32,7 @@ interface ProductCardProps {
   /** English pages use the standard mansion translation in the badge and tooltip. */
   locale?: 'zh' | 'en';
   siteFreeEnabled?: boolean;
+  pricesAvailable?: boolean;
 }
 
 export default async function ProductCard({
@@ -45,6 +46,7 @@ export default async function ProductCard({
   mansionRgb,
   locale = 'zh',
   siteFreeEnabled = false,
+  pricesAvailable = true,
 }: ProductCardProps) {
   const t = await getTranslations('ProductsPage');
   const minPrice = SHOW_PRICING ? Math.min(...product.pricing.map(p => p.price)) : 0;
@@ -111,7 +113,7 @@ export default async function ProductCard({
         </div>
 
         {/* Price / Coming soon */}
-        {SHOW_PRICING && (
+        {SHOW_PRICING && (pricesAvailable || minPrice === 0) && (
           <div className="flex items-baseline gap-1 border-t border-white/10 pt-4">
             {product.status === 'coming_soon' ? (
               <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-500/15 px-3 py-1 text-xs font-semibold text-violet-300">
