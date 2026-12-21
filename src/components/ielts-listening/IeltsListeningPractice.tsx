@@ -217,7 +217,13 @@ export default function IeltsListeningPractice({ lesson, locale, requestedScope,
     <ListeningQuestions lesson={lesson} answers={answers} onChange={setAnswers} scope={scope}
       graded={Boolean(grade)} grade={grade} locale={locale} disabled={Boolean(grade)} />
 
-    <ListeningAnswerSheet numbers={questionNumbers} answers={answers} grade={grade} locale={locale} onSubmit={submit} />
+    <ListeningAnswerSheet numbers={questionNumbers} answers={answers} grade={grade} locale={locale} onSubmit={submit}
+      onClear={number => setAnswers(current => {
+        if (!current[String(number)]) return current;
+        const next = { ...current };
+        delete next[String(number)];
+        return next;
+      })} />
 
     {!grade ? <div className="flex flex-wrap items-center gap-3">
       <button type="button" onClick={submit} className="inline-flex min-h-11 items-center rounded-xl border border-violet-300/50 bg-violet-400/20 px-5 text-sm font-semibold text-white">

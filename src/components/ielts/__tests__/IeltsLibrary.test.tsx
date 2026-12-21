@@ -2,7 +2,7 @@ import { isValidElement, type AnchorHTMLAttributes, type ReactElement } from 're
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const hooks = vi.hoisted(() => ({ states: [] as unknown[], index: 0 }));
+const hooks = vi.hoisted(() => ({ states: [] as unknown[], index: 0, lastRead: '' }));
 
 // Node 环境执行组件真实事件处理；浏览器布局、焦点与 Next 路由另做页面验收。
 vi.mock('react', async importOriginal => ({
@@ -16,6 +16,7 @@ vi.mock('react', async importOriginal => ({
         ? (next as (previous: T) => T)(hooks.states[index] as T) : next;
     }];
   },
+  useSyncExternalStore: <T,>(_subscribe: unknown, _get: () => T, getServer: () => T) => getServer?.() ?? hooks.lastRead,
 }));
 vi.mock('@/i18n/navigation', () => ({ Link: (props: AnchorHTMLAttributes<HTMLAnchorElement>) => <a {...props} /> }));
 

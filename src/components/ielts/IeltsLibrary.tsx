@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Link } from '@/i18n/navigation';
 import SearchField from '@/components/app/SearchField';
 import type { IeltsTask } from '@/lib/ielts/types';
 import { categoryLabel, ieltsCopy, topicLabel, type IeltsLocale } from './ielts-text';
+import { clearIeltsLastRead, getIeltsLastReadSnapshot, parseIeltsLastRead, subscribeIeltsLastRead } from './last-read';
 
 /**
  * 对照库列表：搜索标题、题干和主题，按题型和主题筛选。
@@ -41,6 +42,11 @@ export default function IeltsLibrary({ locale, items, loginHint }: Props) {
   const [topic, setTopic] = useState<'all' | string>('all');
   const [query, setQuery] = useState('');
   const [shownCount, setShownCount] = useState(PAGE_SIZE);
+  // 上次读到哪一对只存在本机；用外部存储快照读取，服务端渲染拿空串（不会水合不一致）
+  const lastReadRaw = useSyncExternalStore(subscribeIeltsLastRead, getIeltsLastReadSnapshot, () => '');
+
+  const resume = useMemo(() => parseIeltsLastRead(lastReadRaw), [lastReadRaw]);
+  const resumeItem = resume ? items.find(item => item.slug === resume.slug) : undefined;
 
   const tasks = useMemo(() => {
     const order: IeltsTask[] = ['task2', 'task1-academic', 'task1-general'];
@@ -61,6 +67,10 @@ export default function IeltsLibrary({ locale, items, loginHint }: Props) {
   }, [items, task, topic, query, locale]);
   const visible = filtered.slice(0, shownCount);
   const hasFilter = task !== 'all' || topic !== 'all' || query.trim().length > 0;
+  function dismissResume() {
+    clearIeltsLastRead();
+  }
+
   const clearFilters = () => {
     setTask('all');
     setTopic('all');
@@ -89,6 +99,32 @@ export default function IeltsLibrary({ locale, items, loginHint }: Props) {
           />
         </label>
       </div>
+      {/* 继续上次阅读：回到写作库先给一张「你读到哪了」的直达卡片（微信读书 / 浏览器阅读器的常见做法） */}
+      {resumeItem && resume && (
+        <div data-continue-reading className="mt-3 flex items-stretch rounded-2xl border border-violet-400/35 bg-violet-400/[0.09]">
+          <Link
+            href={`/study/ielts/${resumeItem.slug}?pair=${resume.pair}`}
+            className="flex min-w-0 flex-1 items-center gap-3 px-3.5 py-3 transition-colors hover:bg-violet-400/[0.06] max-sm:min-h-11"
+          >
+            <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-violet-400/20 text-violet-100">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[11px] font-medium tracking-wide text-violet-200/85">{copy.continueReading}</span>
+              <span className="mt-0.5 block truncate text-[15px] font-semibold text-white">{resumeItem.title}</span>
+              <span className="mt-0.5 block t-footnote text-white/55">{copy.continueReadingHint(Math.min(resume.pair + 1, resume.total), resume.total)}</span>
+            </span>
+          </Link>
+          <button
+            type="button"
+            aria-label={copy.dismissContinueReading}
+            onClick={dismissResume}
+            className="grid min-h-11 min-w-11 shrink-0 place-items-center rounded-r-2xl px-3 text-lg leading-none text-white/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300"
+          >
+            ×
+          </button>
+        </div>
+      )}
       <div className="space-y-3 border-b border-white/10 pb-5 pt-1">
         <div className="flex items-center gap-2">
           <span className="t-footnote w-12 shrink-0 text-white/60">{copy.filterTask}</span>

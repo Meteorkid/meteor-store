@@ -11,6 +11,7 @@ import { lookupWordTokens, normalizeLookupWord } from '@/lib/ielts/word-lookup';
 import IeltsWordLookupPanel, { type IeltsLookupTarget } from './IeltsWordLookupPanel';
 import { expressionEditsForParagraph } from '@/lib/ielts/expression-edits';
 import IeltsExpressionBlocks from './IeltsExpressionBlocks';
+import { saveIeltsLastRead } from './last-read';
 
 const FOCUS_ORDER: IeltsFocus[] = ['task', 'cohesion', 'lexis', 'grammar', 'accuracy'];
 const PALETTES = ['amber-mint', 'rose-sky', 'violet-gold', 'yellow-cyan'] as const;
@@ -113,6 +114,7 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
   const outlineCloseRef = useRef<HTMLButtonElement>(null);
   const outlineListRef = useRef<HTMLOListElement>(null);
   const outlineDragStart = useRef<number | null>(null);
+  const lastSavedRef = useRef('');
   const allNotesOpen = segments.length > 0 && segments.every((_, index) => openRows.includes(index));
   const hasTranslations = segments.some(segment => Boolean(segment.translationZh));
   const differences = useMemo(() => segments.map(segment => diffIeltsSentence(segment.low, segment.high)), [segments]);
@@ -203,6 +205,14 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
         if (card.getBoundingClientRect().top <= line) found = Number(card.dataset.sentenceIndex ?? 0);
       });
       setCurrentPair(found);
+      // 记下读到哪一对，写作库的「继续上次阅读」卡片靠它把人送回原地
+      if (found > 0 && found < segments.length) {
+        const marker = `${slug}:${found}`;
+        if (lastSavedRef.current !== marker) {
+          lastSavedRef.current = marker;
+          saveIeltsLastRead(slug, found, segments.length);
+        }
+      }
     };
     const onScroll = () => { if (!frame) frame = window.requestAnimationFrame(measure); };
     measure();
@@ -211,7 +221,47 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
       window.removeEventListener('scroll', onScroll);
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, [view]);
+  }, [view, slug, segments.length]);
+
+  /**
+   * 从写作库的「继续上次阅读」或分享链接进来时带 ?pair=N：
+   * 直接落到那一对并闪一下，落稳后再把 pair 从地址栏抹掉（shell=app 等其它参数保留）。
+   * 参数删除要放在滚动之后：开发环境 StrictMode 会重跑一次 effect，提前删掉会让第二次读不到。
+   */
+  useEffect(() => {
+    const raw = Number(new URLSearchParams(window.location.search).get('pair'));
+    if (!Number.isInteger(raw) || raw <= 0 || raw >= segments.length) return;
+    let cancelled = false;
+    const targetTop = () => {
+      const root = readerRef.current;
+      const card = root?.querySelector<HTMLElement>(`[data-sentence-index="${raw}"]`);
+      if (!root || !card) return null;
+      const toolbarHeight = Number.parseFloat(getComputedStyle(root).getPropertyValue('--ielts-toolbar-h')) || 64;
+      return card.getBoundingClientRect().top + window.scrollY - (toolbarHeight + 56);
+    };
+    // 壳的首屏布局（吸顶工具条、段落抬头）量完再滚；客户端路由切换在导航完成时
+    // 会把滚动位置重置回顶部，所以晚一点再核对一次落点，被重置了就补滚。
+    const retry = () => {
+      if (cancelled) return;
+      const top = targetTop();
+      if (top === null) return;
+      if (Math.abs(window.scrollY - top) > 16) {
+        window.scrollTo({ top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+      }
+    };
+    const stripPair = () => {
+      const url = new URL(window.location.href);
+      if (!url.searchParams.has('pair')) return;
+      url.searchParams.delete('pair');
+      window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`);
+    };
+    const timers = [
+      window.setTimeout(() => { if (!cancelled) jumpToPair(raw); }, 420),
+      window.setTimeout(retry, 1300),
+      window.setTimeout(() => { if (!cancelled) stripPair(); }, 1900),
+    ];
+    return () => { cancelled = true; timers.forEach(timer => window.clearTimeout(timer)); };
+  }, [slug, segments.length]);
 
   function jumpToPair(index: number) {
     const root = readerRef.current;

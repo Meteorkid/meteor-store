@@ -16,12 +16,14 @@ import styles from './ListeningAnswerSheet.module.css';
  *
  * 只在小屏出现：桌面上整页题面一屏能看完，再加一个悬浮按钮反而碍事。
  */
-export default function ListeningAnswerSheet({ numbers, answers, grade, locale, onSubmit }: {
+export default function ListeningAnswerSheet({ numbers, answers, grade, locale, onSubmit, onClear }: {
   numbers: number[];
   answers: Record<string, string>;
   grade: ListeningGrade | null;
   locale: ListeningLocale;
   onSubmit(): void;
+  /** 长按已答题号时清掉该题答案（未提交前）；用 Anki / Quizlet 的「长按清除」手感。 */
+  onClear?(number: number): void;
 }) {
   const [open, setOpen] = useState(false);
   const [onlyUnanswered, setOnlyUnanswered] = useState(false);
@@ -31,6 +33,26 @@ export default function ListeningAnswerSheet({ numbers, answers, grade, locale, 
   const closeRef = useRef<HTMLButtonElement>(null);
   const close = useCallback(() => { setOpen(false); setOnlyUnanswered(false); }, []);
   useSheetDrag(sheetRef, handleRef, close, open);
+  const longPressTimer = useRef<number | null>(null);
+  const longPressFired = useRef(false);
+  const cancelLongPress = useCallback(() => {
+    if (longPressTimer.current !== null) {
+      window.clearTimeout(longPressTimer.current);
+      longPressTimer.current = null;
+    }
+  }, []);
+  useEffect(() => cancelLongPress, [cancelLongPress]);
+  function startLongPress(number: number, answered: boolean) {
+    if (grade || !answered || !onClear) return;
+    longPressFired.current = false;
+    cancelLongPress();
+    longPressTimer.current = window.setTimeout(() => {
+      longPressTimer.current = null;
+      longPressFired.current = true;
+      navigator.vibrate?.(12);
+      onClear(number);
+    }, 550);
+  }
 
   const copy = listeningText[locale].practice;
   const labels = locale === 'zh'
@@ -38,11 +60,13 @@ export default function ListeningAnswerSheet({ numbers, answers, grade, locale, 
       answered: '已答', unanswered: '未答', correct: '答对', wrong: '答错',
       filterAll: '全部', filterUnanswered: (n: number) => `未答 ${n}`,
       continueAt: (n: number) => `继续答第 ${n} 题`, allAnswered: '这 10 题都答完了，可以直接提交', collapse: '暂时收起',
+      longPressClear: '长按已答题号可清除答案', cleared: '已清除',
     }
     : {
       answered: 'Answered', unanswered: 'Not answered', correct: 'Correct', wrong: 'Wrong',
       filterAll: 'All', filterUnanswered: (n: number) => `${n} left`,
       continueAt: (n: number) => `Continue with Q${n}`, allAnswered: 'All 10 answered — ready to submit', collapse: 'Not now',
+      longPressClear: 'Long-press an answered number to clear it', cleared: 'Cleared',
     };
   const stateLabel = (number: number, state: string) => locale === 'zh' ? `第 ${number} 题，${state}` : `Question ${number}, ${state}`;
 
@@ -157,7 +181,17 @@ export default function ListeningAnswerSheet({ numbers, answers, grade, locale, 
                 const result = results.get(number);
                 const state = result === true ? labels.correct : result === false ? labels.wrong : answered ? labels.answered : labels.unanswered;
                 const value = (answers[String(number)] ?? '').trim();
-                return <button key={number} type="button" onClick={() => jump(number)} aria-label={stateLabel(number, state)}
+                const clearable = !grade && answered && Boolean(onClear);
+                return <button key={number} type="button"
+                  onClick={() => { if (longPressFired.current) { longPressFired.current = false; return; } jump(number); }}
+                  onPointerDown={() => startLongPress(number, answered)}
+                  onPointerUp={cancelLongPress} onPointerLeave={cancelLongPress} onPointerCancel={cancelLongPress}
+                  onContextMenu={event => { if (clearable) event.preventDefault(); }}
+                  onKeyDown={event => {
+                    if (!clearable || !onClear) return;
+                    if (event.key === 'Backspace' || event.key === 'Delete') { event.preventDefault(); onClear(number); }
+                  }}
+                  aria-label={clearable ? `${stateLabel(number, state)}。${labels.longPressClear}` : stateLabel(number, state)}
                   className={`flex h-12 flex-col items-center justify-center gap-0.5 rounded-lg border px-1 transition-colors ${
                     result === true
                       ? 'border-emerald-300/45 bg-emerald-400/20 text-emerald-100'
@@ -176,6 +210,9 @@ export default function ListeningAnswerSheet({ numbers, answers, grade, locale, 
                 </button>;
               })}
             </div>}
+            {!grade && answeredCount > 0 && onClear && (
+              <p className="mt-3 text-[11px] text-white/40">{labels.longPressClear}</p>
+            )}
             <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] text-white/50">
               <span className="inline-flex items-center gap-1.5"><span className="size-2.5 rounded-sm bg-violet-500/60" />{labels.answered}</span>
               <span className="inline-flex items-center gap-1.5"><span className="size-2.5 rounded-sm border border-white/25" />{labels.unanswered}</span>
