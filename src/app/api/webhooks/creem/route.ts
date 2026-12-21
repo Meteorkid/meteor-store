@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { and, eq } from 'drizzle-orm';
 import { db } from '@/lib/db';
-import { licenseKeys, orders, softwareLicenseDevices, softwareLicenseCodes } from '@/lib/db/schema';
-import { findCreemProduct, parseCreemEvent, verifyCreemSignature } from '@/lib/creem';
+import { licenseKeys, orders } from '@/lib/db/schema';
+import { findCreemProduct, isFullCreemReversal, parseCreemEvent, verifyCreemSignature, type CreemEvent } from '@/lib/creem';
+import { revokeUncoveredOrderDevices } from '@/lib/software-licenses/service';
 import { sendAdminAlert } from '@/lib/email';
 import { fulfillOrder } from '@/lib/order-fulfillment';
 
@@ -12,16 +13,16 @@ import { fulfillOrder } from '@/lib/order-fulfillment';
  * - 幂等锚点是 Creem order id（external_order_id 唯一），不按 event id：
  *   自动重试保 event id、手动重发换新 event id，同一订单只发一次码一封邮件。
  * - 发码只认本 webhook，success_url 回跳不作付款凭证。
- * - 退款/拒付：全额才自动 revoke 自有码并踢设备；部分退款只告警人工核对，不自动误杀。
+ * - 退款/拒付：全额才自动撤销授权，部分退款只告警人工核对。
  */
 export async function POST(request: NextRequest) {
   const secret = process.env.CREEM_WEBHOOK_SECRET;
-  if (!secret) {
+  if (!secret?.trim()) {
     console.error('Creem webhook: CREEM_WEBHOOK_SECRET not configured');
     return NextResponse.json({ error: 'webhook not configured' }, { status: 503 });
   }
 
-  const rawBody = await request.text();
+  const rawBody = new Uint8Array(await request.arrayBuffer());
   if (!verifyCreemSignature(rawBody, request.headers.get('creem-signature'), secret)) {
     console.error('Creem webhook: invalid signature');
     return NextResponse.json({ error: 'invalid signature' }, { status: 401 });
@@ -29,7 +30,7 @@ export async function POST(request: NextRequest) {
 
   let payload: unknown;
   try {
-    payload = JSON.parse(rawBody);
+    payload = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(rawBody));
   } catch {
     return NextResponse.json({ error: 'invalid json' }, { status: 400 });
   }
@@ -40,9 +41,25 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'unparseable event' }, { status: 400 });
   }
   if (event.kind === 'ignored') {
-    return NextResponse.json({ received: true, ignored: event.eventType });
+    return NextResponse.json({ received: true, ignored: true });
   }
 
+  try {
+    return await processPayment(event);
+  } catch {
+    // 数据库异常可能包含原始参数，不向日志或调用方输出。
+    console.error('Creem webhook: processing failed', event.kind);
+    return NextResponse.json({ error: 'processing failed' }, { status: 503 });
+  }
+}
+
+function findCreemOrder(externalOrderId: string) {
+  return db.select().from(orders).where(and(
+    eq(orders.externalOrderId, externalOrderId), eq(orders.paymentProvider, 'creem'),
+  )).limit(1);
+}
+
+async function processPayment(event: Exclude<CreemEvent, { kind: 'ignored' }>) {
   if (event.kind === 'checkout.completed') {
     const mapping = findCreemProduct(event.creemProductId);
     if (!mapping || event.currency !== mapping.currency || event.amountMinor !== mapping.amountMinor) {
@@ -62,7 +79,7 @@ export async function POST(request: NextRequest) {
     }
 
     const now = new Date().toISOString();
-    // external_order_id 唯一约束兜底并发重复投递；冲突即已处理过。
+    // 唯一约束兜底并发投递。重试仍须核对原单并恢复失败的邮件交付。
     const inserted = await db.insert(orders).values({
       id: crypto.randomUUID(),
       productId: mapping.productId,
@@ -74,7 +91,7 @@ export async function POST(request: NextRequest) {
       paymentProvider: 'creem',
       externalOrderId: event.externalOrderId,
       currency: mapping.currency,
-      amountMinor: mapping.amountMinor,
+      amountMinor: event.paidAmountMinor,
       status: 'paid',
       paidAt: now,
       billingPeriod: 'lifetime',
@@ -83,44 +100,58 @@ export async function POST(request: NextRequest) {
       createdAt: now,
     }).onConflictDoNothing({ target: orders.externalOrderId }).returning({ id: orders.id });
 
-    const [order] = inserted.length
-      ? inserted
-      : await db.select({ id: orders.id }).from(orders)
-          .where(eq(orders.externalOrderId, event.externalOrderId)).limit(1);
-    if (!order) {
-      console.error('Creem webhook: order insert conflict but row not found', event.externalOrderId);
-      return NextResponse.json({ error: 'order not found' }, { status: 500 });
+    let orderId = inserted[0]?.id;
+    if (!orderId) {
+      const [saved] = await findCreemOrder(event.externalOrderId);
+      if (!saved) return NextResponse.json({ error: 'order unavailable' }, { status: 503 });
+      if (saved.productId !== mapping.productId ||
+          saved.currency !== event.currency || saved.amountMinor !== event.paidAmountMinor || saved.email !== event.email) {
+        void sendAdminAlert('Creem 重放与原订单不一致', { orderId: saved.id });
+        return NextResponse.json({ error: 'order conflict' }, { status: 409 });
+      }
+      if (saved.status !== 'paid' || saved.deliveryStatus === 'emailed') {
+        return NextResponse.json({ received: true, duplicate: true });
+      }
+      orderId = saved.id;
     }
 
-    // fulfillOrder 自带原子认领：重复投递时已 emailed 会 skipped，不重发码不重发邮件。
-    await fulfillOrder(order.id);
+    // 并发回调由原子认领兜底。发信失败时保留原订单和码，允许 Creem 重新投递。
+    const result = await fulfillOrder(orderId);
+    if (result.status === 'failed') {
+      void sendAdminAlert('Creem 订单交付失败，等待重试', { orderId });
+      return NextResponse.json({ error: 'delivery failed' }, { status: 503 });
+    }
+    if (result.status === 'skipped') {
+      // 另一进程可能在认领后退出。尚未完成的交付不能向 Creem 确认成功。
+      const [current] = await findCreemOrder(event.externalOrderId);
+      if (!current || (current.status === 'paid' && current.deliveryStatus !== 'emailed')) {
+        return NextResponse.json({ error: 'delivery pending' }, { status: 503 });
+      }
+    }
     return NextResponse.json({ received: true });
   }
 
   // refund.created / dispute.created
-  const [order] = await db.select().from(orders)
-    .where(eq(orders.externalOrderId, event.externalOrderId)).limit(1);
+  const [order] = await findCreemOrder(event.externalOrderId);
   if (!order) {
     console.error('Creem webhook: refund/dispute for unknown order', event.externalOrderId);
     void sendAdminAlert('Creem 退款/拒付找不到订单', { externalOrderId: event.externalOrderId, kind: event.kind });
-    return NextResponse.json({ received: true, unknownOrder: true });
+    // 退款通知可能先于付款通知送达，留给平台重试和告警核对。
+    return NextResponse.json({ error: 'unknown order' }, { status: 503 });
   }
   if (order.status === 'refunded') {
     return NextResponse.json({ received: true, alreadyRefunded: true });
   }
 
-  // 全额判定：拒付视为全额；退款需金额可比且 >= 实付。金额缺失/不可比按部分退款人工核对。
-  const isFull = event.kind === 'dispute.created'
-    || (event.refundAmountMinor !== undefined
-      && event.paidAmountMinor !== undefined
-      && event.refundAmountMinor >= event.paidAmountMinor);
-  if (!isFull) {
+  if (order.status !== 'paid' || !isFullCreemReversal(event, order)) {
     console.warn('Creem webhook: partial/unknown refund, manual review', {
       externalOrderId: event.externalOrderId,
       refundAmountMinor: event.refundAmountMinor,
       paidAmountMinor: event.paidAmountMinor,
     });
-    void sendAdminAlert('Creem 部分退款待人工核对（未自动停用）', {
+    void sendAdminAlert('Creem 退款或争议待人工核对（未自动停用）', {
+      kind: event.kind,
+      refundCurrency: event.refundCurrency ?? 'unknown',
       externalOrderId: event.externalOrderId,
       orderId: order.id,
       refundAmountMinor: String(event.refundAmountMinor ?? 'unknown'),
@@ -130,24 +161,13 @@ export async function POST(request: NextRequest) {
   }
 
   await db.transaction(async (tx) => {
-    await tx.update(orders).set({ status: 'refunded' })
-      .where(and(eq(orders.id, order.id), eq(orders.status, 'paid')));
+    const [changed] = await tx.update(orders).set({ status: 'refunded' })
+      .where(and(eq(orders.id, order.id), eq(orders.status, 'paid'), eq(orders.paymentProvider, 'creem')))
+      .returning({ id: orders.id });
+    if (!changed) return;
     await tx.update(licenseKeys).set({ status: 'revoked' })
       .where(eq(licenseKeys.orderId, order.id));
-    // 踢已激活设备：按本订单子码覆盖的产品 + 买家邮箱撤销设备行。
-    const codes = await tx.select({ productId: softwareLicenseCodes.productId })
-      .from(softwareLicenseCodes)
-      .innerJoin(licenseKeys, eq(licenseKeys.id, softwareLicenseCodes.sourceLicenseId))
-      .where(eq(licenseKeys.orderId, order.id));
-    for (const { productId } of codes) {
-      await tx.update(softwareLicenseDevices)
-        .set({ status: 'revoked', revokedAt: new Date().toISOString() })
-        .where(and(
-          eq(softwareLicenseDevices.productId, productId),
-          eq(softwareLicenseDevices.email, order.email),
-          eq(softwareLicenseDevices.status, 'active'),
-        ));
-    }
+    await revokeUncoveredOrderDevices(tx, order);
   });
   return NextResponse.json({ received: true, refunded: true });
 }

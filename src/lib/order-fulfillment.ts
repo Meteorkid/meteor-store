@@ -50,6 +50,9 @@ export async function fulfillOrder(orderId: string): Promise<FulfillmentResult> 
       email: order.email,
     });
     const softwareLicenses = await ensureSoftwareCodesForOrder(order.id);
+    if (order.paymentProvider === 'creem' && (!softwareLicenses.length || softwareLicenses.some(code => code.status !== 'active'))) {
+      throw new Error('Creem order has no active software codes');
+    }
     await sendOrderConfirmation({
       email: order.email,
       orderId: order.id,
@@ -75,7 +78,8 @@ export async function fulfillOrder(orderId: string): Promise<FulfillmentResult> 
       );
     return { status: 'emailed' };
   } catch (error) {
-    console.error('Order fulfillment failed:', { orderId: order.id, error });
+    if (order.paymentProvider === 'creem') console.error('Creem delivery failed', { orderId: order.id });
+    else console.error('Order fulfillment failed:', { orderId: order.id, error });
     await db
       .update(orders)
       .set({ deliveryStatus: 'failed', deliveryClaimedAt: null })

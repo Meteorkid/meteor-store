@@ -1,5 +1,5 @@
 import { Resend } from 'resend';
-import { getSiteUrl, SENDER_EMAIL } from './constants';
+import { CONTACT_EMAIL, getSiteUrl, SENDER_EMAIL } from './constants';
 import { findPurchasable } from './products';
 import type { SoftwareLicenseCodeView } from './software-licenses/types';
 
@@ -225,12 +225,12 @@ export async function sendStudentVerification(data: StudentVerificationEmailData
 
 export async function sendOrderConfirmation(data: OrderEmailData) {
   const product = findPurchasable(data.productId);
-  const productName = escapeHtml(product?.name?.zh || data.productId);
+  const isUsd = data.currency === 'USD';
+  const productName = escapeHtml(product?.name[isUsd ? 'en' : 'zh'] || data.productId);
   const planName = escapeHtml(data.planName);
   const orderId = escapeHtml(data.orderId);
   // 限时免费的领取也走这条确认邮件，¥0 订单不能写成「支付成功 ¥0」。
   const isFreeClaim = data.amount === 0 && !data.currency;
-  const isUsd = data.currency === 'USD';
   const amountLabel = isUsd ? `$${data.amount.toFixed(2)}` : `¥${data.amount}`;
 
   const fromEmail = process.env.RESEND_FROM_EMAIL || SENDER_EMAIL;
@@ -239,10 +239,23 @@ export async function sendOrderConfirmation(data: OrderEmailData) {
     replyTo: getReplyToEmail(),
     to: data.email,
     subject: isUsd ? `Order confirmed - ${productName} ${planName}` : `订单确认 - ${productName} ${planName}`,
-    html: `
+    html: isUsd ? `
+      <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; color: #222;">
+        <h1>Thanks for your purchase</h1>
+        <p>${productName} · ${planName} · ${amountLabel} USD</p>
+        <p>Order ID: ${orderId}</p>
+        ${data.softwareLicenses?.map(item => `
+          <div style="padding: 16px; background: #f5f5f5; margin: 16px 0;">
+            <strong>${escapeHtml(item.productName)} activation code</strong>
+            <p style="font-family: monospace; overflow-wrap: anywhere;">${escapeHtml(item.code)}</p>
+          </div>`).join('') ?? ''}
+        <p>Open the license settings in each app and enter its code while online. You can activate up to 3 devices per app.</p>
+        <p>Keep your codes private. For help, email ${CONTACT_EMAIL} within 180 days of purchase.</p>
+      </div>
+    ` : `
       <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
-        <h1 style="color: #333;">${isUsd ? '🎉 Payment successful!' : isFreeClaim ? '🎉 领取成功！' : '🎉 支付成功！'}</h1>
-        <p>${isUsd ? `Thank you for purchasing <strong>${productName}</strong> (${planName}). Your activation code is below.` : `${isFreeClaim ? '你已免费领取' : '感谢您购买'} <strong>${productName}</strong> 的 <strong>${planName}</strong> 方案。`}</p>
+        <h1 style="color: #333;">${isFreeClaim ? '🎉 领取成功！' : '🎉 支付成功！'}</h1>
+        <p>${isFreeClaim ? '你已免费领取' : '感谢您购买'} <strong>${productName}</strong> 的 <strong>${planName}</strong> 方案。</p>
         <div style="background: #f5f5f5; padding: 16px; border-radius: 8px; margin: 16px 0;">
           <p><strong>订单号：</strong>${orderId}</p>
           <p><strong>产品：</strong>${productName}</p>
@@ -266,7 +279,7 @@ export async function sendOrderConfirmation(data: OrderEmailData) {
         <p style="color: #666; font-size: 14px; margin-top: 16px;">如有问题，请回复此邮件联系我们。</p>
       </div>
     `,
-  });
+  }, isUsd ? { idempotencyKey: `creem-order/${data.orderId}` } : undefined);
 
   if (error) throw new Error(`Email send failed: ${error.message}`);
 }

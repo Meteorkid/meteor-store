@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
-import { createHash, generateKeyPairSync, randomUUID, verify } from 'node:crypto';
+import { createHash, createHmac, generateKeyPairSync, randomUUID, verify } from 'node:crypto';
+import { NextRequest } from 'next/server';
 import { mkdtempSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -10,6 +11,8 @@ import { redeemInviteCode, revokeInviteCode } from '@/lib/invite';
 import { getUserEntitlements, getUserEntitlementSummary } from '@/lib/entitlements';
 import { grantAdminPass } from '@/lib/admin-pass-gifts';
 import { fulfillOrder } from '@/lib/order-fulfillment';
+import { CREEM_PRODUCTS } from '@/lib/creem';
+import { POST as handleCreem } from '@/app/api/webhooks/creem/route';
 import type { SoftwareLeasePayload } from '../types';
 
 const sendOrder = vi.hoisted(() => vi.fn());
@@ -20,7 +23,8 @@ vi.mock('pg', async () => {
     constructor(...args: ConstructorParameters<typeof actual.Pool>) { super(...args); testPools.push(this); }
   } };
 });
-vi.mock('@/lib/email', () => ({ sendOrderConfirmation: sendOrder }));
+const sendAlert = vi.hoisted(() => vi.fn());
+vi.mock('@/lib/email', () => ({ sendOrderConfirmation: sendOrder, sendAdminAlert: sendAlert }));
 
 // 明确启用才启动隔离数据库，绝不使用已有 DATABASE_URL 或生产连接。
 describe.skipIf(process.env.SOFTWARE_LICENSE_INTEGRATION !== '1')('软件授权真实 PostgreSQL', () => {
@@ -50,10 +54,13 @@ describe.skipIf(process.env.SOFTWARE_LICENSE_INTEGRATION !== '1')('软件授权�
       CREATE TABLE invite_codes (id text PRIMARY KEY,code text,product_id text,plan_id text,plan_name text,max_uses integer,used_count integer,memo text,expires_at text,created_by text,status text,created_at text);
       CREATE TABLE invite_redemptions (id text PRIMARY KEY,invite_code_id text,user_id text,license_key text,redeemed_at text);`);
     await pool.query(readFileSync(join(process.cwd(), 'drizzle/0051_software_licenses.sql'), 'utf8'));
+    await pool.query(readFileSync(join(process.cwd(), 'drizzle/0066_creem_orders.sql'), 'utf8'));
   }, 30_000);
 
   beforeEach(async () => {
     sendOrder.mockReset();
+    sendAlert.mockClear();
+    vi.stubEnv('CREEM_WEBHOOK_SECRET', randomUUID());
     sendOrder.mockResolvedValue(undefined);
     await pool.query('TRUNCATE software_license_devices, software_license_trials, software_license_codes, invite_redemptions, invite_codes, license_keys, orders, users CASCADE');
   });
@@ -70,6 +77,93 @@ describe.skipIf(process.env.SOFTWARE_LICENSE_INTEGRATION !== '1')('软件授权�
     await pool.query(`INSERT INTO orders(id,product_id,plan_name,email,amount_cny,payment_method,status,paid_at,billing_period,delivery_status,access_token,created_at) VALUES ($1,$2,$3,$4,9,'alipay','paid',$5,$3,'pending','test',$5)`, [id, productId, period, email, paidAt]);
     return id;
   }
+
+  // 按官方字段构造事件，使用隔离数据库与模拟发件箱，不访问 Creem。
+  const deliver = (eventType: string, object: object) => {
+    const body = JSON.stringify({ id: randomUUID(), eventType, object });
+    const signature = createHmac('sha256', process.env.CREEM_WEBHOOK_SECRET!).update(body).digest('hex');
+    return handleCreem(new NextRequest('http://localhost/api/webhooks/creem', { method: 'POST', headers: { 'creem-signature': signature }, body }));
+  };
+  const paid = (product: typeof CREEM_PRODUCTS[number], id: string) => ({
+    object: 'checkout', mode: 'prod', status: 'completed', units: 1,
+    product: { id: product.creemProductId, currency: 'USD', billing_type: 'onetime', tax_mode: 'exclusive' },
+    order: { id, product: product.creemProductId, currency: 'USD', status: 'paid', amount: product.amountMinor,
+      amount_due: product.amountMinor + 100, amount_paid: product.amountMinor + 100, tax_amount: 100 },
+    customer: { email: 'Buyer@example.com' },
+  });
+
+  it.each(CREEM_PRODUCTS)('Creem $productId 并发重放只交付一次，部分退款保留、全退停用', async product => {
+    const checkout = paid(product, 'ord_isolated');
+    const sends = await Promise.all([deliver('checkout.completed', checkout), deliver('checkout.completed', checkout)]);
+    // 另一条并发请求可能在首个事务交付尚未结束时返回，请求平台稍后再确认。
+    expect(sends.some(r => r.status === 200)).toBe(true);
+    expect(sends.every(r => r.status === 200 || r.status === 503)).toBe(true);
+    expect((await deliver('checkout.completed', checkout)).status).toBe(200);
+    const payment = (await pool.query('SELECT amount_cny,amount_minor,currency,payment_provider,delivery_status FROM orders')).rows;
+    expect(payment).toEqual([{ amount_cny: null, amount_minor: checkout.order.amount_paid, currency: 'USD', payment_provider: 'creem', delivery_status: 'emailed' }]);
+    expect((await pool.query('SELECT id FROM license_keys')).rowCount).toBe(1);
+    const apps = ['xnook', 'xisland'].includes(product.productId) ? [product.productId] : ['xisland', 'xnook'];
+    const codes = await service.listSoftwareLicensesByEmail('buyer@example.com');
+    expect(codes.map(c => c.productId).sort()).toEqual(apps);
+    expect(sendOrder).toHaveBeenCalledOnce();
+    expect(sendOrder.mock.calls[0][0].softwareLicenses).toHaveLength(apps.length);
+    const code = codes[0];
+    const activate = (index: number) => service.activateSoftwareLicense({ ...device('unit-' + index), productId: code.productId, code: code.code });
+    const credentials = await activate(1);
+    await activate(2);
+    await activate(3);
+    await expect(activate(4)).rejects.toMatchObject({ code: 'device_limit' });
+    const refresh = () => service.refreshSoftwareLicense({ ...device('unit-1'), productId: code.productId, deviceToken: credentials.deviceToken });
+    const refund = (amount: number) => deliver('refund.created', {
+      object: 'refund', status: 'succeeded', order: checkout.order, refund_currency: 'USD', refund_amount: amount,
+      transaction: { order: checkout.order.id, amount_paid: checkout.order.amount_paid, currency: 'USD', refunded_amount: amount },
+    });
+    expect(await (await refund(100)).json()).toMatchObject({ manualReview: true });
+    expect(sendAlert).toHaveBeenCalledOnce();
+    await expect(refresh()).resolves.toHaveProperty('lease');
+    expect(await (await refund(checkout.order.amount_paid)).json()).toMatchObject({ refunded: true });
+    expect(await (await refund(checkout.order.amount_paid)).json()).toMatchObject({ alreadyRefunded: true });
+    expect((await pool.query('SELECT status FROM orders')).rows[0].status).toBe('refunded');
+    expect((await pool.query('SELECT status FROM license_keys')).rows[0].status).toBe('revoked');
+    expect((await pool.query("SELECT id FROM software_license_devices WHERE status='revoked'")).rowCount).toBe(3);
+    await expect(refresh()).rejects.toMatchObject({ code: 'device_revoked' });
+    await expect(activate(4)).rejects.toMatchObject({ code: 'revoked' });
+    await deliver('checkout.completed', checkout);
+    expect(sendOrder).toHaveBeenCalledOnce();
+  });
+
+  it('Creem 正在处理的订单要求重投，超时后可重新认领', async () => {
+    const data = paid(CREEM_PRODUCTS[0], 'ord_interrupted');
+    const stamp = new Date().toISOString();
+    await pool.query(`INSERT INTO orders
+      (id,product_id,plan_name,email,amount_cny,payment_provider,payment_method,external_order_id,currency,amount_minor,
+       status,paid_at,billing_period,delivery_status,delivery_claimed_at,access_token,created_at)
+      VALUES ($1,'xnook','Lifetime',$2,NULL,'creem','creem',$3,'USD',$4,'paid',$5,'lifetime','processing',$5,'fixture',$5)`,
+      [randomUUID(), data.customer.email.toLowerCase(), data.order.id, data.order.amount_paid, stamp]);
+    expect((await deliver('checkout.completed', data)).status).toBe(503);
+    expect(sendOrder).not.toHaveBeenCalled();
+    await pool.query('UPDATE orders SET delivery_claimed_at=$1 WHERE external_order_id=$2', [new Date(Date.now() - 660_000).toISOString(), data.order.id]);
+    expect((await deliver('checkout.completed', data)).status).toBe(200);
+    expect(sendOrder).toHaveBeenCalledOnce();
+  });
+
+  it('Creem 邮件重试复用同一码，退款时不踢仍有其它有效授权的设备', async () => {
+    const data = paid(CREEM_PRODUCTS[0], 'ord_retry');
+    sendOrder.mockRejectedValueOnce(new Error('fixture'));
+    expect((await deliver('checkout.completed', data)).status).toBe(503);
+    expect((await deliver('checkout.completed', data)).status).toBe(200);
+    expect(sendOrder).toHaveBeenCalledTimes(2);
+    const code = sendOrder.mock.calls[0][0].softwareLicenses[0].code;
+    expect(sendOrder.mock.calls[1][0].softwareLicenses[0].code === code).toBe(true);
+    const first = await service.activateSoftwareLicense({ ...device('same-app'), code });
+    await gift();
+    const amount = data.order.amount_paid;
+    const result = await deliver('refund.created', { status: 'succeeded', order: data.order, refund_amount: amount, refund_currency: 'USD',
+      transaction: { amount_paid: amount, currency: 'USD', order: data.order.id } });
+    expect(await result.json()).toMatchObject({ refunded: true });
+    await expect(service.refreshSoftwareLicense({ ...device('same-app'), deviceToken: first.deviceToken })).resolves.toHaveProperty('lease');
+    await expect(service.activateSoftwareLicense({ ...device('other'), code })).rejects.toMatchObject({ code: 'revoked' });
+  });
 
   it.each(['monthly', 'annual', 'lifetime'] as const)('后台赠送 Pass %s 为真实权益且重试不重复', async (planId) => {
     const email = 'recipient@example.test';
@@ -226,17 +320,17 @@ describe.skipIf(process.env.SOFTWARE_LICENSE_INTEGRATION !== '1')('软件授权�
     await expect(service.activateSoftwareLicense({ ...device('new'), code })).resolves.toHaveProperty('lease');
   });
 
-  it('试用保留原始起点，13 天多仍可用，14 天后锁定', async () => {
+  it('试用保留原始起点，6 天多仍可用，7 天后锁定', async () => {
     const input = device('trial');
     const initial = await service.startSoftwareTrial(input);
     const first = decode(initial.lease);
     expect(first.expiresAt - first.issuedAt).toBe(7 * 86400);
-    expect(first.entitlementExpiresAt! - first.issuedAt).toBe(14 * 86400);
-    await pool.query('UPDATE software_license_trials SET started_at=$1', [new Date(Date.now() - (13 * 86400 + 3600) * 1000).toISOString()]);
+    expect(first.entitlementExpiresAt! - first.issuedAt).toBe(7 * 86400);
+    await pool.query('UPDATE software_license_trials SET started_at=$1', [new Date(Date.now() - (6 * 86400 + 3600) * 1000).toISOString()]);
     const later = decode((await service.startSoftwareTrial(input)).lease);
     expect(later.entitlementExpiresAt! - later.issuedAt).toBeLessThan(86400);
     expect(later.expiresAt).toBe(later.entitlementExpiresAt);
-    await pool.query('UPDATE software_license_trials SET started_at=$1', [new Date(Date.now() - 14 * 86400 * 1000 - 1000).toISOString()]);
+    await pool.query('UPDATE software_license_trials SET started_at=$1', [new Date(Date.now() - 7 * 86400 * 1000 - 1000).toISOString()]);
     await expect(service.startSoftwareTrial(input)).rejects.toMatchObject({ code: 'expired', status: 403 });
   });
 

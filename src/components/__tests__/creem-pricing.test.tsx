@@ -1,0 +1,100 @@
+import { renderToStaticMarkup } from 'react-dom/server';
+import { generateKeyPairSync } from 'node:crypto';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { CREEM_PRODUCTS } from '@/lib/creem';
+import CreemPricing from '../CreemPricing';
+import PricingPage from '@/app/[locale]/pricing/page';
+
+vi.mock('@/i18n/navigation', () => ({ Link: 'a' }));
+vi.mock('@/components/Header', () => ({ default: () => null }));
+vi.mock('@/components/Footer', () => ({ default: () => null }));
+vi.mock('@/components/PricingSection', () => ({ default: () => <div id="pricing" /> }));
+vi.mock('@/lib/software-licenses/offers', () => ({ currentFreeLicenseOffers: async () => [] }));
+vi.mock('@/lib/constants', async original => ({
+  ...await original<typeof import('@/lib/constants')>(), SHOW_PRICING: true,
+}));
+vi.mock('next-intl/server', () => ({ getTranslations: async () => (key: string) => key }));
+
+const keys = ['XNOOK', 'XISLAND', 'MAC_DESKTOP_BUNDLE', 'METEOR_PASS'];
+const links = keys.map(key => `CREEM_PAYMENT_LINK_${key}`);
+const render = (free = false) => renderToStaticMarkup(<CreemPricing freeLicensing={free} />);
+
+afterEach(() => vi.unstubAllEnvs());
+
+describe('英文定价页的 Creem 卡支付', () => {
+  it('仅英文独立定价页有美元入口，中文保留原定价区', async () => {
+    const page = async (locale: string) => renderToStaticMarkup(await PricingPage({ params: Promise.resolve({ locale }) }));
+    const english = await page('en');
+    const chinese = await page('zh');
+    expect(english).toContain('id="international"');
+    expect(chinese).not.toMatch(/id="international"|creem\.io|Pay by card|\$4\.99/);
+    for (const html of [english, chinese]) expect(html).toContain('id="pricing"');
+  });
+
+  it('未配置回调时展示四种价格和禁用按钮，不下发正式付款链接', () => {
+    for (const key of links) vi.stubEnv(key, undefined);
+    vi.stubEnv('CREEM_WEBHOOK_SECRET', '');
+    const html = render();
+    for (const text of ['$4.99', '$5.99', '$7.99', '$9.99', '7-day', '3 devices', '180 days', 'Mac Desktop Efficiency Bundle']) {
+      expect(html).toContain(text);
+    }
+    expect(html.match(/<button[^>]* disabled=""/g)).toHaveLength(4);
+    expect(html).not.toContain('creem.io/payment/');
+  });
+
+  function enableDelivery() {
+    for (const key of links) vi.stubEnv(key, undefined);
+    vi.stubEnv('CREEM_WEBHOOK_SECRET', 'fixture');
+    vi.stubEnv('SOFTWARE_LICENSE_ENABLED', 'true');
+    vi.stubEnv('RESEND_API_KEY', 'fixture');
+    const signingKey = generateKeyPairSync('ed25519').privateKey.export({ format: 'pem', type: 'pkcs8' }).toString();
+    vi.stubEnv('SOFTWARE_LICENSE_PRIVATE_KEY', signingKey);
+  }
+
+  it('英文页四张卡逐项匹配正式店铺的商品、美元金额和分享地址，不依赖环境覆盖', async () => {
+    enableDelivery();
+    const html = renderToStaticMarkup(await PricingPage({ params: Promise.resolve({ locale: 'en' }) }));
+    const cards = html.match(/<article\b[\s\S]*?<\/article>/g) ?? [];
+    const offers = [
+      ['XNook', '$4.99', 'prod_77EzXudqd58Jt7kPnURIAZ'],
+      ['XIsland', '$5.99', 'prod_4dxMFOdEesfuv45Lb4Rczu'],
+      ['Mac Desktop Efficiency Bundle', '$7.99', 'prod_1BKh1AqkaoTrbUZOmPX0RP'],
+      ['Meteor Pass', '$9.99', 'prod_2a96xb88Kb3VqtnkrhAJar'],
+    ];
+    expect(cards).toHaveLength(offers.length);
+    for (const [title, price, id] of offers) {
+      const card = cards.find(item => item.includes(`>${title}</h3>`));
+      expect(card).toContain(price);
+      expect(card).toContain(`aria-label="Buy ${title}"`);
+      expect(card).toContain(`href="https://www.creem.io/payment/${id}"`);
+    }
+    expect(html).not.toContain('fixture');
+    expect(html).not.toContain('PRIVATE KEY');
+    const chinese = renderToStaticMarkup(await PricingPage({ params: Promise.resolve({ locale: 'zh' }) }));
+    expect(chinese).not.toContain('creem.io/payment/');
+  });
+
+  it('显式置空或配置错误时只关闭对应链接，不回退到正式地址', () => {
+    enableDelivery();
+    const urls = CREEM_PRODUCTS.map(p => `https://www.creem.io/payment/${p.creemProductId}`);
+    for (const wrong of ['', '   ', urls[1], urls[0] + '?units=2', urls[0] + '#other', urls[0].replace('www.', 'test.'), urls[0].replace('https:', 'http:'), urls[0].replace('creem.io', 'creem.io.invalid')]) {
+      vi.stubEnv(links[0], wrong);
+      expect(render().match(/href="https:\/\/www\.creem\.io\/payment\//g)).toHaveLength(3);
+      expect(render()).not.toContain(urls[0]);
+    }
+    vi.stubEnv(links[0], urls[0]);
+    expect(render()).toContain(urls[0]);
+    expect(render(true)).not.toContain(urls[0]);
+    expect(render(true)).not.toContain(urls[2]);
+    expect(render(true)).toContain(urls[3]);
+  });
+
+  it.each([
+    ['SOFTWARE_LICENSE_PRIVATE_KEY', ''], ['SOFTWARE_LICENSE_PRIVATE_KEY', 'invalid'],
+    ['SOFTWARE_LICENSE_ENABLED', 'false'], ['RESEND_API_KEY', ''],
+  ])('交付条件不满足时不下发付款链接 %s', (key, value) => {
+    enableDelivery();
+    vi.stubEnv(key, value);
+    expect(render()).not.toContain('creem.io/payment/');
+  });
+});

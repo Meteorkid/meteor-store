@@ -107,6 +107,19 @@ describe('sendOrderConfirmation', () => {
     expect(call.html).toContain('¥199');
   });
 
+  it('美元订单使用英文说明和按订单去重的发送键，只显示应用激活码', async () => {
+    mockSend.mockResolvedValue({ error: null });
+    await sendOrderConfirmation({
+      email: 'buyer@example.test', orderId: 'usd-order', productId: 'meteor-pass', planName: 'Lifetime',
+      amount: 11.99, currency: 'USD', licenseKey: 'not-an-app-code',
+      softwareLicenses: [{ id: 'n', sourceLicenseId: 's', productId: 'xnook', productName: 'XNook', code: 'app-code', kind: 'lifetime', expiresAt: null, status: 'active', createdAt: '2026-10-26T10:00:00Z' }],
+    });
+    const [mail, options] = mockSend.mock.calls[0];
+    expect(options).toEqual({ idempotencyKey: 'creem-order/usd-order' });
+    for (const text of ['$11.99 USD', 'XNook activation code', 'app-code', '3 devices', '180 days']) expect(mail.html).toContain(text);
+    expect(mail.html).not.toMatch(/¥|[\u4e00-\u9fff]|not-an-app-code/);
+  });
+
   it('Pass交付列出每款软件与期限，不把旧主授权码冒充客户端激活码', async () => {
     mockSend.mockResolvedValue({ error: null });
     await sendOrderConfirmation({ email: 'buyer@test.com', orderId: 'pass-order', productId: 'meteor-pass', planName: '年付', amount: 19, licenseKey: 'MC-OLD', softwareLicenses: [

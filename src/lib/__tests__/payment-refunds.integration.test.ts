@@ -38,6 +38,7 @@ describe.skipIf(process.env.SOFTWARE_LICENSE_INTEGRATION !== '1')('支付退款�
       CREATE TABLE orders (id text PRIMARY KEY,product_id text NOT NULL,plan_name text NOT NULL,plan_id text,email text NOT NULL,user_id text,amount_cny integer NOT NULL,payment_method text NOT NULL,status text NOT NULL,alipay_trade_no text,paid_at text,billing_period text NOT NULL,delivery_status text NOT NULL,delivery_claimed_at text,access_token text NOT NULL,created_at text NOT NULL);`);
     const migration = join(process.cwd(), 'drizzle/0052_payment_refund_attempts.sql');
     await pool.query(readFileSync(migration, 'utf8'));
+    await pool.query(readFileSync(join(process.cwd(), 'drizzle/0066_creem_orders.sql'), 'utf8'));
   }, 30000);
   beforeEach(async () => {
     vi.clearAllMocks();
