@@ -1661,6 +1661,8 @@ pg_dump 的版本**必须不低于服务端**，否则直接拒绝连接。装 P
 
 ## 雅思听力题库（2026-11-24）
 
+- 雅思草稿、标记和倍速用 `useSyncExternalStore` 读取稳定的本地快照。草稿只在实际编辑时写入，按篇和规范化题号隔离，避免在 effect 里同步回填或覆盖答案。
+
 - 页面 `/study/ielts/listening`（题库）、`/study/ielts/listening/[slug]`（一个 Part 的练习）、`/study/ielts/listening/records`（练习记录与错题本）。题库与练习页公开、可收录，sitemap 收录总览与每个 Part，搜索导航里挂在「雅思听力」；记录页登录私有、`noindex`。
 - 一个练习单元 = 套题里的一个 Part（10 题），slug 固定 `test-NN-part-N`。内容在 `src/data/ielts-listening/`，协议在 `src/lib/ielts-listening/types.ts`：**原文句索引是全文唯一锚点**，答案定位句、生词/词组出处、录音逐句时间都指向它。改一句原文会让解析、词卡或音频对不上，协议在 `typecheck`/测试层就拒绝。
 - 题块顺序必须与录音顺序一致，答案题号从本 Part 起始题号连续 10 题；多选按整组计分，`normalizeListeningScope` 负责把错题重练的范围补齐整组（客户端与服务端共用这一个函数，别各写一套）。

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { useIeltsLocalValue } from '../ielts/useIeltsLocalValue';
 import { listeningText, type ListeningLocale } from './listening-text';
 import styles from './ListeningPlayer.module.css';
 
@@ -31,6 +32,7 @@ interface Props {
   locale: ListeningLocale;
   /** 错题重练时从某一句开始，播放键默认按这条起点。 */
   startIndex: number;
+  speed: ReturnType<typeof useListeningSpeed>;
   onReady(api: ListeningPlayerApi): void;
   onActive(index: number | null): void;
   /** 开考后已用时（秒），有值时在迷你条上显示，便于边答题边看节奏。 */
@@ -40,6 +42,18 @@ interface Props {
 /* 听力语速档位：0.75 给精听逐词跟读，1.25 给考前提速；和播客 App 一样记住上次选择。 */
 const RATES = [0.75, 0.9, 1, 1.1, 1.25] as const;
 const RATE_KEY = 'ielts:listening-rate';
+
+/** 由练习页持有，重新练习错题时播放器可重建，倍速选择不丢失。 */
+export function useListeningSpeed() {
+  const [rate, setRate] = useIeltsLocalValue<number>(RATE_KEY,
+    raw => RATES.find(value => value === Number(raw)) ?? 1);
+  const changeRate = (value: number) => {
+    setRate(value);
+    try { window.localStorage.setItem(RATE_KEY, String(value)); } catch { /* 存储不可用时保留本页选择 */ }
+  };
+  return { rate, changeRate };
+}
+
 type Notice = 'noSpeech' | 'noVoice' | null;
 
 function voiceRegion(voice: string | null): string | null {
@@ -64,15 +78,15 @@ function formatSeconds(value: number): string {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
-export default function ListeningPlayer({ audio, sentences, locale, startIndex, onReady, onActive, elapsedSec }: Props) {
+export default function ListeningPlayer({ audio, sentences, locale, startIndex, speed, onReady, onActive, elapsedSec }: Props) {
+  const { rate, changeRate } = speed;
   const copy = listeningText[locale].practice;
   const playerLabel = listeningText[locale].practice.playerLabel;
   const audioRef = useRef<HTMLAudioElement>(null);
   const generation = useRef(0);
   const voicesRef = useRef<SpeechSynthesisVoice[]>([]);
-  const rateRef = useRef(1);
+  const rateRef = useRef(rate);
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
-  const [rate, setRate] = useState(1);
   const [speaking, setSpeaking] = useState(false);
   const [buffering, setBuffering] = useState(false);
   const [notice, setNotice] = useState<Notice>(null);
@@ -107,16 +121,6 @@ export default function ListeningPlayer({ audio, sentences, locale, startIndex, 
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    try {
-      const saved = Number(window.localStorage.getItem(RATE_KEY));
-      if ((RATES as readonly number[]).includes(saved)) setRate(saved);
-    } catch { /* 隐私模式读不到存储时用默认 1× */ }
-  }, []);
-  const changeRate = (value: number) => {
-    setRate(value);
-    try { window.localStorage.setItem(RATE_KEY, String(value)); } catch { /* 同上 */ }
-  };
   useEffect(() => { voicesRef.current = voices; }, [voices]);
   useEffect(() => { rateRef.current = rate; const el = audioRef.current; if (el) el.playbackRate = rate; }, [rate]);
 
