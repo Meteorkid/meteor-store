@@ -142,11 +142,17 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
   const hasTranslations = segments.some(segment => Boolean(segment.translationZh));
   const differences = useMemo(() => segments.map(segment => diffIeltsSentence(segment.low, segment.high)), [segments]);
   const currentParagraph = segments[currentPair]?.paragraph ?? 1;
+  /* 只看标记时，步进器与段落目录也收窄到标记句对：否则 ‹ › 跳到未渲染的卡片上会没反应。 */
+  const stepperPairs = markedOnly ? marked.filter(index => index < segments.length) : segments.map((_, index) => index);
+  const stepperPos = Math.max(0, stepperPairs.indexOf(currentPair));
   const paragraphs = useMemo(() => {
     const grouped: number[][] = [];
     segments.forEach((segment, index) => { (grouped[segment.paragraph - 1] ??= []).push(index); });
     return grouped;
   }, [segments]);
+  const outlineParagraphCount = markedOnly
+    ? paragraphs.filter(indices => indices.some(index => marked.includes(index))).length
+    : paragraphs.length;
 
   /** 标记句对（书签 / Anki 旗标的读法）：按篇存在本机，写作库的「只看标记句对」靠它筛。 */
   useEffect(() => {
@@ -746,15 +752,16 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
         </>
       )}
       {/* 句对步进器：手机上翻一对不用盲滑，桌面本来就能并排看，不显示 */}
-      {view === 'segments' && !markedOnly && segments.length > 3 && (
-        <div className={styles.pairStepper} data-pair-stepper>
+      {view === 'segments' && stepperPairs.length > 0 && (markedOnly || segments.length > 3) && (
+        <div className={styles.pairStepper} data-pair-stepper data-stepper-scope={markedOnly ? 'marked' : 'all'}>
           <button type="button" className={styles.pairStepperButton} aria-label={copy.prevSentencePair}
-            disabled={currentPair <= 0} onClick={() => jumpToPair(currentPair - 1)}>‹</button>
-          <span className={styles.pairStepperIndex} aria-label={copy.sentencePairPosition(currentPair + 1, segments.length)}>
-            {currentPair + 1}<span aria-hidden="true"> / </span>{segments.length}
+            disabled={stepperPos <= 0} onClick={() => { const target = stepperPairs[stepperPos - 1]; if (target !== undefined) jumpToPair(target); }}>‹</button>
+          <span className={styles.pairStepperIndex} aria-label={copy.sentencePairPosition(stepperPos + 1, stepperPairs.length)}>
+            {markedOnly && <span className={styles.pairStepperScope}>{copy.filterMarked} · </span>}
+            {stepperPos + 1}<span aria-hidden="true"> / </span>{stepperPairs.length}
           </span>
           <button type="button" className={styles.pairStepperButton} aria-label={copy.nextSentencePair}
-            disabled={currentPair >= segments.length - 1} onClick={() => jumpToPair(currentPair + 1)}>›</button>
+            disabled={stepperPos >= stepperPairs.length - 1} onClick={() => { const target = stepperPairs[stepperPos + 1]; if (target !== undefined) jumpToPair(target); }}>›</button>
           <span aria-hidden="true" className={styles.pairStepperDivider} />
           <button ref={outlineButtonRef} type="button" className={styles.pairStepperButton} aria-label={copy.outline}
             aria-haspopup="dialog" aria-expanded={outlineOpen} onClick={() => setOutlineOpen(true)}>
@@ -792,13 +799,14 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
               <div className={styles.outlineHeader}>
                 <div>
                   <h2 className={styles.outlineTitle}>{copy.outline}</h2>
-                  <p className={styles.outlineSummary}>{copy.outlineSummary(paragraphs.length, segments.length)}</p>
+                  <p className={styles.outlineSummary}>{copy.outlineSummary(outlineParagraphCount, markedOnly ? marked.length : segments.length)}</p>
                 </div>
                 <button ref={outlineCloseRef} type="button" className={styles.settingsClose} onClick={() => setOutlineOpen(false)} aria-label={copy.closeOutline}>×</button>
               </div>
             </div>
             <ol ref={outlineListRef} className={styles.outlineList}>
               {paragraphs.map((indices, paragraphIndex) => {
+                if (markedOnly && !indices.some(index => marked.includes(index))) return null;
                 const current = paragraphIndex + 1 === currentParagraph;
                 const first = indices[0] ?? 0;
                 const last = indices[indices.length - 1] ?? first;

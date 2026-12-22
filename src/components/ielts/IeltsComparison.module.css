@@ -369,6 +369,7 @@
 @media (hover: hover) and (pointer: fine) {
   .pairStepperButton:not(:disabled):hover { background: rgb(255 255 255 / 10%); }
 }
+.pairStepperScope { font-size: 0.6875rem; color: rgb(252 211 77 / 85%); }
 .pairStepperIndex {
   min-width: 2.9rem;
   text-align: center;
