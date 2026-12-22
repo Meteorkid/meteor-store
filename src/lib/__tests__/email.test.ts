@@ -4,6 +4,7 @@ import {
   sendEmailVerification,
   sendNewsletterUnsubscribeConfirmation,
   sendOrderConfirmation,
+  sendCreemRefundQuote,
   sendPasswordReset,
   sendStudentVerification,
 } from '../email';
@@ -105,6 +106,26 @@ describe('sendOrderConfirmation', () => {
     expect(call.subject).toContain('Pro');
     expect(call.html).toContain('order-123');
     expect(call.html).toContain('¥199');
+  });
+
+  it('误购确认邮件列明原币实付、实际手续费和净退款，确认凭据只放在链接片段', async () => {
+    mockSend.mockResolvedValue({ error: null });
+    await sendCreemRefundQuote({
+      email: 'buyer@example.invalid', token: 'test-review-fixture', quoteId: 'quote-fixture',
+      orderId: 'order-fixture', productId: 'meteor-pass', currency: 'USD', paidMinor: 999, feeMinor: 79,
+      refundMinor: 920, expiresAt: '2026-12-24T04:00:00.000Z',
+    });
+    const [message, options] = mockSend.mock.calls[0];
+    expect(options).toEqual({ idempotencyKey: 'creem-refund-quote/quote-fixture' });
+    expect(message.to).toBe('buyer@example.invalid');
+    for (const value of ['USD 9.99', 'USD 0.79', 'USD 9.20', 'Meteor Pass', 'Opening this link does not approve']) {
+      expect(message.html).toContain(value);
+    }
+    const link = new URL(message.html.match(/href="([^"]+)"/)[1]);
+    expect(link.pathname).toBe('/en/refund/confirm');
+    expect(link.search).toBe('');
+    expect(link.hash).toBe('#token=test-review-fixture');
+    expect(message.subject).not.toContain('test-review-fixture');
   });
 
   it('美元订单使用英文说明和按订单去重的发送键，只显示应用激活码', async () => {

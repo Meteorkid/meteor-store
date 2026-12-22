@@ -5,7 +5,7 @@ import { revokeUncoveredOrderDevices } from './software-licenses/service';
 
 type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0];
 
-/** 只在渠道确认全额退款后调用。与发码路径按相同顺序锁订单、父码、设备。 */
+/** 仅限已核实的全退，或买家明确确认且已核销退款回执的误购。与发码路径按相同顺序锁订单、父码、设备。 */
 export async function finalizeRefund(tx: Tx, orderId: string) {
   const [order] = await tx.update(orders).set({
     status: 'refunded',

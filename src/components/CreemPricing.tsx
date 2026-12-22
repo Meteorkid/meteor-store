@@ -77,6 +77,7 @@ export default function CreemPricing({ freeLicensing, freeIds = [], prices, unav
       </div>
       <div className="mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 text-sm text-white/75">
         <p className="max-w-3xl leading-6">Card payments use Creem. Taxes may apply. We’ll send your activation codes to your checkout email.</p>
+        <p className="basis-full">For eligible international purchases made by mistake, a refund may exclude Creem’s actual non-refundable fee. You’ll review and approve the exact amount first. <Link className="underline underline-offset-4" href="/refund">Refund policy</Link></p>
         <Link href="/student" className="inline-flex min-h-11 items-center text-[color:var(--site-accent)] underline underline-offset-4">Free Student Plan →</Link>
       </div>
     </section>

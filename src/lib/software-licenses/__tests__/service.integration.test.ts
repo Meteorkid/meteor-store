@@ -12,10 +12,13 @@ import { getUserEntitlements, getUserEntitlementSummary } from '@/lib/entitlemen
 import { grantAdminPass } from '@/lib/admin-pass-gifts';
 import { listCommerceOperations, setLicenseStatus } from '@/lib/admin-commerce';
 import { fulfillOrder } from '@/lib/order-fulfillment';
+import { createDisclosure } from '@/lib/creem-refunds/terms';
+import { answerMistakeRefund, manageMistakeRefund } from '@/lib/creem-refunds/service';
 import { CREEM_PRODUCTS } from '@/lib/creem';
 import { POST as handleCreem } from '@/app/api/webhooks/creem/route';
 import type { SoftwareLeasePayload } from '../types';
 
+const sendQuote = vi.hoisted(() => vi.fn());
 const sendOrder = vi.hoisted(() => vi.fn());
 const testPools = vi.hoisted(() => [] as Array<{ end(): Promise<void> }>);
 vi.mock('pg', async () => {
@@ -25,7 +28,7 @@ vi.mock('pg', async () => {
   } };
 });
 const sendAlert = vi.hoisted(() => vi.fn());
-vi.mock('@/lib/email', () => ({ sendOrderConfirmation: sendOrder, sendAdminAlert: sendAlert }));
+vi.mock('@/lib/email', () => ({ sendOrderConfirmation: sendOrder, sendAdminAlert: sendAlert, sendCreemRefundQuote: sendQuote }));
 
 // 明确启用才启动隔离数据库，绝不使用已有 DATABASE_URL 或生产连接。
 describe.skipIf(process.env.SOFTWARE_LICENSE_INTEGRATION !== '1')('软件授权真实 PostgreSQL', () => {
@@ -60,9 +63,12 @@ describe.skipIf(process.env.SOFTWARE_LICENSE_INTEGRATION !== '1')('软件授权�
     await pool.query(readFileSync(join(process.cwd(), 'drizzle/0032_add_admin_audit_logs_and_totp.sql'), 'utf8').split('--> statement-breakpoint')[0]);
     await pool.query(readFileSync(join(process.cwd(), 'drizzle/0066_creem_orders.sql'), 'utf8'));
     await pool.query(readFileSync(join(process.cwd(), 'drizzle/0067_creem_reversals.sql'), 'utf8'));
+    await pool.query(readFileSync(join(process.cwd(), 'drizzle/0068_creem_mistake_quotes.sql'), 'utf8'));
   }, 30_000);
 
   beforeEach(async () => {
+    sendQuote.mockReset().mockResolvedValue(undefined);
+    vi.stubEnv('JWT_SECRET', randomUUID());
     sendOrder.mockReset();
     sendAlert.mockClear();
     vi.stubEnv('CREEM_WEBHOOK_SECRET', randomUUID());
@@ -100,6 +106,253 @@ describe.skipIf(process.env.SOFTWARE_LICENSE_INTEGRATION !== '1')('软件授权�
   const reversal = (data: ReturnType<typeof paid>, amount = data.order.amount_paid) => ({
     id: 'ref_' + data.order.id, status: 'succeeded', order: data.order, refund_amount: amount, refund_currency: 'USD',
     transaction: { order: data.order.id, amount_paid: data.order.amount_paid, currency: 'USD', refunded_amount: amount },
+  });
+
+  function international(id: string, country = 'US', days = 0) {
+    const data = paid(CREEM_PRODUCTS[0], id);
+    const at = Date.now() - days * 86400000;
+    const proof = createDisclosure({ product: data.product.id, amount: data.order.amount, email: data.customer.email }, at - 1000);
+    return { ...data, metadata: { meteor_refund: proof }, customer: { ...data.customer, country },
+      order: { ...data.order, transaction: 'tran_' + id, created_at: new Date(at).toISOString() } };
+  }
+
+  async function purchase(data: ReturnType<typeof paid>) {
+    const res = await deliver('checkout.completed', data);
+    expect(res.status).toBe(200);
+    return (await pool.query('SELECT id FROM orders WHERE external_order_id=$1', [data.order.id])).rows[0].id as string;
+  }
+
+  const offer = async (orderId: string, patch = {}) => manageMistakeRefund({
+    action: 'offer', orderId, requestedAt: new Date().toISOString(), paid: '5.99', currency: 'USD', fee: '0.59',
+    billReference: (await pool.query('SELECT alipay_trade_no FROM orders WHERE id=$1', [orderId])).rows[0].alipay_trade_no ?? 'unused',
+    reason: 'mistake', voluntaryOnly: true, eligibleOverseas: true, verifiedFee: true, ...patch,
+  }, 'staff');
+
+  async function buyerChoice() {
+    const { token } = sendQuote.mock.calls.at(-1)![0];
+    const { details } = await answerMistakeRefund({ action: 'review', token });
+    const { quoteId, feeMinor, paidMinor, refundMinor, currency } = details;
+    return { action: 'approve', quoteId, token, feeMinor, paidMinor, refundMinor, currency, confirmed: true };
+  }
+
+  const staff = (orderId: string, quoteId: string, action: string, extra = {}) =>
+    manageMistakeRefund({ action, orderId, quoteId, ...extra }, 'staff');
+
+  function netReceipt(data: ReturnType<typeof international>, amount = 540) {
+    return { ...reversal(data, amount), created_at: Date.now(), id: 'ref_case',
+      transaction: { ...reversal(data, amount).transaction, id: data.order.transaction, status: 'partially_refunded' } };
+  }
+
+  it.each(['callback-first', 'staff-first'])('海外新单扣费退款 %s：核对原始凭据和实付后才结束授权', async sequence => {
+    const data = international('ord_mistake');
+    const orderId = await purchase(data);
+    const { quoteId } = await offer(orderId);
+    const approval = await buyerChoice();
+    expect(approval).toMatchObject({ paidMinor: 599, feeMinor: 59, refundMinor: 540, currency: 'USD' });
+    expect(sendQuote).toHaveBeenCalledWith(expect.objectContaining({ email: 'buyer@example.com' }));
+    expect(JSON.stringify(await listCommerceOperations())).not.toContain(approval.token);
+    await expect(staff(orderId, quoteId, 'start')).rejects.toThrow('unavailable');
+    await expect(answerMistakeRefund({ ...approval, refundMinor: 541 })).rejects.toThrow('mismatch');
+    expect((await answerMistakeRefund(approval)).status).toBe('approved');
+    await expect(answerMistakeRefund(approval)).rejects.toThrow('unavailable');
+    const starts = await Promise.allSettled([staff(orderId, quoteId, 'start'), staff(orderId, quoteId, 'start')]);
+    expect(starts.filter(x => x.status === 'fulfilled')).toHaveLength(1);
+    const receipt = netReceipt(data);
+    const register = () => staff(orderId, quoteId, 'register', { refundId: receipt.id });
+    if (sequence === 'staff-first') expect((await register()).status).toBe('waiting');
+    else expect(await (await deliver('refund.created', receipt)).json()).toMatchObject({ manualReview: true });
+    expect((await pool.query('SELECT status FROM orders')).rows[0].status).toBe('paid');
+    if (sequence === 'staff-first') {
+      expect(await (await deliver('refund.created', receipt)).json()).toMatchObject({ agreedDeduction: true });
+    } else {
+      await expect(staff(orderId, quoteId, 'register', { refundId: 'ref_wrong' })).rejects.toThrow('mismatch');
+      expect((await register()).status).toBe('settled');
+    }
+    expect((await pool.query('SELECT status FROM orders')).rows[0].status).toBe('refunded');
+    expect((await pool.query('SELECT status FROM license_keys')).rows[0].status).toBe('revoked');
+    expect((await listCommerceOperations()).orders[0].mistake?.quote?.status).toBe('settled');
+    await deliver('refund.created', receipt);
+    await deliver('checkout.completed', data);
+    expect(sendOrder).toHaveBeenCalledOnce();
+    await expect(offer(orderId)).rejects.toThrow();
+  });
+
+  it('无新告知、国内、身份不符、期限外和重放的旧单均不可扣费', async () => {
+    const old = await purchase(paid(CREEM_PRODUCTS[0], 'ord_legacy'));
+    await purchase(international('ord_legacy'));
+    const wrong = international('ord_wrong');
+    wrong.customer.email = 'different@example.com';
+    for (const id of [old, await purchase(international('ord_cn', 'CN')), await purchase(wrong),
+      await purchase(international('ord_overdue', 'CA', 8)), await order('xnook', 'lifetime')]) {
+      await expect(offer(id)).rejects.toThrow('unavailable');
+    }
+    expect(sendQuote).not.toHaveBeenCalled();
+  });
+
+  it('同一告知凭证只适用一单，缺少核验、账单金额不符或多扣均不可发送', async () => {
+    const data = international('ord_bound');
+    const id = await purchase(data);
+    const other = await purchase({ ...data, order: { ...data.order, id: 'ord_reused' } });
+    await expect(offer(other)).rejects.toThrow('unavailable');
+    for (const patch of [{ verifiedFee: false }, { eligibleOverseas: false }, { voluntaryOnly: false },
+      { reason: 'defect' }, { billReference: 'tran_another' }, { fee: '5.99' }, { fee: '0' }, { currency: 'EUR' }, { paid: '4.99' }]) {
+      await expect(offer(id, patch)).rejects.toThrow();
+    }
+    expect(sendQuote).not.toHaveBeenCalled();
+  });
+
+  it('报价并发、拒绝、作废、邮件失败与确认链接过期都不能触发撤权', async () => {
+    const id = await purchase(international('ord_offer'));
+    sendQuote.mockRejectedValueOnce(new Error('fixture'));
+    await expect(offer(id)).rejects.toThrow('email-failed');
+    const offers = await Promise.allSettled([offer(id), offer(id)]);
+    expect(offers.filter(x => x.status === 'fulfilled')).toHaveLength(1);
+    const first = await buyerChoice();
+    expect((await answerMistakeRefund({ action: 'decline', token: first.token, quoteId: first.quoteId })).status).toBe('declined');
+    await expect(staff(id, first.quoteId, 'start')).rejects.toThrow();
+    await offer(id);
+    const second = await buyerChoice();
+    await staff(id, second.quoteId, 'cancel');
+    await expect(answerMistakeRefund(second)).rejects.toThrow('unavailable');
+    await offer(id);
+    const last = await buyerChoice();
+    await pool.query("UPDATE creem_refund_quotes SET expires_at='2020-01-01T00:00:00.000Z'");
+    await expect(answerMistakeRefund(last)).rejects.toThrow('unavailable');
+    expect((await pool.query('SELECT status FROM orders')).rows[0].status).toBe('paid');
+  });
+
+  it('已激活或买家同意后激活不能继续办理误购扣费', async () => {
+    const id = await purchase(international('ord_used'));
+    await offer(id);
+    const approval = await buyerChoice();
+    await answerMistakeRefund(approval);
+    await service.activateSoftwareLicense({ ...device('used'), code: sendOrder.mock.calls[0][0].softwareLicenses[0].code });
+    await expect(staff(id, approval.quoteId, 'start')).rejects.toThrow('unavailable');
+    await staff(id, approval.quoteId, 'cancel');
+    await expect(offer(id)).rejects.toThrow('unavailable');
+  });
+
+  it('扣款币种与订单币种不同时按真实外币最小单位核对，不用美元标价代算', async () => {
+    const data = international('ord_jpy', 'JP');
+    Object.assign(data.order, { fx_amount_paid: 900, fx_currency: 'JPY' });
+    const id = await purchase(data);
+    await expect(offer(id)).rejects.toThrow('invalid-amount');
+    await offer(id, { paid: '900', fee: '90', currency: 'JPY' });
+    const approval = await buyerChoice();
+    expect(approval.refundMinor).toBe(810);
+    await answerMistakeRefund(approval);
+    await staff(id, approval.quoteId, 'start');
+    const receipt = netReceipt(data, 810);
+    Object.assign(receipt, { refund_currency: 'JPY' });
+    Object.assign(receipt.transaction, { amount_paid: 900, currency: 'JPY' });
+    await deliver('refund.created', receipt);
+    expect((await staff(id, approval.quoteId, 'register', { refundId: receipt.id })).status).toBe('settled');
+  });
+
+  it('只有核实真实回执后才可修正录错的退款号，绝不发起第二笔退款', async () => {
+    const data = international('ord_typo');
+    const id = await purchase(data);
+    await offer(id);
+    const approval = await buyerChoice();
+    await answerMistakeRefund(approval);
+    await staff(id, approval.quoteId, 'start');
+    const register = (refundId: string) => staff(id, approval.quoteId, 'register', { refundId });
+    expect((await register('ref_typo')).status).toBe('waiting');
+    await expect(register('ref_other')).rejects.toThrow('unavailable');
+    await deliver('refund.created', netReceipt(data));
+    const activate = () => service.activateSoftwareLicense({ ...device('during-correction'), code: sendOrder.mock.calls[0][0].softwareLicenses[0].code });
+    await expect(activate()).rejects.toMatchObject({ code: 'refund_processing' });
+    await expect(register('ref_other')).rejects.toThrow('mismatch');
+    expect((await register('ref_case')).status).toBe('settled');
+    await expect(activate()).rejects.toMatchObject({ code: 'revoked' });
+    expect(sendQuote).toHaveBeenCalledOnce();
+  });
+
+  it('七天以实际来信时间为准，重发沿用原始申请时间，精确查询可找到旧单', async () => {
+    const id = await purchase(international('ord_on_time', 'US', 9));
+    const received = new Date(Date.now() - 3 * 86400000).toISOString();
+    const first = await offer(id, { requestedAt: received });
+    await staff(id, first.quoteId, 'cancel');
+    await offer(id);
+    expect((await listCommerceOperations('staff', 'ord_on_time')).orders[0].mistake?.requestedAt).toBe(received);
+    expect((await listCommerceOperations('staff', id)).orders[0].id).toBe(id);
+    expect((await listCommerceOperations('staff', 'ord_other')).orders).toEqual([]);
+  });
+
+  it('办理期间保护新激活，只有领取人核实未退款才能解除，未撤销原授权', async () => {
+    const data = international('ord_claim');
+    const id = await purchase(data);
+    await offer(id);
+    const approval = await buyerChoice();
+    await answerMistakeRefund(approval);
+    const { quoteId } = approval;
+    await staff(id, quoteId, 'start');
+    const activate = () => service.activateSoftwareLicense({ ...device('processing'), code: sendOrder.mock.calls[0][0].softwareLicenses[0].code });
+    await expect(activate()).rejects.toMatchObject({ code: 'refund_processing' });
+    expect((await pool.query('SELECT activated_at FROM creem_mistake_terms')).rows[0].activated_at).toBeNull();
+    expect((await pool.query('SELECT status FROM license_keys')).rows[0].status).toBe('active');
+    expect((await listCommerceOperations('other')).orders[0].mistake?.quote?.handling).toBe(false);
+    await expect(manageMistakeRefund({ orderId: id, quoteId, action: 'register', refundId: 'ref_case' }, 'other')).rejects.toThrow('unavailable');
+    await expect(manageMistakeRefund({ orderId: id, quoteId, action: 'release', noRefundIssued: true }, 'other')).rejects.toThrow('unavailable');
+    await expect(staff(id, quoteId, 'release', { noRefundIssued: false })).rejects.toThrow();
+    await staff(id, quoteId, 'release', { noRefundIssued: true });
+    await expect(activate()).resolves.toHaveProperty('lease');
+    await expect(offer(id)).rejects.toThrow('unavailable');
+  });
+
+  it('已收到回执不得手工作废，结案后新增补退须留痕并只提醒一次', async () => {
+    const data = international('ord_followup');
+    const id = await purchase(data);
+    await offer(id);
+    const approval = await buyerChoice();
+    await answerMistakeRefund(approval);
+    await staff(id, approval.quoteId, 'start');
+    const receipt = netReceipt(data);
+    await deliver('refund.created', receipt);
+    await expect(staff(id, approval.quoteId, 'release', { noRefundIssued: true })).rejects.toThrow('unavailable');
+    await staff(id, approval.quoteId, 'register', { refundId: receipt.id });
+    sendAlert.mockClear();
+    await deliver('refund.created', receipt);
+    expect(sendAlert).not.toHaveBeenCalled();
+    const next = { ...netReceipt(data, 59), id: 'ref_followup' };
+    await deliver('refund.created', next);
+    await deliver('refund.created', next);
+    expect(sendAlert).toHaveBeenCalledOnce();
+    expect((await pool.query('SELECT * FROM creem_reversals')).rowCount).toBe(2);
+    const row = (await listCommerceOperations('staff')).orders[0];
+    expect(row.mistake?.quote?.needsReview).toBe(true);
+    expect(row.refundStatus).toBe('MANUAL_REVIEW');
+    expect(row.status).toBe('refunded');
+  });
+
+  it('领取后不借其他激活码签出本单永久权益，其他月度来源可正常续签', async () => {
+    const gifts = await gift('buyer@example.com', 'monthly');
+    const other = gifts.find(item => item.productId === 'xnook')!;
+    const active = await service.activateSoftwareLicense({ ...device('monthly-device'), code: other.code });
+    const id = await purchase(international('ord_temporary_hold'));
+    await offer(id);
+    const approval = await buyerChoice();
+    await answerMistakeRefund(approval);
+    await staff(id, approval.quoteId, 'start');
+    const refresh = () => service.refreshSoftwareLicense({ ...device('monthly-device'), deviceToken: active.deviceToken });
+    expect(decode((await refresh()).lease).kind).toBe('monthly');
+    const newlyActivated = await service.activateSoftwareLicense({ ...device('monthly-new'), code: other.code });
+    expect(decode(newlyActivated.lease).kind).toBe('monthly');
+    await staff(id, approval.quoteId, 'release', { noRefundIssued: true });
+    expect(decode((await refresh()).lease).kind).toBe('lifetime');
+  });
+
+  it('实际退回金额不等于买家确认金额时保持授权并转人工核验', async () => {
+    const data = international('ord_mismatch');
+    const id = await purchase(data);
+    await offer(id);
+    const approved = await buyerChoice();
+    await answerMistakeRefund(approved);
+    await staff(id, approved.quoteId, 'start');
+    await staff(id, approved.quoteId, 'register', { refundId: 'ref_case' });
+    expect(await (await deliver('refund.created', netReceipt(data, 500))).json()).toMatchObject({ manualReview: true });
+    await expect(service.activateSoftwareLicense({ ...device('partial'), code: sendOrder.mock.calls[0][0].softwareLicenses[0].code })).resolves.toHaveProperty('lease');
+    expect((await pool.query('SELECT status FROM license_keys')).rows[0].status).toBe('active');
   });
 
   it('Creem 先全退再付款，哪怕平台不再重试，也不能发码或补发', async () => {

@@ -1,4 +1,5 @@
 import { Resend } from 'resend';
+import { formatMinor, type RefundReview } from './creem-refunds/money';
 import { CONTACT_EMAIL, getSiteUrl, SENDER_EMAIL } from './constants';
 import { findPurchasable } from './products';
 import type { SoftwareLicenseCodeView } from './software-licenses/types';
@@ -221,6 +222,28 @@ export async function sendStudentVerification(data: StudentVerificationEmailData
   });
 
   if (error) throw new Error(`Email send failed: ${error.message}`);
+}
+
+/** 退款明细只发往已付款订单的邮箱。片段不会进入 HTTP 请求路径，打开链接不会确认退款。 */
+export async function sendCreemRefundQuote(data: RefundReview & { email: string; token: string }) {
+  const reviewUrl = escapeHtml(`${getSiteUrl()}/en/refund/confirm#token=${encodeURIComponent(data.token)}`);
+  const product = escapeHtml(findPurchasable(data.productId)?.name.en || data.productId);
+  const money = (amount: number) => escapeHtml(formatMinor(amount, data.currency));
+  const { error } = await getResend().emails.send({
+    from: `Meteor Store <${process.env.RESEND_FROM_EMAIL || SENDER_EMAIL}>`,
+    replyTo: getReplyToEmail(), to: data.email, subject: 'Review your refund amount · Meteor Store',
+    html: `<div style="font-family:sans-serif;max-width:560px;margin:auto;color:#222;line-height:1.6">
+      <h1>Review your refund</h1><p>${product} · Order ${escapeHtml(data.orderId)}</p>
+      <p>Amount paid: ${money(data.paidMinor)}<br>
+      Non-refundable Creem processing fee: −${money(data.feeMinor)}<br>
+      <strong>Refund to your original payment method: ${money(data.refundMinor)}</strong></p>
+      <p>This offer applies to your voluntary mistaken-purchase request. It does not limit your legal rights.
+      Approval is optional. New activations will pause during processing. Your license ends when the agreed refund succeeds.</p>
+      <p><a href="${reviewUrl}">Review and choose whether to accept</a></p>
+      <p>Opening this link does not approve a refund. It expires ${escapeHtml(data.expiresAt)}.
+      Do not forward it. If you did not request a refund, contact ${CONTACT_EMAIL}.</p></div>`,
+  }, { idempotencyKey: `creem-refund-quote/${data.quoteId}` });
+  if (error) throw new Error('Refund review email unavailable');
 }
 
 export async function sendOrderConfirmation(data: OrderEmailData) {

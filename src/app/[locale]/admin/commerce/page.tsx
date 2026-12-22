@@ -30,7 +30,7 @@ export default async function AdminCommercePage({ params }: { params: Promise<{ 
   const session = await getAdminPageSession();
   if (!session || !isAdminSession(session)) notFound();
 
-  const [data, freeLicense] = await Promise.all([listCommerceOperations(), getSiteFreeLicenseState()]);
+  const [data, freeLicense] = await Promise.all([listCommerceOperations(session.userId), getSiteFreeLicenseState()]);
   return (
     <>
       <header className="mb-8">

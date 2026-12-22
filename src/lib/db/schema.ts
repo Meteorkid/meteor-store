@@ -475,6 +475,49 @@ export const creemReversals = pgTable('creem_reversals', {
   primaryKey({ columns: [t.externalOrderId, t.fingerprint] }),
 ]);
 
+/** 仅在首次创建订单时记录已核验的购买告知；不回填历史订单。 */
+export const creemMistakeTerms = pgTable('creem_mistake_terms', {
+  orderId: text('order_id').primaryKey().references(() => orders.id),
+  proofId: text('proof_id').notNull().unique(),
+  version: text('version').notNull(),
+  acceptedAt: text('accepted_at').notNull(),
+  purchasedAt: text('purchased_at').notNull(),
+  requestedAt: text('requested_at'),
+  country: text('country').notNull(),
+  currency: text('currency').notNull(),
+  paidMinor: integer('paid_minor').notNull(),
+  activatedAt: text('activated_at'),
+}, t => [
+  check('creem_mistake_charge_check', sql`${t.paidMinor} > 0 and ${t.currency} ~ '^[A-Z]{3}$' and ${t.country} ~ '^[A-Z]{2}$' and ${t.country} <> 'CN'`),
+]);
+
+/** 误购协商按次留痕，重新报价时旧确认链接失效。只有买家确认且收款平台回执匹配才能关闭订单。 */
+export const creemRefundQuotes = pgTable('creem_refund_quotes', {
+  id: text('id').primaryKey(),
+  orderId: text('order_id').notNull().references(() => creemMistakeTerms.orderId),
+  tokenHash: text('token_hash').notNull().unique(),
+  feeMinor: integer('fee_minor').notNull(),
+  billReference: text('bill_reference').notNull(),
+  status: text('status').$type<'pending' | 'approved' | 'declined' | 'cancelled' | 'processing' | 'settled'>().notNull(),
+  createdBy: text('created_by').notNull(),
+  createdAt: text('created_at').notNull(),
+  expiresAt: text('expires_at').notNull(),
+  decidedAt: text('decided_at'),
+  startedAt: text('started_at'),
+  startedBy: text('started_by'),
+  needsReview: boolean('needs_review').notNull().default(false),
+  refundId: text('refund_id').unique(),
+  settledAt: text('settled_at'),
+}, t => [
+  index('creem_quote_order_created_idx').on(t.orderId, t.createdAt),
+  uniqueIndex('creem_quote_active_idx').on(t.orderId).where(sql`${t.status} in ('pending','approved','processing','settled')`),
+  check('creem_quote_fee_check', sql`${t.feeMinor} > 0`),
+  check('creem_quote_status_check', sql`${t.status} in ('pending','approved','declined','cancelled','processing','settled')`),
+  check('creem_quote_evidence_check', sql`(${t.status} not in ('approved','processing','settled') or ${t.decidedAt} is not null)
+    and (${t.status} not in ('processing','settled') or (${t.startedAt} is not null and ${t.startedBy} is not null))
+    and (${t.status} <> 'settled' or (${t.settledAt} is not null and ${t.refundId} is not null))`),
+]);
+
 /** 每次支付退款独立落账；SUCCESS 不能被另一笔迟到的失败通知覆盖。 */
 export const paymentRefundAttempts = pgTable('payment_refund_attempts', {
   requestNo: text('request_no').primaryKey(),

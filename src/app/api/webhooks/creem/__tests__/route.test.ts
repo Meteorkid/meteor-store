@@ -37,7 +37,7 @@ vi.mock('@/lib/db', async () => {
           limit: async () => table === orders ? state.orders.slice(0, 1) : [],
           then: (resolve: (v: unknown) => unknown) => Promise.resolve(table === creemReversals ? state.receipts : []).then(resolve),
         }),
-        innerJoin: () => ({ where: async () => [] }),
+        innerJoin: () => ({ where: () => Object.assign(Promise.resolve([]), { for: async () => [] }) }),
       }),
     }),
     update: (table: unknown) => ({

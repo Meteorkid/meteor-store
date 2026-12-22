@@ -1,4 +1,5 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
+import { DISCLOSURE_FIELD, verifyDisclosure } from './creem-refunds/terms';
 import { MAC_DESKTOP_BUNDLE_ID } from '@/data/mac-desktop-bundle';
 import { PASS_PRODUCT_ID } from '@/data/pass';
 
@@ -67,6 +68,10 @@ type Checkout = {
   paidAmountMinor: number;
   transactionId?: string;
   orderedAt?: string;
+  mistakeTerms?: {
+    proofId: string; version: string; acceptedAt: string; purchasedAt: string;
+    country: string; currency: string; paidMinor: number;
+  };
   discountId?: string;
   discountMinor?: number;
 };
@@ -84,6 +89,8 @@ export type CreemReversal = {
   orderCurrency?: string;
   orderPaidMinor?: number;
   confirmedFull: boolean;
+  confirmedPartial?: boolean;
+  occurredAt?: string;
 };
 
 export type CreemEvent = Checkout | CreemReversal | { kind: 'ignored'; eventType: string };
@@ -123,7 +130,25 @@ function parseCheckout(checkout: JsonRecord, order: JsonRecord): Checkout | null
 
   const timestamp = str(order.created_at ?? checkout.created_at);
   const orderedAt = timestamp && Number.isFinite(Date.parse(timestamp)) ? new Date(timestamp).toISOString() : undefined;
+  // 只有首次成交时有签名告知凭证、境外付款资料和可核对的扣款币种时才适用。
+  // 缺失或冲突只排除扣费资格，不妨碍原有订单交付。
+  const country = str(customer.country)?.toUpperCase();
+  const countryRefs = [order.tax_country, record(order.transaction).tax_country, record(checkout.transaction).tax_country];
+  const consistentCountry = countryRefs.every(value => value == null || str(value)?.toUpperCase() === country);
+  const usesFx = order.fx_currency != null || order.fx_amount_paid != null;
+  const charge = usesFx ? money(order.fx_amount_paid) : paid;
+  const chargeCurrency = usesFx ? currency(order.fx_currency) : code;
+  const proof = verifyDisclosure(record(checkout.metadata)[DISCLOSURE_FIELD], {
+    email, product: creemProductId, amount: subtotal,
+  }, Date.parse(orderedAt ?? ''));
+  const mistakeTerms = proof && orderedAt && Date.parse(orderedAt) <= Date.now() + 60_000 && transactionId
+    && consistentCountry && country && /^[A-Z]{2}$/.test(country) && country !== 'CN' && country !== 'ZZ'
+    && new Intl.DisplayNames(['en'], { type: 'region', fallback: 'none' }).of(country)
+    && charge && chargeCurrency && Intl.supportedValuesOf('currency').includes(chargeCurrency)
+    && (chargeCurrency !== code || charge === paid)
+    ? { ...proof, country, purchasedAt: orderedAt, currency: chargeCurrency, paidMinor: charge } : undefined;
   return {
+    ...(mistakeTerms ? { mistakeTerms } : {}),
     kind: 'checkout.completed', externalOrderId, creemProductId, email, currency: code, amountMinor: amount, paidAmountMinor: paid,
     ...(transactionId ? { transactionId } : {}),
     ...(discount ? { discountId, discountMinor: discount } : {}),
@@ -152,16 +177,26 @@ function parseReversal(kind: CreemReversal['kind'], object: JsonRecord, order: J
     : transaction.status === 'chargeback';
   const fxVerified = !!refundCurrency && !!paidAmountMinor && currency(order.fx_currency) === refundCurrency
     && money(order.fx_amount_paid) === paidAmountMinor;
-  const confirmedFull = succeeded && !!refundCurrency && refundCurrency === currency(transaction.currency)
-    && !!paidAmountMinor && refundAmountMinor === paidAmountMinor
-    && (transaction.refunded_amount == null || money(transaction.refunded_amount) === paidAmountMinor)
+  const consistent = !!refundCurrency && refundCurrency === currency(transaction.currency)
+    && !!paidAmountMinor && !!refundAmountMinor
     && (order.amount_paid == null || !!orderPaidMinor)
     && (order.currency == null || !!orderCurrency)
     && (order.fx_currency == null || currency(order.fx_currency) === refundCurrency)
     && (order.fx_amount_paid == null || money(order.fx_amount_paid) === paidAmountMinor)
     && (productId != null || productRefs.every(value => value == null));
 
-  return { kind, externalOrderId, reversalId, transactionId, fxVerified, productId, refundAmountMinor, refundCurrency, paidAmountMinor, orderCurrency, orderPaidMinor, confirmedFull };
+  const confirmedFull = consistent && succeeded && refundAmountMinor === paidAmountMinor
+    && (transaction.refunded_amount == null || money(transaction.refunded_amount) === paidAmountMinor);
+  // 只有单次、已成功且可核对原交易的部分退款才允许与买家同意的明细配对。
+  const confirmedPartial = consistent && refund && object.status === 'succeeded'
+    && transaction.status === 'partially_refunded' && !!transaction.id && !!reversalId
+    && refundAmountMinor < paidAmountMinor && money(transaction.refunded_amount) === refundAmountMinor;
+  const created = object.created_at;
+  const at = typeof created === 'number' ? created : typeof created === 'string' ? Date.parse(created) : NaN;
+  const occurredAt = at > 0 && at <= Date.now() + 60_000 ? new Date(at).toISOString() : undefined;
+  return { kind, externalOrderId, reversalId, transactionId, fxVerified, productId, refundAmountMinor,
+    refundCurrency, paidAmountMinor, orderCurrency, orderPaidMinor, confirmedFull,
+    ...(confirmedPartial ? { confirmedPartial: true, occurredAt } : {}) };
 }
 
 /** 与 https://docs.creem.io/code/webhooks 对照。禁止用标价代替实付，或用订单币种推测退款币种。 */

@@ -17,6 +17,8 @@ import type { Locale } from '@/i18n/routing';
 import SoftwareLicenseList from '@/components/SoftwareLicenseList';
 import { getSoftwareCodesByOrderId } from '@/lib/software-licenses/service';
 import { isSoftwareLicensingEnabled } from '@/lib/software-licenses/config';
+import { mistakeRefundViews } from '@/lib/creem-refunds/service';
+import CreemRefundAmounts from '@/components/CreemRefundAmounts';
 import { formatOrderAmount } from '@/lib/order-amount';
 
 interface OrderDetailPageProps {
@@ -48,6 +50,7 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
   const order = allowed ? candidate : null;
 
   if (!order) notFound();
+  const mistake = order.paymentMethod === 'creem' ? (await mistakeRefundViews([order])).get(order.id) : undefined;
   const giftLabel = locale === 'en' ? 'Staff gift' : '后台赠送';
 
   const product = findPurchasable(order.productId);
@@ -99,7 +102,7 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
               </div>
               <div className="flex justify-between text-sm">
                 <span className="text-gray-400">{t('paymentMethod')}</span>
-                <span className="text-white">{isGift ? giftLabel : t('alipay')}</span>
+                <span className="text-white">{isGift ? giftLabel : order.paymentMethod === 'creem' ? 'Creem' : t('alipay')}</span>
               </div>
               <div className="flex justify-between text-sm">
                 <span className="text-gray-400">{t('paymentStatus')}</span>
@@ -118,9 +121,21 @@ export default async function OrderDetailPage({ params }: OrderDetailPageProps) 
             </div>
           </div>
 
+          {mistake?.quote?.needsReview && <p role="status" className="mb-6 text-sm text-amber-200">
+            {locale === 'en' ? 'An additional refund or dispute is under review. Please check your Creem receipt for the latest amount.'
+              : '本订单有新的退款或争议待核对，最新金额请以 Creem 账单为准。'}
+          </p>}
+          {mistake?.quote?.status === 'settled' && !mistake.quote.needsReview && <section className="mb-6 space-y-3">
+            <h2 className="text-lg font-semibold">{locale === 'en' ? 'Confirmed mistaken-purchase refund' : '已确认的误购退款'}</h2>
+            <CreemRefundAmounts en={locale === 'en'} amounts={{
+              currency: mistake.currency, paidMinor: mistake.paidMinor, feeMinor: mistake.quote.feeMinor,
+              refundMinor: mistake.paidMinor - mistake.quote.feeMinor,
+            }} />
+          </section>}
           {/* License Key */}
           {softwareLicenses.length > 0 && <div className="mb-6"><SoftwareLicenseList licenses={softwareLicenses} locale={locale} /></div>}
-          {softwareOrder && softwareLicenses.length === 0 && <p className="mb-6 text-sm text-white/70">{locale === 'en' ? 'Software activation codes are unavailable. Check your account or contact support.' : '软件激活码暂不可用，请到账户页查询或联系支持。'}</p>}
+          {mistake && order.status === 'refunded' && <p className="mb-6 text-sm text-white/70">{locale === 'en' ? 'The license for this order has ended.' : '本订单的授权已终止。'}</p>}
+          {!(mistake && order.status === 'refunded') && softwareOrder && softwareLicenses.length === 0 && <p className="mb-6 text-sm text-white/70">{locale === 'en' ? 'Software activation codes are unavailable. Check your account or contact support.' : '软件激活码暂不可用，请到账户页查询或联系支持。'}</p>}
           {license && !softwareOrder && (
             <div className="bg-white/5 rounded-lg p-6 mb-6">
               <h2 className="text-sm font-medium text-gray-400 mb-3">{t('licenseKey')}</h2>
