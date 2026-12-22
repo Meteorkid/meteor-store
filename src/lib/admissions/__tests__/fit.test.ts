@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { AdmissionsProfileSchema, AdmissionsProgrammeSchema } from '../workspace-types';
-import { evaluateFit } from '../fit';
+import { evaluateFit, fitAdviceKey, summarizeFitGaps } from '../fit';
 
 const profile = AdmissionsProfileSchema.parse({
   degreeLevel: 'bachelor', institution: 'Example University', degreeField: 'Computer Science',
@@ -181,5 +181,30 @@ describe('7 分制 GPA', () => {
     expect(evaluateFit({ ...profile, gpa: 5.2, gpaScale: 7 }, seven).checks.find(check => check.key === 'gpa')?.status).toBe('meets');
     expect(evaluateFit({ ...profile, gpa: 4.8, gpaScale: 7 }, seven).checks.find(check => check.key === 'gpa')?.status).toBe('gap');
     expect(evaluateFit({ ...profile, gpa: 3.4, gpaScale: 4 }, seven).checks.find(check => check.key === 'gpa')?.status).toBe('unknown');
+  });
+});
+
+
+describe('差距动作与汇总', () => {
+  it('语言过期和分数不足给出不同建议键', () => {
+    const expired = evaluateFit(profile, programme(), new Date('2028-01-01T00:00:00+08:00'));
+    const expiredEnglish = expired.checks.find(check => check.key === 'english')!;
+    expect(fitAdviceKey(expiredEnglish)).toBe('englishExpired');
+    const low = evaluateFit({ ...profile, englishScore: 6 }, programme());
+    expect(fitAdviceKey(low.checks.find(check => check.key === 'english')!)).toBe('english');
+    expect(fitAdviceKey(low.checks.find(check => check.key === 'gpa')!)).toBeNull();
+  });
+
+  it('多个项目同一差距合并计数并按影响面排序', () => {
+    const low = { ...profile, englishScore: 6, gpa: 2.5 };
+    const summaries = summarizeFitGaps([
+      { key: 'a', fit: evaluateFit(low, programme()) },
+      { key: 'b', fit: evaluateFit(low, programme()) },
+    ]);
+    const english = summaries.find(item => item.checkKey === 'english');
+    expect(english?.required).toContain('IELTS 6.5');
+    expect(english?.count).toBe(2);
+    expect(summaries.find(item => item.checkKey === 'gpa')?.count).toBe(2);
+    expect(summaries.every(item => item.count === 2)).toBe(true);
   });
 });

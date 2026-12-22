@@ -250,6 +250,41 @@ export function evaluateFit(profile: AdmissionsProfile | null, programme: Admiss
   };
 }
 
+export type FitAdviceKey = 'english' | 'englishExpired' | 'gpa' | 'background' | 'manual';
+
+/** 有差距时给出下一步动作，而不是只判“未达到”。 */
+export function fitAdviceKey(check: FitCheck): FitAdviceKey | null {
+  if (check.status !== 'gap') return null;
+  if (check.note === 'english-expired') return 'englishExpired';
+  if (check.key === 'english') return 'english';
+  if (check.key === 'gpa') return 'gpa';
+  if (check.key === 'background') return 'background';
+  return 'manual';
+}
+
+export interface FitGapSummary {
+  key: string;
+  checkKey: FitCheckKey;
+  required: string;
+  note?: string;
+  count: number;
+}
+
+/** 把短名单里重复出现的同一差距合并，按影响项目数排序，避免逐个项目重复读同一句。 */
+export function summarizeFitGaps(results: ReadonlyArray<{ key: string; fit: FitResult }>): FitGapSummary[] {
+  const groups = new Map<string, FitGapSummary>();
+  for (const { fit } of results) {
+    for (const check of fit.checks) {
+      if (check.status !== 'gap') continue;
+      const groupKey = `${check.key}|${check.required}`;
+      const existing = groups.get(groupKey);
+      if (existing) existing.count += 1;
+      else groups.set(groupKey, { key: groupKey, checkKey: check.key, required: check.required, note: check.note, count: 1 });
+    }
+  }
+  return [...groups.values()].sort((first, second) => second.count - first.count || first.required.localeCompare(second.required));
+}
+
 export function fitStatusLabel(status: FitStatus, locale: 'zh' | 'en'): string {
   if (status === 'meets') return locale === 'zh' ? '已列硬条件符合' : 'Listed hard requirements met';
   if (status === 'gap') return locale === 'zh' ? '有差距' : 'Below a requirement';

@@ -3,6 +3,8 @@
 import { useMemo, useState } from 'react';
 import type { AdmissionsProfile, AdmissionsSupervisor, AdmissionsSupervisorContact, AdmissionsSupervisorContactStatus } from '@/lib/admissions/workspace-types';
 import { matchResearchAreas } from '@/lib/admissions/research-match';
+import { buildOutreachDraft } from '@/lib/admissions/outreach';
+import { copyText } from './clipboard';
 import { mastersRegions } from '@/lib/masters/types';
 import type { ShortlistEntry } from './ShortlistPanel';
 import { Badge, EmptyState, SectionHeading, inputClass, regionName, buttonClass, primaryButtonClass, programmeName } from './ui';
@@ -24,9 +26,10 @@ function matchedAreas(supervisor: AdmissionsSupervisor, profile: AdmissionsProfi
   return matchResearchAreas(supervisor.researchAreas, profile?.researchInterests ?? '');
 }
 
-function SupervisorCard({ supervisor, contact, copy, locale, matched, onContact }: {
+function SupervisorCard({ supervisor, contact, profile, copy, locale, matched, onContact }: {
   supervisor: AdmissionsSupervisor;
   contact: AdmissionsSupervisorContact | undefined;
+  profile: AdmissionsProfile | null;
   copy: WorkspaceCopy;
   locale: 'zh' | 'en';
   matched: string[];
@@ -37,6 +40,11 @@ function SupervisorCard({ supervisor, contact, copy, locale, matched, onContact 
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState('');
+  const [outreachState, setOutreachState] = useState<'idle' | 'done' | 'failed'>('idle');
+  const copyOutreach = async () => {
+    const ok = await copyText(buildOutreachDraft(supervisor, profile, locale));
+    setOutreachState(ok ? 'done' : 'failed');
+  };
   const save = async () => {
     setSaving(true); setError('');
     try {
@@ -58,6 +66,7 @@ function SupervisorCard({ supervisor, contact, copy, locale, matched, onContact 
       </div>
       <div className="flex flex-wrap gap-1.5">
         <Badge tone={tone}>{supervisor.acceptingStatus === 'not_accepting' ? copy.supervisors.notAccepting : copy.supervisors[supervisor.acceptingStatus]}</Badge>
+        {matched.length > 0 && <Badge tone="violet">{copy.supervisors.matchRatio.replace('{matched}', String(matched.length)).replace('{total}', String(supervisor.researchAreas.length))}</Badge>}
         {strongMatch && <Badge tone="violet">{copy.supervisors.matchResearch}</Badge>}
         {supervisor.isDemo && <Badge tone="violet">{copy.supervisors.demo}</Badge>}
       </div>
@@ -68,9 +77,16 @@ function SupervisorCard({ supervisor, contact, copy, locale, matched, onContact 
     {strongMatch && <p className="mt-2 t-footnote leading-5 text-violet-100/70">{copy.supervisors.matchNote.replace('{areas}', matched.join(' / '))}</p>}
     {supervisor.recentWork && <p className="mt-3 text-sm leading-6 text-white/55">{supervisor.recentWork}</p>}
     <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-white/5 pt-3">
-      <a href={supervisor.officialUrl} target="_blank" rel="noreferrer" className="t-footnote text-violet-200 underline underline-offset-4">{copy.supervisors.official} ↗</a>
+      <div className="flex flex-wrap items-center gap-3">
+        <a href={supervisor.officialUrl} target="_blank" rel="noreferrer" className="t-footnote text-violet-200 underline underline-offset-4">{copy.supervisors.official} ↗</a>
+        <button type="button" onClick={copyOutreach} className="t-footnote text-violet-200 underline underline-offset-4">{copy.supervisors.copyOutreach}</button>
+        {outreachState === 'done' && <span role="status" className="t-footnote text-emerald-200">{copy.supervisors.outreachCopied}</span>}
+        {outreachState === 'failed' && <span role="status" className="t-footnote text-rose-200">{copy.common.copyFailed}</span>}
+      </div>
       <span className="t-footnote text-white/35">{supervisor.verifiedOn ? `${copy.common.verified}: ${supervisor.verifiedOn}` : copy.common.unknown}</span>
     </div>
+    <p className="mt-1.5 t-footnote leading-5 text-white/35">{copy.supervisors.outreachNote}</p>
+    {contact && <p className="mt-1.5 t-footnote text-white/35">{copy.supervisors.lastUpdated.replace('{date}', contact.updatedAt.slice(0, 10))}</p>}
     <div className="mt-3 grid gap-2 sm:grid-cols-[10rem_minmax(0,1fr)_auto]">
       <label>
         <span className="block t-footnote text-white/45">{copy.supervisors.contact}</span>
@@ -99,6 +115,7 @@ export default function SupervisorPanel({ kind, supervisors, contacts, entries, 
   const [acceptingOnly, setAcceptingOnly] = useState(false);
   const [matchOnly, setMatchOnly] = useState(false);
   const [programmeFilter, setProgrammeFilter] = useState('');
+  const [contactFilter, setContactFilter] = useState<'all' | AdmissionsSupervisorContactStatus>('all');
   const universities = useMemo(() => [...new Set(supervisors.map(item => item.university))].sort(), [supervisors]);
   const topAreas = useMemo(() => {
     const counts = new Map<string, number>();
@@ -106,6 +123,17 @@ export default function SupervisorPanel({ kind, supervisors, contacts, entries, 
     return [...counts.entries()].sort((first, second) => second[1] - first[1] || first[0].localeCompare(second[0])).slice(0, 14).map(([area]) => area);
   }, [supervisors]);
   const contactBySupervisor = useMemo(() => new Map(contacts.map(contact => [contact.supervisorId, contact])), [contacts]);
+  const contactStatusOf = (supervisorId: string): AdmissionsSupervisorContactStatus => contactBySupervisor.get(supervisorId)?.status ?? 'shortlisted';
+  const contactCounts = useMemo(() => {
+    const counts: Record<AdmissionsSupervisorContactStatus, number> = { shortlisted: 0, contacted: 0, replied: 0, closed: 0 };
+    for (const supervisor of supervisors) counts[contactStatusOf(supervisor.id)] += 1;
+    return counts;
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [supervisors, contactBySupervisor]);
+  const outreachSummary = {
+    contacted: contacts.filter(contact => contact.status !== 'shortlisted').length,
+    replied: contacts.filter(contact => contact.status === 'replied').length,
+  };
   const researchProgrammes = entries.filter(entry => entry.programme.studyType === 'research');
   const hasInterests = Boolean(profile?.researchInterests.trim());
   const filtered = supervisors
@@ -120,16 +148,17 @@ export default function SupervisorPanel({ kind, supervisors, contacts, entries, 
         && (!areas.length || areas.some(area => supervisor.researchAreas.includes(area)))
         && (!acceptingOnly || supervisor.acceptingStatus === 'accepting')
         && (!matchOnly || matched.length > 0)
-        && (!programmeFilter || supervisor.programmeKey === programmeFilter);
+        && (!programmeFilter || supervisor.programmeKey === programmeFilter)
+        && (contactFilter === 'all' || contactStatusOf(supervisor.id) === contactFilter);
     })
     .sort((first, second) => {
       if (second.matched.length !== first.matched.length) return second.matched.length - first.matched.length;
       if (first.supervisor.acceptingStatus !== second.supervisor.acceptingStatus) return first.supervisor.acceptingStatus === 'accepting' ? -1 : 1;
       return first.supervisor.name.localeCompare(second.supervisor.name);
     });
-  const activeFilters = regions.length + areas.length + (university ? 1 : 0) + (acceptingOnly ? 1 : 0) + (matchOnly ? 1 : 0) + (programmeFilter ? 1 : 0);
+  const activeFilters = regions.length + areas.length + (university ? 1 : 0) + (acceptingOnly ? 1 : 0) + (matchOnly ? 1 : 0) + (programmeFilter ? 1 : 0) + (contactFilter !== 'all' ? 1 : 0);
   const clearFilters = () => {
-    setQuery(''); setRegions([]); setUniversity(''); setAreas([]); setAcceptingOnly(false); setMatchOnly(false); setProgrammeFilter('');
+    setQuery(''); setRegions([]); setUniversity(''); setAreas([]); setAcceptingOnly(false); setMatchOnly(false); setProgrammeFilter(''); setContactFilter('all');
   };
   const toggleRegion = (value: string) => setRegions(previous => previous.includes(value) ? previous.filter(item => item !== value) : [...previous, value]);
   const toggleArea = (value: string) => setAreas(previous => previous.includes(value) ? previous.filter(item => item !== value) : [...previous, value]);
@@ -175,11 +204,25 @@ export default function SupervisorPanel({ kind, supervisors, contacts, entries, 
           {topAreas.map(area => <button key={area} type="button" aria-pressed={areas.includes(area)} onClick={() => toggleArea(area)} className={`min-h-8 rounded-full border px-2.5 t-footnote ${areas.includes(area) ? 'border-violet-300/35 bg-violet-500/15 text-violet-50' : 'border-white/10 text-white/50 hover:bg-white/[0.04]'}`}>{area}</button>)}
         </>}
       </div>
+
+      <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-white/5 pt-3" role="group" aria-label={copy.supervisors.contactFilter}>
+        <span className="mr-1 t-footnote text-white/35">{copy.supervisors.contactFilter}</span>
+        <button type="button" aria-pressed={contactFilter === 'all'} onClick={() => setContactFilter('all')} className={`min-h-8 rounded-full border px-2.5 t-footnote ${contactFilter === 'all' ? 'border-violet-300/35 bg-violet-500/15 text-violet-50' : 'border-white/10 text-white/50 hover:bg-white/[0.04]'}`}>
+          {copy.supervisors.contactFilterAll} <span className="tabular-nums opacity-60">{supervisors.length}</span>
+        </button>
+        {(Object.keys(copy.supervisors.contactStatuses) as AdmissionsSupervisorContactStatus[]).map(status => <button
+          key={status}
+          type="button"
+          aria-pressed={contactFilter === status}
+          onClick={() => setContactFilter(contactFilter === status ? 'all' : status)}
+          className={`min-h-8 rounded-full border px-2.5 t-footnote ${contactFilter === status ? 'border-violet-300/35 bg-violet-500/15 text-violet-50' : 'border-white/10 text-white/50 hover:bg-white/[0.04]'}`}
+        >{copy.supervisors.contactStatuses[status]} <span className="tabular-nums opacity-60">{contactCounts[status]}</span></button>)}
+      </div>
     </div>
 
     <div className="flex flex-wrap items-center justify-between gap-2">
       <p className="t-footnote text-white/45" role="status">{copy.supervisors.count.replace('{count}', String(filtered.length))}</p>
-      {matchOnly && <p className="t-footnote text-violet-100/60">{copy.supervisors.matchOnly}</p>}
+      <p className="t-footnote text-white/35">{copy.supervisors.contactSummary.replace('{contacted}', String(outreachSummary.contacted)).replace('{replied}', String(outreachSummary.replied))}{matchOnly ? ` · ${copy.supervisors.matchOnly}` : ''}</p>
     </div>
     {!filtered.length
       ? <EmptyState
@@ -190,7 +233,7 @@ export default function SupervisorPanel({ kind, supervisors, contacts, entries, 
           : undefined}
       />
       : <div className="grid gap-3 lg:grid-cols-2">
-        {filtered.map(({ supervisor, matched }) => <SupervisorCard key={supervisor.id} supervisor={supervisor} contact={contactBySupervisor.get(supervisor.id)} copy={copy} locale={locale} matched={matched} onContact={onContact} />)}
+        {filtered.map(({ supervisor, matched }) => <SupervisorCard key={supervisor.id} supervisor={supervisor} contact={contactBySupervisor.get(supervisor.id)} profile={profile} copy={copy} locale={locale} matched={matched} onContact={onContact} />)}
       </div>}
   </div>;
 }

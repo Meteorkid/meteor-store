@@ -15,6 +15,8 @@ import type {
   AdmissionsWorkspace,
 } from '@/lib/admissions/workspace-types';
 import { getMastersRoundState } from '@/lib/masters/dates';
+import { buildWorkspaceBackup } from '@/lib/admissions/export';
+import { downloadTextFile } from './clipboard';
 import ShortlistPanel, { type ShortlistEntry } from './ShortlistPanel';
 import FitPanel from './FitPanel';
 import PlanPanel from './PlanPanel';
@@ -151,6 +153,12 @@ export default function MastersWorkspace({
   ];
 
   const overdue = openTasks.filter(task => daysUntil(task.dueOn, now) !== null && (daysUntil(task.dueOn, now) ?? 0) < 0).length;
+  const verifiedShortlist = entries.filter(entry => entry.programme.details).length;
+  const exportBackup = () => {
+    const stamp = new Date().toISOString().slice(0, 10);
+    const backup = buildWorkspaceBackup(kind, year, workspace, new Date().toISOString());
+    downloadTextFile(`meteor-workspace-${kind}-${year}-${stamp}.json`, JSON.stringify(backup, null, 2), 'application/json;charset=utf-8');
+  };
   const nextAction = (() => {
     if (!userId) return { title: copy.nextAction.login, hint: copy.nextAction.loginHint, cta: copy.common.login, action: () => router.push(buildLoginHref(`${config.href}/workspace?year=${year}`)) };
     if (!entries.length) return { title: copy.nextAction.empty, hint: copy.nextAction.emptyHint, cta: copy.nextAction.goDiscover, action: goDiscover };
@@ -184,6 +192,7 @@ export default function MastersWorkspace({
         <button type="button" onClick={goDiscover} className="inline-flex min-h-8 items-center t-footnote text-violet-200">← {copy.back}</button>
         <div className="flex items-center gap-2">
           {programmes.some(programme => programme.details?.isDemo) && <Badge tone="violet">{copy.common.demo}</Badge>}
+          {userId && <button type="button" onClick={exportBackup} className="inline-flex min-h-8 items-center rounded-lg border border-white/10 px-2.5 t-footnote text-white/60 hover:bg-white/[0.05]">{copy.common.exportBackup}</button>}
           <Link href={`${config.href}?year=${year}`} className="inline-flex min-h-8 items-center rounded-lg border border-white/10 px-2.5 t-footnote text-white/60">{config.label[locale]}</Link>
         </div>
       </div>
@@ -208,6 +217,7 @@ export default function MastersWorkspace({
         <p className="mt-0.5 t-title-3 tabular-nums text-white">{value}</p>
       </div>)}
     </section>
+    {userId && entries.length > 0 && <p className="mt-2 t-footnote text-white/35">{copy.verifiedLine.replace('{verified}', String(verifiedShortlist)).replace('{total}', String(entries.length))}</p>}
 
     {userId && <section className="mt-3 flex flex-col rounded-2xl border border-violet-300/20 bg-violet-500/[0.08] p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
       <div className="min-w-0">
@@ -246,6 +256,7 @@ export default function MastersWorkspace({
         : <>
           {tab === 'shortlist' && <ShortlistPanel
             entries={entries}
+            profile={workspace.profile}
             selected={selectedCompare}
             copy={copy}
             locale={locale}
@@ -259,7 +270,7 @@ export default function MastersWorkspace({
           {tab === 'fit' && <FitPanel profile={workspace.profile} entries={entries} catalogueCount={programmes.length} verifiedTotal={programmes.filter(programme => programme.details).length} now={now} copy={copy} locale={locale} onSave={saveProfile} onGoShortlist={() => goTab('shortlist')} />}
           {tab === 'plan' && <PlanPanel entries={entries} tasks={workspace.tasks} copy={copy} locale={locale} now={now} onGenerate={generatePlan} onSaveTask={saveTask} onDeleteTask={deleteTask} />}
           {tab === 'supervisors' && <SupervisorPanel kind={kind} supervisors={supervisors} contacts={workspace.supervisorContacts} entries={entries} profile={workspace.profile} copy={copy} locale={locale} phdSupervisorsHref={`/${locale}/phd/workspace?year=${year}&tab=supervisors`} onContact={contactSupervisor} />}
-          {tab === 'applications' && <ApplicationsPanel entries={entries} programmes={programmes} applications={workspace.applications} copy={copy} locale={locale} onSave={saveApplication} onDelete={deleteApplication} />}
+          {tab === 'applications' && <ApplicationsPanel entries={entries} programmes={programmes} applications={workspace.applications} now={now} copy={copy} locale={locale} onSave={saveApplication} onDelete={deleteApplication} />}
         </>}
     </main>
   </div>;

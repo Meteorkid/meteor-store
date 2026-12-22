@@ -3,14 +3,17 @@
 import { useMemo, useState } from 'react';
 import type { AdmissionsApplication, AdmissionsApplicationStage } from '@/lib/admissions/workspace-types';
 import type { ProgrammeCard } from '@/lib/admissions/programme';
+import { buildApplicationsCsv } from '@/lib/admissions/export';
 import type { ShortlistEntry } from './ShortlistPanel';
-import { Badge, EmptyState, Field, SectionHeading, buttonClass, dangerButtonClass, inputClass, regionName, programmeName } from './ui';
+import { Badge, EmptyState, Field, SectionHeading, buttonClass, dangerButtonClass, daysUntil, inputClass, regionName, programmeName } from './ui';
+import { downloadTextFile } from './clipboard';
 import type { WorkspaceCopy } from './text';
 
 interface Props {
   entries: ShortlistEntry[];
   programmes: ProgrammeCard[];
   applications: AdmissionsApplication[];
+  now: Date;
   copy: WorkspaceCopy;
   locale: 'zh' | 'en';
   onSave: (application: Omit<AdmissionsApplication, 'updatedAt'>) => Promise<void>;
@@ -25,6 +28,22 @@ function stageTone(stage: AdmissionsApplicationStage) {
   if (stage === 'rejected' || stage === 'declined') return 'red';
   if (stage === 'interview' || stage === 'waitlisted') return 'amber';
   return 'neutral';
+}
+
+function typeLabel(programme: ProgrammeCard, copy: WorkspaceCopy): string {
+  const type = programme.studyType === 'research' ? copy.shortlist.typeResearch : copy.shortlist.typeTaught;
+  const mode = programme.studyMode?.trim();
+  const months = programme.details?.durationMonths;
+  if (mode && /(年|个月|month|year)/i.test(mode)) return `${type} · ${mode}`;
+  return months ? `${type} · ${copy.shortlist.duration.replace('{months}', String(months))}` : `${type}${mode ? ` · ${mode}` : ''}`;
+}
+
+function countdownText(date: string | null, now: Date, copy: WorkspaceCopy): string {
+  const days = daysUntil(date, now);
+  if (days === null) return copy.applications.daysUnset;
+  if (days < 0) return copy.applications.deadlinePassed;
+  if (days === 0) return copy.common.today;
+  return copy.applications.daysLeft.replace('{days}', String(days));
 }
 
 function ApplicationCard({ programme, application, copy, locale, onSave, onDelete }: {
@@ -113,10 +132,11 @@ function ApplicationCard({ programme, application, copy, locale, onSave, onDelet
   </article>;
 }
 
-export default function ApplicationsPanel({ entries, programmes, applications, copy, locale, onSave, onDelete }: Props) {
+export default function ApplicationsPanel({ entries, programmes, applications, now, copy, locale, onSave, onDelete }: Props) {
   const [selectedOffers, setSelectedOffers] = useState<string[]>(() => applications.filter(application => OFFER_STAGES.includes(application.stage)).slice(0, 4).map(application => application.programmeKey));
   const [starting, setStarting] = useState('');
   const [error, setError] = useState('');
+  const [stageFilter, setStageFilter] = useState<'all' | AdmissionsApplicationStage>('all');
   const applicationByKey = useMemo(() => new Map(applications.map(application => [application.programmeKey, application])), [applications]);
   const programmeByKey = useMemo(() => {
     const map = new Map(programmes.map(programme => [programme.key, programme]));
@@ -128,6 +148,14 @@ export default function ApplicationsPanel({ entries, programmes, applications, c
     .map(application => ({ application, programme: programmeByKey.get(application.programmeKey) }))
     .filter((value): value is { application: AdmissionsApplication; programme: ProgrammeCard } => Boolean(value.programme));
   const counts = Object.fromEntries(STAGES.map(stage => [stage, applications.filter(application => application.stage === stage).length])) as Record<AdmissionsApplicationStage, number>;
+  const visibleApplications = stageFilter === 'all' ? applications : applications.filter(application => application.stage === stageFilter);
+  const pendingEntries = stageFilter === 'all' ? entries.filter(entry => !applicationByKey.has(entry.programme.key)) : [];
+
+  const depositCandidates = compared
+    .map(entry => ({ key: entry.programme.key, days: daysUntil(entry.application.depositDeadline, now) }))
+    .filter((item): item is { key: string; days: number } => item.days !== null && item.days >= 0)
+    .sort((first, second) => first.days - second.days);
+  const urgentDepositKey = depositCandidates[0]?.key ?? null;
 
   const start = async (programme: ProgrammeCard) => {
     setStarting(programme.key); setError('');
@@ -147,24 +175,49 @@ export default function ApplicationsPanel({ entries, programmes, applications, c
     } catch { setError(copy.errors.save); } finally { setStarting(''); }
   };
 
+  const exportCsv = () => {
+    const csv = buildApplicationsCsv(applications, programmeByKey, locale);
+    const stamp = new Date().toISOString().slice(0, 10);
+    downloadTextFile(`meteor-applications-${stamp}.csv`, csv, 'text/csv;charset=utf-8');
+  };
+
   if (!entries.length && !applications.length) return <EmptyState title={copy.applications.noShortlist} hint={copy.shortlist.emptyHint} />;
+
+  const dash = copy.common.missing;
 
   return <div className="space-y-8">
     <section>
-      <SectionHeading title={copy.applications.title} hint={copy.applications.hint} />
-      <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-8">
-        {STAGES.map(stage => <div key={stage} className={`rounded-xl border px-3 py-2 ${counts[stage] ? 'border-white/12 bg-white/[0.04]' : 'border-white/5 bg-white/[0.01]'}`}>
-          <p className="t-footnote text-white/40">{copy.applications.stages[stage]}</p>
-          <p className="mt-0.5 t-title-4 text-white">{counts[stage]}</p>
-        </div>)}
+      <SectionHeading
+        title={copy.applications.title}
+        hint={copy.applications.hint}
+        actions={applications.length > 0 ? <>
+          {stageFilter !== 'all' && <button type="button" onClick={() => setStageFilter('all')} className={buttonClass}>{copy.applications.filterAll}</button>}
+          <button type="button" onClick={exportCsv} className={buttonClass}>{copy.applications.exportCsv}</button>
+        </> : undefined}
+      />
+      <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-8" role="group" aria-label={copy.applications.filterByStage}>
+        {STAGES.map(stage => {
+          const active = stageFilter === stage;
+          return <button
+            key={stage}
+            type="button"
+            aria-pressed={active}
+            onClick={() => setStageFilter(active ? 'all' : stage)}
+            className={`rounded-xl border px-3 py-2 text-left transition-colors ${active ? 'border-violet-300/40 bg-violet-500/15' : counts[stage] ? 'border-white/12 bg-white/[0.04] hover:bg-white/[0.06]' : 'border-white/5 bg-white/[0.01] hover:bg-white/[0.03]'}`}
+          >
+            <p className="t-footnote text-white/40">{copy.applications.stages[stage]}</p>
+            <p className="mt-0.5 t-title-4 text-white">{counts[stage]}</p>
+          </button>;
+        })}
       </div>
       {error && <p role="alert" className="mt-2 t-footnote text-rose-200">{error}</p>}
       <div className="mt-4 space-y-3">
-        {applications.map(application => {
+        {visibleApplications.map(application => {
           const programme = programmeByKey.get(application.programmeKey);
           return programme ? <ApplicationCard key={application.programmeKey} programme={programme} application={application} copy={copy} locale={locale} onSave={onSave} onDelete={onDelete} /> : null;
         })}
-        {entries.filter(entry => !applicationByKey.has(entry.programme.key)).map(entry => (
+        {stageFilter !== 'all' && !visibleApplications.length && <p className="rounded-2xl border border-dashed border-white/10 px-4 py-8 text-center t-footnote text-white/45">{copy.applications.noFiltered}</p>}
+        {pendingEntries.map(entry => (
           <article key={entry.programme.key} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-white/15 bg-white/[0.015] px-4 py-4">
             <div>
               <h3 className="t-title-4 text-white">{programmeName(entry.programme)}</h3>
@@ -195,21 +248,38 @@ export default function ApplicationsPanel({ entries, programmes, applications, c
           {compared.length < 2
             ? <p className="mt-3 t-footnote text-white/45">{offers.length < 2 ? copy.applications.needMoreOffers.replace('{count}', String(offers.length)) : copy.applications.selectOffers}</p>
             : <div className="mt-4 overflow-x-auto rounded-2xl border border-white/10">
-              <table className="w-full min-w-[720px] border-collapse text-left">
+              <table className="w-full min-w-[760px] border-collapse text-left">
                 <thead><tr className="border-b border-white/10 bg-white/[0.03]">
                   <th scope="col" className="sticky left-0 z-10 w-40 bg-[#08080a] px-4 py-3 t-footnote font-medium text-white/45">{copy.applications.fields.programme}</th>
-                  {compared.map(({ programme }) => <th key={programme.key} scope="col" className="min-w-44 px-4 py-3 t-title-4 text-white">{programmeName(programme)}<p className="mt-1 t-footnote font-normal text-white/45">{programme.university}</p></th>)}
+                  {compared.map(({ programme }) => <th key={programme.key} scope="col" className="min-w-44 px-4 py-3 align-top">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="t-title-4 text-white">{programmeName(programme)}</span>
+                      {urgentDepositKey === programme.key && <Badge tone="amber">{copy.applications.earliestDeposit}</Badge>}
+                    </div>
+                    <p className="mt-1 t-footnote font-normal text-white/45">{programme.university}</p>
+                  </th>)}
                 </tr></thead>
                 <tbody>
                   {([
-                    [copy.applications.fields.stage, ({ application }: typeof compared[number]) => copy.applications.stages[application.stage]],
-                    [copy.applications.fields.tuition, ({ application, programme }: typeof compared[number]) => application.tuitionText || programme.details?.tuitionText || copy.common.missing],
-                    [copy.applications.fields.scholarship, ({ application }: typeof compared[number]) => application.scholarshipText || copy.common.missing],
-                    [copy.applications.fields.deposit, ({ application }: typeof compared[number]) => application.depositDeadline || copy.common.missing],
-                    [copy.applications.fields.decision, ({ application }: typeof compared[number]) => application.offerDeadline || copy.common.missing],
-                  ] as const).map(([label, value]) => <tr key={label} className="border-b border-white/5 last:border-0">
-                    <th scope="row" className="sticky left-0 z-10 bg-[#08080a] px-4 py-3 t-footnote font-medium text-white/45">{label}</th>
-                    {compared.map(entry => <td key={entry.programme.key} className="px-4 py-3 text-sm leading-6 text-white/75">{value(entry)}</td>)}
+                    { label: copy.applications.fields.stage, value: ({ application }: typeof compared[number]) => copy.applications.stages[application.stage] },
+                    { label: copy.applications.fields.region, value: ({ programme }: typeof compared[number]) => regionName(programme.region, locale) },
+                    { label: copy.applications.fields.type, value: ({ programme }: typeof compared[number]) => typeLabel(programme, copy) },
+                    { label: copy.applications.fields.round, value: ({ application, programme }: typeof compared[number]) => programme.rounds.find(round => round.id === application.roundId)?.details.roundName ?? copy.common.notSet },
+                    { label: copy.applications.fields.tuition, value: ({ application, programme }: typeof compared[number]) => application.tuitionText || programme.details?.tuitionText || dash },
+                    { label: copy.applications.fields.scholarship, value: ({ application }: typeof compared[number]) => application.scholarshipText || dash },
+                    {
+                      label: copy.applications.fields.deposit,
+                      value: ({ application }: typeof compared[number]) => application.depositDeadline ? `${application.depositDeadline} · ${countdownText(application.depositDeadline, now, copy)}` : dash,
+                      tone: ({ programme }: typeof compared[number]) => urgentDepositKey === programme.key ? 'text-amber-100' : undefined,
+                    },
+                    {
+                      label: copy.applications.fields.decision,
+                      value: ({ application }: typeof compared[number]) => application.offerDeadline ? `${application.offerDeadline} · ${countdownText(application.offerDeadline, now, copy)}` : dash,
+                    },
+                    { label: copy.applications.fields.note, value: ({ application }: typeof compared[number]) => application.notes || dash },
+                  ] as const).map(row => <tr key={row.label} className="border-b border-white/5 last:border-0">
+                    <th scope="row" className="sticky left-0 z-10 bg-[#08080a] px-4 py-3 t-footnote font-medium text-white/45">{row.label}</th>
+                    {compared.map(entry => <td key={entry.programme.key} className={`px-4 py-3 text-sm leading-6 ${('tone' in row && row.tone ? row.tone(entry) : null) ?? 'text-white/75'}`}>{row.value(entry)}</td>)}
                   </tr>)}
                 </tbody>
               </table>

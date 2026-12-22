@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import type { AdmissionsProfile } from '@/lib/admissions/workspace-types';
-import { evaluateFit, fitStatusLabel, type FitResult, type FitStatus } from '@/lib/admissions/fit';
+import { evaluateFit, fitAdviceKey, fitStatusLabel, summarizeFitGaps, type FitAdviceKey, type FitCheckKey, type FitResult, type FitStatus } from '@/lib/admissions/fit';
 import type { ShortlistEntry } from './ShortlistPanel';
 import { Badge, EmptyState, Field, SectionHeading, buttonClass, inputClass, nextDeadlineLabel, primaryButtonClass, programmeName } from './ui';
 import { shouldShowRequirementText, workspaceDeadlineKindLabel, type WorkspaceCopy } from './text';
@@ -107,6 +107,10 @@ function CheckRow({ check, copy, locale }: { check: FitResult['checks'][number];
         : <p className="text-violet-200/65">{copy.fit.requirementInChinese}</p>)}
     </div>
     {note && <p className="mt-1 t-footnote text-amber-100/75">{note}</p>}
+    {(() => {
+      const adviceKey = fitAdviceKey(check);
+      return adviceKey ? <p className="mt-1 t-footnote leading-5 text-violet-100/70">{copy.fit.adviceTitle}: {copy.fit.advice[adviceKey]}</p> : null;
+    })()}
   </li>;
 }
 
@@ -191,6 +195,14 @@ export default function FitPanel({ profile, entries, catalogueCount, verifiedTot
   };
 
   const results = entries.map(entry => ({ programme: entry.programme, fit: evaluateFit(profile, entry.programme.details, now) }));
+  const gapSummaries = summarizeFitGaps(results.map(result => ({ key: result.programme.key, fit: result.fit })));
+  const adviceKeyForGap = (checkKey: FitCheckKey, note?: string): FitAdviceKey => {
+    if (note === 'english-expired') return 'englishExpired';
+    if (checkKey === 'english') return 'english';
+    if (checkKey === 'gpa') return 'gpa';
+    if (checkKey === 'background') return 'background';
+    return 'manual';
+  };
   const counts = {
     meets: results.filter(result => result.fit.status === 'meets').length,
     gap: results.filter(result => result.fit.status === 'gap').length,
@@ -310,6 +322,17 @@ export default function FitPanel({ profile, entries, catalogueCount, verifiedTot
         {!entries.length
           ? <EmptyState title={copy.fit.noShortlist} hint={copy.shortlist.emptyHint} action={<button type="button" onClick={onGoShortlist} className={buttonClass}>{copy.nextAction.goShortlist}</button>} />
           : <>
+            {profile && gapSummaries.length > 0 && <div className="mt-3 rounded-2xl border border-amber-300/20 bg-amber-400/[0.04] p-3.5 sm:p-4">
+              <h4 className="t-title-4 text-amber-50">{copy.fit.gapSummaryTitle}</h4>
+              <p className="mt-1 t-footnote leading-5 text-amber-100/60">{copy.fit.gapSummaryHint}</p>
+              <ul className="mt-3 space-y-2.5">
+                {gapSummaries.slice(0, 3).map(item => <li key={item.key} className="border-t border-amber-200/10 pt-2.5 first:border-0 first:pt-0">
+                  <p className="text-sm text-amber-50/90">{copy.fit.gapSummaryItem.replace('{count}', String(item.count)).replace('{required}', item.required)}</p>
+                  <p className="mt-0.5 t-footnote leading-5 text-amber-100/65">{copy.fit.advice[adviceKeyForGap(item.checkKey, item.note)]}</p>
+                </li>)}
+              </ul>
+            </div>}
+
             <div className="mt-3 grid grid-cols-3 gap-2" aria-label={copy.fit.fitTitle}>
               {[
                 { key: 'meets', label: copy.fit.overview.meets, count: counts.meets, tone: 'text-emerald-100 border-emerald-300/20 bg-emerald-400/[0.06]' },

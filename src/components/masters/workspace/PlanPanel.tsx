@@ -29,19 +29,34 @@ export default function PlanPanel({ entries, tasks, copy, locale, now, onGenerat
   const [generateMessage, setGenerateMessage] = useState('');
   const [programmeFilter, setProgrammeFilter] = useState('');
   const [statusFilter, setStatusFilter] = useState<'' | AdmissionsPlanTaskStatus>('');
+  const [dueFilter, setDueFilter] = useState<'all' | 'overdue' | 'week' | 'noDue'>('all');
   const [busyId, setBusyId] = useState('');
   const [error, setError] = useState('');
   const [draft, setDraft] = useState({ title: '', programmeKey: '', dueOn: '', taskKind: 'other' as AdmissionsPlanTaskKind });
 
   const programmeByKey = useMemo(() => new Map(entries.map(entry => [entry.programme.key, entry.programme])), [entries]);
-  const filtered = tasks.filter(task => (!programmeFilter || task.programmeKey === programmeFilter)
-    && (!statusFilter || task.status === statusFilter));
   const openTasks = tasks.filter(task => task.status !== 'done');
   const overdue = openTasks.filter(task => isOverdue(task.dueOn, now));
   const thisWeek = openTasks.filter(task => {
     const days = daysUntil(task.dueOn, now);
     return days !== null && days >= 0 && days <= 7;
   });
+  const matchesDue = (task: AdmissionsPlanTask) => {
+    if (dueFilter === 'all') return true;
+    if (dueFilter === 'noDue') return !task.dueOn;
+    if (task.status === 'done') return false;
+    const days = daysUntil(task.dueOn, now);
+    if (dueFilter === 'overdue') return days !== null && days < 0;
+    return days !== null && days >= 0 && days <= 7;
+  };
+  const dueRank = (task: AdmissionsPlanTask) => task.dueOn ? Date.parse(`${task.dueOn}T00:00:00Z`) : Number.POSITIVE_INFINITY;
+  const filtered = tasks
+    .filter(task => (!programmeFilter || task.programmeKey === programmeFilter)
+      && (!statusFilter || task.status === statusFilter)
+      && matchesDue(task))
+    .sort((first, second) => dueRank(first) - dueRank(second) || first.title.localeCompare(second.title));
+  const doneCount = tasks.length - openTasks.length;
+  const progressPercent = tasks.length ? Math.round((doneCount / tasks.length) * 100) : 0;
 
   const generate = async () => {
     setGenerating(true);
@@ -127,9 +142,13 @@ export default function PlanPanel({ entries, tasks, copy, locale, now, onGenerat
         </>}
       />
       <div className="mt-4 grid gap-2 sm:grid-cols-3">
-        <div className="rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3"><p className="t-footnote text-white/45">{copy.plan.todo} + {copy.plan.doing}</p><p className="mt-1 t-title-3 text-white">{openTasks.length}</p></div>
-        <div className="rounded-xl border border-amber-300/15 bg-amber-400/[0.04] px-4 py-3"><p className="t-footnote text-amber-100/60">{copy.plan.overdue}</p><p className="mt-1 t-title-3 text-amber-100">{overdue.length}</p></div>
-        <div className="rounded-xl border border-violet-300/15 bg-violet-400/[0.04] px-4 py-3"><p className="t-footnote text-violet-100/60">{copy.plan.thisWeek}</p><p className="mt-1 t-title-3 text-violet-100">{thisWeek.length}</p></div>
+        <button type="button" aria-pressed={dueFilter === 'all'} onClick={() => setDueFilter('all')} className={`rounded-xl border px-4 py-3 text-left transition-colors ${dueFilter === 'all' ? 'border-white/25 bg-white/[0.05]' : 'border-white/10 bg-white/[0.02] hover:bg-white/[0.04]'}`}><p className="t-footnote text-white/45">{copy.plan.todo} + {copy.plan.doing}</p><p className="mt-1 t-title-3 text-white">{openTasks.length}</p></button>
+        <button type="button" aria-pressed={dueFilter === 'overdue'} onClick={() => setDueFilter(dueFilter === 'overdue' ? 'all' : 'overdue')} className={`rounded-xl border px-4 py-3 text-left transition-colors ${dueFilter === 'overdue' ? 'border-amber-300/40 bg-amber-400/[0.09]' : 'border-amber-300/15 bg-amber-400/[0.04] hover:bg-amber-400/[0.07]'}`}><p className="t-footnote text-amber-100/60">{copy.plan.overdue}</p><p className="mt-1 t-title-3 text-amber-100">{overdue.length}</p></button>
+        <button type="button" aria-pressed={dueFilter === 'week'} onClick={() => setDueFilter(dueFilter === 'week' ? 'all' : 'week')} className={`rounded-xl border px-4 py-3 text-left transition-colors ${dueFilter === 'week' ? 'border-violet-300/40 bg-violet-400/[0.1]' : 'border-violet-300/15 bg-violet-400/[0.04] hover:bg-violet-400/[0.07]'}`}><p className="t-footnote text-violet-100/60">{copy.plan.thisWeek}</p><p className="mt-1 t-title-3 text-violet-100">{thisWeek.length}</p></button>
+      </div>
+      <div className="mt-3 flex flex-wrap items-center gap-3">
+        <div className="h-1.5 min-w-40 flex-1 overflow-hidden rounded-full bg-white/[0.06]" aria-hidden="true"><div className="h-full rounded-full bg-emerald-400/60" style={{ width: `${progressPercent}%` }} /></div>
+        <span className="t-footnote tabular-nums text-white/45">{copy.plan.progress.replace('{done}', String(doneCount)).replace('{total}', String(tasks.length))}</span>
       </div>
       {generateMessage && <p role="status" className="mt-2 t-footnote text-emerald-200">{generateMessage}</p>}
       {error && <p role="alert" className="mt-2 t-footnote text-rose-200">{error}</p>}
@@ -142,14 +161,22 @@ export default function PlanPanel({ entries, tasks, copy, locale, now, onGenerat
             <option value="">{copy.plan.allProgrammes}</option>
             {entries.map(entry => <option key={entry.programme.key} value={entry.programme.key}>{programmeName(entry.programme)}</option>)}
           </select>
-          <select value={statusFilter} onChange={event => setStatusFilter(event.target.value as '' | AdmissionsPlanTaskStatus)} className={`${inputClass} min-h-9 text-xs sm:w-36`}>
+          <select value={statusFilter} onChange={event => setStatusFilter(event.target.value as '' | AdmissionsPlanTaskStatus)} className={`${inputClass} min-h-9 text-xs sm:w-36`} aria-label={copy.plan.filterStatus}>
             <option value="">{copy.plan.filterStatus}</option>
             {COLUMNS.map(status => <option key={status} value={status}>{copy.plan[status]}</option>)}
+          </select>
+          <select value={dueFilter} onChange={event => setDueFilter(event.target.value as typeof dueFilter)} className={`${inputClass} min-h-9 text-xs sm:w-36`} aria-label={copy.plan.dueFilterLabel}>
+            <option value="all">{copy.plan.dueFilter.all}</option>
+            <option value="overdue">{copy.plan.dueFilter.overdue}</option>
+            <option value="week">{copy.plan.dueFilter.week}</option>
+            <option value="noDue">{copy.plan.dueFilter.noDue}</option>
           </select>
         </div>
       </div>
       {!filtered.length
-        ? <div className="mt-4"><EmptyState title={copy.plan.noTasks} hint={copy.plan.noTasksHint} action={<button type="button" onClick={generate} disabled={generating} className={buttonClass}>{copy.plan.generate}</button>} /></div>
+        ? tasks.length > 0
+          ? <p className="mt-4 rounded-2xl border border-dashed border-white/10 px-4 py-8 text-center t-footnote text-white/45">{copy.plan.noFiltered}</p>
+          : <div className="mt-4"><EmptyState title={copy.plan.noTasks} hint={copy.plan.noTasksHint} action={<button type="button" onClick={generate} disabled={generating} className={buttonClass}>{copy.plan.generate}</button>} /></div>
         : <div className="mt-4 grid gap-3 md:grid-cols-3">
           {COLUMNS.map(status => {
             const column = filtered.filter(task => task.status === status);
