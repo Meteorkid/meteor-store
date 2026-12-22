@@ -12,7 +12,8 @@ import IeltsWordLookupPanel, { type IeltsLookupTarget } from './IeltsWordLookupP
 import { expressionEditsForParagraph } from '@/lib/ielts/expression-edits';
 import IeltsExpressionBlocks from './IeltsExpressionBlocks';
 import { saveIeltsLastRead } from './last-read';
-import { markKey, parseIeltsMarked, saveIeltsMarked } from './marks';
+import { markKey, saveIeltsMarked } from './marks';
+import { useIeltsMarks } from './useIeltsLocalValue';
 
 const FOCUS_ORDER: IeltsFocus[] = ['task', 'cohesion', 'lexis', 'grammar', 'accuracy'];
 const PALETTES = ['amber-mint', 'rose-sky', 'violet-gold', 'yellow-cyan'] as const;
@@ -97,7 +98,11 @@ interface Props { slug: string; locale: IeltsLocale; segments: IeltsSegment[]; a
 type ActiveAlign = { segmentIndex: number; side: 'low' | 'high'; kind: 'zh' | 'en'; index: number };
 
 /** 阅读设置相互独立；译文随句子存储，开关只改变呈现，不请求外部翻译服务。 */
-export default function IeltsComparison({ slug, locale, segments, alignment }: Props) {
+export default function IeltsComparison(props: Props) {
+  return <ComparisonReader key={props.slug} {...props} />;
+}
+
+function ComparisonReader({ slug, locale, segments, alignment }: Props) {
   const copy = ieltsCopy(locale);
   const [view, setView] = useState<'segments' | 'full'>('segments');
   const [focus, setFocus] = useState<'all' | IeltsFocus>('all');
@@ -112,7 +117,7 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
   const [temporarySelfTest, setTemporarySelfTest] = useState<boolean | null>(null);
   const selfTestActive = (temporarySelfTest ?? savedSelfTest) && !onlyHigh;
   const [revealedPairs, setRevealedPairs] = useState<number[]>([]);
-  const [marked, setMarked] = useState<number[]>([]);
+  const [marked, setMarked] = useIeltsMarks(markKey(slug), segments.length);
   const [markedOnly, setMarkedOnly] = useState(false);
   const savedFontScale = useSyncExternalStore(subscribeFontScale, readFontScale, () => 1);
   const [temporaryFontScale, setTemporaryFontScale] = useState<number | null>(null);
@@ -129,7 +134,7 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
   const pointerStart = useRef<{ x: number; y: number; element: HTMLElement } | null>(null);
   const [showTranslations, setShowTranslations] = useState(false);
   const [openRows, setOpenRows] = useState<number[]>([]);
-  const [currentPair, setCurrentPair] = useState(0);
+  const [scrolledPair, setScrolledPair] = useState(0);
   const [flashPair, setFlashPair] = useState<number | null>(null);
   const [outlineOpen, setOutlineOpen] = useState(false);
   const [outlineDrag, setOutlineDrag] = useState(0);
@@ -141,10 +146,11 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
   const allNotesOpen = segments.length > 0 && segments.every((_, index) => openRows.includes(index));
   const hasTranslations = segments.some(segment => Boolean(segment.translationZh));
   const differences = useMemo(() => segments.map(segment => diffIeltsSentence(segment.low, segment.high)), [segments]);
+  // 过滤或取消标记后，目录和步进器都以同一个可见句对为准。
+  const stepperPairs = markedOnly ? marked : segments.map((_, index) => index);
+  const stepperPos = Math.max(0, stepperPairs.indexOf(scrolledPair));
+  const currentPair = stepperPairs[stepperPos];
   const currentParagraph = segments[currentPair]?.paragraph ?? 1;
-  /* 只看标记时，步进器与段落目录也收窄到标记句对：否则 ‹ › 跳到未渲染的卡片上会没反应。 */
-  const stepperPairs = markedOnly ? marked.filter(index => index < segments.length) : segments.map((_, index) => index);
-  const stepperPos = Math.max(0, stepperPairs.indexOf(currentPair));
   const paragraphs = useMemo(() => {
     const grouped: number[][] = [];
     segments.forEach((segment, index) => { (grouped[segment.paragraph - 1] ??= []).push(index); });
@@ -153,14 +159,6 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
   const outlineParagraphCount = markedOnly
     ? paragraphs.filter(indices => indices.some(index => marked.includes(index))).length
     : paragraphs.length;
-
-  /** 标记句对（书签 / Anki 旗标的读法）：按篇存在本机，写作库的「只看标记句对」靠它筛。 */
-  useEffect(() => {
-    try {
-      setMarked(parseIeltsMarked(window.localStorage.getItem(markKey(slug))).filter(value => value < segments.length));
-    } catch { setMarked([]); }
-    setMarkedOnly(false);
-  }, [slug, segments.length]);
 
   function locateExpression(index: number) {
     setLookup(null);
@@ -231,12 +229,6 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
       : current.filter(item => item !== index));
   };
 
-  /* 打开只看标记时如果当前滚动位置落在未标记句对上，把步进器基点挪到第一个标记句对，
-   * 这样 ‹ › 从它开始数，不会跳过第一处标记。 */
-  useEffect(() => {
-    if (markedOnly && marked.length > 0 && !marked.includes(currentPair)) setCurrentPair(marked[0]);
-  }, [markedOnly, marked, currentPair]);
-
   function toggleMark(index: number) {
     const next = marked.includes(index) ? marked.filter(item => item !== index) : [...marked, index].sort((a, b) => a - b);
     setMarked(next);
@@ -286,7 +278,7 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
       root.querySelectorAll<HTMLElement>('[data-sentence-index]').forEach(card => {
         if (card.getBoundingClientRect().top <= line) found = Number(card.dataset.sentenceIndex ?? 0);
       });
-      setCurrentPair(found);
+      setScrolledPair(found);
       // 记下读到哪一对，写作库的「继续上次阅读」卡片靠它把人送回原地
       if (found > 0 && found < segments.length) {
         const marker = `${slug}:${found}`;
