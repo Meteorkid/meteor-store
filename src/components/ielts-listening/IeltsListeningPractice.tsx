@@ -59,6 +59,8 @@ export default function IeltsListeningPractice({ lesson, locale, requestedScope,
   const [transcriptView, setTranscriptView] = useState<'focus' | 'lines' | 'full'>('lines');
   const [follow, setFollow] = useState(true);
   const [wrongLinesOnly, setWrongLinesOnly] = useState(false);
+  const [markedLines, setMarkedLines] = useState<number[]>([]);
+  const [markedLinesOnly, setMarkedLinesOnly] = useState(false);
   const [tab, setTab] = useState<Tab>('transcript');
   const [lookup, setLookup] = useState<{ word: string; sentenceIndex: number; anchor: HTMLElement } | null>(null);
   const [activeSentence, setActiveSentence] = useState<number | null>(null);
@@ -88,6 +90,31 @@ export default function IeltsListeningPractice({ lesson, locale, requestedScope,
   /* 作答草稿：手机上切出去回消息、接个电话回来页面重载，答案不该白丢。
    * 按篇 + 重练题号分开存，提交后清掉；损坏的数据直接忽略，不影响做题。 */
   const draftKey = `ielts:listening-draft:${lesson.slug}${scope ? `:q${scope.join('-')}` : ''}`;
+  /* 收藏句按篇存本机（书签 / 播客收藏的读法）：长听力里把想反复听的句子收起来，
+   * 逐句视图可以只看这几句。越界或损坏的数据直接忽略。 */
+  const marksKey = `ielts:listening-marks:${lesson.slug}`;
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(marksKey);
+      const parsed = raw ? JSON.parse(raw) as unknown : [];
+      const valid = Array.isArray(parsed)
+        ? [...new Set(parsed.filter((value): value is number => Number.isInteger(value) && value >= 0 && value < lesson.transcript.length))].sort((a, b) => a - b)
+        : [];
+      setMarkedLines(valid);
+    } catch { setMarkedLines([]); }
+    setMarkedLinesOnly(false);
+  }, [marksKey, lesson.transcript.length]);
+  function toggleMarkedLine(index: number) {
+    const next = markedLines.includes(index)
+      ? markedLines.filter(value => value !== index)
+      : [...markedLines, index].sort((a, b) => a - b);
+    setMarkedLines(next);
+    try {
+      if (next.length > 0) window.localStorage.setItem(marksKey, JSON.stringify(next));
+      else window.localStorage.removeItem(marksKey);
+    } catch { /* 隐私模式下只在本次会话保留 */ }
+    if (next.length === 0) setMarkedLinesOnly(false);
+  }
   const draftMounted = useRef(false);
   useEffect(() => {
     try {
@@ -312,7 +339,7 @@ export default function IeltsListeningPractice({ lesson, locale, requestedScope,
             <p className="t-footnote text-white/50">{practice.transcriptHint}</p>
             {transcriptOpen && <div role="group" aria-label={practice.transcript} className="inline-flex rounded-lg border border-white/15 p-0.5">
               {(['focus', 'lines', 'full'] as const).map(item => <button key={item} type="button" aria-pressed={transcriptView === item}
-                onClick={() => { setLookup(null); setTranscriptView(item); setWrongLinesOnly(false); }}
+                onClick={() => { setLookup(null); setTranscriptView(item); setWrongLinesOnly(false); setMarkedLinesOnly(false); }}
                 className={`min-h-8 rounded-md px-2.5 text-xs transition-colors ${transcriptView === item ? 'bg-violet-400/25 font-semibold text-white' : 'text-white/60 hover:bg-white/10'}`}>
                 {item === 'focus' ? practice.viewFocus : item === 'lines' ? practice.viewLines : practice.viewFull}
               </button>)}
@@ -323,11 +350,16 @@ export default function IeltsListeningPractice({ lesson, locale, requestedScope,
               {follow ? practice.followOn : practice.followOff}
             </button>}
             {transcriptOpen && transcriptView === 'lines' && grade && wrongNumbers.length > 0 && <button type="button" aria-pressed={wrongLinesOnly}
-              onClick={() => { setLookup(null); setWrongLinesOnly(value => !value); }}
+              onClick={() => { setLookup(null); setWrongLinesOnly(value => !value); setMarkedLinesOnly(false); }}
               className={`min-h-8 rounded-lg border px-2.5 text-xs transition-colors ${wrongLinesOnly ? 'border-rose-300/50 bg-rose-400/15 text-white' : 'border-white/15 text-white/55 hover:bg-white/10'}`}>
               {practice.wrongOnlyLines} ({wrongNumbers.length})
             </button>}
-            <button type="button" onClick={() => { setLookup(null); if (transcriptOpen) setWrongLinesOnly(false); setTranscriptOpen(value => !value); }}
+            {transcriptOpen && transcriptView === 'lines' && markedLines.length > 0 && <button type="button" data-marked-lines-filter aria-pressed={markedLinesOnly}
+              onClick={() => { setLookup(null); setMarkedLinesOnly(value => !value); setWrongLinesOnly(false); }}
+              className={`min-h-8 rounded-lg border px-2.5 text-xs transition-colors ${markedLinesOnly ? 'border-amber-300/50 bg-amber-400/15 text-white' : 'border-white/15 text-white/55 hover:bg-white/10'}`}>
+              {practice.markedOnlyLines} ({markedLines.length})
+            </button>}
+            <button type="button" onClick={() => { setLookup(null); if (transcriptOpen) { setWrongLinesOnly(false); setMarkedLinesOnly(false); } setTranscriptOpen(value => !value); }}
               className="min-h-9 rounded-lg border border-white/18 px-2.5 text-xs text-white/70 hover:bg-white/10">
               {transcriptOpen ? practice.hideTranscript : practice.showTranscript}
             </button>
@@ -336,6 +368,7 @@ export default function IeltsListeningPractice({ lesson, locale, requestedScope,
             ? <ListeningTranscript transcript={lesson.transcript} cast={lesson.cast} answers={lesson.answers}
               locale={locale} scope={scope} graded={Boolean(grade)} wrongNumbers={wrongNumbers}
               activeIndex={activeSentence} view={transcriptView} follow={follow} wrongOnly={wrongLinesOnly}
+              marked={markedLines} markedOnly={markedLinesOnly} onToggleMark={toggleMarkedLine}
               onPlaySentence={index => playerRef.current?.playFrom(index)}
               onLookup={chooseWord} onDismissLookup={() => setLookup(null)} />
             : null}
