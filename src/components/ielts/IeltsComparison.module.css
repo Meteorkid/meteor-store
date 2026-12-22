@@ -58,6 +58,7 @@
 .switchTrack { width: 2.2rem; height: 1.25rem; padding: 3px; border-radius: 1rem; background: rgb(255 255 255 / 20%); display: flex; align-items: center; }
 .switchTrack > span { width: 0.875rem; height: 0.875rem; border-radius: 100%; background: #fff; }
 .translationSwitch[aria-checked='true'] .switchTrack { background: #4f8578; justify-content: flex-end; }
+.translationSwitch:disabled { opacity: 0.45; cursor: not-allowed; }
 .focusLabel { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.8125rem; color: rgb(255 255 255 / 70%); }
 .focusSelect { min-height: 44px; max-width: 100%; border: 1px solid var(--reader-line); border-radius: 0.5rem; background: #101419; padding: 0.45rem 1.4rem 0.45rem 0.65rem; color: #fff; font-size: 1rem; }
 .palettePreview { display: inline-flex; gap: 0.2rem; flex: none; }
@@ -99,6 +100,11 @@
 }
 .reader .translation { color: rgb(255 255 255 / 72%); font-family: var(--font-geist-sans), Arial, sans-serif; font-size: calc(0.875rem * var(--reader-scale, 1)); font-weight: 400; line-height: 1.85; letter-spacing: 0.012em; padding-top: 0.65rem; overflow-wrap: anywhere; }
 .rowFooter { display: flex; align-items: center; justify-content: space-between; padding: 0.4rem 1rem 0.25rem; font-size: 0.75rem; color: rgb(255 255 255 / 65%); }
+.pairActions { display: flex; align-items: center; gap: 0.35rem; margin-right: -0.35rem; }
+.markButton { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 44px; padding: 0 0.35rem; font-size: 0.75rem; color: rgb(255 255 255 / 55%); cursor: pointer; }
+.markButton[aria-pressed='true'] { color: #fcd34d; font-weight: 600; }
+.markButton svg { flex: none; }
+.markedEmpty { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; margin-top: 1.5rem; padding: 1rem 1.1rem; border: 1px dashed var(--reader-line); border-radius: 0.85rem; font-size: 0.875rem; line-height: 1.7; color: rgb(255 255 255 / 70%); }
 .noteButton { display: inline-flex; align-items: center; gap: 0.65rem; padding: 0.25rem 0.4rem; }
 .noteButton[aria-expanded='true'] { color: #ddd1f5; }
 .note { padding: 0.9rem 1rem 1.2rem; border-top: 1px dashed var(--reader-line); }
@@ -134,7 +140,7 @@
   .reader[data-only-high='true'] .highTranslation { grid-column: 1; }
 }
 @media (hover: hover) and (pointer: fine) {
-  .modeButton:hover, .controlButton:hover, .noteButton:hover, .translationSwitch:hover, .selfTestHide:hover { color: #fff; }
+  .modeButton:hover, .controlButton:hover, .noteButton:hover, .translationSwitch:hover, .selfTestHide:hover, .markButton:hover { color: #fff; }
   .selfTestCover:hover { background: rgb(255 255 255 / 6%); }
 }
 @media (prefers-reduced-motion: reduce) {

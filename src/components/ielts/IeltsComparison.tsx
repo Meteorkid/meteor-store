@@ -111,6 +111,8 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
   const [temporarySelfTest, setTemporarySelfTest] = useState<boolean | null>(null);
   const selfTestActive = (temporarySelfTest ?? savedSelfTest) && !onlyHigh;
   const [revealedPairs, setRevealedPairs] = useState<number[]>([]);
+  const [marked, setMarked] = useState<number[]>([]);
+  const [markedOnly, setMarkedOnly] = useState(false);
   const savedFontScale = useSyncExternalStore(subscribeFontScale, readFontScale, () => 1);
   const [temporaryFontScale, setTemporaryFontScale] = useState<number | null>(null);
   const fontScale = temporaryFontScale ?? savedFontScale;
@@ -144,6 +146,15 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
     segments.forEach((segment, index) => { (grouped[segment.paragraph - 1] ??= []).push(index); });
     return grouped;
   }, [segments]);
+
+  /** 标记句对（书签 / Anki 旗标的读法）：按篇存在本机，写作库的「只看标记句对」靠它筛。 */
+  useEffect(() => {
+    try {
+      const raw = JSON.parse(window.localStorage.getItem(`ielts:marked:${slug}`) ?? '[]');
+      setMarked(Array.isArray(raw) ? raw.filter((value): value is number => Number.isInteger(value) && value >= 0 && value < segments.length) : []);
+    } catch { setMarked([]); }
+    setMarkedOnly(false);
+  }, [slug, segments.length]);
 
   function locateExpression(index: number) {
     setLookup(null);
@@ -213,6 +224,12 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
       ? (current.includes(index) ? current : [...current, index])
       : current.filter(item => item !== index));
   };
+
+  function toggleMark(index: number) {
+    const next = marked.includes(index) ? marked.filter(item => item !== index) : [...marked, index].sort((a, b) => a - b);
+    setMarked(next);
+    try { window.localStorage.setItem(`ielts:marked:${slug}`, JSON.stringify(next)); } catch { /* 隐私模式下仅本次会话有效 */ }
+  }
 
   function changeFontScale(next: number) {
     try {
@@ -570,6 +587,10 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
           onClick={() => { setLookup(null); toggleSelfTest(); }} className={styles.translationSwitch}>
           <span aria-hidden="true" className={styles.switchTrack}><span /></span>{copy.selfTest}
         </button>
+        <button type="button" role="switch" aria-checked={markedOnly} disabled={marked.length === 0 && !markedOnly}
+          onClick={() => { setLookup(null); setMarkedOnly(value => !value); }} className={styles.translationSwitch}>
+          <span aria-hidden="true" className={styles.switchTrack}><span /></span>{copy.markedOnly} ({marked.length})
+        </button>
         <label className={styles.focusLabel}>{copy.focusLabel}
           <select value={focus} onChange={event => setFocus(event.target.value as 'all' | IeltsFocus)} className={styles.focusSelect}>
             <option value="all">{copy.focusAll}</option>
@@ -584,7 +605,7 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
   );
 
   return (
-    <div ref={readerRef} className={styles.reader} data-highlight-palette={palette} data-only-high={onlyHigh ? 'true' : 'false'} data-self-test={selfTestActive ? 'true' : 'false'}
+    <div ref={readerRef} className={styles.reader} data-highlight-palette={palette} data-only-high={onlyHigh ? 'true' : 'false'} data-self-test={selfTestActive ? 'true' : 'false'} data-marked-only={markedOnly ? 'true' : 'false'}
       style={{ '--reader-scale': String(FONT_SCALES[fontScale] ?? 1) } as CSSProperties}>
       <div ref={toolbarRef} className={styles.toolbar} data-ielts-toolbar>
         <div className={styles.primaryControls}>
@@ -639,72 +660,93 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
           </section>)}
         </div>
       ) : (
-        <ol className={styles.paragraphList}>
-          {paragraphs.map((indices, paragraphIndex) => <li key={paragraphIndex} className={styles.paragraph} data-paragraph-index={paragraphIndex}>
-            <header className={styles.paragraphHeader}>
-              <h3>{copy.paragraphLabel(paragraphIndex + 1)}</h3>
-              <span>{copy.sentenceCount(indices.length)}</span>
-            </header>
-            {/* 自测模式下收起「本段改写重点」：升级表达本身就是 8 分版的内容，先藏着才考得出来 */}
-            {!selfTestActive && <IeltsExpressionBlocks edits={expressionEditsForParagraph(segments, paragraphIndex + 1)}
-              paragraph={paragraphIndex + 1} locale={locale} focus={focus} onLocate={locateExpression} />}
-            <div className={styles.columnHeadings} aria-hidden="true">
-              {!onlyHigh && <span data-side="low">{copy.bandLowFull}</span>}<span data-side="high">{copy.bandHighFull}</span>
-            </div>
-            {indices.map(index => {
-              const segment = segments[index];
-              const open = openRows.includes(index);
-              const focused = focus !== 'all' && segment.focus.includes(focus);
-              const noteId = `ielts-note-${index}`;
-              const selfTestHidden = selfTestActive && !revealedPairs.includes(index);
-              return <div key={index} id={`ielts-sentence-${index}`} className={styles.sentenceCard} data-focused={focused} data-note-open={open} data-sentence-index={index}
-                data-flash={flashPair === index ? 'true' : undefined}
-                data-self-test={selfTestActive ? (selfTestHidden ? 'hidden' : 'revealed') : undefined}>
-                <div className={styles.pairHeader}>
-                  <span>{copy.sentenceLabel(index + 1)}</span>
-                  <button type="button" ref={element => { noteButtons.current[index] = element; }} className={styles.noteButton} aria-expanded={open} aria-controls={noteId}
-                    aria-label={`${copy.sentenceLabel(index + 1)} · ${copy.noteLabel}`}
-                    onClick={() => setOpenRows(current => current.includes(index) ? current.filter(item => item !== index) : [...current, index])}>
-                    {copy.noteLabel}<span aria-hidden="true">{open ? '−' : '+'}</span>
-                  </button>
+        <>
+          {markedOnly && marked.length === 0 && <p role="status" className={styles.markedEmpty}>
+            <span>{copy.markedEmpty}</span>
+            <button type="button" className={styles.controlButton} onClick={() => setMarkedOnly(false)}>{copy.showAllPairs}</button>
+          </p>}
+          {(!markedOnly || marked.length > 0) && <ol className={styles.paragraphList}>
+            {paragraphs.map((indices, paragraphIndex) => {
+              const visibleIndices = markedOnly ? indices.filter(index => marked.includes(index)) : indices;
+              if (!visibleIndices.length) return null;
+              return <li key={paragraphIndex} className={styles.paragraph} data-paragraph-index={paragraphIndex}>
+                <header className={styles.paragraphHeader}>
+                  <h3>{copy.paragraphLabel(paragraphIndex + 1)}</h3>
+                  <span>{copy.sentenceCount(visibleIndices.length)}</span>
+                </header>
+                {/* 自测模式下收起「本段改写重点」：升级表达本身就是 8 分版的内容，先藏着才考得出来 */}
+                {!selfTestActive && !markedOnly && <IeltsExpressionBlocks edits={expressionEditsForParagraph(segments, paragraphIndex + 1)}
+                  paragraph={paragraphIndex + 1} locale={locale} focus={focus} onLocate={locateExpression} />}
+                <div className={styles.columnHeadings} aria-hidden="true">
+                  {!onlyHigh && <span data-side="low">{copy.bandLowFull}</span>}<span data-side="high">{copy.bandHighFull}</span>
                 </div>
-                <div className={styles.sentencePair}>
-                  {!onlyHigh && <div className={`${styles.englishCell} ${styles.lowCell}`}>
-                    <p className={styles.mobileLabel}>{copy.lowLabel}</p>
-                    <p lang="en" className={styles.original} data-essay-side="low">{renderSentence(differences[index].low, 'low', index)}</p>
-                  </div>}
-                  {!onlyHigh && showTranslations && hasTranslations && <div className={`${styles.translationCell} ${styles.lowTranslation}`}>{translation(index, 'low')}</div>}
-                  <div className={`${styles.englishCell} ${styles.highCell}`}>
-                    <p className={styles.mobileLabel} data-side="high">{copy.highLabel}</p>
-                    {selfTestHidden ? (
-                      <button type="button" className={styles.selfTestCover} onClick={() => toggleReveal(index, true)}
-                        aria-label={`${copy.sentenceLabel(index + 1)} · ${copy.selfTestReveal}`}>
-                        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" /><circle cx="12" cy="12" r="2.6" />
-                        </svg>
-                        <span className={styles.selfTestCoverTitle}>{copy.selfTestReveal}</span>
-                        <span className={styles.selfTestCoverHint}>{copy.selfTestCoverHint}</span>
-                      </button>
-                    ) : <>
-                      <p lang="en" className={styles.revised} data-essay-side="high">{renderSentence(differences[index].high, 'high', index)}</p>
-                      {selfTestActive && <button type="button" className={styles.selfTestHide} onClick={() => toggleReveal(index, false)}>
-                        <span aria-hidden="true">↺</span> {copy.selfTestHide}
-                      </button>}
-                    </>}
-                  </div>
-                  {showTranslations && hasTranslations && !selfTestHidden && <div className={`${styles.translationCell} ${styles.highTranslation}`}>{translation(index, 'high')}</div>}
-                </div>
-                <div id={noteId} hidden={!open} className={styles.note}>
-                  <div className={styles.focusTags}>{segment.focus.map(item => <span key={item}>{IELTS_FOCUS_LABELS[item][locale]}</span>)}</div>
-                  <p>{segment.note[locale]}</p>
-                </div>
-              </div>;
+                {visibleIndices.map(index => {
+                  const segment = segments[index];
+                  const open = openRows.includes(index);
+                  const focused = focus !== 'all' && segment.focus.includes(focus);
+                  const noteId = `ielts-note-${index}`;
+                  const selfTestHidden = selfTestActive && !revealedPairs.includes(index);
+                  const isMarked = marked.includes(index);
+                  return <div key={index} id={`ielts-sentence-${index}`} className={styles.sentenceCard} data-focused={focused} data-note-open={open} data-sentence-index={index}
+                    data-flash={flashPair === index ? 'true' : undefined} data-marked={isMarked ? 'true' : undefined}
+                    data-self-test={selfTestActive ? (selfTestHidden ? 'hidden' : 'revealed') : undefined}>
+                    <div className={styles.pairHeader}>
+                      <span>{copy.sentenceLabel(index + 1)}</span>
+                      <div className={styles.pairActions}>
+                        <button type="button" className={styles.markButton} aria-pressed={isMarked}
+                          aria-label={`${copy.sentenceLabel(index + 1)} · ${isMarked ? copy.unmarkPair : copy.markPair}`}
+                          onClick={() => toggleMark(index)}>
+                          <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill={isMarked ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round">
+                            <path d="M6.5 4.5h11a1 1 0 0 1 1 1V20l-6.5-4-6.5 4V5.5a1 1 0 0 1 1-1Z" />
+                          </svg>
+                          {isMarked ? copy.markedLabel : copy.markLabel}
+                        </button>
+                        <button type="button" ref={element => { noteButtons.current[index] = element; }} className={styles.noteButton} aria-expanded={open} aria-controls={noteId}
+                          aria-label={`${copy.sentenceLabel(index + 1)} · ${copy.noteLabel}`}
+                          onClick={() => setOpenRows(current => current.includes(index) ? current.filter(item => item !== index) : [...current, index])}>
+                          {copy.noteLabel}<span aria-hidden="true">{open ? '−' : '+'}</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div className={styles.sentencePair}>
+                      {!onlyHigh && <div className={`${styles.englishCell} ${styles.lowCell}`}>
+                        <p className={styles.mobileLabel}>{copy.lowLabel}</p>
+                        <p lang="en" className={styles.original} data-essay-side="low">{renderSentence(differences[index].low, 'low', index)}</p>
+                      </div>}
+                      {!onlyHigh && showTranslations && hasTranslations && <div className={`${styles.translationCell} ${styles.lowTranslation}`}>{translation(index, 'low')}</div>}
+                      <div className={`${styles.englishCell} ${styles.highCell}`}>
+                        <p className={styles.mobileLabel} data-side="high">{copy.highLabel}</p>
+                        {selfTestHidden ? (
+                          <button type="button" className={styles.selfTestCover} onClick={() => toggleReveal(index, true)}
+                            aria-label={`${copy.sentenceLabel(index + 1)} · ${copy.selfTestReveal}`}>
+                            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" /><circle cx="12" cy="12" r="2.6" />
+                            </svg>
+                            <span className={styles.selfTestCoverTitle}>{copy.selfTestReveal}</span>
+                            <span className={styles.selfTestCoverHint}>{copy.selfTestCoverHint}</span>
+                          </button>
+                        ) : <>
+                          <p lang="en" className={styles.revised} data-essay-side="high">{renderSentence(differences[index].high, 'high', index)}</p>
+                          {selfTestActive && <button type="button" className={styles.selfTestHide} onClick={() => toggleReveal(index, false)}>
+                            <span aria-hidden="true">↺</span> {copy.selfTestHide}
+                          </button>}
+                        </>}
+                      </div>
+                      {showTranslations && hasTranslations && !selfTestHidden && <div className={`${styles.translationCell} ${styles.highTranslation}`}>{translation(index, 'high')}</div>}
+                    </div>
+                    <div id={noteId} hidden={!open} className={styles.note}>
+                      <div className={styles.focusTags}>{segment.focus.map(item => <span key={item}>{IELTS_FOCUS_LABELS[item][locale]}</span>)}</div>
+                      <p>{segment.note[locale]}</p>
+                    </div>
+                  </div>;
+                })}
+              </li>;
             })}
-          </li>)}
-        </ol>
+          </ol>}
+        </>
       )}
       {/* 句对步进器：手机上翻一对不用盲滑，桌面本来就能并排看，不显示 */}
-      {view === 'segments' && segments.length > 3 && (
+      {view === 'segments' && !markedOnly && segments.length > 3 && (
         <div className={styles.pairStepper} data-pair-stepper>
           <button type="button" className={styles.pairStepperButton} aria-label={copy.prevSentencePair}
             disabled={currentPair <= 0} onClick={() => jumpToPair(currentPair - 1)}>‹</button>
