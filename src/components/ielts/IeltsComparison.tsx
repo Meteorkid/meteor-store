@@ -231,6 +231,12 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
       : current.filter(item => item !== index));
   };
 
+  /* 打开只看标记时如果当前滚动位置落在未标记句对上，把步进器基点挪到第一个标记句对，
+   * 这样 ‹ › 从它开始数，不会跳过第一处标记。 */
+  useEffect(() => {
+    if (markedOnly && marked.length > 0 && !marked.includes(currentPair)) setCurrentPair(marked[0]);
+  }, [markedOnly, marked, currentPair]);
+
   function toggleMark(index: number) {
     const next = marked.includes(index) ? marked.filter(item => item !== index) : [...marked, index].sort((a, b) => a - b);
     setMarked(next);
