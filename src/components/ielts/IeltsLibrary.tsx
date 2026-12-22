@@ -6,6 +6,7 @@ import SearchField from '@/components/app/SearchField';
 import type { IeltsTask } from '@/lib/ielts/types';
 import { categoryLabel, ieltsCopy, topicLabel, type IeltsLocale } from './ielts-text';
 import { clearIeltsLastRead, getIeltsLastReadSnapshot, parseIeltsLastRead, subscribeIeltsLastRead } from './last-read';
+import { getIeltsMarkedSnapshot, parseIeltsMarkedSnapshot, subscribeIeltsMarked } from './marks';
 
 /**
  * 对照库列表：搜索标题、题干和主题，按题型和主题筛选。
@@ -41,11 +42,16 @@ export default function IeltsLibrary({ locale, items, loginHint }: Props) {
   const [task, setTask] = useState<'all' | IeltsTask>('all');
   const [topic, setTopic] = useState<'all' | string>('all');
   const [query, setQuery] = useState('');
+  const [onlyMarked, setOnlyMarked] = useState(false);
   const [shownCount, setShownCount] = useState(PAGE_SIZE);
   // 上次读到哪一对只存在本机；用外部存储快照读取，服务端渲染拿空串（不会水合不一致）
   const lastReadRaw = useSyncExternalStore(subscribeIeltsLastRead, getIeltsLastReadSnapshot, () => '');
 
   const resume = useMemo(() => parseIeltsLastRead(lastReadRaw), [lastReadRaw]);
+  // 句对标记也只在各篇自己的 key 里；聚合成「slug=数量」快照喂给筛选和卡片徽标
+  const markedRaw = useSyncExternalStore(subscribeIeltsMarked, getIeltsMarkedSnapshot, () => '');
+  const markedCounts = useMemo(() => parseIeltsMarkedSnapshot(markedRaw), [markedRaw]);
+  const markedTotal = useMemo(() => items.filter(item => markedCounts.has(item.slug)).length, [items, markedCounts]);
   const resumeItem = resume ? items.find(item => item.slug === resume.slug) : undefined;
 
   const tasks = useMemo(() => {
@@ -61,12 +67,13 @@ export default function IeltsLibrary({ locale, items, loginHint }: Props) {
     return items.filter(item => {
       if (task !== 'all' && item.task !== task) return false;
       if (topic !== 'all' && item.topic !== topic) return false;
+      if (onlyMarked && !markedCounts.has(item.slug)) return false;
       const text = `${item.title} ${item.prompt} ${item.topic} ${topicLabel(locale, item.topic)}`;
       return !search || text.toLowerCase().replace(/\s+/g, ' ').includes(search);
     });
-  }, [items, task, topic, query, locale]);
+  }, [items, task, topic, onlyMarked, markedCounts, query, locale]);
   const visible = filtered.slice(0, shownCount);
-  const hasFilter = task !== 'all' || topic !== 'all' || query.trim().length > 0;
+  const hasFilter = task !== 'all' || topic !== 'all' || onlyMarked || query.trim().length > 0;
   function dismissResume() {
     clearIeltsLastRead();
   }
@@ -74,6 +81,7 @@ export default function IeltsLibrary({ locale, items, loginHint }: Props) {
   const clearFilters = () => {
     setTask('all');
     setTopic('all');
+    setOnlyMarked(false);
     setQuery('');
     setShownCount(PAGE_SIZE);
   };
@@ -152,6 +160,19 @@ export default function IeltsLibrary({ locale, items, loginHint }: Props) {
             ))}
           </div>
         </div>
+        {markedTotal > 0 && (
+          <div className="flex items-center gap-2" data-marked-filter>
+            <span className="t-footnote w-12 shrink-0 text-white/60">{copy.filterMarked}</span>
+            <div data-chip-row className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+              <button type="button" onClick={() => { setOnlyMarked(false); setShownCount(PAGE_SIZE); }} aria-pressed={!onlyMarked} className={chipClass(!onlyMarked)}>
+                {copy.filterAll}
+              </button>
+              <button type="button" onClick={() => { setOnlyMarked(true); setShownCount(PAGE_SIZE); }} aria-pressed={onlyMarked} className={chipClass(onlyMarked)}>
+                <span aria-hidden="true" className="mr-1">◆</span>{copy.markedChip(markedTotal)}
+              </button>
+            </div>
+          </div>
+        )}
       </div>
 
       <div className="mt-4 flex items-center justify-between gap-3">
@@ -194,6 +215,7 @@ export default function IeltsLibrary({ locale, items, loginHint }: Props) {
                   <span className="rounded-full border border-white/12 bg-white/5 px-2 py-0.5 text-[11px] text-white/70">{categoryLabel(locale, item.category)}</span>
                   {item.studied && <span className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2 py-0.5 text-[11px] text-emerald-200">{copy.studiedBadge}</span>}
                   {item.bookmarked && <span className="rounded-full border border-amber-400/30 bg-amber-400/10 px-2 py-0.5 text-[11px] text-amber-200">{copy.bookmarkedBadge}</span>}
+                  {markedCounts.has(item.slug) && <span data-marked-badge className="rounded-full border border-amber-300/35 bg-amber-300/10 px-2 py-0.5 text-[11px] font-medium text-amber-100">{copy.markedPairsBadge(markedCounts.get(item.slug) ?? 0)}</span>}
                 </div>
                 {/* 手机上标题右侧给一个 ›，代替底部那行「打开」；桌面保持原样 */}
                 <div className="mt-3 flex items-start justify-between gap-2 max-sm:mt-2.5">

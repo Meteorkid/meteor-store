@@ -12,6 +12,7 @@ import IeltsWordLookupPanel, { type IeltsLookupTarget } from './IeltsWordLookupP
 import { expressionEditsForParagraph } from '@/lib/ielts/expression-edits';
 import IeltsExpressionBlocks from './IeltsExpressionBlocks';
 import { saveIeltsLastRead } from './last-read';
+import { markKey, parseIeltsMarked, saveIeltsMarked } from './marks';
 
 const FOCUS_ORDER: IeltsFocus[] = ['task', 'cohesion', 'lexis', 'grammar', 'accuracy'];
 const PALETTES = ['amber-mint', 'rose-sky', 'violet-gold', 'yellow-cyan'] as const;
@@ -150,8 +151,7 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
   /** 标记句对（书签 / Anki 旗标的读法）：按篇存在本机，写作库的「只看标记句对」靠它筛。 */
   useEffect(() => {
     try {
-      const raw = JSON.parse(window.localStorage.getItem(`ielts:marked:${slug}`) ?? '[]');
-      setMarked(Array.isArray(raw) ? raw.filter((value): value is number => Number.isInteger(value) && value >= 0 && value < segments.length) : []);
+      setMarked(parseIeltsMarked(window.localStorage.getItem(markKey(slug))).filter(value => value < segments.length));
     } catch { setMarked([]); }
     setMarkedOnly(false);
   }, [slug, segments.length]);
@@ -228,7 +228,7 @@ export default function IeltsComparison({ slug, locale, segments, alignment }: P
   function toggleMark(index: number) {
     const next = marked.includes(index) ? marked.filter(item => item !== index) : [...marked, index].sort((a, b) => a - b);
     setMarked(next);
-    try { window.localStorage.setItem(`ielts:marked:${slug}`, JSON.stringify(next)); } catch { /* 隐私模式下仅本次会话有效 */ }
+    saveIeltsMarked(slug, next);
   }
 
   function changeFontScale(next: number) {
