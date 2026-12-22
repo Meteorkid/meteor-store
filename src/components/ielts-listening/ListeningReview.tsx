@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import {
   listeningQuestionLocations,
   type ListeningGrade, type ListeningLesson, type ListeningSection,
@@ -57,6 +58,10 @@ export default function ListeningReview({ lesson, locale, grade, answers, onPlay
   const labels = listeningText[locale].kinds;
   const locations = listeningQuestionLocations(lesson);
   const kindsAt = new Map(locations.map(location => [location.number, lesson.sections[location.sectionIndex].kind] as const));
+  // 错题优先（参考 Anki 的 filtered incorrect review）：10 题解析手机上很长，先能一键收窄到错题
+  const [filter, setFilter] = useState<'all' | 'wrong'>('all');
+  const wrongResults = grade.results.filter(result => !result.correct);
+  const visibleResults = filter === 'wrong' ? wrongResults : grade.results;
 
   return <section aria-label={copy.practice.reviewTitle} className="rounded-2xl border border-white/12 bg-white/[0.04] p-4 sm:p-5">
     <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
@@ -66,12 +71,20 @@ export default function ListeningReview({ lesson, locale, grade, answers, onPlay
       </div>
       <p className="t-footnote text-white/60">{copy.practice.correctCount(grade.score, grade.total)}</p>
     </div>
+    {wrongResults.length > 0 && <div role="group" aria-label={copy.practice.reviewFilter}
+      className="mb-3 inline-flex rounded-xl border border-white/15 bg-white/[0.03] p-0.5">
+      {([['all', copy.practice.reviewAll, grade.results.length], ['wrong', copy.practice.reviewWrongOnly, wrongResults.length]] as const).map(([key, label, count]) =>
+        <button key={key} type="button" aria-pressed={filter === key} onClick={() => setFilter(key)}
+          className={`inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 text-xs transition-colors ${filter === key ? 'bg-violet-400/25 font-semibold text-white' : 'text-white/60 hover:bg-white/10'}`}>
+          {label}<span className="tabular-nums text-white/45">{count}</span>
+        </button>)}
+    </div>}
     <ol className="space-y-2">
-      {grade.results.map(result => {
+      {visibleResults.map(result => {
         const answer = lesson.answers.find(item => item.number === result.number);
         const kind = kindsAt.get(result.number) ?? 'completion';
         const given = answers[String(result.number)] ?? '';
-        return <li key={result.number} className={`rounded-xl border p-3 ${result.correct ? 'border-emerald-400/25 bg-emerald-400/[0.05]' : 'border-rose-400/30 bg-rose-400/[0.06]'}`}>
+        return <li key={result.number} data-review-item={result.number} data-correct={result.correct ? 'true' : 'false'} className={`rounded-xl border p-3 ${result.correct ? 'border-emerald-400/25 bg-emerald-400/[0.05]' : 'border-rose-400/30 bg-rose-400/[0.06]'}`}>
           <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
             <span className="inline-flex min-w-6 justify-center rounded bg-white/10 px-1.5 py-0.5 text-xs font-semibold tabular-nums text-white/75">{result.number}</span>
             <span className="text-[11px] text-white/45">{labels[kind]}</span>

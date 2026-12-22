@@ -103,14 +103,14 @@ export default async function ListeningRecordsPage({ params }: { params: Promise
                     {entry.wrongNumbers.map(number => <span key={number} className="rounded bg-amber-300/15 px-1.5 py-0.5 font-semibold tabular-nums">{number}</span>)}
                   </p>}
                 </div>
-                <div className="flex shrink-0 flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
                   {entry.wrongNumbers.length > 0 && label.href && <Link
                     href={`${label.href}?q=${entry.wrongNumbers.join(',')}`}
-                    className="inline-flex min-h-10 items-center rounded-xl border border-amber-300/40 bg-amber-300/10 px-3 text-xs font-semibold text-amber-100 transition-colors hover:bg-amber-300/15">
+                    className="inline-flex min-h-11 flex-1 items-center justify-center rounded-xl border border-amber-300/40 bg-amber-300/10 px-3 text-xs font-semibold text-amber-100 transition-colors hover:bg-amber-300/15 sm:flex-none">
                     {records.retryWrong}
                   </Link>}
                   {label.href && <Link href={label.href}
-                    className="inline-flex min-h-10 items-center rounded-xl border border-white/20 px-3 text-xs text-white/80 transition-colors hover:bg-white/10">
+                    className="inline-flex min-h-11 flex-1 items-center justify-center rounded-xl border border-white/20 px-3 text-xs text-white/80 transition-colors hover:bg-white/10 sm:flex-none">
                     {records.openLesson}
                   </Link>}
                 </div>
