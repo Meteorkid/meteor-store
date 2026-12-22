@@ -37,7 +37,9 @@ interface Props {
   elapsedSec?: number | null;
 }
 
-const RATES = [0.9, 1, 1.1] as const;
+/* 听力语速档位：0.75 给精听逐词跟读，1.25 给考前提速；和播客 App 一样记住上次选择。 */
+const RATES = [0.75, 0.9, 1, 1.1, 1.25] as const;
+const RATE_KEY = 'ielts:listening-rate';
 type Notice = 'noSpeech' | 'noVoice' | null;
 
 function voiceRegion(voice: string | null): string | null {
@@ -105,6 +107,16 @@ export default function ListeningPlayer({ audio, sentences, locale, startIndex, 
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    try {
+      const saved = Number(window.localStorage.getItem(RATE_KEY));
+      if ((RATES as readonly number[]).includes(saved)) setRate(saved);
+    } catch { /* 隐私模式读不到存储时用默认 1× */ }
+  }, []);
+  const changeRate = (value: number) => {
+    setRate(value);
+    try { window.localStorage.setItem(RATE_KEY, String(value)); } catch { /* 同上 */ }
+  };
   useEffect(() => { voicesRef.current = voices; }, [voices]);
   useEffect(() => { rateRef.current = rate; const el = audioRef.current; if (el) el.playbackRate = rate; }, [rate]);
 
@@ -361,7 +373,7 @@ export default function ListeningPlayer({ audio, sentences, locale, startIndex, 
         <span className="sr-only">{copy.speed}</span>
         <select
           value={rate}
-          onChange={event => setRate(Number(event.target.value))}
+          onChange={event => changeRate(Number(event.target.value))}
           className={`${styles.speed} appearance-none rounded-full border border-white/15 bg-black/50 pl-2.5 pr-6 tabular-nums text-white/85`}
         >
           {RATES.map(value => <option key={value} value={value}>{value}×</option>)}

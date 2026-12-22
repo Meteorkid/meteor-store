@@ -172,7 +172,7 @@ export default function ListeningTranscript({
         <span aria-hidden="true" className={`absolute inset-y-2 left-0 w-[3px] rounded-full ${active ? 'bg-violet-300/80' : rail}`} />
         <div className="flex items-start gap-2">
           <button type="button" onClick={() => onPlaySentence(sentenceIndex)} aria-label={`${copy.practice.replay} · ${copy.practice.sentenceNo(sentenceIndex + 1)}`}
-            className={`mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-full border text-xs transition-colors focus-visible:outline-2 focus-visible:outline-violet-300 ${active ? 'border-violet-300/60 bg-violet-400/20 text-white' : 'border-white/15 text-white/70 hover:bg-white/10'}`}>
+            className={`mt-0.5 inline-flex size-11 shrink-0 items-center justify-center rounded-full border text-xs transition-colors focus-visible:outline-2 focus-visible:outline-violet-300 sm:size-9 ${active ? 'border-violet-300/60 bg-violet-400/20 text-white' : 'border-white/15 text-white/70 hover:bg-white/10'}`}>
             {active ? <span aria-hidden="true" className={styles.eq}><span /><span /><span /></span> : <span aria-hidden="true">▶</span>}
           </button>
           <div className="min-w-0 flex-1">
