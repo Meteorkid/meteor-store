@@ -57,6 +57,7 @@ export default function IeltsListeningPractice({ lesson, locale, requestedScope,
   const [transcriptOpen, setTranscriptOpen] = useState(false);
   const [transcriptView, setTranscriptView] = useState<'focus' | 'lines' | 'full'>('lines');
   const [follow, setFollow] = useState(true);
+  const [wrongLinesOnly, setWrongLinesOnly] = useState(false);
   const [tab, setTab] = useState<Tab>('transcript');
   const [lookup, setLookup] = useState<{ word: string; sentenceIndex: number; anchor: HTMLElement } | null>(null);
   const [activeSentence, setActiveSentence] = useState<number | null>(null);
@@ -168,6 +169,7 @@ export default function IeltsListeningPractice({ lesson, locale, requestedScope,
     setStartedAt(null);
     setElapsed(0);
     setTranscriptOpen(false);
+    setWrongLinesOnly(false);
     setTab('transcript');
     setLookup(null);
     setActiveSentence(null);
@@ -267,7 +269,7 @@ export default function IeltsListeningPractice({ lesson, locale, requestedScope,
             <p className="t-footnote text-white/50">{practice.transcriptHint}</p>
             {transcriptOpen && <div role="group" aria-label={practice.transcript} className="inline-flex rounded-lg border border-white/15 p-0.5">
               {(['focus', 'lines', 'full'] as const).map(item => <button key={item} type="button" aria-pressed={transcriptView === item}
-                onClick={() => { setLookup(null); setTranscriptView(item); }}
+                onClick={() => { setLookup(null); setTranscriptView(item); setWrongLinesOnly(false); }}
                 className={`min-h-8 rounded-md px-2.5 text-xs transition-colors ${transcriptView === item ? 'bg-violet-400/25 font-semibold text-white' : 'text-white/60 hover:bg-white/10'}`}>
                 {item === 'focus' ? practice.viewFocus : item === 'lines' ? practice.viewLines : practice.viewFull}
               </button>)}
@@ -277,7 +279,12 @@ export default function IeltsListeningPractice({ lesson, locale, requestedScope,
               className={`min-h-8 rounded-lg border px-2.5 text-xs transition-colors ${follow ? 'border-violet-300/45 bg-violet-400/15 text-white' : 'border-white/15 text-white/55 hover:bg-white/10'}`}>
               {follow ? practice.followOn : practice.followOff}
             </button>}
-            <button type="button" onClick={() => { setLookup(null); setTranscriptOpen(value => !value); }}
+            {transcriptOpen && transcriptView === 'lines' && grade && wrongNumbers.length > 0 && <button type="button" aria-pressed={wrongLinesOnly}
+              onClick={() => { setLookup(null); setWrongLinesOnly(value => !value); }}
+              className={`min-h-8 rounded-lg border px-2.5 text-xs transition-colors ${wrongLinesOnly ? 'border-rose-300/50 bg-rose-400/15 text-white' : 'border-white/15 text-white/55 hover:bg-white/10'}`}>
+              {practice.wrongOnlyLines} ({wrongNumbers.length})
+            </button>}
+            <button type="button" onClick={() => { setLookup(null); if (transcriptOpen) setWrongLinesOnly(false); setTranscriptOpen(value => !value); }}
               className="min-h-9 rounded-lg border border-white/18 px-2.5 text-xs text-white/70 hover:bg-white/10">
               {transcriptOpen ? practice.hideTranscript : practice.showTranscript}
             </button>
@@ -285,7 +292,7 @@ export default function IeltsListeningPractice({ lesson, locale, requestedScope,
           {transcriptOpen
             ? <ListeningTranscript transcript={lesson.transcript} cast={lesson.cast} answers={lesson.answers}
               locale={locale} scope={scope} graded={Boolean(grade)} wrongNumbers={wrongNumbers}
-              activeIndex={activeSentence} view={transcriptView} follow={follow}
+              activeIndex={activeSentence} view={transcriptView} follow={follow} wrongOnly={wrongLinesOnly}
               onPlaySentence={index => playerRef.current?.playFrom(index)}
               onLookup={chooseWord} onDismissLookup={() => setLookup(null)} />
             : null}

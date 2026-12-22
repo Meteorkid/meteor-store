@@ -24,6 +24,8 @@ interface Props {
   view?: 'focus' | 'lines' | 'full';
   /** 播放时把当前句滚到视野里；用户关掉后不再抢滚动。 */
   follow?: boolean;
+  /** 逐句视图只看含错题答案的句子：做完题后错题散在长原文里，先缩到这几句复习。 */
+  wrongOnly?: boolean;
   onPlaySentence(index: number): void;
   onLookup(anchor: HTMLElement, word: string, sentenceIndex: number): void;
   onDismissLookup(): void;
@@ -35,7 +37,7 @@ const SPEAKER_TONES = ['text-sky-200', 'text-amber-200', 'text-violet-200', 'tex
 const SPEAKER_RAILS = ['bg-sky-300/40', 'bg-amber-300/40', 'bg-violet-300/40', 'bg-emerald-300/40', 'bg-rose-300/40'];
 
 export default function ListeningTranscript({
-  transcript, cast, answers, locale, scope, graded, wrongNumbers, activeIndex, view = 'lines', follow = true, onPlaySentence, onLookup, onDismissLookup,
+  transcript, cast, answers, locale, scope, graded, wrongNumbers, activeIndex, view = 'lines', follow = true, wrongOnly = false, onPlaySentence, onLookup, onDismissLookup,
 }: Props) {
   const copy = listeningText[locale];
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -53,12 +55,22 @@ export default function ListeningTranscript({
     return map;
   }, [answers, scope]);
 
+  /* 只看错题句：按错题号反查证据句。全文视图是一整段连续排版，切句会破坏上下文，
+   * 所以只在逐句视图生效；空结果时不隐藏筛选按钮，用户能原路关掉。 */
+  const wrongIndices = useMemo(() => {
+    if (!wrongOnly || view !== 'lines') return null;
+    const wrongSet = new Set(wrongNumbers);
+    return transcript
+      .map((_, index) => index)
+      .filter(index => (badgesAt.get(index) ?? []).some(answer => wrongSet.has(answer.number)));
+  }, [wrongOnly, view, wrongNumbers, transcript, badgesAt]);
+
   /* 跟随播放：只在这一整块原文已经进入视口时才滚。
    * 用户在题目区作答、原文只是展开着时，滚动页面会把他从题目上拽走——
    * 那是最糟的一种「贴心」。block:'nearest' 让已经在视野里的句子原地不动，
    * 只有真正滑出去才补一次最小滚动。 */
   useEffect(() => {
-    if (!follow || activeIndex == null || view === 'focus') return;
+    if (!follow || wrongIndices || activeIndex == null || view === 'focus') return;
     const body = bodyRef.current;
     if (!body) return;
     const box = body.getBoundingClientRect();
@@ -73,7 +85,7 @@ export default function ListeningTranscript({
     const bottomGuard = window.innerHeight - 170;
     if (rect.top >= topGuard && rect.bottom <= bottomGuard) return;
     window.scrollBy({ top: rect.top - window.innerHeight * 0.42, behavior: 'smooth' });
-  }, [activeIndex, follow, view]);
+  }, [activeIndex, follow, view, wrongIndices]);
 
   function chooseWord(anchor: HTMLElement, word: string, sentenceIndex: number) {
     onLookup(anchor, normalizeLookupWord(word), sentenceIndex);
@@ -135,15 +147,16 @@ export default function ListeningTranscript({
    * 长原文（208 句）在手机上「逐句」要一直滑，聚焦把可视范围压到三行，
    * 前后各留一句是为了还能看到对话的来回，不至于丢掉上下文。 */
   const focusIndex = Math.min(Math.max(activeIndex ?? 0, 0), transcript.length - 1);
-  const indices = view === 'focus'
+  const indices = wrongIndices ?? (view === 'focus'
     ? Array.from({ length: Math.min(3, transcript.length) }, (_, offset) => {
         const start = Math.min(Math.max(0, focusIndex - 1), Math.max(0, transcript.length - 3));
         return start + offset;
       })
-    : transcript.map((_, index) => index);
+    : transcript.map((_, index) => index));
 
   return <div ref={bodyRef}>
     {view === 'focus' ? <p className="mb-2 t-footnote tabular-nums text-white/40">{copy.practice.focusPosition(focusIndex + 1, transcript.length)}</p> : null}
+    {wrongIndices && wrongIndices.length === 0 ? <p role="status" className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-3 text-[13px] leading-6 text-white/55">{copy.practice.wrongLinesEmpty}</p> : null}
     <ol className="space-y-1">
     {indices.map(sentenceIndex => {
       const utterance = transcript[sentenceIndex];
