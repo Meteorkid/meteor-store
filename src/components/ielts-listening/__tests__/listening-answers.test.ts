@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { toggleMultipleAnswer } from '../listening-answers';
+import { restoreListeningDraft, toggleMultipleAnswer } from '../listening-answers';
 
 /**
  * 多选题的勾选映射。判分只看字母集合，所以这里真正要紧的是：
@@ -30,5 +30,17 @@ describe('toggleMultipleAnswer', () => {
     const next = toggleMultipleAnswer(answers, [29, 30], 2, 'B');
     expect(next).toEqual({ '1': 'Krause', '29': 'A', '30': 'B' });
     expect(answers).toEqual({ '1': 'Krause', '29': 'A' });
+  });
+});
+
+describe('restoreListeningDraft', () => {
+  it('只恢复当前练习范围内非空的字符串答案，保留原始输入', () => {
+    const raw = JSON.stringify({ 1: ' Alice ', 2: '   ', 3: 42, 4: 'outside', 5: 'Town' });
+    expect(restoreListeningDraft(raw, [1, 2, 3, 5])).toEqual({ '1': ' Alice ', '5': 'Town' });
+    expect(restoreListeningDraft(raw, [4])).toEqual({ '4': 'outside' });
+  });
+
+  it.each([null, 'broken', 'null', '42', '["one","two"]', '{"1":false}'])('忽略无效草稿 %s', raw => {
+    expect(restoreListeningDraft(raw, [1])).toEqual({});
   });
 });

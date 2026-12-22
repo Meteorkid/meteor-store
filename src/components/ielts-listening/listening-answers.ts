@@ -22,3 +22,18 @@ export function toggleMultipleAnswer(
   });
   return updated;
 }
+
+/** 本地草稿可能来自旧版题目，按当前题号过滤，避免把范围外的答案带入重练。 */
+export function restoreListeningDraft(raw: string | null, numbers: number[]): Record<string, string> {
+  if (!raw) return {};
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
+    const answers: Record<string, string> = {};
+    for (const number of numbers) {
+      const value = (parsed as Record<string, unknown>)[number];
+      if (typeof value === 'string' && value.trim()) answers[number] = value;
+    }
+    return answers;
+  } catch { return {}; }
+}

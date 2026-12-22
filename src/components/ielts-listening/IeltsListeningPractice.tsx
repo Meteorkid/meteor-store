@@ -9,8 +9,10 @@ import {
 import type { ListeningLessonRecord } from '@/lib/ielts-listening/catalog';
 import type { ListeningLocale } from './listening-text';
 import { listeningText } from './listening-text';
-import ListeningPlayer, { type ListeningPlayerApi, type ListeningAudioTrack } from './ListeningPlayer';
+import ListeningPlayer, { useListeningSpeed, type ListeningPlayerApi, type ListeningAudioTrack } from './ListeningPlayer';
 import ListeningQuestions from './ListeningQuestions';
+import { restoreListeningDraft } from './listening-answers';
+import { useIeltsLocalValue, useIeltsMarks } from '../ielts/useIeltsLocalValue';
 import ListeningAnswerSheet from './ListeningAnswerSheet';
 import ListeningTranscript from './ListeningTranscript';
 import ListeningNotes from './ListeningNotes';
@@ -43,14 +45,38 @@ function formatDuration(seconds: number): string {
 }
 
 export default function IeltsListeningPractice({ lesson, locale, requestedScope, ownerId }: Props) {
-  const copy = listeningText[locale];
-  const practice = copy.practice;
   const scope = useMemo(
     () => requestedScope && requestedScope.length ? normalizeListeningScope(lesson, requestedScope) : null,
     [lesson, requestedScope],
   );
-  const [answers, setAnswers] = useState<Record<string, string>>({});
-  const [draftRestored, setDraftRestored] = useState(false);
+  // 收藏和倍速属于整篇，禁用存储时也要跨重练保留。草稿、计时和交卷状态按题号隔离。
+  const speed = useListeningSpeed();
+  const marksKey = `ielts:listening-marks:${lesson.slug}`;
+  const [markedLines, setMarkedLines] = useIeltsMarks(marksKey, lesson.transcript.length);
+  const draftKey = `ielts:listening-draft:${lesson.slug}${scope ? `:q${scope.join('-')}` : ''}`;
+  function saveMarkedLines(next: number[]) {
+    setMarkedLines(next);
+    try {
+      if (next.length) window.localStorage.setItem(marksKey, JSON.stringify(next));
+      else window.localStorage.removeItem(marksKey);
+    } catch { /* 存储不可用时保留本页标记 */ }
+  }
+
+  return <ListeningSession key={draftKey} draftKey={draftKey} scope={scope} lesson={lesson} locale={locale} ownerId={ownerId}
+    speed={speed} markedLines={markedLines} saveMarkedLines={saveMarkedLines} />;
+}
+
+type SessionProps = Omit<Props, 'requestedScope'> & {
+  draftKey: string;
+  scope: number[] | null;
+  speed: ReturnType<typeof useListeningSpeed>;
+  markedLines: number[];
+  saveMarkedLines(next: number[]): void;
+};
+
+function ListeningSession({ lesson, locale, scope, ownerId, draftKey, speed, markedLines, saveMarkedLines }: SessionProps) {
+  const copy = listeningText[locale];
+  const practice = copy.practice;
   const [grade, setGrade] = useState<ListeningGrade | null>(null);
   const [startedAt, setStartedAt] = useState<number | null>(null);
   const [elapsed, setElapsed] = useState(0);
@@ -59,7 +85,6 @@ export default function IeltsListeningPractice({ lesson, locale, requestedScope,
   const [transcriptView, setTranscriptView] = useState<'focus' | 'lines' | 'full'>('lines');
   const [follow, setFollow] = useState(true);
   const [wrongLinesOnly, setWrongLinesOnly] = useState(false);
-  const [markedLines, setMarkedLines] = useState<number[]>([]);
   const [markedLinesOnly, setMarkedLinesOnly] = useState(false);
   const [tab, setTab] = useState<Tab>('transcript');
   const [lookup, setLookup] = useState<{ word: string; sentenceIndex: number; anchor: HTMLElement } | null>(null);
@@ -87,62 +112,29 @@ export default function IeltsListeningPractice({ lesson, locale, requestedScope,
   const retryHref = wrongNumbers.length
     ? `/study/ielts/listening/${lesson.slug}?q=${wrongNumbers.join(',')}`
     : null;
-  /* 作答草稿：手机上切出去回消息、接个电话回来页面重载，答案不该白丢。
-   * 按篇 + 重练题号分开存，提交后清掉；损坏的数据直接忽略，不影响做题。 */
-  const draftKey = `ielts:listening-draft:${lesson.slug}${scope ? `:q${scope.join('-')}` : ''}`;
-  /* 收藏句按篇存本机（书签 / 播客收藏的读法）：长听力里把想反复听的句子收起来，
-   * 逐句视图可以只看这几句。越界或损坏的数据直接忽略。 */
-  const marksKey = `ielts:listening-marks:${lesson.slug}`;
-  useEffect(() => {
+  const [draft, setDraft] = useIeltsLocalValue(draftKey, raw => {
+    const answers = restoreListeningDraft(raw, questionNumbers);
+    return { answers, restored: Object.keys(answers).length > 0 };
+  });
+  const { answers, restored: draftRestored } = draft;
+
+  // 只在实际编辑时保存。挂载、恢复和 Strict Mode 重放都不能拿空答案覆盖本地草稿。
+  function changeAnswers(next: Record<string, string>) {
+    const hasAny = Object.values(next).some(value => value.trim());
+    setDraft({ answers: next, restored: draftRestored && hasAny });
     try {
-      const raw = window.localStorage.getItem(marksKey);
-      const parsed = raw ? JSON.parse(raw) as unknown : [];
-      const valid = Array.isArray(parsed)
-        ? [...new Set(parsed.filter((value): value is number => Number.isInteger(value) && value >= 0 && value < lesson.transcript.length))].sort((a, b) => a - b)
-        : [];
-      setMarkedLines(valid);
-    } catch { setMarkedLines([]); }
-    setMarkedLinesOnly(false);
-  }, [marksKey, lesson.transcript.length]);
+      if (hasAny) window.localStorage.setItem(draftKey, JSON.stringify(next));
+      else window.localStorage.removeItem(draftKey);
+    } catch { /* 存储不可用时仍可继续本次作答 */ }
+  }
+
   function toggleMarkedLine(index: number) {
     const next = markedLines.includes(index)
       ? markedLines.filter(value => value !== index)
       : [...markedLines, index].sort((a, b) => a - b);
-    setMarkedLines(next);
-    try {
-      if (next.length > 0) window.localStorage.setItem(marksKey, JSON.stringify(next));
-      else window.localStorage.removeItem(marksKey);
-    } catch { /* 隐私模式下只在本次会话保留 */ }
+    saveMarkedLines(next);
     if (next.length === 0) setMarkedLinesOnly(false);
   }
-  const draftMounted = useRef(false);
-  useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(draftKey);
-      if (!raw) return;
-      const parsed = JSON.parse(raw) as unknown;
-      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return;
-      const allowed = new Set(questionNumbers.map(String));
-      const restored: Record<string, string> = {};
-      for (const [key, value] of Object.entries(parsed as Record<string, unknown>)) {
-        if (allowed.has(key) && typeof value === 'string' && value.trim()) restored[key] = value;
-      }
-      if (Object.keys(restored).length > 0) {
-        setAnswers(restored);
-        setDraftRestored(true);
-      }
-    } catch { /* 损坏或不可用的草稿当没有 */ }
-  }, [draftKey, questionNumbers]);
-  useEffect(() => {
-    // 首帧还没读过草稿，先别用空答案把本地存的那份覆盖掉。
-    if (!draftMounted.current) { draftMounted.current = true; return; }
-    if (grade) return;
-    try {
-      const hasAny = Object.values(answers).some(value => value.trim());
-      if (hasAny) window.localStorage.setItem(draftKey, JSON.stringify(answers));
-      else window.localStorage.removeItem(draftKey);
-    } catch { /* 隐私模式下草稿只在本次会话有效 */ }
-  }, [answers, draftKey, grade]);
 
   useEffect(() => {
     const match = window.location.hash.match(/^#sentence-(\d+)$/);
@@ -194,7 +186,7 @@ export default function IeltsListeningPractice({ lesson, locale, requestedScope,
     submitting.current = true;
     const result = gradeListening(lesson, answers, scope ?? undefined);
     try { window.localStorage.removeItem(draftKey); } catch { /* 同上 */ }
-    setDraftRestored(false);
+    setDraft({ answers, restored: false });
     setGrade(result);
     setTranscriptOpen(true);
     setTab('transcript');
@@ -225,8 +217,7 @@ export default function IeltsListeningPractice({ lesson, locale, requestedScope,
   function reset() {
     playerRef.current?.stop();
     submitting.current = false;
-    setAnswers({});
-    setDraftRestored(false);
+    setDraft({ answers: {}, restored: false });
     setGrade(null);
     setStartedAt(null);
     setElapsed(0);
@@ -275,27 +266,27 @@ export default function IeltsListeningPractice({ lesson, locale, requestedScope,
       </div>
     </div>
 
-    <ListeningPlayer audio={audio} sentences={statements} locale={locale} startIndex={startSentence}
+    <ListeningPlayer speed={speed} audio={audio} sentences={statements} locale={locale} startIndex={startSentence}
       elapsedSec={startedAt ? elapsed : null} onReady={onReady} onActive={onActive} />
 
     {draftRestored && !grade && <div data-draft-restored className="flex items-center justify-between gap-3 rounded-xl border border-violet-300/25 bg-violet-400/[0.08] px-3.5 py-2.5">
       <p className="t-footnote text-violet-100">{practice.draftRestored}</p>
-      <button type="button" onClick={() => { setAnswers({}); setDraftRestored(false); }}
+      <button type="button" onClick={() => changeAnswers({})}
         className="inline-flex min-h-10 shrink-0 items-center rounded-lg border border-white/18 px-3 text-xs font-medium text-white/80">
         {practice.clearDraft}
       </button>
     </div>}
 
-    <ListeningQuestions lesson={lesson} answers={answers} onChange={setAnswers} scope={scope}
+    <ListeningQuestions lesson={lesson} answers={answers} onChange={changeAnswers} scope={scope}
       graded={Boolean(grade)} grade={grade} locale={locale} disabled={Boolean(grade)} />
 
     <ListeningAnswerSheet numbers={questionNumbers} answers={answers} grade={grade} locale={locale} onSubmit={submit}
-      onClear={number => setAnswers(current => {
-        if (!current[String(number)]) return current;
-        const next = { ...current };
-        delete next[String(number)];
-        return next;
-      })} />
+      onClear={number => {
+        if (!answers[number]) return;
+        const next = { ...answers };
+        delete next[number];
+        changeAnswers(next);
+      }} />
 
     {!grade ? <div className="flex flex-wrap items-center gap-3">
       <button type="button" onClick={submit} className="inline-flex min-h-11 items-center rounded-xl border border-violet-300/50 bg-violet-400/20 px-5 text-sm font-semibold text-white">
@@ -368,7 +359,7 @@ export default function IeltsListeningPractice({ lesson, locale, requestedScope,
             ? <ListeningTranscript transcript={lesson.transcript} cast={lesson.cast} answers={lesson.answers}
               locale={locale} scope={scope} graded={Boolean(grade)} wrongNumbers={wrongNumbers}
               activeIndex={activeSentence} view={transcriptView} follow={follow} wrongOnly={wrongLinesOnly}
-              marked={markedLines} markedOnly={markedLinesOnly} onToggleMark={toggleMarkedLine}
+              marked={markedLines} markedOnly={markedLinesOnly && markedLines.length > 0} onToggleMark={toggleMarkedLine}
               onPlaySentence={index => playerRef.current?.playFrom(index)}
               onLookup={chooseWord} onDismissLookup={() => setLookup(null)} />
             : null}
