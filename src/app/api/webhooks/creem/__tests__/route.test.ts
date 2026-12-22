@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const SECRET = randomUUID();
 const state = vi.hoisted(() => ({
   orders: [] as Array<Record<string, unknown>>,
+  receipts: [] as Array<Record<string, unknown>>,
   updates: [] as Array<Record<string, unknown>>,
 }));
 const fulfill = vi.fn<() => Promise<{ status: 'emailed' | 'failed' | 'skipped' }>>();
@@ -13,43 +14,44 @@ const revoke = vi.fn(async () => undefined);
 vi.mock('@/lib/software-licenses/service', () => ({ revokeUncoveredOrderDevices: () => revoke() }));
 vi.mock('@/lib/order-fulfillment', () => ({ fulfillOrder: (...a: unknown[]) => fulfill(...(a as [])) }));
 vi.mock('@/lib/email', () => ({ sendAdminAlert: (...a: unknown[]) => alert(...(a as [])) }));
-vi.mock('@/lib/db', () => ({
-  db: {
-    insert: () => ({
+vi.mock('@/lib/db', async () => {
+  const { orders, creemReversals } = await import('@/lib/db/schema');
+  const db = {
+    execute: async () => undefined,
+    transaction: async (fn: (tx: unknown) => Promise<unknown>) => fn(db),
+    insert: (table: unknown) => ({
       values: (v: Record<string, unknown>) => ({
         onConflictDoNothing: () => ({
           returning: async () => {
-            if (state.orders.some((o) => o.externalOrderId === v.externalOrderId)) return [];
-            state.orders.push(v);
-            return [{ id: v.id }];
+            const rows = table === creemReversals ? state.receipts : state.orders;
+            if (rows.some(o => o.externalOrderId === v.externalOrderId && o.fingerprint === v.fingerprint)) return [];
+            rows.push(v);
+            return [v];
           },
         }),
       }),
     }),
     select: () => ({
-      from: () => ({
+      from: (table: unknown) => ({
         where: () => ({
-          limit: async () => state.orders.slice(0, 1),
-          then: (resolve: (v: unknown) => unknown) => Promise.resolve([]).then(resolve),
+          limit: async () => table === orders ? state.orders.slice(0, 1) : [],
+          then: (resolve: (v: unknown) => unknown) => Promise.resolve(table === creemReversals ? state.receipts : []).then(resolve),
         }),
         innerJoin: () => ({ where: async () => [] }),
       }),
     }),
-    transaction: async (fn: (tx: unknown) => Promise<void>) => fn({
-      update: () => ({
-        set: (v: Record<string, unknown>) => ({
-          where: () => {
-            state.updates.push(v);
-            return { returning: async () => [{ id: state.orders[0]?.id }] };
-          },
-        }),
-      }),
-      select: () => ({
-        from: () => ({ innerJoin: () => ({ where: async () => [] }) }),
+    update: (table: unknown) => ({
+      set: (v: Record<string, unknown>) => ({
+        where: () => {
+          state.updates.push(v);
+          if (table === orders) Object.assign(state.orders[0], v);
+          return { returning: async () => state.orders.slice(0, 1) };
+        },
       }),
     }),
-  },
-}));
+  };
+  return { db };
+});
 
 function request(body: unknown, secret = SECRET) {
   const raw = JSON.stringify(body);
@@ -74,7 +76,7 @@ describe('POST /api/webhooks/creem', () => {
   beforeEach(() => {
     vi.stubEnv('CREEM_WEBHOOK_SECRET', SECRET);
     vi.stubEnv('SOFTWARE_LICENSE_ENABLED', 'true');
-    state.orders = []; state.updates = [];
+    state.orders = []; state.updates = []; state.receipts = [];
     fulfill.mockReset().mockImplementation(async () => {
       state.orders[0].deliveryStatus = 'emailed';
       return { status: 'emailed' };
@@ -191,12 +193,13 @@ describe('POST /api/webhooks/creem', () => {
       object: { order: { id: 'ord_1' }, status: 'succeeded', refund_amount: 599, refund_currency: 'USD', transaction: { amount_paid: 599, currency: 'USD' } },
     }));
     expect(await full.json()).toMatchObject({ refunded: true });
-    expect(state.updates).toContainEqual({ status: 'refunded' });
+    expect(state.updates).toContainEqual(expect.objectContaining({ status: 'refunded', deliveryClaimedAt: null }));
     expect(state.updates).toContainEqual({ status: 'revoked' });
     expect(revoke).toHaveBeenCalledOnce();
   });
 
   it.each([
+    { refund_currency: 'EUR', refund_amount: 499, transaction: { amount_paid: 499, currency: 'EUR' } },
     { refund_currency: 'EUR' }, { status: 'pending' }, { status: 'failed' }, { status: null },
     { refund_amount: 0 }, { refund_amount: 600 }, { refund_amount: 12.5 },
     { transaction: { amount_paid: 0, currency: 'USD' } }, { transaction: { amount_paid: 599 } },
@@ -226,11 +229,22 @@ describe('POST /api/webhooks/creem', () => {
     expect(await (await POST(refund(860))).json()).toMatchObject({ refunded: true });
   });
 
-  it('dispute needs a confirmed full chargeback; early refund requests a retry', async () => {
+  it('stores an early chargeback before acknowledging it and prevents later delivery', async () => {
+    const { POST } = await import('../route');
+    const transaction = { order: 'ord_1', amount_paid: 599, currency: 'USD', status: 'chargeback' };
+    const reversal = { eventType: 'dispute.created', object: { amount: 599, currency: 'USD', transaction } };
+    expect(await (await POST(request(reversal))).json()).toMatchObject({ queued: true });
+    expect(state.receipts).toHaveLength(1);
+    expect((await POST(request(checkout()))).status).toBe(200);
+    expect(state.orders[0].status).toBe('refunded');
+    expect(fulfill).not.toHaveBeenCalled();
+    expect(revoke).toHaveBeenCalledOnce();
+  });
+
+  it('dispute needs a confirmed full chargeback', async () => {
     const { POST } = await import('../route');
     const transaction = { order: 'ord_1', amount_paid: 599, currency: 'USD', status: 'chargeback' };
     const reversal = (amount: number) => request({ eventType: 'dispute.created', object: { amount, currency: 'USD', transaction } });
-    expect((await POST(reversal(599))).status).toBe(503);
     await POST(request(checkout()));
     expect(await (await POST(reversal(100))).json()).toMatchObject({ manualReview: true });
     expect(revoke).not.toHaveBeenCalled();

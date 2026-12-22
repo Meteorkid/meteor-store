@@ -236,7 +236,7 @@ export type RefundAlipayResult =
 type AlipayRefundInput = { outTradeNo: string; tradeNo: string; outRequestNo?: string; refundAmount: number };
 
 /** 价格字段按分解析，避免浮点比较或把缺失金额当成零。 */
-function priceInCents(value: unknown): number {
+export function alipayCents(value: unknown): number {
   const text = typeof value === 'string' || typeof value === 'number' ? String(value) : '';
   if (!/^\d+(?:\.\d{1,2})?$/.test(text)) throw new Error('支付宝退款金额格式无效');
   const [whole, decimals = ''] = text.split('.');
@@ -303,7 +303,7 @@ export async function refundAlipayOrder(input: AlipayRefundInput): Promise<Refun
   if (code !== '10000') return { success: false, code, msg: String(result.sub_msg ?? result.msg ?? '支付宝未受理退款') };
   const changed = result.fund_change === 'Y';
   checkAlipayRefundIdentity(result, input, changed);
-  if (changed && priceInCents(result.refund_fee) !== Math.round(input.refundAmount * 100)) throw new Error('支付宝退款金额不匹配');
+  if (changed && alipayCents(result.refund_fee) !== Math.round(input.refundAmount * 100)) throw new Error('支付宝退款金额不匹配');
   return { success: true, fundChange: changed };
 }
 
@@ -315,7 +315,7 @@ export async function queryAlipayRefund(input: { outTradeNo: string; tradeNo: st
   checkAlipayRefundIdentity(result, input, succeeded);
   if (!succeeded) return { found: false };
   if (result.out_request_no !== (input.outRequestNo ?? input.outTradeNo)) throw new Error('支付宝退款查询请求号不匹配');
-  const refundAmount = priceInCents(result.refund_amount); const totalAmount = priceInCents(result.total_amount);
+  const refundAmount = alipayCents(result.refund_amount); const totalAmount = alipayCents(result.total_amount);
   if (refundAmount > totalAmount) throw new Error('支付宝退款查询金额不匹配');
   return { found: true, refundAmount, totalAmount };
 }

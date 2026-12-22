@@ -10,3 +10,16 @@ export function formatOrderAmount(order: {
   }
   return `¥${order.amountCny ?? 0}`;
 }
+
+/** 只接受按人民币记账的本地支付订单。历史订单可能没有独立的 provider 和 currency。 */
+export function isDomesticPaymentOrder(order: {
+  amountCny: number | null;
+  paymentMethod: string;
+  paymentProvider?: string | null;
+  currency?: string | null;
+}) {
+  return (order.paymentMethod === 'alipay' || order.paymentMethod === 'wechat')
+    && (order.paymentProvider == null || order.paymentProvider === order.paymentMethod)
+    && (order.currency == null || order.currency === 'CNY')
+    && order.amountCny != null && Number.isFinite(order.amountCny) && order.amountCny > 0;
+}

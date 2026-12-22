@@ -31,6 +31,28 @@ describe('退款未决界面', () => {
     expect(labels).toContain('checkRefund');
     expect(labels).not.toContain('refundOrder');
   });
+  it('核对仅请求查单，明确重试需要重新确认', async () => {
+    vi.mocked(fetch).mockResolvedValueOnce(new Response(JSON.stringify({ status: 'processing' })))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ orders: [order], licenses: [] })));
+    const tree = CommerceManager({ initialOrders: [{ ...order, refundStatus: 'UNKNOWN' }], initialLicenses: [] });
+    await buttons(tree).find(button => button.props.children === 'checkRefund')!.props.onClick!();
+    expect(JSON.parse(String(vi.mocked(fetch).mock.calls[0][1]?.body))).toEqual({ action: 'check-refund', orderId: order.id });
+    expect(window.confirm).not.toHaveBeenCalled();
+    vi.mocked(window.confirm).mockReturnValueOnce(false);
+    await buttons(tree).find(button => button.props.children === 'retryRefund')!.props.onClick!();
+    expect(window.confirm).toHaveBeenCalledOnce();
+    expect(fetch).toHaveBeenCalledTimes(2);
+  });
+  it.each(['creem', 'free'])('不为 %s 订单显示站内原路退款或核对按钮', paymentMethod => {
+    const tree = CommerceManager({ initialOrders: [{ ...order, paymentMethod, refundStatus: 'MANUAL_REVIEW' }], initialLicenses: [] });
+    const labels = buttons(tree).map(button => button.props.children);
+    expect(labels).not.toContain('refundOrder');
+    expect(labels).not.toContain('checkRefund');
+  });
+  it('已退款的父授权不得在后台重新启用', () => {
+    const tree = CommerceManager({ initialOrders: [], initialLicenses: [{ ...license, status: 'revoked', orderStatus: 'refunded' }] });
+    expect(buttons(tree).map(button => button.props.children)).not.toContain('activate');
+  });
   it('后台赠送的 Pass 不走退款和邮件交付', () => {
     const tree = CommerceManager({ initialOrders: [{ ...order, productId: 'meteor-pass', amountCny: 0, paymentMethod: 'gift', deliveryStatus: 'not_required' }], initialLicenses: [] });
     const labels = buttons(tree).map(button => button.props.children);

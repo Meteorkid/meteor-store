@@ -1,4 +1,5 @@
 import { sql } from 'drizzle-orm';
+import type { CreemReversal } from '../creem';
 import { pgTable, text, integer, bigint, boolean, numeric, primaryKey, index, uniqueIndex, check, jsonb } from 'drizzle-orm/pg-core';
 import type { DailyChannelId, DailyEditionChannelId, DailyContent, DailyStatus } from '../daily/types';
 import type { DailyPanelSettings } from '../daily/panel-types';
@@ -310,7 +311,7 @@ export const orders = pgTable('orders', {
   /** 原币种最小单位金额（如 USD 499 = $4.99），不换算冒充人民币。 */
   amountMinor: integer('amount_minor'),
   status: text('status').default('pending').notNull(), // pending | paid | failed | refunded
-  alipayTradeNo: text('alipay_trade_no'),              // 支付宝交易号
+  alipayTradeNo: text('alipay_trade_no'),              // 渠道交易号（历史列名，按 paymentMethod 区分）
   paidAt: text('paid_at'),                             // ISO 时间
   // 单品：monthly | annual；Meteor Pass 还会写入 lifetime（买断档）
   billingPeriod: text('billing_period').default('monthly').notNull(),
@@ -463,6 +464,16 @@ export const topicProposals = pgTable('topic_proposals', {
   status: text('status').default('pending').notNull(), // pending | accepted | rejected
   createdAt: text('created_at').notNull(),
 });
+
+/** 退款和争议可早于订单到达。只存验签后解析出的核对字段，不保存原始回调和买家资料。 */
+export const creemReversals = pgTable('creem_reversals', {
+  externalOrderId: text('external_order_id').notNull(),
+  fingerprint: text('fingerprint').notNull(),
+  evidence: jsonb('evidence').$type<CreemReversal>().notNull(),
+  createdAt: text('created_at').notNull(),
+}, (t) => [
+  primaryKey({ columns: [t.externalOrderId, t.fingerprint] }),
+]);
 
 /** 每次支付退款独立落账；SUCCESS 不能被另一笔迟到的失败通知覆盖。 */
 export const paymentRefundAttempts = pgTable('payment_refund_attempts', {

@@ -74,6 +74,14 @@ describe('wechat', () => {
     expect(body.out_trade_no).toBe('order-1');
   });
 
+  it.each(['native', 'h5'] as const)('%s 下单使用 32 位微信商户单号，站内仍是 UUID', async channel => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, status: 200, text: async () => JSON.stringify({ code_url: 'weixin://test', h5_url: 'https://example.invalid/test' }) });
+    vi.stubGlobal('fetch', fetchMock);
+    const { createWechatOrder } = await importWechat();
+    await createWechatOrder({ orderId: '12345678-9abc-4abc-8def-0123456789ab', amountCny: 12.9, description: 'Test', clientIp: '127.0.0.1', channel });
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toMatchObject({ out_trade_no: '123456789abc4abc8def0123456789ab', amount: { total: 1290 } });
+  });
+
   it('H5 下单返回 h5_url', async () => {
     const fetchMock = vi
       .fn()

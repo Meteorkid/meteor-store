@@ -24,6 +24,10 @@ const ActionSchema = z.discriminatedUnion('action', [
     action: z.literal('refund-order'),
     orderId: z.string().uuid(),
   }),
+  z.object({
+    action: z.literal('check-refund'),
+    orderId: z.string().uuid(),
+  }),
 ]);
 
 function forbidden() {
@@ -81,10 +85,11 @@ export async function PATCH(req: NextRequest) {
     return NextResponse.json({ success: true, status: result.status });
   }
 
-  if (parsed.data.action === 'refund-order') {
+  if (parsed.data.action === 'refund-order' || parsed.data.action === 'check-refund') {
+    const mode = parsed.data.action === 'check-refund' ? 'check' : 'request';
     let result: Awaited<ReturnType<typeof refundOrder>>;
     try {
-      result = await refundOrder(parsed.data.orderId);
+      result = await refundOrder(parsed.data.orderId, mode);
     } catch (error) {
       // 明确拒绝会提示核验；网络未知由状态机保留未决记录，不回滚成功事实。
       return NextResponse.json(
@@ -96,13 +101,13 @@ export async function PATCH(req: NextRequest) {
       return NextResponse.json({ error: '订单不存在' }, { status: 404 });
     }
     if (result === 'skipped') {
-      return NextResponse.json({ error: '订单已不是已支付状态，无法退款' }, { status: 409 });
+      return NextResponse.json({ error: '订单状态或支付渠道不支持站内原路退款' }, { status: 409 });
     }
     await logAdminAction(session, {
       action: 'order.refund',
       targetType: 'order',
       targetId: parsed.data.orderId,
-      detail: { status: result },
+      detail: { status: result, mode },
       ip,
     });
     return NextResponse.json({ success: true, status: result }, { headers: { 'Cache-Control': 'no-store' } });
@@ -110,7 +115,7 @@ export async function PATCH(req: NextRequest) {
 
   const updated = await setLicenseStatus(parsed.data.licenseId, parsed.data.status);
   if (!updated) {
-    return NextResponse.json({ error: '授权状态未变化或记录不存在' }, { status: 409 });
+    return NextResponse.json({ error: '授权状态未变化、订单已退款或记录不存在' }, { status: 409 });
   }
   await logAdminAction(session, {
     action: 'license.set-status',

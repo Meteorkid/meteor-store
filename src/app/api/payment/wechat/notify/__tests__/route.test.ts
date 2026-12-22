@@ -73,13 +73,30 @@ describe('微信支付回调接口', () => {
       total: 3900,
       tradeState: 'SUCCESS',
     });
-    mockSelectChain([{ id: 'order-1', status: 'pending', amountCny: 39, deliveryStatus: 'pending' }]);
+    mockSelectChain([{ id: 'order-1', status: 'pending', paymentMethod: 'wechat', amountCny: 39, deliveryStatus: 'pending' }]);
     mockUpdateChain({ rowCount: 1 });
 
     const { POST } = await import('../route');
     const response = await POST(request('{}', { 'wechatpay-signature': 'sig' }));
 
     expect(response.text()).resolves.toBe('SUCCESS');
+  });
+
+  it.each([{ total: 1 }, { transactionId: 'wx-other' }, { transactionId: '' }])('已付款回调异常时不能补发 %j', async patch => {
+    parseWechatNotify.mockReturnValue({ outTradeNo: 'order-1', transactionId: 'wx-paid', total: 3900, tradeState: 'SUCCESS', ...patch });
+    mockSelectChain([{ id: 'order-1', status: 'paid', paymentMethod: 'wechat', amountCny: 39, alipayTradeNo: 'wx-paid', deliveryStatus: 'failed' }]);
+    const { POST } = await import('../route');
+    await POST(request('{}'));
+    expect((await import('@/lib/order-fulfillment')).fulfillOrder).not.toHaveBeenCalled();
+    expect(dbUpdate).not.toHaveBeenCalled();
+  });
+
+  it('微信通知不能结算支付宝订单', async () => {
+    parseWechatNotify.mockReturnValue({ outTradeNo: 'order-1', transactionId: 'wx-paid', total: 3900, tradeState: 'SUCCESS' });
+    mockSelectChain([{ id: 'order-1', status: 'pending', paymentMethod: 'alipay', amountCny: 39 }]);
+    const { POST } = await import('../route');
+    await POST(request('{}'));
+    expect(dbUpdate).not.toHaveBeenCalled();
   });
 
   it('金额不一致返回 500 且不交付', async () => {
@@ -89,7 +106,7 @@ describe('微信支付回调接口', () => {
       total: 1,
       tradeState: 'SUCCESS',
     });
-    mockSelectChain([{ id: 'order-2', status: 'pending', amountCny: 39, deliveryStatus: 'pending' }]);
+    mockSelectChain([{ id: 'order-2', status: 'pending', paymentMethod: 'wechat', amountCny: 39, deliveryStatus: 'pending' }]);
 
     const { POST } = await import('../route');
     const response = await POST(request('{}', { 'wechatpay-signature': 'sig' }));

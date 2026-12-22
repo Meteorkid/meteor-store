@@ -1,8 +1,8 @@
 import { and, eq, inArray, isNull, lt, or } from 'drizzle-orm';
 import { db } from './db';
-import { orders } from './db/schema';
+import { licenseKeys, orders } from './db/schema';
 import { sendOrderConfirmation } from './email';
-import { createLicenseKey } from './license';
+import { createClaimedOrderKey } from './license';
 import { ensureSoftwareCodesForOrder } from './software-licenses/service';
 
 const CLAIM_TIMEOUT_MS = 10 * 60_000;
@@ -42,14 +42,19 @@ export async function fulfillOrder(orderId: string): Promise<FulfillmentResult> 
 
   if (!order) return { status: 'skipped' };
 
+  const claim = and(
+    eq(orders.id, order.id), eq(orders.status, 'paid'),
+    eq(orders.deliveryStatus, 'processing'), eq(orders.deliveryClaimedAt, claimedAt),
+  );
   try {
-    const licenseKey = await createLicenseKey({
-      orderId: order.id,
-      productId: order.productId,
-      planName: order.planName,
-      email: order.email,
-    });
+    const licenseKey = await createClaimedOrderKey(order.id, claimedAt);
+    if (!licenseKey) return { status: 'skipped' };
     const softwareLicenses = await ensureSoftwareCodesForOrder(order.id);
+    // 不在事务里发邮件。发送前再查一次订单、认领和父授权，退款后不补发。
+    const [current] = await db.select({ active: licenseKeys.status }).from(orders)
+      .innerJoin(licenseKeys, eq(licenseKeys.orderId, orders.id)).where(claim).limit(1);
+    if (!current) return { status: 'skipped' };
+    if (current.active !== 'active') throw new Error('Order license is revoked');
     if (order.paymentProvider === 'creem' && (!softwareLicenses.length || softwareLicenses.some(code => code.status !== 'active'))) {
       throw new Error('Creem order has no active software codes');
     }
@@ -66,30 +71,12 @@ export async function fulfillOrder(orderId: string): Promise<FulfillmentResult> 
       softwareLicenses,
       accessToken: order.accessToken,
     });
-    await db
-      .update(orders)
-      .set({ deliveryStatus: 'emailed', deliveryClaimedAt: null })
-      .where(
-        and(
-          eq(orders.id, order.id),
-          eq(orders.deliveryStatus, 'processing'),
-          eq(orders.deliveryClaimedAt, claimedAt),
-        ),
-      );
-    return { status: 'emailed' };
-  } catch (error) {
-    if (order.paymentProvider === 'creem') console.error('Creem delivery failed', { orderId: order.id });
-    else console.error('Order fulfillment failed:', { orderId: order.id, error });
-    await db
-      .update(orders)
-      .set({ deliveryStatus: 'failed', deliveryClaimedAt: null })
-      .where(
-        and(
-          eq(orders.id, order.id),
-          eq(orders.deliveryStatus, 'processing'),
-          eq(orders.deliveryClaimedAt, claimedAt),
-        ),
-      );
+    const result = await db.update(orders).set({ deliveryStatus: 'emailed', deliveryClaimedAt: null }).where(claim);
+    return { status: result.rowCount ? 'emailed' : 'skipped' };
+  } catch {
+    const result = await db.update(orders).set({ deliveryStatus: 'failed', deliveryClaimedAt: null }).where(claim);
+    if (!result.rowCount) return { status: 'skipped' };
+    console.error('Order fulfillment failed', { orderId: order.id });
     return { status: 'failed' };
   }
 }

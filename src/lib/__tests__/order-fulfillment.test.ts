@@ -28,6 +28,9 @@ const state = vi.hoisted(() => ({
 
 vi.mock('../db', () => ({
   db: {
+    select: () => ({ from: () => ({ innerJoin: () => ({ where: () => ({
+      limit: async () => state.order.status === 'paid' ? [{ active: 'active' }] : [],
+    }) }) }) }),
     update: () => ({
       set: (values: Record<string, unknown>) => ({
         where: () => ({
@@ -59,7 +62,7 @@ vi.mock('../email', () => ({
 
 const createKey = vi.fn();
 vi.mock('../license', () => ({
-  createLicenseKey: (...args: unknown[]) => createKey(...args),
+  createClaimedOrderKey: (...args: unknown[]) => createKey(...args),
 }));
 
 describe('订单交付', () => {
@@ -81,6 +84,18 @@ describe('订单交付', () => {
     expect(results.map((result) => result.status).sort()).toEqual(['emailed', 'skipped']);
     expect(sendOrder).toHaveBeenCalledTimes(1);
     expect(state.order.deliveryStatus).toBe('emailed');
+  });
+
+  it('认领后退款，停止发信且不重写已取消的交付状态', async () => {
+    createKey.mockImplementationOnce(async () => {
+      state.order.status = 'refunded';
+      state.order.deliveryStatus = 'not_required';
+      return 'MC-test';
+    });
+    const { fulfillOrder } = await import('../order-fulfillment');
+    await expect(fulfillOrder(ORDER.id)).resolves.toEqual({ status: 'skipped' });
+    expect(sendOrder).not.toHaveBeenCalled();
+    expect(state.order.deliveryStatus).toBe('not_required');
   });
 
   it('邮件失败会释放认领并标记 failed，下一次可以重试成功', async () => {

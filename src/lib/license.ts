@@ -1,7 +1,7 @@
 import { randomInt, randomUUID } from 'crypto';
 import { and, eq } from 'drizzle-orm';
 import { db } from './db';
-import { licenseKeys } from './db/schema';
+import { licenseKeys, orders } from './db/schema';
 
 /**
  * 生成 License Key
@@ -21,22 +21,34 @@ export async function createLicenseKey(data: {
   productId: string;
   planName: string;
   email: string;
-}): Promise<string> {
+}, q: Pick<typeof db, 'select' | 'insert'> = db): Promise<string> {
   // 先查已有 key（幂等保护）
-  const existing = await db.select().from(licenseKeys).where(eq(licenseKeys.orderId, data.orderId)).limit(1);
+  const existing = await q.select().from(licenseKeys).where(eq(licenseKeys.orderId, data.orderId)).limit(1);
   if (existing.length > 0) return existing[0].key;
 
   for (let attempt = 0; attempt < 5; attempt++) {
-    const [created] = await db.insert(licenseKeys).values({
+    const [created] = await q.insert(licenseKeys).values({
       id: randomUUID(), ...data, key: generateKey(), status: 'active', createdAt: new Date().toISOString(),
     }).onConflictDoNothing().returning({ key: licenseKeys.key });
     if (created) return created.key;
     // 付款回调和账户补码可能同时创建同一父授权；唯一约束决定赢家，重读其码即可。
-    const [winner] = await db.select({ key: licenseKeys.key }).from(licenseKeys).where(eq(licenseKeys.orderId, data.orderId)).limit(1);
+    const [winner] = await q.select({ key: licenseKeys.key }).from(licenseKeys).where(eq(licenseKeys.orderId, data.orderId)).limit(1);
     if (winner) return winner.key;
     // 没有同订单记录说明只是随机码/主键碰撞，重新生成，不能覆盖既有授权。
   }
   throw new Error('License key generation failed: too many collisions');
+}
+
+// 退款可能在认领交付后、建码前到达。只为仍持有认领的已支付订单创建父码。
+export async function createClaimedOrderKey(orderId: string, claimedAt: string) {
+  return db.transaction(async tx => {
+    const [order] = await tx.select().from(orders).where(and(
+      eq(orders.id, orderId), eq(orders.status, 'paid'),
+      eq(orders.deliveryStatus, 'processing'), eq(orders.deliveryClaimedAt, claimedAt),
+    )).for('share');
+    if (!order) return null;
+    return createLicenseKey({ orderId, productId: order.productId, planName: order.planName, email: order.email }, tx);
+  });
 }
 
 /** 通过订单 ID 查询 License Key */
