@@ -106,7 +106,7 @@ function verifyPlatformSignature(rawBody: string, headers: Headers): boolean {
   const signature = headers.get('wechatpay-signature') || '';
   if (!timestamp || !nonce || !signature) return false;
   // 防重放：超过 5 分钟的签名直接拒绝
-  if (Math.abs(Date.now() / 1000 - Number(timestamp)) > 300) return false;
+  if (!/^\d+$/.test(timestamp) || Math.abs(Date.now() / 1000 - Number(timestamp)) > 300) return false;
   // 平台公钥模式：响应头 Wechatpay-Serial 携带公钥 ID，配置后必须与之一致
   const serial = headers.get('wechatpay-serial') || '';
   if (config.platformPublicKeyId && serial !== config.platformPublicKeyId) {
@@ -176,6 +176,16 @@ class WechatApiError extends Error {
   }
 }
 
+// 微信商户单号上限 32 位。站内 UUID 和旧单号不变，仅在渠道边界压缩并还原。
+function wechatOrderId(id: string) {
+  return /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(id)
+    ? id.replaceAll('-', '') : id;
+}
+
+function storeOrderId(id: string) {
+  return id.replace(/^([a-f0-9]{8})([a-f0-9]{4})(4[a-f0-9]{3})([89ab][a-f0-9]{3})([a-f0-9]{12})$/i, '$1-$2-$3-$4-$5');
+}
+
 export type WechatOrderResult = { codeUrl: string } | { h5Url: string };
 
 /**
@@ -203,7 +213,7 @@ export async function createWechatOrder(params: {
       appid: config.appid,
       mchid: config.mchid,
       description,
-      out_trade_no: orderId,
+      out_trade_no: wechatOrderId(orderId),
       notify_url: config.notifyUrl,
       amount: { total, currency: 'CNY' },
       scene_info: { payer_client_ip: clientIp },
@@ -217,7 +227,7 @@ export async function createWechatOrder(params: {
     appid: config.appid,
     mchid: config.mchid,
     description,
-    out_trade_no: orderId,
+    out_trade_no: wechatOrderId(orderId),
     notify_url: config.notifyUrl,
     amount: { total, currency: 'CNY' },
     scene_info: {
@@ -249,24 +259,20 @@ export function parseWechatNotify(
 ): WechatPaidResult | null {
   if (!verifyPlatformSignature(rawBody, headers)) return null;
 
-  let payload: {
-    resource?: { ciphertext: string; nonce: string; associated_data?: string };
-  };
   try {
-    payload = JSON.parse(rawBody) as typeof payload;
-  } catch {
-    return null;
-  }
-  if (!payload.resource?.ciphertext) return null;
-
-  const resource = decryptResource(payload.resource);
-  const amount = resource.amount as { total?: number } | undefined;
-  return {
-    outTradeNo: String(resource.out_trade_no ?? ''),
-    transactionId: String(resource.transaction_id ?? ''),
-    total: amount?.total ?? 0,
-    tradeState: String(resource.trade_state ?? ''),
-  };
+    const payload = JSON.parse(rawBody);
+    if (payload?.event_type !== 'TRANSACTION.SUCCESS' || !payload.resource?.ciphertext) return null;
+    const resource = decryptResource(payload.resource);
+    const { mchid, appid } = getWechatConfig();
+    const amount = resource.amount as { total?: unknown; currency?: unknown } | undefined;
+    if (!mchid || !appid || resource.mchid !== mchid || resource.appid !== appid || resource.trade_state !== 'SUCCESS'
+      || typeof resource.out_trade_no !== 'string' || !resource.out_trade_no.trim()
+      || typeof resource.transaction_id !== 'string' || !resource.transaction_id.trim()
+      || typeof amount?.total !== 'number' || !Number.isSafeInteger(amount.total) || amount.total <= 0
+      || amount.currency !== 'CNY') return null;
+    return { outTradeNo: storeOrderId(resource.out_trade_no), transactionId: resource.transaction_id,
+      total: amount.total, tradeState: resource.trade_state };
+  } catch { return null; }
 }
 
 /** 微信退款结果回调（REFUND.SUCCESS / REFUND.ABNORMAL / REFUND.CLOSED）解密后的退款信息。 */
@@ -315,7 +321,8 @@ export function parseWechatRefundNotify(
 }
 
 function readRefundResource(resource: Record<string, unknown>, statusField: 'status' | 'refund_status'): WechatRefundNotify | null {
-  const amount = resource.amount as { refund?: unknown; total?: unknown } | undefined;
+  const amount = resource.amount as { refund?: unknown; total?: unknown; currency?: unknown } | undefined;
+  if (amount?.currency != null && amount.currency !== 'CNY') return null;
   const refundAmount = amount?.refund;
   const totalAmount = amount?.total;
   const fields = ['out_trade_no', 'out_refund_no', 'transaction_id', 'refund_id'] as const;
@@ -323,7 +330,7 @@ function readRefundResource(resource: Record<string, unknown>, statusField: 'sta
     || typeof refundAmount !== 'number' || !Number.isSafeInteger(refundAmount) || refundAmount <= 0
     || typeof totalAmount !== 'number' || !Number.isSafeInteger(totalAmount) || refundAmount > totalAmount
     || !['SUCCESS', 'PROCESSING', 'CLOSED', 'ABNORMAL'].includes(String(resource[statusField]))) return null;
-  return { outTradeNo: resource.out_trade_no as string, outRefundNo: resource.out_refund_no as string,
+  return { outTradeNo: storeOrderId(resource.out_trade_no as string), outRefundNo: resource.out_refund_no as string,
     transactionId: resource.transaction_id as string, refundId: resource.refund_id as string,
     refundStatus: resource[statusField] as string, refundAmount, totalAmount };
 }

@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { formatAdminTimestamp } from '@/lib/admin-date';
 import { PASS_GIFT_PAYMENT_METHOD } from '@/data/pass';
-import { formatOrderAmount } from '@/lib/order-amount';
+import { formatOrderAmount, isDomesticPaymentOrder } from '@/lib/order-amount';
 
 interface CommerceOrder {
   id: string;
@@ -15,9 +15,11 @@ interface CommerceOrder {
   currency?: string | null;
   amountMinor?: number | null;
   paymentMethod: string;
+  paymentProvider?: string | null;
   status: string;
   deliveryStatus: string;
   alipayTradeNo: string | null;
+  externalOrderId?: string | null;
   paidAt: string | null;
   createdAt: string;
   refundStatus?: string | null;
@@ -27,6 +29,7 @@ interface CommerceOrder {
 interface CommerceLicense {
   id: string;
   orderId: string;
+  orderStatus?: string | null;
   productId: string;
   planName: string;
   email: string;
@@ -58,6 +61,7 @@ export default function CommerceManager({
   };
   const deliveryLabels: Record<string, string> = {
     emailed: t('delivery_emailed'),
+    not_required: t('delivery_not_required'),
     processing: t('delivery_processing'),
     pending: t('delivery_pending'),
     failed: t('delivery_failed'),
@@ -114,19 +118,19 @@ export default function CommerceManager({
     }
   };
 
-  const refundOrder = async (orderId: string) => {
-    const current = orders.find(order => order.id === orderId);
-    if (!unresolvedRefund(current?.refundStatus) && !window.confirm(t('refundConfirm'))) return;
+  const refundOrder = async (order: CommerceOrder, checkOnly = false) => {
+    const orderId = order.id;
+    if (!checkOnly && !window.confirm(`${t('refundConfirm')}\n${order.productId} · ${formatOrderAmount(order)}\n${orderId}`)) return;
     setBusy(`refund:${orderId}`);
     setError('');
     setNotice('');
     try {
-      const result = await patch({ action: 'refund-order', orderId });
+      const result = await patch({ action: checkOnly ? 'check-refund' : 'refund-order', orderId });
       setOrders((current) => current.map((order) => (
         order.id === orderId ? { ...order, status: result.status === 'refunded' ? 'refunded' : order.status,
           refundStatus: result.status === 'refunded' ? 'SUCCESS' : 'PROCESSING' } : order
       )));
-      if (result.status === 'refunded') setLicenses(current => current.map(license => license.orderId === orderId ? { ...license, status: 'revoked' } : license));
+      if (result.status === 'refunded') setLicenses(current => current.map(license => license.orderId === orderId ? { ...license, status: 'revoked', orderStatus: 'refunded' } : license));
       else setNotice(t('refundProcessingNotice'));
       const refreshed = await fetch('/api/admin/commerce', { cache: 'no-store', signal: AbortSignal.timeout(15_000) });
       if (!refreshed.ok) throw new Error(t('operationFailed'));
@@ -157,7 +161,7 @@ export default function CommerceManager({
               const isGift = order.paymentMethod === PASS_GIFT_PAYMENT_METHOD;
               const canRetry = order.status === 'paid' && ['pending', 'failed'].includes(order.deliveryStatus);
               const refundPending = unresolvedRefund(order.refundStatus);
-              const canRefund = !isGift && (order.status === 'paid' || refundPending);
+              const canRefund = isDomesticPaymentOrder(order) && (order.status === 'paid' || refundPending);
               return (
                 <article key={order.id} className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-5">
                   <div className="flex flex-wrap items-start justify-between gap-3">
@@ -176,25 +180,45 @@ export default function CommerceManager({
                     <span>{formatAdminTimestamp(order.createdAt, locale)}</span>
                     {order.refundStatus && <span className="text-amber-200">{t('refundState')}: {refundLabels[order.refundStatus] ?? order.refundStatus}</span>}
                     {order.outRefundNo && <span className="break-all font-mono">{order.outRefundNo}</span>}
+                    {order.paymentMethod === 'creem' && (
+                      <div className="basis-full break-all text-white/70">
+                        <span className="select-all font-mono">Creem · {order.externalOrderId}</span>
+                        {order.status === 'paid' && <p className="mt-1">{t(refundPending ? 'creemReviewHint' : 'creemRefundHint')}</p>}
+                      </div>
+                    )}
                     {canRetry && (
                       <button
                         type="button"
                         disabled={busy === `order:${order.id}`}
                         onClick={() => retryDelivery(order.id)}
-                        className="ml-auto rounded-lg bg-violet-600 px-3 py-1.5 font-medium text-white transition-colors hover:bg-violet-500 disabled:opacity-50"
+                        className="ml-auto min-h-11 rounded-lg bg-violet-600 px-3 py-1.5 font-medium text-white transition-colors hover:bg-violet-500 disabled:opacity-50"
                       >
                         {busy === `order:${order.id}` ? t('retrying') : t('retryDelivery')}
                       </button>
                     )}
                     {canRefund && (
-                      <button
-                        type="button"
-                        disabled={busy === `refund:${order.id}`}
-                        onClick={() => refundOrder(order.id)}
-                        className="ml-auto rounded-lg border border-red-500/30 px-3 py-1.5 font-medium text-red-300 transition-colors hover:bg-red-500/10 disabled:opacity-50"
-                      >
-                        {busy === `refund:${order.id}` ? t('refunding') : refundPending ? t('checkRefund') : t('refundOrder')}
-                      </button>
+                      <div className="ml-auto flex flex-wrap justify-end gap-3">
+                        <button
+                          type="button"
+                          disabled={busy === `refund:${order.id}`}
+                          onClick={() => refundOrder(order, refundPending)}
+                          className={`min-h-11 rounded-lg border px-3 py-1.5 font-medium transition-colors disabled:opacity-50 ${
+                            refundPending ? 'border-white/15 text-white/80 hover:bg-white/10' : 'border-red-500/30 text-red-300 hover:bg-red-500/10'
+                          }`}
+                        >
+                          {busy === `refund:${order.id}` ? t('updating') : refundPending ? t('checkRefund') : t('refundOrder')}
+                        </button>
+                        {['UNKNOWN', 'REQUESTING'].includes(order.refundStatus ?? '') && (
+                          <button
+                            type="button"
+                            disabled={busy === `refund:${order.id}`}
+                            onClick={() => refundOrder(order)}
+                            className="min-h-11 rounded-lg border border-red-500/30 px-3 py-1.5 font-medium text-red-300 disabled:opacity-50"
+                          >
+                            {t('retryRefund')}
+                          </button>
+                        )}
+                      </div>
                     )}
                   </div>
                 </article>
@@ -225,16 +249,20 @@ export default function CommerceManager({
                     </span>
                   </div>
                   <div className="mt-4 flex justify-end">
-                    <button
-                      type="button"
-                      disabled={busy === `license:${license.id}`}
-                      onClick={() => changeLicenseStatus(license.id, nextStatus)}
-                      className="rounded-lg border border-white/15 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-white/[0.06] disabled:opacity-50"
-                    >
-                      {busy === `license:${license.id}`
-                        ? t('updating')
-                        : nextStatus === 'active' ? t('activate') : t('revoke')}
-                    </button>
+                    {license.orderStatus === 'refunded' && nextStatus === 'active' ? (
+                      <span className="text-xs text-white/60">{t('refundLicenseLocked')}</span>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled={busy === `license:${license.id}`}
+                        onClick={() => changeLicenseStatus(license.id, nextStatus)}
+                        className="min-h-11 rounded-lg border border-white/15 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-white/[0.06] disabled:opacity-50"
+                      >
+                        {busy === `license:${license.id}`
+                          ? t('updating')
+                          : nextStatus === 'active' ? t('activate') : t('revoke')}
+                      </button>
+                    )}
                   </div>
                 </article>
               );

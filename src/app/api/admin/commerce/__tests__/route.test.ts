@@ -85,7 +85,15 @@ describe('商业运维接口', () => {
     const response = await PATCH(request({ action: 'refund-order', orderId }));
 
     expect(response.status).toBe(200);
-    expect(refund).toHaveBeenCalledWith(orderId);
+    expect(refund).toHaveBeenCalledWith(orderId, 'request');
+  });
+
+  it('只核对退款走明确的查单分支', async () => {
+    const { PATCH } = await import('../route');
+    const orderId = 'b3f1c2d4-0000-4000-8000-000000000002';
+    const response = await PATCH(request({ action: 'check-refund', orderId }));
+    expect(response.status).toBe(200);
+    expect(refund).toHaveBeenCalledWith(orderId, 'check');
   });
 
   it('微信退款仅受理时返回processing，不伪装成已退款', async () => {

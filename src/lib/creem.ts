@@ -65,12 +65,16 @@ type Checkout = {
   currency: string;
   amountMinor: number;
   paidAmountMinor: number;
+  transactionId?: string;
   orderedAt?: string;
   discountId?: string;
   discountMinor?: number;
 };
 
-type Reversal = {
+export type CreemReversal = {
+  reversalId?: string;
+  transactionId?: string;
+  fxVerified: boolean;
   kind: 'refund.created' | 'dispute.created';
   externalOrderId: string;
   productId?: string;
@@ -82,13 +86,16 @@ type Reversal = {
   confirmedFull: boolean;
 };
 
-export type CreemEvent = Checkout | Reversal | { kind: 'ignored'; eventType: string };
+export type CreemEvent = Checkout | CreemReversal | { kind: 'ignored'; eventType: string };
 
 function parseCheckout(checkout: JsonRecord, order: JsonRecord): Checkout | null {
   const product = record(checkout.product);
   const customer = record(checkout.customer);
   const externalOrderId = reference(checkout.order, checkout.order_id);
   const creemProductId = reference(checkout.product, checkout.product_id, order.product, order.product_id);
+  const transactionRefs = [order.transaction, order.transaction_id, checkout.transaction, checkout.transaction_id];
+  const transactionId = reference(...transactionRefs);
+  if (transactionRefs.some(value => value != null) && !transactionId) return null;
   const email = str(customer.email ?? checkout.customer_email ?? order.customer_email)?.toLowerCase();
   const code = currency(order.currency);
   if (!externalOrderId || !creemProductId || !email || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !code) return null;
@@ -118,15 +125,19 @@ function parseCheckout(checkout: JsonRecord, order: JsonRecord): Checkout | null
   const orderedAt = timestamp && Number.isFinite(Date.parse(timestamp)) ? new Date(timestamp).toISOString() : undefined;
   return {
     kind: 'checkout.completed', externalOrderId, creemProductId, email, currency: code, amountMinor: amount, paidAmountMinor: paid,
+    ...(transactionId ? { transactionId } : {}),
     ...(discount ? { discountId, discountMinor: discount } : {}),
     ...(orderedAt ? { orderedAt } : {}),
   };
 }
 
-function parseReversal(kind: Reversal['kind'], object: JsonRecord, order: JsonRecord, transaction: JsonRecord): Reversal | null {
+function parseReversal(kind: CreemReversal['kind'], object: JsonRecord, order: JsonRecord, transaction: JsonRecord): CreemReversal | null {
   const externalOrderId = reference(object.order, object.order_id, transaction.order, transaction.order_id);
   if (!externalOrderId) return null;
-  if (order.transaction != null && transaction.id != null && !reference(order.transaction, transaction.id)) return null;
+  const transactionRefs = [order.transaction, order.transaction_id, transaction.id, object.transaction_id];
+  const transactionId = reference(...transactionRefs);
+  if (transactionRefs.some(value => value != null) && !transactionId) return null;
+  const reversalId = reference(object.id);
   const refund = kind === 'refund.created';
   const refundAmountMinor = money(refund ? object.refund_amount : object.amount);
   const refundCurrency = currency(refund ? object.refund_currency : object.currency);
@@ -139,6 +150,8 @@ function parseReversal(kind: Reversal['kind'], object: JsonRecord, order: JsonRe
   const succeeded = refund
     ? object.status === 'succeeded' && (transaction.status == null || transaction.status === 'refunded')
     : transaction.status === 'chargeback';
+  const fxVerified = !!refundCurrency && !!paidAmountMinor && currency(order.fx_currency) === refundCurrency
+    && money(order.fx_amount_paid) === paidAmountMinor;
   const confirmedFull = succeeded && !!refundCurrency && refundCurrency === currency(transaction.currency)
     && !!paidAmountMinor && refundAmountMinor === paidAmountMinor
     && (transaction.refunded_amount == null || money(transaction.refunded_amount) === paidAmountMinor)
@@ -148,7 +161,7 @@ function parseReversal(kind: Reversal['kind'], object: JsonRecord, order: JsonRe
     && (order.fx_amount_paid == null || money(order.fx_amount_paid) === paidAmountMinor)
     && (productId != null || productRefs.every(value => value == null));
 
-  return { kind, externalOrderId, productId, refundAmountMinor, refundCurrency, paidAmountMinor, orderCurrency, orderPaidMinor, confirmedFull };
+  return { kind, externalOrderId, reversalId, transactionId, fxVerified, productId, refundAmountMinor, refundCurrency, paidAmountMinor, orderCurrency, orderPaidMinor, confirmedFull };
 }
 
 /** 与 https://docs.creem.io/code/webhooks 对照。禁止用标价代替实付，或用订单币种推测退款币种。 */
@@ -159,7 +172,7 @@ export function parseCreemEvent(payload: unknown): CreemEvent | null {
   const object = record(root.object ?? root.data ?? root);
   const order = record(object.order);
   const transaction = record(object.transaction);
-  if ([root, object, order, transaction, record(object.product)].some(item =>
+  if ([root, object, order, transaction, record(object.product), record(order.transaction), record(object.checkout)].some(item =>
     item.mode != null && item.mode !== 'prod' && item.mode !== 'live' && item.mode !== 'production')) return null;
 
   if (eventType === 'checkout.completed') return parseCheckout(object, order);
@@ -167,12 +180,13 @@ export function parseCreemEvent(payload: unknown): CreemEvent | null {
   return { kind: 'ignored', eventType };
 }
 
-export function isFullCreemReversal(event: Reversal, order: { productId: string; currency: string | null; amountMinor: number | null }) {
+export function isFullCreemReversal(event: CreemReversal, order: { productId: string; alipayTradeNo?: string | null; currency: string | null; amountMinor: number | null }) {
   if (!event.confirmedFull || !order.amountMinor || order.currency !== 'USD') return false;
+  if (order.alipayTradeNo && event.transactionId !== order.alipayTradeNo) return false;
   if (event.productId && findCreemProduct(event.productId)?.productId !== order.productId) return false;
   if (event.orderCurrency && event.orderCurrency !== order.currency) return false;
   if (event.orderPaidMinor != null && event.orderPaidMinor !== order.amountMinor) return false;
   return event.refundCurrency === order.currency
     ? event.paidAmountMinor === order.amountMinor
-    : event.orderCurrency === order.currency && event.orderPaidMinor === order.amountMinor;
+    : event.fxVerified && event.orderCurrency === order.currency && event.orderPaidMinor === order.amountMinor;
 }

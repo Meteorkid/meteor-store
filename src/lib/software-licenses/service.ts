@@ -7,7 +7,7 @@ import { MAC_DESKTOP_BUNDLE_PRODUCT_IDS, MAC_DESKTOP_BUNDLE_ID, findMacDesktopBu
 import { activeGiftRecipientConstraint } from '@/lib/order-ownership';
 import { isSoftwareLicensingEnabled } from './config';
 import { getSoftwareSigningKey, OFFLINE_LEASE_SECONDS, signSoftwareLease, TRIAL_SECONDS } from './lease';
-import { calculateSoftwareCoverage, requireActiveCoverage, softwareProductName } from './policy';
+import { calculateSoftwareCoverage, requireActiveCoverage, softwareProductName, type SoftwareGrant } from './policy';
 import { PAID_SOFTWARE_PRODUCT_IDS, SOFTWARE_PRODUCT_IDS, SoftwareLicenseError, type SoftwareLicenseCodeView, type SoftwareLicenseDeviceView, type SoftwareLicenseKind, type SoftwareLeaseResponse, type SoftwareProductId } from './types';
 
 type QueryDb = Pick<typeof db, 'select' | 'insert' | 'update' | 'delete' | 'execute'>;
@@ -40,6 +40,11 @@ function orderKind(order: typeof orders.$inferSelect): SoftwareLicenseKind | und
     ? order.billingPeriod as SoftwareLicenseKind : 'lifetime';
 }
 
+function orderGrantedAt(order: typeof orders.$inferSelect) {
+  const at = order.paidAt ?? (order.deliveryStatus === 'not_required' ? order.createdAt : null);
+  return at && Number.isFinite(Date.parse(at)) ? at : null;
+}
+
 async function rowsForOwner(q: QueryDb, email: string, productId?: SoftwareProductId) {
   return q.select({
     code: softwareLicenseCodes,
@@ -66,10 +71,30 @@ function sourceIsActive(row: CodeRow): boolean {
   );
 }
 
-function coverageForRows(rows: CodeRow[], productId: SoftwareProductId) {
-  return calculateSoftwareCoverage(rows.filter((row) => row.code.productId === productId && sourceIsActive(row)).map(({ code }) => ({
+function coverageForRows(rows: CodeRow[], productId: SoftwareProductId, pending: SoftwareGrant[] = []) {
+  const issued = rows.filter(row => row.code.productId === productId && sourceIsActive(row)).map(({ code }) => ({
     id: code.sourceLicenseId, kind: code.kind as SoftwareLicenseKind, grantedAt: code.grantedAt,
-  })));
+  }));
+  return calculateSoftwareCoverage([...pending, ...issued]);
+}
+
+// 购买和后台赠送可能等到下次访问才发码。退款只核对剩余权益，不在撤权事务里补码。
+async function remainingOrderGrants(tx: QueryDb, email: string, productId: SoftwareProductId) {
+  // 两次查询之间也可能完成补码。按父授权 ID 去重，兼容此时刚从未发码变为已发码的订单。
+  const remaining = await tx.select({ order: orders, sourceId: licenseKeys.id }).from(orders)
+    .leftJoin(licenseKeys, eq(licenseKeys.orderId, orders.id))
+    .where(and(sql`lower(${orders.email}) = ${email}`, eq(orders.status, 'paid'), activeGiftRecipientConstraint(),
+      inArray(orders.productId, [productId, PASS_PRODUCT_ID, MAC_DESKTOP_BUNDLE_ID]),
+      or(isNull(licenseKeys.id), eq(licenseKeys.status, 'active'))));
+  const grants: SoftwareGrant[] = [];
+  for (const { order, sourceId } of remaining) {
+    const kind = orderKind(order);
+    const grantedAt = orderGrantedAt(order);
+    if (kind && grantedAt && coveredProducts(order.productId).includes(productId)) {
+      grants.push({ id: sourceId ?? 'order:' + order.id, kind, grantedAt });
+    }
+  }
+  return grants;
 }
 
 /** 设备按账号和产品共享。只撤销本单覆盖且退款后不再有其他有效授权的设备。 */
@@ -77,7 +102,8 @@ export async function revokeUncoveredOrderDevices(tx: QueryDb, order: Pick<typeo
   const email = canonicalEmail(order.email);
   for (const productId of coveredProducts(order.productId).sort()) {
     await lock(tx, `software-owner:${email}:${productId}`);
-    const coverage = coverageForRows(await rowsForOwner(tx, email, productId), productId);
+    const rows = await rowsForOwner(tx, email, productId);
+    const coverage = coverageForRows(rows, productId, await remainingOrderGrants(tx, email, productId));
     if (coverage && (!coverage.expiresAt || Date.parse(coverage.expiresAt) > Date.now())) continue;
     await tx.update(softwareLicenseDevices)
       .set({ status: 'revoked', revokedAt: nowISO() })
@@ -119,12 +145,12 @@ async function issueOrderCodes(orderId: string): Promise<{ owner: string; source
   let sourceId: string | null = null;
   await db.transaction(async (tx) => {
     await lock(tx, `software-order:${orderId}`);
-    const [order] = await tx.select().from(orders).where(and(eq(orders.id, orderId), activeGiftRecipientConstraint())).limit(1);
+    const [order] = await tx.select().from(orders).where(and(eq(orders.id, orderId), activeGiftRecipientConstraint())).limit(1).for('share');
     if (!order || order.status !== 'paid' || coveredProducts(order.productId).length === 0) return;
     // 旧单品一直按买断承接，不能把历史 billing_period=monthly 误解为限期。
     const kind = orderKind(order);
     if (!kind) throw new SoftwareLicenseError('invalid_source', '订单套餐无法识别，请联系支持', 409);
-    const grantedAt = order.paidAt ?? (order.deliveryStatus === 'not_required' ? order.createdAt : null);
+    const grantedAt = orderGrantedAt(order);
     if (!grantedAt) throw new SoftwareLicenseError('invalid_source', '订单付款时间缺失，请联系支持', 409);
     let [parent] = await tx.select().from(licenseKeys).where(eq(licenseKeys.orderId, orderId)).limit(1);
     if (!parent) {
@@ -316,6 +342,8 @@ export async function refreshSoftwareLicense(input: TokenInput): Promise<Softwar
   if (previous.email !== null) await hydrateOwnerSources(previous.email);
   return db.transaction(async (tx) => {
     await lock(tx, `software-device:${input.productId}:${input.deviceId}`);
+    // 与激活同序，等退款释放账号锁后再核验设备，避免拿旧状态续签。
+    if (previous.email !== null) await lock(tx, `software-owner:${previous.email}:${input.productId}`);
     const device = await authenticateDevice(tx, input);
     const now = new Date();
     let lease: string;

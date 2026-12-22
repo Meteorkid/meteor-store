@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import type { NextRequest } from 'next/server';
 
+vi.mock('@/lib/payment-refunds', () => ({ handleAlipayRefundNotice: vi.fn().mockResolvedValue(null) }));
 const mockVerify = vi.fn();
 vi.mock('@/lib/alipay', () => ({
   verifyAlipayNotify: (...args: unknown[]) => mockVerify(...args),
@@ -54,6 +55,7 @@ const PENDING_ORDER = {
   planName: 'Starter',
   email: 'buyer@example.com',
   amountCny: 199,
+  paymentMethod: 'alipay',
   status: 'pending',
   deliveryStatus: 'pending',
   accessToken: 'tok',
@@ -143,7 +145,7 @@ describe('支付宝异步通知', () => {
     });
 
     it('已支付订单收到金额不符的通知 → 仍回 success 止住重试，但要告警', async () => {
-      orderRow = { ...PENDING_ORDER, status: 'paid', deliveryStatus: 'emailed' };
+      orderRow = { ...PENDING_ORDER, status: 'paid', alipayTradeNo: 'ALIPAY-TRADE-1', deliveryStatus: 'emailed' };
       const res = await POST(notify({ total_amount: '0.01' }));
 
       expect(res.status).toBe(200);
@@ -152,6 +154,26 @@ describe('支付宝异步通知', () => {
         expect.objectContaining({ received: '0.01' }),
       );
     });
+  });
+
+  it.each<Record<string, string>>([{ total_amount: '0.01' }, { trade_no: 'OTHER' }, { trade_no: '' }, { trade_status: 'TRADE_CLOSED' },
+    { refund_fee: '199.00' }])('已支付订单收到不一致或退款通知不能补发 %j', async patch => {
+    orderRow = { ...PENDING_ORDER, status: 'paid', alipayTradeNo: 'ALIPAY-TRADE-1', deliveryStatus: 'failed' };
+    await POST(notify(patch));
+    expect(mockFulfill).not.toHaveBeenCalled();
+    expect(updates).toHaveLength(0);
+  });
+
+  it.each(['wechat', 'creem', 'free'])('拒绝把 %s 订单当成支付宝付款', async paymentMethod => {
+    orderRow = { ...PENDING_ORDER, paymentMethod };
+    expect((await POST(notify())).status).toBe(400);
+    expect(updates).toHaveLength(0);
+    expect(mockFulfill).not.toHaveBeenCalled();
+  });
+
+  it('支付宝成功通知必须含渠道交易号', async () => {
+    expect((await POST(notify({ trade_no: '' }))).status).toBe(400);
+    expect(updates).toHaveLength(0);
   });
 
   describe('支付成功', () => {
@@ -197,7 +219,7 @@ describe('支付宝异步通知', () => {
     });
 
     it('订单已支付且已发货 → 直接 success，不重复发信', async () => {
-      orderRow = { ...PENDING_ORDER, status: 'paid', deliveryStatus: 'emailed' };
+      orderRow = { ...PENDING_ORDER, status: 'paid', alipayTradeNo: 'ALIPAY-TRADE-1', deliveryStatus: 'emailed' };
       const res = await POST(notify());
 
       expect(res.status).toBe(200);
@@ -206,7 +228,7 @@ describe('支付宝异步通知', () => {
     });
 
     it('订单已支付但发货失败过 → 交给统一服务安全补发', async () => {
-      orderRow = { ...PENDING_ORDER, status: 'paid', deliveryStatus: 'failed' };
+      orderRow = { ...PENDING_ORDER, status: 'paid', alipayTradeNo: 'ALIPAY-TRADE-1', deliveryStatus: 'failed' };
 
       const res = await POST(notify());
 
@@ -215,7 +237,7 @@ describe('支付宝异步通知', () => {
     });
 
     it('订单处于处理中时仍调用统一服务，由服务判断是否超时接管', async () => {
-      orderRow = { ...PENDING_ORDER, status: 'paid', deliveryStatus: 'processing' };
+      orderRow = { ...PENDING_ORDER, status: 'paid', alipayTradeNo: 'ALIPAY-TRADE-1', deliveryStatus: 'processing' };
 
       await POST(notify());
 

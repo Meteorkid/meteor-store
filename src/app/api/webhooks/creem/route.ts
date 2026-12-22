@@ -1,10 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { and, eq } from 'drizzle-orm';
-import { db } from '@/lib/db';
-import { licenseKeys, orders } from '@/lib/db/schema';
-import { findCreemProduct, isFullCreemReversal, parseCreemEvent, verifyCreemSignature, type CreemEvent } from '@/lib/creem';
+import type { orders } from '@/lib/db/schema';
+import { findCreemOrder, recordCreemReversal, saveCreemOrder } from '@/lib/creem-reversals';
+import { findCreemProduct, parseCreemEvent, verifyCreemSignature, type CreemEvent } from '@/lib/creem';
 import { matchesCreemPrice } from '@/lib/pricing/checkout';
-import { revokeUncoveredOrderDevices } from '@/lib/software-licenses/service';
 import { sendAdminAlert } from '@/lib/email';
 import { fulfillOrder } from '@/lib/order-fulfillment';
 
@@ -54,12 +52,6 @@ export async function POST(request: NextRequest) {
   }
 }
 
-function findCreemOrder(externalOrderId: string) {
-  return db.select().from(orders).where(and(
-    eq(orders.externalOrderId, externalOrderId), eq(orders.paymentProvider, 'creem'),
-  )).limit(1);
-}
-
 async function processPayment(event: Exclude<CreemEvent, { kind: 'ignored' }>) {
   if (event.kind === 'checkout.completed') {
     const mapping = findCreemProduct(event.creemProductId);
@@ -89,7 +81,7 @@ async function processPayment(event: Exclude<CreemEvent, { kind: 'ignored' }>) {
 
     const now = new Date().toISOString();
     // 唯一约束兜底并发投递。重试仍须核对原单并恢复失败的邮件交付。
-    const inserted = await db.insert(orders).values({
+    const saved = await saveCreemOrder({
       id: crypto.randomUUID(),
       productId: mapping.productId,
       planName: mapping.planName,
@@ -98,6 +90,7 @@ async function processPayment(event: Exclude<CreemEvent, { kind: 'ignored' }>) {
       amountCny: null,
       paymentMethod: 'creem',
       paymentProvider: 'creem',
+      alipayTradeNo: event.transactionId ?? null,
       externalOrderId: event.externalOrderId,
       currency: mapping.currency,
       amountMinor: event.paidAmountMinor,
@@ -107,57 +100,30 @@ async function processPayment(event: Exclude<CreemEvent, { kind: 'ignored' }>) {
       deliveryStatus: 'pending',
       accessToken: crypto.randomUUID(),
       createdAt: now,
-    }).onConflictDoNothing({ target: orders.externalOrderId }).returning({ id: orders.id });
-
-    if (inserted[0]) return deliver(inserted[0].id, event.externalOrderId);
-    const [saved] = await findCreemOrder(event.externalOrderId);
+    });
     if (!saved) return NextResponse.json({ error: 'order unavailable' }, { status: 503 });
     return resumeDelivery(saved, mapping.productId, event);
   }
 
-  // refund.created / dispute.created
-  const [order] = await findCreemOrder(event.externalOrderId);
-  if (!order) {
-    console.error('Creem webhook: refund/dispute for unknown order', event.externalOrderId);
-    void sendAdminAlert('Creem 退款/拒付找不到订单', { externalOrderId: event.externalOrderId, kind: event.kind });
-    // 退款通知可能先于付款通知送达，留给平台重试和告警核对。
-    return NextResponse.json({ error: 'unknown order' }, { status: 503 });
-  }
-  if (order.status === 'refunded') {
-    return NextResponse.json({ received: true, alreadyRefunded: true });
-  }
-
-  if (order.status !== 'paid' || !isFullCreemReversal(event, order)) {
-    console.warn('Creem webhook: partial/unknown refund, manual review', {
-      externalOrderId: event.externalOrderId,
-      refundAmountMinor: event.refundAmountMinor,
-      paidAmountMinor: event.paidAmountMinor,
-    });
-    void sendAdminAlert('Creem 退款或争议待人工核对（未自动停用）', {
+  const result = await recordCreemReversal(event);
+  if (result.notify) {
+    void sendAdminAlert(result.queued ? 'Creem 退款或争议已记录，等待匹配订单' : 'Creem 退款或争议待人工核对（未自动停用）', {
       kind: event.kind,
-      refundCurrency: event.refundCurrency ?? 'unknown',
       externalOrderId: event.externalOrderId,
-      orderId: order.id,
+      orderId: result.orderId ?? 'pending',
+      refundCurrency: event.refundCurrency ?? 'unknown',
       refundAmountMinor: String(event.refundAmountMinor ?? 'unknown'),
       paidAmountMinor: String(event.paidAmountMinor ?? 'unknown'),
     });
-    return NextResponse.json({ received: true, manualReview: true });
   }
-
-  await db.transaction(async (tx) => {
-    const [changed] = await tx.update(orders).set({ status: 'refunded' })
-      .where(and(eq(orders.id, order.id), eq(orders.status, 'paid'), eq(orders.paymentProvider, 'creem')))
-      .returning({ id: orders.id });
-    if (!changed) return;
-    await tx.update(licenseKeys).set({ status: 'revoked' })
-      .where(eq(licenseKeys.orderId, order.id));
-    await revokeUncoveredOrderDevices(tx, order);
-  });
-  return NextResponse.json({ received: true, refunded: true });
+  if (result.queued) return NextResponse.json({ received: true, queued: true });
+  if (result.manualReview) return NextResponse.json({ received: true, manualReview: true });
+  return NextResponse.json({ received: true, ...result });
 }
 
 function resumeDelivery(saved: typeof orders.$inferSelect, productId: string, event: Extract<CreemEvent, { kind: 'checkout.completed' }>) {
-  if (saved.productId !== productId || saved.currency !== event.currency ||
+  if ((saved.alipayTradeNo && saved.alipayTradeNo !== event.transactionId) ||
+      saved.productId !== productId || saved.currency !== event.currency ||
       saved.amountMinor !== event.paidAmountMinor || saved.email !== event.email) {
     void sendAdminAlert('Creem 重放与原订单不一致', { orderId: saved.id });
     return NextResponse.json({ error: 'order conflict' }, { status: 409 });

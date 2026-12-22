@@ -1,10 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { eq, and } from 'drizzle-orm';
 import { parseWechatNotify, parseWechatRefundNotify } from '@/lib/wechat';
-import { db } from '@/lib/db';
-import { orders } from '@/lib/db/schema';
 import { sendAdminAlert } from '@/lib/email';
-import { fulfillOrder } from '@/lib/order-fulfillment';
+import { confirmDomesticPayment } from '@/lib/domestic-payment';
 import { applyWechatRefundSnapshot } from '@/lib/payment-refunds';
 
 /** 微信退款结果回调事件：成功 / 异常（渠道侧需人工介入）/ 已关闭（退款失败终态）。 */
@@ -53,70 +50,10 @@ export async function POST(request: NextRequest) {
       return new NextResponse('SUCCESS', { status: 200 });
     }
 
-    // 3. 查询订单
-    const [order] = await db.select().from(orders).where(eq(orders.id, outTradeNo)).limit(1);
-    if (!order) {
-      console.error('Wechat notify: order not found', outTradeNo);
-      return new NextResponse('FAIL', { status: 500 });
-    }
-
-    // 4. 已支付订单：幂等处理，但仍校验金额（纵深防御）
-    if (order.status === 'paid') {
-      const expectedAmount = Math.round((order.amountCny ?? 0) * 100);
-      if (total !== expectedAmount) {
-        console.error('Wechat notify: amount mismatch on paid order', {
-          orderId: outTradeNo,
-          expected: expectedAmount,
-          received: total,
-        });
-        void sendAdminAlert('微信通知金额不一致（已支付订单）', {
-          orderId: outTradeNo,
-          expected: String(expectedAmount),
-          received: String(total),
-        });
-      }
-      if (order.deliveryStatus !== 'emailed') {
-        await fulfillOrder(order.id);
-      }
-      return new NextResponse('SUCCESS', { status: 200 });
-    }
-
-    // 5. 校验金额
-    const expectedAmount = Math.round((order.amountCny ?? 0) * 100);
-    if (total !== expectedAmount) {
-      console.error('Wechat notify: amount mismatch', { expected: expectedAmount, received: total });
-      void sendAdminAlert('微信通知金额不一致', {
-        orderId: outTradeNo,
-        expected: String(expectedAmount),
-        received: String(total),
-      });
-      return new NextResponse('FAIL', { status: 500 });
-    }
-
-    // 6. 原子更新：仅当 status 仍为 pending 时才更新，防止 TOCTOU 竞态。
-    //    alipayTradeNo 列复用为通用外部交易号，同时承接支付宝 trade_no 与微信 transaction_id。
-    const updateResult = await db.update(orders)
-      .set({
-        status: 'paid',
-        alipayTradeNo: transactionId || null,
-        paidAt: new Date().toISOString(),
-      })
-      .where(and(
-        eq(orders.id, outTradeNo),
-        eq(orders.status, 'pending'),
-      ));
-
-    const rowCount = (updateResult as { rowCount: number }).rowCount ?? 0;
-    if (rowCount > 0) {
-      console.log(`Payment success (wechat): ${outTradeNo}, amount: ${total}`);
-      await fulfillOrder(order.id);
-    } else {
-      console.log('Wechat notify: order already processed (concurrent)', outTradeNo);
-    }
-
-    return new NextResponse('SUCCESS', { status: 200 });
-  } catch (error) {
-    console.error('Wechat notify error:', error);
+    const accepted = await confirmDomesticPayment({ method: 'wechat', orderId: outTradeNo, transactionId, total });
+    return accepted ? new NextResponse('SUCCESS') : new NextResponse('FAIL', { status: 500 });
+  } catch {
+    console.error('Wechat notify failed');
     return new NextResponse('FAIL', { status: 500 });
   }
 }

@@ -10,6 +10,7 @@ import * as service from '../service';
 import { redeemInviteCode, revokeInviteCode } from '@/lib/invite';
 import { getUserEntitlements, getUserEntitlementSummary } from '@/lib/entitlements';
 import { grantAdminPass } from '@/lib/admin-pass-gifts';
+import { listCommerceOperations, setLicenseStatus } from '@/lib/admin-commerce';
 import { fulfillOrder } from '@/lib/order-fulfillment';
 import { CREEM_PRODUCTS } from '@/lib/creem';
 import { POST as handleCreem } from '@/app/api/webhooks/creem/route';
@@ -54,9 +55,11 @@ describe.skipIf(process.env.SOFTWARE_LICENSE_INTEGRATION !== '1')('软件授权�
       CREATE TABLE invite_codes (id text PRIMARY KEY,code text,product_id text,plan_id text,plan_name text,max_uses integer,used_count integer,memo text,expires_at text,created_by text,status text,created_at text);
       CREATE TABLE invite_redemptions (id text PRIMARY KEY,invite_code_id text,user_id text,license_key text,redeemed_at text);`);
     await pool.query(readFileSync(join(process.cwd(), 'drizzle/0051_software_licenses.sql'), 'utf8'));
+    await pool.query(readFileSync(join(process.cwd(), 'drizzle/0052_payment_refund_attempts.sql'), 'utf8'));
     await pool.query(readFileSync(join(process.cwd(), 'drizzle/0065_commerce_pricing_free_toggle.sql'), 'utf8'));
     await pool.query(readFileSync(join(process.cwd(), 'drizzle/0032_add_admin_audit_logs_and_totp.sql'), 'utf8').split('--> statement-breakpoint')[0]);
     await pool.query(readFileSync(join(process.cwd(), 'drizzle/0066_creem_orders.sql'), 'utf8'));
+    await pool.query(readFileSync(join(process.cwd(), 'drizzle/0067_creem_reversals.sql'), 'utf8'));
   }, 30_000);
 
   beforeEach(async () => {
@@ -64,7 +67,7 @@ describe.skipIf(process.env.SOFTWARE_LICENSE_INTEGRATION !== '1')('软件授权�
     sendAlert.mockClear();
     vi.stubEnv('CREEM_WEBHOOK_SECRET', randomUUID());
     sendOrder.mockResolvedValue(undefined);
-    await pool.query('TRUNCATE site_settings, admin_audit_logs, software_license_devices, software_license_trials, software_license_codes, invite_redemptions, invite_codes, license_keys, orders, users CASCADE');
+    await pool.query('TRUNCATE creem_reversals, site_settings, admin_audit_logs, software_license_devices, software_license_trials, software_license_codes, invite_redemptions, invite_codes, license_keys, orders, users CASCADE');
   });
   afterAll(async () => {
     await Promise.all(testPools.map(connectionPool => connectionPool.end()));
@@ -92,6 +95,107 @@ describe.skipIf(process.env.SOFTWARE_LICENSE_INTEGRATION !== '1')('软件授权�
     order: { id, product: product.creemProductId, currency: 'USD', status: 'paid', amount: product.amountMinor,
       amount_due: product.amountMinor + 100, amount_paid: product.amountMinor + 100, tax_amount: 100 },
     customer: { email: 'Buyer@example.com' },
+  });
+
+  const reversal = (data: ReturnType<typeof paid>, amount = data.order.amount_paid) => ({
+    id: 'ref_' + data.order.id, status: 'succeeded', order: data.order, refund_amount: amount, refund_currency: 'USD',
+    transaction: { order: data.order.id, amount_paid: data.order.amount_paid, currency: 'USD', refunded_amount: amount },
+  });
+
+  it('Creem 先全退再付款，哪怕平台不再重试，也不能发码或补发', async () => {
+    const data = paid(CREEM_PRODUCTS[0], 'ord_early');
+    await deliver('refund.created', reversal(data));
+    expect((await deliver('checkout.completed', data)).status).toBe(200);
+    expect((await deliver('checkout.completed', data)).status).toBe(200);
+    expect(sendOrder).not.toHaveBeenCalled();
+    expect((await pool.query('SELECT status FROM orders')).rows).toEqual([{ status: 'refunded' }]);
+    expect((await pool.query('SELECT id FROM license_keys')).rowCount).toBe(0);
+    expect(await service.listSoftwareLicensesByEmail(data.customer.email)).toEqual([]);
+  });
+
+  it('Creem 全退后后台不能恢复父码，重复支付通知不发码', async () => {
+    const data = paid(CREEM_PRODUCTS[0], 'ord_restore');
+    await deliver('checkout.completed', data);
+    const { id } = (await pool.query('SELECT id FROM license_keys')).rows[0];
+    await deliver('refund.created', reversal(data));
+    expect(await setLicenseStatus(id, 'active')).toBe(false);
+    expect((await pool.query('SELECT status FROM license_keys')).rows[0].status).toBe('revoked');
+    await deliver('checkout.completed', data);
+    expect(sendOrder).toHaveBeenCalledOnce();
+  });
+
+  it('旧 Creem 退单有残留授权，仅匹配的全额通知可补撤销', async () => {
+    const data = paid(CREEM_PRODUCTS[0], 'ord_legacy');
+    await deliver('checkout.completed', data);
+    await pool.query("UPDATE orders SET status='refunded'");
+    await deliver('refund.created', reversal(data, 1));
+    expect((await pool.query('SELECT status FROM license_keys')).rows[0].status).toBe('active');
+    await deliver('refund.created', reversal(data));
+    expect((await pool.query('SELECT status FROM license_keys')).rows[0].status).toBe('revoked');
+  });
+
+  it('Creem 先到的部分退款只提醒一次，保留正常交付', async () => {
+    const data = paid(CREEM_PRODUCTS[0], 'ord_partial');
+    await deliver('refund.created', reversal(data, 100));
+    await deliver('refund.created', reversal(data, 100));
+    expect((await deliver('checkout.completed', data)).status).toBe(200);
+    expect(sendOrder).toHaveBeenCalledOnce();
+    expect(sendAlert).toHaveBeenCalledOnce();
+    expect((await pool.query('SELECT status FROM orders')).rows[0].status).toBe('paid');
+  });
+
+  it('Creem 同金额但不同交易号不撤权，后台只将涉及的订单标记为待核对', async () => {
+    const data = paid(CREEM_PRODUCTS[0], 'ord_identity');
+    Object.assign(data.order, { transaction: 'txn_bound' });
+    const other = paid(CREEM_PRODUCTS[0], 'ord_other');
+    await deliver('checkout.completed', data);
+    await deliver('checkout.completed', other);
+    const receipt = reversal(data);
+    const result = await deliver('refund.created', { ...receipt, order: data.order.id, transaction: { ...receipt.transaction, id: 'txn_other' } });
+    expect(await result.json()).toMatchObject({ manualReview: true });
+    const summary = async () => (await listCommerceOperations()).orders.map(o => [o.externalOrderId, o.refundStatus]).sort();
+    expect(await summary()).toEqual([['ord_identity', 'MANUAL_REVIEW'], ['ord_other', null]]);
+    expect((await pool.query("SELECT count(*) FROM license_keys WHERE status = 'active'")).rows[0].count).toBe('2');
+    expect(await (await deliver('refund.created', { ...receipt, transaction: { ...receipt.transaction, id: 'txn_bound' } })).json()).toMatchObject({ refunded: true });
+    expect(await summary()).toEqual([['ord_identity', 'SUCCESS'], ['ord_other', null]]);
+  });
+
+  it.each([true, false])('Creem 发信途中退款，邮件成功与否都不覆盖退单，发信成功=%s', async accepted => {
+    const data = paid(CREEM_PRODUCTS[0], 'ord_mid_delivery');
+    sendOrder.mockImplementationOnce(async () => {
+      const result = await deliver('refund.created', reversal(data));
+      expect(await result.json()).toMatchObject({ refunded: true });
+      if (!accepted) throw new Error('test delivery declined');
+    });
+    expect((await deliver('checkout.completed', data)).status).toBe(200);
+    const { id, status, delivery_status, delivery_claimed_at } = (await pool.query('SELECT * FROM orders')).rows[0];
+    expect([status, delivery_status, delivery_claimed_at]).toEqual(['refunded', 'not_required', null]);
+    expect(await fulfillOrder(id)).toEqual({ status: 'skipped' });
+    expect((await pool.query('SELECT status FROM license_keys')).rows[0].status).toBe('revoked');
+    expect((await deliver('checkout.completed', data)).status).toBe(200);
+    expect(sendOrder).toHaveBeenCalledOnce();
+    expect(sendAlert).not.toHaveBeenCalled();
+  });
+
+  it('设备撤销失败时整笔回滚，重投后只核销一次', async () => {
+    const data = paid(CREEM_PRODUCTS[0], 'ord_rollback');
+    await deliver('checkout.completed', data);
+    await service.activateSoftwareLicense({ ...device('rollback'), code: sendOrder.mock.calls[0][0].softwareLicenses[0].code });
+    await pool.query(`CREATE FUNCTION fail_device_revoke() RETURNS trigger LANGUAGE plpgsql AS $$
+      BEGIN RAISE EXCEPTION 'device rollback fixture'; END $$;
+      CREATE TRIGGER fail_device_revoke BEFORE UPDATE ON software_license_devices FOR EACH ROW EXECUTE FUNCTION fail_device_revoke();`);
+    try {
+      expect((await deliver('refund.created', reversal(data))).status).toBe(503);
+      expect((await pool.query('SELECT status FROM orders')).rows[0].status).toBe('paid');
+      expect((await pool.query('SELECT status FROM license_keys')).rows[0].status).toBe('active');
+      expect((await pool.query('SELECT * FROM creem_reversals')).rowCount).toBe(0);
+    } finally {
+      await pool.query('DROP TRIGGER fail_device_revoke ON software_license_devices; DROP FUNCTION fail_device_revoke();');
+    }
+    const messages = await Promise.all([deliver('refund.created', reversal(data)), deliver('refund.created', reversal(data))]);
+    expect(messages.map(m => m.status)).toEqual([200, 200]);
+    expect((await pool.query('SELECT * FROM creem_reversals')).rowCount).toBe(1);
+    expect((await pool.query('SELECT status FROM software_license_devices')).rows[0].status).toBe('revoked');
   });
 
   it.each(CREEM_PRODUCTS)('Creem $productId 并发重放只交付一次，部分退款保留、全退停用', async product => {
@@ -204,6 +308,47 @@ describe.skipIf(process.env.SOFTWARE_LICENSE_INTEGRATION !== '1')('软件授权�
     expect(await result.json()).toMatchObject({ refunded: true });
     await expect(service.refreshSoftwareLicense({ ...device('same-app'), deviceToken: first.deviceToken })).resolves.toHaveProperty('lease');
     await expect(service.activateSoftwareLicense({ ...device('other'), code })).rejects.toMatchObject({ code: 'revoked' });
+  });
+
+  it('退款时保留赠送后尚未生成子码的 Pass，但原单激活码不可用', async () => {
+    const data = paid(CREEM_PRODUCTS[0], 'ord_before_gift');
+    await deliver('checkout.completed', data);
+    const code = sendOrder.mock.calls[0][0].softwareLicenses[0].code;
+    const active = await service.activateSoftwareLicense({ ...device('gift-holder'), code });
+    await pool.query("INSERT INTO users VALUES ('holder', 'buyer@example.com', true)");
+    await grantAdminPass({ userId: 'holder', planId: 'lifetime', requestId: randomUUID() });
+    expect((await pool.query('SELECT id FROM software_license_codes')).rowCount).toBe(1);
+    await deliver('refund.created', reversal(data));
+    await expect(service.refreshSoftwareLicense({ ...device('gift-holder'), deviceToken: active.deviceToken })).resolves.toHaveProperty('lease');
+    await expect(service.activateSoftwareLicense({ ...device('other'), code })).rejects.toMatchObject({ code: 'revoked' });
+  });
+
+  it('设备刷新等候退款持有的账号锁，重新认证时已经撤销就不签发租约', async () => {
+    const data = paid(CREEM_PRODUCTS[0], 'ord_refresh');
+    await deliver('checkout.completed', data);
+    const code = sendOrder.mock.calls[0][0].softwareLicenses[0].code;
+    const active = await service.activateSoftwareLicense({ ...device('late-refresh'), code });
+    const holder = await pool.connect();
+    try {
+      await holder.query('BEGIN');
+      await holder.query("SELECT pg_advisory_xact_lock(hashtextextended('software-owner:buyer@example.com:xnook',0))");
+      await holder.query("UPDATE software_license_devices SET status='revoked'");
+      const refresh = service.refreshSoftwareLicense({ ...device('late-refresh'), deviceToken: active.deviceToken });
+      const deadline = Date.now() + 3000;
+      let blocked = false;
+      while (Date.now() < deadline) {
+        const waiting = await holder.query(`SELECT 1 FROM pg_stat_activity
+          WHERE pg_backend_pid() = ANY(pg_blocking_pids(pid))`);
+        if (waiting.rowCount) { blocked = true; break; }
+        await new Promise(resolve => setTimeout(resolve, 20));
+      }
+      await holder.query('COMMIT');
+      await expect(refresh).rejects.toMatchObject({ code: 'device_revoked' });
+      expect(blocked).toBe(true);
+    } finally {
+      await holder.query('ROLLBACK');
+      holder.release();
+    }
   });
 
   it.each(['monthly', 'annual', 'lifetime'] as const)('后台赠送 Pass %s 为真实权益且重试不重复', async (planId) => {

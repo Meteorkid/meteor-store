@@ -16,11 +16,14 @@ vi.mock('pg', async () => {
   } };
 });
 vi.mock('@/lib/wechat', () => ({ parseWechatNotify: () => null, parseWechatRefundNotify: mocks.parse, refundWechatOrder: mocks.refund, queryWechatRefund: mocks.query }));
-vi.mock('@/lib/alipay', () => ({ refundAlipayOrder: mocks.alipayRefund, queryAlipayRefund: mocks.alipayQuery }));
+vi.mock('@/lib/alipay', async () => ({ ...(await vi.importActual<typeof import('@/lib/alipay')>('@/lib/alipay')), verifyAlipayNotify: () => true, refundAlipayOrder: mocks.alipayRefund, queryAlipayRefund: mocks.alipayQuery }));
 vi.mock('@/lib/email', () => ({ sendAdminAlert: mocks.alert }));
 vi.mock('@/lib/order-fulfillment', () => ({ fulfillOrder: vi.fn() }));
 import { POST } from '@/app/api/payment/wechat/notify/route';
-import { refundOrder } from '@/lib/admin-commerce';
+import { refundOrder, listCommerceOperations, setLicenseStatus } from '@/lib/admin-commerce';
+import { confirmDomesticPayment } from '@/lib/domestic-payment';
+import { POST as alipayNotify } from '@/app/api/payment/alipay/notify/route';
+import { fulfillOrder } from '@/lib/order-fulfillment';
 
 describe.skipIf(process.env.SOFTWARE_LICENSE_INTEGRATION !== '1')('支付退款真实 PostgreSQL 状态机', () => {
   let root: string;
@@ -36,18 +39,23 @@ describe.skipIf(process.env.SOFTWARE_LICENSE_INTEGRATION !== '1')('支付退款�
     pool = new Pool({ connectionString: url }); vi.stubEnv('DATABASE_URL', url);
     await pool.query(`CREATE TABLE license_keys (id text PRIMARY KEY,order_id text NOT NULL UNIQUE,product_id text NOT NULL,plan_name text NOT NULL,email text NOT NULL,key text NOT NULL UNIQUE,status text NOT NULL,created_at text NOT NULL);
       CREATE TABLE orders (id text PRIMARY KEY,product_id text NOT NULL,plan_name text NOT NULL,plan_id text,email text NOT NULL,user_id text,amount_cny integer NOT NULL,payment_method text NOT NULL,status text NOT NULL,alipay_trade_no text,paid_at text,billing_period text NOT NULL,delivery_status text NOT NULL,delivery_claimed_at text,access_token text NOT NULL,created_at text NOT NULL);`);
+    await pool.query(`CREATE TABLE invite_redemptions (id text PRIMARY KEY, license_key text);
+      CREATE TABLE users (id text PRIMARY KEY, email text, email_verified boolean);`);
+    await pool.query(readFileSync(join(process.cwd(), 'drizzle/0051_software_licenses.sql'), 'utf8'));
     const migration = join(process.cwd(), 'drizzle/0052_payment_refund_attempts.sql');
     await pool.query(readFileSync(migration, 'utf8'));
     await pool.query(readFileSync(join(process.cwd(), 'drizzle/0066_creem_orders.sql'), 'utf8'));
+    await pool.query(readFileSync(join(process.cwd(), 'drizzle/0067_creem_reversals.sql'), 'utf8'));
   }, 30000);
   beforeEach(async () => {
     vi.clearAllMocks();
+    vi.stubEnv('ALIPAY_APP_ID', 'test-app'); vi.stubEnv('ALIPAY_SELLER_ID', 'test-seller');
     mocks.alert.mockResolvedValue(undefined);
     mocks.refund.mockResolvedValue({ success: true, refundStatus: 'PROCESSING' });
     mocks.query.mockResolvedValue({ found: false });
     mocks.alipayRefund.mockResolvedValue({ success: true, fundChange: false });
     mocks.alipayQuery.mockResolvedValue({ found: false });
-    await pool.query('TRUNCATE license_keys,orders CASCADE');
+    await pool.query('TRUNCATE software_license_devices,creem_reversals,license_keys,orders CASCADE');
   });
   afterAll(async () => {
     await Promise.all(testPools.map(connectionPool => connectionPool.end()));
@@ -72,6 +80,106 @@ describe.skipIf(process.env.SOFTWARE_LICENSE_INTEGRATION !== '1')('支付退款�
   async function state(orderId: string) {
     return (await pool.query('SELECT o.status,l.status license_status FROM orders o JOIN license_keys l ON l.order_id=o.id WHERE o.id=$1', [orderId])).rows[0];
   }
+
+  async function alipayRefundNotice(id: string, requestNo: string, amount = '39.00') {
+    const body = new URLSearchParams({ app_id: 'test-app', seller_id: 'test-seller', trade_status: 'TRADE_CLOSED',
+      total_amount: '39.00', trade_no: 'wx-' + id, out_trade_no: id, refund_fee: amount, out_biz_no: requestNo });
+    return alipayNotify(new NextRequest('https://example.invalid/api/payment/alipay/notify', { method: 'POST', body }));
+  }
+
+  it.each(['alipay', 'wechat'])('%s 全额退款与延迟支付通知不会复活授权，且撤销无其他授权覆盖的设备', async method => {
+    const id = await fixture('active', method);
+    const now = new Date().toISOString();
+    await pool.query(`INSERT INTO software_license_devices (id,product_id,device_id,device_name,email,token_hash,status,activated_at,last_seen_at)
+      VALUES ('d','xnook','device-id','test','fixture@example.invalid','test-hash','active',$1,$1)`, [now]);
+    if (method === 'alipay') {
+      mocks.alipayQuery.mockResolvedValue({ found: true, refundAmount: 3900, totalAmount: 3900 });
+      expect((await alipayRefundNotice(id, 'manual-1')).status).toBe(200);
+      expect(mocks.alipayQuery).toHaveBeenCalledWith({ outTradeNo: id, tradeNo: 'wx-' + id, outRequestNo: 'manual-1' });
+      expect(mocks.alipayRefund).not.toHaveBeenCalled();
+    } else {
+      expect((await notification(id, 'manual-1', 'SUCCESS')).status).toBe(200);
+    }
+    const { licenses, orders } = await listCommerceOperations();
+    expect(orders[0]).toMatchObject({ status: 'refunded', refundStatus: 'SUCCESS' });
+    expect(licenses[0]).toMatchObject({ orderStatus: 'refunded', status: 'revoked' });
+    expect(await setLicenseStatus(licenses[0].id, 'active')).toBe(false);
+    expect((await pool.query("SELECT status FROM software_license_devices")).rows).toEqual([{ status: 'revoked' }]);
+    expect(fulfillOrder).not.toHaveBeenCalled();
+  });
+
+  it('微信全退先于支付回调，未交付的订单直接关闭，后到的付款通知不能发码', async () => {
+    const id = await fixture();
+    await pool.query("UPDATE orders SET status='pending',alipay_trade_no=NULL,delivery_status='pending',paid_at=NULL WHERE id=$1", [id]);
+    await pool.query('DELETE FROM license_keys WHERE order_id=$1', [id]);
+    expect((await notification(id, 'early', 'SUCCESS')).status).toBe(200);
+    await confirmDomesticPayment({ method: 'wechat', orderId: id, transactionId: 'wx-' + id, total: 3900 });
+    expect((await pool.query('SELECT status,delivery_status FROM orders')).rows[0]).toEqual({ status: 'refunded', delivery_status: 'not_required' });
+    expect(fulfillOrder).not.toHaveBeenCalled();
+  });
+
+  it('支付宝退款通知只触发查单，未确认或部分退款不得收回权益或重新申请', async () => {
+    const id = await fixture('active', 'alipay');
+    expect((await alipayRefundNotice(id, 'manual-1')).status).toBe(503);
+    expect(await state(id)).toEqual({ status: 'paid', license_status: 'active' });
+    mocks.alipayQuery.mockResolvedValue({ found: true, refundAmount: 1000, totalAmount: 3900 });
+    expect((await alipayRefundNotice(id, 'manual-1', '10.00')).status).toBe(200);
+    expect((await listCommerceOperations()).orders[0].refundStatus).toBe('MANUAL_REVIEW');
+    expect(await refundOrder(id)).toBe('processing');
+    expect(mocks.alipayRefund).not.toHaveBeenCalled();
+    expect(await state(id)).toEqual({ status: 'paid', license_status: 'active' });
+  });
+
+  it('核对退款不能替已关闭的退款新建申请，也不能在查无记录时自动重发', async () => {
+    const id = await fixture();
+    expect(await refundOrder(id, 'check')).toBe('skipped');
+    expect(mocks.refund).not.toHaveBeenCalled();
+    mocks.refund.mockRejectedValueOnce(new Error('timeout'));
+    await refundOrder(id);
+    await allowNextCheck();
+    expect(await refundOrder(id, 'check')).toBe('processing');
+    expect(mocks.query).toHaveBeenCalledOnce();
+    expect(mocks.refund).toHaveBeenCalledOnce();
+    await notification(id, mocks.refund.mock.calls[0][0].outRefundNo, 'CLOSED');
+    expect(await refundOrder(id, 'check')).toBe('skipped');
+    expect(mocks.refund).toHaveBeenCalledOnce();
+    expect((await pool.query('SELECT * FROM payment_refund_attempts')).rowCount).toBe(1);
+  });
+
+  it('已退款旧单仅在全额确认后修复残存的有效授权', async () => {
+    const id = await fixture();
+    await pool.query("UPDATE orders SET status='refunded' WHERE id=$1", [id]);
+    await notification(id, 'full-on-legacy', 'SUCCESS');
+    expect(await state(id)).toEqual({ status: 'refunded', license_status: 'revoked' });
+  });
+
+  it('支付宝已确认全退的通知重放只修复旧授权，不再次发起退款或查单', async () => {
+    const id = await fixture('active', 'alipay');
+    mocks.alipayQuery.mockResolvedValue({ found: true, refundAmount: 3900, totalAmount: 3900 });
+    expect((await alipayRefundNotice(id, 'confirmed-one')).status).toBe(200);
+    await pool.query("UPDATE license_keys SET status='active' WHERE order_id=$1", [id]);
+    expect((await alipayRefundNotice(id, 'confirmed-one')).status).toBe(200);
+    expect(await state(id)).toEqual({ status: 'refunded', license_status: 'revoked' });
+    expect(mocks.alipayQuery).toHaveBeenCalledOnce();
+    expect(mocks.alipayRefund).not.toHaveBeenCalled();
+  });
+
+  it('支付宝后台退款查单超时会持久化待核对状态，后续核对只查不发', async () => {
+    const id = await fixture('active', 'alipay');
+    mocks.alipayQuery.mockRejectedValueOnce(new Error('timeout'));
+    expect((await alipayRefundNotice(id, 'merchant-timeout')).status).toBe(503);
+    expect(mocks.alert).toHaveBeenCalledOnce();
+    expect((await listCommerceOperations()).orders[0].refundStatus).toBe('MANUAL_REVIEW');
+    await allowNextCheck();
+    await refundOrder(id);
+    expect(mocks.alipayRefund).not.toHaveBeenCalled();
+    expect(await state(id)).toEqual({ status: 'paid', license_status: 'active' });
+    mocks.alipayQuery.mockResolvedValue({ found: true, refundAmount: 3900, totalAmount: 3900 });
+    await allowNextCheck();
+    expect(await refundOrder(id, 'check')).toBe('refunded');
+    expect(mocks.alipayRefund).not.toHaveBeenCalled();
+    expect(await state(id)).toEqual({ status: 'refunded', license_status: 'revoked' });
+  });
 
   it('R2 SUCCESS之后迟到的R1 CLOSED不能复活订单或授权', async () => {
     const id = await fixture();
