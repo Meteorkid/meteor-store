@@ -34,10 +34,12 @@ function forbidden() {
   return NextResponse.json({ error: 'Not found' }, { status: 404 });
 }
 
-export async function GET() {
+export async function GET(req?: NextRequest) {
   const session = await getSession();
   if (!session || !isAdminSession(session)) return forbidden();
-  return NextResponse.json({ ...(await listCommerceOperations()), freeLicense: await getSiteFreeLicenseState() }, { headers: { 'Cache-Control': 'no-store' } });
+  const search = req?.nextUrl?.searchParams.get('creemOrder')?.trim() || undefined;
+  if (search && !/^[a-zA-Z0-9_-]{1,128}$/.test(search)) return NextResponse.json({ error: '订单号无效' }, { status: 400 });
+  return NextResponse.json({ ...(await listCommerceOperations(session.userId, search)), freeLicense: await getSiteFreeLicenseState() }, { headers: { 'Cache-Control': 'no-store' } });
 }
 
 export async function PATCH(req: NextRequest) {

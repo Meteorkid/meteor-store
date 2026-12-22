@@ -1,7 +1,7 @@
 import { createHash, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
 import { and, eq, inArray, isNull, or, sql } from 'drizzle-orm';
 import { db } from '@/lib/db';
-import { inviteCodes, inviteRedemptions, licenseKeys, orders, softwareLicenseCodes, softwareLicenseDevices, softwareLicenseTrials } from '@/lib/db/schema';
+import { creemMistakeTerms, creemRefundQuotes, inviteCodes, inviteRedemptions, licenseKeys, orders, softwareLicenseCodes, softwareLicenseDevices, softwareLicenseTrials } from '@/lib/db/schema';
 import { PASS_PRODUCT_ID, findPassPlan } from '@/data/pass';
 import { MAC_DESKTOP_BUNDLE_PRODUCT_IDS, MAC_DESKTOP_BUNDLE_ID, findMacDesktopBundlePlan } from '@/data/mac-desktop-bundle';
 import { activeGiftRecipientConstraint } from '@/lib/order-ownership';
@@ -45,7 +45,7 @@ function orderGrantedAt(order: typeof orders.$inferSelect) {
   return at && Number.isFinite(Date.parse(at)) ? at : null;
 }
 
-async function rowsForOwner(q: QueryDb, email: string, productId?: SoftwareProductId) {
+async function rowsForOwner(q: QueryDb, email: string, productId?: SoftwareProductId, forLease = false) {
   return q.select({
     code: softwareLicenseCodes,
     sourceStatus: licenseKeys.status,
@@ -59,6 +59,9 @@ async function rowsForOwner(q: QueryDb, email: string, productId?: SoftwareProdu
       eq(softwareLicenseCodes.email, canonicalEmail(email)),
       productId ? eq(softwareLicenseCodes.productId, productId) : undefined,
       or(isNull(orders.id), activeGiftRecipientConstraint()),
+      // 退款办理中不能用同账号的另一张码续出本单权益。订单和父码不提前撤销。
+      forLease ? sql`not exists (select 1 from ${creemRefundQuotes} r where r.order_id = ${licenseKeys}.order_id
+        and r.status = 'processing' and not r.needs_review)` : undefined,
     ));
 }
 type CodeRow = Awaited<ReturnType<typeof rowsForOwner>>[number];
@@ -97,11 +100,17 @@ async function remainingOrderGrants(tx: QueryDb, email: string, productId: Softw
   return grants;
 }
 
+/** 与设备激活和刷新使用相同的锁，套装按固定顺序锁定各软件。 */
+export async function lockOrderCoverage(tx: QueryDb, order: Pick<typeof orders.$inferSelect, 'email' | 'productId'>) {
+  const products = coveredProducts(order.productId).sort();
+  for (const productId of products) await lock(tx, `software-owner:${canonicalEmail(order.email)}:${productId}`);
+  return products;
+}
+
 /** 设备按账号和产品共享。只撤销本单覆盖且退款后不再有其他有效授权的设备。 */
 export async function revokeUncoveredOrderDevices(tx: QueryDb, order: Pick<typeof orders.$inferSelect, 'email' | 'productId'>) {
   const email = canonicalEmail(order.email);
-  for (const productId of coveredProducts(order.productId).sort()) {
-    await lock(tx, `software-owner:${email}:${productId}`);
+  for (const productId of await lockOrderCoverage(tx, order)) {
     const rows = await rowsForOwner(tx, email, productId);
     const coverage = coverageForRows(rows, productId, await remainingOrderGrants(tx, email, productId));
     if (coverage && (!coverage.expiresAt || Date.parse(coverage.expiresAt) > Date.now())) continue;
@@ -310,8 +319,21 @@ export async function activateSoftwareLicense(input: DeviceInput & { code: strin
     await lock(tx, `software-device:${input.productId}:${input.deviceId}`);
     const [code] = await tx.select().from(softwareLicenseCodes).where(and(eq(softwareLicenseCodes.code, input.code.trim().toUpperCase()), eq(softwareLicenseCodes.productId, input.productId))).limit(1);
     if (!code) throw new SoftwareLicenseError('invalid_code', '激活码无效或不适用于此软件', 403);
+    // 激活和误购审核按同一份订单告知记录串行。后续校验失败时本次标记随事务回滚。
+    if (code.sourceType === 'order') {
+      const [tracked] = await tx.update(creemMistakeTerms).set({ activatedAt: nowISO() }).where(and(
+        isNull(creemMistakeTerms.activatedAt),
+        eq(creemMistakeTerms.orderId, sql`(select order_id from ${licenseKeys} where id = ${code.sourceLicenseId})`),
+      )).returning({ id: creemMistakeTerms.orderId });
+      if (tracked) {
+        const [processing] = await tx.select({ id: creemRefundQuotes.id }).from(creemRefundQuotes).where(and(
+          eq(creemRefundQuotes.orderId, tracked.id), eq(creemRefundQuotes.status, 'processing'), eq(creemRefundQuotes.needsReview, false),
+        ));
+        if (processing) throw new SoftwareLicenseError('refund_processing', '此订单正在办理已确认的退款，暂不能新激活，请联系支持', 409);
+      }
+    }
     await lock(tx, `software-owner:${code.email}:${input.productId}`);
-    const rows = await rowsForOwner(tx, code.email, input.productId);
+    const rows = await rowsForOwner(tx, code.email, input.productId, true);
     const selected = rows.find((row) => row.code.id === code.id);
     if (!selected || !sourceIsActive(selected)) throw new SoftwareLicenseError('revoked', '激活码已撤销，请联系支持', 403);
     const now = new Date();
@@ -348,7 +370,7 @@ export async function refreshSoftwareLicense(input: TokenInput): Promise<Softwar
     const now = new Date();
     let lease: string;
     if (device.email !== null) {
-      const coverage = requireActiveCoverage(coverageForRows(await rowsForOwner(tx, device.email, input.productId), input.productId), now);
+      const coverage = requireActiveCoverage(coverageForRows(await rowsForOwner(tx, device.email, input.productId, true), input.productId), now);
       lease = leaseFor(input, digest(`${device.email}:${input.productId}`), coverage.kind, coverage.expiresAt, now, key);
     } else {
       const [trial] = await tx.select().from(softwareLicenseTrials).where(and(eq(softwareLicenseTrials.productId, input.productId), eq(softwareLicenseTrials.deviceId, input.deviceId))).limit(1);

@@ -49,6 +49,13 @@ export default async function RefundPage({
             </ul>
           </section>
 
+          <section id="international" className="mb-8 scroll-mt-24 space-y-3 rounded-2xl border border-white/15 bg-white/5 p-5 text-white/80">
+            <h3 className="text-xl font-semibold text-white">{t('creemTitle')}</h3>
+            <p>{t('creemTerms')}</p>
+            <p>{t('creemReview')}</p>
+            <p>{t('creemExceptions')}</p>
+          </section>
+
           <section className="mb-8">
             <h2 className="text-2xl font-semibold mb-4">{t('section2Title')}</h2>
             <ul className="text-gray-300 leading-relaxed space-y-1 list-disc list-inside">

@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import CreemMistakeRefund from './CreemMistakeRefund';
+import type { MistakeRefundView } from '@/lib/creem-refunds/service';
 import { formatAdminTimestamp } from '@/lib/admin-date';
 import { PASS_GIFT_PAYMENT_METHOD } from '@/data/pass';
 import { formatOrderAmount, isDomesticPaymentOrder } from '@/lib/order-amount';
@@ -23,6 +25,8 @@ interface CommerceOrder {
   paidAt: string | null;
   createdAt: string;
   refundStatus?: string | null;
+  mistake?: MistakeRefundView;
+  hasReversal?: boolean;
   outRefundNo?: string | null;
 }
 
@@ -52,6 +56,8 @@ export default function CommerceManager({
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  const [search, setSearch] = useState('');
+  const [filter, setFilter] = useState('');
   const unresolvedRefund = (status?: string | null) => Boolean(status && ['REQUESTING', 'PROCESSING', 'ABNORMAL', 'UNKNOWN', 'MANUAL_REVIEW'].includes(status));
   const paymentLabels: Record<string, string> = {
     paid: t('status_paid'),
@@ -87,6 +93,28 @@ export default function CommerceManager({
     if (!response.ok) throw new Error(data.error || t('operationFailed'));
     return data;
   };
+
+  async function refreshOrders(query = filter) {
+    const url = query ? `/api/admin/commerce?creemOrder=${encodeURIComponent(query)}` : '/api/admin/commerce';
+    const response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(15_000) });
+    if (!response.ok) throw new Error(t('operationFailed'));
+    const data = await response.json();
+    setOrders(data.orders);
+    setLicenses(data.licenses);
+    return data.orders as CommerceOrder[];
+  }
+
+  async function lookupOrder(value: string) {
+    setBusy('search');
+    setError('');
+    setNotice('');
+    try {
+      await refreshOrders(value);
+      setSearch(value);
+      setFilter(value);
+    } catch { setError(t('operationFailed')); }
+    finally { setBusy(''); }
+  }
 
   const retryDelivery = async (orderId: string) => {
     setBusy(`order:${orderId}`);
@@ -132,11 +160,8 @@ export default function CommerceManager({
       )));
       if (result.status === 'refunded') setLicenses(current => current.map(license => license.orderId === orderId ? { ...license, status: 'revoked', orderStatus: 'refunded' } : license));
       else setNotice(t('refundProcessingNotice'));
-      const refreshed = await fetch('/api/admin/commerce', { cache: 'no-store', signal: AbortSignal.timeout(15_000) });
-      if (!refreshed.ok) throw new Error(t('operationFailed'));
-      const data = await refreshed.json();
-      setOrders(data.orders); setLicenses(data.licenses);
-      if (data.orders.some((order: CommerceOrder) => order.id === orderId && order.refundStatus === 'MANUAL_REVIEW')) setNotice(t('refundManualNotice'));
+      const refreshed = await refreshOrders();
+      if (refreshed.some(order => order.id === orderId && order.refundStatus === 'MANUAL_REVIEW')) setNotice(t('refundManualNotice'));
     } catch (operationError) {
       setError(operationError instanceof Error ? operationError.message : t('operationFailed'));
     } finally {
@@ -153,6 +178,20 @@ export default function CommerceManager({
 
       <section>
         <h2 className="t-title-3 mb-4">{t('ordersTitle')}</h2>
+        <form className="mb-4 flex flex-wrap items-center gap-2" onSubmit={event => {
+          event.preventDefault(); void lookupOrder(search.trim());
+        }}>
+          <input aria-label={locale === 'en' ? 'Creem order lookup' : '查找 Creem 订单'} value={search}
+            onChange={event => setSearch(event.target.value)} maxLength={128}
+            placeholder={locale === 'en' ? 'Store or Creem order ID' : '输入商城订单号或 Creem 订单号'}
+            className="min-h-11 min-w-0 flex-auto rounded-xl border border-white/15 bg-white/5 px-3 text-base" />
+          <button type="submit" disabled={!!busy || !search.trim()} className="min-h-11 rounded-xl border border-white/15 px-4 text-sm disabled:opacity-50">
+            {locale === 'en' ? 'Find Creem order' : '查找 Creem 订单'}
+          </button>
+          {filter && <button type="button" disabled={!!busy} onClick={() => lookupOrder('')} className="min-h-11 px-2 text-sm">
+            {locale === 'en' ? 'Show recent' : '返回最近订单'}
+          </button>}
+        </form>
         {orders.length === 0 ? (
           <p className="py-8 text-center text-sm text-white/45">{t('ordersEmpty')}</p>
         ) : (
@@ -183,7 +222,7 @@ export default function CommerceManager({
                     {order.paymentMethod === 'creem' && (
                       <div className="basis-full break-all text-white/70">
                         <span className="select-all font-mono">Creem · {order.externalOrderId}</span>
-                        {order.status === 'paid' && <p className="mt-1">{t(refundPending ? 'creemReviewHint' : 'creemRefundHint')}</p>}
+                        {order.status === 'paid' && !order.mistake?.quote && <p className="mt-1">{t(refundPending ? 'creemReviewHint' : 'creemRefundHint')}</p>}
                       </div>
                     )}
                     {canRetry && (
@@ -221,6 +260,10 @@ export default function CommerceManager({
                       </div>
                     )}
                   </div>
+                  {order.paymentMethod === 'creem' && order.mistake && (
+                    <CreemMistakeRefund orderId={order.id} view={order.mistake} en={locale === 'en'}
+                      paid={order.status === 'paid'} hasReceipt={!!order.hasReversal} onUpdated={async () => { await refreshOrders(); }} />
+                  )}
                 </article>
               );
             })}

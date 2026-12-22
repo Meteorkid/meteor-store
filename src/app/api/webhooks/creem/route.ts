@@ -100,14 +100,16 @@ async function processPayment(event: Exclude<CreemEvent, { kind: 'ignored' }>) {
       deliveryStatus: 'pending',
       accessToken: crypto.randomUUID(),
       createdAt: now,
-    });
+    }, event.mistakeTerms);
     if (!saved) return NextResponse.json({ error: 'order unavailable' }, { status: 503 });
     return resumeDelivery(saved, mapping.productId, event);
   }
 
   const result = await recordCreemReversal(event);
   if (result.notify) {
-    void sendAdminAlert(result.queued ? 'Creem 退款或争议已记录，等待匹配订单' : 'Creem 退款或争议待人工核对（未自动停用）', {
+    const subject = result.additional ? 'Creem 已结案订单收到新的退款或争议，请复核'
+      : result.queued ? 'Creem 退款或争议已记录，等待匹配订单' : 'Creem 退款或争议待人工核对（未自动停用）';
+    void sendAdminAlert(subject, {
       kind: event.kind,
       externalOrderId: event.externalOrderId,
       orderId: result.orderId ?? 'pending',

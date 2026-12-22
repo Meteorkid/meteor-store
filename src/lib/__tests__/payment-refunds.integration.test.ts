@@ -46,6 +46,7 @@ describe.skipIf(process.env.SOFTWARE_LICENSE_INTEGRATION !== '1')('支付退款�
     await pool.query(readFileSync(migration, 'utf8'));
     await pool.query(readFileSync(join(process.cwd(), 'drizzle/0066_creem_orders.sql'), 'utf8'));
     await pool.query(readFileSync(join(process.cwd(), 'drizzle/0067_creem_reversals.sql'), 'utf8'));
+    await pool.query(readFileSync(join(process.cwd(), 'drizzle/0068_creem_mistake_quotes.sql'), 'utf8'));
   }, 30000);
   beforeEach(async () => {
     vi.clearAllMocks();

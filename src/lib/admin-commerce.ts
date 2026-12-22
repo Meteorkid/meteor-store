@@ -1,9 +1,12 @@
-import { and, desc, eq, inArray, ne, sql } from 'drizzle-orm';
+import { and, desc, eq, inArray, ne, or, sql } from 'drizzle-orm';
 import { db } from './db';
 import { creemReversals, licenseKeys, orders, paymentRefundAttempts } from './db/schema';
+import { mistakeRefundViews } from './creem-refunds/service';
 import { getPaymentRefundSummary, requestPaymentRefund } from './payment-refunds';
 
-export async function listCommerceOperations() {
+export async function listCommerceOperations(viewerId?: string, search?: string) {
+  const orderFilter = search ? and(eq(orders.paymentProvider, 'creem'),
+    or(eq(orders.id, search), eq(orders.externalOrderId, search))) : undefined;
   const [orderRows, licenseRows] = await Promise.all([
     db.select({
       id: orders.id,
@@ -24,7 +27,7 @@ export async function listCommerceOperations() {
         where r.external_order_id = ${orders}.external_order_id)`,
       paidAt: orders.paidAt,
       createdAt: orders.createdAt,
-    }).from(orders).orderBy(desc(orders.createdAt)).limit(100),
+    }).from(orders).where(orderFilter).orderBy(desc(orders.createdAt)).limit(100),
     db.select({
       id: licenseKeys.id,
       orderId: licenseKeys.orderId,
@@ -35,11 +38,19 @@ export async function listCommerceOperations() {
       key: licenseKeys.key,
       status: licenseKeys.status,
       createdAt: licenseKeys.createdAt,
-    }).from(licenseKeys).leftJoin(orders, eq(orders.id, licenseKeys.orderId)).orderBy(desc(licenseKeys.createdAt)).limit(100),
+    }).from(licenseKeys).leftJoin(orders, eq(orders.id, licenseKeys.orderId)).where(orderFilter).orderBy(desc(licenseKeys.createdAt)).limit(100),
   ]);
   const attempts = orderRows.length ? await db.select().from(paymentRefundAttempts)
     .where(inArray(paymentRefundAttempts.orderId, orderRows.map(order => order.id))) : [];
-  return { orders: orderRows.map(order => ({ ...order, ...getPaymentRefundSummary(order, attempts.filter(attempt => attempt.orderId === order.id)) })), licenses: licenseRows };
+  const mistakes = await mistakeRefundViews(orderRows, viewerId);
+  return {
+    orders: orderRows.map(order => ({
+      ...order, ...getPaymentRefundSummary(order, attempts.filter(attempt => attempt.orderId === order.id)),
+      mistake: mistakes.get(order.id),
+      ...(mistakes.get(order.id)?.quote?.needsReview ? { refundStatus: 'MANUAL_REVIEW' } : {}),
+    })),
+    licenses: licenseRows,
+  };
 }
 
 export async function setLicenseStatus(
