@@ -6,16 +6,24 @@ import { comments, posts } from '@/lib/db/schema';
 import { getSession } from '@/lib/auth';
 import { isAdminSession } from '@/lib/admin';
 import { logAdminAction } from '@/lib/admin-audit';
+import { assertMatchingOrigin } from '@/lib/csrf';
+import { countPendingReports } from '@/lib/reports';
 import { rateLimit, getClientIp } from '@/lib/rate-limit';
 
 function forbidden() {
   return NextResponse.json({ error: 'Not found' }, { status: 404 });
 }
 
-const PatchSchema = z.object({
-  commentId: z.string().min(1),
-  action: z.enum(['approve', 'reject']),
-});
+const PatchSchema = z.union([
+  z.object({
+    commentId: z.string().min(1).max(120),
+    action: z.enum(['approve', 'reject']),
+  }),
+  z.object({
+    commentIds: z.array(z.string().min(1).max(120)).min(1).max(50),
+    action: z.enum(['approve', 'reject']),
+  }),
+]);
 
 export async function GET(req: NextRequest) {
   const session = await getSession();
@@ -47,6 +55,13 @@ export async function GET(req: NextRequest) {
     }
   }
 
+  let reportCounts = new Map<string, number>();
+  try {
+    reportCounts = await countPendingReports('comment', rows.map((r) => r.id));
+  } catch (err) {
+    console.error('读取评论待处理举报数失败', err);
+  }
+
   return NextResponse.json({
     comments: rows.map((row) => {
       const post = postMap.get(row.targetId);
@@ -59,12 +74,16 @@ export async function GET(req: NextRequest) {
         ...row,
         targetTitle: post?.title ?? null,
         targetHref,
+        pendingReports: reportCounts.get(row.id) ?? 0,
       };
     }),
   });
 }
 
 export async function PATCH(req: NextRequest) {
+  const originError = assertMatchingOrigin(req);
+  if (originError) return originError;
+
   const ip = getClientIp(req);
   const { limited } = await rateLimit(`admin-comments:ip:${ip}`, 30, 60_000, {
     fallback: 'memory',
@@ -79,30 +98,34 @@ export async function PATCH(req: NextRequest) {
   const body = await req.json().catch(() => null);
   const parsed = PatchSchema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json({ error: parsed.error.issues[0].message }, { status: 400 });
+    return NextResponse.json({ error: '参数无效' }, { status: 400 });
   }
 
-  const { commentId, action } = parsed.data;
   const now = new Date().toISOString();
+  const { action } = parsed.data;
   const status = action === 'approve' ? 'approved' : 'rejected';
+  const ids = 'commentIds' in parsed.data ? [...new Set(parsed.data.commentIds)] : [parsed.data.commentId];
 
   await db
     .update(comments)
     .set({ status, reviewedAt: now })
-    .where(eq(comments.id, commentId));
+    .where(inArray(comments.id, ids));
 
   await logAdminAction(session, {
-    action: `comment.${action}`,
+    action: ids.length > 1 ? `comment.batch-${action}` : `comment.${action}`,
     targetType: 'comment',
-    targetId: commentId,
-    detail: { status },
+    targetId: ids.length === 1 ? ids[0] : `${ids.length} comments`,
+    detail: { status, count: ids.length, ids: ids.slice(0, 50) },
     ip,
   });
 
-  return NextResponse.json({ success: true });
+  return NextResponse.json({ success: true, count: ids.length });
 }
 
 export async function DELETE(req: NextRequest) {
+  const originError = assertMatchingOrigin(req);
+  if (originError) return originError;
+
   const ip = getClientIp(req);
   const { limited } = await rateLimit(`admin-comments:ip:${ip}`, 30, 60_000, {
     fallback: 'memory',

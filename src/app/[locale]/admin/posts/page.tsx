@@ -10,6 +10,7 @@ import { getAllPosts } from '@/lib/admin-stats';
 import { countPendingReports } from '@/lib/reports';
 import { getSectionById } from '@/data/blog-sections';
 import { formatAdminDate } from '@/lib/admin-date';
+import AdminPostActions from '@/components/AdminPostActions';
 
 const POST_FILTERS = ['', 'published', 'pending', 'draft', 'rejected'] as const;
 type PostFilter = (typeof POST_FILTERS)[number];
@@ -206,9 +207,17 @@ export default async function PostsPage({
                         <span className="text-white/30">—</span>
                       )}
                     </div></td>
-                    <td role="cell" data-label={t('tableActions')} className="px-4 py-3 whitespace-nowrap"><div>
+                    <td role="cell" data-label={t('tableActions')} className="px-4 py-3 whitespace-nowrap"><div className="flex flex-wrap items-center gap-2">
                       {post.source === 'database' ? (
-                        <Link href={editHref} data-admin-action className="text-sm text-violet-200 underline-offset-4 hover:underline">{t('editLink')}</Link>
+                        <>
+                          <Link href={editHref} data-admin-action className="text-sm text-violet-200 underline-offset-4 hover:underline">{t('editLink')}</Link>
+                          <AdminPostActions
+                            postId={post.id}
+                            title={post.title}
+                            status={post.status ?? 'draft'}
+                            sectionId={post.section}
+                          />
+                        </>
                       ) : (
                         <a href={editHref} target="_blank" rel="noopener noreferrer" data-admin-action className="text-sm text-violet-200 underline-offset-4 hover:underline">{t('editLink')}</a>
                       )}

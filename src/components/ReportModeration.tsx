@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { runCancellableTask } from '@/lib/cancellable-task';
 import { formatAdminTimestamp } from '@/lib/admin-date';
+import { refreshAdminPending } from './AdminPendingBadge';
 
 interface AdminReport {
   id: string;
@@ -149,6 +150,7 @@ export default function ReportModeration() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || t('operationFailed'));
       showFeedback('success', action === 'resolve' ? t('reportResolved') : t('reportDismissed'));
+      refreshAdminPending();
       setReloadKey((k) => k + 1);
     } catch (err) {
       showFeedback('error', err instanceof Error ? err.message : t('operationFailed'));

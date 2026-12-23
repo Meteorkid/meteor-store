@@ -6,6 +6,7 @@ vi.mock('@/i18n/navigation',()=>({Link:(props:AnchorHTMLAttributes<HTMLAnchorEle
 vi.mock('@/lib/admin-session',()=>({getAdminPageSession:async()=>({userId:'admin'})}));
 vi.mock('@/lib/admin',()=>({isAdminSession:()=>true}));
 vi.mock('@/lib/reports',()=>({countPendingReports:async()=>new Map()}));
+vi.mock('@/components/AdminPostActions',()=>({default:()=>null}));
 vi.mock('@/lib/admin-stats',()=>({getAllPosts:async()=>['pending','published'].map((status,i)=>({id:'P'+i,title:'Title '+i,source:'database',author:'Member',section:'product-updates',status,publishedAt:null,createdAt:'2026-10-31T00:00:00Z',href:'/blog/p/P'+i}))}));
 import Page from '../page';
 describe('手机文章记录与编辑入口',()=>{

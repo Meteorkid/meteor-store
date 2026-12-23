@@ -9,9 +9,13 @@ import {
   getAdminRoster,
   getAdminUserDetail,
   getUserEmailById,
+  getUserResetContext,
   listAdminUsers,
   resetUserMfa,
+  revokeGiftPass,
+  revokeTvMembership,
   revokeUserSessions,
+  revokeUserToken,
   setUserEmailVerified,
   type AdminUserFilter,
 } from '@/lib/admin-users';
@@ -19,13 +23,31 @@ import { getSession } from '@/lib/auth';
 import { assertMatchingOrigin } from '@/lib/csrf';
 import { db } from '@/lib/db';
 import { users } from '@/lib/db/schema';
+import { isEmailDeliveryConfigured, sendPasswordReset } from '@/lib/email';
+import { createPasswordResetToken } from '@/lib/password-reset';
 import { getClientIp, rateLimit } from '@/lib/rate-limit';
 
-const FILTERS = ['all', 'pass', 'pass-expired', 'admin', 'unverified', 'mfa', 'wechat'] as const;
+const FILTERS = ['all', 'pass', 'pass-expired', 'tv', 'admin', 'unverified', 'mfa', 'wechat'] as const;
 
 const ActionSchema = z.discriminatedUnion('action', [
   z.object({ action: z.literal('revoke-sessions'), userId: z.string().min(1).max(100) }),
   z.object({ action: z.literal('reset-mfa'), userId: z.string().min(1).max(100) }),
+  z.object({ action: z.literal('revoke-tv-membership'), userId: z.string().min(1).max(100) }),
+  z.object({
+    action: z.literal('revoke-gift-pass'),
+    userId: z.string().min(1).max(100),
+    orderId: z.string().min(1).max(120),
+  }),
+  z.object({
+    action: z.literal('revoke-token'),
+    userId: z.string().min(1).max(100),
+    tokenId: z.string().min(1).max(120),
+  }),
+  z.object({
+    action: z.literal('send-password-reset'),
+    userId: z.string().min(1).max(100),
+    locale: z.enum(['zh', 'en']).default('zh'),
+  }),
   z.object({
     action: z.literal('set-email-verified'),
     userId: z.string().min(1).max(100),
@@ -240,6 +262,79 @@ export async function PATCH(req: NextRequest) {
       targetId: userId,
       // 这个动作同时递增了 token_version，留痕里要写明，否则事后看不出会话为何全断
       detail: { email: targetEmail, sessionsRevoked: true },
+      ip,
+    });
+    return NextResponse.json({ success: true });
+  }
+
+  if (action === 'revoke-tv-membership') {
+    const revoked = await revokeTvMembership(userId);
+    if (!revoked) {
+      return NextResponse.json({ error: '该账号当前没有已授予的 TV 会员' }, { status: 409 });
+    }
+    await logAdminAction(session, {
+      action: 'user.revoke-tv-membership',
+      targetType: 'user',
+      targetId: userId,
+      detail: { email: targetEmail },
+      ip,
+    });
+    return NextResponse.json({ success: true });
+  }
+
+  if (action === 'revoke-gift-pass') {
+    const revoked = await revokeGiftPass(userId, parsed.data.orderId);
+    if (!revoked) {
+      return NextResponse.json({ error: '未找到有效的管理员赠送 Pass 订单' }, { status: 409 });
+    }
+    await logAdminAction(session, {
+      action: 'user.revoke-gift-pass',
+      targetType: 'order',
+      targetId: parsed.data.orderId,
+      detail: { email: targetEmail, userId },
+      ip,
+    });
+    return NextResponse.json({ success: true });
+  }
+
+  if (action === 'revoke-token') {
+    const prefix = await revokeUserToken(userId, parsed.data.tokenId);
+    if (!prefix) {
+      return NextResponse.json({ error: '令牌不存在或已吊销' }, { status: 409 });
+    }
+    await logAdminAction(session, {
+      action: 'user.revoke-token',
+      targetType: 'user',
+      targetId: userId,
+      detail: { email: targetEmail, tokenId: parsed.data.tokenId, tokenPrefix: prefix },
+      ip,
+    });
+    return NextResponse.json({ success: true });
+  }
+
+  if (action === 'send-password-reset') {
+    if (!isEmailDeliveryConfigured()) {
+      return NextResponse.json({ error: '邮件服务尚未配置，无法发送重置链接' }, { status: 503 });
+    }
+    const resetContext = await getUserResetContext(userId);
+    if (!resetContext?.emailVerified) {
+      return NextResponse.json({ error: '该账号邮箱尚未验证，无法发送重置密码邮件' }, { status: 409 });
+    }
+    const token = await createPasswordResetToken({
+      userId: resetContext.id,
+      email: resetContext.email,
+      tokenVersion: resetContext.tokenVersion,
+    });
+    await sendPasswordReset({
+      email: resetContext.email,
+      token,
+      locale: parsed.data.locale,
+    });
+    await logAdminAction(session, {
+      action: 'user.send-password-reset',
+      targetType: 'user',
+      targetId: userId,
+      detail: { email: targetEmail },
       ip,
     });
     return NextResponse.json({ success: true });

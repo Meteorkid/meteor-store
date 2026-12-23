@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, type FormEvent, type RefCallback } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode, type RefCallback } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import SoftwareLicensePanel from './SoftwareLicensePanel';
 import mobile from './admin/AdminMobile.module.css';
@@ -20,6 +20,7 @@ const FILTERS: AdminUserFilter[] = [
   'all',
   'pass',
   'pass-expired',
+  'tv',
   'admin',
   'unverified',
   'mfa',
@@ -222,7 +223,12 @@ export default function UserManager({
     return result;
   }
 
-  const act = async (key: string, body: Record<string, unknown>, onDone?: (data: { tokenVersion?: number }) => void) => {
+  const act = async (
+    key: string,
+    body: Record<string, unknown>,
+    onDone?: (data: { tokenVersion?: number }) => void,
+    refreshUserId?: string,
+  ) => {
     setBusy(key);
     setError('');
     setNotice('');
@@ -236,6 +242,7 @@ export default function UserManager({
       if (!res.ok) throw new Error(payload?.error || t('operationFailed'));
       onDone?.(payload);
       refresh();
+      if (refreshUserId) loadDetail(refreshUserId);
     } catch (err) {
       setError(err instanceof Error ? err.message : t('operationFailed'));
     } finally {
@@ -493,6 +500,7 @@ function UserRow({
     key: string,
     body: Record<string, unknown>,
     onDone?: (data: { tokenVersion?: number }) => void,
+    refreshUserId?: string,
   ) => void;
   onNotice: (message: string) => void;
 }) {
@@ -696,6 +704,40 @@ function UserRow({
           </button>
         )}
 
+        {user.tvMembershipGrantedAt && (
+          <button
+            type="button"
+            disabled={busy === `revoke-tv:${user.id}`}
+            onClick={() => {
+              if (!window.confirm(t('actionRevokeTvConfirm'))) return;
+              onAct(`revoke-tv:${user.id}`, { action: 'revoke-tv-membership', userId: user.id }, () => {
+                onNotice(t('tvRevoked'));
+              });
+            }}
+            className="rounded-lg border border-amber-400/30 px-3 py-1.5 text-xs text-amber-200 transition-colors hover:bg-amber-500/10 disabled:opacity-50"
+          >
+            {t('actionRevokeTv')}
+          </button>
+        )}
+
+        {user.emailVerified && (
+          <button
+            type="button"
+            disabled={busy === `reset-pw:${user.id}`}
+            onClick={() => {
+              if (!window.confirm(t('actionSendResetConfirm', { email: user.email }))) return;
+              onAct(
+                `reset-pw:${user.id}`,
+                { action: 'send-password-reset', userId: user.id, locale: locale === 'en' ? 'en' : 'zh' },
+                () => onNotice(t('resetEmailSent', { email: user.email })),
+              );
+            }}
+            className={rowActionButton}
+          >
+            {t('actionSendReset')}
+          </button>
+        )}
+
         {user.emailVerified ? (
           <button
             type="button"
@@ -804,6 +846,24 @@ function UserRow({
                 key: o.id,
                 main: `${o.productId} · ${o.planName} · ${o.paymentMethod === PASS_GIFT_PAYMENT_METHOD ? t('giftOrder') : formatOrderAmount(o)}`,
                 meta: `${o.status} / ${o.deliveryStatus} · ${formatDateTime(o.paidAt ?? o.createdAt, locale)}`,
+                action: o.paymentMethod === PASS_GIFT_PAYMENT_METHOD && o.status === 'paid' ? (
+                  <button
+                    type="button"
+                    disabled={busy === `revoke-gift:${o.id}`}
+                    onClick={() => {
+                      if (!window.confirm(t('actionRevokeGiftConfirm'))) return;
+                      onAct(
+                        `revoke-gift:${o.id}`,
+                        { action: 'revoke-gift-pass', userId: user.id, orderId: o.id },
+                        () => onNotice(t('giftRevoked')),
+                        user.id,
+                      );
+                    }}
+                    className="shrink-0 rounded-lg border border-red-400/30 px-2.5 py-1 text-xs text-red-200 hover:bg-red-500/10 disabled:opacity-50"
+                  >
+                    {t('actionRevokeGift')}
+                  </button>
+                ) : undefined,
               }))} />
               <DetailBlock title={t('detailLicenses')} empty={t('detailEmpty')} rows={detail.licenses.map((l) => ({
                 key: l.id,
@@ -814,6 +874,29 @@ function UserRow({
                 key: r.id,
                 main: `${r.code} → ${r.productId} · ${r.planName}`,
                 meta: `${r.licenseKey} · ${formatDateTime(r.redeemedAt, locale)}`,
+              }))} />
+              <DetailBlock title={t('detailTokens')} empty={t('detailEmpty')} rows={(detail.tokens ?? []).map((tok) => ({
+                key: tok.id,
+                main: `${tok.name} · ${tok.tokenPrefix}… · ${t(`tokenState_${tok.state}`)}`,
+                meta: `${tok.scopes.join(', ') || '—'} · ${t('tokenExpires', { date: formatDateTime(tok.expiresAt, locale) })}${tok.lastUsedAt ? ` · ${t('tokenLastUsed', { date: formatDateTime(tok.lastUsedAt, locale) })}` : ''}`,
+                action: tok.state === 'active' ? (
+                  <button
+                    type="button"
+                    disabled={busy === `revoke-token:${tok.id}`}
+                    onClick={() => {
+                      if (!window.confirm(t('actionRevokeTokenConfirm', { name: tok.name }))) return;
+                      onAct(
+                        `revoke-token:${tok.id}`,
+                        { action: 'revoke-token', userId: user.id, tokenId: tok.id },
+                        () => onNotice(t('tokenRevoked')),
+                        user.id,
+                      );
+                    }}
+                    className="shrink-0 rounded-lg border border-red-400/30 px-2.5 py-1 text-xs text-red-200 hover:bg-red-500/10 disabled:opacity-50"
+                  >
+                    {t('actionRevokeToken')}
+                  </button>
+                ) : undefined,
               }))} />
             </>
           )}
@@ -830,7 +913,7 @@ function DetailBlock({
 }: {
   title: string;
   empty: string;
-  rows: { key: string; main: string; meta: string }[];
+  rows: { key: string; main: string; meta: string; action?: ReactNode }[];
 }) {
   return (
     <div>
@@ -840,9 +923,12 @@ function DetailBlock({
       ) : (
         <ul className="mt-2 space-y-1.5">
           {rows.map((row) => (
-            <li key={row.key} className="rounded-lg bg-white/[0.03] px-3 py-2">
-              <p className="break-all sm:truncate text-sm text-white/80">{row.main}</p>
-              <p className="t-footnote mt-0.5 break-all sm:truncate font-mono text-white/40">{row.meta}</p>
+            <li key={row.key} className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-white/[0.03] px-3 py-2">
+              <div className="min-w-0 flex-1">
+                <p className="break-all sm:truncate text-sm text-white/80">{row.main}</p>
+                <p className="t-footnote mt-0.5 break-all sm:truncate font-mono text-white/40">{row.meta}</p>
+              </div>
+              {row.action}
             </li>
           ))}
         </ul>

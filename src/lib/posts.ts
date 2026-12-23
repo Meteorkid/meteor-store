@@ -1231,3 +1231,102 @@ export async function updatePostDraftVersioned(input: {
 
   return { ok: true, status: 'draft', updatedAt };
 }
+
+/** 管理员直接调整文章状态（发布 / 下架回草稿 / 驳回），跳过 authorId 限制并推进版本号。 */
+export async function adminSetPostStatus(input: {
+  postId: string;
+  status: 'published' | 'draft' | 'rejected';
+  reviewerId: string;
+  note?: string;
+}): Promise<
+  | { ok: true; previousStatus: PostStatus; wasPublished: boolean }
+  | { ok: false; reason: 'notFound' }
+> {
+  const [row] = await db
+    .select({ status: posts.status, updatedAt: posts.updatedAt, publishedAt: posts.publishedAt })
+    .from(posts)
+    .where(eq(posts.id, input.postId))
+    .limit(1);
+  if (!row) return { ok: false, reason: 'notFound' };
+
+  const now = nextUpdatedAt(row.updatedAt);
+  const publishedAt = input.status === 'published'
+    ? (row.publishedAt ?? now)
+    : row.publishedAt;
+
+  await db
+    .update(posts)
+    .set({
+      status: input.status,
+      reviewNote: input.status === 'rejected'
+        ? (input.note?.trim() || null)
+        : input.status === 'published'
+          ? null
+          : undefined,
+      reviewerId: input.reviewerId,
+      reviewedAt: now,
+      publishedAt,
+      eventDate: input.status === 'published'
+        ? sql<string>`coalesce("event_date", ${now.slice(0, 10)})`
+        : undefined,
+      updatedAt: now,
+    })
+    .where(eq(posts.id, input.postId));
+
+  return {
+    ok: true,
+    previousStatus: row.status as PostStatus,
+    wasPublished: row.status === 'published',
+  };
+}
+
+/** 管理员直接调整文章主分区。 */
+export async function adminMovePostSection(input: {
+  postId: string;
+  sectionId: BlogSectionId;
+}): Promise<
+  | { ok: true; previousSectionId: string; wasPublished: boolean }
+  | { ok: false; reason: 'notFound' }
+> {
+  const [row] = await db
+    .select({ sectionId: posts.sectionId, status: posts.status, updatedAt: posts.updatedAt })
+    .from(posts)
+    .where(eq(posts.id, input.postId))
+    .limit(1);
+  if (!row) return { ok: false, reason: 'notFound' };
+
+  const now = nextUpdatedAt(row.updatedAt);
+  await db
+    .update(posts)
+    .set({ sectionId: input.sectionId, updatedAt: now })
+    .where(eq(posts.id, input.postId));
+  await db
+    .update(postSections)
+    .set({ sectionId: input.sectionId })
+    .where(and(eq(postSections.postId, input.postId), eq(postSections.sectionId, row.sectionId)));
+
+  return {
+    ok: true,
+    previousSectionId: row.sectionId,
+    wasPublished: row.status === 'published',
+  };
+}
+
+/** 管理员直接删除任意文章及关联标签/分区行。 */
+export async function adminDeletePost(postId: string): Promise<
+  | { ok: true; wasPublished: boolean; title: string }
+  | { ok: false; reason: 'notFound' }
+> {
+  const [row] = await db
+    .select({ status: posts.status, title: posts.title })
+    .from(posts)
+    .where(eq(posts.id, postId))
+    .limit(1);
+  if (!row) return { ok: false, reason: 'notFound' };
+
+  await db.delete(posts).where(eq(posts.id, postId));
+  await db.delete(postTags).where(eq(postTags.postId, postId));
+  await db.delete(postSections).where(eq(postSections.postId, postId));
+
+  return { ok: true, wasPublished: row.status === 'published', title: row.title };
+}
