@@ -68,11 +68,13 @@ export default async function DownloadSection({
   product,
   licenseClaimed = false,
   siteFreeEnabled = false,
+  pricingHref = `/products/${product.id}#pricing`,
 }: {
   product: LocalizedProduct;
   /** 当前账号是否已领过这款软件的永久激活码；由产品页查库后传入，组件本身不碰会话。 */
   licenseClaimed?: boolean;
   siteFreeEnabled?: boolean;
+  pricingHref?: string;
 }) {
   // 过滤掉 GitHub 图标项（商业策略调整后不再对外暴露 GitHub 源码链接）
   const downloads = product.downloads?.filter((d) => d.icon !== 'github') ?? [];
@@ -133,6 +135,7 @@ export default async function DownloadSection({
               <DownloadCard
                 productId={product.id}
                 fileId={dl.id}
+                pricingHref={pricingHref}
                 label={dl.label}
                 note={dl.note}
                 icon={iconInfo.svg}
@@ -160,7 +163,7 @@ export default async function DownloadSection({
                       })
                     : t.rich(siteFreeEnabled ? 'licenseClaimNudge' : 'licenseBuyNudge', {
                         claim: chunks => (
-                          <Link href={`/products/${product.id}#pricing`} className={licenseLinkClass}>
+                          <Link href={pricingHref} className={licenseLinkClass}>
                             {chunks}
                           </Link>
                         ),

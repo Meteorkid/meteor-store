@@ -6,6 +6,7 @@ import { CREEM_PRODUCTS } from '@/lib/creem';
 import CreemPricing from '../CreemPricing';
 import PricingPage from '@/app/[locale]/pricing/page';
 
+vi.mock('@/lib/pricing/ownership', () => ({ lifetimeOwnership: async () => [] }));
 vi.mock('@/i18n/navigation', () => ({ Link: 'a' }));
 vi.mock('@/components/Header', () => ({ default: () => null }));
 vi.mock('@/components/Footer', () => ({ default: () => null }));
@@ -28,13 +29,33 @@ const render = (free = false) => renderToStaticMarkup(<CreemPricing prices={defa
 afterEach(() => vi.unstubAllEnvs());
 
 describe('英文定价页的 Creem 卡支付', () => {
-  it('仅英文独立定价页有美元入口，中文保留原定价区', async () => {
+  it('英文默认显示美元，中文保留原人民币定价区', async () => {
     const page = async (locale: string) => renderToStaticMarkup(await PricingPage({ params: Promise.resolve({ locale }) }));
     const english = await page('en');
     const chinese = await page('zh');
     expect(english).toContain('id="international"');
     expect(chinese).not.toMatch(/id="international"|creem\.io|Pay by card|\$4\.99/);
     for (const html of [english, chinese]) expect(html).toContain('id="pricing"');
+  });
+
+  it('英文首页和定价页的四个美元入口完全一致，也可主动切换人民币套餐', async () => {
+    enableDelivery();
+    const { default: StorefrontPricing } = await import('../StorefrontPricing');
+    const prices = { siteFree: false, freeIds: [], unavailable: [], cny: {}, usd: defaultUsd() };
+    const home = renderToStaticMarkup(<StorefrontPricing prices={prices} locale="en" owned={[]} home />);
+    const pricing = renderToStaticMarkup(await PricingPage({ params: Promise.resolve({ locale: 'en' }) }));
+    for (const html of [home, pricing]) {
+      expect(html.match(/href="\/api\/payment\/creem\?/g)).toHaveLength(4);
+      expect(html).toContain('/pricing?currency=CNY');
+      expect(html).not.toContain('¥');
+      for (const item of CREEM_PRODUCTS) expect(html).toContain(`product=${item.productId}&amp;amount=${item.amountMinor}`);
+    }
+    const alternate = renderToStaticMarkup(await PricingPage({
+      params: Promise.resolve({ locale: 'en' }), searchParams: Promise.resolve({ currency: 'CNY' }),
+    }));
+    expect(alternate).toContain('Plans in CNY');
+    expect(alternate).toContain('/pricing#international');
+    expect(alternate).not.toContain('/api/payment/creem?');
   });
 
   it('未配置回调时展示四种价格和禁用按钮，不下发正式付款链接', () => {
@@ -52,6 +73,7 @@ describe('英文定价页的 Creem 卡支付', () => {
   function enableDelivery() {
     for (const key of links) vi.stubEnv(key, undefined);
     vi.stubEnv('CREEM_WEBHOOK_SECRET', 'fixture');
+    vi.stubEnv('JWT_SECRET', 'fixture');
     vi.stubEnv('SOFTWARE_LICENSE_ENABLED', 'true');
     vi.stubEnv('RESEND_API_KEY', 'fixture');
     const signingKey = generateKeyPairSync('ed25519').privateKey.export({ format: 'pem', type: 'pkcs8' }).toString();
@@ -83,6 +105,17 @@ describe('英文定价页的 Creem 卡支付', () => {
     expect(chinese).not.toContain('creem.io/payment/');
   });
 
+  it('只对已有的永久授权显示查看入口，身份不明时不允许收费', () => {
+    enableDelivery();
+    const html = renderToStaticMarkup(<CreemPricing prices={defaultUsd()} freeLicensing={false} owned={['meteor-pass']} />);
+    expect(html).not.toContain('product=meteor-pass');
+    expect(html).toContain('href="/account#software-licenses"');
+    expect(html.match(/href="\/api\/payment\/creem\?/g)).toHaveLength(3);
+    const failed = renderToStaticMarkup(<CreemPricing prices={defaultUsd()} freeLicensing={false} owned={null} />);
+    expect(failed).not.toContain('href="/api/payment/creem?');
+    expect(failed).toContain('Could not verify your licenses');
+  });
+
   it('显式置空或配置错误时只关闭对应链接，不回退到正式地址', () => {
     enableDelivery();
     const urls = CREEM_PRODUCTS.map(p => `https://www.creem.io/payment/${p.creemProductId}`);
@@ -100,7 +133,7 @@ describe('英文定价页的 Creem 卡支付', () => {
 
   it.each([
     ['SOFTWARE_LICENSE_PRIVATE_KEY', ''], ['SOFTWARE_LICENSE_PRIVATE_KEY', 'invalid'],
-    ['SOFTWARE_LICENSE_ENABLED', 'false'], ['RESEND_API_KEY', ''],
+    ['SOFTWARE_LICENSE_ENABLED', 'false'], ['RESEND_API_KEY', ''], ['JWT_SECRET', ''],
   ])('交付条件不满足时不下发付款链接 %s', (key, value) => {
     enableDelivery();
     vi.stubEnv(key, value);

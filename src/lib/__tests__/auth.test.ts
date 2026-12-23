@@ -118,6 +118,16 @@ describe('auth session', () => {
     await expect(getSession()).resolves.toBeNull();
   });
 
+  it('允许访客付款的页面可区分无登录和身份复核失败，不改变其他入口行为', async () => {
+    const { createSession, getSession } = await importAuth();
+    const options = { throwOnLookupError: true };
+    await expect(getSession(options)).resolves.toBeNull();
+    await createSession({ userId: 'U1', email: 'a@b.com', emailVerified: true });
+    dbState.throws = true;
+    await expect(getSession(options)).rejects.toThrow('Session lookup failed');
+    await expect(getSession()).resolves.toBeNull();
+  });
+
   it('数据库故障时旧会话缺少验证声明会 fail closed', async () => {
     const legacyToken = await new SignJWT({
       userId: 'U1',

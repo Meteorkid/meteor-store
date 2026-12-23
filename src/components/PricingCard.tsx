@@ -83,7 +83,7 @@ export default function PricingCard({
   const handleClaim = async () => {
     if (!productId) return;
     if (!user) {
-      router.push(buildLoginHref(productId === 'mac-desktop-bundle' ? '/pricing#bundle' : `/products/${productId}#pricing`));
+      router.push(buildLoginHref(productId === 'mac-desktop-bundle' ? (locale === 'en' ? '/pricing?currency=CNY#bundle' : '/pricing#bundle') : `/products/${productId}#pricing`));
       return;
     }
     setClaiming(true);
@@ -122,7 +122,10 @@ export default function PricingCard({
 
     if ((productId === PASS_PRODUCT_ID || productId === 'mac-desktop-bundle' || SOFTWARE_PRODUCT_IDS.some(id => id === productId))) {
       if (!user?.id) {
-        router.push(buildLoginHref((productId === PASS_PRODUCT_ID || productId === 'mac-desktop-bundle') ? '/pricing' : `/products/${productId}#pricing`));
+        const currency = locale === 'en' ? '?currency=CNY' : '';
+      const next = productId === PASS_PRODUCT_ID || productId === 'mac-desktop-bundle'
+        ? `/pricing${currency}` : `/products/${productId}${currency}#pricing`;
+      router.push(buildLoginHref(next));
         return;
       }
       if (!user.emailVerified) {

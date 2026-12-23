@@ -14,6 +14,12 @@ import DownloadSection from '@/components/DownloadSection';
 import ProductDemoEmbed from '@/components/ProductDemoEmbed';
 import PassOwnedBadge from '@/components/PassOwnedBadge';
 import ProductPricingCards from '@/components/ProductPricingCards';
+import { CreemOfferCard, CreemTerms } from '@/components/CreemPricing';
+import ProductPriceLabel from '@/components/ProductPriceLabel';
+import { CREEM_PRODUCTS } from '@/lib/creem';
+import { canDeliverCreem } from '@/lib/pricing/availability';
+import { lifetimeOwnership } from '@/lib/pricing/ownership';
+import { productPrice, usdOfferView } from '@/lib/pricing/display';
 import PermissionNote from '@/components/PermissionNote';
 import { getAppTrialHref, getBrowserExperience } from '@/data/app-manifest';
 import { products, localizeProduct } from '@/data/products';
@@ -45,7 +51,7 @@ export const dynamic = 'force-dynamic';
 
 interface ProductPageProps {
   params: Promise<{ locale: string; id: string }>;
-  searchParams: Promise<{ annual?: string }>;
+  searchParams: Promise<{ annual?: string; currency?: string }>;
 }
 
 export async function generateStaticParams() {
@@ -90,13 +96,18 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
   // 而不是在产品页再写一套「产品/首页」——两处一旦不同步，结构化数据就在说谎
   const tNav = await getTranslations({ locale, namespace: 'Header' });
   const student = await getTranslations({ locale, namespace: 'StudentPage' });
-  const { annual } = await searchParams;
+  const { annual, currency } = await searchParams;
   const raw = await getProductWithCurrentDownloads(id);
   if (!raw) notFound();
 
   const needsQuote = raw.pricing.some(tier => tier.price > 0);
   const prices = SHOW_PRICING && needsQuote ? await storefrontPrices() : null;
-  const showPricing = SHOW_PRICING && (!needsQuote || (!!prices && !prices.unavailable.includes(id)));
+  const international = locale === 'en' && needsQuote ? CREEM_PRODUCTS.find(item => item.productId === id) : undefined;
+  const useUsd = !!international && currency !== 'CNY';
+  const label = productPrice(raw, prices, useUsd ? 'en' : 'zh');
+  const cnySelected = !!international && !useUsd;
+  const usd = useUsd && prices ? usdOfferView(id, prices, canDeliverCreem(), await lifetimeOwnership()) : undefined;
+  const showPricing = SHOW_PRICING && (!needsQuote || label.kind !== 'unavailable');
   const product = priceProduct(localizeProduct(raw, locale as Locale), prices?.cny ?? {});
   const isAnnual = annual === 'true';
   const trialHref = getAppTrialHref(product.id);
@@ -105,7 +116,7 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
   const softwareTrial = isSoftwareLicensingEnabled() && isSoftwareProductId(id);
   const freeLicenseOffer = !!prices && hasLimitedFreeLicense(product, isFreeProduct(id, prices.siteFree, prices.freeIds));
   // 领过码就把下载区的引导换成「去账户页查看」，不再劝人重复领取一次。
-  const licenseClaimed = softwareTrial ? await hasClaimedLicense(id) : false;
+  const licenseClaimed = usd?.owned || (softwareTrial && await hasClaimedLicense(id));
   const studentSubject = encodeURIComponent(`${student('emailSubject')} · ${product.name}`);
   const studentLink = 'inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2';
   const studentActions = (
@@ -130,7 +141,8 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
   const productSchema = buildProductSchema({
     product: freeLicenseOffer ? { ...product, pricing: product.pricing.map(plan => ({ ...plan, price: 0 })) } : product,
     locale: locale as Locale,
-    showPricing,
+    showPricing: showPricing && (!usd || usd.status === 'free' || !!usd.href),
+    usdMinor: usd?.amount,
     // 集成路线写进 featureList：页面上可见，措辞与页面一致（含验证状态）。
     // 其他产品没有这个概念，只给 XIsland 传。
     featureList:
@@ -158,7 +170,7 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
       <Header />
       <main className="container mx-auto px-4 pb-12 pt-4">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-          <TransitionLink href="/products" className="inline-flex min-h-8 items-center gap-1.5 t-footnote text-gray-400 transition-colors hover:text-white">
+          <TransitionLink href={`/${locale}/products`} className="inline-flex min-h-8 items-center gap-1.5 t-footnote text-gray-400 transition-colors hover:text-white">
             <span aria-hidden>←</span> {t('backToProducts')}
           </TransitionLink>
           <div className="flex flex-wrap items-center gap-1.5">
@@ -190,6 +202,12 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
                   className="inline-flex items-center gap-2 rounded-full bg-violet-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-violet-500"
                 >
                   {licenseClaimed ? t('licenseClaimOwnedCta') : t('claimLicenseCta')}
+                </a>
+              )}
+              {showPricing && needsQuote && !licenseClaimed && label.kind === 'paid' && (
+                <a href="#pricing" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--site-border)] bg-[var(--site-choice)] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10">
+                  <ProductPriceLabel price={label} />
+                  <span className="text-white/75">{useUsd ? 'USD · Lifetime' : t('periodLifetime')} ↓</span>
                 </a>
               )}
               {primaryDownload ? (
@@ -279,7 +297,8 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
 
         <InstallCommand product={product} />
 
-        <DownloadSection product={product} licenseClaimed={licenseClaimed} siteFreeEnabled={freeLicenseOffer} />
+        <DownloadSection product={product} licenseClaimed={licenseClaimed} siteFreeEnabled={freeLicenseOffer}
+          pricingHref={cnySelected ? `/products/${id}?currency=CNY#pricing` : undefined} />
 
         {/* 更新日志入口。放在下载区之后而不是导航里：它是「装完之后」才会看的页面，
             放在这里既不抢首屏，也让爬虫有一条从产品页直达的路径。 */}
@@ -398,7 +417,7 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
             {freeLicenseOffer && <div className="mx-auto mb-6 max-w-2xl rounded-2xl border border-violet-400/20 bg-violet-500/5 p-5 text-center">
               <p className="text-white">{prices?.siteFree ? freeLicenseBannerTitle[locale as Locale] : locale === 'en' ? 'Claim a free lifetime activation code for this app.' : '本产品限时免费，可领取永久激活码。'}</p>
               <p className="mt-2 text-sm leading-relaxed text-white/70">{locale === 'en' ? 'One clear path: 1) Download and try every feature for 7 days — no login needed. 2) Sign in and claim the free lifetime code below; it is emailed to your registered address and shown in your account. 3) Enter the code in the app to keep using it after the trial. Up to 3 devices per product, with device unlinking.' : '一条清晰路径：① 下载后完整体验 7 天，无需登录；② 登录后在下方「免费领取」档领取永久激活码，激活码会发到注册邮箱，也可在账户页查看；③ 把激活码填入软件，试用结束后继续永久使用。每款最多激活 3 台设备，支持解绑换机。'}</p>
-              <Link href="/pricing#compare" className="mt-3 inline-flex min-h-11 items-center text-violet-300 underline underline-offset-4">{locale === 'en' ? 'Compare a single license with Meteor Pass' : '比较单品授权与 Meteor Pass'}</Link>
+              <Link href={locale === 'en' ? '/pricing?currency=CNY#compare' : '/pricing#compare'} className="mt-3 inline-flex min-h-11 items-center text-violet-300 underline underline-offset-4">{locale === 'en' ? 'Compare a single license with Meteor Pass' : '比较单品授权与 Meteor Pass'}</Link>
             </div>}
             {product.status === 'coming_soon' ? (
               <div className="glass-card mx-auto max-w-2xl rounded-3xl px-8 py-12 text-center">
@@ -426,35 +445,50 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
                 <div className="flex flex-wrap items-center justify-center gap-x-4">{studentActions}</div>
               </div>
             )}
-            <ProductPricingCards
-              plans={product.pricing.map((plan) => ({
-                id: plan.id,
-                name: plan.name,
-                price: freeLicenseOffer ? 0 : isAnnual && plan.period === '月' ? Math.round(plan.price * ANNUAL_DISCOUNT * 100) / 100 : plan.price,
-                basePrice: plan.price,
-                originalPrice: freeLicenseOffer ? plan.price : plan.originalPrice,
-                period: isAnnual && plan.period === '月'
-                  ? t('periodMonthlyAnnual')
-                  : plan.period === '月'
-                    ? t('periodMonthly')
-                    : plan.period === '年'
-                      ? t('periodYearly')
-                      : t('periodLifetime'),
-                features: plan.features,
-                isPopular: false,
-              }))}
-              productId={product.id}
-              productName={product.name}
-              isAnnual={isAnnual && product.pricing.some((p) => p.period === '月')}
-              // 桌面软件（XIsland / XNook）领取的是永久激活码，去账户页的激活码面板取；
-              // 其余可直接下载的产品仍然只把用户带到下载区，不逼他先登录。
-              claimDoneHref={isSoftwareProductId(product.id) ? '/account#software-licenses' : undefined}
-              downloadAnchor={
-                !freeLicenseOffer && product.downloads?.some((d) => !d.gated)
-                  ? '#download'
-                  : undefined
-              }
-            />
+            {international && usd && usd.status !== 'free' ? (
+              <div className="mx-auto max-w-sm">
+                <CreemOfferCard id={international.productId} offer={usd} features={product.pricing.find(plan => plan.id === 'lifetime')?.features} />
+                <div className="mt-4"><CreemTerms /></div>
+              </div>
+            ) : (
+              <ProductPricingCards
+                plans={product.pricing.map((plan) => ({
+                  id: plan.id,
+                  name: plan.name,
+                  price: freeLicenseOffer ? 0 : isAnnual && plan.period === '月' ? Math.round(plan.price * ANNUAL_DISCOUNT * 100) / 100 : plan.price,
+                  basePrice: plan.price,
+                  originalPrice: freeLicenseOffer ? (useUsd ? undefined : plan.price) : plan.originalPrice,
+                  period: isAnnual && plan.period === '月'
+                    ? t('periodMonthlyAnnual')
+                    : plan.period === '月'
+                      ? t('periodMonthly')
+                      : plan.period === '年'
+                        ? t('periodYearly')
+                        : t('periodLifetime'),
+                  features: plan.features,
+                  isPopular: false,
+                }))}
+                productId={product.id}
+                productName={product.name}
+                isAnnual={isAnnual && product.pricing.some((p) => p.period === '月')}
+                // 桌面软件（XIsland / XNook）领取的是永久激活码，去账户页的激活码面板取；
+                // 其余可直接下载的产品仍然只把用户带到下载区，不逼他先登录。
+                claimDoneHref={isSoftwareProductId(product.id) ? '/account#software-licenses' : undefined}
+                downloadAnchor={
+                  !freeLicenseOffer && product.downloads?.some((d) => !d.gated)
+                    ? '#download'
+                    : undefined
+                }
+              />
+            )}
+            {international && !freeLicenseOffer && (
+              <div className="mt-4 text-center">
+                <Link href={`/products/${id}${useUsd ? '?currency=CNY' : ''}#pricing`}
+                  className="inline-flex min-h-11 items-center text-sm text-[color:var(--site-accent)] underline underline-offset-4">
+                  {useUsd ? 'View price in CNY' : 'View price in USD'}
+                </Link>
+              </div>
+            )}
 
             {/* 单品与全站会员是同一套商业模式的两条路径，这里给出通往 Pass 的入口。
                 用 next-intl 的 Link 而不是 TransitionLink：后者是原生 next/link，
@@ -462,7 +496,7 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
             <p className="mt-8 text-center text-sm text-white/60">
               {t('passPrompt')}
               <Link
-                href="/pricing"
+                href={cnySelected ? '/pricing?currency=CNY' : '/pricing'}
                 className="ml-2 text-violet-300 transition-colors hover:text-violet-200"
               >
                 {t('passCta')}

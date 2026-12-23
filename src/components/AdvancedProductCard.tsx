@@ -6,23 +6,22 @@ import { LocalizedProduct } from '@/data/products';
 import { SHOW_PRICING, categoryColors, categoryLabels, categoryLabelsEn } from '@/lib/constants';
 import ProductVisual from './ProductVisual';
 import { DARK_COVER_PRODUCT_IDS } from '@/data/product-cover-sources';
-import { freeLicenseClaimLabel } from '@/data/free-license-offer';
+import ProductPriceLabel from './ProductPriceLabel';
+import type { ProductPrice } from '@/lib/pricing/display';
 import ProductLogo from './ProductLogo';
 import TransitionLink from './TransitionLink';
 
 interface AdvancedProductCardProps {
   product: LocalizedProduct;
-  freeLifetimeClaim?: boolean;
+  price?: ProductPrice;
   /** 最新版本发布日期（YYYY-MM-DD），服务端从 release 快照算好传入；无真实数据不传 */
-  pricesAvailable?: boolean;
   releaseDate?: string;
 }
 
-export default function AdvancedProductCard({ product, freeLifetimeClaim = false, pricesAvailable = true, releaseDate }: AdvancedProductCardProps) {
+export default function AdvancedProductCard({ product, price, releaseDate }: AdvancedProductCardProps) {
   const locale = useLocale();
   const t = useTranslations('ProductsPage');
   const cardRef = useRef<HTMLDivElement>(null);
-  const minPrice = SHOW_PRICING ? Math.min(...product.pricing.map((p) => p.price)) : 0;
 
   useEffect(() => {
     const card = cardRef.current;
@@ -56,7 +55,7 @@ export default function AdvancedProductCard({ product, freeLifetimeClaim = false
   }, []);
 
   return (
-    <TransitionLink href={`/products/${product.id}`} className="group relative block">
+    <TransitionLink href={`/${locale}/products/${product.id}`} className="group relative block">
       <div
         ref={cardRef}
         className="relative overflow-hidden rounded-2xl border border-white/[0.06] bg-white/[0.02] p-4 transition-all duration-300 hover:border-white/10 hover:shadow-2xl hover:shadow-primary/5"
@@ -108,24 +107,8 @@ export default function AdvancedProductCard({ product, freeLifetimeClaim = false
           </div>
 
           {/* Price + CTA row */}
-          <div className="flex items-center justify-between">
-            {SHOW_PRICING && (pricesAvailable || minPrice === 0) && (
-              <div className="flex items-baseline gap-1">
-                {freeLifetimeClaim || minPrice === 0 ? (
-                  <span className="flex items-baseline gap-1.5">
-                    {freeLifetimeClaim && minPrice ? (
-                      <span className="text-sm text-white/35 line-through">¥{minPrice}</span>
-                    ) : null}
-                    <span className="text-emerald-400 font-semibold text-sm">{freeLifetimeClaim ? freeLicenseClaimLabel[locale as 'zh' | 'en'] : t('free')}</span>
-                  </span>
-                ) : (
-                  <>
-                    <span className="text-xl font-bold text-white">¥{minPrice}</span>
-                    <span className="text-xs text-white/60">{t('from')}</span>
-                  </>
-                )}
-              </div>
-            )}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            {SHOW_PRICING && price && <ProductPriceLabel price={price} />}
 
             <span className="text-xs text-white/60 group-hover:text-primary transition-colors flex items-center gap-1">
               {t('details')}

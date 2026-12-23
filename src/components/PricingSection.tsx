@@ -154,7 +154,7 @@ export default function PricingSection({
           </div>}
           <p className="mt-4 text-center text-sm text-white/70">
             {['xisland', 'xnook'].map(id => (
-              <Link key={id} href={`/products/${id}#pricing`} className="mr-4 inline-flex min-h-11 items-center gap-1 underline underline-offset-4">
+              <Link key={id} href={`/products/${id}${locale === 'en' ? '?currency=CNY' : ''}#pricing`} className="mr-4 inline-flex min-h-11 items-center gap-1 underline underline-offset-4">
                 {id === 'xisland' ? 'XIsland' : 'XNook'} {singlePrice(id)}
               </Link>
             ))}
@@ -165,7 +165,7 @@ export default function PricingSection({
         {/* Pass 三档 —— cosmic 模式下背景铺一片星座星图：
             三档作为星座的三颗主星，星轨连线横向贯穿，玻璃卡背后透出夜空。
             连线是纯装饰，不承载交互，prefers-reduced-motion 下不播动画。 */}
-        <div className="relative max-w-5xl mx-auto">
+        <div id="pass" className="relative mx-auto max-w-5xl scroll-mt-24">
           {cosmic && <ConstellationField />}
           <PassStatusNotice error={pass.error} onRetry={pass.retry} />
 

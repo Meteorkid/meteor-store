@@ -2,11 +2,12 @@
 
 import { usePassStatus } from './usePassStatus';
 import { Link } from '@/i18n/navigation';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 
 export default function PassOwnedBadge() {
   const { status } = usePassStatus();
   const t = useTranslations('PassOwnedBadge');
+  const locale = useLocale();
   if (!status?.hasPass) return null;
   const planName = status.currentPlan ? t(status.currentPlan) : '';
 
@@ -19,7 +20,7 @@ export default function PassOwnedBadge() {
       </p>
       <p className="mt-1 text-xs text-white/40">
         {t('hint')}{' '}
-        <Link href="/pricing" className="text-emerald-400 underline underline-offset-2 hover:text-emerald-300">
+        <Link href={locale === 'en' ? '/pricing?currency=CNY#pass' : '/pricing#pass'} className="text-emerald-400 underline underline-offset-2 hover:text-emerald-300">
           {t('manageLink')}
         </Link>
       </p>

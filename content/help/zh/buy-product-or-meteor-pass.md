@@ -1,11 +1,10 @@
-## 先选软件与使用期限
+## 先选产品和授权期限
 
-软件激活码的期限分为 **一个月、一年、永久**，购买方式保持两种：
+- **单品**适合只需一款软件的用户。[XNook](/zh/products/xnook#pricing) 和 [XIsland](/zh/products/xisland#pricing) 均可永久买断。
+- **Mac 桌面效率包**包含两款软件的激活码，可按年购买或永久买断。
+- **Meteor Pass**覆盖 XIsland 工具线，可选择一个月、一年或永久授权。详见[覆盖范围与续期](/zh/docs/meteor-pass-access-and-renewal)。
 
-- **购买单品**：在 XNook 或 XIsland 的产品页购买永久使用权，当前单品提供永久买断。
-- **购买 Meteor Pass**：在[定价页](/zh/pricing)选择一个月、一年或永久方案；购买后为 XNook 和 XIsland 分别发放对应期限的激活码。
-
-一个月和一年方案来自 Meteor Pass，并不是单品页面上的独立套餐。各套餐的价格和覆盖范围以购买页面展示为准；已有 Meteor Pass 权益说明见[覆盖范围与续期](/zh/docs/meteor-pass-access-and-renewal)。
+[中文定价页](/zh/pricing)显示人民币价格。[英文定价页](/en/pricing#international)提供美元买断方案。付款前请核对币种、实付金额和限免标记。
 
 ## 完成购买
 
@@ -19,7 +18,7 @@
 
 ## 购买前可以试用吗
 
-XNook 和 XIsland 首次联网后可开始 14 天试用。激活后，每款软件分别最多绑定 3 台设备；成功联网验证后最多可离线使用 7 天，且不能超过使用权期限。永久使用权无需续费，但仍需定期联网核验。
+XNook 和 XIsland 首次联网后可开始 7 天试用。激活后，每款软件分别最多绑定 3 台设备；成功联网验证后最多可离线使用 7 天，且不能超过使用权期限。永久使用权无需续费，但仍需定期联网核验。
 
 站内应用和免费产品保留各自的获取方式，详见[产品类型说明](/zh/docs/understand-product-types)。
 

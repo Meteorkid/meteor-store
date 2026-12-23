@@ -780,7 +780,7 @@
   "PricingPage": {
     "eyebrow": "Pricing",
     "title": "Choose your license",
-    "description": "Compare lifetime licenses in USD or scroll down for plans in CNY. Lab and open-source tools remain free."
+    "description": "Compare one-time licenses in USD. For monthly, annual and lifetime plans in Chinese yuan, select “View CNY plans”."
   },
   "StoryPage": {
     "title": "A Letter from the Store Owner",
@@ -1187,7 +1187,7 @@
     "title": "FAQ",
     "subtitle": "If you have other questions, feel free to contact us",
     "faq1Question": "How to purchase products?",
-    "faq1Answer": "Choose your desired product and plan, click 'Buy Now', and complete payment via Alipay. After successful payment, a confirmation email will be sent to your inbox automatically.",
+    "faq1Answer": "Choose a license on a product page or the pricing page. Pay by card through Creem for USD purchases, or select CNY to see the local payment options. We’ll send a confirmation email after payment.",
     "faq2Question": "How to get the product after purchase?",
     "faq2Answer": "After successful payment, we send the order details and activation code by email. Download links remain on the product page, and a verified account using the same email can view the licence key.",
     "faq3Question": "Are refunds supported?",
@@ -1209,7 +1209,7 @@
   "PricingSection": {
     "eyebrow": "Pricing",
     "title": "One pass, the whole line",
-    "subtitle": "To be clear: all {count} current tools can be had for free right now. The Pass buys the tools this line ships next, plus one license covering the whole line instead of claiming each app separately.",
+    "subtitle": "Buy an individual license or get all {count} personal tools in the XIsland line with Meteor Pass. New tools are included while your pass is active.",
     "periodMonthly": "mo",
     "periodAnnual": "yr",
     "redeemCta": "Have an invitation code? Redeem it",
@@ -1231,7 +1231,7 @@
     "compareClaimCost": "¥0. Sign in to claim.",
     "compareCoverage": "Tools",
     "comparePerProduct": "Claim each tool separately",
-    "comparePassCoverage": "One license covers all {count} personal tools on the XIsland line. Current tools are also free individually — the Pass value is future tools included automatically.",
+    "comparePassCoverage": "One license covers all {count} personal tools in the XIsland line. You can claim any tools marked free separately.",
     "compareTerm": "Access",
     "compareSingleTerm": "Lifetime use of the app you claim, including future updates to that app.",
     "comparePassTerm": "One month, one year, or lifetime. Renew monthly and annual passes manually.",

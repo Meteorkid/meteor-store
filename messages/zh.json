@@ -780,7 +780,7 @@
   "PricingPage": {
     "eyebrow": "定价",
     "title": "Meteor Pass · XIsland 工具线通行证",
-    "description": "现有 {count} 款工具现在都能免费拿到。Meteor Pass 买的是这条工具线今后新增的工具自动包含，外加一份授权统一覆盖整条线。可按月、按年或永久开通。"
+    "description": "XIsland 和 XNook 可单独买断，也可选桌面效率包或 Meteor Pass。限免期间可领取的产品以页面标注为准。"
   },
   "StoryPage": {
     "title": "一封来自店主的信",
@@ -1187,7 +1187,7 @@
     "title": "常见问题",
     "subtitle": "如果你有其他问题，请随时联系我们",
     "faq1Question": "如何购买产品？",
-    "faq1Answer": "选择你想要的产品和方案，点击「立即购买」，通过支付宝完成支付。支付成功后，确认邮件会自动发送到你的邮箱。",
+    "faq1Answer": "在产品页或定价页选择方案。人民币订单通过站内支持的支付方式结算，美元买断可在英文站通过 Creem 刷卡支付。付款成功后请查收确认邮件。",
     "faq2Question": "购买后如何获取产品？",
     "faq2Answer": "支付成功后，我们会通过邮件发送订单信息和激活码；产品下载入口保留在对应产品页，使用同一邮箱注册并验证后也可在账户中心查看授权码。",
     "faq3Question": "是否支持退款？",
@@ -1209,7 +1209,7 @@
   "PricingSection": {
     "eyebrow": "定价",
     "title": "一张通行证，拿下整条工具线",
-    "subtitle": "说清楚：现有 {count} 款工具现在都能免费拿到，Pass 买的不是它们，而是这条工具线今后新增的工具，外加一份授权统一覆盖整条线、不用逐款领取。",
+    "subtitle": "按需买断单个工具，或用 Meteor Pass 覆盖 XIsland 工具线的 {count} 款个人工具。通行证有效期内还可使用这条产品线的新作。",
     "periodMonthly": "月",
     "periodAnnual": "年",
     "redeemCta": "有邀请码？点此兑换",
@@ -1231,7 +1231,7 @@
     "compareClaimCost": "¥0，登录后领取",
     "compareCoverage": "适用软件",
     "comparePerProduct": "每款分别领取",
-    "comparePassCoverage": "一份授权覆盖 XIsland 工具线的 {count} 款个人工具。现有工具也能逐款免费拿，Pass 的价值在今后新增的工具自动包含。",
+    "comparePassCoverage": "一份授权覆盖 XIsland 工具线的 {count} 款个人工具。限免单品可单独领取。",
     "compareTerm": "有效期",
     "compareSingleTerm": "领取后可永久使用该软件，包含该软件后续版本更新。",
     "comparePassTerm": "一个月、一年或永久。月付和年付到期后可手动续期。",

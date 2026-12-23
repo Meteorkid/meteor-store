@@ -1,11 +1,10 @@
-## Choose an app and a term
+## Choose a license
 
-Software activation codes have three terms: **1 month, 1 year, and Lifetime**. There are two purchase paths:
+- **Individual app** — Buy a lifetime license for [XNook](/en/products/xnook#pricing) or [XIsland](/en/products/xisland#pricing).
+- **Mac Desktop Efficiency Bundle** — Get a separate code for each app.
+- **Meteor Pass** — Cover the XIsland tool line. See [coverage and renewal](/en/docs/meteor-pass-access-and-renewal).
 
-- **Buy one app**: Purchase lifetime access on the XNook or XIsland product page. Individual app purchases currently offer lifetime access.
-- **Buy Meteor Pass**: Choose 1 month, 1 year, or Lifetime on the [pricing page](/en/pricing). The purchase provides separate XNook and XIsland codes with the matching term.
-
-The 1 month and 1 year options come from Meteor Pass; they are not separate plans on the individual app pages. Check the purchase page for current prices and coverage. Existing Pass terms are described in [Meteor Pass coverage and renewal](/en/docs/meteor-pass-access-and-renewal).
+[USD prices](/en/pricing#international) are for one-time lifetime purchases through Creem. Choose [CNY plans](/en/pricing?currency=CNY) for prices in Chinese yuan, including an annual bundle and monthly or annual Pass options. Check the currency, price and any free offers before paying.
 
 ## Complete a purchase
 
@@ -19,7 +18,7 @@ Purchased codes and codes granted directly by an administrator work the same way
 
 ## Try before buying
 
-XNook and XIsland offer a 14-day trial that starts online. Each app supports up to 3 devices. Successful online verification allows up to 7 days of offline use, without extending the entitlement beyond its expiry. Lifetime access does not need renewal, but still needs periodic online verification.
+XNook and XIsland offer a 7-day trial that starts online. Each app supports up to 3 devices. Successful online verification allows up to 7 days of offline use, without extending the entitlement beyond its expiry. Lifetime access does not need renewal, but still needs periodic online verification.
 
 In-browser apps and free products keep their own access flows. See [product types](/en/docs/understand-product-types) for details.
 

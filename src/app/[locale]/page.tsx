@@ -11,15 +11,14 @@ import FeaturesSection from '@/components/FeaturesSection';
 import NewsletterSection from '@/components/NewsletterSection';
 import FAQSection from '@/components/FAQSection';
 import TerminalSection from '@/components/TerminalSection';
-import PricingSection from '@/components/PricingSection';
+import StorefrontPricing from '@/components/StorefrontPricing';
 import CTASection from '@/components/CTASection';
 import BackToTop from '@/components/BackToTop';
-import { labProductIds, productLineIds } from '@/data/product-tracks';
+import { labProductIds } from '@/data/product-tracks';
 import { products } from '@/data/products';
 import { storefrontPrices } from '@/lib/pricing/store';
-import { priceKey } from '@/lib/pricing/model';
-import { currentFreeLicenseOffers } from '@/lib/software-licenses/offers';
-import { freeLicenseClaimLabel } from '@/data/free-license-offer';
+import { lifetimeOwnership } from '@/lib/pricing/ownership';
+import { productPrice } from '@/lib/pricing/display';
 import { latestSnapshotRelease } from '@/data/product-changelog';
 import { webAppCount } from '@/data/app-manifest';
 import { localizeHelpArticles } from '@/data/help-articles';
@@ -50,17 +49,11 @@ export default async function Home({
   setRequestLocale(locale);
   const language = locale === 'en' ? 'en' : 'zh';
   const prices = SHOW_PRICING ? await storefrontPrices() : null;
-  const { freeLicenseOffers, bundleFree } = currentFreeLicenseOffers(language, prices);
-  const freeLicenseIds = new Set(freeLicenseOffers.map(offer => offer.id));
+  const owned = prices && language === 'en' ? await lifetimeOwnership() : undefined;
+  const labels = Object.fromEntries(products.map(product => [product.id, productPrice(product, prices, language)]));
   const orbitProducts = products.map((product) => {
-    const paidPrice = prices?.cny[priceKey('CNY', product.id, 'lifetime')]?.price ?? Math.min(...product.pricing.map(plan => plan.price));
-    const priceLabel = (!prices || prices.unavailable.includes(product.id)) && paidPrice > 0
-      ? (language === 'en' ? 'View details' : '查看详情')
-      : freeLicenseIds.has(product.id)
-      ? `${freeLicenseClaimLabel[language]} · ${language === 'en' ? `was ¥${paidPrice}` : `原价 ¥${paidPrice}`}`
-      : product.status === 'coming_soon'
-        ? (language === 'en' ? 'Coming soon' : '即将上架')
-        : paidPrice > 0 ? `¥${paidPrice}` : (language === 'en' ? 'Free' : '免费');
+    const { label, original } = labels[product.id];
+    const priceLabel = original ? `${label} · ${language === 'en' ? 'was' : '原价'} ${original}` : label;
     return {
       id: product.id,
       name: product.name[language],
@@ -101,7 +94,7 @@ export default async function Home({
       <FourRegions locale={language} />
 
       {/* Products Section */}
-      <ProductShowcase prices={prices?.cny ?? null} unavailable={prices?.unavailable} freeLicenseIds={freeLicenseOffers.map(offer => offer.id)} releaseDates={releaseDates} />
+      <ProductShowcase prices={labels} releaseDates={releaseDates} />
 
       {/* Product Demo */}
       <ProductDemo />
@@ -109,9 +102,7 @@ export default async function Home({
       {/* Features Section（核心能力） */}
       <FeaturesSection layout="grid" featureCount={4} />
 
-      {/* Pricing Section —— 全站唯一的定价区块。
-          数量在服务端算，且只数主产品线：Pass 不覆盖实验室那七款（它们本来就免费） */}
-      {prices && <PricingSection prices={prices.cny} unavailable={prices.unavailable} bundleFree={bundleFree} productCount={productLineIds.length} freeLicenseOffers={freeLicenseOffers} />}
+      {SHOW_PRICING && <StorefrontPricing prices={prices} locale={language} owned={owned} home />}
 
       {/* Newsletter Section */}
       <NewsletterSection />

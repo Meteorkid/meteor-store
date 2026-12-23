@@ -1,24 +1,16 @@
 ## What Meteor Pass covers
 
-First, the honest part: the five existing tools on this line can all be obtained free right now — XIsland and XNook offer a free lifetime license to claim, and Statux, Claude Phone Control and Cursor Source Analyzer are already free. Meteor Pass does not buy those five; it buys **future tools added to this line** (included automatically while your Pass is active) plus **one unified license** instead of claiming each tool separately. Lab projects and other standalone products are outside this scope.
+Meteor Pass covers XIsland, XNook and new personal tools added to the XIsland line while your pass is active. You can also buy an individual lifetime license. Free tools and any limited-time offers are marked on their product pages.
 
 Some tools on this line run in the browser; others are downloaded and installed, or activated with a license key in third-party software. Pass only answers whether you have access; it does not change how each tool is delivered.
 
 ## Plans and pricing
 
-Three plans are available on the homepage pricing section. Pricing is the same for everyone — there are no regional tiers or hidden fees:
+The [pricing page](/en/pricing#international) shows current USD prices for lifetime licenses. Select [View CNY plans](/en/pricing?currency=CNY) for monthly, annual and lifetime options in Chinese yuan. The payment screen shows the final amount before you pay.
 
-| Plan | Price | Original | Duration |
-|------|-------|----------|----------|
-| Monthly | ¥9 | ¥39 | 1 month |
-| Annual | ¥19 | ¥99 | 12 months |
-| Lifetime | ¥99 | ¥199 | Forever |
-
-Discounted prices run until 2026-12-31.
-
-Monthly covers you for a single billing cycle and works well if you are trying things out or only need access for a short window. Annual is the recommended plan — it averages about ¥1.6 per month and saves you 82% compared to paying monthly. Lifetime is a one-time purchase with no expiration or renewal ever.
-
-All plans cover the same XIsland-line tools. The differences are duration, price, and support priority (Annual and Lifetime users get priority email support; Lifetime users also get a direct line to the store owner).
+- **Monthly** covers one month and can be renewed manually.
+- **Annual** covers 12 months with one payment.
+- **Lifetime** has no expiry date. Later price changes do not affect completed purchases.
 
 ### What each plan includes
 
@@ -53,7 +45,7 @@ Before your monthly or annual Pass expires, the system sends a reminder to your 
 
 This does not affect products you bought individually. Single-product purchases are permanent and stay with your account regardless of your Pass status. If you paid for a product directly, losing Pass coverage does not take it away.
 
-To renew, simply purchase a new Pass plan from the homepage pricing section. The new coverage stacks on top of your existing expiry as described above.
+To renew a monthly or annual Pass, choose a term under [CNY plans](/en/pricing?currency=CNY). The new coverage stacks on top of your existing expiry as described above.
 
 Lifetime Passes do not expire and do not require renewal.
 
@@ -65,6 +57,6 @@ Pass fills in the gaps on the XIsland line. Any tool on that line you have not p
 
 ### Refunds and Pass coverage
 
-If you request a refund for your Meteor Pass, the Pass is revoked and all products you were accessing through the Pass become unavailable. Products you bought individually — whether before, during, or after the Pass period — are completely unaffected. A Pass refund only removes what the Pass itself provided.
+When a confirmed refund ends your Meteor Pass, access provided only by that Pass ends. Products you bought individually — whether before, during, or after the Pass period — are completely unaffected. A Pass refund only removes what the Pass itself provided.
 
 For the full refund conditions, time window, and process, see the refund policy article.
