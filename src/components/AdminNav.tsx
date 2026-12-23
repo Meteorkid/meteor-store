@@ -46,6 +46,8 @@ export default function AdminNav({ counts }: { counts?: AdminBadgeCounts }) {
         { href: '/admin/review', label: t('review'), badge: liveCounts?.pendingPosts },
         { href: '/tv', label: 'Meteor TV' },
         { href: '/admin/posts', label: t('posts') },
+        { href: '/admin/topics', label: locale === 'en' ? 'Topic proposals' : '话题提议' },
+        { href: '/admin/blog-images', label: locale === 'en' ? 'Blog images' : '博客图片' },
         { href: '/admin/daily', label: locale === 'en' ? 'Daily Fresh' : '每日一新' },
         { href: '/admin/wechat-draft', label: locale === 'en' ? 'WeChat drafts' : '公众号草稿' },
         { href: '/admin/xiaohongshu', label: locale === 'en' ? 'RedNote studio' : '小红书工作台' },

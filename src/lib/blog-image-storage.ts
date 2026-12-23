@@ -1,4 +1,5 @@
 import {
+  DeleteObjectCommand,
   DeleteObjectsCommand,
   HeadObjectCommand,
   ListObjectsV2Command,
@@ -288,6 +289,25 @@ export async function uploadBlogImage(
     key: prepared.reservation.key,
     quota,
   };
+}
+
+/** 管理后台删除单个博客图片对象（仅限 blog/ 前缀，防路径越界）。 */
+export async function deleteBlogImageObject(
+  objectKey: string,
+): Promise<'deleted' | 'unconfigured' | 'failed'> {
+  if (!objectKey.startsWith('blog/') || objectKey.includes('..')) {
+    return 'failed';
+  }
+  const cfg = readR2Config();
+  if (!cfg) return 'unconfigured';
+  try {
+    const client = getClient(cfg);
+    await client.send(new DeleteObjectCommand({ Bucket: cfg.bucket, Key: objectKey }));
+    return 'deleted';
+  } catch (error) {
+    console.error('deleteBlogImageObject failed:', error);
+    return 'failed';
+  }
 }
 
 /** 账户注销时删除该用户前缀下的博客图片；失败保留孤儿对象供后续清理。 */
