@@ -81,8 +81,8 @@ describe('待处理徽标', () => {
   });
 
   it('徽标接到导航项上，也计入总数', () => {
-    expect(navSource).toMatch(/'\/admin\/pathfinder'[^\n]*badge: counts\?\.pendingPathfinder/);
-    expect(navSource).toContain('counts?.pendingPathfinder ?? 0');
+    expect(navSource).toMatch(/'\/admin\/pathfinder'[^\n]*badge: (?:liveCounts|counts)\?\.pendingPathfinder/);
+    expect(navSource).toMatch(/(?:liveCounts|counts)\?\.pendingPathfinder \?\? 0/);
   });
 });
 
