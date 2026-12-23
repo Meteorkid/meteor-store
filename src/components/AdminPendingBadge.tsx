@@ -15,10 +15,17 @@ import { useSyncExternalStore } from 'react';
 
 interface PendingState {
   total: number;
+  counts: {
+    pendingPosts: number;
+    pendingComments: number;
+    pendingReports: number;
+    pendingFeedback: number;
+    pendingPathfinder: number;
+  } | null;
   loaded: boolean;
 }
 
-let state: PendingState = { total: 0, loaded: false };
+let state: PendingState = { total: 0, counts: null, loaded: false };
 const listeners = new Set<() => void>();
 let inflight: Promise<void> | null = null;
 
@@ -36,12 +43,16 @@ function refresh(): Promise<void> {
   if (inflight) return inflight;
   inflight = fetch('/api/admin/pending', { cache: 'no-store' })
     .then((response) => (response.ok ? response.json() : null))
-    .then((data: { total?: number } | null) => {
-      state = { total: typeof data?.total === 'number' ? data.total : 0, loaded: true };
+    .then((data: { total?: number; counts?: PendingState['counts'] } | null) => {
+      state = {
+        total: typeof data?.total === 'number' ? data.total : 0,
+        counts: data?.counts ?? null,
+        loaded: true,
+      };
       emit();
     })
     .catch(() => {
-      state = { total: 0, loaded: true };
+      state = { total: 0, counts: null, loaded: true };
       emit();
     })
     .finally(() => { inflight = null; });
@@ -57,7 +68,12 @@ function subscribe(listener: () => void) {
 
 const getSnapshot = () => state;
 // 服务端渲染时给一个稳定的空状态，避免 hydration 不一致
-const serverSnapshot: PendingState = { total: 0, loaded: false };
+const serverSnapshot: PendingState = { total: 0, counts: null, loaded: false };
+
+/** 供后台侧栏读取最新待办分项计数（与头像角标共享同一次请求）。 */
+export function useAdminPendingCounts() {
+  return useSyncExternalStore(subscribe, getSnapshot, () => serverSnapshot).counts;
+}
 
 /** 供其它组件在完成操作后刷新角标（比如批量审核之后）。 */
 export function refreshAdminPending() {

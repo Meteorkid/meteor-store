@@ -1,4 +1,4 @@
-import { desc } from 'drizzle-orm';
+import { and, desc, eq, ilike, sql, type SQL } from 'drizzle-orm';
 import { db } from './db';
 import { adminAuditLogs } from './db/schema';
 import type { SessionPayload } from './auth';
@@ -61,6 +61,37 @@ export async function logAdminAction(
  */
 export const AUDIT_LOG_PAGE_SIZE = 200;
 
+export interface AdminAuditQuery {
+  adminEmail?: string;
+  action?: string;
+  targetId?: string;
+  page?: number;
+  pageSize?: number;
+}
+
+export interface AdminAuditPage {
+  logs: AdminAuditEntry[];
+  total: number;
+  page: number;
+  pageSize: number;
+}
+
+function escapeAuditLike(input: string): string {
+  return input.replace(/[\\%_]/g, (ch) => `\\${ch}`);
+}
+
+function mapAuditRow(row: typeof adminAuditLogs.$inferSelect): AdminAuditEntry {
+  let detail: Record<string, unknown> | null = null;
+  if (row.detail) {
+    try {
+      detail = JSON.parse(row.detail) as Record<string, unknown>;
+    } catch {
+      detail = null;
+    }
+  }
+  return { ...row, detail };
+}
+
 /** 查询最近的审计日志（只读、按时间倒序）。 */
 export async function listAdminAuditLogs(
   limit = AUDIT_LOG_PAGE_SIZE,
@@ -71,15 +102,63 @@ export async function listAdminAuditLogs(
     .orderBy(desc(adminAuditLogs.createdAt))
     .limit(Math.min(Math.max(limit, 1), 500));
 
-  return rows.map((row) => {
-    let detail: Record<string, unknown> | null = null;
-    if (row.detail) {
-      try {
-        detail = JSON.parse(row.detail) as Record<string, unknown>;
-      } catch {
-        detail = null;
-      }
-    }
-    return { ...row, detail };
-  });
+  return rows.map(mapAuditRow);
+}
+
+/** 按管理员、动作前缀、目标 ID 筛选并分页查询审计日志。 */
+export async function queryAdminAuditLogs(input: AdminAuditQuery = {}): Promise<AdminAuditPage> {
+  const pageSize = Math.min(Math.max(input.pageSize ?? 50, 1), 500);
+  const page = Math.max(input.page ?? 1, 1);
+  const conditions: SQL[] = [];
+  const adminEmail = input.adminEmail?.trim();
+  const action = input.action?.trim();
+  const targetId = input.targetId?.trim();
+  if (adminEmail) conditions.push(ilike(adminAuditLogs.adminEmail, `%${escapeAuditLike(adminEmail)}%`));
+  if (action) conditions.push(ilike(adminAuditLogs.action, `${escapeAuditLike(action)}%`));
+  if (targetId) conditions.push(eq(adminAuditLogs.targetId, targetId));
+  const where = conditions.length > 0 ? and(...conditions) : undefined;
+
+  const [rows, totalRows] = await Promise.all([
+    db
+      .select()
+      .from(adminAuditLogs)
+      .where(where)
+      .orderBy(desc(adminAuditLogs.createdAt))
+      .limit(pageSize)
+      .offset((page - 1) * pageSize),
+    db
+      .select({ total: sql<number>`count(*)::int` })
+      .from(adminAuditLogs)
+      .where(where),
+  ]);
+
+  return {
+    logs: rows.map(mapAuditRow),
+    total: Number(totalRows[0]?.total ?? 0),
+    page,
+    pageSize,
+  };
+}
+
+/** CSV 单元格转义，并对公式前缀加单引号防表格软件执行。 */
+export function toAuditCsv(logs: AdminAuditEntry[]): string {
+  const cell = (value: unknown) => {
+    const raw = value === null || value === undefined ? '' : String(value);
+    const safe = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
+    return `"${safe.replaceAll('"', '""')}"`;
+  };
+  const header = ['createdAt', 'adminEmail', 'action', 'targetType', 'targetId', 'ip', 'detail'];
+  const lines = [
+    header.join(','),
+    ...logs.map((log) => [
+      log.createdAt,
+      log.adminEmail,
+      log.action,
+      log.targetType ?? '',
+      log.targetId ?? '',
+      log.ip ?? '',
+      log.detail ? JSON.stringify(log.detail) : '',
+    ].map(cell).join(',')),
+  ];
+  return lines.join('\r\n');
 }

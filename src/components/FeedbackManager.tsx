@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { formatAdminTimestamp } from '@/lib/admin-date';
+import { refreshAdminPending } from './AdminPendingBadge';
 
 interface FeedbackItem {
   id: string;
@@ -42,7 +43,7 @@ export default function FeedbackManager({
     }
   }
 
-  const resolve = async (id: string, status: 'resolved' | 'dismissed') => {
+  const resolve = async (id: string, status: 'pending' | 'resolved' | 'dismissed') => {
     setBusy(id);
     setError('');
     setNotice('');
@@ -55,9 +56,37 @@ export default function FeedbackManager({
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || t('operationFailed'));
       setItems((current) => current.map((item) => (
-        item.id === id ? { ...item, status, resolvedAt: new Date().toISOString() } : item
+        item.id === id
+          ? {
+              ...item,
+              status,
+              resolvedAt: status === 'pending' ? null : new Date().toISOString(),
+            }
+          : item
       )));
-      setNotice(status === 'resolved' ? t('statusResolved') : t('statusDismissed'));
+      setNotice(status === 'pending' ? t('reopened') : status === 'resolved' ? t('statusResolved') : t('statusDismissed'));
+      refreshAdminPending();
+    } catch (operationError) {
+      setError(operationError instanceof Error ? operationError.message : t('operationFailed'));
+    } finally {
+      setBusy('');
+    }
+  };
+
+  const remove = async (id: string) => {
+    if (!window.confirm(t('deleteConfirm'))) return;
+    setBusy(id);
+    setError('');
+    setNotice('');
+    try {
+      const response = await fetch(`/api/admin/feedback?id=${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || t('operationFailed'));
+      setItems((current) => current.filter((item) => item.id !== id));
+      setNotice(t('deleted'));
+      refreshAdminPending();
     } catch (operationError) {
       setError(operationError instanceof Error ? operationError.message : t('operationFailed'));
     } finally {
@@ -128,26 +157,45 @@ export default function FeedbackManager({
             {item.email && <a href={`mailto:${item.email}`} className="text-violet-400 hover:text-violet-300">{item.email}</a>}
           </div>
           <p className="mt-4 whitespace-pre-wrap break-words text-sm leading-relaxed text-white/75">{item.content}</p>
-          {item.status === 'pending' && (
-            <div className="mt-5 flex justify-end gap-3">
+          <div className="mt-5 flex flex-wrap justify-end gap-2">
+            {item.status === 'pending' ? (
+              <>
+                <button
+                  type="button"
+                  disabled={busy === item.id}
+                  onClick={() => resolve(item.id, 'dismissed')}
+                  className="min-h-9 rounded-lg border border-white/15 px-3 py-1.5 text-xs text-white/70 transition-colors hover:bg-white/[0.06] disabled:opacity-50"
+                >
+                  {t('dismiss')}
+                </button>
+                <button
+                  type="button"
+                  disabled={busy === item.id}
+                  onClick={() => resolve(item.id, 'resolved')}
+                  className="min-h-9 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-emerald-500 disabled:opacity-50"
+                >
+                  {busy === item.id ? t('processing') : t('resolve')}
+                </button>
+              </>
+            ) : (
               <button
                 type="button"
                 disabled={busy === item.id}
-                onClick={() => resolve(item.id, 'dismissed')}
-                className="rounded-lg border border-white/15 px-3 py-1.5 text-xs text-white/70 transition-colors hover:bg-white/[0.06] disabled:opacity-50"
+                onClick={() => resolve(item.id, 'pending')}
+                className="min-h-9 rounded-lg border border-white/15 px-3 py-1.5 text-xs text-white/75 transition-colors hover:bg-white/[0.06] disabled:opacity-50"
               >
-                {t('dismiss')}
+                {t('reopen')}
               </button>
-              <button
-                type="button"
-                disabled={busy === item.id}
-                onClick={() => resolve(item.id, 'resolved')}
-                className="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-emerald-500 disabled:opacity-50"
-              >
-                {busy === item.id ? t('processing') : t('resolve')}
-              </button>
-            </div>
-          )}
+            )}
+            <button
+              type="button"
+              disabled={busy === item.id}
+              onClick={() => void remove(item.id)}
+              className="min-h-9 rounded-lg border border-red-400/25 px-3 py-1.5 text-xs text-red-200 transition-colors hover:bg-red-500/10 disabled:opacity-50"
+            >
+              {t('delete')}
+            </button>
+          </div>
         </article>
       ))}
     </div>

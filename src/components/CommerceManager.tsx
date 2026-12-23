@@ -64,6 +64,7 @@ export default function CommerceManager({
     pending: t('status_pending'),
     failed: t('status_failed'),
     refunded: t('status_refunded'),
+    revoked: t('status_revoked'),
   };
   const deliveryLabels: Record<string, string> = {
     emailed: t('delivery_emailed'),

@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { getAdminPageSession } from '@/lib/admin-session';
 import { isAdminSession } from '@/lib/admin';
-import { AUDIT_LOG_PAGE_SIZE, listAdminAuditLogs } from '@/lib/admin-audit';
+import { AUDIT_LOG_PAGE_SIZE, queryAdminAuditLogs } from '@/lib/admin-audit';
 import { formatAdminTimestamp } from '@/lib/admin-date';
 import { Link } from '@/i18n/navigation';
 
@@ -51,8 +51,10 @@ function formatDetail(detail: Record<string, unknown> | null): string {
 
 export default async function AdminAuditLogsPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams?: Promise<{ adminEmail?: string; action?: string; targetId?: string; page?: string }>;
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -60,16 +62,89 @@ export default async function AdminAuditLogsPage({
   const session = await getAdminPageSession();
   if (!session || !isAdminSession(session)) notFound();
 
-  const logs = await listAdminAuditLogs(AUDIT_LOG_PAGE_SIZE);
+  const resolved = searchParams ? await searchParams : {};
+  const adminEmail = resolved.adminEmail?.trim() ?? '';
+  const action = resolved.action?.trim() ?? '';
+  const targetId = resolved.targetId?.trim() ?? '';
+  const currentPage = Math.max(Number(resolved.page) || 1, 1);
+
+  const pageSize = Math.min(AUDIT_LOG_PAGE_SIZE, 50);
+  const result = await queryAdminAuditLogs({
+    adminEmail: adminEmail || undefined,
+    action: action || undefined,
+    targetId: targetId || undefined,
+    page: currentPage,
+    pageSize,
+  });
+  const logs = result.logs;
+  const totalPages = Math.max(Math.ceil(result.total / result.pageSize), 1);
+
+  const buildQs = (overrides: Record<string, string | number | undefined>) => {
+    const qs = new URLSearchParams();
+    const merged = { adminEmail, action, targetId, ...overrides };
+    for (const [k, v] of Object.entries(merged)) {
+      if (v !== undefined && String(v).trim()) qs.set(k, String(v).trim());
+    }
+    const text = qs.toString();
+    return text ? `?${text}` : '';
+  };
 
   return (
     <>
-      <header className="mb-8">
-        <h1 className="t-title-2">{t('title')}</h1>
-        <p className="t-footnote mt-2 text-white/60">
-          {t('subtitle', { count: AUDIT_LOG_PAGE_SIZE })}
-        </p>
+      <header className="mb-6 flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1 className="t-title-2">{t('title')}</h1>
+          <p className="t-footnote mt-2 text-white/60">
+            {t('subtitle', { count: result.total })}
+          </p>
+        </div>
+        <a
+          href={`/api/admin/audit-logs${buildQs({ format: 'csv', page: undefined })}`}
+          className="inline-flex min-h-10 items-center rounded-xl border border-white/15 px-3.5 py-2 text-sm text-violet-200 transition-colors hover:bg-white/10"
+        >
+          {t('exportCsv')}
+        </a>
       </header>
+
+      <form method="get" className="mb-6 grid gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4 sm:grid-cols-4">
+        <input
+          name="adminEmail"
+          defaultValue={adminEmail}
+          placeholder={t('filterAdminPlaceholder')}
+          aria-label={t('colAdmin')}
+          className="min-h-10 min-w-0 rounded-xl border border-white/10 bg-black/40 px-3 text-sm text-white placeholder:text-white/40 focus:border-violet-400 focus:outline-none"
+        />
+        <input
+          name="action"
+          defaultValue={action}
+          placeholder={t('filterActionPlaceholder')}
+          aria-label={t('colAction')}
+          className="min-h-10 min-w-0 rounded-xl border border-white/10 bg-black/40 px-3 text-sm text-white placeholder:text-white/40 focus:border-violet-400 focus:outline-none"
+        />
+        <input
+          name="targetId"
+          defaultValue={targetId}
+          placeholder={t('filterTargetPlaceholder')}
+          aria-label={t('colTarget')}
+          className="min-h-10 min-w-0 rounded-xl border border-white/10 bg-black/40 px-3 text-sm text-white placeholder:text-white/40 focus:border-violet-400 focus:outline-none"
+        />
+        <div className="flex items-center gap-2">
+          <button
+            type="submit"
+            className="min-h-10 flex-1 rounded-xl bg-violet-600 px-3 text-sm font-medium text-white hover:bg-violet-500"
+          >
+            {t('filterApply')}
+          </button>
+          {(adminEmail || action || targetId) && (
+            <Link
+              href="/admin/audit-logs"
+              className="inline-flex min-h-10 items-center rounded-xl border border-white/15 px-3 text-sm text-white/70 hover:bg-white/10"
+            >
+              {t('filterClear')}
+            </Link>
+          )}
+        </div>
+      </form>
 
       {logs.length === 0 ? (
         <p className="t-body mt-8 text-white/60">{t('empty')}</p>
@@ -123,6 +198,34 @@ export default async function AdminAuditLogsPage({
               ))}
             </tbody>
           </table>
+        </div>
+      )}
+
+      {totalPages > 1 && (
+        <div className="mt-6 flex items-center justify-center gap-4">
+          {result.page > 1 ? (
+            <Link
+              href={`/admin/audit-logs${buildQs({ page: result.page - 1 })}`}
+              className="inline-flex min-h-10 items-center rounded-lg border border-white/15 px-3.5 text-sm text-white hover:bg-white/10"
+            >
+              {t('prevPage')}
+            </Link>
+          ) : (
+            <span className="inline-flex min-h-10 items-center rounded-lg border border-white/10 px-3.5 text-sm text-white/35">{t('prevPage')}</span>
+          )}
+          <span className="t-footnote tabular-nums text-white/60">
+            {t('pageIndicator', { page: result.page, pages: totalPages })}
+          </span>
+          {result.page < totalPages ? (
+            <Link
+              href={`/admin/audit-logs${buildQs({ page: result.page + 1 })}`}
+              className="inline-flex min-h-10 items-center rounded-lg border border-white/15 px-3.5 text-sm text-white hover:bg-white/10"
+            >
+              {t('nextPage')}
+            </Link>
+          ) : (
+            <span className="inline-flex min-h-10 items-center rounded-lg border border-white/10 px-3.5 text-sm text-white/35">{t('nextPage')}</span>
+          )}
         </div>
       )}
     </>

@@ -1,6 +1,6 @@
-import { and, asc, desc, eq, ilike, inArray, isNotNull, ne, or, sql, type SQL } from 'drizzle-orm';
+import { and, asc, desc, eq, ilike, inArray, isNotNull, isNull, ne, or, sql, type SQL } from 'drizzle-orm';
 import { db } from './db';
-import { inviteCodes, inviteRedemptions, licenseKeys, orders, users } from './db/schema';
+import { inviteCodes, inviteRedemptions, licenseKeys, orders, personalAccessTokens, users } from './db/schema';
 import { PASS_GIFT_PAYMENT_METHOD, PASS_PRODUCT_ID, type PassPlanId } from '@/data/pass';
 import { accumulatePass, type Grant } from './entitlements';
 import { getAdminEmails, isAdminEmail } from './admin';
@@ -20,6 +20,7 @@ export type AdminUserFilter =
   | 'all'
   | 'pass'
   | 'pass-expired'
+  | 'tv'
   | 'admin'
   | 'unverified'
   | 'mfa'
@@ -103,6 +104,17 @@ export interface AdminUserDetail {
     planName: string;
     licenseKey: string;
     redeemedAt: string;
+  }[];
+  tokens: {
+    id: string;
+    name: string;
+    tokenPrefix: string;
+    scopes: string[];
+    expiresAt: string;
+    lastUsedAt: string | null;
+    revokedAt: string | null;
+    createdAt: string;
+    state: 'active' | 'revoked' | 'expired' | 'version_mismatch';
   }[];
 }
 
@@ -412,7 +424,9 @@ export async function listAdminUsers(options: {
 
   const adminEmails = getAdminEmails();
   let extra: SQL | undefined;
-  if (filter === 'admin') {
+  if (filter === 'tv') {
+    extra = isNotNull(users.tvMembershipGrantedAt);
+  } else if (filter === 'admin') {
     // 未配置 ADMIN_EMAILS 时谁都不是管理员，别退化成「全表」
     if (adminEmails.length === 0) return { users: [], total: 0, page, pageSize };
     extra = inArray(sql`lower(${users.email})`, adminEmails);
@@ -449,7 +463,7 @@ export async function getAdminUserDetail(userId: string): Promise<AdminUserDetai
   const row = rows[0];
   if (!row) return null;
 
-  const [passMap, orderRows, licenseRows, redemptionRows] = await Promise.all([
+  const [passMap, orderRows, licenseRows, redemptionRows, tokenRows, versionRows] = await Promise.all([
     computePassMap([{ id: row.id, email: row.email }]),
     db
       .select({
@@ -497,13 +511,59 @@ export async function getAdminUserDetail(userId: string): Promise<AdminUserDetai
       .where(eq(inviteRedemptions.userId, row.id))
       .orderBy(desc(inviteRedemptions.redeemedAt))
       .limit(100),
+    // 绝不读取 tokenHash，只投影脱敏元信息供管理员排查和吊销
+    db
+      .select({
+        id: personalAccessTokens.id,
+        name: personalAccessTokens.name,
+        tokenPrefix: personalAccessTokens.tokenPrefix,
+        scopes: personalAccessTokens.scopes,
+        tokenVersion: personalAccessTokens.tokenVersion,
+        expiresAt: personalAccessTokens.expiresAt,
+        lastUsedAt: personalAccessTokens.lastUsedAt,
+        revokedAt: personalAccessTokens.revokedAt,
+        createdAt: personalAccessTokens.createdAt,
+      })
+      .from(personalAccessTokens)
+      .where(eq(personalAccessTokens.userId, row.id))
+      .orderBy(desc(personalAccessTokens.createdAt))
+      .limit(50),
+    db
+      .select({ tokenVersion: users.tokenVersion })
+      .from(users)
+      .where(eq(users.id, row.id))
+      .limit(1),
   ]);
+
+  const currentVersion = versionRows[0]?.tokenVersion ?? 0;
+  const now = Date.now();
+  const tokens = tokenRows.map((tok) => {
+    const state: AdminUserDetail['tokens'][number]['state'] = tok.revokedAt
+      ? 'revoked'
+      : tok.tokenVersion !== currentVersion
+        ? 'version_mismatch'
+        : Date.parse(tok.expiresAt) <= now
+          ? 'expired'
+          : 'active';
+    return {
+      id: tok.id,
+      name: tok.name,
+      tokenPrefix: tok.tokenPrefix,
+      scopes: tok.scopes,
+      expiresAt: tok.expiresAt,
+      lastUsedAt: tok.lastUsedAt,
+      revokedAt: tok.revokedAt,
+      createdAt: tok.createdAt,
+      state,
+    };
+  });
 
   return {
     user: toSummary(row, passMap.get(row.id) ?? null),
     orders: orderRows,
     licenses: licenseRows,
     redemptions: redemptionRows,
+    tokens,
   };
 }
 
@@ -612,4 +672,63 @@ export async function getUserEmailById(userId: string): Promise<string | null> {
     .where(eq(users.id, userId))
     .limit(1);
   return rows[0]?.email ?? null;
+}
+
+/** 撤销后台授予的 TV 会员，保留未授予时的幂等判定。 */
+export async function revokeTvMembership(userId: string): Promise<boolean> {
+  const rows = await db
+    .update(users)
+    .set({ tvMembershipGrantedAt: null })
+    .where(and(eq(users.id, userId), isNotNull(users.tvMembershipGrantedAt)))
+    .returning({ id: users.id });
+  return rows.length > 0;
+}
+
+/** 撤销管理员赠送的 Pass 订单：改为 revoked（不伪装成支付退款），各处权益判定仅认 paid。 */
+export async function revokeGiftPass(userId: string, orderId: string): Promise<boolean> {
+  const rows = await db
+    .update(orders)
+    .set({ status: 'revoked' })
+    .where(and(
+      eq(orders.id, orderId),
+      eq(orders.userId, userId),
+      eq(orders.paymentMethod, PASS_GIFT_PAYMENT_METHOD),
+      eq(orders.status, 'paid'),
+    ))
+    .returning({ id: orders.id });
+  return rows.length > 0;
+}
+
+/** 吊销单个个人访问令牌并立即释放槽位。 */
+export async function revokeUserToken(userId: string, tokenId: string): Promise<string | null> {
+  const rows = await db
+    .update(personalAccessTokens)
+    .set({ revokedAt: new Date().toISOString(), slot: null })
+    .where(and(
+      eq(personalAccessTokens.id, tokenId),
+      eq(personalAccessTokens.userId, userId),
+      isNull(personalAccessTokens.revokedAt),
+    ))
+    .returning({ tokenPrefix: personalAccessTokens.tokenPrefix });
+  return rows[0]?.tokenPrefix ?? null;
+}
+
+/** 取发送重置密码邮件所需的最小账号上下文。 */
+export async function getUserResetContext(userId: string): Promise<{
+  id: string;
+  email: string;
+  emailVerified: boolean;
+  tokenVersion: number;
+} | null> {
+  const rows = await db
+    .select({
+      id: users.id,
+      email: users.email,
+      emailVerified: users.emailVerified,
+      tokenVersion: users.tokenVersion,
+    })
+    .from(users)
+    .where(eq(users.id, userId))
+    .limit(1);
+  return rows[0] ?? null;
 }

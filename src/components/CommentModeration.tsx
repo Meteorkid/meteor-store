@@ -6,12 +6,14 @@ import { formatDotDate } from '@/lib/date-format';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { runCancellableTask } from '@/lib/cancellable-task';
+import { refreshAdminPending } from './AdminPendingBadge';
 
 interface Comment {
   id: string;
   targetId: string;
   targetTitle?: string | null;
   targetHref?: string | null;
+  pendingReports?: number;
   authorId: string;
   authorName: string;
   authorAvatar: string | null;
@@ -62,11 +64,13 @@ export default function CommentModeration({ initialStatus = '' }: { initialStatu
   const [filter, setFilter] = useState<FilterStatus>(initialStatus);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [feedback, setFeedback] = useState<Feedback>(null);
   const [fetchError, setFetchError] = useState(false);
 
   function changeFilter(next: FilterStatus) {
     setFilter(next);
+    setSelectedIds([]);
     if (typeof window !== 'undefined') {
       const url = new URL(window.location.href);
       url.searchParams.delete('status');
@@ -132,6 +136,7 @@ export default function CommentModeration({ initialStatus = '' }: { initialStatu
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || t('operationFailed'));
       showFeedback('success', t('commentApproved'));
+      refreshAdminPending();
       setReloadKey((k) => k + 1);
     } catch (err) {
       showFeedback('error', err instanceof Error ? err.message : t('operationFailed'));
@@ -151,6 +156,7 @@ export default function CommentModeration({ initialStatus = '' }: { initialStatu
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || t('operationFailed'));
       showFeedback('success', t('commentRejected'));
+      refreshAdminPending();
       setReloadKey((k) => k + 1);
     } catch (err) {
       showFeedback('error', err instanceof Error ? err.message : t('operationFailed'));
@@ -167,12 +173,40 @@ export default function CommentModeration({ initialStatus = '' }: { initialStatu
       if (!res.ok) throw new Error(data.error || t('operationFailed'));
       showFeedback('success', t('commentDeleted'));
       setDeleteConfirmId(null);
+      setSelectedIds((prev) => prev.filter((id) => id !== commentId));
+      refreshAdminPending();
       setReloadKey((k) => k + 1);
     } catch (err) {
       showFeedback('error', err instanceof Error ? err.message : t('operationFailed'));
     } finally {
       setBusyId(null);
     }
+  }
+
+  async function handleBatch(action: 'approve' | 'reject') {
+    if (selectedIds.length === 0) return;
+    setBusyId('__batch__');
+    try {
+      const res = await fetch('/api/admin/comments', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ commentIds: selectedIds, action }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || t('operationFailed'));
+      showFeedback('success', action === 'approve' ? t('batchApproved', { count: selectedIds.length }) : t('batchRejected', { count: selectedIds.length }));
+      setSelectedIds([]);
+      refreshAdminPending();
+      setReloadKey((k) => k + 1);
+    } catch (err) {
+      showFeedback('error', err instanceof Error ? err.message : t('operationFailed'));
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  function toggleSelect(commentId: string) {
+    setSelectedIds((prev) => (prev.includes(commentId) ? prev.filter((id) => id !== commentId) : [...prev, commentId]));
   }
 
   const tabs: { value: FilterStatus; labelKey: string }[] = [
@@ -222,6 +256,39 @@ export default function CommentModeration({ initialStatus = '' }: { initialStatu
       </div>
 
       {/* Content */}
+      {!loading && comments.length > 0 && (
+        <div className="mb-4 flex flex-wrap items-center gap-2 rounded-xl border border-white/[0.07] bg-white/[0.02] px-4 py-2.5 text-sm">
+          <label className="flex cursor-pointer items-center gap-2 text-white/75">
+            <input
+              type="checkbox"
+              checked={selectedIds.length > 0 && selectedIds.length === comments.length}
+              onChange={(e) => setSelectedIds(e.target.checked ? comments.map((c) => c.id) : [])}
+              className="h-4 w-4 accent-violet-500"
+            />
+            <span>{t('selectAll', { count: selectedIds.length })}</span>
+          </label>
+          {selectedIds.length > 0 && (
+            <div className="ml-auto flex flex-wrap gap-2">
+              <button
+                type="button"
+                disabled={busyId === '__batch__'}
+                onClick={() => void handleBatch('approve')}
+                className="min-h-9 rounded-lg bg-emerald-500/20 px-3 py-1 text-xs font-medium text-emerald-200 hover:bg-emerald-500/30 disabled:opacity-50"
+              >
+                {t('batchApprove')}
+              </button>
+              <button
+                type="button"
+                disabled={busyId === '__batch__'}
+                onClick={() => void handleBatch('reject')}
+                className="min-h-9 rounded-lg border border-red-400/30 px-3 py-1 text-xs font-medium text-red-200 hover:bg-red-500/10 disabled:opacity-50"
+              >
+                {t('batchReject')}
+              </button>
+            </div>
+          )}
+        </div>
+      )}
       {loading ? (
         <div className="space-y-4">
           {[1, 2, 3].map((i) => (
@@ -255,12 +322,28 @@ export default function CommentModeration({ initialStatus = '' }: { initialStatu
               className="scroll-mt-24 rounded-2xl border border-white/[0.07] bg-white/[0.02] p-6 focus-visible:outline-2 focus-visible:outline-violet-300"
             >
               <div className="mb-3 flex flex-wrap items-center gap-2.5">
+                <input
+                  type="checkbox"
+                  checked={selectedIds.includes(comment.id)}
+                  onChange={() => toggleSelect(comment.id)}
+                  aria-label={t('selectComment', { author: comment.authorName })}
+                  className="h-4 w-4 shrink-0 accent-violet-500"
+                />
                 <Avatar name={comment.authorName} url={comment.authorAvatar} />
                 <span className="text-sm font-medium text-white/80">{comment.authorName}</span>
                 <span aria-hidden className="text-white/20">·</span>
                 <time className="t-footnote tabular-nums text-white/60" dateTime={comment.createdAt}>
                   {formatDotDate(comment.createdAt)}
                 </time>
+                {(comment.pendingReports ?? 0) > 0 && (
+                  <Link
+                    href={`/admin/reports?status=pending&targetType=comment&targetId=${encodeURIComponent(comment.id)}`}
+                    className="inline-flex min-h-7 items-center gap-1 rounded-full bg-red-500/15 px-2.5 py-0.5 text-xs font-medium text-red-300 hover:bg-red-500/25"
+                  >
+                    <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-red-400" />
+                    {t('pendingReportsBadge', { count: comment.pendingReports ?? 0 })}
+                  </Link>
+                )}
                 <span
                   className={`ml-auto rounded-full px-2.5 py-0.5 text-xs font-medium ${statusClass[comment.status] ?? 'bg-white/10 text-white/60'}`}
                 >

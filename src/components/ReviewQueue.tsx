@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { formatDotDate } from '@/lib/date-format';
+import { refreshAdminPending } from './AdminPendingBadge';
 
 export interface ReviewItem {
   id: string;
@@ -46,6 +47,7 @@ export default function ReviewQueue({ items }: { items: ReviewItem[] }) {
       const data = await res.json();
       if (res.status === 409) throw new Error(t('versionConflict'));
       if (!res.ok) throw new Error(data.error || t('operationFailed'));
+      refreshAdminPending();
       router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : t('operationFailed'));

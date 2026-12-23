@@ -52,3 +52,28 @@ export async function resolveFeedback(
     .where(and(eq(feedbacks.id, id), eq(feedbacks.status, 'pending')));
   return (result.rowCount ?? 0) > 0;
 }
+
+/** 将已处理/已忽略的反馈重新打开为待处理。 */
+export async function reopenFeedback(id: string): Promise<boolean> {
+  const result = await db
+    .update(feedbacks)
+    .set({ status: 'pending', resolverId: null, resolvedAt: null })
+    .where(and(eq(feedbacks.id, id), eq(feedbacks.status, 'resolved')))
+    .returning({ id: feedbacks.id });
+  if (result.length > 0) return true;
+  const dismissed = await db
+    .update(feedbacks)
+    .set({ status: 'pending', resolverId: null, resolvedAt: null })
+    .where(and(eq(feedbacks.id, id), eq(feedbacks.status, 'dismissed')))
+    .returning({ id: feedbacks.id });
+  return dismissed.length > 0;
+}
+
+/** 删除反馈（仅用于清理垃圾或测试条目）。 */
+export async function deleteFeedback(id: string): Promise<boolean> {
+  const rows = await db
+    .delete(feedbacks)
+    .where(eq(feedbacks.id, id))
+    .returning({ id: feedbacks.id });
+  return rows.length > 0;
+}

@@ -4,6 +4,7 @@ import { useRef, useState } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { usePathname } from 'next/navigation';
+import { useAdminPendingCounts } from './AdminPendingBadge';
 import type { AdminBadgeCounts } from '@/lib/admin-stats';
 
 /**
@@ -31,6 +32,8 @@ export default function AdminNav({ counts }: { counts?: AdminBadgeCounts }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
+  // 与头像角标共享 /api/admin/pending 请求，审核操作后调用 refreshAdminPending() 即同步更新
+  const liveCounts = useAdminPendingCounts() ?? counts;
 
   const groups: { title: string; items: NavItem[] }[] = [
     {
@@ -40,7 +43,7 @@ export default function AdminNav({ counts }: { counts?: AdminBadgeCounts }) {
     {
       title: t('groupContent'),
       items: [
-        { href: '/admin/review', label: t('review'), badge: counts?.pendingPosts },
+        { href: '/admin/review', label: t('review'), badge: liveCounts?.pendingPosts },
         { href: '/tv', label: 'Meteor TV' },
         { href: '/admin/posts', label: t('posts') },
         { href: '/admin/daily', label: locale === 'en' ? 'Daily Fresh' : '每日一新' },
@@ -49,15 +52,15 @@ export default function AdminNav({ counts }: { counts?: AdminBadgeCounts }) {
         { href: '/admin/masters', label: locale === 'en' ? 'Masters applications' : '硕士申请日历' },
         { href: '/admin/phd', label: locale === 'en' ? 'PhD applications' : '博士申请日历' },
         { href: '/admin/ielts', label: locale === 'en' ? 'IELTS writing pairs' : '雅思写作对照' },
-        { href: '/admin/comments', label: t('comments'), badge: counts?.pendingComments },
-        { href: '/admin/reports', label: t('reports'), badge: counts?.pendingReports },
+        { href: '/admin/comments', label: t('comments'), badge: liveCounts?.pendingComments },
+        { href: '/admin/reports', label: t('reports'), badge: liveCounts?.pendingReports },
       ],
     },
     {
       title: t('groupPeople'),
       items: [
         { href: '/admin/users', label: t('users') },
-        { href: '/admin/feedback', label: t('feedback'), badge: counts?.pendingFeedback },
+        { href: '/admin/feedback', label: t('feedback'), badge: liveCounts?.pendingFeedback },
       ],
     },
     {
@@ -73,7 +76,7 @@ export default function AdminNav({ counts }: { counts?: AdminBadgeCounts }) {
       items: [
         { href: '/admin/announcements', label: t('announcements') },
         { href: '/admin/monitoring', label: locale === 'en' ? 'Service monitoring' : '运行监控' },
-        { href: '/admin/pathfinder', label: 'Pathfinder', badge: counts?.pendingPathfinder },
+        { href: '/admin/pathfinder', label: 'Pathfinder', badge: liveCounts?.pendingPathfinder },
       ],
     },
     {
@@ -96,9 +99,9 @@ export default function AdminNav({ counts }: { counts?: AdminBadgeCounts }) {
   const activeLabel =
     groups.flatMap((g) => g.items).find((item) => isActive(item.href))?.label ?? t('dashboard');
 
-  const totalBadge = (counts?.pendingPosts ?? 0) + (counts?.pendingComments ?? 0)
-    + (counts?.pendingReports ?? 0) + (counts?.pendingFeedback ?? 0)
-    + (counts?.pendingPathfinder ?? 0);
+  const totalBadge = (liveCounts?.pendingPosts ?? 0) + (liveCounts?.pendingComments ?? 0)
+    + (liveCounts?.pendingReports ?? 0) + (liveCounts?.pendingFeedback ?? 0)
+    + (liveCounts?.pendingPathfinder ?? 0);
 
   const list = (
     <div className="space-y-6">
