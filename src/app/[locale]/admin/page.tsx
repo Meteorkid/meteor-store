@@ -37,21 +37,21 @@ export default async function AdminDashboardPage({
   const stats = await getAdminStats();
 
   const cards = [
-    { label: t('totalPosts'), value: stats.totalPosts, href: '/admin/posts' },
-    { label: t('publishedPosts'), value: stats.publishedPosts, href: '/admin/posts' },
-    { label: t('pendingPosts'), value: stats.pendingPosts, href: '/admin/review' },
-    { label: t('totalComments'), value: stats.totalComments, href: '/admin/comments' },
-    { label: t('pendingComments'), value: stats.pendingComments, href: '/admin/comments' },
-    { label: t('pendingReports'), value: stats.pendingReports, href: '/admin/reports?status=pending' },
-    { label: t('pendingFeedback'), value: stats.pendingFeedback, href: '/admin/feedback' },
-    { label: t('totalUsers'), value: stats.totalUsers, href: '/admin/users' },
+    { label: t('totalPosts'), value: stats.totalPosts, href: '/admin/posts', attention: false },
+    { label: t('publishedPosts'), value: stats.publishedPosts, href: '/admin/posts?status=published', attention: false },
+    { label: t('pendingPosts'), value: stats.pendingPosts, href: '/admin/review', attention: stats.pendingPosts > 0 },
+    { label: t('totalComments'), value: stats.totalComments, href: '/admin/comments', attention: false },
+    { label: t('pendingComments'), value: stats.pendingComments, href: '/admin/comments?status=pending', attention: stats.pendingComments > 0 },
+    { label: t('pendingReports'), value: stats.pendingReports, href: '/admin/reports?status=pending', attention: stats.pendingReports > 0 },
+    { label: t('pendingFeedback'), value: stats.pendingFeedback, href: '/admin/feedback?status=pending', attention: stats.pendingFeedback > 0 },
+    { label: t('totalUsers'), value: stats.totalUsers, href: '/admin/users', attention: false },
   ];
 
   const passCards = [
-    { label: t('activePass'), value: stats.activePassCount, href: '/admin/commerce', action: t('viewOrders') },
-    { label: t('passMonthly'), value: stats.passMonthly, href: '/admin/commerce', action: t('viewOrders') },
-    { label: t('passAnnual'), value: stats.passAnnual, href: '/admin/commerce', action: t('viewOrders') },
-    { label: t('passLifetime'), value: stats.passLifetime, href: '/admin/commerce', action: t('viewOrders') },
+    { label: t('activePass'), value: stats.activePassCount, href: '/admin/commerce#orders', action: t('viewOrders') },
+    { label: t('passMonthly'), value: stats.passMonthly, href: '/admin/commerce#orders', action: t('viewOrders') },
+    { label: t('passAnnual'), value: stats.passAnnual, href: '/admin/commerce#orders', action: t('viewOrders') },
+    { label: t('passLifetime'), value: stats.passLifetime, href: '/admin/commerce#orders', action: t('viewOrders') },
     { label: t('inviteRedemptions'), value: stats.inviteRedemptionCount, href: '/admin/users', action: t('viewAccounts') },
   ];
 
@@ -67,10 +67,14 @@ export default async function AdminDashboardPage({
           <Link
             key={card.label}
             href={card.href}
-            className="glass-card block min-w-0 rounded-2xl border border-white/[0.07] bg-white/[0.03] p-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-300 active:border-violet-300/60 sm:p-6"
+            className={`glass-card block min-w-0 rounded-2xl border p-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-300 active:border-violet-300/60 sm:p-6 ${
+              card.attention
+                ? 'border-violet-400/35 bg-violet-500/[0.08]'
+                : 'border-white/[0.07] bg-white/[0.03]'
+            }`}
           >
-            <p className="t-footnote text-white/70">{card.label}</p>
-            <p className="t-title-1 mt-2 text-white">{card.value}</p>
+            <p className={`t-footnote ${card.attention ? 'text-violet-200' : 'text-white/70'}`}>{card.label}</p>
+            <p className={`t-title-1 mt-2 tabular-nums ${card.attention ? 'text-violet-100' : 'text-white'}`}>{card.value}</p>
             <span className="t-footnote mt-3 flex items-center justify-between gap-2 text-violet-200">{t('viewDetails')}<span aria-hidden="true">→</span></span>
           </Link>
         ))}

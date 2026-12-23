@@ -1,4 +1,4 @@
-import { isValidElement, type ReactElement } from 'react';
+import { isValidElement, type AnchorHTMLAttributes, type ReactElement } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const hooks = vi.hoisted(() => ({
@@ -15,6 +15,7 @@ vi.mock('react', async (importOriginal) => ({
   },
 }));
 vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: hooks.refresh }) }));
+vi.mock('@/i18n/navigation', () => ({ Link: (props: AnchorHTMLAttributes<HTMLAnchorElement>) => <a {...props} /> }));
 vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
 
 import ReviewQueue, { type ReviewItem } from '../ReviewQueue';

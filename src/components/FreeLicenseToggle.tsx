@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import type { SiteFreeLicenseState } from '@/lib/free-license';
+import { formatAdminTimestamp } from '@/lib/admin-date';
 
 export default function FreeLicenseToggle({ initialState }: { initialState: SiteFreeLicenseState }) {
   const [state, setState] = useState(initialState);
@@ -22,7 +23,7 @@ export default function FreeLicenseToggle({ initialState }: { initialState: Site
     <div className="flex flex-wrap items-center justify-between gap-4">
       <div>
         <h2 className="text-xl font-bold text-white">全站限免</h2>
-        <p className="mt-1 text-sm text-white/65">当前状态：{state.enabled ? '已开启' : '未开启'}{state.changedAt ? ` · ${new Date(state.changedAt).toLocaleString('zh-CN')}` : ''}{state.changedBy ? ` · 操作者 ${state.changedBy}` : ''}</p>
+        <p className="mt-1 text-sm text-white/65">当前状态：{state.enabled ? '已开启' : '未开启'}{state.changedAt ? ` · ${formatAdminTimestamp(state.changedAt, 'zh')}` : ''}{state.changedBy ? ` · 操作者 ${state.changedBy}` : ''}</p>
         <p className="mt-1 text-sm text-white/50">状态保存在数据库；每次实际切换自动发布中英文公告并写入审计日志。</p>
         {error && <p className="mt-2 text-sm text-red-300">{error}</p>}
       </div>

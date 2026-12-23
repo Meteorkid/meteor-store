@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { useLocale } from 'next-intl';
+import { formatAdminTimestamp } from '@/lib/admin-date';
 import { PAYMENT_REVIEW_PREFIX } from '@/lib/pathfinder/ingestion/issue-review';
 
 interface SourceRow {
@@ -328,7 +329,7 @@ export default function PathfinderAdminManager() {
           {items.map((item) => (
             <article key={item.id} className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5">
               <div className="flex flex-wrap gap-2 text-xs text-white/60">
-                <span>{item.itemType}</span><span aria-hidden>·</span><span>{zh ? item.organization : item.organizationEn || item.organization}</span><span aria-hidden>·</span><span>{item.origin === 'static' ? (zh ? '内置种子' : 'Built-in seed') : (zh ? '动态目录' : 'Dynamic catalog')}</span><span aria-hidden>·</span><span>{statusLabel(item.status, zh)}</span><span aria-hidden>·</span><time>{new Date(item.discoveredAt).toLocaleString(locale)}</time>
+                <span>{item.itemType}</span><span aria-hidden>·</span><span>{zh ? item.organization : item.organizationEn || item.organization}</span><span aria-hidden>·</span><span>{item.origin === 'static' ? (zh ? '内置种子' : 'Built-in seed') : (zh ? '动态目录' : 'Dynamic catalog')}</span><span aria-hidden>·</span><span>{statusLabel(item.status, zh)}</span><span aria-hidden>·</span><time dateTime={item.discoveredAt}>{formatAdminTimestamp(item.discoveredAt, locale)}</time>
               </div>
               <h3 className="t-title-4 mt-2">{zh ? item.titleZh || item.titleEn : item.titleEn || item.titleZh}</h3>
               <p className="mt-2 line-clamp-3 text-sm leading-6 text-white/65">{zh ? item.summaryZh || item.summaryEn : item.summaryEn || item.summaryZh}</p>

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { Link } from '@/i18n/navigation';
 import WechatDraftPanel from '@/components/WechatDraftPanel';
 import { getAdminPageSession } from '@/lib/admin-session';
 import { isAdminSession } from '@/lib/admin';
@@ -51,9 +52,17 @@ export default async function WechatDraftPage({
 
   return (
     <>
-      <header className="mb-8">
-        <h1 className="t-title-2">{t('title')}</h1>
-        <p className="mt-2 text-sm text-gray-400">{t('description')}</p>
+      <header className="mb-8 flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1 className="t-title-2">{t('title')}</h1>
+          <p className="mt-2 text-sm text-gray-400">{t('description')}</p>
+        </div>
+        <Link
+          href="/admin/xiaohongshu"
+          className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-4 py-2 text-sm text-violet-200 transition-colors hover:bg-white/10"
+        >
+          {locale === 'en' ? 'Open RedNote studio →' : '打开小红书工作台 →'}
+        </Link>
       </header>
       <WechatDraftPanel
         configured={isWechatMpConfigured()}

@@ -4,11 +4,14 @@ import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { formatDotDate } from '@/lib/date-format';
 import { useTranslations } from 'next-intl';
+import { Link } from '@/i18n/navigation';
 import { runCancellableTask } from '@/lib/cancellable-task';
 
 interface Comment {
   id: string;
   targetId: string;
+  targetTitle?: string | null;
+  targetHref?: string | null;
   authorId: string;
   authorName: string;
   authorAvatar: string | null;
@@ -52,15 +55,25 @@ function Avatar({ name, url }: { name: string; url: string | null }) {
   );
 }
 
-export default function CommentModeration() {
+export default function CommentModeration({ initialStatus = '' }: { initialStatus?: FilterStatus } = {}) {
   const t = useTranslations('AdminCommentsPage');
   const [comments, setComments] = useState<Comment[]>([]);
   const [loading, setLoading] = useState(true);
-  const [filter, setFilter] = useState<FilterStatus>('');
+  const [filter, setFilter] = useState<FilterStatus>(initialStatus);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<Feedback>(null);
   const [fetchError, setFetchError] = useState(false);
+
+  function changeFilter(next: FilterStatus) {
+    setFilter(next);
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('status');
+      if (next) url.searchParams.set('status', next);
+      window.history.replaceState(null, '', url.toString());
+    }
+  }
 
   useEffect(() => {
     if (loading) return;
@@ -175,10 +188,10 @@ export default function CommentModeration() {
       {feedback && (
         <div
           role="alert"
-          className={`mb-6 rounded-xl px-4 py-3 text-sm ${
+          className={`sticky top-20 z-10 mb-6 rounded-xl border px-4 py-3 text-sm backdrop-blur-md ${
             feedback.type === 'success'
-              ? 'bg-emerald-500/15 text-emerald-300'
-              : 'bg-red-500/15 text-red-300'
+              ? 'border-emerald-400/25 bg-[#0e1f19]/95 text-emerald-200'
+              : 'border-red-400/25 bg-[#231015]/95 text-red-200'
           }`}
         >
           {feedback.message}
@@ -195,8 +208,8 @@ export default function CommentModeration() {
               type="button"
               role="tab"
               aria-selected={active}
-              onClick={() => setFilter(tab.value)}
-              className={`rounded-lg px-4 py-2 text-sm transition-all ${
+              onClick={() => changeFilter(tab.value)}
+              className={`min-h-10 rounded-lg px-4 py-2 text-sm transition-all ${
                 active
                   ? 'bg-violet-600/20 text-violet-300 ring-1 ring-violet-600/40'
                   : 'text-white/60 hover:bg-white/5 hover:text-white/80'
@@ -225,9 +238,9 @@ export default function CommentModeration() {
           <button
             type="button"
             onClick={() => setReloadKey((k) => k + 1)}
-            className="mt-4 rounded-lg bg-white/10 px-4 py-2 text-sm text-white/70 transition-colors hover:bg-white/20"
+            className="mt-4 min-h-10 rounded-lg bg-white/10 px-4 py-2 text-sm text-white/80 transition-colors hover:bg-white/20"
           >
-            Retry
+            {t('retry')}
           </button>
         </div>
       ) : comments.length === 0 ? (
@@ -255,7 +268,21 @@ export default function CommentModeration() {
                 </span>
               </div>
 
-              <p className="mb-4 text-[0.9375rem] leading-relaxed text-white/80">{comment.content}</p>
+              <p className="mb-3 text-[0.9375rem] leading-relaxed text-white/80">{comment.content}</p>
+              {comment.targetId && (
+                <div className="mb-4 flex flex-wrap items-center gap-2 text-xs text-white/55">
+                  <span className="truncate font-mono text-white/45">{comment.targetTitle ?? comment.targetId}</span>
+                  {comment.targetHref && (
+                    <Link
+                      href={comment.targetHref}
+                      data-admin-action
+                      className="inline-flex min-h-8 items-center text-violet-200 underline decoration-violet-300/30 underline-offset-4 hover:text-violet-100"
+                    >
+                      {t('viewPost')} →
+                    </Link>
+                  )}
+                </div>
+              )}
 
               <div className="flex flex-wrap gap-3 border-t border-white/[0.07] pt-4">
                 {comment.status === 'pending' && (
@@ -295,7 +322,7 @@ export default function CommentModeration() {
                       disabled={busyId === comment.id}
                       className="rounded-xl border border-white/10 px-4 py-2 text-[0.9375rem] font-semibold text-white/60 transition-colors duration-200 hover:bg-white/5 disabled:opacity-40"
                     >
-                      Cancel
+                      {t('cancel')}
                     </button>
                   </div>
                 ) : (

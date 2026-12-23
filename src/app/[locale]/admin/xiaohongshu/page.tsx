@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
+import { Link } from '@/i18n/navigation';
 
 import XiaohongshuPanel from '@/components/XiaohongshuPanel';
 import { isAdminSession } from '@/lib/admin';
@@ -79,12 +80,12 @@ export default async function XiaohongshuPage({
               : '把每日一新或站内文章整理成小红书图文草稿：这里负责标题、正文、标签、3:4 封面和发布前检查，再用发布助手复制文案、打开官方创作服务平台，最后手动发布并记录链接。'}
           </p>
         </div>
-        <a
-          href={`/${locale}/admin/wechat-draft`}
+        <Link
+          href="/admin/wechat-draft"
           className="inline-flex min-h-11 items-center rounded-xl border border-white/15 px-4 py-2 text-sm text-violet-200 transition-colors hover:bg-white/10"
         >
           {locale === 'en' ? 'Open WeChat drafts →' : '打开公众号草稿 →'}
-        </a>
+        </Link>
       </header>
       <XiaohongshuPanel
         today={today}

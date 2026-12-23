@@ -4,8 +4,12 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import UserManager from '@/components/UserManager';
 import { getAdminPageSession } from '@/lib/admin-session';
 import { isAdminSession } from '@/lib/admin';
-import { getAdminRoster, listAdminUsers } from '@/lib/admin-users';
+import { getAdminRoster, listAdminUsers, type AdminUserFilter } from '@/lib/admin-users';
 import { isSoftwareLicensingEnabled } from '@/lib/software-licenses/config';
+
+const VALID_FILTERS = new Set<AdminUserFilter>([
+  'all', 'pass', 'pass-expired', 'admin', 'unverified', 'mfa', 'wechat',
+]);
 
 export async function generateMetadata({
   params,
@@ -26,8 +30,10 @@ export const dynamic = 'force-dynamic';
 
 export default async function AdminUsersPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams?: Promise<{ q?: string; filter?: string }>;
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -35,7 +41,17 @@ export default async function AdminUsersPage({
   const session = await getAdminPageSession();
   if (!session || !isAdminSession(session)) notFound();
 
-  const [initial, roster] = await Promise.all([listAdminUsers(), getAdminRoster()]);
+  const resolvedSearch = searchParams ? await searchParams : {};
+  const initialQuery = resolvedSearch.q?.trim() ?? '';
+  const rawFilter = resolvedSearch.filter as AdminUserFilter | undefined;
+  const initialFilter: AdminUserFilter = rawFilter && VALID_FILTERS.has(rawFilter) ? rawFilter : 'all';
+
+  const [initial, roster] = await Promise.all([
+    initialQuery || initialFilter !== 'all'
+      ? listAdminUsers({ query: initialQuery, filter: initialFilter })
+      : listAdminUsers(),
+    getAdminRoster(),
+  ]);
 
   return (
     <>
@@ -43,7 +59,14 @@ export default async function AdminUsersPage({
         <h1 className="t-title-2">{t('title')}</h1>
         <p className="mt-2 text-sm text-white/55">{t('description')}</p>
       </header>
-      <UserManager initial={initial} roster={roster} ownerId={session.userId} softwareLicensingEnabled={isSoftwareLicensingEnabled()} />
+      <UserManager
+        initial={initial}
+        roster={roster}
+        ownerId={session.userId}
+        softwareLicensingEnabled={isSoftwareLicensingEnabled()}
+        initialQuery={initialQuery}
+        initialFilter={initialFilter}
+      />
     </>
   );
 }

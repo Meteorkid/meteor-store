@@ -86,10 +86,11 @@ export default function AdminNav({ counts }: { counts?: AdminBadgeCounts }) {
   ];
 
   const isActive = (href: string) => {
+    const target = `/${locale}${href}`;
     if (href === '/admin') {
-      return pathname === `/${locale}/admin` || pathname === `/${locale}/admin/`;
+      return pathname === target || pathname === `${target}/`;
     }
-    return pathname.startsWith(`/${locale}${href}`);
+    return pathname === target || pathname.startsWith(`${target}/`);
   };
 
   const activeLabel =
@@ -115,7 +116,7 @@ export default function AdminNav({ counts }: { counts?: AdminBadgeCounts }) {
                     href={item.href === '/tv' ? `/${locale}/tv` : item.href}
                     aria-current={active ? 'page' : undefined}
                     onClick={() => setOpen(false)}
-                    className={`flex min-h-11 items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors ${
+                    className={`flex min-h-11 scroll-mt-4 items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors ${
                       active
                         ? 'bg-white/10 font-medium text-white'
                         : 'text-white/60 hover:bg-white/5 hover:text-white'
@@ -150,11 +151,11 @@ export default function AdminNav({ counts }: { counts?: AdminBadgeCounts }) {
           aria-controls="admin-mobile-navigation"
           className="glass-card flex min-h-11 min-w-0 flex-1 items-center justify-between gap-2 rounded-xl border border-white/[0.07] bg-white/[0.03] px-4 py-3 text-sm text-white"
         >
-          <span className="flex items-center gap-2">
-            <span className="text-white/70">{t('openMenu')}</span>
-            <span className="font-medium">{activeLabel}</span>
+          <span className="flex min-w-0 items-center gap-2">
+            <span className="shrink-0 text-white/70">{t('openMenu')}</span>
+            <span className="truncate font-medium">{activeLabel}</span>
             {totalBadge > 0 && (
-              <span className="rounded-full bg-violet-500/20 px-2 py-0.5 text-xs font-medium tabular-nums text-violet-300">
+              <span className="shrink-0 rounded-full bg-violet-500/20 px-2 py-0.5 text-xs font-medium tabular-nums text-violet-300">
                 {totalBadge}
               </span>
             )}
@@ -164,18 +165,20 @@ export default function AdminNav({ counts }: { counts?: AdminBadgeCounts }) {
         <Link href="/admin" onClick={() => setOpen(false)} className="flex min-h-11 shrink-0 items-center rounded-lg border border-white/15 px-3 text-sm text-violet-200">{t('dashboard')}</Link>
         </div>
         {open && (
-          <nav id="admin-mobile-navigation" aria-label={t('ariaLabel')} className="mt-3 max-h-[65dvh] overflow-y-auto overscroll-contain rounded-xl border border-white/[0.07] bg-white/[0.02] p-3">
+          <nav id="admin-mobile-navigation" aria-label={t('ariaLabel')} className="mt-3 max-h-[65dvh] overflow-y-auto overscroll-contain rounded-xl border border-white/10 bg-[#0c0c12]/95 p-3 backdrop-blur-md">
             {list}
           </nav>
         )}
       </div>
 
-      {/* 桌面端：常驻侧栏，长页面滚动时跟随 */}
+      {/* 桌面端：常驻侧栏，独立滚动避免低屏高度裁掉下方分组 */}
       <nav
         aria-label={t('ariaLabel')}
         className="hidden w-56 shrink-0 lg:block xl:w-60"
       >
-        <div className="sticky top-24">{list}</div>
+        <div className="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto overscroll-contain pr-2 pb-6 [scrollbar-color:rgb(255_255_255/18%)_transparent] [scrollbar-width:thin]">
+          {list}
+        </div>
       </nav>
     </>
   );

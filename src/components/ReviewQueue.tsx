@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
+import { Link } from '@/i18n/navigation';
+import { formatDotDate } from '@/lib/date-format';
 
 export interface ReviewItem {
   id: string;
@@ -59,7 +61,7 @@ export default function ReviewQueue({ items }: { items: ReviewItem[] }) {
   return (
     <div className="space-y-4">
       {error && (
-        <p className="t-footnote text-red-400" role="alert">
+        <p className="sticky top-20 z-10 rounded-xl border border-red-400/25 bg-[#231015]/95 px-4 py-3 text-sm text-red-200 backdrop-blur-md" role="alert">
           {error}
         </p>
       )}
@@ -77,7 +79,7 @@ export default function ReviewQueue({ items }: { items: ReviewItem[] }) {
               <span>{item.sectionLabel}</span>
               <span aria-hidden className="text-white/20">·</span>
               <time className="tabular-nums" dateTime={item.createdAt}>
-                {item.createdAt.slice(0, 10).replace(/-/g, '.')}
+                {formatDotDate(item.createdAt) || item.createdAt.slice(0, 10).replace(/-/g, '.')}
               </time>
             </div>
 
@@ -118,7 +120,7 @@ export default function ReviewQueue({ items }: { items: ReviewItem[] }) {
                 placeholder={t('rejectReasonPlaceholder')}
                 className="w-full rounded-xl border border-white/10 bg-black/25 px-4 py-2.5 text-[0.9375rem] text-white placeholder-white/50 focus:border-violet-500/60 focus:outline-none"
               />
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   onClick={() => decide(item, true)}
@@ -135,6 +137,13 @@ export default function ReviewQueue({ items }: { items: ReviewItem[] }) {
                 >
                   {t('reject')}
                 </button>
+                <Link
+                  href={`/blog/submit?id=${encodeURIComponent(item.id)}&admin=1`}
+                  data-admin-action
+                  className="ml-auto inline-flex min-h-10 items-center text-sm text-violet-200 underline decoration-violet-300/30 underline-offset-4 hover:text-violet-100"
+                >
+                  {t('editPost')} →
+                </Link>
               </div>
             </div>
           </article>
