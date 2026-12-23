@@ -1486,7 +1486,11 @@
     "creemReviewHint": "Review the refund or dispute in Creem before making another request.",
     "checkRefund": "Check refund status",
     "refundProcessingNotice": "Refund success is not confirmed. Existing paid access remains available.",
-    "refundManualNotice": "Check the refund in the payment provider merchant dashboard. No new refund request will be created automatically."
+    "refundManualNotice": "Check the refund in the payment provider merchant dashboard. No new refund request will be created automatically.",
+    "jumpFreeToggle": "Site-wide free",
+    "jumpSoftwareLicenses": "Software licenses",
+    "viewLicense": "View license",
+    "viewOrder": "View order"
   },
   "AdminFeedbackPage": {
     "metaTitle": "Feedback Management - Meteor Store",
@@ -1510,7 +1514,8 @@
     "resolve": "Mark resolved",
     "dismiss": "Dismiss",
     "processing": "Processing…",
-    "operationFailed": "Operation failed"
+    "operationFailed": "Operation failed",
+    "all": "All"
   },
   "AdminReviewPage": {
     "title": "Pending Review",
@@ -1527,7 +1532,8 @@
     "reject": "Reject",
     "rejectReasonRequired": "A rejection reason is required — the author will see it",
     "versionConflict": "This post has changed or already been reviewed. Reload the page before reviewing it.",
-    "operationFailed": "Operation failed"
+    "operationFailed": "Operation failed",
+    "editPost": "Edit submission"
   },
   "AdminInviteCodesPage": {
     "title": "Legacy invitation codes",
@@ -1970,7 +1976,10 @@
     "commentRejected": "Comment rejected",
     "statusApproved": "Approved",
     "statusPending": "Pending",
-    "statusRejected": "Rejected"
+    "statusRejected": "Rejected",
+    "retry": "Retry",
+    "cancel": "Cancel",
+    "viewPost": "View post"
   },
   "AdminDashboardPage": {
     "navigationHint": "Select a statistics card to open its management page.",
@@ -2029,7 +2038,8 @@
     "tableDate": "Date",
     "tableReports": "Reports",
     "tableActions": "Actions",
-    "reportsHint": "This post has {count} pending report(s). Click to view."
+    "reportsHint": "This post has {count} pending report(s). Click to view.",
+    "filterAll": "All"
   },
   "GlobalError": {
     "title": "Application Error",
@@ -2091,7 +2101,10 @@
     "viewTarget": "View Original",
     "actionHint": "Resolving only marks the report. Delete content from its respective admin page.",
     "targetFilterHint": "Filtered to target:",
-    "clearTargetFilter": "View all reports"
+    "clearTargetFilter": "View all reports",
+    "retry": "Retry",
+    "backToPosts": "Back to posts",
+    "backToComments": "Back to comments"
   },
   "RedeemDialog": {
     "title": "Redeem an invitation code",

@@ -12,7 +12,7 @@ vi.mock('@/lib/admin', () => ({ isAdminSession: () => state.allowed }));
 vi.mock('@/lib/admin-stats', () => ({ getAdminStats: state.getStats }));
 import Page from '../page';
 const stats = { totalPosts: 9, publishedPosts: 6, pendingPosts: 3, totalComments: 5, pendingComments: 2, pendingReports: 1, pendingFeedback: 4, totalUsers: 8, activePassCount: 7, passMonthly: 3, passAnnual: 2, passLifetime: 2, inviteRedemptionCount: 1 };
-const targets = ['/admin/posts', '/admin/posts', '/admin/review', '/admin/comments', '/admin/comments', '/admin/reports?status=pending', '/admin/feedback', '/admin/users', '/admin/commerce', '/admin/commerce', '/admin/commerce', '/admin/commerce', '/admin/users'];
+const targets = ['/admin/posts', '/admin/posts?status=published', '/admin/review', '/admin/comments', '/admin/comments?status=pending', '/admin/reports?status=pending', '/admin/feedback?status=pending', '/admin/users', '/admin/commerce#orders', '/admin/commerce#orders', '/admin/commerce#orders', '/admin/commerce#orders', '/admin/users'];
 beforeEach(() => { state.locale = 'zh'; state.allowed = true; state.getStats.mockReset().mockResolvedValue(stats); });
 describe('后台概述统计卡片跳转', () => {
   it.each(['zh', 'en'])('%s 每张完整卡片均是对应管理模块的本地化链接', async locale => {

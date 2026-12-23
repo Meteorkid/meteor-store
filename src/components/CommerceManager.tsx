@@ -169,14 +169,17 @@ export default function CommerceManager({
     }
   };
 
+  const licenseOrderIds = new Set(licenses.map((license) => license.orderId));
+  const orderIds = new Set(orders.map((order) => order.id));
+
   return (
     <div className="space-y-10">
       {error && (
-        <p className="rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-400" role="alert">{error}</p>
+        <p className="sticky top-20 z-10 rounded-xl border border-red-400/25 bg-[#231015]/95 px-4 py-3 text-sm text-red-200 backdrop-blur-md" role="alert">{error}</p>
       )}
-      {notice && <p role="status" className="rounded-xl border border-white/10 px-4 py-3 text-sm text-white/70">{notice}</p>}
+      {notice && <p role="status" className="sticky top-20 z-10 rounded-xl border border-white/15 bg-[#12121a]/95 px-4 py-3 text-sm text-white/80 backdrop-blur-md">{notice}</p>}
 
-      <section>
+      <section id="orders" className="scroll-mt-24">
         <h2 className="t-title-3 mb-4">{t('ordersTitle')}</h2>
         <form className="mb-4 flex flex-wrap items-center gap-2" onSubmit={event => {
           event.preventDefault(); void lookupOrder(search.trim());
@@ -202,7 +205,7 @@ export default function CommerceManager({
               const refundPending = unresolvedRefund(order.refundStatus);
               const canRefund = isDomesticPaymentOrder(order) && (order.status === 'paid' || refundPending);
               return (
-                <article key={order.id} className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-5">
+                <article key={order.id} id={`order-${order.id}`} className="scroll-mt-24 rounded-2xl border border-white/[0.07] bg-white/[0.02] p-5">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="font-medium text-white/90">{order.productId} · {order.planName}</p>
@@ -219,6 +222,11 @@ export default function CommerceManager({
                     <span>{formatAdminTimestamp(order.createdAt, locale)}</span>
                     {order.refundStatus && <span className="text-amber-200">{t('refundState')}: {refundLabels[order.refundStatus] ?? order.refundStatus}</span>}
                     {order.outRefundNo && <span className="break-all font-mono">{order.outRefundNo}</span>}
+                    {licenseOrderIds.has(order.id) && (
+                      <a href={`#license-order-${encodeURIComponent(order.id)}`} className="text-violet-200 underline decoration-violet-300/30 underline-offset-4 hover:text-violet-100">
+                        {t('viewLicense')} →
+                      </a>
+                    )}
                     {order.paymentMethod === 'creem' && (
                       <div className="basis-full break-all text-white/70">
                         <span className="select-all font-mono">Creem · {order.externalOrderId}</span>
@@ -271,7 +279,7 @@ export default function CommerceManager({
         )}
       </section>
 
-      <section>
+      <section id="licenses" className="scroll-mt-24">
         <h2 className="t-title-3 mb-4">{t('licensesTitle')}</h2>
         {licenses.length === 0 ? (
           <p className="py-8 text-center text-sm text-white/45">{t('licensesEmpty')}</p>
@@ -280,7 +288,7 @@ export default function CommerceManager({
             {licenses.map((license) => {
               const nextStatus = license.status === 'active' ? 'revoked' : 'active';
               return (
-                <article key={license.id} className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-5">
+                <article key={license.id} id={`license-order-${license.orderId}`} className="scroll-mt-24 rounded-2xl border border-white/[0.07] bg-white/[0.02] p-5">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="font-medium text-white/90">{license.productId} · {license.planName}</p>
@@ -291,7 +299,12 @@ export default function CommerceManager({
                       {licenseLabels[license.status] ?? license.status}
                     </span>
                   </div>
-                  <div className="mt-4 flex justify-end">
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                    {orderIds.has(license.orderId) ? (
+                      <a href={`#order-${encodeURIComponent(license.orderId)}`} className="text-xs text-violet-200 underline decoration-violet-300/30 underline-offset-4 hover:text-violet-100">
+                        ← {t('viewOrder')}
+                      </a>
+                    ) : <span />}
                     {license.orderStatus === 'refunded' && nextStatus === 'active' ? (
                       <span className="text-xs text-white/60">{t('refundLicenseLocked')}</span>
                     ) : (

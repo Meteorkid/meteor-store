@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { formatAdminTimestamp } from '@/lib/admin-date';
 import { runCancellableTask } from '@/lib/cancellable-task';
 import type { Announcement } from '@/lib/announcements';
 import mobile from './admin/AdminMobile.module.css';
@@ -28,6 +29,7 @@ const inputClass =
   'w-full rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-sm text-white outline-none transition-colors focus:border-violet-500/50';
 
 export default function AnnouncementManager() {
+  const locale = useLocale();
   const t = useTranslations('AdminAnnouncementsPage');
   const [items, setItems] = useState<Announcement[]>([]);
   const [loading, setLoading] = useState(true);
@@ -250,7 +252,7 @@ export default function AnnouncementManager() {
                         <span className="text-gray-400">{t('statusDraft')}</span>
                       )}
                       {' · '}
-                      {new Date(a.publishedAt ?? a.createdAt).toLocaleString()}
+                      {formatAdminTimestamp(a.publishedAt ?? a.createdAt, locale)}
                     </p>
                   </div>
                   <div className="flex shrink-0 gap-2">

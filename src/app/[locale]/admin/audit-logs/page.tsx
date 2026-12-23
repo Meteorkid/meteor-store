@@ -5,6 +5,19 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { getAdminPageSession } from '@/lib/admin-session';
 import { isAdminSession } from '@/lib/admin';
 import { AUDIT_LOG_PAGE_SIZE, listAdminAuditLogs } from '@/lib/admin-audit';
+import { formatAdminTimestamp } from '@/lib/admin-date';
+import { Link } from '@/i18n/navigation';
+
+function resolveTargetHref(targetType: string | null, targetId: string | null): string | null {
+  if (!targetType || !targetId) return null;
+  if (targetType === 'post') return `/blog/submit?id=${encodeURIComponent(targetId)}&admin=1`;
+  if (targetType === 'comment') return `/admin/comments#comment-${encodeURIComponent(targetId)}`;
+  if (targetType === 'report') return '/admin/reports';
+  if (targetType === 'user') return `/admin/users?q=${encodeURIComponent(targetId)}`;
+  if (targetType === 'order') return `/admin/commerce#order-${encodeURIComponent(targetId)}`;
+  if (targetType === 'license') return '/admin/commerce#licenses';
+  return null;
+}
 
 export async function generateMetadata({
   params,
@@ -24,17 +37,7 @@ export async function generateMetadata({
 export const dynamic = 'force-dynamic';
 
 function formatTime(iso: string, locale: string): string {
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return iso;
-  return new Intl.DateTimeFormat(locale === 'en' ? 'en-US' : 'zh-CN', {
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: false,
-  }).format(d);
+  return formatAdminTimestamp(iso, locale);
 }
 
 function formatDetail(detail: Record<string, unknown> | null): string {
@@ -99,7 +102,16 @@ export default async function AdminAuditLogsPage({
                     </code>
                   </div></td>
                   <td role="cell" data-label={t('colTarget')} className="px-4 py-3 font-mono text-xs"><div>
-                    {log.targetType ? `${log.targetType}:${log.targetId ?? ''}` : '—'}
+                    {(() => {
+                      if (!log.targetType) return '—';
+                      const label = `${log.targetType}:${log.targetId ?? ''}`;
+                      const href = resolveTargetHref(log.targetType, log.targetId);
+                      return href ? (
+                        <Link href={href} className="text-violet-200 underline decoration-violet-300/30 underline-offset-4 hover:text-violet-100">
+                          {label}
+                        </Link>
+                      ) : label;
+                    })()}
                   </div></td>
                   <td role="cell" data-label={t('colDetail')} className="max-w-[240px] truncate px-4 py-3 font-mono text-xs text-white/60"><div>
                     {log.detail ? <details><summary className="cursor-pointer text-violet-200">{t('viewDetail')}</summary><p className="mt-2 whitespace-pre-wrap break-all">{formatDetail(log.detail)}</p></details> : '—'}

@@ -24,8 +24,10 @@ export const dynamic = 'force-dynamic';
 
 export default async function CommentsPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams?: Promise<{ status?: string }>;
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -33,13 +35,19 @@ export default async function CommentsPage({
   const session = await getAdminPageSession();
   if (!session || !isAdminSession(session)) notFound();
 
+  const resolvedSearch = searchParams ? await searchParams : {};
+  const status = resolvedSearch.status;
+  const initialStatus = status === 'pending' || status === 'approved' || status === 'rejected'
+    ? status
+    : '';
+
   return (
     <>
       <header className="mb-8">
         <h1 className="t-title-2">{t('title')}</h1>
       </header>
 
-      <CommentModeration />
+      <CommentModeration initialStatus={initialStatus} />
     </>
   );
 }

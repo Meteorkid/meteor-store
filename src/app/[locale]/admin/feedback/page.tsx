@@ -19,12 +19,22 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-export default async function AdminFeedbackPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function AdminFeedbackPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams?: Promise<{ status?: string }>;
+}) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'AdminFeedbackPage' });
   const session = await getAdminPageSession();
   if (!session || !isAdminSession(session)) notFound();
+
+  const resolvedSearch = searchParams ? await searchParams : {};
+  const s = resolvedSearch.status;
+  const initialStatus = s === 'pending' || s === 'resolved' || s === 'dismissed' ? s : '';
 
   const feedback = await listFeedback();
   const ranking = await listDanmakuRanking();
@@ -36,7 +46,7 @@ export default async function AdminFeedbackPage({ params }: { params: Promise<{ 
       </header>
       <div className="mt-8 space-y-8">
         <DanmakuRanking entries={ranking} locale={locale} />
-        <FeedbackManager initialFeedback={feedback} />
+        <FeedbackManager initialFeedback={feedback} initialStatus={initialStatus} />
       </div>
     </>
   );

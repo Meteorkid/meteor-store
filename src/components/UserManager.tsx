@@ -73,17 +73,21 @@ export default function UserManager({
   roster,
   ownerId,
   softwareLicensingEnabled = false,
+  initialQuery = '',
+  initialFilter = 'all',
 }: {
   initial: AdminUserPage;
   roster: AdminRosterEntry[];
   ownerId?: string;
   softwareLicensingEnabled?: boolean;
+  initialQuery?: string;
+  initialFilter?: AdminUserFilter;
 }) {
   const t = useTranslations('AdminUsersPage');
   const [data, setData] = useState(initial);
-  const [input, setInput] = useState('');
-  const [query, setQuery] = useState('');
-  const [filter, setFilter] = useState<AdminUserFilter>('all');
+  const [input, setInput] = useState(initialQuery);
+  const [query, setQuery] = useState(initialQuery);
+  const [filter, setFilter] = useState<AdminUserFilter>(initialFilter);
   const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -92,7 +96,7 @@ export default function UserManager({
   const [expanded, setExpanded] = useState<string | null>(null);
   const [details, setDetails] = useState<Record<string, AdminUserDetail>>({});
   const [detailErrors, setDetailErrors] = useState<Record<string, string>>({});
-  const latestListQuery = useRef<UserListQuery>({ query: '', filter: 'all', page: 1 });
+  const latestListQuery = useRef<UserListQuery>({ query: initialQuery, filter: initialFilter, page: 1 });
   const detailRequestSeq = useRef(new Map<string, number>());
   const giftRequestIds = useRef(new Map<string, string>());
   const focusUserId = useRef<string | null>(null);

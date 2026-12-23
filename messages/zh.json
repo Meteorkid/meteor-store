@@ -1486,7 +1486,11 @@
     "creemReviewHint": "请先在 Creem 后台核对退款或争议记录，避免重复申请。",
     "checkRefund": "核对退款状态",
     "refundProcessingNotice": "退款尚未确认成功，原付费权益保持不变。",
-    "refundManualNotice": "请到支付渠道商户平台核验退款，本站不会重复发起新的退款请求。"
+    "refundManualNotice": "请到支付渠道商户平台核验退款，本站不会重复发起新的退款请求。",
+    "jumpFreeToggle": "全站限免",
+    "jumpSoftwareLicenses": "软件激活码",
+    "viewLicense": "查看授权码",
+    "viewOrder": "查看订单"
   },
   "AdminFeedbackPage": {
     "metaTitle": "反馈管理 - Meteor Store",
@@ -1510,7 +1514,8 @@
     "resolve": "标记已处理",
     "dismiss": "忽略",
     "processing": "处理中…",
-    "operationFailed": "操作失败"
+    "operationFailed": "操作失败",
+    "all": "全部"
   },
   "AdminReviewPage": {
     "title": "待审核",
@@ -1527,7 +1532,8 @@
     "reject": "驳回",
     "rejectReasonRequired": "驳回要写明理由，作者会看到",
     "versionConflict": "稿件已变更或已处理，请重新加载页面后审核",
-    "operationFailed": "操作失败"
+    "operationFailed": "操作失败",
+    "editPost": "编辑稿件"
   },
   "AdminInviteCodesPage": {
     "title": "历史邀请码",
@@ -1970,7 +1976,10 @@
     "commentRejected": "评论已驳回",
     "statusApproved": "已通过",
     "statusPending": "待审核",
-    "statusRejected": "已驳回"
+    "statusRejected": "已驳回",
+    "retry": "重试",
+    "cancel": "取消",
+    "viewPost": "查看文章"
   },
   "AdminDashboardPage": {
     "navigationHint": "点击数字卡片，进入对应管理页面。",
@@ -2029,7 +2038,8 @@
     "tableDate": "日期",
     "tableReports": "举报",
     "tableActions": "操作",
-    "reportsHint": "该文章有 {count} 条待处理举报,点击查看"
+    "reportsHint": "该文章有 {count} 条待处理举报,点击查看",
+    "filterAll": "全部"
   },
   "GlobalError": {
     "title": "应用出错了",
@@ -2091,7 +2101,10 @@
     "viewTarget": "查看原文",
     "actionHint": "采纳只标记举报状态,删除内容请到对应管理页操作",
     "targetFilterHint": "已过滤到目标:",
-    "clearTargetFilter": "查看全部举报"
+    "clearTargetFilter": "查看全部举报",
+    "retry": "重试",
+    "backToPosts": "返回文章管理",
+    "backToComments": "返回评论管理"
   },
   "RedeemDialog": {
     "title": "兑换邀请码",

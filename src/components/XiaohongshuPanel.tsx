@@ -1040,7 +1040,7 @@ export default function XiaohongshuPanel({
               </div>
             </div>
 
-            <aside className="xl:sticky xl:top-24 xl:self-start">
+            <aside className="xl:sticky xl:top-24 xl:max-h-[calc(100dvh-7rem)] xl:self-start xl:overflow-y-auto xl:overscroll-contain xl:pb-4 [scrollbar-color:rgb(255_255_255/18%)_transparent] [scrollbar-width:thin]">
               <div className="mx-auto w-full max-w-[320px] rounded-[30px] border border-white/10 bg-[#08080d] p-2 shadow-[0_20px_70px_rgba(0,0,0,0.45)]">
                 <div className="relative overflow-hidden rounded-[22px] bg-[#12121a]">
                   <div className="aspect-[3/4]">

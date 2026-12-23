@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
+import { formatAdminTimestamp } from '@/lib/admin-date';
 import { useAuth } from './AuthProvider';
 import SoftwareLicenseList from './SoftwareLicenseList';
 import { SOFTWARE_PRODUCT_IDS, type SoftwareLicenseCodeView, type SoftwareLicenseDeviceView, type SoftwareLicenseKind } from '@/lib/software-licenses/types';
@@ -155,7 +156,7 @@ export default function SoftwareLicensePanel({ ownerId, locale, admin = false, r
           <h3 className="mt-6 mb-3 font-medium">{en ? 'Activated devices' : '已激活设备'}</h3>
           <ul className="space-y-3">{visible.devices.filter(device => device.status === 'active').map(device => (
             <li key={device.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 p-4">
-              <div><p>{device.productName} · {device.deviceName}</p><p className="mt-1 text-sm text-white/70">{en ? 'Last checked' : '最近验证'}：{new Date(device.lastSeenAt).toLocaleString(en ? 'en-US' : 'zh-CN')}</p></div>
+              <div><p>{device.productName} · {device.deviceName}</p><p className="mt-1 text-sm text-white/70">{en ? 'Last checked' : '最近验证'}：{formatAdminTimestamp(device.lastSeenAt, locale)}</p></div>
               <button type="button" disabled={busy} onClick={() => revoke(device.id)} className={controlClass}>{en ? 'Unlink device' : '解绑设备'}</button>
             </li>
           ))}</ul>

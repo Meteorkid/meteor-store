@@ -1,9 +1,10 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { runCancellableTask } from '@/lib/cancellable-task';
+import { formatAdminTimestamp } from '@/lib/admin-date';
 
 interface AdminReport {
   id: string;
@@ -50,6 +51,7 @@ const targetTypeKey: Record<string, string> = {
 };
 
 export default function ReportModeration() {
+  const locale = useLocale();
   const t = useTranslations('AdminReportsPage');
   const [reports, setReports] = useState<AdminReport[]>([]);
   const [loading, setLoading] = useState(true);
@@ -168,10 +170,10 @@ export default function ReportModeration() {
       {feedback && (
         <div
           role="alert"
-          className={`mb-6 rounded-xl px-4 py-3 text-sm ${
+          className={`sticky top-20 z-10 mb-6 rounded-xl border px-4 py-3 text-sm backdrop-blur-md ${
             feedback.type === 'success'
-              ? 'bg-emerald-500/15 text-emerald-300'
-              : 'bg-red-500/15 text-red-300'
+              ? 'border-emerald-400/25 bg-[#0e1f19]/95 text-emerald-200'
+              : 'border-red-400/25 bg-[#231015]/95 text-red-200'
           }`}
         >
           {feedback.message}
@@ -180,7 +182,7 @@ export default function ReportModeration() {
 
       {/* 当前聚焦在某个具体目标时,显示提示条 */}
       {targetFilter.targetType && targetFilter.targetId && (
-        <div className="mb-4 flex items-center justify-between rounded-xl border border-violet-500/20 bg-violet-500/[0.06] px-4 py-2.5 text-sm">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-violet-500/20 bg-violet-500/[0.06] px-4 py-2.5 text-sm">
           <span className="text-violet-200/90">
             {t('targetFilterHint')}{' '}
             <span className="font-mono text-violet-300/70">
@@ -188,13 +190,25 @@ export default function ReportModeration() {
               {targetFilter.targetId.length > 12 ? '…' : ''}
             </span>
           </span>
-          <button
-            type="button"
-            onClick={() => changeFilter(filter)}
-            className="text-violet-200/70 underline decoration-violet-200/30 underline-offset-4 transition-colors hover:text-violet-100"
-          >
-            {t('clearTargetFilter')}
-          </button>
+          <div className="flex flex-wrap items-center gap-4">
+            {targetFilter.targetType === 'post' && (
+              <Link href="/admin/posts" className="text-violet-200/80 underline decoration-violet-200/30 underline-offset-4 hover:text-violet-100">
+                ← {t('backToPosts')}
+              </Link>
+            )}
+            {targetFilter.targetType === 'comment' && (
+              <Link href="/admin/comments" className="text-violet-200/80 underline decoration-violet-200/30 underline-offset-4 hover:text-violet-100">
+                ← {t('backToComments')}
+              </Link>
+            )}
+            <button
+              type="button"
+              onClick={() => changeFilter(filter)}
+              className="text-violet-200/70 underline decoration-violet-200/30 underline-offset-4 transition-colors hover:text-violet-100"
+            >
+              {t('clearTargetFilter')}
+            </button>
+          </div>
         </div>
       )}
 
@@ -238,9 +252,9 @@ export default function ReportModeration() {
           <button
             type="button"
             onClick={() => setReloadKey((k) => k + 1)}
-            className="mt-4 rounded-lg bg-white/10 px-4 py-2 text-sm text-white/70 transition-colors hover:bg-white/20"
+            className="mt-4 min-h-10 rounded-lg bg-white/10 px-4 py-2 text-sm text-white/80 transition-colors hover:bg-white/20"
           >
-            Retry
+            {t('retry')}
           </button>
         </div>
       ) : reports.length === 0 ? (
@@ -265,7 +279,7 @@ export default function ReportModeration() {
                 </span>
                 <span aria-hidden className="text-white/20">·</span>
                 <time className="t-footnote tabular-nums text-white/60" dateTime={report.createdAt}>
-                  {new Date(report.createdAt).toLocaleString()}
+                  {formatAdminTimestamp(report.createdAt, locale)}
                 </time>
                 <span
                   className={`ml-auto rounded-full px-2.5 py-0.5 text-xs font-medium ${statusClass[report.status] ?? 'bg-white/10 text-white/60'}`}

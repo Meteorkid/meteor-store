@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { eq, desc } from 'drizzle-orm';
+import { eq, desc, inArray } from 'drizzle-orm';
 import { z } from 'zod';
 import { db } from '@/lib/db';
-import { comments } from '@/lib/db/schema';
+import { comments, posts } from '@/lib/db/schema';
 import { getSession } from '@/lib/auth';
 import { isAdminSession } from '@/lib/admin';
 import { logAdminAction } from '@/lib/admin-audit';
@@ -30,7 +30,38 @@ export async function GET(req: NextRequest) {
     .where(condition)
     .orderBy(desc(comments.createdAt));
 
-  return NextResponse.json({ comments: rows });
+  // 一次批量反查评论所属文章标题与跳转路径，失败时不阻断评论审核列表
+  const targetIds = [...new Set(rows.map((row) => row.targetId).filter(Boolean))];
+  const postMap = new Map<string, { title: string; status: string }>();
+  if (targetIds.length > 0) {
+    try {
+      const matched = await db
+        .select({ id: posts.id, title: posts.title, status: posts.status })
+        .from(posts)
+        .where(inArray(posts.id, targetIds));
+      for (const p of matched) {
+        postMap.set(p.id, { title: p.title, status: p.status });
+      }
+    } catch (err) {
+      console.error('读取评论关联文章失败', err);
+    }
+  }
+
+  return NextResponse.json({
+    comments: rows.map((row) => {
+      const post = postMap.get(row.targetId);
+      const targetHref = post
+        ? (post.status === 'published'
+          ? `/blog/p/${row.targetId}`
+          : `/blog/submit?id=${encodeURIComponent(row.targetId)}&admin=1`)
+        : null;
+      return {
+        ...row,
+        targetTitle: post?.title ?? null,
+        targetHref,
+      };
+    }),
+  });
 }
 
 export async function PATCH(req: NextRequest) {
