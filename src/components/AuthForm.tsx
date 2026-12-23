@@ -64,11 +64,13 @@ export default function AuthForm({
         ? t('wechatInvalid')
         : wechatError === 'unverified'
           ? t('wechatEmailUnverified')
-          : wechatError === 'error'
-            ? t('wechatError')
-            : wechatError
+          : wechatError === 'disabled'
+            ? t('wechatAccountDisabled')
+            : wechatError === 'error'
               ? t('wechatError')
-              : null;
+              : wechatError
+                ? t('wechatError')
+                : null;
   const [mode, setMode] = useState<Mode>('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');

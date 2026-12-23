@@ -92,6 +92,13 @@ describe('微信扫码回调的事务与 MFA 门控', () => {
     expect(res.headers.get('location')).toContain('wechat=unverified');
     expect(createSession).not.toHaveBeenCalled();
   });
+  it('已封禁账号拒绝扫码登录且不更新 unionid', async () => {
+    mockUser({ ...BASE, wechatUnionid: null, disabledAt: '2026-12-23T00:00:00.000Z' });
+    const res = await GET(await request());
+    expect(res.headers.get('location')).toContain('wechat=disabled');
+    expect(dbUpdate).not.toHaveBeenCalled();
+    expect(createSession).not.toHaveBeenCalled();
+  });
   it('新 openid 下发独立的绑定事务 cookie，URL 只能在该浏览器消费', async () => {
     vi.stubEnv('NODE_ENV', 'production');
     mockUser(null);

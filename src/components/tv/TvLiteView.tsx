@@ -23,6 +23,7 @@ const ERROR_TEXT: Record<string, { zh: string; en: string }> = {
   '3': { zh: '邮箱还没有验证，请先在网页上完成验证', en: 'Email not verified yet' },
   '4': { zh: '尝试次数太多，请过几分钟再试', en: 'Too many attempts, try again later' },
   '5': { zh: '这个账号开了两步验证，电视端暂不支持，请先在网页上关闭', en: 'Two-factor auth is not supported on TV yet' },
+  '6': { zh: '该账号已被封禁，请联系管理员', en: 'This account has been disabled' },
 };
 
 function PosterCard({ film, lang }: { film: TvFilm; lang: Lang }) {

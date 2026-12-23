@@ -10,6 +10,7 @@ import SoftwareLicensePanel from '../SoftwareLicensePanel';
 
 const user: AdminUserSummary = {
   id: 'target', email: 'recipient@example.test', name: '收件用户', emailVerified: false,
+  disabledAt: null,
   tvMembershipGrantedAt: null,
   isStudent: false, totpEnabled: false, hasWechat: false, createdAt: '2026-10-26T12:00:00Z',
   isAdmin: false, pass: null, paidOrders: 0, totalSpentCny: 0, postCount: 0, commentCount: 0,
@@ -61,5 +62,30 @@ describe('账号管理的创建账号和会员赠送', () => {
     const html = renderToStaticMarkup(<UserManager initial={withTv} roster={[]} ownerId="operator" />);
     expect(html).toContain('badgeTvMembership');
     expect(html).toContain('passNone');
+  });
+
+  it('封禁状态展示徽标与解封按钮，管理员及自身不展示封禁按钮', () => {
+    const disabled = renderToStaticMarkup(
+      <UserManager
+        initial={{ ...initial, users: [{ ...user, disabledAt: '2026-12-23T00:00:00.000Z' }] }}
+        roster={[]}
+        ownerId="operator"
+      />,
+    );
+    expect(disabled).toContain('badgeDisabled');
+    expect(disabled).toContain('actionEnable');
+    expect(disabled).not.toContain('actionDisable');
+
+    const normal = renderToStaticMarkup(<UserManager initial={initial} roster={[]} ownerId="operator" />);
+    expect(normal).toContain('actionDisable');
+
+    const selfOrAdmin = renderToStaticMarkup(
+      <UserManager
+        initial={{ ...initial, users: [{ ...user, id: 'operator', isAdmin: true }] }}
+        roster={[]}
+        ownerId="operator"
+      />,
+    );
+    expect(selfOrAdmin).not.toContain('actionDisable');
   });
 });

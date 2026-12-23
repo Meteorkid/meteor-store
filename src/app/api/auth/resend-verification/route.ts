@@ -40,12 +40,13 @@ export async function POST(req: NextRequest) {
       id: users.id,
       email: users.email,
       emailVerified: users.emailVerified,
+      disabledAt: users.disabledAt,
     })
     .from(users)
     .where(and(eq(users.id, identity.userId), eq(users.email, identity.email)))
     .limit(1);
 
-  if (!user || user.emailVerified) {
+  if (!user || user.emailVerified || user.disabledAt) {
     return NextResponse.json({ success: true });
   }
 

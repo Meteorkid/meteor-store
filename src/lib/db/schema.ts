@@ -352,6 +352,8 @@ export const users = pgTable('users', {
   /** 全站视觉主题；null 表示尚未选择，按当前设备偏好回退。 */
   themePreference: text('theme_preference'),
   emailVerified: boolean('email_verified').default(false).notNull(),
+  /** 软封禁时间（ISO 字符串）；非空表示账号已封禁，拒绝登录、会话与 PAT。 */
+  disabledAt: text('disabled_at'),
   /** 独立于 Meteor Pass，记录后台开通 TV 会员的时间。 */
   tvMembershipGrantedAt: text('tv_membership_granted_at'),
   isStudent: boolean('is_student').default(false).notNull(),

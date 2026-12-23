@@ -163,6 +163,7 @@
     "wechatInvalid": "微信登录请求无效或已过期，请重新扫码。",
     "wechatError": "微信登录失败，请重试或使用邮箱登录。",
     "wechatEmailUnverified": "该微信已绑定账号，但邮箱尚未验证。请先用邮箱登录并完成验证，之后即可扫码登录。",
+    "wechatAccountDisabled": "该微信绑定的账号已被封禁，请联系管理员。",
     "mfaRememberDevice": "记住此设备 30 天",
     "mfaRememberDeviceHint": "此后在这台设备上登录只需密码。换设备或清除浏览器数据后仍会要求动态码。"
   },
@@ -1311,6 +1312,7 @@
     "filter_pass-expired": "Pass 已过期",
     "filter_admin": "管理员",
     "filter_unverified": "邮箱未验证",
+    "filter_disabled": "已封禁",
     "filter_mfa": "已开两步验证",
     "filter_wechat": "已绑微信",
     "total": "共 {count} 个账号",
@@ -1322,6 +1324,7 @@
     "badgeAdmin": "管理员",
     "badgeStudent": "学生认证",
     "badgeUnverified": "邮箱未验证",
+    "badgeDisabled": "已封禁",
     "badgeMfa": "两步验证",
     "badgeWechat": "微信",
     "passActive": "Pass 生效中",
@@ -1378,6 +1381,12 @@
     "tokenLastUsed": "最近使用 {date}",
     "actionRevokeToken": "吊销",
     "actionRevokeTokenConfirm": "确认吊销令牌「{name}」？使用该令牌的脚本将立即失效。",
+    "actionDisable": "封禁账号",
+    "actionDisableConfirm": "封禁该账号？将同时作废其所有会话、个人访问令牌与「记住此设备」令牌，且阻止登录和重置密码。",
+    "actionEnable": "解除封禁",
+    "actionEnableConfirm": "解除该账号的封禁并恢复登录权限？",
+    "userDisabled": "已封禁该账号并作废现有会话。",
+    "userEnabled": "已解除该账号的封禁。",
     "tokenRevoked": "已吊销令牌。"
   },
   "AdminMfaPage": {

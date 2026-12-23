@@ -19,10 +19,12 @@ const mocks = vi.hoisted(() => ({
   isEmailDeliveryConfigured: vi.fn(),
   createPasswordResetToken: vi.fn(),
   sendPasswordReset: vi.fn(),
+  setUserDisabled: vi.fn(),
+  isAdminEmail: vi.fn<(email: string) => boolean>(() => false),
 }));
 
 vi.mock('@/lib/auth', () => ({ getSession: mocks.getSession }));
-vi.mock('@/lib/admin', () => ({ isAdminSession: mocks.isAdminSession, isAdminEmail: () => false }));
+vi.mock('@/lib/admin', () => ({ isAdminSession: mocks.isAdminSession, isAdminEmail: (email: string) => mocks.isAdminEmail(email) }));
 vi.mock('@/lib/csrf', () => ({ assertMatchingOrigin: mocks.assertMatchingOrigin }));
 vi.mock('@/lib/rate-limit', () => ({ rateLimit: mocks.rateLimit, getClientIp: () => '127.0.0.1' }));
 vi.mock('@/lib/admin-audit', () => ({ logAdminAction: mocks.logAdminAction }));
@@ -44,6 +46,7 @@ vi.mock('@/lib/admin-users', () => ({
   revokeTvMembership: mocks.revokeTvMembership,
   revokeUserSessions: vi.fn(),
   revokeUserToken: mocks.revokeUserToken,
+  setUserDisabled: mocks.setUserDisabled,
   setUserEmailVerified: vi.fn(),
 }));
 vi.mock('@/lib/admin-pass-gifts', () => ({ grantAdminPass: vi.fn() }));
@@ -132,6 +135,7 @@ describe('后台文章直操接口', () => {
 describe('后台账号权限闭环接口', () => {
   beforeEach(() => {
     mocks.getUserEmailById.mockResolvedValue('user@example.test');
+    mocks.isAdminEmail.mockReturnValue(false);
   });
 
   it('撤销 TV 会员写审计日志', async () => {
@@ -205,5 +209,83 @@ describe('后台账号权限闭环接口', () => {
       token: 'tok-1',
       locale: 'zh',
     });
+  });
+
+  it('封禁账号拒绝自己与管理员，并拒绝对已封禁账号发重置邮件', async () => {
+    mocks.isEmailDeliveryConfigured.mockReturnValue(true);
+    mocks.getUserResetContext.mockResolvedValue({
+      id: 'u1', email: 'user@example.test', emailVerified: true, disabledAt: '2026-12-23T00:00:00.000Z', tokenVersion: 2,
+    });
+    const resetRes = await patchUsers(new NextRequest('https://www.imagentx.top/api/admin/users', {
+      method: 'PATCH',
+      body: JSON.stringify({ action: 'send-password-reset', userId: 'u1', locale: 'zh' }),
+    }));
+    expect(resetRes.status).toBe(409);
+    expect(mocks.sendPasswordReset).not.toHaveBeenCalled();
+
+    const selfRes = await patchUsers(new NextRequest('https://www.imagentx.top/api/admin/users', {
+      method: 'PATCH',
+      body: JSON.stringify({ action: 'set-disabled', userId: 'admin-1', disabled: true }),
+    }));
+    expect(selfRes.status).toBe(400);
+    expect(mocks.setUserDisabled).not.toHaveBeenCalled();
+
+    mocks.isAdminEmail.mockReturnValue(true);
+    const adminRes = await patchUsers(new NextRequest('https://www.imagentx.top/api/admin/users', {
+      method: 'PATCH',
+      body: JSON.stringify({ action: 'set-disabled', userId: 'admin-2', disabled: true }),
+    }));
+    expect(adminRes.status).toBe(400);
+    expect(mocks.setUserDisabled).not.toHaveBeenCalled();
+
+    mocks.isAdminEmail.mockReturnValue(false);
+    mocks.isAdminSession.mockReturnValue(false);
+    const forbiddenRes = await patchUsers(new NextRequest('https://www.imagentx.top/api/admin/users', {
+      method: 'PATCH',
+      body: JSON.stringify({ action: 'set-disabled', userId: 'u1', disabled: true }),
+    }));
+    expect(forbiddenRes.status).toBe(404);
+    expect(forbiddenRes.headers.get('cache-control')).toBe('no-store');
+    expect(mocks.setUserDisabled).not.toHaveBeenCalled();
+  });
+
+  it('封禁与解封普通账号写审计日志并返回最新 tokenVersion', async () => {
+    mocks.setUserDisabled.mockResolvedValueOnce({
+      changed: true,
+      disabledAt: '2026-12-23T13:00:00.000Z',
+      tokenVersion: 4,
+    });
+    const disableRes = await patchUsers(new NextRequest('https://www.imagentx.top/api/admin/users', {
+      method: 'PATCH',
+      body: JSON.stringify({ action: 'set-disabled', userId: 'u1', disabled: true }),
+    }));
+    expect(disableRes.status).toBe(200);
+    expect(await disableRes.json()).toEqual({
+      success: true,
+      disabledAt: '2026-12-23T13:00:00.000Z',
+      tokenVersion: 4,
+    });
+    expect(mocks.logAdminAction).toHaveBeenCalledWith(adminSession, expect.objectContaining({
+      action: 'user.disable',
+      targetType: 'user',
+      targetId: 'u1',
+      detail: expect.objectContaining({ sessionsRevoked: true, tokenVersion: 4 }),
+    }));
+
+    mocks.setUserDisabled.mockResolvedValueOnce({
+      changed: true,
+      disabledAt: null,
+      tokenVersion: 4,
+    });
+    const enableRes = await patchUsers(new NextRequest('https://www.imagentx.top/api/admin/users', {
+      method: 'PATCH',
+      body: JSON.stringify({ action: 'set-disabled', userId: 'u1', disabled: false }),
+    }));
+    expect(enableRes.status).toBe(200);
+    expect(mocks.logAdminAction).toHaveBeenCalledWith(adminSession, expect.objectContaining({
+      action: 'user.enable',
+      targetType: 'user',
+      targetId: 'u1',
+    }));
   });
 });

@@ -125,4 +125,19 @@ describe('POST /api/auth/login', () => {
     expect(body).toEqual({ error: '邮箱或密码错误' });
     expect(body).not.toHaveProperty('resendTicket');
   });
+
+  it('已封禁账号在密码正确后拒绝登录且不发重发凭证，密码错误时不泄露封禁状态', async () => {
+    state.user = { ...state.user, emailVerified: false, disabledAt: '2026-12-23T00:00:00.000Z' };
+    const blocked = await POST(request());
+    expect(blocked.status).toBe(403);
+    const blockedBody = await blocked.json();
+    expect(blockedBody).toMatchObject({ code: 'ACCOUNT_DISABLED' });
+    expect(blockedBody).not.toHaveProperty('resendTicket');
+    expect(state.createdSessions).toHaveLength(0);
+
+    state.passwordMatches = false;
+    const wrongPw = await POST(request());
+    expect(wrongPw.status).toBe(401);
+    expect(await wrongPw.json()).toEqual({ error: '邮箱或密码错误' });
+  });
 });

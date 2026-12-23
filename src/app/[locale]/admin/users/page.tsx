@@ -8,7 +8,7 @@ import { getAdminRoster, listAdminUsers, type AdminUserFilter } from '@/lib/admi
 import { isSoftwareLicensingEnabled } from '@/lib/software-licenses/config';
 
 const VALID_FILTERS = new Set<AdminUserFilter>([
-  'all', 'pass', 'pass-expired', 'tv', 'admin', 'unverified', 'mfa', 'wechat',
+  'all', 'pass', 'pass-expired', 'tv', 'admin', 'unverified', 'disabled', 'mfa', 'wechat',
 ]);
 
 export async function generateMetadata({

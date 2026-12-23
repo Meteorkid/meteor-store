@@ -64,6 +64,7 @@ export async function POST(req: NextRequest) {
   const passwordMatches = await compare(password, user?.passwordHash ?? (await getDummyHash()));
   if (!user || !passwordMatches) return redirectBack(locale, '1', next);
 
+  if (user.disabledAt) return redirectBack(locale, '6', next);
   if (!user.emailVerified) return redirectBack(locale, '3', next);
   if (user.totpEnabled) return redirectBack(locale, '5', next);
   if (!canAccessTv({ ...user, hasTvMembership: Boolean(user.tvMembershipGrantedAt) })) return redirectBack(locale, '2', next);

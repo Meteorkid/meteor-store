@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { hash } from 'bcryptjs';
-import { and, eq } from 'drizzle-orm';
+import { and, eq, isNull } from 'drizzle-orm';
 import { z } from 'zod';
 import { db } from '@/lib/db';
 import { users } from '@/lib/db/schema';
@@ -46,6 +46,7 @@ export async function POST(req: NextRequest) {
       id: users.id,
       email: users.email,
       emailVerified: users.emailVerified,
+      disabledAt: users.disabledAt,
       tokenVersion: users.tokenVersion,
     })
     .from(users)
@@ -54,6 +55,7 @@ export async function POST(req: NextRequest) {
 
   if (
     !user?.emailVerified ||
+    Boolean(user.disabledAt) ||
     user.email !== identity.email ||
     user.tokenVersion !== identity.tokenVersion
   ) {
@@ -71,6 +73,7 @@ export async function POST(req: NextRequest) {
       eq(users.id, identity.userId),
       eq(users.email, identity.email),
       eq(users.emailVerified, true),
+      isNull(users.disabledAt),
       eq(users.tokenVersion, identity.tokenVersion),
     ));
 
