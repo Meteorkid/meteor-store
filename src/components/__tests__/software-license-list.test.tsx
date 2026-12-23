@@ -22,4 +22,17 @@ describe('按软件展示激活码', () => {
     expect(html).toContain('&lt;script&gt;');
     expect(html).not.toContain('<script>');
   });
+
+  it('展示 7 天与 14 天体验激活码标签', () => {
+    const trialCodes: SoftwareLicenseCodeView[] = [
+      { ...codes[0], id: 't7', kind: 'trial_7d' },
+      { ...codes[0], id: 't14', kind: 'trial_14d' },
+    ];
+    const zh = renderToStaticMarkup(<SoftwareLicenseList licenses={trialCodes} locale="zh" />);
+    expect(zh).toContain('7 天体验激活码');
+    expect(zh).toContain('14 天体验激活码');
+    const en = renderToStaticMarkup(<SoftwareLicenseList licenses={trialCodes} locale="en" />);
+    expect(en).toContain('7-day trial activation code');
+    expect(en).toContain('14-day trial activation code');
+  });
 });

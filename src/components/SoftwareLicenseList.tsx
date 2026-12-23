@@ -1,13 +1,10 @@
-import type { SoftwareLicenseCodeView } from '@/lib/software-licenses/types';
+import { softwareLicenseKindLabel, type SoftwareLicenseCodeView } from '@/lib/software-licenses/types';
 
 export default function SoftwareLicenseList({ licenses, locale }: {
   licenses: SoftwareLicenseCodeView[];
   locale: string;
 }) {
   const en = locale === 'en';
-  const kinds = en
-    ? { monthly: '1-month activation code', annual: '1-year activation code', lifetime: 'Lifetime activation code' }
-    : { monthly: '一个月激活码', annual: '一年激活码', lifetime: '永久激活码' };
   const statuses = en
     ? { active: 'Active', revoked: 'Revoked', expired: 'Expired' }
     : { active: '有效', revoked: '已撤销', expired: '已到期' };
@@ -16,7 +13,7 @@ export default function SoftwareLicenseList({ licenses, locale }: {
       {licenses.map(license => (
         <article key={license.id} className="rounded-xl border border-white/10 bg-white/[0.03] p-4 text-left">
           <div className="flex flex-wrap justify-between gap-2">
-            <h3 className="font-medium text-white">{license.productName} · {kinds[license.kind]}</h3>
+            <h3 className="font-medium text-white">{license.productName} · {softwareLicenseKindLabel(license.kind, locale)}</h3>
             <span className="text-sm text-white/70">{statuses[license.status]}</span>
           </div>
           <code className="mt-3 block break-all rounded-lg bg-black/30 p-3 text-sm text-emerald-300 select-all">{license.code}</code>

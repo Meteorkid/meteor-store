@@ -136,7 +136,7 @@ export default function SoftwareLicensePanel({ ownerId, locale, admin = false, r
           </label>
           <label className="text-sm text-white/80">{en ? 'Duration' : '授权期限'}
             <select value={kind} onChange={event => setKind(event.target.value as SoftwareLicenseKind)} className={`${controlClass} mt-1 w-full`}>
-              <option value="monthly">{en ? '1 month' : '一个月'}</option><option value="annual">{en ? '1 year' : '一年'}</option><option value="lifetime">{en ? 'Lifetime' : '永久'}</option>
+              <option value="trial_7d">{en ? '7-day trial' : '7 天体验'}</option><option value="trial_14d">{en ? '14-day trial' : '14 天体验'}</option><option value="monthly">{en ? '1 month' : '一个月'}</option><option value="annual">{en ? '1 year' : '一年'}</option><option value="lifetime">{en ? 'Lifetime' : '永久'}</option>
             </select>
           </label>
           <label className="text-sm text-white/80">{en ? 'Reason (optional)' : '赠送原因（可选）'}
