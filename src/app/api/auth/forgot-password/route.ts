@@ -46,13 +46,14 @@ export async function POST(req: NextRequest) {
       id: users.id,
       email: users.email,
       emailVerified: users.emailVerified,
+      disabledAt: users.disabledAt,
       tokenVersion: users.tokenVersion,
     })
     .from(users)
     .where(eq(users.email, email))
     .limit(1);
 
-  if (!user?.emailVerified) return successResponse();
+  if (!user?.emailVerified || user.disabledAt) return successResponse();
 
   const token = await createPasswordResetToken({
     userId: user.id,

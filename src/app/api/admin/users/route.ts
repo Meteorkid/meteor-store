@@ -16,6 +16,7 @@ import {
   revokeTvMembership,
   revokeUserSessions,
   revokeUserToken,
+  setUserDisabled,
   setUserEmailVerified,
   type AdminUserFilter,
 } from '@/lib/admin-users';
@@ -27,7 +28,7 @@ import { isEmailDeliveryConfigured, sendPasswordReset } from '@/lib/email';
 import { createPasswordResetToken } from '@/lib/password-reset';
 import { getClientIp, rateLimit } from '@/lib/rate-limit';
 
-const FILTERS = ['all', 'pass', 'pass-expired', 'tv', 'admin', 'unverified', 'mfa', 'wechat'] as const;
+const FILTERS = ['all', 'pass', 'pass-expired', 'tv', 'admin', 'unverified', 'disabled', 'mfa', 'wechat'] as const;
 
 const ActionSchema = z.discriminatedUnion('action', [
   z.object({ action: z.literal('revoke-sessions'), userId: z.string().min(1).max(100) }),
@@ -47,6 +48,11 @@ const ActionSchema = z.discriminatedUnion('action', [
     action: z.literal('send-password-reset'),
     userId: z.string().min(1).max(100),
     locale: z.enum(['zh', 'en']).default('zh'),
+  }),
+  z.object({
+    action: z.literal('set-disabled'),
+    userId: z.string().min(1).max(100),
+    disabled: z.boolean(),
   }),
   z.object({
     action: z.literal('set-email-verified'),
@@ -317,6 +323,9 @@ export async function PATCH(req: NextRequest) {
       return NextResponse.json({ error: '邮件服务尚未配置，无法发送重置链接' }, { status: 503 });
     }
     const resetContext = await getUserResetContext(userId);
+    if (resetContext?.disabledAt) {
+      return NextResponse.json({ error: '该账号已被封禁，请先解除封禁后再发送重置邮件' }, { status: 409 });
+    }
     if (!resetContext?.emailVerified) {
       return NextResponse.json({ error: '该账号邮箱尚未验证，无法发送重置密码邮件' }, { status: 409 });
     }
@@ -338,6 +347,34 @@ export async function PATCH(req: NextRequest) {
       ip,
     });
     return NextResponse.json({ success: true });
+  }
+
+  if (action === 'set-disabled') {
+    const { disabled } = parsed.data;
+    if (disabled && (targetIsSelf || isAdminEmail(targetEmail))) {
+      return NextResponse.json(
+        { error: '不能封禁自己或管理员账号' },
+        { status: 400 },
+      );
+    }
+    const result = await setUserDisabled(userId, disabled);
+    if (!result.changed) {
+      return NextResponse.json({ error: '状态未变化' }, { status: 409 });
+    }
+    await logAdminAction(session, {
+      action: disabled ? 'user.disable' : 'user.enable',
+      targetType: 'user',
+      targetId: userId,
+      detail: disabled
+        ? { email: targetEmail, disabledAt: result.disabledAt, tokenVersion: result.tokenVersion, sessionsRevoked: true }
+        : { email: targetEmail },
+      ip,
+    });
+    return NextResponse.json({
+      success: true,
+      disabledAt: result.disabledAt,
+      tokenVersion: result.tokenVersion,
+    });
   }
 
   const { verified } = parsed.data;

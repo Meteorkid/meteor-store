@@ -68,6 +68,17 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: '邮箱或密码错误' }, { status: 401 });
   }
 
+  // 密码校验通过后再拦截封禁账号，避免通过错误码枚举封禁状态，也不签发验证邮件重发凭证
+  if (user.disabledAt) {
+    return NextResponse.json(
+      {
+        error: locale === 'en' ? 'This account has been disabled' : '该账号已被封禁，请联系管理员',
+        code: 'ACCOUNT_DISABLED',
+      },
+      { status: 403 },
+    );
+  }
+
   if (!user.emailVerified) {
     const resendTicket = await createEmailVerificationResendTicket({
       userId: user.id,

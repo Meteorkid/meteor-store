@@ -121,6 +121,7 @@ describe('博客 API Bearer 鉴权', () => {
       { ...base, expiresAt: '2026-08-10T00:00:00.000Z' },
       { ...base, tokenVersion: 1 },
       { ...base, emailVerified: false },
+      { ...base, disabledAt: '2026-08-09T00:00:00.000Z' },
       { ...base, scopes: ['blog:read', 'admin:all'] },
     ];
 

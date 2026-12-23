@@ -21,6 +21,7 @@ const dbState = vi.hoisted(() => ({
   user: { tokenVersion: 0, emailVerified: true } as null | {
     tokenVersion: number;
     emailVerified: boolean;
+    disabledAt?: string | null;
     tvMembershipGrantedAt?: string | null;
   },
   throws: false,
@@ -97,6 +98,14 @@ describe('auth session', () => {
     const { createSession, getSession } = await importAuth();
     await createSession({ userId: 'U1', email: 'a@b.com', emailVerified: true, tokenVersion: 0 });
     dbState.user = { tokenVersion: 0, emailVerified: false };
+
+    await expect(getSession()).resolves.toBeNull();
+  });
+
+  it('账号已封禁时拒绝已有会话', async () => {
+    const { createSession, getSession } = await importAuth();
+    await createSession({ userId: 'U1', email: 'a@b.com', emailVerified: true, tokenVersion: 0 });
+    dbState.user = { tokenVersion: 0, emailVerified: true, disabledAt: '2026-12-23T00:00:00.000Z' };
 
     await expect(getSession()).resolves.toBeNull();
   });

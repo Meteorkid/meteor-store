@@ -23,6 +23,7 @@ export type AdminUserFilter =
   | 'tv'
   | 'admin'
   | 'unverified'
+  | 'disabled'
   | 'mfa'
   | 'wechat';
 
@@ -50,6 +51,7 @@ export interface AdminUserSummary {
   email: string;
   name: string | null;
   emailVerified: boolean;
+  disabledAt: string | null;
   tvMembershipGrantedAt: string | null;
   isStudent: boolean;
   totpEnabled: boolean;
@@ -167,6 +169,7 @@ const listSelection = {
   email: users.email,
   name: users.name,
   emailVerified: users.emailVerified,
+  disabledAt: users.disabledAt,
   tvMembershipGrantedAt: users.tvMembershipGrantedAt,
   isStudent: users.isStudent,
   totpEnabled: users.totpEnabled,
@@ -341,6 +344,7 @@ function toSummary(row: ListRow, pass: AdminUserPass | null): AdminUserSummary {
     email: row.email,
     name: row.name,
     emailVerified: row.emailVerified,
+    disabledAt: row.disabledAt ?? null,
     tvMembershipGrantedAt: row.tvMembershipGrantedAt,
     isStudent: row.isStudent,
     totpEnabled: row.totpEnabled,
@@ -432,6 +436,8 @@ export async function listAdminUsers(options: {
     extra = inArray(sql`lower(${users.email})`, adminEmails);
   } else if (filter === 'unverified') {
     extra = eq(users.emailVerified, false);
+  } else if (filter === 'disabled') {
+    extra = isNotNull(users.disabledAt);
   } else if (filter === 'mfa') {
     extra = eq(users.totpEnabled, true);
   } else if (filter === 'wechat') {
@@ -713,11 +719,43 @@ export async function revokeUserToken(userId: string, tokenId: string): Promise<
   return rows[0]?.tokenPrefix ?? null;
 }
 
+/**
+ * 软封禁或解除封禁。
+ * 封禁时同步递增 token_version，使会话 JWT、PAT 与受信任设备令牌立即失效。
+ */
+export async function setUserDisabled(
+  userId: string,
+  disabled: boolean,
+): Promise<{ changed: boolean; disabledAt: string | null; tokenVersion: number | null }> {
+  if (disabled) {
+    const now = new Date().toISOString();
+    const rows = await db
+      .update(users)
+      .set({
+        disabledAt: now,
+        tokenVersion: sql`${users.tokenVersion} + 1`,
+      })
+      .where(and(eq(users.id, userId), isNull(users.disabledAt)))
+      .returning({ disabledAt: users.disabledAt, tokenVersion: users.tokenVersion });
+    if (!rows[0]) return { changed: false, disabledAt: null, tokenVersion: null };
+    return { changed: true, disabledAt: rows[0].disabledAt, tokenVersion: rows[0].tokenVersion };
+  }
+
+  const rows = await db
+    .update(users)
+    .set({ disabledAt: null })
+    .where(and(eq(users.id, userId), isNotNull(users.disabledAt)))
+    .returning({ disabledAt: users.disabledAt, tokenVersion: users.tokenVersion });
+  if (!rows[0]) return { changed: false, disabledAt: null, tokenVersion: null };
+  return { changed: true, disabledAt: rows[0].disabledAt, tokenVersion: rows[0].tokenVersion };
+}
+
 /** 取发送重置密码邮件所需的最小账号上下文。 */
 export async function getUserResetContext(userId: string): Promise<{
   id: string;
   email: string;
   emailVerified: boolean;
+  disabledAt: string | null;
   tokenVersion: number;
 } | null> {
   const rows = await db
@@ -725,6 +763,7 @@ export async function getUserResetContext(userId: string): Promise<{
       id: users.id,
       email: users.email,
       emailVerified: users.emailVerified,
+      disabledAt: users.disabledAt,
       tokenVersion: users.tokenVersion,
     })
     .from(users)

@@ -163,6 +163,7 @@
     "wechatInvalid": "The WeChat login request is invalid or expired. Please scan again.",
     "wechatError": "WeChat login failed. Please retry or use email login.",
     "wechatEmailUnverified": "This WeChat account is linked to an account whose email is not verified yet. Please log in with email, verify it, then scan to log in.",
+    "wechatAccountDisabled": "The account linked to this WeChat profile has been disabled. Contact an administrator.",
     "mfaRememberDevice": "Remember this device for 30 days",
     "mfaRememberDeviceHint": "You will only need your password on this device from now on. A new device or cleared browser data still requires a code."
   },
@@ -1311,6 +1312,7 @@
     "filter_pass-expired": "Expired Pass",
     "filter_admin": "Admins",
     "filter_unverified": "Unverified",
+    "filter_disabled": "Disabled",
     "filter_mfa": "2FA enabled",
     "filter_wechat": "WeChat linked",
     "total": "{count} accounts",
@@ -1322,6 +1324,7 @@
     "badgeAdmin": "Admin",
     "badgeStudent": "Student",
     "badgeUnverified": "Unverified",
+    "badgeDisabled": "Disabled",
     "badgeMfa": "2FA",
     "badgeWechat": "WeChat",
     "passActive": "Pass active",
@@ -1378,6 +1381,12 @@
     "tokenLastUsed": "last used {date}",
     "actionRevokeToken": "Revoke",
     "actionRevokeTokenConfirm": "Revoke token \"{name}\"? Scripts using it will lose access immediately.",
+    "actionDisable": "Disable account",
+    "actionDisableConfirm": "Disable this account? All active sessions, personal access tokens, and trusted-device tokens will be invalidated, and login/password reset will be blocked.",
+    "actionEnable": "Enable account",
+    "actionEnableConfirm": "Re-enable this account and restore sign-in access?",
+    "userDisabled": "Account disabled and active sessions invalidated.",
+    "userEnabled": "Account re-enabled.",
     "tokenRevoked": "Token revoked."
   },
   "AdminMfaPage": {

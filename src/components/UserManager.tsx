@@ -23,6 +23,7 @@ const FILTERS: AdminUserFilter[] = [
   'tv',
   'admin',
   'unverified',
+  'disabled',
   'mfa',
   'wechat',
 ];
@@ -350,6 +351,7 @@ export default function UserManager({
               <UserRow
                 key={user.id}
                 user={user}
+                currentAdminId={ownerId}
                 giftOwnerId={softwareLicensingEnabled ? ownerId : undefined}
                 onGrantMembership={ownerId ? grantMembership : undefined}
                 rowRef={focusCreatedRow}
@@ -474,6 +476,7 @@ function CreateAccount({ ownerId, onCreated }: {
 
 function UserRow({
   user,
+  currentAdminId,
   giftOwnerId,
   onGrantMembership,
   rowRef,
@@ -487,6 +490,7 @@ function UserRow({
   onNotice,
 }: {
   user: AdminUserSummary;
+  currentAdminId?: string;
   giftOwnerId?: string;
   onGrantMembership?: (userId: string, planId: MembershipGiftPlan) => Promise<GiftResult>;
   rowRef: RefCallback<HTMLLIElement>;
@@ -581,6 +585,11 @@ function UserRow({
             {user.isAdmin && (
               <span className="rounded-full bg-violet-500/15 px-2 py-0.5 text-xs font-medium text-violet-300">
                 {t('badgeAdmin')}
+              </span>
+            )}
+            {user.disabledAt && (
+              <span title={formatDateTime(user.disabledAt, locale)} className="rounded-full bg-red-500/15 px-2 py-0.5 text-xs font-medium text-red-300">
+                {t('badgeDisabled')}
               </span>
             )}
             {!user.emailVerified && (
@@ -737,6 +746,40 @@ function UserRow({
             {t('actionSendReset')}
           </button>
         )}
+
+        {user.disabledAt ? (
+          <button
+            type="button"
+            disabled={busy === `disable:${user.id}`}
+            onClick={() => {
+              if (!window.confirm(t('actionEnableConfirm'))) return;
+              onAct(
+                `disable:${user.id}`,
+                { action: 'set-disabled', userId: user.id, disabled: false },
+                () => onNotice(t('userEnabled')),
+              );
+            }}
+            className="rounded-lg border border-emerald-400/30 px-3 py-1.5 text-xs text-emerald-200 transition-colors hover:bg-emerald-500/10 disabled:opacity-50"
+          >
+            {t('actionEnable')}
+          </button>
+        ) : !user.isAdmin && user.id !== currentAdminId ? (
+          <button
+            type="button"
+            disabled={busy === `disable:${user.id}`}
+            onClick={() => {
+              if (!window.confirm(t('actionDisableConfirm'))) return;
+              onAct(
+                `disable:${user.id}`,
+                { action: 'set-disabled', userId: user.id, disabled: true },
+                () => onNotice(t('userDisabled')),
+              );
+            }}
+            className="rounded-lg border border-red-500/30 px-3 py-1.5 text-xs text-red-300 transition-colors hover:bg-red-500/10 disabled:opacity-50"
+          >
+            {t('actionDisable')}
+          </button>
+        ) : null}
 
         {user.emailVerified ? (
           <button

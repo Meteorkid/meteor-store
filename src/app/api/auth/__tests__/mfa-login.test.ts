@@ -3,6 +3,7 @@ import { NextRequest } from 'next/server';
 const mocks = vi.hoisted(() => ({
   user: {
     id: 'U1', email: 'admin@example.test', name: 'Admin', tokenVersion: 0, emailVerified: true, totpEnabled: true,
+    disabledAt: null as string | null,
     tvMembershipGrantedAt: null as string | null,
   },
   createSession: vi.fn(), verify: vi.fn(),
@@ -20,6 +21,7 @@ import { POST } from '../mfa/route';
 function request() { return new NextRequest('http://localhost:3000/api/auth/mfa', { method: 'POST', headers: { Origin: 'http://localhost:3000', 'Content-Type': 'application/json' }, body: JSON.stringify({ mfaTicket: 'fixture', code: '123456' }) }); }
 beforeEach(() => {
   vi.clearAllMocks(); vi.stubEnv('ADMIN_EMAILS', 'admin@example.test'); mocks.user.totpEnabled = true;
+  mocks.user.disabledAt = null;
   mocks.user.tvMembershipGrantedAt = null; mocks.verify.mockResolvedValue(true);
 });
 afterEach(() => vi.unstubAllEnvs());
@@ -51,6 +53,15 @@ describe('MFA登录后的管理员显示状态', () => {
     const response = await POST(request());
     expect(response.status).toBe(401);
     expect(await response.json()).not.toHaveProperty('user');
+    expect(mocks.createSession).not.toHaveBeenCalled();
+  });
+
+  it('挑战期间被封禁时拒绝登录并清除挑战 cookie', async () => {
+    mocks.user.disabledAt = '2026-12-23T00:00:00.000Z';
+    const response = await POST(request());
+    expect(response.status).toBe(403);
+    expect(await response.json()).toMatchObject({ code: 'ACCOUNT_DISABLED' });
+    expect(response.cookies.get('mfa-challenge')?.value).toBe('');
     expect(mocks.createSession).not.toHaveBeenCalled();
   });
 });

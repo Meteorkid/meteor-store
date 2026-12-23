@@ -91,6 +91,15 @@ export async function POST(req: NextRequest) {
     if (!user || !passwordMatches) {
       return NextResponse.json({ error: '邮箱或密码错误' }, { status: 401 });
     }
+    if (user.disabledAt) {
+      return NextResponse.json(
+        {
+          error: locale === 'en' ? 'This account has been disabled' : '该账号已被封禁，请联系管理员',
+          code: 'ACCOUNT_DISABLED',
+        },
+        { status: 403 },
+      );
+    }
     if (!user.emailVerified) {
       return NextResponse.json({ error: '请先验证邮箱', code: 'EMAIL_UNVERIFIED' }, { status: 403 });
     }

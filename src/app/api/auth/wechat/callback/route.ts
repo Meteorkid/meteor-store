@@ -57,6 +57,7 @@ export async function GET(req: NextRequest) {
       email: users.email,
       name: users.name,
       emailVerified: users.emailVerified,
+      disabledAt: users.disabledAt,
       tokenVersion: users.tokenVersion,
       totpEnabled: users.totpEnabled,
       wechatUnionid: users.wechatUnionid,
@@ -66,6 +67,9 @@ export async function GET(req: NextRequest) {
     .limit(1);
 
   if (existing) {
+    if (existing.disabledAt) {
+      return finishOAuth(redirectTo(`/${locale}/login?wechat=disabled`));
+    }
     if (data.unionid && !existing.wechatUnionid) {
       await db
         .update(users)

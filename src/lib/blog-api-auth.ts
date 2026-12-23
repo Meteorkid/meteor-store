@@ -52,6 +52,7 @@ export async function authenticateBlogApiRequest(
         email: users.email,
         name: users.name,
         emailVerified: users.emailVerified,
+        disabledAt: users.disabledAt,
         userTokenVersion: users.tokenVersion,
       })
       .from(personalAccessTokens)
@@ -63,6 +64,7 @@ export async function authenticateBlogApiRequest(
     if (
       !row
       || row.emailVerified !== true
+      || Boolean(row.disabledAt)
       || row.revokedAt !== null
       || !Number.isFinite(expiresAt)
       || expiresAt <= Date.now()

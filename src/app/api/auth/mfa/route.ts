@@ -75,6 +75,7 @@ export async function POST(req: NextRequest) {
       name: users.name,
       tokenVersion: users.tokenVersion,
       emailVerified: users.emailVerified,
+      disabledAt: users.disabledAt,
       totpEnabled: users.totpEnabled,
       tvMembershipGrantedAt: users.tvMembershipGrantedAt,
     })
@@ -92,6 +93,18 @@ export async function POST(req: NextRequest) {
       { error: locale === 'en' ? 'Verification expired, please log in again' : '验证已过期，请重新登录', code: 'MFA_TICKET_INVALID' },
       { status: 401 },
     );
+  }
+
+  if (user.disabledAt) {
+    const res = NextResponse.json(
+      {
+        error: locale === 'en' ? 'This account has been disabled' : '该账号已被封禁，请联系管理员',
+        code: 'ACCOUNT_DISABLED',
+      },
+      { status: 403 },
+    );
+    res.cookies.delete(MFA_CHALLENGE_COOKIE);
+    return res;
   }
 
   const signedInUser = {

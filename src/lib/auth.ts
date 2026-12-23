@@ -115,6 +115,7 @@ export async function validateSession(
       .select({
         tokenVersion: users.tokenVersion,
         emailVerified: users.emailVerified,
+        disabledAt: users.disabledAt,
         tvMembershipGrantedAt: users.tvMembershipGrantedAt,
       })
       .from(users)
@@ -123,6 +124,7 @@ export async function validateSession(
     if (!row) return null;
     if (payload.tokenVersion !== row.tokenVersion) return null;
     if (!row.emailVerified) return null;
+    if (row.disabledAt) return null;
     return { ...payload, emailVerified: true, hasTvMembership: Boolean(row.tvMembershipGrantedAt) };
   } catch {
     // 支持访客购买的入口必须区分身份查询故障和真正的访客。
