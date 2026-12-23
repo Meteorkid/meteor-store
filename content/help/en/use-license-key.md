@@ -15,7 +15,7 @@ Administrator-granted codes are shown here too. A Meteor Pass purchase provides 
 - **XNook**: Open **Settings → License**, paste the XNook code, and activate it.
 - **XIsland**: Open **Settings → Software License**, paste the XIsland code, and activate it.
 
-Starting a trial and activating a code require an internet connection. You can start a 14-day trial in the app before buying, or activate an existing code directly.
+Starting a trial and activating a code require an internet connection. You can start a 7-day trial in the app before buying, or activate an existing code directly.
 
 ## Expiry, offline use, and moving devices
 

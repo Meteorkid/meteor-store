@@ -4,11 +4,11 @@ import { SHOW_PRICING } from '@/lib/constants';
 import ProductVisual from '@/components/ProductVisual';
 import { DARK_COVER_PRODUCT_IDS } from '@/data/product-cover-sources';
 import { latestSnapshotRelease } from '@/data/product-changelog';
-import { freeLicenseClaimLabel } from '@/data/free-license-offer';
+import ProductPriceLabel from './ProductPriceLabel';
+import type { ProductPrice } from '@/lib/pricing/display';
 import ProductLogo from '@/components/ProductLogo';
 import TransitionLink from '@/components/TransitionLink';
 import { getTranslations } from 'next-intl/server';
-import { hasLimitedFreeLicense } from '@/lib/software-licenses/offers';
 
 interface ProductCardProps {
   product: LocalizedProduct;
@@ -31,8 +31,7 @@ interface ProductCardProps {
   mansionRgb?: string;
   /** English pages use the standard mansion translation in the badge and tooltip. */
   locale?: 'zh' | 'en';
-  siteFreeEnabled?: boolean;
-  pricesAvailable?: boolean;
+  price?: ProductPrice;
 }
 
 export default async function ProductCard({
@@ -45,15 +44,13 @@ export default async function ProductCard({
   mansionTotal = 7,
   mansionRgb,
   locale = 'zh',
-  siteFreeEnabled = false,
-  pricesAvailable = true,
+  price,
 }: ProductCardProps) {
   const t = await getTranslations('ProductsPage');
-  const minPrice = SHOW_PRICING ? Math.min(...product.pricing.map(p => p.price)) : 0;
 
   return (
     <TransitionLink
-      href={`/products/${product.id}`}
+      href={`/${locale}/products/${product.id}`}
       data-product-card={product.id}
       className="glass-card group relative block h-full rounded-[1.75rem] p-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_70px_rgb(var(--site-glass-shadow)/0.22)]"
     >
@@ -113,21 +110,14 @@ export default async function ProductCard({
         </div>
 
         {/* Price / Coming soon */}
-        {SHOW_PRICING && (pricesAvailable || minPrice === 0) && (
+        {SHOW_PRICING && (price || product.status === 'coming_soon') && (
           <div className="flex items-baseline gap-1 border-t border-white/10 pt-4">
             {product.status === 'coming_soon' ? (
               <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-500/15 px-3 py-1 text-xs font-semibold text-violet-300">
                 <span aria-hidden className="inline-block h-1.5 w-1.5 rounded-full bg-violet-400" />
                 {t(product.experienceUrl ? 'trialAvailable' : 'comingSoon')}
               </span>
-            ) : hasLimitedFreeLicense(product, siteFreeEnabled) ? (<><span className="text-lg text-white/30 line-through">¥{minPrice}</span><span className="text-success font-semibold">{freeLicenseClaimLabel[locale as 'zh' | 'en']}</span></>) : minPrice === 0 ? (
-              <span className="text-success font-semibold">{hasLimitedFreeLicense(product, siteFreeEnabled) ? freeLicenseClaimLabel[locale as 'zh' | 'en'] : t('free')}</span>
-            ) : (
-              <>
-                <span className="text-2xl font-bold text-card-foreground">¥{minPrice}</span>
-                <span className="text-muted-foreground text-sm">{t('from')}</span>
-              </>
-            )}
+            ) : price && <ProductPriceLabel price={price} />}
           </div>
         )}
 

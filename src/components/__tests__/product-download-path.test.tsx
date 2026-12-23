@@ -13,12 +13,18 @@ import { readCurrentCatalog, writeCatalog } from '@/lib/product-updates/catalog'
 import zh from '../../../messages/zh.json';
 import en from '../../../messages/en.json';
 
-const offer = vi.hoisted(() => ({ showPricing: true, free: false }));
+const offer = vi.hoisted(() => ({ showPricing: true, free: false, ready: true, pending: false, offline: false }));
+vi.mock('@/lib/pricing/availability', () => ({ canDeliverCreem: () => offer.ready }));
 vi.mock('@/lib/constants', async original => ({
   ...await original<typeof import('@/lib/constants')>(),
   get SHOW_PRICING() { return offer.showPricing; },
 }));
-vi.mock('@/lib/pricing/store', () => ({ storefrontPrices: async () => ({ siteFree: offer.free, freeIds: [], cny: {}, unavailable: [] }) }));
+vi.mock('@/lib/pricing/store', () => ({ storefrontPrices: async () => offer.offline ? null : ({
+  siteFree: offer.free, freeIds: [], unavailable: [],
+  cny: { 'price:CNY:xnook:lifetime': { price: 10.1 }, 'price:CNY:xisland:lifetime': { price: 13.2 } },
+  usd: { xnook: { amount: 555, original: 650, pending: offer.pending, url: 'https://example.invalid/checkout' },
+    xisland: { amount: 611, url: 'https://example.invalid/checkout' } },
+}) }));
 vi.mock('@/lib/auth', () => ({ getSession: async () => null }));
 vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => key }));
 vi.mock('next-intl/server', async () => {
@@ -72,11 +78,14 @@ describe('购买前的学生免费计划提示', () => {
   afterEach(() => {
     offer.showPricing = true;
     offer.free = false;
+    offer.ready = true;
+    offer.pending = false;
+    offer.offline = false;
     vi.unstubAllEnvs();
   });
 
-  async function renderProduct(id: string, locale: 'zh' | 'en') {
-    return renderToStaticMarkup(await ProductPage({ params: Promise.resolve({ id, locale }), searchParams: Promise.resolve({}) }));
+  async function renderProduct(id: string, locale: 'zh' | 'en', currency?: string) {
+    return renderToStaticMarkup(await ProductPage({ params: Promise.resolve({ id, locale }), searchParams: Promise.resolve({ currency }) }));
   }
 
   it.each(['zh', 'en'] as const)('%s 全部产品首屏都有学生计划和带产品名的邮件入口，购买前也能看到提醒', async locale => {
@@ -91,7 +100,7 @@ describe('购买前的学生免费计划提示', () => {
       expect(hero).toContain(email);
       const pricing = html.split('id="pricing"')[1].split('data-testid="pricing-cards"')[0];
       if (product.pricing.some(plan => plan.price > 0) && product.status !== 'coming_soon') {
-        expect(html).toContain('data-testid="pricing-cards"');
+        expect(html).toContain(locale === 'en' ? `data-usd-offer="${product.id}"` : 'data-testid="pricing-cards"');
         expect(pricing).toContain(messages.beforePurchase);
         expect(pricing).toContain('href="/student"');
         expect(pricing).toContain(email);
@@ -99,6 +108,46 @@ describe('购买前的学生免费计划提示', () => {
         expect(pricing).not.toContain('href="/student"');
       }
     }
+  });
+
+  it('英文详情、首屏、结构化数据和 Creem 站内核价入口使用同一折扣报价', async () => {
+    const html = await renderProduct('xnook', 'en');
+    expect(html.split('</section>')[0]).toContain('$5.55');
+    expect(html).toContain('$6.50');
+    expect(html).toContain('href="/api/payment/creem?product=xnook&amp;amount=555"');
+    expect(html).toContain('"priceCurrency":"USD"');
+    expect(html).toContain('"price":"5.55"');
+    expect(html).not.toMatch(/¥10\.1|example\.invalid\/checkout|data-testid="pricing-cards"/);
+    for (const local of [await renderProduct('xnook', 'zh'), await renderProduct('xnook', 'en', 'CNY')]) {
+      expect(local).toContain('¥10.1');
+      expect(local).toContain('data-testid="pricing-cards"');
+      expect(local).toContain('"priceCurrency":"CNY"');
+      expect(local).not.toMatch(/api\/payment\/creem|\$5\.55/);
+    }
+  });
+
+  it('英文单品在付款关闭、改价同步、读取失败和限免时都不发送付费链接', async () => {
+    offer.ready = false;
+    const paused = await renderProduct('xnook', 'en');
+    expect(paused).toContain('$5.55');
+    expect(paused).toContain('card checkout unavailable');
+    offer.ready = true;
+    offer.pending = true;
+    const pending = await renderProduct('xnook', 'en');
+    expect(pending).toContain('Updating…');
+    offer.offline = true;
+    const offline = await renderProduct('xnook', 'en');
+    expect(offline).toContain('Prices are temporarily unavailable');
+    for (const page of [pending, offline]) expect(page).not.toMatch(/\$5\.55|¥9\.9/);
+    for (const page of [pending, offline, paused]) expect(page).not.toMatch(/api\/payment\/creem|"priceCurrency":/);
+    offer.offline = false;
+    offer.pending = false;
+    offer.free = true;
+    vi.stubEnv('SOFTWARE_LICENSE_ENABLED', 'true');
+    const free = await renderProduct('xnook', 'en');
+    expect(free).toContain('data-testid="pricing-cards"');
+    expect(free).toContain('Claim free license');
+    expect(free).not.toMatch(/api\/payment\/creem|\$5\.55|¥9\.9/);
   });
 
   it.each([true, false])('全站限免或隐藏定价时仍保留首屏入口，不再提醒付款（显示定价 %s）', async showPricing => {

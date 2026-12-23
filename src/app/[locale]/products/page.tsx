@@ -12,7 +12,8 @@ import { FOUR_SYMBOLS } from '@/data/celestial';
 import type { Locale } from '@/i18n/routing';
 import { buildOpenGraphMetadata } from '@/lib/seo';
 import { storefrontPrices } from '@/lib/pricing/store';
-import { priceProduct, isFreeProduct } from '@/lib/pricing/model';
+import { productPrice } from '@/lib/pricing/display';
+import { SHOW_PRICING } from '@/lib/constants';
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -40,9 +41,9 @@ export default async function ProductsPage({ params }: Props) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'ProductsPage' });
 
-  const prices = await storefrontPrices();
-  const all = products.map(product => priceProduct(localizeProduct(product, locale as Locale), prices?.cny ?? {}));
-  const isFree = (id: string) => !!prices && isFreeProduct(id, prices.siteFree, prices.freeIds);
+  const prices = SHOW_PRICING ? await storefrontPrices() : null;
+  const all = products.map(product => localizeProduct(product, locale as Locale));
+  const labels = Object.fromEntries(products.map(product => [product.id, productPrice(product, prices, locale as Locale)]));
   const line = selectProductLine(all);
   const lab = selectLabProducts(all);
   const flagship = line.slice(0, flagshipProductIds.length);
@@ -111,7 +112,7 @@ export default async function ProductsPage({ params }: Props) {
             <div className="mb-10 grid grid-cols-1 gap-7 md:grid-cols-2">
               {flagship.map((product) => (
                 <div key={product.id} id={product.id} className="scroll-mt-28">
-                  <ProductCard product={product} priority locale={locale as Locale} siteFreeEnabled={isFree(product.id)} pricesAvailable={!!prices && !prices.unavailable.includes(product.id)} />
+                  <ProductCard product={product} priority locale={locale as Locale} price={labels[product.id]} />
                 </div>
               ))}
             </div>
@@ -121,7 +122,7 @@ export default async function ProductsPage({ params }: Props) {
               <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
                 {funnel.map((product) => (
                   <div key={product.id} id={product.id} className="scroll-mt-28">
-                    <ProductCard product={product} locale={locale as Locale} siteFreeEnabled={isFree(product.id)} pricesAvailable={!!prices && !prices.unavailable.includes(product.id)} />
+                    <ProductCard product={product} locale={locale as Locale} price={labels[product.id]} />
                   </div>
                 ))}
               </div>
@@ -156,7 +157,7 @@ export default async function ProductsPage({ params }: Props) {
             <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
               {lab.map((product) => (
                 <div key={product.id} id={product.id} className="scroll-mt-28">
-                  <ProductCard product={product} locale={locale as Locale} siteFreeEnabled={isFree(product.id)} pricesAvailable={!!prices && !prices.unavailable.includes(product.id)} />
+                  <ProductCard product={product} locale={locale as Locale} price={labels[product.id]} />
                 </div>
               ))}
             </div>

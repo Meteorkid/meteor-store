@@ -58,6 +58,8 @@ export type ProductSchemaInput = {
    * 是「结构化数据与可见内容不符」，属于搜索引擎明确会处罚的情形。
    */
   showPricing: boolean;
+  /** 传入站内展示的美元美分价，保留买断/原价配置的人民币语义。 */
+  usdMinor?: number;
   /**
    * 可选：能力清单，逐条写进 `featureList`。
    *
@@ -76,17 +78,13 @@ export type ProductSchemaInput = {
  * 一旦被识别，惩罚是整站富媒体结果资格被撤，代价远大于收益。
  * 等真有用户评价数据（且可在页面上看到）再加。
  */
-export function buildProductSchema({ product, locale, showPricing, featureList }: ProductSchemaInput) {
+export function buildProductSchema({ product, locale, showPricing, usdMinor, featureList }: ProductSchemaInput) {
   const url = `${SITE_URL}/${locale}/products/${product.id}`;
   const operatingSystems = deriveOperatingSystems(product.platforms);
   const version = product.downloads?.find((download) => download.version)?.version;
 
-  // 取最低价作为代表价。当前全站限时免费（price: 0），所以这里实际得到的是
-  // 「免费」声明 + isAccessibleForFree: true，这是事实，不是营销话术。
   const sellable = product.status !== 'coming_soon' && product.pricing.length > 0;
-  const lowestPrice = sellable
-    ? Math.min(...product.pricing.map((plan) => plan.price))
-    : undefined;
+  const lowestPrice = usdMinor === undefined ? Math.min(...product.pricing.map(plan => plan.price)) : usdMinor / 100;
 
   return {
     '@context': 'https://schema.org',
@@ -109,15 +107,15 @@ export function buildProductSchema({ product, locale, showPricing, featureList }
     // 能力清单：数组形式，schema.org 接受多值。留空则整个字段省略，
     // 不下发空数组（空数组对搜索引擎没有信息量，还会让校验工具报噪音）
     ...(featureList && featureList.length > 0 ? { featureList } : {}),
-    ...(showPricing && lowestPrice !== undefined
+    ...(showPricing && sellable
       ? {
           isAccessibleForFree: lowestPrice === 0,
           offers: {
             '@type': 'Offer',
-            price: String(lowestPrice),
-            priceCurrency: 'CNY',
+            price: usdMinor === undefined ? String(lowestPrice) : lowestPrice.toFixed(2),
+            priceCurrency: usdMinor === undefined ? 'CNY' : 'USD',
             availability: 'https://schema.org/InStock',
-            url: `${url}#pricing`,
+            url: `${url}${locale === 'en' && usdMinor === undefined && lowestPrice > 0 ? '?currency=CNY' : ''}#pricing`,
           },
         }
       : {}),

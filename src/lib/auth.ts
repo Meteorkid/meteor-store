@@ -35,6 +35,8 @@ export type VerifiedSession = SessionPayload & {
   hasTvMembership?: boolean;
 };
 
+type SessionOptions = { throwOnLookupError?: boolean };
+
 type DecodedSessionPayload = Omit<SessionPayload, 'emailVerified'> & {
   /** 兼容邮箱验证上线前签发的旧会话。 */
   emailVerified?: true;
@@ -87,7 +89,7 @@ export async function createSession(payload: SessionPayload): Promise<string> {
  *
  * 数据库不可达时 fail closed，避免已撤销、已删号或已取消验证的会话恢复身份。
  */
-export async function getSession(): Promise<VerifiedSession | null> {
+export async function getSession(options?: SessionOptions): Promise<VerifiedSession | null> {
   const jar = await cookies();
   const token = jar.get(COOKIE_NAME)?.value;
   if (!token) return null;
@@ -100,11 +102,13 @@ export async function getSession(): Promise<VerifiedSession | null> {
     return null;
   }
 
-  return validateSession(payload);
+  return validateSession(payload, options);
 }
 
 /** 电视扫码领用也需复核批准后可能变化的账号状态。 */
-export async function validateSession(payload: DecodedSessionPayload): Promise<VerifiedSession | null> {
+export async function validateSession(
+  payload: DecodedSessionPayload, options?: SessionOptions,
+): Promise<VerifiedSession | null> {
   // 校验 tokenVersion：与数据库当前值不一致则视为过期
   try {
     const [row] = await db
@@ -121,6 +125,8 @@ export async function validateSession(payload: DecodedSessionPayload): Promise<V
     if (!row.emailVerified) return null;
     return { ...payload, emailVerified: true, hasTvMembership: Boolean(row.tvMembershipGrantedAt) };
   } catch {
+    // 支持访客购买的入口必须区分身份查询故障和真正的访客。
+    if (options?.throwOnLookupError) throw new Error('Session lookup failed');
     // 无法确认当前撤销状态时，JWT 中的旧快照不能恢复正式身份。
     return null;
   }

@@ -10,6 +10,7 @@ type AccessStatus = 'checking' | 'owned' | 'unowned' | 'login' | 'error' | 'chan
 
 interface DownloadCardProps {
   productId: string;
+  pricingHref?: string;
   /** 下载条目 id，传给下载接口的 file 参数 */
   fileId: string;
   label: string;
@@ -32,6 +33,7 @@ interface DownloadCardProps {
  */
 export default function DownloadCard({
   productId,
+  pricingHref = `/products/${productId}#pricing`,
   fileId,
   label,
   note,
@@ -183,7 +185,7 @@ export default function DownloadCard({
 
   if (access.status === 'unowned') {
     return (
-      <Link href={`/products/${productId}#pricing`} className={cardClass}>
+      <Link href={pricingHref} className={cardClass}>
         {body}
         {lockIcon}
         <span className="sr-only">{t('downloadLockedHint')}</span>

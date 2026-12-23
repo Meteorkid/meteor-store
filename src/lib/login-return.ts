@@ -12,6 +12,9 @@ const ALLOWED_LOGIN_RETURNS = new Set([
   ...appIds.map(id => `/apps/${id}`),
   '/account',
   '/pricing',
+  '/pricing#bundle',
+  '/pricing?currency=CNY',
+  '/pricing?currency=CNY#bundle',
   '/student',
   '/orders',
   '/tv',
@@ -66,6 +69,9 @@ export function normalizeLoginReturn(value: string | null | undefined): string {
           && encodeURIComponent(slug) === directoryMatch[1]) return value;
     } catch { /* 无效转义不进入登录回跳。 */ }
   }
+
+  // 英文站显式选择人民币支付后，登录回跳必须保留币种。仅允许已配置两种币价的单品。
+  if (value === '/products/xnook?currency=CNY#pricing' || value === '/products/xisland?currency=CNY#pricing') return value;
 
   // 只接受已登记产品的详情页和两个获取入口，不放行任意 URL 或查询参数。
   const productMatch = /^\/products\/([a-z0-9]+(?:-[a-z0-9]+)*)(?:#(?:download|pricing))?$/.exec(value);

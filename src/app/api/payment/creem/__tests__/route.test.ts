@@ -7,7 +7,8 @@ import { randomUUID } from 'node:crypto';
 import { DISCLOSURE_VERSION, verifyDisclosure } from '@/lib/creem-refunds/terms';
 import { GET, POST } from '../route';
 
-const mock = vi.hoisted(() => ({ fetch: vi.fn(), ready: vi.fn() }));
+const mock = vi.hoisted(() => ({ fetch: vi.fn(), ready: vi.fn(), owned: vi.fn() }));
+vi.mock('@/lib/pricing/ownership', () => ({ lifetimeOwnership: mock.owned }));
 vi.mock('@/lib/constants', async original => ({ ...await original<typeof import('@/lib/constants')>(), SHOW_PRICING: true }));
 vi.mock('@/lib/pricing/store', async original => ({ ...await original<typeof import('@/lib/pricing/store')>(), storefrontPrices: mock.fetch }));
 vi.mock('@/lib/pricing/availability', () => ({ canDeliverCreem: mock.ready }));
@@ -21,6 +22,7 @@ beforeEach(() => {
   for (const product of CREEM_PRODUCTS) vi.stubEnv(`CREEM_PAYMENT_LINK_${product.productId.replaceAll('-', '_').toUpperCase()}`, undefined);
   vi.stubEnv('JWT_SECRET', randomUUID());
   mock.ready.mockReturnValue(true);
+  mock.owned.mockResolvedValue([]);
   mock.fetch.mockResolvedValue(book());
 });
 afterEach(() => vi.unstubAllEnvs());
@@ -54,6 +56,13 @@ it('拦截未勾选、无效邮箱、旧价格、跨站请求及关闭的购买�
   expect(new URL(old.headers.get('location')!).pathname).toBe('/en/pricing');
   mock.ready.mockReturnValueOnce(false);
   expect(new URL((await proceed(product)).headers.get('location')!).pathname).toBe('/en/pricing');
+});
+
+it.each(['xnook', null])('已拥有或无法确认授权时，点击和提交均不进入收银台 %s', async owner => {
+  mock.owned.mockResolvedValue(owner == null ? null : [owner]);
+  for (const result of [await GET(request('xnook', 499)), await proceed(CREEM_PRODUCTS[0])]) {
+    expect(new URL(result.headers.get('location')!).pathname).toBe('/en/pricing');
+  }
 });
 
 describe('旧页面点击时重新查价', () => {

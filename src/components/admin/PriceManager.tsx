@@ -128,7 +128,7 @@ export default function PriceManager({ initial, locale }: {
         </div>
         <div className="flex flex-wrap items-center gap-x-5 text-sm text-white/70">
           <span>{currency === 'CNY' ? (en ? 'Alipay & WeChat Pay' : '支付宝 · 微信支付') : (en ? 'Creem · One-time payments' : 'Creem · 一次性付款')}</span>
-          <Link href={currency === 'USD' ? '/pricing#international' : '/pricing#pricing'}
+          <Link href={currency === 'USD' ? '/pricing#international' : en ? '/pricing?currency=CNY#pricing' : '/pricing#pricing'}
             locale={currency === 'USD' ? 'en' : locale} target="_blank" rel="noopener"
             className="inline-flex min-h-11 items-center gap-2 text-white/85 underline underline-offset-4">
             {en ? 'View pricing' : '查看定价页'} <span aria-hidden>↗</span>

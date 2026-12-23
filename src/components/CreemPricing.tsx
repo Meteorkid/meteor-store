@@ -1,5 +1,6 @@
 import { Link } from '@/i18n/navigation';
-import { isFreeProduct, priceLabels, type UsdPrice } from '@/lib/pricing/model';
+import { usdLabel, usdOfferView, type UsdOfferView } from '@/lib/pricing/display';
+import { priceLabels, type UsdPrice } from '@/lib/pricing/model';
 import { CREEM_PRODUCTS } from '@/lib/creem';
 import { canDeliverCreem } from '@/lib/pricing/availability';
 import ProductLogo from './ProductLogo';
@@ -25,59 +26,77 @@ function OfferMark({ id }: { id: Offer['productId'] }) {
   </div>;
 }
 
+/** 卡片购买只提交站内商品标识和当前美分报价，不经过人民币支付弹窗。 */
+export function CreemOfferCard({ id, offer, features }: {
+  id: Offer['productId'];
+  offer: UsdOfferView;
+  features?: string[];
+}) {
+  const title = priceLabels[id].en;
+  const button = 'mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-full px-4 text-sm font-semibold';
+  const { status, href } = offer;
+  return <article data-usd-offer={id} className="flex min-w-0 flex-col rounded-3xl border border-[var(--site-border)] bg-[var(--site-panel)] p-5">
+    <div className="flex items-center gap-3 sm:flex-col sm:items-start">
+      <OfferMark id={id} />
+      <h3 className="t-title-4 text-balance">{title}</h3>
+    </div>
+    {features
+      ? <ul className="mt-4 flex-1 space-y-2 text-sm leading-6 text-white/75">
+          {features.map(feature => <li key={feature} className="flex gap-2">
+            <span aria-hidden="true" className="text-[color:var(--site-accent)]">✓</span>{feature}
+          </li>)}
+        </ul>
+      : <p className="mt-3 flex-1 text-sm leading-6 text-white/70">{summaries[id]}</p>}
+    <p className="mt-5 flex flex-wrap items-baseline gap-2">
+      {offer.original && <s className="text-white/65">{usdLabel(offer.original)}</s>}
+      <span className="t-title-2 tabular-nums">{status === 'unavailable' ? 'Unavailable' : status === 'free' ? 'Free' : status === 'updating' ? 'Updating…' : usdLabel(offer.amount)}</span>
+      <span className="t-footnote text-white/70">{features ? 'USD · Lifetime' : 'Lifetime'}</span>
+    </p>
+    {offer.owned ? (
+      <Link href="/account#software-licenses" className={`${button} bg-[var(--site-choice)] text-white`}>View your license</Link>
+    ) : status === 'free' ? (
+      <Link href={id === 'mac-desktop-bundle' ? '/pricing?currency=CNY#bundle' : `/products/${id}#pricing`} className={`${button} bg-[var(--site-choice)] text-white`}>View free licenses</Link>
+    ) : offer.verificationFailed ? (
+      <p role="status" className="mt-5 text-sm leading-6 text-amber-200">Could not verify your licenses. Refresh this page to retry.</p>
+    ) : href ? (
+      <a href={href} rel="noreferrer" aria-label={`Buy ${title}`} className={`${button} bg-[var(--site-accent)] text-black hover:brightness-110`}>Buy now</a>
+    ) : (
+      <button type="button" disabled aria-label={`Buy ${title} — card checkout unavailable`} className={`${button} cursor-not-allowed border border-white/15 bg-white/5 text-white/70`}>Card checkout unavailable</button>
+    )}
+  </article>;
+}
+
+export function CreemTerms() {
+  return <p className="text-sm leading-6 text-white/75">
+    One-time payment via Creem. Taxes may apply. Your activation code will be emailed to you.
+    {' '}For eligible international purchases made by mistake, a refund may exclude Creem’s actual non-refundable fee. You’ll review and approve the exact amount first. <Link className="underline underline-offset-4" href="/refund#international">Refund policy</Link>
+  </p>;
+}
+
 /** 服务端渲染：配置缺失、串产品或授权服务关闭时不下发付款链接。 */
-export default function CreemPricing({ freeLicensing, freeIds = [], prices, unavailable = [] }: {
+export default function CreemPricing({ freeLicensing, freeIds = [], prices, unavailable = [], owned = [] }: {
+  owned?: string[] | null;
   freeLicensing: boolean;
   freeIds?: string[];
   unavailable?: string[];
   prices: Record<string, UsdPrice>;
 }) {
   const ready = canDeliverCreem();
-  const button = 'mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-full px-4 text-sm font-semibold';
+  const book = { usd: prices, siteFree: freeLicensing, freeIds, unavailable };
   return (
     <section id="international" aria-labelledby="international-title" className="mx-auto mb-12 max-w-6xl scroll-mt-24">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <h2 id="international-title" className="t-title-2">Lifetime licenses in USD</h2>
-        <a href="#pricing" className="inline-flex min-h-11 items-center text-sm text-[color:var(--site-accent)] underline underline-offset-4">View CNY plans ↓</a>
+        <Link href="/pricing?currency=CNY" className="inline-flex min-h-11 items-center text-sm text-[color:var(--site-accent)] underline underline-offset-4">View CNY plans →</Link>
       </div>
       <p className="mt-2 text-sm leading-6 text-white/80">7-day free trial · Up to 3 devices per app · 180 days of support</p>
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {CREEM_PRODUCTS.map(offer => {
-          const title = priceLabels[offer.productId].en;
-          const price = prices[offer.productId];
-          if (!price) return null;
-          const blocked = unavailable.includes(offer.productId);
-          const free = !blocked && isFreeProduct(offer.productId, freeLicensing, freeIds);
-          // 点击时再核对报价，避免已打开的旧标签页跳向涨价或已停用的收银台。
-          const link = ready && !blocked && !free && price.url
-            ? `/api/payment/creem?product=${offer.productId}&amount=${price.amount}`
-            : undefined;
-          return (
-            <article key={offer.productId} className="flex min-w-0 flex-col rounded-3xl border border-[var(--site-border)] bg-[var(--site-panel)] p-5">
-              <div className="flex items-center gap-3 sm:flex-col sm:items-start">
-                <OfferMark id={offer.productId} />
-                <h3 className="t-title-4 text-balance">{title}</h3>
-              </div>
-              <p className="mt-3 flex-1 text-sm leading-6 text-white/70">{summaries[offer.productId]}</p>
-              <p className="mt-5 flex flex-wrap items-baseline gap-2">
-                {!blocked && !free && !price.pending && price.original && <s className="text-white/65">${(price.original / 100).toFixed(2)}</s>}
-                <span className="t-title-2 tabular-nums">{blocked ? 'Unavailable' : free ? 'Free' : price.pending ? 'Updating…' : `$${(price.amount / 100).toFixed(2)}`}</span>
-                <span className="t-footnote text-white/70">Lifetime</span>
-              </p>
-              {free ? (
-                <a href={offer.productId === 'mac-desktop-bundle' ? '#bundle' : `/en/products/${offer.productId}#pricing`} className={`${button} bg-[var(--site-choice)] text-white`}>View free licenses</a>
-              ) : link ? (
-                <a href={link} rel="noreferrer" aria-label={`Buy ${title}`} className={`${button} bg-[var(--site-accent)] text-black hover:brightness-110`}>Buy now</a>
-              ) : (
-                <button type="button" disabled aria-label={`Buy ${title} — card checkout unavailable`} className={`${button} cursor-not-allowed border border-white/15 bg-white/5 text-white/70`}>Buy · Coming soon</button>
-              )}
-            </article>
-          );
-        })}
+        {CREEM_PRODUCTS.map(({ productId }) => (
+          <CreemOfferCard key={productId} id={productId} offer={usdOfferView(productId, book, ready, owned)} />
+        ))}
       </div>
       <div className="mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 text-sm text-white/75">
-        <p className="max-w-3xl leading-6">Card payments use Creem. Taxes may apply. We’ll send your activation codes to your checkout email.</p>
-        <p className="basis-full">For eligible international purchases made by mistake, a refund may exclude Creem’s actual non-refundable fee. You’ll review and approve the exact amount first. <Link className="underline underline-offset-4" href="/refund">Refund policy</Link></p>
+        <div className="max-w-3xl"><CreemTerms /></div>
         <Link href="/student" className="inline-flex min-h-11 items-center text-[color:var(--site-accent)] underline underline-offset-4">Free Student Plan →</Link>
       </div>
     </section>

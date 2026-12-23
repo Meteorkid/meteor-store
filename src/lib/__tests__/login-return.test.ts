@@ -4,6 +4,17 @@ import { products } from '@/data/products';
 import { appIds } from '@/data/app-manifest';
 
 describe('normalizeLoginReturn', () => {
+  it('只保留人民币套餐真实购买路径，不允许额外查询参数或跨站跳转', () => {
+    for (const url of ['/pricing?currency=CNY', '/pricing?currency=CNY#bundle', '/pricing#bundle',
+      '/products/xnook?currency=CNY#pricing', '/products/xisland?currency=CNY#pricing']) {
+      expect(normalizeLoginReturn(url)).toBe(url);
+    }
+    for (const url of ['/pricing?currency=CNY&next=external', '//example.invalid/pricing?currency=CNY',
+      '/products/xnook?currency=CNY&other=true#pricing', '/products/tollow?currency=CNY#pricing']) {
+      expect(normalizeLoginReturn(url)).toBe('/');
+    }
+  });
+
   it.each(['/study/ielts', '/study/ielts/task2-education-01', `/study/ielts/${'a'.repeat(60)}`])('雅思登录后返回原列表或对照：%s', value => {
     expect(normalizeLoginReturn(value)).toBe(value);
     expect(new URL(buildLoginHref(value), 'https://store.test').searchParams.get('next')).toBe(value);

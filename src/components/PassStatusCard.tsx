@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useAuth } from "./AuthProvider";
 import { Link } from "@/i18n/navigation";
 import { formatDotDate } from "@/lib/date-format";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 type PassStatus = {
   hasPass: boolean;
@@ -13,6 +13,7 @@ type PassStatus = {
 };
 
 export default function PassStatusCard() {
+  const locale = useLocale();
   const { user } = useAuth();
   const t = useTranslations("PassStatusCard");
   const [status, setStatus] = useState<PassStatus | null>(null);
@@ -50,7 +51,7 @@ export default function PassStatusCard() {
           </p>
         </div>
         <Link
-          href="/pricing"
+          href={locale === 'en' ? '/pricing?currency=CNY#pass' : '/pricing#pass'}
           className="shrink-0 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-xs font-medium text-white/80 transition-colors hover:border-white/25 hover:bg-white/[0.1]"
         >
           {t("manage")}
