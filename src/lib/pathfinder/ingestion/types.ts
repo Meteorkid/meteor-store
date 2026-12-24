@@ -50,6 +50,11 @@ export interface PathfinderSyncSource {
   siteUrl: string;
   allowedFetchHosts: readonly string[];
   allowedItemHosts: readonly string[];
+  /**
+   * RSS 源合并为全站总 feed 时按 `<category>` 白名单筛选（大小写不敏感精确匹配）。
+   * 例如 GitHub Blog 将分类 feed 合并为 `blog.github.com/feed/`，需借此区分 AI & ML 与 GitHub Universe。
+   */
+  includeCategories?: readonly string[];
   itemType: PathfinderItemType;
   direction: PathfinderDirection;
   /**

@@ -49,6 +49,11 @@ export function parseRss(
       ? rewriteHost(normalizeIngestionUrl(cleanExternalText(rawUrl, 800)), source.rewriteItemHost)
       : null;
     if (!title || !url || !isAllowedHost(url, source.allowedItemHosts)) return [];
+    if (source.includeCategories?.length) {
+      const allowed = new Set(source.includeCategories.map((c) => c.trim().toLowerCase()));
+      const categories = readCategories(block);
+      if (!categories.some((c) => allowed.has(c))) return [];
+    }
 
     const externalId = cleanExternalText(readTag(block, ['guid', 'id']) ?? url, 500);
     const summary = rewriteText(
@@ -456,6 +461,19 @@ function readTag(block: string, names: string[]): string | null {
     if (match?.[1]) return match[1];
   }
   return null;
+}
+
+function readCategories(block: string): string[] {
+  const categories: string[] = [];
+  for (const match of block.matchAll(/<category\b([^>]*)>([\s\S]*?)<\/category>/gi)) {
+    const text = cleanExternalText(match[2] ?? '', 120).toLowerCase();
+    if (text) categories.push(text);
+  }
+  for (const match of block.matchAll(/<category\b[^>]*\bterm=["']([^"']+)["'][^>]*\/?\s*>/gi)) {
+    const text = cleanExternalText(match[1] ?? '', 120).toLowerCase();
+    if (text) categories.push(text);
+  }
+  return categories;
 }
 
 function readAtomLink(block: string): string | null {
