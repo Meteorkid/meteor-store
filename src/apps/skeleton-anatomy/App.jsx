@@ -6,13 +6,22 @@ import Sidebar from './components/Sidebar'
 import InfoPanel from './components/InfoPanel'
 import QuizPanel from './components/QuizPanel'
 import useStore from './store/useStore'
-import { getRandomBoneId } from './data/boneData'
 import './App.css'
+
+const MODEL_MODES = [
+  { id: 'ct', labelZh: 'CT骨骼', labelEn: 'CT 183' },
+  { id: 'bp3d', labelZh: '精细242', labelEn: 'BP3D 242' },
+  { id: 'male', labelZh: '男多系统', labelEn: 'Male' },
+  { id: 'female', labelZh: '女多系统', labelEn: 'Female' },
+]
 
 export default function App({ locale = 'zh' }) {
   const isZh = locale !== 'en'
+  const modelMode = useStore((s) => s.modelMode)
+  const setModelMode = useStore((s) => s.setModelMode)
   const quizMode = useStore((s) => s.quizMode)
   const startQuiz = useStore((s) => s.startQuiz)
+  const stopQuiz = useStore((s) => s.stopQuiz)
   const theme = useStore((s) => s.theme)
   const toggleTheme = useStore((s) => s.toggleTheme)
   const sidebarOpen = useStore((s) => s.sidebarOpen)
@@ -20,25 +29,34 @@ export default function App({ locale = 'zh' }) {
   const toggleSidebar = useStore((s) => s.toggleSidebar)
   const toggleInfoPanel = useStore((s) => s.toggleInfoPanel)
   const closePanels = useStore((s) => s.closePanels)
+  const resetView = useStore((s) => s.resetView)
+  const selectBone = useStore((s) => s.selectBone)
 
   const sidebarTriggerRef = useRef(null)
   const infoTriggerRef = useRef(null)
-  // 记录上一次打开的是哪个抽屉，关闭后把焦点还给对应触发按钮
   const lastOpenRef = useRef(null)
+  const isMultiSystem = modelMode === 'male' || modelMode === 'female'
 
-  const handleStartQuiz = () => {
-    startQuiz(getRandomBoneId())
-  }
-
-  // Escape 关闭抽屉：抽屉是覆盖全屏的模态层，没有键盘出口等于把键盘用户困住
   useEffect(() => {
-    if (!sidebarOpen && !infoPanelOpen) return
+    document.querySelectorAll('.skeleton-anatomy-root').forEach((el) => {
+      el.setAttribute('data-theme', theme)
+    })
+  }, [theme])
+
+  useEffect(() => {
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        closePanels()
+      const tag = e.target?.tagName
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return
+      if (e.key === 'r' || e.key === 'R') {
+        resetView()
         return
       }
-      if (e.key !== 'Tab') return
+      if (e.key === 'Escape') {
+        closePanels()
+        selectBone(null)
+        return
+      }
+      if ((!sidebarOpen && !infoPanelOpen) || e.key !== 'Tab') return
       const panel = document.getElementById(sidebarOpen ? 'skeleton-sidebar' : 'skeleton-info-panel')
       const focusable = panel
         ? [...panel.querySelectorAll('button:not(:disabled), input:not(:disabled), [tabindex]:not([tabindex="-1"])')]
@@ -56,10 +74,8 @@ export default function App({ locale = 'zh' }) {
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [sidebarOpen, infoPanelOpen, closePanels])
+  }, [sidebarOpen, infoPanelOpen, closePanels, resetView, selectBone])
 
-  // 焦点回归：抽屉从「开」变「关」时，焦点回到打开它的按钮。
-  // React 19 禁止在渲染期间写 ref，所以记录动作必须放进 effect。
   useEffect(() => {
     const current = sidebarOpen ? 'sidebar' : infoPanelOpen ? 'info' : null
     const previous = lastOpenRef.current
@@ -84,15 +100,30 @@ export default function App({ locale = 'zh' }) {
         >
           <span aria-hidden="true">{sidebarOpen ? '✕' : '☰'}</span>
         </button>
-        <h1>{isZh ? '人体骨骼 3D 图谱' : 'Human Skeleton 3D Atlas'}</h1>
-        <span className="app-subtitle">Human Skeleton 3D Atlas · 206 Bones</span>
+        <h1>{isZh ? '人体骨骼 3D 图谱' : 'Human Anatomy 3D Atlas'}</h1>
+        <span className="app-subtitle">Human Anatomy 3D Atlas</span>
+
+        <div className="model-switcher" role="group" aria-label={isZh ? '切换 3D 模型' : 'Switch 3D model'}>
+          {MODEL_MODES.map((m) => (
+            <button
+              key={m.id}
+              type="button"
+              className={`model-switch-btn ${modelMode === m.id ? 'active' : ''}`}
+              onClick={() => setModelMode(m.id)}
+            >
+              {isZh ? m.labelZh : m.labelEn}
+            </button>
+          ))}
+        </div>
+
         <div className="header-actions">
           <button
             type="button"
             className={`quiz-toggle-btn ${quizMode ? 'active' : ''}`}
-            onClick={quizMode ? undefined : handleStartQuiz}
+            onClick={quizMode ? stopQuiz : () => startQuiz()}
+            disabled={isMultiSystem}
           >
-            {quizMode ? (isZh ? '测验中...' : 'Quiz in progress…') : (isZh ? '开始测验' : 'Start quiz')}
+            {quizMode ? (isZh ? '退出测验' : 'Exit quiz') : (isZh ? '开始测验' : 'Start quiz')}
           </button>
           <button
             type="button"
@@ -119,9 +150,8 @@ export default function App({ locale = 'zh' }) {
         <Sidebar locale={locale} />
         <div className="canvas-container">
           <Canvas3D />
-          {quizMode && <QuizPanel locale={locale} />}
         </div>
-        <InfoPanel locale={locale} />
+        {quizMode && !isMultiSystem ? <QuizPanel locale={locale} /> : <InfoPanel locale={locale} />}
       </div>
       <button
         type="button"
