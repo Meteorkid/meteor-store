@@ -89,8 +89,11 @@ describe('Pathfinder ingestion', () => {
   it('GitHub Universe复用有界官方RSS，保留来源日期和规范链接', () => {
     const source = PATHFINDER_SYNC_SOURCE_MAP.get('github-universe-events');
     expect(source).toMatchObject({
-      adapterId: 'rss', fetchUrl: 'https://github.blog/tag/github-universe/feed/',
-      siteUrl: 'https://github.blog/tag/github-universe/', allowedFetchHosts: ['github.blog'], allowedItemHosts: ['github.blog'],
+      adapterId: 'rss', fetchUrl: 'https://blog.github.com/feed/',
+      siteUrl: 'https://blog.github.com/tag/github-universe/',
+      allowedFetchHosts: ['blog.github.com', 'github.blog'],
+      allowedItemHosts: ['blog.github.com', 'github.blog'],
+      includeCategories: ['GitHub Universe'],
       trustLevel: 'official', enabled: true, autoPublish: true, maxItemsPerSync: 10, learningEligible: false,
     });
     if (!source) throw new Error('Missing GitHub Universe source');
@@ -103,6 +106,50 @@ describe('Pathfinder ingestion', () => {
       canonicalUrl: 'https://github.blog/news-insights/company-news/10-technical-talks-im-excited-about-at-github-universe-2026',
       publishedAt: '2026-10-01T15:07:16.000Z', learningEligible: false,
     });
+  });
+
+  it('GitHub统一RSS按category精准分流AI & ML并拒绝无关分类与仿冒域名', () => {
+    const aiSource = PATHFINDER_SYNC_SOURCE_MAP.get('github-ai-blog')!;
+    const universeSource = PATHFINDER_SYNC_SOURCE_MAP.get('github-universe-events')!;
+    const xml = `
+      <rss><channel>
+        <item>
+          <title>Copilot agent workflow update</title>
+          <link>https://blog.github.com/ai-and-ml/copilot-update/?utm_source=rss</link>
+          <guid>ai-1</guid>
+          <category><![CDATA[AI & ML]]></category>
+          <description>Developer agent update.</description>
+          <pubDate>Thu, 24 Dec 2026 08:00:00 GMT</pubDate>
+        </item>
+        <item>
+          <title>Entity encoded AI update</title>
+          <link>https://blog.github.com/ai-and-ml/evals-guide/</link>
+          <guid>ai-2</guid>
+          <category>AI &amp; ML</category>
+          <description>Evals guide for developers.</description>
+          <pubDate>Thu, 24 Dec 2026 07:00:00 GMT</pubDate>
+        </item>
+        <item>
+          <title>Git maintenance release</title>
+          <link>https://blog.github.com/open-source/git-release/</link>
+          <guid>git-1</guid>
+          <category><![CDATA[Open Source]]></category>
+          <description>Non-AI release notes.</description>
+          <pubDate>Thu, 24 Dec 2026 06:00:00 GMT</pubDate>
+        </item>
+        <item>
+          <title>Fake AI post</title>
+          <link>https://blog.github.com.attacker.test/ai</link>
+          <guid>fake-1</guid>
+          <category><![CDATA[AI & ML]]></category>
+          <description>Untrusted host.</description>
+          <pubDate>Thu, 24 Dec 2026 05:00:00 GMT</pubDate>
+        </item>
+      </channel></rss>`;
+    const aiItems = parseRss(aiSource, xml);
+    expect(aiItems.map((i) => i.externalId)).toEqual(['ai-1', 'ai-2']);
+    expect(aiItems[0].canonicalUrl).toBe('https://blog.github.com/ai-and-ml/copilot-update');
+    expect(parseRss(universeSource, xml)).toHaveLength(0);
   });
 
   it('中文来源的原文落中文列，不落 *_en', () => {
