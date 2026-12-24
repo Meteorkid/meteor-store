@@ -101,7 +101,7 @@ export default function App({ locale = 'zh' }) {
           <span aria-hidden="true">{sidebarOpen ? '✕' : '☰'}</span>
         </button>
         <h1>{isZh ? '人体骨骼 3D 图谱' : 'Human Anatomy 3D Atlas'}</h1>
-        <span className="app-subtitle">Human Anatomy 3D Atlas</span>
+        {isZh && <span className="app-subtitle">Human Anatomy 3D Atlas</span>}
 
         <div className="model-switcher" role="group" aria-label={isZh ? '切换 3D 模型' : 'Switch 3D model'}>
           {MODEL_MODES.map((m) => (
@@ -149,7 +149,7 @@ export default function App({ locale = 'zh' }) {
       <div className="app-body">
         <Sidebar locale={locale} />
         <div className="canvas-container">
-          <Canvas3D />
+          <Canvas3D locale={locale} />
         </div>
         {quizMode && !isMultiSystem ? <QuizPanel locale={locale} /> : <InfoPanel locale={locale} />}
       </div>
