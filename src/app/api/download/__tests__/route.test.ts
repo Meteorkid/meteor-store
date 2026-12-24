@@ -109,7 +109,7 @@ describe('安装包下载', () => {
 
   it.each([
     ['duocast', 'windows-x64', '0.1.19', 'DuoCast-v0.1.19-win-x64-portable.zip'],
-    ['selection-translator', 'macos-arm64', '1.0.2', 'SelectWrite-1.0.2.zip'],
+    ['selection-translator', 'macos-arm64', '1.0.3', 'SelectWrite-1.0.3.zip'],
     ['maclike', 'windows-x64', '1.20.1', 'MacLike-Core-v1.20.1.zip'],
   ])('%s 同一下载入口从官方外链切到已校验的新对象，游客无需登录', async (id, file, version, name) => {
     const directory = await mkdtemp(path.join(tmpdir(), 'download-route-'));
