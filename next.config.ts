@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { withSentryConfig } from "@sentry/nextjs";
+import { withSentryConfig } from "@sentry/nextjs/config";
 import createNextIntlPlugin from 'next-intl/plugin';
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
@@ -113,6 +113,13 @@ const nextConfig: NextConfig = {
       {
         source: "/(.*)",
         headers: securityHeaders,
+      },
+      // 管理接口无论鉴权是否通过（含未登录 404），一律禁缓存，防止反代缓存敏感数据或错误状态。
+      {
+        source: "/api/admin/:path*",
+        headers: [
+          { key: "Cache-Control", value: "no-store" },
+        ],
       },
       // trial 路由在独立窗口运行，需要请求同源摄像头供 Chakra/WebGL 手势体验使用；
       // 同时保留历史上的同源 iframe 兼容，其他页面仍保持 DENY 与 camera=()。
