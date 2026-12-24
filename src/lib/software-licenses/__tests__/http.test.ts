@@ -99,6 +99,12 @@ describe('从用户列表赠送激活码', () => {
     expect(mocks.grantSoftwareLicenses).not.toHaveBeenCalled();
   });
 
+  it.each(['trial_7d', 'trial_14d'] as const)('后台赠送支持 %s 限时体验档位', async (kind) => {
+    const response = await adminPost(request('POST', { ...input, recipientUserId: undefined, kind }));
+    expect(response.status).toBe(201);
+    expect(mocks.grantSoftwareLicenses).toHaveBeenCalledWith(expect.objectContaining({ kind }));
+  });
+
   it.each(['', 'u'.repeat(101)])('拒绝长度无效的目标用户ID', async (recipientUserId) => {
     expect((await adminPost(request('POST', { ...input, recipientUserId }))).status).toBe(400);
     expect(mocks.grantSoftwareLicenses).not.toHaveBeenCalled();

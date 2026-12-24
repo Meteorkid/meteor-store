@@ -8,7 +8,7 @@ import { activeGiftRecipientConstraint } from '@/lib/order-ownership';
 import { isSoftwareLicensingEnabled } from './config';
 import { getSoftwareSigningKey, OFFLINE_LEASE_SECONDS, signSoftwareLease, TRIAL_SECONDS } from './lease';
 import { calculateSoftwareCoverage, requireActiveCoverage, softwareProductName, type SoftwareGrant } from './policy';
-import { PAID_SOFTWARE_PRODUCT_IDS, SOFTWARE_PRODUCT_IDS, SoftwareLicenseError, type SoftwareLicenseCodeView, type SoftwareLicenseDeviceView, type SoftwareLicenseKind, type SoftwareLeaseResponse, type SoftwareProductId } from './types';
+import { PAID_SOFTWARE_PRODUCT_IDS, SOFTWARE_PRODUCT_IDS, SoftwareLicenseError, toSoftwareLeaseKind, type SoftwareLicenseCodeView, type SoftwareLicenseDeviceView, type SoftwareLicenseKind, type SoftwareLeaseResponse, type SoftwareProductId } from './types';
 
 type QueryDb = Pick<typeof db, 'select' | 'insert' | 'update' | 'delete' | 'execute'>;
 const canonicalEmail = (email: string) => email.trim().toLowerCase();
@@ -288,7 +288,8 @@ async function saveDevice(q: QueryDb, input: DeviceInput, email: string | null, 
 function leaseFor(input: { productId: SoftwareProductId; deviceId: string }, licenseId: string, kind: SoftwareLicenseKind | 'trial', expiresAt: string | null, now: Date, key: ReturnType<typeof getSoftwareSigningKey>): string {
   const issuedAt = Math.floor(now.getTime() / 1000);
   const entitlementExpiresAt = expiresAt === null ? null : Math.floor(new Date(expiresAt).getTime() / 1000);
-  return signSoftwareLease({ version: 1, productId: input.productId, deviceId: input.deviceId, licenseId, kind, issuedAt,
+  const leaseKind = kind === 'trial' ? 'trial' : toSoftwareLeaseKind(kind);
+  return signSoftwareLease({ version: 1, productId: input.productId, deviceId: input.deviceId, licenseId, kind: leaseKind, issuedAt,
     expiresAt: Math.min(issuedAt + OFFLINE_LEASE_SECONDS, entitlementExpiresAt ?? Infinity), entitlementExpiresAt }, key);
 }
 

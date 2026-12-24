@@ -64,6 +64,7 @@ describe.skipIf(process.env.SOFTWARE_LICENSE_INTEGRATION !== '1')('软件授权�
     await pool.query(readFileSync(join(process.cwd(), 'drizzle/0066_creem_orders.sql'), 'utf8'));
     await pool.query(readFileSync(join(process.cwd(), 'drizzle/0067_creem_reversals.sql'), 'utf8'));
     await pool.query(readFileSync(join(process.cwd(), 'drizzle/0068_creem_mistake_quotes.sql'), 'utf8'));
+    await pool.query(readFileSync(join(process.cwd(), 'drizzle/0070_software_license_trial_kinds.sql'), 'utf8'));
   }, 30_000);
 
   beforeEach(async () => {
@@ -82,7 +83,7 @@ describe.skipIf(process.env.SOFTWARE_LICENSE_INTEGRATION !== '1')('软件授权�
     vi.unstubAllEnvs();
   });
 
-  const gift = (email = 'buyer@example.com', kind: 'monthly' | 'annual' | 'lifetime' = 'lifetime', requestId = randomUUID()) => service.grantSoftwareLicenses({ email, productIds: ['xnook', 'xisland'], kind, requestId, createdBy: 'admin@example.com' });
+  const gift = (email = 'buyer@example.com', kind: 'trial_7d' | 'trial_14d' | 'monthly' | 'annual' | 'lifetime' = 'lifetime', requestId = randomUUID()) => service.grantSoftwareLicenses({ email, productIds: ['xnook', 'xisland'], kind, requestId, createdBy: 'admin@example.com' });
   async function order(productId: string, period: string, paidAt = new Date().toISOString(), email = 'buyer@example.com') {
     const id = randomUUID();
     await pool.query(`INSERT INTO orders(id,product_id,plan_name,email,amount_cny,payment_method,status,paid_at,billing_period,delivery_status,access_token,created_at) VALUES ($1,$2,$3,$4,9,'alipay','paid',$5,$3,'pending','test',$5)`, [id, productId, period, email, paidAt]);
@@ -797,6 +798,33 @@ describe.skipIf(process.env.SOFTWARE_LICENSE_INTEGRATION !== '1')('软件授权�
     expect(Object.keys(decode(active.lease)).sort()).toEqual(['version','productId','deviceId','licenseId','kind','issuedAt','expiresAt','entitlementExpiresAt'].sort());
     const stored = (await pool.query('SELECT token_hash FROM software_license_devices')).rows[0].token_hash;
     expect(stored).not.toBe(active.deviceToken);
+  });
+
+  it('管理员赠送 7 天与 14 天体验码写入真实库，签发兼容老客户端的 monthly 租约', async () => {
+    const t7 = await gift('trial7@example.com', 'trial_7d');
+    const nook7 = t7.find((row) => row.productId === 'xnook')!;
+    expect(nook7.kind).toBe('trial_7d');
+    const active7 = await service.activateSoftwareLicense({ ...device('trial7-mac'), code: nook7.code });
+    const lease7 = decode(active7.lease);
+    expect(lease7.kind).toBe('monthly');
+    expect(lease7.entitlementExpiresAt).not.toBeNull();
+    const diff7 = lease7.entitlementExpiresAt! - lease7.issuedAt;
+    expect(diff7).toBeGreaterThan(6 * 86_400);
+    expect(diff7).toBeLessThanOrEqual(7 * 86_400);
+    expect(lease7.expiresAt).toBeLessThanOrEqual(lease7.entitlementExpiresAt!);
+
+    const t14 = await gift('trial14@example.com', 'trial_14d');
+    const nook14 = t14.find((row) => row.productId === 'xnook')!;
+    expect(nook14.kind).toBe('trial_14d');
+    const active14 = await service.activateSoftwareLicense({ ...device('trial14-mac'), code: nook14.code });
+    const lease14 = decode(active14.lease);
+    expect(lease14.kind).toBe('monthly');
+    expect(lease14.entitlementExpiresAt).not.toBeNull();
+    const diff14 = lease14.entitlementExpiresAt! - lease14.issuedAt;
+    expect(diff14).toBeGreaterThan(13 * 86_400);
+    expect(diff14).toBeLessThanOrEqual(14 * 86_400);
+    // 离线租约仍封顶 7 天
+    expect(lease14.expiresAt - lease14.issuedAt).toBe(7 * 86_400);
   });
 
   it('注销清除设备关联但不删除试用起点', async () => {

@@ -558,7 +558,7 @@ export const softwareLicenseCodes = pgTable('software_license_codes', {
   uniqueIndex('software_codes_source_product_idx').on(t.sourceLicenseId, t.productId),
   index('software_codes_email_product_idx').on(t.email, t.productId),
   check('software_codes_product_check', sql`${t.productId} IN ('omnicrawl','ex-memory','skeleton-anatomy','ui-design-system','statux','xisland','tollow','xnook','chakra-visualizer','webgl-fluid-sim','claude-phone-control','cursor-source-analyzer','duocast','maclike','selection-translator')`),
-  check('software_codes_kind_check', sql`${t.kind} IN ('monthly', 'annual', 'lifetime')`),
+  check('software_codes_kind_check', sql`${t.kind} IN ('trial_7d', 'trial_14d', 'monthly', 'annual', 'lifetime')`),
   check('software_codes_source_check', sql`${t.sourceType} IN ('order', 'invite', 'gift')`),
 ]);
 
