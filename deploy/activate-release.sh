@@ -62,4 +62,18 @@ if [[ "$HAD_BUILD" == "1" ]]; then ln -s "$METEOR_RUNTIME_BACKUP/next-before" .n
 FINISHED=1
 trap - EXIT INT TERM
 rm -f "$ARCHIVE"
+# 自动保留最近 3 个运行回滚目录（且跳过当前备份与 .next.rollback 目标），避免 40G 磁盘被旧构建占满
+ROLLBACK_TARGET="$(readlink -f .next.rollback 2>/dev/null || true)"
+KEEP_BACKUPS=3
+BACKUP_INDEX=0
+for old_backup in $(ls -1dt /var/backups/meteor-store-runtime-* 2>/dev/null || true); do
+  BACKUP_INDEX=$((BACKUP_INDEX + 1))
+  if [[ "$BACKUP_INDEX" -le "$KEEP_BACKUPS" || "$old_backup" == "$METEOR_RUNTIME_BACKUP" ]]; then
+    continue
+  fi
+  case "$ROLLBACK_TARGET" in
+    "$old_backup"/*|"$old_backup") continue ;;
+  esac
+  rm -rf "$old_backup" || echo "WARNING: 清理旧回滚目录失败: $old_backup" >&2
+done
 echo "==> 激活完成，BUILD_ID: $(cat .next/BUILD_ID)，回滚目录: $METEOR_RUNTIME_BACKUP"

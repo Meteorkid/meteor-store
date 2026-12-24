@@ -62,3 +62,61 @@ export async function unsubscribeNewsletterContact(email: string): Promise<void>
   });
   if (error) throw new Error(`Newsletter unsubscribe failed: ${error.message}`);
 }
+
+export interface NewsletterOverview {
+  configured: boolean;
+  total: number;
+  subscribed: number;
+  unsubscribed: number;
+  hasMore: boolean;
+  error: 'unavailable' | null;
+}
+
+export interface NewsletterLookupResult {
+  exists: boolean;
+  unsubscribed: boolean;
+  createdAt: string | null;
+}
+
+/** 仅返回订阅聚合统计，绝不向后台返回联系人邮箱明文列表。 */
+export async function getNewsletterOverview(): Promise<NewsletterOverview> {
+  if (!isNewsletterConfigured()) {
+    return { configured: false, total: 0, subscribed: 0, unsubscribed: 0, hasMore: false, error: null };
+  }
+  try {
+    const { apiKey, audienceId } = getConfig();
+    const { data, error } = await getResend(apiKey).contacts.list({ audienceId, limit: 100 });
+    if (error || !data) {
+      return { configured: true, total: 0, subscribed: 0, unsubscribed: 0, hasMore: false, error: 'unavailable' };
+    }
+    const items = data.data ?? [];
+    const unsubscribed = items.filter((item) => item.unsubscribed).length;
+    return {
+      configured: true,
+      total: items.length,
+      subscribed: items.length - unsubscribed,
+      unsubscribed,
+      hasMore: Boolean(data.has_more),
+      error: null,
+    };
+  } catch {
+    return { configured: true, total: 0, subscribed: 0, unsubscribed: 0, hasMore: false, error: 'unavailable' };
+  }
+}
+
+/** 按邮箱单点排查订阅状态（仅返回状态与创建时间，不暴露外部 ID 或其他字段）。 */
+export async function lookupNewsletterContact(email: string): Promise<NewsletterLookupResult> {
+  const { apiKey, audienceId } = getConfig();
+  const { data, error } = await getResend(apiKey).contacts.get({
+    email: email.trim().toLowerCase(),
+    audienceId,
+  });
+  if (error || !data) {
+    return { exists: false, unsubscribed: false, createdAt: null };
+  }
+  return {
+    exists: true,
+    unsubscribed: Boolean(data.unsubscribed),
+    createdAt: data.created_at ?? null,
+  };
+}
