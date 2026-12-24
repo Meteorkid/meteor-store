@@ -20,7 +20,7 @@ import time
 import unicodedata
 from pathlib import Path
 
-from meteor_tv_legacy_ledger import SITES, refresh_intake
+from meteor_tv_legacy_ledger import SITES, refresh_intake, remember_intake_rejections, verify_intake_candidates
 
 PRIVATE = 0o600
 POSTER_NAME = re.compile(r"[a-f0-9]{64}\.webp")
@@ -241,11 +241,12 @@ def source_progress(root: Path, source: str, status: dict) -> None:
 def tick(config: dict, root: Path, state_path: Path, coordinator: dict, source: str, spec: dict) -> None:
     state = source_state(coordinator, source)
     cli = [config["node"], config["matcher"]]
-    active_seed = root / "seed-active.json"
     next_seed = root / "seed-next.json"
     source_dir = root / "sources" / source
     source_dir.mkdir(parents=True, exist_ok=True, mode=0o700)
-    checker = (root if source == "cms" else source_dir) / "checkpoint.json"
+    source_root = root if source == "cms" else source_dir
+    active_seed = source_root / "seed-active.json"
+    checker = source_root / "checkpoint.json"
     backlog = root / "batches"
     backlog.mkdir(exist_ok=True, mode=0o700)
     pending = state.get("pendingBatch")
@@ -257,18 +258,19 @@ def tick(config: dict, root: Path, state_path: Path, coordinator: dict, source: 
             raise FileNotFoundError("配置的离线账本不存在或不是文件")
         if spec["format"] == "intake-sqlite":
             ledger = refresh_intake(ledger, source, source_dir, read_json, atomic)
-        if not active_seed.exists() or not next_seed.exists() or (source == "cms" and state.get("atSnapshotEnd")):
+        if not next_seed.exists() or (source == "cms" and (not active_seed.exists() or state.get("atSnapshotEnd"))):
             run([config["node"], config["artwork"], "--source", config["metadataReferences"],
                  "--catalog", config["catalog"], "--dependencies", config["dependencies"],
                  "--cache", str(root / "artwork-cache"), "--output", str(next_seed), "--limit", "40",
                  "--movies", config["movieMetadataReferences"]], timeout=900)
+        if not active_seed.exists() or state.get("atSnapshotEnd"):
             if not active_seed.exists() or file_hash(active_seed) != file_hash(next_seed):
                 atomic(active_seed, read_json(next_seed))
         name = dt.datetime.now().strftime("%Y%m%d-%H%M%S-%f")
         batch = backlog / name
         extra = ["--seed", config["extensionsSeed"]] if Path(config.get("extensionsSeed", "/dev/null")).is_file() else []
         if spec["format"] == "intake-sqlite":
-            extra.append("--use-yearless-anchors")
+            extra.extend(["--use-yearless-anchors", "--intake-source", spec["path"]])
         elif source == "montage":
             extra.append("--require-captured-url")
         run([*cli, "plan", "--catalog", config["catalog"], "--index", config["index"],
@@ -280,7 +282,17 @@ def tick(config: dict, root: Path, state_path: Path, coordinator: dict, source: 
 
     summary = read_json(batch / "summary.json")
     target = [*cli, "advance", "--out", str(batch), "--checkpoint", str(checker)]
+    if spec["format"] == "intake-sqlite":
+        remember_intake_rejections(source_dir, batch / "intake-rejected.json")
     if summary["candidates"]:
+        if spec["format"] == "intake-sqlite" and not (batch / "production-proof.json").is_file():
+            findings = verify_intake_candidates(Path(spec["path"]), source, batch / "candidates.ndjson.gz")
+            if findings["invalid"] or findings["checked"] != summary["candidates"]:
+                atomic(batch / "intake-held.json", findings)
+                state["pendingBatch"] = None
+                atomic(state_path, coordinator)
+                raise RuntimeError(f"旧站来源有变化，保留当前批次记录并重新匹配：{findings}")
+            atomic(batch / "intake-verified.json", {"inputSha256": summary["inputSha256"], **findings})
         published = publish(config, batch)
         mirror_batch(config, batch, published["verified"])
         receipt = batch / "verified.json"

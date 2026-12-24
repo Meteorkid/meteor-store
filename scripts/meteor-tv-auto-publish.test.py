@@ -57,8 +57,8 @@ class SchedulerTests(unittest.TestCase):
             root = Path(tmp)
             state_path = root / "state.json"
             ledger = root / "montage.jsonl"
-            for path in (ledger, root / "seed-active.json", root / "seed-next.json"):
-                path.touch()
+            ledger.touch()
+            publisher.atomic(root / "seed-next.json", [])
             config = {"node": "node", "matcher": "matcher", "catalog": "catalog", "index": "index"}
 
             def fake_run(argv, **options):
@@ -108,7 +108,7 @@ class IntakeTests(unittest.TestCase):
                 tail.write(b"interrupted uncommitted bytes")
             with sqlite3.connect(db_path) as db:
                 db.execute("INSERT INTO lines VALUES('nunu','/movie','/movie/1',NULL,'正片',1,'d','main')")
-            self.assertEqual(refresh(db_path, "nunu", root, *helpers, limit=1), ledger)
+            self.assertEqual(refresh(db_path, "nunu", root, *helpers, limit=4), ledger)
             rows = [json.loads(row) for row in ledger.read_text().splitlines()]
             self.assertEqual([(row["url"], row["episode"]) for row in rows], [("a", 1), ("d", 0)])
             self.assertTrue(all(len(row["sourceWorkId"]) == 64 for row in rows))
