@@ -19,5 +19,13 @@
   "devDependencies": {
     "@capacitor/assets": "^3.0.5",
     "@capacitor/cli": "^7.6.11"
+  },
+  "overrides": {
+    "domutils": "4.1.2",
+    "css-what": "8.1.0",
+    "minimatch": "11.0.22",
+    "sharp": "0.35.6",
+    "tar": "8.2.0",
+    "glob": "14.0.9"
   }
 }
