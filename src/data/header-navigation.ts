@@ -124,6 +124,7 @@ export function getHeaderNavigation(showPricing: boolean): HeaderNavGroup[] {
         {
           id: 'browse-write', label: { zh: '浏览与创作', en: 'Browse & contribute' },
           links: [
+            { id: 'music', href: '/music', label: { zh: '音乐专区 · 曲谱', en: 'Music · Piano scores' }, description: { zh: '钢琴视频的完整谱面，免费下载练习。', en: 'Complete scores from the piano videos, free to download.' } },
             { id: 'tags', href: '/blog/tags', label: { zh: '文章标签', en: 'Article tags' } },
             { id: 'api-guide', href: '/blog/api-guide', label: { zh: '投稿 API 指南', en: 'Publishing API guide' } },
           ],

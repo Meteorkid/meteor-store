@@ -56,6 +56,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ? [{ url: `${BASE_URL}/pricing`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.8 }]
       : []),
     { url: `${BASE_URL}/blog`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.6 },
+    { url: `${BASE_URL}/music`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.7 },
+    ...['ep15-carol-of-the-bells', 'ep16-silent-night', 'ep17-jingle-bells', 'ep18-we-wish-you-a-merry-christmas', 'ep19-deck-the-halls', 'ep20-o-christmas-tree'].map(slug => ({
+      url: `${BASE_URL}/music/${slug}`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.6,
+    })),
     { url: `${BASE_URL}/blog/stars`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.4 },
     { url: `${BASE_URL}/story`, lastModified: now, changeFrequency: 'yearly' as const, priority: 0.5 },
     { url: `${BASE_URL}/support`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.4 },
