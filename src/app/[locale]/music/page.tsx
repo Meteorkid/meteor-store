@@ -52,9 +52,10 @@ export default async function MusicPage({ params }: { params: Promise<{ locale: 
             {musicScores.map((score, index) => {
               const title = zh ? score.titleZh : score.title;
               const subtitle = zh ? `${score.title} · ${score.composer}` : score.composer;
+              const keyLabel = zh ? score.keySignature.zh : score.keySignature.en;
               const metaChips = [
                 score.bars > 0 ? `${score.bars} ${zh ? '小节' : 'bars'}` : null,
-                zh ? score.keySignature.zh : score.keySignature.en,
+                keyLabel !== '—' ? keyLabel : null,
                 score.timeSignature !== '—' ? score.timeSignature : null,
                 zh ? score.difficulty.zh : score.difficulty.en,
                 score.pages ? `${score.pages} ${zh ? '页' : 'pp'}` : null,
