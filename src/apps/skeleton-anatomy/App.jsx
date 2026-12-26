@@ -31,6 +31,8 @@ export default function App({ locale = 'zh' }) {
   const closePanels = useStore((s) => s.closePanels)
   const resetView = useStore((s) => s.resetView)
   const selectBone = useStore((s) => s.selectBone)
+  const undoViewAction = useStore((s) => s.undoViewAction)
+  const redoViewAction = useStore((s) => s.redoViewAction)
 
   const sidebarTriggerRef = useRef(null)
   const infoTriggerRef = useRef(null)
@@ -47,6 +49,12 @@ export default function App({ locale = 'zh' }) {
     const onKeyDown = (e) => {
       const tag = e.target?.tagName
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return
+      if ((e.metaKey || e.ctrlKey) && (e.key === 'z' || e.key === 'Z')) {
+        e.preventDefault()
+        if (e.shiftKey) redoViewAction()
+        else undoViewAction()
+        return
+      }
       if (e.key === 'r' || e.key === 'R') {
         resetView()
         return
@@ -74,7 +82,7 @@ export default function App({ locale = 'zh' }) {
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [sidebarOpen, infoPanelOpen, closePanels, resetView, selectBone])
+  }, [sidebarOpen, infoPanelOpen, closePanels, resetView, selectBone, undoViewAction, redoViewAction])
 
   useEffect(() => {
     const current = sidebarOpen ? 'sidebar' : infoPanelOpen ? 'info' : null
