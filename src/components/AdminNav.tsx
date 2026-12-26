@@ -44,6 +44,7 @@ export default function AdminNav({ counts }: { counts?: AdminBadgeCounts }) {
       title: t('groupContent'),
       items: [
         { href: '/admin/review', label: t('review'), badge: liveCounts?.pendingPosts },
+        { href: '/admin/community', label: t('community'), badge: liveCounts?.pendingCommunityPosts },
         { href: '/tv', label: 'Meteor TV' },
         { href: '/admin/posts', label: t('posts') },
         { href: '/admin/topics', label: locale === 'en' ? 'Topic proposals' : '话题提议' },
@@ -101,7 +102,8 @@ export default function AdminNav({ counts }: { counts?: AdminBadgeCounts }) {
   const activeLabel =
     groups.flatMap((g) => g.items).find((item) => isActive(item.href))?.label ?? t('dashboard');
 
-  const totalBadge = (liveCounts?.pendingPosts ?? 0) + (liveCounts?.pendingComments ?? 0)
+  const totalBadge = (liveCounts?.pendingPosts ?? 0) + (liveCounts?.pendingCommunityPosts ?? 0)
+    + (liveCounts?.pendingComments ?? 0)
     + (liveCounts?.pendingReports ?? 0) + (liveCounts?.pendingFeedback ?? 0)
     + (liveCounts?.pendingPathfinder ?? 0);
 

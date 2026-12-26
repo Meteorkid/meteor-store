@@ -32,7 +32,7 @@ export async function GET(req: NextRequest) {
   const targetId = req.nextUrl.searchParams.get('targetId');
 
   const validStatuses: ReportStatus[] = ['pending', 'resolved', 'dismissed'];
-  const validTargetTypes: ReportTargetType[] = ['comment', 'post', 'danmaku'];
+  const validTargetTypes: ReportTargetType[] = ['comment', 'post', 'community_post', 'danmaku'];
   const status =
     statusParam && validStatuses.includes(statusParam as ReportStatus)
       ? (statusParam as ReportStatus)

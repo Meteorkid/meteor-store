@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { buildLocalizedLoginHref } from '@/lib/login-return';
 import { useAuth } from './AuthProvider';
 
-type TargetType = 'comment' | 'post';
+type TargetType = 'comment' | 'post' | 'community_post';
 type Reason = 'spam' | 'abuse' | 'nsfw' | 'illegal' | 'other';
 
 interface ReportDialogProps {
@@ -116,7 +116,11 @@ export default function ReportDialog({
           <>
             <div className="mb-4 flex items-start justify-between">
               <h2 id="report-dialog-title" className="t-title-3 text-white">
-                {targetType === 'comment' ? t('titleComment') : t('titlePost')}
+                {targetType === 'comment'
+                  ? t('titleComment')
+                  : targetType === 'community_post'
+                    ? t('titleCommunityPost')
+                    : t('titlePost')}
               </h2>
               <button
                 type="button"

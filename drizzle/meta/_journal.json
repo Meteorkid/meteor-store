@@ -498,6 +498,13 @@
       "when": 1798106046024,
       "tag": "0070_software_license_trial_kinds",
       "breakpoints": true
+    },
+    {
+      "idx": 71,
+      "version": "7",
+      "when": 1798276979420,
+      "tag": "0071_product_community_posts",
+      "breakpoints": true
     }
   ]
 }

@@ -1,7 +1,7 @@
 import { eq, and, desc, inArray, sql } from 'drizzle-orm';
 import { roastLines, roastLinesEn } from '@/data/roast';
 import { db } from './db';
-import { reports, comments, posts, users, feedbacks } from './db/schema';
+import { reports, comments, posts, users, feedbacks, productCommunityPosts } from './db/schema';
 
 /**
  * UGC 举报服务层。
@@ -18,7 +18,7 @@ import { reports, comments, posts, users, feedbacks } from './db/schema';
  * 这里只负责数据正确性。
  */
 
-export type ReportTargetType = 'comment' | 'post' | 'danmaku';
+export type ReportTargetType = 'comment' | 'post' | 'community_post' | 'danmaku';
 export type ReportReason = 'spam' | 'abuse' | 'nsfw' | 'illegal' | 'other';
 export type ReportStatus = 'pending' | 'resolved' | 'dismissed';
 
@@ -47,6 +47,8 @@ export interface AdminReportRow {
   targetPreview: string | null;
   /** 被举报内容当前状态（评论: approved/pending/rejected;投稿: published/pending/...） */
   targetStatus: string | null;
+  /** 产品社区帖所属产品 ID，供后台直达对应社区页 */
+  targetProductId?: string | null;
 }
 
 const DANMAKU_LINE_TEXT = new Map(
@@ -105,6 +107,18 @@ export async function createReport(input: ReportInput): Promise<{ id: string }> 
     }
     if (row.status !== 'published') {
       throw new ReportError('只能举报已发布的文章');
+    }
+  } else if (input.targetType === 'community_post') {
+    const [row] = await db
+      .select({ id: productCommunityPosts.id, status: productCommunityPosts.status })
+      .from(productCommunityPosts)
+      .where(eq(productCommunityPosts.id, targetId))
+      .limit(1);
+    if (!row) {
+      throw new ReportError('被举报的社区帖子不存在');
+    }
+    if (row.status !== 'published') {
+      throw new ReportError('只能举报已发布的社区帖子');
     }
   } else {
     targetId = normalizeDanmakuTargetId(targetId);
@@ -190,12 +204,16 @@ export async function listReports(
   const postIds = rows
     .filter((r) => r.targetType === 'post')
     .map((r) => r.targetId);
+  const communityPostIds = rows
+    .filter((r) => r.targetType === 'community_post')
+    .map((r) => r.targetId);
   const feedbackIds = rows
     .filter((r) => r.targetType === 'danmaku' && r.targetId.startsWith(FEEDBACK_TARGET_PREFIX))
     .map((r) => r.targetId.slice(FEEDBACK_TARGET_PREFIX.length));
 
   const commentMap = new Map<string, { content: string; status: string }>();
   const postMap = new Map<string, { title: string; status: string }>();
+  const communityPostMap = new Map<string, { title: string; status: string; productId: string }>();
   const feedbackMap = new Map<string, { content: string; status: string }>();
 
   if (commentIds.length > 0) {
@@ -212,6 +230,21 @@ export async function listReports(
       .from(posts)
       .where(inArray(posts.id, postIds));
     for (const p of list) postMap.set(p.id, { title: p.title, status: p.status });
+  }
+
+  if (communityPostIds.length > 0) {
+    const list = await db
+      .select({
+        id: productCommunityPosts.id,
+        title: productCommunityPosts.title,
+        status: productCommunityPosts.status,
+        productId: productCommunityPosts.productId,
+      })
+      .from(productCommunityPosts)
+      .where(inArray(productCommunityPosts.id, communityPostIds));
+    for (const p of list) {
+      communityPostMap.set(p.id, { title: p.title, status: p.status, productId: p.productId });
+    }
   }
 
   if (feedbackIds.length > 0) {
@@ -256,6 +289,15 @@ export async function listReports(
           ? cleanDanmakuText(feedback.content)
           : DANMAKU_LINE_TEXT.get(r.targetId) ?? null,
         targetStatus: feedback?.status ?? null,
+      };
+    }
+    if (r.targetType === 'community_post') {
+      const p = communityPostMap.get(r.targetId);
+      return {
+        ...common,
+        targetPreview: p?.title ?? null,
+        targetStatus: p?.status ?? null,
+        targetProductId: p?.productId ?? null,
       };
     }
     const p = postMap.get(r.targetId);

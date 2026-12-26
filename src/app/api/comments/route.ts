@@ -2,9 +2,10 @@ import { NextRequest, NextResponse } from 'next/server';
 import { and, eq, asc } from 'drizzle-orm';
 import { z } from 'zod';
 import { db } from '@/lib/db';
-import { comments, users } from '@/lib/db/schema';
+import { comments, productCommunityPosts, users } from '@/lib/db/schema';
 import { getSession } from '@/lib/auth';
 import { rateLimit, getClientIp } from '@/lib/rate-limit';
+import { stripCommunityTargetPrefix } from '@/lib/product-community-constants';
 
 const CommentSchema = z.object({
   targetId: z.string().min(1).max(200),
@@ -59,6 +60,19 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: parsed.error.issues[0].message }, { status: 400 });
   }
 
+  // 校验社区帖子：先审后发，且目标帖子必须已发布
+  const communityPostId = stripCommunityTargetPrefix(parsed.data.targetId);
+  if (communityPostId !== null) {
+    const [post] = await db
+      .select({ id: productCommunityPosts.id, status: productCommunityPosts.status })
+      .from(productCommunityPosts)
+      .where(eq(productCommunityPosts.id, communityPostId))
+      .limit(1);
+    if (!post || post.status !== 'published') {
+      return NextResponse.json({ error: '帖子不存在或尚未发布' }, { status: 400 });
+    }
+  }
+
   const [user] = await db
     .select({ name: users.name, avatarUrl: users.avatarUrl })
     .from(users)
@@ -69,12 +83,12 @@ export async function POST(req: NextRequest) {
   // 只允许回复顶层评论(parentId 为 null),不允许对回复再回复——限制深度为 2 层
   if (parsed.data.parentId) {
     const [parent] = await db
-      .select({ targetId: comments.targetId, parentId: comments.parentId })
+      .select({ targetId: comments.targetId, parentId: comments.parentId, status: comments.status })
       .from(comments)
       .where(eq(comments.id, parsed.data.parentId))
       .limit(1);
 
-    if (!parent) {
+    if (!parent || (communityPostId !== null && parent.status !== 'approved')) {
       return NextResponse.json({ error: '回复的评论不存在' }, { status: 400 });
     }
     if (parent.targetId !== parsed.data.targetId) {
@@ -89,6 +103,8 @@ export async function POST(req: NextRequest) {
 
   const id = crypto.randomUUID();
   const now = new Date().toISOString();
+  // 产品社区评论全部先审后发；现有博客评论保持既有默认 approved 行为
+  const commentStatus = communityPostId !== null ? 'pending' : 'approved';
 
   await db.insert(comments).values({
     id,
@@ -98,6 +114,7 @@ export async function POST(req: NextRequest) {
     authorAvatar: user?.avatarUrl ?? null,
     content: parsed.data.content,
     parentId: parsed.data.parentId ?? null,
+    status: commentStatus,
     createdAt: now,
   });
 
@@ -111,5 +128,6 @@ export async function POST(req: NextRequest) {
       parentId: parsed.data.parentId ?? null,
       createdAt: now,
     },
+    ...(communityPostId !== null ? { pendingReview: true } : {}),
   });
 }

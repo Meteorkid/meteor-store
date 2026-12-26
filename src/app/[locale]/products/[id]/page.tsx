@@ -21,6 +21,7 @@ import { canDeliverCreem } from '@/lib/pricing/availability';
 import { lifetimeOwnership } from '@/lib/pricing/ownership';
 import { productPrice, usdOfferView } from '@/lib/pricing/display';
 import PermissionNote from '@/components/PermissionNote';
+import ProductCommunityPreview from '@/components/product-community/ProductCommunityPreview';
 import { getAppTrialHref, getBrowserExperience } from '@/data/app-manifest';
 import { products, localizeProduct } from '@/data/products';
 import {
@@ -507,6 +508,13 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
           </section>
           </>
         )}
+
+        <ProductCommunityPreview
+          productId={product.id}
+          productName={product.name}
+          githubUrl={product.github}
+          locale={locale as Locale}
+        />
 
         <section className="mb-8 overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-violet-950/40 via-zinc-950 to-purple-950/30 p-8 text-center md:p-14">
           <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-violet-300">Get started</p>

@@ -48,6 +48,7 @@ export async function POST(request: NextRequest) {
   const counts = await getAdminBadgeCounts();
   const items = [
     { label: '待审文章', count: counts.pendingPosts, href: '/zh/admin/review' },
+    { label: '待审产品社区帖', count: counts.pendingCommunityPosts, href: '/zh/admin/community' },
     { label: '待审评论', count: counts.pendingComments, href: '/zh/admin/comments' },
     { label: '待处理举报', count: counts.pendingReports, href: '/zh/admin/reports' },
     { label: '待处理反馈', count: counts.pendingFeedback, href: '/zh/admin/feedback' },

@@ -17,6 +17,7 @@ interface PendingState {
   total: number;
   counts: {
     pendingPosts: number;
+    pendingCommunityPosts: number;
     pendingComments: number;
     pendingReports: number;
     pendingFeedback: number;

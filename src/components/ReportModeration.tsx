@@ -9,7 +9,7 @@ import { refreshAdminPending } from './AdminPendingBadge';
 
 interface AdminReport {
   id: string;
-  targetType: 'comment' | 'post' | 'danmaku';
+  targetType: 'comment' | 'post' | 'community_post' | 'danmaku';
   targetId: string;
   reason: 'spam' | 'abuse' | 'nsfw' | 'illegal' | 'other';
   detail: string | null;
@@ -20,6 +20,7 @@ interface AdminReport {
   resolvedAt: string | null;
   targetPreview: string | null;
   targetStatus: string | null;
+  targetProductId?: string | null;
 }
 
 type FilterStatus = '' | 'pending' | 'resolved' | 'dismissed';
@@ -48,6 +49,7 @@ const reasonKey: Record<string, string> = {
 const targetTypeKey: Record<string, string> = {
   comment: 'targetComment',
   post: 'targetPost',
+  community_post: 'targetCommunityPost',
   danmaku: 'targetDanmaku',
 };
 
@@ -307,7 +309,17 @@ export default function ReportModeration() {
                   <>
                     {report.targetType === 'comment' && <details className="mt-2"><summary className="cursor-pointer text-sm text-violet-200">{t('viewFullComment')}</summary><p className="mt-2 whitespace-pre-wrap break-words text-sm text-white/80">{report.targetPreview}</p></details>}
                     <Link
-                      href={report.targetType === 'comment' ? `/admin/comments#comment-${encodeURIComponent(report.targetId)}` : report.targetStatus === 'published' ? `/blog/p/${report.targetId}` : `/blog/submit?id=${encodeURIComponent(report.targetId)}&admin=1`}
+                      href={
+                        report.targetType === 'comment'
+                          ? `/admin/comments#comment-${encodeURIComponent(report.targetId)}`
+                          : report.targetType === 'community_post'
+                            ? report.targetStatus === 'published' && report.targetProductId
+                              ? `/products/${encodeURIComponent(report.targetProductId)}/community/${encodeURIComponent(report.targetId)}`
+                              : '/admin/community'
+                            : report.targetStatus === 'published'
+                              ? `/blog/p/${report.targetId}`
+                              : `/blog/submit?id=${encodeURIComponent(report.targetId)}&admin=1`
+                      }
                       data-admin-action
                       className="t-footnote mt-2 inline-flex items-center text-violet-200 underline decoration-violet-300/30 underline-offset-4"
                     >

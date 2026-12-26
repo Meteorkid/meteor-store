@@ -21,7 +21,7 @@ export async function GET() {
   }
 
   const counts = await getAdminBadgeCounts();
-  const total = counts.pendingPosts + counts.pendingComments + counts.pendingReports
+  const total = counts.pendingPosts + counts.pendingCommunityPosts + counts.pendingComments + counts.pendingReports
     + counts.pendingFeedback + counts.pendingPathfinder;
 
   return NextResponse.json({ counts, total }, {

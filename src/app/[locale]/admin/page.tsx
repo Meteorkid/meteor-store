@@ -40,6 +40,7 @@ export default async function AdminDashboardPage({
     { label: t('totalPosts'), value: stats.totalPosts, href: '/admin/posts', attention: false },
     { label: t('publishedPosts'), value: stats.publishedPosts, href: '/admin/posts?status=published', attention: false },
     { label: t('pendingPosts'), value: stats.pendingPosts, href: '/admin/review', attention: stats.pendingPosts > 0 },
+    { label: t('pendingCommunityPosts'), value: stats.pendingCommunityPosts, href: '/admin/community', attention: stats.pendingCommunityPosts > 0 },
     { label: t('totalComments'), value: stats.totalComments, href: '/admin/comments', attention: false },
     { label: t('pendingComments'), value: stats.pendingComments, href: '/admin/comments?status=pending', attention: stats.pendingComments > 0 },
     { label: t('pendingReports'), value: stats.pendingReports, href: '/admin/reports?status=pending', attention: stats.pendingReports > 0 },

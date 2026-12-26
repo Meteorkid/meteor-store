@@ -18,6 +18,11 @@ import type { StudyCourseStatus, StudyDeadlineKind, StudyDeadlineStatus, StudyPr
 import type { IeltsPairContent, IeltsPairSource, IeltsPairStatus, IeltsTask } from '../ielts/types';
 import type { VocabularySnapshot } from '../study/vocabulary-types';
 import type { TvHistoryEntry, TvProgressEntry } from '../tv/watch-state';
+import type {
+  CommunityExternalLink,
+  CommunityPostKind,
+  CommunityPostStatus,
+} from '../product-community-constants';
 
 export const mastersRounds = pgTable('masters_rounds', {
   id: text('id').primaryKey(),
@@ -1403,4 +1408,39 @@ export const tvWatchStates = pgTable('tv_watch_states', {
   check('tv_watch_states_removed_check', sql`jsonb_typeof(${t.historyRemoved}) = 'object' AND octet_length(${t.historyRemoved}::text) <= 65536`),
   check('tv_watch_states_cleared_check', sql`${t.historyClearedAt} >= 0`),
   check('tv_watch_states_updated_check', sql`${t.updatedAt} ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}T'`),
+]);
+
+/**
+ * 产品社区帖子（讨论 / 提问 / 二创作品 / 教程）。
+ *
+ * 与博客 posts 表隔离：避免短讨论污染博客 RSS、sitemap、标签统计与 200 字下限。
+ * 评论、点赞、收藏、浏览量、举报均复用现有表，使用 `community:{id}` 命名空间。
+ * 全部先审后发：默认状态为 pending，只有 published 对公众可见。
+ */
+export const productCommunityPosts = pgTable('product_community_posts', {
+  id: text('id').primaryKey(),
+  productId: text('product_id').notNull(),
+  authorId: text('author_id').notNull(),
+  kind: text('kind').$type<CommunityPostKind>().notNull(),
+  title: text('title').notNull(),
+  content: text('content').notNull(),
+  coverImageUrl: text('cover_image_url'),
+  externalLinks: jsonb('external_links').$type<CommunityExternalLink[]>().notNull().default([]),
+  status: text('status').$type<CommunityPostStatus>().notNull().default('pending'),
+  reviewNote: text('review_note'),
+  reviewerId: text('reviewer_id'),
+  reviewedAt: text('reviewed_at'),
+  locale: text('locale').$type<'zh' | 'en'>().notNull().default('zh'),
+  publishedAt: text('published_at'),
+  createdAt: text('created_at').notNull(),
+  updatedAt: text('updated_at').notNull(),
+}, (t) => [
+  index('product_community_posts_product_status_idx').on(t.productId, t.status, t.publishedAt),
+  index('product_community_posts_status_created_idx').on(t.status, t.createdAt),
+  index('product_community_posts_author_idx').on(t.authorId, t.createdAt),
+  check('product_community_posts_kind_check', sql`${t.kind} IN ('discussion', 'question', 'showcase', 'tutorial')`),
+  check('product_community_posts_status_check', sql`${t.status} IN ('draft', 'pending', 'published', 'rejected')`),
+  check('product_community_posts_locale_check', sql`${t.locale} IN ('zh', 'en')`),
+  check('product_community_posts_links_check', sql`jsonb_typeof(${t.externalLinks}) = 'array' AND octet_length(${t.externalLinks}::text) <= 8192`),
+  check('product_community_posts_updated_check', sql`${t.updatedAt} ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}T'`),
 ]);

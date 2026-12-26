@@ -11,8 +11,8 @@ vi.mock('@/lib/admin-session', () => ({ getAdminPageSession: async () => ({ user
 vi.mock('@/lib/admin', () => ({ isAdminSession: () => state.allowed }));
 vi.mock('@/lib/admin-stats', () => ({ getAdminStats: state.getStats }));
 import Page from '../page';
-const stats = { totalPosts: 9, publishedPosts: 6, pendingPosts: 3, totalComments: 5, pendingComments: 2, pendingReports: 1, pendingFeedback: 4, totalUsers: 8, activePassCount: 7, passMonthly: 3, passAnnual: 2, passLifetime: 2, inviteRedemptionCount: 1 };
-const targets = ['/admin/posts', '/admin/posts?status=published', '/admin/review', '/admin/comments', '/admin/comments?status=pending', '/admin/reports?status=pending', '/admin/feedback?status=pending', '/admin/users', '/admin/commerce#orders', '/admin/commerce#orders', '/admin/commerce#orders', '/admin/commerce#orders', '/admin/users'];
+const stats = { totalPosts: 9, publishedPosts: 6, pendingPosts: 3, pendingCommunityPosts: 2, totalComments: 5, pendingComments: 2, pendingReports: 1, pendingFeedback: 4, totalUsers: 8, activePassCount: 7, passMonthly: 3, passAnnual: 2, passLifetime: 2, inviteRedemptionCount: 1 };
+const targets = ['/admin/posts', '/admin/posts?status=published', '/admin/review', '/admin/community', '/admin/comments', '/admin/comments?status=pending', '/admin/reports?status=pending', '/admin/feedback?status=pending', '/admin/users', '/admin/commerce#orders', '/admin/commerce#orders', '/admin/commerce#orders', '/admin/commerce#orders', '/admin/users'];
 beforeEach(() => { state.locale = 'zh'; state.allowed = true; state.getStats.mockReset().mockResolvedValue(stats); });
 describe('后台概述统计卡片跳转', () => {
   it.each(['zh', 'en'])('%s 每张完整卡片均是对应管理模块的本地化链接', async locale => {
@@ -29,7 +29,7 @@ describe('后台概述统计卡片跳转', () => {
   it('统计为0仍然能进入列表，不把管理入口禁用', async () => {
     state.getStats.mockResolvedValue(Object.fromEntries(Object.keys(stats).map(key => [key, 0])));
     const html = renderToStaticMarkup(await Page({ params: Promise.resolve({ locale: 'zh' }) }));
-    expect([...html.matchAll(/<a\b/g)]).toHaveLength(13);
+    expect([...html.matchAll(/<a\b/g)]).toHaveLength(14);
     expect(html).not.toContain('aria-disabled');
   });
   it('非管理员在取统计和渲染跳转前被拒绝', async () => {

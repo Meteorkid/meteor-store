@@ -112,6 +112,7 @@ export default function CommentSection({ targetId }: { targetId: string }) {
   const [replyTo, setReplyTo] = useState<{ id: string; name: string } | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
   const [reportTarget, setReportTarget] = useState<string | null>(null);
 
   // targetId 变化时回到 loading：渲染期调整状态
@@ -140,6 +141,7 @@ export default function CommentSection({ targetId }: { targetId: string }) {
     if (!content.trim() || submitting) return;
     setSubmitting(true);
     setError('');
+    setNotice('');
 
     try {
       const res = await fetch('/api/comments', {
@@ -154,7 +156,11 @@ export default function CommentSection({ targetId }: { targetId: string }) {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || t('sendFailed'));
 
-      setComments((prev) => [...prev, data.comment]);
+      if (data.pendingReview) {
+        setNotice(t('pendingNotice'));
+      } else {
+        setComments((prev) => [...prev, data.comment]);
+      }
       setContent('');
       setReplyTo(null);
     } catch (err) {
@@ -236,6 +242,7 @@ export default function CommentSection({ targetId }: { targetId: string }) {
                   <span className="t-footnote text-white/30">{content.length}/500</span>
                   <div className="flex items-center gap-3">
                     {error && <span className="text-xs text-red-400">{error}</span>}
+                    {notice && <span className="text-xs text-emerald-300">{notice}</span>}
                     <button
                       type="submit"
                       disabled={!content.trim() || submitting}

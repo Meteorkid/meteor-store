@@ -1,5 +1,5 @@
 import { db } from './db';
-import { posts, comments, feedbacks, users, reports, orders, inviteRedemptions } from './db/schema';
+import { posts, comments, feedbacks, users, reports, orders, inviteRedemptions, productCommunityPosts } from './db/schema';
 import { eq, sql, count } from 'drizzle-orm';
 import { getBlogPosts } from '@/data/blog';
 import type { Locale } from '@/i18n/routing';
@@ -10,6 +10,7 @@ export interface AdminStats {
   totalPosts: number;
   publishedPosts: number;
   pendingPosts: number;
+  pendingCommunityPosts: number;
   totalComments: number;
   pendingComments: number;
   totalUsers: number;
@@ -35,7 +36,7 @@ export interface AdminPost {
 }
 
 export async function getAdminStats(): Promise<AdminStats> {
-  const [postCounts, commentCounts, userCount, reportCounts, feedbackCounts, passCounts, inviteCount] = await Promise.all([
+  const [postCounts, communityCounts, commentCounts, userCount, reportCounts, feedbackCounts, passCounts, inviteCount] = await Promise.all([
     db
       .select({
         total: count(),
@@ -43,6 +44,11 @@ export async function getAdminStats(): Promise<AdminStats> {
         pending: sql<number>`count(*) filter (where ${posts.status} = 'pending')`,
       })
       .from(posts),
+    db
+      .select({
+        pending: sql<number>`count(*) filter (where ${productCommunityPosts.status} = 'pending')`,
+      })
+      .from(productCommunityPosts),
     db
       .select({
         total: count(),
@@ -86,6 +92,7 @@ export async function getAdminStats(): Promise<AdminStats> {
     totalPosts: postCounts[0]?.total ?? 0,
     publishedPosts: postCounts[0]?.published ?? 0,
     pendingPosts: postCounts[0]?.pending ?? 0,
+    pendingCommunityPosts: communityCounts[0]?.pending ?? 0,
     totalComments: commentCounts[0]?.total ?? 0,
     pendingComments: commentCounts[0]?.pending ?? 0,
     totalUsers: userCount[0]?.count ?? 0,
@@ -153,6 +160,7 @@ export async function getAllPosts(): Promise<AdminPost[]> {
 /** 侧边栏徽标用的待办计数。 */
 export interface AdminBadgeCounts {
   pendingPosts: number;
+  pendingCommunityPosts: number;
   pendingComments: number;
   pendingReports: number;
   pendingFeedback: number;
@@ -170,6 +178,7 @@ export interface AdminBadgeCounts {
 export async function getAdminBadgeCounts(): Promise<AdminBadgeCounts> {
   interface BadgeRow {
     pending_posts: number;
+    pending_community_posts: number;
     pending_comments: number;
     pending_reports: number;
     pending_feedback: number;
@@ -179,6 +188,7 @@ export async function getAdminBadgeCounts(): Promise<AdminBadgeCounts> {
     const result = await db.execute(sql<BadgeRow>`
       SELECT
         (SELECT count(*)::int FROM posts WHERE status = 'pending') AS pending_posts,
+        (SELECT count(*)::int FROM product_community_posts WHERE status = 'pending') AS pending_community_posts,
         (SELECT count(*)::int FROM comments WHERE status = 'pending') AS pending_comments,
         (SELECT count(*)::int FROM reports WHERE status = 'pending') AS pending_reports,
         (SELECT count(*)::int FROM feedbacks WHERE status = 'pending') AS pending_feedback,
@@ -193,6 +203,7 @@ export async function getAdminBadgeCounts(): Promise<AdminBadgeCounts> {
     const row = result.rows[0];
     return {
       pendingPosts: Number(row?.pending_posts ?? 0),
+      pendingCommunityPosts: Number(row?.pending_community_posts ?? 0),
       pendingComments: Number(row?.pending_comments ?? 0),
       pendingReports: Number(row?.pending_reports ?? 0),
       pendingFeedback: Number(row?.pending_feedback ?? 0),
@@ -201,7 +212,7 @@ export async function getAdminBadgeCounts(): Promise<AdminBadgeCounts> {
   } catch (err) {
     console.error('admin badge counts query failed:', err);
     return {
-      pendingPosts: 0, pendingComments: 0, pendingReports: 0, pendingFeedback: 0,
+      pendingPosts: 0, pendingCommunityPosts: 0, pendingComments: 0, pendingReports: 0, pendingFeedback: 0,
       pendingPathfinder: 0,
     };
   }
