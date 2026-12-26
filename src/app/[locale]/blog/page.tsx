@@ -14,12 +14,18 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'BlogPage' });
+  const isEn = locale === 'en';
+  const title = isEn
+    ? 'Blog - Product Notes, Engineering & Essays'
+    : '技术博客 - 产品复盘、工程实践与人文随笔';
+  const description = isEn
+    ? 'Original posts and community writing on Meteor Store covering product design, AI and full-stack engineering notes, tutorials, essays, and debates.'
+    : 'Meteor Store 原创与投稿博客，覆盖产品设计复盘、AI 与全栈技术踩坑记录、开发笔记、文学随笔与辩题思考，支持按分区、标签与星图浏览。';
 
   return {
-    title: t('title'),
-    description: t('description'),
-    ...buildOpenGraphMetadata({ title: t('title'), description: t('description'), path: `/${locale}/blog`, locale }),
+    title,
+    description,
+    ...buildOpenGraphMetadata({ title, description, path: `/${locale}/blog`, locale }),
     alternates: {
       types: { 'application/rss+xml': `/${locale}/blog/feed.xml` },
     },

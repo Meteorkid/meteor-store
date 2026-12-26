@@ -4,7 +4,6 @@ import { setRequestLocale } from 'next-intl/server';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import DailyHub from '@/components/daily/DailyHub';
-import { dailyText } from '@/components/daily/text';
 import { buildOpenGraphMetadata } from '@/lib/seo';
 import { getSession } from '@/lib/auth';
 import { dailyDate, isDailyHistoryDate } from '@/lib/daily/types';
@@ -14,11 +13,17 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  const copy = dailyText[locale === 'en' ? 'en' : 'zh'];
+  const isEn = locale === 'en';
+  const title = isEn
+    ? 'Daily Digest - AI News, Papers, English & Opportunities'
+    : '每日一新 - AI 动态、英语阅读、论文与竞赛日报';
+  const description = isEn
+    ? 'A daily digest for developers and students covering AI news, arXiv papers, English practice, events, open source, competitions, and internships with 30-day archive.'
+    : '每日自动更新的开发者与学生日刊，精选 AI 圈动态、arXiv 新论文、原创英语阅读、技术活动、开源项目、编程竞赛与实习岗位，支持自定义栏目与回看 30 天。';
   return {
-    title: copy.title,
-    description: copy.description,
-    ...buildOpenGraphMetadata({ title: copy.title, description: copy.description, path: `/${locale}/daily`, locale }),
+    title,
+    description,
+    ...buildOpenGraphMetadata({ title, description, path: `/${locale}/daily`, locale }),
   };
 }
 

@@ -14,12 +14,18 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'OpenSourcePage' });
+  const isEn = locale === 'en';
+  const title = isEn
+    ? 'Open Source Projects - MIT & Apache-2.0 Tools'
+    : '开源项目 - MIT / Apache-2.0 工具与源码仓库';
+  const description = isEn
+    ? 'Browse Meteor Store open-source tools released under MIT or Apache-2.0 licenses, with direct access to source code, issues, and GitHub pull requests.'
+    : '查看 Meteor Store 以 MIT 或 Apache-2.0 协议开源的 macOS 与 AI 效率工具源码，支持按许可证使用、修改、提交 Issue 与 GitHub Pull Request。';
 
   return {
-    title: t('title'),
-    description: t('description'),
-    ...buildOpenGraphMetadata({ title: t('title'), description: t('description'), path: `/${locale}/open-source`, locale }),
+    title,
+    description,
+    ...buildOpenGraphMetadata({ title, description, path: `/${locale}/open-source`, locale }),
   };
 }
 

@@ -10,12 +10,15 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'PrivacyPage' });
+  const isEn = locale === 'en';
+  const title = isEn
+    ? 'Privacy Policy - Data Collection & Security'
+    : '隐私政策 - 数据收集、存储与账号安全说明';
+  const description = isEn
+    ? 'Learn how Meteor Store collects, uses, stores, and protects your account and usage data, including cookies, retention policies, and your privacy rights.'
+    : '了解 Meteor Store 如何收集、使用与保护账号、设备及使用数据，包含 Cookie 说明、数据保留期限、第三方服务以及删除与导出权利。';
 
-  return {
-    title: t('title'),
-    description: t('description'),
-  };
+  return { title, description };
 }
 
 export default async function PrivacyPage({

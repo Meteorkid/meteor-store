@@ -131,7 +131,7 @@ ${hooksDoc ? `机制逐条拆解（配置位置、事件流、排查顺序）：
 ## 音乐与升学工具
 
 - [钢琴曲谱与音乐专区](${SITE_URL}/${DEFAULT_LOCALE}/music): 已开放 ${musicCount} 首曲谱预览与 PDF/MIDI/MusicXML 下载
-- [硕士申请日历](${SITE_URL}/${DEFAULT_LOCALE}/masters): 港新澳英澳等地区硕士申请轮次自动同步与提醒
+- [硕士申请日历](${SITE_URL}/${DEFAULT_LOCALE}/masters): 港新英澳等地区硕士申请轮次自动同步与提醒
 - [博士申请日历](${SITE_URL}/${DEFAULT_LOCALE}/phd): 博士申请时间线与导师目录
 - [全国学科竞赛规划](${SITE_URL}/${DEFAULT_LOCALE}/competitions): 按月份筛选的 A 类学科竞赛日历
 

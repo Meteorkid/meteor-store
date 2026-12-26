@@ -9,12 +9,15 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'EulaPage' });
+  const isEn = locale === 'en';
+  const title = isEn
+    ? 'End User License Agreement (EULA) - Licensing Terms'
+    : '最终用户许可协议 (EULA) - 软件授权与使用范围';
+  const description = isEn
+    ? 'Read the Meteor Store End User License Agreement detailing software grant scope, device activation limits, updates, restrictions, and open-source notices.'
+    : '查看 Meteor Store 桌面软件与工具的最终用户许可协议，明确个人与设备授权范围、更新权益、禁止行为及开源组件许可证说明。';
 
-  return {
-    title: t('title'),
-    description: t('description'),
-  };
+  return { title, description };
 }
 
 export default async function EulaPage({

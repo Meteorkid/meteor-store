@@ -11,12 +11,15 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'TermsPage' });
+  const isEn = locale === 'en';
+  const title = isEn
+    ? 'Terms of Service - Site Usage Rules & Agreements'
+    : '服务条款 - 站点使用规则与用户责任说明';
+  const description = isEn
+    ? 'Read the Meteor Store Terms of Service covering account usage, downloads, community posts and remixes, content ownership, acceptable use, and liability.'
+    : '阅读 Meteor Store 服务条款，了解站点访问、用户账号、产品下载、社区投稿与二创内容的版权归属、行为规范与责任限制。';
 
-  return {
-    title: t('title'),
-    description: t('description'),
-  };
+  return { title, description };
 }
 
 export default async function TermsPage({

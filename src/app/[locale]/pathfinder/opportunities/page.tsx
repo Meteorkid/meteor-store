@@ -20,10 +20,14 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'PathfinderHub.opportunities' });
+  const isEn = locale === 'en';
   return {
-    title: t('metaTitle'),
-    description: t('metaDescription'),
+    title: isEn
+      ? 'Opportunity Catalog - Open Source, Internships & AI'
+      : '机会库 - 开源项目、竞赛、实习与 AI 动态',
+    description: isEn
+      ? 'Filter traceable open-source projects, competitions, internships, research programs, and AI updates by topic, organization, and deadline with RSS support.'
+      : '按方向、机构与截止时间筛选可追溯的开源项目、学科竞赛、科研与实习机会及 AI 动态，支持收藏与同步到个人学习计划，并提供 RSS 订阅。',
     // 供阅读器自动发现；机器可读的完整契约在 /api/v1/pathfinder/openapi.json
     alternates: {
       types: { 'application/rss+xml': `/${locale}/pathfinder/feed.xml` },

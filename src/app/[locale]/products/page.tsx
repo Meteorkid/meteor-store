@@ -22,11 +22,17 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'ProductsPage' });
+  const isEn = locale === 'en';
+  const title = isEn
+    ? 'Products - AI Desktop Tools, Free Utilities & Lab Projects'
+    : '作品总览 - AI 桌面工具、免费效率软件与实验室项目';
+  const description = isEn
+    ? 'Explore all Meteor Store desktop AI tools, free utilities, and lab projects including XIsland, XNook, SelectWrite, and DuoCast with downloads and community remixes.'
+    : '浏览 Meteor Store 全部原创工具与开源项目，涵盖 AI 编程灵动岛 XIsland、macOS 工具中心 XNook、划词翻译 SelectWrite、DuoCast 等，支持下载与社区二创交流。';
   return {
-    title: t('title'),
-    description: t('description'),
-    ...buildOpenGraphMetadata({ title: t('title'), description: t('description'), path: `/${locale}/products`, locale }),
+    title,
+    description,
+    ...buildOpenGraphMetadata({ title, description, path: `/${locale}/products`, locale }),
   };
 }
 

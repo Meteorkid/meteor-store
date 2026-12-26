@@ -7,7 +7,6 @@ import LearnSubnav from '@/components/learn/LearnSubnav';
 import { normalizeLearnScope } from '@/lib/learn-nav';
 import Footer from '@/components/Footer';
 import MastersHub from '@/components/masters/MastersHub';
-import { phdText } from '@/components/masters/text';
 import { getSession } from '@/lib/auth';
 import { defaultMastersYear } from '@/lib/masters/types';
 import { getPhdRoundsByIds, getPhdWatches, listPhdRounds } from '@/lib/phd/service';
@@ -18,11 +17,17 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  const copy = phdText[locale === 'en' ? 'en' : 'zh'];
+  const isEn = locale === 'en';
+  const title = isEn
+    ? 'PhD Application Calendar - Programmes, Funding & Deadlines'
+    : '博士申请日历 - 研究型项目、奖学金与材料截止';
+  const description = isEn
+    ? 'Track verified CS and AI research PhD programmes, scholarship dates, and document deadlines across Hong Kong, Macao, Singapore, the UK, and Australia.'
+    : '优先核验港新澳英等地区计算机与人工智能研究型博士项目，分开记录申请、奖学金与材料截止时间，协助规划导师联系与选校对比。';
   return {
-    title: copy.title,
-    description: copy.description,
-    ...buildOpenGraphMetadata({ title: copy.title, description: copy.description, path: `/${locale}/phd`, locale }),
+    title,
+    description,
+    ...buildOpenGraphMetadata({ title, description, path: `/${locale}/phd`, locale }),
   };
 }
 

@@ -7,7 +7,6 @@ import LearnSubnav from '@/components/learn/LearnSubnav';
 import { normalizeLearnScope } from '@/lib/learn-nav';
 import Footer from '@/components/Footer';
 import MastersHub from '@/components/masters/MastersHub';
-import { mastersText } from '@/components/masters/text';
 import { getSession } from '@/lib/auth';
 import { localizeMastersRounds } from '@/lib/masters/localize';
 import { defaultMastersYear } from '@/lib/masters/types';
@@ -20,11 +19,17 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  const copy = mastersText[locale === 'en' ? 'en' : 'zh'];
+  const isEn = locale === 'en';
+  const title = isEn
+    ? 'Masters Application Calendar - Programmes & Deadlines'
+    : '硕士申请日历 - 港新英澳高校项目与截止时间';
+  const description = isEn
+    ? 'Track verified masters application rounds and deadlines across Hong Kong, Macao, Singapore, the UK, and Australia. Filter by region, major, and intake.'
+    : '持续核验香港、澳门、新加坡、英国与澳大利亚硕士项目的开放与截止轮次，支持按地区、专业方向与入学季筛选，加入选校对比并开启截止提醒。';
   return {
-    title: copy.title,
-    description: copy.description,
-    ...buildOpenGraphMetadata({ title: copy.title, description: copy.description, path: `/${locale}/masters`, locale }),
+    title,
+    description,
+    ...buildOpenGraphMetadata({ title, description, path: `/${locale}/masters`, locale }),
   };
 }
 

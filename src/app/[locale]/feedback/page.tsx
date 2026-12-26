@@ -12,12 +12,15 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'FeedbackPage' });
+  const isEn = locale === 'en';
+  const title = isEn
+    ? 'Feedback - Bug Reports, Feature Requests & Support'
+    : '反馈建议 - Bug 报告、功能需求与使用疑问';
+  const description = isEn
+    ? 'Submit bug reports, feature requests, documentation corrections, or questions about Meteor Store products and learning tools directly to the team.'
+    : '提交 Meteor Store 产品 Bug 报告、新功能建议或文档勘误，帮助我们持续改进 XIsland、XNook、SelectWrite、雅思学习与站内体验。';
 
-  return {
-    title: t('title'),
-    description: t('description'),
-  };
+  return { title, description };
 }
 
 export default async function FeedbackPage({

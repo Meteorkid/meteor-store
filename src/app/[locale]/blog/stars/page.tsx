@@ -12,11 +12,17 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'StarMap' });
+  const isEn = locale === 'en';
+  const title = isEn
+    ? 'Blog Star Map - Explore Posts by Time & Topic'
+    : '博客星图 - 按时间与主题浏览全部文章';
+  const description = isEn
+    ? 'Explore every Meteor Store blog post as a connected night sky of star trails organized by publication time and thematic section.'
+    : '以星轨与星座视角浏览 Meteor Store 博客全部文章，按发布时间与主题分区定位产品动态、技术分享与人文随笔之间的关联。';
   return {
-    title: t('title'),
-    description: t('description'),
-    ...buildOpenGraphMetadata({ title: t('title'), description: t('description'), path: `/${locale}/blog/stars`, locale }),
+    title,
+    description,
+    ...buildOpenGraphMetadata({ title, description, path: `/${locale}/blog/stars`, locale }),
   };
 }
 

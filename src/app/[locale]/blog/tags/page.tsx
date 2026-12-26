@@ -13,11 +13,17 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'BlogTagsPage' });
+  const isEn = locale === 'en';
+  const title = isEn
+    ? 'Blog Tag Directory - Browse Topics by Popularity'
+    : '博客标签目录 - 按热度浏览全部文章主题';
+  const description = isEn
+    ? 'Browse every Meteor Store blog tag sorted by popularity to find posts on AI tools, macOS apps, English learning, product design, and engineering.'
+    : '按文章热度汇总 Meteor Store 博客全部标签，快速查找 AI 工具、macOS 开发、英语学习、产品设计与技术实践相关文章。';
   return {
-    title: t('metaTitle'),
-    description: t('metaDescription'),
-    ...buildOpenGraphMetadata({ title: t('metaTitle'), description: t('metaDescription'), path: `/${locale}/blog/tags`, locale }),
+    title,
+    description,
+    ...buildOpenGraphMetadata({ title, description, path: `/${locale}/blog/tags`, locale }),
   };
 }
 

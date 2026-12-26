@@ -9,12 +9,15 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'RefundPage' });
+  const isEn = locale === 'en';
+  const title = isEn
+    ? 'Refund Policy - Eligibility & Request Process'
+    : '退款政策 - 订单退款条件与申请处理流程';
+  const description = isEn
+    ? 'Review refund eligibility, request timelines, required details, and processing procedures for Meteor Store paid products and license orders.'
+    : '查看 Meteor Store 付费产品与授权订单的退款适用条件、申请时限、提交材料及处理周期，确保购买权益与售后流程透明清晰。';
 
-  return {
-    title: t('title'),
-    description: t('description'),
-  };
+  return { title, description };
 }
 
 export default async function RefundPage({

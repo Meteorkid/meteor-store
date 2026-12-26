@@ -7,7 +7,15 @@ export const dynamic = 'force-dynamic';
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'PathfinderHub.directory' });
-  return { title: t('index.topic'), description: t('indexDescription.topic') };
+  const isEn = locale === 'en';
+  return {
+    title: isEn
+      ? 'Topics · Meteor Pathfinder Opportunity Directory'
+      : '主题索引 · Meteor Pathfinder 机会分类浏览',
+    description: isEn
+      ? t('indexDescription.topic')
+      : `${t('indexDescription.topic')}覆盖 AI、前后端、科研、开源与学科竞赛方向。`,
+  };
 }
 
 export default async function PathfinderTopicsPage({ params }: { params: Promise<{ locale: string }> }) {

@@ -26,21 +26,27 @@ export async function generateMetadata({ params }: SectionPageProps): Promise<Me
   const { locale, section: slug } = await params;
   const section = getSectionBySlug(slug);
   const t = await getTranslations({ locale, namespace: 'BlogSectionPage' });
-  return section
-    ? {
-        title: `${section.label[locale as Locale]} - ${t('blogSuffix')}`,
-        description: section.description[locale as Locale],
-        ...buildOpenGraphMetadata({
-          title: `${section.label[locale as Locale]} - ${t('blogSuffix')}`,
-          description: section.description[locale as Locale],
-          path: `/${locale}/blog/section/${section.slug}`,
-          locale,
-        }),
-        alternates: {
-          types: { 'application/rss+xml': `/${locale}/blog/section/${section.slug}/feed.xml` },
-        },
-      }
-    : { title: t('notFound') };
+  if (!section) return { title: t('notFound') };
+  const isEn = locale === 'en';
+  const label = section.label[locale as Locale];
+  const rawDesc = section.description[locale as Locale];
+  const title = isEn ? `${label} - Blog` : `${label} - 博客`;
+  const description = isEn
+    ? `${rawDesc}. Browse articles, notes, and reader contributions in this Meteor Store blog section.`
+    : `${rawDesc}。浏览 Meteor Store 博客「${label}」分区的全部原创与读者投稿文章，支持按标签筛选与 RSS 订阅。`;
+  return {
+    title,
+    description,
+    ...buildOpenGraphMetadata({
+      title,
+      description,
+      path: `/${locale}/blog/section/${section.slug}`,
+      locale,
+    }),
+    alternates: {
+      types: { 'application/rss+xml': `/${locale}/blog/section/${section.slug}/feed.xml` },
+    },
+  };
 }
 
 export default async function BlogSectionPage({ params, searchParams }: SectionPageProps) {

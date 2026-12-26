@@ -14,8 +14,15 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'PathfinderHub.weekly' });
-  return { title: t('metaTitle'), description: t('metaDescription') };
+  const isEn = locale === 'en';
+  return {
+    title: isEn
+      ? 'This Week · Meteor Pathfinder Opportunity Digest'
+      : '本周机会精选 · Meteor Pathfinder 学习路径',
+    description: isEn
+      ? 'See new open-source projects, competitions, internships, and AI updates added this week on Meteor Pathfinder, plus opportunities closing soon.'
+      : '查看 Meteor Pathfinder 本周新收录的开源项目、竞赛、实习与 AI 动态，以及本周即将截止的重要机会，帮助你及时安排投递与学习计划。',
+  };
 }
 
 /**

@@ -20,12 +20,18 @@ interface DocsPageProps {
 
 export async function generateMetadata({ params }: DocsPageProps): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'DocsPage' });
+  const isEn = locale === 'en';
+  const title = isEn
+    ? 'Help Center - Downloads, Licensing & Product Docs'
+    : '帮助中心 - 产品下载、安装授权与使用文档';
+  const description = isEn
+    ? 'Official guides, installation instructions, licensing FAQs, and troubleshooting docs for Meteor Store products, with search and direct feedback links.'
+    : '汇总 Meteor Store 全部产品的下载安装指南、常见问题解答、授权与账号管理说明，并支持关键词检索与快速提交反馈。';
 
   return {
-    title: t('title'),
-    description: t('description'),
-    ...buildOpenGraphMetadata({ title: t('title'), description: t('description'), path: `/${locale}/docs`, locale }),
+    title,
+    description,
+    ...buildOpenGraphMetadata({ title, description, path: `/${locale}/docs`, locale }),
   };
 }
 

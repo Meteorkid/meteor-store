@@ -10,12 +10,15 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'ContactPage' });
+  const isEn = locale === 'en';
+  const title = isEn
+    ? 'Contact Us - Support, Inquiries & Collaboration'
+    : '联系我们 - 支持咨询、合作与问题反馈渠道';
+  const description = isEn
+    ? 'Reach the Meteor Store team for product support, download or licensing questions, account assistance, bug reports, and collaboration inquiries.'
+    : '获取 Meteor Store 官方支持邮箱、问题反馈与合作沟通方式，遇到产品下载、安装授权、账号安全或内容审核疑问时可随时联系。';
 
-  return {
-    title: t('title'),
-    description: t('description'),
-  };
+  return { title, description };
 }
 
 export default async function ContactPage({

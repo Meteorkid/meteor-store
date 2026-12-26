@@ -62,7 +62,7 @@ export async function generateMetadata({ params }: UserPostPageProps): Promise<M
   languages['x-default'] = original
     ? `${SITE_URL}/${original.locale}/blog/p/${original.id}`
     : canonical;
-  const metaTitle = `${post.title} | ${t('blogSuffix')}`;
+  const metaTitle = locale === 'en' ? `${post.title} · Blog` : `${post.title} · 博客`;
   return {
     title: metaTitle,
     description: post.excerpt,
