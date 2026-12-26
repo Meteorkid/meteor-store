@@ -54,11 +54,17 @@ test('图片灯箱支持Space、焦点环绕、背景隔离和搜索交接', asy
   await page.keyboard.press('Space');
   const dialog = page.getByRole('dialog');
   const close = dialog.getByRole('button', { name: 'Close', exact: true });
+  const previous = dialog.getByRole('button', { name: 'Previous image' });
+  const next = dialog.getByRole('button', { name: 'Next image' });
   await expect(close).toBeFocused();
-  await page.keyboard.press('Tab');
-  await expect(close).toBeFocused();
-  await page.keyboard.press('Shift+Tab');
-  await expect(close).toBeFocused();
+  for (const target of [previous, next, close]) {
+    await page.keyboard.press('Tab');
+    await expect(target).toBeFocused();
+  }
+  for (const target of [next, previous, close]) {
+    await page.keyboard.press('Shift+Tab');
+    await expect(target).toBeFocused();
+  }
   await trigger.evaluate(element => element.focus());
   await expect(trigger).not.toBeFocused();
   await page.keyboard.press('Escape');
@@ -77,17 +83,15 @@ test('图片灯箱支持Space、焦点环绕、背景隔离和搜索交接', asy
   await expect.poll(() => page.evaluate(() => document.body.style.overflow)).toBe('clip');
 });
 
-test('减少动画时视频灯箱保留控制条并等待用户播放', async ({ page }) => {
+test('减少动画时内联演示保留控制条并等待用户播放', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await openProduct(page);
-  const trigger = page.getByRole('button', { name: 'Zoom in: XNook Live Demo', exact: true });
-  await trigger.click();
-  const video = page.getByRole('dialog').locator('video');
+  const video = page.locator('#demo video');
   await expect(video).toBeVisible();
   expect(await video.evaluate((element: HTMLVideoElement) => ({ autoplay: element.autoplay, paused: element.paused, controls: element.controls })))
     .toEqual({ autoplay: false, paused: true, controls: true });
-  await page.keyboard.press('Escape');
-  await expect(trigger).toBeFocused();
+  await expect(page.locator('[data-product-cover] video')).toHaveCount(0);
+  await expect(page.locator('#demo dialog')).toHaveCount(0);
 });
 
 for (const locale of ['en', 'zh']) {

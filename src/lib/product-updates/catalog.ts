@@ -172,6 +172,12 @@ export async function readCurrentCatalog(options: CatalogOptions = {}): Promise<
   return { catalog, current, revision, catalogError };
 }
 
+/** 目录页只读一次发布清单，不把默认安装包版本误当成当前已发布版本。 */
+export async function getProductsWithCurrentDownloads(): Promise<Product[]> {
+  const { catalog } = await readCurrentCatalog();
+  return products.map(product => product.downloads?.length ? withDownloads(product, catalog) : product);
+}
+
 export async function getProductWithCurrentDownloads(id: string): Promise<Product | undefined> {
   const product = products.find((item) => item.id === id);
   if (!product) return undefined;

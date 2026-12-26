@@ -31,8 +31,8 @@ describe('产品社区命名空间与工具', () => {
     expect(stripCommunityTargetPrefix('blog-slug')).toBeNull();
   });
 
-  it('站内全部 15 款产品均能正确派生 GitHub Fork / PR / Issues 链接', () => {
-    expect(products.length).toBe(15);
+  it('站内全部 19 款产品均能正确派生 GitHub Fork / PR / Issues 链接', () => {
+    expect(products).toHaveLength(19);
     for (const product of products) {
       const links = getProductGithubLinks(product.github);
       expect(links, `${product.id} 缺少有效 github 仓库链接`).not.toBeNull();

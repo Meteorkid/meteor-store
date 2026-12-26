@@ -23,6 +23,7 @@ const APPLICATION_CATEGORY: Record<LocalizedProduct['category'], string> = {
   developer: 'DeveloperApplication',
   design: 'DesignApplication',
   utility: 'UtilitiesApplication',
+  game: 'GameApplication',
 };
 
 /**

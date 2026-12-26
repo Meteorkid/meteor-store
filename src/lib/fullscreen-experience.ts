@@ -9,6 +9,9 @@ export function isFullscreenExperiencePath(pathname: string): boolean {
   // `/tv` 是桌面版，`/tv-lite` 是旧内核电视专用版，两者都算全屏体验。
   if (segments[0] === 'tv' || segments[0] === 'tv-lite') return segments.length === 1;
 
+  if (segments[0] === 'play') {
+    return segments.length === 2 && (segments[1] === 'lantern-vale' || segments[1] === 'meteor-kart-gp');
+  }
   if (segments[0] !== 'apps') return false;
 
   const isExMemory = segments.length === 2 && segments[1] === 'ex-memory';

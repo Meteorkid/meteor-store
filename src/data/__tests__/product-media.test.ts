@@ -43,10 +43,7 @@ describe('产品页媒体', () => {
     expect(withMedia.length).toBe(products.length);
     for (const product of withMedia) {
       expect(existsSync(publicPath(product.media!.cover)), `${product.id} 缺封面`).toBe(true);
-      // claude-phone-control 的宣传物料只有一段扫码画面，截帧和海报会重复，
-      // 所以只放宣传片。除此之外都要求有实景图。
-      const hasVisual = Boolean(product.media!.demo) || product.media!.screenshots.length > 0;
-      expect(hasVisual, `${product.id} 既没有宣传片也没有截图`).toBe(true);
+      expect(product.media!.screenshots.length, product.id).toBeGreaterThanOrEqual(2);
     }
   });
 

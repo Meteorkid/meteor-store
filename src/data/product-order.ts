@@ -1,3 +1,4 @@
+import { openProjectIds } from '@/data/product-tracks';
 export const productDisplayOrderIds = [
   'ex-memory',
   'xisland',
@@ -14,6 +15,7 @@ export const productDisplayOrderIds = [
   'duocast',
   'maclike',
   'selection-translator',
+  ...openProjectIds,
 ] as const;
 
 export function selectProductsInDisplayOrder<T extends { id: string }>(

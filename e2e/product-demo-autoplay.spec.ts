@@ -9,7 +9,7 @@ test.describe('原型操作动画封面', () => {
     test.setTimeout(60000);
     const oldMedia: string[] = [];
     page.on('request', (request) => {
-      if (/\/products\/[^/]+\/(demo\.mp4|demo\.gif)/.test(decodeURIComponent(request.url()))) oldMedia.push(request.url());
+      if (/\/products\/[^/]+\/(demo(?:-v\d+)?\.(?:mp4|webm|gif))/.test(decodeURIComponent(request.url()))) oldMedia.push(request.url());
     });
     await page.goto('/zh/products');
     await expect(page.locator('[data-product-cover]')).toHaveCount(ids.length);
@@ -18,6 +18,7 @@ test.describe('原型操作动画封面', () => {
       const cover = page.locator(`[data-product-cover="${id}"]`);
       await cover.scrollIntoViewIfNeeded();
       const video = cover.locator('[data-motion-video]');
+      await expect(video).toHaveCount(1);
       await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0.1);
       await expect(video).toHaveAttribute('data-ready', 'true');
       const state = await video.evaluate((v: HTMLVideoElement) => ({ width: v.videoWidth, height: v.videoHeight, muted: v.muted, loop: v.loop }));
@@ -40,7 +41,7 @@ test.describe('原型操作动画封面', () => {
   test('减少动态效果不加载短片，英文卡片仍正确跳转', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     const movies: string[] = [];
-    page.on('request', (r) => { if (r.url().includes('cover-motion.mp4')) movies.push(r.url()); });
+    page.on('request', (r) => { if (r.url().includes('showcase.mp4')) movies.push(r.url()); });
     await page.goto('/en/products');
     const cover = page.locator('[data-product-cover="xisland"]');
     await cover.scrollIntoViewIfNeeded();
@@ -53,7 +54,7 @@ test.describe('原型操作动画封面', () => {
   });
 
   test('新短片加载失败仍可看到静态回退', async ({ page }) => {
-    await page.route((url) => url.pathname === '/products/xisland/cover-motion.mp4', (route) => route.abort());
+    await page.route((url) => url.pathname === '/products/xisland/showcase.mp4', (route) => route.abort());
     await page.goto('/zh/products');
     const cover = page.locator('[data-product-cover="xisland"]');
     await cover.scrollIntoViewIfNeeded();
@@ -72,11 +73,27 @@ test.describe('原型操作动画封面', () => {
       const cover = page.locator(`[data-product-cover="${id}"]`);
       await expect(cover).toHaveAttribute('aria-label', /原型操作动画/);
       const src = await cover.locator('[data-cover-frame="poster"]').getAttribute('src');
-      expect(src).toContain(`/products/${id}/cover-motion.webp`);
+      expect(src).toContain(`/products/${id}/showcase.webp`);
       const response = await context.request.get(`${baseURL}${src}`);
       expect(response.ok()).toBe(true);
       expect(response.headers()['content-type']).toMatch(/^image\//);
     }
     await context.close();
   });
+});
+
+test('用户暂停后，滚出再回到产品首屏仍保持暂停与进度', async ({ page }) => {
+  await page.goto('/zh/products/xisland');
+  const video = page.locator('[data-product-cover="xisland"] video');
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(.2);
+  await page.getByRole('button', { name: '暂停动效' }).click();
+  const time = await video.evaluate((v: HTMLVideoElement) => v.currentTime);
+  await page.locator('#how-to').scrollIntoViewIfNeeded();
+  await expect(video).toHaveCount(0);
+  await page.locator('h1').first().scrollIntoViewIfNeeded();
+  await expect(video).toHaveAttribute('data-ready', 'true');
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.paused && !v.autoplay)).toBe(true);
+  expect(await video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeCloseTo(time, 1);
+  await page.getByRole('button', { name: '播放动效' }).click();
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(time + .1);
 });

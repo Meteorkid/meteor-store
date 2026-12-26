@@ -300,7 +300,7 @@ describe('公开功能页搜索与本地化', () => {
     expect(find('雅思')[0]).toBe('/study/ielts');
     expect(find('IELTS')[0]).toBe('/study/ielts');
     expect(find('打字')[0]).toBe('/apps/tollow/trial');
-    const expected = [...appIds.map(getAppTrialHref), '/apps/ex-memory'];
+    const expected = [...appIds.map(getAppTrialHref), '/apps/ex-memory', '/play/lantern-vale', '/play/meteor-kart-gp'];
     expect(find('在线体验').slice(0, expected.length).sort()).toEqual(expected.sort());
     expect(find('在线体验')).not.toContain('/playground');
   });

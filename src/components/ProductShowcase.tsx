@@ -1,10 +1,10 @@
-'use client';
-
-import { useTranslations, useLocale } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import AdvancedProductCard from './AdvancedProductCard';
 import type { ProductPrice } from '@/lib/pricing/display';
-import { localizeProducts } from '@/data/products';
+import { localizeProduct, type Product } from '@/data/products';
+import { productCardInfo } from '@/data/product-card';
+import { latestSnapshotRelease } from '@/data/product-changelog';
 import { labProductIds } from '@/data/product-tracks';
 import type { Locale } from '@/i18n/routing';
 
@@ -18,26 +18,25 @@ import type { Locale } from '@/i18n/routing';
 const CORE_PRODUCT_IDS = ['xnook', 'xisland', 'selection-translator', 'duocast'] as const;
 const FUN_PRODUCT_IDS = ['skeleton-anatomy', 'chakra-visualizer', 'webgl-fluid-sim'] as const;
 
-export default function ProductShowcase({
-  prices,
-  releaseDates = {},
-}: {
+export default async function ProductShowcase({ prices, products, locale }: {
   prices: Record<string, ProductPrice>;
-  /** 产品 id -> 最新版本发布日期，服务端从 release 快照算好传入 */
-  releaseDates?: Record<string, string>;
+  products: Product[];
+  locale: Locale;
 }) {
-  const t = useTranslations('ProductShowcase');
-  const locale = useLocale() as Locale;
-
-  const all = localizeProducts(locale);
-  const byId = new Map(all.map((product) => [product.id, product]));
+  const t = await getTranslations({ locale, namespace: 'ProductShowcase' });
+  const byId = new Map(products.map(product => [product.id, product]));
   const pick = (ids: readonly string[]) =>
     ids.flatMap((id) => {
       const product = byId.get(id);
-      return product ? [product] : [];
+      if (!product) return [];
+      const latest = latestSnapshotRelease(id);
+      const releaseDate = latest && product.downloads?.some(file => file.version === latest.tag.replace(/^v/, ''))
+        ? latest.published : undefined;
+      return [{ ...productCardInfo(localizeProduct(product, locale)), releaseDate }];
     });
-  const core = pick(CORE_PRODUCT_IDS);
-  const fun = pick(FUN_PRODUCT_IDS);
+  const cards = (ids: readonly string[]) => pick(ids).map(product => (
+    <AdvancedProductCard key={product.id} product={product} price={prices[product.id]} releaseDate={product.releaseDate} />
+  ));
 
   return (
     <section id="products" className="py-20">
@@ -51,28 +50,14 @@ export default function ProductShowcase({
         {/* 核心产品 */}
         <h3 className="t-title-4 mb-5 text-white/70">{t('groupCore')}</h3>
         <div className="mb-14 grid grid-cols-1 gap-6 md:grid-cols-2">
-          {core.map((product) => (
-            <AdvancedProductCard
-              key={product.id}
-              product={product}
-              price={prices[product.id]}
-              releaseDate={releaseDates[product.id]}
-            />
-          ))}
+          {cards(CORE_PRODUCT_IDS)}
         </div>
 
         {/* 好玩的：浏览器打开就能玩 */}
         <h3 className="t-title-4 mb-2 text-white/70">{t('groupFree')}</h3>
         <p className="t-footnote mb-5 text-white/50">{t('groupFreeNote')}</p>
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {fun.map((product) => (
-            <AdvancedProductCard
-              key={product.id}
-              product={product}
-              price={prices[product.id]}
-              releaseDate={releaseDates[product.id]}
-            />
-          ))}
+          {cards(FUN_PRODUCT_IDS)}
         </div>
 
         <div className="mt-14 flex flex-col items-center justify-center gap-3 sm:flex-row">

@@ -14,13 +14,11 @@ import TerminalSection from '@/components/TerminalSection';
 import StorefrontPricing from '@/components/StorefrontPricing';
 import CTASection from '@/components/CTASection';
 import BackToTop from '@/components/BackToTop';
-import { labProductIds } from '@/data/product-tracks';
-import { products } from '@/data/products';
+import { getProductsWithCurrentDownloads } from '@/lib/product-updates/catalog';
 import { storefrontPrices } from '@/lib/pricing/store';
 import { lifetimeOwnership } from '@/lib/pricing/ownership';
 import { productPrice } from '@/lib/pricing/display';
-import { latestSnapshotRelease } from '@/data/product-changelog';
-import { webAppCount } from '@/data/app-manifest';
+import { getBrowserExperience } from '@/data/app-manifest';
 import { localizeHelpArticles } from '@/data/help-articles';
 import { SHOW_PRICING } from '@/lib/constants';
 import styles from './HomePage.module.css';
@@ -48,7 +46,10 @@ export default async function Home({
   const { locale } = await params;
   setRequestLocale(locale);
   const language = locale === 'en' ? 'en' : 'zh';
-  const prices = SHOW_PRICING ? await storefrontPrices() : null;
+  const [products, prices] = await Promise.all([
+    getProductsWithCurrentDownloads(),
+    SHOW_PRICING ? storefrontPrices() : null,
+  ]);
   const owned = prices && language === 'en' ? await lifetimeOwnership() : undefined;
   const labels = Object.fromEntries(products.map(product => [product.id, productPrice(product, prices, language)]));
   const orbitProducts = products.map((product) => {
@@ -63,12 +64,6 @@ export default async function Home({
       platforms: product.platforms,
     };
   });
-  const releaseDates = Object.fromEntries(
-    products.flatMap((product) => {
-      const latest = latestSnapshotRelease(product.id);
-      return latest ? [[product.id, latest.published]] : [];
-    }),
-  );
 
   return (
     <div className={`${styles.home} min-h-screen text-foreground`}>
@@ -81,8 +76,8 @@ export default async function Home({
           此前是写死的「1K+ 活跃用户 / 4.9 评分 / < 50ms 延迟」，没有任何数据源 */}
       <HeroSection
         productCount={products.length}
-        webAppCount={webAppCount}
-        freeCount={labProductIds.length}
+        webAppCount={products.filter(getBrowserExperience).length}
+        freeCount={products.filter(p => labels[p.id].kind === 'free').length}
         helpCount={localizeHelpArticles(language).length}
         orbitProducts={orbitProducts}
       />
@@ -94,7 +89,7 @@ export default async function Home({
       <FourRegions locale={language} />
 
       {/* Products Section */}
-      <ProductShowcase prices={labels} releaseDates={releaseDates} />
+      <ProductShowcase prices={labels} products={products} locale={language} />
 
       {/* Product Demo */}
       <ProductDemo />

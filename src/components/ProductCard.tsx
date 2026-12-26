@@ -1,9 +1,8 @@
-import { LocalizedProduct } from '@/data/products';
+import type { LocalizedProduct } from '@/data/products';
+import { productCardInfo } from '@/data/product-card';
 import { MANSION_NAMES } from '@/data/celestial';
 import { SHOW_PRICING } from '@/lib/constants';
 import ProductVisual from '@/components/ProductVisual';
-import { DARK_COVER_PRODUCT_IDS } from '@/data/product-cover-sources';
-import { latestSnapshotRelease } from '@/data/product-changelog';
 import ProductPriceLabel from './ProductPriceLabel';
 import type { ProductPrice } from '@/lib/pricing/display';
 import ProductLogo from '@/components/ProductLogo';
@@ -47,17 +46,18 @@ export default async function ProductCard({
   price,
 }: ProductCardProps) {
   const t = await getTranslations('ProductsPage');
+  const summary = productCardInfo(product);
 
   return (
     <TransitionLink
       href={`/${locale}/products/${product.id}`}
       data-product-card={product.id}
-      className="glass-card group relative block h-full rounded-[1.75rem] p-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_70px_rgb(var(--site-glass-shadow)/0.22)]"
+      className="glass-card group relative block h-full rounded-[1.75rem] p-3 motion-safe:transition-all duration-300 motion-safe:hover:-translate-y-1 hover:shadow-[0_24px_70px_rgb(var(--site-glass-shadow)/0.22)]"
     >
       {/* Background gradient */}
       <div className={`absolute inset-0 bg-gradient-to-br ${product.gradient} opacity-0 group-hover:opacity-10 transition-opacity duration-300`} />
 
-      <ProductVisual product={product} showDemo priority={priority} caption={DARK_COVER_PRODUCT_IDS.has(product.id)} transitionName={`product-visual-${product.id}`} />
+      <ProductVisual product={summary} showDemo priority={priority} transitionName={`product-visual-${product.id}`} />
 
       {(mansion || mansionLabel) && mansionRgb && (
         <span
@@ -95,18 +95,9 @@ export default async function ProductCard({
               {platform}
             </span>
           ))}
-          {product.downloads?.find((d) => d.version)?.version && (
-            <span className="rounded-full bg-white/[0.06] px-2.5 py-1 text-[11px] text-gray-400">
-              v{product.downloads.find((d) => d.version)?.version}
-            </span>
-          )}
-          {latestSnapshotRelease(product.id) && (
-            <span className="rounded-full bg-white/[0.06] px-2.5 py-1 text-[11px] text-gray-400">
-              {locale === 'en'
-                ? `Updated ${latestSnapshotRelease(product.id)?.published}`
-                : `${latestSnapshotRelease(product.id)?.published} 更新`}
-            </span>
-          )}
+          {summary.versions.map(version => (
+            <span key={version} className="rounded-full bg-white/[0.06] px-2.5 py-1 text-[11px] text-gray-300">{version}</span>
+          ))}
         </div>
 
         {/* Price / Coming soon */}
@@ -125,7 +116,7 @@ export default async function ProductCard({
         <div className="mt-4 flex items-center gap-2 text-violet-300 transition-colors group-hover:text-violet-200">
           <span className="text-sm font-medium">{t('viewDetails')}</span>
           <svg
-            className="w-4 h-4 transform group-hover:translate-x-1 transition-transform"
+            className="w-4 h-4 transform motion-safe:group-hover:translate-x-1 motion-safe:transition-transform"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"

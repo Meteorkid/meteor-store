@@ -496,3 +496,24 @@ html[data-theme="nebula"] .header:not(.celestial) .bar::after {
 @media (prefers-reduced-transparency: reduce) {
   .celestial.headerSurface, .celestial .desktopPanel { background: #0a131e; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
+
+/* 英文菜单较宽，窄桌面优先保留分组名和操作区，搜索紧凑为图标。 */
+@media (min-width: 1024px) and (max-width: 1535px) {
+  .bar:lang(en) { max-width: 100%; gap: 8px; padding-inline: 16px; }
+  .celestial:lang(en) .searchButton { width: 40px; padding: 0; }
+  .celestial:lang(en) :is(.searchLabel, .searchKbd) { display: none; }
+  .celestial:lang(en) .celestialNavLatin { --type-height: 13px; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .header:lang(en) .desktopNav { gap: 0; }
+  .header:lang(en) .navLink { padding-inline: 3px; }
+  .header:lang(en) .utilities { gap: 1px; }
+  .celestial:lang(en) .celestialNavLatin { --type-height: 12px; }
+}
+
+@media (min-width: 1024px) and (max-width: 1151px) {
+  .header:lang(en) .bar { gap: 4px; padding-inline: 10px; }
+  .header:lang(en) :is(.brandName, .celestialBrandType) { display: none; }
+  .header:lang(en) .navLink { padding-inline: 2px; }
+  .header:lang(en) .brand { min-width: 44px; min-height: 44px; justify-content: center; }
+}

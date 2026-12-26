@@ -1,3 +1,4 @@
+import { openProjectIds } from '@/data/product-tracks';
 import type { Product } from '@/data/products';
 import type { Locale } from '@/i18n/routing';
 import { freeLicenseClaimLabel } from '@/data/free-license-offer';
@@ -51,7 +52,7 @@ export function productPrice(
 ): ProductPrice {
   const en = locale === 'en';
   if (product.status === 'coming_soon') return { kind: 'upcoming', label: en ? 'Coming soon' : '即将上架' };
-  if (product.pricing.some(plan => plan.price === 0)) return { kind: 'free', label: en ? 'Free' : '免费' };
+  if (openProjectIds.some(id => id === product.id) || product.pricing.some(plan => plan.price === 0)) return { kind: 'free', label: en ? 'Free' : '免费' };
   const unavailable: ProductPrice = { kind: 'unavailable', label: en ? 'Unavailable' : '暂不可用' };
   if (!prices || prices.unavailable.includes(product.id)) return unavailable;
   if (en) {

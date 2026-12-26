@@ -22,7 +22,10 @@ vi.mock('@/components/Header', () => ({ default: () => null }));
 vi.mock('@/lib/auth', () => ({ getSession: async () => null }));
 vi.mock('@/components/Footer', () => ({ default: () => null }));
 vi.mock('@/components/ProductVisual', () => ({ default: () => null }));
-vi.mock('@/data/product-cover-sources', () => ({ DARK_COVER_PRODUCT_IDS: new Set<string>() }));
+// 这些用例只做同步 HTML 断言，异步社区数据和实际跳转由社区、浏览器用例覆盖。
+vi.mock('@/components/product-community/ProductCommunityPreview', () => ({
+  default: ({ productId }: { productId: string }) => <section data-community-product={productId} />,
+}));
 vi.mock('@/components/ProductGallery', () => ({ default: () => null }));
 vi.mock('@/components/InstallCommand', () => ({ default: () => null }));
 vi.mock('@/components/DownloadSection', () => ({ default: () => null }));

@@ -1,0 +1,118 @@
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  overscroll-behavior: none;
+}
+#cv { width: min(100vw, 177.7778dvh); height: auto; border-radius: 0; }
+button, a {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  font: 600 14px/1.2 -apple-system, BlinkMacSystemFont, sans-serif;
+  cursor: pointer;
+  color: white;
+  text-decoration: none;
+  background: #0b1222c7;
+  border: 1px solid #ffffff42;
+  border-radius: 99px;
+  touch-action: none;
+}
+button:focus-visible, a:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+.menu {
+  position: fixed;
+  top: max(8px, env(safe-area-inset-top));
+  left: 66%;
+  transform: translateX(-50%);
+  background: #081126a8;
+  font: bold 16px/1 sans-serif;
+}
+dialog {
+  max-width: min(396px, 86vw);
+  box-sizing: border-box;
+  padding: 24px;
+  background: #101928f5;
+  color: #fff;
+  border: 1px solid #ffffff30;
+  border-radius: 24px;
+  box-shadow: 0 16px 64px #0007;
+  touch-action: pan-y;
+}
+dialog::backdrop { background: #02071399; backdrop-filter: blur(8px); }
+dialog h1 { margin: 0; font-size: 22px; letter-spacing: -.02em; }
+dialog p { line-height: 1.65; font-size: 15px; color: #d7e3f4; }
+dialog button { margin: 4px 8px 4px 0; background: #fff; color: #12172a; }
+.pad, .hint { display: none; }
+@media (any-pointer: coarse) {
+  .pad {
+    position: fixed;
+    inset-inline: max(14px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-right));
+    bottom: max(16px,env(safe-area-inset-bottom));
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .pad button { padding: 4px; min-width: clamp(44px,7vw,60px); aspect-ratio: 1; pointer-events: auto; }
+  .pad button[data-held] { background: #fff; color: #111729; }
+  .arrows, .actions { display: grid; gap: 5px; }
+  .arrows { grid-template-columns: repeat(3,1fr); }
+  .arrows button { border-radius: 16px; font-size: 23px; }
+  .arrows button:first-child { grid-area: 1 / 2; }
+  .arrows button:nth-child(2) { grid-area: 2 / 1; }
+  .arrows button:nth-child(3) { grid-area: 2 / 2; }
+  .arrows button:last-child { grid-area: 2 / 3; }
+  .actions { grid-template-columns: repeat(2,1fr); gap: 8px; }
+  .actions button:first-child:nth-last-child(3) { grid-column: 2; }
+}
+@media (orientation: portrait) {
+  body { background: #0b1222; }
+  #wrap { background: none; }
+  #game, #wrap {
+    top: 32%;
+    bottom: auto;
+    transform: translateY(-50%);
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+  .menu { left: 50%; }
+  .hint { display: block; color: #c2d1e9; text-align: center; font-size: 14px; position: fixed; top: 59%; width: 100%; }
+  .pad { bottom: max(6dvh,env(safe-area-inset-bottom)); }
+}
+
+/* 触屏横向时保留两侧握持区，避免手指压住计时、排名和地图。 */
+@media (any-pointer: coarse) and (orientation: landscape) {
+  body {
+    --side: clamp(108px, 14vw, 152px);
+    --stage: calc(100vw - 2 * var(--side) - env(safe-area-inset-left) - env(safe-area-inset-right));
+    background: #0b1222;
+  }
+  #game {
+    width: min(var(--stage), 160dvh);
+    height: auto;
+    aspect-ratio: 16 / 10;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 10px;
+  }
+  #cv { width: min(var(--stage), 177.77dvh); border-radius: 10px; }
+  .menu { left: calc(var(--side) / 2 + env(safe-area-inset-left)); }
+  .pad { inset-inline: env(safe-area-inset-left) env(safe-area-inset-right); bottom: max(7dvh, env(safe-area-inset-bottom)); }
+  .arrows, .actions { width: var(--side); grid-template-columns: 1fr 1fr; justify-items: center; gap: 5px 0; }
+  .pad button { width: clamp(44px, 5.7vw, 58px); min-width: 44px; font-size: .8125rem; }
+  .arrows button { font-size: 1.375rem; }
+  .arrows button:first-child { grid-area: 1 / 1 / auto / 3; }
+  .arrows button:nth-child(2) { grid-area: 2 / 1; }
+  .arrows button:nth-child(3) { grid-area: 3 / 1 / auto / 3; }
+  .arrows button:last-child { grid-area: 2 / 2; }
+  .actions { grid-template-columns: 1fr; gap: 8px; }
+  .actions button:first-child:nth-last-child(3) { grid-column: 1; }
+  .actions button { width: clamp(70px, 9vw, 94px); height: 48px; aspect-ratio: auto; }
+}

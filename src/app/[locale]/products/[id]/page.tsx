@@ -7,8 +7,10 @@ import { Link } from '@/i18n/navigation';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ProductGallery from '@/components/ProductGallery';
+import styles from '@/components/ProductShowcase.module.css';
+import { productCardInfo } from '@/data/product-card';
+import { getProductGuide } from '@/data/product-guides';
 import ProductVisual from '@/components/ProductVisual';
-import { DARK_COVER_PRODUCT_IDS } from '@/data/product-cover-sources';
 import InstallCommand from '@/components/InstallCommand';
 import DownloadSection from '@/components/DownloadSection';
 import ProductDemoEmbed from '@/components/ProductDemoEmbed';
@@ -20,9 +22,9 @@ import { CREEM_PRODUCTS } from '@/lib/creem';
 import { canDeliverCreem } from '@/lib/pricing/availability';
 import { lifetimeOwnership } from '@/lib/pricing/ownership';
 import { productPrice, usdOfferView } from '@/lib/pricing/display';
-import PermissionNote from '@/components/PermissionNote';
 import ProductCommunityPreview from '@/components/product-community/ProductCommunityPreview';
-import { getAppTrialHref, getBrowserExperience } from '@/data/app-manifest';
+import PermissionNote from '@/components/PermissionNote';
+import { getBrowserExperience } from '@/data/app-manifest';
 import { products, localizeProduct } from '@/data/products';
 import {
   countIntegrationsByStatus,
@@ -84,7 +86,7 @@ export async function generateMetadata({ params }: ProductPageProps) {
       image: product.media?.cover,
       imageAlt: product.name,
       imageWidth: 1280,
-      imageHeight: 720,
+      imageHeight: 800,
     }),
   };
 }
@@ -111,9 +113,24 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
   const showPricing = SHOW_PRICING && (!needsQuote || label.kind !== 'unavailable');
   const product = priceProduct(localizeProduct(raw, locale as Locale), prices?.cny ?? {});
   const isAnnual = annual === 'true';
-  const trialHref = getAppTrialHref(product.id);
-  const experienceLabel = t(getBrowserExperience(product)?.requiresLogin && !(await getSession()) ? 'loginToExperience' : 'onlineExperience');
+  const guide = getProductGuide(id, locale as Locale);
+  const experience = getBrowserExperience(product);
+  const experienceLabel = product.category === 'game'
+    ? t('playGame')
+    : t(experience?.requiresLogin && !(await getSession()) ? 'loginToExperience' : 'onlineExperience');
   const primaryDownload = product.downloads?.find((download) => download.icon !== 'github');
+  const launchLink = experience && (
+    <Link href={experience.href} prefetch={false} target="_blank" rel="noopener noreferrer" className={styles.primary}>
+      {experienceLabel} <span aria-hidden="true">↗</span>
+    </Link>
+  );
+  const downloadLink = primaryDownload && (
+    <a href="#download" className={styles.primary}>
+      {(product.downloads?.length ?? 0) > 1 ? t('chooseDownload') : primaryDownload.label}
+    </a>
+  );
+  const startTitle = experience ? 'startOnline' : primaryDownload ? 'startDownload' : 'startSource';
+  const startNote = experience ? 'openNote' : primaryDownload ? 'checkBuild' : 'sourceNote';
   const softwareTrial = isSoftwareLicensingEnabled() && isSoftwareProductId(id);
   const freeLicenseOffer = !!prices && hasLimitedFreeLicense(product, isFreeProduct(id, prices.siteFree, prices.freeIds));
   // 领过码就把下载区的引导换成「去账户页查看」，不再劝人重复领取一次。
@@ -169,7 +186,7 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
         dangerouslySetInnerHTML={{ __html: safeJsonLd([productSchema, breadcrumbSchema]) }}
       />
       <Header />
-      <main className="container mx-auto px-4 pb-12 pt-4">
+      <main className="mx-auto max-w-7xl px-4 pb-12 pt-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
           <TransitionLink href={`/${locale}/products`} className="inline-flex min-h-8 items-center gap-1.5 t-footnote text-gray-400 transition-colors hover:text-white">
             <span aria-hidden>←</span> {t('backToProducts')}
@@ -183,19 +200,23 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
           </div>
         </div>
 
-        <section className="mb-12 mt-3 grid items-center gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
-          <div>
+        <section className={styles.hero}>
+          <div className={styles.intro}>
             <div className="flex items-center gap-3 sm:gap-4">
               <ProductLogo src={product.logo} size={52} />
-              <h1 className="min-w-0 break-words text-4xl font-bold tracking-tight text-white md:text-5xl" style={{ viewTransitionName: `product-title-${product.id}` }}>{product.name}</h1>
+              <h1 className="min-w-0 font-bold text-white" style={{ viewTransitionName: `product-title-${product.id}` }}>{product.name}</h1>
             </div>
-            <p className="mt-2 text-base text-violet-200">{product.tagline}</p>
-            <p className="mt-3 max-w-xl text-[15px] leading-7 text-gray-400">{product.description}</p>
+            <p className={styles.tagline}>{product.tagline}</p>
+          </div>
+          <div className={styles.summary}>
+            <p className={styles.description}>{product.description}</p>
             <aside aria-label={student('title')} className="mt-4 max-w-xl rounded-2xl border border-[var(--site-border)] bg-[var(--site-choice)] px-3 pb-3 min-[360px]:px-4">
               <div className="flex flex-wrap items-center justify-between gap-x-2">{studentActions}</div>
               <p className="text-sm leading-6 text-pretty text-white/80">{student('productHint')}</p>
             </aside>
-            <div className="mt-6 flex flex-wrap gap-2.5">
+            <div className={styles.actions}>
+              {launchLink}
+              {downloadLink}
               {/* 开发者主要从 GitHub 找工具，产品页不给入口等于关掉唯一免费的发现渠道。 */}
               {(licenseClaimed || freeLicenseOffer) && (
                 <a
@@ -211,12 +232,6 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
                   <span className="text-white/75">{useUsd ? 'USD · Lifetime' : t('periodLifetime')} ↓</span>
                 </a>
               )}
-              {primaryDownload ? (
-                <a href="#download" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10">
-                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
-                  {primaryDownload.label}
-                </a>
-              ) : null}
               {product.sourcePreview && (
                 <a
                   href={product.sourcePreview.url}
@@ -232,7 +247,7 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
                   href={product.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+                  className={!primaryDownload && !experience ? styles.primary : 'gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10'}
                 >
                   <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.68-.22.68-.48 0-.24-.01-.87-.01-1.71-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02.8-.22 1.65-.33 2.5-.33s1.7.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85 0 1.34-.01 2.42-.01 2.75 0 .27.18.58.69.48A10.01 10.01 0 0 0 22 12c0-5.52-4.48-10-10-10z" /></svg>
                   {t('viewOnGitHub')}
@@ -242,28 +257,6 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
                 <a href={product.demo} target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10">
                   {t('liveDemo')}
                 </a>
-              )}
-              {product.experienceUrl && (
-                <Link
-                  href={product.experienceUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-violet-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-violet-500"
-                >
-                  <span aria-hidden>✦</span>
-                  {experienceLabel}
-                </Link>
-              )}
-              {trialHref && (
-                <Link
-                  href={trialHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-violet-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-violet-500"
-                >
-                  <span aria-hidden>✦</span>
-                  {experienceLabel}
-                </Link>
               )}
             </div>
             {primaryDownload && freeLicenseOffer && !licenseClaimed && (
@@ -277,23 +270,75 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
                 {' '}<a href="#download" className="underline underline-offset-4">{locale === 'en' ? 'See how' : '看解决方法'}</a>
               </p>
             )}
-            {product.id === 'ex-memory' && (
-              <div className="mt-5 text-sm leading-relaxed text-white/70">
-                <p>{t('exMemorySetup')}</p>
-                <p className="mt-3">{t('exMemoryPrivacy')}</p>
-                <div className="mt-3 flex flex-wrap gap-4">
-                  <Link href="/docs/ex-memory-first-import" className="text-violet-300 underline underline-offset-4">{t('exMemoryGuide')}</Link>
-                  <Link href="/privacy#ex-memory" className="text-violet-300 underline underline-offset-4">{t('privacyPolicy')}</Link>
-                </div>
-              </div>
-            )}
-            {product.id === 'duocast' && (
-              <div className="mt-5 flex flex-wrap gap-4 text-sm">
-                <Link href="/docs/duocast-first-play" className="text-violet-300 underline underline-offset-4">{t('duocastGuide')}</Link>
-              </div>
+          </div>
+          <div className={styles.heroVisual}>
+            <ProductVisual product={productCardInfo(product)} priority controls className="shadow-[0_35px_100px_rgb(var(--site-glass-shadow)/0.28)]" transitionName={`product-visual-${product.id}`} />
+          </div>
+        </section>
+
+        <ProductGallery
+          key={product.id}
+          product={{ name: product.name, media: product.media }}
+          chapters={guide.chapters}
+          note={guide.note}
+        />
+        {product.demo && <ProductDemoEmbed product={product} />}
+
+        <section className={styles.guide} id="how-to" aria-labelledby="guide-title">
+          <div className={styles.sectionHeading}>
+            <div>
+              <p className="t-eyebrow">{t('firstSteps')}</p>
+              <h2 className="t-title-2" id="guide-title">{guide.goal}</h2>
+            </div>
+            {product.id === 'omnicrawl' ? (
+              <a href="/products/omnicrawl/garden.html" download="garden.html">
+                {locale === 'en' ? 'Download garden.html' : '下载示例 garden.html'} <span aria-hidden="true">↓</span>
+              </a>
+            ) : guide.article ? (
+              <Link href={`/docs/${guide.article}`}>
+                {t('moreInstructions')}
+                <span aria-hidden="true">→</span>
+              </Link>
+            ) : product.github && !experience && (
+              <a href={`${product.github}#readme`} target="_blank" rel="noopener noreferrer">
+                {t('readSetup')} <span aria-hidden="true">↗</span>
+              </a>
             )}
           </div>
-          <ProductVisual product={product} priority caption={DARK_COVER_PRODUCT_IDS.has(product.id)} className="shadow-[0_35px_100px_rgb(var(--site-glass-shadow)/0.28)]" transitionName={`product-visual-${product.id}`} />
+          <ol>
+            {guide.steps.map(([title, instruction], index) => (
+              <li key={title}>
+                <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                <h3 className="t-title-3">{title}</h3>
+                <p>{instruction}</p>
+              </li>
+            ))}
+          </ol>
+          <details>
+            <summary>{t('trouble')}</summary>
+            <p>{guide.tip}</p>
+          </details>
+          {product.id === 'ex-memory' && (
+            <div className="mt-5 text-sm leading-relaxed text-white/75">
+              <p>{t('exMemorySetup')}</p>
+              <p className="mt-3">{t('exMemoryPrivacy')}</p>
+              <Link href="/privacy#ex-memory" className="inline-flex min-h-11 items-center text-[var(--site-accent)] underline underline-offset-4">
+                {t('privacyPolicy')}
+              </Link>
+            </div>
+          )}
+          {product.id === 'skeleton-anatomy' && (
+            <p className={styles.credit}>
+              {t('modelCredit')}{' '}
+              <a href="https://sketchfab.com/3d-models/ct-derived-human-skeleton-7235c83248574ce986dd9e8b35159afa" target="_blank" rel="noopener noreferrer">{t('assetAttribution')}</a>
+              {' · '}<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+            </p>
+          )}
+          {product.category === 'game' && (
+            <p className={styles.credit}>
+              <a href={`/game-assets/${product.id}/LICENSE.txt`} target="_blank" rel="noopener noreferrer">{t('gameCredit')} · MIT © make.fun</a>
+            </p>
+          )}
         </section>
 
         <InstallCommand product={product} />
@@ -320,9 +365,6 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
             单测钉住其他产品页不会出现这段。 */}
         <PermissionNote productId={product.id} locale={locale as Locale} />
 
-        <ProductGallery product={product} />
-
-        <ProductDemoEmbed product={product} />
 
         {/* 集成路线只在 XIsland 上展示：它是这款产品的核心差异，其他产品没有这个概念。
             措辞严格跟着 README 的验证状态走，不做「已全面支持」的笼统声明 —— 见
@@ -384,33 +426,22 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
           );
         })()}
 
-        <section className="mb-20">
-          <p className="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-violet-300">Highlights</p>
-          <h2 className="mb-7 text-2xl font-bold text-white md:text-3xl">{t('features')}</h2>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {product.features.map((feature, i) => (
-              <div
-                key={feature}
-                className={`group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] p-6 transition-colors hover:border-white/20 hover:bg-white/[0.06] ${
-                  i === 0 ? 'md:col-span-2 lg:col-span-2' : ''
-                }`}
-              >
-                <div className={`absolute inset-0 bg-gradient-to-br ${product.gradient} opacity-0 transition-opacity group-hover:opacity-[0.04]`} />
-                <div className="relative">
-                  <span className="mb-3 inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white/[0.08] text-sm font-semibold text-violet-300">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <p className={`mt-2 leading-relaxed text-gray-300 ${i === 0 ? 'text-lg' : 'text-sm'}`}>
-                    {feature}
-                  </p>
-                </div>
-              </div>
+        <section className="mb-16">
+          <h2 className="t-title-2 mb-6">{t('features')}</h2>
+          <ul className="grid gap-x-10 sm:grid-cols-2">
+            {product.features.map(feature => (
+              <li key={feature} className="flex items-start gap-3 border-t border-[var(--site-border)] py-4 leading-relaxed text-white/80">
+                <svg className="mt-1 size-5 shrink-0 text-[var(--site-accent)]" aria-hidden="true" viewBox="0 0 20 20" fill="none">
+                  <path d="m4 10 4 4 8-9" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                {feature}
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
 
         {SHOW_PRICING && !showPricing && <p id="pricing" role="status">{locale === 'en' ? 'Prices are temporarily unavailable. Please refresh the page.' : '暂时无法获取价格，请刷新页面重试。'}</p>}
-        {showPricing && (
+        {showPricing && product.pricing.length > 0 && (
           <>
           <PassOwnedBadge />
           <section id="pricing" className="mb-16 scroll-mt-20">
@@ -516,21 +547,22 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
           locale={locale as Locale}
         />
 
-        <section className="mb-8 overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-violet-950/40 via-zinc-950 to-purple-950/30 p-8 text-center md:p-14">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-violet-300">Get started</p>
-          <h2 className="mb-4 text-2xl font-bold text-white md:text-3xl">{t('readyTitle')}</h2>
-          <p className="mx-auto mb-8 max-w-lg text-gray-400">
-            {t(product.id === 'ex-memory' ? 'exMemoryStartDesc' : product.experienceUrl ? 'experienceReadyDesc' : 'readyDesc', { name: product.name })}
+        <section className="mb-8 rounded-3xl border border-[var(--site-border)] bg-[var(--site-choice)] px-5 py-10 text-center sm:py-14">
+          <h2 className="t-title-2 mb-4">
+            {t(startTitle, { name: product.name })}
+          </h2>
+          <p className="mx-auto mb-7 max-w-xl leading-7 text-white/75">
+            {t(product.id === 'ex-memory' ? 'exMemoryStartDesc' : startNote)}
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            {product.experienceUrl && (
-              <Link href={product.experienceUrl} target="_blank" rel="noopener noreferrer" className="rounded-full bg-violet-600 px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-violet-500">
-                {experienceLabel}
-              </Link>
-            )}
+          <div className={`${styles.actions} justify-center`}>
+            {launchLink ?? downloadLink ?? (product.github && (
+              <a href={`${product.github}#readme`} target="_blank" rel="noopener noreferrer" className={styles.primary}>
+                {t('readSetup')} <span aria-hidden="true">↗</span>
+              </a>
+            ))}
             <a
               href={`mailto:${CONTACT_EMAIL}`}
-              className="rounded-full bg-white px-7 py-3 text-sm font-semibold text-black transition-colors hover:bg-gray-200"
+              className="min-h-11 break-all rounded-full border border-white/15 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10"
             >
               {t('contactMe')} · {CONTACT_EMAIL}
             </a>

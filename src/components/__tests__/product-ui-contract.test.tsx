@@ -24,6 +24,7 @@ vi.mock('../AuthProvider', () => ({ useAuth: () => ({ user: state.signedIn ? { i
 vi.mock('../DownloadCard', () => ({ default: ({ fileId, gated, label }: { fileId: string; gated: boolean; label: string }) => <span data-file={fileId} data-gated={gated}>{label}</span> }));
 
 import ProductGallery from '../ProductGallery';
+import { getProductGuide } from '@/data/product-guides';
 import BlogListClient from '../BlogListClient';
 import DownloadSection from '../DownloadSection';
 import PermissionNote from '../PermissionNote';
@@ -40,7 +41,7 @@ describe('产品媒体与获取入口', () => {
    * 都要有 button」的写法把一次刻意的设计变更判成了 bug，红了整整一个提交。
    */
   it('画廊：截图用原生按钮放大，宣传片用原生播放器', () => {
-    const html = renderToStaticMarkup(<ProductGallery product={product('xnook')} />);
+    const html = renderToStaticMarkup(<ProductGallery product={product('xnook')} chapters={getProductGuide('xnook', state.locale).chapters} />);
     const figures = html.match(/<figure\b[\s\S]*?<\/figure>/g) ?? [];
     const film = figures.filter((figure) => figure.includes('<video'));
     const shots = figures.filter((figure) => !figure.includes('<video'));

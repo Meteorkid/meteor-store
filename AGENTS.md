@@ -506,6 +506,10 @@ Footer 和内容列；后台页面**只写自己的正文**，不要再各自套
 - 首页 `ProductShowcase`、`/products`、Footer 产品栏都只列主线五款，实验室走 `/lab` 一个入口。
   **别把实验室那七款加回首页**——那正是这次收缩要消除的东西
 
+- 上架时同步核对双语步骤、演示章节、静态海报、动效与真实入口。首页及目录版本须与详情使用同一份动态发布清单，独立发版的平台分开标注。仅展示的源码工具和网页游戏保留空订单档位，勿扩张 Pass 或软件授权范围。
+
+- 后台同步 worker 用 Node 原生加载 `products.ts`。新增运行时导入必须保留 .ts 扩展名，改目录后用 `node --experimental-strip-types --input-type=module -e "await import('./src/lib/product-updates/worker.ts')"` 验证，只导入不执行同步。
+
 ### DuoCast 上架边界
 
 - DuoCast 为独立免费 lab 工具，提供 macOS 14.2+ Apple Silicon 和 Windows 10/11 x64 便携版。macOS 包 ad-hoc 签名、未经 Apple 公证，Windows 包未签名。仓库未声明开源许可证，不标 MIT。

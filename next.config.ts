@@ -168,6 +168,12 @@ const nextConfig: NextConfig = {
     };
 
     const redirects = [
+      // 两个独立 Canvas 游戏不加载商城布局。只允许固定项目跳转到本站静态文件。
+      {
+        source: '/:locale(zh|en)/play/:game(lantern-vale|meteor-kart-gp)',
+        destination: '/game-assets/:game/index.html?lang=:locale',
+        permanent: false,
+      },
       { source: '/playground', destination: '/products', permanent: true },
       { source: '/:locale(zh|en)/playground', destination: '/:locale/products', permanent: true },
       {
