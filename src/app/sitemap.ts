@@ -37,6 +37,10 @@ export function getHelpSitemapEntries(): MetadataRoute.Sitemap {
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date().toISOString();
+  // 复用 ci.yml 的无数据库构建开关。发布构建和运行时必须读取已审核的真实帖子。
+  const offlineCiBuild = process.env.CI === 'true'
+    && process.env.NEXT_PHASE === 'phase-production-build'
+    && process.env.ALLOW_EMPTY_BLOG_FEED_BUILD === '1';
   const [localizedFeeds, pathfinderItems, ieltsPairs, communityEntries] = await Promise.all([
     Promise.all(LOCALES.map(async locale => {
       const [posts, tags] = await Promise.all([getFeedPosts(locale), getFeedTags(locale)]);
@@ -47,7 +51,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // 雅思写作对照：公开的范文页，正文是共享内容，可以进搜索
     listIeltsPairs(),
     // 已审核公开的产品社区帖子（仅查元数据，不拉正文）
-    listPublishedCommunitySitemapEntries(),
+    offlineCiBuild ? [] : listPublishedCommunitySitemapEntries(),
   ]);
 
   const staticPages = [

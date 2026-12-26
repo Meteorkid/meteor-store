@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const blog = vi.hoisted(() => ({
   posts: { zh: [] as { href: string; date: string }[], en: [] as { href: string; date: string }[] },
   tags: { zh: [] as { key: string; href: string }[], en: [] as { key: string; href: string }[] },
@@ -23,10 +23,11 @@ const community = vi.hoisted(() => ({
   entries: [] as { id: string; productId: string; lastModified: string }[],
 }));
 vi.mock('@/lib/product-community', () => ({
-  listPublishedCommunitySitemapEntries: async () => community.entries,
+  listPublishedCommunitySitemapEntries: vi.fn(async () => community.entries),
 }));
 import { helpArticles, isHelpArticleVisible, LEGACY_INVITATION_HELP_SLUG } from '@/data/help-articles';
 import { SITE_URL } from '@/lib/constants';
+import { listPublishedCommunitySitemapEntries } from '@/lib/product-community';
 import sitemap, { getHelpSitemapEntries } from '../sitemap';
 
 beforeEach(() => {
@@ -127,4 +128,33 @@ it('收录全部产品社区入口与已审核公开的社区帖子', async () =
     expect(entries.some(item => item.url === `${SITE_URL}/${locale}/products/xisland/community`)).toBe(true);
     expect(entries.some(item => item.url === `${SITE_URL}/${locale}/products/xisland/community/cpost1`)).toBe(true);
   }
+});
+
+describe('产品社区站点地图的无数据库构建', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.mocked(listPublishedCommunitySitemapEntries).mockReset();
+  });
+
+  it('只有显式的无库 CI 构建可跳过动态帖子，产品社区首页仍收录', async () => {
+    vi.stubEnv('CI', 'true');
+    vi.stubEnv('NEXT_PHASE', 'phase-production-build');
+    vi.stubEnv('ALLOW_EMPTY_BLOG_FEED_BUILD', '1');
+    vi.mocked(listPublishedCommunitySitemapEntries).mockClear();
+    const entries = await sitemap();
+    expect(listPublishedCommunitySitemapEntries).not.toHaveBeenCalled();
+    expect(entries.some(entry => entry.url === `${SITE_URL}/zh/products/lantern-vale/community`)).toBe(true);
+  });
+
+  it.each([
+    ['true', 'phase-production-build', undefined],
+    ['true', 'phase-production-server', '1'],
+    [undefined, 'phase-production-build', '1'],
+  ])('其他场景仍读库，失败向上传递（CI=%s，阶段=%s，允许空内容=%s）', async (ci, phase, allowEmpty) => {
+    vi.stubEnv('CI', ci);
+    vi.stubEnv('NEXT_PHASE', phase);
+    vi.stubEnv('ALLOW_EMPTY_BLOG_FEED_BUILD', allowEmpty);
+    vi.mocked(listPublishedCommunitySitemapEntries).mockRejectedValueOnce(new Error('community unavailable'));
+    await expect(sitemap()).rejects.toThrow('community unavailable');
+  });
 });
