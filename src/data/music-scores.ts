@@ -13,8 +13,8 @@ export type MusicScore = {
   keySignature: { zh: string; en: string };
   timeSignature: string;
   difficulty: { zh: string; en: string };
-  status: 'published' | 'video-only';
-  pages?: number;
+  status: 'published';
+  pages: number;
   videoUrl?: string;
   /** 搜索别名（中文俗称、电影/游戏名、作曲家中文名等），供音乐专区与全站搜索共用 */
   aliases?: string[];
@@ -32,11 +32,66 @@ export const musicCategories: ReadonlyArray<{
 
 /**
  * 音乐专区曲谱的唯一数据源。
- * 所有具备谱面文件的曲目（ep15–ep45，共 31 首）均开放完整谱面、PDF、MusicXML 与 MIDI 下载；
- * ep04 暂未提供谱面源文件，保留视频入口。
+ * 全部 45 期曲目（ep01–ep45）均开放完整谱面、PDF、MusicXML 与 MIDI 下载。
  */
 export const musicScores: MusicScore[] = [
   // —— 古典名曲 ——
+  {
+    slug: 'ep01-moonlight', episode: 'ep01', title: 'Moonlight Sonata, 1st mov. (Op.27 No.2)', titleZh: '月光奏鸣曲第一乐章',
+    composer: 'Ludwig van Beethoven (1801)', category: 'classical', bars: 69, notes: 1018, durationSec: 138.0,
+    keySignature: { zh: '升 C 小调', en: 'C♯ minor' }, timeSignature: '2/2',
+    difficulty: { zh: '中级', en: 'Intermediate' }, status: 'published', pages: 6,
+    aliases: ['贝多芬', '月光', '月光奏鸣曲', 'Op.27', 'Moonlight'],
+  },
+  {
+    slug: 'ep02-gymnopedie', episode: 'ep02', title: 'Gymnopédie No.1', titleZh: '吉姆诺佩迪 No.1',
+    composer: 'Erik Satie (1888)', category: 'classical', bars: 78, notes: 455, durationSec: 117.0,
+    keySignature: { zh: 'D 大调', en: 'D major' }, timeSignature: '3/4',
+    difficulty: { zh: '初级至中级', en: 'Easy–Intermediate' }, status: 'published', pages: 3,
+    aliases: ['萨蒂', '埃里克萨蒂', 'Satie', '裸体歌舞', '吉姆诺佩蒂'],
+  },
+  {
+    slug: 'ep03-clair-de-lune', episode: 'ep03', title: 'Clair de lune', titleZh: '月光（德彪西）',
+    composer: 'Claude Debussy (1905)', category: 'classical', bars: 72, notes: 1255, durationSec: 162.0,
+    keySignature: { zh: '降 D 大调', en: 'D♭ major' }, timeSignature: '9/8',
+    difficulty: { zh: '中高级', en: 'Intermediate–Advanced' }, status: 'published', pages: 5,
+    aliases: ['德彪西', '月光', '贝加马斯克组曲', 'Debussy'],
+  },
+  {
+    slug: 'ep05-canon', episode: 'ep05', title: 'Canon in D', titleZh: '卡农（D 大调）',
+    composer: 'Johann Pachelbel (c. 1680s)', category: 'classical', bars: 44, notes: 413, durationSec: 147.8,
+    keySignature: { zh: 'D 大调', en: 'D major' }, timeSignature: '4/4',
+    difficulty: { zh: '初级至中级', en: 'Easy–Intermediate' }, status: 'published', pages: 2,
+    aliases: ['帕赫贝尔', '卡农', 'D大调卡农', 'Pachelbel'],
+  },
+  {
+    slug: 'ep06-fur-elise', episode: 'ep06', title: 'Für Elise', titleZh: '致爱丽丝',
+    composer: 'Ludwig van Beethoven (WoO 59)', category: 'classical', bars: 62, notes: 304, durationSec: 79.0,
+    keySignature: { zh: 'A 小调', en: 'A minor' }, timeSignature: '3/8',
+    difficulty: { zh: '初级至中级', en: 'Easy–Intermediate' }, status: 'published', pages: 2,
+    aliases: ['贝多芬', '给爱丽丝', 'Fur Elise', 'WoO59'],
+  },
+  {
+    slug: 'ep07-turkish-march', episode: 'ep07', title: 'Rondo alla Turca', titleZh: '土耳其进行曲',
+    composer: 'W. A. Mozart (K.331)', category: 'classical', bars: 65, notes: 379, durationSec: 110.5,
+    keySignature: { zh: 'A 小调', en: 'A minor' }, timeSignature: '2/4',
+    difficulty: { zh: '中级', en: 'Intermediate' }, status: 'published', pages: 2,
+    aliases: ['莫扎特', '土耳其回旋曲', 'Turkish March', 'K.331', 'Mozart'],
+  },
+  {
+    slug: 'ep08-nocturne', episode: 'ep08', title: 'Nocturne Op.9 No.2', titleZh: '夜曲 Op.9 No.2',
+    composer: 'Frédéric Chopin (Op.9 No.2)', category: 'classical', bars: 34, notes: 508, durationSec: 173.4,
+    keySignature: { zh: '降 E 大调', en: 'E♭ major' }, timeSignature: '12/8',
+    difficulty: { zh: '中高级', en: 'Intermediate–Advanced' }, status: 'published', pages: 3,
+    aliases: ['肖邦', '降E大调夜曲', 'Chopin', 'Op.9', '夜曲'],
+  },
+  {
+    slug: 'ep14-flight-of-the-bumblebee', episode: 'ep14', title: 'Flight of the Bumblebee', titleZh: '野蜂飞舞',
+    composer: 'Nikolai Rimsky-Korsakov (1900)', category: 'classical', bars: 56, notes: 992, durationSec: 190.4,
+    keySignature: { zh: 'A 小调', en: 'A minor' }, timeSignature: '4/4',
+    difficulty: { zh: '高级', en: 'Advanced' }, status: 'published', pages: 5,
+    aliases: ['里姆斯基科萨科夫', '野蜂', '大黄蜂', 'Rimsky-Korsakov'],
+  },
   {
     slug: 'ep43-bach-prelude-bwv846', episode: 'ep43', title: 'Prelude in C major, BWV 846', titleZh: 'C 大调前奏曲',
     composer: 'J. S. Bach (1722)', category: 'classical', bars: 70, notes: 820, durationSec: 114.6,
@@ -53,6 +108,21 @@ export const musicScores: MusicScore[] = [
   },
 
   // —— 影视与游戏 ——
+  {
+    slug: 'ep04-merry-christmas-mr-lawrence', episode: 'ep04', title: 'Merry Christmas Mr. Lawrence', titleZh: '圣诞快乐，劳伦斯先生',
+    composer: 'Ryuichi Sakamoto (1983)', category: 'film', bars: 96, notes: 925, durationSec: 250.2,
+    keySignature: { zh: '降 D 大调', en: 'D♭ major' }, timeSignature: '12/8',
+    difficulty: { zh: '高级', en: 'Advanced' }, status: 'published', pages: 5,
+    videoUrl: 'https://www.bilibili.com/video/BV1RkSWzvEEH',
+    aliases: ['坂本龙一', '战场上的快乐圣诞', '教授', 'MCML'],
+  },
+  {
+    slug: 'ep09-summer', episode: 'ep09', title: 'Summer', titleZh: '菊次郎的夏天',
+    composer: 'Joe Hisaishi', category: 'film', bars: 46, notes: 500, durationSec: 156.4,
+    keySignature: { zh: 'F 大调', en: 'F major' }, timeSignature: '4/4',
+    difficulty: { zh: '中级', en: 'Intermediate' }, status: 'published', pages: 3,
+    aliases: ['久石让', '北野武', '夏天', 'Kikujiro'],
+  },
   {
     slug: 'ep25-mia-sebastian-theme', episode: 'ep25', title: "Mia & Sebastian's Theme", titleZh: '爱乐之城主题',
     composer: 'Justin Hurwitz (2016)', category: 'film', bars: 40, notes: 396, durationSec: 136.0,
@@ -137,16 +207,36 @@ export const musicScores: MusicScore[] = [
     difficulty: { zh: '中级', en: 'Intermediate' }, status: 'published', pages: 2,
     aliases: ['久石让', '伴随着你', '宫崎骏', '吉卜力', 'Castle in the Sky', 'Laputa', 'Kimi o Nosete'],
   },
-  {
-    slug: 'ep04-merry-christmas-mr-lawrence', episode: 'ep04', title: 'Merry Christmas Mr. Lawrence', titleZh: '圣诞快乐，劳伦斯先生',
-    composer: 'Ryuichi Sakamoto', category: 'film', bars: 0, notes: 0, durationSec: 254.7,
-    keySignature: { zh: '—', en: '—' }, timeSignature: '—',
-    difficulty: { zh: '高级', en: 'Advanced' }, status: 'video-only',
-    videoUrl: 'https://www.bilibili.com/video/BV1RkSWzvEEH',
-    aliases: ['坂本龙一', '战场上的快乐圣诞', '教授', 'MCML'],
-  },
 
   // —— 流行与现代 ——
+  {
+    slug: 'ep10-river-flows-in-you', episode: 'ep10', title: 'River Flows in You', titleZh: 'River Flows in You',
+    composer: 'Yiruma', category: 'pop', bars: 46, notes: 492, durationSec: 156.4,
+    keySignature: { zh: 'A 大调', en: 'A major' }, timeSignature: '4/4',
+    difficulty: { zh: '中级', en: 'Intermediate' }, status: 'published', pages: 3,
+    aliases: ['李闰珉', '你的心河', '暮光之城', 'Yiruma'],
+  },
+  {
+    slug: 'ep11-wedding-dream', episode: 'ep11', title: "Mariage d'amour", titleZh: '梦中的婚礼',
+    composer: 'Paul de Senneville / Olivier Toussaint', category: 'pop', bars: 36, notes: 429, durationSec: 122.4,
+    keySignature: { zh: 'G 小调', en: 'G minor' }, timeSignature: '4/4',
+    difficulty: { zh: '中级', en: 'Intermediate' }, status: 'published', pages: 2,
+    aliases: ['理查德克莱德曼', '克莱德曼', 'Richard Clayderman', '爱的婚礼'],
+  },
+  {
+    slug: 'ep12-autumn-whisper', episode: 'ep12', title: 'A Comme Amour', titleZh: '秋日私语',
+    composer: 'Paul de Senneville / Olivier Toussaint', category: 'pop', bars: 36, notes: 416, durationSec: 122.4,
+    keySignature: { zh: 'C 大调', en: 'C major' }, timeSignature: '4/4',
+    difficulty: { zh: '初级至中级', en: 'Easy–Intermediate' }, status: 'published', pages: 2,
+    aliases: ['理查德克莱德曼', '克莱德曼', 'Richard Clayderman', '秋日'],
+  },
+  {
+    slug: 'ep13-croatian-rhapsody', episode: 'ep13', title: 'Croatian Rhapsody', titleZh: '克罗地亚狂想曲',
+    composer: 'Tonči Huljić', category: 'pop', bars: 64, notes: 765, durationSec: 217.6,
+    keySignature: { zh: 'D 小调', en: 'D minor' }, timeSignature: '4/4',
+    difficulty: { zh: '中高级', en: 'Intermediate–Advanced' }, status: 'published', pages: 3,
+    aliases: ['马克西姆', 'Maksim', '狂想曲'],
+  },
   {
     slug: 'ep30-experience', episode: 'ep30', title: 'Experience', titleZh: 'Experience',
     composer: 'Ludovico Einaudi (2013)', category: 'pop', bars: 48, notes: 510, durationSec: 163.2,
@@ -278,11 +368,10 @@ export function findMusicScore(slug: string): MusicScore | undefined {
 }
 
 export function getPublishedMusicScores(): MusicScore[] {
-  return musicScores.filter((s) => s.status === 'published');
+  return musicScores;
 }
 
 export function scoreDownloads(score: MusicScore) {
-  if (score.status !== 'published') return [];
   return [
     {
       kind: 'PDF',

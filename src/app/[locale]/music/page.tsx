@@ -17,8 +17,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const zh = locale === 'zh';
   const title = zh ? '音乐专区 · 钢琴曲谱' : 'Music · Piano Scores';
   const description = zh
-    ? '予安的钢琴音乐：全部 31 首完整黑白标准排版钢琴曲谱，PDF / MusicXML / MIDI 免费下载。'
-    : 'YuAn Piano Music: 31 complete piano scores in standard black-and-white notation with free PDF / MusicXML / MIDI downloads.';
+    ? `予安的钢琴音乐：全部 ${musicScores.length} 首（ep01–ep45）完整黑白标准排版钢琴曲谱，PDF / MusicXML / MIDI 免费下载。`
+    : `YuAn Piano Music: all ${musicScores.length} complete piano scores (ep01–ep45) with free PDF / MusicXML / MIDI downloads.`;
   return { title, description, ...buildOpenGraphMetadata({ title, description, path: `/${locale}/music`, locale }) };
 }
 
@@ -55,8 +55,8 @@ export default async function MusicPage({ params }: { params: Promise<{ locale: 
                   <h1 className="t-title-1 text-white">{zh ? '音乐专区' : 'Music & Piano Scores'}</h1>
                   <p className="t-body mt-3 text-pretty text-white/70">
                     {zh
-                      ? '视频里弹的钢琴曲谱集中收录在这里。全部 31 套已整理谱面开放完整预览与 PDF、MusicXML、MIDI 免费下载，支持拼音与模糊搜索。'
-                      : 'Scores from the piano videos live here. All 31 prepared scores offer full preview and free PDF, MusicXML and MIDI downloads with fuzzy search.'}
+                      ? `视频里弹的钢琴曲谱集中收录在这里。全部 ${published.length} 期（ep01–ep45）均开放完整预览与 PDF、MusicXML、MIDI 免费下载，支持拼音与模糊搜索。`
+                      : `Scores from the piano videos live here. All ${published.length} episodes (ep01–ep45) offer full preview and free PDF, MusicXML and MIDI downloads with fuzzy search.`}
                   </p>
                 </div>
 
