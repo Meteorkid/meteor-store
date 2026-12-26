@@ -16,11 +16,13 @@ function MultiSystemSidebar({ locale = 'zh' }) {
   const systemStates = useStore((s) => s.systemStates)
   const multiParts = useStore((s) => s.multiParts)
   const selectedMultiPart = useStore((s) => s.selectedMultiPart)
+  const hiddenMultiKeys = useStore((s) => s.hiddenMultiKeys)
   const searchQuery = useStore((s) => s.searchQuery)
   const setSearch = useStore((s) => s.setSearch)
   const toggleSystemVisibility = useStore((s) => s.toggleSystemVisibility)
   const setSystemOpacity = useStore((s) => s.setSystemOpacity)
   const selectMultiPart = useStore((s) => s.selectMultiPart)
+  const unhideAll = useStore((s) => s.unhideAll)
   const sidebarOpen = useStore((s) => s.sidebarOpen)
   const closePanels = useStore((s) => s.closePanels)
   const closeButtonRef = useRef(null)
@@ -81,10 +83,17 @@ function MultiSystemSidebar({ locale = 'zh' }) {
       </div>
 
       <div className="multi-systems-panel">
-        <div className="bone-list-count" style={{ marginBottom: 6 }}>
-          {isZh
-            ? `${modelMode === 'female' ? '女性' : '男性'}六大系统图层（CC BY 4.0）`
-            : `${modelMode === 'female' ? 'Female' : 'Male'} 6 Systems (CC BY 4.0)`}
+        <div className="bone-list-count" style={{ marginBottom: 6, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <span>
+            {isZh
+              ? `${modelMode === 'female' ? '女性' : '男性'}六大系统图层（CC BY 4.0）`
+              : `${modelMode === 'female' ? 'Female' : 'Male'} 6 Systems (CC BY 4.0)`}
+          </span>
+          {hiddenMultiKeys.length > 0 && (
+            <button type="button" className="quiz-wrong-btn" onClick={unhideAll}>
+              {isZh ? `恢复 (${hiddenMultiKeys.length})` : `Show (${hiddenMultiKeys.length})`}
+            </button>
+          )}
         </div>
         {ANATOMY_SYSTEMS.map((sys) => {
           const st = systemStates[sys.id] || { visible: true, opacity: 1 }
@@ -123,21 +132,27 @@ function MultiSystemSidebar({ locale = 'zh' }) {
         <div className="bone-list-header">
           {isZh ? `${filteredParts.length} 个解剖结构` : `${filteredParts.length} structures`}
         </div>
-        {filteredParts.map((part) => (
-          <button
-            key={part.key}
-            type="button"
-            className={`bone-list-item ${selectedMultiPart?.key === part.key ? 'selected' : ''}`}
-            onClick={() => { selectMultiPart(part); closePanels() }}
-            aria-pressed={selectedMultiPart?.key === part.key}
-          >
-            <span className="bone-list-row">
-              <span className="bone-list-name-zh">{isZh ? part.nameZh : part.nameEn}</span>
-              <span className="system-mini-tag">{part.systemName}</span>
-            </span>
-            <span className="bone-list-name-en">{isZh ? part.nameEn : part.nameZh}</span>
-          </button>
-        ))}
+        {filteredParts.map((part) => {
+          const isHidden = hiddenMultiKeys.includes(part.key)
+          return (
+            <button
+              key={part.key}
+              type="button"
+              className={`bone-list-item ${selectedMultiPart?.key === part.key ? 'selected' : ''} ${isHidden ? 'is-item-hidden' : ''}`}
+              onClick={() => { selectMultiPart(part); closePanels() }}
+              aria-pressed={selectedMultiPart?.key === part.key}
+            >
+              <span className="bone-list-row">
+                <span className="bone-list-name-zh">{isZh ? part.nameZh : part.nameEn}</span>
+                <span className="system-mini-tag">{isZh ? part.systemName : (ANATOMY_SYSTEMS.find((s) => s.id === part.system)?.nameEn || part.systemName)}</span>
+              </span>
+              <span className="bone-list-name-en">
+                {isZh ? part.nameEn : part.nameZh}
+                {isHidden ? (isZh ? ' · 已隐藏' : ' · hidden') : ''}
+              </span>
+            </button>
+          )
+        })}
         {filteredParts.length === 0 && (
           <div className="bone-list-empty">{isZh ? '未找到匹配的结构' : 'No matching structures'}</div>
         )}
@@ -161,6 +176,7 @@ function SkeletonSidebar({ locale = 'zh' }) {
   const activeCategory = useStore((s) => s.activeCategory)
   const selectedBone = useStore((s) => s.selectedBone)
   const hiddenCategories = useStore((s) => s.hiddenCategories)
+  const hiddenBoneIds = useStore((s) => s.hiddenBoneIds)
   const showCartilage = useStore((s) => s.showCartilage)
   const sidebarViewMode = useStore((s) => s.sidebarViewMode)
   const setSearch = useStore((s) => s.setSearch)
@@ -168,7 +184,7 @@ function SkeletonSidebar({ locale = 'zh' }) {
   const setSidebarViewMode = useStore((s) => s.setSidebarViewMode)
   const toggleCategoryVisibility = useStore((s) => s.toggleCategoryVisibility)
   const toggleShowCartilage = useStore((s) => s.toggleShowCartilage)
-  const showAllCategories = useStore((s) => s.showAllCategories)
+  const unhideAll = useStore((s) => s.unhideAll)
   const selectBone = useStore((s) => s.selectBoneAndFly)
   const sidebarOpen = useStore((s) => s.sidebarOpen)
   const closePanels = useStore((s) => s.closePanels)
@@ -207,6 +223,7 @@ function SkeletonSidebar({ locale = 'zh' }) {
 
   const renderBoneItem = (bone) => {
     const isEstimated = estimatedSet.has(bone.id)
+    const isHidden = hiddenBoneIds.includes(bone.id)
     const meta = getBoneMeta(bone.id)
     return (
       <button
@@ -216,7 +233,7 @@ function SkeletonSidebar({ locale = 'zh' }) {
           if (node) itemRefs.current.set(bone.id, node)
           else itemRefs.current.delete(bone.id)
         }}
-        className={`bone-list-item ${selectedBone === bone.id ? 'selected' : ''}`}
+        className={`bone-list-item ${selectedBone === bone.id ? 'selected' : ''} ${isHidden ? 'is-item-hidden' : ''}`}
         onClick={() => { selectBone(bone.id); closePanels() }}
         aria-pressed={selectedBone === bone.id}
       >
@@ -229,6 +246,7 @@ function SkeletonSidebar({ locale = 'zh' }) {
         <span className="bone-list-name-en">
           {isZh ? bone.nameEn : bone.nameZh}
           {searchQuery.trim() && meta?.latinName ? ` · ${meta.latinName}` : ''}
+          {isHidden ? (isZh ? ' · 已隐藏' : ' · hidden') : ''}
         </span>
       </button>
     )
@@ -291,13 +309,14 @@ function SkeletonSidebar({ locale = 'zh' }) {
             {isZh ? '软骨/椎间盘' : 'Cartilage/Discs'} ({BP3D_CARTILAGE_COUNT})
           </button>
         )}
-        {hiddenCategories.length > 0 && (
+        {(hiddenCategories.length > 0 || hiddenBoneIds.length > 0) && (
           <button
             type="button"
             className="category-btn category-show-all"
-            onClick={showAllCategories}
+            onClick={unhideAll}
+            title={isZh ? '恢复显示所有隐藏的骨骼与分类' : 'Show all hidden bones and categories'}
           >
-            {isZh ? '显示全部' : 'Show all'}
+            {isZh ? `显示全部 (${hiddenCategories.length + hiddenBoneIds.length})` : `Show all (${hiddenCategories.length + hiddenBoneIds.length})`}
           </button>
         )}
         {boneCategories.map((cat) => {
