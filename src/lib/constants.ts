@@ -77,6 +77,7 @@ export const categoryColors: Record<string, string> = {
   ai: 'text-purple-400 bg-purple-400/10',
   design: 'text-pink-400 bg-pink-400/10',
   utility: 'text-emerald-400 bg-emerald-400/10',
+  game: 'text-amber-300 bg-amber-300/10',
 };
 
 /** 产品分类中文标签 */
@@ -85,6 +86,7 @@ export const categoryLabels: Record<string, string> = {
   ai: 'AI 工具',
   design: '设计工具',
   utility: '实用工具',
+  game: '独立游戏',
 };
 
 export const categoryLabelsEn: Record<string, string> = {
@@ -92,4 +94,5 @@ export const categoryLabelsEn: Record<string, string> = {
   ai: 'AI tools',
   design: 'Design tools',
   utility: 'Utilities',
+  game: 'Indie games',
 };

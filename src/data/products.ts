@@ -1,5 +1,6 @@
 import type { LocalizedText } from './blog-sections';
 import type { Locale } from '@/i18n/routing';
+import { openProjects } from './open-projects.ts';
 
 export interface DownloadLink {
   /** 同一产品内唯一的稳定 id，作为下载接口的 file 参数 */
@@ -93,7 +94,7 @@ export interface Product {
   };
   /** 国内下载源 */
   downloads?: DownloadLink[];
-  category: 'ai' | 'developer' | 'design' | 'utility';
+  category: 'ai' | 'developer' | 'design' | 'utility' | 'game';
   icon: string;
   logo?: string;
   gradient: string;
@@ -106,7 +107,7 @@ export interface Product {
    */
   macBundleName?: string;
   media?: {
-    /** 静态封面（1600×900），列表与分享兜底用 */
+    /** 静态封面（1280×800），列表与分享兜底用 */
     cover: string;
     /** 演示片，H.264 720p。务必来自 1080p 宣传片，不要再用 GIF 转码的老文件 */
     demo?: string;
@@ -176,7 +177,7 @@ export interface LocalizedProduct {
     note?: string;
   };
   downloads?: LocalizedDownloadLink[];
-  category: 'ai' | 'developer' | 'design' | 'utility';
+  category: Product['category'];
   icon: string;
   logo?: string;
   gradient: string;
@@ -189,7 +190,7 @@ export interface LocalizedProduct {
    */
   macBundleName?: string;
   media?: {
-    /** 静态封面（1600×900），列表与分享兜底用 */
+    /** 静态封面（1280×800），列表与分享兜底用 */
     cover: string;
     /** 演示片，H.264 720p。务必来自 1080p 宣传片，不要再用 GIF 转码的老文件 */
     demo?: string;
@@ -208,18 +209,18 @@ export const products: Product[] = [
   {
     id: 'omnicrawl',
     name: { zh: 'OmniCrawl', en: 'OmniCrawl' },
-    tagline: { zh: '万能爬虫框架', en: 'Universal Web Crawler Framework' },
+    tagline: { zh: '把获准采集的网页整理成文本和 Markdown', en: 'Turn permitted pages into clean text and Markdown' },
     description: {
-      zh: '基于 Scrapling + curl_cffi + Playwright 的全能爬虫框架，支持多引擎切换、智能重试与代理轮换，让数据采集变得简单高效。',
-      en: 'An all-in-one crawler framework built on Scrapling + curl_cffi + Playwright, with multi-engine switching, smart retries, and proxy rotation — making data collection simple and efficient.',
+      zh: '这个 Python 爬虫框架支持命令行和代码调用。读取获准访问的页面，比较原文、纯文本与 Markdown。先在一个小样本上核对提取结果，再处理同类页面。',
+      en: 'This Python web crawler offers a command line and a client library. Read only pages you have permission to collect. Compare the response, extracted text and Markdown on one small sample before processing similar pages.',
     },
     features: [
-      { zh: '多引擎支持：Scrapling、curl_cffi、Playwright 无缝切换', en: 'Multi-engine support: switch between Scrapling, curl_cffi, and Playwright seamlessly' },
-      { zh: '多引擎切换：按站点特性选 Scrapling / curl_cffi / Playwright', en: 'Multi-engine: pick Scrapling / curl_cffi / Playwright per site' },
-      { zh: '浏览器指纹模拟：真实浏览器行为，降低封禁风险', en: 'Browser fingerprint emulation: real browser behavior to reduce ban risk' },
-      { zh: '智能重试与代理轮换', en: 'Smart retries and proxy rotation' },
-      { zh: '异步并发采集', en: 'Async concurrent crawling' },
-      { zh: '详细的日志与监控', en: 'Detailed logging and monitoring' },
+      { zh: '用统一接口选择适合静态页或动态页的引擎', en: 'Choose an engine for static or rendered pages' },
+      { zh: '通过 Python 或命令行处理同一个样本', en: 'Use a Python client or the command line' },
+      { zh: '比较响应状态、纯文本与 Markdown', en: 'Compare status, text and Markdown' },
+      { zh: '用本地文件检查格式转换效果', en: 'Check conversion on a local file' },
+      { zh: '按需求设置批次和请求间隔', en: 'Set a batch size and request interval' },
+      { zh: '把提取结果交给后续整理流程', en: 'Pass extracted content to your own workflow' },
     ],
     pricing: [
       {
@@ -286,10 +287,10 @@ export const products: Product[] = [
     gradient: 'from-purple-500 to-pink-500',
     platforms: ['Python', 'CLI', 'API'],
     media: {
-      cover: '/products/omnicrawl/cover-v2.webp',
-      demo: '/products/omnicrawl/demo-v2.mp4',
-      demoWebm: '/products/omnicrawl/demo-v2.webm',
-      demoPoster: '/products/omnicrawl/demo-poster-v2.webp',
+      cover: '/products/omnicrawl/showcase.webp',
+      demo: '/products/omnicrawl/demo-convert.mp4',
+      demoWebm: '/products/omnicrawl/demo-convert.webm',
+      demoPoster: '/products/omnicrawl/demo-convert.webp',
       screenshots: [
         { src: '/products/omnicrawl/screenshot-1-v2.webp', alt: { zh: 'OmniCrawl 命令行 — 子命令与参数一览', en: 'OmniCrawl CLI — commands and options' } },
         { src: '/products/omnicrawl/screenshot-2-v2.webp', alt: { zh: 'OmniCrawl 核心特性与引擎对比表', en: 'OmniCrawl core features and engine comparison' } },
@@ -302,7 +303,7 @@ export const products: Product[] = [
     status: 'coming_soon',
     experienceUrl: '/apps/ex-memory',
     name: { zh: 'Ex-Memory', en: 'Ex-Memory' },
-    tagline: { zh: '基于真实聊天的个人记忆镜像', en: 'A personal memory mirror from real chats' },
+    tagline: { zh: '从获准使用的聊天记录，建立可纠正的记忆镜像', en: 'Build an editable memory from authorized chat exports' },
     description: {
       zh: '导入本人或已获授权的聊天记录，整理人物记忆，参考记录中的表达方式进行 AI 模拟对话，并通过纠正逐步调整镜像。生成的回复可能出错，不代表本人说过的话或真实想法。',
       en: "Import your own or authorized chat records to organize personal memories, simulate conversations using patterns in those records, and refine the mirror with corrections. AI replies can be wrong and do not represent the person's actual words or thoughts.",
@@ -357,7 +358,7 @@ export const products: Product[] = [
     gradient: 'from-red-500 to-orange-500',
     platforms: ['Web'],
     media: {
-      cover: '/products/ex-memory/cover-v2.webp',
+      cover: '/products/ex-memory/showcase.webp',
       demo: '/products/ex-memory/demo-v2.mp4',
       demoWebm: '/products/ex-memory/demo-v2.webm',
       demoPoster: '/products/ex-memory/demo-poster-v2.webp',
@@ -373,18 +374,18 @@ export const products: Product[] = [
     id: 'skeleton-anatomy',
     appUrl: '/apps/skeleton-anatomy',
     name: { zh: 'Skeleton Anatomy', en: 'Skeleton Anatomy' },
-    tagline: { zh: '3D 骨骼解剖平台', en: '3D Skeletal Anatomy Platform' },
+    tagline: { zh: '旋转骨骼模型，从不同角度认识一块骨头', en: 'Turn a 3D skeleton and study a bone from every angle' },
     description: {
-      zh: '人体骨骼 3D 图谱 — 交互式解剖学习应用，支持旋转、缩放、标注，医学教育的最佳伴侣。',
-      en: 'A 3D atlas of the human skeleton — an interactive anatomy learning app supporting rotation, zoom, and annotation, the perfect companion for medical education.',
+      zh: '在浏览器中拖动模型、放大关节，或者从目录里选中一块骨头。对着高亮位置读说明，再换一个角度确认它和周围骨骼的关系。',
+      en: 'Drag the model, zoom into a joint or pick a bone from the list. Read its description and rotate the skeleton to see how it sits alongside nearby bones.',
     },
     features: [
-      { zh: '完整人体骨骼 3D 模型', en: 'Complete human skeleton 3D model' },
-      { zh: '交互式旋转与缩放', en: 'Interactive rotation and zoom' },
-      { zh: '骨骼标注与说明', en: 'Bone annotations and descriptions' },
-      { zh: '多角度观察', en: 'Multi-angle viewing' },
-      { zh: '搜索与筛选功能', en: 'Search and filter' },
-      { zh: '响应式设计，支持移动端', en: 'Responsive design with mobile support' },
+      { zh: '拖动模型切换观察角度', en: 'Orbit the skeleton by dragging' },
+      { zh: '放大关节，观察相邻结构', en: 'Zoom into a joint to compare nearby structures' },
+      { zh: '用名称搜索骨骼', en: 'Look up a bone by name' },
+      { zh: '选择骨骼后同步高亮模型', en: 'Highlight a selection on the model' },
+      { zh: '对照名称和结构说明', en: 'Match labels with descriptions' },
+      { zh: '用测验检查是否记住位置', en: 'Check recall with a quiz' },
     ],
     pricing: [
       {
@@ -440,7 +441,7 @@ export const products: Product[] = [
     gradient: 'from-gray-500 to-blue-500',
     platforms: ['Web', '3D', 'Mobile'],
     media: {
-      cover: '/products/skeleton-anatomy/cover-v2.webp',
+      cover: '/products/skeleton-anatomy/showcase.webp',
       demo: '/products/skeleton-anatomy/demo-v2.mp4',
       demoWebm: '/products/skeleton-anatomy/demo-v2.webm',
       demoPoster: '/products/skeleton-anatomy/demo-poster-v2.webp',
@@ -456,18 +457,18 @@ export const products: Product[] = [
     id: 'ui-design-system',
     status: 'coming_soon',
     name: { zh: 'UI Design System', en: 'UI Design System' },
-    tagline: { zh: 'AI Agent 设计系统', en: 'AI Agent Design System' },
+    tagline: { zh: '给编程助手一份可以核对的界面设计规范', en: 'Give your coding agent a design brief it can check' },
     description: {
-      zh: '面向 AI 编码代理的 UI/UX 设计智能技能 — 8 个锚点、73 种风格、199 条 UX 规则、审计管道。',
-      en: 'Comprehensive UI/UX design intelligence skill for AI coding agents — 8 anchors, 73 styles, 199 UX rules, audit pipeline.',
+      zh: '先选界面风格，再明确字体、颜色和交互规则。把这些约束交给编程助手，最后检查真实页面的可读性、键盘操作和手机布局。',
+      en: 'Pick a visual direction, specify type, color and interaction rules, then give them to your coding agent. Review the resulting page for legibility, keyboard access and mobile layout.',
     },
     features: [
-      { zh: '8 个设计锚点', en: '8 design anchors' },
-      { zh: '73 种设计风格', en: '73 design styles' },
-      { zh: '199 条 UX 规则', en: '199 UX rules' },
-      { zh: '自动化审计管道', en: 'Automated audit pipeline' },
-      { zh: 'AI Agent 集成', en: 'AI Agent integration' },
-      { zh: '持续更新', en: 'Continuous updates' },
+      { zh: '从设计锚点选择界面方向', en: 'Choose a visual direction using design anchors' },
+      { zh: '参考风格示例确定颜色和字体搭配', en: 'Pair colors and type from style examples' },
+      { zh: '用交互规则检查表单和反馈状态', en: 'Review forms and feedback states' },
+      { zh: '按检查结果的严重程度安排修复', en: 'Prioritize fixes by audit severity' },
+      { zh: '按各自的技能目录接入编码助手', en: 'Install in the skill directory for your coding agent' },
+      { zh: '用屏幕截图记录修复前后的差异', en: 'Compare before and after screenshots' },
     ],
     pricing: [
       {
@@ -523,7 +524,7 @@ export const products: Product[] = [
     gradient: 'from-blue-500 to-cyan-500',
     platforms: ['AI Agent', 'Design', 'CLI'],
     media: {
-      cover: '/products/ui-design-system/cover-v2.webp',
+      cover: '/products/ui-design-system/showcase.webp',
       demo: '/products/ui-design-system/demo-v2.mp4',
       demoWebm: '/products/ui-design-system/demo-v2.webm',
       demoPoster: '/products/ui-design-system/demo-poster-v2.webp',
@@ -536,18 +537,18 @@ export const products: Product[] = [
   {
     id: 'statux',
     name: { zh: 'Statux', en: 'Statux' },
-    tagline: { zh: 'CLI 状态栏工具', en: 'CLI Status Bar Tool' },
+    tagline: { zh: '在终端状态行看模型、用量和上下文余量', en: 'Track model and context usage in your terminal' },
     description: {
-      zh: '面向 Claude Code 与 iTerm2 的 AI 代理状态显示，实时展示代理状态，让开发更高效。',
-      en: 'AI Agent status display for Claude Code and iTerm2 — real-time AI agent status for more efficient development.',
+      zh: '为 Claude Code、Codex 和 iTerm2 配置状态行。把模型和用量等常看信息放在一行，遇到空白字段时可在本机运行诊断。',
+      en: 'Configure a compact status line for Claude Code, Codex or iTerm2. Choose the model and usage signals to keep in view, then use local diagnostics to check missing fields.',
     },
     features: [
-      { zh: '实时状态显示', en: 'Real-time status display' },
-      { zh: 'iTerm2 集成', en: 'iTerm2 integration' },
-      { zh: '自定义配置', en: 'Custom configuration' },
-      { zh: '轻量级', en: 'Lightweight' },
-      { zh: '跨平台支持', en: 'Cross-platform support' },
-      { zh: '开源免费', en: 'Open source and free' },
+      { zh: '按终端环境选择接入方式', en: 'Choose an integration for your terminal' },
+      { zh: '查看当前模型和上下文占用', en: 'See the active model and context usage' },
+      { zh: '在终端配置界面选择要显示的字段', en: 'Pick visible widgets in the terminal editor' },
+      { zh: '按使用习惯调整字段顺序和样式', en: 'Arrange and style the status line' },
+      { zh: '查看已配置来源提供的用量数据', en: 'Inspect usage from configured sources' },
+      { zh: '用 statux doctor 检查依赖与配置', en: 'Run statux doctor to inspect the setup' },
     ],
     // 公开免费：安装包不走门控，直接挂 R2 公开地址，不登录也能下
     pricing: [
@@ -574,7 +575,7 @@ export const products: Product[] = [
     gradient: 'from-green-500 to-emerald-500',
     platforms: ['macOS', 'iTerm2', 'CLI'],
     media: {
-      cover: '/products/statux/cover-v2.webp',
+      cover: '/products/statux/showcase.webp',
       demo: '/products/statux/demo-v2.mp4',
       demoWebm: '/products/statux/demo-v2.webm',
       demoPoster: '/products/statux/demo-poster-v2.webp',
@@ -587,18 +588,18 @@ export const products: Product[] = [
   {
     id: 'xisland',
     name: { zh: 'XIsland', en: 'XIsland' },
-    tagline: { zh: '面向 AI 的 macOS 灵动岛', en: 'macOS Dynamic Island for AI' },
+    tagline: { zh: '在屏幕顶边看进度，回到需要你的那个会话', en: 'See which coding session needs you at the top of your screen' },
     description: {
-      zh: '面向主流 AI 编码代理的 macOS 灵动岛风格控制塔，集成路线的验证状态逐条标注。Windows x64 版的源码与构建说明见 GitHub。',
-      en: 'A macOS Dynamic Island-style control tower for mainstream AI coding agents, with per-route verification status labeled honestly. Source code and build instructions for the Windows x64 version are available on GitHub.',
+      zh: '在 Mac 顶边查看多个编程助手的运行状态。出现权限请求时，先读清它准备做什么，再决定是否允许。下方列出每种接入方式的验证情况。Windows x64 版提供源码和构建说明。',
+      en: 'Track coding agents along the top of your Mac. When a permission request arrives, review the proposed action before responding. Check the integration list below for tested capabilities. Windows x64 source and build instructions are available on GitHub.',
     },
     features: [
-      { zh: 'Dynamic Island 风格界面', en: 'Dynamic Island-style interface' },
-      { zh: '多 AI 代理管理', en: 'Multi-agent management' },
-      { zh: '实时状态监控', en: 'Real-time status monitoring' },
-      { zh: '快捷操作', en: 'Quick actions' },
-      { zh: '美观的动画效果', en: 'Beautiful animations' },
-      { zh: '低资源占用', en: 'Low resource usage' },
+      { zh: '区分正在运行、等待确认和已结束的会话', en: 'Tell active, waiting and finished sessions apart' },
+      { zh: '在支持审批的接入方式中查看请求并选择允许或拒绝', en: 'Review and accept or deny requests on supported integrations' },
+      { zh: '点开会话，跳回对应的终端或编辑器窗口', en: 'Return to the matching terminal or editor window' },
+      { zh: '收起面板后，屏幕顶边仍能提示状态变化', en: 'Follow activity on the compact top-edge display' },
+      { zh: '按工作时间设置静音时段，减少提醒打扰', en: 'Schedule quiet hours for uninterrupted work' },
+      { zh: '按代理查看接入方法和验证状态', en: 'Check the setup method and test status for each agent' },
     ],
     /**
      * 关键词覆盖的重点是**机制词**而不是形容词：用户（和 AI）搜的是
@@ -713,7 +714,7 @@ export const products: Product[] = [
     gradient: 'from-indigo-500 to-purple-500',
     platforms: ['macOS', 'Menu Bar', 'AI Agent'],
     media: {
-      cover: '/products/xisland/cover-v2.webp',
+      cover: '/products/xisland/showcase.webp',
       demo: '/products/xisland/demo-v2.mp4',
       demoWebm: '/products/xisland/demo-v2.webm',
       demoPoster: '/products/xisland/demo-poster-v2.webp',
@@ -722,6 +723,7 @@ export const products: Product[] = [
         { src: '/products/xisland/screenshot-2-v2.webp', alt: { zh: 'XIsland 审批面板 — 危险命令先问再执行', en: 'XIsland approval panel — risky commands ask first' } },
         { src: '/products/xisland/screenshot-3-v2.webp', alt: { zh: 'XIsland 方案确认 — 改代码前先看它打算怎么做', en: 'XIsland plan review — see the plan before the diff' } },
         { src: '/products/xisland/screenshot-4-v2.webp', alt: { zh: 'XIsland 收起状态 — 一颗胶囊显示 12 个代理在运行', en: 'XIsland collapsed pill — 12 agents running' } },
+        { src: '/products/xisland/external-question.webp', alt: { zh: '外接显示器上的 Claude 选项确认面板', en: 'Claude asking for a choice on an external display' } },
       ],
     },
   },
@@ -729,18 +731,18 @@ export const products: Product[] = [
     id: 'tollow',
     appUrl: '/apps/tollow',
     name: { zh: 'Tollow', en: 'Tollow' },
-    tagline: { zh: '沉浸式打字练习', en: 'Immersive Typing Practice' },
+    tagline: { zh: '把正在读的一页书，变成一段打字练习', en: 'Practice typing one page of a book at a time' },
     description: {
-      zh: '面向长文本阅读与输入训练的沉浸式打字应用，可从书库选择内容或上传文档，并通过练习数据了解输入表现。',
-      en: 'An immersive typing app for long-text reading and input training. Choose content from the built-in library or upload your own documents, and track your performance through practice data.',
+      zh: '从书库选一章，或者导入自己的文本。逐字跟打，回看速度、准确率和练习记录，再收藏一段想重练的文字。',
+      en: 'Choose a chapter or import your own text. Type alongside it, review your speed, accuracy and practice history, then save passages you want to revisit.',
     },
     features: [
-      { zh: '长文本沉浸式输入', en: 'Immersive long-text input' },
-      { zh: '内置练习书库', en: 'Built-in practice library' },
-      { zh: '支持上传个人文档', en: 'Upload your own documents' },
-      { zh: '速度与准确率统计', en: 'Speed and accuracy stats' },
-      { zh: '练习记录分析', en: 'Practice history analysis' },
-      { zh: '响应式 Web 界面', en: 'Responsive web interface' },
+      { zh: '从书库选择章节，按自己的节奏练习', en: 'Choose a chapter from the library' },
+      { zh: '导入自己有权使用的练习文本', en: 'Bring a text you have permission to use' },
+      { zh: '跟随光标输入，及时看见错字位置', en: 'Follow the caret and spot mistakes as you type' },
+      { zh: '用速度和准确率对照每次练习', en: 'Compare speed and accuracy across sessions' },
+      { zh: '登录后查看练习记录', en: 'Sign in to review past sessions' },
+      { zh: '收藏值得反复练习的段落', en: 'Save passages to practice again' },
     ],
     pricing: [
       {
@@ -777,33 +779,35 @@ export const products: Product[] = [
     gradient: 'from-yellow-500 to-orange-500',
     platforms: ['Web', 'Typing', 'Analytics'],
     media: {
-      cover: '/products/tollow/cover-v2.webp',
+      cover: '/products/tollow/showcase.webp',
       demo: '/products/tollow/demo-v2.mp4',
       demoWebm: '/products/tollow/demo-v2.webm',
       demoPoster: '/products/tollow/demo-poster-v2.webp',
       screenshots: [
-        { src: '/products/tollow/screenshot-1-v2.webp', alt: { zh: 'Tollow 书库 — 十一部公版书', en: 'Tollow library — eleven public-domain books' } },
+        { src: '/products/tollow/library-current.webp', alt: { zh: 'Tollow 书库，浏览每日推荐和书目', en: 'Current Tollow library with a featured reading and book list' } },
         { src: '/products/tollow/screenshot-2-v2.webp', alt: { zh: 'Tollow 论语卡 — 章节与篇目', en: 'Tollow Analects card — chapters and sections' } },
         { src: '/products/tollow/screenshot-3-v2.webp', alt: { zh: 'Tollow 正文打字 — 打错的字用朱红标出', en: 'Tollow typing — mistakes marked in vermilion' } },
         { src: '/products/tollow/screenshot-4-v2.webp', alt: { zh: 'Tollow 四格统计 — 速度、准确率、进度、错字', en: 'Tollow stats — speed, accuracy, progress, mistakes' } },
+        { src: '/products/tollow/composer-current.webp', alt: { zh: '在《论语》练习中收藏原文，补充笔记和标签', en: 'Saving an Analects excerpt with a note and tags during practice' } },
+        { src: '/products/tollow/favorites-mobile-current.webp', alt: { zh: '手机视图，在我的收藏里查找已保存在本机的原文', en: 'Mobile view of a locally saved passage in Favorites' } },
       ],
     },
   },
   {
     id: 'xnook',
     name: { zh: 'XNook', en: 'XNook' },
-    tagline: { zh: 'macOS 工具中心', en: 'macOS Tool Center' },
+    tagline: { zh: '把音乐、日程和临时文件放到触手可及的地方', en: 'Keep music, plans and files within reach' },
     description: {
-      zh: 'macOS Dynamic Island 风格工具中心，风格化的工具集合，提升你的工作效率。另提供 Windows x64 预览版。',
-      en: 'A macOS Dynamic Island-style tool center — a stylized collection of tools to boost your productivity. A Windows x64 preview is also available.',
+      zh: 'Mac 上，把指针移到屏幕顶边，就能切歌、看日历和暂存文件。Windows 版使用可编辑的桌面画布，可以把常用组件排在一起。两端的界面和功能有所不同。',
+      en: 'On Mac, move to the top edge to change tracks, check your calendar or park a file. The Windows edition uses a customizable dashboard. The two editions have different layouts and feature sets.',
     },
     features: [
-      { zh: 'Dynamic Island 风格', en: 'Dynamic Island style' },
-      { zh: '多功能集成', en: 'Multi-function integration' },
-      { zh: '快捷启动', en: 'Quick launch' },
-      { zh: '自定义配置', en: 'Custom configuration' },
-      { zh: '美观界面', en: 'Beautiful interface' },
-      { zh: '低资源占用', en: 'Low resource usage' },
+      { zh: '在 Mac 上展开顶边面板，控制当前媒体播放', en: 'Control playback from the top edge of your Mac' },
+      { zh: '从日历查看日程，把当天要做的事放在手边', en: 'Keep the day’s calendar and tasks close at hand' },
+      { zh: '用 Mac 文件托盘暂存待拖放的文件', en: 'Park files in the Mac shelf for your next drag and drop' },
+      { zh: '在 Windows 画布上排列常用组件', en: 'Arrange widgets on the Windows dashboard' },
+      { zh: '在 Windows 上查看当前任务和近期任务记录', en: 'Check current and recent tasks on Windows' },
+      { zh: '在 Windows 版的便签里记下临时想法', en: 'Capture quick thoughts in Windows Notes' },
     ],
     pricing: [
       {
@@ -855,7 +859,7 @@ export const products: Product[] = [
     gradient: 'from-pink-500 to-rose-500',
     platforms: ['macOS', 'Windows', 'Utility'],
     media: {
-      cover: '/products/xnook/cover-v2.webp',
+      cover: '/products/xnook/showcase.webp',
       demo: '/products/xnook/demo-v2.mp4',
       demoWebm: '/products/xnook/demo-v2.webm',
       demoPoster: '/products/xnook/demo-poster-v2.webp',
@@ -864,6 +868,8 @@ export const products: Product[] = [
         { src: '/products/xnook/screenshot-2-v2.webp', alt: { zh: 'XNook 媒体控制 — 顶边直接切歌', en: 'XNook media controls — switch tracks from the menu bar' } },
         { src: '/products/xnook/screenshot-3-v2.webp', alt: { zh: 'XNook 日历 — 今天的日程和待办', en: 'XNook calendar — today’s schedule and reminders' } },
         { src: '/products/xnook/screenshot-4-v2.webp', alt: { zh: 'XNook 文件托盘 — 拖进来暂存，随时取走', en: 'XNook file tray — drop files in, grab them later' } },
+        { src: '/products/xnook/windows-overview.webp', alt: { zh: 'Windows 主面板，查看任务与近期记录', en: 'Windows dashboard with current and recent tasks' } },
+        { src: '/products/xnook/windows-canvas.webp', alt: { zh: 'Windows 画布编辑器，调整组件位置', en: 'Rearranging widgets in the Windows canvas editor' } },
       ],
     },
   },
@@ -871,18 +877,18 @@ export const products: Product[] = [
     id: 'chakra-visualizer',
     appUrl: '/apps/chakra-visualizer',
     name: { zh: 'Chakra Visualizer', en: 'Chakra Visualizer' },
-    tagline: { zh: '手势忍术特效', en: 'Hand-Seal Jutsu Effects' },
+    tagline: { zh: '跟着手势提示，在镜头前完成一次施法', en: 'Follow the hand signs and trigger a live effect' },
     description: {
-      zh: '用双手施展实时忍术特效 — 8 种手势忍术，火影主题互动 Web App，体感互动的极致体验。',
-      en: 'Cast real-time jutsu effects with your hands — 8 hand-seal jutsu, a Naruto-themed interactive web app for the ultimate motion-sensing experience.',
+      zh: '从教学卡片挑一个招式，主动开启摄像头，再按顺序做出手势。画面会标出识别到的关节，让你知道哪一步需要调整。',
+      en: 'Choose an effect from the tutorial, turn on your camera and follow the sequence. Watch the hand landmarks to see what the camera recognizes and where to adjust.',
     },
     features: [
-      { zh: '8 种手势忍术', en: '8 hand-seal jutsu' },
-      { zh: '实时动作捕捉', en: 'Real-time motion capture' },
-      { zh: '火影主题特效', en: 'Naruto-themed effects' },
-      { zh: 'WebGL 渲染', en: 'WebGL rendering' },
-      { zh: '摄像头支持', en: 'Camera support' },
-      { zh: '响应式设计', en: 'Responsive design' },
+      { zh: '按教学卡片查看每种效果的动作顺序', en: 'Learn each effect from its sequence card' },
+      { zh: '点击启用后再请求摄像头权限', en: 'Request camera access only on activation' },
+      { zh: '根据手部关键点调整手势', en: 'Use hand landmarks to adjust your pose' },
+      { zh: '对照进度确认已经识别的动作', en: 'Track which signs have been recognized' },
+      { zh: '完成组合后在浏览器里查看实时特效', en: 'Complete a sequence to trigger the live effect' },
+      { zh: '切换招式，按新的提示重试', en: 'Choose a new sequence and try again' },
     ],
     pricing: [
       {
@@ -918,7 +924,7 @@ export const products: Product[] = [
     gradient: 'from-cyan-500 to-blue-500',
     platforms: ['Web', 'WebGL', 'Camera'],
     media: {
-      cover: '/products/chakra-visualizer/cover-v2.webp',
+      cover: '/products/chakra-visualizer/showcase.webp',
       demo: '/products/chakra-visualizer/demo-v2.mp4',
       demoWebm: '/products/chakra-visualizer/demo-v2.webm',
       demoPoster: '/products/chakra-visualizer/demo-poster-v2.webp',
@@ -934,10 +940,10 @@ export const products: Product[] = [
     id: 'webgl-fluid-sim',
     appUrl: '/apps/webgl-fluid-sim',
     name: { zh: 'Floatlight', en: 'Floatlight' },
-    tagline: { zh: 'GPU 流体模拟', en: 'GPU Fluid Simulation' },
+    tagline: { zh: '拖出一缕颜色，看它卷成发光的涡流', en: 'Draw with light and watch the currents curl' },
     description: {
-      zh: '基于 WebGL 的实时流体动力学模拟，支持手势交互、摄像头背景叠加、多种水纹模式，中英双语界面。GPU 加速渲染，丝滑 60fps。',
-      en: 'A real-time WebGL fluid dynamics simulation supporting gesture interaction, camera background overlay, and multiple ripple patterns. Bilingual interface (CN/EN). GPU-accelerated rendering at a smooth 60fps.',
+      zh: '用指针或手指在画布上画一条弧线，染料会随着流场扩散。可以调节画质、切换水纹，也可以按需开启摄像头手势控制。',
+      en: 'Draw an arc with your mouse or finger and watch the dye move with the current. Adjust quality, switch to ripples or opt into camera gestures.',
     },
     features: [
       { zh: 'GPU 加速 Navier-Stokes 流体求解', en: 'GPU-accelerated Navier-Stokes fluid solver' },
@@ -966,7 +972,7 @@ export const products: Product[] = [
     gradient: 'from-sky-500 to-indigo-500',
     platforms: ['Web', 'WebGL', 'Mobile'],
     media: {
-      cover: '/products/webgl-fluid-sim/cover-v2.webp',
+      cover: '/products/webgl-fluid-sim/showcase.webp',
       demo: '/products/webgl-fluid-sim/demo-v2.mp4',
       demoWebm: '/products/webgl-fluid-sim/demo-v2.webm',
       demoPoster: '/products/webgl-fluid-sim/demo-poster-v2.webp',
@@ -981,18 +987,18 @@ export const products: Product[] = [
   {
     id: 'claude-phone-control',
     name: { zh: 'Claude Phone Control', en: 'Claude Phone Control' },
-    tagline: { zh: '手机远程控制 Claude Code', en: 'Remote Control Claude Code from Your Phone' },
+    tagline: { zh: '用手机查看自己电脑上的 Claude Code 会话', en: 'Check your Claude Code session from your phone' },
     description: {
-      zh: '用手机浏览器远程控制 Mac/Windows 上的 Claude Code。基于 AoE + Tailscale Funnel，一行命令启动，扫码即连，支持完整的终端交互。',
-      en: 'Remotely control Claude Code on Mac/Windows from your phone browser. Built on AoE + Tailscale Funnel — start with one command, scan to connect, with full terminal interaction.',
+      zh: '在自己的 Mac 或 Windows 电脑启动服务，用手机浏览器接入正在运行的会话。需要先配置 AoE 和 Tailscale。只在自己的设备间使用，用完及时停止服务。',
+      en: 'Start the service on your Mac or Windows PC and open a running session in your phone browser. Set up AoE and Tailscale first. Use only your own devices and stop the service when finished.',
     },
     features: [
-      { zh: '一行命令启动，扫码即用', en: 'One-command start, scan to use' },
-      { zh: '支持 macOS 和 Windows', en: 'Supports macOS and Windows' },
-      { zh: '基于 Tailscale Funnel 安全隧道', en: 'Tailscale Funnel secure tunnel' },
-      { zh: '完整终端交互能力', en: 'Full terminal interaction' },
-      { zh: '密码保护连接安全', en: 'Password-protected connection' },
-      { zh: '自动生成二维码', en: 'Auto-generated QR code' },
+      { zh: '在电脑上查看服务启动和依赖检查结果', en: 'Check service startup and dependencies on the host' },
+      { zh: '按平台选择 macOS 或 Windows 脚本', en: 'Choose the macOS or Windows script' },
+      { zh: '用手机浏览器打开电脑提供的入口', en: 'Open the host-provided link in your mobile browser' },
+      { zh: '完成身份验证后查看指定会话', en: 'Authenticate before opening your session' },
+      { zh: '在小屏幕上查看终端输出并输入指令', en: 'Read output and type commands on a smaller screen' },
+      { zh: '在电脑端检查状态并停止服务', en: 'Check status and stop access from the host' },
     ],
     pricing: [
       {
@@ -1014,20 +1020,24 @@ export const products: Product[] = [
     gradient: 'from-emerald-500 to-teal-500',
     platforms: ['macOS', 'Windows', 'Mobile'],
     media: {
-      cover: '/products/claude-phone-control/cover-v2.webp',
+      cover: '/products/claude-phone-control/showcase.webp',
       demo: '/products/claude-phone-control/demo-v2.mp4',
       demoWebm: '/products/claude-phone-control/demo-v2.webm',
       demoPoster: '/products/claude-phone-control/demo-poster-v2.webp',
-      screenshots: [],
+      screenshots: [
+        { src: '/products/claude-phone-control/scene-setup.webp', alt: { zh: '操作示意，先在电脑端检查环境', en: 'Illustration of the setup check on the host' } },
+        { src: '/products/claude-phone-control/scene-phone.webp', alt: { zh: '操作示意，在自己的手机上配对', en: 'Illustration of pairing your own phone' } },
+        { src: '/products/claude-phone-control/scene-end.webp', alt: { zh: '操作示意，用完后在电脑上停止服务', en: 'Illustration of stopping the service on the host' } },
+      ],
     },
   },
   {
     id: 'cursor-source-analyzer',
     name: { zh: 'Cursor Source Analyzer', en: 'Cursor Source Analyzer' },
-    tagline: { zh: 'Cursor AI 架构解析', en: 'Cursor AI Architecture Analysis' },
+    tagline: { zh: '沿着架构图，读懂编辑器如何组织代码上下文', en: 'Trace code context through an interactive architecture map' },
     description: {
-      zh: '交互式可视化分析 Cursor AI 代码编辑器的内部架构、AI 集成机制、代码库索引系统和上下文管理。9 大分析维度，ReactFlow 交互式架构图。',
-      en: "An interactive visualization analyzing Cursor AI code editor's internal architecture, AI integration, codebase indexing system, and context management. 9 analysis dimensions with a ReactFlow interactive architecture diagram.",
+      zh: '从编辑器入口开始，沿着关系图查看索引、上下文和模型之间的联系。适合边读边查的学习场景，具体实现以各版本提供的公开资料为准。',
+      en: 'Explore how the editor, index, context and model fit together. Use search and diagrams side by side. The analysis reflects the public material available for each version.',
     },
     features: [
       { zh: '9 大分析维度覆盖 Cursor 核心架构', en: "9 analysis dimensions covering Cursor's core architecture" },
@@ -1057,7 +1067,7 @@ export const products: Product[] = [
     gradient: 'from-amber-500 to-orange-500',
     platforms: ['Web', 'React', 'TypeScript'],
     media: {
-      cover: '/products/cursor-source-analyzer/cover-v2.webp',
+      cover: '/products/cursor-source-analyzer/showcase.webp',
       demo: '/products/cursor-source-analyzer/demo-v2.mp4',
       demoWebm: '/products/cursor-source-analyzer/demo-v2.webm',
       demoPoster: '/products/cursor-source-analyzer/demo-poster-v2.webp',
@@ -1070,7 +1080,7 @@ export const products: Product[] = [
   {
     id: 'duocast',
     name: { zh: 'DuoCast', en: 'DuoCast' },
-    tagline: { zh: '多路音频输出工具', en: 'Multi-output audio routing' },
+    tagline: { zh: '一段声音，分别调好每个输出设备', en: 'One audio source, separate controls for each output' },
     description: {
       zh: '将系统声音或本地音频分发到最多 3 路输出，每路独立调节音量、延迟与 10 段 EQ。提供 Apple Silicon Mac 版和 Windows 10/11 x64 便携版。不保证两副蓝牙耳机同时播放。',
       en: 'Route system audio or a local file to up to three outputs, with independent volume, delay and 10-band EQ for each. Available for Apple Silicon Mac and as a portable Windows 10/11 x64 build. Simultaneous playback on two Bluetooth headsets is not guaranteed.',
@@ -1133,7 +1143,7 @@ export const products: Product[] = [
     platforms: ['macOS 14.2+', 'Apple Silicon', 'Windows'],
     macBundleName: 'DuoCast.app',
     media: {
-      cover: '/products/duocast/cover-v2.webp',
+      cover: '/products/duocast/showcase.webp',
       demo: '/products/duocast/demo-v2.mp4',
       demoWebm: '/products/duocast/demo-v2.webm',
       demoPoster: '/products/duocast/demo-poster-v2.webp',
@@ -1142,13 +1152,15 @@ export const products: Product[] = [
         { src: '/products/duocast/screenshot-2-v2.webp', alt: { zh: 'DuoCast 通道控制 — 每路独立音量、延迟与 EQ', en: 'DuoCast channel controls — per-route volume, delay and EQ' } },
         { src: '/products/duocast/screenshot-3-v2.webp', alt: { zh: 'DuoCast 延迟补偿 — 把有线那几路拖到与蓝牙对齐', en: 'DuoCast delay compensation — align wired routes with Bluetooth' } },
         { src: '/products/duocast/screenshot-4-v2.webp', alt: { zh: 'DuoCast 热插拔 — 拔掉一副只断那一路', en: 'DuoCast hot-swap — unplug one route, the rest keep playing' } },
+        { src: '/products/duocast/windows-main.webp', alt: { zh: 'Windows 双路输出的音量与延迟设置', en: 'Volume and delay for two outputs on Windows' } },
+        { src: '/products/duocast/windows-equalizer.webp', alt: { zh: 'Windows 单独调整一路输出的十段均衡器', en: 'Ten-band equalizer for a single Windows output' } },
       ],
     },
   },
   {
     id: 'maclike',
     name: { zh: 'MacLike', en: 'MacLike' },
-    tagline: { zh: 'Windows 桌面主题与组件管理', en: 'Desktop theme and component management for Windows' },
+    tagline: { zh: '给 Windows 换一套桌面布局，保留回退的余地', en: 'Restyle your Windows desktop with a way back' },
     description: {
       zh: '用一份主题配置管理 Windows 上的 macOS 风格组件。支持冲突检查、系统体检、快照回滚和主题包交换，提供图形界面与命令行。',
       en: 'Manage macOS-style Windows components with a single theme configuration. Check conflicts, assess system health, roll back snapshots, and share theme packs from the desktop app or CLI.',
@@ -1176,7 +1188,7 @@ export const products: Product[] = [
     gradient: 'from-blue-500 to-cyan-500',
     platforms: ['Windows'],
     media: {
-      cover: '/products/maclike/cover-v3.webp',
+      cover: '/products/maclike/showcase.webp',
       demo: '/products/maclike/demo-v3.mp4',
       demoWebm: '/products/maclike/demo-v3.webm',
       demoPoster: '/products/maclike/demo-poster-v3.webp',
@@ -1191,10 +1203,7 @@ export const products: Product[] = [
   {
     id: 'selection-translator',
     name: { zh: 'SelectWrite', en: 'SelectWrite' },
-    tagline: {
-      zh: '选中文字就翻译、精读或改写，也能生成 Codex 任务稿',
-      en: 'Translate, read, rewrite, or draft a Codex task from selected text',
-    },
+    tagline: { zh: '划词翻译、截图识别，把生词留在手边', en: 'Translate a selection, capture text and save new words' },
     description: {
       zh: '在 Mac 上选中文字，按语境翻译、精读或改写；写代码时输入一句需求并选择项目目录，就能在本机整理出可交给 Codex 的任务稿。本机规则生成不需要模型或 API Key，也支持 Ollama、DeepSeek、OpenAI 等兼容服务。',
       en: 'Select text on your Mac to translate, read closely, or rewrite with context. When coding, describe a task and pick a project folder; SelectWrite builds a Codex-ready brief locally. Local drafting needs no model or API key, with optional Ollama, DeepSeek, OpenAI, and compatible services.',
@@ -1222,7 +1231,7 @@ export const products: Product[] = [
     gradient: 'from-blue-600 to-cyan-400',
     platforms: ['macOS 14+', 'Apple Silicon'],
     media: {
-      cover: '/products/selection-translator/cover-selectwrite-2bea1ba6.webp',
+      cover: '/products/selection-translator/showcase.webp',
       demo: '/products/selection-translator/demo-v3.mp4',
       demoWebm: '/products/selection-translator/demo-v3.webm',
       demoPoster: '/products/selection-translator/demo-poster-v3.webp',
@@ -1235,6 +1244,7 @@ export const products: Product[] = [
       ],
     },
   },
+  ...openProjects,
 ];
 
 

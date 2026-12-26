@@ -2,17 +2,17 @@
 
 import { useRef, useEffect } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { LocalizedProduct } from '@/data/products';
+import type { ProductCardInfo } from '@/data/product-card';
 import { SHOW_PRICING, categoryColors, categoryLabels, categoryLabelsEn } from '@/lib/constants';
 import ProductVisual from './ProductVisual';
-import { DARK_COVER_PRODUCT_IDS } from '@/data/product-cover-sources';
+import { useReducedMotion } from '@/lib/motion';
 import ProductPriceLabel from './ProductPriceLabel';
 import type { ProductPrice } from '@/lib/pricing/display';
 import ProductLogo from './ProductLogo';
 import TransitionLink from './TransitionLink';
 
 interface AdvancedProductCardProps {
-  product: LocalizedProduct;
+  product: ProductCardInfo;
   price?: ProductPrice;
   /** 最新版本发布日期（YYYY-MM-DD），服务端从 release 快照算好传入；无真实数据不传 */
   releaseDate?: string;
@@ -21,11 +21,12 @@ interface AdvancedProductCardProps {
 export default function AdvancedProductCard({ product, price, releaseDate }: AdvancedProductCardProps) {
   const locale = useLocale();
   const t = useTranslations('ProductsPage');
+  const reducedMotion = useReducedMotion();
   const cardRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const card = cardRef.current;
-    if (!card) return;
+    if (!card || reducedMotion || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
     const handleMouseMove = (e: MouseEvent) => {
       const rect = card.getBoundingClientRect();
@@ -33,8 +34,8 @@ export default function AdvancedProductCard({ product, price, releaseDate }: Adv
       const y = e.clientY - rect.top;
       const centerX = rect.width / 2;
       const centerY = rect.height / 2;
-      const rotateX = (y - centerY) / 20;
-      const rotateY = (centerX - x) / 20;
+      const rotateX = (y - centerY) * 3 / rect.height;
+      const rotateY = (centerX - x) * 4 / rect.width;
 
       card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
       card.style.setProperty('--mouse-x', `${x}px`);
@@ -49,16 +50,17 @@ export default function AdvancedProductCard({ product, price, releaseDate }: Adv
     card.addEventListener('mouseleave', handleMouseLeave);
 
     return () => {
+      card.style.removeProperty('transform');
       card.removeEventListener('mousemove', handleMouseMove);
       card.removeEventListener('mouseleave', handleMouseLeave);
     };
-  }, []);
+  }, [reducedMotion]);
 
   return (
-    <TransitionLink href={`/${locale}/products/${product.id}`} className="group relative block">
+    <TransitionLink href={`/${locale}/products/${product.id}`} className="group relative block h-full">
       <div
         ref={cardRef}
-        className="relative overflow-hidden rounded-2xl border border-white/[0.06] bg-white/[0.02] p-4 transition-all duration-300 hover:border-white/10 hover:shadow-2xl hover:shadow-primary/5"
+        className="relative h-full overflow-hidden rounded-2xl border border-white/[0.06] bg-white/[0.02] p-4 transition-all duration-300 hover:border-white/10 hover:shadow-2xl hover:shadow-primary/5"
         style={{ transformStyle: 'preserve-3d' }}
       >
         {/* Glow effect */}
@@ -71,7 +73,7 @@ export default function AdvancedProductCard({ product, price, releaseDate }: Adv
 
         <div className="relative">
           {/* 真实界面封面：与产品页一致的视觉呈现 */}
-          <ProductVisual product={product} showDemo caption={DARK_COVER_PRODUCT_IDS.has(product.id)} className="mb-4" transitionName={`product-visual-${product.id}`} />
+          <ProductVisual product={product} showDemo className="mb-4" transitionName={`product-visual-${product.id}`} />
 
           {/* Category badge */}
           <div
@@ -98,9 +100,9 @@ export default function AdvancedProductCard({ product, price, releaseDate }: Adv
             {product.platforms.slice(0, 3).map((platform) => (
               <span key={platform} className="rounded-full bg-white/[0.06] px-2 py-0.5">{platform}</span>
             ))}
-            {product.downloads?.find((d) => d.version)?.version && (
-              <span className="rounded-full bg-white/[0.06] px-2 py-0.5">v{product.downloads.find((d) => d.version)?.version}</span>
-            )}
+            {product.versions.map(version => (
+              <span key={version} className="rounded-full bg-white/[0.06] px-2 py-0.5">{version}</span>
+            ))}
             {releaseDate && (
               <span className="rounded-full bg-white/[0.06] px-2 py-0.5">{locale === 'en' ? `Updated ${releaseDate}` : `${releaseDate} 更新`}</span>
             )}

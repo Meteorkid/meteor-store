@@ -14,7 +14,7 @@ describe('2026-12-17 商业化定版', () => {
     expect(passPlans.map(p => p.price)).toEqual([6.9, 23.9, 43]);
     expect(passPlans.every(p => p.originalPrice === undefined)).toBe(true);
   });
-  it('统一授权底座覆盖全部 15 产品且试用 7 天', () => {
+  it('统一授权底座保留原有 15 款软件且试用 7 天', () => {
     expect(SOFTWARE_PRODUCT_IDS).toHaveLength(15);
     expect(new Set(SOFTWARE_PRODUCT_IDS).size).toBe(15);
     expect(TRIAL_SECONDS).toBe(7 * 24 * 60 * 60);

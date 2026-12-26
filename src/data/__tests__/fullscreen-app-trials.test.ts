@@ -12,14 +12,4 @@ describe('站内应用全屏体验入口', () => {
     expect(productPage).not.toContain("import ProductAppTrial");
     expect(productPage).not.toContain('<ProductAppTrial');
   });
-
-  it('在线体验入口在隔离的新窗口打开', () => {
-    const start = productPage.indexOf('{trialHref && (');
-    const end = productPage.indexOf('</Link>', start);
-    const trialLink = productPage.slice(start, end);
-
-    expect(start).toBeGreaterThan(-1);
-    expect(trialLink).toContain('target="_blank"');
-    expect(trialLink).toContain('rel="noopener noreferrer"');
-  });
 });

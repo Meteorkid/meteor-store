@@ -12,12 +12,15 @@ vi.mock('next-intl', () => ({
 }));
 
 describe('产品封面真实素材契约', () => {
-  it('未登记独立动画的两款产品直接使用产品封面', () => {
-    const staticProducts = products.filter((product) => !productCoverSources[product.id]);
-    expect(staticProducts.map((product) => product.id).sort()).toEqual(['maclike', 'selection-translator']);
-    for (const product of staticProducts) {
-      expect(getProductCoverSource(product.id, product.media?.cover)).toEqual({ poster: product.media?.cover });
+  it('每款产品都有独立的海报和短片，未知素材仍能只展示静态图', () => {
+    expect(Object.keys(productCoverSources).sort()).toEqual(products.map(p => p.id).sort());
+    for (const product of products) {
+      expect(getProductCoverSource(product.id)).toEqual({
+        poster: product.media?.cover,
+        video: `/products/${product.id}/showcase.mp4`,
+      });
     }
+    expect(getProductCoverSource('new', '/new.webp')).toEqual({ poster: '/new.webp' });
   });
 
   it.each(products)('$id 服务端保留封面，不提前下载短片', (product) => {

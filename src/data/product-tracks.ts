@@ -28,6 +28,14 @@ export const funnelProductIds = [
   'cursor-source-analyzer',
 ] as const;
 
+/** 直接体验或自行部署，无订单档位，不计入历史 Pass。 */
+export const openProjectIds = [
+  'lantern-vale',
+  'meteor-kart-gp',
+  'wechat-bridge',
+  'muse-wechat-bridge',
+] as const;
+
 export const labProductIds = [
   'omnicrawl',
   'skeleton-anatomy',
@@ -39,6 +47,7 @@ export const labProductIds = [
   'duocast',
   'maclike',
   'selection-translator',
+  ...openProjectIds,
 ] as const;
 
 /**

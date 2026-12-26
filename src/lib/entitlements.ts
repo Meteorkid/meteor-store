@@ -1,3 +1,4 @@
+import { openProjectIds } from '@/data/product-tracks';
 import { and, eq, or } from 'drizzle-orm';
 import { db } from './db';
 import { inviteCodes, inviteRedemptions, licenseKeys, orders } from './db/schema';
@@ -27,6 +28,7 @@ const PASS_EXCLUDED_PRODUCT_IDS = new Set([
   'duocast',
   'maclike',
   'selection-translator',
+  ...openProjectIds,
 ]);
 
 /**

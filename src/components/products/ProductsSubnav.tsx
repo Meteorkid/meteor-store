@@ -10,7 +10,7 @@ export interface ProductsSubnavItem {
 }
 
 /**
- * 作品页的二级导航：把 13 件作品的名字直接铺成一条液态玻璃索引。
+ * 作品页的二级导航：使用实际产品清单生成液态玻璃索引。
  *
  * 和「学习与机会」的二级条同一个形制（glass + rounded-2xl + 内层胶囊），
  * 但这里不切页，而是跳到同页对应的产品卡：点一次就知道「有哪些作品」，
@@ -121,10 +121,10 @@ export default function ProductsSubnav({
                   pinUntilRef.current = Date.now() + 1200;
                   setActive(item.id);
                 }}
-                className={`inline-flex min-h-9 shrink-0 items-center rounded-xl px-1.5 text-[13px] transition-colors duration-200 ${
+                className={`inline-flex min-h-11 shrink-0 items-center rounded-xl px-2.5 text-sm motion-safe:transition-colors duration-200 ${
                   current
                     ? 'bg-white/[0.12] font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]'
-                    : 'text-white/55 hover:bg-white/[0.05] hover:text-white/85'
+                    : 'text-white/75 hover:bg-white/[0.05] hover:text-white'
                 }`}
               >
                 {item.name}

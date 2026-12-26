@@ -3,7 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { products } from '../../../data/products.ts';
-import { getProductWithCurrentDownloads, readCurrentCatalog, writeCatalog } from '../catalog.ts';
+import { getProductWithCurrentDownloads, getProductsWithCurrentDownloads, readCurrentCatalog, writeCatalog } from '../catalog.ts';
 import type { DownloadOverride, ReleaseCatalog } from '../types.ts';
 
 let directory: string;
@@ -37,6 +37,18 @@ afterEach(async () => {
 });
 
 describe('动态下载目录', () => {
+  it('首页、目录与产品详情使用相同的发布覆盖，未更新的文件保留默认值', async () => {
+    const updated = island('2.7.0');
+    await save(catalog({ xisland: { dmg: updated } }));
+    const list = await getProductsWithCurrentDownloads();
+    expect(list.map(product => product.id)).toEqual(products.map(product => product.id));
+    const islandCard = list.find(product => product.id === 'xisland');
+    expect(islandCard?.downloads?.find(file => file.id === 'dmg')).toMatchObject(updated);
+    expect(islandCard).toEqual(await getProductWithCurrentDownloads('xisland'));
+    expect(list.find(product => product.id === 'xnook')).toEqual(await getProductWithCurrentDownloads('xnook'));
+    expect(products.find(product => product.id === 'xisland')?.downloads?.[0].version).not.toBe(updated.version);
+  });
+
   it('启用软件授权后放开采纳下载，默认付费档不再保留零元档', async () => {
     vi.stubEnv('SOFTWARE_LICENSE_ENABLED', 'true');
     for (const id of ['xnook', 'xisland']) {

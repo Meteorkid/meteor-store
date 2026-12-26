@@ -15,3 +15,31 @@
 @media (prefers-reduced-motion: reduce) {
   .movie { display: none; transition: none; transform: none; }
 }
+
+.movie[data-ended='true'] { opacity: 0; }
+.toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: clamp(12px, 1.4vw, 22px);
+  min-height: 48px;
+  color: rgb(255 255 255 / .8);
+  font-size: .875rem;
+}
+.toolbar a, .toolbar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  border-radius: 8px;
+  outline-offset: 3px;
+  cursor: pointer;
+}
+.toolbar a:first-child { color: var(--site-accent); font-weight: 600; }
+.toolbar button { margin-inline-start: auto; font-size: .8125rem; }
+.toolbar :is(a, button):hover { color: #fff; }
+.toolbar :is(a, button):focus-visible { outline: 2px solid var(--site-accent); }
+@media (max-width: 380px) {
+  .toolbar { column-gap: 8px; font-size: .8125rem; }
+  .toolbar button { font-size: .75rem; }
+}

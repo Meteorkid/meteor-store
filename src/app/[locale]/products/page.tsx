@@ -6,8 +6,9 @@ import ProductCard from '@/components/ProductCard';
 import ProductsSubnav from '@/components/products/ProductsSubnav';
 import PassOwnedBadge from '@/components/PassOwnedBadge';
 import CelestialField from '@/components/CelestialField';
-import { products, localizeProduct } from '@/data/products';
-import { flagshipProductIds, selectLabProducts, selectProductLine } from '@/data/product-tracks';
+import { localizeProduct } from '@/data/products';
+import { getProductsWithCurrentDownloads } from '@/lib/product-updates/catalog';
+import { flagshipProductIds, openProjectIds, selectLabProducts, selectProductLine } from '@/data/product-tracks';
 import { FOUR_SYMBOLS } from '@/data/celestial';
 import type { Locale } from '@/i18n/routing';
 import { buildOpenGraphMetadata } from '@/lib/seo';
@@ -41,13 +42,25 @@ export default async function ProductsPage({ params }: Props) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'ProductsPage' });
 
-  const prices = SHOW_PRICING ? await storefrontPrices() : null;
+  const [products, prices] = await Promise.all([
+    getProductsWithCurrentDownloads(),
+    SHOW_PRICING ? storefrontPrices() : null,
+  ]);
   const all = products.map(product => localizeProduct(product, locale as Locale));
   const labels = Object.fromEntries(products.map(product => [product.id, productPrice(product, prices, locale as Locale)]));
   const line = selectProductLine(all);
   const lab = selectLabProducts(all);
   const flagship = line.slice(0, flagshipProductIds.length);
   const funnel = line.slice(flagshipProductIds.length);
+
+  const openIds = new Set<string>(openProjectIds);
+  const labTools = lab.filter(product => !openIds.has(product.id));
+  const open = lab.filter(product => openIds.has(product.id));
+  const card = (product: (typeof all)[number]) => (
+    <div key={product.id} id={product.id} className="scroll-mt-28">
+      <ProductCard product={product} locale={locale as Locale} price={labels[product.id]} />
+    </div>
+  );
 
   const lineAccent = FOUR_SYMBOLS.azureDragon;
   const labAccent = FOUR_SYMBOLS.blackTortoise;
@@ -72,10 +85,13 @@ export default async function ProductsPage({ params }: Props) {
                   <h1 className="t-title-2 text-white">{t('title')}</h1>
                   <p className="t-footnote max-w-xl text-white/55">{t('description')}</p>
                 </div>
-                <p className="t-footnote shrink-0 text-pretty text-white/40">
-                  <span className="mr-1.5 text-white/55">{t('productMix')}</span>
-                  {t('inventoryLine', { total: all.length, line: line.length, free: funnel.length, lab: lab.length })}
-                </p>
+                <nav aria-label={t('productMix')} className="flex flex-wrap items-center gap-x-4 text-sm text-white/75">
+                  <a className="inline-flex min-h-11 items-center gap-1.5 hover:text-white" href="#core">{t('navLine')} <span className="tabular-nums">{line.length}</span></a>
+                  <a className="inline-flex min-h-11 items-center gap-1.5 hover:text-white" href="#lab">{t('navLab')} <span className="tabular-nums">{lab.length}</span></a>
+                  <a className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-[var(--site-accent)]" href="#open-projects">
+                    {t('newProjects', { count: open.length })} <span aria-hidden="true">↓</span>
+                  </a>
+                </nav>
               </div>
             </div>
           </header>
@@ -84,7 +100,8 @@ export default async function ProductsPage({ params }: Props) {
             ariaLabel={t('sectionNav')}
             items={[
               ...line.map((product) => ({ id: product.id, name: product.name, group: 'line' })),
-              ...lab.map((product) => ({ id: product.id, name: product.name, group: 'lab' })),
+              ...labTools.map((product) => ({ id: product.id, name: product.name, group: 'lab' })),
+              ...open.map((product) => ({ id: product.id, name: product.name, group: 'open' })),
             ]}
           />
         </div>
@@ -120,11 +137,7 @@ export default async function ProductsPage({ params }: Props) {
             <section id="free" className="scroll-mt-24">
               <GroupLabel text={t('groupFree')} rgb={lineAccent.rgb} note={t('groupFreeNote')} />
               <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
-                {funnel.map((product) => (
-                  <div key={product.id} id={product.id} className="scroll-mt-28">
-                    <ProductCard product={product} locale={locale as Locale} price={labels[product.id]} />
-                  </div>
-                ))}
+                {funnel.map(card)}
               </div>
             </section>
           </div>
@@ -155,11 +168,12 @@ export default async function ProductsPage({ params }: Props) {
               note={t('labNote')}
             />
             <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
-              {lab.map((product) => (
-                <div key={product.id} id={product.id} className="scroll-mt-28">
-                  <ProductCard product={product} locale={locale as Locale} price={labels[product.id]} />
-                </div>
-              ))}
+              {labTools.map(card)}
+            </div>
+            <div id="open-projects" className="mt-12 scroll-mt-28 border-t border-white/10 pt-8">
+              <h3 className="t-title-2">{t('openProjectsTitle')}</h3>
+              <p className="mb-7 mt-3 text-[15px] leading-relaxed text-white/75">{t('openProjectsNote')}</p>
+              <div className="grid grid-cols-1 gap-7 md:grid-cols-2">{open.map(card)}</div>
             </div>
           </div>
         </section>

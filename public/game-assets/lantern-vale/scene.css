@@ -1,0 +1,3 @@
+html,body{margin:0;height:100%;background:#101820;overflow:hidden;font-family:Georgia,'Times New Roman',serif}
+  #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(1200px 700px at 50% 30%,#1d2f3a,#0b1218)}
+  canvas{box-shadow:0 24px 80px rgba(0,0,0,.55);border-radius:10px;max-width:100vw;max-height:100vh}

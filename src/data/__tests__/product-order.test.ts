@@ -18,6 +18,10 @@ const expectedOrder = [
   'duocast',
   'maclike',
   'selection-translator',
+  'lantern-vale',
+  'meteor-kart-gp',
+  'wechat-bridge',
+  'muse-wechat-bridge',
 ];
 
 describe('产品展示顺序', () => {

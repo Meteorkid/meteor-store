@@ -69,7 +69,7 @@ describe('选择函数', () => {
     expect(line[0].id).toBe(FLAGSHIP_PRODUCT_ID);
   });
 
-  it('实验室取七款', () => {
+  it('实验室按配置顺序展示', () => {
     expect(selectLabProducts(products).map((p) => p.id)).toEqual([...labProductIds]);
   });
 

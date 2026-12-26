@@ -44,9 +44,12 @@ vi.mock('@/components/TransitionLink', () => ({
 }));
 vi.mock('@/components/Header', () => ({ default: () => null }));
 vi.mock('@/components/Footer', () => ({ default: () => null }));
+// 这些用例只做同步 HTML 断言，异步社区数据和实际跳转由社区、浏览器用例覆盖。
+vi.mock('@/components/product-community/ProductCommunityPreview', () => ({
+  default: ({ productId }: { productId: string }) => <section data-community-product={productId} />,
+}));
 vi.mock('@/components/ProductGallery', () => ({ default: () => null }));
 vi.mock('@/components/ProductVisual', () => ({ default: () => null }));
-vi.mock('@/data/product-cover-sources', () => ({ DARK_COVER_PRODUCT_IDS: new Set<string>() }));
 vi.mock('@/components/InstallCommand', () => ({ default: () => null }));
 vi.mock('@/components/DownloadSection', () => ({
   default: ({ product }: { product: LocalizedProduct }) => (
@@ -92,12 +95,19 @@ describe('购买前的学生免费计划提示', () => {
     const messages = (locale === 'en' ? en : zh).StudentPage;
     for (const product of products) {
       const html = await renderProduct(product.id, locale);
+      expect(html).toContain(`data-community-product="${product.id}"`);
       const hero = html.split('</section>')[0];
       const email = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(messages.emailSubject + ' · ' + product.name[locale])}`;
       expect(hero, product.id).toContain('href="/student"');
       expect(hero).toContain(messages.title);
       expect(hero).toContain(locale === 'zh' ? '学校邮箱' : 'school email');
       expect(hero).toContain(email);
+      if (!product.pricing.length) {
+        expect(html).not.toContain('id="pricing"');
+        expect(html).not.toContain('data-testid="pricing-cards"');
+        expect(html).not.toContain('/api/payment/');
+        continue;
+      }
       const pricing = html.split('id="pricing"')[1].split('data-testid="pricing-cards"')[0];
       if (product.pricing.some(plan => plan.price > 0) && product.status !== 'coming_soon') {
         expect(html).toContain(locale === 'en' ? `data-usd-offer="${product.id}"` : 'data-testid="pricing-cards"');
@@ -106,6 +116,28 @@ describe('购买前的学生免费计划提示', () => {
         expect(pricing).toContain(email);
       } else {
         expect(pricing).not.toContain('href="/student"');
+      }
+    }
+  });
+
+  it.each(['zh', 'en'] as const)('%s 七个体验的首屏和页尾都用隔离的新窗口，正文不嵌套应用', async locale => {
+    const experiences = {
+      'ex-memory': '/apps/ex-memory',
+      tollow: '/apps/tollow/trial',
+      'webgl-fluid-sim': '/apps/webgl-fluid-sim/trial',
+      'chakra-visualizer': '/apps/chakra-visualizer/trial',
+      'skeleton-anatomy': '/apps/skeleton-anatomy/trial',
+      'meteor-kart-gp': '/play/meteor-kart-gp',
+      'lantern-vale': '/play/lantern-vale',
+    };
+    for (const [id, href] of Object.entries(experiences)) {
+      const html = await renderProduct(id, locale);
+      expect(html).not.toContain('<iframe');
+      const links = (html.match(/<a [^>]*>/g) ?? []).filter(tag => tag.includes(`href="${href}"`));
+      expect(links, id).toHaveLength(2);
+      for (const link of links) {
+        expect(link).toContain('target="_blank"');
+        expect(link).toContain('rel="noopener noreferrer"');
       }
     }
   });
@@ -198,8 +230,9 @@ describe('产品下载与登录路径', () => {
 
   it.each([
     ['xisland', '下载 DMG'],
-    ['xnook', '下载 DMG'],
-    ['statux', 'macOS 二进制 (Apple 芯片)'],
+    ['xnook', zh.ProductDetailPage.chooseDownload],
+    ['statux', zh.ProductDetailPage.chooseDownload],
+    ['duocast', zh.ProductDetailPage.chooseDownload],
   ])('%s 首屏下载按钮指向已有下载区', async (id, label) => {
     const html = renderToStaticMarkup(await ProductPage({
       params: Promise.resolve({ locale: 'zh', id }),
