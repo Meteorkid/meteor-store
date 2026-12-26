@@ -7,6 +7,9 @@ import { listIeltsPairs } from '@/lib/ielts/catalog';
 import { loadIeltsAlignment } from '@/lib/ielts/alignment';
 import { getIeltsProgressEntry } from '@/lib/ielts/service';
 import { IELTS_CRITERION_LABELS, countWords, type IeltsCriterionKey } from '@/lib/ielts/types';
+import { SITE_URL } from '@/lib/constants';
+import { buildOpenGraphMetadata, safeJsonLd } from '@/lib/seo';
+import { buildBreadcrumbSchema, ORGANIZATION_ID } from '@/lib/structured-data';
 import { categoryLabel, ieltsCopy, topicLabel } from '@/components/ielts/ielts-text';
 import IeltsComparison from '@/components/ielts/IeltsComparison';
 import IeltsLearningNotes, { IeltsStudyLinks } from '@/components/ielts/IeltsLearningNotes';
@@ -29,10 +32,18 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const pair = (await listIeltsPairs()).find(item => item.slug === slug);
   if (!pair) return { title: copy.notFound, robots: { index: false, follow: false } };
   const typedLocale = locale === 'en' ? 'en' : 'zh';
+  const title = `${pair.content.title[typedLocale]} · ${copy.title}`;
+  const description = pair.content.prompt[typedLocale].slice(0, 160);
   return {
-    title: `${pair.content.title[typedLocale]} · ${copy.title}`,
-    description: pair.content.prompt[typedLocale].slice(0, 160),
+    title,
+    description,
     robots: { index: true, follow: true },
+    ...buildOpenGraphMetadata({
+      title,
+      description,
+      path: `/${locale}/study/ielts/${slug}`,
+      locale,
+    }),
   };
 }
 
@@ -57,9 +68,31 @@ export default async function IeltsPairPage({ params }: { params: Promise<{ loca
   const lowWords = countWords(content.segments.map(segment => segment.low).join(' '));
   const highWords = countWords(content.segments.map(segment => segment.high).join(' '));
   const criteriaByKey = new Map(content.criteria.map(item => [item.key, item.note]));
+  const pageUrl = `${SITE_URL}/${locale}/study/ielts/${pair.slug}`;
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: typedLocale === 'zh' ? '首页' : 'Home', url: `${SITE_URL}/${locale}` },
+    { name: typedLocale === 'zh' ? '雅思写作对照' : 'IELTS Writing Comparisons', url: `${SITE_URL}/${locale}/study/ielts` },
+    { name: content.title[typedLocale], url: pageUrl },
+  ]);
+  const resourceSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'LearningResource',
+    name: `${content.title[typedLocale]} · ${copy.title}`,
+    description: content.prompt[typedLocale].slice(0, 160),
+    url: pageUrl,
+    inLanguage: typedLocale === 'zh' ? 'zh-CN' : 'en',
+    learningResourceType: typedLocale === 'zh' ? '雅思写作范文对照' : 'IELTS writing comparison',
+    educationalLevel: 'IELTS Band 5 to Band 8',
+    isAccessibleForFree: true,
+    provider: { '@id': ORGANIZATION_ID },
+  };
 
   return (
     <article className="mx-auto max-w-6xl">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd([breadcrumbSchema, resourceSchema]) }}
+      />
       <Link href="/study/ielts" className="t-footnote text-white/55 transition-colors hover:text-white">
         {copy.backToLibrary}
       </Link>
@@ -154,6 +187,23 @@ export default async function IeltsPairPage({ params }: { params: Promise<{ loca
           ) : <span />}
         </nav>
       )}
+
+      <section className="mt-12 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+        <p className="t-eyebrow text-violet-300">
+          {typedLocale === 'zh' ? '配套免费工具' : 'Free study tools'}
+        </p>
+        <div className="mt-3 flex flex-wrap gap-3">
+          <Link href="/study/ielts/listening" className="rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-sm text-white/85 transition-colors hover:bg-white/10">
+            {typedLocale === 'zh' ? '雅思听力题库 →' : 'IELTS Listening Library →'}
+          </Link>
+          <Link href="/products/selection-translator" className="rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-sm text-white/85 transition-colors hover:bg-white/10">
+            {typedLocale === 'zh' ? 'SelectWrite 划词精读与改写 →' : 'SelectWrite Translator & Rewriter →'}
+          </Link>
+          <Link href="/products/tollow" className="rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-sm text-white/85 transition-colors hover:bg-white/10">
+            {typedLocale === 'zh' ? 'Tollow 沉浸式英语打字 →' : 'Tollow Typing Practice →'}
+          </Link>
+        </div>
+      </section>
     </article>
   );
 }

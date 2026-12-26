@@ -170,6 +170,8 @@ const nextConfig: NextConfig = {
     const redirects = [
       { source: '/playground', destination: '/products', permanent: true },
       { source: '/:locale(zh|en)/playground', destination: '/:locale/products', permanent: true },
+      // 写作对照真实入口在 /study/ielts；承接猜测 /writing 的访客与外链避免 404
+      { source: '/:locale(zh|en)/study/ielts/writing', destination: '/:locale/study/ielts', permanent: true },
       {
         source: '/:locale(zh|en)/study/debate/2023-love-necessity-pro',
         destination: '/:locale/study/debate/2023-love-necessity',

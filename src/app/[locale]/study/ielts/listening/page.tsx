@@ -6,6 +6,9 @@ import { listListeningTests, listListeningLessons } from '@/lib/ielts-listening/
 import { getListeningPracticeOverview } from '@/lib/ielts-listening/attempts';
 import { paginateListeningTests, parseListeningPageParam } from '@/lib/ielts-listening/pagination';
 import { listeningText } from '@/components/ielts-listening/listening-text';
+import { SITE_URL } from '@/lib/constants';
+import { buildOpenGraphMetadata, safeJsonLd } from '@/lib/seo';
+import { buildBreadcrumbSchema, ORGANIZATION_ID } from '@/lib/structured-data';
 
 export const dynamic = 'force-dynamic';
 
@@ -18,7 +21,17 @@ export const dynamic = 'force-dynamic';
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const copy = listeningText[locale === 'en' ? 'en' : 'zh'];
-  return { title: copy.metaTitle, description: copy.metaDescription, robots: { index: true, follow: true } };
+  return {
+    title: copy.metaTitle,
+    description: copy.metaDescription,
+    robots: { index: true, follow: true },
+    ...buildOpenGraphMetadata({
+      title: copy.metaTitle,
+      description: copy.metaDescription,
+      path: `/${locale}/study/ielts/listening`,
+      locale,
+    }),
+  };
 }
 
 function estimateMinutes(wordCount: number): number {
@@ -63,8 +76,28 @@ export default async function ListeningLibraryPage({ params, searchParams }: {
   const buttonClass = 'inline-flex min-h-11 items-center rounded-xl border border-white/10 px-4 text-sm font-semibold text-white/85 transition-colors hover:bg-white/10';
   const numberClass = 'inline-flex min-h-11 items-center justify-center rounded-xl border border-white/10 px-3 text-sm font-semibold text-white/70 transition-colors hover:bg-white/10';
   const currentClass = 'inline-flex min-h-11 items-center justify-center rounded-xl border border-violet-300/40 bg-violet-400/15 px-3 text-sm font-semibold text-white';
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: typedLocale === 'zh' ? '首页' : 'Home', url: `${SITE_URL}/${locale}` },
+    { name: typedLocale === 'zh' ? '雅思写作对照' : 'IELTS Writing Comparisons', url: `${SITE_URL}/${locale}/study/ielts` },
+    { name: copy.title, url: `${SITE_URL}/${locale}/study/ielts/listening` },
+  ]);
+  const resourceSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'LearningResource',
+    name: copy.metaTitle,
+    description: copy.metaDescription,
+    url: `${SITE_URL}/${locale}/study/ielts/listening`,
+    inLanguage: typedLocale === 'zh' ? 'zh-CN' : 'en',
+    learningResourceType: typedLocale === 'zh' ? '雅思听力练习题库' : 'IELTS listening practice library',
+    isAccessibleForFree: true,
+    provider: { '@id': ORGANIZATION_ID },
+  };
 
   return <div className="mx-auto max-w-6xl">
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: safeJsonLd([breadcrumbSchema, resourceSchema]) }}
+    />
     <header className="border-b border-white/10 pb-5">
       <p className="t-eyebrow text-violet-300">{copy.eyebrow}</p>
       <h1 className="mt-2 t-title-2 text-white">{copy.title}</h1>

@@ -5,6 +5,9 @@ import { listIeltsPairs } from '@/lib/ielts/catalog';
 import { listIeltsProgress } from '@/lib/ielts/service';
 import { countWords } from '@/lib/ielts/types';
 import { ieltsCopy } from '@/components/ielts/ielts-text';
+import { SITE_URL } from '@/lib/constants';
+import { buildOpenGraphMetadata, safeJsonLd } from '@/lib/seo';
+import { buildBreadcrumbSchema, ORGANIZATION_ID } from '@/lib/structured-data';
 import ExpandableText from '@/components/app/ExpandableText';
 import IeltsLibrary, { type IeltsLibraryItem } from '@/components/ielts/IeltsLibrary';
 
@@ -24,6 +27,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: copy.metaTitle,
     description: copy.metaDescription,
     robots: { index: true, follow: true },
+    ...buildOpenGraphMetadata({
+      title: copy.metaTitle,
+      description: copy.metaDescription,
+      path: `/${locale}/study/ielts`,
+      locale,
+    }),
   };
 }
 
@@ -52,8 +61,27 @@ export default async function IeltsLibraryPage({ params }: { params: Promise<{ l
     bookmarked: Boolean(progressBySlug.get(pair.slug)?.bookmarkedAt),
   }));
 
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: typedLocale === 'zh' ? '首页' : 'Home', url: `${SITE_URL}/${locale}` },
+    { name: typedLocale === 'zh' ? '雅思写作对照' : 'IELTS Writing Comparisons', url: `${SITE_URL}/${locale}/study/ielts` },
+  ]);
+  const collectionSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: copy.metaTitle,
+    description: copy.metaDescription,
+    url: `${SITE_URL}/${locale}/study/ielts`,
+    inLanguage: typedLocale === 'zh' ? 'zh-CN' : 'en',
+    isAccessibleForFree: true,
+    publisher: { '@id': ORGANIZATION_ID },
+  };
+
   return (
     <div className="mx-auto max-w-6xl">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd([breadcrumbSchema, collectionSchema]) }}
+      />
       <header className="mb-5 border-b border-white/10 pb-4">
         {/* 计数并到眉标那一行的右侧：手机上空出一行就是一张卡片的高度 */}
         <div className="flex max-w-3xl items-baseline justify-between gap-3">
