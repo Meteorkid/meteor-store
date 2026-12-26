@@ -865,6 +865,8 @@ function fuzzyEntryScore(entry: SearchEntry, terms: string[]): number {
           best = Math.max(best, 5);
         } else {
           for (const token of entry.keywords.split(CJK_OR_WORD)) {
+            // 精确子串已经过单词边界检查，避免漏字匹配再次接受 microscope 中的 scope。
+            if (token.includes(term)) continue;
             if (token.length >= term.length && token.length <= term.length * 2 + 2 && isLatin(token) && isOrderedSubsequence(term, token)) {
               best = Math.max(best, 5);
               break;
