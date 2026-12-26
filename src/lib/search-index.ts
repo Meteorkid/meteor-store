@@ -117,10 +117,11 @@ const NAV_SEARCH_ALIASES: Record<string, string> = {
   'study-ielts': '雅思 IELTS 雅思写作 作文 范文 写作对照 ielts writing essays',
   'study-listening': '雅思听力 听力 听力题库 原文 精听 点词查词 listening IELTS listening transcript dictation',
   'study-tem8': '专八 英语专业八级 TEM8 TEM-8 整卷 真题 模拟卷 听力 阅读 改错 翻译 写作 full paper mock exam',
+  music: '音乐 钢琴 曲谱 五线谱 琴谱 PDF MusicXML MIDI 予安 piano sheet music scores classical christmas',
 };
 
 function navigationPageEntries(locale: Locale): SearchEntry[] {
-  return getHeaderNavigation(SHOW_PRICING).flatMap(group =>
+  const grouped = getHeaderNavigation(SHOW_PRICING).flatMap(group =>
     [group.overview, ...group.sections.flatMap(section => section.links)]
       .filter(link => PUBLIC_NAV_PATHS.has(link.href.split(/[?#]/)[0]))
       .map(link => withPinyin(link.id === 'daily-overview' ? group.label[locale] : link.label[locale], {
@@ -138,6 +139,19 @@ function navigationPageEntries(locale: Locale): SearchEntry[] {
           link.href, NAV_SEARCH_ALIASES[link.id] ?? ''].join(' ').toLowerCase(),
       })),
   );
+  const musicTitle = locale === 'en' ? 'Music · Piano Scores' : '音乐专区 · 钢琴曲谱';
+  const musicEntry = withPinyin(musicTitle, {
+    id: 'page-music',
+    title: musicTitle,
+    subtitle: locale === 'en'
+      ? 'Public-domain piano scores with free PDF, MusicXML and MIDI downloads.'
+      : '公版钢琴曲完整谱面，免费下载 PDF、MusicXML 与 MIDI。',
+    group: '页面',
+    href: '/music',
+    directQueries: ['音乐', '钢琴', '曲谱', 'music', 'piano', 'scores'],
+    keywords: `音乐 钢琴 曲谱 予安 music piano scores /music ${NAV_SEARCH_ALIASES.music}`.toLowerCase(),
+  });
+  return [...grouped, musicEntry];
 }
 
 /** 值得被"发现"的终端彩蛋命令（搜索也是彩蛋地图） */

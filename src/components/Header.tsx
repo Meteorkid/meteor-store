@@ -398,6 +398,21 @@ export default function Header({ variant = 'default' }: HeaderProps = {}) {
                 </div>
               );
             })}
+            <div className={styles.navGroup} data-active={pathname === '/music' || pathname.startsWith('/music/') || undefined}>
+              <Link
+                href="/music"
+                className={styles.navLink}
+                onClick={event => {
+                  if (event.button === 0 && event.detail > 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+                    rememberNavigationPointer(event.clientX, event.clientY);
+                  }
+                  closeNavigation();
+                }}
+                aria-current={pathname === '/music' ? 'page' : undefined}
+              >
+                {locale === 'en' ? 'Music' : '音乐'}
+              </Link>
+            </div>
           </nav>
 
           <div className={styles.utilities}
@@ -513,6 +528,19 @@ export default function Header({ variant = 'default' }: HeaderProps = {}) {
                 </div>
               );
             })}
+            <div className={styles.mobileGroup}>
+              <div className={styles.mobileHeading}>
+                <Link
+                  href="/music"
+                  className={styles.mobileLink}
+                  data-active={pathname === '/music' || pathname.startsWith('/music/') || undefined}
+                  onClick={closeNavigation}
+                  aria-current={pathname === '/music' ? 'page' : undefined}
+                >
+                  <span className="t-title-3">{locale === 'en' ? 'Music' : '音乐'}</span>
+                </Link>
+              </div>
+            </div>
             <div className={styles.mobileLanguage}>
               <span className={styles.mobileLanguageLabel}>{locale === 'en' ? 'Language' : '语言'}</span>
               <LanguageSwitcher />

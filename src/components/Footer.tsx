@@ -103,6 +103,11 @@ export default function Footer(_props: FooterProps) {
                 </li>
               ))}
               <li>
+                <Link href="/music" className="text-muted-foreground hover:text-foreground text-sm transition-colors">
+                  {locale === 'en' ? 'Music & Scores' : '音乐专区 · 曲谱'}
+                </Link>
+              </li>
+              <li>
                 <a
                   href={`/${locale}/blog/feed.xml`}
                   className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground text-sm transition-colors"

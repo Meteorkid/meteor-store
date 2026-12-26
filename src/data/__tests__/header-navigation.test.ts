@@ -57,11 +57,13 @@ describe('全站二级导航', () => {
     expect(hrefs.filter(href => href.startsWith('/blog/section/'))).toEqual(blogSections.map(section => `/blog/section/${section.slug}`));
   });
 
-  it('辩论双语文稿是学习区入口，不占用博客分区', () => {
+  it('辩论双语文稿是学习区入口，不占用博客分区；音乐专区独立于博客菜单', () => {
     const hrefs = links().map(link => link.href);
     expect(hrefs).toContain('/study/debate');
     expect(blogSections.map(section => section.id)).not.toContain('debate-transcript');
     expect(hrefs).not.toContain('/blog/section/debate-transcript');
+    const blog = getHeaderNavigation(false).find(group => group.id === 'content')!;
+    expect(blog.sections.flatMap(section => section.links).map(link => link.href)).not.toContain('/music');
   });
 
   it('每个菜单目标都有实际页面，实验室锚点没有漂移', () => {

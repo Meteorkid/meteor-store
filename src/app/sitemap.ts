@@ -12,6 +12,7 @@ import { listClassicDebates } from '@/lib/debate-classics/catalog';
 import { listTem8Papers } from '@/lib/tem8/catalog';
 import { CHANGELOG_PRODUCT_IDS } from '@/data/product-changelog';
 import { alternativeDetails } from '@/data/xisland-alternative-details';
+import { getPublishedMusicScores } from '@/data/music-scores';
 
 const BASE_URL = SITE_URL;
 const LOCALES = ['zh', 'en'] as const;
@@ -57,8 +58,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       : []),
     { url: `${BASE_URL}/blog`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.6 },
     { url: `${BASE_URL}/music`, lastModified: now, changeFrequency: 'weekly' as const, priority: 0.7 },
-    ...['ep15-carol-of-the-bells', 'ep16-silent-night', 'ep17-jingle-bells', 'ep18-we-wish-you-a-merry-christmas', 'ep19-deck-the-halls', 'ep20-o-christmas-tree'].map(slug => ({
-      url: `${BASE_URL}/music/${slug}`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.6,
+    ...getPublishedMusicScores().map(score => ({
+      url: `${BASE_URL}/music/${score.slug}`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.6,
     })),
     { url: `${BASE_URL}/blog/stars`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.4 },
     { url: `${BASE_URL}/story`, lastModified: now, changeFrequency: 'yearly' as const, priority: 0.5 },
