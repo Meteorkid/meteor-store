@@ -8,6 +8,7 @@ import { SHOW_PRICING, categoryLabels } from '@/lib/constants';
 import { blogSections, type LocalizedText } from '@/data/blog-sections';
 import { getHeaderNavigation } from '@/data/header-navigation';
 import { localizeHelpArticles } from '@/data/help-articles';
+import { categoryLabel, musicScores } from '@/data/music-scores';
 import type { Locale } from '@/i18n/routing';
 import { pinyin } from 'pinyin-pro';
 import { latinSearchPatternSource } from './search-patterns';
@@ -15,7 +16,7 @@ import { latinSearchPatternSource } from './search-patterns';
 export const MAX_SEARCH_QUERY_LENGTH = 160;
 
 export type SearchGroup =
-  | '产品' | '页面' | '帮助' | '博客' | '彩蛋'
+  | '产品' | '页面' | '帮助' | '博客' | '音乐' | '彩蛋'
   | '每日一新' | '硕士申请' | '竞赛规划' | '机会库' | '学习资料' | '影视';
 
 export interface SearchEntry {
@@ -309,12 +310,51 @@ export function buildIndex(locale: Locale): SearchEntry[] {
     }),
   );
 
+  const musicEntries: SearchEntry[] = musicScores.map(score => {
+    const zh = locale === 'zh';
+    const title = zh ? score.titleZh : score.title;
+    const epNum = score.episode.replace(/^ep0*/i, '') || '0';
+    const subtitleParts = [
+      score.episode.toUpperCase(),
+      categoryLabel(score.category, zh),
+      score.composer,
+      score.status === 'published'
+        ? (zh ? 'PDF · MusicXML · MIDI' : 'PDF · MusicXML · MIDI')
+        : (zh ? '演奏视频' : 'Video'),
+    ];
+    return withPinyin(title, {
+      id: `music-${score.slug}`,
+      title,
+      subtitle: subtitleParts.join(' · '),
+      group: '音乐',
+      href: score.status === 'published' ? `/music/${score.slug}` : '/music',
+      keywords: [
+        score.episode,
+        `ep${epNum}`,
+        `第${epNum}期`,
+        score.titleZh,
+        score.title,
+        score.composer,
+        score.keySignature.zh,
+        score.keySignature.en,
+        score.timeSignature,
+        score.difficulty.zh,
+        score.difficulty.en,
+        categoryLabel(score.category, true),
+        categoryLabel(score.category, false),
+        '钢琴 曲谱 五线谱 音乐 piano sheet music score',
+        ...(score.aliases ?? []),
+      ].join(' ').toLowerCase(),
+    });
+  });
+
   return [
     ...productEntries,
     ...appEntries,
     ...pageEntries,
     ...navigationPageEntries(locale),
     ...sectionEntries,
+    ...musicEntries,
     ...helpArticleEntries,
     ...faqEntries,
     ...eggEntries,
@@ -547,6 +587,9 @@ export interface ParsedQuery {
 
 const FILTER_PREFIXES: Array<{ prefix: string; group: SearchGroup }> = [
   { prefix: 'blog:', group: '博客' },
+  { prefix: 'music:', group: '音乐' },
+  { prefix: '音乐:', group: '音乐' },
+  { prefix: '曲谱:', group: '音乐' },
   { prefix: 'help:', group: '帮助' },
   { prefix: '产品:', group: '产品' },
   { prefix: 'page:', group: '页面' },
@@ -784,6 +827,16 @@ function cjkWindowScore(value: string, term: string): number {
   return best;
 }
 
+/** 有序子序列检查：用于拼写漏字母的模糊兜底（如 bchprld → bachprelude）。 */
+function isOrderedSubsequence(needle: string, haystack: string): boolean {
+  if (!needle || needle.length > haystack.length) return false;
+  let i = 0;
+  for (let j = 0; j < haystack.length && i < needle.length; j++) {
+    if (needle[i] === haystack[j]) i++;
+  }
+  return i === needle.length;
+}
+
 /** 逐词模糊：标题/副标题/关键词里任意字段接近即可，多个查询词仍须全部命中。 */
 function fuzzyEntryScore(entry: SearchEntry, terms: string[]): number {
   let total = 0;
@@ -796,10 +849,29 @@ function fuzzyEntryScore(entry: SearchEntry, terms: string[]): number {
       fuzzyFieldScore(entry.keywords, term) - 2,
       Math.min(30, scoreTerm(entry, term)),
     );
-    // 全拼整体打错（如 xianggangdaxu）也给一次机会。
-    if (isLatin(term) && term.length >= 5 && Math.abs(entry.fullPinyin.length - term.length) <= 2) {
-      const distance = levenshtein(term, entry.fullPinyin);
-      if (distance <= 1) best = Math.max(best, 8);
+    // 全拼整体或前缀打错（如 xianggangdaxu / beichuan）也给一次机会。
+    if (isLatin(term) && term.length >= 5) {
+      if (Math.abs(entry.fullPinyin.length - term.length) <= 2 && levenshtein(term, entry.fullPinyin) <= 1) {
+        best = Math.max(best, 8);
+      } else if (entry.fullPinyin.length >= term.length - 1 && levenshtein(term, entry.fullPinyin.slice(0, term.length)) <= 1) {
+        best = Math.max(best, 7);
+      }
+      // 有序子序列兜底（漏打元音/字母，如 xislnd → xisland、interstlr → interstellar）。
+      if (best <= 0) {
+        const compactTitle = entry.title.toLowerCase().replace(/[^a-z0-9]/g, '');
+        if (compactTitle.length >= term.length && isOrderedSubsequence(term, compactTitle)) {
+          best = Math.max(best, 6);
+        } else if (entry.fullPinyin.length >= term.length && isOrderedSubsequence(term, entry.fullPinyin)) {
+          best = Math.max(best, 5);
+        } else {
+          for (const token of entry.keywords.split(CJK_OR_WORD)) {
+            if (token.length >= term.length && token.length <= term.length * 2 + 2 && isLatin(token) && isOrderedSubsequence(term, token)) {
+              best = Math.max(best, 5);
+              break;
+            }
+          }
+        }
+      }
     }
     if (best <= 0) return 0;
     total += best;
@@ -824,7 +896,7 @@ function fuzzySearch(
     })
     .filter((r): r is { entry: SearchEntry; total: number } => r !== null)
     .sort((a, b) => b.total - a.total || a.entry.title.length - b.entry.title.length)
-    .slice(0, Math.min(5, limit));
+    .slice(0, Math.min(8, limit));
   return scored.map(r => r.entry);
 }
 
@@ -835,6 +907,7 @@ const GROUP_BREADCRUMB: Record<SearchGroup, LocalizedText> = {
   '页面': { zh: '', en: '' },
   '帮助': { zh: '帮助中心', en: 'Help Center' },
   '博客': { zh: '博客', en: 'Blog' },
+  '音乐': { zh: '音乐专区', en: 'Music' },
   '彩蛋': { zh: '店主的终端', en: 'Creator’s terminal' },
   '每日一新': { zh: '每日一新', en: 'Daily' },
   '硕士申请': { zh: '硕士申请', en: 'Master’s applications' },
@@ -849,6 +922,7 @@ const GROUP_ROOT: Record<SearchGroup, string> = {
   '页面': '/',
   '帮助': '/docs',
   '博客': '/blog',
+  '音乐': '/music',
   '彩蛋': '/',
   '每日一新': '/daily',
   '硕士申请': '/masters',

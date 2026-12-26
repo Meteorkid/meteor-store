@@ -29,13 +29,14 @@ import {
 
 // ── 常量 ──────────────────────────────────────────────
 
-const GROUP_ORDER: SearchGroup[] = ['产品', '页面', '帮助', '博客', '学习资料', '影视', '每日一新', '硕士申请', '竞赛规划', '机会库', '彩蛋'];
+const GROUP_ORDER: SearchGroup[] = ['产品', '页面', '音乐', '帮助', '博客', '学习资料', '影视', '每日一新', '硕士申请', '竞赛规划', '机会库', '彩蛋'];
 
 const GROUP_LABEL_KEY: Record<SearchGroup, string> = {
   '产品': 'groupProduct',
   '页面': 'groupPage',
   '帮助': 'groupHelp',
   '博客': 'groupBlog',
+  '音乐': 'groupMusic',
   '彩蛋': 'groupEasterEgg',
   '每日一新': 'groupDaily',
   '硕士申请': 'groupMasters',
@@ -58,6 +59,7 @@ const API_LIMIT = 120;
 const FILTER_PREFIX: Partial<Record<SearchGroup, string>> = {
   '产品': '@',
   '页面': 'page:',
+  '音乐': 'music:',
   '帮助': 'help:',
   '博客': 'blog:',
   '每日一新': 'daily:',

@@ -17,8 +17,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const zh = locale === 'zh';
   const title = zh ? '音乐专区 · 钢琴曲谱' : 'Music · Piano Scores';
   const description = zh
-    ? '予安的钢琴音乐：公版古典与圣诞钢琴曲完整谱面，PDF / MusicXML / MIDI 免费下载。'
-    : 'YuAn Piano Music: complete scores of public-domain classical and Christmas piano pieces, free PDF / MusicXML / MIDI downloads.';
+    ? '予安的钢琴音乐：全部 31 首完整黑白标准排版钢琴曲谱，PDF / MusicXML / MIDI 免费下载。'
+    : 'YuAn Piano Music: 31 complete piano scores in standard black-and-white notation with free PDF / MusicXML / MIDI downloads.';
   return { title, description, ...buildOpenGraphMetadata({ title, description, path: `/${locale}/music`, locale }) };
 }
 
@@ -26,13 +26,12 @@ export default async function MusicPage({ params }: { params: Promise<{ locale: 
   const { locale } = await params;
   const zh = locale === 'zh';
   const published = getPublishedMusicScores();
-  const videoOnlyCount = musicScores.filter((score) => score.status === 'video-only').length;
+  const totalPages = published.reduce((sum, score) => sum + (score.pages ?? 0), 0);
   const featured = published.find((score) => score.slug === 'ep43-bach-prelude-bwv846') ?? published[0];
   const featuredDuration = featured ? formatScoreDuration(featured.durationSec) : null;
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-black text-white">
-      {/* 柔和暖金背景光晕，让液态玻璃卡片有真实可折射的层次 */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-x-0 top-0 -z-0 h-[560px]"
@@ -56,19 +55,19 @@ export default async function MusicPage({ params }: { params: Promise<{ locale: 
                   <h1 className="t-title-1 text-white">{zh ? '音乐专区' : 'Music & Piano Scores'}</h1>
                   <p className="t-body mt-3 text-pretty text-white/70">
                     {zh
-                      ? '视频里弹的钢琴曲谱集中收录在这里。公版曲目开放完整黑白标准排版谱面，免费下载 PDF、MusicXML 与 MIDI；非公版曲目仅展示编排参数与视频入口。'
-                      : 'Scores from the piano videos live here. Public-domain pieces include complete black-and-white notation with free PDF, MusicXML and MIDI downloads; protected works list metadata and video links only.'}
+                      ? '视频里弹的钢琴曲谱集中收录在这里。全部 31 套已整理谱面开放完整预览与 PDF、MusicXML、MIDI 免费下载，支持拼音与模糊搜索。'
+                      : 'Scores from the piano videos live here. All 31 prepared scores offer full preview and free PDF, MusicXML and MIDI downloads with fuzzy search.'}
                   </p>
                 </div>
 
                 <dl className="grid shrink-0 grid-cols-3 gap-3 sm:gap-4">
                   <div className="glass rounded-2xl px-4 py-3 text-center">
-                    <dt className="text-[11px] text-white/60">{zh ? '公版可下载' : 'Downloadable'}</dt>
+                    <dt className="text-[11px] text-white/60">{zh ? '完整曲谱' : 'Full scores'}</dt>
                     <dd className="mt-1 text-2xl font-bold text-amber-200">{published.length}</dd>
                   </div>
                   <div className="glass rounded-2xl px-4 py-3 text-center">
-                    <dt className="text-[11px] text-white/60">{zh ? '仅视频曲目' : 'Video only'}</dt>
-                    <dd className="mt-1 text-2xl font-bold text-white">{videoOnlyCount}</dd>
+                    <dt className="text-[11px] text-white/60">{zh ? '总页数' : 'Total pages'}</dt>
+                    <dd className="mt-1 text-2xl font-bold text-white">{totalPages}</dd>
                   </div>
                   <div className="glass rounded-2xl px-4 py-3 text-center">
                     <dt className="text-[11px] text-white/60">{zh ? '下载格式' : 'Formats'}</dt>
@@ -91,7 +90,7 @@ export default async function MusicPage({ params }: { params: Promise<{ locale: 
                   <div className="min-w-0">
                     <p className="t-eyebrow flex items-center gap-2 text-amber-200">
                       <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-amber-200" />
-                      {zh ? '本周推荐 · 完整公版曲谱' : 'Featured · Public-domain score'}
+                      {zh ? '本周推荐 · 完整曲谱' : 'Featured · Complete score'}
                     </p>
                     <h2 className="t-title-2 mt-2 break-words text-white">
                       {zh ? featured.titleZh : featured.title}
@@ -178,8 +177,8 @@ export default async function MusicPage({ params }: { params: Promise<{ locale: 
             <footer className="t-footnote mt-10 space-y-1.5 border-t border-white/10 pt-6 text-white/60">
               <p>
                 {zh
-                  ? '版权说明：本站仅公开公版曲目的完整谱面、PDF、MusicXML 与 MIDI 下载；非公版曲目仅展示编排参数与视频入口。'
-                  : 'Copyright: complete score downloads are provided only for public-domain works. Protected pieces list metadata and video links only.'}
+                  ? '谱面由予安的钢琴音乐整理排版，仅供个人学习与练琴使用。'
+                  : 'Scores transcribed and arranged by YuAn Piano Music for personal study and practice.'}
               </p>
               <p>Piano samples: Salamander Grand Piano V3 by Alexander Holm, licensed under CC BY 3.0.</p>
             </footer>

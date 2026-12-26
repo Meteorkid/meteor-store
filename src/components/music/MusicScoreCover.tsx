@@ -15,19 +15,14 @@ const categoryGlow: Record<MusicCategory, string> = {
 };
 
 /**
- * 曲谱封面：已发布公版曲目直接用谱面第一页，非公版或待发布曲目用带五线谱肌理的占位封面。
+ * 曲谱封面：已收录谱面文件的曲目直接用谱面第一页，暂无源文件的曲目（如 ep04）用五线谱占位封面。
  * 列表页与详情页共用，保证「第一页即封面」的视觉一致。
  */
 export default function MusicScoreCover({ score, zh, priority = false, className = '' }: MusicScoreCoverProps) {
   const coverSrc = score.status === 'published' ? `/music-scores/${score.slug}-page1.png` : null;
   const statusLabel = score.status === 'published'
     ? (zh ? '可下载' : 'Download')
-    : score.status === 'coming-soon'
-      ? (zh ? '待发布' : 'Coming soon')
-      : (zh ? '仅视频' : 'Video only');
-  const placeholderLabel = score.status === 'coming-soon'
-    ? (zh ? '谱面制作中' : 'Score in progress')
-    : (zh ? '非公版 · 不开放下载' : 'Protected · info only');
+    : (zh ? '仅视频' : 'Video');
 
   return (
     <div
@@ -76,7 +71,7 @@ export default function MusicScoreCover({ score, zh, priority = false, className
             {score.composer}
           </p>
           <p className="relative mt-5 rounded-full border border-white/10 bg-black/35 px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-white/50">
-            {placeholderLabel}
+            {zh ? '暂无谱面文件' : 'No score file yet'}
           </p>
         </div>
       )}

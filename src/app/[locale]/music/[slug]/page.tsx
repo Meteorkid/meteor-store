@@ -135,7 +135,7 @@ export default async function MusicScorePage({
                 <div className="mt-7 border-t border-white/10 pt-6">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
                     <h2 className="t-title-4 text-white">{zh ? '下载完整谱面' : 'Download the full score'}</h2>
-                    <p className="t-footnote text-white/60">{zh ? '公版曲目 · 免费无需登录' : 'Public domain · free, no sign-in'}</p>
+                    <p className="t-footnote text-white/60">{zh ? '免费下载 · 无需登录' : 'Free download · no sign-in'}</p>
                   </div>
                   <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
                     {downloads.map((d, index) => (
@@ -261,8 +261,8 @@ export default async function MusicScorePage({
             <footer className="t-footnote mt-10 space-y-1.5 border-t border-white/10 pt-6 text-white/60">
               <p>
                 {zh
-                  ? '旋律属公版，谱面为自制编排，可自由用于练习；分享时请保留谱面说明。'
-                  : 'Public-domain melody, original arrangement. Free to use for practice; please keep the notice on the score when sharing.'}
+                  ? '谱面由予安的钢琴音乐整理排版，仅供个人学习与练琴使用。'
+                  : 'Scores transcribed and arranged by YuAn Piano Music for personal study and practice.'}
               </p>
               <p>Piano samples: Salamander Grand Piano V3 by Alexander Holm, licensed under CC BY 3.0.</p>
             </footer>
