@@ -16,8 +16,8 @@ interface MusicCatalogProps {
   zh: boolean;
 }
 
-const QUICK_SEARCH_ZH = ['巴赫', '久石让', '汉斯季默', '爱乐之城', '天空之城', '圣诞'];
-const QUICK_SEARCH_EN = ['Bach', 'Hisaishi', 'Zimmer', 'La La Land', 'Ghibli', 'Christmas'];
+const QUICK_SEARCH_ZH = ['巴赫', '久石让', '坂本龙一', '爱乐之城', '天空之城', '圣诞'];
+const QUICK_SEARCH_EN = ['Bach', 'Hisaishi', 'Sakamoto', 'La La Land', 'Ghibli', 'Christmas'];
 
 export default function MusicCatalog({ scores, zh }: MusicCatalogProps) {
   const [category, setCategory] = useState<MusicCategory | 'all'>('all');
@@ -50,7 +50,7 @@ export default function MusicCatalog({ scores, zh }: MusicCatalogProps) {
                   : 'border border-white/10 bg-white/[0.04] text-white/75 hover:border-white/25 hover:text-white'
               }`}
             >
-              <span>{zh ? '全部风格' : 'All'}</span>
+              <span>{zh ? '全部' : 'All'}</span>
               <span
                 className={`rounded-full px-1.5 py-0.5 text-[11px] leading-none ${
                   category === 'all' ? 'bg-black/15 text-neutral-950' : 'bg-white/10 text-white/60'
@@ -101,7 +101,7 @@ export default function MusicCatalog({ scores, zh }: MusicCatalogProps) {
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder={zh ? '搜曲名、拼音、作曲家、ep43（支持模糊匹配）' : 'Search title, composer, ep43 (fuzzy)…'}
+              placeholder={zh ? '搜曲名、拼音、作曲家或 ep04…' : 'Search title, composer or ep04…'}
               aria-label={zh ? '搜索曲目' : 'Search scores'}
               className="h-10 w-full rounded-full border border-white/14 bg-black/45 pl-10 pr-4 text-sm text-white placeholder:text-white/45 focus:border-amber-200/65 focus:outline-none"
             />
@@ -109,7 +109,7 @@ export default function MusicCatalog({ scores, zh }: MusicCatalogProps) {
         </div>
 
         <div className="mt-3.5 flex flex-wrap items-center gap-1.5 border-t border-white/10 pt-3.5">
-          <span className="mr-1 text-[11px] text-white/45">{zh ? '试试搜索' : 'Try'}</span>
+          <span className="mr-1 text-[11px] text-white/45">{zh ? '常搜' : 'Try'}</span>
           {quickTerms.map((term) => (
             <button
               key={term}
@@ -126,19 +126,19 @@ export default function MusicCatalog({ scores, zh }: MusicCatalogProps) {
               onClick={resetFilters}
               className="ml-auto text-xs text-amber-200/90 underline-offset-4 hover:text-amber-100 hover:underline"
             >
-              {zh ? '重置筛选' : 'Reset'}
+              {zh ? '重置' : 'Reset'}
             </button>
           )}
         </div>
       </div>
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-2 px-1">
-        <p className="t-footnote text-white/65">
-          {zh ? `共找到 ${filtered.length} 首曲目` : `Showing ${filtered.length} pieces`}
+        <p className="t-footnote text-white/60">
+          {zh ? `共 ${filtered.length} 首曲目` : `${filtered.length} pieces`}
         </p>
         {query.trim() && searchResult.usedFuzzy && filtered.length > 0 && (
           <p className="t-footnote text-amber-200/85">
-            {zh ? '已启用模糊匹配，为你推荐最接近的曲目' : 'Showing fuzzy matches closest to your query'}
+            {zh ? '已启用模糊匹配，展示最接近的结果' : 'Showing closest fuzzy matches'}
           </p>
         )}
       </div>
@@ -147,7 +147,7 @@ export default function MusicCatalog({ scores, zh }: MusicCatalogProps) {
         <div className="glass-card mt-4 flex flex-col items-center justify-center rounded-[1.75rem] px-6 py-16 text-center">
           <p className="t-title-3 text-white">{zh ? '没有找到匹配的曲目' : 'No matching scores found'}</p>
           <p className="t-footnote mt-2 max-w-md text-white/60">
-            {zh ? '换个关键词、试试拼音首字母（如 qyqx / tkzc），或清空筛选条件。' : 'Try another keyword, composer, or clear your filters.'}
+            {zh ? '换个关键词、试试拼音首字母（如 qyqx / tkzc），或重置筛选。' : 'Try another keyword or reset your filters.'}
           </p>
           <button
             type="button"
@@ -167,30 +167,24 @@ export default function MusicCatalog({ scores, zh }: MusicCatalogProps) {
                 : `${score.title} · ${score.composer}`
               : score.composer;
             const keyLabel = zh ? score.keySignature.zh : score.keySignature.en;
+            // 卡片保持精炼的音乐信息，不堆叠页数与文件格式噪声
             const metaChips = [
               categoryLabel(score.category, zh),
-              score.bars > 0 ? `${score.bars} ${zh ? '小节' : 'bars'}` : null,
               keyLabel !== '—' ? keyLabel : null,
               score.timeSignature !== '—' ? score.timeSignature : null,
               zh ? score.difficulty.zh : score.difficulty.en,
-              score.pages ? `${score.pages} ${zh ? '页' : 'pp'}` : null,
             ].filter(Boolean) as string[];
 
-            const actionLabel =
-              score.status === 'published'
-                ? zh
-                  ? '查看曲谱与下载'
-                  : 'View & download'
-                : zh
-                  ? '前往看视频'
-                  : 'Watch video';
-
-            const inner = (
-              <>
+            return (
+              <Link
+                key={score.slug}
+                href={`/music/${score.slug}`}
+                className="glass-card group relative flex h-full flex-col rounded-[1.75rem] p-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_70px_rgb(var(--site-glass-shadow)/0.24)]"
+              >
                 <MusicScoreCover score={score} zh={zh} priority={index < 3} />
-                <div className="flex flex-1 flex-col px-2 pb-2 pt-4">
+                <div className="flex flex-1 flex-col px-2.5 pb-2 pt-4">
                   <h3 className="t-title-3 break-words text-white">{title}</h3>
-                  <p className="t-footnote mt-1 break-words text-white/60">{subtitle}</p>
+                  <p className="t-footnote mt-1 line-clamp-1 text-white/60">{subtitle}</p>
 
                   {metaChips.length > 0 && (
                     <div className="mt-3 flex flex-wrap gap-1.5">
@@ -205,35 +199,19 @@ export default function MusicCatalog({ scores, zh }: MusicCatalogProps) {
                     </div>
                   )}
 
-                  <div className="mt-auto flex items-center justify-between gap-3 border-t border-white/10 pt-4">
+                  <div className="mt-auto flex items-center justify-between gap-3 border-t border-white/10 pt-3.5">
                     <span className="text-sm font-medium text-amber-200 transition-colors group-hover:text-amber-100">
-                      {actionLabel}
+                      {zh ? '查看与演奏' : 'View & play'}
                     </span>
-                    {score.status === 'published' ? (
-                      <span className="text-[11px] text-white/55">PDF · MusicXML · MIDI</span>
-                    ) : (
-                      <span
-                        aria-hidden="true"
-                        className="text-amber-200/85 transition-transform group-hover:translate-x-0.5"
-                      >
-                        ↗
-                      </span>
-                    )}
+                    <span
+                      aria-hidden="true"
+                      className="text-amber-200/80 transition-transform duration-200 group-hover:translate-x-0.5"
+                    >
+                      →
+                    </span>
                   </div>
                 </div>
-              </>
-            );
-
-            const cls =
-              'glass-card group relative flex h-full flex-col rounded-[1.75rem] p-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_70px_rgb(var(--site-glass-shadow)/0.24)]';
-            return score.status === 'published' ? (
-              <Link key={score.slug} href={`/music/${score.slug}`} className={cls}>
-                {inner}
               </Link>
-            ) : (
-              <a key={score.slug} href={score.videoUrl} target="_blank" rel="noreferrer" className={cls}>
-                {inner}
-              </a>
             );
           })}
         </div>

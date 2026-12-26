@@ -4,6 +4,7 @@ import { Link } from '@/i18n/navigation';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import MusicScoreCover from '@/components/music/MusicScoreCover';
+import PerformanceLaunchButton from '@/components/music/PerformanceLaunchButton';
 import ScorePageViewer from '@/components/music/ScorePageViewer';
 import {
   categoryLabel,
@@ -29,9 +30,9 @@ export async function generateMetadata({
   const zh = locale === 'zh';
   const title = zh ? `${score.titleZh} ${score.title} 钢琴谱` : `${score.title} — Piano Score`;
   const description = zh
-    ? `${score.title} 完整钢琴谱：${score.bars} 小节，${score.keySignature.zh}，PDF / MusicXML / MIDI 免费下载。`
-    : `Complete piano score for ${score.title}: ${score.bars} bars, free PDF / MusicXML / MIDI download.`;
-  const cover = score.status === 'published' ? `/music-scores/${score.slug}-page1.png` : undefined;
+    ? `${score.title} 完整钢琴谱：${score.bars} 小节，${score.keySignature.zh}，支持沉浸式演奏模式读谱与免费下载。`
+    : `Complete piano score for ${score.title}: ${score.bars} bars, with immersive performance mode and free download.`;
+  const cover = `/music-scores/${score.slug}-page1.png`;
   return {
     title,
     description,
@@ -42,8 +43,8 @@ export async function generateMetadata({
       locale,
       image: cover,
       imageAlt: title,
-      imageWidth: cover ? 1240 : undefined,
-      imageHeight: cover ? 1754 : undefined,
+      imageWidth: 1240,
+      imageHeight: 1754,
     }),
   };
 }
@@ -55,7 +56,7 @@ export default async function MusicScorePage({
 }) {
   const { locale, slug } = await params;
   const score = findMusicScore(slug);
-  if (!score || score.status !== 'published') notFound();
+  if (!score) notFound();
   const zh = locale === 'zh';
   const downloads = scoreDownloads(score);
   const published = getPublishedMusicScores();
@@ -67,25 +68,31 @@ export default async function MusicScorePage({
     .sort((a, b) => Number(b.category === score.category) - Number(a.category === score.category))
     .slice(0, 3);
   const duration = formatScoreDuration(score.durationSec);
+  const displayTitle = zh ? score.titleZh : score.title;
+  const displaySubtitle = zh
+    ? score.title === score.titleZh
+      ? score.composer
+      : `${score.title} · ${score.composer}`
+    : score.composer;
+
+  // 顶部信息区聚焦音乐本身，不展示总页数或可下载格式列表
   const metaItems = [
     { label: zh ? '风格' : 'Style', value: categoryLabel(score.category, zh) },
-    { label: zh ? '小节' : 'Bars', value: String(score.bars) },
-    { label: zh ? '音符' : 'Notes', value: String(score.notes) },
-    { label: zh ? '时长' : 'Duration', value: duration ?? '—' },
     { label: zh ? '调性' : 'Key', value: zh ? score.keySignature.zh : score.keySignature.en },
     { label: zh ? '拍号' : 'Time', value: score.timeSignature },
+    { label: zh ? '时长' : 'Duration', value: duration ?? '—' },
+    { label: zh ? '小节' : 'Bars', value: String(score.bars) },
     { label: zh ? '难度' : 'Difficulty', value: zh ? score.difficulty.zh : score.difficulty.en },
-    { label: zh ? '页数' : 'Pages', value: `${score.pages ?? 1} ${zh ? '页' : 'pp'}` },
   ];
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-black text-white">
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-0 -z-0 h-[480px]"
+        className="pointer-events-none fixed inset-x-0 top-0 -z-0 h-[520px]"
         style={{
           background:
-            'radial-gradient(ellipse 60% 55% at 18% 12%, rgba(251, 191, 36, 0.12), transparent 72%)',
+            'radial-gradient(ellipse 60% 55% at 20% 10%, rgba(251, 191, 36, 0.13), transparent 72%)',
         }}
       />
 
@@ -103,70 +110,56 @@ export default async function MusicScorePage({
               <span className="font-mono text-white/80">{score.episode.toUpperCase()}</span>
             </nav>
 
-            <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:items-start">
+            {/* 顶部曲目信息区：聚焦封面、曲目与演奏模式 */}
+            <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:items-center">
               <div className="min-w-0">
-                <div className="glass-card rounded-[1.75rem] p-3">
+                <div className="glass-card mx-auto max-w-sm rounded-[1.75rem] p-3 lg:max-w-none">
                   <MusicScoreCover score={score} zh={zh} priority />
                 </div>
-                <p className="t-footnote mt-2.5 px-1 text-white/60">
-                  {zh ? '封面为曲谱第 1 页，完整可缩放谱面见下方。' : 'Cover shows page 1; full zoomable pages appear below.'}
-                </p>
               </div>
 
-              <section className="glass-card min-w-0 rounded-[1.75rem] p-5 sm:p-8">
-                <p className="t-eyebrow mb-2.5 flex items-center gap-2 text-amber-200">
-                  <span aria-hidden="true" className="h-px w-5 bg-current opacity-65" />
+              <section className="glass-card min-w-0 rounded-[1.75rem] p-6 sm:p-8 lg:p-10">
+                <p className="t-eyebrow mb-3 flex items-center gap-2 text-amber-200">
+                  <span aria-hidden="true" className="h-px w-6 bg-current opacity-65" />
                   {score.episode.toUpperCase()} · {categoryLabel(score.category, zh)}
                 </p>
-                <h1 className="t-title-2 break-words text-white">{zh ? score.titleZh : score.title}</h1>
-                <p className="t-footnote mt-2 break-words text-white/65">
-                  {zh ? `${score.title} · ${score.composer}` : score.composer}
-                </p>
+                <h1 className="t-title-1 break-words text-white">{displayTitle}</h1>
+                <p className="t-body mt-2 break-words text-white/65">{displaySubtitle}</p>
 
-                <dl className="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                <dl className="mt-7 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                   {metaItems.map((item) => (
-                    <div key={item.label} className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5">
+                    <div key={item.label} className="rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-3">
                       <dt className="text-[11px] text-white/55">{item.label}</dt>
                       <dd className="mt-0.5 break-words text-sm font-medium text-white/90">{item.value}</dd>
                     </div>
                   ))}
                 </dl>
 
-                <div className="mt-7 border-t border-white/10 pt-6">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h2 className="t-title-4 text-white">{zh ? '下载完整谱面' : 'Download the full score'}</h2>
-                    <p className="t-footnote text-white/60">{zh ? '免费下载 · 无需登录' : 'Free download · no sign-in'}</p>
-                  </div>
-                  <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                    {downloads.map((d, index) => (
-                      <a
-                        key={d.kind}
-                        href={d.href}
-                        download
-                        className={
-                          index === 0
-                            ? 'flex flex-col items-center justify-center rounded-2xl bg-amber-200 px-4 py-3 text-center text-neutral-950 transition-colors hover:bg-amber-100'
-                            : 'glass flex flex-col items-center justify-center rounded-2xl border border-white/15 px-4 py-3 text-center text-white transition-colors hover:border-white/35'
-                        }
-                      >
-                        <span className="text-sm font-semibold">
-                          ↓ {zh ? '下载' : 'Download'} {d.kind}
-                        </span>
-                        <span className={`mt-0.5 text-[11px] ${index === 0 ? 'text-neutral-900/75' : 'text-white/60'}`}>
-                          {zh ? d.hint.zh : d.hint.en}
-                        </span>
-                      </a>
-                    ))}
-                  </div>
+                <div className="mt-8 flex flex-wrap items-center gap-3">
+                  <PerformanceLaunchButton
+                    slug={score.slug}
+                    title={displayTitle}
+                    subtitle={displaySubtitle}
+                    totalPages={score.pages}
+                    zh={zh}
+                    label={zh ? '进入演奏模式' : 'Performance mode'}
+                  />
+                  <a
+                    href="#score-download"
+                    className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-white/18 bg-white/[0.04] px-5 text-sm font-medium text-white transition-colors hover:border-white/35 hover:bg-white/[0.08]"
+                  >
+                    <span aria-hidden="true">↓</span>
+                    {zh ? '获取曲谱文件' : 'Get score files'}
+                  </a>
                   {score.videoUrl && (
                     <a
                       href={score.videoUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-4 text-sm text-white/80 transition-colors hover:border-amber-200/40 hover:text-amber-100"
+                      className="inline-flex min-h-11 items-center gap-1.5 px-3 text-sm text-white/75 transition-colors hover:text-amber-100"
                     >
                       <span aria-hidden="true">▶</span>
-                      {zh ? '在 B 站看演奏视频' : 'Watch performance on Bilibili'}
+                      {zh ? '看演奏视频' : 'Watch video'}
                       <span aria-hidden="true">↗</span>
                     </a>
                   )}
@@ -174,12 +167,51 @@ export default async function MusicScorePage({
               </section>
             </div>
 
+            {/* 完整谱面预览（点击任意页即可进入演奏模式） */}
             <ScorePageViewer
               slug={score.slug}
-              title={zh ? `${score.titleZh}《${score.title}》` : score.title}
-              totalPages={score.pages ?? 1}
+              title={displayTitle}
+              subtitle={displaySubtitle}
+              totalPages={score.pages}
               zh={zh}
             />
+
+            {/* 独立下载区：远离顶部主信息区，按需获取源文件 */}
+            <section
+              id="score-download"
+              aria-label={zh ? '下载曲谱' : 'Download score'}
+              className="glass-card mt-12 scroll-mt-24 rounded-[1.75rem] p-6 sm:p-7"
+            >
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <div>
+                  <h2 className="t-title-3 text-white">{zh ? '下载曲谱' : 'Download score'}</h2>
+                  <p className="t-footnote mt-1 text-white/60">
+                    {zh ? '免费下载 · 无需登录' : 'Free download · no sign-in'}
+                  </p>
+                </div>
+              </div>
+              <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                {downloads.map((d, index) => (
+                  <a
+                    key={d.kind}
+                    href={d.href}
+                    download
+                    className={
+                      index === 0
+                        ? 'flex flex-col items-center justify-center rounded-2xl bg-amber-200 px-4 py-3.5 text-center text-neutral-950 transition-colors hover:bg-amber-100'
+                        : 'glass flex flex-col items-center justify-center rounded-2xl border border-white/15 px-4 py-3.5 text-center text-white transition-colors hover:border-white/35'
+                    }
+                  >
+                    <span className="text-sm font-semibold">
+                      ↓ {zh ? '下载' : 'Download'} {d.kind}
+                    </span>
+                    <span className={`mt-0.5 text-[11px] ${index === 0 ? 'text-neutral-900/75' : 'text-white/60'}`}>
+                      {zh ? d.hint.zh : d.hint.en}
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </section>
 
             {(prevScore || nextScore) && (
               <nav
@@ -220,7 +252,7 @@ export default async function MusicScorePage({
             )}
 
             {related.length > 0 && (
-              <section className="mt-12" aria-label={zh ? '更多可下载曲谱' : 'More downloadable scores'}>
+              <section className="mt-12" aria-label={zh ? '更多曲谱' : 'More scores'}>
                 <div className="mb-4 flex items-baseline justify-between gap-2">
                   <h2 className="t-title-3 text-white">{zh ? '继续浏览曲谱' : 'More scores to explore'}</h2>
                   <Link href="/music" className="t-footnote text-amber-200 hover:text-amber-100">

@@ -4,6 +4,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import MusicScoreCover from '@/components/music/MusicScoreCover';
 import MusicCatalog from '@/components/music/MusicCatalog';
+import PerformanceLaunchButton from '@/components/music/PerformanceLaunchButton';
 import {
   categoryLabel,
   formatScoreDuration,
@@ -17,8 +18,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const zh = locale === 'zh';
   const title = zh ? '音乐专区 · 钢琴曲谱' : 'Music · Piano Scores';
   const description = zh
-    ? `予安的钢琴音乐：全部 ${musicScores.length} 首（ep01–ep45）完整黑白标准排版钢琴曲谱，PDF / MusicXML / MIDI 免费下载。`
-    : `YuAn Piano Music: all ${musicScores.length} complete piano scores (ep01–ep45) with free PDF / MusicXML / MIDI downloads.`;
+    ? `予安的钢琴音乐：全部 ${musicScores.length} 首（ep01–ep45）钢琴曲谱，支持沉浸式演奏模式在线读谱与免费下载。`
+    : `YuAn Piano Music: all ${musicScores.length} piano scores (ep01–ep45) with immersive performance mode and free downloads.`;
   return { title, description, ...buildOpenGraphMetadata({ title, description, path: `/${locale}/music`, locale }) };
 }
 
@@ -26,9 +27,14 @@ export default async function MusicPage({ params }: { params: Promise<{ locale: 
   const { locale } = await params;
   const zh = locale === 'zh';
   const published = getPublishedMusicScores();
-  const totalPages = published.reduce((sum, score) => sum + (score.pages ?? 0), 0);
-  const featured = published.find((score) => score.slug === 'ep43-bach-prelude-bwv846') ?? published[0];
+  const featured = published.find((score) => score.slug === 'ep04-merry-christmas-mr-lawrence') ?? published[0];
   const featuredDuration = featured ? formatScoreDuration(featured.durationSec) : null;
+  const featuredTitle = featured ? (zh ? featured.titleZh : featured.title) : '';
+  const featuredSubtitle = featured
+    ? zh
+      ? `${featured.title} · ${featured.composer}`
+      : featured.composer
+    : '';
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-black text-white">
@@ -45,69 +51,52 @@ export default async function MusicPage({ params }: { params: Promise<{ locale: 
         <Header />
         <main className="container mx-auto px-4 pb-20 pt-8 sm:pt-12">
           <div className="mx-auto max-w-6xl">
+            {/* 顶部编辑风标题区：克制留白，不放格式清单与总页数统计 */}
             <header className="border-b border-white/10 pb-8">
               <p className="t-eyebrow mb-3 flex items-center gap-2 text-amber-200">
                 <span aria-hidden className="h-px w-6 bg-current opacity-65" />
                 YuAn Piano Music · {zh ? '予安的钢琴音乐' : 'Sheet Archive'}
               </p>
-              <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <div className="max-w-2xl">
                   <h1 className="t-title-1 text-white">{zh ? '音乐专区' : 'Music & Piano Scores'}</h1>
                   <p className="t-body mt-3 text-pretty text-white/70">
                     {zh
-                      ? `视频里弹的钢琴曲谱集中收录在这里。全部 ${published.length} 期（ep01–ep45）均开放完整预览与 PDF、MusicXML、MIDI 免费下载，支持拼音与模糊搜索。`
-                      : `Scores from the piano videos live here. All ${published.length} episodes (ep01–ep45) offer full preview and free PDF, MusicXML and MIDI downloads with fuzzy search.`}
+                      ? '视频里弹的钢琴曲谱集中收录在这里。进入曲目即可开启沉浸式演奏模式读谱，支持键盘、触控翻页与拼音模糊搜索。'
+                      : 'Scores from the piano videos live here. Open any piece for immersive performance mode with keyboard and touch page turns.'}
                   </p>
                 </div>
-
-                <dl className="grid shrink-0 grid-cols-3 gap-3 sm:gap-4">
-                  <div className="glass rounded-2xl px-4 py-3 text-center">
-                    <dt className="text-[11px] text-white/60">{zh ? '完整曲谱' : 'Full scores'}</dt>
-                    <dd className="mt-1 text-2xl font-bold text-amber-200">{published.length}</dd>
-                  </div>
-                  <div className="glass rounded-2xl px-4 py-3 text-center">
-                    <dt className="text-[11px] text-white/60">{zh ? '总页数' : 'Total pages'}</dt>
-                    <dd className="mt-1 text-2xl font-bold text-white">{totalPages}</dd>
-                  </div>
-                  <div className="glass rounded-2xl px-4 py-3 text-center">
-                    <dt className="text-[11px] text-white/60">{zh ? '下载格式' : 'Formats'}</dt>
-                    <dd className="mt-1 text-2xl font-bold text-white">3</dd>
-                  </div>
-                </dl>
+                <p className="t-footnote shrink-0 text-white/55">
+                  {zh ? `收录 ${published.length} 期 · EP01–EP45` : `${published.length} episodes · EP01–EP45`}
+                </p>
               </div>
             </header>
 
             {featured && (
               <section
                 aria-label={zh ? '精选曲谱' : 'Featured score'}
-                className="glass-card mt-8 overflow-hidden rounded-[2rem] p-4 sm:p-6"
+                className="glass-card mt-8 overflow-hidden rounded-[2rem] p-5 sm:p-7"
               >
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-[240px_minmax(0,1fr)] md:items-center lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-8">
-                  <Link href={`/music/${featured.slug}`} className="group block">
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-[230px_minmax(0,1fr)] md:items-center lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-10">
+                  <Link href={`/music/${featured.slug}`} className="group mx-auto block w-full max-w-[240px] md:max-w-none">
                     <MusicScoreCover score={featured} zh={zh} priority />
                   </Link>
 
                   <div className="min-w-0">
                     <p className="t-eyebrow flex items-center gap-2 text-amber-200">
                       <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-amber-200" />
-                      {zh ? '本周推荐 · 完整曲谱' : 'Featured · Complete score'}
+                      {zh ? '精选曲目' : 'Featured piece'}
                     </p>
-                    <h2 className="t-title-2 mt-2 break-words text-white">
-                      {zh ? featured.titleZh : featured.title}
-                    </h2>
-                    <p className="t-footnote mt-1.5 text-white/60">
-                      {zh ? `${featured.title} · ${featured.composer}` : featured.composer}
-                    </p>
+                    <h2 className="t-title-2 mt-2.5 break-words text-white">{featuredTitle}</h2>
+                    <p className="t-footnote mt-1.5 text-white/60">{featuredSubtitle}</p>
 
                     <div className="mt-4 flex flex-wrap gap-2">
                       {[
                         categoryLabel(featured.category, zh),
-                        `${featured.bars} ${zh ? '小节' : 'bars'}`,
-                        `${featured.notes} ${zh ? '音符' : 'notes'}`,
                         zh ? featured.keySignature.zh : featured.keySignature.en,
                         featured.timeSignature,
                         featuredDuration,
-                        featured.pages ? `${featured.pages} ${zh ? '页' : 'pp'}` : null,
+                        zh ? featured.difficulty.zh : featured.difficulty.en,
                       ]
                         .filter(Boolean)
                         .map((chip) => (
@@ -120,21 +109,21 @@ export default async function MusicPage({ params }: { params: Promise<{ locale: 
                         ))}
                     </div>
 
-                    <div className="mt-6 flex flex-wrap items-center gap-3">
+                    <div className="mt-7 flex flex-wrap items-center gap-3">
+                      <PerformanceLaunchButton
+                        slug={featured.slug}
+                        title={featuredTitle}
+                        subtitle={featuredSubtitle}
+                        totalPages={featured.pages}
+                        zh={zh}
+                        label={zh ? '进入演奏模式' : 'Performance mode'}
+                      />
                       <Link
                         href={`/music/${featured.slug}`}
-                        className="inline-flex min-h-11 items-center justify-center rounded-full bg-amber-200 px-6 text-sm font-semibold text-neutral-950 transition-colors hover:bg-amber-100"
+                        className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/20 bg-white/[0.04] px-5 text-sm font-medium text-white transition-colors hover:border-white/40 hover:bg-white/[0.08]"
                       >
-                        {zh ? '预览全部谱面' : 'Preview full score'}
+                        {zh ? '查看曲目详情' : 'View score details'}
                       </Link>
-                      <a
-                        href={`/music-scores/${featured.slug}-score.pdf`}
-                        download
-                        className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-white/20 bg-white/[0.04] px-5 text-sm font-medium text-white transition-colors hover:border-white/40 hover:bg-white/[0.08]"
-                      >
-                        <span aria-hidden="true">↓</span>
-                        {zh ? '直接下载 PDF' : 'Download PDF'}
-                      </a>
                     </div>
                   </div>
                 </div>
@@ -145,13 +134,13 @@ export default async function MusicPage({ params }: { params: Promise<{ locale: 
 
             <section
               aria-label={zh ? '文件格式说明' : 'Format guide'}
-              className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3"
+              className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-3"
             >
               {[
                 {
                   ext: 'PDF',
                   title: zh ? '标准印刷排版' : 'Print-ready PDF',
-                  desc: zh ? 'A4 黑白高清五线谱，适合打印装订或在 iPad 上直接视奏。' : 'Crisp A4 black-and-white notation ready for printing or tablets.',
+                  desc: zh ? 'A4 黑白高清五线谱，适合打印装订或在平板上视奏。' : 'Crisp A4 black-and-white notation ready for printing or tablets.',
                 },
                 {
                   ext: 'MusicXML',
