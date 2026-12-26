@@ -44,9 +44,10 @@ const BAIDU_ENDPOINT = 'http://data.zz.baidu.com/urls';
 const BATCH_SIZE = 2000;
 
 function parseArgs(argv) {
-  const args = { apply: false, filter: '', limit: 0, only: '' };
+  const args = { apply: false, filter: '', limit: 0, only: '', priority: false };
   for (const arg of argv) {
     if (arg === '--apply') args.apply = true;
+    else if (arg === '--priority') args.priority = true;
     else if (arg.startsWith('--filter=')) args.filter = arg.slice('--filter='.length);
     else if (arg.startsWith('--limit=')) args.limit = Number(arg.slice('--limit='.length));
     else if (arg.startsWith('--only=')) args.only = arg.slice('--only='.length);
@@ -60,6 +61,22 @@ function parseArgs(argv) {
     process.exit(1);
   }
   return args;
+}
+
+/** 按推广价值给 URL 排优先级，确保百度每天有限配额先推核心入口（产品/雅思/社区/原创文章）。 */
+function urlPriorityRank(url) {
+  const path = new URL(url).pathname.replace(/^\/(zh|en)(?=\/|$)/, '') || '/';
+  if (path === '/') return 1;
+  if (path === '/study/ielts' || path === '/study/ielts/listening') return 2;
+  if (path === '/products' || path === '/products/xisland' || path === '/products/xnook' || path === '/products/selection-translator' || path === '/products/duocast') return 3;
+  if (/^\/products\/[^/]+\/community$/.test(path)) return 4;
+  if (/^\/products\/[^/]+$/.test(path)) return 5;
+  if (/^\/study\/ielts\/[^/]+$/.test(path) && !path.endsWith('/listening')) return 6;
+  if (path === '/music' || path === '/masters' || path === '/phd' || path === '/competitions') return 7;
+  if (path.startsWith('/blog/p/')) return 8;
+  if (path.startsWith('/study/ielts/listening/')) return 9;
+  if (path.startsWith('/blog/tag/')) return 99;
+  return 20;
 }
 
 async function fetchSitemapUrls() {
@@ -156,6 +173,7 @@ async function main() {
   let urls = await fetchSitemapUrls();
   const total = urls.length;
   if (args.filter) urls = urls.filter((u) => u.includes(args.filter));
+  if (args.priority) urls = [...urls].sort((a, b) => urlPriorityRank(a) - urlPriorityRank(b));
   if (args.limit > 0) urls = urls.slice(0, args.limit);
 
   console.log(`sitemap 共 ${total} 条，筛选后 ${urls.length} 条`);

@@ -567,6 +567,28 @@ export async function takedownCommunityPost(params: {
   return updated.length > 0;
 }
 
+/** 批量查询已发布社区帖的轻量字段，供 sitemap.xml 使用（不读取正文）。 */
+export async function listPublishedCommunitySitemapEntries(): Promise<
+  Array<{ id: string; productId: string; lastModified: string }>
+> {
+  const rows = await db
+    .select({
+      id: productCommunityPosts.id,
+      productId: productCommunityPosts.productId,
+      publishedAt: productCommunityPosts.publishedAt,
+      updatedAt: productCommunityPosts.updatedAt,
+    })
+    .from(productCommunityPosts)
+    .where(eq(productCommunityPosts.status, 'published'))
+    .orderBy(desc(productCommunityPosts.publishedAt))
+    .limit(1000);
+  return rows.map((row) => ({
+    id: row.id,
+    productId: row.productId,
+    lastModified: row.publishedAt ?? row.updatedAt,
+  }));
+}
+
 /** 批量查询一组社区帖的预览信息，供举报后台复用。 */
 export async function getCommunityPostsPreviewByIds(
   ids: string[],

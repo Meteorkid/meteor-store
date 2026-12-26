@@ -71,4 +71,15 @@ describe('/llms.txt', () => {
     // 链接从数据推导，文章改名或被过滤时这一段应当整体消失
     expect(body).toContain(`${SITE_URL}/zh/docs/xisland-agent-hooks`);
   });
+
+  it('覆盖产品社区、雅思备考、音乐曲谱与升学规划入口', async () => {
+    const body = await fetchText();
+    expect(body).toContain(`${SITE_URL}/zh/products/xisland/community`);
+    expect(body).toContain(`${SITE_URL}/zh/study/ielts`);
+    expect(body).toContain(`${SITE_URL}/zh/study/ielts/listening`);
+    expect(body).toContain(`${SITE_URL}/zh/music`);
+    expect(body).toContain(`${SITE_URL}/zh/masters`);
+    expect(body).toContain(`${SITE_URL}/zh/phd`);
+    expect(body).toContain(`${SITE_URL}/zh/competitions`);
+  });
 });

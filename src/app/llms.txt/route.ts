@@ -2,6 +2,8 @@ import { products, localizeProduct } from '@/data/products';
 import { blogSections } from '@/data/blog-sections';
 import { helpArticles, helpCategories, isHelpArticleVisible } from '@/data/help-articles';
 import { xislandIntegrations } from '@/data/xisland-integrations';
+import { getPublishedMusicScores } from '@/data/music-scores';
+import { listListeningTests, listListeningLessons } from '@/lib/ielts-listening/catalog';
 import { SHOW_PRICING, SITE_URL } from '@/lib/constants';
 
 /**
@@ -77,11 +79,17 @@ export function GET() {
       `- [${section.label[DEFAULT_LOCALE]}](${SITE_URL}/${DEFAULT_LOCALE}/blog/section/${section.slug}): ${section.description[DEFAULT_LOCALE]}`,
   );
 
+  const musicCount = getPublishedMusicScores().length;
+  const listeningTestCount = listListeningTests().length;
+  const listeningPartCount = listListeningLessons().length;
+
   const body = `# Meteor Store
 
 > Meteor Store 是一间个人开发者的小店，做面向开发者的工具矩阵：爬虫框架、AI 记忆系统、
-> 3D 解剖图谱、设计系统、状态管理库等。产品以桌面应用与 Web 应用为主，开源驱动，持续维护。
-> 站点同时提供帮助文档、博客与公益学习路径（Pathfinder）。
+> 3D 解剖图谱、设计系统、状态管理库、划词翻译与多路音频工具等。产品以桌面应用与 Web 应用为主，
+> 开源驱动，并提供产品社区（讨论与二创 + GitHub PR 直达）。
+> 站点同时提供免登录的雅思备考工具（5 分与 8 分写作逐句对照、听力题库）、英语学习资源、
+> 钢琴曲谱、硕博申请日历、帮助文档、博客与公益学习路径（Pathfinder）。
 
 站点有两个语言版本，本文件默认列出中文（zh）地址，把路径里的 \`/zh/\` 换成 \`/en/\` 即得英文版。
 
@@ -104,6 +112,29 @@ hooks.json、agent hooks、macOS notch app、menu bar AI agent monitor、
 AI 编程代理状态栏。产品页：${productUrl('xisland')}
 对比同类工具：${productUrl('xisland')}/alternatives
 ${hooksDoc ? `机制逐条拆解（配置位置、事件流、排查顺序）：${docsUrl(hooksDoc.slug)}\n` : ''}更新记录：${productUrl('xisland')}/changelog
+## 产品社区与二创
+
+每个产品都有独立社区页（\`/zh/products/{id}/community\`），支持发布讨论、提问、二创作品与教程，并直达对应 GitHub 仓库的 Fork / Pull Requests / Issues。
+
+- [XIsland 社区](${productUrl('xisland')}/community): AI 编程代理 hook、主题与工作流二创讨论
+- [XNook 社区](${productUrl('xnook')}/community): macOS 工具中心使用交流与二创
+- [SelectWrite 社区](${productUrl('selection-translator')}/community): 划词翻译与精读改写工作流分享
+- [DuoCast 社区](${productUrl('duocast')}/community): 多路音频输出设备经验与反馈
+
+## 雅思备考与英语学习（免登录免费使用）
+
+- [雅思写作对照（5 分 vs 8 分逐句对比）](${SITE_URL}/${DEFAULT_LOCALE}/study/ielts): 同一篇 Task 1 / Task 2 作文左右对照，逐句标注词汇（LR）、语法（GRA）、衔接（CC）与任务回应（TR/TA）升级点
+- [雅思听力题库](${SITE_URL}/${DEFAULT_LOCALE}/study/ielts/listening): 共 ${listeningTestCount} 套 / ${listeningPartCount} 篇原创仿真听力练习，含逐句原文、答案讲解与点击查词
+- [辩论双语文稿](${SITE_URL}/${DEFAULT_LOCALE}/study/debate): 完整中英对照辩论逐字稿与经典辩题示范
+- [英语专八真题](${SITE_URL}/${DEFAULT_LOCALE}/study/tem8): 专八整卷在线练习与解析
+
+## 音乐与升学工具
+
+- [钢琴曲谱与音乐专区](${SITE_URL}/${DEFAULT_LOCALE}/music): 已开放 ${musicCount} 首曲谱预览与 PDF/MIDI/MusicXML 下载
+- [硕士申请日历](${SITE_URL}/${DEFAULT_LOCALE}/masters): 港新澳英澳等地区硕士申请轮次自动同步与提醒
+- [博士申请日历](${SITE_URL}/${DEFAULT_LOCALE}/phd): 博士申请时间线与导师目录
+- [全国学科竞赛规划](${SITE_URL}/${DEFAULT_LOCALE}/competitions): 按月份筛选的 A 类学科竞赛日历
+
 ## 帮助文档
 
 文档总览：${SITE_URL}/${DEFAULT_LOCALE}/docs

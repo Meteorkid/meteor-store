@@ -13,6 +13,7 @@ import { listTem8Papers } from '@/lib/tem8/catalog';
 import { CHANGELOG_PRODUCT_IDS } from '@/data/product-changelog';
 import { alternativeDetails } from '@/data/xisland-alternative-details';
 import { getPublishedMusicScores } from '@/data/music-scores';
+import { listPublishedCommunitySitemapEntries } from '@/lib/product-community';
 
 const BASE_URL = SITE_URL;
 const LOCALES = ['zh', 'en'] as const;
@@ -36,7 +37,7 @@ export function getHelpSitemapEntries(): MetadataRoute.Sitemap {
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date().toISOString();
-  const [localizedFeeds, pathfinderItems, ieltsPairs] = await Promise.all([
+  const [localizedFeeds, pathfinderItems, ieltsPairs, communityEntries] = await Promise.all([
     Promise.all(LOCALES.map(async locale => {
       const [posts, tags] = await Promise.all([getFeedPosts(locale), getFeedTags(locale)]);
       return { locale, posts, tags };
@@ -45,6 +46,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     listCatalogItems({ learningEligible: true }),
     // 雅思写作对照：公开的范文页，正文是共享内容，可以进搜索
     listIeltsPairs(),
+    // 已审核公开的产品社区帖子（仅查元数据，不拉正文）
+    listPublishedCommunitySitemapEntries(),
   ]);
 
   const staticPages = [
@@ -370,9 +373,42 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ),
   ];
 
+  // 产品社区入口页（15 款产品双语）及已审核公开的讨论/二创帖
+  const productCommunityPages = products.flatMap((product) =>
+    LOCALES.map((locale) => ({
+      url: `${BASE_URL}/${locale}/products/${product.id}/community`,
+      lastModified: now,
+      changeFrequency: 'weekly' as const,
+      priority: 0.6,
+      alternates: {
+        languages: {
+          zh: `${BASE_URL}/zh/products/${product.id}/community`,
+          en: `${BASE_URL}/en/products/${product.id}/community`,
+        },
+      },
+    })),
+  );
+
+  const communityPostPages = communityEntries.flatMap((entry) =>
+    LOCALES.map((locale) => ({
+      url: `${BASE_URL}/${locale}/products/${entry.productId}/community/${entry.id}`,
+      lastModified: entry.lastModified,
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+      alternates: {
+        languages: {
+          zh: `${BASE_URL}/zh/products/${entry.productId}/community/${entry.id}`,
+          en: `${BASE_URL}/en/products/${entry.productId}/community/${entry.id}`,
+        },
+      },
+    })),
+  );
+
   return [
     ...localizedStaticPages,
     ...productPages,
+    ...productCommunityPages,
+    ...communityPostPages,
     ...alternativesPages,
     ...alternativeDetailPages,
     ...changelogPages,

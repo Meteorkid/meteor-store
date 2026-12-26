@@ -19,6 +19,12 @@ vi.mock('@/lib/pathfinder/catalog', () => ({
       || item.learningEligible === options.learningEligible);
   },
 }));
+const community = vi.hoisted(() => ({
+  entries: [] as { id: string; productId: string; lastModified: string }[],
+}));
+vi.mock('@/lib/product-community', () => ({
+  listPublishedCommunitySitemapEntries: async () => community.entries,
+}));
 import { helpArticles, isHelpArticleVisible, LEGACY_INVITATION_HELP_SLUG } from '@/data/help-articles';
 import { SITE_URL } from '@/lib/constants';
 import sitemap, { getHelpSitemapEntries } from '../sitemap';
@@ -28,6 +34,7 @@ beforeEach(() => {
   blog.tags = { zh: [], en: [] };
   catalog.items = [];
   catalog.lastOptions = undefined;
+  community.entries = [];
 });
 
 describe('getHelpSitemapEntries', () => {
@@ -108,5 +115,16 @@ it('文章和标签分别来自当前语言集合，缺少的语言版本不能�
     const label = locale === 'zh' ? 'SHARED' : 'Shared';
     expect(entries.find(entry => entry.url === `${SITE_URL}/${locale}/blog/tag/${label}`)?.alternates?.languages)
       .toEqual({ zh: `${SITE_URL}/zh/blog/tag/SHARED`, en: `${SITE_URL}/en/blog/tag/Shared` });
+  }
+});
+
+it('收录全部产品社区入口与已审核公开的社区帖子', async () => {
+  community.entries = [
+    { id: 'cpost1', productId: 'xisland', lastModified: '2026-12-26T10:00:00.000Z' },
+  ];
+  const entries = await sitemap();
+  for (const locale of ['zh', 'en']) {
+    expect(entries.some(item => item.url === `${SITE_URL}/${locale}/products/xisland/community`)).toBe(true);
+    expect(entries.some(item => item.url === `${SITE_URL}/${locale}/products/xisland/community/cpost1`)).toBe(true);
   }
 });

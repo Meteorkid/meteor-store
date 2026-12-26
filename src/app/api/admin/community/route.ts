@@ -1,14 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { getSession } from '@/lib/auth';
 import { isAdminSession } from '@/lib/admin';
 import { logAdminAction } from '@/lib/admin-audit';
+import { SITE_URL } from '@/lib/constants';
 import { getClientIp, rateLimit } from '@/lib/rate-limit';
+import { pingSearchEngines } from '@/lib/search-ping';
 import {
   COMMUNITY_POST_STATUSES,
   type CommunityPostStatus,
 } from '@/lib/product-community-constants';
 import { AdminCommunityReviewSchema } from '@/lib/product-community-validation';
 import {
+  getCommunityPostById,
   listAdminCommunityPosts,
   reviewCommunityPost,
   takedownCommunityPost,
@@ -96,6 +100,21 @@ export async function POST(req: NextRequest) {
     detail: note ? { note } : undefined,
     ip,
   });
+
+  if (action === 'approve') {
+    try {
+      revalidatePath('/sitemap.xml');
+      const post = await getCommunityPostById(postId);
+      if (post) {
+        void pingSearchEngines([
+          `${SITE_URL}/zh/products/${post.productId}/community/${post.id}`,
+          `${SITE_URL}/en/products/${post.productId}/community/${post.id}`,
+        ]);
+      }
+    } catch (error) {
+      console.error('community post post-approve seo ping failed:', error);
+    }
+  }
 
   return NextResponse.json({ success: true }, { headers: { 'Cache-Control': 'no-store' } });
 }
