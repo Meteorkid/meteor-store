@@ -1,10 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { resetUpstreamChallengeState } from '../upstream-challenge';
 
 vi.mock('next/cache', () => ({ unstable_cache: (fn: unknown) => fn }));
 
 describe('全文失败重试边界', () => {
   beforeEach(() => {
     vi.resetModules();
+    resetUpstreamChallengeState();
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(new Date('2026-10-22T00:00:00Z'));
     vi.spyOn(console, 'error').mockImplementation(() => {});

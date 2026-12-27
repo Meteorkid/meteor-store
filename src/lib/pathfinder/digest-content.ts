@@ -1,5 +1,10 @@
 import { unstable_cache } from 'next/cache';
 import { markdownToHtml } from '@/lib/markdown';
+import {
+  isHostChallengeBlocked,
+  isUpstreamChallengeResponse,
+  recordHostChallenge,
+} from './upstream-challenge';
 
 /**
  * 资讯摘要的全文。
@@ -30,14 +35,10 @@ const DIGEST_REVALIDATE_SECONDS = 86_400;
  */
 const ALERT_WINDOW_MS = 3_600_000;
 const FAILURE_RETRY_MS = 5 * 60_000;
-const HOST_BLOCKED_RETRY_MS = 6 * 3_600_000;
-const HOST_BLOCKED_ALERT_WINDOW_MS = 6 * 3_600_000;
 const MAX_FAILURE_ENTRIES = 512;
 const MAX_IN_FLIGHT = 32;
 const lastAlertAt = new Map<string, number>();
 const retryAfter = new Map<string, number>();
-const blockedHostRetryAfter = new Map<string, number>();
-const blockedHostLastAlertAt = new Map<string, number>();
 const inFlight = new Map<string, Promise<DigestContent | null>>();
 
 function rememberBounded(map: Map<string, number>, url: string, value: number) {
@@ -65,40 +66,6 @@ function reportDigestFailure(url: string, reason: DigestFailure, detail?: Record
   if (previous !== undefined && now - previous < ALERT_WINDOW_MS) return;
   rememberBounded(lastAlertAt, url, now);
   console.error({ event: 'pathfinder_digest_unavailable', reason, url, ...detail });
-}
-
-function reportHostChallenge(host: string, url: string, status: number) {
-  const now = Date.now();
-  rememberBounded(blockedHostRetryAfter, host, now + HOST_BLOCKED_RETRY_MS);
-  const previous = blockedHostLastAlertAt.get(host);
-  if (previous !== undefined && now - previous < HOST_BLOCKED_ALERT_WINDOW_MS) return;
-  rememberBounded(blockedHostLastAlertAt, host, now);
-  console.error({ event: 'pathfinder_digest_unavailable', reason: 'http-error', url, status, upstreamBlocked: true });
-}
-
-async function isUpstreamChallenge(response: Response): Promise<boolean> {
-  if (response.status !== 403) return false;
-  if (response.headers.get('cf-mitigated')?.toLowerCase() === 'challenge') {
-    await response.body?.cancel();
-    return true;
-  }
-  const contentType = response.headers.get('content-type')?.toLowerCase() ?? '';
-  if (!contentType.includes('text/html')) return false;
-  const server = response.headers.get('server')?.toLowerCase() ?? '';
-  if (server.includes('cloudflare')) {
-    await response.body?.cancel();
-    return true;
-  }
-  const reader = response.body?.getReader();
-  if (!reader) return false;
-  try {
-    const { value } = await reader.read();
-    const head = value ? new TextDecoder().decode(value.slice(0, 2048)) : '';
-    return /Just a moment\.\.\.|_cf_chl_opt|challenge-platform/i.test(head);
-  } finally {
-    await reader.cancel().catch(() => {});
-    reader.releaseLock();
-  }
 }
 
 export interface DigestSubsection {
@@ -286,9 +253,7 @@ export async function fetchDigestContent(
     || parsed.port || parsed.username || parsed.password) return null;
   parsed.hash = '';
   const key = parsed.toString();
-  const hostRetryAt = blockedHostRetryAfter.get(parsed.hostname);
-  if (hostRetryAt !== undefined && hostRetryAt > Date.now()) return null;
-  blockedHostRetryAfter.delete(parsed.hostname);
+  if (isHostChallengeBlocked(parsed.hostname)) return null;
   const retryAt = retryAfter.get(key);
   if (retryAt !== undefined && retryAt > Date.now()) return null;
   retryAfter.delete(key);
@@ -324,8 +289,8 @@ async function requestDigest(url: string): Promise<DigestContent | null> {
       redirect: 'error',
     });
     if (!response.ok) {
-      if (await isUpstreamChallenge(response)) {
-        reportHostChallenge(new URL(url).hostname, url, response.status);
+      if (await isUpstreamChallengeResponse(response)) {
+        recordHostChallenge(new URL(url).hostname, url, response.status);
         return null;
       }
       await response.body?.cancel().catch(() => {});
