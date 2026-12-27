@@ -66,7 +66,7 @@ function MultiSystemSidebar({ locale = 'zh' }) {
         <input
           type="search"
           aria-label={isZh ? '搜索器官/肌肉/血管/神经' : 'Search structures'}
-          placeholder={isZh ? '搜索器官/肌肉/血管/神经...' : 'Search organs, muscles, vessels…'}
+          placeholder={isZh ? '搜索器官/肌肉/血管/神经...' : 'Search structures…'}
           value={searchQuery}
           onChange={(e) => setSearch(e.target.value)}
         />
