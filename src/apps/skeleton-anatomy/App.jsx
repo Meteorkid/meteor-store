@@ -148,7 +148,7 @@ export default function App({ locale = 'zh' }) {
             type="button"
             className={`quiz-toggle-btn ${quizMode ? 'active' : ''}`}
             onClick={quizMode ? stopQuiz : () => startQuiz()}
-            disabled={isMultiSystem}
+            title={isMultiSystem ? (isZh ? '开启多系统肌肉/器官/血管/神经互动测验' : 'Start multi-system anatomy quiz') : undefined}
           >
             {quizMode ? (isZh ? '退出测验' : 'Exit quiz') : (isZh ? '开始测验' : 'Start quiz')}
           </button>
@@ -178,7 +178,7 @@ export default function App({ locale = 'zh' }) {
         <div className="canvas-container">
           <Canvas3D locale={locale} />
         </div>
-        {quizMode && !isMultiSystem ? <QuizPanel locale={locale} /> : <InfoPanel locale={locale} />}
+        {quizMode ? <QuizPanel locale={locale} /> : <InfoPanel locale={locale} />}
       </div>
       <button
         type="button"
