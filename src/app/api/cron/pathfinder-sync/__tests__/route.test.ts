@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { NextRequest } from 'next/server';
 
 const syncMock = vi.fn();
@@ -42,6 +42,13 @@ function request(body?: unknown, token = VALID_SECRET) {
 }
 
 describe('Pathfinder 聚合 cron', () => {
+  let POST: (request: NextRequest) => Promise<Response>;
+
+  // 预加载路由模块，避免并发 CI 下首个用例因冷启动 transform 超过 5s 超时而污染后续 mock 断言
+  beforeAll(async () => {
+    ({ POST } = await import('../route'));
+  }, 30_000);
+
   beforeEach(() => {
     vi.clearAllMocks();
     process.env.PATHFINDER_CRON_SECRET = VALID_SECRET;
@@ -64,7 +71,6 @@ describe('Pathfinder 聚合 cron', () => {
 
   it('只有到期或陈旧维护发生时也会标记目录已变化', async () => {
     syncMock.mockResolvedValue({ results: [], maintenanceChanged: 3 });
-    const { POST } = await import('../route');
     const response = await POST(request({}));
 
     await expect(response.json()).resolves.toMatchObject({
@@ -76,7 +82,6 @@ describe('Pathfinder 聚合 cron', () => {
   });
 
   it('鉴权通过后只同步白名单来源', async () => {
-    const { POST } = await import('../route');
     const response = await POST(request({ sourceIds: ['openai-news'] }));
     expect(response.status).toBe(200);
     expect(syncMock).toHaveBeenCalledWith(['openai-news']);
@@ -85,14 +90,12 @@ describe('Pathfinder 聚合 cron', () => {
   });
 
   it('拒绝未知来源，不能借接口抓任意 URL', async () => {
-    const { POST } = await import('../route');
     const response = await POST(request({ sourceIds: ['https://attacker.test/feed'] }));
     expect(response.status).toBe(400);
     expect(syncMock).not.toHaveBeenCalled();
   });
 
   it('错误或缺失 secret 时返回 401', async () => {
-    const { POST } = await import('../route');
     expect((await POST(request({}, 'wrong'))).status).toBe(401);
     delete process.env.PATHFINDER_CRON_SECRET;
     expect((await POST(request())).status).toBe(401);
@@ -101,7 +104,6 @@ describe('Pathfinder 聚合 cron', () => {
 
   it('拒绝不足 32 字节的弱 secret 配置', async () => {
     process.env.PATHFINDER_CRON_SECRET = 'too-short';
-    const { POST } = await import('../route');
     expect((await POST(request({}, 'too-short'))).status).toBe(401);
     expect(syncMock).not.toHaveBeenCalled();
   });
@@ -121,7 +123,6 @@ describe('Pathfinder 聚合 cron', () => {
       maintenanceChanged: 0,
     });
 
-    const { POST } = await import('../route');
     const response = await POST(request({}));
 
     expect(response.status).toBe(503);
@@ -158,7 +159,6 @@ describe('Pathfinder 聚合 cron', () => {
       maintenanceChanged: 0,
     });
 
-    const { POST } = await import('../route');
     const response = await POST(request({}));
 
     expect(response.status).toBe(200);

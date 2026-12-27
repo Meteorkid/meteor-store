@@ -13,6 +13,7 @@ import {
   getPublishedMusicScores,
   scoreDownloads,
 } from '@/data/music-scores';
+import { getMusicScoresBaseUrl, musicScoreAssetUrl } from '@/lib/music-score-assets';
 import { buildOpenGraphMetadata } from '@/lib/seo';
 
 export function generateStaticParams() {
@@ -32,7 +33,7 @@ export async function generateMetadata({
   const description = zh
     ? `${score.title} 完整钢琴谱：${score.bars} 小节，${score.keySignature.zh}，支持沉浸式演奏模式读谱与免费下载。`
     : `Complete piano score for ${score.title}: ${score.bars} bars, with immersive performance mode and free download.`;
-  const cover = `/music-scores/${score.slug}-page1.png`;
+  const cover = musicScoreAssetUrl(`${score.slug}-page1.png`, getMusicScoresBaseUrl());
   return {
     title,
     description,
@@ -58,7 +59,8 @@ export default async function MusicScorePage({
   const score = findMusicScore(slug);
   if (!score) notFound();
   const zh = locale === 'zh';
-  const downloads = scoreDownloads(score);
+  const assetBase = getMusicScoresBaseUrl();
+  const downloads = scoreDownloads(score, assetBase);
   const published = getPublishedMusicScores();
   const currentIndex = published.findIndex((item) => item.slug === score.slug);
   const prevScore = currentIndex > 0 ? published[currentIndex - 1] : null;
@@ -114,7 +116,7 @@ export default async function MusicScorePage({
             <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:items-center">
               <div className="min-w-0">
                 <div className="glass-card mx-auto max-w-sm rounded-[1.75rem] p-3 lg:max-w-none">
-                  <MusicScoreCover score={score} zh={zh} priority />
+                  <MusicScoreCover score={score} zh={zh} priority assetBase={assetBase} />
                 </div>
               </div>
 
@@ -142,6 +144,7 @@ export default async function MusicScorePage({
                     subtitle={displaySubtitle}
                     totalPages={score.pages}
                     zh={zh}
+                    assetBase={assetBase}
                     label={zh ? '进入演奏模式' : 'Performance mode'}
                   />
                   <a
@@ -174,6 +177,7 @@ export default async function MusicScorePage({
               subtitle={displaySubtitle}
               totalPages={score.pages}
               zh={zh}
+              assetBase={assetBase}
             />
 
             {/* 独立下载区：远离顶部主信息区，按需获取源文件 */}
@@ -269,7 +273,7 @@ export default async function MusicScorePage({
                       <div className="w-16 shrink-0 overflow-hidden rounded-lg border border-white/10 bg-white">
                         {/* eslint-disable-next-line @next/next/no-img-element -- 静态曲谱缩略图 */}
                         <img
-                          src={`/music-scores/${item.slug}-page1.png`}
+                          src={musicScoreAssetUrl(`${item.slug}-page1.png`, assetBase)}
                           alt={zh ? item.titleZh : item.title}
                           width={1240}
                           height={1754}

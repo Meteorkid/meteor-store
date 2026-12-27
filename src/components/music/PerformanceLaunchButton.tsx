@@ -9,6 +9,7 @@ interface PerformanceLaunchButtonProps {
   subtitle?: string;
   totalPages: number;
   zh: boolean;
+  assetBase?: string;
   label?: string;
   variant?: 'primary' | 'subtle';
   className?: string;
@@ -20,6 +21,7 @@ export default function PerformanceLaunchButton({
   subtitle,
   totalPages,
   zh,
+  assetBase,
   label,
   variant = 'primary',
   className = '',
@@ -62,6 +64,7 @@ export default function PerformanceLaunchButton({
           totalPages={totalPages}
           initialPage={1}
           zh={zh}
+          assetBase={assetBase}
           onClose={() => setOpen(false)}
         />
       )}

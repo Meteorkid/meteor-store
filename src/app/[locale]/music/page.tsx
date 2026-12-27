@@ -11,6 +11,7 @@ import {
   getPublishedMusicScores,
   musicScores,
 } from '@/data/music-scores';
+import { getMusicScoresBaseUrl } from '@/lib/music-score-assets';
 import { buildOpenGraphMetadata } from '@/lib/seo';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -26,6 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function MusicPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const zh = locale === 'zh';
+  const assetBase = getMusicScoresBaseUrl();
   const published = getPublishedMusicScores();
   const featured = published.find((score) => score.slug === 'ep04-merry-christmas-mr-lawrence') ?? published[0];
   const featuredDuration = featured ? formatScoreDuration(featured.durationSec) : null;
@@ -79,7 +81,7 @@ export default async function MusicPage({ params }: { params: Promise<{ locale: 
               >
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-[230px_minmax(0,1fr)] md:items-center lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-10">
                   <Link href={`/music/${featured.slug}`} className="group mx-auto block w-full max-w-[240px] md:max-w-none">
-                    <MusicScoreCover score={featured} zh={zh} priority />
+                    <MusicScoreCover score={featured} zh={zh} priority assetBase={assetBase} />
                   </Link>
 
                   <div className="min-w-0">
@@ -116,6 +118,7 @@ export default async function MusicPage({ params }: { params: Promise<{ locale: 
                         subtitle={featuredSubtitle}
                         totalPages={featured.pages}
                         zh={zh}
+                        assetBase={assetBase}
                         label={zh ? '进入演奏模式' : 'Performance mode'}
                       />
                       <Link
@@ -130,7 +133,7 @@ export default async function MusicPage({ params }: { params: Promise<{ locale: 
               </section>
             )}
 
-            <MusicCatalog scores={musicScores} zh={zh} />
+            <MusicCatalog scores={musicScores} zh={zh} assetBase={assetBase} />
 
             <section
               aria-label={zh ? '文件格式说明' : 'Format guide'}

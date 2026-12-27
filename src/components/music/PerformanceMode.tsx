@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { musicScoreAssetUrl } from '@/lib/music-score-assets';
 
 interface PerformanceModeProps {
   slug: string;
@@ -9,6 +10,7 @@ interface PerformanceModeProps {
   totalPages: number;
   initialPage?: number;
   zh: boolean;
+  assetBase?: string;
   onClose: () => void;
 }
 
@@ -23,6 +25,7 @@ export default function PerformanceMode({
   totalPages,
   initialPage = 1,
   zh,
+  assetBase,
   onClose,
 }: PerformanceModeProps) {
   const safeTotal = Math.max(1, totalPages);
@@ -131,9 +134,9 @@ export default function PerformanceMode({
     for (const num of candidates) {
       const img = new window.Image();
       img.decoding = 'async';
-      img.src = `/music-scores/${slug}-page${num}.png`;
+      img.src = musicScoreAssetUrl(`${slug}-page${num}.png`, assetBase);
     }
-  }, [slug, page, safeTotal]);
+  }, [slug, page, safeTotal, assetBase]);
 
   // 键盘翻页与退出快捷键
   useEffect(() => {
@@ -276,7 +279,7 @@ export default function PerformanceMode({
             {/* eslint-disable-next-line @next/next/no-img-element -- 演奏模式静态高分曲谱原图 */}
             <img
               key={page}
-              src={`/music-scores/${slug}-page${page}.png`}
+              src={musicScoreAssetUrl(`${slug}-page${page}.png`, assetBase)}
               alt={`${title} ${zh ? `第 ${page} 页` : `page ${page}`}`}
               width={1240}
               height={1754}

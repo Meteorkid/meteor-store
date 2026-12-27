@@ -210,6 +210,15 @@ export default async function LocaleLayout({
   ];
 
   const nonce = requestHeaders.get("x-nonce") ?? undefined;
+  let r2Host: string | null = null;
+  const r2Base = process.env.R2_PUBLIC_BASE?.trim();
+  if (r2Base) {
+    try {
+      r2Host = new URL(r2Base).host;
+    } catch {
+      r2Host = null;
+    }
+  }
 
   return (
     <html
@@ -228,8 +237,8 @@ export default async function LocaleLayout({
           文章/标签详情由页面按真实来源输出，不机械复制另一语言的路径。
         */}
         <RouteAlternateLinks initialPathname={requestHeaders.get("x-pathname")} />
-        {/* DNS 预解析：提前建立外部资源连接 */}
-        <link rel="dns-prefetch" href="//pub-2cd69bb8e53f47a7802ded60c1d358b0.r2.dev" />
+        {/* DNS 预解析：从 R2_PUBLIC_BASE 派生，避免写死旧桶域名 */}
+        {r2Host && <link rel="dns-prefetch" href={`//${r2Host}`} />}
         {/* 防闪烁：在 React 渲染前读取本地存储的玻璃透明度偏好 */}
         <script
           nonce={nonce}

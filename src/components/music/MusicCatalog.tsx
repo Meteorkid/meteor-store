@@ -14,12 +14,13 @@ import { searchMusicScores } from '@/lib/music-search';
 interface MusicCatalogProps {
   scores: MusicScore[];
   zh: boolean;
+  assetBase?: string;
 }
 
 const QUICK_SEARCH_ZH = ['巴赫', '久石让', '坂本龙一', '爱乐之城', '天空之城', '圣诞'];
 const QUICK_SEARCH_EN = ['Bach', 'Hisaishi', 'Sakamoto', 'La La Land', 'Ghibli', 'Christmas'];
 
-export default function MusicCatalog({ scores, zh }: MusicCatalogProps) {
+export default function MusicCatalog({ scores, zh, assetBase }: MusicCatalogProps) {
   const [category, setCategory] = useState<MusicCategory | 'all'>('all');
   const [query, setQuery] = useState('');
 
@@ -181,7 +182,7 @@ export default function MusicCatalog({ scores, zh }: MusicCatalogProps) {
                 href={`/music/${score.slug}`}
                 className="glass-card group relative flex h-full flex-col rounded-[1.75rem] p-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_70px_rgb(var(--site-glass-shadow)/0.24)]"
               >
-                <MusicScoreCover score={score} zh={zh} priority={index < 3} />
+                <MusicScoreCover score={score} zh={zh} priority={index < 3} assetBase={assetBase} />
                 <div className="flex flex-1 flex-col px-2.5 pb-2 pt-4">
                   <h3 className="t-title-3 break-words text-white">{title}</h3>
                   <p className="t-footnote mt-1 line-clamp-1 text-white/60">{subtitle}</p>
