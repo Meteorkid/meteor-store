@@ -17,7 +17,7 @@ describe('博士申请日历页面', () => {
   it.each(['zh', 'en'])('%s元数据使用博士标题与独立范围', async locale => {
     const metadata = await generateMetadata({ params: Promise.resolve({ locale }) });
     expect(metadata.title).toContain(locale === 'en' ? 'PhD' : '博士');
-    expect(metadata.description).toContain(locale === 'en' ? 'research direction' : '研究方向');
+    expect(metadata.description).toContain(locale === 'en' ? 'research PhD programmes' : '研究型博士项目');
   });
   beforeEach(() => {
     vi.clearAllMocks(); vi.useFakeTimers(); vi.setSystemTime(new Date('2026-10-14T04:00:00Z'));
