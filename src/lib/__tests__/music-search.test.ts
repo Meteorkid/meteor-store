@@ -1,26 +1,36 @@
-import { existsSync } from 'node:fs';
-import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { getPublishedMusicScores, musicScores } from '@/data/music-scores';
+import { getPublishedMusicScores, musicScores, scoreDownloads } from '@/data/music-scores';
+import { musicScoreAssetUrl, resolveMusicScoresBaseUrl } from '../music-score-assets';
 import { searchMusicScores } from '../music-search';
 import { buildIndex, parseSearchQuery, searchEntries } from '../search-index';
 
 describe('音乐专区曲谱完整性', () => {
-  it('ep01–ep45 全部 45 首开放下载且静态文件齐全', () => {
+  it('ep01–ep45 全部 45 首开放下载且外置资源地址合法', () => {
     const published = getPublishedMusicScores();
     expect(published.length).toBe(45);
     const episodes = new Set(published.map((s) => s.episode));
+    const slugs = new Set<string>();
     for (let i = 1; i <= 45; i++) {
       expect(episodes.has(`ep${String(i).padStart(2, '0')}`), `missing ep${i}`).toBe(true);
     }
-    const pubDir = path.join(process.cwd(), 'public', 'music-scores');
+    const base = resolveMusicScoresBaseUrl('', 'https://cdn.example.com/');
+    expect(base).toBe('https://cdn.example.com/music-scores');
+    expect(resolveMusicScoresBaseUrl('https://scores.example.com/', 'https://cdn.example.com')).toBe('https://scores.example.com');
+    expect(resolveMusicScoresBaseUrl('', '')).toBe('/music-scores');
+
     for (const score of published) {
-      expect(existsSync(path.join(pubDir, `${score.slug}-score.pdf`)), `${score.slug} pdf`).toBe(true);
-      expect(existsSync(path.join(pubDir, `${score.slug}.musicxml`)), `${score.slug} musicxml`).toBe(true);
-      expect(existsSync(path.join(pubDir, `${score.slug}.mid`)), `${score.slug} mid`).toBe(true);
-      for (let p = 1; p <= score.pages; p++) {
-        expect(existsSync(path.join(pubDir, `${score.slug}-page${p}.png`)), `${score.slug} page${p}`).toBe(true);
-      }
+      expect(slugs.has(score.slug), `duplicate slug ${score.slug}`).toBe(false);
+      slugs.add(score.slug);
+      expect(score.pages, `${score.slug} pages`).toBeGreaterThanOrEqual(1);
+      const downloads = scoreDownloads(score, base);
+      expect(downloads.map((d) => d.href)).toEqual([
+        `https://cdn.example.com/music-scores/${score.slug}-score.pdf`,
+        `https://cdn.example.com/music-scores/${score.slug}.musicxml`,
+        `https://cdn.example.com/music-scores/${score.slug}.mid`,
+      ]);
+      expect(musicScoreAssetUrl(`${score.slug}-page1.png`, base)).toBe(
+        `https://cdn.example.com/music-scores/${score.slug}-page1.png`,
+      );
     }
   });
 });

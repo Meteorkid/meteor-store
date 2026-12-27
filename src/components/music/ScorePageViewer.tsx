@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import PerformanceMode from './PerformanceMode';
+import { musicScoreAssetUrl } from '@/lib/music-score-assets';
 
 interface ScorePageViewerProps {
   slug: string;
@@ -9,6 +10,7 @@ interface ScorePageViewerProps {
   subtitle?: string;
   totalPages: number;
   zh: boolean;
+  assetBase?: string;
 }
 
 export default function ScorePageViewer({
@@ -17,6 +19,7 @@ export default function ScorePageViewer({
   subtitle,
   totalPages,
   zh,
+  assetBase,
 }: ScorePageViewerProps) {
   const [zoomed, setZoomed] = useState(false);
   const [activePerfPage, setActivePerfPage] = useState<number | null>(null);
@@ -85,7 +88,7 @@ export default function ScorePageViewer({
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- 谱面分页图为静态文件，原尺寸展示 */}
               <img
-                src={`/music-scores/${slug}-page${page}.png`}
+                src={musicScoreAssetUrl(`${slug}-page${page}.png`, assetBase)}
                 alt={`${title} ${zh ? `曲谱第 ${page} 页` : `score page ${page}`}`}
                 width={1240}
                 height={1754}
@@ -106,6 +109,7 @@ export default function ScorePageViewer({
           totalPages={totalPages}
           initialPage={activePerfPage}
           zh={zh}
+          assetBase={assetBase}
           onClose={() => setActivePerfPage(null)}
         />
       )}

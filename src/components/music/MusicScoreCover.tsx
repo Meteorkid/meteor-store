@@ -1,18 +1,20 @@
 import type { MusicScore } from '@/data/music-scores';
+import { musicScoreAssetUrl } from '@/lib/music-score-assets';
 
 interface MusicScoreCoverProps {
   score: MusicScore;
   zh: boolean;
   priority?: boolean;
   className?: string;
+  assetBase?: string;
 }
 
 /**
  * 曲谱封面：已收录谱面文件的曲目直接用谱面第一页，暂无源文件的曲目（如 ep04）用五线谱占位封面。
  * 列表页与详情页共用，保证「第一页即封面」的视觉一致。
  */
-export default function MusicScoreCover({ score, zh, priority = false, className = '' }: MusicScoreCoverProps) {
-  const coverSrc = `/music-scores/${score.slug}-page1.png`;
+export default function MusicScoreCover({ score, zh, priority = false, className = '', assetBase }: MusicScoreCoverProps) {
+  const coverSrc = musicScoreAssetUrl(`${score.slug}-page1.png`, assetBase);
 
   return (
     <div

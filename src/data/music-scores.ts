@@ -371,21 +371,22 @@ export function getPublishedMusicScores(): MusicScore[] {
   return musicScores;
 }
 
-export function scoreDownloads(score: MusicScore) {
+export function scoreDownloads(score: MusicScore, assetBase = '/music-scores') {
+  const base = assetBase.trim().replace(/\/+$/, '') || '/music-scores';
   return [
     {
       kind: 'PDF',
-      href: `/music-scores/${score.slug}-score.pdf`,
+      href: `${base}/${score.slug}-score.pdf`,
       hint: { zh: '适合打印与平板阅读', en: 'Best for printing & tablets' },
     },
     {
       kind: 'MusicXML',
-      href: `/music-scores/${score.slug}.musicxml`,
+      href: `${base}/${score.slug}.musicxml`,
       hint: { zh: 'MuseScore / Dorico 可编辑', en: 'Editable in MuseScore / Dorico' },
     },
     {
       kind: 'MIDI',
-      href: `/music-scores/${score.slug}.mid`,
+      href: `${base}/${score.slug}.mid`,
       hint: { zh: 'Synthesia / DAW 跟练', en: 'Practice in Synthesia / DAW' },
     },
   ];
