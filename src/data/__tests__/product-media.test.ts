@@ -47,7 +47,7 @@ describe('产品页媒体', () => {
     }
   });
 
-  it('演示片同时提供 MP4、WebM 与海报帧', () => {
+  it('演示片同时提供 MP4、WebM 与海报帧', async () => {
     for (const product of withMedia) {
       const media = product.media!;
       if (!media.demo) continue;
@@ -57,6 +57,15 @@ describe('产品页媒体', () => {
       expect(existsSync(publicPath(media.demoWebm!)), `${product.id} 的 WebM 不存在`).toBe(true);
       expect(media.demoPoster, `${product.id} 缺海报帧`).toBeTruthy();
       expect(existsSync(publicPath(media.demoPoster!)), `${product.id} 的海报帧不存在`).toBe(true);
+      // 旧资源仍留在仓库，单查文件存在无法识别回退或混用两个版本。
+      expect(media.demo, product.id).not.toMatch(/\/demo-v[23]\.mp4$/);
+      if (media.demo.includes('/walkthrough-')) {
+        const recording = media.demo.replace(/\.mp4$/, '');
+        expect(media.demoWebm).toBe(`${recording}.webm`);
+        expect(media.demoPoster).toBe(`${recording}.webp`);
+        const poster = await sharp(publicPath(media.demoPoster!)).metadata();
+        expect(poster).toMatchObject({ format: 'webp', width: 1600, height: 900 });
+      }
     }
   });
 
@@ -65,7 +74,6 @@ describe('产品页媒体', () => {
       const media = product.media!;
       if (!media.demo) continue;
       const bytes = statSync(publicPath(media.demo)).size;
-      // 11–16 秒的 720p 片段，CRF 22 下最小的 ex-memory 也有 1.1MB。
       // 500KB 这条线是给「别再把 40KB 的 GIF 转码塞回来」留的余量。
       expect(bytes, `${product.id} 的 demo.mp4 只有 ${(bytes / 1024).toFixed(0)}KB，疑似 GIF 转码`)
         .toBeGreaterThan(500 * 1024);

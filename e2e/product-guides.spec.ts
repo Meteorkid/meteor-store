@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { getProductGuide } from '../src/data/product-guides';
 
 test('产品目录可以直接跳转新作品，四款作品仍只出现一次', async ({ page }) => {
   await page.goto('/zh/products');
@@ -13,11 +14,18 @@ test('影片章节可定位，灯箱支持键盘，关闭回到原按钮', async
   await page.goto('/zh/products/selection-translator');
   await page.getByRole('link', { name: '看演示' }).click();
   const demo = page.locator('#demo');
-  await demo.getByRole('button', { name: /打开生词本/ }).click();
-  await expect.poll(() => demo.locator('video').evaluate((video: HTMLVideoElement) => video.currentTime)).toBeGreaterThanOrEqual(19.9);
+  const label = '打开生词本';
+  const chapter = getProductGuide('selection-translator', 'zh').chapters.find(([, title]) => title === label);
+  if (!chapter) throw new Error(`未找到章节「${label}」`);
+  const button = demo.getByRole('button', { name: label });
+  const player = demo.locator('video');
+  await button.click();
+  await expect(button).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(() => player.evaluate((video: HTMLVideoElement) => video.currentTime))
+    .toBeCloseTo(chapter[0], 0);
   const first = demo.locator('button[aria-haspopup="dialog"]').first();
   await first.click();
-  await expect(demo.locator('video').evaluate((video: HTMLVideoElement) => video.paused)).resolves.toBe(true);
+  await expect(player.evaluate((video: HTMLVideoElement) => video.paused)).resolves.toBe(true);
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
   await page.keyboard.press('ArrowRight');
