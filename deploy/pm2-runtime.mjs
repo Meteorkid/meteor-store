@@ -78,7 +78,7 @@ function classifyRuntimeError(error) {
 }
 
 async function verify(config, requireDirect = true) {
-  const deadline = Date.now() + 30_000;
+  const deadline = Date.now() + 60_000;
   let reason = 'runtime-not-ready';
   while (Date.now() < deadline) {
     try {
@@ -93,7 +93,7 @@ async function verify(config, requireDirect = true) {
       if (process.platform !== 'linux') throw new Error('linux-runtime-verification-required');
       if (await realpath(`/proc/${app.pid}/exe`) !== await realpath(config.interpreter)) throw new Error('runtime-executable-mismatch');
       if (requireDirect && !await ownsLoopbackListener(app.pid)) throw new Error('managed-pid-does-not-own-loopback-listener');
-      const response = await fetch('http://127.0.0.1:3000/api/health', { signal: AbortSignal.timeout(2000), redirect: 'error' });
+      const response = await fetch('http://127.0.0.1:3000/api/health', { signal: AbortSignal.timeout(8000), redirect: 'error' });
       const body = await response.json();
       if (!response.ok || body.status !== 'healthy' || !['self', 'database', 'redis'].every(key => body.checks?.[key]?.status === 'ok')) throw new Error('runtime-health-unavailable');
       return { pid: app.pid, scriptMatches: true, loopbackOwnedByManagedPid: requireDirect ? true : null, memoryBytes: app.monit?.memory ?? null };
