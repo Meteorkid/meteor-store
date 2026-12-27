@@ -16,6 +16,27 @@ pnpm exec node scripts/showcase/render.mjs "$out"
 
 生成后检查首尾帧、中文字形、示意数据、授权和尺寸。只复制本次验收通过的文件。首次上架在 `src/data/products.ts` 或 `src/data/open-projects.ts` 声明媒体，在 `product-guides.ts` 对照影片逐秒核对两种语言的章节。影片和示例数据变化时使用新的资源名，避免缓存旧片。
 
+## 2026-12-27 产品页录屏
+
+14 款产品的完整演示在 `public/products/<id>/walkthrough-20261227.{mp4,webm,webp}`。MP4 使用 H.264，WebM 使用 VP9，均为 1600 × 900、25 fps、BT.709、无音轨。WebP 取自同一剪辑。卡片继续使用 `showcase` 短片，`render.mjs` 不生成这些实录。
+
+| 产品与录制版本 | 片中操作与范围 |
+| --- | --- |
+| XIsland 3.0.0 | 在原生应用的测试模式下审阅计划、查看请求、拒绝、答复。使用示例会话。 |
+| XNook 2.0.0 | 使用 Mac 版原生面板和示例曲目，打开日历，写入笔记并重新搜索。 |
+| SelectWrite 1.0.6 | 在 Mac 版原生窗口中查询本地词典、收藏并生成任务稿。没有向 Codex 发送任务。 |
+| DuoCast macOS 0.1.1 | 播放静音文件，调整两路音量、延迟与均衡器。画面只能说明界面操作，不能验证听感。 |
+| MacLike Core 1.20.0 | Windows 11 虚拟机中录取正式发布程序集的 WPF 主窗口。重新体检、创建独立快照、修改预览，未应用到系统。 |
+| Statux 0.6.0 | 在真实终端中用同一份示例 JSON 检查保存前后的状态行。 |
+| Claude Phone Control `c4743d5dd124` | 在终端检查依赖和命令，用手机横屏尺寸访问本机 AoE 1.31.0 只读测试会话。没有启用公网隧道。 |
+| Cursor Source Analyzer `e49f3223245a` | 本地前后端，从架构图进入代码库索引、上下文和工具对比。 |
+| Ex-Memory `ac6336d0fca1` | 原版 Web 前端配合本地测试响应。选用内置虚构聊天，停在确认导入前。 |
+| UI Design System `126a7dee223e` | 先在隔离的用户目录复制并核对本页技能包，再查看原仓库的风格表和审查示例。未改本机技能目录或运行第三方审计。 |
+| Tollow、Floatlight、Chakra Visualizer | 使用商城 `fd331da735d5` 的实际体验页，依次展示跟打与收藏、鼠标绘制、移动版手势教学。使用自动输入和隔离测试账号，未调用摄像头。 |
+| Skeleton Anatomy v7 | 使用商城 `7e8a86be46dd` 的体验页，旋转、选中额骨、查看眉间标志点并保存视角。 |
+
+重录时先核对发布版本和演示数据，单独捕获应用窗口或浏览器内容。换片须使用新的文件名并保留旧资源，在 `src/data/products.ts` 关联三种文件，按成片更新 `src/data/product-guides.ts` 双语章节。用 `ffprobe` 核对两个视频的时长、编码和画幅，逐一检查首帧、剪辑切点和最后一个章节。若本地页面仍返回旧文件名，重启预览进程并检查浏览器实际加载的 `currentSrc`。
+
 ## 真实素材及来源
 
 - **Skeleton Anatomy** 的旋转封面使用仓库内 `ct_derived_human_skeleton.glb`，按真实三维几何重新构取画面、布光、着色并绕垂直轴旋转。原模型 [CT Derived Human Skeleton](https://sketchfab.com/3d-models/ct-derived-human-skeleton-7235c83248574ce986dd9e8b35159afa) 由 Terrie Simmons-Ehrhardt 创作，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。产品页保留署名与链接。

@@ -7,9 +7,12 @@ const ids = Object.keys(productCoverSources);
 test.describe('原型操作动画封面', () => {
   test('全部新短片确实播放，离屏释放，播放结束可悬停重播', async ({ page }, testInfo) => {
     test.setTimeout(60000);
-    const oldMedia: string[] = [];
+    const fullMovies: string[] = [];
     page.on('request', (request) => {
-      if (/\/products\/[^/]+\/(demo(?:-v\d+)?\.(?:mp4|webm|gif))/.test(decodeURIComponent(request.url()))) oldMedia.push(request.url());
+      const { pathname } = new URL(request.url());
+      if (/^\/products\/[^/]+\/(?!showcase\.mp4$)[^/]+\.(mp4|webm|gif)$/.test(pathname)) {
+        fullMovies.push(pathname);
+      }
     });
     await page.goto('/zh/products');
     await expect(page.locator('[data-product-cover]')).toHaveCount(ids.length);
@@ -35,7 +38,7 @@ test.describe('原型操作动画封面', () => {
     await expect.poll(() => video.evaluate((v: HTMLVideoElement) => !v.paused && v.currentTime < 2)).toBe(true);
     await page.locator('[data-product-cover="ui-design-system"]').scrollIntoViewIfNeeded();
     await expect(first.locator('video')).toHaveCount(0);
-    expect(oldMedia).toEqual([]);
+    expect(fullMovies).toEqual([]);
   });
 
   test('减少动态效果不加载短片，英文卡片仍正确跳转', async ({ page }) => {

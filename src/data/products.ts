@@ -43,6 +43,21 @@ export interface DownloadLink {
  */
 export type ProductKeywords = { zh: string[]; en: string[] };
 
+interface ProductMedia<AltText> {
+  /** 静态封面（1280×800），列表与分享兜底用 */
+  cover: string;
+  /** 详情页完整演示片，使用 H.264。不要从 GIF 或目录封面短片转码。 */
+  demo?: string;
+  /** 与完整演示片同一剪辑的 VP9 备用源 */
+  demoWebm?: string;
+  /** 与完整演示片配套的海报帧 */
+  demoPoster?: string;
+  screenshots: {
+    src: string;
+    alt: AltText;
+  }[];
+}
+
 export interface Product {
   id: string;
   name: LocalizedText;
@@ -106,20 +121,7 @@ export interface Product {
    * 取值方式：挂载 DMG 后 `ls /Volumes/<卷名>`。
    */
   macBundleName?: string;
-  media?: {
-    /** 静态封面（1280×800），列表与分享兜底用 */
-    cover: string;
-    /** 演示片，H.264 720p。务必来自 1080p 宣传片，不要再用 GIF 转码的老文件 */
-    demo?: string;
-    /** VP9 备用源，比 MP4 小 30–50%，浏览器按 <source> 顺序自选 */
-    demoWebm?: string;
-    /** 演示片海报帧，`preload="none"` 时先显示它，避免黑框 */
-    demoPoster?: string;
-    screenshots: {
-      src: string;
-      alt: LocalizedText;
-    }[];
-  };
+  media?: ProductMedia<LocalizedText>;
 }
 
 /** 拍平后的单语产品（按 locale 取值后的形状，供组件消费） */
@@ -189,20 +191,7 @@ export interface LocalizedProduct {
    * 取值方式：挂载 DMG 后 `ls /Volumes/<卷名>`。
    */
   macBundleName?: string;
-  media?: {
-    /** 静态封面（1280×800），列表与分享兜底用 */
-    cover: string;
-    /** 演示片，H.264 720p。务必来自 1080p 宣传片，不要再用 GIF 转码的老文件 */
-    demo?: string;
-    /** VP9 备用源，比 MP4 小 30–50%，浏览器按 <source> 顺序自选 */
-    demoWebm?: string;
-    /** 演示片海报帧，`preload="none"` 时先显示它，避免黑框 */
-    demoPoster?: string;
-    screenshots: {
-      src: string;
-      alt: string;
-    }[];
-  };
+  media?: ProductMedia<string>;
 }
 
 export const products: Product[] = [
@@ -359,9 +348,9 @@ export const products: Product[] = [
     platforms: ['Web'],
     media: {
       cover: '/products/ex-memory/showcase.webp',
-      demo: '/products/ex-memory/demo-v2.mp4',
-      demoWebm: '/products/ex-memory/demo-v2.webm',
-      demoPoster: '/products/ex-memory/demo-poster-v2.webp',
+      demo: '/products/ex-memory/walkthrough-20261227.mp4',
+      demoWebm: '/products/ex-memory/walkthrough-20261227.webm',
+      demoPoster: '/products/ex-memory/walkthrough-20261227.webp',
       screenshots: [
         { src: '/products/ex-memory/screenshot-1-v2.webp', alt: { zh: 'Ex-Memory 导入表单 — 从自己导出的聊天记录开始', en: 'Ex-Memory import form — start from your own chat export' } },
         { src: '/products/ex-memory/screenshot-2-v2.webp', alt: { zh: 'Ex-Memory 对话界面 — 左侧镜像资料，右侧聊天', en: 'Ex-Memory chat — mirror profile on the left, conversation on the right' } },
@@ -442,9 +431,9 @@ export const products: Product[] = [
     platforms: ['Web', '3D', 'Mobile'],
     media: {
       cover: '/products/skeleton-anatomy/showcase.webp',
-      demo: '/products/skeleton-anatomy/demo-v2.mp4',
-      demoWebm: '/products/skeleton-anatomy/demo-v2.webm',
-      demoPoster: '/products/skeleton-anatomy/demo-poster-v2.webp',
+      demo: '/products/skeleton-anatomy/walkthrough-20261227.mp4',
+      demoWebm: '/products/skeleton-anatomy/walkthrough-20261227.webm',
+      demoPoster: '/products/skeleton-anatomy/walkthrough-20261227.webp',
       screenshots: [
         { src: '/products/skeleton-anatomy/screenshot-1-v2.webp', alt: { zh: 'Skeleton Anatomy 全身骨骼 — 206 块骨头整体视图', en: 'Skeleton Anatomy full body — all 206 bones' } },
         { src: '/products/skeleton-anatomy/screenshot-2-v2.webp', alt: { zh: 'Skeleton Anatomy 扫描定位 — 逐块高亮选中骨骼', en: 'Skeleton Anatomy scan — bones highlighted one by one' } },
@@ -525,9 +514,9 @@ export const products: Product[] = [
     platforms: ['AI Agent', 'Design', 'CLI'],
     media: {
       cover: '/products/ui-design-system/showcase.webp',
-      demo: '/products/ui-design-system/demo-v2.mp4',
-      demoWebm: '/products/ui-design-system/demo-v2.webm',
-      demoPoster: '/products/ui-design-system/demo-poster-v2.webp',
+      demo: '/products/ui-design-system/walkthrough-20261227.mp4',
+      demoWebm: '/products/ui-design-system/walkthrough-20261227.webm',
+      demoPoster: '/products/ui-design-system/walkthrough-20261227.webp',
       screenshots: [
         { src: '/products/ui-design-system/screenshot-1-v2.webp', alt: { zh: 'UI Design System 首页 — 三层 token 与核心特性', en: 'UI Design System home — token layers and core features' } },
         { src: '/products/ui-design-system/screenshot-2-v2.webp', alt: { zh: 'UI Design System 组件浏览 — 五百个变量与十七个组件', en: 'UI Design System component browser — 500 variables, 17 components' } },
@@ -576,9 +565,9 @@ export const products: Product[] = [
     platforms: ['macOS', 'iTerm2', 'CLI'],
     media: {
       cover: '/products/statux/showcase.webp',
-      demo: '/products/statux/demo-v2.mp4',
-      demoWebm: '/products/statux/demo-v2.webm',
-      demoPoster: '/products/statux/demo-poster-v2.webp',
+      demo: '/products/statux/walkthrough-20261227.mp4',
+      demoWebm: '/products/statux/walkthrough-20261227.webm',
+      demoPoster: '/products/statux/walkthrough-20261227.webp',
       screenshots: [
         { src: '/products/statux/screenshot-1-v2.webp', alt: { zh: 'Statux 终端状态行 — 模型、token、成本、耗时一次显示', en: 'Statux status line — model, tokens, cost and elapsed time' } },
         { src: '/products/statux/screenshot-2-v2.webp', alt: { zh: 'Statux TUI 配置界面 — 自己拼要显示的字段', en: 'Statux TUI config — choose which fields to show' } },
@@ -715,9 +704,9 @@ export const products: Product[] = [
     platforms: ['macOS', 'Menu Bar', 'AI Agent'],
     media: {
       cover: '/products/xisland/showcase.webp',
-      demo: '/products/xisland/demo-v2.mp4',
-      demoWebm: '/products/xisland/demo-v2.webm',
-      demoPoster: '/products/xisland/demo-poster-v2.webp',
+      demo: '/products/xisland/walkthrough-20261227.mp4',
+      demoWebm: '/products/xisland/walkthrough-20261227.webm',
+      demoPoster: '/products/xisland/walkthrough-20261227.webp',
       screenshots: [
         { src: '/products/xisland/screenshot-1-v2.webp', alt: { zh: 'XIsland 展开总表 — 31 个代理的模型、任务与剩余配额', en: 'XIsland expanded table — 31 agents with model, task and quota' } },
         { src: '/products/xisland/screenshot-2-v2.webp', alt: { zh: 'XIsland 审批面板 — 危险命令先问再执行', en: 'XIsland approval panel — risky commands ask first' } },
@@ -780,9 +769,9 @@ export const products: Product[] = [
     platforms: ['Web', 'Typing', 'Analytics'],
     media: {
       cover: '/products/tollow/showcase.webp',
-      demo: '/products/tollow/demo-v2.mp4',
-      demoWebm: '/products/tollow/demo-v2.webm',
-      demoPoster: '/products/tollow/demo-poster-v2.webp',
+      demo: '/products/tollow/walkthrough-20261227.mp4',
+      demoWebm: '/products/tollow/walkthrough-20261227.webm',
+      demoPoster: '/products/tollow/walkthrough-20261227.webp',
       screenshots: [
         { src: '/products/tollow/library-current.webp', alt: { zh: 'Tollow 书库，浏览每日推荐和书目', en: 'Current Tollow library with a featured reading and book list' } },
         { src: '/products/tollow/screenshot-2-v2.webp', alt: { zh: 'Tollow 论语卡 — 章节与篇目', en: 'Tollow Analects card — chapters and sections' } },
@@ -860,9 +849,9 @@ export const products: Product[] = [
     platforms: ['macOS', 'Windows', 'Utility'],
     media: {
       cover: '/products/xnook/showcase.webp',
-      demo: '/products/xnook/demo-v2.mp4',
-      demoWebm: '/products/xnook/demo-v2.webm',
-      demoPoster: '/products/xnook/demo-poster-v2.webp',
+      demo: '/products/xnook/walkthrough-20261227.mp4',
+      demoWebm: '/products/xnook/walkthrough-20261227.webm',
+      demoPoster: '/products/xnook/walkthrough-20261227.webp',
       screenshots: [
         { src: '/products/xnook/screenshot-1-v2.webp', alt: { zh: 'XNook 整体面板 — 媒体、日历、文件托盘三栏', en: 'XNook full panel — media, calendar and file tray' } },
         { src: '/products/xnook/screenshot-2-v2.webp', alt: { zh: 'XNook 媒体控制 — 顶边直接切歌', en: 'XNook media controls — switch tracks from the menu bar' } },
@@ -925,9 +914,9 @@ export const products: Product[] = [
     platforms: ['Web', 'WebGL', 'Camera'],
     media: {
       cover: '/products/chakra-visualizer/showcase.webp',
-      demo: '/products/chakra-visualizer/demo-v2.mp4',
-      demoWebm: '/products/chakra-visualizer/demo-v2.webm',
-      demoPoster: '/products/chakra-visualizer/demo-poster-v2.webp',
+      demo: '/products/chakra-visualizer/walkthrough-20261227.mp4',
+      demoWebm: '/products/chakra-visualizer/walkthrough-20261227.webm',
+      demoPoster: '/products/chakra-visualizer/walkthrough-20261227.webp',
       screenshots: [
         { src: '/products/chakra-visualizer/screenshot-1-v2.webp', alt: { zh: 'Chakra Visualizer 手势识别 — 取景框内 21 个关键点连线', en: 'Chakra Visualizer hand tracking — 21 landmarks in the camera frame' } },
         { src: '/products/chakra-visualizer/screenshot-2-v2.webp', alt: { zh: 'Chakra Visualizer 八个结印 — 当前手势高亮', en: 'Chakra Visualizer eight hand seals — current seal highlighted' } },
@@ -973,9 +962,9 @@ export const products: Product[] = [
     platforms: ['Web', 'WebGL', 'Mobile'],
     media: {
       cover: '/products/webgl-fluid-sim/showcase.webp',
-      demo: '/products/webgl-fluid-sim/demo-v2.mp4',
-      demoWebm: '/products/webgl-fluid-sim/demo-v2.webm',
-      demoPoster: '/products/webgl-fluid-sim/demo-poster-v2.webp',
+      demo: '/products/webgl-fluid-sim/walkthrough-20261227.mp4',
+      demoWebm: '/products/webgl-fluid-sim/walkthrough-20261227.webm',
+      demoPoster: '/products/webgl-fluid-sim/walkthrough-20261227.webp',
       screenshots: [
         { src: '/products/webgl-fluid-sim/screenshot-1-v2.webp', alt: { zh: 'Floatlight 启动溅射 — 指针划过的第一片流体', en: 'Floatlight startup splash — the first fluid trail' } },
         { src: '/products/webgl-fluid-sim/screenshot-2-v2.webp', alt: { zh: 'Floatlight 水纹模式 — 实时求解的涟漪', en: 'Floatlight ripple mode — real-time solved ripples' } },
@@ -1021,9 +1010,9 @@ export const products: Product[] = [
     platforms: ['macOS', 'Windows', 'Mobile'],
     media: {
       cover: '/products/claude-phone-control/showcase.webp',
-      demo: '/products/claude-phone-control/demo-v2.mp4',
-      demoWebm: '/products/claude-phone-control/demo-v2.webm',
-      demoPoster: '/products/claude-phone-control/demo-poster-v2.webp',
+      demo: '/products/claude-phone-control/walkthrough-20261227.mp4',
+      demoWebm: '/products/claude-phone-control/walkthrough-20261227.webm',
+      demoPoster: '/products/claude-phone-control/walkthrough-20261227.webp',
       screenshots: [
         { src: '/products/claude-phone-control/scene-setup.webp', alt: { zh: '操作示意，先在电脑端检查环境', en: 'Illustration of the setup check on the host' } },
         { src: '/products/claude-phone-control/scene-phone.webp', alt: { zh: '操作示意，在自己的手机上配对', en: 'Illustration of pairing your own phone' } },
@@ -1068,9 +1057,9 @@ export const products: Product[] = [
     platforms: ['Web', 'React', 'TypeScript'],
     media: {
       cover: '/products/cursor-source-analyzer/showcase.webp',
-      demo: '/products/cursor-source-analyzer/demo-v2.mp4',
-      demoWebm: '/products/cursor-source-analyzer/demo-v2.webm',
-      demoPoster: '/products/cursor-source-analyzer/demo-poster-v2.webp',
+      demo: '/products/cursor-source-analyzer/walkthrough-20261227.mp4',
+      demoWebm: '/products/cursor-source-analyzer/walkthrough-20261227.webm',
+      demoPoster: '/products/cursor-source-analyzer/walkthrough-20261227.webp',
       screenshots: [
         { src: '/products/cursor-source-analyzer/screenshot-1-v2.webp', alt: { zh: 'Cursor Source Analyzer 主界面 — 一个编辑器拆成四层', en: 'Cursor Source Analyzer main view — an editor split into four layers' } },
         { src: '/products/cursor-source-analyzer/screenshot-2-v2.webp', alt: { zh: 'Cursor Source Analyzer 四层架构图 — VS Code 基座、AI 集成层、索引检索层、Agent 编排层', en: 'Cursor Source Analyzer four-layer map — VS Code core, AI layer, index layer, agent orchestration' } },
@@ -1144,9 +1133,9 @@ export const products: Product[] = [
     macBundleName: 'DuoCast.app',
     media: {
       cover: '/products/duocast/showcase.webp',
-      demo: '/products/duocast/demo-v2.mp4',
-      demoWebm: '/products/duocast/demo-v2.webm',
-      demoPoster: '/products/duocast/demo-poster-v2.webp',
+      demo: '/products/duocast/walkthrough-20261227.mp4',
+      demoWebm: '/products/duocast/walkthrough-20261227.webm',
+      demoPoster: '/products/duocast/walkthrough-20261227.webp',
       screenshots: [
         { src: '/products/duocast/screenshot-1-v2.webp', alt: { zh: 'DuoCast 分路输出 — 同一首歌送到三副耳机', en: 'DuoCast split output — one song to three pairs of headphones' } },
         { src: '/products/duocast/screenshot-2-v2.webp', alt: { zh: 'DuoCast 通道控制 — 每路独立音量、延迟与 EQ', en: 'DuoCast channel controls — per-route volume, delay and EQ' } },
@@ -1189,9 +1178,9 @@ export const products: Product[] = [
     platforms: ['Windows'],
     media: {
       cover: '/products/maclike/showcase.webp',
-      demo: '/products/maclike/demo-v3.mp4',
-      demoWebm: '/products/maclike/demo-v3.webm',
-      demoPoster: '/products/maclike/demo-poster-v3.webp',
+      demo: '/products/maclike/walkthrough-20261227.mp4',
+      demoWebm: '/products/maclike/walkthrough-20261227.webm',
+      demoPoster: '/products/maclike/walkthrough-20261227.webp',
       screenshots: [
         { src: '/products/maclike/screenshot-1-v3.webp', alt: { zh: '主题设置：调整强调色', en: 'Theme settings: changing the accent color' } },
         { src: '/products/maclike/screenshot-2-v3.webp', alt: { zh: '组件页：查看 AltSnap 的运行状态', en: 'Components: checking whether AltSnap is running' } },
@@ -1232,9 +1221,9 @@ export const products: Product[] = [
     platforms: ['macOS 14+', 'Apple Silicon'],
     media: {
       cover: '/products/selection-translator/showcase.webp',
-      demo: '/products/selection-translator/demo-v3.mp4',
-      demoWebm: '/products/selection-translator/demo-v3.webm',
-      demoPoster: '/products/selection-translator/demo-poster-v3.webp',
+      demo: '/products/selection-translator/walkthrough-20261227.mp4',
+      demoWebm: '/products/selection-translator/walkthrough-20261227.webm',
+      demoPoster: '/products/selection-translator/walkthrough-20261227.webp',
       screenshots: [
         { src: '/products/selection-translator/cover-selectwrite-2bea1ba6.webp', alt: { zh: '选中 river bank，浮窗按语境显示「河岸」', en: 'Selecting river bank shows its meaning in context in the translation panel' } },
         { src: '/products/selection-translator/screenshot-2-v3.webp', alt: { zh: '截图 OCR：原始英文表格与识别结果', en: 'Screenshot OCR: the original English table and its recognized text' } },
