@@ -63,6 +63,20 @@ async function ownsLoopbackListener(pid) {
   return false;
 }
 
+function classifyRuntimeError(error) {
+  const msg = typeof error?.message === 'string' ? error.message : '';
+  if (/^[a-z-]+$/.test(msg)) return msg;
+  const code = typeof error?.code === 'string' ? error.code.toLowerCase() : '';
+  const causeCode = typeof error?.cause?.code === 'string' ? error.cause.code.toLowerCase() : '';
+  const name = typeof error?.name === 'string' ? error.name.toLowerCase() : '';
+  if (name === 'timeouterror' || name === 'aborterror') return 'runtime-health-timeout';
+  if (name === 'syntaxerror') return 'runtime-health-invalid-json';
+  const netCode = causeCode || code;
+  if (netCode && /^[a-z0-9_]+$/.test(netCode)) return `runtime-error-${netCode.replace(/_/g, '-')}`;
+  if (msg.toLowerCase().includes('fetch failed')) return 'runtime-health-fetch-failed';
+  return 'runtime-validation-failed';
+}
+
 async function verify(config, requireDirect = true) {
   const deadline = Date.now() + 30_000;
   let reason = 'runtime-not-ready';
@@ -84,7 +98,7 @@ async function verify(config, requireDirect = true) {
       if (!response.ok || body.status !== 'healthy' || !['self', 'database', 'redis'].every(key => body.checks?.[key]?.status === 'ok')) throw new Error('runtime-health-unavailable');
       return { pid: app.pid, scriptMatches: true, loopbackOwnedByManagedPid: requireDirect ? true : null, memoryBytes: app.monit?.memory ?? null };
     } catch (error) {
-      reason = /^[a-z-]+$/.test(error.message) ? error.message : 'runtime-validation-failed';
+      reason = classifyRuntimeError(error);
       await delay(500);
     }
   }
