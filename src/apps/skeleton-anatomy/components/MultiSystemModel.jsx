@@ -155,7 +155,7 @@ function applyMultiMaterials(records, state) {
   }
 }
 
-export default function MultiSystemModel({ sex = 'male', onHoverPointer }) {
+export default function MultiSystemModel({ sex = 'male', onHoverPointer, onOpenContextMenu }) {
   const path = sex === 'female' ? '/apps/skeleton-anatomy/models/anatomy-female.glb' : '/apps/skeleton-anatomy/models/anatomy-male.glb'
   const { scene } = useGLTF(path, false, true)
   const systemStates = useStore((s) => s.systemStates)
@@ -164,10 +164,13 @@ export default function MultiSystemModel({ sex = 'male', onHoverPointer }) {
   const setMultiParts = useStore((s) => s.setMultiParts)
   const clipPlane = useStore((s) => s.clipPlane)
   const hiddenMultiKeys = useStore((s) => s.hiddenMultiKeys)
+  const addMeasurePoint = useStore((s) => s.addMeasurePoint)
+  const closeContextMenu = useStore((s) => s.closeContextMenu)
 
   const recordsRef = useRef([])
   const hoveredKeyRef = useRef(null)
   const groupRef = useRef()
+  const longPressRef = useRef({ timer: null, x: 0, y: 0 })
 
   const cloned = useMemo(() => scene.clone(true), [scene])
 
@@ -205,13 +208,69 @@ export default function MultiSystemModel({ sex = 'male', onHoverPointer }) {
       const info = e.object.userData?.__multiInfo
       if (!info) return
       e.stopPropagation()
+      closeContextMenu()
+      if (useStore.getState().measureMode !== 'off') {
+        addMeasurePoint({ p: [e.point.x, e.point.y, e.point.z], label: info.nameZh })
+        return
+      }
       selectMultiPart(info)
     },
-    [selectMultiPart]
+    [selectMultiPart, addMeasurePoint, closeContextMenu]
+  )
+
+  const handleContextMenu = useCallback(
+    (e) => {
+      if (!e.object?.visible) return
+      const info = e.object.userData?.__multiInfo
+      if (!info || !onOpenContextMenu) return
+      e.nativeEvent?.preventDefault?.()
+      e.stopPropagation()
+      onOpenContextMenu(
+        {
+          kind: 'multi',
+          id: info.key,
+          labelZh: info.nameZh,
+          labelEn: info.nameEn,
+        },
+        e.clientX,
+        e.clientY
+      )
+    },
+    [onOpenContextMenu]
+  )
+
+  const cancelLongPress = useCallback(() => {
+    if (longPressRef.current.timer) {
+      clearTimeout(longPressRef.current.timer)
+      longPressRef.current.timer = null
+    }
+  }, [])
+
+  const handlePointerDown = useCallback(
+    (e) => {
+      if (e.pointerType !== 'touch' || !onOpenContextMenu || !e.object?.visible) return
+      const info = e.object.userData?.__multiInfo
+      if (!info) return
+      cancelLongPress()
+      longPressRef.current.x = e.clientX
+      longPressRef.current.y = e.clientY
+      longPressRef.current.timer = setTimeout(() => {
+        longPressRef.current.timer = null
+        onOpenContextMenu(
+          { kind: 'multi', id: info.key, labelZh: info.nameZh, labelEn: info.nameEn },
+          longPressRef.current.x,
+          longPressRef.current.y
+        )
+      }, 550)
+    },
+    [onOpenContextMenu, cancelLongPress]
   )
 
   const handlePointerMove = useCallback(
     (e) => {
+      if (longPressRef.current.timer && Math.hypot(e.clientX - longPressRef.current.x, e.clientY - longPressRef.current.y) > 10) {
+        cancelLongPress()
+      }
       if (!e.object?.visible) return
       const info = e.object.userData?.__multiInfo
       if (!info) return
@@ -235,10 +294,11 @@ export default function MultiSystemModel({ sex = 'male', onHoverPointer }) {
         })
       }
     },
-    [onHoverPointer]
+    [onHoverPointer, cancelLongPress]
   )
 
   const handlePointerOut = useCallback(() => {
+    cancelLongPress()
     hoveredKeyRef.current = null
     document.body.style.cursor = 'default'
     applyMultiMaterials(recordsRef.current, {
@@ -249,13 +309,17 @@ export default function MultiSystemModel({ sex = 'male', onHoverPointer }) {
       hiddenMultiKeys: useStore.getState().hiddenMultiKeys,
     })
     if (onHoverPointer) onHoverPointer(null, 0, 0, null)
-  }, [onHoverPointer])
+  }, [onHoverPointer, cancelLongPress])
 
   return (
     <primitive
       ref={groupRef}
       object={cloned}
       onClick={handleClick}
+      onContextMenu={handleContextMenu}
+      onPointerDown={handlePointerDown}
+      onPointerUp={cancelLongPress}
+      onPointerCancel={cancelLongPress}
       onPointerMove={handlePointerMove}
       onPointerOut={handlePointerOut}
     />

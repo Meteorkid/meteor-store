@@ -33,6 +33,12 @@ export default function App({ locale = 'zh' }) {
   const selectBone = useStore((s) => s.selectBone)
   const undoViewAction = useStore((s) => s.undoViewAction)
   const redoViewAction = useStore((s) => s.redoViewAction)
+  const presentMode = useStore((s) => s.presentMode)
+  const presentAutoRotate = useStore((s) => s.presentAutoRotate)
+  const togglePresentMode = useStore((s) => s.togglePresentMode)
+  const setPresentAutoRotate = useStore((s) => s.setPresentAutoRotate)
+  const setMeasureMode = useStore((s) => s.setMeasureMode)
+  const closeContextMenu = useStore((s) => s.closeContextMenu)
 
   const sidebarTriggerRef = useRef(null)
   const infoTriggerRef = useRef(null)
@@ -55,13 +61,26 @@ export default function App({ locale = 'zh' }) {
         else undoViewAction()
         return
       }
+      if (e.key === 'p' || e.key === 'P') {
+        togglePresentMode()
+        return
+      }
       if (e.key === 'r' || e.key === 'R') {
         resetView()
         return
       }
       if (e.key === 'Escape') {
-        closePanels()
-        selectBone(null)
+        const st = useStore.getState()
+        if (st.contextMenu) {
+          closeContextMenu()
+        } else if (st.measureMode !== 'off') {
+          setMeasureMode('off')
+        } else if (st.presentMode) {
+          togglePresentMode()
+        } else {
+          closePanels()
+          selectBone(null)
+        }
         return
       }
       if ((!sidebarOpen && !infoPanelOpen) || e.key !== 'Tab') return
@@ -82,7 +101,7 @@ export default function App({ locale = 'zh' }) {
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [sidebarOpen, infoPanelOpen, closePanels, resetView, selectBone, undoViewAction, redoViewAction])
+  }, [sidebarOpen, infoPanelOpen, closePanels, resetView, selectBone, undoViewAction, redoViewAction, togglePresentMode, setMeasureMode, closeContextMenu])
 
   useEffect(() => {
     const current = sidebarOpen ? 'sidebar' : infoPanelOpen ? 'info' : null
@@ -95,7 +114,7 @@ export default function App({ locale = 'zh' }) {
   }, [sidebarOpen, infoPanelOpen])
 
   return (
-    <div className="app">
+    <div className={`app ${presentMode ? 'is-presenting' : ''}`}>
       <header className="app-header">
         <button
           ref={sidebarTriggerRef}
@@ -168,6 +187,25 @@ export default function App({ locale = 'zh' }) {
         aria-label={isZh ? '关闭面板' : 'Close panel'}
         tabIndex={(sidebarOpen || infoPanelOpen) ? 0 : -1}
       />
+      {presentMode && (
+        <div className="present-hud" role="toolbar" aria-label={isZh ? '演示模式控制' : 'Presentation controls'}>
+          <span>{isZh ? '课堂演示模式' : 'Presentation'}</span>
+          <button
+            type="button"
+            className="toolbar-btn toolbar-btn-compact"
+            onClick={() => setPresentAutoRotate(!presentAutoRotate)}
+          >
+            {presentAutoRotate ? (isZh ? '⏸ 暂停' : '⏸ Pause') : (isZh ? '▶ 旋转' : '▶ Rotate')}
+          </button>
+          <button
+            type="button"
+            className="toolbar-btn active"
+            onClick={togglePresentMode}
+          >
+            {isZh ? '退出演示 (Esc)' : 'Exit (Esc)'}
+          </button>
+        </div>
+      )}
     </div>
   )
 }

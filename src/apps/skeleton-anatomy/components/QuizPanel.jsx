@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react'
 import useStore, { getQuizPool } from '../store/useStore'
 import { bones, getBoneById, boneCategories } from '../data/boneData'
 import { getBoneMeta } from '../data/boneAnatomyMeta'
+import { OSTEOLOGY_PINS } from '../data/osteologyPins'
 import { getCategoryMastery, getDueBoneIds } from '../utils/srsEngine'
 
 const QUIZ_MODES = [
@@ -11,6 +12,7 @@ const QUIZ_MODES = [
   { id: 'find', labelZh: '寻骨', labelEn: 'Find' },
   { id: 'relation', labelZh: '关系', labelEn: 'Joint' },
   { id: 'clinical', labelZh: '临床', labelEn: 'Clinic' },
+  { id: 'landmark', labelZh: '标志', labelEn: 'Pin' },
 ]
 
 const SRS_GRADES = [
@@ -28,6 +30,8 @@ function QuizBody({
   poolSize,
   quizModeType,
   quizInputMode,
+  quizPinId,
+  quizWrongPinId,
   quizCorrectOptionId,
   quizOptions,
   quizResult,
@@ -46,6 +50,8 @@ function QuizBody({
   const answerBone = getBoneById(answerId) || bone
   const answerMeta = getBoneMeta(answerBone.id)
   const wrongBoneObj = quizWrongBone ? getBoneById(quizWrongBone) : null
+  const targetPin = quizModeType === 'landmark' ? OSTEOLOGY_PINS.find((p) => p.id === quizPinId) : null
+  const wrongPin = quizWrongPinId ? OSTEOLOGY_PINS.find((p) => p.id === quizWrongPinId) : null
 
   const handleTextSubmit = () => {
     if (!inputValue.trim() || quizResult) return
@@ -126,7 +132,23 @@ function QuizBody({
         {quizModeType === 'clinical' && (
           <div className="quiz-clinical-target">
             <p className="quiz-clinical-badge">{isZh ? '临床病例推理' : 'Clinical Vignette'}</p>
-            <p className="quiz-clinical-stem">{meta?.clinicalQuestion || (isZh ? bone.descriptionZh : bone.descriptionEn)}</p>
+            <p className="quiz-clinical-stem">
+              {isZh
+                ? (meta?.clinicalQuestion || bone.descriptionZh)
+                : (meta?.clinicalQuestionEn || bone.descriptionEn)}
+            </p>
+          </div>
+        )}
+
+        {quizModeType === 'landmark' && targetPin && (
+          <div className="quiz-find-target">
+            <p className="quiz-find-tip">
+              {isZh
+                ? `请在 3D 骨架上点击以下骨性标志圆点（共 ${OSTEOLOGY_PINS.length} 处）：`
+                : `Click this landmark pin on the 3D skeleton (${OSTEOLOGY_PINS.length} pins):`}
+            </p>
+            <div className="quiz-find-name">{isZh ? targetPin.nameZh : targetPin.nameEn}</div>
+            <div className="quiz-find-en">{isZh ? targetPin.nameEn : targetPin.nameZh}</div>
           </div>
         )}
 
@@ -144,8 +166,19 @@ function QuizBody({
               {quizModeType === 'relation' && (
                 <p>{isZh ? `该骨共有 ${meta?.articulations?.length || 0} 块直接相连的关节骨。` : `${meta?.articulations?.length || 0} articulating neighbors.`}</p>
               )}
-              {quizModeType === 'clinical' && meta?.landmarks?.length > 0 && (
-                <p>{isZh ? `相关标志：${meta.landmarks.slice(0, 2).join('、')}` : `Landmarks: ${meta.landmarks.slice(0, 2).join(', ')}`}</p>
+              {quizModeType === 'clinical' && (isZh ? meta?.landmarks?.length > 0 : meta?.landmarksEn?.length > 0) && (
+                <p>
+                  {isZh
+                    ? `相关标志：${meta.landmarks.slice(0, 2).join('、')}`
+                    : `Landmarks: ${meta.landmarksEn.slice(0, 2).join(', ')}`}
+                </p>
+              )}
+              {quizModeType === 'landmark' && targetPin && (
+                <p>
+                  {isZh
+                    ? `所属骨骼：${bone.nameZh} (${bone.nameEn})`
+                    : `Parent bone: ${bone.nameEn} (${bone.nameZh})`}
+                </p>
               )}
               {(quizModeType === 'identify' || quizModeType === 'find') && (
                 <p>{isZh ? `描述：${bone.descriptionZh.slice(0, 36)}...` : `${bone.descriptionEn.slice(0, 68)}...`}</p>
@@ -203,7 +236,18 @@ function QuizBody({
 
       {quizResult && (
         <div className={`quiz-result ${quizResult}`}>
-          {quizResult === 'correct' ? (
+          {quizModeType === 'landmark' && targetPin ? (
+            quizResult === 'correct' ? (
+              <p>
+                ✓ {isZh ? '定位准确！' : 'Correct! '}<strong>{isZh ? targetPin.nameZh : targetPin.nameEn}</strong> ({isZh ? targetPin.nameEn : targetPin.nameZh})
+              </p>
+            ) : (
+              <p>
+                ✕ {wrongPin ? (isZh ? `你点了「${wrongPin.nameZh}」，` : `Clicked ${wrongPin.nameEn}. `) : ''}
+                {isZh ? '正确位置：' : 'Correct: '}<strong>{isZh ? targetPin.nameZh : targetPin.nameEn}</strong>
+              </p>
+            )
+          ) : quizResult === 'correct' ? (
             <p>
               ✓ {isZh ? '回答正确！' : 'Correct! '}<strong>{isZh ? answerBone.nameZh : answerBone.nameEn}</strong> ({isZh ? answerBone.nameEn : answerBone.nameZh})
             </p>
@@ -213,14 +257,6 @@ function QuizBody({
               {isZh ? '正确答案：' : 'Answer: '}<strong>{isZh ? answerBone.nameZh : answerBone.nameEn}</strong> ({isZh ? answerBone.nameEn : answerBone.nameZh})
             </p>
           )}
-          <div className="quiz-answer-detail">
-            <span className="info-category-badge">{isZh ? category?.name : category?.nameEn}</span>
-            {answerMeta?.latinName && (
-              <div className="quiz-answer-latin">{answerMeta.latinName}</div>
-            )}
-            <p>{isZh ? (answerMeta?.clinicalNote || answerBone.descriptionZh) : answerBone.descriptionEn}</p>
-          </div>
-
           <div className="srs-grade-row" role="group" aria-label={isZh ? '调整复习间隔' : 'Schedule next review'}>
             {SRS_GRADES.map((g) => (
               <button
@@ -240,6 +276,18 @@ function QuizBody({
           <button type="button" className="quiz-next" onClick={nextQuizBone}>
             {isZh ? '下一题 →' : 'Next →'}
           </button>
+
+          <div className="quiz-answer-detail">
+            <span className="info-category-badge">{isZh ? category?.name : category?.nameEn}</span>
+            {answerMeta?.latinName && (
+              <div className="quiz-answer-latin">{answerMeta.latinName}</div>
+            )}
+            <p>
+              {quizModeType === 'landmark' && targetPin
+                ? (isZh ? targetPin.descZh : targetPin.descEn)
+                : (isZh ? (answerMeta?.clinicalNote || answerBone.descriptionZh) : (answerMeta?.clinicalNoteEn || answerBone.descriptionEn))}
+            </p>
+          </div>
         </div>
       )}
     </>
@@ -249,10 +297,13 @@ function QuizBody({
 export default function QuizPanel({ locale = 'zh' }) {
   const isZh = locale !== 'en'
   const quizMode = useStore((s) => s.quizMode)
+  const modelMode = useStore((s) => s.modelMode)
   const quizModeType = useStore((s) => s.quizModeType)
   const quizInputMode = useStore((s) => s.quizInputMode)
   const quizScope = useStore((s) => s.quizScope)
   const quizBone = useStore((s) => s.quizBone)
+  const quizPinId = useStore((s) => s.quizPinId)
+  const quizWrongPinId = useStore((s) => s.quizWrongPinId)
   const quizCorrectOptionId = useStore((s) => s.quizCorrectOptionId)
   const quizOptions = useStore((s) => s.quizOptions)
   const quizResult = useStore((s) => s.quizResult)
@@ -324,18 +375,23 @@ export default function QuizPanel({ locale = 'zh' }) {
       {/* 四模式切换 + 出题范围 */}
       <div className="quiz-controls">
         <div className="quiz-mode-tabs">
-          {QUIZ_MODES.map((m) => (
-            <button
-              key={m.id}
-              type="button"
-              className={`quiz-tab ${quizModeType === m.id ? 'active' : ''}`}
-              onClick={() => setQuizModeType(m.id)}
-            >
-              {isZh ? m.labelZh : m.labelEn}
-            </button>
-          ))}
+          {QUIZ_MODES.map((m) => {
+            const disabled = m.id === 'landmark' && modelMode !== 'ct'
+            return (
+              <button
+                key={m.id}
+                type="button"
+                disabled={disabled}
+                className={`quiz-tab ${quizModeType === m.id ? 'active' : ''}`}
+                title={disabled ? (isZh ? '标志点测验基于 CT 骨骼采样，请切回 CT骨骼' : 'Switch to CT model for landmark pin quiz') : undefined}
+                onClick={() => setQuizModeType(m.id)}
+              >
+                {isZh ? m.labelZh : m.labelEn}
+              </button>
+            )
+          })}
         </div>
-        {quizModeType !== 'clinical' && (
+        {quizModeType !== 'clinical' && quizModeType !== 'landmark' && (
           <select
             className="quiz-scope-select"
             value={quizScope}
@@ -389,7 +445,7 @@ export default function QuizPanel({ locale = 'zh' }) {
 
       {bone && (
         <QuizBody
-          key={`${quizBone}-${quizModeType}-${quizCorrectOptionId || ''}`}
+          key={`${quizBone}-${quizModeType}-${quizPinId || ''}-${quizCorrectOptionId || ''}`}
           locale={locale}
           bone={bone}
           meta={meta}
@@ -397,6 +453,8 @@ export default function QuizPanel({ locale = 'zh' }) {
           poolSize={poolSize}
           quizModeType={quizModeType}
           quizInputMode={quizInputMode}
+          quizPinId={quizPinId}
+          quizWrongPinId={quizWrongPinId}
           quizCorrectOptionId={quizCorrectOptionId}
           quizOptions={quizOptions}
           quizResult={quizResult}

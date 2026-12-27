@@ -10,6 +10,11 @@ import {
 import { DEFAULT_CAMERA, MESH_BACKED_BONE_IDS } from '../utils/meshBoneMap.js'
 import { INVENTORY_CAMERA } from '../utils/inventoryLayout.js'
 import { getDueBoneIds, gradeSrsCard, migrateWrongListToSrs } from '../utils/srsEngine.js'
+import { validateBoneNotesPayload } from '../utils/geometryMeasure.js'
+import { OSTEOLOGY_PINS } from '../data/osteologyPins.js'
+import { buildStarterTourViews, validateBookmarksPayload } from '../utils/viewStateUrl.js'
+
+const VALID_BONE_ID_SET = new Set(bones.map((b) => b.id))
 
 const hasStorage = typeof localStorage !== 'undefined'
 
@@ -75,10 +80,20 @@ function loadSavedViews() {
   }
 }
 
+function loadBoneNotes() {
+  try {
+    const parsed = JSON.parse(readStorage('boneNotes', '{}'))
+    return validateBoneNotesPayload(parsed, VALID_BONE_ID_SET)
+  } catch {
+    return {}
+  }
+}
+
 const savedScore = loadSavedScore()
 const savedWrongList = loadWrongList()
 const savedSrsMap = loadSrsMap(savedWrongList)
 const savedViewsList = loadSavedViews()
+const savedBoneNotes = loadBoneNotes()
 
 const DEFAULT_CLIP_PLANE = { axis: 'none', position: 0.5, invert: false }
 const MAX_HISTORY = 40
@@ -166,6 +181,18 @@ function pickQuizBoneId(scope = 'mesh', excludeId = null, wrongList = [], modeTy
   let tries = 0
   while (picked === excludeId && tries < 6) {
     picked = pool[Math.floor(Math.random() * pool.length)].id
+    tries++
+  }
+  return picked
+}
+
+function pickQuizPinId(excludeId = null) {
+  if (OSTEOLOGY_PINS.length === 0) return null
+  if (OSTEOLOGY_PINS.length === 1) return OSTEOLOGY_PINS[0].id
+  let picked = OSTEOLOGY_PINS[Math.floor(Math.random() * OSTEOLOGY_PINS.length)].id
+  let tries = 0
+  while (picked === excludeId && tries < 6) {
+    picked = OSTEOLOGY_PINS[Math.floor(Math.random() * OSTEOLOGY_PINS.length)].id
     tries++
   }
   return picked
@@ -262,6 +289,15 @@ const useStore = create((set, get) => ({
   savedViews: savedViewsList,
   captureRequestSeq: 0,
 
+  // 3D 测量（测距/测角）、演示转盘、右键菜单与个人学习笔记
+  measureMode: 'off', // 'off' | 'distance' | 'angle'
+  measurePoints: [], // [{ p: [x, y, z], label: '' }]
+  presentMode: false,
+  presentAutoRotate: true,
+  contextMenu: null,
+  boneNotes: savedBoneNotes,
+  noteFocusSeq: 0,
+
   // 相机飞行动画
   flyToTarget: null,
   cameraPreset: null,
@@ -284,12 +320,14 @@ const useStore = create((set, get) => ({
   toggleInfoPanel: () => set((s) => ({ infoPanelOpen: !s.infoPanelOpen, sidebarOpen: false })),
   closePanels: () => set({ sidebarOpen: false, infoPanelOpen: false }),
 
-  // 四模式测验 + SRS 间隔重复
+  // 五模式测验 + SRS 间隔重复
   quizMode: false,
   quizModeType: 'identify',
   quizInputMode: 'choice', // 'choice' | 'text'
   quizScope: 'mesh', // 'mesh' | 'all' | 'wrong' | 'due' | categoryId
   quizBone: null,
+  quizPinId: null,
+  quizWrongPinId: null,
   quizCorrectOptionId: null,
   quizOptions: [],
   quizAnswer: '',
@@ -321,8 +359,14 @@ const useStore = create((set, get) => ({
       hiddenMultiKeys: [],
       historyPast: [],
       historyFuture: [],
+      measureMode: 'off',
+      measurePoints: [],
+      contextMenu: null,
       quizMode: isMulti ? false : state.quizMode,
+      quizModeType: mode !== 'ct' && state.quizModeType === 'landmark' ? 'identify' : state.quizModeType,
       quizBone: isMulti ? null : state.quizBone,
+      quizPinId: mode !== 'ct' ? null : state.quizPinId,
+      quizWrongPinId: mode !== 'ct' ? null : state.quizWrongPinId,
       quizResult: isMulti ? null : state.quizResult,
       flyToTarget: null,
       cameraPreset: { ...DEFAULT_CAMERA, id: 'anterior', key: ++presetCounter },
@@ -467,6 +511,24 @@ const useStore = create((set, get) => ({
     writeStorage('savedViews', JSON.stringify(next))
     return { savedViews: next }
   }),
+  importViewBookmarks: (rawArray, mode = 'merge') => {
+    const validated = validateBookmarksPayload(rawArray)
+    if (validated.length === 0) return 0
+    set((state) => {
+      const merged = mode === 'replace'
+        ? validated
+        : [...validated, ...state.savedViews.filter((v) => !validated.some((n) => n.id === v.id))]
+      const next = merged.slice(0, 24)
+      writeStorage('savedViews', JSON.stringify(next))
+      return { savedViews: next }
+    })
+    return validated.length
+  },
+  loadStarterTour: (isZh = true) => set(() => {
+    const next = buildStarterTourViews(isZh)
+    writeStorage('savedViews', JSON.stringify(next))
+    return { savedViews: next }
+  }),
   applyViewSnapshot: (snapshot) => set((state) => {
     if (!snapshot || typeof snapshot !== 'object') return state
     const nextMode = snapshot.modelMode || state.modelMode
@@ -499,6 +561,69 @@ const useStore = create((set, get) => ({
   }),
   requestCapture: () => set((s) => ({ captureRequestSeq: s.captureRequestSeq + 1 })),
 
+  // 3D 空间测量工具（测距 2 点 / 测角 3 点）
+  setMeasureMode: (mode) => set((state) => {
+    const next = state.measureMode === mode ? 'off' : mode
+    return {
+      measureMode: next,
+      measurePoints: [],
+      contextMenu: null,
+      inventoryMode: next !== 'off' ? false : state.inventoryMode,
+    }
+  }),
+  addMeasurePoint: (point) => set((state) => {
+    if (state.measureMode === 'off' || !point?.p) return state
+    const maxPts = state.measureMode === 'angle' ? 3 : 2
+    const nextPoints = state.measurePoints.length >= maxPts
+      ? [point]
+      : [...state.measurePoints, point]
+    return { measurePoints: nextPoints }
+  }),
+  clearMeasurePoints: () => set({ measurePoints: [] }),
+
+  // 课堂演示 / 自动转盘模式
+  togglePresentMode: () => set((state) => {
+    const next = !state.presentMode
+    return {
+      presentMode: next,
+      presentAutoRotate: next ? true : state.presentAutoRotate,
+      sidebarOpen: false,
+      infoPanelOpen: false,
+      contextMenu: null,
+    }
+  }),
+  setPresentAutoRotate: (value) => set({ presentAutoRotate: Boolean(value) }),
+
+  // 右键上下文菜单
+  openContextMenu: (menu) => set({ contextMenu: menu }),
+  closeContextMenu: () => set({ contextMenu: null }),
+
+  // 每骨个人学习笔记（本地持久化 + JSON 导入校验）
+  setBoneNote: (boneId, text) => set((state) => {
+    if (!boneId || !VALID_BONE_ID_SET.has(boneId)) return state
+    const next = { ...state.boneNotes }
+    const trimmed = typeof text === 'string' ? text.trim().slice(0, 2000) : ''
+    if (!trimmed) {
+      delete next[boneId]
+    } else {
+      next[boneId] = typeof text === 'string' ? text.slice(0, 2000) : ''
+    }
+    writeStorage('boneNotes', JSON.stringify(next))
+    return { boneNotes: next }
+  }),
+  importBoneNotes: (rawObj, mode = 'merge') => {
+    const validated = validateBoneNotesPayload(rawObj, VALID_BONE_ID_SET)
+    const count = Object.keys(validated).length
+    if (count === 0) return 0
+    set((state) => {
+      const next = mode === 'replace' ? validated : { ...state.boneNotes, ...validated }
+      writeStorage('boneNotes', JSON.stringify(next))
+      return { boneNotes: next }
+    })
+    return count
+  },
+  requestFocusNote: () => set((s) => ({ noteFocusSeq: s.noteFocusSeq + 1, infoPanelOpen: true, sidebarOpen: false })),
+
   clearFlyTarget: () => set({ flyToTarget: null }),
   flyToPreset: (preset) => set({
     flyToTarget: null,
@@ -515,6 +640,9 @@ const useStore = create((set, get) => ({
     hiddenBoneIds: [],
     hiddenMultiKeys: [],
     selectedPinId: null,
+    measureMode: 'off',
+    measurePoints: [],
+    contextMenu: null,
     cameraPreset: { ...DEFAULT_CAMERA, id: 'reset', key: ++presetCounter },
   })),
   clearCameraPreset: () => set({ cameraPreset: null }),
@@ -534,6 +662,8 @@ const useStore = create((set, get) => ({
       inventoryMode: next,
       explodeFactor: next ? 0 : state.explodeFactor,
       clipPlane: next ? DEFAULT_CLIP_PLANE : state.clipPlane,
+      measureMode: next ? 'off' : state.measureMode,
+      measurePoints: next ? [] : state.measurePoints,
       flyToTarget: null,
       cameraPreset: next
         ? { ...INVENTORY_CAMERA, key: ++presetCounter }
@@ -568,12 +698,44 @@ const useStore = create((set, get) => ({
     const effectiveScope = (quizScope === 'wrong' && quizWrongList.length === 0) || (quizScope === 'due' && dueCount === 0)
       ? 'mesh'
       : quizScope
-    const boneId = initialBoneId || pickQuizBoneId(effectiveScope, null, quizWrongList, quizModeType, quizSrsMap)
-    const round = buildQuizRound(boneId, effectiveScope, quizWrongList, quizModeType, quizSrsMap)
+    if (quizModeType === 'landmark' && !initialBoneId) {
+      const pinId = pickQuizPinId(null)
+      const pin = OSTEOLOGY_PINS.find((p) => p.id === pinId)
+      set({
+        quizMode: true,
+        quizScope: effectiveScope,
+        quizPinId: pinId,
+        quizWrongPinId: null,
+        quizBone: pin?.boneId || null,
+        quizCorrectOptionId: null,
+        quizOptions: [],
+        quizAnswer: '',
+        quizResult: null,
+        quizWrongBone: null,
+        selectedBone: null,
+        selectedPinId: null,
+        showPins: true,
+        inventoryMode: false,
+        measureMode: 'off',
+        measurePoints: [],
+        contextMenu: null,
+        viewMode: 'normal',
+        explodeFactor: 0,
+        flyToTarget: null,
+        cameraPreset: { ...DEFAULT_CAMERA, id: 'anterior', key: ++presetCounter },
+      })
+      return
+    }
+    const nextModeType = initialBoneId && quizModeType === 'landmark' ? 'identify' : quizModeType
+    const boneId = initialBoneId || pickQuizBoneId(effectiveScope, null, quizWrongList, nextModeType, quizSrsMap)
+    const round = buildQuizRound(boneId, effectiveScope, quizWrongList, nextModeType, quizSrsMap)
     set({
       quizMode: true,
+      quizModeType: nextModeType,
       quizScope: effectiveScope,
       quizBone: boneId,
+      quizPinId: null,
+      quizWrongPinId: null,
       quizCorrectOptionId: round.correctOptionId,
       quizOptions: round.options,
       quizAnswer: '',
@@ -581,9 +743,12 @@ const useStore = create((set, get) => ({
       quizWrongBone: null,
       selectedBone: null,
       inventoryMode: false,
+      measureMode: 'off',
+      measurePoints: [],
+      contextMenu: null,
       viewMode: 'normal',
-      flyToTarget: quizModeType === 'identify' || quizModeType === 'relation' ? boneId : null,
-      cameraPreset: quizModeType === 'find' || quizModeType === 'clinical'
+      flyToTarget: nextModeType === 'identify' || nextModeType === 'relation' ? boneId : null,
+      cameraPreset: nextModeType === 'find' || nextModeType === 'clinical'
         ? { ...DEFAULT_CAMERA, id: 'anterior', key: ++presetCounter }
         : null,
     })
@@ -591,6 +756,8 @@ const useStore = create((set, get) => ({
   stopQuiz: () => set({
     quizMode: false,
     quizBone: null,
+    quizPinId: null,
+    quizWrongPinId: null,
     quizCorrectOptionId: null,
     quizOptions: [],
     quizAnswer: '',
@@ -598,12 +765,37 @@ const useStore = create((set, get) => ({
     quizWrongBone: null,
   }),
   setQuizModeType: (modeType) => {
-    const { quizScope, quizBone, quizWrongList, quizSrsMap } = get()
+    const { quizScope, quizBone, quizPinId, quizWrongList, quizSrsMap } = get()
+    if (modeType === 'landmark') {
+      const nextPinId = pickQuizPinId(quizPinId)
+      const pin = OSTEOLOGY_PINS.find((p) => p.id === nextPinId)
+      set({
+        quizModeType: modeType,
+        quizPinId: nextPinId,
+        quizWrongPinId: null,
+        quizBone: pin?.boneId || null,
+        quizCorrectOptionId: null,
+        quizOptions: [],
+        quizAnswer: '',
+        quizResult: null,
+        quizWrongBone: null,
+        selectedBone: null,
+        selectedPinId: null,
+        showPins: true,
+        inventoryMode: false,
+        explodeFactor: 0,
+        flyToTarget: null,
+        cameraPreset: { ...DEFAULT_CAMERA, id: 'anterior', key: ++presetCounter },
+      })
+      return
+    }
     const boneId = pickQuizBoneId(quizScope, quizBone, quizWrongList, modeType, quizSrsMap)
     const round = buildQuizRound(boneId, quizScope, quizWrongList, modeType, quizSrsMap)
     set({
       quizModeType: modeType,
       quizBone: boneId,
+      quizPinId: null,
+      quizWrongPinId: null,
       quizCorrectOptionId: round.correctOptionId,
       quizOptions: round.options,
       quizAnswer: '',
@@ -639,7 +831,27 @@ const useStore = create((set, get) => ({
     })
   },
   nextQuizBone: () => {
-    const { quizScope, quizBone, quizModeType, quizWrongList, quizSrsMap } = get()
+    const { quizScope, quizBone, quizPinId, quizModeType, quizWrongList, quizSrsMap } = get()
+    if (quizModeType === 'landmark') {
+      const nextPinId = pickQuizPinId(quizPinId)
+      const pin = OSTEOLOGY_PINS.find((p) => p.id === nextPinId)
+      set({
+        quizPinId: nextPinId,
+        quizWrongPinId: null,
+        quizBone: pin?.boneId || null,
+        quizCorrectOptionId: null,
+        quizOptions: [],
+        quizAnswer: '',
+        quizResult: null,
+        quizWrongBone: null,
+        selectedBone: null,
+        selectedPinId: null,
+        showPins: true,
+        flyToTarget: null,
+        cameraPreset: { ...DEFAULT_CAMERA, id: 'anterior', key: ++presetCounter },
+      })
+      return
+    }
     const dueCount = getDueBoneIds(quizSrsMap).length
     const effectiveScope = (quizScope === 'wrong' && quizWrongList.length === 0) || (quizScope === 'due' && dueCount === 0)
       ? 'mesh'
@@ -649,6 +861,8 @@ const useStore = create((set, get) => ({
     set({
       quizScope: effectiveScope,
       quizBone: boneId,
+      quizPinId: null,
+      quizWrongPinId: null,
       quizCorrectOptionId: round.correctOptionId,
       quizOptions: round.options,
       quizAnswer: '',
@@ -658,6 +872,45 @@ const useStore = create((set, get) => ({
       flyToTarget: quizModeType === 'identify' || quizModeType === 'relation' ? boneId : null,
     })
   },
+  submitLandmarkAttempt: (clickedPinId) => set((state) => {
+    if (!state.quizPinId || state.quizResult) return state
+    const targetPin = OSTEOLOGY_PINS.find((p) => p.id === state.quizPinId)
+    const isCorrect = clickedPinId === state.quizPinId
+    const newScore = {
+      correct: state.quizScore.correct + (isCorrect ? 1 : 0),
+      total: state.quizScore.total + 1,
+    }
+    writeStorage('quizScore', JSON.stringify(newScore))
+
+    const trackedBone = targetPin?.boneId || state.quizBone
+    let nextWrongList = state.quizWrongList
+    let nextSrsMap = state.quizSrsMap
+    if (trackedBone) {
+      if (isCorrect) {
+        nextWrongList = state.quizWrongList.filter((id) => id !== trackedBone)
+      } else if (!state.quizWrongList.includes(trackedBone)) {
+        nextWrongList = [...state.quizWrongList, trackedBone]
+      }
+      writeStorage('quizWrongList', JSON.stringify(nextWrongList))
+      nextSrsMap = {
+        ...state.quizSrsMap,
+        [trackedBone]: gradeSrsCard(state.quizSrsMap[trackedBone], isCorrect ? 'good' : 'again'),
+      }
+      writeStorage('quizSrsMap', JSON.stringify(nextSrsMap))
+    }
+
+    return {
+      quizResult: isCorrect ? 'correct' : 'wrong',
+      quizWrongPinId: isCorrect ? null : clickedPinId,
+      quizWrongList: nextWrongList,
+      quizSrsMap: nextSrsMap,
+      quizStreak: isCorrect ? state.quizStreak + 1 : 0,
+      quizScore: newScore,
+      selectedBone: trackedBone || null,
+      selectedPinId: state.quizPinId,
+      flyToTarget: trackedBone || null,
+    }
+  }),
   setQuizBone: (id) => set((state) => {
     const round = id
       ? buildQuizRound(id, state.quizScope, state.quizWrongList, state.quizModeType, state.quizSrsMap)
