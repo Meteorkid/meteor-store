@@ -33,7 +33,21 @@ export default function InfoPanel({ locale = 'zh' }) {
   const hideMultiPart = useStore((s) => s.hideMultiPart)
   const selectMultiPart = useStore((s) => s.selectMultiPart)
   const focusBone = useStore((s) => s.focusBone)
+  const boneNotes = useStore((s) => s.boneNotes)
+  const setBoneNote = useStore((s) => s.setBoneNote)
+  const noteFocusSeq = useStore((s) => s.noteFocusSeq)
   const closeButtonRef = useRef(null)
+  const noteInputRef = useRef(null)
+  const lastNoteSeqRef = useRef(noteFocusSeq)
+
+  useEffect(() => {
+    if (noteFocusSeq === lastNoteSeqRef.current) return
+    lastNoteSeqRef.current = noteFocusSeq
+    if (noteInputRef.current) {
+      noteInputRef.current.scrollIntoView({ block: 'center', behavior: 'smooth' })
+      noteInputRef.current.focus()
+    }
+  }, [noteFocusSeq, selectedBone])
 
   useEffect(() => {
     if (infoPanelOpen) closeButtonRef.current?.focus()
@@ -262,6 +276,34 @@ export default function InfoPanel({ locale = 'zh' }) {
         <p>{isZh ? bone.descriptionZh : bone.descriptionEn}</p>
       </div>
 
+      <div className="info-section info-note-section">
+        <div className="info-note-head">
+          <h4>{isZh ? '个人学习笔记' : 'Study Notes'}</h4>
+          {boneNotes[bone.id] && (
+            <button
+              type="button"
+              className="info-note-clear"
+              onClick={() => setBoneNote(bone.id, '')}
+            >
+              {isZh ? '清空' : 'Clear'}
+            </button>
+          )}
+        </div>
+        <textarea
+          ref={noteInputRef}
+          className="info-note-input"
+          rows={3}
+          maxLength={2000}
+          value={boneNotes[bone.id] || ''}
+          onChange={(e) => setBoneNote(bone.id, e.target.value)}
+          placeholder={isZh ? '记录易错点、口诀或临床关联（自动保存本地）...' : 'Jot down mnemonics or exam notes (auto-saved locally)...'}
+          aria-label={isZh ? '个人学习笔记' : 'Study notes'}
+        />
+        <div className="info-note-foot">
+          <span>{(boneNotes[bone.id] || '').length}/2000</span>
+        </div>
+      </div>
+
       {bonePins.length > 0 && (
         <div className="info-section">
           <h4>{isZh ? `3D 骨性标志点 (${bonePins.length})` : `3D Landmark Pins (${bonePins.length})`}</h4>
@@ -284,18 +326,18 @@ export default function InfoPanel({ locale = 'zh' }) {
         </div>
       )}
 
-      {meta?.clinicalNote && isZh && (
+      {(isZh ? meta?.clinicalNote : meta?.clinicalNoteEn) && (
         <div className="info-section info-clinical">
-          <h4>临床要点</h4>
-          <p>{meta.clinicalNote}</p>
+          <h4>{isZh ? '临床要点' : 'Clinical Pearl'}</h4>
+          <p>{isZh ? meta.clinicalNote : meta.clinicalNoteEn}</p>
         </div>
       )}
 
-      {meta?.landmarks?.length > 0 && isZh && (
+      {(isZh ? meta?.landmarks?.length > 0 : meta?.landmarksEn?.length > 0) && (
         <div className="info-section">
-          <h4>骨性标志</h4>
+          <h4>{isZh ? '骨性标志' : 'Key Landmarks'}</h4>
           <div className="info-chip-list">
-            {meta.landmarks.map((lm) => <span key={lm} className="info-tag">{lm}</span>)}
+            {(isZh ? meta.landmarks : meta.landmarksEn).map((lm) => <span key={lm} className="info-tag">{lm}</span>)}
           </div>
         </div>
       )}
