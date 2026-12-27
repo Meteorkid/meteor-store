@@ -1,11 +1,13 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   articleSummaryUrl,
   extractArticleSummary,
   extractMarkdownSummary,
+  fetchArticleSummary,
 } from '../ingestion/article-summary';
+import { resetUpstreamChallengeState } from '../upstream-challenge';
 import { PATHFINDER_SYNC_SOURCE_MAP } from '../ingestion';
 
 const page = (body: string) => `<html><body>
@@ -224,5 +226,41 @@ describe('Google DeepMind 正文抽取', () => {
     // 37 条里 19 条 feed 是给了摘要的，覆盖掉没有好处
     const source = PATHFINDER_SYNC_SOURCE_MAP.get('google-deepmind-blog')!;
     expect(source.articleSummary!.replacesFeedSummary).toBeUndefined();
+  });
+});
+
+describe('上游人机验证退避', () => {
+  afterEach(() => {
+    resetUpstreamChallengeState();
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+    vi.useRealTimers();
+  });
+
+  it('命中 Cloudflare 403 验证页后同域名 6 小时内跳过请求并合并告警，到期自动恢复', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-12-27T00:00:00Z'));
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const fetchMock = vi.fn().mockResolvedValue(new Response(
+      '<!DOCTYPE html><html><head><title>Just a moment...</title></head></html>',
+      { status: 403, headers: { 'content-type': 'text/html; charset=UTF-8' } },
+    ));
+    vi.stubGlobal('fetch', fetchMock);
+    const config = PATHFINDER_SYNC_SOURCE_MAP.get('agihunt-daily')!.articleSummary!;
+
+    expect(await fetchArticleSummary('https://agihunt.info/daily/2026-12-26.md', config)).toBe('');
+    expect(await fetchArticleSummary('https://agihunt.info/daily/2026-12-27.md', config)).toBe('');
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(error).toHaveBeenCalledTimes(1);
+    expect(error).toHaveBeenCalledWith(expect.objectContaining({
+      event: 'pathfinder_digest_unavailable',
+      status: 403,
+      upstreamBlocked: true,
+    }));
+
+    vi.setSystemTime(new Date('2026-12-27T06:01:00Z'));
+    fetchMock.mockResolvedValue(new Response(daily('过去一天，讨论从 Astra 会不会发转到 GPT-6 Astra 已正式上线，并叠上多家开源生态同步更新与工具链收敛。')));
+    expect(await fetchArticleSummary('https://agihunt.info/daily/2026-12-27.md', config)).toContain('GPT-6 Astra');
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 });

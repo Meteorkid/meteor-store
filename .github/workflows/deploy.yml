@@ -8,6 +8,10 @@ name: Deploy to Aliyun (manual)
 on:
   workflow_dispatch:
 
+concurrency:
+  group: deploy-aliyun
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest

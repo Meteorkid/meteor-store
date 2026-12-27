@@ -5,6 +5,7 @@ import { db } from '@/lib/db';
 import { pathfinderItems, pathfinderItemTags, pathfinderSources } from '@/lib/db/schema';
 import { fetchPathfinderSource } from './fetch-source';
 import { articleSummaryUrl, fetchArticleSummary } from './article-summary';
+import { isHostChallengeBlocked } from '../upstream-challenge';
 import { parseGreenhouseBoardIds, parsePathfinderSource } from './parse';
 import { PATHFINDER_SYNC_SOURCE_MAP, PATHFINDER_SYNC_SOURCES } from './sources';
 import { isTranslationEnabled, needsTranslation, translateAll } from '../translate';
@@ -227,11 +228,13 @@ async function applyArticleSummaries(
   const pending = config.replacesFeedSummary
     ? items
     : items.filter((item) => !(item.summaryZh ?? item.summaryEn ?? '').trim());
+  if (isHostChallengeBlocked(config.fetchHost)) return;
   let missed = 0;
   for (const item of pending) {
     const url = articleSummaryUrl(source, item.canonicalUrl);
     if (!url) continue;
     const summary = await fetchArticleSummary(url, config);
+    if (isHostChallengeBlocked(config.fetchHost)) return;
     // 中文来源的正文摘要同样是中文，写进 summaryEn 会让列名与内容不符
     if (summary) {
       if (source.language === 'zh') item.summaryZh = summary;

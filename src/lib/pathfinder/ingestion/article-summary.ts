@@ -1,4 +1,9 @@
 import { PATHFINDER_MAX_RESPONSE_BYTES } from './fetch-source';
+import {
+  isHostChallengeBlocked,
+  isUpstreamChallengeResponse,
+  recordHostChallenge,
+} from '../upstream-challenge';
 import type { PathfinderArticleSummaryConfig, PathfinderSyncSource } from './types';
 
 /**
@@ -140,6 +145,7 @@ export async function fetchArticleSummary(
   }
   if (parsed.protocol !== 'https:') return '';
   if (parsed.hostname !== config.fetchHost) return '';
+  if (isHostChallengeBlocked(parsed.hostname)) return '';
 
   try {
     const response = await fetch(url, {
@@ -147,7 +153,14 @@ export async function fetchArticleSummary(
       signal: AbortSignal.timeout(ARTICLE_TIMEOUT_MS),
       headers: { 'User-Agent': 'Meteor-Pathfinder/1.0' },
     });
-    if (!response.ok) return '';
+    if (!response.ok) {
+      if (await isUpstreamChallengeResponse(response)) {
+        recordHostChallenge(parsed.hostname, url, response.status);
+      } else {
+        await response.body?.cancel().catch(() => {});
+      }
+      return '';
+    }
 
     const length = Number(response.headers.get('content-length'));
     if (Number.isFinite(length) && length > PATHFINDER_MAX_RESPONSE_BYTES) return '';
