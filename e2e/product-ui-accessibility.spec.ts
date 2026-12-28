@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { products } from '../src/data/products';
+import { getProductGuide } from '../src/data/product-guides';
 import { GUEST_THEME_KEY, THEME_COOKIE } from '../src/lib/appearance';
 
 // 公开页面交互验收只允许 GET；统计、遥测和业务写入均不发送。
@@ -81,6 +82,73 @@ test('图片灯箱支持Space、焦点环绕、背景隔离和搜索交接', asy
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect.poll(() => page.evaluate(() => document.body.style.overflow)).toBe('clip');
+});
+
+test('Floatlight 只加载一个匹配屏幕的片源，切换章节不重复下载桌面版', async ({ page, isMobile }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const requested = new Set<string>();
+  page.on('request', request => {
+    const path = new URL(request.url()).pathname;
+    if (path.startsWith('/products/webgl-fluid-sim/walkthrough-') && /\.(mp4|webm)$/.test(path)) {
+      requested.add(path);
+    }
+  });
+  await page.goto('/zh/products/webgl-fluid-sim');
+  const demo = page.locator('#demo');
+  const video = demo.locator('video');
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => [v.videoWidth, v.videoHeight]))
+    .toEqual(isMobile ? [1280, 720] : [1600, 900]);
+  expect(await video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+  const [start, title] = getProductGuide('webgl-fluid-sim', 'zh').chapters.at(-1)!;
+  const last = demo.getByRole('button', { name: title });
+  await last.click();
+  await expect(last).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(() => video.evaluate(
+    (v: HTMLVideoElement, time) => !v.paused && !v.seeking && v.currentTime > time, start,
+  )).toBeTruthy();
+  expect([...requested]).toEqual([await video.evaluate((v: HTMLVideoElement) => new URL(v.currentSrc).pathname)]);
+});
+
+test('Floatlight 两种手机片源失败时继续播放通用片源', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const rejected = new Set<string>();
+  await page.route(/\/products\/webgl-fluid-sim\/[^/]+-mobile(?:-hevc)?\.mp4(?:\?|$)/, route => {
+    rejected.add(route.request().url());
+    return route.fulfill({ status: 404 });
+  });
+  await page.goto('/zh/products/webgl-fluid-sim');
+  const video = page.locator('#demo video');
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.videoWidth)).toBe(1600);
+  expect(rejected.size).toBeGreaterThan(0);
+  await page.locator('#demo button[aria-pressed]').first().click();
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0);
+});
+
+test('Floatlight 全部片源失败后能重试', async ({ page }) => {
+  const movies = /\/products\/webgl-fluid-sim\/walkthrough-[^/]+\.(mp4|webm)(?:\?|$)/;
+  await page.route(movies, route => route.fulfill({ status: 404 }));
+  // 先让浏览器尝试完服务端输出的片源，再允许 React 接管，覆盖快速 404 的时序。
+  const scripts = Promise.withResolvers<void>();
+  await page.route(/\/_next\/static\/.*\.js(?:\?|$)/, async route => {
+    await scripts.promise;
+    await route.continue();
+  });
+  try {
+    await page.goto('/zh/products/webgl-fluid-sim', { waitUntil: 'commit' });
+    await page.waitForFunction(() => {
+      const video = document.querySelector<HTMLVideoElement>('#demo video');
+      return video?.currentSrc && video.networkState === video.NETWORK_NO_SOURCE;
+    });
+  } finally {
+    scripts.resolve();
+  }
+  const demo = page.locator('#demo');
+  const retry = demo.getByRole('button', { name: '重新加载影片' });
+  await expect(retry).toBeVisible();
+  await page.unroute(movies);
+  await retry.click();
+  await expect.poll(() => demo.locator('video').evaluate((v: HTMLVideoElement) => v.readyState)).toBeGreaterThan(0);
+  await expect(retry).toHaveCount(0);
 });
 
 test('减少动画时内联演示保留控制条并等待用户播放', async ({ page }) => {

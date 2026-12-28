@@ -508,6 +508,7 @@ Footer 和内容列；后台页面**只写自己的正文**，不要再各自套
 
 - 上架时同步核对双语步骤、演示章节、静态海报、动效与真实入口。首页及目录版本须与详情使用同一份动态发布清单，独立发版的平台分开标注。仅展示的源码工具和网页游戏保留空订单档位，勿扩张 Pass 或软件授权范围。
 - 重录详情页演示后，同步更新 MP4、WebM、海报和双语章节。逐段核对首帧及切点，章节跳转测试从当前时间轴取值，避免沿用旧片秒数。
+- 手机演示片源用原生 `<source media>` 放在通用片源前。更换 Floatlight 录屏时同步两种手机编码，实测首帧和章节跳转。单个 source 失败时应让浏览器继续选源。
 
 - 后台同步 worker 用 Node 原生加载 `products.ts`。新增运行时导入必须保留 .ts 扩展名，改目录后用 `node --experimental-strip-types --input-type=module -e "await import('./src/lib/product-updates/worker.ts')"` 验证，只导入不执行同步。
 
