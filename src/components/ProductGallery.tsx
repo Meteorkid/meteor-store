@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import type { LocalizedProduct } from '@/data/products';
@@ -14,6 +14,9 @@ interface GalleryProps {
   note?: string;
 }
 
+// 浏览器会在页面脚本执行前选择片源，横屏手机也应优先使用小屏版本。
+const mobilePlaybackQuery = '(max-width: 767px), (max-height: 600px) and (pointer: coarse)';
+
 function timeLabel(seconds: number) {
   return `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
 }
@@ -25,9 +28,17 @@ export default function ProductGallery({ product, chapters, note }: GalleryProps
   const [lightbox, setLightbox] = useState<{ index: number; trigger: HTMLButtonElement } | null>(null);
   const [active, setActive] = useState(0);
   const [failed, setFailed] = useState(false);
+  const attachPlayer = useCallback((player: HTMLVideoElement | null) => {
+    video.current = player;
+    // 服务端输出的片源可能在 React 接管前就已全部失败。新建播放器尚未选源时不要误报。
+    if (player?.error || (player?.currentSrc && player.networkState === player.NETWORK_NO_SOURCE)) {
+      setFailed(true);
+    }
+  }, []);
+
   const media = product.media;
   if (!media) return null;
-  const { demo, demoWebm, demoPoster, screenshots } = media;
+  const { demo, demoWebm, mobileSources, demoPoster, screenshots } = media;
   if (!demo && !screenshots.length) return null;
 
   const slide = screenshots[active];
@@ -68,13 +79,16 @@ export default function ProductGallery({ product, chapters, note }: GalleryProps
           <div className={styles.player} data-illustration={!demo || undefined}>
             {demo && !failed ? (
               <video
-                ref={video}
+                ref={attachPlayer}
                 poster={demoPoster}
                 controls
                 muted
                 playsInline
                 preload="metadata"
-                onError={() => setFailed(true)}
+                onError={({ currentTarget, target }) => {
+                  // React 会把单个 source 的错误也交给 video，先让浏览器尝试后续片源。
+                  if (target === currentTarget || target === currentTarget.lastElementChild) setFailed(true);
+                }}
                 onTimeUpdate={event => {
                   const now = event.currentTarget.currentTime;
                   const index = chapters.findLastIndex(([second]) => now >= second);
@@ -82,6 +96,9 @@ export default function ProductGallery({ product, chapters, note }: GalleryProps
                 }}
                 aria-label={t('demoAlt', { name: product.name })}
               >
+                {mobileSources?.map(({ src, type }) => (
+                  <source key={src} media={mobilePlaybackQuery} src={src} type={type} />
+                ))}
                 <source src={demo} type="video/mp4" />
                 {demoWebm && <source src={demoWebm} type="video/webm" />}
               </video>

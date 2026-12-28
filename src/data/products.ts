@@ -50,6 +50,8 @@ interface ProductMedia<AltText> {
   demo?: string;
   /** 与完整演示片同一剪辑的 VP9 备用源 */
   demoWebm?: string;
+  /** 仅在小屏使用，按浏览器可解码的顺序选择首个匹配源。 */
+  mobileSources?: { src: string; type: string }[];
   /** 与完整演示片配套的海报帧 */
   demoPoster?: string;
   screenshots: {
@@ -963,6 +965,10 @@ export const products: Product[] = [
     media: {
       cover: '/products/webgl-fluid-sim/showcase.webp',
       demo: '/products/webgl-fluid-sim/walkthrough-20261227.mp4',
+      mobileSources: [
+        { src: '/products/webgl-fluid-sim/walkthrough-20261227-mobile-hevc.mp4', type: 'video/mp4; codecs="hvc1.1.6.L93.90"' },
+        { src: '/products/webgl-fluid-sim/walkthrough-20261227-mobile.mp4', type: 'video/mp4; codecs="avc1.640028"' },
+      ],
       demoWebm: '/products/webgl-fluid-sim/walkthrough-20261227.webm',
       demoPoster: '/products/webgl-fluid-sim/walkthrough-20261227.webp',
       screenshots: [
@@ -1292,6 +1298,7 @@ export function localizeProduct(product: Product, locale: Locale): LocalizedProd
           cover: product.media.cover,
           demo: product.media.demo,
           demoWebm: product.media.demoWebm,
+          mobileSources: product.media.mobileSources,
           demoPoster: product.media.demoPoster,
           screenshots: product.media.screenshots.map((s) => ({ src: s.src, alt: s.alt[locale] })),
         }

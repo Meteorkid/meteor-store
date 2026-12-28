@@ -37,6 +37,12 @@ pnpm exec node scripts/showcase/render.mjs "$out"
 
 重录时先核对发布版本和演示数据，单独捕获应用窗口或浏览器内容。换片须使用新的文件名并保留旧资源，在 `src/data/products.ts` 关联三种文件，按成片更新 `src/data/product-guides.ts` 双语章节。用 `ffprobe` 核对两个视频的时长、编码和画幅，逐一检查首帧、剪辑切点和最后一个章节。若本地页面仍返回旧文件名，重启预览进程并检查浏览器实际加载的 `currentSrc`。
 
+### Floatlight 手机播放
+
+手机优先使用 `walkthrough-20261227-mobile-hevc.mp4`（HEVC Main，hvc1），其次使用 `walkthrough-20261227-mobile.mp4`（H.264 High）。两版均从同一份画布录屏和字幕轨导出，1280 × 720、25 fps、BT.709、无音轨。保持 558 帧和 22.32 秒，关键帧对齐第 0、5、10、15 秒，MP4 的 `moov` 放在 `mdat` 前。
+
+重录时一起更新 `mobileSources` 和通用源。浏览器在首次加载时根据屏幕和解码支持选择片源。沿用原海报和 `preload="metadata"`，无须脚本在页面加载后替换视频。验收时清空缓存，确认首个视频请求和实际播放地址一致。用 `requestVideoFrameCallback` 记录按下播放到媒体时间首次大于零的间隔。单看 `playing` 事件可能漏掉缓冲等待。
+
 ## 真实素材及来源
 
 - **Skeleton Anatomy** 的旋转封面使用仓库内 `ct_derived_human_skeleton.glb`，按真实三维几何重新构取画面、布光、着色并绕垂直轴旋转。原模型 [CT Derived Human Skeleton](https://sketchfab.com/3d-models/ct-derived-human-skeleton-7235c83248574ce986dd9e8b35159afa) 由 Terrie Simmons-Ehrhardt 创作，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。产品页保留署名与链接。

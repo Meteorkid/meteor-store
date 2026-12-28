@@ -35,6 +35,23 @@ beforeEach(() => { state.locale = 'en'; state.signedIn = false; state.showPricin
 const product = (id: string) => localizeProduct(products.find(item => item.id === id)!, state.locale);
 
 describe('产品媒体与获取入口', () => {
+  it.each(['zh', 'en'] as const)('Floatlight 按浏览器能力选择手机片源，保留桌面和 WebM 兜底（%s）', locale => {
+    state.locale = locale;
+    const item = product('webgl-fluid-sim');
+    const html = renderToStaticMarkup(<ProductGallery product={item} chapters={getProductGuide(item.id, locale).chapters} />);
+    const sources = html.match(/<source\b[^>]*>/g) ?? [];
+    expect(sources).toHaveLength(4);
+    expect(sources[0]).toContain('hvc1');
+    expect(sources[1]).toContain('avc1');
+    for (const source of sources.slice(0, 2)) {
+      expect(source).toContain('media="(max-width: 767px)');
+      expect(source).toContain('pointer: coarse');
+    }
+    expect(sources[2]).toContain(item.media!.demo);
+    expect(sources[3]).toContain(item.media!.demoWebm);
+    expect(sources.slice(2).join('')).not.toContain('media=');
+  });
+
   /**
    * 画廊有两类格子：宣传片（内联原生播放器）和截图（放大按钮 + 灯箱）。
    * 断言必须按类分别钉：2026-11 换媒体后演示位不再有按钮，原先「每个 figure

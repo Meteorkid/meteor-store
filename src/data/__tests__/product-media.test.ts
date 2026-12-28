@@ -69,6 +69,19 @@ describe('产品页媒体', () => {
     }
   });
 
+  it('Floatlight 手机片源和原片同版，体积小于原片一半', () => {
+    const { demo, mobileSources } = products.find(item => item.id === 'webgl-fluid-sim')!.media!;
+    expect(mobileSources).toHaveLength(2);
+    const base = demo!.replace(/\.mp4$/, '');
+    const original = statSync(publicPath(demo!)).size;
+    expect(mobileSources!.map(s => s.src)).toEqual([`${base}-mobile-hevc.mp4`, `${base}-mobile.mp4`]);
+    for (const { src } of mobileSources!) {
+      const bytes = statSync(publicPath(src)).size;
+      expect(bytes).toBeGreaterThan(500 * 1024);
+      expect(bytes).toBeLessThan(original / 2);
+    }
+  });
+
   it('演示片不再是 GIF 转码的低清文件', () => {
     for (const product of withMedia) {
       const media = product.media!;
