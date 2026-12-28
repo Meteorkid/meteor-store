@@ -97,7 +97,8 @@ function buildCsp(nonce: string, isTrial = false, isTv = false): string {
     // 放行 Google Fonts 字体文件（font-src 原先只允许 'self'，gstatic 被拦）
     "font-src 'self' https://fonts.gstatic.com",
     // MediaPipe 运行时与模型已改为同源加载，不需要放行第三方 CDN。
-    `connect-src 'self' https://*.neon.tech https://api.resend.com https://openapi.alipay.com ${sentryIngest}${directSources}`,
+    // 已迁自建 PostgreSQL，移除废弃的 neon.tech connect-src。
+    `connect-src 'self' https://api.resend.com https://openapi.alipay.com ${sentryIngest}${directSources}`,
     // 雅思听力录音放在私有 R2 bucket，下载接口 302 到预签名地址；media-src 需放行 R2 域名，
     // 否则 default-src 'self' 会把 <audio> 拦掉。未配置 R2 时不注入该来源。
     `media-src 'self' ${archiveOrigins}${r2Origin ? ` ${r2Origin}` : ''}${isTv ? ' blob: ' + previewMp4Origins.join(' ') : ''}${directSources}`,
