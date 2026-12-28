@@ -78,7 +78,7 @@
     "@tailwindcss/postcss": "^4",
     "@types/bcryptjs": "^3.0.0",
     "@types/hast": "^3.0.5",
-    "@types/node": "^22",
+    "@types/node": "^26",
     "@types/orbit-three": "npm:@types/three@0.169.0",
     "@types/pg": "^8.23.1",
     "@types/qrcode": "^1.5.6",
