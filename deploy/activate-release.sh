@@ -57,6 +57,11 @@ test -f .next/BUILD_ID
 chmod 755 .next
 find .next/static -type d -exec chmod 755 {} +
 find .next/static -type f -exec chmod 644 {} +
+# 防止新增 public/ 资源带 0700/0600 权限导致 Nginx 无法直发磁盘（触发 crit 并回源 Node）
+if [[ -d public ]]; then
+  find public -type d ! -perm -o=rx -exec chmod o+rx {} +
+  find public -type f ! -perm -o=r -exec chmod o+r {} +
+fi
 meteor_activate_runtime
 if [[ "$HAD_BUILD" == "1" ]]; then ln -s "$METEOR_RUNTIME_BACKUP/next-before" .next.rollback; fi
 FINISHED=1
