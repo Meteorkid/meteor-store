@@ -60,7 +60,7 @@ jobs:
           # 404（2026-12-14 实测）。与 DATABASE_URL 同理，从服务器正确的
           # .env.production 读；secrets 若将来配了非空值则优先用 secrets。
           remote_env="$(ssh "${ssh_opts[@]}" "$DEPLOY_USER@$DEPLOY_HOST" \
-            'cd /var/www/meteor-store && set -a && . ./.env.production >/dev/null 2>&1 && set +a && printf "%s\n%s\n%s\n%s\n%s\n%s\n%s" "${DATABASE_URL:-}" "${REDIS_URL:-}" "${NEXT_PUBLIC_SITE_URL:-}" "${NEXT_PUBLIC_SHOW_PRICING:-}" "${NEXT_PUBLIC_SENTRY_DSN:-}" "${R2_PUBLIC_BASE:-}" "${NEXT_PUBLIC_MUSIC_SCORES_BASE:-}"')"
+            'cd /var/www/meteor-store && set -a && . ./.env.production >/dev/null 2>&1 && set +a && printf "%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s" "${DATABASE_URL:-}" "${REDIS_URL:-}" "${NEXT_PUBLIC_SITE_URL:-}" "${NEXT_PUBLIC_SHOW_PRICING:-}" "${NEXT_PUBLIC_SENTRY_DSN:-}" "${R2_PUBLIC_BASE:-}" "${NEXT_PUBLIC_MUSIC_SCORES_BASE:-}" "${NEXT_PUBLIC_CF_WEB_ANALYTICS_TOKEN:-}"')"
           prod_db_url="$(printf '%s\n' "$remote_env" | sed -n '1p')"
           prod_redis_url="$(printf '%s\n' "$remote_env" | sed -n '2p')"
           server_site_url="$(printf '%s\n' "$remote_env" | sed -n '3p')"
@@ -68,6 +68,7 @@ jobs:
           server_sentry_dsn="$(printf '%s\n' "$remote_env" | sed -n '5p')"
           server_r2_public_base="$(printf '%s\n' "$remote_env" | sed -n '6p')"
           server_music_scores_base="$(printf '%s\n' "$remote_env" | sed -n '7p')"
+          server_cf_analytics_token="$(printf '%s\n' "$remote_env" | sed -n '8p')"
           unset remote_env
           export NEXT_PUBLIC_SITE_URL="${NEXT_PUBLIC_SITE_URL:-$server_site_url}"
           export NEXT_PUBLIC_SHOW_PRICING="${NEXT_PUBLIC_SHOW_PRICING:-$server_show_pricing}"
@@ -76,7 +77,11 @@ jobs:
           if [[ -n "$server_music_scores_base" ]]; then
             export NEXT_PUBLIC_MUSIC_SCORES_BASE="$server_music_scores_base"
           fi
-          unset server_site_url server_show_pricing server_sentry_dsn server_r2_public_base server_music_scores_base
+          if [[ -n "$server_cf_analytics_token" ]]; then
+            echo "::add-mask::$server_cf_analytics_token"
+            export NEXT_PUBLIC_CF_WEB_ANALYTICS_TOKEN="$server_cf_analytics_token"
+          fi
+          unset server_site_url server_show_pricing server_sentry_dsn server_r2_public_base server_music_scores_base server_cf_analytics_token
           echo "构建期 R2_PUBLIC_BASE=${R2_PUBLIC_BASE:-（空）} MUSIC_SCORES_BASE=${NEXT_PUBLIC_MUSIC_SCORES_BASE:-（由 R2_PUBLIC_BASE 派生）}"
           if [[ -n "$NEXT_PUBLIC_SENTRY_DSN" ]]; then
             echo "::add-mask::$NEXT_PUBLIC_SENTRY_DSN"

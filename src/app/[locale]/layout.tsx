@@ -210,6 +210,8 @@ export default async function LocaleLayout({
   ];
 
   const nonce = requestHeaders.get("x-nonce") ?? undefined;
+  const rawCfToken = process.env.NEXT_PUBLIC_CF_WEB_ANALYTICS_TOKEN?.trim() ?? "";
+  const cfAnalyticsToken = /^[a-f0-9]{16,64}$/i.test(rawCfToken) ? rawCfToken : "";
   let r2Host: string | null = null;
   const r2Base = process.env.R2_PUBLIC_BASE?.trim();
   if (r2Base) {
@@ -239,6 +241,15 @@ export default async function LocaleLayout({
         <RouteAlternateLinks initialPathname={requestHeaders.get("x-pathname")} />
         {/* DNS 预解析：从 R2_PUBLIC_BASE 派生，避免写死旧桶域名 */}
         {r2Host && <link rel="dns-prefetch" href={`//${r2Host}`} />}
+        {/* Cloudflare Web Analytics（零 Cookie，仅在配置有效 Token 时启用） */}
+        {cfAnalyticsToken && (
+          <script
+            defer
+            nonce={nonce}
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={JSON.stringify({ token: cfAnalyticsToken })}
+          />
+        )}
         {/* 防闪烁：在 React 渲染前读取本地存储的玻璃透明度偏好 */}
         <script
           nonce={nonce}
