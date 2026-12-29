@@ -76,6 +76,8 @@ function buildCsp(nonce: string, isTrial = false, isTv = false): string {
 
   const r2Base = process.env.R2_PUBLIC_BASE?.trim();
   const r2Origin = r2Base ? parseOrigin(r2Base) : '';
+  const cfToken = process.env.NEXT_PUBLIC_CF_WEB_ANALYTICS_TOKEN?.trim() ?? '';
+  const cfEnabled = /^[a-f0-9]{16,64}$/i.test(cfToken);
   // Meteor TV 的片源在 Internet Archive；视频下载会 302 到 dn*.archive.org
   // 或 ia*.archive.org，所以两个主机源都要放行。
   const archiveOrigins = 'https://archive.org https://*.archive.org';
@@ -88,7 +90,7 @@ function buildCsp(nonce: string, isTrial = false, isTv = false): string {
     // 'wasm-unsafe-eval' 只放行 WebAssembly 编译（站内应用如流体模拟、
     // MediaPipe 手势识别、three.js 模型加载都依赖 WASM），不放行任意 JS eval。
     // 生产去掉 'unsafe-eval'，仅 WASM 例外；开发环境保留 'unsafe-eval' 供 HMR。
-    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' 'wasm-unsafe-eval'${isDev ? " 'unsafe-eval'" : ''}`,
+    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' 'wasm-unsafe-eval'${cfEnabled ? ' https://static.cloudflareinsights.com' : ''}${isDev ? " 'unsafe-eval'" : ''}`,
     // 样式目前仍依赖大量 inline；保留 'unsafe-inline' 直到样式系统完成 nonce 化。
     // 放行 Google Fonts 样式表（chakra-visualizer 的 Tutorial.css 用 @import 引入
     // Bebas Neue / Rajdhani / Noto Sans JP），否则自定义字体不加载（仅非致命警告）。
@@ -98,7 +100,7 @@ function buildCsp(nonce: string, isTrial = false, isTv = false): string {
     "font-src 'self' https://fonts.gstatic.com",
     // MediaPipe 运行时与模型已改为同源加载，不需要放行第三方 CDN。
     // 已迁自建 PostgreSQL，移除废弃的 neon.tech connect-src。
-    `connect-src 'self' https://api.resend.com https://openapi.alipay.com ${sentryIngest}${directSources}`,
+    `connect-src 'self' https://api.resend.com https://openapi.alipay.com ${sentryIngest}${cfEnabled ? ' https://cloudflareinsights.com' : ''}${directSources}`,
     // 雅思听力录音放在私有 R2 bucket，下载接口 302 到预签名地址；media-src 需放行 R2 域名，
     // 否则 default-src 'self' 会把 <audio> 拦掉。未配置 R2 时不注入该来源。
     `media-src 'self' ${archiveOrigins}${r2Origin ? ` ${r2Origin}` : ''}${isTv ? ' blob: ' + previewMp4Origins.join(' ') : ''}${directSources}`,

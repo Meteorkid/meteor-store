@@ -60,4 +60,25 @@ describe('proxy CSP nonce 传播', () => {
       expect(csp).not.toContain('https://media.example.test');
     }
   });
+
+  it('仅在配置合法 Cloudflare Web Analytics Token 时放行对应 CSP 来源', () => {
+    const prev = process.env.NEXT_PUBLIC_CF_WEB_ANALYTICS_TOKEN;
+    try {
+      delete process.env.NEXT_PUBLIC_CF_WEB_ANALYTICS_TOKEN;
+      const disabled = proxy(new NextRequest('https://imagentx.top/zh')).headers.get('content-security-policy');
+      expect(disabled).not.toContain('cloudflareinsights.com');
+
+      process.env.NEXT_PUBLIC_CF_WEB_ANALYTICS_TOKEN = 'invalid-token!';
+      const invalid = proxy(new NextRequest('https://imagentx.top/zh')).headers.get('content-security-policy');
+      expect(invalid).not.toContain('cloudflareinsights.com');
+
+      process.env.NEXT_PUBLIC_CF_WEB_ANALYTICS_TOKEN = '0123456789abcdef0123456789abcdef';
+      const enabled = proxy(new NextRequest('https://imagentx.top/zh')).headers.get('content-security-policy');
+      expect(enabled).toMatch(/script-src [^;]*https:\/\/static\.cloudflareinsights\.com/);
+      expect(enabled).toMatch(/connect-src [^;]*https:\/\/cloudflareinsights\.com/);
+    } finally {
+      if (prev === undefined) delete process.env.NEXT_PUBLIC_CF_WEB_ANALYTICS_TOKEN;
+      else process.env.NEXT_PUBLIC_CF_WEB_ANALYTICS_TOKEN = prev;
+    }
+  });
 });
