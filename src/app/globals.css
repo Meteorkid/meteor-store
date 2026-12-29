@@ -3475,3 +3475,15 @@ html[data-theme="study"] main.not-found-page p.bg-gradient-to-r {
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
 }
+
+/* 邮件订阅独立页：学习工作台下去掉 emoji 与入场隐藏，强调色统一为当前主题强调色 */
+html[data-theme="study"] .study-newsletter-page .scroll-animate {
+  opacity: 1 !important;
+  transform: none !important;
+}
+html[data-theme="study"] .study-newsletter-page .text-4xl {
+  display: none;
+}
+html[data-theme="study"] .study-newsletter-page .text-emerald-400 {
+  color: var(--site-accent) !important;
+}
