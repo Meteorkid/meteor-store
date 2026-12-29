@@ -3487,3 +3487,17 @@ html[data-theme="study"] .study-newsletter-page .text-4xl {
 html[data-theme="study"] .study-newsletter-page .text-emerald-400 {
   color: var(--site-accent) !important;
 }
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .study-newsletter-page p.text-xs {
+  color: #6e6e73 !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] .study-newsletter-page p.text-xs,
+html[data-theme="study"][data-study-prepaint="dark"] .study-newsletter-page p.text-xs {
+  color: #9e9e9e !important;
+}
+html[data-theme="study"] .study-newsletter-page input::placeholder {
+  color: #6e6e73;
+}
+html[data-theme="study"][data-study-scheme="dark"] .study-newsletter-page input::placeholder,
+html[data-theme="study"][data-study-prepaint="dark"] .study-newsletter-page input::placeholder {
+  color: #9e9e9e;
+}

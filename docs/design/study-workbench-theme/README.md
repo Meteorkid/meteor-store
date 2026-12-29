@@ -44,7 +44,7 @@
 - **Products（`/zh/products`、`/en/products`）**：`products/page.tsx` 为顶部径向光斑加 `products-atlas-glow`、分隔线/圆点/分组标题/眉标加 `products-*` 钩子；study 主题下隐藏 `CelestialField` canvas（`.products-atlas-field { display:none }`）与顶部薄荷绿光晕，眉标、细线、圆点统一 Apple Blue / 中性灰，实验室分隔线改发丝灰。产品预览图自身颜色保留。
 - **Blog（桌面 + 手机 + 英文）**：`BlogListClient.tsx` 分区标签（头条 `文学区`、卡片 `辩论区` 等）内联 `rgb(section.rgb)` 加 `blog-lede__section` / `blog-card__section` 钩子，study 主题下统一 Apple Blue（头条）/ `#6E6E73` 中性灰（卡片）；`BlogTimeline.tsx` 右侧时间轴加 `blog-timeline-rail`，在 study 主题下由一串玻璃珠收成 6px 灰点 + 蓝色选中点（仍可点击 / 拖动），保留时间轴导航功能。
 - **404 页**：`not-found.tsx` 加 `not-found-page` 类；修复 study 浅色全局映射把原生暗色镜面万花筒页洗成灰底黑字的问题——study 主题下固定 `#050505` 背景、去除继承的浅色径向渐变，正文恢复 `#FCFCFC`、链接恢复黑白胶囊，404 数字改为白→蓝金属渐变。
-- **重拍与验证**：`site/` 新增/更新 `pricing-*`、`products-*`、`blog-*`、`mobile-blog-light.png`、`mobile-login-dark.png`、`mobile-pricing-light.png`、`mobile-products-light.png`、`not-found-light.png`、`home-light-v12.png`、`home-dark-v12.png`、`en-pricing-light.png`、`en-blog-light.png`、`en-products-light.png`、`mobile-product-detail-light.png`；Vitest 11 个文件 108 项全部通过；本轮修改 TSX 文件 ESLint 0；3104 端口临时 dev server 已在验收后关闭。未 commit / push / 部署。
+- **重拍与验证**：`site/` 新增/更新 `pricing-*`、`products-*`、`blog-*`、`mobile-blog-light.png`、`mobile-login-dark.png`、`mobile-pricing-light.png`、`mobile-products-light.png`、`not-found-light.png`、`home-light-v12.png`、`home-dark-v12.png`、`en-pricing-light.png`、`en-blog-light.png`、`en-products-light.png`、`mobile-product-detail-light.png`；Vitest 11 个文件 108 项全部通过；本轮修改 TSX 文件 ESLint 0；3104 端口临时 dev server 已在验收后关闭。已提交、推送并部署上线。
 
 ## v11 · Round 20：中央核心模块扩展为 16 个真实入口 + 3 种可自定义布局
 
@@ -88,7 +88,7 @@
 - **8 个测试文件全部通过（57/57）**：`study-workbench-theme`、`theme-switcher`、`home-celestial`、`appearance`、`dark-theme`、`account/appearance`、`home-chrome-isolation`、`home-below-hero-particles`。
 - **ESLint**：`artwork-icons.tsx`、`StudyWorkbenchHome.tsx`、`DesktopCustomizeSheet.tsx`、`desktop-prefs.ts`、`workbench-data.ts`、`icons.tsx`、`ThemeSwitcher.tsx`、`study-workbench-theme.test.tsx` **0 错误 / 0 警告**。
 - **横向溢出实测（Playwright）**：`1440_LIGHT` / `1440_DARK` / `768_LIGHT` / `390_LIGHT` / `390_DARK` 均为 **0**。
-- **约束保留**：`data-study-prepaint` 仍在 `layout.tsx` `<head>` 内（未动 `page.tsx` headers）、`dark-theme.test.ts` 8/8 通过、`moveVisibleItem` 与抽屉焦点陷阱完整保留；临时 dev server（3104）已关闭；未执行 `git commit / push / 部署`。
+- **约束保留**：`data-study-prepaint` 仍在 `layout.tsx` `<head>` 内（未动 `page.tsx` headers）、`dark-theme.test.ts` 8/8 通过、`moveVisibleItem` 与抽屉焦点陷阱完整保留；临时 dev server（3104）已关闭；已提交、推送并部署上线。
 
 ## 截图清单
 
