@@ -46,6 +46,7 @@ export default function AuthForm({
   mfaChallenge = false,
   next = '/',
   appName,
+  initialMode = 'login',
 }: {
   verified?: boolean;
   wechatError?: string | null;
@@ -54,6 +55,8 @@ export default function AuthForm({
   /** 服务端白名单校验后的站内回跳地址。 */
   next?: string;
   appName?: string;
+  /** 从 /register 等入口进入时直接展示注册表单 */
+  initialMode?: Mode;
 }) {
   const t = useTranslations('LoginPage');
   const locale = useLocale();
@@ -71,7 +74,7 @@ export default function AuthForm({
               : wechatError
                 ? t('wechatError')
                 : null;
-  const [mode, setMode] = useState<Mode>('login');
+  const [mode, setMode] = useState<Mode>(initialMode);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');

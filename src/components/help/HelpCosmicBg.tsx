@@ -24,7 +24,7 @@ export default function HelpCosmicBg() {
   }, []);
 
   useEffect(() => {
-    if (reduced || focusMode) return;
+    if (reduced || focusMode || siteTheme === 'study') return;
     const canvas = ref.current;
     if (!canvas) return;
 
@@ -114,7 +114,7 @@ export default function HelpCosmicBg() {
     };
   }, [reduced, siteTheme, focusMode]);
 
-  if (reduced || focusMode) return null;
+  if (reduced || focusMode || siteTheme === 'study') return null;
 
   return (
     <canvas

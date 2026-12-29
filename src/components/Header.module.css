@@ -72,6 +72,114 @@ html[data-theme="danmaku"] .header {
   --site-nav-highlight: rgb(251 114 153 / .13);
 }
 
+/* study 主题：全站顶栏统一为 Apple 磨砂浅色白玻璃 / Grok 磨砂石墨深色 */
+:global(html[data-theme="study"]) .header {
+  color: #1d1d1f;
+  --site-header-surface: rgb(255 255 255 / 0.84);
+  --site-header-panel-a: rgb(255 255 255 / 0.96);
+  --site-header-panel-b: rgb(245 245 247 / 0.98);
+  --site-header-accent: #0071e3;
+  --site-header-accent-soft: #0066cc;
+  --site-header-mobile-a: #ffffff;
+  --site-header-mobile-b: #f5f5f7;
+  --site-header-solid: #f5f5f7;
+  --site-nav-highlight: rgb(0 113 227 / 0.09);
+}
+:global(html[data-theme="study"]) .headerSurface {
+  box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.08), 0 6px 20px -14px rgb(0 0 0 / 0.12);
+}
+:global(html[data-theme="study"][data-study-scheme="dark"]) .header,
+:global(html[data-theme="study"][data-study-prepaint="dark"]) .header {
+  color: #fcfcfc;
+  --site-header-surface: rgb(12 12 14 / 0.88);
+  --site-header-panel-a: rgb(20 20 22 / 0.98);
+  --site-header-panel-b: rgb(10 10 12 / 0.98);
+  --site-header-accent: #2997ff;
+  --site-header-accent-soft: #2997ff;
+  --site-header-mobile-a: #141416;
+  --site-header-mobile-b: #050505;
+  --site-header-solid: #0a0a0c;
+  --site-nav-highlight: rgb(41 151 255 / 0.14);
+}
+:global(html[data-theme="study"][data-study-scheme="dark"]) .headerSurface,
+:global(html[data-theme="study"][data-study-prepaint="dark"]) .headerSurface {
+  box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.10), 0 8px 24px -14px rgb(0 0 0 / 0.82);
+}
+
+/* study 浅色模式下 Header 所有硬编码白字/白底统一翻转为 Apple 中性墨色与磨砂白玻璃 */
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .navLink,
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .navTrigger,
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .iconButton,
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .mobileLink,
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .mobileTrigger,
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .accountLink,
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .panelLink {
+  color: #1d1d1f;
+}
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .navGroup[data-active] > .navLink,
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .mobileGroup .mobileLink[data-active] {
+  color: #0071e3;
+}
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .navGroup[data-expanded] > .navLink,
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .navTrigger[aria-expanded="true"],
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .mobileTrigger[aria-expanded="true"] {
+  color: #0071e3;
+}
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .panelIntro > :first-child,
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .sectionLabel,
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .linkDescription,
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .mobileLanguageLabel,
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .mobileTrigger .chevron {
+  color: #6e6e73;
+}
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .searchButton {
+  border-color: rgb(0 0 0 / 0.10);
+  background: rgb(0 0 0 / 0.04);
+  color: #6e6e73;
+}
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .searchButton kbd {
+  border-color: rgb(0 0 0 / 0.12);
+  background: rgb(255 255 255 / 0.8);
+  color: #6e6e73;
+}
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .mobileSearch {
+  border-color: rgb(0 0 0 / 0.10);
+  background: rgb(0 0 0 / 0.04);
+  color: #1d1d1f;
+}
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .mobileSearch svg {
+  color: #6e6e73;
+}
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .mobileAdminEntry {
+  background: rgb(0 113 227 / 0.08);
+  border-color: rgb(0 113 227 / 0.24);
+  color: #0071e3;
+}
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .mobileTheme section {
+  border-color: rgb(0 0 0 / 0.08);
+  background: rgb(255 255 255 / 0.7);
+}
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .panelLink[aria-current="page"] {
+  background: rgb(0 113 227 / 0.08);
+  color: #0071e3;
+}
+@media (hover: hover) and (pointer: fine) {
+  :global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .navLink:hover,
+  :global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .navTrigger:hover,
+  :global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .iconButton:hover,
+  :global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .panelLink:hover,
+  :global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .accountLink:hover,
+  :global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .logout:hover {
+    background: rgb(0 0 0 / 0.05);
+    color: #0071e3;
+  }
+  :global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .searchButton:hover {
+    border-color: rgb(0 113 227 / 0.35);
+    background: rgb(0 113 227 / 0.06);
+    color: #1d1d1f;
+  }
+}
+
 .headerSurface {
   background: var(--site-header-surface);
   -webkit-backdrop-filter: blur(24px) saturate(1.5);

@@ -157,7 +157,7 @@ export default function PricingCard({
         {/* Popular Badge */}
         {isPopular && (
           <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-10">
-            <span className="px-3 py-1 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full text-[11px] font-semibold text-white tracking-wide uppercase">
+            <span className="pricing-popular-badge px-3 py-1 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full text-[11px] font-semibold text-white tracking-wide uppercase">
               {t('popular')}
             </span>
           </div>
@@ -204,7 +204,7 @@ export default function PricingCard({
                   )}
                 </div>
                 {originalPrice ? (
-                  <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">
+                  <span className="pricing-discount-badge rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">
                     {t('discount')}
                   </span>
                 ) : null}

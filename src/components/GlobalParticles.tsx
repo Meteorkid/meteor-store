@@ -20,10 +20,11 @@ export default function GlobalParticles() {
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const killline = siteTheme === 'killline';
-    const dotHue = killline ? 86 : 260;
-    const dotSpread = killline ? 22 : 60;
-    const connectionRgb = killline ? '198,255,94' : '139,92,246';
-    const cursorRgb = killline ? '198,255,94' : '139,92,246';
+    const study = siteTheme === 'study';
+    const dotHue = killline ? 86 : study ? 216 : 260;
+    const dotSpread = killline ? 22 : study ? 18 : 60;
+    const connectionRgb = killline ? '198,255,94' : study ? '91,150,255' : '139,92,246';
+    const cursorRgb = killline ? '198,255,94' : study ? '56,189,248' : '139,92,246';
     let W = 0, H = 0, connectR = 0, cursorR = 0;
     const isMobile = window.innerWidth < 768;
     const mouse = { x: 0, y: 0, active: false };

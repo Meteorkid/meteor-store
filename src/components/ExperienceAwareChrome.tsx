@@ -29,6 +29,7 @@ export default function ExperienceAwareChrome({ children }: { children: ReactNod
   const orbitHomepage = theme === 'orbit' && homepage;
   const killlineHomepage = theme === 'killline' && homepage;
   const danmakuHomepage = theme === 'danmaku' && homepage;
+  const isStudyTheme = theme === 'study';
   const [focusMode, setFocusMode] = useState(false);
 
   useEffect(() => {
@@ -51,10 +52,10 @@ export default function ExperienceAwareChrome({ children }: { children: ReactNod
         <>
           <EasterEggs />
           <SpotlightSearch />
-          {!focusMode && <FilmGrain />}
-          {!helpExperience && !orbitHomepage && !killlineHomepage && !danmakuHomepage && !focusMode && <MeteorShower />}
-          {/* 首页首屏由各主题自带视觉；首页首屏以下的粒子由 HomeBelowHeroParticles 接管。 */}
-          {!helpExperience && !homepage && !focusMode && <HeroCanvas />}
+          {!focusMode && !isStudyTheme && <FilmGrain />}
+          {!helpExperience && !orbitHomepage && !killlineHomepage && !danmakuHomepage && !isStudyTheme && !focusMode && <MeteorShower />}
+          {/* 首页首屏由各主题自带视觉；首页首屏以下的粒子由 HomeBelowHeroParticles 接管。study 全站禁用旧粒子。 */}
+          {!helpExperience && !homepage && !isStudyTheme && !focusMode && <HeroCanvas />}
         </>
       )}
       {children}

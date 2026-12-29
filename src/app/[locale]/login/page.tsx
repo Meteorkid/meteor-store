@@ -35,10 +35,10 @@ export default async function LoginPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ verified?: string; wechat?: string; mfa?: string; next?: string }>;
+  searchParams: Promise<{ verified?: string; wechat?: string; mfa?: string; next?: string; mode?: string }>;
 }) {
   const { locale } = await params;
-  const { verified, wechat, mfa, next } = await searchParams;
+  const { verified, wechat, mfa, next, mode } = await searchParams;
   setRequestLocale(locale);
   const returnTo = normalizeLoginReturn(next);
   const app = products.find(product => getBrowserExperience(product)?.href === returnTo);
@@ -61,6 +61,7 @@ export default async function LoginPage({
           mfaChallenge={mfa === '1'}
           next={returnTo}
           appName={isTvLogin ? 'Meteor TV' : app?.name[locale === 'en' ? 'en' : 'zh']}
+          initialMode={mode === 'register' ? 'register' : 'login'}
         />
       </main>
       {!isTvLogin && <Footer />}

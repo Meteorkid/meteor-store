@@ -9,7 +9,7 @@ export default function NotFound() {
   const t = useTranslations('NotFoundPage');
 
   return (
-    <main id="main-content" className="relative min-h-screen bg-black text-white flex flex-col items-center justify-center px-4 py-16 overflow-x-hidden">
+    <main id="main-content" className="not-found-page relative min-h-screen bg-black text-white flex flex-col items-center justify-center px-4 py-16 overflow-x-hidden">
       {/* 镜面万花筒背景 */}
       <KaleidoscopeCanvas />
 

@@ -183,7 +183,7 @@ export default function BlogTimeline({ posts, anchorsRef }: BlogTimelineProps) {
 
   return (
     <div
-      className="fixed top-1/2 z-40 hidden -translate-y-1/2 min-[1200px]:block"
+      className="blog-timeline-rail fixed top-1/2 z-40 hidden -translate-y-1/2 min-[1200px]:block"
       style={{
         height: 'min(76vh, 640px)',
         // 贴正文右缘，而不是贴屏幕右缘。原来写 fixed right-4，窗口越宽时间轴越往外漂：

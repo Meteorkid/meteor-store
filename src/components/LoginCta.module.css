@@ -121,6 +121,39 @@
   --cta-depth: 6px;
 }
 
+/* study 主题：去掉旧深蓝 3D 发光/水光描边，统一为首页同款 Apple/Grok 黑白高对比胶囊 */
+:global(html[data-theme="study"]) .cta {
+  height: 36px;
+  padding-inline: 16px;
+  border: 1px solid #000000;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #2c2c2e 0%, #141416 100%);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-shadow: none;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 4px 12px -6px rgb(0 0 0 / 0.34);
+  transform: none;
+}
+:global(html[data-theme="study"]) .cta::before,
+:global(html[data-theme="study"]) .cta::after,
+:global(html[data-theme="study"]) .sheen,
+:global(html[data-theme="study"]) .sheen::before {
+  display: none !important;
+  animation: none !important;
+}
+:global(html[data-theme="study"][data-study-scheme="dark"]) .cta,
+:global(html[data-theme="study"][data-study-prepaint="dark"]) .cta {
+  border-color: #ffffff;
+  background: linear-gradient(180deg, #ffffff 0%, #ececef 100%);
+  color: #050505;
+  box-shadow: inset 0 1px 0 #ffffff, 0 6px 16px -8px rgb(0 0 0 / 0.58);
+}
+:global(html[data-theme="study"]) .fullWidth {
+  height: 46px;
+  border-radius: 12px;
+}
+
 @keyframes ctaBeam {
   to { --meteor-login-beam: 360deg; }
 }

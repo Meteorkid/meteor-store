@@ -65,11 +65,12 @@ export default function MeteorShower() {
     const horizon = siteTheme === 'horizon';
     const orbit = siteTheme === 'orbit';
     const killline = siteTheme === 'killline';
-    const baseHue = killline ? 86 : orbit ? (night ? 42 : 43) : night ? 30 : horizon ? 16 : nebula ? 194 : 265;
+    const study = siteTheme === 'study';
+    const baseHue = killline ? 86 : orbit ? (night ? 42 : 43) : study ? (night ? 215 : 216) : night ? 30 : horizon ? 16 : nebula ? 194 : 265;
     const hueSpread = killline ? 22 : orbit ? 12 : night || horizon ? 30 : 50;
     const trailHue = baseHue + (orbit ? 7 : 20);
-    const constellationRgb = killline ? '198,255,94' : orbit ? '224,184,111' : horizon ? '255,193,141' : '205,205,255';
-    const constellationStarRgb = killline ? '235,255,220' : orbit ? '255,240,204' : horizon ? '255,237,206' : '232,232,244';
+    const constellationRgb = killline ? '198,255,94' : orbit ? '224,184,111' : study ? '147,197,253' : horizon ? '255,193,141' : '205,205,255';
+    const constellationStarRgb = killline ? '235,255,220' : orbit ? '255,240,204' : study ? '226,240,255' : horizon ? '255,237,206' : '232,232,244';
     const starRgb = orbit || killline ? constellationStarRgb : '255,255,255';
 
     const resize = () => {

@@ -81,7 +81,7 @@ export default async function ProductsPage({ params }: Props) {
           {/* 顶部光晕贯穿信息条与栏目条，避免两段独立背景在滚动时重新起图。 */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-0 h-[480px] w-[820px] -translate-x-1/2 -translate-y-1/3 rounded-full blur-3xl"
+            className="products-atlas-glow pointer-events-none absolute left-1/2 top-0 h-[480px] w-[820px] -translate-x-1/2 -translate-y-1/3 rounded-full blur-3xl"
             style={{ background: `radial-gradient(circle, rgb(${lineAccent.rgb} / 0.10) 0%, transparent 70%)` }}
           />
           <header className="relative z-10">
@@ -150,15 +150,15 @@ export default async function ProductsPage({ params }: Props) {
         </section>
 
         {/* ── 主线与实验室之间的分隔 ── */}
-        <div aria-hidden="true" className="relative mx-auto my-2 h-px w-full max-w-4xl">
+        <div aria-hidden="true" className="products-atlas-divider relative mx-auto my-2 h-px w-full max-w-4xl">
           <div
-            className="h-px w-full"
+            className="products-atlas-divider-line h-px w-full"
             style={{
               background: `linear-gradient(90deg, transparent, rgb(${lineAccent.rgb} / 0.22) 30%, rgb(${labAccent.rgb} / 0.22) 70%, transparent)`,
             }}
           />
           <span
-            className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full"
+            className="products-atlas-divider-dot absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full"
             style={{ background: `rgb(${labAccent.rgb} / 0.7)`, boxShadow: `0 0 12px rgb(${labAccent.rgb} / 0.5)` }}
           />
         </div>
@@ -194,12 +194,12 @@ export default async function ProductsPage({ params }: Props) {
 function SectionHeading({ label, rgb, title, note }: { label: string; rgb: string; title: string; note: string }) {
   return (
     <div className="mb-7 max-w-3xl">
-      <p className="t-eyebrow mb-2.5 flex items-center gap-2.5 uppercase" style={{ color: `rgb(${rgb} / 0.95)` }}>
-        <span aria-hidden="true" className="h-px w-6" style={{ background: `rgb(${rgb} / 0.7)` }} />
+      <p className="products-section-eyebrow t-eyebrow mb-2.5 flex items-center gap-2.5 uppercase" style={{ color: `rgb(${rgb} / 0.95)` }}>
+        <span aria-hidden="true" className="products-section-eyebrow-line h-px w-6" style={{ background: `rgb(${rgb} / 0.7)` }} />
         {label}
       </p>
       <h2 className="t-title-2 mb-2.5 text-balance text-white">{title}</h2>
-      <div aria-hidden="true" className="mb-3 h-px w-12" style={{ background: `rgb(${rgb} / 0.45)` }} />
+      <div aria-hidden="true" className="products-section-rule mb-3 h-px w-12" style={{ background: `rgb(${rgb} / 0.45)` }} />
       <p className="max-w-2xl text-pretty text-sm leading-relaxed text-white/55">{note}</p>
     </div>
   );
@@ -212,7 +212,7 @@ function GroupLabel({ text, rgb, note }: { text: string; rgb: string; note?: str
       <h3 className="t-title-4 flex items-center gap-2.5 text-white/85">
         <span
           aria-hidden="true"
-          className="h-1.5 w-1.5 rounded-full"
+          className="products-group-dot h-1.5 w-1.5 rounded-full"
           style={{ background: `rgb(${rgb} / 0.9)`, boxShadow: `0 0 10px rgb(${rgb} / 0.6)` }}
         />
         {text}

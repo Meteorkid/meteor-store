@@ -320,7 +320,7 @@ export default function BlogListClient({
             >
               <div className="t-footnote mb-6 flex flex-wrap items-center gap-x-3 gap-y-1">
                 {showSectionLabel && ledeSection && (
-                  <span className="font-semibold" style={{ color: `rgb(${ledeSection.rgb})` }}>
+                  <span className="blog-lede__section font-semibold" style={{ color: `rgb(${ledeSection.rgb})` }}>
                     {ledeSection.label[locale]}
                   </span>
                 )}
@@ -375,7 +375,7 @@ export default function BlogListClient({
                           {showSectionLabel && section && (
                             <>
                               <span aria-hidden className="text-white/15">·</span>
-                              <span style={{ color: `rgb(${section.rgb} / 0.8)` }}>{section.label[locale]}</span>
+                              <span className="blog-card__section" style={{ color: `rgb(${section.rgb} / 0.8)` }}>{section.label[locale]}</span>
                             </>
                           )}
                           {post.author && (

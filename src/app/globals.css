@@ -559,6 +559,159 @@
   --pink-6: var(--color-pink-600);
 }
 
+/* 学习工作台（v12 全站统一）：彻底淘汰旧深蓝 #040b1b 与彩色大气层。
+ * 默认 Light 为 Apple 官网中性玻璃（#F5F5F7 / #FFFFFF / #1D1D1F / #0071E3）；
+ * Dark（html[data-study-scheme="dark"] 或 prepaint="dark"）为 Grok 石墨黑（#050505 / #141416 / #FCFCFC / #2997FF）。
+ * 全站任何公开路由均跟随此套 token，不再限定 body:has([data-study-home])。 */
+:root:root[data-theme="study"] {
+  --background: #f5f5f7;
+  --foreground: #1d1d1f;
+  --card: #ffffff;
+  --card-foreground: #1d1d1f;
+  --popover: #ffffff;
+  --popover-foreground: #1d1d1f;
+  --primary: #1d1d1f;
+  --primary-foreground: #ffffff;
+  --secondary: #e8e8ed;
+  --secondary-foreground: #1d1d1f;
+  --accent: #0071e3;
+  --accent-foreground: #ffffff;
+  --border: #d2d2d7;
+  --input: #d2d2d7;
+  --destructive: #d70015;
+  --destructive-foreground: #ffffff;
+  --success: #248a3d;
+  --success-foreground: #ffffff;
+  --warning: #c93400;
+  --warning-foreground: #ffffff;
+  --info: #0071e3;
+  --info-foreground: #ffffff;
+  --site-accent: #0071e3;
+  --site-accent-soft: #0066cc;
+  --site-border: rgb(0 0 0 / .10);
+  --site-panel: rgb(255 255 255 / .84);
+  --site-choice: rgb(0 113 227 / .08);
+  --site-home-bg: #f5f5f7;
+  --site-page-atmosphere:
+    radial-gradient(1000px 560px at 50% -10%, rgb(255 255 255 / .85) 0%, transparent 66%),
+    linear-gradient(180deg, #fafafa 0%, #f5f5f7 52%, #eeeef0 100%);
+  --site-glass-a: 0 0 0;
+  --site-glass-b: 255 255 255;
+  --site-glass-c: 0 113 227;
+  --site-glass-shadow: 0 0 0;
+  --site-brand-gradient: linear-gradient(135deg, #1d1d1f 0%, #48484a 60%, #0071e3 100%);
+  --site-hero-gradient: linear-gradient(120deg, #1d1d1f 0%, #48484a 65%, #0071e3 100%);
+  --site-back-to-top: rgb(0 0 0 / .14);
+  --site-modal-bg: rgb(255 255 255 / .96);
+  --site-solid-panel: #ffffff;
+  --site-brand-tail: rgb(0 113 227 / .45);
+  --site-brand-line-mid: rgb(0 0 0 / .22);
+  --site-brand-line-end: #0071e3;
+  --site-grid-line: rgb(0 0 0 / .04);
+  --site-glow-deep: transparent;
+  --site-glow-accent: rgb(0 113 227 / .06);
+  --site-glow-soft: rgb(0 0 0 / .03);
+
+  /* 旧页面紫色/靛蓝/粉色工具类统一收敛为 Apple 蓝与中性灰 */
+  --color-purple-50: #eff6ff;
+  --color-purple-100: #dbeafe;
+  --color-purple-200: #bfdbfe;
+  --color-purple-300: #66a9f0;
+  --color-purple-400: #2997ff;
+  --color-purple-500: #0071e3;
+  --color-purple-600: #0066cc;
+  --color-purple-700: #0055ad;
+  --color-purple-800: #00448a;
+  --color-purple-900: #003366;
+  --color-purple-950: #001f3f;
+  --color-violet-50: var(--color-purple-50);
+  --color-violet-100: var(--color-purple-100);
+  --color-violet-200: var(--color-purple-200);
+  --color-violet-300: var(--color-purple-300);
+  --color-violet-400: var(--color-purple-400);
+  --color-violet-500: var(--color-purple-500);
+  --color-violet-600: var(--color-purple-600);
+  --color-violet-700: var(--color-purple-700);
+  --color-violet-800: var(--color-purple-800);
+  --color-violet-900: var(--color-purple-900);
+  --color-violet-950: var(--color-purple-950);
+  --color-pink-50: #f5f5f7;
+  --color-pink-100: #e8e8ed;
+  --color-pink-200: #d2d2d7;
+  --color-pink-300: #aeaeb2;
+  --color-pink-400: #8e8e93;
+  --color-pink-500: #6e6e73;
+  --color-pink-600: #48484a;
+  --color-pink-700: #3a3a3c;
+  --color-pink-800: #2c2c2e;
+  --color-pink-900: #1d1d1f;
+  --color-pink-950: #141416;
+  --color-indigo-50: #f5f5f7;
+  --color-indigo-100: #e8e8ed;
+  --color-indigo-200: #bfdbfe;
+  --color-indigo-300: #66a9f0;
+  --color-indigo-400: #2997ff;
+  --color-indigo-500: #0071e3;
+  --color-indigo-600: #0066cc;
+  --color-indigo-700: #0055ad;
+  --color-indigo-800: #00448a;
+  --color-indigo-900: #003366;
+  --color-indigo-950: #001f3f;
+  --purple-6: var(--color-purple-600);
+  --pink-6: var(--color-pink-600);
+}
+
+:root:root[data-theme="study"][data-study-scheme="dark"],
+:root:root[data-theme="study"][data-study-prepaint="dark"] {
+  --background: #050505;
+  --foreground: #fcfcfc;
+  --card: #141416;
+  --card-foreground: #fcfcfc;
+  --popover: #1a1a1c;
+  --popover-foreground: #fcfcfc;
+  --primary: #fcfcfc;
+  --primary-foreground: #050505;
+  --secondary: #1e1e20;
+  --secondary-foreground: #fcfcfc;
+  --accent: #2997ff;
+  --accent-foreground: #050505;
+  --border: rgb(255 255 255 / .12);
+  --input: rgb(255 255 255 / .14);
+  --destructive: #ff453a;
+  --destructive-foreground: #050505;
+  --success: #30d158;
+  --success-foreground: #050505;
+  --warning: #ff9f0a;
+  --warning-foreground: #050505;
+  --info: #2997ff;
+  --info-foreground: #050505;
+  --site-accent: #2997ff;
+  --site-accent-soft: #66b2ff;
+  --site-border: rgb(255 255 255 / .12);
+  --site-panel: rgb(20 20 22 / .86);
+  --site-choice: rgb(41 151 255 / .14);
+  --site-home-bg: #050505;
+  --site-page-atmosphere:
+    radial-gradient(900px 520px at 50% -12%, rgb(255 255 255 / .055) 0%, transparent 64%),
+    linear-gradient(180deg, #0a0a0b 0%, #050505 55%, #000000 100%);
+  --site-glass-a: 255 255 255;
+  --site-glass-b: 20 20 22;
+  --site-glass-c: 41 151 255;
+  --site-glass-shadow: 0 0 0;
+  --site-brand-gradient: linear-gradient(135deg, #fcfcfc 0%, #d2d2d7 60%, #2997ff 100%);
+  --site-hero-gradient: linear-gradient(120deg, #fcfcfc 0%, #a1a1a6 65%, #2997ff 100%);
+  --site-back-to-top: rgb(255 255 255 / .16);
+  --site-modal-bg: rgb(16 16 18 / .96);
+  --site-solid-panel: #141416;
+  --site-brand-tail: rgb(41 151 255 / .45);
+  --site-brand-line-mid: rgb(255 255 255 / .22);
+  --site-brand-line-end: #2997ff;
+  --site-grid-line: rgb(255 255 255 / .045);
+  --site-glow-deep: transparent;
+  --site-glow-accent: rgb(41 151 255 / .08);
+  --site-glow-soft: rgb(255 255 255 / .03);
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -609,11 +762,6 @@ body {
   mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 88%, transparent 100%);
 }
 
-/* 只让目录入口高于可点击的弹幕和表情层（32、33），保留悬浮发射器（42）与站点导航（50）。 */
-html[data-theme="danmaku"] :is([data-products-subnav], [data-product-card]) {
-  z-index: 34;
-}
-
 .site-glow-top {
   background-image: radial-gradient(ellipse 80% 60% at 50% 0%, var(--site-glow-deep), transparent 55%), radial-gradient(ellipse 60% 40% at 50% 0%, var(--site-glow-accent), transparent 60%);
 }
@@ -639,16 +787,43 @@ html[data-theme="orbit"] body,
 html[data-theme="killline"] .min-h-screen.bg-black,
 html[data-theme="killline"] body,
 html[data-theme="danmaku"] .min-h-screen.bg-black,
-html[data-theme="danmaku"] body {
+html[data-theme="danmaku"] body,
+html[data-theme="study"] .min-h-screen.bg-black,
+html[data-theme="study"] body {
   background-color: var(--background);
   background-image: var(--site-page-atmosphere);
   background-attachment: fixed;
 }
 
 /* 主题切换/静态 HTML 复用时，旧主题的流星画布可能先挂载一帧；
- * 斩杀线首页自带战术网格，不让它短暂盖在首屏上。其它页面仍保留流星层。 */
-html[data-theme="killline"] body:has([data-killline-hero]) [data-ambient="meteors"] {
+ * 斩杀线首页自带战术网格，学习工作台首页自带轨道与二进制背景，
+ * 不让流星层短暂盖在首屏上。其它页面仍保留流星层。 */
+/* study 主题全站禁止旧流星粒子层 */
+html[data-theme="killline"] body:has([data-killline-hero]) [data-ambient="meteors"],
+html[data-theme="study"] [data-ambient="meteors"] {
   display: none !important;
+}
+
+/* study 主题全站通用画布与选中态（不再限定 :has([data-study-home])） */
+html[data-theme="study"] body {
+  background-color: #f5f5f7;
+  background-image: linear-gradient(180deg, #fafafa 0%, #f5f5f7 52%, #eeeef0 100%);
+  background-attachment: fixed;
+  color: #1d1d1f;
+}
+
+html[data-theme="study"] ::selection {
+  background: #0071e3;
+  color: #fff;
+}
+
+html[data-theme="study"][data-study-scheme="dark"] body,
+html[data-theme="study"][data-study-prepaint="dark"] body,
+html[data-theme="study"] body[data-study-home-scheme="dark"] {
+  background-color: #050505;
+  background-image: linear-gradient(180deg, #0a0a0b 0%, #050505 55%, #000000 100%);
+  background-attachment: fixed;
+  color: #fcfcfc;
 }
 
 /* Smooth scrolling */
@@ -2635,4 +2810,668 @@ html[data-app-shell="on"] [data-catalog-card="compact"] > [data-compact-time] { 
  * 迷你条占的正是 bottom 68px 那一条，不挪就叠在一起。 */
 html[data-app-shell="on"][data-listening-mini="on"] [data-back-to-top] {
   bottom: calc(env(safe-area-inset-bottom) + 9.25rem) !important;
+}
+
+/* ── v12：study 主题全站统一设计系统（Apple 浅色中性玻璃 + Grok 深色石墨） ── */
+
+/* 共享玻璃材质、Footer、标题渐变：浅色 */
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .glass {
+  background: rgb(255 255 255 / 0.80);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border-color: rgb(0 0 0 / 0.08);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 8px 24px -16px rgb(0 0 0 / 0.14);
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .glass-card {
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.88) 0%, rgb(248 248 250 / 0.80) 100%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+  border-color: rgb(0 0 0 / 0.08);
+  box-shadow: inset 0 1px 0 #ffffff, 0 10px 28px -18px rgb(0 0 0 / 0.16);
+  color: #1d1d1f;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .glass-lg {
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.92) 0%, rgb(245 245 247 / 0.88) 100%);
+  -webkit-backdrop-filter: blur(32px) saturate(190%);
+  backdrop-filter: blur(32px) saturate(190%);
+  border-color: rgb(0 0 0 / 0.10);
+  box-shadow: inset 0 1px 0 #ffffff, 0 22px 48px -20px rgb(0 0 0 / 0.22);
+  color: #1d1d1f;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .gradient-text {
+  background-image: linear-gradient(135deg, #1d1d1f 0%, #3a3a3c 65%, #0071e3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) footer[data-site-footer] {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.72) 0%, rgb(245 245 247 / 0.92) 100%);
+  border-top-color: rgb(0 0 0 / 0.08);
+  color: #1d1d1f;
+}
+
+/* 共享玻璃材质、Footer、标题渐变：深色石墨（Grok / xAI） */
+html[data-theme="study"][data-study-scheme="dark"] .glass,
+html[data-theme="study"][data-study-prepaint="dark"] .glass {
+  background: rgb(16 16 18 / 0.82);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+  border-color: rgb(255 255 255 / 0.10);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.10), 0 10px 28px -18px rgb(0 0 0 / 0.85);
+}
+html[data-theme="study"][data-study-scheme="dark"] .glass-card,
+html[data-theme="study"][data-study-prepaint="dark"] .glass-card {
+  background: linear-gradient(160deg, rgb(22 22 24 / 0.86) 0%, rgb(12 12 14 / 0.82) 100%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  border-color: rgb(255 255 255 / 0.10);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.10), 0 14px 36px -20px rgb(0 0 0 / 0.86);
+}
+html[data-theme="study"][data-study-scheme="dark"] .glass-lg,
+html[data-theme="study"][data-study-prepaint="dark"] .glass-lg {
+  background: linear-gradient(160deg, rgb(24 24 26 / 0.92) 0%, rgb(12 12 14 / 0.90) 100%);
+  border-color: rgb(255 255 255 / 0.12);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 24px 52px -20px rgb(0 0 0 / 0.90);
+}
+html[data-theme="study"][data-study-scheme="dark"] .gradient-text,
+html[data-theme="study"][data-study-prepaint="dark"] .gradient-text {
+  background-image: linear-gradient(135deg, #fcfcfc 0%, #d2d2d7 68%, #2997ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html[data-theme="study"][data-study-scheme="dark"] footer[data-site-footer],
+html[data-theme="study"][data-study-prepaint="dark"] footer[data-site-footer] {
+  background: linear-gradient(180deg, rgb(12 12 14 / 0.86) 0%, rgb(5 5 5 / 0.96) 100%);
+  border-top-color: rgb(255 255 255 / 0.10);
+}
+
+/* 浅色内页硬编码暗色 Tailwind 工具类统一中性化（保护 [data-study-home] 独立桌面不受影响） */
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) {
+  --tw-ring-color: rgb(0 113 227 / 0.35);
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .text-white:not(.bg-primary):not(.bg-black):not(.bg-violet-600):not(.bg-purple-600):not(.bg-blue-600):not(.bg-sky-600):not(.bg-indigo-600):not(.bg-emerald-600):not(.bg-red-600):not([data-study-keep-white]),
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .text-white\/95,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .text-white\/90,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .text-white\/85,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .text-white\/80,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .text-white\/76,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .text-white\/75,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .text-white\/70 {
+  color: #1d1d1f;
+}
+/* 浅色内页：标题、Blog 头卡与浅色荧光文字（sky/blue/emerald/amber/purple-100..300）统一提对比 */
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) :is(main, section, article) :is(h1, h2, h3):not(.gradient-text) {
+  color: #1d1d1f;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .blog-scope .glass-card :is(h1, h2, h3, p) {
+  color: #1d1d1f;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) :is(.bg-violet-600, .bg-purple-600, .bg-blue-600, .bg-sky-600, .bg-indigo-600) {
+  color: #ffffff;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) :is(.text-sky-100, .text-sky-200, .text-sky-300, .text-sky-400, .text-blue-100, .text-blue-200, .text-blue-300, .text-blue-400, .text-cyan-100, .text-cyan-200, .text-cyan-300, .text-cyan-400, .text-indigo-100, .text-indigo-200, .text-indigo-300, .text-indigo-400, .text-purple-100, .text-purple-200, .text-purple-300, .text-purple-400, .text-violet-100, .text-violet-200, .text-violet-300, .text-violet-400) {
+  color: #0066cc;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) :is(.text-teal-100, .text-teal-200, .text-teal-300, .text-teal-400, .text-emerald-100, .text-emerald-200, .text-emerald-300, .text-emerald-400, .text-green-100, .text-green-200, .text-green-300, .text-green-400, .text-lime-100, .text-lime-200, .text-lime-300, .text-lime-400) {
+  color: #1b7a37;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) :is(.text-amber-100, .text-amber-200, .text-amber-300, .text-amber-400, .text-orange-100, .text-orange-200, .text-orange-300, .text-orange-400, .text-yellow-100, .text-yellow-200, .text-yellow-300, .text-yellow-400) {
+  color: #9a4a00;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) :is(.text-rose-100, .text-rose-200, .text-rose-300, .text-rose-400, .text-pink-100, .text-pink-200, .text-pink-300, .text-pink-400, .text-red-100, .text-red-200, .text-red-300, .text-red-400) {
+  color: #c4122f;
+}
+/* 浅色内页：中性灰阶提对比，彻底消除白底上发灰/看不清的次级文字 */
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) :is(.text-gray-50, .text-gray-100, .text-gray-200, .text-slate-50, .text-slate-100, .text-slate-200, .text-zinc-50, .text-zinc-100, .text-zinc-200, .text-neutral-50, .text-neutral-100, .text-neutral-200) {
+  color: #1d1d1f;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) :is(.text-gray-300, .text-gray-400, .text-slate-300, .text-slate-400, .text-zinc-300, .text-zinc-400, .text-neutral-300, .text-neutral-400) {
+  color: #515154;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) :is(.text-gray-500, .text-slate-500, .text-zinc-500, .text-neutral-500) {
+  color: #6e6e73;
+}
+/* 浅色内页：所有实心深色/彩色按钮保持纯白高对比文字 */
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) :is(a, button):is(.bg-primary, .bg-accent, .bg-violet-500, .bg-violet-600, .bg-purple-500, .bg-purple-600, .bg-blue-500, .bg-blue-600, .bg-sky-500, .bg-sky-600, .bg-indigo-500, .bg-indigo-600, .bg-cyan-600, .bg-teal-600, .bg-emerald-600, .bg-green-600, .bg-red-600, .bg-rose-600, .bg-slate-900, .bg-zinc-900, .bg-gray-900, .bg-black) {
+  color: #ffffff;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) header [class*="text-white/76"] {
+  color: #1d1d1f;
+}
+
+/* ── v12 · Round 22：全站残色清零（Blog / Products / Pricing / Auth / Docs） ── */
+
+/* 1) Pricing：防止 .scroll-animate 卡在 opacity:0 导致三档套餐整块空白 */
+html[data-theme="study"] #pricing .scroll-animate {
+  opacity: 1 !important;
+  transform: none !important;
+}
+html[data-theme="study"] [data-pricing-constellation] {
+  display: none !important;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) #pricing button[class*="from-"] {
+  color: #ffffff !important;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) #pricing .text-white\/60,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) #pricing .text-white\/70 {
+  color: #6e6e73;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) #pricing .text-white\/80 {
+  color: #1d1d1f;
+}
+
+/* 2) Blog：统一中性 + Apple Blue，清除粉/绿/teal 残色、薄荷渐变标题与彩色光晕 */
+html[data-theme="study"] .blog-scope {
+  --blog-accent: 0 113 227 !important;
+  --tab-accent: 0 113 227 !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] .blog-scope,
+html[data-theme="study"][data-study-prepaint="dark"] .blog-scope {
+  --blog-accent: 41 151 255 !important;
+  --tab-accent: 41 151 255 !important;
+}
+html[data-theme="study"] .blog-glow,
+html[data-theme="study"] .blog-lede-halo {
+  display: none !important;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .blog-lede__title {
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: #1d1d1f !important;
+  -webkit-text-fill-color: #1d1d1f !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] .blog-lede__title,
+html[data-theme="study"][data-study-prepaint="dark"] .blog-lede__title {
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: #fcfcfc !important;
+  -webkit-text-fill-color: #fcfcfc !important;
+}
+/* Blog 左侧导航选中态与圆点：去除粉红 251 113 133，改 Apple Blue */
+html[data-theme="study"] .blog-scope aside a[aria-current="page"] {
+  background-color: rgb(0 113 227 / 0.10) !important;
+  box-shadow: inset 2px 0 0 #0071e3 !important;
+  color: #0071e3 !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] .blog-scope aside a[aria-current="page"],
+html[data-theme="study"][data-study-prepaint="dark"] .blog-scope aside a[aria-current="page"] {
+  background-color: rgb(41 151 255 / 0.14) !important;
+  box-shadow: inset 2px 0 0 #2997ff !important;
+  color: #ffffff !important;
+}
+html[data-theme="study"] .blog-scope aside span.rounded-full {
+  background-color: #0071e3 !important;
+}
+html[data-theme="study"] .blog-tab--active {
+  color: #0071e3 !important;
+  background-color: rgb(0 113 227 / 0.10) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), 0 0 0 1px rgb(0 113 227 / 0.24) !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] .blog-tab--active,
+html[data-theme="study"][data-study-prepaint="dark"] .blog-tab--active {
+  color: #2997ff !important;
+  background-color: rgb(41 151 255 / 0.14) !important;
+  box-shadow: 0 0 0 1px rgb(41 151 255 / 0.34) !important;
+}
+/* 博客右侧彩色星图圆球轨道：study 主题下完全灰度中性化，消除黄/蓝/橙糖果珠 */
+html[data-theme="study"] .blog-scope [class*="chrono"],
+html[data-theme="study"] .blog-scope [class*="orb"],
+html[data-theme="study"] .blog-scope [class*="planet"],
+html[data-theme="study"] .blog-scope [style*="radial-gradient"] {
+  filter: grayscale(1) contrast(0.95);
+}
+/* 手机/桌面浅色博客卡片强制高对比墨色 */
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .blog-scope :is(article, a.block, .glass-card) :is(h1, h2, h3, h4, strong) {
+  color: #1d1d1f !important;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .blog-scope :is(article, a.block, .glass-card) p {
+  color: #515154 !important;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .blog-scope .blog-row {
+  border-color: rgb(0 0 0 / 0.08);
+}
+
+/* 3) 登录/注册/忘记密码：高对比表单标签 + 黑白主 CTA + 中性微信玻璃按钮（仅图标绿） */
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) main label {
+  color: #3a3a3c !important;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) form button[type="submit"].bg-violet-600 {
+  background: linear-gradient(180deg, #2c2c2e 0%, #141416 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid #000000 !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] form button[type="submit"].bg-violet-600,
+html[data-theme="study"][data-study-prepaint="dark"] form button[type="submit"].bg-violet-600 {
+  background: linear-gradient(180deg, #ffffff 0%, #ececef 100%) !important;
+  color: #050505 !important;
+  border: 1px solid #ffffff !important;
+}
+html[data-theme="study"] a[href^="/api/auth/wechat"] {
+  border: 1px solid rgb(0 0 0 / 0.12) !important;
+  background: rgb(255 255 255 / 0.84) !important;
+  color: #1d1d1f !important;
+}
+html[data-theme="study"] a[href^="/api/auth/wechat"] svg {
+  color: #07c160 !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] a[href^="/api/auth/wechat"],
+html[data-theme="study"][data-study-prepaint="dark"] a[href^="/api/auth/wechat"] {
+  border-color: rgb(255 255 255 / 0.14) !important;
+  background: rgb(255 255 255 / 0.06) !important;
+  color: #fcfcfc !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] a[href^="/api/auth/wechat"] svg,
+html[data-theme="study"][data-study-prepaint="dark"] a[href^="/api/auth/wechat"] svg {
+  color: #07c160 !important;
+}
+
+/* 4) SectionMasthead 内联彩色/过浅眉标 & /docs /products 背景光晕统一收敛 */
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .t-eyebrow {
+  color: #0066cc !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] .t-eyebrow,
+html[data-theme="study"][data-study-prepaint="dark"] .t-eyebrow {
+  color: #2997ff !important;
+}
+html[data-theme="study"] .site-glow-top,
+html[data-theme="study"] .site-glow-focus,
+html[data-theme="study"] .site-glow-card {
+  background-image: none !important;
+}
+html[data-theme="study"] .products-atlas-field {
+  display: none !important;
+  background-image: none !important;
+}
+
+/* ── v12 · Round 23：Pricing / Products / Blog / text-muted-foreground 彻底清零 ── */
+
+/* 1) study 浅色模式全局 text-muted-foreground 修复（不影响其它 6 套暗色主题） */
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .text-muted-foreground {
+  color: #6e6e73 !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] body:not(:has([data-study-home])) .text-muted-foreground,
+html[data-theme="study"][data-study-prepaint="dark"] body:not(:has([data-study-home])) .text-muted-foreground {
+  color: #9e9e9e !important;
+}
+
+/* 2) Pricing：干净 Apple 白玻璃推荐卡 + 纯色徽标 + 高对比副标 + 纯色黑白主 CTA */
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .pricing-featured-glow {
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.94) 0%, rgb(245 247 252 / 0.88) 100%) !important;
+  background-image: linear-gradient(160deg, rgb(255 255 255 / 0.94) 0%, rgb(245 247 252 / 0.88) 100%) !important;
+  border: 1px solid rgb(0 113 227 / 0.34) !important;
+  box-shadow: inset 0 1px 0 #ffffff, 0 18px 40px -22px rgb(0 113 227 / 0.24) !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] .pricing-featured-glow,
+html[data-theme="study"][data-study-prepaint="dark"] .pricing-featured-glow {
+  background: linear-gradient(160deg, rgb(24 24 28 / 0.92) 0%, rgb(14 14 18 / 0.88) 100%) !important;
+  background-image: linear-gradient(160deg, rgb(24 24 28 / 0.92) 0%, rgb(14 14 18 / 0.88) 100%) !important;
+  border: 1px solid rgb(41 151 255 / 0.42) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 22px 48px -22px rgb(0 0 0 / 0.86) !important;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .pricing-popular-badge {
+  background: #0071e3 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px -4px rgb(0 113 227 / 0.42) !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] .pricing-popular-badge,
+html[data-theme="study"][data-study-prepaint="dark"] .pricing-popular-badge {
+  background: #fcfcfc !important;
+  color: #050505 !important;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) #pricing .glass-card p.t-footnote {
+  color: #515154 !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] #pricing .glass-card p.t-footnote,
+html[data-theme="study"][data-study-prepaint="dark"] #pricing .glass-card p.t-footnote {
+  color: #9e9e9e !important;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .pricing-discount-badge {
+  background: rgb(0 113 227 / 0.10) !important;
+  color: #0066cc !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] .pricing-discount-badge,
+html[data-theme="study"][data-study-prepaint="dark"] .pricing-discount-badge {
+  background: rgb(41 151 255 / 0.16) !important;
+  color: #2997ff !important;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .pricing-featured-glow button {
+  background: #1d1d1f !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 16px -8px rgb(0 0 0 / 0.35) !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] .pricing-featured-glow button,
+html[data-theme="study"][data-study-prepaint="dark"] .pricing-featured-glow button {
+  background: #fcfcfc !important;
+  background-image: none !important;
+  color: #050505 !important;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) #pricing .glass-card svg {
+  color: #0071e3 !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] #pricing .glass-card svg,
+html[data-theme="study"][data-study-prepaint="dark"] #pricing .glass-card svg {
+  color: #2997ff !important;
+}
+
+/* 3) Products：移除薄荷绿光晕/分隔线/teal 发光点，统一 Apple Blue 与中性发丝线 */
+html[data-theme="study"] .products-atlas-glow {
+  display: none !important;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .products-atlas-divider,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .products-atlas-divider-line {
+  background: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.12), transparent) !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] .products-atlas-divider,
+html[data-theme="study"][data-study-scheme="dark"] .products-atlas-divider-line,
+html[data-theme="study"][data-study-prepaint="dark"] .products-atlas-divider,
+html[data-theme="study"][data-study-prepaint="dark"] .products-atlas-divider-line {
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.14), transparent) !important;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .products-section-eyebrow {
+  color: #0066cc !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] .products-section-eyebrow,
+html[data-theme="study"][data-study-prepaint="dark"] .products-section-eyebrow {
+  color: #2997ff !important;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .products-section-eyebrow-line,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .products-section-rule {
+  background: #0071e3 !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] .products-section-eyebrow-line,
+html[data-theme="study"][data-study-scheme="dark"] .products-section-rule,
+html[data-theme="study"][data-study-prepaint="dark"] .products-section-eyebrow-line,
+html[data-theme="study"][data-study-prepaint="dark"] .products-section-rule {
+  background: #2997ff !important;
+}
+html[data-theme="study"] .products-atlas-divider-dot,
+html[data-theme="study"] .products-group-dot {
+  background: #0071e3 !important;
+  box-shadow: none !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] .products-atlas-divider-dot,
+html[data-theme="study"][data-study-scheme="dark"] .products-group-dot,
+html[data-theme="study"][data-study-prepaint="dark"] .products-atlas-divider-dot,
+html[data-theme="study"][data-study-prepaint="dark"] .products-group-dot {
+  background: #2997ff !important;
+}
+
+/* 4) Blog：彻底隐藏右侧星图白球轨道，清除 inline section.rgb 残色（文学绿/辩论粉） */
+html[data-theme="study"] .blog-timeline-rail {
+  display: none !important;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .blog-lede__section,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .blog-card__section {
+  color: #0066cc !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] .blog-lede__section,
+html[data-theme="study"][data-study-scheme="dark"] .blog-card__section,
+html[data-theme="study"][data-study-prepaint="dark"] .blog-lede__section,
+html[data-theme="study"][data-study-prepaint="dark"] .blog-card__section {
+  color: #2997ff !important;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .text-white\/65,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .text-white\/60,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .text-white\/55,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .text-white\/50 {
+  color: #6e6e73;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .text-white\/45,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .text-white\/40,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .text-white\/35,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .text-white\/30,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .text-white\/20 {
+  color: #86868b;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .bg-black,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .bg-black\/80,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .bg-black\/60,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .bg-black\/50 {
+  background-color: #f5f5f7;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .bg-black\/40,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .bg-black\/30,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .bg-black\/25,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .bg-black\/20 {
+  background-color: rgb(0 0 0 / 0.04);
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .bg-white\/5,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .bg-white\/\[0\.02\],
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .bg-white\/\[0\.03\],
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .bg-white\/\[0\.04\],
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .bg-white\/\[0\.05\] {
+  background-color: rgb(255 255 255 / 0.78);
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .bg-white\/10,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .bg-white\/15,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .bg-white\/\[0\.06\],
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .bg-white\/\[0\.08\] {
+  background-color: rgb(0 0 0 / 0.05);
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .border-white\/5,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .border-white\/\[0\.06\],
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .border-white\/10,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .border-white\/12,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .border-white\/15,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .border-white\/20,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .border-white\/25 {
+  border-color: rgb(0 0 0 / 0.10);
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) :is(input, textarea, select):not([type="checkbox"]):not([type="radio"]) {
+  background-color: rgb(255 255 255 / 0.90);
+  border-color: rgb(0 0 0 / 0.14);
+  color: #1d1d1f;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) :is(input, textarea)::placeholder {
+  color: #86868b;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .hover\:text-white:hover {
+  color: #0071e3;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .hover\:bg-white\/10:hover,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .hover\:bg-white\/5:hover {
+  background-color: rgb(0 0 0 / 0.05);
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) :is(a, button):is(.bg-primary, .bg-black.text-white) {
+  background-color: #1d1d1f;
+  color: #ffffff;
+}
+/* 浅色内页下禁止旧彩色 hero 文本渐变抢戏，统一收敛为干净黑色/蓝调 */
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .bg-gradient-to-r.from-purple-400,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .bg-gradient-to-r.from-purple-500,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .bg-gradient-to-r.from-cyan-400 {
+  background-image: linear-gradient(135deg, #1d1d1f 0%, #3a3a3c 65%, #0071e3 100%);
+}
+
+/* ── v12 · Round 23：定价 / 产品 / 博客最后残色与对比度收口 ── */
+
+/* 1) Pricing：推荐徽标与推荐卡回归 Apple 中性玻璃 + 黑白胶囊 CTA，清除深色渐变与低对比 */
+html[data-theme="study"] #pricing .glass-card.pricing-featured-glow {
+  background-image: none !important;
+  background-color: rgb(255 255 255 / 0.92) !important;
+  border-color: rgb(0 113 227 / 0.34) !important;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 0 0 1px rgb(0 113 227 / 0.10), 0 18px 46px -26px rgb(0 113 227 / 0.35) !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] #pricing .glass-card.pricing-featured-glow,
+html[data-theme="study"][data-study-prepaint="dark"] #pricing .glass-card.pricing-featured-glow {
+  background-color: rgb(20 20 22 / 0.94) !important;
+  border-color: rgb(41 151 255 / 0.42) !important;
+  box-shadow: 0 0 0 1px rgb(41 151 255 / 0.12), 0 18px 46px -28px rgb(41 151 255 / 0.35) !important;
+}
+html[data-theme="study"] #pricing .pricing-popular-badge {
+  background-image: none !important;
+  background-color: #1d1d1f !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] #pricing .pricing-popular-badge,
+html[data-theme="study"][data-study-prepaint="dark"] #pricing .pricing-popular-badge {
+  background-color: #fcfcfc !important;
+  color: #050505 !important;
+}
+html[data-theme="study"] #pricing .pricing-featured-glow h3 + p {
+  color: #515154 !important;
+  opacity: 1 !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] #pricing .pricing-featured-glow h3 + p,
+html[data-theme="study"][data-study-prepaint="dark"] #pricing .pricing-featured-glow h3 + p {
+  color: #9e9e9e !important;
+}
+html[data-theme="study"] #pricing .pricing-featured-glow button {
+  background-image: none !important;
+  background-color: #1d1d1f !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] #pricing .pricing-featured-glow button,
+html[data-theme="study"][data-study-prepaint="dark"] #pricing .pricing-featured-glow button {
+  background-color: #fcfcfc !important;
+  color: #050505 !important;
+}
+html[data-theme="study"] #pricing .pricing-discount-badge {
+  background-color: rgb(0 113 227 / 0.12) !important;
+  color: #0066cc !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] #pricing .pricing-discount-badge,
+html[data-theme="study"][data-study-prepaint="dark"] #pricing .pricing-discount-badge {
+  background-color: rgb(41 151 255 / 0.16) !important;
+  color: #7cc4ff !important;
+}
+html[data-theme="study"] #pricing .text-emerald-400 {
+  color: #0066cc !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] #pricing .text-emerald-400,
+html[data-theme="study"][data-study-prepaint="dark"] #pricing .text-emerald-400 {
+  color: #2997ff !important;
+}
+
+/* 2) Products：隐藏 canvas 星粒与 teal 光晕，眉标/细线/圆点统一 Apple Blue 或中性（产品截图自身颜色保留） */
+html[data-theme="study"] .products-atlas-field,
+html[data-theme="study"] .products-atlas-glow {
+  display: none !important;
+}
+html[data-theme="study"] .products-atlas-divider-line {
+  background-image: none !important;
+  background-color: rgb(0 0 0 / 0.10) !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] .products-atlas-divider-line,
+html[data-theme="study"][data-study-prepaint="dark"] .products-atlas-divider-line {
+  background-color: rgb(255 255 255 / 0.14) !important;
+}
+html[data-theme="study"] .products-atlas-divider-dot {
+  background-color: #0071e3 !important;
+  box-shadow: none !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] .products-atlas-divider-dot,
+html[data-theme="study"][data-study-prepaint="dark"] .products-atlas-divider-dot {
+  background-color: #2997ff !important;
+}
+html[data-theme="study"] .products-section-eyebrow {
+  color: #0066cc !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] .products-section-eyebrow,
+html[data-theme="study"][data-study-prepaint="dark"] .products-section-eyebrow {
+  color: #2997ff !important;
+}
+html[data-theme="study"] .products-section-eyebrow-line,
+html[data-theme="study"] .products-section-rule,
+html[data-theme="study"] .products-group-dot {
+  background-image: none !important;
+  background-color: #0071e3 !important;
+  box-shadow: none !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] .products-section-eyebrow-line,
+html[data-theme="study"][data-study-prepaint="dark"] .products-section-eyebrow-line,
+html[data-theme="study"][data-study-scheme="dark"] .products-section-rule,
+html[data-theme="study"][data-study-prepaint="dark"] .products-section-rule,
+html[data-theme="study"][data-study-scheme="dark"] .products-group-dot,
+html[data-theme="study"][data-study-prepaint="dark"] .products-group-dot {
+  background-color: #2997ff !important;
+}
+
+/* 3) Blog：分区标签 inline 颜色统一 Apple Blue / 中性灰，消除绿/粉残色 */
+html[data-theme="study"] .blog-lede__section {
+  color: #0066cc !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] .blog-lede__section,
+html[data-theme="study"][data-study-prepaint="dark"] .blog-lede__section {
+  color: #2997ff !important;
+}
+html[data-theme="study"] .blog-card__section {
+  color: #6e6e73 !important;
+  opacity: 1 !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] .blog-card__section,
+html[data-theme="study"][data-study-prepaint="dark"] .blog-card__section {
+  color: #9e9e9e !important;
+}
+
+/* 博客右侧时间轴：study 主题收成 Apple 风格小圆点，不再是一串玻璃珠（仍可点击/拖动） */
+html[data-theme="study"] .blog-timeline-rail div.inset-y-0 {
+  background-image: none !important;
+  background-color: rgb(0 0 0 / 0.12) !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] .blog-timeline-rail div.inset-y-0,
+html[data-theme="study"][data-study-prepaint="dark"] .blog-timeline-rail div.inset-y-0 {
+  background-color: rgb(255 255 255 / 0.16) !important;
+}
+html[data-theme="study"] .blog-timeline-rail button > span.block {
+  width: 6px !important;
+  height: 6px !important;
+}
+html[data-theme="study"] .blog-timeline-rail button > span.block > span:first-child,
+html[data-theme="study"] .blog-timeline-rail button > span.block > span:last-child {
+  display: none !important;
+}
+html[data-theme="study"] .blog-timeline-rail button > span.block > span:nth-child(2) {
+  background-image: none !important;
+  background-color: #d2d2d7 !important;
+  box-shadow: none !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] .blog-timeline-rail button > span.block > span:nth-child(2),
+html[data-theme="study"][data-study-prepaint="dark"] .blog-timeline-rail button > span.block > span:nth-child(2) {
+  background-color: #48484a !important;
+}
+html[data-theme="study"] .blog-timeline-rail button[aria-pressed="true"] > span.block > span:nth-child(2) {
+  background-color: #0071e3 !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] .blog-timeline-rail button[aria-pressed="true"] > span.block > span:nth-child(2),
+html[data-theme="study"][data-study-prepaint="dark"] .blog-timeline-rail button[aria-pressed="true"] > span.block > span:nth-child(2) {
+  background-color: #2997ff !important;
+}
+
+/* 404 镜面万花筒页：保留原生暗色沉浸设计，不被 study 浅色映射洗成灰底黑字 */
+html[data-theme="study"] main.not-found-page {
+  background-color: #050505 !important;
+  background-image: none !important;
+  color: #fcfcfc !important;
+}
+html[data-theme="study"] main.not-found-page h1,
+html[data-theme="study"] main.not-found-page .text-white,
+html[data-theme="study"] main.not-found-page .text-white\/80 {
+  color: #fcfcfc !important;
+}
+html[data-theme="study"] main.not-found-page .text-gray-400 {
+  color: #a1a1a6 !important;
+}
+html[data-theme="study"] main.not-found-page .text-white\/60 {
+  color: rgb(255 255 255 / 0.64) !important;
+}
+html[data-theme="study"] main.not-found-page .border-white\/15 {
+  border-color: rgb(255 255 255 / 0.18) !important;
+}
+html[data-theme="study"] main.not-found-page a.bg-primary {
+  background-color: #fcfcfc !important;
+  color: #050505 !important;
+}
+html[data-theme="study"] main.not-found-page p.bg-gradient-to-r {
+  background-image: linear-gradient(135deg, #fcfcfc 0%, #d2d2d7 42%, #2997ff 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
 }

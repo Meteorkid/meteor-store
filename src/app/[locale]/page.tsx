@@ -4,6 +4,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import HeroSection from '@/components/HeroSection';
 import HomeBelowHeroParticles from '@/components/home/HomeBelowHeroParticles';
+import StudyThemeHomeGate from '@/components/home/StudyThemeHomeGate';
 import ProductShowcase from '@/components/ProductShowcase';
 import FourRegions from '@/components/home/FourRegions';
 import ProductDemo from '@/components/ProductDemo';
@@ -52,6 +53,23 @@ export default async function Home({
   ]);
   const owned = prices && language === 'en' ? await lifetimeOwnership() : undefined;
   const labels = Object.fromEntries(products.map(product => [product.id, productPrice(product, prices, language)]));
+  const webAppCount = products.filter(getBrowserExperience).length;
+  const freeCount = products.filter(p => labels[p.id].kind === 'free').length;
+  const helpCount = localizeHelpArticles(language).length;
+  const todayLabel = new Intl.DateTimeFormat(language === 'en' ? 'en-US' : 'zh-CN', {
+    timeZone: 'Asia/Shanghai',
+    month: 'long',
+    day: 'numeric',
+    weekday: 'short',
+  }).format(new Date());
+  const todayParts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Shanghai',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(new Date());
+  const todayPart = (type: 'year' | 'month' | 'day') => todayParts.find(part => part.type === type)?.value ?? '';
+  const todayIso = `${todayPart('year')}-${todayPart('month')}-${todayPart('day')}`;
   const orbitProducts = products.map((product) => {
     const { label, original } = labels[product.id];
     const priceLabel = original ? `${label} · ${language === 'en' ? 'was' : '原价'} ${original}` : label;
@@ -66,6 +84,15 @@ export default async function Home({
   });
 
   return (
+    <StudyThemeHomeGate
+      productCount={products.length}
+      webAppCount={webAppCount}
+      freeCount={freeCount}
+      helpCount={helpCount}
+      showPricing={SHOW_PRICING}
+      todayLabel={todayLabel}
+      todayIso={todayIso}
+    >
     <div className={`${styles.home} min-h-screen text-foreground`}>
       <Header variant="celestial" />
 
@@ -76,9 +103,9 @@ export default async function Home({
           此前是写死的「1K+ 活跃用户 / 4.9 评分 / < 50ms 延迟」，没有任何数据源 */}
       <HeroSection
         productCount={products.length}
-        webAppCount={products.filter(getBrowserExperience).length}
-        freeCount={products.filter(p => labels[p.id].kind === 'free').length}
-        helpCount={localizeHelpArticles(language).length}
+        webAppCount={webAppCount}
+        freeCount={freeCount}
+        helpCount={helpCount}
         orbitProducts={orbitProducts}
       />
 
@@ -117,5 +144,6 @@ export default async function Home({
 
       <Footer showSocial />
     </div>
+    </StudyThemeHomeGate>
   );
 }

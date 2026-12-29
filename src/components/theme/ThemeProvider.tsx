@@ -3,6 +3,13 @@
 import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { isSiteTheme, type SiteTheme } from '@/lib/appearance';
 import { useAuth } from '@/components/AuthProvider';
+import {
+  STUDY_PREFS_STORAGE_KEY,
+  applyStudySchemeAttributes,
+  clearStudySchemeAttributes,
+  getResolvedStudyScheme,
+  STUDY_SCHEME_CHANGE_EVENT,
+} from '@/components/study-theme/study-scheme';
 import { applyTheme, getActiveTheme, initializeTheme, resolveGuestTheme, subscribeTheme } from './theme-client';
 
 interface ThemeContextValue {
@@ -62,6 +69,27 @@ export function ThemeProvider({ initialTheme, children }: { initialTheme: SiteTh
       });
     return () => controller.abort();
   }, [loading, userId]);
+
+  useEffect(() => {
+    if (theme !== 'study') {
+      clearStudySchemeAttributes();
+      return;
+    }
+    const sync = () => applyStudySchemeAttributes(getResolvedStudyScheme());
+    sync();
+    const mql = window.matchMedia?.('(prefers-color-scheme: dark)');
+    const onStorage = (event: StorageEvent) => {
+      if (!event.key || event.key === STUDY_PREFS_STORAGE_KEY) sync();
+    };
+    window.addEventListener(STUDY_SCHEME_CHANGE_EVENT, sync);
+    window.addEventListener('storage', onStorage);
+    mql?.addEventListener?.('change', sync);
+    return () => {
+      window.removeEventListener(STUDY_SCHEME_CHANGE_EVENT, sync);
+      window.removeEventListener('storage', onStorage);
+      mql?.removeEventListener?.('change', sync);
+    };
+  }, [theme]);
 
   useEffect(() => {
     if (userId || loading) return;

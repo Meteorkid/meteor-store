@@ -340,6 +340,10 @@ const PALETTES: Record<SiteTheme, BlackHolePalette> = {
     starBase: [.98, .94, .96], starAccent: [.98, .45, .60], corona: [.95, .32, .55],
     fallbackA: '251,114,153', fallbackB: '0,174,236',
   },
+  study: {
+    starBase: [.9, .95, 1], starAccent: [.55, .75, 1], corona: [.28, .6, .98],
+    fallbackA: '60,112,214', fallbackB: '56,189,248',
+  },
 };
 
 function Scene({ palette }: { palette: BlackHolePalette }) {

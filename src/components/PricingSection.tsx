@@ -173,8 +173,8 @@ export default function PricingSection({
             {plans.map((plan, index) => (
               <div
                 key={plan.id}
-                className="scroll-animate"
-                style={{ animationDelay: `${index * 0.1}s` }}
+                className={cosmic ? 'opacity-100' : 'scroll-animate'}
+                style={cosmic ? undefined : { animationDelay: `${index * 0.1}s` }}
               >
                 <PricingCard
                   name={t(`activation_${plan.id}`)}
@@ -235,7 +235,7 @@ export default function PricingSection({
             </Link>
           </div>
 
-          <p className="text-muted-foreground">
+          <p className="text-white/60">
             {t('singleAppPrompt')}
             <Link
               href="/products"
@@ -245,7 +245,7 @@ export default function PricingSection({
             </Link>
           </p>
 
-          <p className="text-muted-foreground">
+          <p className="text-white/60">
             {t('enterprisePrompt')}
             <a
               href={`mailto:${CONTACT_EMAIL}`}
@@ -296,6 +296,7 @@ function ConstellationField() {
   return (
     <div
       aria-hidden
+      data-pricing-constellation
       className="pointer-events-none absolute inset-0"
     >
       <div className="absolute inset-0 hidden md:block">
