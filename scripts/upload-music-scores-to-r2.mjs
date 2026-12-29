@@ -24,9 +24,10 @@ const CONTENT_TYPES = {
   '.pdf': 'application/pdf',
   '.musicxml': 'application/vnd.recordare.musicxml+xml',
   '.mid': 'audio/midi',
+  '.zip': 'application/zip',
 };
 
-const ATTACHMENT_EXTS = new Set(['.pdf', '.musicxml', '.mid']);
+const ATTACHMENT_EXTS = new Set(['.pdf', '.musicxml', '.mid', '.zip']);
 
 function loadEnvIfMissing(filePath) {
   if (!existsSync(filePath)) return;

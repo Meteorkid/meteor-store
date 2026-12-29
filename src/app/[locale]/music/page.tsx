@@ -6,6 +6,7 @@ import MusicScoreCover from '@/components/music/MusicScoreCover';
 import MusicCatalog from '@/components/music/MusicCatalog';
 import PerformanceLaunchButton from '@/components/music/PerformanceLaunchButton';
 import {
+  allScoresBundleUrl,
   categoryLabel,
   formatScoreDuration,
   getPublishedMusicScores,
@@ -19,8 +20,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const zh = locale === 'zh';
   const title = zh ? '音乐专区 · 钢琴曲谱' : 'Music · Piano Scores';
   const description = zh
-    ? `予安的钢琴音乐：全部 ${musicScores.length} 首（ep01–ep45）钢琴曲谱，支持沉浸式演奏模式在线读谱与免费下载。`
-    : `YuAn Piano Music: all ${musicScores.length} piano scores (ep01–ep45) with immersive performance mode and free downloads.`;
+    ? `予安的钢琴音乐：全部 ${musicScores.length} 首（ep01–ep65）钢琴曲谱，支持沉浸式演奏模式在线读谱、免费下载与一键打包。`
+    : `YuAn Piano Music: all ${musicScores.length} piano scores (ep01–ep65) with immersive performance mode and one-click bundle download.`;
   return { title, description, ...buildOpenGraphMetadata({ title, description, path: `/${locale}/music`, locale }) };
 }
 
@@ -69,7 +70,7 @@ export default async function MusicPage({ params }: { params: Promise<{ locale: 
                   </p>
                 </div>
                 <p className="t-footnote shrink-0 text-white/55">
-                  {zh ? `收录 ${published.length} 期 · EP01–EP45` : `${published.length} episodes · EP01–EP45`}
+                  {zh ? `收录 ${published.length} 期 · EP01–EP65` : `${published.length} episodes · EP01–EP65`}
                 </p>
               </div>
             </header>
@@ -135,9 +136,33 @@ export default async function MusicPage({ params }: { params: Promise<{ locale: 
 
             <MusicCatalog scores={musicScores} zh={zh} assetBase={assetBase} />
 
+            {/* 独立打包下载区：不干扰顶部主信息区 */}
+            <section
+              id="download-all"
+              aria-label={zh ? '全部曲谱打包下载' : 'Download all scores bundle'}
+              className="glass-card mt-12 flex flex-col gap-5 rounded-[1.75rem] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7"
+            >
+              <div className="min-w-0">
+                <h2 className="t-title-3 text-white">{zh ? '全部打包下载' : 'Download full collection'}</h2>
+                <p className="t-footnote mt-1.5 text-white/65">
+                  {zh
+                    ? `一键获取 EP01–EP65 全部 ${published.length} 期钢琴谱压缩包，方便离线打印或导入平板练琴。`
+                    : `Get all ${published.length} piano scores (EP01–EP65) in one archive for offline practice or printing.`}
+                </p>
+              </div>
+              <a
+                href={allScoresBundleUrl(assetBase)}
+                download
+                className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-amber-200 px-6 text-sm font-semibold text-neutral-950 transition-colors hover:bg-amber-100"
+              >
+                <span aria-hidden="true">↓</span>
+                {zh ? `全部打包下载 (${published.length} 首)` : `Download all (${published.length})`}
+              </a>
+            </section>
+
             <section
               aria-label={zh ? '文件格式说明' : 'Format guide'}
-              className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-3"
+              className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3"
             >
               {[
                 {

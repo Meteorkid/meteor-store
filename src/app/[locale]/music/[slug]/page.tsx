@@ -7,6 +7,7 @@ import MusicScoreCover from '@/components/music/MusicScoreCover';
 import PerformanceLaunchButton from '@/components/music/PerformanceLaunchButton';
 import ScorePageViewer from '@/components/music/ScorePageViewer';
 import {
+  allScoresBundleUrl,
   categoryLabel,
   findMusicScore,
   formatScoreDuration,
@@ -77,13 +78,15 @@ export default async function MusicScorePage({
       : `${score.title} · ${score.composer}`
     : score.composer;
 
-  // 顶部信息区聚焦音乐本身，不展示总页数或可下载格式列表
+  // 顶部信息区聚焦音乐本身，不展示总页数、可下载格式列表或缺失占位
   const metaItems = [
     { label: zh ? '风格' : 'Style', value: categoryLabel(score.category, zh) },
-    { label: zh ? '调性' : 'Key', value: zh ? score.keySignature.zh : score.keySignature.en },
-    { label: zh ? '拍号' : 'Time', value: score.timeSignature },
-    { label: zh ? '时长' : 'Duration', value: duration ?? '—' },
-    { label: zh ? '小节' : 'Bars', value: String(score.bars) },
+    ...(score.keySignature.zh !== '—'
+      ? [{ label: zh ? '调性' : 'Key', value: zh ? score.keySignature.zh : score.keySignature.en }]
+      : []),
+    ...(score.timeSignature !== '—' ? [{ label: zh ? '拍号' : 'Time', value: score.timeSignature }] : []),
+    ...(duration ? [{ label: zh ? '时长' : 'Duration', value: duration }] : []),
+    ...(score.bars > 0 ? [{ label: zh ? '小节' : 'Bars', value: String(score.bars) }] : []),
     { label: zh ? '难度' : 'Difficulty', value: zh ? score.difficulty.zh : score.difficulty.en },
   ];
 
@@ -186,15 +189,23 @@ export default async function MusicScorePage({
               aria-label={zh ? '下载曲谱' : 'Download score'}
               className="glass-card mt-12 scroll-mt-24 rounded-[1.75rem] p-6 sm:p-7"
             >
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <div className="flex flex-wrap items-baseline justify-between gap-3">
                 <div>
                   <h2 className="t-title-3 text-white">{zh ? '下载曲谱' : 'Download score'}</h2>
                   <p className="t-footnote mt-1 text-white/60">
                     {zh ? '免费下载 · 无需登录' : 'Free download · no sign-in'}
                   </p>
                 </div>
+                <a
+                  href={allScoresBundleUrl(assetBase)}
+                  download
+                  className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-white/18 bg-white/[0.04] px-4 text-xs font-medium text-white/85 transition-colors hover:border-amber-200/45 hover:text-amber-100"
+                >
+                  <span aria-hidden="true">↓</span>
+                  {zh ? `全部打包下载 (${published.length} 首)` : `Download all (${published.length})`}
+                </a>
               </div>
-              <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div className={`mt-5 grid grid-cols-1 gap-3 ${downloads.length === 1 ? 'sm:max-w-xs' : 'sm:grid-cols-3'}`}>
                 {downloads.map((d, index) => (
                   <a
                     key={d.kind}

@@ -1,5 +1,7 @@
 export type MusicCategory = 'christmas' | 'classical' | 'film' | 'pop';
 
+export type MusicFormat = 'PDF' | 'MusicXML' | 'MIDI';
+
 export type MusicScore = {
   slug: string;
   episode: string;
@@ -16,9 +18,18 @@ export type MusicScore = {
   status: 'published';
   pages: number;
   videoUrl?: string;
+  /** 可用下载格式；缺省为 PDF / MusicXML / MIDI 全套（EP46–EP65 目前仅提供 PDF） */
+  formats?: readonly MusicFormat[];
   /** 搜索别名（中文俗称、电影/游戏名、作曲家中文名等），供音乐专区与全站搜索共用 */
   aliases?: string[];
 };
+
+export const ALL_SCORES_BUNDLE_FILENAME = 'yuan-piano-scores-ep01-65.zip';
+
+export function allScoresBundleUrl(assetBase = '/music-scores'): string {
+  const base = assetBase.trim().replace(/\/+$/, '') || '/music-scores';
+  return `${base}/${ALL_SCORES_BUNDLE_FILENAME}`;
+}
 
 export const musicCategories: ReadonlyArray<{
   id: MusicCategory;
@@ -32,7 +43,7 @@ export const musicCategories: ReadonlyArray<{
 
 /**
  * 音乐专区曲谱的唯一数据源。
- * 全部 45 期曲目（ep01–ep45）均开放完整谱面、PDF、MusicXML 与 MIDI 下载。
+ * 全部 65 期曲目（ep01–ep65）均开放完整谱面在线演奏预览与下载。
  */
 export const musicScores: MusicScore[] = [
   // —— 古典名曲 ——
@@ -361,6 +372,148 @@ export const musicScores: MusicScore[] = [
     difficulty: { zh: '中级', en: 'Intermediate' }, status: 'published', pages: 2,
     aliases: ['门德尔松', 'Mendelssohn', '听啊天使在歌唱'],
   },
+
+  // —— EP46–EP65（经典影视 / 动画 / 游戏 / 浪漫钢琴） ——
+  {
+    slug: 'ep46-my-heart-will-go-on', episode: 'ep46', title: 'My Heart Will Go On', titleZh: '我心永恒（泰坦尼克号）',
+    composer: 'James Horner / Will Jennings (1997)', category: 'film', bars: 0, notes: 0, durationSec: 0,
+    keySignature: { zh: '—', en: '—' }, timeSignature: '—',
+    difficulty: { zh: '中级', en: 'Intermediate' }, status: 'published', pages: 2, formats: ['PDF'],
+    aliases: ['泰坦尼克号', 'Titanic', '席琳迪翁', 'Celine Dion'],
+  },
+  {
+    slug: 'ep47-schindlers-list', episode: 'ep47', title: "Theme from Schindler's List", titleZh: '辛德勒的名单主题曲',
+    composer: 'John Williams (1993)', category: 'film', bars: 0, notes: 0, durationSec: 0,
+    keySignature: { zh: '—', en: '—' }, timeSignature: '—',
+    difficulty: { zh: '中级', en: 'Intermediate' }, status: 'published', pages: 2, formats: ['PDF'],
+    aliases: ['辛德勒的名单', '约翰威廉姆斯', 'Schindler'],
+  },
+  {
+    slug: 'ep48-gabriels-oboe', episode: 'ep48', title: "Gabriel's Oboe", titleZh: '教会（加布里埃尔的双簧管）',
+    composer: 'Ennio Morricone (1986)', category: 'film', bars: 0, notes: 0, durationSec: 0,
+    keySignature: { zh: '—', en: '—' }, timeSignature: '—',
+    difficulty: { zh: '中级', en: 'Intermediate' }, status: 'published', pages: 2, formats: ['PDF'],
+    aliases: ['教会', 'The Mission', '莫里康内', 'Ennio Morricone'],
+  },
+  {
+    slug: 'ep49-forrest-gump-feather-theme', episode: 'ep49', title: 'Forrest Gump Feather Theme', titleZh: '阿甘正传（羽毛主题）',
+    composer: 'Alan Silvestri (1994)', category: 'film', bars: 0, notes: 0, durationSec: 0,
+    keySignature: { zh: '—', en: '—' }, timeSignature: '—',
+    difficulty: { zh: '初级至中级', en: 'Easy–Intermediate' }, status: 'published', pages: 2, formats: ['PDF'],
+    aliases: ['阿甘正传', 'Forrest Gump', 'Feather Theme', '羽毛'],
+  },
+  {
+    slug: 'ep50-concerning-hobbits', episode: 'ep50', title: 'Concerning Hobbits', titleZh: '指环王（关于霍比特人）',
+    composer: 'Howard Shore (2001)', category: 'film', bars: 0, notes: 0, durationSec: 0,
+    keySignature: { zh: '—', en: '—' }, timeSignature: '—',
+    difficulty: { zh: '初级至中级', en: 'Easy–Intermediate' }, status: 'published', pages: 2, formats: ['PDF'],
+    aliases: ['指环王', '魔戒', 'Lord of the Rings', '霍比特人', '夏尔'],
+  },
+  {
+    slug: 'ep51-game-of-thrones', episode: 'ep51', title: 'Game of Thrones Main Theme', titleZh: '权力的游戏主题曲',
+    composer: 'Ramin Djawadi', category: 'film', bars: 0, notes: 0, durationSec: 0,
+    keySignature: { zh: '—', en: '—' }, timeSignature: '—',
+    difficulty: { zh: '中级', en: 'Intermediate' }, status: 'published', pages: 2, formats: ['PDF'],
+    aliases: ['权力的游戏', '权游', 'Game of Thrones', '冰与火之歌'],
+  },
+  {
+    slug: 'ep52-jurassic-park', episode: 'ep52', title: 'Jurassic Park Theme', titleZh: '侏罗纪公园主题曲',
+    composer: 'John Williams (1993)', category: 'film', bars: 0, notes: 0, durationSec: 0,
+    keySignature: { zh: '—', en: '—' }, timeSignature: '—',
+    difficulty: { zh: '中级', en: 'Intermediate' }, status: 'published', pages: 2, formats: ['PDF'],
+    aliases: ['侏罗纪公园', 'Jurassic Park', '约翰威廉姆斯'],
+  },
+  {
+    slug: 'ep53-across-the-stars', episode: 'ep53', title: 'Across the Stars', titleZh: '星球大战（穿越星际）',
+    composer: 'John Williams (2002)', category: 'film', bars: 0, notes: 0, durationSec: 0,
+    keySignature: { zh: '—', en: '—' }, timeSignature: '—',
+    difficulty: { zh: '中级', en: 'Intermediate' }, status: 'published', pages: 2, formats: ['PDF'],
+    aliases: ['星球大战', '星战', 'Star Wars', '约翰威廉姆斯'],
+  },
+  {
+    slug: 'ep54-godfather-waltz', episode: 'ep54', title: 'Godfather Waltz', titleZh: '教父华尔兹',
+    composer: 'Nino Rota (1972)', category: 'film', bars: 0, notes: 0, durationSec: 0,
+    keySignature: { zh: '—', en: '—' }, timeSignature: '—',
+    difficulty: { zh: '初级至中级', en: 'Easy–Intermediate' }, status: 'published', pages: 2, formats: ['PDF'],
+    aliases: ['教父', 'The Godfather', '尼诺罗塔'],
+  },
+  {
+    slug: 'ep55-cinema-paradiso', episode: 'ep55', title: 'Cinema Paradiso Love Theme', titleZh: '天堂电影院（爱之主题）',
+    composer: 'Ennio Morricone (1988)', category: 'film', bars: 0, notes: 0, durationSec: 0,
+    keySignature: { zh: '—', en: '—' }, timeSignature: '—',
+    difficulty: { zh: '中级', en: 'Intermediate' }, status: 'published', pages: 2, formats: ['PDF'],
+    aliases: ['天堂电影院', 'Cinema Paradiso', '莫里康内'],
+  },
+  {
+    slug: 'ep56-always-with-me', episode: 'ep56', title: 'Always With Me', titleZh: '千与千寻（永远同在）',
+    composer: 'Yumi Kimura (2001)', category: 'film', bars: 0, notes: 0, durationSec: 0,
+    keySignature: { zh: '—', en: '—' }, timeSignature: '—',
+    difficulty: { zh: '初级至中级', en: 'Easy–Intermediate' }, status: 'published', pages: 2, formats: ['PDF'],
+    aliases: ['千与千寻', '永远同在', '宫崎骏', '吉卜力', 'Itsumo Nando Demo'],
+  },
+  {
+    slug: 'ep57-path-of-the-wind', episode: 'ep57', title: 'Path of the Wind', titleZh: '龙猫（风之甬道）',
+    composer: 'Joe Hisaishi (1988)', category: 'film', bars: 0, notes: 0, durationSec: 0,
+    keySignature: { zh: '—', en: '—' }, timeSignature: '—',
+    difficulty: { zh: '中级', en: 'Intermediate' }, status: 'published', pages: 2, formats: ['PDF'],
+    aliases: ['龙猫', '风之甬道', '久石让', '宫崎骏', '吉卜力', 'Totoro'],
+  },
+  {
+    slug: 'ep58-ashitaka-and-san', episode: 'ep58', title: 'Ashitaka and San', titleZh: '幽灵公主（阿席达卡与珊）',
+    composer: 'Joe Hisaishi (1997)', category: 'film', bars: 0, notes: 0, durationSec: 0,
+    keySignature: { zh: '—', en: '—' }, timeSignature: '—',
+    difficulty: { zh: '中级', en: 'Intermediate' }, status: 'published', pages: 2, formats: ['PDF'],
+    aliases: ['幽灵公主', '久石让', '宫崎骏', '吉卜力', 'Princess Mononoke'],
+  },
+  {
+    slug: 'ep59-sparkle', episode: 'ep59', title: 'Sparkle', titleZh: '你的名字（Sparkle）',
+    composer: 'Yojiro Noda (2016)', category: 'film', bars: 0, notes: 0, durationSec: 0,
+    keySignature: { zh: '—', en: '—' }, timeSignature: '—',
+    difficulty: { zh: '中级', en: 'Intermediate' }, status: 'published', pages: 2, formats: ['PDF'],
+    aliases: ['你的名字', '新海诚', 'RADWIMPS', '火花', 'Your Name'],
+  },
+  {
+    slug: 'ep60-suzume', episode: 'ep60', title: 'Suzume', titleZh: '铃芽之旅（Suzume）',
+    composer: 'Yojiro Noda (2022)', category: 'film', bars: 0, notes: 0, durationSec: 0,
+    keySignature: { zh: '—', en: '—' }, timeSignature: '—',
+    difficulty: { zh: '中级', en: 'Intermediate' }, status: 'published', pages: 2, formats: ['PDF'],
+    aliases: ['铃芽之旅', '铃芽户缔', '新海诚', 'RADWIMPS'],
+  },
+  {
+    slug: 'ep61-sadness-and-sorrow', episode: 'ep61', title: 'Sadness and Sorrow', titleZh: '火影忍者（哀与愁）',
+    composer: 'Toshio Masuda', category: 'film', bars: 0, notes: 0, durationSec: 0,
+    keySignature: { zh: '—', en: '—' }, timeSignature: '—',
+    difficulty: { zh: '初级至中级', en: 'Easy–Intermediate' }, status: 'published', pages: 2, formats: ['PDF'],
+    aliases: ['火影忍者', '火影', 'Naruto', '哀与愁', '増田俊郎'],
+  },
+  {
+    slug: 'ep62-vogel-im-kafig', episode: 'ep62', title: 'Vogel im Käfig', titleZh: '进击的巨人（笼中鸟）',
+    composer: 'Hiroyuki Sawano', category: 'film', bars: 0, notes: 0, durationSec: 0,
+    keySignature: { zh: '—', en: '—' }, timeSignature: '—',
+    difficulty: { zh: '中高级', en: 'Intermediate–Advanced' }, status: 'published', pages: 2, formats: ['PDF'],
+    aliases: ['进击的巨人', '泽野弘之', 'Attack on Titan', '笼中鸟'],
+  },
+  {
+    slug: 'ep63-kamado-tanjiro-no-uta', episode: 'ep63', title: 'Kamado Tanjiro no Uta', titleZh: '鬼灭之刃（灶门炭治郎之歌）',
+    composer: 'Go Shiina', category: 'film', bars: 0, notes: 0, durationSec: 0,
+    keySignature: { zh: '—', en: '—' }, timeSignature: '—',
+    difficulty: { zh: '中级', en: 'Intermediate' }, status: 'published', pages: 2, formats: ['PDF'],
+    aliases: ['鬼灭之刃', '炭治郎之歌', '椎名豪', 'Demon Slayer'],
+  },
+  {
+    slug: 'ep64-zeldas-lullaby', episode: 'ep64', title: "Zelda's Lullaby", titleZh: '塞尔达传说（塞尔达摇篮曲）',
+    composer: 'Koji Kondo', category: 'film', bars: 0, notes: 0, durationSec: 0,
+    keySignature: { zh: '—', en: '—' }, timeSignature: '—',
+    difficulty: { zh: '初级至中级', en: 'Easy–Intermediate' }, status: 'published', pages: 2, formats: ['PDF'],
+    aliases: ['塞尔达', '塞尔达传说', 'Zelda', '近藤浩治', '任天堂'],
+  },
+  {
+    slug: 'ep65-ballade-pour-adeline', episode: 'ep65', title: 'Ballade pour Adeline', titleZh: '水边的阿狄丽娜',
+    composer: 'Paul de Senneville / Olivier Toussaint', category: 'pop', bars: 0, notes: 0, durationSec: 0,
+    keySignature: { zh: '—', en: '—' }, timeSignature: '—',
+    difficulty: { zh: '中级', en: 'Intermediate' }, status: 'published', pages: 2, formats: ['PDF'],
+    aliases: ['理查德克莱德曼', '克莱德曼', 'Richard Clayderman', '阿狄丽娜', '致爱德琳'],
+  },
 ];
 
 export function findMusicScore(slug: string): MusicScore | undefined {
@@ -373,23 +526,25 @@ export function getPublishedMusicScores(): MusicScore[] {
 
 export function scoreDownloads(score: MusicScore, assetBase = '/music-scores') {
   const base = assetBase.trim().replace(/\/+$/, '') || '/music-scores';
-  return [
+  const available = new Set<MusicFormat>(score.formats ?? ['PDF', 'MusicXML', 'MIDI']);
+  const all = [
     {
-      kind: 'PDF',
+      kind: 'PDF' as const,
       href: `${base}/${score.slug}-score.pdf`,
       hint: { zh: '适合打印与平板阅读', en: 'Best for printing & tablets' },
     },
     {
-      kind: 'MusicXML',
+      kind: 'MusicXML' as const,
       href: `${base}/${score.slug}.musicxml`,
       hint: { zh: 'MuseScore / Dorico 可编辑', en: 'Editable in MuseScore / Dorico' },
     },
     {
-      kind: 'MIDI',
+      kind: 'MIDI' as const,
       href: `${base}/${score.slug}.mid`,
       hint: { zh: 'Synthesia / DAW 跟练', en: 'Practice in Synthesia / DAW' },
     },
   ];
+  return all.filter((item) => available.has(item.kind));
 }
 
 export function formatScoreDuration(durationSec: number): string | null {
