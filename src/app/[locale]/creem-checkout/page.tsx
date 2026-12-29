@@ -26,9 +26,10 @@ export default async function CheckoutReview({ searchParams }: {
     <form action="/api/payment/creem" method="post" className="mt-6 space-y-5">
       <input type="hidden" name="product" value={product.productId} />
       <input type="hidden" name="amount" value={amount} />
-      <label className="block text-sm font-medium">Email you’ll use at Creem
+      <label className="block text-sm font-medium">Email for your activation code
         <input name="email" type="email" autoComplete="email" required maxLength={254}
           className="mt-2 block min-h-12 w-full rounded-xl border border-white/20 bg-black/25 px-4 text-base" />
+        <span className="mt-2 block text-xs font-normal leading-5 text-white/70">We’ll prefill this email at Creem so you don’t have to type it twice. Later, sign up and verify the same email on Meteor Store anytime to view your code or unbind devices.</span>
       </label>
       <div className="space-y-3 rounded-2xl border border-white/15 p-5 text-sm leading-6 text-white/80">
         <h2 className="font-semibold text-white">If you buy by mistake</h2>

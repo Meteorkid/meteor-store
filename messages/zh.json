@@ -1916,6 +1916,7 @@
     "wechatInDevelopment": "微信支付开发中，暂未开放，请先使用支付宝",
     "wechatComingSoon": "开发中",
     "accountEmailHint": "激活码发送到当前已验证账号的邮箱，也可在账户页查看。",
+    "guestLifetimeHint": "永久买断免登录，激活码将发送到此邮箱。日后用同一邮箱注册并验证 Meteor Store 账号，即可随时查看激活码并解绑换机。",
     "verifiedAccountRequired": "请先登录并验证邮箱，再购买软件激活码。"
   },
   "Comment": {

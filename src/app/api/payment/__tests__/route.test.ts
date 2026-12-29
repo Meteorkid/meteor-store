@@ -133,6 +133,41 @@ describe('创建支付订单', () => {
     expect(inserted[0]).toMatchObject({ userId: 'user', email: 'buyer@example.com' });
   });
 
+  it.each([
+    ['xisland', 'lifetime'],
+    ['xnook', 'lifetime'],
+    ['mac-desktop-bundle', 'lifetime'],
+    ['meteor-pass', 'lifetime'],
+  ])('启用软件授权后永久买断 %s %s 允许游客凭邮箱直买', async (productName, planId) => {
+    vi.stubEnv('SOFTWARE_LICENSE_ENABLED', 'true');
+    getSession.mockResolvedValue(null);
+    const { POST } = await import('../route');
+    const response = await POST(new Request('https://www.imagentx.top/api/payment', { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ productName, planId, planName: '买断', paymentMethod: 'alipay', email: 'Guest@Example.com' }) }) as unknown as NextRequest);
+    expect(response.status).toBe(200);
+    expect(inserted[0]).toMatchObject({ productId: productName, planId: 'lifetime', billingPeriod: 'lifetime', email: 'guest@example.com', userId: null });
+  });
+
+  it('已登录账号用其他邮箱买买断时不绑定自身 userId', async () => {
+    vi.stubEnv('SOFTWARE_LICENSE_ENABLED', 'true');
+    getSession.mockResolvedValue({ userId: 'alice', email: 'alice@example.com', emailVerified: true });
+    const { POST } = await import('../route');
+    const response = await POST(new Request('https://www.imagentx.top/api/payment', { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ productName: 'xisland', planId: 'lifetime', planName: '买断', paymentMethod: 'alipay', email: 'bob@example.com' }) }) as unknown as NextRequest);
+    expect(response.status).toBe(200);
+    expect(inserted[0]).toMatchObject({ email: 'bob@example.com', userId: null });
+  });
+
+  it('启用软件授权后非买断年付仍要求登录并验证邮箱', async () => {
+    vi.stubEnv('SOFTWARE_LICENSE_ENABLED', 'true');
+    getSession.mockResolvedValue({ userId: 'user', email: 'buyer@example.com', emailVerified: false });
+    const { POST } = await import('../route');
+    const response = await POST(new Request('https://www.imagentx.top/api/payment', { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ productName: 'mac-desktop-bundle', planId: 'annual', planName: '年付', paymentMethod: 'alipay', email: 'buyer@example.com' }) }) as unknown as NextRequest);
+    expect(response.status).toBe(401);
+    expect(inserted).toHaveLength(0);
+  });
+
   it('其它产品维持原规则，不被软件邮箱校验提前拦截', async () => {
     vi.stubEnv('SOFTWARE_LICENSE_ENABLED', 'true');
     const { POST } = await import('../route');

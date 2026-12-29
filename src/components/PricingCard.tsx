@@ -120,12 +120,14 @@ export default function PricingCard({
 
     if (passStatusState !== 'ready') return;
 
-    if ((productId === PASS_PRODUCT_ID || productId === 'mac-desktop-bundle' || SOFTWARE_PRODUCT_IDS.some(id => id === productId))) {
+    const isSoftwareProduct = productId === PASS_PRODUCT_ID || productId === 'mac-desktop-bundle' || SOFTWARE_PRODUCT_IDS.some(id => id === productId);
+    const isLifetimePlan = planId === 'lifetime' && !isAnnual;
+    if (isSoftwareProduct && !isLifetimePlan) {
       if (!user?.id) {
         const currency = locale === 'en' ? '?currency=CNY' : '';
-      const next = productId === PASS_PRODUCT_ID || productId === 'mac-desktop-bundle'
-        ? `/pricing${currency}` : `/products/${productId}${currency}#pricing`;
-      router.push(buildLoginHref(next));
+        const next = productId === PASS_PRODUCT_ID || productId === 'mac-desktop-bundle'
+          ? `/pricing${currency}` : `/products/${productId}${currency}#pricing`;
+        router.push(buildLoginHref(next));
         return;
       }
       if (!user.emailVerified) {
