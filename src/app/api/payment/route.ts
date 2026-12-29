@@ -77,18 +77,9 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const { productName, planId, planName, email, isMobile, isAnnual, paymentMethod } = parsed.data;
+    const { productName, planId, planName, isMobile, isAnnual, paymentMethod } = parsed.data;
+    const email = parsed.data.email.trim().toLowerCase();
     const session = await getSession();
-    // 新客户端按邮箱合并续费和设备额度，邮箱必须由下单者证明拥有。
-    // 否则游客填他人邮箱购买短期码后，可能继承该邮箱的历史永久授权。
-    if (isSoftwareLicensingEnabled() && [...SOFTWARE_PRODUCT_IDS, PASS_PRODUCT_ID, MAC_DESKTOP_BUNDLE_ID].includes(productName)) {
-      if (!session?.emailVerified) {
-        return NextResponse.json({ error: '请先登录并验证邮箱后购买激活码' }, { status: 401 });
-      }
-      if (email.toLowerCase() !== session.email.trim().toLowerCase()) {
-        return NextResponse.json({ error: '购买邮箱必须与当前已验证账号一致' }, { status: 403 });
-      }
-    }
 
     // 售卖对象有两种：单个产品，或全站会员 Meteor Pass。
     // Pass 的三档本身就是计费周期（月付/年付/买断），价格是直接定的，
@@ -164,6 +155,19 @@ export async function POST(request: NextRequest) {
       subjectName = product.name.zh;
     }
 
+    // 非买断方案（月付/年付）涉及按邮箱合并续费与设备额度，须由已验证账号本人购买；
+    // 永久买断与海外 Creem 保持一致，允许游客凭邮箱直买（发码至该邮箱，日后同邮箱验证认领）。
+    const isSoftwareOrder = isSoftwareLicensingEnabled()
+      && [...SOFTWARE_PRODUCT_IDS, PASS_PRODUCT_ID, MAC_DESKTOP_BUNDLE_ID].includes(productName);
+    if (isSoftwareOrder && billingPeriod !== 'lifetime') {
+      if (!session?.emailVerified) {
+        return NextResponse.json({ error: '请先登录并验证邮箱后购买月付或年付方案' }, { status: 401 });
+      }
+      if (email !== session.email.trim().toLowerCase()) {
+        return NextResponse.json({ error: '购买邮箱必须与当前已验证账号一致' }, { status: 403 });
+      }
+    }
+
     if (priceCNY > 0) {
       const prices = await storefrontPrices();
       if (!prices) return NextResponse.json({ error: '暂时无法核对价格，请稍后再试' }, { status: 503 });
@@ -200,8 +204,11 @@ export async function POST(request: NextRequest) {
     const now = new Date().toISOString();
     const accessToken = crypto.randomUUID();
 
-    // 记录下单用户（登录则回填 userId，游客保持为空）。用于「我的产品」与付费门控。
-    // 注意：若下单邮箱与登录邮箱不一致，仍以登录用户为准，避免他人在别人的订单上受益。
+    // 仅当登录账号已验证且购买邮箱一致时绑定 userId；游客或异邮箱买断留空，
+    // 避免已登录用户填他人邮箱下单时把对方订单误绑到自己账号。
+    const boundUserId = session?.emailVerified && email === session.email.trim().toLowerCase()
+      ? session.userId
+      : null;
 
     // 先写数据库（pending 状态），再调支付渠道，避免用户付款后无订单记录
     await db.insert(orders).values({
@@ -210,7 +217,7 @@ export async function POST(request: NextRequest) {
       planName: resolvedPlanName,
       planId: resolvedPlanId,
       email,
-      userId: session?.userId ?? null,
+      userId: boundUserId,
       amountCny: priceCNY,
       paymentMethod,
       status: 'pending',

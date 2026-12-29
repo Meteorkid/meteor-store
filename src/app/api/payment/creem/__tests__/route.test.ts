@@ -47,6 +47,56 @@ it.each(CREEM_PRODUCTS)('先确认告知再跳转到已核对的 $productId 付�
   }, Date.now())).toMatchObject({ version: DISCLOSURE_VERSION });
   expect(result.headers.get('cache-control')).toContain('no-store');
 });
+
+it('配置 CREEM_API_KEY 时创建预填邮箱的动态 Checkout 会话并传递折扣与告知凭证', async () => {
+  vi.stubEnv('CREEM_API_KEY', 'creem_test_key');
+  const product = CREEM_PRODUCTS[1];
+  const prices = book();
+  prices.usd[product.productId].url = `https://www.creem.io/payment/${product.creemProductId}?discount_code=MSSALE123`;
+  mock.fetch.mockResolvedValueOnce(prices);
+  const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(new Response(
+    JSON.stringify({ checkout_url: 'https://www.creem.io/checkout/chk_prefill_123' }),
+    { status: 200, headers: { 'content-type': 'application/json' } },
+  ));
+  try {
+    const res = await proceed(product);
+    expect(res.status).toBe(303);
+    expect(res.headers.get('location')).toBe('https://www.creem.io/checkout/chk_prefill_123');
+    const [url, init] = fetchSpy.mock.calls[0];
+    expect(url).toBe('https://api.creem.io/v1/checkouts');
+    const payload = JSON.parse(String(init?.body));
+    expect(payload).toMatchObject({
+      product_id: product.creemProductId,
+      customer: { email: 'buyer@example.invalid' },
+      discount_code: 'MSSALE123',
+    });
+    expect(verifyDisclosure(payload.metadata.meteor_refund, {
+      product: product.creemProductId, email: 'buyer@example.invalid', amount: product.amountMinor,
+    }, Date.now())).toMatchObject({ version: DISCLOSURE_VERSION });
+  } finally {
+    fetchSpy.mockRestore();
+  }
+});
+
+it('Checkout API 返回异常域名或失败时安全回退到静态付款链接', async () => {
+  vi.stubEnv('CREEM_API_KEY', 'creem_test_key');
+  const product = CREEM_PRODUCTS[0];
+  const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(new Response(
+    JSON.stringify({ checkout_url: 'https://evil.invalid/checkout/123' }),
+    { status: 200, headers: { 'content-type': 'application/json' } },
+  ));
+  try {
+    const res = await proceed(product);
+    expect(res.status).toBe(303);
+    const link = new URL(res.headers.get('location')!);
+    expect(link.origin + link.pathname).toBe(`https://www.creem.io/payment/${product.creemProductId}`);
+    expect(verifyDisclosure(link.searchParams.get('metadata[meteor_refund]'), {
+      product: product.creemProductId, email: 'buyer@example.invalid', amount: product.amountMinor,
+    }, Date.now())).toMatchObject({ version: DISCLOSURE_VERSION });
+  } finally {
+    fetchSpy.mockRestore();
+  }
+});
 it('拦截未勾选、无效邮箱、旧价格、跨站请求及关闭的购买入口', async () => {
   const product = CREEM_PRODUCTS[0];
   expect((await proceed(product, { policy: '' })).status).toBe(400);

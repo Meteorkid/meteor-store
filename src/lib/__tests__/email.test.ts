@@ -137,7 +137,7 @@ describe('sendOrderConfirmation', () => {
     });
     const [mail, options] = mockSend.mock.calls[0];
     expect(options).toEqual({ idempotencyKey: 'creem-order/usd-order' });
-    for (const text of ['$11.99 USD', 'XNook activation code', 'app-code', '3 devices', '180 days']) expect(mail.html).toContain(text);
+    for (const text of ['$11.99 USD', 'XNook activation code', 'app-code', '3 devices', '180 days', 'unbind a device', 'https://imagentx.top/en/account#software-licenses']) expect(mail.html).toContain(text);
     expect(mail.html).not.toMatch(/¥|[\u4e00-\u9fff]|not-an-app-code/);
   });
 
@@ -148,7 +148,7 @@ describe('sendOrderConfirmation', () => {
       { id: 'i', sourceLicenseId: 'source', productId: 'xisland', productName: 'XIsland<script>', code: 'MS-ISLAND', kind: 'annual', expiresAt: '2027-10-26T10:00:00Z', status: 'active', createdAt: '2026-10-26T10:00:00Z' },
     ] });
     const html = mockSend.mock.calls[0][0].html;
-    for (const text of ['XNook', 'XIsland&lt;script&gt;', 'MS-NOOK', 'MS-ISLAND', '一年激活码', '2027', '3 台设备']) expect(html).toContain(text);
+    for (const text of ['XNook', 'XIsland&lt;script&gt;', 'MS-NOOK', 'MS-ISLAND', '一年激活码', '2027', '3 台设备', '解绑换机', 'https://imagentx.top/zh/account#software-licenses']) expect(html).toContain(text);
     expect(html).not.toContain('MC-OLD');
     expect(html).not.toContain('<script>');
   });

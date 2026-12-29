@@ -41,12 +41,16 @@ export default function PaymentModal({
   const t = useTranslations('PaymentModal');
   const locale = useLocale();
   const { user } = useAuth();
-  const requiresAccount = (productId === PASS_PRODUCT_ID || productId === 'mac-desktop-bundle' || SOFTWARE_PRODUCT_IDS.some(id => id === productId));
-  const ownerId = requiresAccount ? user?.id ?? null : null;
+  const isSoftwareProduct = (productId === PASS_PRODUCT_ID || productId === 'mac-desktop-bundle' || SOFTWARE_PRODUCT_IDS.some(id => id === productId));
+  const isLifetimePlan = planId === 'lifetime' && !isAnnual;
+  const requiresAccount = isSoftwareProduct && !isLifetimePlan;
   const verifiedAccount = !!user?.id && user.emailVerified === true;
-  const purchaseIdentity = requiresAccount ? JSON.stringify([ownerId, user?.email.trim().toLowerCase() ?? null, verifiedAccount]) : '';
+  // 已验证账号默认锁定本人邮箱；游客或未验证账号买永久买断可直填邮箱，买月/年付仍须登录验证。
+  const lockToVerifiedAccount = isSoftwareProduct && (requiresAccount || verifiedAccount);
+  const ownerId = lockToVerifiedAccount ? user?.id ?? null : null;
+  const purchaseIdentity = isSoftwareProduct ? JSON.stringify([ownerId, lockToVerifiedAccount ? user?.email.trim().toLowerCase() ?? null : null, verifiedAccount]) : '';
   const [email, setEmail] = useState('');
-  const purchaseEmail = requiresAccount ? (verifiedAccount ? user!.email.trim() : '') : email.trim();
+  const purchaseEmail = lockToVerifiedAccount ? (verifiedAccount ? user!.email.trim() : '') : email.trim();
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('alipay');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -359,13 +363,19 @@ export default function PaymentModal({
               ref={emailInputRef}
               type="email"
               id="email"
-              readOnly={requiresAccount}
+              readOnly={lockToVerifiedAccount}
               value={purchaseEmail}
               onChange={(e) => { setEmail(e.target.value); setError(''); }}
               placeholder="your@email.com"
               className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-purple-500"
             />
-            {requiresAccount && <p className="mt-2 text-sm text-white/70">{t(verifiedAccount ? 'accountEmailHint' : 'verifiedAccountRequired')}</p>}
+            {isSoftwareProduct && (
+              <p className="mt-2 text-sm text-white/70">
+                {lockToVerifiedAccount
+                  ? t(verifiedAccount ? 'accountEmailHint' : 'verifiedAccountRequired')
+                  : t('guestLifetimeHint')}
+              </p>
+            )}
             {error && (
               <p className="text-red-400 text-sm mt-2">{error}</p>
             )}

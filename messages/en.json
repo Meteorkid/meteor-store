@@ -1916,6 +1916,7 @@
     "wechatInDevelopment": "WeChat Pay is under development. Please use Alipay for now.",
     "wechatComingSoon": "Coming soon",
     "accountEmailHint": "Activation codes go to your verified account email and are also available in your account.",
+    "guestLifetimeHint": "No account needed for lifetime plans—your code will be emailed here. Later, register and verify the same email on Meteor Store to view codes or unbind devices.",
     "verifiedAccountRequired": "Sign in and verify your email before buying software activation codes."
   },
   "Comment": {

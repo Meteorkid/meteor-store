@@ -273,6 +273,7 @@ export async function sendOrderConfirmation(data: OrderEmailData) {
             <p style="font-family: monospace; overflow-wrap: anywhere;">${escapeHtml(item.code)}</p>
           </div>`).join('') ?? ''}
         <p>Open the license settings in each app and enter its code while online. You can activate up to 3 devices per app.</p>
+        <p>To view your activation codes later or unbind a device when switching computers, create or sign in to a Meteor Store account with this same email address and verify it: <a href="${escapeHtml(new URL('/en/account#software-licenses', getSiteUrl()).toString())}">${escapeHtml(new URL('/en/account#software-licenses', getSiteUrl()).toString())}</a></p>
         <p>Keep your codes private. For help, email ${CONTACT_EMAIL} within 180 days of purchase.</p>
       </div>
     ` : `
@@ -290,7 +291,7 @@ export async function sendOrderConfirmation(data: OrderEmailData) {
           <p><strong>${escapeHtml(license.productName)}</strong> · ${escapeHtml(softwareLicenseKindLabel(license.kind, 'zh'))}</p>
           <p style="font-family: monospace; overflow-wrap: anywhere;">${escapeHtml(license.code)}</p>
           <p>${license.expiresAt ? `有效期至：${escapeHtml(new Date(license.expiresAt).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' }))}（北京时间）` : '永久有效，无需续费'}</p>
-        </div>`).join('') + '<p>在对应软件的「授权」设置中输入激活码。每款软件最多同时激活 3 台设备，可在网站账户页解绑换机。首次激活需要联网，之后最多允许 7 天离线使用，且不超过授权到期时间。</p>' : data.licenseKey ? `
+        </div>`).join('') + `<p>在对应软件的「授权」设置中输入激活码。每款软件最多同时激活 3 台设备，用同一邮箱注册并验证 Meteor Store 账号即可随时找回激活码或解绑换机：<a href="${escapeHtml(new URL('/zh/account#software-licenses', getSiteUrl()).toString())}">${escapeHtml(new URL('/zh/account#software-licenses', getSiteUrl()).toString())}</a>。首次激活需要联网，之后最多允许 7 天离线使用，且不超过授权到期时间。</p>` : data.licenseKey ? `
         <div style="background: #1a1a2e; color: #e0e0e0; padding: 20px; border-radius: 8px; margin: 16px 0; text-align: center;">
           <p style="margin: 0 0 8px; font-size: 14px; color: #aaa;">您的激活码</p>
           <p style="margin: 0; font-size: 24px; font-family: monospace; letter-spacing: 2px; color: #10b981;">
