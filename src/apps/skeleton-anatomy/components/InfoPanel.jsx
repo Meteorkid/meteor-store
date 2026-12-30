@@ -1,6 +1,6 @@
 // @ts-nocheck
 /* eslint-disable */
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import useStore from '../store/useStore'
 import { bones, getBoneById, boneCategories } from '../data/boneData'
 import { getBoneMeta } from '../data/boneAnatomyMeta'
@@ -8,6 +8,14 @@ import { getVerifiedFmaId } from '../data/bp3dManifest'
 import { getPinsForBone } from '../data/osteologyPins'
 import { getNeurovascularLink } from '../data/neurovascularLinks'
 import { getAttachedBoneIdsForMuscle, getMuscleAttachments } from '../data/muscleAttachments'
+import {
+  formatBoneStudyMarkdown,
+  formatExtraStudyMarkdown,
+  formatMultiStudyMarkdown,
+  getBoneClinicalProfile,
+  getExtraClinicalProfile,
+  getMultiClinicalProfile,
+} from '../data/clinicalAtlasData'
 import { ANATOMY_SYSTEMS } from '../data/multiSystemCatalog'
 import { EAR_OSSICLE_IDS, ESTIMATED_BONE_IDS, getPairedBoneId } from '../utils/meshBoneMap'
 
@@ -33,6 +41,7 @@ export default function InfoPanel({ locale = 'zh' }) {
   const hideBone = useStore((s) => s.hideBone)
   const hideMultiPart = useStore((s) => s.hideMultiPart)
   const selectMultiPart = useStore((s) => s.selectMultiPart)
+  const focusMultiPart = useStore((s) => s.focusMultiPart)
   const focusBone = useStore((s) => s.focusBone)
   const jumpToMultiMuscle = useStore((s) => s.jumpToMultiMuscle)
   const jumpToSkeletonBone = useStore((s) => s.jumpToSkeletonBone)
@@ -42,6 +51,18 @@ export default function InfoPanel({ locale = 'zh' }) {
   const closeButtonRef = useRef(null)
   const noteInputRef = useRef(null)
   const lastNoteSeqRef = useRef(noteFocusSeq)
+  const [copiedMsg, setCopiedMsg] = useState('')
+
+  const copyMarkdown = async (mdText) => {
+    if (!mdText) return
+    try {
+      await navigator.clipboard.writeText(mdText)
+      setCopiedMsg(isZh ? '已复制 Markdown' : 'Copied MD')
+    } catch {
+      setCopiedMsg(isZh ? '复制失败' : 'Copy failed')
+    }
+    setTimeout(() => setCopiedMsg(''), 1800)
+  }
 
   useEffect(() => {
     if (noteFocusSeq === lastNoteSeqRef.current) return
@@ -108,10 +129,47 @@ export default function InfoPanel({ locale = 'zh' }) {
           <button
             type="button"
             className="info-action-btn"
+            onClick={() => focusMultiPart(selectedMultiPart)}
+            title={isZh ? '飞向并居中观察该解剖结构' : 'Focus camera on structure'}
+          >
+            {isZh ? '定位视角' : 'Focus'}
+          </button>
+          <button
+            type="button"
+            className={`info-action-btn ${viewMode === 'isolate' ? 'active' : ''}`}
+            onClick={() => setViewMode(viewMode === 'isolate' ? 'normal' : 'isolate')}
+            title={isZh ? '360° 单独隔离观察该结构' : 'Isolate selected structure'}
+          >
+            {isZh ? (viewMode === 'isolate' ? '退出隔离' : '隔离结构') : (viewMode === 'isolate' ? 'Unisolate' : 'Isolate')}
+          </button>
+          <button
+            type="button"
+            className={`info-action-btn ${viewMode === 'ghost' ? 'active' : ''}`}
+            onClick={() => setViewMode(viewMode === 'ghost' ? 'normal' : 'ghost')}
+            title={isZh ? '半透明虚化周围其他器官与骨骼' : 'Ghost surrounding structures'}
+          >
+            {isZh ? (viewMode === 'ghost' ? '关闭透视' : '透视周围') : (viewMode === 'ghost' ? 'Solid' : 'Ghost')}
+          </button>
+          <button
+            type="button"
+            className="info-action-btn"
             onClick={() => hideMultiPart(selectedMultiPart.key)}
             title={isZh ? '剥离隐藏当前结构（支持 Ctrl/Cmd+Z 撤销）' : 'Hide this structure (Ctrl/Cmd+Z to undo)'}
           >
             {isZh ? '隐藏剥离' : 'Hide layer'}
+          </button>
+          <button
+            type="button"
+            className="info-action-btn"
+            onClick={() => copyMarkdown(formatMultiStudyMarkdown({
+              part: selectedMultiPart,
+              nv,
+              mc: getMultiClinicalProfile(selectedMultiPart.key),
+              isZh,
+            }))}
+            title={isZh ? '复制 Markdown 学习摘要（可粘贴至 Obsidian/Notion）' : 'Copy Markdown summary'}
+          >
+            {copiedMsg || (isZh ? '复制摘要' : 'Copy MD')}
           </button>
         </div>
         {nv && (
@@ -130,6 +188,16 @@ export default function InfoPanel({ locale = 'zh' }) {
             </div>
           </>
         )}
+        {(() => {
+          const mc = getMultiClinicalProfile(selectedMultiPart.key)
+          if (!mc) return null
+          return (
+            <div className="info-section info-clinician-card">
+              <h4>{isZh ? `临床与影像要点 · ${mc.titleZh}` : `Clinical & Imaging · ${mc.titleEn}`}</h4>
+              <p>{isZh ? mc.bodyZh : mc.bodyEn}</p>
+            </div>
+          )
+        })()}
         {linkedParts.length > 0 && (
           <div className="info-section">
             <h4>{isZh ? `关联结构 (${linkedParts.length})` : `Linked Structures (${linkedParts.length})`}</h4>
@@ -178,6 +246,8 @@ export default function InfoPanel({ locale = 'zh' }) {
 
   if (selectedExtra) {
     const kindLabel = { disc: isZh ? '椎间盘' : 'Disc', cartilage: isZh ? '肋软骨' : 'Cartilage', sesamoid: isZh ? '籽骨' : 'Sesamoid' }[selectedExtra.kind] || 'Structure'
+    const ecp = getExtraClinicalProfile(selectedExtra)
+    const adjBones = ecp?.adjacentBoneIds?.map((id) => getBoneById(id)).filter(Boolean) || []
     const className = ['info-panel', infoPanelOpen ? 'open' : ''].filter(Boolean).join(' ')
     return (
       <div id="skeleton-info-panel" className={className} aria-label={isZh ? '骨骼详情' : 'Structure details'} role={infoPanelOpen ? 'dialog' : undefined} aria-modal={infoPanelOpen || undefined}>
@@ -189,10 +259,54 @@ export default function InfoPanel({ locale = 'zh' }) {
         <h2 className="info-bone-name-zh">{isZh ? selectedExtra.nameZh : selectedExtra.nameEn}</h2>
         <p className="info-bone-name-en">{isZh ? selectedExtra.nameEn : selectedExtra.nameZh}</p>
         {selectedExtra.fma && <p className="info-bone-name-latin">FMA · {selectedExtra.fma}</p>}
+        <div className="info-actions">
+          <button
+            type="button"
+            className="info-action-btn"
+            onClick={() => copyMarkdown(formatExtraStudyMarkdown({ extra: selectedExtra, ecp, isZh }))}
+            title={isZh ? '复制 Markdown 诊疗摘要' : 'Copy Markdown summary'}
+          >
+            {copiedMsg || (isZh ? '复制摘要' : 'Copy MD')}
+          </button>
+        </div>
         <div className="info-section">
           <h4>{isZh ? '位置与功能' : 'Location and function'}</h4>
           <p>{isZh ? selectedExtra.descriptionZh : selectedExtra.descriptionEn}</p>
         </div>
+        {ecp && (
+          <div className="info-section info-clinician-card">
+            <h4>{isZh ? `临床诊疗速查 · ${ecp.titleZh}` : `Clinical Reference · ${ecp.titleEn}`}</h4>
+            <div className="clinician-row">
+              <span className="clinician-tag fx">{isZh ? '解剖/机制' : 'Mechanism'}</span>
+              <p>{isZh ? ecp.mechanismZh : ecp.mechanismEn}</p>
+            </div>
+            <div className="clinician-row">
+              <span className="clinician-tag risk">{isZh ? '受累体征' : 'Deficit / Sign'}</span>
+              <p>{isZh ? ecp.deficitZh : ecp.deficitEn}</p>
+            </div>
+            <div className="clinician-row">
+              <span className="clinician-tag exam">{isZh ? '诊疗警示' : 'Clinical Pearl'}</span>
+              <p>{isZh ? ecp.redFlagZh : ecp.redFlagEn}</p>
+            </div>
+          </div>
+        )}
+        {adjBones.length > 0 && (
+          <div className="info-section">
+            <h4>{isZh ? `毗邻骨骼 (${adjBones.length})` : `Adjacent Bones (${adjBones.length})`}</h4>
+            <div className="info-chip-list">
+              {adjBones.map((nb) => (
+                <button
+                  key={nb.id}
+                  type="button"
+                  className="info-link-chip"
+                  onClick={() => focusBone(nb.id)}
+                >
+                  {isZh ? nb.nameZh : nb.nameEn}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
         <div className="info-section">
           <h4>{isZh ? '数据来源' : 'Source'}</h4>
           <p>BodyParts3D 3.0 © DBCLS (CC BY-SA 2.1 JP), via organui/skeleton-3d.</p>
@@ -293,6 +407,21 @@ export default function InfoPanel({ locale = 'zh' }) {
             {isZh ? `对侧：${pairedBone.nameZh.slice(0, 1)}` : `Opposite`}
           </button>
         )}
+        <button
+          type="button"
+          className="info-action-btn"
+          onClick={() => copyMarkdown(formatBoneStudyMarkdown({
+            bone,
+            meta,
+            fmaId,
+            cp: getBoneClinicalProfile(bone.id),
+            note: boneNotes[bone.id],
+            isZh,
+          }))}
+          title={isZh ? '复制 Markdown 诊疗摘要（含 TA2/FMA/骨折/笔记）' : 'Copy Markdown clinical summary'}
+        >
+          {copiedMsg || (isZh ? '复制摘要' : 'Copy MD')}
+        </button>
       </div>
 
       <div className="info-section">
@@ -398,6 +527,28 @@ export default function InfoPanel({ locale = 'zh' }) {
           <p>{isZh ? meta.clinicalNote : meta.clinicalNoteEn}</p>
         </div>
       )}
+
+      {(() => {
+        const cp = getBoneClinicalProfile(bone.id)
+        if (!cp) return null
+        return (
+          <div className="info-section info-clinician-card">
+            <h4>{isZh ? '临床诊疗速查（骨折 / 易损 / 查体）' : 'Clinical Reference (Fractures / Risks / Exam)'}</h4>
+            <div className="clinician-row">
+              <span className="clinician-tag fx">{isZh ? '经典骨折' : 'Fractures'}</span>
+              <p>{isZh ? cp.fracturesZh : cp.fracturesEn}</p>
+            </div>
+            <div className="clinician-row">
+              <span className="clinician-tag risk">{isZh ? '易损结构' : 'At Risk'}</span>
+              <p>{isZh ? cp.atRiskZh : cp.atRiskEn}</p>
+            </div>
+            <div className="clinician-row">
+              <span className="clinician-tag exam">{isZh ? '查体/影像' : 'Exam / Img'}</span>
+              <p>{isZh ? cp.examZh : cp.examEn}</p>
+            </div>
+          </div>
+        )
+      })()}
 
       {(isZh ? meta?.landmarks?.length > 0 : meta?.landmarksEn?.length > 0) && (
         <div className="info-section">
