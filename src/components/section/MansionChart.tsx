@@ -25,7 +25,7 @@ export default function MansionChart({ locale, lineCount, labCount, copy }: Mans
         <div className="glass-card relative overflow-hidden rounded-3xl p-5 md:p-7">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-20 -top-28 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgb(94_234_212/0.10),transparent_70%)]"
+            className="mansion-chart-glow pointer-events-none absolute -right-20 -top-28 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgb(94_234_212/0.10),transparent_70%)]"
           />
           <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
@@ -70,7 +70,7 @@ export default function MansionChart({ locale, lineCount, labCount, copy }: Mans
                     {active && (
                       <span
                         aria-hidden="true"
-                        className="mt-1 h-1.5 w-1.5 rounded-full"
+                        className="mansion-symbol-dot mt-1 h-1.5 w-1.5 rounded-full"
                         style={{ background: `rgb(${symbol.rgb})`, boxShadow: `0 0 10px rgb(${symbol.rgb} / 0.5)` }}
                       />
                     )}

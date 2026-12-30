@@ -46,6 +46,24 @@
 - **404 页**：`not-found.tsx` 加 `not-found-page` 类；修复 study 浅色全局映射把原生暗色镜面万花筒页洗成灰底黑字的问题——study 主题下固定 `#050505` 背景、去除继承的浅色径向渐变，正文恢复 `#FCFCFC`、链接恢复黑白胶囊，404 数字改为白→蓝金属渐变。
 - **重拍与验证**：`site/` 新增/更新 `pricing-*`、`products-*`、`blog-*`、`mobile-blog-light.png`、`mobile-login-dark.png`、`mobile-pricing-light.png`、`mobile-products-light.png`、`not-found-light.png`、`home-light-v12.png`、`home-dark-v12.png`、`en-pricing-light.png`、`en-blog-light.png`、`en-products-light.png`、`mobile-product-detail-light.png`；Vitest 11 个文件 108 项全部通过；本轮修改 TSX 文件 ESLint 0；3104 端口临时 dev server 已在验收后关闭。已提交、推送并部署上线。
 
+## v13 · Round 24：全站残色与暗色首帧根治 + 液态玻璃与自定义体验升级
+
+- **全站内页中性玻璃与对比度系统收口**（[globals.css](../../../src/app/globals.css)、[ProductShowcase.module.css](../../../src/components/ProductShowcase.module.css)、[cover.module.css](../../../src/components/product-covers/cover.module.css)、[MastersRoundDrawer.module.css](../../../src/components/masters/MastersRoundDrawer.module.css)）：
+  1. **`/music` 与 `/music/[slug]`**：加 `music-page-scope` / `music-ambient-glow` 钩子，清除琥珀/紫径向光晕与明黄按钮，主 CTA 与激活筛选胶囊统一为浅色黑底白字 / 深色白底黑字 + 激活计数徽标，链接/圆点统一 Apple Blue。
+  2. **`/story` 与 `/story/design`**：加 `story-page-scope` / `story-page-backdrop` / `story-ambient-orb` / `story-design-glow` 与 `MansionChart` 钩子；修复 `/zh/story` 浅色下黑底黑字不可读的严重回归，隐藏黑底渐变、紫橙光球与青色星图光晕，四象未启用卡片提对比度，羽毛与文字统一中性灰/墨色。
+  3. **漏网工具类与 `prose-invert` 浅色化**：补齐全仓扫描出的 `text-white/15..45`（含 `/25`、`/38`）、`bg-white/[0.01..0.16]`、`bg-black/15..45`、`border-white/*`、`divide-white/*` 及 `hover:text-white/*`；新增非 `hover:`/`group-hover:` 前缀的透明彩字/彩底/彩边收敛规则；补齐 `.prose-invert` 浅色 CSS 变量，修复 `/docs/[slug]`、`/blog/p/[id]`、`/privacy` 等 Markdown 文档；统一 `GlowButton` / `bg-white.text-black` / `bg-blue-600` / `bg-violet-600` 主 CTA 为黑白高对比胶囊；加深浅色 `Footer` 链接至 `#515154`。
+  4. **专项页面修复**：`/open-source` 绿色许可证徽标统一中性 + Apple Blue；`/masters` 英文副标与官网链接、`MastersRoundDrawer` 浅色抽屉全部提对比；`/products/xisland` 描述文字、公证提示、`下载 DMG` 主按钮（原深字叠蓝底）与 `使用说明 ↓`（`cover.module.css`）全面修复；`/competitions` `← 返回学习与机会` 链接、`/student` 琥珀提示盒、`/newsletter` `订阅` 按钮与 `/study/debate` 经典全场深色胶囊全部对齐中性玻璃；`/student` 标题处的系统 🎓 emoji 换成工作台自绘 `cap` 学位帽图标并用中性玻璃徽章包裹（浅色 Apple Blue / 深色 `#2997FF`）。
+- **首页工作台液态玻璃、微交互与首屏构图**（[StudyWorkbenchHome.module.css](../../../src/components/study-theme/StudyWorkbenchHome.module.css)）：
+  - 浅/深色卡片升级多层高光内边与垂直光泽渐变，消除暗色平板闷块；补齐完整 `html[data-study-prepaint='dark']` 首帧规则，根治深色用户刷新瞬间内卡闪白。
+  - 增加 160ms `cubic-bezier(0.23, 1, 0.32, 1)` 明确属性过渡与 `:active scale(0.972)` 瞬时按压反馈（兼容 `prefers-reduced-motion`），自定义抽屉增加 `@starting-style` 进场过渡。
+  - 桌面端 `.directory` 顶部留白加大，消除 1440×900 首屏底部 `FULL DIRECTORY` 半露裁切；平板/手机横向导航 `.railNav` 增加 iOS 风格渐隐边罩。
+- **自定义面板与偏好能力真实可用**（[desktop-prefs.ts](../../../src/components/study-theme/desktop-prefs.ts)、[DesktopCustomizeSheet.tsx](../../../src/components/study-theme/DesktopCustomizeSheet.tsx)）：
+  - **材质壁纸（`pearl` / `aurora` / `slate`）**：标签更新为「珍珠微光 / 冷雾银灰 / 钛灰石板」，严格中性色区分（含钛灰建筑点阵），切换即时可见。
+  - **强调色（`blue` / `purple` / `green` / `orange` / `pink`）**：默认严格保持 Apple Blue `#0071E3` / `#2997FF`，功能强调色改读 `var(--sys-blue)`，用户主动切换时全局联动（主 CTA 维持黑白高对比）。
+  - **紧凑密度（`compact`）**：修复旧 `min-height: 102px` 误伤 16 模块 Bento 紧凑行的问题，完整适配 Hero/Standard/Compact/Grid/List。
+  - **「核心应用」Tab**：滚动清单改为铺满抽屉可用高度（无底部大片留白），可同时展示更多可拖拽条目。
+- **验证与截图**：见 `round24/` 目录与 [site-audit.md](./site-audit.md) 的 Round 24 记录；Vitest 9 个文件 95 项全通过（含 `dark-theme` 8/8、`study-workbench-theme` 5/5），修改 TS/TSX ESLint 0 错误 0 警告；临时 3104 dev server 已关闭。
+
 ## v11 · Round 20：中央核心模块扩展为 16 个真实入口 + 3 种可自定义布局
 
 - **16 个真实入口清单**（全部来自站点既有路由，零虚构，保留 v10 银白/石墨液态金属 + 单一 Apple Blue 配色）：

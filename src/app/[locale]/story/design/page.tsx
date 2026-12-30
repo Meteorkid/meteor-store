@@ -45,14 +45,14 @@ export default async function StoryDesignPage({ params }: Props) {
   const dragon = FOUR_SYMBOLS.azureDragon;
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="story-design-scope min-h-screen bg-background text-foreground">
       <Header />
 
       <main className="relative overflow-hidden">
         <CelestialField seed="story-design-atlas" rgb={dragon.rgb} count={96} className="products-atlas-field" />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-0 h-[520px] w-[860px] -translate-x-1/2 -translate-y-1/3 rounded-full blur-3xl"
+          className="story-design-glow pointer-events-none absolute left-1/2 top-0 h-[520px] w-[860px] -translate-x-1/2 -translate-y-1/3 rounded-full blur-3xl"
           style={{ background: `radial-gradient(circle, rgb(${dragon.rgb} / 0.10) 0%, transparent 70%)` }}
         />
         <ProductStarStory rgb={dragon.rgb} />

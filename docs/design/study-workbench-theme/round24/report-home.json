@@ -1,0 +1,74 @@
+[
+  {
+    "group": "home",
+    "name": "home-light-1440",
+    "overflow": 0,
+    "theme": "study",
+    "scheme": "light",
+    "bodyBg": "rgb(245, 245, 247)",
+    "bodyFg": "rgb(29, 29, 31)",
+    "badClr": 0,
+    "badSamples": [],
+    "meteors": 0
+  },
+  {
+    "group": "home",
+    "name": "home-dark-1440",
+    "overflow": 0,
+    "theme": "study",
+    "scheme": "dark",
+    "bodyBg": "rgb(5, 5, 5)",
+    "bodyFg": "rgb(252, 252, 252)",
+    "badClr": 0,
+    "badSamples": [],
+    "meteors": 0
+  },
+  {
+    "group": "responsive-home",
+    "name": "home-light-tablet-768",
+    "overflow": 0,
+    "theme": "study",
+    "scheme": "light",
+    "bodyBg": "rgb(245, 245, 247)",
+    "bodyFg": "rgb(29, 29, 31)",
+    "badClr": 0,
+    "badSamples": [],
+    "meteors": 0
+  },
+  {
+    "group": "responsive-home",
+    "name": "home-dark-tablet-768",
+    "overflow": 0,
+    "theme": "study",
+    "scheme": "dark",
+    "bodyBg": "rgb(5, 5, 5)",
+    "bodyFg": "rgb(252, 252, 252)",
+    "badClr": 0,
+    "badSamples": [],
+    "meteors": 0
+  },
+  {
+    "group": "responsive-home",
+    "name": "home-light-mobile-390",
+    "overflow": 0,
+    "theme": "study",
+    "scheme": "light",
+    "bodyBg": "rgb(245, 245, 247)",
+    "bodyFg": "rgb(29, 29, 31)",
+    "badClr": 0,
+    "badSamples": [],
+    "meteors": 0
+  },
+  {
+    "group": "responsive-home",
+    "name": "home-dark-mobile-390",
+    "overflow": 0,
+    "theme": "study",
+    "scheme": "dark",
+    "bodyBg": "rgb(5, 5, 5)",
+    "bodyFg": "rgb(252, 252, 252)",
+    "badClr": 0,
+    "badSamples": [],
+    "meteors": 0
+  }
+]

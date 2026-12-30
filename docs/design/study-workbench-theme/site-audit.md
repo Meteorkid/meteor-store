@@ -64,3 +64,18 @@
 **Round 23 自动化验证**：Vitest 11 个测试文件 108 项全部通过（study-workbench-theme、theme-switcher、header-navigation-render/interaction、home-celestial、home-chrome-isolation、home-below-hero-particles、appearance、dark-theme、pass-pricing、blog-timeline-anchor）；本轮修改 TSX 文件 ESLint 0 错误 0 警告；临时 dev server（3104）验收后已关闭；未 commit / push / 部署。
 
 **仍未验证**：`/zh/study`、`/zh/study/algorithms`、`/zh/study/courses`、`/zh/study/vocabulary` 仍需合法登录态，未绕过鉴权，Round 22 的重定向标注继续有效；其余内页的 DOM 对比度启发式扫描对带背景图层的按钮/顶栏存在误报，已逐张目检关键页截图为准。
+
+---
+
+## v13 · Round 24 巡检与复测（`round24/` 目录）
+
+- **首页多状态与响应式（Playwright）**：
+  - `1440×900` 浅/深色、自定义抽屉「核心应用」Tab、「钛灰石板 + 星云紫 + 紧凑密度」、「冷雾银灰 + 宽屏主窗」、「深色钛灰石板」全部实拍确认生效，首帧 dark prepaint 无闪白。
+  - `768×1024` 浅/深色与 `390×844` 浅/深色：**横向溢出 0、非规范彩斑 0**。
+- **内页桌面端（1440×900，浅/深共 42 次访问）**：
+  - **40/40 真实 200 页面**（`/zh/music`、`/zh/music/ep01-moonlight`、`/zh/story`、`/zh/story/design`、`/zh/open-source`、`/zh/apps`、`/zh/masters`、`/zh/phd`、`/zh/pathfinder`、`/zh/daily`、`/zh/docs`、`/zh/docs/start-here`、`/zh/products/xisland`、`/zh/competitions`、`/zh/student`、`/zh/feedback`、`/zh/newsletter`、`/zh/study/debate`、`/zh/blog`、`/zh/products`，均覆盖浅/深色）全部 **横向溢出 0**，除 `/zh/open-source` 两个 12px GitHub 语言圆点（C# / Swift）外**非规范色残留 0**。
+  - 注：本地无 `.env.local`，`/zh/pricing` 返回 `404`（本地 `SHOW_PRICING` 关闭），未计为已验收页面。
+- **内页手机 390×844 与平板 768×1024 回归**：
+  - `/zh/music`、`/zh/story`、`/zh/open-source`、`/zh/masters`、`/zh/products/xisland`、`/zh/competitions`、`/zh/docs/start-here` 共 14 项实测全部 `HTTP 200`、**横向溢出 0**。
+- **补充收口（学生页图标）**：`/zh/student` 页头替换为工作台自绘 `cap` 学位帽 SVG + 中性玻璃徽章；本地 1440×900 浅/深色实测徽章色分别为 `rgb(0, 113, 227)` / `rgb(41, 151, 255)`，横向溢出 0（截图 `/tmp/student-light-r24fix.png`、`/tmp/student-dark-r24fix.png`）。
+- **未覆盖/受限说明**：需要登录态的 `/zh/account`、`/zh/study`、`/zh/study/algorithms`、`/zh/study/courses`、`/zh/study/vocabulary` 未绕过鉴权；`/zh/music` 封面图在无 R2 静态资源的本地环境不加载（仅影响本地占位，不改资产 URL 逻辑）；未 commit / push / 部署。

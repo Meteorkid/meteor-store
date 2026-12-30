@@ -91,10 +91,10 @@ export default async function MusicScorePage({
   ];
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-black text-white">
+    <div className="music-page-scope relative min-h-screen overflow-x-clip bg-black text-white">
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-0 -z-0 h-[520px]"
+        className="music-ambient-glow pointer-events-none fixed inset-x-0 top-0 -z-0 h-[520px]"
         style={{
           background:
             'radial-gradient(ellipse 60% 55% at 20% 10%, rgba(251, 191, 36, 0.13), transparent 72%)',

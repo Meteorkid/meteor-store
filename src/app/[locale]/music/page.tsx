@@ -40,10 +40,10 @@ export default async function MusicPage({ params }: { params: Promise<{ locale: 
     : '';
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-black text-white">
+    <div className="music-page-scope relative min-h-screen overflow-x-clip bg-black text-white">
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-0 -z-0 h-[560px]"
+        className="music-ambient-glow pointer-events-none fixed inset-x-0 top-0 -z-0 h-[560px]"
         style={{
           background:
             'radial-gradient(ellipse 65% 55% at 22% 10%, rgba(251, 191, 36, 0.14), transparent 70%), radial-gradient(ellipse 50% 45% at 80% 18%, rgba(167, 139, 250, 0.10), transparent 72%)',

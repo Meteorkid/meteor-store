@@ -50,9 +50,9 @@ export const ACCENT_SWATCHES: { id: StudyAccent; hex: string; zh: string; en: st
 ];
 
 export const WALLPAPER_OPTIONS: { id: StudyWallpaper; zh: string; en: string }[] = [
-  { id: 'pearl', zh: '珍珠虹彩', en: 'Pearl' },
-  { id: 'aurora', zh: '极光青蓝', en: 'Aurora' },
-  { id: 'slate', zh: '冷静灰银', en: 'Slate' },
+  { id: 'pearl', zh: '珍珠微光', en: 'Pearl' },
+  { id: 'aurora', zh: '冷雾银灰', en: 'Mist' },
+  { id: 'slate', zh: '钛灰石板', en: 'Titanium' },
 ];
 
 export const WIDGET_META: Record<StudyWidgetId, { zh: string; en: string; zhDesc: string; enDesc: string }> = {

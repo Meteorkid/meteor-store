@@ -29,14 +29,14 @@ export default async function StoryPage({
   setRequestLocale(locale);
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="story-page-scope min-h-screen bg-background text-foreground">
       <Header />
 
       <main className="relative overflow-hidden">
         {/* 暖色夜空背景 */}
-        <div className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, black, var(--site-panel) 50%, black)' }} aria-hidden="true" />
-        <div className="absolute top-[-10%] left-[20%] w-[50%] h-[40%] bg-purple-700/10 rounded-full blur-[120px]" aria-hidden="true" />
-        <div className="absolute bottom-[10%] right-[10%] w-[35%] h-[30%] bg-amber-600/8 rounded-full blur-[100px]" aria-hidden="true" />
+        <div className="story-page-backdrop absolute inset-0" style={{ background: 'linear-gradient(to bottom, black, var(--site-panel) 50%, black)' }} aria-hidden="true" />
+        <div className="story-ambient-orb absolute top-[-10%] left-[20%] w-[50%] h-[40%] bg-purple-700/10 rounded-full blur-[120px]" aria-hidden="true" />
+        <div className="story-ambient-orb absolute bottom-[10%] right-[10%] w-[35%] h-[30%] bg-amber-600/8 rounded-full blur-[100px]" aria-hidden="true" />
 
         <StoryLetter />
       </main>

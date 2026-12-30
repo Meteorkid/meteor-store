@@ -3501,3 +3501,337 @@ html[data-theme="study"][data-study-scheme="dark"] .study-newsletter-page input:
 html[data-theme="study"][data-study-prepaint="dark"] .study-newsletter-page input::placeholder {
   color: #9e9e9e;
 }
+
+/* ── v13 · Round 24：全站内页中性玻璃与对比度系统收口 ── */
+
+/* 1) 补齐 Round 21-23 漏掉的 white/*、black/*、divide-white/* 工具类映射（仅 study 浅色内页） */
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) :is(.text-white\/72) {
+  color: #1d1d1f;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) :is(.text-white\/65, .text-white\/60, .text-white\/55, .text-white\/50) {
+  color: #515154;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) :is(.text-white\/45, .text-white\/40, .text-white\/38, .text-white\/35, .text-white\/30, .text-white\/25, .text-white\/20, .text-white\/15) {
+  color: #6e6e73;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) :is(.bg-white\/\[0\.01\], .bg-white\/\[0\.012\], .bg-white\/\[0\.015\], .bg-white\/\[0\.018\], .bg-white\/\[0\.022\], .bg-white\/\[0\.025\], .bg-white\/\[0\.035\], .bg-white\/\[0\.045\]) {
+  background-color: rgb(255 255 255 / 0.82);
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) :is(.bg-white\/8, .bg-white\/12, .bg-white\/20, .bg-white\/25, .bg-white\/30, .bg-white\/\[0\.07\], .bg-white\/\[0\.09\], .bg-white\/\[0\.10\], .bg-white\/\[0\.12\], .bg-white\/\[0\.13\], .bg-white\/\[0\.14\], .bg-white\/\[0\.16\], .bg-white\/\[0\.1\]) {
+  background-color: rgb(0 0 0 / 0.05);
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) :is(.bg-black\/15, .bg-black\/20, .bg-black\/25, .bg-black\/30, .bg-black\/35, .bg-black\/40, .bg-black\/45) {
+  background-color: rgb(255 255 255 / 0.84);
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) :is(.border-white\/8, .border-white\/14, .border-white\/18, .border-white\/30, .border-white\/35, .border-white\/40, .border-white\/\[0\.04\], .border-white\/\[0\.05\], .border-white\/\[0\.07\], .border-white\/\[0\.08\], .border-white\/\[0\.09\], .border-white\/\[0\.12\]) {
+  border-color: rgb(0 0 0 / 0.10);
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) :is(.divide-white\/10, .divide-white\/\[0\.05\], .divide-white\/\[0\.06\], .divide-white\/\[0\.07\]) > :not(:first-child) {
+  border-color: rgb(0 0 0 / 0.08);
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) :is(.hover\:text-white\/60, .hover\:text-white\/65, .hover\:text-white\/70, .hover\:text-white\/75, .hover\:text-white\/80, .hover\:text-white\/85):hover {
+  color: #0066cc;
+}
+
+/* 2) 补齐带透明后缀（/80 /90 /70 等）的彩字/彩底/彩边残余：仅匹配非 hover:/group-hover: 前缀的独立类名 */
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) :is(
+  [class^="text-violet-"], [class*=" text-violet-"],
+  [class^="text-purple-"], [class*=" text-purple-"],
+  [class^="text-sky-"], [class*=" text-sky-"],
+  [class^="text-teal-"], [class*=" text-teal-"],
+  [class^="text-cyan-"], [class*=" text-cyan-"],
+  [class^="text-emerald-"], [class*=" text-emerald-"]
+):not(.bg-violet-600):not(.bg-purple-600):not(.bg-blue-600):not(.bg-sky-600):not(.bg-indigo-600) {
+  color: #0066cc;
+}
+html[data-theme="study"][data-study-scheme="dark"] body:not(:has([data-study-home])) :is(
+  [class^="text-violet-"], [class*=" text-violet-"],
+  [class^="text-purple-"], [class*=" text-purple-"],
+  [class^="text-emerald-"], [class*=" text-emerald-"]
+),
+html[data-theme="study"][data-study-prepaint="dark"] body:not(:has([data-study-home])) :is(
+  [class^="text-violet-"], [class*=" text-violet-"],
+  [class^="text-purple-"], [class*=" text-purple-"],
+  [class^="text-emerald-"], [class*=" text-emerald-"]
+) {
+  color: #2997ff;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) :is(
+  [class^="text-amber-"], [class*=" text-amber-"]
+) {
+  color: #515154;
+}
+html[data-theme="study"][data-study-scheme="dark"] body:not(:has([data-study-home])) :is(
+  [class^="text-amber-"], [class*=" text-amber-"]
+),
+html[data-theme="study"][data-study-prepaint="dark"] body:not(:has([data-study-home])) :is(
+  [class^="text-amber-"], [class*=" text-amber-"]
+) {
+  color: #d2d2d7;
+}
+/* 彩底/彩边标签与提示框收敛为中性玻璃 + 极淡 Apple Blue 选中态（排除 hover:/group-hover: 与实心主按钮） */
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) :is(
+  [class^="bg-emerald-"], [class*=" bg-emerald-"],
+  [class^="bg-amber-"], [class*=" bg-amber-"],
+  [class^="bg-sky-"], [class*=" bg-sky-"],
+  [class^="bg-teal-"], [class*=" bg-teal-"],
+  [class^="bg-purple-5"], [class*=" bg-purple-5"],
+  [class^="bg-purple-7"], [class*=" bg-purple-7"],
+  [class^="bg-violet-3"], [class*=" bg-violet-3"],
+  [class^="bg-violet-4"], [class*=" bg-violet-4"],
+  [class^="bg-violet-5"], [class*=" bg-violet-5"]
+) {
+  background-color: rgb(255 255 255 / 0.80);
+  border-color: rgb(0 0 0 / 0.10);
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) :is(
+  [class^="border-emerald-"], [class*=" border-emerald-"],
+  [class^="border-amber-"], [class*=" border-amber-"],
+  [class^="border-sky-"], [class*=" border-sky-"],
+  [class^="border-teal-"], [class*=" border-teal-"],
+  [class^="border-purple-"], [class*=" border-purple-"],
+  [class^="border-violet-"], [class*=" border-violet-"]
+) {
+  border-color: rgb(0 113 227 / 0.22);
+}
+html[data-theme="study"][data-study-scheme="dark"] body:not(:has([data-study-home])) :is(
+  [class^="bg-emerald-"], [class*=" bg-emerald-"],
+  [class^="bg-amber-"], [class*=" bg-amber-"],
+  [class^="bg-sky-"], [class*=" bg-sky-"],
+  [class^="bg-teal-"], [class*=" bg-teal-"],
+  [class^="bg-purple-5"], [class*=" bg-purple-5"],
+  [class^="bg-purple-7"], [class*=" bg-purple-7"],
+  [class^="bg-violet-3"], [class*=" bg-violet-3"],
+  [class^="bg-violet-4"], [class*=" bg-violet-4"],
+  [class^="bg-violet-5"], [class*=" bg-violet-5"]
+),
+html[data-theme="study"][data-study-prepaint="dark"] body:not(:has([data-study-home])) :is(
+  [class^="bg-emerald-"], [class*=" bg-emerald-"],
+  [class^="bg-amber-"], [class*=" bg-amber-"],
+  [class^="bg-sky-"], [class*=" bg-sky-"],
+  [class^="bg-teal-"], [class*=" bg-teal-"],
+  [class^="bg-purple-5"], [class*=" bg-purple-5"],
+  [class^="bg-purple-7"], [class*=" bg-purple-7"],
+  [class^="bg-violet-3"], [class*=" bg-violet-3"],
+  [class^="bg-violet-4"], [class*=" bg-violet-4"],
+  [class^="bg-violet-5"], [class*=" bg-violet-5"]
+) {
+  background-color: rgb(255 255 255 / 0.06);
+  border-color: rgb(255 255 255 / 0.12);
+}
+html[data-theme="study"][data-study-scheme="dark"] body:not(:has([data-study-home])) :is(
+  [class^="border-emerald-"], [class*=" border-emerald-"],
+  [class^="border-amber-"], [class*=" border-amber-"],
+  [class^="border-sky-"], [class*=" border-sky-"],
+  [class^="border-teal-"], [class*=" border-teal-"],
+  [class^="border-purple-"], [class*=" border-purple-"],
+  [class^="border-violet-"], [class*=" border-violet-"]
+),
+html[data-theme="study"][data-study-prepaint="dark"] body:not(:has([data-study-home])) :is(
+  [class^="border-emerald-"], [class*=" border-emerald-"],
+  [class^="border-amber-"], [class*=" border-amber-"],
+  [class^="border-sky-"], [class*=" border-sky-"],
+  [class^="border-teal-"], [class*=" border-teal-"],
+  [class^="border-purple-"], [class*=" border-purple-"],
+  [class^="border-violet-"], [class*=" border-violet-"]
+) {
+  border-color: rgb(41 151 255 / 0.28);
+}
+
+/* 3) 全站主 CTA 统一：GlowButton / bg-white text-black / bg-blue-600 / bg-violet-600 */
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) :is(a, button):is(.button-glow, .bg-white.text-black, .bg-blue-600, .bg-violet-600) {
+  background: #1d1d1f !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border-color: #1d1d1f !important;
+  box-shadow: 0 6px 18px -10px rgb(0 0 0 / 0.42);
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) :is(a, button):is(.button-glow, .bg-white.text-black, .bg-blue-600, .bg-violet-600):hover {
+  background: #000000 !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] body:not(:has([data-study-home])) :is(a, button):is(.button-glow, .bg-white.text-black, .bg-blue-600, .bg-violet-600),
+html[data-theme="study"][data-study-prepaint="dark"] body:not(:has([data-study-home])) :is(a, button):is(.button-glow, .bg-white.text-black, .bg-blue-600, .bg-violet-600) {
+  background: #fcfcfc !important;
+  background-image: none !important;
+  color: #050505 !important;
+  border-color: #fcfcfc !important;
+  box-shadow: 0 6px 18px -10px rgb(0 0 0 / 0.72);
+}
+
+/* 4) /music 与 /music/[slug]：清除琥珀紫彩雾与明黄按钮，统一中性玻璃 + Apple Blue */
+html[data-theme="study"] .music-ambient-glow {
+  display: none !important;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .music-page-scope :is(a, button)[class*="bg-amber-200"] {
+  background-color: #1d1d1f !important;
+  color: #ffffff !important;
+  border-color: #1d1d1f !important;
+  box-shadow: 0 6px 16px -8px rgb(0 0 0 / 0.35);
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .music-page-scope :is(a, button)[class*="bg-amber-200"] span {
+  color: #ffffff !important;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .music-page-scope button[class*="bg-amber-200"] > span:last-child {
+  background-color: rgb(255 255 255 / 0.22) !important;
+  color: #ffffff !important;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .music-page-scope :is(a, button)[class*="bg-amber-200"]:hover {
+  background-color: #000000 !important;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .music-page-scope span.bg-amber-200 {
+  background-color: #0071e3 !important;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .music-page-scope :is(p, span, a)[class*="text-amber-"] {
+  color: #0066cc !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] .music-page-scope :is(a, button)[class*="bg-amber-200"],
+html[data-theme="study"][data-study-prepaint="dark"] .music-page-scope :is(a, button)[class*="bg-amber-200"] {
+  background-color: #fcfcfc !important;
+  color: #050505 !important;
+  border-color: #fcfcfc !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] .music-page-scope :is(a, button)[class*="bg-amber-200"] span,
+html[data-theme="study"][data-study-prepaint="dark"] .music-page-scope :is(a, button)[class*="bg-amber-200"] span {
+  color: #050505 !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] .music-page-scope button[class*="bg-amber-200"] > span:last-child,
+html[data-theme="study"][data-study-prepaint="dark"] .music-page-scope button[class*="bg-amber-200"] > span:last-child {
+  background-color: rgb(0 0 0 / 0.12) !important;
+  color: #050505 !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] .music-page-scope span.bg-amber-200,
+html[data-theme="study"][data-study-prepaint="dark"] .music-page-scope span.bg-amber-200 {
+  background-color: #2997ff !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] .music-page-scope :is(p, span, a)[class*="text-amber-"],
+html[data-theme="study"][data-study-prepaint="dark"] .music-page-scope :is(p, span, a)[class*="text-amber-"] {
+  color: #2997ff !important;
+}
+
+/* 5) /story 与 /story/design：清除黑底渐变、紫橙光球与青色星图光晕 */
+html[data-theme="study"] .story-page-backdrop,
+html[data-theme="study"] .story-ambient-orb,
+html[data-theme="study"] .story-design-glow {
+  display: none !important;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .story-page-scope .letter-body,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .story-page-scope .letter-line {
+  color: #3a3a3c;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .story-page-scope .letter-line.font-medium {
+  color: #1d1d1f !important;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .story-page-scope .letter-feather {
+  color: rgb(29 29 31 / 0.14) !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] .story-page-scope .letter-feather,
+html[data-theme="study"][data-study-prepaint="dark"] .story-page-scope .letter-feather {
+  color: rgb(255 255 255 / 0.18) !important;
+}
+html[data-theme="study"] .story-page-scope a.bg-gradient-to-r {
+  background: #1d1d1f !important;
+  background-image: none !important;
+  color: #ffffff !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] .story-page-scope a.bg-gradient-to-r,
+html[data-theme="study"][data-study-prepaint="dark"] .story-page-scope a.bg-gradient-to-r {
+  background: #fcfcfc !important;
+  color: #050505 !important;
+}
+html[data-theme="study"] .story-page-scope [aria-labelledby="story-worldview-title"] span.w-px {
+  background-color: #0071e3 !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] .story-page-scope [aria-labelledby="story-worldview-title"] span.w-px,
+html[data-theme="study"][data-study-prepaint="dark"] .story-page-scope [aria-labelledby="story-worldview-title"] span.w-px {
+  background-color: #2997ff !important;
+}
+/* /story/design 四象卡片中性收敛 + 未启用文字提对比 */
+html[data-theme="study"] .mansion-chart-glow {
+  display: none !important;
+}
+html[data-theme="study"] .mansion-symbol-dot {
+  background: #0071e3 !important;
+  box-shadow: none !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] .mansion-symbol-dot,
+html[data-theme="study"][data-study-prepaint="dark"] .mansion-symbol-dot {
+  background: #2997ff !important;
+}
+html[data-theme="study"] .story-design-scope :is([style*="rgb(52"], [style*="rgb(103"], [style*="background-color"]) {
+  border-color: rgb(0 0 0 / 0.10);
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .story-design-scope main .opacity-55,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .story-design-scope main .opacity-50,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .story-design-scope main .opacity-40 {
+  opacity: 0.85;
+}
+
+/* 6) /docs/[slug]、/blog/p/[id]、/privacy、/terms 等 Markdown .prose-invert 浅色化 */
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .prose-invert {
+  --tw-prose-body: #3a3a3c;
+  --tw-prose-headings: #1d1d1f;
+  --tw-prose-lead: #515154;
+  --tw-prose-links: #0066cc;
+  --tw-prose-bold: #1d1d1f;
+  --tw-prose-counters: #6e6e73;
+  --tw-prose-bullets: #86868b;
+  --tw-prose-hr: rgb(0 0 0 / 0.10);
+  --tw-prose-quotes: #3a3a3c;
+  --tw-prose-quote-borders: rgb(0 113 227 / 0.35);
+  --tw-prose-captions: #6e6e73;
+  --tw-prose-code: #1d1d1f;
+  --tw-prose-pre-code: #1d1d1f;
+  --tw-prose-pre-bg: rgb(0 0 0 / 0.045);
+  --tw-prose-th-borders: rgb(0 0 0 / 0.16);
+  --tw-prose-td-borders: rgb(0 0 0 / 0.08);
+  color: #3a3a3c;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .prose-invert :is(h1, h2, h3, h4, strong, th) {
+  color: #1d1d1f;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .prose-invert :is(p, li, td, blockquote) {
+  color: #3a3a3c;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .prose-invert a {
+  color: #0066cc;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) .prose-invert :is(code, pre) {
+  background-color: rgb(0 0 0 / 0.05);
+  border-color: rgb(0 0 0 / 0.09);
+  color: #1d1d1f;
+}
+
+/* 7) 浅色 Footer 链接对比度提升 + 深浅色输入框/下拉框统一质感 */
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) footer[data-site-footer] a {
+  color: #515154;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) footer[data-site-footer] a:hover {
+  color: #0066cc;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) select option {
+  background-color: #ffffff;
+  color: #1d1d1f;
+}
+
+/* 8) /study/debate 经典全场芯片与辩手标签在浅色下清爽中性化 */
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) a.bg-black\/15,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:not(:has([data-study-home])) span.bg-black\/15 {
+  background-color: rgb(255 255 255 / 0.88);
+  border-color: rgb(0 0 0 / 0.10);
+  color: #1d1d1f;
+}
+
+/* 学生免费计划：以自绘学位帽替换系统 emoji，study 主题下统一中性玻璃 + Apple Blue */
+html[data-theme="study"] .student-cap-badge {
+  color: #0071e3 !important;
+  border-color: rgb(0 113 227 / 0.22) !important;
+  background: rgb(255 255 255 / 0.82) !important;
+  box-shadow: inset 0 1px 0 #ffffff, 0 8px 20px -14px rgb(0 0 0 / 0.28);
+}
+html[data-theme="study"][data-study-scheme="dark"] .student-cap-badge,
+html[data-theme="study"][data-study-prepaint="dark"] .student-cap-badge {
+  color: #2997ff !important;
+  border-color: rgb(41 151 255 / 0.28) !important;
+  background: rgb(255 255 255 / 0.06) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.10);
+}

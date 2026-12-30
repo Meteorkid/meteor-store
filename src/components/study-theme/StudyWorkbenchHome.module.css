@@ -5885,3 +5885,592 @@
   overflow-y: auto;
   padding-right: 4px;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   v13 · Round 24：液态玻璃纵深、真实可用自定义（强调色/壁纸/密度/布局）、
+   Apple/Emil 微交互反馈、首屏构图收口与手机/平板滚动渐隐
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* 1) 首屏构图：1440×900 完整容纳三栏桌面 + Dock，避免 FULL DIRECTORY 半露裁切 */
+@media (min-width: 1181px) {
+  .shell .directory {
+    margin-top: 64px;
+  }
+  .shell .desktopStage {
+    gap: 14px;
+    padding-bottom: 12px;
+  }
+  .shell .dashboard {
+    min-height: 716px;
+  }
+}
+
+/* 2) 强调色系统：默认 blue 严格保持 #0071E3 / #2997FF；用户主动切换后全局功能色即时联动 */
+.shell,
+.shell[data-study-scheme='light'],
+.shell[data-study-accent='blue'] {
+  --sys-blue: #0071e3;
+  --sys-blue-deep: #0066cc;
+}
+.shell[data-study-scheme='dark'],
+.shell[data-study-scheme='dark'][data-study-accent='blue'],
+:global(html[data-study-prepaint='dark']) .shell:not([data-study-hydrated='true']) {
+  --sys-blue: #2997ff;
+  --sys-blue-deep: #2997ff;
+}
+.shell[data-study-accent='purple'] { --sys-blue: #8944ab; --sys-blue-deep: #753096; }
+.shell[data-study-accent='green'] { --sys-blue: #248a3d; --sys-blue-deep: #1b6f30; }
+.shell[data-study-accent='orange'] { --sys-blue: #d96b00; --sys-blue-deep: #b85800; }
+.shell[data-study-accent='pink'] { --sys-blue: #d70040; --sys-blue-deep: #b80036; }
+
+.shell[data-study-scheme='dark'][data-study-accent='purple'] { --sys-blue: #bf5af2; --sys-blue-deep: #bf5af2; }
+.shell[data-study-scheme='dark'][data-study-accent='green'] { --sys-blue: #30d158; --sys-blue-deep: #30d158; }
+.shell[data-study-scheme='dark'][data-study-accent='orange'] { --sys-blue: #ff9f0a; --sys-blue-deep: #ff9f0a; }
+.shell[data-study-scheme='dark'][data-study-accent='pink'] { --sys-blue: #ff375f; --sys-blue-deep: #ff375f; }
+
+/* 3) 液态玻璃质感升级（浅色立体磨砂白 / 深色 Grok 曜石石墨玻璃，消除纯色闷块感） */
+.shell .calendarCard,
+.shell .statsCard,
+.shell .widgetCard,
+.shell .commandCard,
+.shell .quickPanel,
+.shell .groupCard {
+  background:
+    radial-gradient(120% 70% at 15% 0%, rgb(255 255 255 / 0.92) 0%, transparent 56%),
+    linear-gradient(165deg, rgb(255 255 255 / 0.86) 0%, rgb(246 246 249 / 0.78) 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 1),
+    inset 0 -1px 0 rgb(0 0 0 / 0.045),
+    0 14px 34px -18px rgb(0 0 0 / 0.14),
+    0 2px 6px -2px rgb(0 0 0 / 0.05);
+}
+.shell .windowBar {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.78) 0%, rgb(246 246 248 / 0.42) 100%);
+  border-bottom-color: rgb(0 0 0 / 0.065);
+}
+.shell .windowScreen {
+  background: linear-gradient(180deg, rgb(238 238 242 / 0.48) 0%, rgb(249 249 251 / 0.72) 100%);
+  border-color: rgb(0 0 0 / 0.06);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.035), inset 0 -1px 0 rgb(255 255 255 / 0.85);
+}
+.shell .dockInner {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.88) 0%, rgb(244 244 248 / 0.78) 100%);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 -1px 0 rgb(0 0 0 / 0.06),
+    0 20px 40px -18px rgb(0 0 0 / 0.22),
+    0 3px 10px -2px rgb(0 0 0 / 0.06);
+}
+
+.shell[data-study-scheme='dark'] .calendarCard,
+.shell[data-study-scheme='dark'] .statsCard,
+.shell[data-study-scheme='dark'] .widgetCard,
+.shell[data-study-scheme='dark'] .commandCard,
+.shell[data-study-scheme='dark'] .quickPanel,
+.shell[data-study-scheme='dark'] .groupCard,
+:global(html[data-study-prepaint='dark']) .shell:not([data-study-hydrated='true']) .calendarCard,
+:global(html[data-study-prepaint='dark']) .shell:not([data-study-hydrated='true']) .statsCard,
+:global(html[data-study-prepaint='dark']) .shell:not([data-study-hydrated='true']) .widgetCard,
+:global(html[data-study-prepaint='dark']) .shell:not([data-study-hydrated='true']) .commandCard,
+:global(html[data-study-prepaint='dark']) .shell:not([data-study-hydrated='true']) .quickPanel,
+:global(html[data-study-prepaint='dark']) .shell:not([data-study-hydrated='true']) .groupCard {
+  background:
+    radial-gradient(110% 60% at 18% 0%, rgb(255 255 255 / 0.065) 0%, transparent 54%),
+    linear-gradient(165deg, rgb(28 28 32 / 0.90) 0%, rgb(14 14 16 / 0.86) 100%);
+  border-color: rgb(255 255 255 / 0.11);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    inset 0 -1px 0 rgb(0 0 0 / 0.44),
+    0 22px 48px -22px rgb(0 0 0 / 0.88),
+    0 1px 0 rgb(255 255 255 / 0.03);
+}
+.shell[data-study-scheme='dark'] .windowBar,
+:global(html[data-study-prepaint='dark']) .shell:not([data-study-hydrated='true']) .windowBar {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.055) 0%, rgb(255 255 255 / 0.015) 100%);
+  border-bottom-color: rgb(255 255 255 / 0.08);
+}
+.shell[data-study-scheme='dark'] .windowScreen,
+:global(html[data-study-prepaint='dark']) .shell:not([data-study-hydrated='true']) .windowScreen {
+  background: linear-gradient(180deg, rgb(6 6 8 / 0.68) 0%, rgb(14 14 17 / 0.56) 100%);
+  border-color: rgb(255 255 255 / 0.075);
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.42), inset 0 -1px 0 rgb(255 255 255 / 0.05);
+}
+.shell[data-study-scheme='dark'] .coreNode,
+:global(html[data-study-prepaint='dark']) .shell:not([data-study-hydrated='true']) .coreNode {
+  background:
+    radial-gradient(120% 70% at 20% 0%, rgb(255 255 255 / 0.07) 0%, transparent 56%),
+    linear-gradient(160deg, rgb(34 34 38 / 0.82) 0%, rgb(20 20 23 / 0.78) 100%);
+  border-color: rgb(255 255 255 / 0.09);
+  color: #fcfcfc;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.11), 0 8px 18px -12px rgb(0 0 0 / 0.72);
+}
+.shell[data-study-scheme='dark'] .dockInner,
+:global(html[data-study-prepaint='dark']) .shell:not([data-study-hydrated='true']) .dockInner {
+  background: linear-gradient(180deg, rgb(30 30 34 / 0.86) 0%, rgb(15 15 18 / 0.82) 100%);
+  border-color: rgb(255 255 255 / 0.12);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.20),
+    inset 0 -1px 0 rgb(0 0 0 / 0.50),
+    0 24px 54px -18px rgb(0 0 0 / 0.92);
+}
+/* 补齐首帧 dark prepaint（防止深色用户加载瞬间内卡闪白） */
+:global(html[data-study-prepaint='dark']) .shell:not([data-study-hydrated='true']) .quickRow,
+:global(html[data-study-prepaint='dark']) .shell:not([data-study-hydrated='true']) .shortcutTile,
+:global(html[data-study-prepaint='dark']) .shell:not([data-study-hydrated='true']) .linkTile,
+:global(html[data-study-prepaint='dark']) .shell:not([data-study-hydrated='true']) .widgetMetrics > div,
+:global(html[data-study-prepaint='dark']) .shell:not([data-study-hydrated='true']) .widgetChip,
+:global(html[data-study-prepaint='dark']) .shell:not([data-study-hydrated='true']) .paletteBtn,
+:global(html[data-study-prepaint='dark']) .shell:not([data-study-hydrated='true']) .calAction,
+:global(html[data-study-prepaint='dark']) .shell:not([data-study-hydrated='true']) .calWeekdayPill,
+:global(html[data-study-prepaint='dark']) .shell:not([data-study-hydrated='true']) .secondaryBtn {
+  border-color: rgb(255 255 255 / 0.10);
+  background: linear-gradient(155deg, rgb(255 255 255 / 0.065) 0%, rgb(255 255 255 / 0.025) 100%);
+  color: #e5e5ea;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+}
+:global(html[data-study-prepaint='dark']) .shell:not([data-study-hydrated='true']) .statRingInner {
+  background: #141416;
+  color: #fcfcfc;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.6);
+}
+:global(html[data-study-prepaint='dark']) .shell:not([data-study-hydrated='true']) .statRing {
+  background: conic-gradient(from -90deg, #2997ff 0%, #2997ff var(--free-percent, 0%), rgb(255 255 255 / 0.12) var(--free-percent, 0%));
+}
+:global(html[data-study-prepaint='dark']) .shell:not([data-study-hydrated='true']) .coreDisc,
+:global(html[data-study-prepaint='dark']) .shell:not([data-study-hydrated='true']) .dockIcon {
+  border-color: rgb(255 255 255 / 0.14);
+  background: linear-gradient(155deg, #28282b 0%, #141416 100%);
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.20), inset 0 -1px 2px rgb(0 0 0 / 0.45);
+}
+:global(html[data-study-prepaint='dark']) .shell:not([data-study-hydrated='true']) .quickRowIcon,
+:global(html[data-study-prepaint='dark']) .shell:not([data-study-hydrated='true']) .shortcutIcon,
+:global(html[data-study-prepaint='dark']) .shell:not([data-study-hydrated='true']) .groupIcon,
+:global(html[data-study-prepaint='dark']) .shell:not([data-study-hydrated='true']) .syncChip,
+:global(html[data-study-prepaint='dark']) .shell:not([data-study-hydrated='true']) .widgetBadge,
+:global(html[data-study-prepaint='dark']) .shell:not([data-study-hydrated='true']) .countPill,
+:global(html[data-study-prepaint='dark']) .shell:not([data-study-hydrated='true']) .quickTag,
+:global(html[data-study-prepaint='dark']) .shell:not([data-study-hydrated='true']) .groupIndex,
+:global(html[data-study-prepaint='dark']) .shell:not([data-study-hydrated='true']) .coreArrow {
+  border-color: rgb(255 255 255 / 0.12);
+  background: rgb(255 255 255 / 0.08);
+  color: #d2d2d7;
+}
+:global(html[data-study-prepaint='dark']) .shell:not([data-study-hydrated='true']) .registerBtn,
+:global(html[data-study-prepaint='dark']) .shell:not([data-study-hydrated='true']) .quickFooter .primaryBtn,
+:global(html[data-study-prepaint='dark']) .shell:not([data-study-hydrated='true']) .railCta {
+  border-color: #ffffff;
+  background: linear-gradient(180deg, #ffffff 0%, #ececef 100%);
+  color: #050505;
+}
+:global(html[data-study-prepaint='dark']) .shell:not([data-study-hydrated='true']) .enterBtn {
+  border-color: rgb(41 151 255 / 0.36);
+  background: rgb(41 151 255 / 0.14);
+  color: #2997ff;
+}
+:global(html[data-study-prepaint='dark']) .shell:not([data-study-hydrated='true']) .railItem[aria-current='true'] {
+  border-color: rgb(41 151 255 / 0.40);
+  background: rgb(41 151 255 / 0.16);
+  color: #ffffff;
+}
+:global(html[data-study-prepaint='dark']) .shell:not([data-study-hydrated='true']) .modeTabs button[aria-pressed='true'] {
+  background: rgb(255 255 255 / 0.18);
+  color: #fcfcfc;
+}
+
+/* 4) 材质壁纸：保持严格中性色，让三档壁纸切换真实可感知、为毛玻璃提供丰富折射底 */
+.shell[data-study-wallpaper='aurora'] {
+  background:
+    radial-gradient(980px 560px at 84% -8%, rgb(0 113 227 / 0.048) 0%, transparent 62%),
+    radial-gradient(840px 520px at 12% 18%, rgb(255 255 255 / 0.92) 0%, transparent 58%),
+    linear-gradient(165deg, #f3f5f8 0%, #eaeef3 52%, #e5e9ef 100%);
+}
+.shell[data-study-wallpaper='slate'] {
+  background-color: #e4e4ea;
+  background-image:
+    radial-gradient(rgb(0 0 0 / 0.055) 1px, transparent 1px),
+    radial-gradient(1000px 580px at 50% -10%, rgb(255 255 255 / 0.55) 0%, transparent 66%),
+    linear-gradient(180deg, #eaeaf0 0%, #e1e1e7 56%, #d6d6de 100%);
+  background-size: 20px 20px, 100% 100%, 100% 100%;
+}
+.shell[data-study-scheme='dark'][data-study-wallpaper='aurora'] {
+  background:
+    radial-gradient(920px 540px at 80% -10%, rgb(41 151 255 / 0.075) 0%, transparent 60%),
+    radial-gradient(760px 460px at 14% 20%, rgb(255 255 255 / 0.04) 0%, transparent 58%),
+    linear-gradient(180deg, #0b0d12 0%, #050609 58%, #020305 100%);
+}
+.shell[data-study-scheme='dark'][data-study-wallpaper='slate'] {
+  background-color: #09090b;
+  background-image:
+    radial-gradient(rgb(255 255 255 / 0.065) 1px, transparent 1px),
+    radial-gradient(900px 520px at 50% -12%, rgb(255 255 255 / 0.06) 0%, transparent 62%),
+    linear-gradient(180deg, #101013 0%, #09090b 55%, #020203 100%);
+  background-size: 20px 20px, 100% 100%, 100% 100%;
+}
+
+/* 5) 将所有功能强调色改为读取 var(--sys-blue)（默认即为 #0071E3 / #2997FF） */
+.shell .calDay[data-today='true'],
+.shell[data-study-accent] .calDay[data-today='true'] {
+  border-color: color-mix(in srgb, var(--sys-blue) 42%, transparent);
+  background: color-mix(in srgb, var(--sys-blue) 11%, transparent);
+  color: var(--sys-blue-deep);
+}
+.shell[data-study-scheme='dark'] .calDay[data-today='true'],
+.shell[data-study-scheme='dark'][data-study-accent] .calDay[data-today='true'] {
+  border-color: color-mix(in srgb, var(--sys-blue) 58%, transparent);
+  background: color-mix(in srgb, var(--sys-blue) 18%, transparent);
+  color: #ffffff;
+}
+.shell .calWeekdayDot,
+.shell[data-study-scheme='dark'] .calWeekdayDot,
+.shell .dockDot,
+.shell[data-study-scheme='dark'] .dockDot {
+  background: var(--sys-blue);
+}
+.shell .calAction .calActionArrow,
+.shell[data-study-scheme='dark'] .calAction .calActionArrow,
+.shell .groupOverviewLink,
+.shell[data-study-scheme='dark'] .groupOverviewLink,
+.shell .sheetKicker {
+  color: var(--sys-blue-deep);
+}
+.shell .statRing {
+  background: conic-gradient(
+    from -90deg,
+    var(--sys-blue) 0%,
+    var(--sys-blue) var(--free-percent, 0%),
+    rgb(0 0 0 / 0.085) var(--free-percent, 0%)
+  );
+}
+.shell[data-study-scheme='dark'] .statRing {
+  background: conic-gradient(
+    from -90deg,
+    var(--sys-blue) 0%,
+    var(--sys-blue) var(--free-percent, 0%),
+    rgb(255 255 255 / 0.12) var(--free-percent, 0%)
+  );
+}
+.shell .enterBtn,
+.shell[data-study-accent] .enterBtn {
+  border-color: color-mix(in srgb, var(--sys-blue) 26%, transparent);
+  background: color-mix(in srgb, var(--sys-blue) 9%, transparent);
+  color: var(--sys-blue-deep);
+}
+.shell[data-study-scheme='dark'] .enterBtn,
+.shell[data-study-scheme='dark'][data-study-accent] .enterBtn {
+  border-color: color-mix(in srgb, var(--sys-blue) 36%, transparent);
+  background: color-mix(in srgb, var(--sys-blue) 14%, transparent);
+  color: var(--sys-blue);
+}
+.shell .railItem[aria-current='true'] {
+  border-color: color-mix(in srgb, var(--sys-blue) 26%, transparent);
+  background: color-mix(in srgb, var(--sys-blue) 10%, transparent);
+  color: var(--sys-blue-deep);
+}
+.shell[data-study-scheme='dark'] .railItem[aria-current='true'] {
+  border-color: color-mix(in srgb, var(--sys-blue) 40%, transparent);
+  background: color-mix(in srgb, var(--sys-blue) 16%, transparent);
+  color: #ffffff;
+}
+.shell .coreNode[data-card-variant='hero'] .coreArrow {
+  color: var(--sys-blue-deep);
+  border-color: color-mix(in srgb, var(--sys-blue) 24%, transparent);
+  background: color-mix(in srgb, var(--sys-blue) 9%, transparent);
+}
+.shell[data-study-scheme='dark'] .coreNode[data-card-variant='hero'] .coreArrow {
+  color: var(--sys-blue);
+  border-color: color-mix(in srgb, var(--sys-blue) 34%, transparent);
+  background: color-mix(in srgb, var(--sys-blue) 14%, transparent);
+}
+.shell .switchRow[aria-checked='true'] .switchTrack,
+.shell[data-study-scheme='dark'] .switchRow[aria-checked='true'] .switchTrack {
+  border-color: var(--sys-blue);
+  background: var(--sys-blue);
+}
+.shell .schemeBtn[aria-pressed='true'],
+.shell .pillChoice[aria-pressed='true'],
+.shell .layoutBtn[aria-pressed='true'] {
+  border-color: var(--sys-blue);
+  background: color-mix(in srgb, var(--sys-blue) 10%, transparent);
+  color: var(--sys-blue-deep);
+}
+.shell[data-study-scheme='dark'] .schemeBtn[aria-pressed='true'],
+.shell[data-study-scheme='dark'] .pillChoice[aria-pressed='true'],
+.shell[data-study-scheme='dark'] .layoutBtn[aria-pressed='true'] {
+  border-color: var(--sys-blue);
+  background: color-mix(in srgb, var(--sys-blue) 16%, transparent);
+  color: #ffffff;
+}
+.shell .layoutBtn[aria-pressed='true'] .coreWireframe i,
+.shell[data-study-scheme='dark'] .layoutBtn[aria-pressed='true'] .coreWireframe i {
+  background: var(--sys-blue);
+}
+
+/* 6) 修复紧凑密度（v5 的 min-height: 102px 曾误伤 16 模块 Bento 紧凑行） */
+.shell[data-study-density='compact'] .dashboard {
+  gap: 10px;
+  min-height: 620px;
+}
+.shell[data-study-density='compact'] .windowScreen {
+  gap: 7px;
+  padding: 9px 11px;
+}
+.shell[data-study-density='compact'] .coreGrid {
+  gap: 6px;
+}
+.shell[data-study-density='compact'] .coreNode[data-card-variant='hero'] {
+  min-height: 62px;
+  padding: 8px 11px;
+}
+.shell[data-study-density='compact'] .coreNode[data-card-variant='hero'] .coreDisc {
+  width: 42px;
+  height: 42px;
+  flex-basis: 42px;
+}
+.shell[data-study-density='compact'] .coreNode[data-card-variant='standard'],
+.shell[data-study-density='compact'] .coreNode[data-card-variant='grid'] {
+  min-height: 76px;
+  padding: 7px 6px;
+  gap: 4px;
+}
+.shell[data-study-density='compact'] .coreNode[data-card-variant='standard'] .coreDisc,
+.shell[data-study-density='compact'] .coreNode[data-card-variant='grid'] .coreDisc {
+  width: 36px;
+  height: 36px;
+}
+.shell[data-study-density='compact'] .coreNode[data-card-variant='compact'],
+.shell[data-study-density='compact'] .coreNode[data-card-variant='list'] {
+  min-height: 44px;
+  padding: 6px 8px;
+}
+.shell[data-study-density='compact'] .coreNode[data-card-variant='compact'] .coreDisc,
+.shell[data-study-density='compact'] .coreNode[data-card-variant='list'] .coreDisc {
+  width: 28px;
+  height: 28px;
+  flex-basis: 28px;
+}
+.shell[data-study-density='compact'] .quickList {
+  gap: 5px;
+  padding: 8px;
+}
+.shell[data-study-density='compact'] .quickRow {
+  padding: 6px 8px;
+}
+.shell[data-study-density='compact'] .linkTile {
+  padding: 6px 22px 6px 9px;
+}
+
+/* 7) 布局预设在桌面端居中对齐，小屏自动降级单/双栏 */
+@media (max-width: 1024px) {
+  .shell[data-study-layout='focus'] .dashboard,
+  .shell[data-study-layout='wide'] .dashboard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .shell[data-study-layout='wide'] .quickList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  .shell[data-study-layout='wide'] .quickList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 8) 自定义抽屉：让「核心应用」清单铺满可用高度，并加上顺滑进场动画 */
+.sheetSectionFill {
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+}
+.sheetBlockFill {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.sheetBody:has(.sheetSectionFill) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.sheetBlockFill .manageListScroll {
+  max-height: none;
+  flex: 1;
+  min-height: 160px;
+  overscroll-behavior: contain;
+}
+.sheetBackdrop {
+  transition: opacity 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.customizeSheet {
+  transition: transform 240ms cubic-bezier(0.32, 0.72, 0, 1), opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+@starting-style {
+  .sheetBackdrop { opacity: 0; }
+  .customizeSheet { opacity: 0.7; transform: translateX(28px); }
+}
+
+/* 9) Apple Fluid Micro-Interactions：即时按压缩放 + 明确属性过渡（无 transition: all） */
+.shell .coreNode,
+.shell .quickRow,
+.shell .shortcutTile,
+.shell .widgetChip,
+.shell .dockItem,
+.shell .dockAction,
+.shell .primaryBtn,
+.shell .secondaryBtn,
+.shell .registerBtn,
+.shell .railItem,
+.shell .railCta,
+.shell .calAction,
+.shell .customizeBtn,
+.shell .iconBtn,
+.shell .modeTabs button,
+.shell .linkTile,
+.shell .schemeBtn,
+.shell .pillChoice,
+.shell .layoutBtn {
+  transition:
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 180ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 180ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 180ms cubic-bezier(0.23, 1, 0.32, 1),
+    color 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.shell .coreNode:active,
+.shell .quickRow:active,
+.shell .shortcutTile:active,
+.shell .widgetChip:active,
+.shell .dockItem:active,
+.shell .dockAction:active,
+.shell .primaryBtn:active,
+.shell .secondaryBtn:active,
+.shell .registerBtn:active,
+.shell .railItem:active,
+.shell .railCta:active,
+.shell .calAction:active,
+.shell .customizeBtn:active,
+.shell .iconBtn:active,
+.shell .modeTabs button:active,
+.shell .linkTile:active,
+.shell .schemeBtn:active,
+.shell .pillChoice:active,
+.shell .layoutBtn:active {
+  transform: scale(0.972);
+  transition-duration: 95ms;
+}
+
+/* compact 卡片文案与右侧箭头之间留出呼吸间距 */
+.shell .coreNode[data-card-variant='compact'] {
+  gap: 8px;
+  padding: 8px 10px 8px 9px;
+}
+
+/* 10) 平板/手机横向导航渐隐边：避免药丸文字在右侧硬截断 */
+@media (max-width: 1040px) {
+  .shell .railNav {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 22px), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 22px), transparent 100%);
+    padding-inline: 8px 18px;
+    scrollbar-width: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .shell .coreNode[data-card-variant='standard'],
+  .shell .coreNode[data-card-variant='compact'],
+  .shell .coreNode[data-card-variant='grid'] {
+    min-height: 76px;
+    padding: 9px 6px;
+    gap: 5px;
+  }
+  .shell .coreNode[data-card-variant='hero'] {
+    min-height: 68px;
+  }
+  .shell .desktopDock {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .shell .dockInner {
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  @starting-style {
+    .customizeSheet { opacity: 0.85; transform: translateY(28px); }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .shell .quickRow:hover .enterBtn,
+  .shell[data-study-accent] .quickRow:hover .enterBtn {
+    border-color: var(--sys-blue-deep);
+    background: var(--sys-blue);
+    color: #ffffff;
+  }
+  .shell[data-study-scheme='dark'] .quickRow:hover .enterBtn,
+  .shell[data-study-scheme='dark'][data-study-accent] .quickRow:hover .enterBtn {
+    border-color: var(--sys-blue);
+    background: var(--sys-blue);
+    color: #050505;
+  }
+  .shell .coreNode:hover {
+    border-color: color-mix(in srgb, var(--sys-blue) 32%, transparent);
+    box-shadow: inset 0 1px 0 #ffffff, 0 10px 24px -14px rgb(0 0 0 / 0.16);
+    transform: translateY(-1.5px);
+  }
+  .shell[data-study-scheme='dark'] .coreNode:hover {
+    border-color: color-mix(in srgb, var(--sys-blue) 42%, transparent);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 12px 26px -14px rgb(0 0 0 / 0.88);
+    transform: translateY(-1.5px);
+  }
+  .shell .coreNode:hover .coreArrow {
+    background: var(--sys-blue);
+    border-color: var(--sys-blue);
+    color: #ffffff;
+  }
+  .shell[data-study-scheme='dark'] .coreNode:hover .coreArrow {
+    background: var(--sys-blue);
+    border-color: var(--sys-blue);
+    color: #050505;
+  }
+  .shell .linkTile:hover {
+    border-color: color-mix(in srgb, var(--sys-blue) 30%, transparent);
+    background: color-mix(in srgb, var(--sys-blue) 5%, transparent);
+  }
+  .shell[data-study-scheme='dark'] .linkTile:hover {
+    border-color: color-mix(in srgb, var(--sys-blue) 36%, transparent);
+    background: color-mix(in srgb, var(--sys-blue) 9%, transparent);
+  }
+  .shell[data-study-scheme='dark'] .linkTile:hover strong,
+  .shell[data-study-scheme='dark'] .footerLinks a:hover {
+    color: var(--sys-blue);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheetBackdrop,
+  .customizeSheet {
+    transition: none !important;
+  }
+  .shell .coreNode:active,
+  .shell .quickRow:active,
+  .shell .shortcutTile:active,
+  .shell .widgetChip:active,
+  .shell .dockItem:active,
+  .shell .dockAction:active,
+  .shell .primaryBtn:active,
+  .shell .secondaryBtn:active,
+  .shell .registerBtn:active,
+  .shell .railItem:active,
+  .shell .railCta:active,
+  .shell .calAction:active,
+  .shell .customizeBtn:active,
+  .shell .iconBtn:active,
+  .shell .modeTabs button:active,
+  .shell .linkTile:active,
+  .shell .schemeBtn:active,
+  .shell .pillChoice:active,
+  .shell .layoutBtn:active {
+    transform: none !important;
+  }
+}

@@ -179,8 +179,8 @@ export default function DesktopCustomizeSheet({
               </section>
 
               <section className={styles.sheetBlock}>
-                <h3>{english ? 'Desktop wallpaper' : '桌面光晕壁纸'}</h3>
-                <div className={styles.optionRow} role="group" aria-label={english ? 'Desktop wallpaper' : '桌面光晕壁纸'}>
+                <h3>{english ? 'Desktop wallpaper' : '桌面材质壁纸'}</h3>
+                <div className={styles.optionRow} role="group" aria-label={english ? 'Desktop wallpaper' : '桌面材质壁纸'}>
                   {WALLPAPER_OPTIONS.map((wp: { id: StudyWallpaper; zh: string; en: string }) => (
                     <button key={wp.id} type="button" aria-pressed={prefs.wallpaper === wp.id}
                       className={styles.pillChoice} onClick={() => onUpdate({ wallpaper: wp.id })}>
@@ -357,7 +357,7 @@ export default function DesktopCustomizeSheet({
           )}
 
           {tab === 'apps' && (
-            <div className={styles.sheetSectionList}>
+            <div className={`${styles.sheetSectionList} ${styles.sheetSectionFill}`}>
               <section className={styles.sheetBlock}>
                 <h3>{english ? 'Module layout' : '中央模块样式'}</h3>
                 <div className={styles.layoutGrid} role="group" aria-label={english ? 'Module layout' : '中央模块样式'}>
@@ -396,7 +396,7 @@ export default function DesktopCustomizeSheet({
                 </div>
               </section>
 
-              <section className={styles.sheetBlock}>
+              <section className={`${styles.sheetBlock} ${styles.sheetBlockFill}`}>
                 <h3>
                   {english
                     ? `Core apps (${visibleApps.length}/${orderedApps.length} · Dock shows first 8)`

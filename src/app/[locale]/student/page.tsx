@@ -6,6 +6,7 @@ import { Link } from '@/i18n/navigation';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import StudentVerificationForm from '@/components/StudentVerificationForm';
+import { WorkbenchIcon } from '@/components/study-theme/icons';
 
 export async function generateMetadata({
   params,
@@ -37,7 +38,9 @@ export default async function StudentPage({
         <div className="mx-auto max-w-2xl text-center">
           {/* Hero */}
           <div className="mb-12">
-            <span className="mb-4 inline-block text-5xl">🎓</span>
+            <span className="student-cap-badge mb-5 inline-flex h-16 w-16 items-center justify-center rounded-2xl border border-amber-500/20 bg-amber-500/[0.06] text-amber-200">
+              <WorkbenchIcon name="cap" size={30} />
+            </span>
             <h1 className="mb-4 text-4xl font-bold md:text-5xl">{t('title')}</h1>
             <p className="mx-auto max-w-lg text-lg leading-relaxed text-gray-400">
               {t('description')}
