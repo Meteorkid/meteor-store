@@ -1,9 +1,9 @@
 // @ts-nocheck
 /* eslint-disable */
 import { useMemo, useRef, useEffect, useCallback } from 'react'
-import { useGLTF } from '@react-three/drei'
 import * as THREE from 'three'
 import useStore from '../store/useStore'
+import { MODEL_PATHS, useModelGltf } from '../utils/gltfLoader'
 import { ANATOMY_SYSTEMS, getMultiSystemLabel } from '../data/multiSystemCatalog'
 import { splitGeometryByYGap } from '../utils/splitMergedMeshes'
 
@@ -280,8 +280,8 @@ function applyMultiMaterials(records, state) {
 }
 
 export default function MultiSystemModel({ sex = 'male', onHoverPointer, onOpenContextMenu }) {
-  const path = sex === 'female' ? '/apps/skeleton-anatomy/models/anatomy-female.glb' : '/apps/skeleton-anatomy/models/anatomy-male.glb'
-  const { scene } = useGLTF(path, false, true)
+  const path = sex === 'female' ? MODEL_PATHS.female : MODEL_PATHS.male
+  const { scene } = useModelGltf(path)
   const systemStates = useStore((s) => s.systemStates)
   const selectedMultiPart = useStore((s) => s.selectedMultiPart)
   const selectMultiPart = useStore((s) => s.selectMultiPart)
