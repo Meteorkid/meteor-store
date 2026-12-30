@@ -3,7 +3,8 @@
 import { useRef, useState } from 'react'
 import useStore from '../store/useStore'
 import { CAMERA_PRESETS } from '../utils/meshBoneMap'
-import { buildShareUrl } from '../utils/viewStateUrl'
+import { CLINICAL_TOUR_TRACKS, buildShareUrl } from '../utils/viewStateUrl'
+import { AXIAL_LEVEL_PRESETS } from '../data/clinicalAtlasData'
 
 const PRESET_LABELS_EN = {
   anterior: 'Front',
@@ -35,6 +36,7 @@ export default function ViewportToolbar({ locale = 'zh', poseGetterRef }) {
   const clipPlane = useStore((s) => s.clipPlane)
   const setClipPlane = useStore((s) => s.setClipPlane)
   const selectedBone = useStore((s) => s.selectedBone)
+  const selectedMultiPart = useStore((s) => s.selectedMultiPart)
   const showPins = useStore((s) => s.showPins)
   const toggleShowPins = useStore((s) => s.toggleShowPins)
   const canUndo = useStore((s) => s.historyPast.length > 0)
@@ -46,6 +48,7 @@ export default function ViewportToolbar({ locale = 'zh', poseGetterRef }) {
   const deleteViewBookmark = useStore((s) => s.deleteViewBookmark)
   const importViewBookmarks = useStore((s) => s.importViewBookmarks)
   const loadStarterTour = useStore((s) => s.loadStarterTour)
+  const loadTourTrack = useStore((s) => s.loadTourTrack)
   const applyViewSnapshot = useStore((s) => s.applyViewSnapshot)
   const requestCapture = useStore((s) => s.requestCapture)
   const measureMode = useStore((s) => s.measureMode)
@@ -210,6 +213,23 @@ export default function ViewportToolbar({ locale = 'zh', poseGetterRef }) {
             </button>
           </div>
           {bookmarkMsg && <div className="bookmark-msg" role="status">{bookmarkMsg}</div>}
+          <div className="tour-tracks-row" role="group" aria-label={isZh ? '专科临床导览路线' : 'Clinical tour tracks'}>
+            {CLINICAL_TOUR_TRACKS.map((trk) => (
+              <button
+                key={trk.id}
+                type="button"
+                className="tour-track-chip"
+                onClick={() => {
+                  if (trk.id === 'overview') loadStarterTour(isZh)
+                  else loadTourTrack(trk.id, isZh)
+                  setTourIndex(0)
+                  setBookmarkMsg(isZh ? `已载入「${trk.labelZh}」导览` : `Loaded ${trk.labelEn} tour`)
+                }}
+              >
+                {isZh ? trk.labelZh : trk.labelEn}
+              </button>
+            ))}
+          </div>
           <div className="bookmark-list">
             {savedViews.length === 0 ? (
               <div className="bookmark-empty">
@@ -338,58 +358,58 @@ export default function ViewportToolbar({ locale = 'zh', poseGetterRef }) {
       </div>
 
       <div className="toolbar-row">
-        {!isMultiSystem && (
-          <>
-            <div className="toolbar-group toolbar-modes">
-              <button
-                type="button"
-                className={`toolbar-btn ${viewMode === 'normal' ? 'active' : ''}`}
-                onClick={() => setViewMode('normal')}
-                title={isZh ? '正常不透明渲染' : 'Normal opaque rendering'}
-              >
-                {isZh ? '正常' : 'Normal'}
-              </button>
-              <button
-                type="button"
-                className={`toolbar-btn ${viewMode === 'ghost' ? 'active' : ''}`}
-                onClick={() => setViewMode('ghost')}
-                title={isZh ? '选中骨骼时其余骨骼半透明虚化' : 'Fade other bones when one is selected'}
-              >
-                {isZh ? '透视' : 'Ghost'}
-              </button>
-              <button
-                type="button"
-                className={`toolbar-btn ${viewMode === 'region' ? 'active' : ''}`}
-                onClick={() => setViewMode(viewMode === 'region' ? 'normal' : 'region')}
-                title={isZh ? '按六大解剖分区教学着色（颅骨/脊柱/胸廓/上肢/下肢/听小骨）' : 'Color-code bones by anatomical region'}
-              >
-                {isZh ? '着色' : 'Region'}
-              </button>
-              <button
-                type="button"
-                className={`toolbar-btn ${viewMode === 'isolate' ? 'active' : ''}`}
-                onClick={() => setViewMode(viewMode === 'isolate' ? 'normal' : 'isolate')}
-                disabled={!selectedBone}
-                title={
-                  selectedBone
-                    ? (isZh ? '仅显示当前选中骨骼' : 'Show only the selected bone')
-                    : (isZh ? '请先选中一块骨骼再隔离' : 'Select a bone first to isolate')
-                }
-              >
-                {isZh ? '隔离' : 'Isolate'}
-              </button>
-              <button
-                type="button"
-                className={`toolbar-btn ${showPins ? 'active' : ''}`}
-                onClick={toggleShowPins}
-                title={isZh ? '显示/隐藏 50 处 3D 高频骨性标志大头针（点击看定义）' : 'Toggle 50 3D osteology landmark pins'}
-              >
-                {isZh ? '标志' : 'Pins'}
-              </button>
-            </div>
-            <span className="toolbar-divider" aria-hidden="true" />
-          </>
-        )}
+        <div className="toolbar-group toolbar-modes">
+          <button
+            type="button"
+            className={`toolbar-btn ${viewMode === 'normal' ? 'active' : ''}`}
+            onClick={() => setViewMode('normal')}
+            title={isZh ? '正常渲染模式' : 'Normal rendering'}
+          >
+            {isZh ? '正常' : 'Normal'}
+          </button>
+          <button
+            type="button"
+            className={`toolbar-btn ${viewMode === 'ghost' ? 'active' : ''}`}
+            onClick={() => setViewMode('ghost')}
+            title={isZh ? '选中目标时其余结构半透明虚化' : 'Fade other structures when one is selected'}
+          >
+            {isZh ? '透视' : 'Ghost'}
+          </button>
+          {!isMultiSystem && (
+            <button
+              type="button"
+              className={`toolbar-btn ${viewMode === 'region' ? 'active' : ''}`}
+              onClick={() => setViewMode(viewMode === 'region' ? 'normal' : 'region')}
+              title={isZh ? '按六大解剖分区教学着色（颅骨/脊柱/胸廓/上肢/下肢/听小骨）' : 'Color-code bones by anatomical region'}
+            >
+              {isZh ? '着色' : 'Region'}
+            </button>
+          )}
+          <button
+            type="button"
+            className={`toolbar-btn ${viewMode === 'isolate' ? 'active' : ''}`}
+            onClick={() => setViewMode(viewMode === 'isolate' ? 'normal' : 'isolate')}
+            disabled={isMultiSystem ? !selectedMultiPart : !selectedBone}
+            title={
+              (isMultiSystem ? selectedMultiPart : selectedBone)
+                ? (isZh ? '仅显示当前选中结构' : 'Show only the selected structure')
+                : (isZh ? '请先选中一个结构再隔离' : 'Select a structure first to isolate')
+            }
+          >
+            {isZh ? '隔离' : 'Isolate'}
+          </button>
+          {!isMultiSystem && (
+            <button
+              type="button"
+              className={`toolbar-btn ${showPins ? 'active' : ''}`}
+              onClick={toggleShowPins}
+              title={isZh ? '显示/隐藏 50 处 3D 高频骨性标志大头针（点击看定义）' : 'Toggle 50 3D osteology landmark pins'}
+            >
+              {isZh ? '标志' : 'Pins'}
+            </button>
+          )}
+        </div>
+        <span className="toolbar-divider" aria-hidden="true" />
 
         <div className="toolbar-group toolbar-clip" aria-label={isZh ? '剖面裁剪' : 'Section clipping'}>
           <span className="toolbar-label">{isZh ? '剖面' : 'Clip'}</span>
@@ -482,6 +502,21 @@ export default function ViewportToolbar({ locale = 'zh', poseGetterRef }) {
           </>
         )}
       </div>
+      {clipPlane.axis === 'y' && (
+        <div className="toolbar-axial-row" role="group" aria-label={isZh ? '横断面快捷层位' : 'Axial CT levels'}>
+          <span className="toolbar-axial-label">{isZh ? 'CT 层位' : 'CT Level'}</span>
+          {AXIAL_LEVEL_PRESETS.map((lvl) => (
+            <button
+              key={lvl.id}
+              type="button"
+              className={`toolbar-axial-chip ${Math.abs(clipPlane.position - lvl.pos) < 0.03 ? 'active' : ''}`}
+              onClick={() => setClipPlane({ position: lvl.pos })}
+            >
+              {isZh ? lvl.labelZh : lvl.labelEn}
+            </button>
+          ))}
+        </div>
+      )}
       </div>
     </>
   )
