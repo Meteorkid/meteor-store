@@ -1,3 +1,4 @@
+import { MAC_DESKTOP_BUNDLE_ID, MAC_DESKTOP_BUNDLE_PRODUCT_IDS } from '@/data/mac-desktop-bundle';
 import { openProjectIds } from '@/data/product-tracks';
 import type { Product } from '@/data/products';
 import type { Locale } from '@/i18n/routing';
@@ -68,4 +69,25 @@ export function productPrice(
     return { kind: 'claim', label: freeLicenseClaimLabel.zh, original: `¥${price.price}` };
   }
   return { kind: 'paid', label: `¥${price.price}`, original: price.originalPrice ? `¥${price.originalPrice}` : undefined };
+}
+
+/** 只在同币种、未持有且套装确实优惠时展示差额。差额用于比较，不代表购买后的补差升级。 */
+export function bundleComparison(id: string, prices: Offers & { cny: CnyPrices }, usd: boolean, owned: string[] | null) {
+  const singleIndex = MAC_DESKTOP_BUNDLE_PRODUCT_IDS.findIndex(item => item === id);
+  if (singleIndex < 0 || !owned) return null;
+  const ids = [...MAC_DESKTOP_BUNDLE_PRODUCT_IDS, MAC_DESKTOP_BUNDLE_ID];
+  if (ids.some(item => owned.includes(item) || prices.unavailable.includes(item)
+    || isFreeProduct(item, prices.siteFree, prices.freeIds))) return null;
+
+  const amounts = ids.map(item => {
+    if (!usd) return Math.round((prices.cny[priceKey('CNY', item, 'lifetime')]?.price ?? 0) * 100);
+    const offer = usdOfferView(item, prices, true);
+    return offer.href ? offer.amount : 0;
+  });
+  if (!amounts.every(value => Number.isSafeInteger(value) && value > 0)) return null;
+  const [first, second, total] = amounts;
+  const difference = total - amounts[singleIndex];
+  if (difference <= 0 || total >= first + second) return null;
+  const format = (minor: number) => usd ? usdLabel(minor) : `¥${minor / 100}`;
+  return { total: format(total), difference: format(difference) };
 }

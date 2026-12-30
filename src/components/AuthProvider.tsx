@@ -36,8 +36,8 @@ interface AuthContextType {
   loading: boolean;
   login: (email: string, password: string) => Promise<AuthActionResult>;
   verifyMfa: (mfaTicket: string, code: string, rememberDevice?: boolean) => Promise<AuthActionResult>;
-  register: (email: string, password: string, name?: string, captcha?: { token: string }) => Promise<AuthActionResult>;
-  resendVerification: (resendTicket: string) => Promise<string | null>;
+  register: (email: string, password: string, name?: string, captcha?: { token: string }, checkout?: string) => Promise<AuthActionResult>;
+  resendVerification: (resendTicket: string, checkout?: string) => Promise<string | null>;
   logout: () => Promise<void>;
   refresh: () => Promise<void>;
 }
@@ -138,7 +138,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } finally { identityWrites.current -= 1; }
   };
 
-  const register = async (email: string, password: string, name?: string, captcha?: { token: string }): Promise<AuthActionResult> => {
+  const register = async (email: string, password: string, name?: string, captcha?: { token: string }, checkout?: string): Promise<AuthActionResult> => {
     const res = await fetch('/api/auth/register', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -147,6 +147,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         password,
         name,
         locale,
+        checkout,
         ...(captcha && { captchaToken: captcha.token }),
       }),
     });
@@ -165,11 +166,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return { error: t('registerFailed') };
   };
 
-  const resendVerification = async (resendTicket: string): Promise<string | null> => {
+  const resendVerification = async (resendTicket: string, checkout?: string): Promise<string | null> => {
     const res = await fetch('/api/auth/resend-verification', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ resendTicket }),
+      body: JSON.stringify({ resendTicket, checkout }),
     });
     const data = await res.json();
     return res.ok ? null : data.error || t('registerFailed');

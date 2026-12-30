@@ -5,6 +5,7 @@ import { Link } from '@/i18n/navigation';
 import { getMastersRoundState } from '@/lib/masters/dates';
 import {
   buildCatalogueFacets,
+  compareCatalogueText,
   EMPTY_CATALOGUE_FILTERS,
   filterCatalogue,
   groupCatalogueSchools,
@@ -121,7 +122,7 @@ function FacetGroup({ title, options, selected, onToggle, clearLabel, showAllLab
     const firstSelected = selected.includes(first.value) ? 0 : 1;
     const secondSelected = selected.includes(second.value) ? 0 : 1;
     if (preserveOrder) return firstSelected - secondSelected;
-    return firstSelected - secondSelected || second.count - first.count || (first.label ?? first.value).localeCompare(second.label ?? second.value, 'zh-Hans-CN');
+    return firstSelected - secondSelected || second.count - first.count || compareCatalogueText(first.label ?? first.value, second.label ?? second.value);
   });
   const visible = expanded ? ordered : ordered.slice(0, limit);
   return <section className="border-t border-white/[0.07] pt-3 first:border-t-0 first:pt-0">

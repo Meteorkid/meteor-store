@@ -1,6 +1,9 @@
 import { and, desc, eq, ilike, inArray, ne, or, sql, type SQL } from 'drizzle-orm';
 import { db } from './db';
+import { orderAmounts } from './admin-order-amounts';
 import {
+  creemMistakeTerms,
+  creemRefundQuotes,
   creemReversals,
   licenseKeys,
   orders,
@@ -16,6 +19,9 @@ function escapeCommerceLike(input: string): string {
   return input.replace(/[\\%_]/g, (c) => `\\${c}`);
 }
 
+const amounts = orderAmounts();
+const deliveryFailed = and(eq(orders.status, 'paid'), eq(orders.deliveryStatus, 'failed'))!;
+
 export interface CommerceFilterOptions {
   query?: string;
   status?: string;
@@ -30,8 +36,10 @@ export interface CommerceInsights {
     cnyRefundedTotal: number;
     cnyPaidCount: number;
     usdPaidMinorTotal: number;
-    usdRefundedMinorTotal: number;
+    internationalRefunds: { currency: string; minor: number }[];
     usdPaidCount: number;
+    freeCount: number;
+    deliveryFailedCount: number;
     giftCount: number;
     softwareCodeCount: number;
     trialCount: number;
@@ -76,10 +84,14 @@ export async function listCommerceOperations(
       eq(orders.alipayTradeNo, q),
     )!);
   }
-  if (options.status && ['paid', 'pending', 'failed', 'refunded', 'revoked'].includes(options.status)) {
+  if (options.status === 'positive') {
+    conditions.push(amounts.paid);
+  } else if (options.status === 'delivery-failed') {
+    conditions.push(deliveryFailed);
+  } else if (options.status && ['paid', 'pending', 'failed', 'refunded', 'revoked'].includes(options.status)) {
     conditions.push(eq(orders.status, options.status));
   }
-  if (options.method && ['alipay', 'wechat', 'creem', PASS_GIFT_PAYMENT_METHOD].includes(options.method)) {
+  if (options.method && ['alipay', 'wechat', 'creem', 'free', PASS_GIFT_PAYMENT_METHOD].includes(options.method)) {
     conditions.push(eq(orders.paymentMethod, options.method));
   }
   const orderFilter = conditions.length > 0 ? and(...conditions) : undefined;
@@ -164,16 +176,32 @@ export async function getCommerceInsights(query?: string): Promise<CommerceInsig
       )
     : undefined;
 
-  const [orderAgg, codeCountRows, trialCountRows, softwareCodes, softwareTrials] = await Promise.all([
+  // 美元商品的实际扣款可能为日元等其他币种。按已核对的扣款币种汇总退款，
+  // 仅结清的误购报价扣费用，旧订单没有结算记录时沿用订单原币金额。
+  const refundCurrency = sql<string>`coalesce(${creemMistakeTerms.currency}, ${orders.currency})`;
+  const [orderAgg, refunds, codeCountRows, trialCountRows, softwareCodes, softwareTrials] = await Promise.all([
     db.select({
-      cnyPaidTotal: sql<number>`coalesce(sum(${orders.amountCny}) filter (where ${orders.status} = 'paid' and ${orders.paymentMethod} <> ${PASS_GIFT_PAYMENT_METHOD} and (${orders.currency} is null or ${orders.currency} = 'CNY')), 0)::float8`,
-      cnyRefundedTotal: sql<number>`coalesce(sum(${orders.amountCny}) filter (where ${orders.status} = 'refunded' and ${orders.paymentMethod} <> ${PASS_GIFT_PAYMENT_METHOD} and (${orders.currency} is null or ${orders.currency} = 'CNY')), 0)::float8`,
-      cnyPaidCount: sql<number>`count(*) filter (where ${orders.status} = 'paid' and ${orders.paymentMethod} <> ${PASS_GIFT_PAYMENT_METHOD} and (${orders.currency} is null or ${orders.currency} = 'CNY'))::int`,
-      usdPaidMinorTotal: sql<number>`coalesce(sum(${orders.amountMinor}) filter (where ${orders.status} = 'paid' and ${orders.paymentMethod} <> ${PASS_GIFT_PAYMENT_METHOD} and ${orders.currency} = 'USD'), 0)::int`,
-      usdRefundedMinorTotal: sql<number>`coalesce(sum(${orders.amountMinor}) filter (where ${orders.status} = 'refunded' and ${orders.paymentMethod} <> ${PASS_GIFT_PAYMENT_METHOD} and ${orders.currency} = 'USD'), 0)::int`,
-      usdPaidCount: sql<number>`count(*) filter (where ${orders.status} = 'paid' and ${orders.paymentMethod} <> ${PASS_GIFT_PAYMENT_METHOD} and ${orders.currency} = 'USD')::int`,
+      cnyPaidTotal: sql<number>`coalesce(sum(${orders.amountCny}) filter (where ${orders.status} = 'paid' and ${amounts.cny}), 0)::float8`,
+      cnyRefundedTotal: sql<number>`coalesce(sum(${orders.amountCny}) filter (where ${orders.status} = 'refunded' and ${amounts.cny}), 0)::float8`,
+      cnyPaidCount: sql<number>`count(*) filter (where ${orders.status} = 'paid' and ${amounts.cny})::int`,
+      usdPaidMinorTotal: sql<number>`coalesce(sum(${orders.amountMinor}) filter (where ${orders.status} = 'paid' and ${amounts.usd}), 0)`,
+      usdPaidCount: sql<number>`count(*) filter (where ${orders.status} = 'paid' and ${amounts.usd})::int`,
+      freeCount: sql<number>`count(*) filter (where ${orders.status} = 'paid' and ${orders.paymentMethod} = 'free')::int`,
+      deliveryFailedCount: sql<number>`count(*) filter (where ${deliveryFailed})::int`,
       giftCount: sql<number>`count(*) filter (where ${orders.status} = 'paid' and ${orders.paymentMethod} = ${PASS_GIFT_PAYMENT_METHOD})::int`,
     }).from(orders),
+    db.select({
+      currency: refundCurrency,
+      minor: sql<number>`sum(coalesce(${creemMistakeTerms.paidMinor}, ${orders.amountMinor}) - coalesce(${creemRefundQuotes.feeMinor}, 0))`,
+    }).from(orders)
+      .leftJoin(creemMistakeTerms, eq(creemMistakeTerms.orderId, orders.id))
+      .leftJoin(creemRefundQuotes, and(
+        eq(creemRefundQuotes.orderId, creemMistakeTerms.orderId),
+        eq(creemRefundQuotes.status, 'settled'),
+      ))
+      .where(and(eq(orders.status, 'refunded'), amounts.usd))
+      .groupBy(refundCurrency)
+      .orderBy(refundCurrency),
     db.select({ total: sql<number>`count(*)::int` }).from(softwareLicenseCodes),
     db.select({ total: sql<number>`count(*)::int` }).from(softwareLicenseTrials),
     db.select({
@@ -200,8 +228,10 @@ export async function getCommerceInsights(query?: string): Promise<CommerceInsig
       cnyRefundedTotal: Number(agg?.cnyRefundedTotal ?? 0),
       cnyPaidCount: Number(agg?.cnyPaidCount ?? 0),
       usdPaidMinorTotal: Number(agg?.usdPaidMinorTotal ?? 0),
-      usdRefundedMinorTotal: Number(agg?.usdRefundedMinorTotal ?? 0),
+      internationalRefunds: refunds.map(row => ({ currency: row.currency, minor: Number(row.minor) })),
       usdPaidCount: Number(agg?.usdPaidCount ?? 0),
+      freeCount: Number(agg?.freeCount ?? 0),
+      deliveryFailedCount: Number(agg?.deliveryFailedCount ?? 0),
       giftCount: Number(agg?.giftCount ?? 0),
       softwareCodeCount: Number(codeCountRows[0]?.total ?? 0),
       trialCount: Number(trialCountRows[0]?.total ?? 0),

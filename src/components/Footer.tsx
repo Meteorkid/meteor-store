@@ -10,6 +10,7 @@ import FooterCopyright from './FooterCopyright';
 import BrandMark from './BrandMark';
 
 const resourceLinks = [
+  ...(SHOW_PRICING ? [{ key: 'pricing', href: '/pricing' }] as const : []),
   { key: 'docs', href: '/docs' },
   { key: 'blog', href: '/blog' },
   { key: 'story', href: '/story' },

@@ -1,3 +1,4 @@
+import { latestSnapshotRelease } from '@/data/product-changelog';
 import type { AnchorHTMLAttributes, ImgHTMLAttributes } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -113,10 +114,33 @@ describe('产品媒体与获取入口', () => {
     expect(await DownloadSection({ product: { ...product('xnook'), downloads: [] } })).toBeNull();
   });
 
+  it.each(['zh', 'en'] as const)('%s 仅在当前 Mac 版本与快照相符时展示对应发布日期', async locale => {
+    state.locale = locale;
+    const app = product('xisland');
+    const latest = latestSnapshotRelease(app.id)!;
+    const html = renderToStaticMarkup(await DownloadSection({ product: {
+      ...app, downloads: app.downloads?.map(item => item.id === 'dmg' ? { ...item, version: latest.tag.replace(/^v/, '') } : item),
+    } }));
+    expect(html).toContain(latest.published);
+    expect(html).toContain(latest.tag);
+    expect(html).not.toContain('ProductDetailPage.latestRelease');
+  });
+
+  it('目录切换与日志更新不同步时只展示可下载的 Mac 版本', async () => {
+    const xnook = product('xnook');
+    const html = renderToStaticMarkup(await DownloadSection({ product: {
+      ...xnook, downloads: xnook.downloads?.map(item => item.id === 'dmg' ? { ...item, version: '9.1.0' } : item),
+    } }));
+    expect(html).toContain('Mac version available here · 9.1.0');
+    expect(html).not.toContain('Latest release');
+    expect(html).not.toContain('xattr');
+  });
+
   it('DuoCast ZIP 下载也显示对应的未公证安装提示', async () => {
     const html = renderToStaticMarkup(await DownloadSection({ product: product('duocast') }));
     expect(html).toContain('data-file="macos-arm64" data-gated="false"');
-    expect(html).toContain('xattr -cr &quot;/Applications/DuoCast.app&quot;');
+    expect(html).not.toContain('xattr');
+    expect(html).toContain('/docs/macos-cannot-open-app');
     expect(html).toContain(en.ProductDetailPage.macInstallTitle);
   });
 

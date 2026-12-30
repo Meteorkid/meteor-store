@@ -25,7 +25,8 @@ SOFTWARE.
 // @ts-nocheck
 /* eslint-disable */
 
-import { getMediaPipeHandsAssetUrl } from '../mediapipe';
+import { getMediaPipeHandsAssetUrl, loadMediaPipe, withinGestureTimeout, HANDS_INIT_TIMEOUT } from '../mediapipe';
+import { runHandFrames } from '../hand-frames';
 import { acquireCameraStream } from '../camera-access';
 
 'use strict';
@@ -72,11 +73,14 @@ const i18n = {
         closeControls: 'Close controls',
         cameraRequesting: 'Requesting camera access…',
         cameraTimeout: 'Camera permission timed out. Allow it in the address bar, then retry.',
-        gestureLoading: 'Loading the gesture model…',
+        gestureLoading: 'Loading the gesture model. The first download may take a minute…',
         gestureFailed: 'Gesture control could not start. Retry or refresh the page.',
         cameraReady: 'Camera ready',
+        cameraLost: 'No video frames received. Check the camera and try again.',
         cameraDenied: 'Camera unavailable. Check browser permission and retry.',
-        retryCamera: 'Retry camera',
+        retryCamera: 'Retry',
+        cancelGesture: 'Cancel',
+        gestureStopped: 'Gesture control off',
     },
     zh: {
         quality: '画质',
@@ -117,11 +121,14 @@ const i18n = {
         closeControls: '关闭控制面板',
         cameraRequesting: '正在请求摄像头权限…',
         cameraTimeout: '摄像头授权等待超时，请在地址栏允许摄像头后重试。',
-        gestureLoading: '正在加载手势模型…',
+        gestureLoading: '正在加载手势模型，首次使用可能需要约 1 分钟…',
         gestureFailed: '手势控制启动失败，请重试或刷新页面。',
         cameraReady: '摄像头已就绪',
+        cameraLost: '摄像头画面已中断，请检查设备后重试。',
         cameraDenied: '无法使用摄像头，请检查浏览器权限后重试。',
-        retryCamera: '重试摄像头',
+        retryCamera: '重试',
+        cancelGesture: '取消',
+        gestureStopped: '手势已关闭',
     }
 };
 
@@ -257,14 +264,16 @@ function setCameraStatus(messageKey, tone = '') {
     if (!cameraStatusText || !cameraRetryButton) return;
     cameraStatusText.textContent = t(messageKey);
     cameraStatusText.parentElement.dataset.tone = tone;
-    cameraRetryButton.hidden = !['cameraDenied', 'cameraTimeout', 'gestureFailed'].includes(messageKey);
+    const canCancel = gestureEnabled && ['gestureLoading', 'cameraRequesting'].includes(messageKey);
+    cameraRetryButton.textContent = t(canCancel ? 'cancelGesture' : 'retryCamera');
+    cameraRetryButton.hidden = !canCancel && !['cameraDenied', 'cameraTimeout', 'cameraLost', 'gestureFailed'].includes(messageKey);
 }
 
 // ============================================
 // 摄像头 + 手势 + 背景 统一管理
 // ============================================
 
-let mediaPipeReady = typeof Hands !== 'undefined';
+let disposed = false;
 
 // --- 状态 ---
 let gestureEnabled = false;   // 手势追踪开关
@@ -288,16 +297,19 @@ window.addEventListener('resize', resizeCameraBg);
 
 // --- MediaPipe 实例 ---
 let handsInstance = null;
+let startingCamera = null;
+let cameraGeneration = 0;
+let stopHandFrames = null;
 let cameraStream = null;
 let cameraFrameId = null;
-let cameraProcessing = false;
-let lastGestureFrameTime = 0;
 const GESTURE_FRAME_INTERVAL = 1000 / 15;
 
 // ============================================
 // 背景模式
 // ============================================
+let backgroundAttempt = 0;
 async function setBgMode(mode) {
+    const attempt = ++backgroundAttempt;
     bgMode = mode;
 
     // 重置所有背景状态
@@ -317,8 +329,10 @@ async function setBgMode(mode) {
 
     // 背景变化后重新评估摄像头需求
     const cameraReady = await syncCamera();
+    if (disposed || attempt !== backgroundAttempt) return;
     if (mode === 'camera' && !cameraReady) {
         bgMode = 'black';
+        if (!isCameraNeeded()) stopCamera();
         cameraBg.style.display = 'none';
         fogOverlay.style.display = 'none';
         config.TRANSPARENT = false;
@@ -334,27 +348,22 @@ function isCameraNeeded() {
 }
 
 async function syncCamera() {
-    if (isCameraNeeded() && !cameraStream) {
-        const started = await startCamera();
-        if (!started) return false;
-    } else if (!isCameraNeeded() && cameraStream) {
-        stopCamera();
+    if (!isCameraNeeded()) {
+        if (cameraStream || startingCamera) stopCamera();
+        return true;
     }
-    if (gestureEnabled && !handsInstance) {
-        setCameraStatus('gestureLoading', 'working');
-        try {
-            await initHands();
-        } catch (error) {
-            console.error('MediaPipe Hands initialization failed:', error);
-            setCameraStatus('gestureFailed', 'error');
-            return false;
-        }
+    if (startingCamera) return startingCamera;
+    if (cameraStream) return true;
+    const pending = startCamera(cameraGeneration);
+    startingCamera = pending;
+    try {
+        return await pending;
+    } finally {
+        if (startingCamera === pending) startingCamera = null;
     }
-    return true;
 }
 
-async function startCamera() {
-    if (cameraStream) return true;
+async function startCamera(generation) {
     if (!gestureVideo || !navigator.mediaDevices?.getUserMedia) {
         setCameraStatus('cameraDenied', 'error');
         return false;
@@ -367,6 +376,10 @@ async function startCamera() {
         }),
         { timeoutMs: 12_000 }
     );
+    if (disposed || generation !== cameraGeneration || !isCameraNeeded()) {
+        if (access.ok) access.stream.getTracks().forEach(track => track.stop());
+        return false;
+    }
     if (!access.ok) {
         setCameraStatus(access.reason === 'timeout' ? 'cameraTimeout' : 'cameraDenied', 'error');
         return false;
@@ -375,22 +388,25 @@ async function startCamera() {
     cameraStream = access.stream;
     gestureVideo.srcObject = cameraStream;
     try {
-        await withTimeout(gestureVideo.play(), 5_000, 'Camera video start timed out');
+        await withinGestureTimeout(gestureVideo.play(), 5_000, 'Camera video start timed out');
     } catch (error) {
+        if (cameraStream !== access.stream) return false;
         console.error('Camera video start failed:', error);
         stopCamera();
         setCameraStatus('cameraDenied', 'error');
         return false;
     }
+    if (disposed || cameraStream !== access.stream) return false;
     scheduleCameraFrame();
-    setCameraStatus('cameraReady', 'success');
+    if (!gestureEnabled) setCameraStatus('cameraReady', 'success');
     return true;
 }
 
 function stopCamera() {
+    cameraGeneration++;
     if (cameraFrameId !== null) cancelAnimationFrame(cameraFrameId);
     cameraFrameId = null;
-    cameraProcessing = false;
+    startingCamera = null;
     if (cameraStream) cameraStream.getTracks().forEach((track) => track.stop());
     cameraStream = null;
     if (gestureVideo) {
@@ -414,73 +430,43 @@ function drawCameraFrame() {
 }
 
 function scheduleCameraFrame() {
-    if (!cameraStream) return;
-    cameraFrameId = requestAnimationFrame(processCameraFrame);
-}
-
-async function processCameraFrame(timestamp) {
-    cameraFrameId = null;
-    if (!cameraStream) return;
-    drawCameraFrame();
-    if (
-        gestureEnabled &&
-        handsInstance &&
-        gestureVideo.readyState >= 2 &&
-        !cameraProcessing &&
-        timestamp - lastGestureFrameTime >= GESTURE_FRAME_INTERVAL
-    ) {
-        cameraProcessing = true;
-        lastGestureFrameTime = timestamp;
-        try {
-            await handsInstance.send({ image: gestureVideo });
-        } catch (error) {
-            console.error('MediaPipe gesture frame failed:', error);
-        } finally {
-            cameraProcessing = false;
-        }
-    }
-    scheduleCameraFrame();
-}
-
-async function withTimeout(promise, timeoutMs, message) {
-    let timeoutHandle;
-    try {
-        return await Promise.race([
-            promise,
-            new Promise((_, reject) => {
-                timeoutHandle = setTimeout(() => reject(new Error(message)), timeoutMs);
-            })
-        ]);
-    } finally {
-        if (timeoutHandle) clearTimeout(timeoutHandle);
-    }
-}
-
-// ============================================
-// MediaPipe Hands 初始化
-// ============================================
-async function initHands() {
-    if (handsInstance) return;
-    if (!mediaPipeReady) {
-        throw new Error('MediaPipe Hands is unavailable');
-    }
-
-    const nextHands = new Hands({
-        locateFile: getMediaPipeHandsAssetUrl
+    if (!cameraStream || cameraFrameId !== null) return;
+    cameraFrameId = requestAnimationFrame(() => {
+        cameraFrameId = null;
+        if (!cameraStream) return;
+        drawCameraFrame();
+        scheduleCameraFrame();
     });
-    nextHands.setOptions({
-        maxNumHands: 1,
-        modelComplexity: 0,          // 0=精简模型，最快
-        minDetectionConfidence: 0.6, // 适中阈值，减少误检
-        minTrackingConfidence: 0.5   // 追踪稳定
-    });
-    nextHands.onResults(onHandResults);
+}
+
+async function initHands(attempt) {
+    const stale = () => disposed || !gestureEnabled || attempt !== gestureAttempt;
+    await loadMediaPipe();
+    if (stale()) return;
+    const nextHands = new Hands({ locateFile: getMediaPipeHandsAssetUrl });
     try {
-        await withTimeout(nextHands.initialize(), 20_000, 'Gesture model initialization timed out');
+        nextHands.setOptions({
+            maxNumHands: 1,
+            modelComplexity: 0,
+            minDetectionConfidence: 0.6,
+            minTrackingConfidence: 0.5
+        });
+        await withinGestureTimeout(nextHands.initialize(), HANDS_INIT_TIMEOUT, 'Gesture model initialization timed out');
+        if (stale()) return;
+        stopHandFrames = runHandFrames(gestureVideo, cameraStream, nextHands, {
+            interval: GESTURE_FRAME_INTERVAL,
+            onResult: onHandResults,
+            onReady: () => setCameraStatus('cameraReady', 'success'),
+            onFailure: (source) => {
+                if (stale()) return;
+                stopGesture();
+                if (source === 'video' && bgMode === 'camera') void setBgMode('black');
+                setCameraStatus(source === 'video' ? 'cameraLost' : 'gestureFailed', 'error');
+            },
+        });
         handsInstance = nextHands;
-    } catch (error) {
-        void nextHands.close().catch(() => {});
-        throw error;
+    } finally {
+        if (handsInstance !== nextHands) void nextHands.close().catch(() => {});
     }
 }
 
@@ -620,7 +606,7 @@ function onHandResults(results) {
 // ============================================
 // 手势开关（防竞态锁）
 // ============================================
-let gestureToggling = false;
+let gestureAttempt = 0;
 let gestureBtnRef = null; // 保存按钮引用，用于状态更新
 
 function updateGestureBtnUI() {
@@ -637,38 +623,51 @@ function updateGestureBtnUI() {
         : '3px solid rgba(255,255,255,0.15)';
 }
 
-async function toggleGesture() {
-    if (gestureToggling) return; // 防止快速连按
-    gestureToggling = true;
+function releaseHands() {
+    stopHandFrames?.();
+    stopHandFrames = null;
+    if (handsInstance) void handsInstance.close().catch(() => {});
+    handsInstance = null;
+}
 
-    const enabling = !gestureEnabled;
-    gestureEnabled = enabling;
+function stopGesture() {
+    gestureEnabled = false;
+    releaseHands();
+    for (const fs of fingerStates) {
+        if (fs.pointer.down) updatePointerUpData(fs.pointer);
+    }
+    fingerStates = [];
+    if (bgMode !== 'camera') stopCamera();
+    updateGestureBtnUI();
+}
+
+async function toggleGesture() {
+    if (disposed) return;
+    // 模型可能仍在下载。再次点击立即关闭独占的摄像头，迟到的回调不能重新点亮状态。
+    const attempt = ++gestureAttempt;
+    if (gestureEnabled) {
+        stopGesture();
+        setCameraStatus('gestureStopped');
+        return;
+    }
+    gestureEnabled = true;
+    updateGestureBtnUI();
     try {
-        if (enabling) {
-            fingerStates = [];
-            const cameraReady = await syncCamera();
-            if (!cameraReady) {
-                gestureEnabled = false;
-                if (bgMode !== 'camera') stopCamera();
-                return;
-            }
-            setCameraStatus('cameraReady', 'success');
-        } else {
-            // 抬起所有指针
-            for (const fs of fingerStates) {
-                if (fs.pointer.down) updatePointerUpData(fs.pointer);
-            }
-            fingerStates = [];
-            await syncCamera();
+        const ok = await syncCamera();
+        if (disposed || attempt !== gestureAttempt) return;
+        if (!ok) {
+            stopGesture();
+            return;
         }
+        setCameraStatus('gestureLoading', 'working');
+        await initHands(attempt);
     } catch (error) {
+        if (disposed || attempt !== gestureAttempt) return;
         console.error('Gesture toggle failed:', error);
-        gestureEnabled = false;
-        if (bgMode !== 'camera') stopCamera();
+        stopGesture();
         setCameraStatus('gestureFailed', 'error');
     } finally {
-        updateGestureBtnUI();
-        gestureToggling = false;
+        if (!disposed && attempt === gestureAttempt) updateGestureBtnUI();
     }
 }
 
@@ -873,9 +872,6 @@ function startGUI () {
         gestureBtnRef.__li.style.borderLeft = gestureEnabled
             ? '3px solid #34C759'
             : '3px solid rgba(255,255,255,0.15)';
-        if (!mediaPipeReady) {
-            gestureBtnRef.__li.style.opacity = '0.55';
-        }
     } catch (e2) {
         console.error('Gesture GUI error:', e2);
     }
@@ -888,13 +884,7 @@ function startGUI () {
     cameraRetryButton.type = 'button';
     cameraRetryButton.textContent = t('retryCamera');
     cameraRetryButton.hidden = true;
-    cameraRetryButton.addEventListener('click', async () => {
-        if (!gestureEnabled) {
-            await toggleGesture();
-        } else {
-            await syncCamera();
-        }
-    });
+    cameraRetryButton.addEventListener('click', toggleGesture);
     cameraStatus.append(cameraStatusText, cameraRetryButton);
     commonFolder.__ul.appendChild(cameraStatus);
 
@@ -1630,7 +1620,7 @@ let bloomFramebuffers = [];
 let sunrays;
 let sunraysTemp;
 
-let ditheringTexture = createTextureAsync('LDR_LLL1_0.png');
+const ditheringTexture = createDitheringTexture();
 
 const blurProgram            = new Program(blurVertexShader, blurShader);
 const copyProgram            = new Program(baseVertexShader, copyShader);
@@ -1798,36 +1788,24 @@ function resizeDoubleFBO (target, w, h, internalFormat, format, type, param) {
     return target;
 }
 
-function createTextureAsync (url) {
-    let texture = gl.createTexture();
+// 亮部抖动只会采样红色通道。在本地生成可平铺的小纹理，避免依赖页面相对路径。
+function createDitheringTexture () {
+    const size = 64;
+    const pixels = new Uint8Array(size * size * 4);
+    for (let i = 0; i < pixels.length; i += 4) pixels[i] = Math.floor(Math.random() * 256);
+    const texture = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, texture);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([255, 255, 255]));
-
-    let obj = {
-        texture,
-        width: 1,
-        height: 1,
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, size, size, 0, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+    return {
+        texture, width: size, height: size,
         attach (id) {
             gl.activeTexture(gl.TEXTURE0 + id);
             gl.bindTexture(gl.TEXTURE_2D, texture);
             return id;
         }
     };
-
-    let image = new Image();
-    image.onload = () => {
-        obj.width = image.width;
-        obj.height = image.height;
-        gl.bindTexture(gl.TEXTURE_2D, texture);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, image);
-    };
-    image.src = url;
-
-    return obj;
 }
 
 function updateKeywords () {
@@ -2348,11 +2326,10 @@ function hashCode (s) {
  * note: 模块级 window 事件监听无法在此移除，但页面级应用单次挂载，可接受。
  */
 export function destroyFluidSim () {
+    disposed = true;
+    gestureEnabled = false;
     stopCamera();
-    if (handsInstance) {
-        void handsInstance.close().catch(() => {});
-        handsInstance = null;
-    }
+    releaseHands();
     if (rafId !== null) {
         cancelAnimationFrame(rafId);
         rafId = null;

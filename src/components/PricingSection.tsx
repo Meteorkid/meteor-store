@@ -166,6 +166,12 @@ export default function PricingSection({
             三档作为星座的三颗主星，星轨连线横向贯穿，玻璃卡背后透出夜空。
             连线是纯装饰，不承载交互，prefers-reduced-motion 下不播动画。 */}
         <div id="pass" className="relative mx-auto max-w-5xl scroll-mt-24">
+          <h3 className="mb-3 text-center text-2xl font-bold text-white">Meteor Pass</h3>
+          <p className="mx-auto mb-7 max-w-2xl text-center text-sm text-white/75">
+            {locale === 'en'
+              ? 'Includes both desktop apps and future personal tools in the XIsland line. Pick a term below.'
+              : '包含两款桌面软件，以及 XIsland 产品线未来新增的个人工具。按需要选择期限。'}
+          </p>
           {cosmic && <ConstellationField />}
           <PassStatusNotice error={pass.error} onRetry={pass.retry} />
 

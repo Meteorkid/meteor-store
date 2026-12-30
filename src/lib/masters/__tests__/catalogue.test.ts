@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mastersCatalogue } from '@/data/masters-catalogue';
-import { buildCatalogueFacets, EMPTY_CATALOGUE_FILTERS, filterCatalogue, groupCatalogueSchools, latestVerifiedOn, mergeCatalogue } from '../catalogue';
+import { buildCatalogueFacets, compareCatalogueText, EMPTY_CATALOGUE_FILTERS, filterCatalogue, groupCatalogueSchools, latestVerifiedOn, mergeCatalogue } from '../catalogue';
 
 const now = new Date('2026-12-05T09:00:00+08:00');
 
@@ -168,4 +168,10 @@ describe('多级筛选', () => {
     expect(groups[0].schools[0].university).toBe('香港大学');
     expect(groups[0].schools).toHaveLength(8);
   });
+});
+
+it('硕博同分筛选项不依赖浏览器的中文分词与 ICU 版本', () => {
+  const terms = ['2027 年 8 月入学', '2027 学年', '2027 年 9 月入学'];
+  expect([...terms].sort(compareCatalogueText)).toEqual(['2027 学年', '2027 年 8 月入学', '2027 年 9 月入学']);
+  expect(compareCatalogueText('2027 学年', '2027 学年')).toBe(0);
 });

@@ -1,3 +1,4 @@
+import { validatedCheckout } from '@/lib/pricing/return';
 import { randomUUID } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { hash } from 'bcryptjs';
@@ -86,7 +87,7 @@ export async function POST(req: NextRequest) {
 
   let emailSent = true;
   try {
-    await sendEmailVerification({ email, token: verificationToken, locale });
+    await sendEmailVerification({ email, token: verificationToken, locale, checkout: validatedCheckout(body?.checkout) });
   } catch {
     emailSent = false;
     console.error('Verification email send failed after registration', { userId: id });

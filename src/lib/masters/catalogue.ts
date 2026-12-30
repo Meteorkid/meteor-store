@@ -4,6 +4,12 @@ import { getMastersRoundState, type RoundTimingInput } from '@/lib/masters/dates
 import { mastersRegions, type MastersRegion, type MastersRound, type MastersRoundDetails } from '@/lib/masters/types';
 import { programmeKey } from '@/lib/admissions/programme';
 
+// 同一份目录会在 Node 和浏览器各排序一次。不同 ICU 版本对中英文和空格的排序不同，
+// 所以只在业务排序的同分项用稳定的字符串次序，避免首帧筛选标签和项目错位。
+export function compareCatalogueText(a: string, b: string): number {
+  return a === b ? 0 : a < b ? -1 : 1;
+}
+
 export interface CatalogueFilters {
   year: number;
   regions: string[];
@@ -91,8 +97,8 @@ function roundRank(round: RoundTimingInput, now: Date): number {
 
 function sortRounds(rounds: MastersRound[], now: Date): MastersRound[] {
   return [...rounds].sort((first, second) => roundRank(first, now) - roundRank(second, now)
-    || (first.details.deadlineOn ?? '').localeCompare(second.details.deadlineOn ?? '')
-    || first.id.localeCompare(second.id));
+    || compareCatalogueText(first.details.deadlineOn ?? '', second.details.deadlineOn ?? '')
+    || compareCatalogueText(first.id, second.id));
 }
 
 function nextOpenRound(rounds: MastersRound[], now: Date): MastersRound | null {
@@ -222,17 +228,17 @@ export function buildCatalogueFacets(programmes: CatalogueProgramme[], filters: 
     })),
     universities: [...countBy(except('universities'), programme => programme.university).entries()]
       .map(([value, count]) => ({ value, count }))
-      .sort((first, second) => first.value.localeCompare(second.value, 'zh-Hans-CN')),
+      .sort((first, second) => compareCatalogueText(first.value, second.value)),
     subjects: [...countBy(except('subjects'), programme => programme.subject).entries()]
       .map(([value, count]) => ({ value, count }))
-      .sort((first, second) => second.count - first.count || first.value.localeCompare(second.value, 'zh-Hans-CN')),
+      .sort((first, second) => second.count - first.count || compareCatalogueText(first.value, second.value)),
     studyTypes: (['taught', 'research'] as const).map(value => ({
       value,
       count: except('studyTypes').filter(programme => programme.studyType === value).length,
     })),
     intakes: [...countBy(except('intakes'), programme => programme.intakeLabel).entries()]
       .map(([value, count]) => ({ value, count }))
-      .sort((first, second) => first.value.localeCompare(second.value)),
+      .sort((first, second) => compareCatalogueText(first.value, second.value)),
   };
 }
 
@@ -249,7 +255,7 @@ export function groupCatalogueSchools(programmes: CatalogueProgramme[], now: Dat
     if (!schools) return [];
     const groups: CatalogueSchoolGroup[] = [...schools.entries()].map(([key, schoolProgrammes]) => {
       // 已有核验轮次的项目排在前面，用户先看到能行动的项目，而不是被 0 轮次淹没。
-      const sorted = [...schoolProgrammes].sort((first, second) => (second.rounds.length > 0 ? 1 : 0) - (first.rounds.length > 0 ? 1 : 0) || first.programme.localeCompare(second.programme));
+      const sorted = [...schoolProgrammes].sort((first, second) => (second.rounds.length > 0 ? 1 : 0) - (first.rounds.length > 0 ? 1 : 0) || compareCatalogueText(first.programme, second.programme));
       const withRounds = sorted.filter(programme => programme.rounds.length > 0);
       const nextRound = withRounds.map(programme => programme.nextRound).filter((round): round is CatalogueRound => Boolean(round))
         .sort((first, second) => roundRank(first, now) - roundRank(second, now))[0] ?? null;
@@ -262,7 +268,7 @@ export function groupCatalogueSchools(programmes: CatalogueProgramme[], now: Dat
         nextRound,
         roundCount: sorted.reduce((total, programme) => total + programme.rounds.length, 0),
       };
-    }).sort((first, second) => schoolRank(meta.id, first.university) - schoolRank(meta.id, second.university) || first.university.localeCompare(second.university, 'zh-Hans-CN'));
+    }).sort((first, second) => schoolRank(meta.id, first.university) - schoolRank(meta.id, second.university) || compareCatalogueText(first.university, second.university));
     return [{
       region: meta.id,
       schools: groups,

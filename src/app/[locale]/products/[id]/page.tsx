@@ -21,7 +21,7 @@ import ProductPriceLabel from '@/components/ProductPriceLabel';
 import { CREEM_PRODUCTS } from '@/lib/creem';
 import { canDeliverCreem } from '@/lib/pricing/availability';
 import { lifetimeOwnership } from '@/lib/pricing/ownership';
-import { productPrice, usdOfferView } from '@/lib/pricing/display';
+import { bundleComparison, productPrice, usdOfferView } from '@/lib/pricing/display';
 import ProductCommunityPreview from '@/components/product-community/ProductCommunityPreview';
 import PermissionNote from '@/components/PermissionNote';
 import { getBrowserExperience } from '@/data/app-manifest';
@@ -109,7 +109,8 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
   const useUsd = !!international && currency !== 'CNY';
   const label = productPrice(raw, prices, useUsd ? 'en' : 'zh');
   const cnySelected = !!international && !useUsd;
-  const usd = useUsd && prices ? usdOfferView(id, prices, canDeliverCreem(), await lifetimeOwnership()) : undefined;
+  const owned = prices && needsQuote ? await lifetimeOwnership() : [];
+  const usd = useUsd && prices ? usdOfferView(id, prices, canDeliverCreem(), owned) : undefined;
   const showPricing = SHOW_PRICING && (!needsQuote || label.kind !== 'unavailable');
   const product = priceProduct(localizeProduct(raw, locale as Locale), prices?.cny ?? {});
   const isAnnual = annual === 'true';
@@ -135,6 +136,8 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
   const freeLicenseOffer = !!prices && hasLimitedFreeLicense(product, isFreeProduct(id, prices.siteFree, prices.freeIds));
   // 领过码就把下载区的引导换成「去账户页查看」，不再劝人重复领取一次。
   const licenseClaimed = usd?.owned || (softwareTrial && await hasClaimedLicense(id));
+  const bundle = prices && !licenseClaimed && label.kind === 'paid' && (!useUsd || usd?.href)
+    ? bundleComparison(id, prices, useUsd, owned) : null;
   const studentSubject = encodeURIComponent(`${student('emailSubject')} · ${product.name}`);
   const studentLink = 'inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2';
   const studentActions = (
@@ -210,10 +213,6 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
           </div>
           <div className={styles.summary}>
             <p className={styles.description}>{product.description}</p>
-            <aside aria-label={student('title')} className="mt-4 max-w-xl rounded-2xl border border-[var(--site-border)] bg-[var(--site-choice)] px-3 pb-3 min-[360px]:px-4">
-              <div className="flex flex-wrap items-center justify-between gap-x-2">{studentActions}</div>
-              <p className="text-sm leading-6 text-pretty text-white/80">{student('productHint')}</p>
-            </aside>
             <div className={styles.actions}>
               {launchLink}
               {downloadLink}
@@ -232,43 +231,51 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
                   <span className="text-white/75">{useUsd ? 'USD · Lifetime' : t('periodLifetime')} ↓</span>
                 </a>
               )}
-              {product.sourcePreview && (
-                <a
-                  href={product.sourcePreview.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4"
-                >
-                  {product.sourcePreview.label}
-                </a>
-              )}
-              {product.github && (
-                <a
-                  href={product.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={!primaryDownload && !experience ? styles.primary : 'gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10'}
-                >
-                  <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.68-.22.68-.48 0-.24-.01-.87-.01-1.71-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02.8-.22 1.65-.33 2.5-.33s1.7.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85 0 1.34-.01 2.42-.01 2.75 0 .27.18.58.69.48A10.01 10.01 0 0 0 22 12c0-5.52-4.48-10-10-10z" /></svg>
-                  {t('viewOnGitHub')}
-                </a>
-              )}
-              {product.demo && (
-                <a href={product.demo} target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10">
-                  {t('liveDemo')}
-                </a>
-              )}
             </div>
+            {softwareTrial && primaryDownload && !primaryDownload.gated && !freeLicenseOffer && !licenseClaimed && (
+              <p className="mt-3 text-sm font-medium text-white/80">{t('desktopTrial')}</p>
+            )}
+            <aside aria-label={student('title')} className="mt-4 max-w-xl rounded-2xl border border-[var(--site-border)] bg-[var(--site-choice)] px-3 pb-3 min-[360px]:px-4">
+              <div className="flex flex-wrap items-center justify-between gap-x-2">{studentActions}</div>
+              <p className="text-sm leading-6 text-pretty text-white/80">{student('productHint')}</p>
+            </aside>
+            {(product.sourcePreview || product.github || product.demo) && (
+              <div className={styles.actions}>
+                {product.sourcePreview && (
+                  <a
+                    href={product.sourcePreview.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4"
+                  >
+                    {product.sourcePreview.label}
+                  </a>
+                )}
+                {product.github && (
+                  <a
+                    href={product.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={!primaryDownload && !experience ? styles.primary : 'gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10'}
+                  >
+                    <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.68-.22.68-.48 0-.24-.01-.87-.01-1.71-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02.8-.22 1.65-.33 2.5-.33s1.7.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85 0 1.34-.01 2.42-.01 2.75 0 .27.18.58.69.48A10.01 10.01 0 0 0 22 12c0-5.52-4.48-10-10-10z" /></svg>
+                    {t('viewOnGitHub')}
+                  </a>
+                )}
+                {product.demo && (
+                  <a href={product.demo} target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10">
+                    {t('liveDemo')}
+                  </a>
+                )}
+              </div>
+            )}
             {primaryDownload && freeLicenseOffer && !licenseClaimed && (
               <p className="mt-3 text-sm leading-6 text-white/75">{t('trialClaimHint')}</p>
             )}
             {product.macBundleName && primaryDownload && (
-              <p className="mt-2 text-sm leading-6 text-amber-200/90">
-                {locale === 'en'
-                  ? 'Heads-up before you download: this build is not notarized by Apple yet, so macOS may say it is “damaged”. The download section below shows the one-line fix.'
-                  : '下载前先知道：安装包还没做苹果公证，macOS 可能会提示「已损坏」。下方下载区有一行命令的解决方法。'}
-                {' '}<a href="#download" className="underline underline-offset-4">{locale === 'en' ? 'See how' : '看解决方法'}</a>
-              </p>
+              <Link href="/docs/macos-cannot-open-app" className="mt-2 inline-flex min-h-11 items-center text-sm text-white/75 underline underline-offset-4">
+                {t('macInstallTitle')} →
+              </Link>
             )}
           </div>
           <div className={styles.heroVisual}>
@@ -522,13 +529,21 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
               </div>
             )}
 
+            {bundle && (
+              <div className="mt-6 text-center">
+                <Link href={useUsd ? '/pricing#bundle' : cnySelected ? '/pricing?currency=CNY#bundle-lifetime' : '/pricing#bundle-lifetime'}
+                  className="inline-flex min-h-11 items-center rounded-2xl border border-[var(--site-border)] px-4 py-3 text-sm font-medium text-[color:var(--site-accent)] hover:underline">
+                  {t('bundleComparison', bundle)} →
+                </Link>
+              </div>
+            )}
             {/* 单品与全站会员是同一套商业模式的两条路径，这里给出通往 Pass 的入口。
                 用 next-intl 的 Link 而不是 TransitionLink：后者是原生 next/link，
                 不补语言前缀，而路由是 localePrefix:'always'，英文用户会被弹回中文首页 */}
             <p className="mt-8 text-center text-sm text-white/60">
               {t('passPrompt')}
               <Link
-                href={cnySelected ? '/pricing?currency=CNY' : '/pricing'}
+                href={cnySelected ? '/pricing?currency=CNY#pass' : '/pricing#pass'}
                 className="ml-2 text-violet-300 transition-colors hover:text-violet-200"
               >
                 {t('passCta')}

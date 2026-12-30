@@ -38,7 +38,11 @@ describe('在线体验统一质量底线', () => {
       tutorial.indexOf('className="hero-stats"'),
     );
     expect(tutorial).toContain('{JUTSU_IDS.length}');
-    expect(app).toContain('await requestCameraAccess()');
+    expect(app).toContain('await acquireCameraStream()');
+    const camera = read('src/apps/chakra-visualizer/components/Camera.jsx');
+    expect(camera).toContain('video.srcObject = stream');
+    expect(camera).not.toContain('new globalThis.Camera(');
+    expect(camera).toContain('await withinGestureTimeout(hands.initialize()');
     expect(tutorial).toContain('camera-permission-error');
     expect(css).toMatch(/\.character-img\.naruto-left,[\s\S]*?display:\s*none/);
   });

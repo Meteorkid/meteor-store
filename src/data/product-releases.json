@@ -1,12 +1,252 @@
 {
  "xisland": [
   {
+   "tag": "v3.0.1",
+   "name": "X Island 3.0.1 · 应用内一键更新与备用下载",
+   "published": "2026-12-27",
+   "url": "https://github.com/Meteorkid/XIsland/releases/tag/v3.0.1",
+   "prerelease": false,
+   "summary": "# X Island 3.0.1\n\n2026-12-27 · Apple Silicon · macOS 14 及以上\n\n3.0.1 改进了应用内更新。发现新版本后，可以从菜单栏或「设置 → 关于」点一次带版本号的更新按钮。下载、校验、保存历史和重启都由 X Island 处理，无需打开终端。\n\n**[下载 X Island 3.0.1](https://github.com/Meteorkid/XIsland/releases/download/v3.0.1/XIsland-3.0.1.dmg)** · [中文手册](https://github.com/Meteorkid/XIsland/blob/v3.0.1/docs/guide/zh.md#install) · [English manual](https://github.com/Meteorkid/XIsland/blob/v3.0.1/docs/guide/en.md#install)\n\n## 从 3.0.0 升级\n\n这次更新仍由你已安装的旧版负责。打开菜单栏的「检查更新」，或进入「设置 → 关于」，按原有按钮和确认提示操作。如果旧版检查失败，可下载上面的 DMG，核对文件摘要，退出旧版后将 X Island 拖入「应用程序」。完成后在「关于」确认当前版本为 3.0.1。\n\n**从 3.0.1 开始**，发现后续新版"
+  },
+  {
+   "tag": "v3.0.0",
+   "name": "X Island 3.0.0 · 接入体检、原会话快捷回复与自适应面板",
+   "published": "2026-12-27",
+   "url": "https://github.com/Meteorkid/XIsland/releases/tag/v3.0.0",
+   "prerelease": false,
+   "summary": "# X Island 3.0.0\n\n2026-12-27 · macOS 14+ · Apple Silicon\n\n这一版重点解决三个日常问题。接入后能看清还缺哪一步，任务完成后能从小岛继续原来的对话，任务少时回复框会紧跟最后一张卡片。\n\n[下载 macOS 安装包](https://github.com/Meteorkid/XIsland/releases/download/v3.0.0/XIsland-3.0.0.dmg) · [中文使用手册](https://github.com/Meteorkid/XIsland/blob/v3.0.0/docs/guide/zh.md) · [English manual](https://github.com/Meteorkid/XIsland/blob/v3.0.0/docs/guide/en.md) · [32 个接入入口与验收范围](https://github.com/Meteorkid/XIsland/blob/v3.0.0/docs/compatibility/client-capabilities.md)\n\n## 升级后先试这三件事\n\n1. 打开 **设置 → 代理 → 软件接入与授权 → 查看与处理 → 接入体检**。先看需要核对的条目。已经能收到活动的客户端无需为升级而全部重配。\n2. 让已接入的客户端完成一条短任务，"
+  },
+  {
+   "tag": "v2.5.2",
+   "name": "X Island v2.5.2",
+   "published": "2026-12-24",
+   "url": "https://github.com/Meteorkid/XIsland/releases/tag/v2.5.2",
+   "prerelease": false,
+   "summary": "# X Island 2.5.2\n\n2026-12-24 · Apple Silicon · macOS 14 或更高版本\n\n本版更新授权界面的限时授权状态标题，兼容官网后台发放的 7 天 / 14 天限时体验激活码。沿用 2.5.1 的固定自签名、辅助功能保留与 Ed25519 更新验签机制。\n\n## 更新内容\n\n- 将 `monthly` 离线租约在授权状态区的标题由「一个月授权已激活」改为通用的「限时授权已激活」（英文：`Time-limited license active`）；具体到期时间仍由紧邻下一行精确展示，避免 7 天 / 14 天体验激活码显示为「一个月」。\n- 7 天完整试用、¥12.9 永久买断、最多 3 台设备与离线 7 天租约规则不变。\n- 31 款客户端能力矩阵与 Companion（默认关闭的可选预览）不变。\n\n## English summary\n\nUpdates the `monthly` license status label to \"Time-limited license active\" (Chinese: 「限时授权已激活」) so 7-day and 14-day trial activation codes issued from the website match their displayed status alongside t"
+  },
+  {
+   "tag": "v2.5.1",
+   "name": "X Island 2.5.1 · 固定签名、保留辅助功能授权与去除小岛阴影",
+   "published": "2026-12-20",
+   "url": "https://github.com/Meteorkid/XIsland/releases/tag/v2.5.1",
+   "prerelease": false,
+   "summary": "# X Island 2.5.1 · 保留辅助功能授权，去掉小岛外沿的黑色阴影\n\n2026-12-20 · macOS 14 或更高版本 · Apple Silicon\n\n这次更新解决了两个日常使用中容易遇到的问题。过去安装新版本甚至重新编译同一版本，X Island 都可能主动清空自己的辅助功能授权。现在启动只检查当前权限，同时去掉了小岛外围那圈在浅色壁纸上格外明显的黑影。\n\n## 升级与授权\n\n- 移除了按版本号和程序修改时间清理系统授权的逻辑。旧版留下的更新标记不会再触发清理或重新授权提醒。\n- 「设置 → 权限」现在显示运行中的应用路径和系统实际返回的状态。只有曾经授权、当前确实不可用时，才会提示检查之前的授权。\n- 已允许时直接打开系统设置。重新允许后，权限页会自动刷新并收起失效提示。\n- 只有此前的授权已失效时才显示「重置授权」。操作需要手动确认，执行前还会复查一次，避免误清刚恢复的权限。\n- 原生会话链接、快捷回复和任务活动上报无需辅助功能权限。使用这些功能无需额外授权。\n\n## 小岛外观和会话跳转\n\n- 去掉收起、悬停、展开和两款小岛切换时的外部投影，保留圆角内侧的细描边。浅色背景下，外沿不再出现灰黑色光晕。\n- 保留原有的果冻反馈和切换动画，窗口大小、点击区域及自动收起规则不变。\n- 修复 Warp 切换标签页需要辅助功能时误报「自动化」权限的问题。目标标签已激活"
+  },
+  {
+   "tag": "v2.5.0",
+   "name": "X Island v2.5.0 · Companion 预览（可选，默认关闭）",
+   "published": "2026-12-19",
+   "url": "https://github.com/Meteorkid/XIsland/releases/tag/v2.5.0",
+   "prerelease": false,
+   "summary": "# X Island 2.5.0 · Companion 预览：手机查看与结构化审批\n\n2026-12-19 · macOS 14 或更高版本 · Apple Silicon\n\n本版在 2.4.4 基础上合入 **Companion 预览能力**的源码与协议：扫码配对、Mac 窗口捕获推流、手机 PWA 查看、结构化审批。需要先说清集成状态：**Companion 目前是预览/可选能力，不是默认开启的全量功能**。主应用内只包含默认关闭、由环境变量开启的审批转发适配器；Mac Host、信令服务与手机 PWA 位于仓库 `companion-48h/`，需按其文档单独构建与运行，尚未打包进本版 DMG 的默认流程。试用与授权口径与 2.4.4 一致（7 天完整试用、¥12.9 买断、激活码最多 3 台）。\n\n## Companion 预览（可选，默认关闭）\n\n- **扫码配对与信令。** 配对令牌一次性兑换，guest 权限分 view / approve / inject 三级，越权请求在信令与 Mac Host 两侧都会被拒绝；PWA 私钥以不可导出形式存储，局域网 HTTP 无 WebCrypto 时有纯 JS 签名降级且不会烧掉配对码。\n- **Mac 窗口捕获与推流。** Mac Host 用 ScreenCaptureKit 捕获窗口，JPEG 自适应帧率与静帧心跳；W"
+  },
+  {
+   "tag": "v2.4.4",
+   "name": "X Island v2.4.4 · 7 天试用与 ¥12.9 买断",
+   "published": "2026-12-17",
+   "url": "https://github.com/Meteorkid/XIsland/releases/tag/v2.4.4",
+   "prerelease": false,
+   "summary": "# X Island 2.4.4 · 7 天试用与 ¥12.9 买断\n\n2026-12-17 · macOS 14 或更高版本 · Apple Silicon\n\n本版把官方构建的试用与授权口径统一为：**7 天完整试用、¥12.9 买断（永久授权）**。功能上延续 2.4.3 的快捷回复与 Muse 桌面版可选文件上报，本版不新增客户端接入。\n\n## 试用与授权\n\n- **试用 14 天改为 7 天。** 首次启用联网登记本机的 7×24 小时试用，换渠道下载与重装不重置服务器记录。\n- **¥12.9 买断。** 官方构建为一次性买断、永久授权；在软件内输入激活码即可激活。¥12.9 支付的是官方构建的激活与支持，不包含分层许可之外的源码、再分发或商业使用权；上游 MIT 材料仍按 MIT 授权。\n- **激活码最多 3 台，可解绑换机。** 同一激活码最多绑定 3 台设备；解绑本机须联网，也可在网站账户页管理设备，解绑后可把名额用到另一台设备。\n- **中文授权提示。** 授权窗口与提示文案改为中文，并与上述试用天数、价格和设备上限口径一致。\n- 签名离线租约最长 7 天，且不会越过试用或授权到期时间；试用或授权到期后软件锁定主要功能，但保留本地数据与激活入口。\n\n## English summary\n\nX Island 2.4.4 shortens the official-"
+  },
+  {
+   "tag": "v2.4.3",
+   "name": "X Island v2.4.3 · 原会话快捷回复与 Muse 桌面版接入",
+   "published": "2026-12-16",
+   "url": "https://github.com/Meteorkid/XIsland/releases/tag/v2.4.3",
+   "prerelease": false,
+   "summary": "# X Island 2.4.3 · 在灵动岛继续对话，新增 Muse 桌面版接入\n\n2026-12-16 · macOS 14 或更高版本 · Apple Silicon\n\n任务完成后，可以直接在提醒里写下一步要求。打开多个同名聊天时，回复框会显示目标客户端、任务标题和会话编号末尾六位，方便在按下发送前确认去向。\n\n## 快捷回复\n\n- **从提醒继续。** 完成提醒可以带出回复框，也可以在已完成、空闲或结束待确认的顶层会话卡片上点「回复」。\n- **输入时保留焦点。** 提醒展开时不会自动接走键盘输入，点击编辑后，移开鼠标或另一项任务完成都不会覆盖当前草稿。\n- **常用短语可编辑。** 在「设置 → 行为 → 快捷回复」中可修改三个常用短语，也能关闭完成提醒中的输入框，保留手动回复入口。\n- **先填写，再决定。** 点短语只填入草稿，回车执行按钮标明的操作，Shift 加回车换行，中文输入法选词时仍可使用回车。\n- **按会话保留草稿。** 关闭输入框后再回到同一会话可继续编辑，清除会话或退出应用后草稿不再保留。\n- **确认接收后再收起。** 客户端确认接收后清空对应草稿，任务本身的进度和结果仍由客户端上报。\n\n| 看到的按钮 | 适用情况 | 点按后的行为 |\n| --- | --- | --- |\n| 发送 | Codex、Claude Code、OpenCode 的"
+  },
+  {
    "tag": "v2.4.2",
    "name": "X Island v2.4.2 — 深浅主题外观与摘要卡片视觉优化",
    "published": "2026-12-15",
    "url": "https://github.com/Meteorkid/XIsland/releases/tag/v2.4.2",
    "prerelease": false,
-   "summary": "深浅主题的摘要卡片调整了底色、边框与阴影，移除了回顾区域的蓝色光晕。"
+   "summary": "# X Island v2.4.2 — 深浅主题外观与摘要卡片视觉优化\n\n日期 2026-12-15\n\n移除会话摘要/回顾区的蓝色光晕，重调深色与浅色主题的卡片层级、细描边、阴影和强调色。\n\n## English summary\n\nPolishes the Dark, Light, and System appearance themes across the island panel: removes the muddy cyan glow from session recap boxes in favor of a clean neutral inset surface, replaces neon cyan accents with calm macOS blue, fixes the dark-mode white shadow halo, and elevates light-mode cards with crisp hairline strokes.\n\n## Integration changes\n\nNone.\n\n## 主要变更\n\n- **摘要/回顾区去蓝光**：改用中性内嵌底色（`IslandStyle.recapWell`）与 `0.5pt` 极细描边（`recapStroke`），标题与图标改为自适应中性灰，正文增加 `2pt` 行距。\n- **柔和强调色与胶囊"
+  },
+  {
+   "tag": "v2.4.1",
+   "name": "X Island v2.4.1 — Codex 审批、配置目录隔离与 30 款客户端能力矩阵",
+   "published": "2026-12-13",
+   "url": "https://github.com/Meteorkid/XIsland/releases/tag/v2.4.1",
+   "prerelease": false,
+   "summary": "2026-12-13 · macOS 14 及以上 · Apple Silicon\n\n这次更新改进了多款 AI 编程工具共用一座岛时的审批和接入体验。现在可以在 Codex 审批卡上看清实际操作，带着理由拒绝，也可以把决定交回 Codex。切换配置目录后，旧环境的活动不会再替新环境显示「已接入」。\n\n## English summary\n\nX Island 2.4.1 separates Codex commands from approval reasons, supports denials with feedback, and lets you return a request to Codex. It also isolates client profiles, improves tool and compaction status, and documents the tested scope of 30 macOS integrations.\n\n## Integration changes\n\n| Client | Changes in 2.4.1 | Verification scope |\n| --- | --- | --- |\n| [Codex](https://github.com/Meteorkid/XIsland/blob/v2.4.1/docs/compat"
+  },
+  {
+   "tag": "v2.4.0",
+   "name": "X Island v2.4.0 — Hermes 接入、多版本自动配置与任务提醒优化",
+   "published": "2026-12-12",
+   "url": "https://github.com/Meteorkid/XIsland/releases/tag/v2.4.0",
+   "prerelease": false,
+   "summary": "2026-12-12 · macOS 14 及以上 · Apple Silicon\n\n这次更新让多款 AI 工具共用一座岛时更容易配置、重试和停用。新增 Hermes Agent 接入，TRAE 和 Qoder 可按发行版分别准备配置。也修复了并行工具记录串在一起、上一轮任务误触发提醒，以及打开普通项目文件后待查看标记消失的问题。\n\n## English summary\n\nX Island 2.4.0 adds an optional Hermes Agent observer and separate setup for TRAE and Qoder editions. It also improves concurrent tool tracking, keeps late events from clearing newer tasks, and reduces repeated scans during batch setup.\n\n## Integration changes\n\n| Client | What changed | Verification |\n| --- | --- | --- |\n| [Hermes Agent](https://github.com/Meteorkid/XIsland/blob/v2.4.0/docs/compatibility/herm"
+  },
+  {
+   "tag": "v2.3.11",
+   "name": "X Island v2.3.11 — 精准窗口与会话跳转",
+   "published": "2026-12-10",
+   "url": "https://github.com/Meteorkid/XIsland/releases/tag/v2.3.11",
+   "prerelease": false,
+   "summary": "# X Island v2.3.11 — 精准窗口与会话跳转\n\n日期 2026-12-10\n\n修复 Codex 桌面端 `codex://threads/<id>` 深链接被过时索引误拦截的问题，并为多窗口桌面客户端增加按工作区目录名置顶对应窗口的精准定位。\n\n## English summary\n\nRemoves the stale `session_index.jsonl` gate that blocked `codex://threads/<id>` deep links for newer Codex desktop threads, adds unique workspace-window raising in `AXConversationFocus` for multi-window IDEs and desktop apps (Antigravity, VS Code, Trae, Windsurf, Zed, Doubao Work, etc.), and extends inherited terminal/tmux env protection to Claude Desktop, Doubao Work, and WorkBuddy.\n\n## Integration changes\n\nNone. (Jump routing and AX window ra"
+  },
+  {
+   "tag": "v2.3.10",
+   "name": "X Island v2.3.10 — 修复 Antigravity / Codex 桌面端跳转与豆包工作前置",
+   "published": "2026-12-10",
+   "url": "https://github.com/Meteorkid/XIsland/releases/tag/v2.3.10",
+   "prerelease": false,
+   "summary": "# X Island v2.3.10 — 修复 Antigravity / Codex 桌面端跳转与豆包工作前置\n\n日期 2026-12-10\n\n修复从终端启动的 Antigravity 与 Codex 桌面端因继承残留终端环境变量导致的会话跳转误判，并支持点击豆包工作会话卡片前置客户端。\n\n## English summary\n\nFixes session-jump misrouting for Antigravity and Codex desktop apps when launched with inherited terminal environment variables (such as `ITERM_SESSION_ID` or `TMUX_PANE`), allows workspace-less Antigravity conversations to raise and focus the app, and adds desktop app raising for Doubao Work cards.\n\n## Integration changes\n\nNone. (Antigravity, Codex, Claude Code, and Doubao Work integration status remains unchanged; jump routing"
+  },
+  {
+   "tag": "v2.3.9",
+   "name": "X Island v2.3.9 — 授权静默续验",
+   "published": "2026-12-06",
+   "url": "https://github.com/Meteorkid/XIsland/releases/tag/v2.3.9",
+   "prerelease": false,
+   "summary": "# X Island v2.3.9 — 授权静默续验\n\n日期 2026-12-06\n\n已绑定设备现在使用现有凭据在后台续验。启动、离线凭据到期和暂时的联网失败无需反复处理激活窗口。\n\n## English summary\n\nAlready linked devices renew their authorization in the background. Temporary renewal failures and expiring offline credentials no longer open the activation window, and the settings page separates automatic recovery from first-time activation and device management.\n\n## Integration changes\n\nNone.\n\n## 已激活设备\n\n- **启动不打断使用。** 已绑定设备启动、到期及恢复期间不自动打开激活窗口。需要查看时，可手动进入「软件授权」。\n- **自动联网核验。** 启动、唤醒和运行期间续验现有凭据。暂时失去使用权限但还有可恢复的设备凭据时，后台会按节流规则重试。续验成功后恢复功能。\n- **授权设置更简洁。** 永久授权显示已激活状态和设备管理。自动恢复过程中提供状态说明，"
+  },
+  {
+   "tag": "v2.3.8",
+   "name": "X Island v2.3.8 — Agent 接入指南与实机验收补充",
+   "published": "2026-12-05",
+   "url": "https://github.com/Meteorkid/XIsland/releases/tag/v2.3.8",
+   "prerelease": false,
+   "summary": "# X Island v2.3.8 — Agent 接入指南与实机验收补充\n\n日期 2026-12-05\n\n本版补齐 Agent 的独立接入指南，并更新 TRAE CN 的授权和真实活动验收记录。安装包沿用 2.3.7 的接入实现。\n\n## English summary\n\nThis documentation release completes the setup guide for each supported Agent and the GLM model scenario. The macOS acceptance record now includes a real TRAE CN `Read` call and its before and after hook events.\n\n## Integration changes\n\nNone. This release adds setup instructions and verification records for existing integrations.\n\n## 接入指南\n\n- 29 个客户端与 GLM 模型场景都有独立指南，分别说明配置位置、原生授权、真实活动验证和失败后的重试步骤。\n- WorkBuddy、Codex、Claude Code、Cursor 和豆包工作的指南列出各自已跑通的客户端形态，以及仍需"
+  },
+  {
+   "tag": "v2.3.7",
+   "name": "X Island v2.3.7",
+   "published": "2026-12-04",
+   "url": "https://github.com/Meteorkid/XIsland/releases/tag/v2.3.7",
+   "prerelease": false,
+   "summary": "# X Island v2.3.7 — 豆包工作接入文件与批量配置恢复\n\n日期 2026-12-04\n\n豆包工作现在有独立的接入文件入口。自动准备多个来源时，接入窗口的后台检查会等待当前操作完成，减少需要反复点配置的情况。\n\n## English summary\n\nDoubao Work now has a setup-files action that prepares the local STDIO connector reference and instructions. Background checks no longer interrupt an active setup, and a disabled client can be skipped without stopping the rest of a batch.\n\n## Integration changes\n\nDoubao Work gained an in-app action to prepare connector files. Its existing local STDIO activity-reporting route and verification scope are unchanged. No integration was added, removed, or reclassified."
+  },
+  {
+   "tag": "v2.3.6",
+   "name": "X Island v2.3.6",
+   "published": "2026-12-04",
+   "url": "https://github.com/Meteorkid/XIsland/releases/tag/v2.3.6",
+   "prerelease": false,
+   "summary": "# X Island v2.3.6 — 离屏恢复、切换保护与历史记录优化\n\n日期 2026-12-04\n\n这次更新修复了显示器布局变化后小岛可能停在屏幕外的问题，并为与 X Nook 的切换增加恢复机制。新产生的大型读图结果也会以摘要保存，减少历史记录体积。\n\n## English summary\n\nX Island now repositions fully off-screen windows using the current display layout and recovers when an island handoff animation stalls. Large new image tool results are summarized, and history retention protects unfinished sessions while accounting for recent activity.\n\n## Integration changes\n\nNone. No AI client integration was added, removed, or reclassified.\n\n## 窗口定位与双指切换\n\n- **离屏恢复**。每次定位都使用当前可用的显示器坐标，重新显示或调整大小时，完全离屏的小岛会回到可用屏幕中央，旧屏幕上的拖拽位置也会清除"
+  },
+  {
+   "tag": "v2.3.5",
+   "name": "X Island v2.3.5 — 双指横滑可启动 X Nook",
+   "published": "2026-12-03",
+   "url": "https://github.com/Meteorkid/XIsland/releases/tag/v2.3.5",
+   "prerelease": false,
+   "summary": "# X Island v2.3.5 — 双指横滑可启动 X Nook\n\n日期：2026-12-03\n\n从收起的小岛上双指横滑，达到切换距离后松手。即使 X Nook 已退出，X Island 也会尝试启动它，并在它的小岛出现后让位。\n\n## English summary\n\nX Island now launches an installed X Nook when you complete a two-finger swipe even if X Nook has quit. The current island stays visible until the destination appears and remains on screen if launch fails or times out.\n\n## Integration changes\n\nNone. No AI client integration was added, removed, or reclassified.\n\n## 修复内容\n\n- **对方已退出**：双指横滑达标并松手后，X Island 尝试打开已安装的 X Nook。启动期间保持当前岛可见。\n- **两边都在运行**：沿用原有的拖动预览和短滑回弹。\n- **对方无法显示**：未安装、启动失败或 8 秒内没有看到对方岛时，当前岛继续显示，可以再次尝试"
+  },
+  {
+   "tag": "v2.3.4",
+   "name": "X Island v2.3.4",
+   "published": "2026-11-28",
+   "url": "https://github.com/Meteorkid/XIsland/releases/tag/v2.3.4",
+   "prerelease": false,
+   "summary": "# X Island v2.3.4 — 恢复 Ed25519 签名的应用内更新\n\n日期：2026-11-28\n\n2.3.4 修复 2.3.0 引入的 ad-hoc 更新自锁：自动更新不再强制要求 Developer ID Team ID，改为验证独立的 Ed25519 更新清单签名。DMG、清单和签名文件一起发布；更新器与安装脚本都会校验版本、SHA256 和签名，防止下载包在传输或发布渠道中被替换。\n\n这个版本本身仍然需要**手动安装一次**。从 2.3.4 开始，后续版本可以在应用内更新。\n\n## English summary\n\nX Island 2.3.4 replaces the Team-ID-only ad-hoc update gate with a pinned Ed25519 update signature. The running app verifies a signed manifest before mounting the DMG, and the post-quit installer re-verifies the manifest signature, version, and DMG SHA256 before replacing the app. This restores in-app updates for ad-hoc builds "
+  },
+  {
+   "tag": "v2.3.3",
+   "name": "X Island v2.3.3",
+   "published": "2026-11-28",
+   "url": "https://github.com/Meteorkid/XIsland/releases/tag/v2.3.3",
+   "prerelease": false,
+   "summary": "# X Island v2.3.3 — Swift 6.1 构建兼容修复\n\n日期：2026-11-28\n\n2.3.3 是 2.3.2 的兼容性补丁。它修复了两处 Swift 6.1 干净构建失败：SwiftUI `@State` 名称遮蔽，以及 `QuotaTracker` 的 `isolated deinit` 需要实验开关。正常轮询、额度读取和界面行为不变。\n\n## English summary\n\nX Island 2.3.3 fixes two Swift 6.1 source-build incompatibilities found after 2.3.2: a private enum named `State` shadowing SwiftUI's `@State` property wrapper, and an `isolated deinit` that requires an experimental compiler flag on Xcode 16.4. The release is rebuilt from an empty scratch directory and passes the full CI suite on Swift 6.1.2. There are no new AI client integrations.\n\n## Integr"
+  },
+  {
+   "tag": "v2.3.2",
+   "name": "X Island v2.3.2",
+   "published": "2026-11-28",
+   "url": "https://github.com/Meteorkid/XIsland/releases/tag/v2.3.2",
+   "prerelease": false,
+   "summary": "> **已由 2.3.3 接替**：2.3.2 的源码在 Xcode 16.4 / Swift 6.1 上无法干净编译（SwiftUI `State` 遮蔽与 `isolated deinit`）。2.3.2 的已构建二进制可运行，但推荐安装 2.3.3。\n\n# X Island v2.3.2 — 工程质量与安全加固\n\n日期：2026-11-28\n\n本次为补丁版本。没有新增用户界面功能或 AI 客户端接入；生产环境的正常输入行为保持不变，主要变化是补齐发布与质量门禁，并让三个异常输入路径安全失败而不是崩溃。\n\n## English summary\n\nX Island 2.3.2 is an engineering-hardening patch. It adds repeatable documentation, Swift runtime-safety, loop-state, release-preflight and unified quality gates; hardens three runtime failure paths without changing valid production inputs; and ships no new AI client integrations. The application is still ad-hoc signed, "
+  },
+  {
+   "tag": "v2.3.1",
+   "name": "X Island v2.3.1",
+   "published": "2026-11-27",
+   "url": "https://github.com/Meteorkid/XIsland/releases/tag/v2.3.1",
+   "prerelease": false,
+   "summary": "# X Island v2.3.1 — Agent 可读的接入配置\n\n日期：2026-11-27\n\n本次为补丁版本。应用运行时没有改动；新增的是一套面向本机 LLM Agent 的接入配置提示，以及现有接入文档的统一入口。\n\n## English summary\n\nX Island 2.3.1 adds a copy-to-LLM setup prompt library for every integration and places the matching prompt at the end of each existing setup guide. The prompts make an agent inspect the client version, back up and diff the configuration, merge only X Island entries, preserve third-party hooks, and verify a real task without ever auto-approving client trust. Application runtime behavior is unchanged.\n\n## Integration changes\n\nNone. The integration matrix remains *"
+  },
+  {
+   "tag": "v2.3.0",
+   "name": "X Island v2.3.0",
+   "published": "2026-11-27",
+   "url": "https://github.com/Meteorkid/XIsland/releases/tag/v2.3.0",
+   "prerelease": false,
+   "summary": "# X Island v2.3.0 — 审批闭环、精确跳转与接入收口\n\n日期：2026-11-27\n\n本次为中版本更新。从 2.2.0 到 2.3.0，重点不是再增加一个状态灯，而是把「Agent 要做什么」变成可检查、可干预、可追溯的审批闭环，并把「点会话卡片」从按应用猜测推进到按终端 pane、聊天会话和唯一可访问性行定位。\n\n## English summary\n\nX Island 2.3.0 turns approvals into a reviewable, auditable loop: inline diff previews, deny reasons, edited-input approval, interrupt, session-scoped exact Bash rules, and lifecycle-based card clearing. It also makes session jumps follow actual terminal panes and chat routes, adds Doubao Work, Kilo Code and Antigravity integrations, and moves the history store to an app-owned location with migration, backup p"
+  },
+  {
+   "tag": "v2.2.0",
+   "name": "X Island v2.2.0",
+   "published": "2026-11-21",
+   "url": "https://github.com/Meteorkid/XIsland/releases/tag/v2.2.0",
+   "prerelease": false,
+   "summary": "# X Island v2.2.0 — 任务摘要、图标风格与交互修正\n\n日期：2026-11-21\n\n本次为中版本更新，重点是「任务摘要」：让卡片能说清楚一个会话到底做了什么、改到哪一步。\n\n## 任务摘要\n\n### 从流水到人话\n\n此前卡片的摘要区来自两条路：\n\n- Devin / CodeBuddy 在 hook 里自带 `summary`，直接显示\n- 其余客户端没有摘要，退回「最近：Read · 路径」+「12 个工具 · 4m 32s」\n\n第二条基本看不出做了什么。现在补上模型归纳：会话完成时把「任务描述 + 最近 30 条工具事件（含命令输出摘要）」交给模型，输出 3-5 行中文：\n\n```\n修复卡片点击跳转时点错会话\n- 移除摘要区展开按钮，改到底部操作行\n- 面板展开期间冻结列表顺序\n状态：已完成，构建通过\n```\n\n摘要写入会话记录，卡片标题显示为「摘要」；模型不可用时继续用事件归纳，标题为「回顾」。这两个标题可以直接区分来源。\n\n### 八个后端，免费优先\n\n| 服务商 | 默认模型 | 说明 |\n|---|---|---|\n| 智谱 GLM-4-Flash | `glm-4-flash` | 注册即免费，国内直连 |\n| Google Gemini | `gemini-2.0-flash` | 免费额度 |\n| Groq | `llama-3.3-70b-ve"
+  },
+  {
+   "tag": "v2.1.0",
+   "name": "X Island v2.1.0",
+   "published": "2026-11-19",
+   "url": "https://github.com/Meteorkid/XIsland/releases/tag/v2.1.0",
+   "prerelease": false,
+   "summary": "# X Island v2.1.0 — 权限体验、跳转可靠性、Trae 适配\n\n日期：2026-11-19\n\n本次为中版本更新，集中在三块：权限授权流程、会话跳转、客户端兼容。\n\n## 权限\n\n### 状态自动刷新\n\n权限页不再需要手动刷新：\n\n- 从系统设置切回应用时立即重新检测\n- 停留在权限页期间每 1.5 秒轮询一次\n- 辅助功能行显示当前运行路径，便于核对列表里拖入的是不是同一个副本\n\n### 版本更新后自动清理旧授权\n\nadhoc 签名下，每个构建的代码哈希不同。列表里残留的旧条目会让系统显示「已勾选」，但当前进程实际没有权限。\n\n现在的处理：\n\n1. 以「版本号 + 可执行文件修改时间」识别新构建\n2. 新构建首次启动时执行 `tccutil reset Accessibility dev.xisland.app`\n3. 权限页提示「版本已更新，旧授权条目已清理」\n4. 把 App 重新拖入一次即可，无需手动点重置\n\n同一构建的重复启动不会反复清理。\n\n### 救援入口\n\n权限页底部新增两个按钮：\n\n| 按钮 | 作用 |\n|---|---|\n| 重置授权 | 清空该应用的所有辅助功能条目，用于处理「多条旧条目」 |\n| 重启应用 | 自动退出并重新拉起，用于授权生效但进程未重读的少数情况 |\n\n### 授权浮窗\n\n- 改为横条布局：一行说明 + 整条可拖动的应用条目"
+  },
+  {
+   "tag": "v2.0.25",
+   "name": "X Island v2.0.25",
+   "published": "2026-11-18",
+   "url": "https://github.com/Meteorkid/XIsland/releases/tag/v2.0.25",
+   "prerelease": false,
+   "summary": "# X Island v2.0.25 — 提醒停留修正与横条式授权浮窗\n\n日期：2026-11-18\n\n## 完成提醒不再被提前收起\n\n问题：任务完成后面板自动展开，但往往一两秒就收起，来不及查看。\n\n原因是两套收起计时同时运行：\n\n| 计时 | 触发条件 | 时长 |\n|---|---|---|\n| 提醒计时 | 完成提醒展开 | 6 秒 |\n| 指针离开计时 | 指针不在面板内 | 设置中的「指针离开延迟」 |\n\n提醒展开时指针本来就在外面，于是较短的指针离开计时先触发。\n\n现在的规则：\n\n- 提醒计时期间不启用指针离开计时\n- 6 秒到期时，若指针仍在面板上，收起权交回指针离开计时，**完全遵循设置中的延迟**\n- 把延迟设为 0 秒时，指针离开即收起\n- 展开/收起动画未结束时每 0.3 秒重试判定，不会提前收起\n\n## 授权浮窗改为横条\n\n原先是一个 132pt 宽的竖向小卡片；现在改为 560pt 横条：\n\n- 首行：蓝色向上箭头 + 「将 X Island.app 拖到上方列表以允许『辅助功能』」+ 关闭按钮\n- 次行：整条可拖动的应用条目（图标 + 「X Island.app（点我拖动）」）\n- 浮窗放在系统设置窗口**下方居中**，与「上方列表」的措辞对应；下方空间不足时改放上方\n- 拖出的是 `.app` 文件本身，可直接落入授权列表\n\n## 原有使用规则\n\n安"
+  },
+  {
+   "tag": "v2.0.24",
+   "name": "X Island v2.0.24",
+   "published": "2026-11-18",
+   "url": "https://github.com/Meteorkid/XIsland/releases/tag/v2.0.24",
+   "prerelease": false,
+   "summary": "# X Island v2.0.24 — 独立权限页与拖拽授权浮窗\n\n日期：2026-11-18\n\n## 独立「权限」页\n\n设置顶部标签栏新增「权限」，位于「通用」之后：\n\n- **辅助功能**：实时状态（已允许 / 未允许）、「打开并浮起图标」、「显示 App」\n- **自动化**：标记「按需」，首次跳转终端标签页时由系统询问\n- **通知**：显示授权状态\n- 底部「刷新状态」，以及授权后需重启应用的提示\n\n「通用」页的隐私区域改为一条提示卡片，点「前往」直接切到权限页。权限页在授权失效时仍可访问，避免被其他页面挡住。\n\n## 授权浮窗\n\n点击「打开并浮起图标」后：\n\n1. 打开系统设置的辅助功能页\n2. 轮询等待系统设置窗口出现（最多 6 次）\n3. 在其**左侧、顶部对齐**浮起一个拖拽板：虚线框图标、提示「拖到右侧『辅助功能』列表」、关闭按钮\n4. 把图标拖进列表即完成授权\n\n细节处理：\n\n- 非激活面板接受首次点击，不需要先点一次激活\n- 位移超过 3pt 才启动拖拽，避免误触\n- 拖到空白处取消时浮窗保留，只有真正落入列表才收起\n- 面板可整体拖动，遮挡时可挪开\n- 找不到系统设置窗口时退到屏幕右上角\n\n「继续下一步」未授权时也会自动触发同一浮窗，不需要先去设置页找。\n\n## 窗口布局\n\n- 默认尺寸从 760×520 调整为 **1000×700**，最小 900×"
+  },
+  {
+   "tag": "v2.0.23",
+   "name": "X Island v2.0.23",
+   "published": "2026-11-17",
+   "url": "https://github.com/Meteorkid/XIsland/releases/tag/v2.0.23",
+   "prerelease": false,
+   "summary": "# X Island v2.0.23 — 集中权限面板与整卡跳转\n\n日期：2026-11-17\n\n## 集中权限面板\n\n设置页「macOS 隐私」分区改为带状态的权限列表：\n\n- **辅助功能**：实时显示「已允许 / 未允许」，提供「打开设置」与「显示 App」（Finder 定位，可直接拖入列表）。\n- **自动化**：标记「按需」，首次跳转终端标签页时由系统询问。\n- **通知**：显示授权状态，提供设置入口。\n- 底部提供「刷新状态」，并在授权后提示重启应用。\n\nmacOS 不允许应用代用户授权，因此面板的作用是提前暴露缺失项、缩短授权路径，而不是一键授权。\n\n## 整卡跳转\n\n修复摘要区点击无反应的问题。此前只有标题与详情包在跳转按钮里，摘要区在按钮之外；在「仅摘要」模式下，卡片大半区域都是摘要，表现为「点了不跳」。\n\n现在除「继续下一步」等独立操作按钮外，整张卡片都触发同一跳转动作，失败时仍在卡片下方显示原因（缺少会话标识、tmux 不支持等）。\n\n## 构建签名\n\n构建脚本新增可选固定签名身份：\n\n- 优先读取 `CODESIGN_IDENTITY` 环境变量\n- 其次读取 `~/.xisland/signing-identity` 的文件内容\n- 两者都没有时维持 adhoc 签名\n\n用途：本机创建自签名代码签名证书后，本地构建可共用同一身份，macOS 的辅助功能"
+  },
+  {
+   "tag": "v2.0.22",
+   "name": "X Island v2.0.22",
+   "published": "2026-11-17",
+   "url": "https://github.com/Meteorkid/XIsland/releases/tag/v2.0.22",
+   "prerelease": false,
+   "summary": "# X Island v2.0.22 — 继续下一步、静止面板与徽章收敛\n\n日期：2026-11-17\n\n本版处理三件事：给会话卡片加上「继续下一步」入口；把面板与卡片的所有非必要动效移除，让展开尺寸稳定；把重复的徽章合并为一个。\n\n## 继续下一步\n\n- 已结束或空闲的顶层会话，卡片底部新增「继续下一步」按钮。\n- 点击后：复制「继续下一步」→ 激活对应会话窗口 → 自动 ⌘V 粘贴 → 卡片内提示「已粘贴，按回车发送」。\n- **不会自动按回车**，发送由用户确认。\n- 首次使用需要「辅助功能」权限：点击时会弹出系统授权提示并打开设置面板。未授权时降级为「已复制，请手动 ⌘V」。\n- tmux 会话当前无法激活窗口，按钮会返回对应错误提示。\n\n## 面板完全静止\n\n- 移除指针进入面板时的「果冻」缩放，以及 `jellyIntensity` 设置项。\n- 移除卡片入场级联、插入/移除转场与列表布局动画。\n- 移除展开高度的实时测量：高度只由会话数量与卡片模式（仅摘要 132pt / 完整 220pt）决定，展开后不再随内容或动画变长变高；内容超出上限时列表内部滚动。\n- 修复悬停时卡片变高：关闭按钮改为常驻占位、只切换透明度；来源徽章与时长固定宽度，不再被挤压成逐字竖排。\n\n## 徽章收敛\n\n- 卡片主徽章合并为单一「Agent · 任务编号 [· 来源]」。\n- 来源与类型同"
+  },
+  {
+   "tag": "v2.0.21",
+   "name": "X Island v2.0.21",
+   "published": "2026-11-17",
+   "url": "https://github.com/Meteorkid/XIsland/releases/tag/v2.0.21",
+   "prerelease": false,
+   "summary": "# X Island v2.0.21 — 移除卡片入场缩放\n\n日期：2026-11-17\n\n## 修复\n\n- 会话卡片的入场动画去掉缩放与上浮，只保留淡入。\n- 原因：`CardEntranceCascade` 通过 `onAppear` 触发，而 `LazyVStack` 在卡片滚出可视区后会销毁视图，再次进入时重新触发动画，表现为「卡片弹一下」。缩放与位移已移除，淡入保留。\n- 悬停时的背景高亮、运行中会话的光晕、状态切换扫光不受影响；它们不产生位移或缩放。\n\n## 原有使用规则\n\n安装包继续提供免费下载，首次启用联网后开始完整的 **14 天试用**。用户可以选择一个月、一年或永久授权，每份产品授权最多同时使用 **3 台设备**，支持解绑换机。\n\n<!-- Every GitHub release MUST include this block in the release notes body. -->\n\n## macOS Gatekeeper\n\nIf macOS blocks the app after installing from the DMG, run:\n\n```bash\nxattr -cr /Applications/X\\ Island.app\n```\n\nAlternatively: **System Settings → Privacy & Security"
+  },
+  {
+   "tag": "v2.0.20",
+   "name": "X Island v2.0.20",
+   "published": "2026-11-17",
+   "url": "https://github.com/Meteorkid/XIsland/releases/tag/v2.0.20",
+   "prerelease": false,
+   "summary": "# X Island v2.0.20 — 精简单卡、活跃窗口与展开可靠性\n\n日期：2026-11-17\n\n本版集中处理「面板看起来太长、展开不完整、提醒会打断或被忽略」三类日常问题，并把展开高度从估算改为读取真实布局。\n\n## 会话卡片「仅摘要」\n\n- 偏好设置 → 显示 → 「会话卡片只显示摘要」。\n- 隐藏提示词、回复流、当前工具与工具调用列表，只保留标题与摘要。\n- 客户端未上报摘要时，显示「摘要（本地）」：最后一条工具活动、工具次数、用时。\n- 本地摘要不调用任何模型，离线可用；标注「本地」以区别于客户端摘要。\n\n## 活跃窗口\n\n- 面板默认只显示最近 **24 小时**内有对话的会话。\n- 设置中可选 `6h / 12h / 24h / 72h / 全部`。\n- 右键会话可「保留在活跃列表」，保留项不受时间窗口限制；再次右键取消。\n- 搜索不受窗口限制，旧会话仍能找回；待审批/待回答的会话永远显示。\n- 列表为空时显示空状态与「显示全部会话」按钮。\n\n## 自动展开与收起\n\n- 任务完成、审批/问答/计划审核时自动展开面板，默认开启，可分别关闭。\n- 同一批提醒在 80 ms 内合并，只展开一次；审批优先于完成。\n- 完成提醒展开后停留 **6 秒**自动收起；指针仍在面板上时顺延，离开后再收。\n- 审批提醒不自动收起，直到处理或手动关闭。\n- 可选「在所有桌面与全屏应"
+  },
+  {
+   "tag": "v2.0.19",
+   "name": "X Island v2.0.19",
+   "published": "2026-11-17",
+   "url": "https://github.com/Meteorkid/XIsland/releases/tag/v2.0.19",
+   "prerelease": false,
+   "summary": "# X Island v2.0.19 — 会话卡片精简、自动展开与授权显示修复\n\n日期：2026-11-17\n\n本版在 2.0.18 的审批上下文地图之上，收敛了日常交互：会话卡片可以只保留 AI 摘要；任务完成与审批可以自动展开面板；永久授权不再显示会被误读为到期日的离线凭证时间。\n\n## 会话卡片「仅摘要」\n\n- 偏好设置 → 显示 → 新增「会话卡片只显示摘要」。\n- 开启后隐藏提示词、回复流、当前工具与工具调用列表，只保留标题栏和结束后的 AI 摘要。\n- 没有摘要的会话自动回退完整内容，不会只剩一个空标题。\n\n## 任务提醒与自动展开\n\n- 任务完成时自动展开面板，默认开启。\n- 审批、问答、计划审核时自动展开，默认开启。\n- 两项可分别关闭：右键点击岛 → 任务提醒。\n- 同一批到达的提醒在 80 ms 内合并，只展开一次；多个完成取最近到达者，审批优先于完成。\n- 多个会话同时请求审批时，展开一次即可看到全部审批卡片，分别处理。\n\n## 跨桌面提醒\n\n- 新增「在所有桌面与全屏应用上强制显示」，默认关闭。\n- 开启后，提醒会在当前任意 Space 或全屏应用上显示，不再受桌面切换影响。\n\n## 修复\n\n- 永久授权不再显示「可离线使用至」的具体日期。该日期是离线凭证的刷新周期，不是授权期限；现在显示为「永久有效 · 无需续期（联网时自动刷新离线凭证）」。\n- 一个月、"
   },
   {
    "tag": "v2.0.18",
@@ -278,7 +518,7 @@
    "published": "2026-06-08",
    "url": "https://github.com/Meteorkid/XIsland/releases/tag/v1.6.2",
    "prerelease": false,
-   "summary": "## ✨ 新功能\n\n### 吉祥物轮换\n- CollapsedPillView obscured leading icon 每 3 秒自动轮换显示不同会话的吉祥物表情\n- 真正的 crossfade 淡入淡出动画（两 slot 架构）\n- `reduceMotion` 无障碍设置下自动跳过轮换\n\n### 会话重要性排序\n- 展开列表按状态优先级排序：error > waiting > active > thinking > compacting > idle > completed\n- 同优先级按最近活动时间降序\n- `SessionStatus` 新增 `statusPriority` 计算属性\n\n## 🐛 Bug 修复\n- `needsAttention` 红点改为 per-session 检查（修复所有 icon 同时显示红点的问题）\n- `activeCountLabel` 轮换现在尊重 `reduceMotion` 设置\n- Timer 生命周期管理（onAppear/onDisappear 防止泄漏）\n\n## 📦 文件变更\n- `AgentSession.swift` — `statusPriority` 属性\n- `SessionManager.swift` — `filteredSessions` 排序\n- `CollapsedPillView.swift` — 吉"
+   "summary": "## ✨ 新功能\n\n### 吉祥物轮换\n- CollapsedPillView obscured leading icon 每 3 秒自动轮换显示不同会话的吉祥物表情\n- 真正的 crossfade 淡入淡出动画（两 slot 架构）\n- `reduceMotion` 无障碍设置下自动跳过轮换\n\n### 会话重要性排序\n- 展开列表按状态优先级排序：error > waiting > active > thinking > compacting > idle > completed\n- 同优先级按最近活动时间降序\n- `SessionStatus` 新增 `statusPriority` 计算属性\n\n## 🐛 Bug 修复\n- `needsAttention` 红点改为 per-session 检查（修复所有 icon 同时显示红点的问题）\n- `activeCountLabel` 轮换现在尊重 `reduceMotion` 设置\n- Timer 生命周期管理（onAppear/onDisappear 防止泄漏）\n\n## 📦 文件变更\n- `AgentSession.swift` — `statusPriority` 属性\n- `SessionManager.swift` — `filteredSessions` 排序\n- `CollapsedPillView.swift` —"
   },
   {
    "tag": "v1.6.1",
@@ -331,16 +571,216 @@
  ],
  "xnook": [
   {
+   "tag": "v2.0.2",
+   "name": "XNook macOS 2.0.2",
+   "published": "2026-12-27",
+   "url": "https://github.com/Meteorkid/XNook/releases/tag/v2.0.2",
+   "prerelease": false,
+   "summary": "# XNook macOS 2.0.2\n\n2026-12-27 · Apple Silicon · macOS 14+\n\n[下载安装包](https://github.com/Meteorkid/XNook/releases/download/v2.0.2/XNook-2.0.2.dmg) · [校验文件](https://github.com/Meteorkid/XNook/releases/download/v2.0.2/SHA256SUMS-2.0.2.txt) · [中文使用手册](https://github.com/Meteorkid/XNook/blob/v2.0.2/docs/guide.zh-CN.md) · [English guide](https://github.com/Meteorkid/XNook/blob/v2.0.2/docs/guide.en.md)\n\n## 修复更新后应用没有重新打开\n\n旧应用退出时，macOS 可能短暂保留它的运行记录。2.0.1 的更新助手有时会误以为另一个实例还在运行，停止替换并提示“未能确认启动状态”。\n\n- 现在助手会核对进程和系统应用列表，只在旧记录未清除时等待。没有残留记录时直接继续。\n- 如有其他实例正在运行，助手会停止替换，保护当前打开的应用和数据。\n- 保留安装包校验、发行签名验证、笔记保存、旧版备份和启动失"
+  },
+  {
+   "tag": "v2.0.1",
+   "name": "XNook macOS 2.0.1",
+   "published": "2026-12-27",
+   "url": "https://github.com/Meteorkid/XNook/releases/tag/v2.0.1",
+   "prerelease": false,
+   "summary": "# XNook macOS 2.0.1\n\n2026-12-27 · Apple Silicon · macOS 14+\n\n[下载 XNook 2.0.1](https://github.com/Meteorkid/XNook/releases/download/v2.0.1/XNook-2.0.1.dmg) · [SHA-256 校验文件](https://github.com/Meteorkid/XNook/releases/download/v2.0.1/SHA256SUMS-2.0.1.txt) · [中文手册](https://github.com/Meteorkid/XNook/blob/v2.0.1/docs/guide.zh-CN.md) · [English guide](https://github.com/Meteorkid/XNook/blob/v2.0.1/docs/guide.en.md)\n\n**使用 2.0.0 或更早版本的用户，需要手动安装这一次。** 从 2.0.1 开始，后续正式版可在「设置 → 关于」直接下载并安装。\n\n## 检查更新更可靠\n\n- 优先读取 GitHub 最新正式发布页，网络不支持这种请求时再使用 GitHub API。正常检查无需登录，也无需填写令牌。\n- 启动检查与手动检查重叠时只发送一次请求。断网、超时或接口限流时显示相应提"
+  },
+  {
+   "tag": "v2.0.0",
+   "name": "XNook macOS 2.0.0",
+   "published": "2026-12-27",
+   "url": "https://github.com/Meteorkid/XNook/releases/tag/v2.0.0",
+   "prerelease": false,
+   "summary": "# XNook macOS 2.0.0\n\n2026-12-27 · Apple Silicon · macOS 14+\n\n[下载 macOS 安装包](https://github.com/Meteorkid/XNook/releases/download/v2.0.0/XNook-2.0.0.dmg) · [中文使用手册](https://github.com/Meteorkid/XNook/blob/v2.0.0/docs/guide.zh-CN.md) · [English guide](https://github.com/Meteorkid/XNook/blob/v2.0.0/docs/guide.en.md)\n\n## 这次升级带来什么\n\n2.0 将 1.x 逐步推出的面板、NookFlow 和插件目录整理成一套可以从头上手的工作流。这次重点更新中英文仓库首页、逐组件手册、真实界面示例和跨大版本更新验证。从 1.6.8 升级时，已有的六款官方插件、布局和任务继续使用原来的数据格式，无需重新添加。\n\n![六组件面板示例](https://raw.githubusercontent.com/Meteorkid/XNook/v2.0.0/Assets/screenshots/v2/overview-zh.png)\n\n## 先试这三个操作\n\n1. **搭一个自己的面板**　单击小"
+  },
+  {
+   "tag": "v1.6.8",
+   "name": "XNook macOS 1.6.8",
+   "published": "2026-12-26",
+   "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.6.8",
+   "prerelease": false,
+   "summary": "# XNook macOS 1.6.8\n\n2026-12-26 · Apple Silicon · macOS 14 或更高版本\n\n打开「设置 → 显示 → 插件集市 → 添加与管理」，就能在「发现」首屏看到六款官方插件。点名称可预览，点「添加」即可在概览中使用。目录随应用安装，离线也能浏览，无需配置订阅地址或公钥。\n\n## 四款新系统状态插件\n\n| 插件 | 显示内容 |\n| --- | --- |\n| CPU 占用 | 两次采样之间所有核心的平均使用率 |\n| 内存 | 已用物理内存估算值、总量和占比 |\n| 电池 | 内置电池剩余电量与充电状态，无内置电池时显示不可用 |\n| 网速 | 活跃 Wi-Fi 和以太网接口的合计下载、上传速度，避免重复计算 VPN 虚拟接口 |\n\n## 官方目录和常驻小岛\n\n- 双城时钟、项目倒计时与四款系统状态插件均可单独添加，也能一起显示。时钟和倒计时支持在详情页自定义后再添加。编辑已有作品会保留原来的显示位置。\n- 在「已添加」中查看显示位置、停用或移除插件。勾选「常驻小岛」后，收起面板也能查看摘要。常驻位只显示一款，更换前会请你确认。歌词、实时字幕和活动提醒仍然优先。\n- 首屏下方的「更多作品」保留示例、导入和订阅作品。可按类别筛选或组合关键词搜索，例如输入「官方 RAM」查找内存卡片。\n- 继续支持社区签名目录、创作、导入导出和更新回退。"
+  },
+  {
+   "tag": "v1.6.7",
+   "name": "XNook macOS 1.6.7",
+   "published": "2026-12-26",
+   "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.6.7",
+   "prerelease": false,
+   "summary": "# XNook macOS 1.6.7\n\n2026-12-26 · Apple Silicon · macOS 14 或更高版本\n\n本次更新为插件集市加入可选的社区订阅，改进常驻作品和文件托盘的操作，并修复音乐暂停后小岛右侧音柱仍在跳动的问题。\n\n## 插件社区\n\n- 在「设置 → 显示 → 插件集市 → 添加与管理 → 社区」浏览作品。未订阅时可直接试用随应用提供的示例。当前没有预设的官方在线目录。\n- 支持添加一个可信的 HTTPS 目录。请向维护者获取地址，并通过独立渠道核对发布者公钥。只有订阅或手动刷新时才会下载目录。验证签名和文件摘要后可离线浏览，断网或校验失败时保留上次通过验证的副本。\n- 用空格分隔多个关键词，同时筛选名称、作者、简介和用途。可按首次上架或最近更新排序。在「已添加」里筛选可更新的作品，预览改动后再决定是否更新。\n- 更新保留本机设置和显示位置，可在详情中回退到上一可用版本。取消订阅会清除目录缓存和订阅记录，已添加的作品及其设置继续保留。\n\n## 插件更新与本地数据\n\n- 普通下架不会影响已安装作品。刷新时如果发布者明确撤回某个版本，只停用来自同一发布者、同一作品 ID 的对应版本，同时释放常驻位置。撤回版本不能再次启用或用于回退，安装修复版后请手动启用。\n- 两个窗口同时管理作品时，移除作品或断开订阅不会让详情页跳转到同 ID 的示例。取消下载、保存失"
+  },
+  {
+   "tag": "v1.6.6",
+   "name": "XNook macOS 1.6.6",
+   "published": "2026-12-24",
+   "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.6.6",
+   "prerelease": false,
+   "summary": "# XNook macOS 1.6.6\n\n2026-12-24 · Apple Silicon · macOS 14 或更高版本\n\n本版更新授权界面的限时授权状态标题，兼容官网后台发放的 7 天 / 14 天限时体验激活码。沿用 1.6.5 的插件生态、`XNook Local Signing` 稳定自签名与 Hardened Runtime。\n\n## 更新内容\n\n- 将 `monthly` 离线租约在授权状态区的标题由「已激活 · 一个月」改为通用的「已激活 · 限时授权」（英文：`Activated · Time-limited`）；具体到期时间仍由紧邻下方摘要精确展示，避免 7 天 / 14 天体验激活码显示为「一个月」。\n- 同步更新 `LicenseBoundaryLifecycleTests` 中的对应断言。\n- 保留 1.6.5 的声明式插件生态、7 天试用、¥9.9 买断、最多 3 台设备与离线 7 天租约机制。\n\n## 安装\n\n下载 `XNook-1.6.6.dmg`，退出旧版后将 `X Nook.app` 拖入「应用程序」。沿用 `XNook Local Signing` 本地自签名及 Hardened Runtime，未经过 Apple 公证。\n\n## 正式包核验\n\n- 授权相关测试：`LicenseBoundaryLifecycleTests` 17 项（1"
+  },
+  {
+   "tag": "v1.6.5",
+   "name": "XNook macOS 1.6.5",
+   "published": "2026-12-20",
+   "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.6.5",
+   "prerelease": false,
+   "summary": "# XNook macOS 1.6.5\n\n2026-12-20 · Apple Silicon · macOS 14 或更高版本\n\n这一版将原生插件升级为可扩展的声明式作品生态：支持多作者同类作品并存、导入导出 `.xnook-plugin.json` 作品文件、版本更新与一级回退，以及内置模板创作与示例集市。升级后自动迁移并保留 1.6.3/1.6.4 的原有插件配置、布局、授权与双岛联动设置。\n\n## 新增\n\n- **多作品架构**：拆分卡片渲染类型与作品 ID，同一类型（如项目倒计时、双城时钟）可同时安装多个不同作品，各自独立配置、启停、显示在概览或常驻小岛，互不覆盖。\n- **声明式作品文件与导入预览**：支持 `.xnook-plugin.json`（`formatVersion: 1`，16 KB 上限）。可在插件集市点「导入…」或直接将文件拖入集市窗口先预览再安装；预览不写入面板，取消无副作用。\n- **更新与一级回退**：导入新版本前展示版本、默认配置、新增/移除能力与来源变化；确认后保留本机设置与显示位置，并在详情页提供「回退」恢复上一版本及原来源标记。\n- **插件集市优化**：新增「发现 / 已添加」视图、中英文名称/作者/简介/ID 搜索、分类筛选、作品详情页，以及随应用分发的「伦敦与东京协作时间」「项目交付倒计时模板」2 份示例。\n- **创作者流程**："
+  },
+  {
+   "tag": "v1.6.4",
+   "name": "XNook macOS 1.6.4",
+   "published": "2026-12-17",
+   "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.6.4",
+   "prerelease": false,
+   "summary": "# XNook macOS 1.6.4\n\n2026-12-17 · Apple Silicon · macOS 14 或更高版本\n\n这一版统一试用与买断口径：新设备试用 7 天（此前为 14 天），官方构建 ¥9.9 买断。功能与 1.6.3 保持一致，升级后沿用原来的面板与本地数据。\n\n## 试用与激活\n\n- **7 天试用**：新设备可联网开始 7 天试用（原 14 天改为 7 天）；服务器首次登记设备时计算完整 7 × 24 小时试用期，刷新不重置试用。\n- **¥9.9 买断**：官方构建 ¥9.9 买断（永久授权），在软件内输入激活码即可激活。¥9.9 支付的是官方构建的激活与支持，不包含源码权利、再分发权或商业使用权，商业使用需单独授权。\n- **最多 3 台设备**：同一激活码最多绑定 3 台设备，可在软件内解绑换机；绑定满 3 台时需先在其他设备解绑。\n- **离线租约**：签名离线租约最长 7 天，已激活设备在该期限内可离线使用，联网后自动刷新。\n- **到期保留数据**：试用或授权到期后软件锁定功能，但保留本地数据与激活入口，macOS 还可导出本地数据；输入激活码即可继续使用。\n- **错误提示**：授权接口的服务端错误码改为中文提示；刷新与解绑请求补齐产品、设备字段，与试用、激活请求保持一致。\n\n## 安装\n\n下载 `XNook-1.6.4.dmg`，退出旧"
+  },
+  {
+   "tag": "v1.6.3",
+   "name": "XNook macOS 1.6.3",
+   "published": "2026-12-17",
+   "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.6.3",
+   "prerelease": false,
+   "summary": "2026-12-17 · Apple Silicon · macOS 14 或更高版本\n\n这次更新加入双城时钟、项目倒计时和四套可分享的布局。升级后沿用原来的面板，插件由你选择添加和显示。\n\n## 新增\n\n- **双城时钟**支持搜索城市、交换顺序，对照两地时间、日期和时差，并跟随夏令时变化。\n- **项目倒计时**支持设置项目名称和截止时间，按分钟显示剩余时间，到期后可以直接改期。\n- **布局集市**提供「专注写作」「日程速览」「听歌随记」「文件工作台」四套离线方案，可先预览再加入方案库。\n- **布局分享**支持导入和导出 JSON，文件只包含组件排列与填写的说明，不含日程、任务、笔记、文件内容或插件设置。\n- **快速记录**将待办、笔记和链接放在同一入口，可从概览的「＋」或小岛右键菜单打开。\n- **撤销操作**支持恢复上一次布局切换，也可在本次运行期间撤销最近删除的待办和移出托盘的文件引用。\n\n## 使用与管理\n\n打开「设置 → 显示 → 插件集市 → 添加与管理」，或右键点击小岛选择「插件集市」。两款插件均可离线使用，无需新账号。\n\n- 勾选「显示在概览」即可把卡片放到原有组件上方，空间不足时自动上下排列。\n- 勾选「常驻小岛」可在收起时显示一款插件，媒体文字、字幕和活动提醒优先。\n- 停用会保留配置并释放常驻位置，移除前会先请求确认。\n\n项目倒计时只负责显示，不会自"
+  },
+  {
    "tag": "v1.6.2",
    "name": "XNook macOS 1.6.2",
    "published": "2026-12-08",
    "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.6.2",
    "prerelease": false,
-   "summary": "需要重新绑定设备时，桌面会保留激活入口并自动聚焦输入框。激活成功后恢复小岛显示，网络短暂中断时继续在后台重试。"
+   "summary": "# XNook macOS 1.6.2\n\n2026-12-08 · Apple Silicon · macOS 14 或更高\n\n这次更新修复了设备授权失效后，小岛消失且激活输入框不易找到的问题。\n\n## 授权与恢复\n\n- **设备需要重新绑定时，直接显示输入框。** 屏幕顶部保留「输入激活码」入口，授权窗口打开后自动聚焦输入框。\n- **随时可以回到授权窗口。** 关闭窗口后，点击顶部入口，或从 Finder 和状态菜单打开 XNook，即可继续输入激活码。\n- **激活成功后恢复正常小岛。** 系统明确拒绝已保存的设备凭据时只提醒重新绑定一次，暂时无法联网时继续后台重试。\n\n## 与 X Island 联动\n\n激活入口使用独立窗口。X Island 会等到正常的小岛实际可见后，再确认切换完成。后台恢复授权时，已经显示的 X Island 可以继续使用。\n\n## 验证与安装\n\n回归测试覆盖明确拒绝、冷启动、临时离线、重新绑定，以及激活入口和正式小岛的区分。安装包沿用 `XNook Local Signing` 自签证书及 Hardened Runtime。\n\n### 正式包核验\n\n- 主套件共 1,401 项，其中 118 项按条件跳过，零失败。启用原生窗口验证后，56 项 XNook 定向测试全部通过。\n- DMG 通过只读挂载检查，包内源码提交与发布标签一致。应用适用于 App"
+  },
+  {
+   "tag": "v1.6.1",
+   "name": "XNook macOS 1.6.1",
+   "published": "2026-12-06",
+   "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.6.1",
+   "prerelease": false,
+   "summary": "# XNook macOS 1.6.1\n\n2026-12-06 · Apple Silicon · macOS 14 或更高\n\n已绑定设备现在在后台自动续验授权。这一版也修复了 X Island 发出切换请求后，X Nook 因旧凭据尚未恢复而没能显示小岛的问题。\n\n## 已激活设备的授权体验\n\n- **静默续验。** 启动、唤醒和常驻期间，X Nook 使用已有设备凭据自动联网验证。暂时失败后会在后台重试，恢复后自动启用本机功能。\n- **已激活用户的设置页更简洁。** 永久授权只显示当前状态和设备管理。离线凭据刚到期时，设置页会说明后台恢复状态。首次激活、试用升级和主动重新绑定仍有对应入口。\n- **升级后先恢复旧授权。** 读取和迁移旧凭据完成后才发起联网验证，避免把已经绑定的设备当成新用户申请试用。临时读不到授权文件时会继续恢复已有记录。\n- **减少误判。** 普通代理错误不会提前停用仍有效的签名离线凭据。签名凭据到期和明确的设备撤销规则照常生效，永久使用权仍无需续费。\n\n## 与 X Island 双指切换\n\n- **授权恢复后继续接管。** 对方发来切换请求时，如果 X Nook 的离线凭据已经过期，会用已绑定凭据触发重新验证，恢复后再处理有效的显示请求。\n- **保持以可见性为准。** 对方的小岛实际出现在屏幕后，当前小岛才让位。对端尚未就绪或交接超时，当前岛继续可"
+  },
+  {
+   "tag": "v1.6.0",
+   "name": "XNook macOS 1.6.0",
+   "published": "2026-12-05",
+   "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.6.0",
+   "prerelease": false,
+   "summary": "# XNook macOS 1.6.0\n\n2026-12-05 · Apple Silicon · macOS 14 或更高\n\n这一版主要改善小岛展开、概览与媒体详情切换，以及窄面板上的导航和日历显示。\n\n## 展开与转场\n\n- **双指下滑和点击展开。** 轻滑时累计连续的触控板位移，识别后尽早启动动画。窗口先对齐收起小岛的中心，展开时从中央向两侧伸展。下滑触发的键盘焦点处理延后到动画提交之后。\n- **概览与媒体详情双向转场。** 两个方向使用同一条 420 毫秒对称缓动曲线。面板宽高、专辑封面位置和导航高亮同步变化，正文错开交接，减少跳位、裁切和重影。\n- **顶栏文字更稳定。** 「概览」返回按钮保留在左侧，窄面板优先显示当前页名称，例如「媒体」。空间不足时，次要入口折叠到导航菜单。开启系统「减少动态效果」时可直接切换页面。\n\n## 布局与稳定性\n\n- **概览高度与日历定位。** 概览按当前宽度和组件排列估算首次展开高度，减少窄布局下的过度展开。日期条先定位到选中日期，减少初次显示时跳到日期范围开头的现象。\n- **窗口恢复。** 继承 v1.5.1 的屏幕变化、唤醒和离屏恢复处理。无效位置会重新定位到可用屏幕，设置窗口恢复时也会移回可见区域。\n- **与 X Island 切换。** 继承 v1.5.1 的可见性确认和超时保护。对端未运行时先尝试启动，等对端可见后再交出"
+  },
+  {
+   "tag": "v1.5.1",
+   "name": "XNook macOS 1.5.1",
+   "published": "2026-12-04",
+   "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.5.1",
+   "prerelease": false,
+   "summary": "# X Nook macOS 1.5.1\n\n本次更新修复了窗口落到可用屏幕之外，以及与 X Island 切换时小岛卡在交接中的问题。\n\n## 窗口与显示器\n\n- 小岛在显示器配置变化、系统唤醒、重新显示或调整尺寸时，改用当前可用屏幕的坐标重新定位。\n- 窗口完全离开可用屏幕后，小岛回到可用屏幕的顶部中央，并清除已经失效的自定义横向坐标，后续调整尺寸时也不会再被旧坐标拉向屏幕边缘。\n- 设置窗口新开、再次打开或从最小化状态恢复时，如果有部分内容超出屏幕可见区域，会将整扇窗口移回可见区域，必要时缩小到能放下的尺寸。\n\n## 与 X Island 双指切换\n\n- 交接继续以对端小岛实际可见为准。对端未运行时，松手后先启动对端，等它的小岛显示，再隐藏原来的小岛。\n- 交接准备或动画超过 10 秒没有结束时，解除交互锁并恢复可用面板。淡出阶段会再检查对端是否仍可见，对端没有显示时会保留或恢复当前小岛。\n- 上一次交接迟到的动画回调或超时事件不会干扰下一次切换。\n\n## 验证\n\n在一台带内建屏的 Apple Silicon Mac 上，使用隔离数据的 X Nook 和 X Island 候选版完成了四次真实触控板操作。以下间隔来自 WindowServer 采样，表示对端窗口变为可见后到原窗口隐藏的时间。\n\n| 方向 | 两端已运行 | 对端退出后冷启动 |\n| --- | ---: | -"
+  },
+  {
+   "tag": "windows-v0.5.1",
+   "name": "XNook Windows 0.5.1",
+   "published": "2026-12-01",
+   "url": "https://github.com/Meteorkid/XNook/releases/tag/windows-v0.5.1",
+   "prerelease": true,
+   "summary": "# XNook Windows 0.5.1\n\n发布日期：2026-12-01  \n标签：`windows-v0.5.1`  \n状态：Pre-release（安装包为本地自签名，尚未使用商业代码签名证书）\n\n## 服务端授权\n\n- Windows 授权正式切换到 macOS 当前使用的服务端租约机制，不再把旧 `XNK1` 离线邀请码作为放行依据。\n- 新设备首次启动联网申请 14 天试用；付费激活、刷新、解绑均走 `https://www.imagentx.top` 的同一套 XNook 授权服务。\n- 授权与设备绑定，同一份授权最多 3 台设备；永久授权仍需每 7 天联网核验，离线租约最长 7 天。\n- 设置页显示授权类型、设备短标识、离线期限、使用权截止，并提供激活/更换与解绑本机。\n- 到期、服务端撤销、设备失效、授权文件损坏或存储失败时，主界面会被授权页替换；后台媒体轮询、日历提醒、Claude 完成提示、全局快捷键动作和实时字幕同时停止。\n- 旧 `XNK1` 开头的激活码会被识别并提示迁移，不会发送到服务器。\n\n## 升级与兼容\n\n- 支持从 0.5.0 覆盖安装，安装后文件版本为 0.5.1。\n- 旧 `XNK1` 授权不会自动转换为服务端授权；已有旧码的用户需要获取新的服务端激活码后重新绑定。\n- 系统要求：Windows 10 1809 或更高版本，x64，Web"
+  },
+  {
+   "tag": "v1.5.0",
+   "name": "XNook macOS 1.5.0",
+   "published": "2026-11-25",
+   "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.5.0",
+   "prerelease": false,
+   "summary": "# X Nook v1.5.0\n\n发布日期：2026-11-25\n\n基线：v1.4.6（`21fb09b`）\n\n这是 1.4.6 全量审计后的修复中版本。它不新增功能，重点是把已经确认的稳定性、能耗、隐私和工程问题一次收口，并让“没有歌曲在播放”时的状态回归干净、静态的 41pt 胶囊。\n\n## 为什么发这个中版本\n\n1.4.6 的全量检测（报告：`docs/verification/2026-11-25-1.4.6-full-audit.md`）确认了 1 个可复现崩溃、2 个 P1 级体验问题和一组 P2/P3 问题：\n\n- 实时字幕在负时间戳/迟到 OCR 输入下触发 `Range` 运行时崩溃；\n- 暂停后最后一行字幕仍滚动，胶囊维持 60pt，空闲 CPU 偏高；\n- 面板 `overviewPage` 的多个兄弟视图被 `ZStack` 叠在同一坐标；\n- `caption.log` 无限增长且保存完整转写正文；\n- ScreenCaptureKit 每秒丢帧、MediaRemote 注册持续产生错误日志；\n- 每 50 秒重建 `SFSpeechRecognizer`；\n- 两个字幕 Provider 存在 Swift 6 actor 隔离警告；\n- 应用数据分散在 `XNook` 与 `X Nook` 两个目录。\n\nv1.5.0 按 P0→P1→P2→P3 顺序修复"
+  },
+  {
+   "tag": "v1.4.6",
+   "name": "XNook macOS 1.4.6 — 暂停后字幕不再继续走",
+   "published": "2026-11-21",
+   "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.4.6",
+   "prerelease": false,
+   "summary": "## 修了什么\n\n暂停播放后，字幕不再继续往下走。\n\n## 原因\n\n字幕的「现在」是时钟外推出来的：`sourceAnchor + (host - hostAnchor) * rate`。`rate` 只在播放器上报位置时更新。\n\n暂停后播放器不再上报位置，对齐调用停止，`rate` 却停在 1——时钟自己按 1× 继续走。\n\n暂停时确实清空了歌词来源，但**已经进调度器的候选不会因此消失**。调度器只要拿到更大的 `now`，就继续把下一句推上屏，`currentLineEnd + 2.5` 到期还会把当前行清掉。于是看起来就是「暂停了，歌词一行行往下走」。\n\n## 改法\n\n- `freeze()` / `thaw(at:)`：暂停把速率置 0，恢复用播放器上报的位置重锚，并**还原冻结前的速率**（1.5× 播客不会变回 1×）。\n- 冻结**不递增代次**：已灌入的歌词仍然有效，恢复后沿同一条链继续，不会暂停一下歌词全部重灌。\n- 冻结基准取**时钟此刻的值**，不是上报位置——上报值最多差一次对齐节流（实测差 2.08 s），按它冻会让暂停那一刻歌词跳一行。\n- 三处接线：`isPlaying` 变化、字幕服务启动完成、`syncPlayback` 收到 `rate == 0`。\n\n## 验证（真机，Apple Music + 40 行同步歌词）\n\n- 播放：每 3–4 秒"
+  },
+  {
+   "tag": "v1.4.5",
+   "name": "XNook macOS 1.4.5 — 卡片转场对齐原位",
+   "published": "2026-11-21",
+   "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.4.5",
+   "prerelease": false,
+   "summary": "## 修了什么\n\n1.4.4 给媒体卡片加了\"从网格原位长到详情页\"的英雄转场，方向是对的，但两端矩形取错了参照系，实测有三处偏差，这次全部按量到的数据修掉。\n\n### 1.4.4 错在哪\n\n- **`.global` 不是屏幕坐标，是窗口内坐标。** 面板换页会在 800 ⇄ 460 之间居中缩放，窗口自身左右平移 170pt，同一个点在两种宽度下量到的 `minX` 差 170pt。拿它当起点，反向（详情 → 概览）会从比实际位置偏 170pt 的地方起飞。\n- **换页那一帧量到的落点是过渡布局。** 新页面比窗口高，弹性 frame 会把超出的内容居中，整页先被顶上去 47pt（表头 y 从 0 掉到 -47），窗口长到位才落回。把这个过渡值当终点，卡片起点就偏 47pt。\n- **`.background` 挂在 `scaleEffect` 之后仍量到缩放后的矩形**，缓存下来就是下一段转场的错误起点。\n- **离场的卡片还会补报一次被压扁的矩形**（详情页退场实测 `444x124`），正好覆盖掉缓存里正确的那份。\n\n### 现在的做法\n\n1. 两端统一量在「面板内容区」坐标系（`cardSpace`），窗口怎么缩放都不影响两端的相对位置，跨页也不需要按宽度换算。\n2. 变换收进内层 `ZStack`，外层再挂 `GeometryReader`，量到的才是布局矩形而不是"
+  },
+  {
+   "tag": "v1.4.4",
+   "name": "XNook macOS 1.4.4 — 媒体卡片英雄转场",
+   "published": "2026-11-21",
+   "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.4.4",
+   "prerelease": false,
+   "summary": "## 点进媒体时，卡片自己飞过去\n\n这一版把媒体卡片做成了英雄转场：它从概览网格里的位置连续长到详情页的位置，专辑封面、标题、进度条全程可见，不再是\"换一页\"。\n\n### 结论先说：`matchedGeometryEffect` 在这块布局里用不了\n\n第一版是照常规写的——两端同一张卡片挂 `matchedGeometryEffect`，页面容器上加 `.animation(value: selectedWidget)`。逐帧量下来三个问题：\n\n| 问题 | 实测 |\n| --- | --- |\n| 卡片不插值 | 换页那一帧就是终态尺寸，只有原点是瞬移的。网格用的是自定义 `Layout`（`PanelDashboardLayout` 直接 `place` 到算好的 frame），几何效果在这里不生效 |\n| 页面被套上默认透明度转场 | `.animation(value:)` 会给 `if/else` 的插入/移除加淡入淡出，详情页半透明叠在概览上：日历卡片透出来、标题出现重影 |\n| 动画归属冲突 | 它要求换页带 `withAnimation`，而那会把面板宽度也做成弹簧——正是 1.4.2 修掉的闪烁根因（`ExpandedPanelMeasurement.matches` 的 0.5pt 门限会丢弃换页那一帧的测量） |\n\n### 改成显式几何\n\n1. 两端卡片各自把"
+  },
+  {
+   "tag": "v1.4.3",
+   "name": "XNook macOS 1.4.3 — 恢复换页时的面板宽度动画",
+   "published": "2026-11-21",
+   "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.4.3",
+   "prerelease": false,
+   "summary": "## 面板的换页动画回来了\n\n1.4.2 把换页做成了硬切——点进媒体就是直接跳过去，没有\"面板变形\"的过程。这一版补回来，同时保留 1.4.2 的时序修复。\n\n### 上一版的误判\n\n1.4.2 删掉了背景形状上的这一行，理由是\"实测无效，形状由玻璃背景宿主驱动，宽度仍是一帧跳过去\"：\n\n```swift\n.animation(IslandMotion.panelSwitch.animation, value: selectedWidget)\n```\n\n**这个结论是错的**，而且错得很典型：当时拿着换页后第一帧的截图，把面板左侧那片黑色当成了桌面，于是判定\"背景已经变窄\"。逐帧量面板左边缘才看清——那一帧左边缘在 x=101，之后 161 → 265 → 376，一直是平滑收窄的。黑的是面板自己。\n\n### 现在的分工\n\n| 层 | 行为 | 原因 |\n| --- | --- | --- |\n| 内容的布局宽度 | 一帧到位 | `ExpandedPanelMeasurement.matches` 要求宽度误差 < 0.5pt，宽度跟着弹簧走会让新页面的测量被拒到动画结束（1.4.2 修的根因） |\n| 背景形状的宽度 | 换页弹簧收窄/放宽 | 这就是用户看到的\"面板在变形\" |\n| 高度 | 同一条弹簧 | 测量到达后 8ms 内启动 |\n| 窗口 | 缩小方向留旧宽度约 "
+  },
+  {
+   "tag": "v1.4.2",
+   "name": "XNook macOS 1.4.2 — 修掉概览切到媒体时的闪烁",
+   "published": "2026-11-20",
+   "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.4.2",
+   "prerelease": false,
+   "summary": "## 切到媒体时的那一下闪烁，找到真正原因了\n\n1.4.1 给「概览 → 单个模块」加了换页过渡，但换成媒体时还是会闪一下。这一版把成因查到底。\n\n### 成因：新页面的高度被自己的宽度动画挡掉了\n\n换页那一帧，媒体详情**其实已经量到了正确高度**（317pt）。但这份测量是带着当时还没走完的宽度（800pt）一起上报的，而 `ExpandedPanelMeasurement.matches` 要求宽度误差 < 0.5pt —— 于是它被当成\"过期的\"一路丢弃。\n\n结果就是：面板停在概览的 213pt 不动，新页面被裁在下面，**0.29 秒后才开始长高**。这 0.29 秒里看到的是\"内容缺一块，然后突然跳一下\"，这才是那次闪烁。\n\n宽度之所以还在动，是因为 1.4.1 把 `selectedWidget` 放进了 `withAnimation`，`effectivePanelWidth` 也跟着弹簧一帧一帧地变，每一帧的宽度都不匹配。\n\n现在换页不再包 `withAnimation`：宽度当帧落到终值，测量立刻被接受。日志实测「测量到达 → 高度开始变化」从 **287ms 降到 8ms**。\n\n### 交叉淡入也得去掉\n\n宽度一硬切，1.4.1 的 0.06s / 0.18s 交叉淡入反而成了新问题：退场中的旧概览页仍按 800pt 的旧宽度布局，而容器已经是 460pt，"
+  },
+  {
+   "tag": "v1.4.1",
+   "name": "XNook macOS 1.4.1 — 概览与单模块的换页过渡",
+   "published": "2026-11-20",
+   "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.4.1",
+   "prerelease": false,
+   "summary": "## 概览切到单个模块，有过渡了\n\n从概览点进**媒体 / 日历 / 笔记 / 文件托盘**（卡片的「查看全部」、顶部导航、菜单、键盘快捷键都算），原来是内容瞬间替换、面板尺寸瞬间跳变——媒体详情还会同时变窄变高，切换时像\"闪\"了一下。\n\n现在整段换页共用一条**面板换页弹簧**（response 0.28 / damping 0.84）。它刻意不同于展开弹簧：展开是\"从刘海长出来\"，需要一点回弹；换页只是同一块面板换内容，回弹会显得晃。\n\n- 尺寸和内容一起过渡，进入详情是\"长出来\"而不是跳一下；\n- 内容退场 0.06s、进场 0.18s，缩放锚在顶部（面板从刘海往下长，绕中心缩会先往外挤）；\n- 返回概览同样是动画，不是硬切；\n- 开启「减弱动态效果」时（系统或应用内）保持直接切换。\n\n### 光加动画会踩的三个坑\n\n1. **尺寸先掉到 400pt 再跳回来。** 换页瞬间旧的测量因 `selectedWidget` 不匹配被丢弃，`height()` 回退到默认 400pt，于是\"旧高度 → 400 → 真实高度\"跳两段。现在沿用最近一次实测高度兜住这一帧。\n2. **缩小会把形状裁掉。** 日历 / 文件详情都比概览矮，窗口若立刻收缩，正在变矮的形状就被切一截。现在窗口先留在旧尺寸，动画结束后再缩——多出来的是透明区域，看不出变化。\n3. **旧内容在变矮的面板里拖出空"
+  },
+  {
+   "tag": "v1.4.0",
+   "name": "XNook macOS 1.4.0 — 实时字幕可读未来",
+   "published": "2026-11-19",
+   "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.4.0",
+   "prerelease": false,
+   "summary": "## 实时字幕，开始「读到声音之后」\n\n1.3.31 把实时字幕从零接进刘海，1.3.32–1.3.38 让它多源竞争、能选语言。**1.4.0 做的是另外三件事**：让字幕有时间可以提前、让识别引擎真的跟得上、把「显示无关文字」和「一句都不显示」的成因逐个拆掉。\n\n### 本地视频预转写（读未来）\n\n实时识别有物理下限：文字来自声音，声音没发生就没有内容可识别（实测易变结果 0.13 s、定稿 0.85 s，已接近引擎极限）。想真正做到音字同步，只能读**播放位置之后**的音频——这只有本地文件做得到。\n\n新增「本地视频预转写」（设置 → 显示 → 实时字幕，默认关闭）：\n\n- AppleScript 取 QuickTime 当前文档路径与 `current time`（播放器没运行时不发脚本）\n- `AVAssetReader` 把 `[位置, +30 s)` 解成 16 kHz 单声道 WAV，离线整段转写并保留逐词时间戳\n- 以 `localCache` 等级注入证据链，带媒体时间轴绝对时间戳：播放走到该时刻文本已就位，没有延迟，也没有「先出错再改对」的跳字\n- 保持 20 秒前瞻，落后补切、拖动进度条即回拉游标\n\n边界：浏览器/流媒体/DRM 不受益，仍走实时识别；首次开启需允许一次「控制 QuickTime Player」。\n\n### 语音引擎延迟 13–30 秒 → "
+  },
+  {
+   "tag": "v1.3.34",
+   "name": "XNook macOS 1.3.34",
+   "published": "2026-11-17",
+   "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.3.34",
+   "prerelease": false,
+   "summary": "# X Nook v1.3.34\n\n发布日期：2026-11-17\n\n上一版把六项权限收进了一个页面，但「拖拽添加」还差半步：图标在主窗口里，系统设置一打开就盖住主窗口，用户得先把窗口挪开、或去 Finder 里翻应用。本版把这一步补完——**点一下，图标自己浮到系统设置旁边**。\n\n## 一步拖到位\n\n在「设置 → 权限」里点任意一行的「打开系统设置」，或点顶部卡片上的「打开并浮起图标」：\n\n1. 系统设置打开到对应分页（例如「屏幕录制」）。\n2. 一个窄条浮板出现在系统设置窗口左侧，里面就是 X Nook 的图标。\n3. 按住图标拖进右侧列表——和把 App 拖进「应用程序」文件夹是同一种操作。\n\n拖进列表后浮板自动收起，系统会提示「退出并重新打开」以使屏幕录制生效（权限页同时给出「立即重启」按钮）。\n\n### 浮板为什么不是普通窗口\n\n系统设置是普通窗口层级的应用，只要它在前台，主窗口就在它后面。所以浮板做成了非激活面板：\n\n| 属性 | 取值 | 作用 |\n| --- | --- | --- |\n| `styleMask` | `.borderless` + `.nonactivatingPanel` | 出现时不抢系统设置的焦点 |\n| `level` | `.floating` | 始终压在系统设置窗口之上 |\n| `becomesKeyOnlyIfNeeded` | "
+  },
+  {
+   "tag": "v1.3.33",
+   "name": "XNook macOS 1.3.33",
+   "published": "2026-11-17",
+   "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.3.33",
+   "prerelease": false,
+   "summary": "# X Nook v1.3.33\n\n发布日期：2026-11-17\n\n本版聚焦「授权」这一条线：把散落在系统设置各处的权限收进一个页面，并把「更新后授权失效」这个根因修掉。\n\n## 权限中心\n\n设置里新增独立的「权限」页，列出应用实际需要的六项授权：\n\n| 项目 | 用途 | 系统分页 |\n| --- | --- | --- |\n| 屏幕与系统音频录制 | 实时字幕订阅系统音频（只订阅音频，不录画面） | 屏幕与系统音频录制 |\n| 语音识别 | 把音频在本机转成文字 | 语音识别 |\n| 日历 | 读取日程并在灵动岛提醒 | 日历 |\n| 自动化 · Apple Music | 发送播放/暂停/切歌指令 | 自动化 |\n| 自动化 · Spotify | 同上 | 自动化 |\n| 开机启动 | 登录后在后台启动 | 登录项 |\n\n每项都给出状态徽标、用途说明与操作：\n\n- **请求授权**：主动调用系统接口触发弹窗，同时把应用登记进对应列表。此前应用从不主动请求屏幕录制，用户只能在系统设置里自己找应用；现在点一下就出现系统对话框。\n- **打开系统设置**：深链到具体分页，不是笼统的「隐私与安全性」。\n- **重置记录**：`tccutil reset <服务> com.meteorkid.xnook`，用于「开关是打开的但应用仍报未授权」。\n- **拖拽添加**：权限页顶部提供"
+  },
+  {
+   "tag": "v1.3.32",
+   "name": "XNook macOS 1.3.32 — 字幕证据链与签名修复",
+   "published": "2026-11-17",
+   "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.3.32",
+   "prerelease": false,
+   "summary": "# X Nook v1.3.32\n\n发布日期：2026-11-17\n\n本版在 v1.3.31 的基础上，补齐实时字幕的证据链能力，并修复安装包签名配置导致的系统授权重置问题。媒体接入与来源锁定功能沿用 v1.3.31。\n\n## 实时字幕\n\n- 新增画面文字证据源：按需截取画面、裁切底部区域后在本机做 OCR，按区间执行且不占用连续音频预算；连续失败会自动停手。\n- 证据链按预算裁剪来源：预算收紧时优先保留高等级证据，低等级来源被跳过；provider 的可用性纳入选源，避免无歌词时占用预算挤掉识别。\n- 新增歌词证据源及配套的时间轴对齐、跳变检测；设置页可查看预算、证书数、当前等级与各来源的执行/跳过计数。\n\n## 可靠性\n\n- **所有发布构建启用 Hardened Runtime**。此前构建脚本默认关闭该选项，导致 v1.3.31 首次发布的签名标志与既有版本不同，macOS 将其视为不同应用而重置日历、自动化等系统授权。本版恢复与 v1.3.30 一致的签名身份（`adhoc,runtime`），后续更新可正常继承已授予的权限。\n- 媒体快照改为串行读取前后两次 PID，播放器切换瞬间不再出现标题与来源错配。\n\n## 验证与安装包\n\n- 安装包：`XNook-1.3.32.dmg`，Apple Silicon（arm64），macOS 14 或更高版本。\n- 延续 ad-h"
+  },
+  {
+   "tag": "v1.3.31",
+   "name": "XNook macOS 1.3.31 — 系统级媒体接入与来源锁定",
+   "published": "2026-11-17",
+   "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.3.31",
+   "prerelease": false,
+   "summary": "# X Nook v1.3.31\n\n发布日期：2026-11-17\n\n本版重写媒体接入链路，从只支持 Apple Music / Spotify 扩展到系统级 Now Playing，并新增来源锁定。同时纳入开发分支中已完成的实时字幕与授权管理功能。\n\n## 媒体接入\n\n- 媒体信息改以系统 MediaRemote 为主来源：读取标题、艺人、专辑、封面与进度，用播放进程 PID 反查真实来源应用。QQ 音乐、网易云音乐、哔哩哔哩等客户端以及浏览器网页音视频均可识别。\n- Apple Music / Spotify 保留 AppleScript 增强：提供更精确的播放位置与原始封面；脚本失败或来源不匹配时不影响已有的系统快照。\n- 新增「媒体来源」设置：默认自动跟随系统，可锁定 Apple Music、Spotify、QQ 音乐、网易云音乐、哔哩哔哩或任意 Bundle ID。锁定时只显示并控制指定应用，其他播放器不会串入；无脚本接口的应用未成为系统播放源时，岛上显示「等待 ×× 播放」并禁用控制按钮。\n- 修复快照竞态：元数据与来源 PID 串行读取并前后校验，播放器切换瞬间不再出现标题与来源错配；不一致时保留上一帧内容。\n- 展开面板标出当前来源应用，封面悬停提示显示应用名称。\n\n## 实时字幕\n\n- 捕获系统正在播放的声音，在灵动岛下方显示本机语音识别转写文字。需「屏幕录制」与"
   },
   {
    "tag": "v1.3.30",
-   "name": "X Nook v1.3.30 — 日历连续跨月滚动",
+   "name": "XNook macOS 1.3.30 — 日历连续跨月滚动",
    "published": "2026-10-30",
    "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.3.30",
    "prerelease": false,
@@ -348,7 +788,7 @@
   },
   {
    "tag": "v1.3.29",
-   "name": "X Nook v1.3.29 — 日历滚动与系统权限状态修复",
+   "name": "XNook macOS 1.3.29 — 日历滚动与系统权限状态修复",
    "published": "2026-10-30",
    "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.3.29",
    "prerelease": false,
@@ -356,7 +796,7 @@
   },
   {
    "tag": "v1.3.28",
-   "name": "X Nook v1.3.28 — 授权状态与激活体验修复",
+   "name": "XNook macOS 1.3.28 — 授权状态与激活体验修复",
    "published": "2026-10-27",
    "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.3.28",
    "prerelease": false,
@@ -364,7 +804,7 @@
   },
   {
    "tag": "v1.3.27",
-   "name": "X Nook v1.3.27 — 概览待办入口独立开关",
+   "name": "XNook macOS 1.3.27 — 概览待办入口独立开关",
    "published": "2026-10-27",
    "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.3.27",
    "prerelease": false,
@@ -372,7 +812,7 @@
   },
   {
    "tag": "v1.3.26",
-   "name": "XNook 1.3.26",
+   "name": "XNook macOS 1.3.26",
    "published": "2026-10-27",
    "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.3.26",
    "prerelease": false,
@@ -380,7 +820,7 @@
   },
   {
    "tag": "v1.3.24",
-   "name": "X Nook v1.3.24 — 布局方案、媒体氛围与双岛联动",
+   "name": "XNook macOS 1.3.24 — 布局方案、媒体氛围与双岛联动",
    "published": "2026-10-27",
    "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.3.24",
    "prerelease": false,
@@ -388,7 +828,7 @@
   },
   {
    "tag": "v1.3.23",
-   "name": "X Nook v1.3.23 — 面板高度与布局编辑优化",
+   "name": "XNook macOS 1.3.23 — 面板高度与布局编辑优化",
    "published": "2026-10-25",
    "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.3.23",
    "prerelease": false,
@@ -396,7 +836,7 @@
   },
   {
    "tag": "v1.3.22",
-   "name": "X Nook v1.3.22 — 概览返回与功能整合",
+   "name": "XNook macOS 1.3.22 — 概览返回与功能整合",
    "published": "2026-10-25",
    "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.3.22",
    "prerelease": false,
@@ -404,7 +844,7 @@
   },
   {
    "tag": "v1.3.21",
-   "name": "X Nook v1.3.21 — 修复原生网格标题拖动",
+   "name": "XNook macOS 1.3.21 — 修复原生网格标题拖动",
    "published": "2026-10-24",
    "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.3.21",
    "prerelease": false,
@@ -412,7 +852,7 @@
   },
   {
    "tag": "v1.3.20",
-   "name": "X Nook v1.3.20 — 原生网格编辑器与概览布局优化",
+   "name": "XNook macOS 1.3.20 — 原生网格编辑器与概览布局优化",
    "published": "2026-10-24",
    "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.3.20",
    "prerelease": false,
@@ -420,7 +860,7 @@
   },
   {
    "tag": "v1.3.19",
-   "name": "X Nook v1.3.19",
+   "name": "XNook macOS 1.3.19",
    "published": "2026-10-22",
    "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.3.19",
    "prerelease": false,
@@ -428,7 +868,7 @@
   },
   {
    "tag": "v1.3.18",
-   "name": "X Nook v1.3.18 — 双岛联动与窗口可靠性修复",
+   "name": "XNook macOS 1.3.18 — 双岛联动与窗口可靠性修复",
    "published": "2026-10-22",
    "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.3.18",
    "prerelease": false,
@@ -436,7 +876,7 @@
   },
   {
    "tag": "v1.3.17",
-   "name": "X Nook v1.3.17",
+   "name": "XNook macOS 1.3.17",
    "published": "2026-10-17",
    "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.3.17",
    "prerelease": false,
@@ -444,7 +884,7 @@
   },
   {
    "tag": "v1.3.16",
-   "name": "v1.3.16",
+   "name": "XNook macOS 1.3.16",
    "published": "2026-08-20",
    "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.3.16",
    "prerelease": false,
@@ -452,7 +892,7 @@
   },
   {
    "tag": "v1.3.15",
-   "name": "v1.3.15",
+   "name": "XNook macOS 1.3.15",
    "published": "2026-08-01",
    "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.3.15",
    "prerelease": false,
@@ -460,7 +900,7 @@
   },
   {
    "tag": "v1.3.14",
-   "name": "X Nook v1.3.14",
+   "name": "XNook macOS 1.3.14",
    "published": "2026-07-15",
    "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.3.14",
    "prerelease": false,
@@ -468,7 +908,7 @@
   },
   {
    "tag": "v1.3.13",
-   "name": "v1.3.13",
+   "name": "XNook macOS 1.3.13",
    "published": "2026-07-15",
    "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.3.13",
    "prerelease": false,
@@ -476,7 +916,7 @@
   },
   {
    "tag": "v1.3.12",
-   "name": "v1.3.12",
+   "name": "XNook macOS 1.3.12",
    "published": "2026-07-15",
    "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.3.12",
    "prerelease": false,
@@ -484,7 +924,7 @@
   },
   {
    "tag": "v1.3.11",
-   "name": "X Nook v1.3.11",
+   "name": "XNook macOS 1.3.11",
    "published": "2026-07-14",
    "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.3.11",
    "prerelease": false,
@@ -492,7 +932,7 @@
   },
   {
    "tag": "v1.3.10",
-   "name": "X Nook v1.3.10",
+   "name": "XNook macOS 1.3.10",
    "published": "2026-07-13",
    "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.3.10",
    "prerelease": false,
@@ -500,7 +940,7 @@
   },
   {
    "tag": "v1.3.9",
-   "name": "X Nook v1.3.9",
+   "name": "XNook macOS 1.3.9",
    "published": "2026-07-13",
    "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.3.9",
    "prerelease": false,
@@ -508,7 +948,7 @@
   },
   {
    "tag": "v1.3.7",
-   "name": "X Nook v1.3.7",
+   "name": "XNook macOS 1.3.7",
    "published": "2026-07-13",
    "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.3.7",
    "prerelease": false,
@@ -516,7 +956,7 @@
   },
   {
    "tag": "v1.3.6",
-   "name": "X Nook v1.3.6",
+   "name": "XNook macOS 1.3.6",
    "published": "2026-07-13",
    "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.3.6",
    "prerelease": false,
@@ -524,7 +964,7 @@
   },
   {
    "tag": "v1.3.5",
-   "name": "X Nook v1.3.5",
+   "name": "XNook macOS 1.3.5",
    "published": "2026-07-13",
    "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.3.5",
    "prerelease": false,
@@ -532,7 +972,7 @@
   },
   {
    "tag": "v1.3.4",
-   "name": "X Nook v1.3.4",
+   "name": "XNook macOS 1.3.4",
    "published": "2026-07-12",
    "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.3.4",
    "prerelease": false,
@@ -540,7 +980,7 @@
   },
   {
    "tag": "v1.3.3",
-   "name": "X Nook v1.3.3",
+   "name": "XNook macOS 1.3.3",
    "published": "2026-07-05",
    "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.3.3",
    "prerelease": false,
@@ -548,7 +988,7 @@
   },
   {
    "tag": "v1.3.2",
-   "name": "X Nook v1.3.2",
+   "name": "XNook macOS 1.3.2",
    "published": "2026-07-05",
    "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.3.2",
    "prerelease": false,
@@ -556,7 +996,7 @@
   },
   {
    "tag": "v1.3.1",
-   "name": "X Nook v1.3.1",
+   "name": "XNook macOS 1.3.1",
    "published": "2026-07-05",
    "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.3.1",
    "prerelease": false,
@@ -564,7 +1004,7 @@
   },
   {
    "tag": "v1.3.0",
-   "name": "X Nook v1.3.0",
+   "name": "XNook macOS 1.3.0",
    "published": "2026-07-04",
    "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.3.0",
    "prerelease": false,
@@ -572,7 +1012,7 @@
   },
   {
    "tag": "v1.2.1",
-   "name": "v1.2.1",
+   "name": "XNook macOS 1.2.1",
    "published": "2026-06-20",
    "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.2.1",
    "prerelease": false,
@@ -580,7 +1020,7 @@
   },
   {
    "tag": "v1.2",
-   "name": "v1.2",
+   "name": "XNook macOS 1.2",
    "published": "2026-06-19",
    "url": "https://github.com/Meteorkid/XNook/releases/tag/v1.2",
    "prerelease": false,

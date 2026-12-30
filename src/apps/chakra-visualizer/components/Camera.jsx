@@ -6,7 +6,8 @@ import { useLanguage } from "../LanguageContext";
 // @mediapipe/* 包标记 sideEffects:[]，裸副作用导入会被 webpack tree-shake 掉，
 // 且主文件是 UMD IIFE（无 ESM 导出），因此必须用 <script> 标签加载，
 // 脚本执行后把 Hands/Camera/HAND_CONNECTIONS/drawConnectors/drawLandmarks 挂到 globalThis。
-import { getMediaPipeHandsAssetUrl, loadMediaPipe } from "@/lib/apps/mediapipe";
+import { runHandFrames } from "@/lib/apps/hand-frames";
+import { getMediaPipeHandsAssetUrl, loadMediaPipe, withinGestureTimeout, HANDS_INIT_TIMEOUT } from "@/lib/apps/mediapipe";
 
 // 模块导入
 import { createGestureDetector, SEAL_NAMES, getGestureName } from "../modules/gesture";
@@ -16,7 +17,7 @@ import { createParticleSystem } from "../modules/particles";
 import { drawJutsuEffect } from "../utils/jutsu-renderer";
 import CharacterSilhouette from "./CharacterSilhouette";
 
-export default function CameraComponent({ onBack, onRetry, initialJutsu }) {
+export default function CameraComponent({ onBack, onRetry, initialJutsu, stream }) {
   const { config, onSealSuccess, onSealInterrupted, onUltRelease, score, combo, perfectCount } = useGame();
   const { lang } = useLanguage();
   const isZh = lang === 'zh';
@@ -723,88 +724,69 @@ export default function CameraComponent({ onBack, onRetry, initialJutsu }) {
       }
     }
 
-    // 初始化 MediaPipe（异步 IIFE，因为 useEffect 回调不能直接 await）
-    // 使用 ref 存储 cam/handsInstance，确保 cleanup 能正确读取（即使 IIFE 未完成）
-    const camRef = { current: null };
-    const handsRef = { current: null };
     let stopped = false;
+    let hands;
+    let stopFrames;
+    const releaseModel = () => {
+      stopFrames?.();
+      const model = hands;
+      hands = null;
+      if (model) void model.close().catch(() => {});
+    };
+
+    const fail = (phase) => {
+      if (stopped) return;
+      stopped = true;
+      releaseModel();
+      video.srcObject = null;
+      stream.getTracks().forEach(track => track.stop());
+      setCameraLoading(false);
+      if (phase === 'video') {
+        setCameraError(isZhRef.current ? '摄像头画面无法播放，请重试。' : 'The camera feed could not play. Try again.');
+      } else {
+        setCameraError(isZhRef.current
+          ? '手势模型未能正常运行，请检查网络后重试。'
+          : 'The gesture model could not start. Check your connection and retry.');
+      }
+    };
 
     (async () => {
+      video.srcObject = stream;
       try {
-        console.log('[Chakra] Loading MediaPipe scripts...');
-        // 先确保 UMD 脚本已加载（window.Hands / window.Camera 等全局可用）
+        await withinGestureTimeout(video.play(), 8_000, 'Camera playback timed out');
+      } catch {
+        fail('video');
+        return;
+      }
+      if (stopped) return;
+      try {
         await loadMediaPipe();
-
-        console.log('[Chakra] Initializing MediaPipe Hands...');
-        const hands = new globalThis.Hands({
-          locateFile: getMediaPipeHandsAssetUrl
-        });
-        handsRef.current = hands;
-
+        if (stopped) return;
+        hands = new globalThis.Hands({ locateFile: getMediaPipeHandsAssetUrl });
         hands.setOptions({
           maxNumHands: 2,
           modelComplexity: 1,
           minDetectionConfidence: 0.65,
           minTrackingConfidence: 0.65
         });
-
-        hands.onResults(onResults);
-
-        console.log('[Chakra] Starting camera...');
-        const cam = new globalThis.Camera(video, {
-          onFrame: async () => {
-            if (!stopped && handsRef.current) {
-              try {
-                await handsRef.current.send({ image: video });
-              } catch (e) {
-                // 开发环境下输出警告，便于调试
-                if (process.env.NODE_ENV !== 'production') console.warn('[Chakra] hands.send error:', e);
-              }
-            }
-          },
-          width: 1280,
-          height: 720
+        await withinGestureTimeout(hands.initialize(), HANDS_INIT_TIMEOUT, 'Gesture model timed out');
+        if (stopped) return;
+        stopFrames = runHandFrames(video, stream, hands, {
+          onResult: onResults,
+          onReady: () => setCameraLoading(false),
+          onFailure: fail,
         });
-        camRef.current = cam;
-
-        // 检查是否已在 await 期间被 cleanup
-        if (stopped) {
-          cam.stop();
-          return;
-        }
-
-        await cam.start();
-        console.log('[Chakra] Camera started successfully');
-        if (!stopped) setCameraLoading(false);
-      } catch (err) {
-        console.error('[Chakra] Camera/MediaPipe initialization failed:', err);
-        if (!stopped) {
-          setCameraLoading(false);
-          const errMsg = isZhRef.current
-            ? '摄像头初始化失败。请确认已授予浏览器摄像头权限，且使用 HTTPS 访问。'
-            : 'Camera init failed. Please grant camera permission and use HTTPS.';
-          setCameraError(err.message || errMsg);
-        }
+      } catch {
+        fail('model');
       }
     })();
 
     return () => {
       stopped = true;
+      releaseModel();
       if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
-      if (camRef.current) camRef.current.stop();
-      // 暂停所有视频元素，防止卸载过程中继续播放
-      [rasenganRef, chidoriRef, fireballRef].forEach(ref => {
-        if (ref.current) ref.current.pause();
-      });
-      if (handsRef.current) {
-        handsRef.current.close().catch(() => {}).finally(() => {
-          if (video.srcObject) {
-            video.srcObject.getTracks().forEach(t => t.stop());
-          }
-        });
-      } else if (video.srcObject) {
-        video.srcObject.getTracks().forEach(t => t.stop());
-      }
+      video.srcObject = null;
+      [rasenganRef, chidoriRef, fireballRef].forEach(ref => ref.current?.pause());
       // 清理粒子系统
       if (particleSystemRef.current) {
         particleSystemRef.current.clear();
@@ -826,8 +808,11 @@ export default function CameraComponent({ onBack, onRetry, initialJutsu }) {
             {isZh ? '正在加载手部识别模型...' : 'Loading hand recognition model...'}
           </div>
           <div style={{ fontSize: '0.9rem', color: '#888', marginTop: '0.5rem' }}>
-            {isZh ? '首次加载需下载手势模型，请耐心等待' : 'The first load downloads the gesture model, please wait'}
+            {isZh ? '首次下载可能需要约 1 分钟' : 'The first download may take a minute.'}
           </div>
+          <button type="button" onClick={onBack} style={{ minHeight: 44, marginTop: '1rem', color: '#fff' }}>
+            {isZh ? '取消并返回' : 'Cancel and go back'}
+          </button>
         </div>
       )}
       {cameraError && (
@@ -839,7 +824,7 @@ export default function CameraComponent({ onBack, onRetry, initialJutsu }) {
         }}>
           <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>⛔</div>
           <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#ff5252', marginBottom: '1rem' }}>
-            {isZh ? '摄像头初始化失败' : 'Camera Init Failed'}
+            {isZh ? '手势体验暂时不可用' : 'Hand tracking unavailable'}
           </div>
           <div style={{ fontSize: '1.1rem', color: '#ccc', maxWidth: '500px', textAlign: 'center', lineHeight: 1.6 }}>
             {cameraError}
@@ -852,7 +837,7 @@ export default function CameraComponent({ onBack, onRetry, initialJutsu }) {
                 border: '1px solid #ff5252', borderRadius: '10px', fontSize: '1rem', cursor: 'pointer'
               }}
             >
-              {isZh ? '重新请求摄像头' : 'Retry camera'}
+              {isZh ? '重试' : 'Retry'}
             </button>
             <button
               onClick={onBack}
@@ -866,7 +851,7 @@ export default function CameraComponent({ onBack, onRetry, initialJutsu }) {
           </div>
         </div>
       )}
-      <video id="webcam" ref={videoRef} autoPlay playsInline></video>
+      <video id="webcam" ref={videoRef} muted autoPlay playsInline></video>
       <canvas id="landmark-canvas" ref={canvasRef}></canvas>
 
       <canvas

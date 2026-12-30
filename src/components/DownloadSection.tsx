@@ -89,6 +89,11 @@ export default async function DownloadSection({
   const showLicenseHint = licenseClaimed || (SHOW_PRICING && isSoftwareLicensingEnabled()
     && (hasLimitedFreeLicense(product, siteFreeEnabled)
       || (PAID_SOFTWARE_PRODUCT_IDS as readonly string[]).includes(product.id)));
+  const macDownload = downloads.find(file => file.id === 'dmg');
+  const latest = latestSnapshotRelease(product.id);
+  // 动态目录可能先于或晚于更新日志切换。版本以当前平台可下载的文件为准。
+  const release = latest && macDownload?.version === latest.tag.replace(/^v/, '') ? latest : null;
+  const showMacHelp = product.macBundleName && downloads.some(file => file.icon === 'dmg' || file.icon === 'zip');
   const hintKey = downloads.every((download) => download.icon === 'pypi' || download.icon === 'npm')
     ? 'downloadHintPackage'
     : downloads.some((download) => download.gated) ? 'downloadHintGated' : 'downloadHint';
@@ -98,34 +103,18 @@ export default async function DownloadSection({
       <p className="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-violet-300">Download</p>
       <h2 className="mb-3 text-2xl font-bold text-white md:text-3xl">{t('getTitle', { name: product.name })}</h2>
       <p className="mb-3 text-gray-400">{t(hintKey)}</p>
-      {latestSnapshotRelease(product.id) ? (
-        <p className="mb-8 text-sm text-white/50">
-          {t('latestRelease', {
-            tag: latestSnapshotRelease(product.id)?.tag ?? '',
-            date: latestSnapshotRelease(product.id)?.published ?? '',
-          })}
+      {macDownload?.version && latest && (
+        <p className="mb-5 text-sm text-white/75">
+          {release ? t('latestRelease', { tag: release.tag, date: release.published }) : t('downloadVersion', { version: macDownload.version })}
         </p>
-      ) : (
-        <div className="mb-5" />
       )}
-
-      {/*
-        开箱提示：安装包是 adhoc 签名，没做苹果公证，双击会被 Gatekeeper 拦。
-        这段以前只写在 GitHub README 里，从站外点进来的人看不到，
-        下载完就卡在「已损坏，无法打开」——那是整条漏斗里最贵的一次流失。
-        包名必须取自 product.macBundleName，与 DMG 里的实际名一致，写错一个字符就白搭。
-      */}
-      {product.macBundleName && downloads.some((download) => download.icon === 'dmg' || download.icon === 'zip') ? (
-        <div className="mb-6 rounded-2xl border border-amber-400/25 bg-amber-400/[0.06] p-5">
-          <p className="mb-2 text-sm font-semibold text-amber-200">{t('macInstallTitle')}</p>
-          <p className="mb-3 text-sm leading-6 text-gray-300">{t('macInstallBody')}</p>
-          <pre className="overflow-x-auto rounded-xl border border-white/10 bg-black/50 px-4 py-3 text-[13px] text-gray-200">
-            <code>{`xattr -cr "/Applications/${product.macBundleName}"`}</code>
-          </pre>
-          <p className="mt-3 text-sm leading-6 text-gray-400">{t('macInstallAlt')}</p>
-        </div>
-      ) : null}
-
+      {showMacHelp && (
+        <details className="mb-5 rounded-2xl border border-white/10 bg-white/[0.035] px-4 text-sm text-white/80">
+          <summary className="cursor-pointer py-3 font-medium leading-6">{t('macInstallTitle')}</summary>
+          <p className="pb-2 leading-6">{t('macInstallBody')}</p>
+          <Link href="/docs/macos-cannot-open-app" className={licenseLinkClass}>{t('macInstallAlt')} →</Link>
+        </details>
+      )}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {downloads.map((dl, i) => {
           const iconInfo = iconMap[dl.icon] || iconMap.github;

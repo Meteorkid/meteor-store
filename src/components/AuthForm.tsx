@@ -3,6 +3,7 @@
 import { useState, useCallback, type FormEvent } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link, useRouter } from '@/i18n/navigation';
+import { validatedCheckout } from '@/lib/pricing/return';
 import { useAuth } from './AuthProvider';
 import SegmentedControl from './app/SegmentedControl';
 import SliderCaptcha from './SliderCaptcha';
@@ -46,6 +47,7 @@ export default function AuthForm({
   mfaChallenge = false,
   next = '/',
   appName,
+  checkout,
   initialMode = 'login',
 }: {
   verified?: boolean;
@@ -55,6 +57,7 @@ export default function AuthForm({
   /** 服务端白名单校验后的站内回跳地址。 */
   next?: string;
   appName?: string;
+  checkout?: string;
   /** 从 /register 等入口进入时直接展示注册表单 */
   initialMode?: Mode;
 }) {
@@ -98,6 +101,7 @@ export default function AuthForm({
   const [captchaAttempt, setCaptchaAttempt] = useState(0);
   const { login, register, resendVerification, verifyMfa, user } = useAuth();
   const router = useRouter();
+  const checkoutReturn = validatedCheckout(next);
   const isTv = next === '/tv';
   const tvHref = `/${locale}/tv`;
   const continueAfterLogin = () => {
@@ -117,7 +121,7 @@ export default function AuthForm({
     if (!pendingVerification || resending) return;
     setResending(true);
     setError('');
-    const resendError = await resendVerification(pendingVerification.resendTicket);
+    const resendError = await resendVerification(pendingVerification.resendTicket, checkoutReturn);
     setResending(false);
     if (resendError) {
       setError(resendError);
@@ -297,7 +301,7 @@ export default function AuthForm({
 
     const result = mode === 'login'
       ? await login(email, password)
-      : await register(email, password, name || undefined, captcha ?? undefined);
+      : await register(email, password, name || undefined, captcha ?? undefined, checkoutReturn);
 
     setLoading(false);
 
@@ -348,6 +352,12 @@ export default function AuthForm({
         />
       )}
 
+      {checkout && (
+        <p className="mb-5 rounded-2xl border border-white/10 bg-white/5 p-4 text-sm leading-6 text-white/80">
+          <strong className="block text-base text-white">{checkout}</strong>
+          {t('checkoutHint')}
+        </p>
+      )}
       <h1 className={isTv ? 'mb-3 text-4xl font-bold tracking-[-0.03em]' : 'mb-2 text-2xl font-bold'}>
         {mode === 'login' && appName ? t('loginToApp', { name: appName }) : t(mode === 'login' ? 'welcomeBack' : 'createAccount')}
       </h1>

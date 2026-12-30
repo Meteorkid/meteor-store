@@ -168,6 +168,9 @@ const nextConfig: NextConfig = {
     };
 
     const redirects = [
+      // 保留旧书签。分享链接仍进入原有鉴权页面，不直接渲染应用。
+      { source: '/blog/feed.xml', destination: '/zh/blog/feed.xml', permanent: true },
+      { source: '/:locale(zh|en)/apps/ex-memory/trial', destination: '/:locale/apps/ex-memory', permanent: true },
       // 两个独立 Canvas 游戏不加载商城布局。只允许固定项目跳转到本站静态文件。
       {
         source: '/:locale(zh|en)/play/:game(lantern-vale|meteor-kart-gp)',

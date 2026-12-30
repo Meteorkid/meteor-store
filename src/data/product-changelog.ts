@@ -135,7 +135,10 @@ export async function getProductReleases(
  * 2. 其余标题整体降两级（`##` → `####`），保证页面里 `h2` 只有本站写的那些；
  * 3. 去掉正文里的图片。release note 的截图没有 alt、尺寸不可控，铺进更新日志会把版面撑变形。
  */
-export function prepareReleaseBody(body: string): string {
+export function prepareReleaseBody(body: string, releaseUrl?: string): string {
+  // 历史 XNook 日志里有相对校验链接，只允许跳转到同仓、同版本的已知附件名。
+  const release = releaseUrl?.match(/^https:\/\/github\.com\/Meteorkid\/XNook\/releases\/tag\/v(\d+\.\d+\.\d+)$/i);
+  const checksum = release && `SHA256SUMS-${release[1]}.txt`;
   const lines = body.split('\n');
   const out: string[] = [];
   let droppedTitle = false;
@@ -158,6 +161,11 @@ export function prepareReleaseBody(body: string): string {
       continue;
     }
     if (/^!\[[^\]]*\]\([^)]*\)\s*$/.test(line.trim())) continue;
+    if (release && checksum && line.includes(`](${checksum})`)) {
+      const asset = `https://github.com/Meteorkid/XNook/releases/download/v${release[1]}/${checksum}`;
+      out.push(line.replaceAll(`](${checksum})`, `](${asset})`));
+      continue;
+    }
     const heading = /^(#{1,6})\s+(.*)$/.exec(line);
     if (heading) {
       const level = Math.min(heading[1].length + 2, 6);

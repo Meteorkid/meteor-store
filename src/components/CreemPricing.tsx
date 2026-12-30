@@ -35,7 +35,8 @@ export function CreemOfferCard({ id, offer, features }: {
   const title = priceLabels[id].en;
   const button = 'mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-full px-4 text-sm font-semibold';
   const { status, href } = offer;
-  return <article data-usd-offer={id} className="flex min-w-0 flex-col rounded-3xl border border-[var(--site-border)] bg-[var(--site-panel)] p-5">
+  const anchor = id === 'mac-desktop-bundle' ? 'bundle' : id === 'meteor-pass' ? 'pass' : undefined;
+  return <article id={anchor} data-usd-offer={id} className="flex scroll-mt-24 min-w-0 flex-col rounded-3xl border border-[var(--site-border)] bg-[var(--site-panel)] p-5">
     <div className="flex items-center gap-3 sm:flex-col sm:items-start">
       <OfferMark id={id} />
       <h3 className="t-title-4 text-balance">{title}</h3>
