@@ -7,6 +7,7 @@ import InfoPanel from './components/InfoPanel'
 import QuizPanel from './components/QuizPanel'
 import ClinicalGuideDrawer from './components/ClinicalGuideDrawer'
 import useStore from './store/useStore'
+import { configureModelBaseUrl } from './utils/gltfLoader'
 import './App.css'
 
 const MODEL_MODES = [
@@ -16,7 +17,9 @@ const MODEL_MODES = [
   { id: 'female', labelZh: '女多系统', labelEn: 'Female' },
 ]
 
-export default function App({ locale = 'zh' }) {
+export default function App({ locale = 'zh', modelBaseUrl }) {
+  // 在子组件首次渲染 3D 画布前同步写入模型基地址（R2 或同源回落）
+  configureModelBaseUrl(modelBaseUrl)
   const isZh = locale !== 'en'
   const modelMode = useStore((s) => s.modelMode)
   const setModelMode = useStore((s) => s.setModelMode)

@@ -3,7 +3,7 @@
 import { useMemo, useRef, useEffect, useCallback } from 'react'
 import * as THREE from 'three'
 import useStore from '../store/useStore'
-import { MODEL_PATHS, useModelGltf } from '../utils/gltfLoader'
+import { getModelPath, useModelGltf } from '../utils/gltfLoader'
 import { ANATOMY_SYSTEMS, getMultiSystemLabel } from '../data/multiSystemCatalog'
 import { splitGeometryByYGap } from '../utils/splitMergedMeshes'
 
@@ -280,7 +280,7 @@ function applyMultiMaterials(records, state) {
 }
 
 export default function MultiSystemModel({ sex = 'male', onHoverPointer, onOpenContextMenu }) {
-  const path = sex === 'female' ? MODEL_PATHS.female : MODEL_PATHS.male
+  const path = getModelPath(sex === 'female' ? 'female' : 'male')
   const { scene } = useModelGltf(path)
   const systemStates = useStore((s) => s.systemStates)
   const selectedMultiPart = useStore((s) => s.selectedMultiPart)

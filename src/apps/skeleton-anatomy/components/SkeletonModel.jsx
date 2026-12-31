@@ -2,7 +2,7 @@
 /* eslint-disable */
 import { useMemo, useRef, useCallback, useEffect, useSyncExternalStore } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
-import { MODEL_PATHS, useModelGltf } from '../utils/gltfLoader'
+import { getModelPath, useModelGltf } from '../utils/gltfLoader'
 import * as THREE from 'three'
 import useStore from '../store/useStore'
 import { bones, getBoneById } from '../data/boneData'
@@ -489,7 +489,7 @@ function stepQuizPulse(meshRecords, quizBone, intensity) {
 
 function GLBSkeleton({ modelMode, onHoverPointer, onBoneSelect, onOpenContextMenu }) {
   const isBp3d = modelMode === 'bp3d'
-  const path = isBp3d ? MODEL_PATHS.bp3d : MODEL_PATHS.ct
+  const path = getModelPath(isBp3d ? 'bp3d' : 'ct')
   const { scene } = useModelGltf(path)
   const theme = useStore((s) => s.theme)
   const selectedBone = useStore((s) => s.selectedBone)

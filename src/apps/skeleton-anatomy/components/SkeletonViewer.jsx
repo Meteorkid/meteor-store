@@ -17,7 +17,12 @@ import { getBoneMeta } from '../data/boneAnatomyMeta'
 import { OSTEOLOGY_PINS } from '../data/osteologyPins'
 import { DEFAULT_CAMERA } from '../utils/meshBoneMap'
 import { decodeViewState } from '../utils/viewStateUrl'
-import { MODEL_PATHS, clearModelGltf } from '../utils/gltfLoader'
+import {
+  activateModelFallback,
+  clearModelGltf,
+  getModelPath,
+  isCrossOriginModelPath,
+} from '../utils/gltfLoader'
 import {
   MODEL_DISPLAY_LABELS,
   formatMegabytes,
@@ -278,8 +283,9 @@ export default function SkeletonViewer({
   const hydratedUrlRef = useRef(false)
   const [canvasKey, setCanvasKey] = useState(0)
   const [contextLost, setContextLost] = useState(false)
+  const [, setFallbackTick] = useState(0)
 
-  const activeModelPath = MODEL_PATHS[modelMode] || MODEL_PATHS.ct
+  const activeModelPath = getModelPath(modelMode)
 
   // 切换模型时立刻更新真实进度状态（已缓存模型不会闪烁进度条）
   useEffect(() => {
@@ -294,13 +300,19 @@ export default function SkeletonViewer({
     setContextLost(false)
   }, [activeModelPath])
 
-  const handleModelRetry = useCallback((failedMode) => {
-    const targetPath = MODEL_PATHS[failedMode] || activeModelPath
-    clearModelGltf(targetPath)
-    markModelLoading(targetPath, failedMode || modelMode)
+  const handleModelRetry = useCallback((failedMode, nextAttempt = 1) => {
+    const mode = failedMode || modelMode
+    const failedPath = getModelPath(mode)
+    clearModelGltf(failedPath)
+    // 跨源 R2 连续失败时自动降级回同源 /apps/skeleton-anatomy/models，避免个别网络屏蔽 r2.dev
+    if (nextAttempt >= 2 && isCrossOriginModelPath(failedPath) && activateModelFallback(mode)) {
+      setFallbackTick((v) => v + 1)
+    }
+    const nextPath = getModelPath(mode)
+    markModelLoading(nextPath, mode)
     setContextLost(false)
     setCanvasKey((k) => k + 1)
-  }, [activeModelPath, modelMode])
+  }, [modelMode])
 
   const handleSwitchLightModel = useCallback(() => {
     clearModelGltf(activeModelPath)
