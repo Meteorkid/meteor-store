@@ -25,7 +25,7 @@ SOFTWARE.
 // @ts-nocheck
 /* eslint-disable */
 
-import { getMediaPipeHandsAssetUrl, loadMediaPipe, withinGestureTimeout, HANDS_INIT_TIMEOUT } from '../mediapipe';
+import { getMediaPipeHandsAssetUrl, loadMediaPipe, withinGestureTimeout, waitForHandModel } from '../mediapipe';
 import { runHandFrames } from '../hand-frames';
 import { acquireCameraStream } from '../camera-access';
 
@@ -73,7 +73,7 @@ const i18n = {
         closeControls: 'Close controls',
         cameraRequesting: 'Requesting camera access…',
         cameraTimeout: 'Camera permission timed out. Allow it in the address bar, then retry.',
-        gestureLoading: 'Loading the gesture model. The first download may take a minute…',
+        gestureLoading: 'Loading hand tracking (about 12 MB). You can cancel at any time.',
         gestureFailed: 'Gesture control could not start. Retry or refresh the page.',
         cameraReady: 'Camera ready',
         cameraLost: 'No video frames received. Check the camera and try again.',
@@ -121,7 +121,7 @@ const i18n = {
         closeControls: '关闭控制面板',
         cameraRequesting: '正在请求摄像头权限…',
         cameraTimeout: '摄像头授权等待超时，请在地址栏允许摄像头后重试。',
-        gestureLoading: '正在加载手势模型，首次使用可能需要约 1 分钟…',
+        gestureLoading: '首次加载手势资源约 12 MB，网速较慢时请稍候，可随时取消。',
         gestureFailed: '手势控制启动失败，请重试或刷新页面。',
         cameraReady: '摄像头已就绪',
         cameraLost: '摄像头画面已中断，请检查设备后重试。',
@@ -300,6 +300,7 @@ let handsInstance = null;
 let startingCamera = null;
 let cameraGeneration = 0;
 let stopHandFrames = null;
+let modelLoad = null;
 let cameraStream = null;
 let cameraFrameId = null;
 const GESTURE_FRAME_INTERVAL = 1000 / 15;
@@ -443,15 +444,16 @@ async function initHands(attempt) {
     const stale = () => disposed || !gestureEnabled || attempt !== gestureAttempt;
     await loadMediaPipe();
     if (stale()) return;
-    const nextHands = new Hands({ locateFile: getMediaPipeHandsAssetUrl });
+    const candidate = new Hands({ locateFile: getMediaPipeHandsAssetUrl });
+    candidate.setOptions({
+        maxNumHands: 1,
+        modelComplexity: 0,
+        minDetectionConfidence: 0.6,
+        minTrackingConfidence: 0.5
+    });
+    modelLoad = new AbortController();
+    const nextHands = await waitForHandModel(candidate, modelLoad.signal);
     try {
-        nextHands.setOptions({
-            maxNumHands: 1,
-            modelComplexity: 0,
-            minDetectionConfidence: 0.6,
-            minTrackingConfidence: 0.5
-        });
-        await withinGestureTimeout(nextHands.initialize(), HANDS_INIT_TIMEOUT, 'Gesture model initialization timed out');
         if (stale()) return;
         stopHandFrames = runHandFrames(gestureVideo, cameraStream, nextHands, {
             interval: GESTURE_FRAME_INTERVAL,
@@ -624,6 +626,8 @@ function updateGestureBtnUI() {
 }
 
 function releaseHands() {
+    modelLoad?.abort();
+    modelLoad = null;
     stopHandFrames?.();
     stopHandFrames = null;
     if (handsInstance) void handsInstance.close().catch(() => {});

@@ -92,4 +92,32 @@ export async function withinGestureTimeout<T>(job: Promise<T>, ms: number, messa
   }
 }
 
-export const HANDS_INIT_TIMEOUT = 90_000;
+// 首次下载 12–16 MB。PerformanceResourceTiming 只上报已完成的文件，慢网不能以
+// 90 秒内没有完成首个文件判定失败。仍设 3 分钟上限，用户可随时取消并释放摄像头。
+export async function waitForHandModel<T extends { initialize(): Promise<void>; close(): Promise<void> }>(
+  model: T,
+  signal: AbortSignal,
+): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let cancel: (() => void) | undefined;
+  let pending: Promise<void> | undefined;
+  try {
+    if (signal.aborted) throw new DOMException('Gesture loading cancelled', 'AbortError');
+    pending = model.initialize();
+    await Promise.race([pending, new Promise<never>((_, reject) => {
+      cancel = () => reject(new DOMException('Gesture loading cancelled', 'AbortError'));
+      signal.addEventListener('abort', cancel, { once: true });
+      timer = setTimeout(() => reject(new Error('Gesture model initialization timed out')), 180_000);
+    })]);
+    return model;
+  } catch (error) {
+    // SDK 的 initialize 无法中断。取消时先退出 UI，等初始化结束再销毁实例，
+    // 避免在模型尚未创建时调用 close 而漏掉迟到的实例。
+    const close = () => model.close();
+    void Promise.resolve(pending).then(close, close).catch(() => {});
+    throw error;
+  } finally {
+    clearTimeout(timer);
+    if (cancel) signal.removeEventListener('abort', cancel);
+  }
+}
