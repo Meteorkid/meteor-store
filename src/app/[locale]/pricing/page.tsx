@@ -56,7 +56,9 @@ export default async function PricingPage({
         <SectionMasthead
           eyebrow={t('eyebrow')}
           title={t('title')}
-          description={t('description', { count: productLineIds.length })}
+          description={locale === 'en' && query?.currency === 'CNY'
+            ? 'Compare one-time and fixed-term licenses in Chinese yuan. Select “View USD prices” for international checkout.'
+            : t('description', { count: productLineIds.length })}
         />
 
         <div className="mx-auto w-full max-w-7xl px-4 py-8 md:py-10">

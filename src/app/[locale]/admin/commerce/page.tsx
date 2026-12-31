@@ -1,3 +1,4 @@
+import { formatMinor } from '@/lib/creem-refunds/money';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -86,12 +87,16 @@ export default async function AdminCommercePage({
         <div className="rounded-2xl border border-white/[0.07] bg-white/[0.03] p-4">
           <p className="t-footnote text-white/60">{t('summaryUsdPaid')}</p>
           <p className="t-title-3 mt-1 tabular-nums text-white">{formatUsd(summary.usdPaidMinorTotal)}</p>
-          <p className="t-footnote mt-1 text-white/50">{t('summaryRefunded', { amount: formatUsd(summary.usdRefundedMinorTotal) })}</p>
+          {summary.internationalRefunds.map(({ currency, minor }) => (
+            <p key={currency} className="t-footnote mt-1 text-white/60">
+              {t('summaryRefunded', { amount: formatMinor(minor, currency) })}
+            </p>
+          ))}
         </div>
         <div className="rounded-2xl border border-white/[0.07] bg-white/[0.03] p-4">
           <p className="t-footnote text-white/60">{t('summaryCounts')}</p>
           <p className="t-title-3 mt-1 tabular-nums text-white">{summary.cnyPaidCount + summary.usdPaidCount}</p>
-          <p className="t-footnote mt-1 text-white/50">{t('summaryGifts', { count: summary.giftCount })}</p>
+          <p className="t-footnote mt-1 text-white/50">{t('summaryFree', { count: summary.freeCount })} · {t('summaryGifts', { count: summary.giftCount })}</p>
         </div>
         <div className="rounded-2xl border border-white/[0.07] bg-white/[0.03] p-4">
           <p className="t-footnote text-white/60">{t('summarySoftware')}</p>
@@ -99,6 +104,11 @@ export default async function AdminCommercePage({
           <p className="t-footnote mt-1 text-white/50">{t('summaryTrials', { count: summary.trialCount })}</p>
         </div>
       </section>
+      {summary.deliveryFailedCount > 0 && (
+        <Link href="/admin/commerce?status=delivery-failed" className="mb-4 flex min-h-11 items-center rounded-xl border border-amber-300/20 bg-amber-300/5 px-4 py-3 text-sm text-amber-100">
+          {t('deliveryReview', { count: summary.deliveryFailedCount })} →
+        </Link>
+      )}
       <nav aria-label={t('title')} className="mb-6 flex flex-wrap gap-2">
         <a href="#free-toggle" className="inline-flex min-h-10 items-center rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2 text-sm text-white/75 transition-colors hover:bg-white/[0.08] hover:text-white">{t('jumpFreeToggle')}</a>
         {licensingEnabled && (
@@ -133,7 +143,9 @@ export default async function AdminCommercePage({
             className="min-h-10 rounded-xl border border-white/10 bg-black/60 px-3 text-sm text-white focus:border-violet-400 focus:outline-none"
           >
             <option value="">{t('filterAllStatus')}</option>
-            <option value="paid">{t('status_paid')}</option>
+            <option value="positive">{t('summaryCounts')}</option>
+            <option value="paid">{t('allCompleted')}</option>
+            <option value="delivery-failed">{t('delivery_failed')}</option>
             <option value="pending">{t('status_pending')}</option>
             <option value="failed">{t('status_failed')}</option>
             <option value="refunded">{t('status_refunded')}</option>
@@ -149,6 +161,7 @@ export default async function AdminCommercePage({
             <option value="alipay">{t('method_alipay')}</option>
             <option value="wechat">{t('method_wechat')}</option>
             <option value="creem">Creem</option>
+            <option value="free">{t('method_free')}</option>
             <option value="gift">{t('method_gift')}</option>
           </select>
           <div className="flex items-center gap-2">

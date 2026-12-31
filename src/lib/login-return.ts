@@ -1,3 +1,4 @@
+import { checkoutFromPath } from './pricing/return';
 import { getProductTrack } from '@/data/product-tracks';
 import { appIds } from '@/data/app-manifest';
 import { normalizeDailyReturn } from './daily/navigation';
@@ -36,7 +37,7 @@ const ALLOWED_LOGIN_RETURNS = new Set([
 
 export function normalizeLoginReturn(value: string | null | undefined): string {
   if (typeof value !== 'string' || !value) return '/';
-  if (ALLOWED_LOGIN_RETURNS.has(value)) return value;
+  if (ALLOWED_LOGIN_RETURNS.has(value) || checkoutFromPath(value)) return value;
   // 手机授权电视扫码登录：只允许 6 位数字码，避免把任意查询参数带回登录页。
   const tvPairMatch = /^\/tv-pair\?code=\d{6}$/.exec(value);
   if (tvPairMatch?.[0] === value) return value;
@@ -69,9 +70,6 @@ export function normalizeLoginReturn(value: string | null | undefined): string {
           && encodeURIComponent(slug) === directoryMatch[1]) return value;
     } catch { /* 无效转义不进入登录回跳。 */ }
   }
-
-  // 英文站显式选择人民币支付后，登录回跳必须保留币种。仅允许已配置两种币价的单品。
-  if (value === '/products/xnook?currency=CNY#pricing' || value === '/products/xisland?currency=CNY#pricing') return value;
 
   // 只接受已登记产品的详情页和两个获取入口，不放行任意 URL 或查询参数。
   const productMatch = /^\/products\/([a-z0-9]+(?:-[a-z0-9]+)*)(?:#(?:download|pricing))?$/.exec(value);

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { verificationLoginPath } from '@/lib/pricing/return';
 import { Link, useRouter } from '@/i18n/navigation';
 
 type VerificationStatus = 'processing' | 'success' | 'error';
@@ -10,18 +11,26 @@ export default function VerifyEmailClient() {
   const t = useTranslations('VerifyEmailPage');
   const router = useRouter();
   const [status, setStatus] = useState<VerificationStatus>('processing');
+  const checkout = useRef<string | null>(null);
+  const [retryHref, setRetryHref] = useState('/login');
   const tokenRef = useRef<string | null | undefined>(undefined);
   const requestRef = useRef<Promise<Response> | null>(null);
 
   useEffect(() => {
     if (tokenRef.current === undefined) {
-      tokenRef.current = new URLSearchParams(window.location.hash.slice(1)).get('token');
+      const fragment = new URLSearchParams(window.location.hash.slice(1));
+      tokenRef.current = fragment.get('token');
+      checkout.current = fragment.get('next');
       window.history.replaceState(null, '', window.location.pathname);
     }
     const token = tokenRef.current;
+    const failed = () => {
+      setRetryHref(verificationLoginPath(checkout.current, false));
+      setStatus('error');
+    };
 
     if (!token) {
-      Promise.resolve().then(() => setStatus('error'));
+      Promise.resolve().then(failed);
       return;
     }
 
@@ -37,10 +46,10 @@ export default function VerifyEmailClient() {
         if (!response.ok) throw new Error('verification failed');
         if (cancelled) return;
         setStatus('success');
-        redirectTimer = setTimeout(() => router.replace('/login?verified=1'), 900);
+        redirectTimer = setTimeout(() => router.replace(verificationLoginPath(checkout.current, true)), 900);
       })
       .catch(() => {
-        if (!cancelled) setStatus('error');
+        if (!cancelled) failed();
       });
 
     return () => {
@@ -60,7 +69,7 @@ export default function VerifyEmailClient() {
       <p className="mt-3 text-sm leading-relaxed text-white/60">{t(`${status}Description`)}</p>
       {status === 'error' && (
         <Link
-          href="/login"
+          href={retryHref}
           className="mt-6 inline-block rounded-xl bg-violet-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-violet-500"
         >
           {t('backToLogin')}

@@ -265,10 +265,15 @@ export default async function UserPostPage({ params }: UserPostPageProps) {
             dangerouslySetInnerHTML={{ __html: markdownToHtml(post.content) }}
           />
 
-          {!isPreview && (post.translationOfId ?? post.id) === 'uatl7DzjFjI' && (
-            <Link href="/docs/xisland-agent-hooks" className="mt-8 inline-flex min-h-11 items-center text-sm font-medium text-violet-200 underline underline-offset-4">
-              {locale === 'en' ? 'Read the XIsland guide to Claude Code and Codex hooks' : '阅读 XIsland 的 Claude Code 与 Codex 接入指南'} →
-            </Link>
+          {!isPreview && ['uatl7DzjFjI', 'r2TDzFk0rvQ', 'QAHmXm0wKcg'].includes(post.translationOfId ?? post.id) && (
+            <aside className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-1 border-t border-[var(--site-border)] pt-4 text-sm">
+              <Link href="/products/xisland#demo" className="inline-flex min-h-11 items-center font-medium text-[color:var(--site-accent)] hover:underline">
+                {locale === 'en' ? 'Watch XIsland handle multiple coding sessions' : '看 XIsland 如何提醒你切回等待确认的会话'} →
+              </Link>
+              <Link href="/docs/xisland-agent-hooks" className="inline-flex min-h-11 items-center text-white/80 hover:underline">
+                {locale === 'en' ? 'Read the XIsland guide to Claude Code and Codex hooks' : '阅读 XIsland 的 Claude Code 与 Codex 接入指南'} →
+              </Link>
+            </aside>
           )}
 
           {post.tags.length > 0 && (

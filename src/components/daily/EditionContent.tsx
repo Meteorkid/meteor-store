@@ -11,6 +11,17 @@ const workModeLabels = { remote: 'remote', hybrid: 'hybrid', onsite: 'onsite', u
 
 const announcementLabels = { new: 'newPaper', cross: 'crossListed', replace: 'revised', 'replace-cross': 'revisedCross' } as const;
 
+// 仅整理可无损表示成纯文本的行内算式。复杂 LaTeX 与金额原样保留。
+function paperExcerpt(text: string) {
+  return text.replace(/\$([^$\n]{1,256})\$/g, (source, formula: string) => {
+    if (!/\\(?:log|ln|sin|cos|exp|sqrt|times|leq|geq)\b/.test(formula)) return source;
+    const plain = formula.replace(/\\(log|ln|sin|cos|exp)\b/g, '$1')
+      .replace(/\\sqrt\{([a-zA-Z0-9]+)\}/g, '√($1)')
+      .replace(/\\times\b/g, '×').replace(/\\leq\b/g, '≤').replace(/\\geq\b/g, '≥');
+    return /[\\{}^_]/.test(plain) ? source : plain;
+  });
+}
+
 export default function EditionContent({ content, copy, locale }: { content: DailyContent; copy: DailyCopy; locale: string }) {
   if (content.kind === 'english') return <EnglishReading content={content} copy={copy} />;
 
@@ -38,7 +49,7 @@ export default function EditionContent({ content, copy, locale }: { content: Dai
           </p>}
           {content.kind === 'events' && <p className="mt-3 t-footnote daily-accent-soft">{copy.eventTime}: {formatEventTime(item, locale) ?? copy.timePending}</p>}
           {content.kind === 'competitions' && <p className="mt-3 t-footnote daily-accent-soft">{copy.contestStart}: {formatEventTime(item, locale) ?? copy.timePending}</p>}
-          <p className="mt-4 whitespace-pre-wrap break-words t-body text-white/80">{item.summary}</p>
+          <p className="mt-4 whitespace-pre-wrap break-words t-body text-white/80">{content.kind === 'papers' ? paperExcerpt(item.summary) : item.summary}</p>
           {(content.kind === 'internships' || item.organization || item.location || item.eligibility) && <dl className="mt-4 space-y-2 text-sm leading-7 text-white/70">
             {item.organization && <div><dt className="inline text-white/60">{copy.organization}: </dt><dd className="inline">{item.organization}</dd></div>}
             {item.location && <div><dt className="inline text-white/60">{copy.location}: </dt><dd className="inline">{item.location}</dd></div>}
@@ -52,7 +63,7 @@ export default function EditionContent({ content, copy, locale }: { content: Dai
                 <path d="M5.5 8l4.5 4.5L14.5 8" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </summary>
-            <p className="mt-1 whitespace-pre-wrap break-words t-body text-white/70">{item.originalAbstract}</p>
+            <p className="mt-1 whitespace-pre-wrap break-words t-body text-white/70">{paperExcerpt(item.originalAbstract)}</p>
           </details>}
           <p className="mt-4 t-footnote text-white/60">
             {copy.source}: {item.sourceName} · {item.sourceType === 'official' ? copy.official : copy.aggregator}

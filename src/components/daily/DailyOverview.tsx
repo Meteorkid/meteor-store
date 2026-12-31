@@ -10,6 +10,8 @@ export default function DailyOverview({ entries, isToday, locale, copy }: {
 }) {
   if (entries.length === 0) return null;
   const published = entries.filter(entry => entry.status === 'published');
+  // 先列出可读内容；保留未发布栏目的状态与各组内部的个人排序。
+  const ordered = [...published, ...entries.filter(entry => entry.status !== 'published')];
   const read = published.filter(entry => entry.isRead).length;
   const title = isToday ? copy.overviewToday : copy.overviewEdition;
 
@@ -24,7 +26,7 @@ export default function DailyOverview({ entries, isToday, locale, copy }: {
     {/* 手机是单列列表行：两列卡片里每条预览只能露出十来个字，还要占四屏；
      * 列表行一条一行、预览占满整行，扫读成本低得多。≥sm 回到原来的卡片网格。 */}
     <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3 xl:grid-cols-3">
-      {entries.map(({ channel, edition, status, isRead }) => {
+      {ordered.map(({ channel, edition, status, isRead }) => {
         const content = status === 'published' ? edition?.content : null;
         const previewTitle = content && content.kind !== 'english' ? content.items[0]?.title : edition?.title;
         const count = content?.kind === 'english' ? copy.overviewLesson

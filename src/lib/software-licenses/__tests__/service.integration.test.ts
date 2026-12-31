@@ -10,7 +10,7 @@ import * as service from '../service';
 import { redeemInviteCode, revokeInviteCode } from '@/lib/invite';
 import { getUserEntitlements, getUserEntitlementSummary } from '@/lib/entitlements';
 import { grantAdminPass } from '@/lib/admin-pass-gifts';
-import { listCommerceOperations, setLicenseStatus } from '@/lib/admin-commerce';
+import { getCommerceInsights, listCommerceOperations, setLicenseStatus } from '@/lib/admin-commerce';
 import { fulfillOrder } from '@/lib/order-fulfillment';
 import { createDisclosure } from '@/lib/creem-refunds/terms';
 import { answerMistakeRefund, manageMistakeRefund } from '@/lib/creem-refunds/service';
@@ -84,6 +84,36 @@ describe.skipIf(process.env.SOFTWARE_LICENSE_INTEGRATION !== '1')('软件授权�
   });
 
   const gift = (email = 'buyer@example.com', kind: 'trial_7d' | 'trial_14d' | 'monthly' | 'annual' | 'lifetime' = 'lifetime', requestId = randomUUID()) => service.grantSoftwareLicenses({ email, productIds: ['xnook', 'xisland'], kind, requestId, createdBy: 'admin@example.com' });
+  it('经营统计与筛选只计算原币正金额，零元领取、赠送和交付失败可独立排查', async () => {
+    const fixtures = [
+      ['alipay', null, 13, null, 'paid', 'emailed'],
+      ['alipay', 'CNY', 0, null, 'paid', 'emailed'],
+      ['free', null, 0, null, 'paid', 'failed'],
+      ['gift', null, 0, null, 'paid', 'not_required'],
+      ['creem', 'USD', null, 499, 'paid', 'emailed'],
+      ['creem', 'USD', null, 0, 'paid', 'emailed'],
+      ['creem', 'USD', null, 599, 'refunded', 'emailed'],
+      ['alipay', 'CNY', 17, null, 'refunded', 'failed'],
+      ['alipay', 'CNY', 17, null, 'pending', 'pending'],
+    ];
+    for (const row of fixtures) {
+      await pool.query(`INSERT INTO orders(id, product_id, plan_name, email, billing_period, access_token, created_at,
+        payment_method, currency, amount_cny, amount_minor, status, delivery_status)
+        VALUES ($1, 'xnook', 'test', 'buyer@example.com', 'lifetime', $2, $3, $4, $5, $6, $7, $8, $9)`,
+      [randomUUID(), randomUUID(), new Date().toISOString(), ...row]);
+    }
+    expect((await getCommerceInsights()).summary).toMatchObject({
+      cnyPaidTotal: 13, cnyPaidCount: 1, cnyRefundedTotal: 17,
+      usdPaidMinorTotal: 499, usdPaidCount: 1, internationalRefunds: [{ currency: 'USD', minor: 599 }],
+      giftCount: 1, freeCount: 1, deliveryFailedCount: 1,
+    });
+    const sales = await listCommerceOperations(undefined, undefined, { status: 'positive' });
+    expect(sales.orderTotal).toBe(2);
+    const failed = await listCommerceOperations(undefined, undefined, { status: 'delivery-failed', method: 'free' });
+    expect(failed.orders).toHaveLength(1);
+    expect(failed.orders[0]).toMatchObject({ status: 'paid', paymentMethod: 'free', deliveryStatus: 'failed' });
+  });
+
   async function order(productId: string, period: string, paidAt = new Date().toISOString(), email = 'buyer@example.com') {
     const id = randomUUID();
     await pool.query(`INSERT INTO orders(id,product_id,plan_name,email,amount_cny,payment_method,status,paid_at,billing_period,delivery_status,access_token,created_at) VALUES ($1,$2,$3,$4,9,'alipay','paid',$5,$3,'pending','test',$5)`, [id, productId, period, email, paidAt]);
@@ -172,6 +202,7 @@ describe.skipIf(process.env.SOFTWARE_LICENSE_INTEGRATION !== '1')('软件授权�
     expect((await pool.query('SELECT status FROM orders')).rows[0].status).toBe('refunded');
     expect((await pool.query('SELECT status FROM license_keys')).rows[0].status).toBe('revoked');
     expect((await listCommerceOperations()).orders[0].mistake?.quote?.status).toBe('settled');
+    expect((await getCommerceInsights()).summary.internationalRefunds).toEqual([{ currency: 'USD', minor: 540 }]);
     await deliver('refund.created', receipt);
     await deliver('checkout.completed', data);
     expect(sendOrder).toHaveBeenCalledOnce();
@@ -248,6 +279,7 @@ describe.skipIf(process.env.SOFTWARE_LICENSE_INTEGRATION !== '1')('软件授权�
     Object.assign(receipt.transaction, { amount_paid: 900, currency: 'JPY' });
     await deliver('refund.created', receipt);
     expect((await staff(id, approval.quoteId, 'register', { refundId: receipt.id })).status).toBe('settled');
+    expect((await getCommerceInsights()).summary.internationalRefunds).toEqual([{ currency: 'JPY', minor: 810 }]);
   });
 
   it('只有核实真实回执后才可修正录错的退款号，绝不发起第二笔退款', async () => {

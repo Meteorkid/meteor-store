@@ -256,6 +256,24 @@ export function buildIndex(locale: Locale): SearchEntry[] {
     }),
   );
 
+  const storefrontEntries: SearchEntry[] = SHOW_PRICING ? [
+    {
+      id: 'plan-mac-bundle', title: locale === 'en' ? 'Mac Desktop Efficiency Bundle' : 'Mac 桌面效率包',
+      subtitle: locale === 'en' ? 'XIsland + XNook · Lifetime' : 'XIsland + XNook · 年付或买断',
+      href: '/pricing#bundle',
+      directQueries: ['效率包', '桌面效率包', 'Mac 桌面效率包', 'Mac 效率包', 'Mac Desktop Efficiency Bundle', 'Mac Desktop Bundle', 'bundle'],
+    },
+    {
+      id: 'plan-meteor-pass', title: 'Meteor Pass',
+      subtitle: locale === 'en' ? 'Desktop apps and future tools' : '产品线通行证 · 月付、年付与永久',
+      href: '/pricing#pass',
+      directQueries: ['Meteor Pass', 'MeteorPass', '通行证', '产品线通行证', '会员价格'],
+    },
+  ].map(offer => withPinyin(offer.title, {
+    ...offer, group: '产品',
+    keywords: [offer.title, ...offer.directQueries].join(' ').toLowerCase(),
+  })) : [];
+
   const pageEntries: SearchEntry[] = STATIC_PAGES.map(({ extra, ...page }) => {
     const localized = locale === 'en' ? PAGE_ENGLISH[page.id] : page;
     return withPinyin(localized.title, {
@@ -350,6 +368,7 @@ export function buildIndex(locale: Locale): SearchEntry[] {
 
   return [
     ...productEntries,
+    ...storefrontEntries,
     ...appEntries,
     ...pageEntries,
     ...navigationPageEntries(locale),

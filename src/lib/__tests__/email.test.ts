@@ -224,6 +224,16 @@ describe('sendEmailVerification', () => {
     expect(call.html).not.toContain('?token=');
   });
 
+  it('验证邮件中的所选期限跟随片段传递，不把验证凭据放进查询参数', async () => {
+    mockSend.mockResolvedValue({ error: null });
+    await sendEmailVerification({
+      email: 'user@example.com', token: 'signed.test', locale: 'en', checkout: '/pricing?currency=CNY#pass-annual',
+    });
+    const html = mockSend.mock.calls[0][0].html;
+    expect(html).toContain('/en/verify-email#token=signed.test&amp;next=%2Fpricing%3Fcurrency%3DCNY%23pass-annual');
+    expect(html).not.toContain('?token=');
+  });
+
   it('已有 API key 时允许复用默认发件地址', () => {
     delete process.env.RESEND_FROM_EMAIL;
 

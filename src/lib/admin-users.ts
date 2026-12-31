@@ -1,5 +1,6 @@
 import { and, asc, desc, eq, ilike, inArray, isNotNull, isNull, ne, or, sql, type SQL } from 'drizzle-orm';
 import { db } from './db';
+import { orderAmounts } from './admin-order-amounts';
 import { inviteCodes, inviteRedemptions, licenseKeys, orders, personalAccessTokens, users } from './db/schema';
 import { PASS_GIFT_PAYMENT_METHOD, PASS_PRODUCT_ID, type PassPlanId } from '@/data/pass';
 import { accumulatePass, type Grant } from './entitlements';
@@ -164,6 +165,10 @@ const OUTER_TOKEN_VERSION = sql.raw('"users"."token_version"');
  */
 const ACTIVE_TOKEN_FILTER = sql`t.revoked_at is null and t.expires_at::timestamptz > now() and t.token_version = ${OUTER_TOKEN_VERSION}`;
 
+const spend = orderAmounts(sql`o`);
+// 与账号详情的购买记录一致，重新注册后也可按邮箱找回；金额条件已排除管理员赠送。
+const orderOwner = sql`(o.user_id = ${OUTER_ID} or o.email = ${OUTER_EMAIL})`;
+
 const listSelection = {
   id: users.id,
   email: users.email,
@@ -177,8 +182,8 @@ const listSelection = {
   createdAt: users.createdAt,
   // 相关子查询而不是 5 个 leftJoin + group by：join 聚合会互相放大行数，
   // 而每人的订单/文章/评论量都很小，子查询更好读也更好改。
-  paidOrders: sql<number>`(select count(*)::int from orders o where o.status = 'paid' and o.payment_method <> ${PASS_GIFT_PAYMENT_METHOD} and (o.user_id = ${OUTER_ID} or o.email = ${OUTER_EMAIL}))`,
-  totalSpentCny: sql<number>`(select coalesce(sum(o.amount_cny), 0)::int from orders o where o.status = 'paid' and o.payment_method <> ${PASS_GIFT_PAYMENT_METHOD} and (o.user_id = ${OUTER_ID} or o.email = ${OUTER_EMAIL}))`,
+  paidOrders: sql<number>`(select count(*)::int from orders o where ${spend.paid} and ${orderOwner})`,
+  totalSpentCny: sql<number>`(select coalesce(sum(o.amount_cny), 0)::float8 from orders o where o.status = 'paid' and ${spend.cny} and ${orderOwner})`,
   postCount: sql<number>`(select count(*)::int from posts p where p.author_id = ${OUTER_ID})`,
   commentCount: sql<number>`(select count(*)::int from comments c where c.author_id = ${OUTER_ID})`,
   redemptionCount: sql<number>`(select count(*)::int from invite_redemptions r where r.user_id = ${OUTER_ID})`,

@@ -202,6 +202,8 @@ export default function CommerceManager({
           <div className="space-y-3">
             {orders.map((order) => {
               const isGift = order.paymentMethod === PASS_GIFT_PAYMENT_METHOD;
+              const isFree = order.paymentMethod === 'free';
+              const orderValue = isGift ? t('method_gift') : isFree ? t('method_free') : formatOrderAmount(order);
               const canRetry = order.status === 'paid' && ['pending', 'failed'].includes(order.deliveryStatus);
               const refundPending = unresolvedRefund(order.refundStatus);
               const canRefund = isDomesticPaymentOrder(order) && (order.status === 'paid' || refundPending);
@@ -213,11 +215,11 @@ export default function CommerceManager({
                       <p className="t-footnote mt-1 break-all sm:truncate text-white/45">{order.email}</p>
                       <p className="t-footnote mt-1 break-all sm:truncate font-mono text-white/30">{order.id}</p>
                     </div>
-                    <span className="font-medium text-white/80">{isGift ? (locale === 'en' ? 'Staff gift' : '后台赠送') : formatOrderAmount(order)}</span>
+                    <span className="font-medium text-white/80">{orderValue}</span>
                   </div>
                   <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-white/50">
                     {!isGift && <>
-                      <span>{t('payment')}: {paymentLabels[order.status] ?? order.status}</span>
+                      <span>{t('payment')}: {order.status === 'paid' && isFree ? t('completed') : paymentLabels[order.status] ?? order.status}</span>
                       <span>{t('delivery')}: {deliveryLabels[order.deliveryStatus] ?? order.deliveryStatus}</span>
                     </>}
                     <span>{formatAdminTimestamp(order.createdAt, locale)}</span>

@@ -179,7 +179,7 @@ export default async function ChangelogPage({ params }: ChangelogPageProps) {
  */
 function ReleaseCard({ entry, locale }: { entry: ReleaseEntry; locale: Locale }) {
   const copy = changelogCopy[locale];
-  const html = markdownToHtml(prepareReleaseBody(entry.body));
+  const html = markdownToHtml(prepareReleaseBody(entry.body, entry.url));
 
   return (
     <article className="rounded-2xl border border-white/10 bg-white/[0.03] px-6 py-5">

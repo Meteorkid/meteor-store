@@ -54,10 +54,11 @@ export function isEmailDeliveryConfigured(): boolean {
   return Boolean(process.env.RESEND_API_KEY);
 }
 
-export async function sendEmailVerification(data: VerificationEmailData) {
+export async function sendEmailVerification(data: VerificationEmailData & { checkout?: string }) {
   const siteUrl = getSiteUrl();
   const verificationUrl = escapeHtml(
-    `${siteUrl}/${data.locale}/verify-email#token=${encodeURIComponent(data.token)}`,
+    `${siteUrl}/${data.locale}/verify-email#token=${encodeURIComponent(data.token)}`
+      + (data.checkout ? `&next=${encodeURIComponent(data.checkout)}` : ''),
   );
   const fromEmail = process.env.RESEND_FROM_EMAIL || SENDER_EMAIL;
   const copy = data.locale === 'en'

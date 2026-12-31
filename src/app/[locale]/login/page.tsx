@@ -4,6 +4,10 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import AuthForm from '@/components/AuthForm';
 import { normalizeLoginReturn } from '@/lib/login-return';
+import { SHOW_PRICING } from '@/lib/constants';
+import { checkoutFromPath } from '@/lib/pricing/return';
+import { storefrontPrices } from '@/lib/pricing/store';
+import { isFreeProduct, priceKey, priceLabels } from '@/lib/pricing/model';
 import { products } from '@/data/products';
 import { getBrowserExperience } from '@/data/app-manifest';
 
@@ -28,6 +32,20 @@ export async function generateMetadata({
     // 登录页没有可索引的内容，出现在搜索结果里只会让用户点进来再被要求登录。
     robots: { index: false, follow: false },
   };
+}
+
+async function checkoutSummary(returnTo: string, locale: 'zh' | 'en') {
+  const choice = checkoutFromPath(returnTo);
+  if (!SHOW_PRICING || !choice) return;
+  const { productId, planId } = choice;
+  const prices = await storefrontPrices();
+  if (!prices || prices.unavailable.includes(productId)) return;
+  const price = prices.cny[priceKey('CNY', productId, planId)]?.price;
+  if (!price || isFreeProduct(productId, prices.siteFree, prices.freeIds)) return;
+  const term = locale === 'zh'
+    ? { lifetime: '买断', annual: '一年', monthly: '一个月' }
+    : { lifetime: 'Lifetime', annual: '1 year', monthly: '1 month' };
+  return `${priceLabels[productId][locale]} · ${term[planId]} · ¥${price}`;
 }
 
 export default async function LoginPage({
@@ -60,6 +78,7 @@ export default async function LoginPage({
           wechatError={wechat ?? null}
           mfaChallenge={mfa === '1'}
           next={returnTo}
+          checkout={await checkoutSummary(returnTo, locale === 'en' ? 'en' : 'zh')}
           appName={isTvLogin ? 'Meteor TV' : app?.name[locale === 'en' ? 'en' : 'zh']}
           initialMode={mode === 'register' ? 'register' : 'login'}
         />

@@ -59,6 +59,15 @@ describe('日刊内容展示', () => {
     expect(html).not.toContain('View code');
   });
 
+  it('论文行内运算符易读，美元和复杂公式不被误替换', () => {
+    const html = renderToStaticMarkup(<EditionContent locale="zh" copy={dailyText.zh} content={{
+      kind: 'papers', items: [{ id: 'paper-math', title: 'A study', url: 'https://example.com/paper',
+        sourceName: 'arXiv', sourceType: 'official', summary: 'Rate $(\\log t)/t$ with $20 or $30.', originalAbstract: 'Bound $\\log t$ or $\\log{x_i}$.' }],
+    }} />);
+    expect(html).toContain('Rate (log t)/t with $20 or $30.');
+    expect(html).toContain('Bound log t or $\\log{x_i}$.');
+  });
+
   it('没有已确认时间的发布会明确标为待定', () => {
     const html = renderToStaticMarkup(<EditionContent locale="zh" copy={dailyText.zh} content={{
       kind: 'events', items: [{ id: 'event-1', title: '活动预告', summary: '敬请关注官方更新。', url: 'https://example.com/event', sourceName: 'Organizer', sourceType: 'official', phase: 'upcoming' }],

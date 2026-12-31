@@ -1,3 +1,4 @@
+import { validatedCheckout } from '@/lib/pricing/return';
 import { NextRequest, NextResponse } from 'next/server';
 import { and, eq } from 'drizzle-orm';
 import { db } from '@/lib/db';
@@ -52,7 +53,7 @@ export async function POST(req: NextRequest) {
 
   const token = await createEmailVerificationToken({ userId: user.id, email: user.email });
   try {
-    await sendEmailVerification({ email: user.email, token, locale: identity.locale });
+    await sendEmailVerification({ email: user.email, token, locale: identity.locale, checkout: validatedCheckout(body?.checkout) });
   } catch {
     console.error('Verification email resend failed', { userId: user.id });
     return NextResponse.json({ error: '验证邮件发送失败，请稍后重试' }, { status: 503 });

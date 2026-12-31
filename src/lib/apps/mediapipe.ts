@@ -46,8 +46,17 @@ function loadScript(src: string): Promise<void> {
     s.src = src;
     s.async = true;
     s.crossOrigin = 'anonymous';
-    s.onload = () => resolve();
-    s.onerror = () => reject(new Error(`Failed to load MediaPipe script: ${src}`));
+    const fail = () => {
+      clearTimeout(timer);
+      s.remove();
+      reject(new Error(`Failed to load MediaPipe script: ${src}`));
+    };
+    const timer = setTimeout(fail, 30_000);
+    s.onload = () => {
+      clearTimeout(timer);
+      resolve();
+    };
+    s.onerror = fail;
     document.body.appendChild(s);
   });
 }
@@ -63,7 +72,24 @@ export function loadMediaPipe(): Promise<void> {
       if (!window.Hands || !window.Camera) {
         throw new Error('MediaPipe globals not available after load');
       }
+    }).catch(error => {
+      loadPromise = null;
+      throw error;
     });
   }
   return loadPromise;
 }
+
+// 首次下载模型和 WASM 可能明显慢于摄像头授权，分别限时，避免重试时误报权限。
+export async function withinGestureTimeout<T>(job: Promise<T>, ms: number, message: string): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([job, new Promise<never>((_, reject) => {
+      timer = setTimeout(() => reject(new Error(message)), ms);
+    })]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export const HANDS_INIT_TIMEOUT = 90_000;

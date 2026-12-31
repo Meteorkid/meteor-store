@@ -7,6 +7,7 @@ import { ANNUAL_DISCOUNT } from '@/lib/constants';
 import { CheckIconSm } from './CheckIcon';
 import PaymentModal from './PaymentModal';
 import { useAuth } from './AuthProvider';
+import { checkoutChoice, checkoutPath } from '@/lib/pricing/return';
 import { buildLoginHref } from '@/lib/login-return';
 import { SOFTWARE_PRODUCT_IDS } from '@/lib/software-licenses/types';
 
@@ -74,6 +75,8 @@ export default function PricingCard({
   const locale = useLocale();
   const router = useRouter();
   const { user } = useAuth();
+  const choice = checkoutChoice(productId, planId);
+  const anchor = choice?.anchor === 'pricing' ? undefined : choice?.anchor;
 
   /**
    * 免费入库：把产品记进当前账号，之后 /apps 能打开、订单记录里也查得到。
@@ -125,8 +128,9 @@ export default function PricingCard({
     if (isSoftwareProduct && !isLifetimePlan) {
       if (!user?.id) {
         const currency = locale === 'en' ? '?currency=CNY' : '';
-        const next = productId === PASS_PRODUCT_ID || productId === 'mac-desktop-bundle'
+        const fallback = productId === PASS_PRODUCT_ID || productId === 'mac-desktop-bundle'
           ? `/pricing${currency}` : `/products/${productId}${currency}#pricing`;
+        const next = choice ? checkoutPath(choice, locale) : fallback;
         router.push(buildLoginHref(next));
         return;
       }
@@ -148,7 +152,8 @@ export default function PricingCard({
   return (
     <>
       <div
-        className={`glass-card glass-card-badge-safe group relative rounded-2xl p-6 transition-all duration-300 ${
+        id={anchor}
+        className={`glass-card glass-card-badge-safe group relative scroll-mt-24 rounded-2xl p-6 target:outline-2 target:outline-offset-4 target:outline-[var(--site-accent)] transition-all duration-300 ${
           isPopular
             ? 'pricing-featured-glow !bg-gradient-to-b !from-primary/10 !via-primary/5 !to-transparent !border-t-purple-400/40 !border-l-purple-400/20 !border-r-purple-400/10 !border-b-purple-400/5 scale-[1.02]'
             : ''
