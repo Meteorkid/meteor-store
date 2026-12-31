@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { DailyDateSchema, dailyDate } from '@/lib/daily/types';
+import { compareCatalogueText } from '@/lib/masters/catalogue';
 import { getDeadlineFormatter } from '@/lib/masters/date-format';
 import { getMastersRoundState, type RoundTimingInput } from '@/lib/masters/dates';
 import { standardChineseProgrammeName } from '@/data/masters-programme-names';
@@ -40,8 +41,8 @@ function mastersRoundRank(round: MastersRound, now: Date) {
 export function compareMastersRounds(first: MastersRound, second: MastersRound, now: Date) {
   return mastersRoundRank(first, now) - mastersRoundRank(second, now)
     || (first.details.deadlineAt && second.details.deadlineAt ? Date.parse(first.details.deadlineAt) - Date.parse(second.details.deadlineAt) : 0)
-    || (first.details.deadlineOn ?? '').localeCompare(second.details.deadlineOn ?? '')
-    || first.id.localeCompare(second.id);
+    || compareCatalogueText(first.details.deadlineOn ?? '', second.details.deadlineOn ?? '')
+    || compareCatalogueText(first.id, second.id);
 }
 
 export function sortMastersRounds(rounds: MastersRound[], now: Date) {
@@ -122,13 +123,13 @@ export function groupMastersSchools(rounds: MastersRound[], now: Date): MastersR
           subject: first.details.subject,
           studyType: first.details.studyType,
           studyMode: first.details.studyMode,
-          intakeLabels: [...new Set(sorted.map(round => round.details.intakeLabel))].sort((first, second) => first.localeCompare(second)),
+          intakeLabels: [...new Set(sorted.map(round => round.details.intakeLabel))].sort(compareCatalogueText),
           rounds: sorted,
           nextRound: nextMastersRound(sorted, now),
         };
       }).sort((first, second) => (first.nextRound ? mastersRoundRank(first.nextRound, now) : Infinity)
         - (second.nextRound ? mastersRoundRank(second.nextRound, now) : Infinity)
-        || first.programme.localeCompare(second.programme));
+        || compareCatalogueText(first.programme, second.programme));
       const sortedProgrammeRounds = programmes.flatMap(programme => programme.rounds);
       const nextRound = nextMastersRound(sortedProgrammeRounds, now);
       return {
@@ -141,7 +142,7 @@ export function groupMastersSchools(rounds: MastersRound[], now: Date): MastersR
       };
     }).sort((first, second) => (first.nextRound ? mastersRoundRank(first.nextRound, now) : Infinity)
       - (second.nextRound ? mastersRoundRank(second.nextRound, now) : Infinity)
-      || first.university.localeCompare(second.university));
+      || compareCatalogueText(first.university, second.university));
     return [{
       region: meta.id,
       schools,

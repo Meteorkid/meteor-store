@@ -101,6 +101,17 @@ describe('学校目录分组', () => {
   const round = (id: string, details: Partial<typeof base.details>, region: typeof base.region = 'hong-kong') =>
     roundFixture({ id, region, details: { ...base.details, ...details } });
 
+  it('博士项目的中英文混合入学标签在服务端和浏览器保持同一顺序', () => {
+    const scholarship = '2027/28 学年（UCL-RES / UCL-ROS 奖学金轮）';
+    const admission = '2027/28 学年（开学日待 UCL 2027/28 课程页公布）';
+    const rounds = [admission, scholarship].map((intakeLabel, i) =>
+      round(`ucl-${i}`, { university: 'UCL', programme: 'Computer Science PhD', intakeLabel }));
+    for (const entries of [rounds, [...rounds].reverse()]) {
+      const [group] = groupMastersSchools(entries, now);
+      expect(group.schools[0].programmes[0].intakeLabels).toEqual([scholarship, admission]);
+    }
+  });
+
   it('地区 → 学校 → 专业逐级分组，学校和专业按最近有效截止排序', () => {
     const hkuLater = round('hku-later', { university: '香港大学', programme: 'MSc Computer Science', deadlineOn: '2027-02-01' });
     const hkuNear = round('hku-near', { university: '香港大学', programme: 'MSc Computer Science', deadlineOn: '2026-12-01' });

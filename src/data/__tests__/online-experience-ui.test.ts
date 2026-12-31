@@ -42,7 +42,7 @@ describe('在线体验统一质量底线', () => {
     const camera = read('src/apps/chakra-visualizer/components/Camera.jsx');
     expect(camera).toContain('video.srcObject = stream');
     expect(camera).not.toContain('new globalThis.Camera(');
-    expect(camera).toContain('await withinGestureTimeout(hands.initialize()');
+    expect(camera).toContain('await waitForHandModel(candidate, modelLoad.signal)');
     expect(tutorial).toContain('camera-permission-error');
     expect(css).toMatch(/\.character-img\.naruto-left,[\s\S]*?display:\s*none/);
   });

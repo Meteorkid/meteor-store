@@ -7,7 +7,7 @@ import { useLanguage } from "../LanguageContext";
 // 且主文件是 UMD IIFE（无 ESM 导出），因此必须用 <script> 标签加载，
 // 脚本执行后把 Hands/Camera/HAND_CONNECTIONS/drawConnectors/drawLandmarks 挂到 globalThis。
 import { runHandFrames } from "@/lib/apps/hand-frames";
-import { getMediaPipeHandsAssetUrl, loadMediaPipe, withinGestureTimeout, HANDS_INIT_TIMEOUT } from "@/lib/apps/mediapipe";
+import { getMediaPipeHandsAssetUrl, loadMediaPipe, withinGestureTimeout, waitForHandModel } from "@/lib/apps/mediapipe";
 
 // 模块导入
 import { createGestureDetector, SEAL_NAMES, getGestureName } from "../modules/gesture";
@@ -727,7 +727,9 @@ export default function CameraComponent({ onBack, onRetry, initialJutsu, stream 
     let stopped = false;
     let hands;
     let stopFrames;
+    const modelLoad = new AbortController();
     const releaseModel = () => {
+      modelLoad.abort();
       stopFrames?.();
       const model = hands;
       hands = null;
@@ -762,15 +764,18 @@ export default function CameraComponent({ onBack, onRetry, initialJutsu, stream 
       try {
         await loadMediaPipe();
         if (stopped) return;
-        hands = new globalThis.Hands({ locateFile: getMediaPipeHandsAssetUrl });
-        hands.setOptions({
+        const candidate = new globalThis.Hands({ locateFile: getMediaPipeHandsAssetUrl });
+        candidate.setOptions({
           maxNumHands: 2,
           modelComplexity: 1,
           minDetectionConfidence: 0.65,
           minTrackingConfidence: 0.65
         });
-        await withinGestureTimeout(hands.initialize(), HANDS_INIT_TIMEOUT, 'Gesture model timed out');
-        if (stopped) return;
+        hands = await waitForHandModel(candidate, modelLoad.signal);
+        if (stopped) {
+          releaseModel();
+          return;
+        }
         stopFrames = runHandFrames(video, stream, hands, {
           onResult: onResults,
           onReady: () => setCameraLoading(false),
@@ -808,7 +813,7 @@ export default function CameraComponent({ onBack, onRetry, initialJutsu, stream 
             {isZh ? '正在加载手部识别模型...' : 'Loading hand recognition model...'}
           </div>
           <div style={{ fontSize: '0.9rem', color: '#888', marginTop: '0.5rem' }}>
-            {isZh ? '首次下载可能需要约 1 分钟' : 'The first download may take a minute.'}
+            {isZh ? '首次加载约 16 MB，网速较慢时请稍候。' : 'The first download is about 16 MB and may take a few minutes.'}
           </div>
           <button type="button" onClick={onBack} style={{ minHeight: 44, marginTop: '1rem', color: '#fff' }}>
             {isZh ? '取消并返回' : 'Cancel and go back'}
