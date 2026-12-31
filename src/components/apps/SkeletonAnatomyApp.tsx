@@ -29,10 +29,16 @@ function SkeletonLoading() {
   );
 }
 
-export default function SkeletonAnatomyApp({ locale = 'zh' }: { locale?: string }) {
+export default function SkeletonAnatomyApp({
+  locale = 'zh',
+  modelBaseUrl,
+}: {
+  locale?: string;
+  modelBaseUrl?: string;
+}) {
   return (
     <div className="skeleton-anatomy-root min-h-screen w-full bg-black">
-      <SkeletonAnatomyRoot locale={locale} />
+      <SkeletonAnatomyRoot locale={locale} modelBaseUrl={modelBaseUrl} />
     </div>
   );
 }

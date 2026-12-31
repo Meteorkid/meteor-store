@@ -72,7 +72,7 @@ export default class CanvasErrorBoundary extends Component {
     this.retryTimer = setTimeout(() => {
       this.retryTimer = null
       const nextAttempt = attempt + 1
-      this.props.onRetry?.(this.props.modelMode)
+      this.props.onRetry?.(this.props.modelMode, nextAttempt)
       this.setState({
         hasError: false,
         errorMessage: '',
@@ -84,7 +84,7 @@ export default class CanvasErrorBoundary extends Component {
 
   handleManualRetry = () => {
     this.clearTimer()
-    this.props.onRetry?.(this.props.modelMode)
+    this.props.onRetry?.(this.props.modelMode, this.state.retryAttempt + 1)
     this.setState({
       hasError: false,
       errorMessage: '',

@@ -4,6 +4,7 @@ import SkeletonAnatomyApp from './SkeletonAnatomyApp';
 import ChakraVisualizerApp from './ChakraVisualizerApp';
 import TollowApp from './TollowApp';
 import type { AppId } from '@/data/app-manifest';
+import { getSkeletonModelsBaseUrl } from '@/lib/skeleton-anatomy-assets';
 import type { TollowAccessLevel } from '@/lib/tollow-plans';
 
 export interface AppRenderContext {
@@ -28,7 +29,9 @@ type AppRenderer = (context?: AppRenderContext) => ReactNode;
  */
 const registeredAppComponents = {
   'webgl-fluid-sim': (context) => <WebGLFluidSim locale={context?.locale} />,
-  'skeleton-anatomy': (context) => <SkeletonAnatomyApp locale={context?.locale} />,
+  'skeleton-anatomy': (context) => (
+    <SkeletonAnatomyApp locale={context?.locale} modelBaseUrl={getSkeletonModelsBaseUrl()} />
+  ),
   'chakra-visualizer': () => <ChakraVisualizerApp />,
   'tollow': (context) => context?.userId && context.tollowAccessLevel
     ? <TollowApp locale={context.locale} userId={context.userId} accessLevel={context.tollowAccessLevel} />

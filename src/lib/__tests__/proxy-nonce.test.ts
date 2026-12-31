@@ -61,6 +61,25 @@ describe('proxy CSP nonce 传播', () => {
     }
   });
 
+  it('仅在配置合法 R2_PUBLIC_BASE 时在 connect-src 放行其 origin（去路径）', () => {
+    const prev = process.env.R2_PUBLIC_BASE;
+    try {
+      delete process.env.R2_PUBLIC_BASE;
+      const disabled = proxy(new NextRequest('https://imagentx.top/zh/apps/skeleton-anatomy/trial'))
+        .headers.get('content-security-policy');
+      expect(disabled).not.toContain('r2.dev');
+
+      process.env.R2_PUBLIC_BASE = 'https://pub-demo.r2.dev/some/path/';
+      const enabled = proxy(new NextRequest('https://imagentx.top/zh/apps/skeleton-anatomy/trial'))
+        .headers.get('content-security-policy');
+      expect(enabled).toMatch(/connect-src [^;]*https:\/\/pub-demo\.r2\.dev(?:\s|;|$)/);
+      expect(enabled).not.toContain('/some/path');
+    } finally {
+      if (prev === undefined) delete process.env.R2_PUBLIC_BASE;
+      else process.env.R2_PUBLIC_BASE = prev;
+    }
+  });
+
   it('仅在配置合法 Cloudflare Web Analytics Token 时放行对应 CSP 来源', () => {
     const prev = process.env.NEXT_PUBLIC_CF_WEB_ANALYTICS_TOKEN;
     try {

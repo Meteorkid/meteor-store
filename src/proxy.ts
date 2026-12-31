@@ -100,7 +100,8 @@ function buildCsp(nonce: string, isTrial = false, isTv = false): string {
     "font-src 'self' https://fonts.gstatic.com",
     // MediaPipe 运行时与模型已改为同源加载，不需要放行第三方 CDN。
     // 已迁自建 PostgreSQL，移除废弃的 neon.tech connect-src。
-    `connect-src 'self' https://api.resend.com https://openapi.alipay.com ${sentryIngest}${cfEnabled ? ' https://cloudflareinsights.com' : ''}${directSources}`,
+    // 3D 骨骼模型（.glb）走 R2 时由 GLTFLoader 发起跨源请求，需在 connect-src 放行 R2 域名。
+    `connect-src 'self' https://api.resend.com https://openapi.alipay.com ${sentryIngest}${r2Origin ? ` ${r2Origin}` : ''}${cfEnabled ? ' https://cloudflareinsights.com' : ''}${directSources}`,
     // 雅思听力录音放在私有 R2 bucket，下载接口 302 到预签名地址；media-src 需放行 R2 域名，
     // 否则 default-src 'self' 会把 <audio> 拦掉。未配置 R2 时不注入该来源。
     `media-src 'self' ${archiveOrigins}${r2Origin ? ` ${r2Origin}` : ''}${isTv ? ' blob: ' + previewMp4Origins.join(' ') : ''}${directSources}`,
