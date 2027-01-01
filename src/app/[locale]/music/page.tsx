@@ -55,7 +55,7 @@ export default async function MusicPage({ params }: { params: Promise<{ locale: 
         <main className="container mx-auto px-4 pb-20 pt-8 sm:pt-12">
           <div className="mx-auto max-w-6xl">
             {/* 顶部编辑风标题区：克制留白，不放格式清单与总页数统计 */}
-            <header className="border-b border-white/10 pb-8">
+            <header className="study-music-header border-b border-white/10 pb-8">
               <p className="t-eyebrow mb-3 flex items-center gap-2 text-amber-200">
                 <span aria-hidden className="h-px w-6 bg-current opacity-65" />
                 YuAn Piano Music · {zh ? '予安的钢琴音乐' : 'Sheet Archive'}

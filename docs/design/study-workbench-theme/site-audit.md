@@ -79,3 +79,27 @@
   - `/zh/music`、`/zh/story`、`/zh/open-source`、`/zh/masters`、`/zh/products/xisland`、`/zh/competitions`、`/zh/docs/start-here` 共 14 项实测全部 `HTTP 200`、**横向溢出 0**。
 - **补充收口（学生页图标）**：`/zh/student` 页头替换为工作台自绘 `cap` 学位帽 SVG + 中性玻璃徽章；本地 1440×900 浅/深色实测徽章色分别为 `rgb(0, 113, 227)` / `rgb(41, 151, 255)`，横向溢出 0（截图 `/tmp/student-light-r24fix.png`、`/tmp/student-dark-r24fix.png`）。
 - **未覆盖/受限说明**：需要登录态的 `/zh/account`、`/zh/study`、`/zh/study/algorithms`、`/zh/study/courses`、`/zh/study/vocabulary` 未绕过鉴权；`/zh/music` 封面图在无 R2 静态资源的本地环境不加载（仅影响本地占位，不改资产 URL 逻辑）；未 commit / push / 部署。
+
+---
+
+## v14 · Round 25 巡检与复测（`round25/` 目录）
+
+- **全站统一应用壳实测（Playwright，`NEXT_PUBLIC_SHOW_PRICING=true`，端口 `3105`）**：
+  - 共 **52 次访问**（桌面 1440×900 浅/深色、中/英文、平板 768×1024 浅色、手机 390×844 浅色 + `orbit` 主题隔离）。
+  - **横向溢出 `0`**、**「跳转到学习工作台」命中 `0`**、**首页 `.railCta` 命中 `0`**、**双侧栏冲突命中 `0`**。
+  - **非 study 隔离**：`orbit` 访问 `/zh/products` 返回 `sb=false topbar=false padL=0px`，原星象顶部横栏完整保持。
+  - **交互复核**：侧栏折叠 `272px → 92px` 并经真实 `reload` 持久化；顶栏浅/深切换 `rgb(5, 5, 5)`；手机抽屉 `aria-modal="true"`、滚动锁与 Escape 回焦均通过。
+  - **对比度补修**：`/zh/pricing` 降级提示与 `/zh/newsletter`「退订」链接浅色均实测修复至 `rgb(81, 81, 84)`。
+- **未覆盖/环境限制**：无本地 `DATABASE_URL` 导致首轮 `/zh/study`、`/zh/account` 重定向至登录页、`/zh/admin` 返回 404、`/zh/blog` 空态及 `/zh/daily`/`/zh/phd`/`/zh/pricing` 降级态，详见后续真库补测。
+- **Round 25.1 真库 + 真实登录态补测（`round25/db-auth/`）**：起隔离临时 PostgreSQL 18 与 Redis 并灌入合成测试数据、挂载 `R2_PUBLIC_BASE`，经真实 `/api/auth/login` 实测 **29 次访问**（管理员浅/深、普通账号权限隔离、手机 390）：**横向溢出 `0`**、`/api/announcements` 返回 **`200`**（无 `1 Issue` 浮标）、管理员访问 `/zh/admin` `200` / 普通账号 `404`、音乐首屏 R2 封面 `200 OK`、三档人民币价格卡与美元价格卡均正常渲染；并补修 5 处问题（`.t-on-glass`、`PriceManager.module.css`、音乐主按钮 `span:nth-of-type(2)`、`#admin-mobile-navigation` 浅色磨砂底、`/blog/p/[id]` 面包屑「文章」）。线上 `https://www.imagentx.top/zh` 与 `/zh/products` 核查均无右下角「跳转到学习工作台」悬浮按钮。临时 PG/Redis 已清理；详见 [round25/README.md](./round25/README.md)。未 commit / push / 部署。
+
+---
+
+## v15 · Round 26 巡检与复测（`round26/` 目录）
+
+- **全站唯一左侧竖向导航栏 + 逐页桌面窗口重设计（Playwright，端口 `3107`，`NEXT_PUBLIC_SHOW_PRICING=true` + `R2_PUBLIC_BASE`）**：
+  - **访问总数 `40` 次**（桌面 1440×900 浅/深、桌面 1280×800、平板 768×1024、手机 390×844 + `orbit` 隔离）：**横向溢出 `0`**、旧桌面顶栏命中 **`0`**、首页旧重复竖栏命中 **`0`**、桌面错误显示移动顶栏 **`0`**。
+  - **浮层与持久化**：修复 Chromium `.sidebar` `backdrop-filter` 导致的右侧浮层合成穿透（下沉至 `::before`）；折叠态经真实 `reload` 持久化为 `{"ls":"1","attr":"collapsed","padL":"92px"}`。
+  - **主题隔离**：`orbit` 访问 `/zh/products/xisland` 返回 `theme=orbit, hasSidebar=false, coverChromeVisible=false, bodyPadLeft=0px`。
+  - **其他细节补修**：首页 `桌面索引` 2×2 横排胶囊、`站点概览` 无截断、`#pricing[role="status"]` 独立玻璃提示卡、移动抽屉语言按钮去下划线、`/docs` 在 `study` 下隐藏 `白虎 · 手册` 眉标替换为 `HELP CENTER · 帮助手册`。
+- **验证**：Vitest 5 个核心文件 **66/66 通过**、`tsc --noEmit` 0 错误、27 文件 ESLint 0 错误 0 警告；临时 dev server（3107）已关闭，未 commit / push / 部署。详见 [round26/README.md](./round26/README.md)。

@@ -69,7 +69,7 @@ export default async function AlternativesPage({ params }: AlternativesPageProps
   };
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="study-product-subpage min-h-screen bg-black text-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd([listSchema, breadcrumbSchema]) }}

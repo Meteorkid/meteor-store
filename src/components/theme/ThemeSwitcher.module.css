@@ -129,6 +129,14 @@
   -webkit-backdrop-filter:blur(24px);
   backdrop-filter:blur(24px);
 }
+.popoverRight {
+  z-index:70;
+  inset-block-start:auto;
+  inset-block-end:0;
+  inset-inline-start:calc(100% + 14px);
+  inset-inline-end:auto;
+  max-height:calc(100dvh - 32px);
+}
 .popover .card { border:0; border-radius:0; background:transparent; }
 .option:focus-visible, .credit a:focus-visible { outline:2px solid var(--site-accent, #c4b5fd); outline-offset:2px; }
 @media (max-width:1023px) { .toggleRoot { display:none; } }
@@ -194,8 +202,18 @@
   color: #6e6e73;
 }
 :global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .popover {
-  background: rgb(255 255 255 / 0.90);
-  border-color: rgb(0 0 0 / 0.10);
-  box-shadow: 0 20px 44px -16px rgb(0 0 0 / 0.18);
+  background: rgb(255 255 255 / 0.99);
+  border-color: rgb(0 0 0 / 0.12);
+  box-shadow: inset 0 1px 0 #ffffff, 0 24px 56px -14px rgb(0 0 0 / 0.26);
   color: #1d1d1f;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+:global(html[data-theme="study"][data-study-scheme="dark"]) .popover,
+:global(html[data-theme="study"][data-study-prepaint="dark"]) .popover {
+  background: rgb(18 18 22 / 0.98);
+  border-color: rgb(255 255 255 / 0.14);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 24px 56px -14px rgb(0 0 0 / 0.88);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }

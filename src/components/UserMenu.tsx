@@ -10,7 +10,15 @@ import { useAuth } from './AuthProvider';
 import { usePassStatus } from './usePassStatus';
 import PassStatusNotice from './PassStatusNotice';
 
-export default function UserMenu() {
+export default function UserMenu({
+  popoverPlacement = 'bottom',
+  variant = 'icon',
+  compact = false,
+}: {
+  popoverPlacement?: 'bottom' | 'right';
+  variant?: 'icon' | 'card';
+  compact?: boolean;
+} = {}) {
   const t = useTranslations('Header');
   const locale = useLocale();
   const common = useTranslations('common');
@@ -52,48 +60,76 @@ export default function UserMenu() {
   }
 
   if (!user) {
-    return <LoginCta label={t('login')} />;
+    return variant === 'card' && compact ? (
+      <Link
+        href="/login"
+        aria-label={t('login')}
+        title={t('login')}
+        className="flex h-9 w-9 items-center justify-center rounded-xl border border-black/10 bg-black/[0.04] text-sm font-semibold text-current transition-colors hover:bg-black/[0.08]"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+          <path d="m10 17 5-5-5-5" />
+          <path d="M15 12H3" />
+        </svg>
+      </Link>
+    ) : (
+      <LoginCta label={t('login')} fullWidth={variant === 'card'} />
+    );
   }
 
   const initial = (user.name?.[0] || user.email[0]).toUpperCase();
+  const isCard = variant === 'card' && !compact;
+  const popupPos = popoverPlacement === 'right'
+    ? 'left-[calc(100%+14px)] bottom-0 top-auto right-auto z-[70]'
+    : 'right-0 top-full mt-2';
 
   return (
-    <div ref={ref} className="relative" data-header-popover-open={open ? '' : undefined}
+    <div ref={ref} className={`relative ${isCard ? 'w-full' : ''}`} data-header-popover-open={open ? '' : undefined}
       onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false); }}>
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="relative flex h-8 w-8 items-center justify-center rounded-full bg-violet-600 text-sm font-bold text-white transition-transform hover:scale-105 overflow-hidden"
+        className={isCard
+          ? 'relative flex w-full items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.04] px-2.5 py-2 text-left transition-colors hover:bg-white/[0.08]'
+          : 'relative flex h-8 w-8 items-center justify-center rounded-full bg-violet-600 text-sm font-bold text-white transition-transform hover:scale-105 overflow-hidden'}
+        data-study-user-card={isCard ? 'true' : undefined}
         aria-label={t('userMenuAria')}
         aria-expanded={open}
       >
-        {passStatus?.hasPass && (
-          <span className="absolute -right-0.5 -top-0.5 flex h-3 w-3">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex h-3 w-3 rounded-full bg-emerald-500 border border-black" />
+        <span className={isCard
+          ? 'relative flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-violet-600 text-xs font-bold text-white'
+          : 'relative flex h-full w-full items-center justify-center'}>
+          {passStatus?.hasPass && (
+            <span className="absolute -right-0.5 -top-0.5 flex h-2.5 w-2.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500 border border-black" />
+            </span>
+          )}
+          {user.isAdmin && <AdminPendingBadge label={t('adminDashboard')} />}
+          {user.avatarUrl ? (
+            <Image
+              src={user.avatarUrl}
+              alt=""
+              width={32}
+              height={32}
+              unoptimized
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            initial
+          )}
+        </span>
+        {isCard && (
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-[12.5px] font-semibold leading-tight">{user.name || t('defaultUserName')}</span>
+            <span className="block truncate text-[10.5px] leading-tight opacity-65">{user.email}</span>
           </span>
-        )}
-        {/*
-          * 待办角标只对管理员渲染。它补的是「人不在后台」的情况：
-          * 侧栏那套徽标只在后台布局里算，人在博客页、产品页时看不到。
-          */}
-        {user.isAdmin && <AdminPendingBadge label={t('adminDashboard')} />}
-        {user.avatarUrl ? (
-          <Image
-            src={user.avatarUrl}
-            alt=""
-            width={32}
-            height={32}
-            unoptimized
-            className="h-full w-full object-cover"
-          />
-        ) : (
-          initial
         )}
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full mt-2 w-56 max-h-[calc(100dvh-80px)] overflow-y-auto overscroll-contain rounded-xl border border-white/10 bg-[var(--site-modal-bg)] shadow-2xl backdrop-blur-xl" data-transparency-surface="panel">
+        <div className={`absolute ${popupPos} w-56 max-h-[calc(100dvh-32px)] overflow-y-auto overscroll-contain rounded-xl border border-white/10 bg-[var(--site-modal-bg)] shadow-2xl backdrop-blur-xl`} data-transparency-surface="panel">
           <div className="border-b border-white/[0.06] px-4 py-3">
             <p className="text-sm font-medium text-white flex items-center gap-2">
               {user.name || t('defaultUserName')}

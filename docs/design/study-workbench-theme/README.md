@@ -46,6 +46,18 @@
 - **404 页**：`not-found.tsx` 加 `not-found-page` 类；修复 study 浅色全局映射把原生暗色镜面万花筒页洗成灰底黑字的问题——study 主题下固定 `#050505` 背景、去除继承的浅色径向渐变，正文恢复 `#FCFCFC`、链接恢复黑白胶囊，404 数字改为白→蓝金属渐变。
 - **重拍与验证**：`site/` 新增/更新 `pricing-*`、`products-*`、`blog-*`、`mobile-blog-light.png`、`mobile-login-dark.png`、`mobile-pricing-light.png`、`mobile-products-light.png`、`not-found-light.png`、`home-light-v12.png`、`home-dark-v12.png`、`en-pricing-light.png`、`en-blog-light.png`、`en-products-light.png`、`mobile-product-detail-light.png`；Vitest 11 个文件 108 项全部通过；本轮修改 TSX 文件 ESLint 0；3104 端口临时 dev server 已在验收后关闭。已提交、推送并部署上线。
 
+## v15 · Round 26：全站唯一左侧竖向导航栏 + 产品封面与逐页桌面窗口重设计
+
+- **全站唯一左侧悬浮竖栏**（[StudyAppShell.tsx](../../../src/components/study-theme/StudyAppShell.tsx)、[StudyWorkbenchHome.tsx](../../../src/components/study-theme/StudyWorkbenchHome.tsx)）：移除桌面端顶部横向导航栏与首页独有 `.topbar` / `.rail`，首页与全部内页共享同一左侧悬浮毛玻璃竖栏（含搜索、通知、语言、明暗、主题切换、编辑桌面与账户）；右开浮层下沉 `.sidebar::before` 毛玻璃层根治 Chromium 合成穿透；桌面内页仅保留轻量被动面包屑条，移动端保持精简粘性顶栏 + 滑出抽屉。
+- **产品封面与逐页桌面窗口**（[ProductVisual.tsx](../../../src/components/ProductVisual.tsx)、[cover.module.css](../../../src/components/product-covers/cover.module.css)、[ProductShowcase.module.css](../../../src/components/ProductShowcase.module.css)、[globals.css](../../../src/app/globals.css)）：产品封面封装 macOS `APP` 预览窗口边框（浅/深中性哑光）；产品详情页与子页、产品目录、帮助中心（替换 `study` 下 `白虎 · 手册` 眉标为 `HELP CENTER · 帮助手册`）、音乐、博客、开源、故事、学生、反馈、定价、竞赛与日刊统一为 Study OS 桌面窗口体系；66/66 Vitest、`tsc --noEmit`、27 文件 ESLint 及 40 次 Playwright 巡检均通过（0 溢出 / `orbit` 隔离完好）。详见 [round26/README.md](./round26/README.md)。未 commit / push / 部署。
+
+## v14 · Round 25：全站统一 Study OS 桌面应用壳（左侧竖栏 + 窗口顶栏 + 移动抽屉）
+
+- **全站统一应用壳**（[StudyAppShell.tsx](../../../src/components/study-theme/StudyAppShell.tsx)、[StudyAppShell.module.css](../../../src/components/study-theme/StudyAppShell.module.css)、[study-nav-utils.ts](../../../src/components/study-theme/study-nav-utils.ts)、[Header.tsx](../../../src/components/Header.tsx)）：仅在 `study` 主题下由 `Header` SSR 直出桌面端悬浮左侧液态玻璃竖向导航栏（`248px` 展开 / `68px` 紧凑折叠，`localStorage` + prepaint 持久化）与顶部 macOS 窗口标题栏（面包屑、Spotlight `⌘K`、通知铃铛、语言、明暗、主题切换、账户）；平板与手机自动切换为左侧滑出液态玻璃抽屉（含焦点陷阱、Escape 回焦、滚动锁与 `spotlight:open` 交接）。菜单数据完全复用 `header-navigation.ts` 与 `workbench-data.ts` `EXTRA_GROUP`，零漂移。
+- **冗余按钮审计与移除**：基线 `b361ba2e` 全仓未发现右下角字面「跳转到学习工作台」悬浮按钮；已移除首页左栏底部的独立 `.railCta` 胶囊（避免与核心入口/快捷入口/侧栏重复），保留 `/study` 真实路由入口与其它主题的 `BackToTop` / `LearningFocusMode` 能力。
+- **内页统一与对比度收口**（[globals.css](../../../src/app/globals.css)、[Footer.tsx](../../../src/components/Footer.tsx)、[NotificationBell.module.css](../../../src/components/NotificationBell.module.css)）：消除博客与学习路径双侧栏重叠；内页页脚统一为圆角液态玻璃面板并隐藏星轨线与琥珀店灯；修复浅色根容器 `div.bg-black.text-white` 继承纯白字色导致的 `/pricing` 降级文案不可读及 `/newsletter`「退订」链接偏淡。
+- **验收与报告**：见 [round25/README.md](./round25/README.md)、`round25/report.json` 与真库实测 `round25/db-auth/report.json`（公开页 52 次 + 临时 PG18/Redis 真实登录态 29 次巡检均 **0 溢出 / 0 双侧栏 / `orbit` 隔离通过**，并补修 `.t-on-glass`、`PriceManager` 浅色、音乐主按钮徽标选择器、后台移动菜单浅色与 `/blog/p/[id]` 面包屑）；未 commit / push / 部署。
+
 ## v13 · Round 24：全站残色与暗色首帧根治 + 液态玻璃与自定义体验升级
 
 - **全站内页中性玻璃与对比度系统收口**（[globals.css](../../../src/app/globals.css)、[ProductShowcase.module.css](../../../src/components/ProductShowcase.module.css)、[cover.module.css](../../../src/components/product-covers/cover.module.css)、[MastersRoundDrawer.module.css](../../../src/components/masters/MastersRoundDrawer.module.css)）：

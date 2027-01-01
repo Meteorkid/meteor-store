@@ -271,11 +271,11 @@ export default async function LocaleLayout({
             __html: buildAppShellBootstrapScript(),
           }}
         />
-        {/* 学习工作台深浅模式首帧前 bootstrap：放在 head 里赶在正文绘制前落到 <html>，仅 study 主题生效 */}
+        {/* 学习工作台深浅模式与侧栏折叠态首帧前 bootstrap：放在 head 里赶在正文绘制前落到 <html>，仅 study 主题生效 */}
         <script
           nonce={nonce}
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=document.documentElement.getAttribute('data-theme');if(t!=='study'){var m=document.cookie.match(/(?:^|;\\s*)meteor-theme=([^;]+)/);t=m?m[1]:localStorage.getItem('meteor:theme:guest:v1');}if(t!=='study')return;var r=localStorage.getItem('meteor:study-desktop:prefs:v1');var p=r?JSON.parse(r):null;var s=p&&p.colorScheme?p.colorScheme:'light';var d=s==='dark'||(s==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-study-prepaint',d?'dark':'light');}catch(e){}})();`,
+            __html: `(function(){try{var t=document.documentElement.getAttribute('data-theme');if(t!=='study'){var m=document.cookie.match(/(?:^|;\\s*)meteor-theme=([^;]+)/);t=m?m[1]:localStorage.getItem('meteor:theme:guest:v1');}if(t!=='study')return;var r=localStorage.getItem('meteor:study-desktop:prefs:v1');var p=r?JSON.parse(r):null;var s=p&&p.colorScheme?p.colorScheme:'light';var d=s==='dark'||(s==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-study-prepaint',d?'dark':'light');if(localStorage.getItem('meteor:study-sidebar:collapsed:v1')==='1'){document.documentElement.setAttribute('data-study-sidebar','collapsed');}}catch(e){}})();`,
           }}
         />
         {/* JSON-LD 结构化数据 - 数据为硬编码静态内容，安全 */}

@@ -31,6 +31,7 @@ export function clearStudySchemeAttributes(): void {
   if (typeof document === 'undefined') return;
   document.documentElement.removeAttribute('data-study-scheme');
   document.documentElement.removeAttribute('data-study-prepaint');
+  document.documentElement.removeAttribute('data-study-sidebar');
   if (document.body) {
     document.body.removeAttribute('data-study-home-scheme');
   }

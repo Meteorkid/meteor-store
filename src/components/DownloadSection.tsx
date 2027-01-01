@@ -99,7 +99,7 @@ export default async function DownloadSection({
     : downloads.some((download) => download.gated) ? 'downloadHintGated' : 'downloadHint';
 
   return (
-    <section id="download" className="mb-20 scroll-mt-24">
+    <section id="download" className="study-window-panel mb-20 scroll-mt-24">
       <p className="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-violet-300">Download</p>
       <h2 className="mb-3 text-2xl font-bold text-white md:text-3xl">{t('getTitle', { name: product.name })}</h2>
       <p className="mb-3 text-gray-400">{t(hintKey)}</p>

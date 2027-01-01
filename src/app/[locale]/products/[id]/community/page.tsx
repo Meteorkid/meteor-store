@@ -121,7 +121,7 @@ export default async function ProductCommunityPage({ params, searchParams }: Com
   }
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="study-product-subpage min-h-screen bg-black text-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbSchema) }}

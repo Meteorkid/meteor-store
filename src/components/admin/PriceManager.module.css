@@ -120,3 +120,73 @@
   .tabs button { flex: 1; }
   .toolbar > span { padding-left: 3px; }
 }
+
+/* study 主题浅色模式：修复硬编码暗底白字，统一 Apple 中性玻璃与单一 Apple Blue 强调 */
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .tabs,
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .table,
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .panel {
+  border-color: rgb(0 0 0 / 0.09);
+  background: rgb(255 255 255 / 0.88);
+  box-shadow: inset 0 1px 0 #ffffff, 0 10px 26px -18px rgb(0 0 0 / 0.14);
+}
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .tabs button,
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .edit {
+  color: #1d1d1f;
+}
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .tabs button[aria-pressed='true'] {
+  background: #1d1d1f;
+  color: #ffffff;
+  box-shadow: 0 4px 12px -6px rgb(0 0 0 / 0.36);
+}
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .note {
+  background: rgb(0 0 0 / 0.04);
+  color: #3a3a3c;
+}
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .heading,
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .plan,
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .amount s,
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .field small,
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .preview {
+  color: #515154;
+}
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .row,
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .preview {
+  border-color: rgb(0 0 0 / 0.08);
+}
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .state {
+  color: #3a3a3c;
+}
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .state[data-tone='offer'] {
+  color: #0066cc;
+}
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .state[data-tone='warning'] {
+  color: #9a4a00;
+}
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .edit {
+  border-color: rgb(0 0 0 / 0.14);
+  background: rgb(255 255 255 / 0.90);
+}
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .primary {
+  background: #1d1d1f;
+  color: #ffffff;
+}
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .fields label,
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .preview strong,
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .product,
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .amount strong {
+  color: #1d1d1f;
+}
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .panel input:not([type='checkbox']) {
+  background: #ffffff;
+  border-color: rgb(0 0 0 / 0.14);
+  color: #1d1d1f;
+}
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .panel input:read-only:not([type='checkbox']) {
+  color: #6e6e73;
+}
+@media (hover: hover) and (pointer: fine) {
+  :global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .edit:hover,
+  :global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .tabs button[aria-pressed='false']:hover {
+    background: rgb(0 0 0 / 0.05);
+  }
+}

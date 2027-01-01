@@ -181,7 +181,7 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
   ]);
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="study-product-detail-page min-h-screen bg-black text-white">
       {/* 结构化数据：JSON-LD 是数据块不是可执行脚本，不受 CSP script-src 约束，
           与 blog/[slug] 的做法一致，无需 nonce */}
       <script
@@ -190,7 +190,8 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
       />
       <Header />
       <main className="mx-auto max-w-7xl px-4 pb-12 pt-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+        <div className="study-product-hero-shell">
+        <div className="study-product-hero-bar flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
           <TransitionLink href={`/${locale}/products`} className="inline-flex min-h-8 items-center gap-1.5 t-footnote text-gray-400 transition-colors hover:text-white">
             <span aria-hidden>←</span> {t('backToProducts')}
           </TransitionLink>
@@ -282,6 +283,7 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
             <ProductVisual product={productCardInfo(product)} priority controls className="shadow-[0_35px_100px_rgb(var(--site-glass-shadow)/0.28)]" transitionName={`product-visual-${product.id}`} />
           </div>
         </section>
+        </div>
 
         <ProductGallery
           key={product.id}
@@ -387,7 +389,7 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
           const primary = xislandIntegrations.slice(0, 12);
           const rest = xislandIntegrations.slice(12);
           return (
-            <section className="mb-20">
+            <section className="study-window-panel mb-20">
               <p className="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-violet-300">
                 {integrationSectionCopy.eyebrow[loc]}
               </p>
@@ -433,7 +435,7 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
           );
         })()}
 
-        <section className="mb-16">
+        <section className="study-window-panel mb-16">
           <h2 className="t-title-2 mb-6">{t('features')}</h2>
           <ul className="grid gap-x-10 sm:grid-cols-2">
             {product.features.map(feature => (
@@ -451,7 +453,7 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
         {showPricing && product.pricing.length > 0 && (
           <>
           <PassOwnedBadge />
-          <section id="pricing" className="mb-16 scroll-mt-20">
+          <section id="pricing" className="study-window-panel mb-16 scroll-mt-20">
             <h2 className="mb-6 text-center text-2xl font-bold text-white">{t('pricing')}</h2>
             {freeLicenseOffer && <div className="mx-auto mb-6 max-w-2xl rounded-2xl border border-violet-400/20 bg-violet-500/5 p-5 text-center">
               <p className="text-white">{prices?.siteFree ? freeLicenseBannerTitle[locale as Locale] : locale === 'en' ? 'Claim a free lifetime activation code for this app.' : '本产品限时免费，可领取永久激活码。'}</p>
@@ -562,7 +564,7 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
           locale={locale as Locale}
         />
 
-        <section className="mb-8 rounded-3xl border border-[var(--site-border)] bg-[var(--site-choice)] px-5 py-10 text-center sm:py-14">
+        <section className="study-window-panel study-cta-window mb-8 rounded-3xl border border-[var(--site-border)] bg-[var(--site-choice)] px-5 py-10 text-center sm:py-14">
           <h2 className="t-title-2 mb-4">
             {t(startTitle, { name: product.name })}
           </h2>

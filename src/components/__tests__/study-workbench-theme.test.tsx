@@ -8,6 +8,27 @@ vi.mock('next-intl', () => ({ useLocale: () => state.locale }));
 vi.mock('@/i18n/navigation', () => ({
   Link: ({ href, ...props }: AnchorHTMLAttributes<HTMLAnchorElement>) => <a href={`/${state.locale}${href}`} {...props} />,
 }));
+vi.mock('../study-theme/StudyAppShell', () => ({
+  default: ({ isHome, onCustomize }: { isHome?: boolean; onCustomize?: () => void }) => (
+    <aside
+      data-study-shell="true"
+      data-study-sidebar-el="true"
+      data-study-home-shell={isHome ? 'true' : undefined}
+      aria-label="工作台侧边导航"
+    >
+      {onCustomize && (
+        <button type="button" aria-label="编辑桌面与自定义设置" onClick={onCustomize} />
+      )}
+      <a href={`/${state.locale}/login`}>登录</a>
+      <a href={`/${state.locale}/register`}>注册</a>
+      <a href={`/${state.locale}/account`}>账户</a>
+      <a href={`/${state.locale}/orders`}>订单</a>
+      <a href={`/${state.locale}/tv`}>TV</a>
+      <button type="button" aria-label="切换到深色模式" />
+      <div data-theme-switcher="true" />
+    </aside>
+  ),
+}));
 vi.mock('@/lib/motion', () => ({ useReducedMotion: () => state.reduced }));
 vi.mock('../theme/ThemeProvider', () => ({ useOptionalSiteTheme: () => ({ theme: state.theme }) }));
 vi.mock('@/components/AuthProvider', () => ({ useAuth: () => ({ user: null, loading: false }) }));
@@ -38,15 +59,14 @@ const PROPS = {
 };
 
 describe('学习工作台主题', () => {
-  it('三栏工作台：左竖栏、日历与概览卡、核心入口、快捷入口和全站分区', () => {
+  it('三栏工作台：共享左侧竖栏、日历与概览卡、核心入口、快捷入口和全站分区', () => {
     state.locale = 'zh';
     const html = renderToStaticMarkup(<StudyWorkbenchHome {...PROPS} />);
     expect(html).toContain('data-study-home="true"');
     expect(html).toContain('data-study-hero="true"');
-    expect(html).toContain('aria-label="工作台导航"');
-    expect(html).toContain('aria-label="工作台功能分区"');
-    expect(html).toContain('aria-current="true"');
-    expect(html).toContain('aria-label="搜索全站功能、文档与产品"');
+    expect(html).toContain('data-study-home-shell="true"');
+    expect(html).toContain('aria-label="工作台侧边导航"');
+    expect(html).toContain('aria-label="打开工作台搜索"');
     expect(html).toContain('aria-label="入口模式"');
     expect(html).toContain('aria-label="切换到创作者入口"');
     expect(html).toContain('aria-label="工作台核心入口"');
@@ -89,7 +109,6 @@ describe('学习工作台主题', () => {
     state.locale = 'en';
     const hidden = renderToStaticMarkup(<StudyWorkbenchHome {...PROPS} showPricing={false} />);
     expect(hidden).not.toContain('href="/en/pricing"');
-    expect(hidden).toContain('Workbench sections');
     expect(hidden).toContain('Core entries');
     expect(hidden).toContain('Quick access');
     expect(hidden).toContain('December 2026');

@@ -1,4 +1,6 @@
 .popup { position: absolute; top: 100%; right: 0; display: flex; flex-direction: column; width: 27rem; max-width: calc(100vw - 28px); height: min(42rem, calc(100dvh - 88px)); margin-top: 8px; overflow: hidden; border: 1px solid var(--site-border, rgb(255 255 255 / 12%)); border-radius: 16px; background: var(--site-modal-bg, #0e0d12); box-shadow: 0 20px 60px rgb(0 0 0 / 45%); }
+.popupRight { top: auto; bottom: 0; left: calc(100% + 14px); right: auto; margin-top: 0; width: min(26rem, calc(100vw - 300px)); height: min(40rem, calc(100dvh - 32px)); z-index: 70; }
+:global(html[data-study-sidebar="collapsed"]) .popupRight { width: min(26rem, calc(100vw - 120px)); }
 .popup[hidden], .tabPanel[hidden] { display: none; }
 .heading { display: flex; flex-shrink: 0; align-items: center; justify-content: space-between; padding: 3px 8px 3px 16px; border-bottom: 1px solid rgb(255 255 255 / 10%); }
 .close { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 8px; color: rgb(255 255 255 / 75%); }
@@ -12,3 +14,51 @@
 .close:focus-visible, .tab:focus-visible { outline: 2px solid var(--site-accent, #c4b5fd); outline-offset: -4px; }
 @media (hover: hover) and (pointer: fine) { .close:hover, .tab:hover { background: rgb(255 255 255 / 5%); color: #fff; } }
 @media (prefers-reduced-motion: reduce) { .popup *, .popup *::before, .popup *::after { transition: none !important; animation: none !important; transform: none !important; } }
+
+/* study 主题：统一 Apple 磨砂浅色 / Grok 石墨深色通知浮层 */
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .popup {
+  background: rgb(255 255 255 / 0.94);
+  border-color: rgb(0 0 0 / 0.10);
+  box-shadow: inset 0 1px 0 #ffffff, 0 24px 52px -16px rgb(0 0 0 / 0.20);
+  color: #1d1d1f;
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+}
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .heading,
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .tabs,
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .status {
+  border-color: rgb(0 0 0 / 0.08);
+}
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .close,
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .tab {
+  color: #6e6e73;
+}
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .tab[aria-selected="true"] {
+  border-bottom-color: #0071e3;
+  color: #0071e3;
+}
+:global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .badge {
+  background: rgb(0 113 227 / 0.12);
+  color: #0066cc;
+}
+:global(html[data-theme="study"][data-study-scheme="dark"]) .popup,
+:global(html[data-theme="study"][data-study-prepaint="dark"]) .popup {
+  background: rgb(18 18 20 / 0.94);
+  border-color: rgb(255 255 255 / 0.12);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.10), 0 24px 56px -16px rgb(0 0 0 / 0.85);
+  color: #fcfcfc;
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  backdrop-filter: blur(28px) saturate(160%);
+}
+:global(html[data-theme="study"][data-study-scheme="dark"]) .tab[aria-selected="true"],
+:global(html[data-theme="study"][data-study-prepaint="dark"]) .tab[aria-selected="true"] {
+  border-bottom-color: #2997ff;
+  color: #2997ff;
+}
+@media (hover: hover) and (pointer: fine) {
+  :global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .close:hover,
+  :global(html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"])) .tab:hover {
+    background: rgb(0 0 0 / 0.05);
+    color: #1d1d1f;
+  }
+}

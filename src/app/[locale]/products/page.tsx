@@ -72,11 +72,11 @@ export default async function ProductsPage({ params }: Props) {
   const labAccent = FOUR_SYMBOLS.blackTortoise;
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="study-products-page min-h-screen bg-background text-foreground">
       <Header />
 
       <main>
-        <div className="relative overflow-hidden">
+        <div className="study-products-header-wrap relative overflow-hidden">
           <CelestialField seed="products-atlas" rgb={lineAccent.rgb} count={128} className="products-atlas-field" />
           {/* 顶部光晕贯穿信息条与栏目条，避免两段独立背景在滚动时重新起图。 */}
           <div

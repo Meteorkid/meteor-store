@@ -140,7 +140,7 @@ export default function Footer(_props: FooterProps) {
         </div>
 
         {/* 星象装饰线：暗夜之上的一线星轨，衬在版权行上方 */}
-        <div aria-hidden className="mx-auto mb-6 flex w-full max-w-xs items-center justify-center">
+        <div aria-hidden data-study-hide className="mx-auto mb-6 flex w-full max-w-xs items-center justify-center">
           <svg viewBox="0 0 200 24" className="h-6 w-full opacity-40">
             <path
               d="M16 12 L58 6 L100 18 L158 8 L190 14"
@@ -158,7 +158,7 @@ export default function Footer(_props: FooterProps) {
         </div>
 
         {/* 店灯：一盏极简的灯，衬在版权行上方 */}
-        <div aria-label={locale === 'en' ? 'Shop lamp — someone is still here' : '店灯——仍有人在'} role="img" className="mx-auto mb-6 flex w-full justify-center">
+        <div aria-label={locale === 'en' ? 'Shop lamp — someone is still here' : '店灯——仍有人在'} role="img" data-study-hide className="mx-auto mb-6 flex w-full justify-center">
           <svg viewBox="0 0 24 36" className="h-8 w-auto opacity-25" fill="none">
             {/* 灯座 */}
             <rect x="8" y="30" width="8" height="3" rx="1" fill="rgba(255,255,255,0.5)" />

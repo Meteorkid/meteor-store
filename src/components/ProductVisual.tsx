@@ -80,7 +80,18 @@ export default function ProductVisual({
         onEnded={controls ? () => setPlayback('ended') : undefined}
         onError={controls ? () => setPlayback('failed') : undefined}
       >
-        <MotionCover productId={product.id} fallbackPoster={product.media?.cover} priority={priority} animate={active} pausedAt={pausedAt} />
+        <div className={styles.studyChrome} data-study-cover-chrome="true" aria-hidden="true">
+          <span className={styles.studyChromeDots}>
+            <i />
+            <i />
+            <i />
+          </span>
+          <span className={styles.studyChromeTitle}>{product.name}</span>
+          <span className={styles.studyChromeBadge}>APP</span>
+        </div>
+        <div className={styles.studyMediaBody}>
+          <MotionCover productId={product.id} fallbackPoster={product.media?.cover} priority={priority} animate={active} pausedAt={pausedAt} />
+        </div>
       </div>
       {controls && (
         <div className={styles.toolbar}>

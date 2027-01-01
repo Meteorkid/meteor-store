@@ -56,7 +56,7 @@ export default async function ProductCommunityPreview({
     <section
       id="community"
       aria-labelledby="product-community-heading"
-      className="mb-20 scroll-mt-24"
+      className="study-window-panel mb-20 scroll-mt-24"
     >
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>

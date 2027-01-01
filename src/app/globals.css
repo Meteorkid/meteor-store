@@ -3671,7 +3671,7 @@ html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepain
 html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .music-page-scope :is(a, button)[class*="bg-amber-200"] span {
   color: #ffffff !important;
 }
-html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .music-page-scope button[class*="bg-amber-200"] > span:last-child {
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .music-page-scope button[class*="bg-amber-200"] > span:nth-of-type(2) {
   background-color: rgb(255 255 255 / 0.22) !important;
   color: #ffffff !important;
 }
@@ -3694,8 +3694,8 @@ html[data-theme="study"][data-study-scheme="dark"] .music-page-scope :is(a, butt
 html[data-theme="study"][data-study-prepaint="dark"] .music-page-scope :is(a, button)[class*="bg-amber-200"] span {
   color: #050505 !important;
 }
-html[data-theme="study"][data-study-scheme="dark"] .music-page-scope button[class*="bg-amber-200"] > span:last-child,
-html[data-theme="study"][data-study-prepaint="dark"] .music-page-scope button[class*="bg-amber-200"] > span:last-child {
+html[data-theme="study"][data-study-scheme="dark"] .music-page-scope button[class*="bg-amber-200"] > span:nth-of-type(2),
+html[data-theme="study"][data-study-prepaint="dark"] .music-page-scope button[class*="bg-amber-200"] > span:nth-of-type(2) {
   background-color: rgb(0 0 0 / 0.12) !important;
   color: #050505 !important;
 }
@@ -3834,4 +3834,414 @@ html[data-theme="study"][data-study-prepaint="dark"] .student-cap-badge {
   border-color: rgb(41 151 255 / 0.28) !important;
   background: rgb(255 255 255 / 0.06) !important;
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.10);
+}
+
+/* ── v15 · Round 26：全站唯一统一 Study OS 左侧竖向导航栏 + 逐页桌面窗口重设计 ── */
+
+/* 统一全站桌面画布氛围（与首页珍珠虹彩/深色石墨同源，为毛玻璃提供克制折射底色） */
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .min-h-screen.bg-black,
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .min-h-screen.bg-background {
+  background-color: #f2f5fa;
+  background-image:
+    radial-gradient(960px 560px at 86% -8%, rgb(166 212 255 / 0.30) 0%, transparent 62%),
+    radial-gradient(820px 520px at 8% 12%, rgb(206 198 255 / 0.22) 0%, transparent 60%),
+    radial-gradient(880px 540px at 82% 84%, rgb(186 226 232 / 0.20) 0%, transparent 62%),
+    linear-gradient(165deg, #f5f7fb 0%, #eef2f8 46%, #f4f4f8 100%);
+  background-attachment: fixed;
+  color: #1d1d1f;
+}
+html[data-theme="study"][data-study-scheme="dark"] body,
+html[data-theme="study"][data-study-prepaint="dark"] body,
+html[data-theme="study"][data-study-scheme="dark"] .min-h-screen.bg-black,
+html[data-theme="study"][data-study-prepaint="dark"] .min-h-screen.bg-black,
+html[data-theme="study"][data-study-scheme="dark"] .min-h-screen.bg-background,
+html[data-theme="study"][data-study-prepaint="dark"] .min-h-screen.bg-background {
+  background-color: #050507;
+  background-image:
+    radial-gradient(880px 520px at 84% -6%, rgb(41 151 255 / 0.11) 0%, transparent 62%),
+    radial-gradient(760px 480px at 14% 24%, rgb(120 130 160 / 0.08) 0%, transparent 62%),
+    linear-gradient(165deg, #09090c 0%, #050507 58%, #020203 100%);
+  background-attachment: fixed;
+  color: #fcfcfc;
+}
+
+/* 主题专用显隐助手（不影响其他 6 套主题） */
+html[data-theme="study"] [data-study-hide] {
+  display: none !important;
+}
+html[data-theme="study"] [data-study-only] {
+  display: inline !important;
+}
+
+/* 全站统一为唯一左侧悬浮竖向导航栏避让（覆盖首页 + 全部内页；保护专注模式与原生 AppShell） */
+html[data-theme="study"]:not([data-focus-mode="on"]):not([data-app-shell="on"]) body:has([data-study-shell="true"]) {
+  overflow-x: clip;
+  transition: padding-left 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (min-width: 1024px) {
+  html[data-theme="study"]:not([data-focus-mode="on"]):not([data-app-shell="on"]) body:has([data-study-shell="true"]) {
+    padding-left: 248px;
+  }
+  html[data-theme="study"][data-study-sidebar="collapsed"]:not([data-focus-mode="on"]):not([data-app-shell="on"]) body:has([data-study-shell="true"]) {
+    padding-left: 92px;
+  }
+}
+@media (min-width: 1280px) {
+  html[data-theme="study"]:not([data-focus-mode="on"]):not([data-app-shell="on"]) body:has([data-study-shell="true"]) {
+    padding-left: 260px;
+  }
+  html[data-theme="study"][data-study-sidebar="collapsed"]:not([data-focus-mode="on"]):not([data-app-shell="on"]) body:has([data-study-shell="true"]) {
+    padding-left: 92px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="study"] body:has([data-study-shell="true"]) {
+    transition: none;
+  }
+}
+
+/* 专注模式或原生 AppShell 时隐藏桌面侧栏、面包屑与移动顶栏 */
+html[data-theme="study"][data-focus-mode="on"] [data-study-sidebar-el],
+html[data-theme="study"][data-app-shell="on"] [data-study-sidebar-el],
+html[data-theme="study"][data-focus-mode="on"] [data-study-crumb-bar],
+html[data-theme="study"][data-app-shell="on"] [data-study-crumb-bar],
+html[data-theme="study"][data-focus-mode="on"] [data-study-mobilebar],
+html[data-theme="study"][data-app-shell="on"] [data-study-mobilebar] {
+  display: none !important;
+}
+
+/* 消除双侧栏重叠：全局左栏已涵盖全站博客分区与学习路径导航 */
+html[data-theme="study"] .blog-scope > main > aside,
+html[data-theme="study"] .blog-glow {
+  display: none !important;
+}
+@media (min-width: 1024px) {
+  html[data-theme="study"] [data-learn-sidebar] {
+    display: none !important;
+  }
+  html[data-theme="study"] [data-learn-shell-grid] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+/* ── 通用 Study OS 桌面窗口面板（产品详情 / 更新日志 / 社区 / 帮助 / 博客 / 音乐 / 学习 / 定价等共用） ── */
+html[data-theme="study"] :is(.study-product-hero-shell, .study-window-panel, .study-products-header-wrap, .study-doc-article, .study-blog-header-window, .study-music-header, .study-oss-header) {
+  border-radius: 24px;
+  border: 1px solid rgb(0 0 0 / 0.08);
+  background: linear-gradient(165deg, rgb(255 255 255 / 0.90) 0%, rgb(247 248 252 / 0.80) 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.96), 0 14px 36px -22px rgb(20 30 56 / 0.16), 0 1px 2px rgb(0 0 0 / 0.03);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  backdrop-filter: blur(22px) saturate(165%);
+}
+html[data-theme="study"][data-study-scheme="dark"] :is(.study-product-hero-shell, .study-window-panel, .study-products-header-wrap, .study-doc-article, .study-blog-header-window, .study-music-header, .study-oss-header),
+html[data-theme="study"][data-study-prepaint="dark"] :is(.study-product-hero-shell, .study-window-panel, .study-products-header-wrap, .study-doc-article, .study-blog-header-window, .study-music-header, .study-oss-header) {
+  border-color: rgb(255 255 255 / 0.10);
+  background: linear-gradient(165deg, rgb(22 22 26 / 0.90) 0%, rgb(13 13 16 / 0.84) 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.09), 0 18px 42px -22px rgb(0 0 0 / 0.86);
+}
+
+/* 1) 产品详情页：macOS App Store / 桌面应用检视器窗口 */
+html[data-theme="study"] .study-product-hero-shell {
+  margin-top: 8px;
+  margin-bottom: 24px;
+  overflow: hidden;
+  padding: 0 clamp(18px, 2.4vw, 30px) clamp(18px, 2.4vw, 26px);
+}
+html[data-theme="study"] .study-product-hero-bar {
+  margin-inline: calc(clamp(18px, 2.4vw, 30px) * -1);
+  padding: 11px clamp(18px, 2.4vw, 30px);
+  border-bottom: 1px solid rgb(0 0 0 / 0.075);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.72) 0%, rgb(246 247 251 / 0.56) 100%);
+}
+html[data-theme="study"][data-study-scheme="dark"] .study-product-hero-bar,
+html[data-theme="study"][data-study-prepaint="dark"] .study-product-hero-bar {
+  border-bottom-color: rgb(255 255 255 / 0.09);
+  background: linear-gradient(180deg, rgb(28 28 32 / 0.84) 0%, rgb(20 20 24 / 0.72) 100%);
+}
+html[data-theme="study"] .study-window-panel {
+  margin-bottom: 24px;
+  padding: clamp(18px, 2.4vw, 28px);
+}
+html[data-theme="study"] .study-window-panel.study-cta-window {
+  text-align: center;
+  padding-block: clamp(28px, 4vw, 48px);
+}
+/* 产品页终端窗口：浅色下改为清爽 macOS 浅色终端，深色保持石墨黑 */
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .study-terminal-window {
+  background: linear-gradient(180deg, #f8f9fc 0%, #f1f3f7 100%) !important;
+  border-color: rgb(0 0 0 / 0.10) !important;
+  box-shadow: inset 0 1px 0 #ffffff, 0 8px 24px -14px rgb(0 0 0 / 0.14) !important;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .study-terminal-window > div:first-child {
+  background: rgb(255 255 255 / 0.78);
+  border-bottom-color: rgb(0 0 0 / 0.08) !important;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .study-terminal-window code {
+  color: #0055b3 !important;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .study-terminal-window code span {
+  color: #6e6e73 !important;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .study-terminal-window button {
+  border-color: rgb(0 0 0 / 0.14) !important;
+  background: #ffffff;
+  color: #1d1d1f !important;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .study-terminal-window p {
+  color: #515154 !important;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) #download pre {
+  background: #f1f3f7 !important;
+  border-color: rgb(0 0 0 / 0.10) !important;
+  color: #1d1d1f !important;
+}
+/* 产品子页（更新日志 / 同类对比 / 社区）统一窗口容器 */
+html[data-theme="study"] .study-product-subpage main > header,
+html[data-theme="study"] .study-product-subpage main > section,
+html[data-theme="study"] .study-product-subpage main > div[class*="overflow-x-auto"] {
+  border-radius: 22px;
+  border: 1px solid rgb(0 0 0 / 0.08);
+  background: linear-gradient(165deg, rgb(255 255 255 / 0.90) 0%, rgb(247 248 252 / 0.80) 100%);
+  box-shadow: inset 0 1px 0 #ffffff, 0 12px 30px -20px rgb(20 30 56 / 0.14);
+  padding: clamp(16px, 2.2vw, 26px);
+  margin-bottom: 20px;
+}
+html[data-theme="study"][data-study-scheme="dark"] .study-product-subpage main > header,
+html[data-theme="study"][data-study-scheme="dark"] .study-product-subpage main > section,
+html[data-theme="study"][data-study-prepaint="dark"] .study-product-subpage main > header,
+html[data-theme="study"][data-study-prepaint="dark"] .study-product-subpage main > section {
+  border-color: rgb(255 255 255 / 0.10);
+  background: linear-gradient(165deg, rgb(22 22 26 / 0.90) 0%, rgb(13 13 16 / 0.84) 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.09);
+}
+
+/* 2) /products：App Store 货架窗口页头（把 ProductsSubnav 收纳进同一张窗口，消除悬浮分离条） */
+html[data-theme="study"] .study-products-header-wrap {
+  margin: 14px 16px 6px;
+  padding-bottom: 12px;
+}
+@media (min-width: 1024px) {
+  html[data-theme="study"] .study-products-header-wrap {
+    margin: 14px 24px 6px;
+  }
+}
+html[data-theme="study"] .study-products-header-wrap > header > div {
+  padding-top: 20px;
+  padding-bottom: 6px;
+}
+html[data-theme="study"] .study-products-header-wrap [data-products-subnav] {
+  padding-top: 8px;
+  padding-bottom: 2px;
+}
+html[data-theme="study"] .study-products-header-wrap [data-products-subnav] > div.glass {
+  background: rgb(0 0 0 / 0.04) !important;
+  border-color: rgb(0 0 0 / 0.07) !important;
+  box-shadow: none !important;
+  border-radius: 14px;
+}
+html[data-theme="study"][data-study-scheme="dark"] .study-products-header-wrap [data-products-subnav] > div.glass,
+html[data-theme="study"][data-study-prepaint="dark"] .study-products-header-wrap [data-products-subnav] > div.glass {
+  background: rgb(255 255 255 / 0.05) !important;
+  border-color: rgb(255 255 255 / 0.09) !important;
+}
+html[data-theme="study"] .study-products-header-wrap [data-product-link][aria-current="true"] {
+  background: #ffffff !important;
+  color: #0066cc !important;
+  box-shadow: 0 2px 6px -2px rgb(0 0 0 / 0.14) !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] .study-products-header-wrap [data-product-link][aria-current="true"],
+html[data-theme="study"][data-study-prepaint="dark"] .study-products-header-wrap [data-product-link][aria-current="true"] {
+  background: rgb(41 151 255 / 0.22) !important;
+  color: #7cc4ff !important;
+}
+
+/* 3) SectionMasthead / SectionTabs（/docs /pricing /story/design 共享统一桌面窗口页头） */
+html[data-theme="study"] .study-masthead {
+  margin: 14px 16px 0;
+  border-radius: 24px 24px 0 0;
+  border: 1px solid rgb(0 0 0 / 0.08);
+  border-bottom-color: rgb(0 0 0 / 0.06);
+  background: linear-gradient(165deg, rgb(255 255 255 / 0.90) 0%, rgb(247 248 252 / 0.80) 100%);
+  box-shadow: inset 0 1px 0 #ffffff, 0 12px 30px -22px rgb(20 30 56 / 0.14);
+}
+html[data-theme="study"] .study-masthead:not(:has(+ .study-section-tabs)) {
+  border-radius: 24px;
+  margin-bottom: 10px;
+}
+html[data-theme="study"] .study-section-tabs {
+  margin: 0 16px 8px;
+  border-radius: 0 0 24px 24px;
+  border: 1px solid rgb(0 0 0 / 0.08);
+  border-top: 0;
+  background: rgb(248 249 252 / 0.78);
+  box-shadow: 0 12px 28px -22px rgb(20 30 56 / 0.14);
+}
+@media (min-width: 1024px) {
+  html[data-theme="study"] .study-masthead {
+    margin: 14px 24px 0;
+  }
+  html[data-theme="study"] .study-section-tabs {
+    margin: 0 24px 8px;
+  }
+}
+html[data-theme="study"][data-study-scheme="dark"] .study-masthead,
+html[data-theme="study"][data-study-prepaint="dark"] .study-masthead {
+  border-color: rgb(255 255 255 / 0.10);
+  background: linear-gradient(165deg, rgb(22 22 26 / 0.90) 0%, rgb(13 13 16 / 0.84) 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.09);
+}
+html[data-theme="study"][data-study-scheme="dark"] .study-section-tabs,
+html[data-theme="study"][data-study-prepaint="dark"] .study-section-tabs {
+  border-color: rgb(255 255 255 / 0.10);
+  background: rgb(16 16 20 / 0.84);
+}
+
+/* 4) /docs/[slug] 阅读器窗口 + /blog 页头窗口 + /music 页头窗口 + /open-source 页头窗口 */
+html[data-theme="study"] .study-doc-article {
+  padding: clamp(20px, 3vw, 38px);
+}
+html[data-theme="study"] .study-blog-header-window {
+  padding: clamp(16px, 2.2vw, 24px) clamp(16px, 2.4vw, 28px);
+  margin-bottom: 18px;
+}
+html[data-theme="study"] .study-music-header {
+  padding: clamp(20px, 2.6vw, 30px);
+}
+html[data-theme="study"] .study-oss-header {
+  padding: clamp(18px, 2.4vw, 26px);
+}
+
+/* 5) /story 阅读信纸窗口 + /student & /feedback & /newsletter 表单窗口 + /daily & /competitions 学术窗口 */
+html[data-theme="study"] .story-page-scope main > div:last-child,
+html[data-theme="study"] .study-feedback-page main > div,
+html[data-theme="study"] .study-student-page main > div {
+  border-radius: 26px;
+  border: 1px solid rgb(0 0 0 / 0.08);
+  background: linear-gradient(165deg, rgb(255 255 255 / 0.90) 0%, rgb(247 248 252 / 0.82) 100%);
+  box-shadow: inset 0 1px 0 #ffffff, 0 16px 40px -24px rgb(20 30 56 / 0.16);
+  padding: clamp(20px, 3vw, 36px);
+}
+html[data-theme="study"][data-study-scheme="dark"] .story-page-scope main > div:last-child,
+html[data-theme="study"][data-study-prepaint="dark"] .story-page-scope main > div:last-child,
+html[data-theme="study"][data-study-scheme="dark"] .study-feedback-page main > div,
+html[data-theme="study"][data-study-prepaint="dark"] .study-feedback-page main > div,
+html[data-theme="study"][data-study-scheme="dark"] .study-student-page main > div,
+html[data-theme="study"][data-study-prepaint="dark"] .study-student-page main > div {
+  border-color: rgb(255 255 255 / 0.10);
+  background: linear-gradient(165deg, rgb(22 22 26 / 0.90) 0%, rgb(13 13 16 / 0.84) 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.09);
+}
+html[data-theme="study"] .study-daily-page main > div,
+html[data-theme="study"] .study-competitions-page main > div {
+  border-radius: 24px;
+}
+
+/* 6) 内页底部圆角液态玻璃页脚 + 通用玻璃容器镜面高光 */
+html[data-theme="study"] footer[data-site-footer] {
+  margin: 28px 16px 16px;
+  border-radius: 22px;
+  border: 1px solid rgb(0 0 0 / 0.08);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 12px 32px -22px rgb(0 0 0 / 0.14);
+}
+@media (min-width: 1024px) {
+  html[data-theme="study"] footer[data-site-footer] {
+    margin: 32px 24px 20px;
+  }
+}
+html[data-theme="study"] footer[data-site-footer] > div {
+  padding-top: 2.25rem;
+  padding-bottom: 2rem;
+}
+html[data-theme="study"][data-study-scheme="dark"] footer[data-site-footer],
+html[data-theme="study"][data-study-prepaint="dark"] footer[data-site-footer] {
+  border-color: rgb(255 255 255 / 0.10);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 18px 40px -24px rgb(0 0 0 / 0.85);
+}
+
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:has([data-study-shell="true"]):not(:has([data-study-home])) .glass-card {
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.92) 0%, rgb(248 249 252 / 0.84) 100%);
+  border-color: rgb(0 0 0 / 0.08);
+  box-shadow: inset 0 1px 0 #ffffff, 0 12px 30px -20px rgb(0 0 0 / 0.12), 0 1px 2px rgb(0 0 0 / 0.03);
+}
+html[data-theme="study"][data-study-scheme="dark"] body:has([data-study-shell="true"]):not(:has([data-study-home])) .glass-card,
+html[data-theme="study"][data-study-prepaint="dark"] body:has([data-study-shell="true"]):not(:has([data-study-home])) .glass-card {
+  background: linear-gradient(160deg, rgb(22 22 25 / 0.90) 0%, rgb(13 13 16 / 0.84) 100%);
+  border-color: rgb(255 255 255 / 0.10);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.09), 0 16px 38px -22px rgb(0 0 0 / 0.86);
+}
+
+/* LearnSubnav 统一分段窗口栏质感 */
+html[data-theme="study"] nav[aria-label*="学习"] .glass-card,
+html[data-theme="study"] [data-learn-subnav],
+html[data-theme="study"] [data-study-subnav] > div {
+  border-radius: 16px;
+}
+
+/* study 内页：禁止所有内页主体意外撑出横向滚动条 */
+html[data-theme="study"] body:has([data-study-shell="true"]):not(:has([data-study-home])) main {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* study 浅色内页：根容器 .min-h-screen.bg-black.text-white 不能继续向下继承纯白字色 */
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) body:has([data-study-shell="true"]):not(:has([data-study-home])) div.bg-black.text-white:not([data-study-keep-white]) {
+  color: #1d1d1f;
+}
+html[data-theme="study"] #pricing[role="status"] {
+  margin-bottom: 24px;
+  padding: 20px 24px;
+  border-radius: 20px;
+  border: 1px solid rgb(0 0 0 / 0.08);
+  background: linear-gradient(165deg, rgb(255 255 255 / 0.88) 0%, rgb(247 248 252 / 0.80) 100%);
+  box-shadow: inset 0 1px 0 #ffffff, 0 10px 26px -18px rgb(20 30 56 / 0.12);
+  text-align: center;
+  font-size: 14px;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) #pricing[role="status"] {
+  color: #515154;
+}
+html[data-theme="study"][data-study-scheme="dark"] #pricing[role="status"],
+html[data-theme="study"][data-study-prepaint="dark"] #pricing[role="status"] {
+  border-color: rgb(255 255 255 / 0.10);
+  background: linear-gradient(165deg, rgb(22 22 26 / 0.88) 0%, rgb(13 13 16 / 0.82) 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+  color: #a1a1a6;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .study-newsletter-page p.text-xs a {
+  color: #515154;
+  text-decoration-color: rgb(0 0 0 / 0.28);
+}
+html[data-theme="study"][data-study-scheme="dark"] .study-newsletter-page p.text-xs a,
+html[data-theme="study"][data-study-prepaint="dark"] .study-newsletter-page p.text-xs a {
+  color: #d2d2d7;
+  text-decoration-color: rgb(255 255 255 / 0.30);
+}
+
+/* study 主题：内页右下角若出现 BackToTop，保留极简中性玻璃样式（不破坏其它主题） */
+html[data-theme="study"] [data-back-to-top] {
+  border: 1px solid rgb(0 0 0 / 0.10);
+  color: #1d1d1f;
+  background: rgb(255 255 255 / 0.84) !important;
+  box-shadow: inset 0 1px 0 #ffffff, 0 10px 24px -10px rgb(0 0 0 / 0.20);
+}
+html[data-theme="study"][data-study-scheme="dark"] [data-back-to-top],
+html[data-theme="study"][data-study-prepaint="dark"] [data-back-to-top] {
+  border-color: rgb(255 255 255 / 0.14);
+  color: #fcfcfc;
+  background: rgb(22 22 24 / 0.86) !important;
+}
+
+/* Round 26（真库与鉴权页实测补修）：.t-on-glass 与后台移动端菜单在 study 浅色下恢复高对比磨砂白 */
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .t-on-glass {
+  color: #1d1d1f;
+}
+html[data-theme="study"][data-study-scheme="dark"] .t-on-glass,
+html[data-theme="study"][data-study-prepaint="dark"] .t-on-glass {
+  color: #fcfcfc;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) #admin-mobile-navigation {
+  background: rgb(255 255 255 / 0.94);
+  border-color: rgb(0 0 0 / 0.10);
+  box-shadow: inset 0 1px 0 #ffffff, 0 18px 40px -20px rgb(0 0 0 / 0.22);
 }

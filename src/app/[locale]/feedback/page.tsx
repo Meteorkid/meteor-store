@@ -47,7 +47,7 @@ export default async function FeedbackPage({
   }
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="study-feedback-page min-h-screen bg-black text-white">
       <Header />
       <main className="container mx-auto px-4 py-20">
         <div className="max-w-xl mx-auto">

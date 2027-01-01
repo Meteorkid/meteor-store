@@ -67,7 +67,7 @@ export default async function OpenSourcePage({
       <main className="container mx-auto px-4 pb-16 pt-6 sm:pt-8">
         <div className="mx-auto max-w-5xl">
           {/* Hero */}
-          <header className="border-b border-white/10 pb-4">
+          <header className="study-oss-header border-b border-white/10 pb-4">
             <p className="t-eyebrow mb-1.5 flex items-center gap-2 text-emerald-300">
               <span aria-hidden className="h-px w-5 bg-current opacity-60" />
               Open Source

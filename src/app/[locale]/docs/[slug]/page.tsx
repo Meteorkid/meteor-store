@@ -111,7 +111,7 @@ export default async function HelpArticlePage({ params }: HelpArticlePageProps) 
           <div className="mx-auto max-w-6xl">
             <div className="lg:grid lg:grid-cols-[1fr_220px] lg:gap-12">
               {/* 正文区域 */}
-              <article className="min-w-0">
+              <article className="study-doc-article min-w-0">
                 {/* 面包屑 — 星标分隔 */}
                 <nav aria-label={t('breadcrumbsLabel')} className="mb-10">
                   <ol className="t-footnote flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-white/60">

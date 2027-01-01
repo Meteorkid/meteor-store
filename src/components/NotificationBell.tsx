@@ -25,7 +25,11 @@ const DailyNotificationPanel = dynamic(() => import('@/components/daily/DailyNot
 
 const formatDate = (value: string): string => formatDotDate(value);
 
-export default function NotificationBell() {
+export default function NotificationBell({
+  popoverPlacement = 'bottom',
+}: {
+  popoverPlacement?: 'bottom' | 'right';
+} = {}) {
   const t = useTranslations('NotificationBell');
   const locale = useLocale();
   const { user } = useAuth();
@@ -167,7 +171,7 @@ export default function NotificationBell() {
       </button>
 
       {hasOpened && (
-        <div id={panelId} role="region" aria-label={t('title')} hidden={!open} className={styles.popup} data-transparency-surface="panel">
+        <div id={panelId} role="region" aria-label={t('title')} hidden={!open} className={`${styles.popup} ${popoverPlacement === 'right' ? styles.popupRight : ''}`} data-transparency-surface="panel">
           <div className={styles.heading}>
             <p className="text-sm font-medium text-white">{t('title')}</p>
             <button type="button" className={styles.close} aria-label={locale === 'en' ? 'Close notifications' : '关闭公告面板'} onClick={() => { setOpen(false); ref.current?.querySelector('button')?.focus(); }}>

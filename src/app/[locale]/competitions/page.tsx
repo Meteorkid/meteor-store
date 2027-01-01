@@ -54,7 +54,7 @@ export default async function CompetitionsPage({ params, searchParams }: {
   };
   const typedLocale = (locale === 'en' ? 'en' : 'zh') as Locale;
 
-  return <div className="min-h-screen bg-black text-white">
+  return <div className="study-competitions-page min-h-screen bg-black text-white">
     <Header />
     <NationalCompetitionPlanner
       locale={typedLocale}

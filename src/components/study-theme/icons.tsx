@@ -6,7 +6,8 @@ export type WorkbenchIconName =
   | 'mic' | 'calendar' | 'message' | 'folder' | 'layers' | 'flag'
   | 'search' | 'palette' | 'grid'
   | 'sliders' | 'moon' | 'monitor' | 'chevronUp' | 'chevronDown'
-  | 'eye' | 'eyeOff' | 'pin' | 'rotateCcw' | 'close' | 'grip' | 'check' | 'more';
+  | 'eye' | 'eyeOff' | 'pin' | 'rotateCcw' | 'close' | 'grip' | 'check' | 'more'
+  | 'music' | 'sidebar' | 'chevronRight' | 'shield' | 'tv';
 
 const PATHS: Record<WorkbenchIconName, ReactNode> = {
   book: <><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21V5.5Z" /><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20" /><path d="M8 7.5h8M8 11h5" /></>,
@@ -46,6 +47,11 @@ const PATHS: Record<WorkbenchIconName, ReactNode> = {
   grip: <><circle cx="9" cy="6.5" r="1.1" fill="currentColor" stroke="none" /><circle cx="15" cy="6.5" r="1.1" fill="currentColor" stroke="none" /><circle cx="9" cy="12" r="1.1" fill="currentColor" stroke="none" /><circle cx="15" cy="12" r="1.1" fill="currentColor" stroke="none" /><circle cx="9" cy="17.5" r="1.1" fill="currentColor" stroke="none" /><circle cx="15" cy="17.5" r="1.1" fill="currentColor" stroke="none" /></>,
   check: <><path d="m5 12.5 4.5 4.5L19 7.5" /></>,
   more: <><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none" /><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none" /><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none" /></>,
+  music: <><path d="M9 18V5.5l10-2V16" /><circle cx="6.5" cy="18" r="2.5" /><circle cx="16.5" cy="16" r="2.5" /></>,
+  sidebar: <><rect x="3" y="4" width="18" height="16" rx="2.5" /><path d="M9 4v16" /></>,
+  chevronRight: <><path d="m9 6 6 6-6 6" /></>,
+  shield: <><path d="M12 3 5 6v5.5c0 4.5 3 8.2 7 9.5 4-1.3 7-5 7-9.5V6l-7-3Z" /><path d="m9 12 2 2 4-4" /></>,
+  tv: <><rect x="3" y="5" width="18" height="12.5" rx="2.5" /><path d="M10.5 9.2 14.8 11.3l-4.3 2.1V9.2ZM8.5 20h7" /></>,
 };
 
 export function WorkbenchIcon({ name, size = 20 }: { name: WorkbenchIconName; size?: number }) {

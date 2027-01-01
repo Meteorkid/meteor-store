@@ -55,14 +55,19 @@ export default async function DocsPage({ params, searchParams }: DocsPageProps) 
   const featuredArticles = articles.filter((a) => a.featured).slice(0, 4);
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="study-docs-page min-h-screen bg-black text-white">
       <HelpCosmicBg />
       <Header />
       <main className="relative overflow-hidden" style={{ zIndex: 1 }}>
         <div aria-hidden className="site-glow-top pointer-events-none absolute inset-x-0 top-0 h-[42rem]" />
 
         <SectionMasthead
-          eyebrow={t('eyebrow')}
+          eyebrow={
+            <>
+              <span data-study-hide>{t('eyebrow')}</span>
+              <span data-study-only className="hidden">{isZh ? 'HELP CENTER · 帮助手册' : 'HELP CENTER'}</span>
+            </>
+          }
           title={t('title')}
           description={t('description')}
           accent="226 232 240"

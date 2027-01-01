@@ -44,12 +44,14 @@ export default function BlogPageShell({
           </div>
         </aside>
         <div className={`mx-auto w-full max-w-4xl px-4 pb-10 pt-6 md:pb-14 md:pt-7 ${className}`}>
-          {header}
-          <BlogSectionToolbar
-            locale={locale}
-            activeSectionId={activeSectionId}
-            activeStarMap={activeStarMap}
-          />
+          <div className="study-blog-header-window">
+            {header}
+            <BlogSectionToolbar
+              locale={locale}
+              activeSectionId={activeSectionId}
+              activeStarMap={activeStarMap}
+            />
+          </div>
           {children}
         </div>
       </main>

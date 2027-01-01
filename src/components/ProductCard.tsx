@@ -55,7 +55,7 @@ export default async function ProductCard({
       className="glass-card group relative block h-full rounded-[1.75rem] p-3 motion-safe:transition-all duration-300 motion-safe:hover:-translate-y-1 hover:shadow-[0_24px_70px_rgb(var(--site-glass-shadow)/0.22)]"
     >
       {/* Background gradient */}
-      <div className={`absolute inset-0 bg-gradient-to-br ${product.gradient} opacity-0 group-hover:opacity-10 transition-opacity duration-300`} />
+      <div data-study-hide className={`absolute inset-0 bg-gradient-to-br ${product.gradient} opacity-0 group-hover:opacity-10 transition-opacity duration-300`} />
 
       <ProductVisual product={summary} showDemo priority={priority} transitionName={`product-visual-${product.id}`} />
 

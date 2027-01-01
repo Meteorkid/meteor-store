@@ -16,7 +16,7 @@ export default function ProductDemoEmbed({ product }: { product: LocalizedProduc
   if (!product.demo) return null;
 
   return (
-    <section className="mb-20">
+    <section className="study-window-panel mb-20">
       <div className="mb-7 flex items-end justify-between gap-4">
         <div>
           <p className="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-violet-300">Live demo</p>

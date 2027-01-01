@@ -524,6 +524,30 @@ export function SculptIcon({ name, size = 18 }: { name: WorkbenchIconName; size?
           <path d="M8.2 8.8h7.6M8.2 12.2h4.8" stroke={fill} strokeWidth="1.6" strokeLinecap="round" />
         </svg>
       );
+    case 'music':
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M10 17.5V6.2l9-2v11.3" fill={fill} fillOpacity="0.16" stroke={fill} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M10 9.6l9-2" stroke={fill} strokeWidth="1.4" strokeLinecap="round" />
+          <circle cx="7.4" cy="17.8" r="2.7" fill={fill} fillOpacity="0.88" />
+          <circle cx="16.4" cy="15.8" r="2.7" fill={fill} fillOpacity="0.62" />
+        </svg>
+      );
+    case 'shield':
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3 4.8 6v5.6c0 4.6 3.1 8.4 7.2 9.4 4.1-1 7.2-4.8 7.2-9.4V6L12 3Z" fill={fill} fillOpacity="0.22" stroke={fill} strokeWidth="1.4" strokeLinejoin="round" />
+          <path d="m9.2 12 1.9 1.9 3.8-4" stroke={fill} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case 'tv':
+      return (
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="12.5" rx="2.6" fill={fill} fillOpacity="0.2" stroke={fill} strokeWidth="1.4" />
+          <path d="M10.4 9.2 14.8 11.3l-4.4 2.1V9.2Z" fill={fill} fillOpacity="0.88" />
+          <path d="M8.5 20h7" stroke={fill} strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
+      );
     default:
       return (
         <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">

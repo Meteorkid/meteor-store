@@ -31,7 +31,7 @@ export function SectionMasthead({
     : undefined;
 
   return (
-    <header className={`border-b border-white/10 ${className}`}>
+    <header className={`study-masthead border-b border-white/10 ${className}`}>
       <div className="mx-auto w-full max-w-7xl px-4 pb-4 pt-6 sm:pb-5 sm:pt-8">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
           <div className="min-w-0">
@@ -86,7 +86,7 @@ export function SectionTabs({
   const activeColor = accent ? `rgb(${accent})` : 'rgb(196 181 253)';
 
   return (
-    <nav aria-label={ariaLabel} className={`border-b border-white/10 ${className}`}>
+    <nav aria-label={ariaLabel} className={`study-section-tabs border-b border-white/10 ${className}`}>
       <div className="mx-auto w-full max-w-7xl px-4">
         <div className="relative">
           <div className="flex items-center gap-1 overflow-x-auto pr-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden max-lg:[mask-image:linear-gradient(90deg,#000_calc(100%_-_20px),transparent)]">

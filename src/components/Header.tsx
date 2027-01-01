@@ -18,6 +18,7 @@ import CelestialText from './home/CelestialText';
 import ThemeToggle from './theme/ThemeToggle';
 import ThemeSwitcher from './theme/ThemeSwitcher';
 import { useOptionalSiteTheme } from './theme/ThemeProvider';
+import StudyAppShell from './study-theme/StudyAppShell';
 import styles from './Header.module.css';
 
 const navigation = getHeaderNavigation(SHOW_PRICING);
@@ -182,6 +183,7 @@ export default function Header({ variant = 'default' }: HeaderProps = {}) {
   }, [closeDesktop, closeMobile]);
 
   useEffect(() => {
+    if (siteTheme === 'study') return;
     let previousY = window.scrollY;
     let rafId = 0;
     let idleTimer: ReturnType<typeof setTimeout> | undefined;
@@ -206,9 +208,10 @@ export default function Header({ variant = 'default' }: HeaderProps = {}) {
       cancelAnimationFrame(rafId);
       clearTimeout(idleTimer);
     };
-  }, []);
+  }, [siteTheme]);
 
   useEffect(() => {
+    if (siteTheme === 'study') return;
     const onOutsidePointer = (event: PointerEvent) => {
       if (!headerRef.current?.contains(event.target as Node)) closeDesktop();
     };
@@ -233,7 +236,7 @@ export default function Header({ variant = 'default' }: HeaderProps = {}) {
       window.removeEventListener('popstate', onResize);
       window.removeEventListener('hashchange', onResize);
     };
-  }, [closeDesktop, closeMobile]);
+  }, [siteTheme, closeDesktop, closeMobile]);
 
   useEffect(() => {
     if (!desktopOpen) return;
@@ -294,6 +297,10 @@ export default function Header({ variant = 'default' }: HeaderProps = {}) {
   }, [mobileOpen, closeMobile]);
 
   const navLabel = locale === 'en' ? 'Main navigation' : '主导航';
+
+  if (siteTheme === 'study') {
+    return <StudyAppShell />;
+  }
 
   return (
     <>

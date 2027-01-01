@@ -6,7 +6,13 @@ import { useOptionalSiteTheme } from './ThemeProvider';
 import ThemeSwitcher from './ThemeSwitcher';
 import styles from './ThemeSwitcher.module.css';
 
-export default function ThemeToggle({ className = '' }: { className?: string }) {
+export default function ThemeToggle({
+  className = '',
+  popoverPlacement = 'bottom',
+}: {
+  className?: string;
+  popoverPlacement?: 'bottom' | 'right';
+}) {
   const english = useLocale() === 'en';
   const context = useOptionalSiteTheme();
   const [open, setOpen] = useState(false);
@@ -59,7 +65,7 @@ export default function ThemeToggle({ className = '' }: { className?: string }) 
           <ellipse cx="12" cy="12" rx="10.5" ry="3.3" transform="rotate(-30 12 12)" />
         </svg>
       </button>
-      <div className={styles.popover} id="header-theme-panel" hidden={!open} data-transparency-surface="panel">
+      <div className={`${styles.popover} ${popoverPlacement === 'right' ? styles.popoverRight : ''}`} id="header-theme-panel" hidden={!open} data-transparency-surface="panel">
         {open && <ThemeSwitcher compact headingId="header-theme-heading" />}
       </div>
     </div>

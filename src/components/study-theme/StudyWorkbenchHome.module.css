@@ -413,13 +413,13 @@
 
 .frame {
   display: grid;
-  grid-template-columns: 68px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: 14px;
   width: 100%;
-  max-width: 1480px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 14px 18px 0;
+  padding: 12px 18px 0;
 }
 
 .rail {
@@ -570,9 +570,9 @@
 
 .dashboard {
   display: grid;
-  grid-template-columns: 248px minmax(0, 1.16fr) minmax(0, 0.94fr);
+  grid-template-columns: 224px minmax(0, 1.24fr) minmax(0, 0.86fr);
   align-items: stretch;
-  gap: 14px;
+  gap: 12px;
   min-height: 726px;
 }
 
@@ -919,7 +919,7 @@
 
 .statStrip {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.36fr) minmax(0, 0.82fr);
   padding-top: 8px;
   border-top: 1px solid var(--hairline);
 }
@@ -1018,20 +1018,24 @@
 
 .widgetChips {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 5px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
 }
 
 .widgetChip {
-  display: grid;
-  place-items: center;
-  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 8px;
   border: 1px solid var(--glass-rim);
   border-radius: 999px;
   background: rgb(255 255 255 / 0.58);
   color: var(--ink-2);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
+  white-space: nowrap;
   text-decoration: none;
   transition: background-color 150ms var(--ease-fluid), color 150ms var(--ease-fluid);
 }
@@ -1880,25 +1884,9 @@
 
 /* ── 响应式断点 ───────────────────────────────────────────────────────── */
 
-@media (max-width: 1280px) {
+@media (max-width: 1360px) {
   .dashboard {
-    grid-template-columns: 232px minmax(0, 1.1fr) minmax(0, 0.95fr);
-    gap: 12px;
-    min-height: 690px;
-  }
-
-  .statusDate {
-    display: none;
-  }
-}
-
-@media (max-width: 1120px) {
-  .menuNav {
-    display: none;
-  }
-
-  .dashboard {
-    grid-template-columns: 236px minmax(0, 1fr);
+    grid-template-columns: 224px minmax(0, 1fr);
     min-height: 0;
   }
 
@@ -1909,6 +1897,16 @@
   .quickList {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .statusDate {
+    display: none;
+  }
+}
+
+@media (max-width: 1120px) {
+  .menuNav {
+    display: none;
   }
 
   .groupStack {
