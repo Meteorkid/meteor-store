@@ -229,7 +229,7 @@ describe('产品下载与登录路径', () => {
   });
 
   it.each([
-    ['xisland', '下载 DMG'],
+    ['xisland', zh.ProductDetailPage.chooseDownload],
     ['xnook', zh.ProductDetailPage.chooseDownload],
     ['statux', zh.ProductDetailPage.chooseDownload],
     ['duocast', zh.ProductDetailPage.chooseDownload],

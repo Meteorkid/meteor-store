@@ -83,7 +83,7 @@ export default function DownloadCard({
     setAttempt(value => value + 1);
   };
 
-  const cardClass = `glass-card glass-card-badge-safe group relative flex items-start gap-4 rounded-2xl p-5 transition-all duration-200 ${
+  const cardClass = `glass-card glass-card-badge-safe group relative flex h-full items-start gap-3.5 rounded-2xl p-4 sm:p-5 transition-all duration-200 ${
     recommended
       ? '!border-violet-500/30 !bg-violet-500/[0.06] hover:!border-violet-500/50 hover:!bg-violet-500/[0.1]'
       : ''

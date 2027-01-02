@@ -1053,6 +1053,7 @@
     "claimLicenseCta": "免费领取激活码",
     "licenseClaimOwnedCta": "查看我的激活码",
     "macInstallTitle": "Mac 安装前请留意：此版本尚未通过 Apple 公证",
+    "iosComingSoon": "iOS 伴侣端暂未上架 App Store，敬请期待。",
     "macInstallBody": "请核对下载来源和版本。遇到“已损坏”或安全警告时，先停止安装，重新获取官方安装包并核对校验值。如仍有疑问，请联系作者。",
     "macInstallAlt": "查看 macOS 安装与安全说明",
     "trialAvailable": "在线试用 · Beta",

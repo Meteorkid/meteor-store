@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getSession } from '@/lib/auth';
 import { getProductWithCurrentDownloads } from '@/lib/product-updates/catalog';
+import { readMirroredAndroidRelease, resolveSelfHostedUrl } from '@/lib/product-updates/mirror';
 import { getUserEntitlements } from '@/lib/entitlements';
 import { createSignedReleaseUrl } from '@/lib/release-storage';
 import { rateLimit, getClientIp } from '@/lib/rate-limit';
@@ -36,9 +37,24 @@ export async function GET(
     return NextResponse.json({ error: '下载不存在' }, { status: 404 });
   }
 
-  // 非门控：外部链接直接跳；R2 对象一律签短时效链接（私有 bucket，不签拿不到）。
-  // 免费产品无需登录，但对象本体不公开，猜路径也拖不走。
+  // 非门控：优先直连官网自托管目录（国内免代理），其次外链，最后回退私有 R2 限时链接。
   if (!download.gated) {
+    if (productId === 'xisland' && fileId === 'android-apk') {
+      const liveAndroid = await readMirroredAndroidRelease();
+      if (liveAndroid?.url) {
+        return NextResponse.redirect(liveAndroid.url, {
+          status: 302,
+          headers: { 'Cache-Control': 'no-store' },
+        });
+      }
+    }
+    const selfHosted = await resolveSelfHostedUrl(productId, fileId, download.version);
+    if (selfHosted) {
+      return NextResponse.redirect(selfHosted, {
+        status: 302,
+        headers: { 'Cache-Control': 'no-store' },
+      });
+    }
     if (download.url) {
       return NextResponse.redirect(download.url, {
         status: 302,
@@ -74,6 +90,11 @@ export async function GET(
   const entitlements = await getUserEntitlements(session.userId, session.email);
   if (!entitlements.some((item) => item.productId === productId)) {
     return NextResponse.json({ error: '你还没有该产品的使用授权' }, { status: 403 });
+  }
+
+  const selfHosted = await resolveSelfHostedUrl(productId, fileId, download.version);
+  if (selfHosted) {
+    return NextResponse.redirect(selfHosted, { status: 302, headers: { 'Cache-Control': 'no-store' } });
   }
 
   const fileName = download.r2Key.split('/').pop() || `${productId}.dmg`;

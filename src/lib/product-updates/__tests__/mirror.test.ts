@@ -3,7 +3,7 @@ import { mkdtemp, readFile, rm, writeFile, mkdir } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { mirrorSyncedProduct } from '../mirror.ts';
+import { mirrorSyncedProduct, readMirroredAndroidRelease, resolveSelfHostedUrl } from '../mirror.ts';
 import type { ProductUpdateRow } from '../types';
 
 let rootDir: string;
@@ -150,5 +150,28 @@ describe('自托管 /var/www/downloads 镜像同步', () => {
     const row = makeRow('xisland', '3.2.3', 'dmg', 'XIsland-3.2.3.dmg', dmg);
     await expect(mirrorSyncedProduct(row, [{ asset: row.assets[0], body: dmg }], { rootDir, fetcher }))
       .rejects.toThrow(/不匹配/);
+  });
+
+  it('readMirroredAndroidRelease 与 resolveSelfHostedUrl 只返回盘上存在的合法自托管文件', async () => {
+    const androidDir = path.join(rootDir, 'xisland/android');
+    await mkdir(androidDir, { recursive: true });
+    const apk = Buffer.from('apk-bytes');
+    await writeFile(path.join(androidDir, 'XIsland-Companion-1.0.0-debug.8.apk'), apk);
+    await writeFile(path.join(androidDir, 'manifest.json'), JSON.stringify({
+      schema: 1, package: 'dev.xisland.companion.debug', versionCode: 9,
+      versionName: '1.0.0-debug.8', apk: 'XIsland-Companion-1.0.0-debug.8.apk', sha256: sha256(apk),
+    }));
+    expect(await readMirroredAndroidRelease(rootDir)).toMatchObject({
+      versionName: '1.0.0-debug.8',
+      url: 'https://www.imagentx.top/downloads/xisland/android/XIsland-Companion-1.0.0-debug.8.apk',
+    });
+
+    const macDir = path.join(rootDir, 'xisland/mac');
+    await mkdir(macDir, { recursive: true });
+    await writeFile(path.join(macDir, 'XIsland-3.2.2.dmg'), Buffer.from('dmg'));
+    expect(await resolveSelfHostedUrl('xisland', 'dmg', '3.2.2', rootDir))
+      .toBe('https://www.imagentx.top/downloads/xisland/mac/XIsland-3.2.2.dmg');
+    expect(await resolveSelfHostedUrl('xisland', 'dmg', '3.9.9', rootDir)).toBeNull();
+    expect(await resolveSelfHostedUrl('statux', 'macos-arm64', '0.6.0', rootDir)).toBeNull();
   });
 });
