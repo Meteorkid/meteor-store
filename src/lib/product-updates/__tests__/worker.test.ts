@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { readCurrentCatalog, writeCatalog } from '../catalog.ts';
 import { verifyInspectedRow } from '../discovery.ts';
 import { runProductUpdateJob } from '../worker.ts';
+import type { MirrorResult } from '../mirror.ts';
 import { readStateFile, writeStateFile } from '../state.ts';
 import type { JobRecord } from '../state.ts';
 import type { ProductUpdateRow } from '../types';
@@ -67,7 +68,7 @@ const dependencies = () => ({
   verifyRow: vi.fn(async () => undefined),
   download: vi.fn(async (): Promise<Buffer> => body),
   upload: vi.fn(async () => undefined),
-  mirror: vi.fn(async () => ({ mirrored: false, reason: 'test-skip' })),
+  mirror: vi.fn(async (): Promise<MirrorResult> => ({ mirrored: false, reason: 'test-skip' })),
 });
 beforeEach(async () => { directory = await mkdtemp(path.join(os.tmpdir(), 'update-worker-')); vi.stubEnv('PRODUCT_UPDATES_DIR', directory); });
 afterEach(async () => { vi.restoreAllMocks(); vi.unstubAllEnvs(); await rm(directory, { recursive: true, force: true }); });
