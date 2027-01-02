@@ -4245,3 +4245,62 @@ html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepain
   border-color: rgb(0 0 0 / 0.10);
   box-shadow: inset 0 1px 0 #ffffff, 0 18px 40px -20px rgb(0 0 0 / 0.22);
 }
+
+/* Round 27：侧栏账户浮层（覆盖首页与内页，避免白底白字与嵌套毛玻璃穿透） + 产品授权说明卡统一窗口质感 */
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) [data-study-user-menu-panel="true"] {
+  background: rgb(255 255 255 / 0.99) !important;
+  border-color: rgb(0 0 0 / 0.12) !important;
+  box-shadow: inset 0 1px 0 #ffffff, 0 24px 56px -14px rgb(0 0 0 / 0.24) !important;
+  color: #1d1d1f !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) [data-study-user-menu-panel="true"] .text-white {
+  color: #1d1d1f !important;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) [data-study-user-menu-panel="true"] .text-gray-500 {
+  color: #6e6e73 !important;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) [data-study-user-menu-panel="true"] .text-gray-400 {
+  color: #3a3a3c !important;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) [data-study-user-menu-panel="true"] :is(a, button):hover {
+  background-color: rgb(0 0 0 / 0.05) !important;
+  color: #0066cc !important;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) [data-study-user-menu-panel="true"] .text-amber-300\/80 {
+  color: #0066cc !important;
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) [data-study-user-menu-panel="true"] .border-white\/\[0\.06\] {
+  border-color: rgb(0 0 0 / 0.08) !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] [data-study-user-menu-panel="true"],
+html[data-theme="study"][data-study-prepaint="dark"] [data-study-user-menu-panel="true"] {
+  background: rgb(18 18 22 / 0.98) !important;
+  border-color: rgb(255 255 255 / 0.14) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.10), 0 24px 56px -14px rgb(0 0 0 / 0.88) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html[data-theme="study"][data-study-sidebar="collapsed"] [data-study-user-menu-panel="true"][data-popover-placement="right"] {
+  left: 92px !important;
+}
+html[data-theme="study"] .permission-note {
+  max-width: none;
+  margin-bottom: 24px;
+  border-radius: 24px;
+  border: 1px solid rgb(0 0 0 / 0.08);
+  background: linear-gradient(165deg, rgb(255 255 255 / 0.90) 0%, rgb(247 248 252 / 0.80) 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.96), 0 14px 36px -22px rgb(20 30 56 / 0.16), 0 1px 2px rgb(0 0 0 / 0.03);
+}
+html[data-theme="study"]:not([data-study-scheme="dark"]):not([data-study-prepaint="dark"]) .permission-note code {
+  background: #f1f3f7 !important;
+  border-color: rgb(0 0 0 / 0.10) !important;
+  color: #1d1d1f !important;
+}
+html[data-theme="study"][data-study-scheme="dark"] .permission-note,
+html[data-theme="study"][data-study-prepaint="dark"] .permission-note {
+  border-color: rgb(255 255 255 / 0.10);
+  background: linear-gradient(165deg, rgb(22 22 26 / 0.90) 0%, rgb(13 13 16 / 0.84) 100%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.09), 0 18px 42px -22px rgb(0 0 0 / 0.86);
+}

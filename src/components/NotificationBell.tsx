@@ -149,6 +149,7 @@ export default function NotificationBell({
       }}>
       <button
         type="button"
+        data-notification-bell-trigger="true"
         onClick={togglePanel}
         aria-label={t('ariaLabel')}
         aria-expanded={open}

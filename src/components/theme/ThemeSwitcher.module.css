@@ -130,13 +130,16 @@
   backdrop-filter:blur(24px);
 }
 .popoverRight {
+  position:fixed;
   z-index:70;
   inset-block-start:auto;
-  inset-block-end:0;
-  inset-inline-start:calc(100% + 14px);
+  inset-block-end:14px;
+  inset-inline-start:260px;
   inset-inline-end:auto;
   max-height:calc(100dvh - 32px);
 }
+@media (max-width:1279px) { .popoverRight { inset-inline-start:248px; } }
+:global(html[data-study-sidebar="collapsed"]) .popoverRight { inset-inline-start:92px; }
 .popover .card { border:0; border-radius:0; background:transparent; }
 .option:focus-visible, .credit a:focus-visible { outline:2px solid var(--site-accent, #c4b5fd); outline-offset:2px; }
 @media (max-width:1023px) { .toggleRoot { display:none; } }

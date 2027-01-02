@@ -81,8 +81,8 @@ export default function UserMenu({
   const initial = (user.name?.[0] || user.email[0]).toUpperCase();
   const isCard = variant === 'card' && !compact;
   const popupPos = popoverPlacement === 'right'
-    ? 'left-[calc(100%+14px)] bottom-0 top-auto right-auto z-[70]'
-    : 'right-0 top-full mt-2';
+    ? 'fixed left-[260px] max-xl:left-[248px] bottom-[14px] top-auto right-auto z-[70]'
+    : 'absolute right-0 top-full mt-2';
 
   return (
     <div ref={ref} className={`relative ${isCard ? 'w-full' : ''}`} data-header-popover-open={open ? '' : undefined}
@@ -129,7 +129,12 @@ export default function UserMenu({
       </button>
 
       {open && (
-        <div className={`absolute ${popupPos} w-56 max-h-[calc(100dvh-32px)] overflow-y-auto overscroll-contain rounded-xl border border-white/10 bg-[var(--site-modal-bg)] shadow-2xl backdrop-blur-xl`} data-transparency-surface="panel">
+        <div
+          data-study-user-menu-panel="true"
+          data-popover-placement={popoverPlacement}
+          className={`${popupPos} w-56 max-h-[calc(100dvh-32px)] overflow-y-auto overscroll-contain rounded-xl border border-white/10 bg-[var(--site-modal-bg)] shadow-2xl backdrop-blur-xl`}
+          data-transparency-surface="panel"
+        >
           <div className="border-b border-white/[0.06] px-4 py-3">
             <p className="text-sm font-medium text-white flex items-center gap-2">
               {user.name || t('defaultUserName')}

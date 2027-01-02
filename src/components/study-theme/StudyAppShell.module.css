@@ -469,8 +469,7 @@
   display: none;
 }
 
-.toolCell :global(button[aria-label*="通知"]),
-.toolCell :global(button[aria-label*="Notification"]) {
+.toolCell :global([data-notification-bell-trigger]) {
   width: 32px;
   height: 32px;
   border-radius: 9px;
@@ -503,6 +502,15 @@
   border-color: var(--ss-border);
   background: var(--ss-pill);
   color: var(--ss-ink);
+}
+.sidebarAccount :global([data-study-user-card] > span:first-child) {
+  background: linear-gradient(180deg, #2c2c2e 0%, #141416 100%);
+  color: #ffffff;
+}
+:global(html[data-theme="study"][data-study-scheme="dark"]) .sidebarAccount :global([data-study-user-card] > span:first-child),
+:global(html[data-theme="study"][data-study-prepaint="dark"]) .sidebarAccount :global([data-study-user-card] > span:first-child) {
+  background: linear-gradient(180deg, #ffffff 0%, #e5e5ea 100%);
+  color: #050505;
 }
 
 .sidebarAccount :global([data-study-user-card]):hover {
@@ -657,8 +665,7 @@
   flex-shrink: 0;
 }
 
-.mobilebarRight :global(button[aria-label*="通知"]),
-.mobilebarRight :global(button[aria-label*="Notification"]) {
+.mobilebarRight :global([data-notification-bell-trigger]) {
   color: var(--ss-ink);
 }
 
@@ -883,8 +890,7 @@
   .expandBtn:hover,
   .sidebarToolBtn:hover,
   .toolCell :global(.site-language-switch):hover,
-  .toolCell :global(button[aria-label*="通知"]):hover,
-  .toolCell :global(button[aria-label*="Notification"]):hover,
+  .toolCell :global([data-notification-bell-trigger]):hover,
   .crumbLink:hover {
     background: var(--ss-hover);
     color: var(--ss-ink);

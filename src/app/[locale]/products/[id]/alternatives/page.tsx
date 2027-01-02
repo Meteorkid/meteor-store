@@ -176,7 +176,7 @@ function ComparisonTable({ locale }: { locale: Locale }) {
               }`}
             >
               <th scope="row" className="px-4 py-4 font-normal">
-                <ProductName item={item} />
+                <ProductName item={item} locale={locale} />
                 {item.self && <SelfBadge locale={locale} />}
               </th>
               <td className="px-4 py-4 text-white">
@@ -220,7 +220,7 @@ function AlternativeCard({ item, locale }: { item: AlternativeProduct; locale: L
       }`}
     >
       <div className="mb-3">
-        <ProductName item={item} />
+        <ProductName item={item} locale={locale} />
         {item.self && <SelfBadge locale={locale} />}
       </div>
       <dl className="space-y-2 text-sm">
@@ -250,7 +250,7 @@ function Field({ label, value, note }: { label: string; value: string; note?: st
   );
 }
 
-function ProductName({ item }: { item: AlternativeProduct }) {
+function ProductName({ item, locale }: { item: AlternativeProduct; locale: Locale }) {
   const name = <span className="font-semibold text-white">{item.name}</span>;
   const cls = 'transition-colors hover:text-violet-200';
   // 竞品名指向站内的两两对比子页（承接「XIsland vs X」这类具体查询），
@@ -261,21 +261,30 @@ function ProductName({ item }: { item: AlternativeProduct }) {
       <Link href={href} className={cls}>
         {name}
       </Link>
-      <span className="mt-1 flex gap-3">
-        <a
-          href={item.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-xs text-gray-500 underline underline-offset-2 transition-colors hover:text-gray-300"
-        >
-          {item.self ? 'GitHub' : '官网'}
-        </a>
+      <span className="mt-1 flex flex-wrap gap-x-3 gap-y-1">
+        {item.self ? (
+          <Link
+            href={item.href}
+            className="whitespace-nowrap text-xs text-gray-500 underline underline-offset-2 transition-colors hover:text-gray-300"
+          >
+            {locale === 'en' ? 'Product' : '产品页'}
+          </Link>
+        ) : (
+          <a
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="whitespace-nowrap text-xs text-gray-500 underline underline-offset-2 transition-colors hover:text-gray-300"
+          >
+            {locale === 'en' ? 'Website' : '官网'}
+          </a>
+        )}
         {item.repo && (
           <a
             href={item.repo}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs text-gray-500 underline underline-offset-2 transition-colors hover:text-gray-300"
+            className="whitespace-nowrap text-xs text-gray-500 underline underline-offset-2 transition-colors hover:text-gray-300"
           >
             GitHub
           </a>
