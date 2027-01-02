@@ -2,6 +2,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { chmod, mkdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { ProductUpdateRow, ReleaseAsset } from './types';
+import { SITE_URL } from '../constants.ts';
 
 export interface DownloadedArtifact {
   asset: ReleaseAsset;
@@ -20,7 +21,7 @@ export interface MirrorOptions {
   signal?: AbortSignal;
 }
 
-const SITE_DOWNLOADS_BASE = 'https://www.imagentx.top/downloads';
+const SITE_DOWNLOADS_BASE = `${SITE_URL}/downloads`;
 const DEFAULT_MIRROR_ROOT = '/var/www/downloads';
 const MAX_SIDECAR_BYTES = 1024 * 1024;
 const MAX_APK_BYTES = 128 * 1024 * 1024;

@@ -46,8 +46,8 @@ describe('buildProductSchema', () => {
       locale: 'zh',
       showPricing: true,
     });
-    // xisland 的 platforms 是 ['macOS','Menu Bar','AI Agent']，只有 macOS 是系统
-    expect(xisland.operatingSystem).toBe('macOS');
+    // xisland 的 platforms 是 ['macOS','Android','Menu Bar','AI Agent']，只收真实操作系统
+    expect(xisland.operatingSystem).toBe('macOS, Android');
 
     const omnicrawl = buildProductSchema({
       product: realProduct('omnicrawl'),

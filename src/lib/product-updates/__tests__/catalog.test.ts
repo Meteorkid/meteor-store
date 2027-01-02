@@ -85,7 +85,10 @@ describe('动态下载目录', () => {
     const original = structuredClone(products.find((product) => product.id === 'xisland')!);
     await save(catalog());
     const result = await getProductWithCurrentDownloads('xisland');
-    expect(result).toEqual({ ...original, downloads: original.downloads!.map((file) => ({ ...file, ...island() })) });
+    expect(result).toEqual({
+      ...original,
+      downloads: original.downloads!.map((file) => (file.id === 'dmg' ? { ...file, ...island() } : file)),
+    });
     expect(result!.downloads![0].gated).toBe(true);
     expect(result!.pricing).toEqual(original.pricing);
     expect(products.find((product) => product.id === 'xisland')).toEqual(original);
