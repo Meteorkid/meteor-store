@@ -2,6 +2,8 @@ import { readCurrentCatalog, writeCatalog } from './catalog.ts';
 import { GitHubRateLimitError, verifyInspectedRow } from './discovery.ts';
 import { updateKey } from './registry.ts';
 import { ARTIFACT_STORAGE_TIMEOUT_MS, artifactDownloadTimeoutMs, assertArtifact, downloadArtifact, uploadVerifiedArtifact } from './artifact.ts';
+import { mirrorSyncedProduct } from './mirror.ts';
+import type { DownloadedArtifact, MirrorResult } from './mirror.ts';
 import { processIdentity, readStateFile, writeStateFile } from './state.ts';
 import type { JobRecord } from './state.ts';
 import type { ProductUpdateRow, ReleaseAsset } from './types';
@@ -10,6 +12,7 @@ interface WorkerDependencies {
   verifyRow: (row: ProductUpdateRow) => Promise<void>;
   download: (asset: ReleaseAsset, signal: AbortSignal) => Promise<Buffer>;
   upload: (key: string, body: Buffer, asset: ReleaseAsset, signal: AbortSignal) => Promise<void>;
+  mirror: (row: ProductUpdateRow, files: DownloadedArtifact[], signal: AbortSignal) => Promise<MirrorResult>;
 }
 
 const failureMessages = {
@@ -22,8 +25,16 @@ export async function runProductUpdateJob(id: string, dependencies: Partial<Work
   const record = await readStateFile<JobRecord>('job');
   if (!record || record.job.id !== id || record.job.status !== 'queued') return;
   const { job, check } = record;
-  const deps = { verifyRow: verifyInspectedRow, download: downloadArtifact, upload: uploadVerifiedArtifact, ...dependencies };
+  const deps = {
+    verifyRow: verifyInspectedRow,
+    download: downloadArtifact,
+    upload: uploadVerifiedArtifact,
+    mirror: (row: ProductUpdateRow, files: DownloadedArtifact[], abortSignal: AbortSignal) =>
+      mirrorSyncedProduct(row, files, { signal: abortSignal }),
+    ...dependencies,
+  };
   const updates = check.rows.filter(row => row.status === 'update');
+  const mirroredPayloads = new Map<string, { row: ProductUpdateRow; files: DownloadedArtifact[] }>();
   // 按顺序同步，任务时限需覆盖每个包的下载与存储，并为来源复核和目录写入留时间。
   const jobBudgetMs = updates.reduce((total, row) => total + 60_000 + row.assets.reduce(
     (assetTotal, asset) => assetTotal + artifactDownloadTimeoutMs(asset) + ARTIFACT_STORAGE_TIMEOUT_MS, 0
@@ -59,6 +70,7 @@ export async function runProductUpdateJob(id: string, dependencies: Partial<Work
           downloads[row.link.fileId] = { version: row.link.version, url: row.link.url };
         } else {
           if (!row.assets.length) throw new Error('发布记录缺少安装包');
+          const downloaded: DownloadedArtifact[] = [];
           for (const asset of row.assets) {
             phase = 'download';
             progress.status = 'downloading'; progress.message = '下载并校验正式安装包'; await save();
@@ -69,7 +81,9 @@ export async function runProductUpdateJob(id: string, dependencies: Partial<Work
             progress.status = 'uploading'; progress.message = '上传到私有存储并完整回读校验'; await save();
             await deps.upload(key, body, asset, signal);
             downloads[asset.fileId] = { version: row.latestVersion, sha256: asset.sha256, r2Key: key };
+            downloaded.push({ asset, body });
           }
+          mirroredPayloads.set(updateKey(row), { row, files: downloaded });
         }
         catalog.downloads[row.productId] = downloads;
         progress.status = 'verified'; progress.message = '校验通过，等待切换下载目录'; verified++;
@@ -95,7 +109,22 @@ export async function runProductUpdateJob(id: string, dependencies: Partial<Work
       catalog.updatedAt = new Date().toISOString();
       await writeCatalog(catalog, check.baseRevision);
       for (const item of job.rows) {
-        if (item.status === 'verified') { item.status = 'synced'; item.message = '已更新网站下载'; }
+        if (item.status !== 'verified') continue;
+        item.status = 'synced';
+        const payload = mirroredPayloads.get(updateKey(item));
+        if (!payload) {
+          item.message = '已更新网站下载';
+          continue;
+        }
+        try {
+          const result = await deps.mirror(payload.row, payload.files, signal);
+          item.message = result.mirrored
+            ? (result.androidSynced ? '已更新网站下载与自托管更新源（含 Android）' : '已更新网站下载与自托管更新源')
+            : '已更新网站下载';
+        } catch {
+          // R2 与网页下载目录已切换成功；镜像失败只告警，不回滚已校验的网页下载。
+          item.message = '已更新网站下载（自托管更新源同步失败，请稍后重试）';
+        }
       }
     }
     job.status = !verified ? 'failed' : job.rows.some(item => item.status === 'failed') ? 'partial' : 'completed';
