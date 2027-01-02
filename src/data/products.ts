@@ -1,6 +1,7 @@
 import type { LocalizedText } from './blog-sections';
 import type { Locale } from '@/i18n/routing';
 import { openProjects } from './open-projects.ts';
+import { SITE_URL } from '../lib/constants.ts';
 
 export interface DownloadLink {
   /** 同一产品内唯一的稳定 id，作为下载接口的 file 参数 */
@@ -703,7 +704,7 @@ export const products: Product[] = [
         label: { zh: 'Android 伴侣版', en: 'Android Companion' },
         icon: 'apk',
         gated: false,
-        url: 'https://www.imagentx.top/downloads/xisland/android/XIsland-Companion-1.0.0-debug.8.apk',
+        url: `${SITE_URL}/downloads/xisland/android/XIsland-Companion-1.0.0-debug.8.apk`,
         note: { zh: 'Android 8.0+ 预览 APK · 扫码直连 Mac', en: 'Android 8.0+ preview APK · pair via QR' },
         version: '1.0.0-debug.8',
         sha256: 'd35b6b9ec1daf30228523b57ff2d3c7fbcb884648d8f299765ade0d40f0bf7ed',

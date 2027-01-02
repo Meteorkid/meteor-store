@@ -67,7 +67,7 @@ describe('自托管 /var/www/downloads 镜像同步', () => {
     ]);
     const fetcher: typeof fetch = async (input) => {
       const data = fixtures.get(String(input));
-      return data ? new Response(data, { status: 200 }) : new Response(null, { status: 404 });
+      return data ? new Response(new Uint8Array(data), { status: 200 }) : new Response(null, { status: 404 });
     };
     const row = makeRow('xisland', '3.2.3', 'dmg', 'XIsland-3.2.3.dmg', dmg);
     const result = await mirrorSyncedProduct(row, [{ asset: row.assets[0], body: dmg }], { rootDir, fetcher });
