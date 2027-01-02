@@ -311,3 +311,72 @@ export async function mirrorSyncedProduct(
   await atomicWriteFile(path.join(swDir, 'appcast.xml'), appcastBytes);
   return { mirrored: true };
 }
+
+export interface MirroredAndroidRelease {
+  versionName: string;
+  versionCode: number;
+  sha256: string;
+  apk: string;
+  url: string;
+}
+
+/** 读取已同步到自托管目录的 X Island Android 清单，失败或缺失返回 null。 */
+export async function readMirroredAndroidRelease(rootOverride?: string): Promise<MirroredAndroidRelease | null> {
+  const rootDir = await resolveMirrorRoot(rootOverride);
+  if (!rootDir) return null;
+  const androidDir = path.join(rootDir, 'xisland', 'android');
+  try {
+    const raw = await readFile(path.join(androidDir, 'manifest.json'), 'utf8');
+    const parsed = JSON.parse(raw) as {
+      schema?: unknown;
+      package?: unknown;
+      versionCode?: unknown;
+      versionName?: unknown;
+      apk?: unknown;
+      sha256?: unknown;
+    };
+    if (parsed.schema !== 1
+      || typeof parsed.package !== 'string' || !/^dev\.xisland\.companion(?:\.debug)?$/.test(parsed.package)
+      || typeof parsed.versionCode !== 'number' || !Number.isSafeInteger(parsed.versionCode) || parsed.versionCode <= 0
+      || typeof parsed.versionName !== 'string' || !parsed.versionName.trim()
+      || typeof parsed.apk !== 'string' || !/^[A-Za-z0-9._-]+\.apk$/.test(parsed.apk) || parsed.apk.includes('..')
+      || typeof parsed.sha256 !== 'string' || !SHA256_RE.test(parsed.sha256)) {
+      return null;
+    }
+    const fileInfo = await stat(path.join(androidDir, parsed.apk));
+    if (!fileInfo.isFile() || fileInfo.size <= 0) return null;
+    return {
+      versionName: parsed.versionName.trim(),
+      versionCode: parsed.versionCode,
+      sha256: parsed.sha256.toLowerCase(),
+      apk: parsed.apk,
+      url: `${SITE_DOWNLOADS_BASE}/xisland/android/${parsed.apk}`,
+    };
+  } catch {
+    return null;
+  }
+}
+
+/** 若对应版本的安装包已镜像在自托管目录中，返回直连官网地址（否则返回 null 回退 R2）。 */
+export async function resolveSelfHostedUrl(
+  productId: string,
+  fileId: string,
+  version: string | undefined,
+  rootOverride?: string,
+): Promise<string | null> {
+  if (!version || !STABLE_VERSION_RE.test(version)) return null;
+  const rootDir = await resolveMirrorRoot(rootOverride);
+  if (!rootDir) return null;
+  let relPath: string | null = null;
+  if (productId === 'xisland' && fileId === 'dmg') relPath = `xisland/mac/XIsland-${version}.dmg`;
+  else if (productId === 'xnook' && fileId === 'dmg') relPath = `xnook/mac/XNook-${version}.dmg`;
+  else if (productId === 'selection-translator' && fileId === 'macos-arm64') relPath = `selectwrite/SelectWrite-${version}.zip`;
+  if (!relPath) return null;
+  try {
+    const fileInfo = await stat(path.join(rootDir, relPath));
+    return fileInfo.isFile() && fileInfo.size > 0 ? `${SITE_DOWNLOADS_BASE}/${relPath}` : null;
+  } catch {
+    return null;
+  }
+}
+

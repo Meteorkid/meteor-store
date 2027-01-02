@@ -6,7 +6,7 @@ export interface DownloadLink {
   /** 同一产品内唯一的稳定 id，作为下载接口的 file 参数 */
   id: string;
   label: LocalizedText;
-  icon: 'gitee' | 'pypi' | 'npm' | 'dmg' | 'zip' | 'github';
+  icon: 'gitee' | 'pypi' | 'npm' | 'dmg' | 'zip' | 'apk' | 'github';
   note?: LocalizedText;
   /** 外链下载（GitHub / Gitee / PyPI 等）。与 r2Key 二选一 */
   url?: string;
@@ -130,7 +130,7 @@ export interface Product {
 export interface LocalizedDownloadLink {
   id: string;
   label: string;
-  icon: 'gitee' | 'pypi' | 'npm' | 'dmg' | 'zip' | 'github';
+  icon: 'gitee' | 'pypi' | 'npm' | 'dmg' | 'zip' | 'apk' | 'github';
   note?: string;
   url?: string;
   r2Key?: string;
@@ -698,12 +698,22 @@ export const products: Product[] = [
         version: '2.0.15',
         sha256: '860baa66321a225f272f7d87b41fa65b57e78cfb3764f524b45c0e065371d61d',
       },
+      {
+        id: 'android-apk',
+        label: { zh: 'Android 伴侣版', en: 'Android Companion' },
+        icon: 'apk',
+        gated: false,
+        url: 'https://www.imagentx.top/downloads/xisland/android/XIsland-Companion-1.0.0-debug.8.apk',
+        note: { zh: 'Android 8.0+ 预览 APK · 扫码直连 Mac', en: 'Android 8.0+ preview APK · pair via QR' },
+        version: '1.0.0-debug.8',
+        sha256: 'd35b6b9ec1daf30228523b57ff2d3c7fbcb884648d8f299765ade0d40f0bf7ed',
+      },
     ],
     category: 'developer',
     icon: '🏝️',
     logo: '/products/xisland/logo.webp',
     gradient: 'from-indigo-500 to-purple-500',
-    platforms: ['macOS', 'Menu Bar', 'AI Agent'],
+    platforms: ['macOS', 'Android', 'Menu Bar', 'AI Agent'],
     media: {
       cover: '/products/xisland/showcase.webp',
       demo: '/products/xisland/walkthrough-20261227.mp4',

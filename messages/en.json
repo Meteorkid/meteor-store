@@ -1053,6 +1053,7 @@
     "claimLicenseCta": "Claim free license",
     "licenseClaimOwnedCta": "View my license",
     "macInstallTitle": "Before installing on Mac · This build is not notarized by Apple",
+    "iosComingSoon": "iOS Companion is coming soon to the App Store.",
     "macInstallBody": "Check the source and version first. If macOS reports damage or a security warning, stop, download the official copy again and verify the checksum. Contact the author if you’re unsure.",
     "macInstallAlt": "Read the macOS installation and safety guide",
     "trialAvailable": "Online trial · Beta",

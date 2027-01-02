@@ -199,4 +199,16 @@ describe('安装包下载', () => {
     expect(response.status).toBe(503);
     expect(createSignedReleaseUrl).not.toHaveBeenCalled();
   });
+
+  it('XIsland Android 预览 APK 无需登录，直接 302 到自托管官网', async () => {
+    getSession.mockResolvedValue(null);
+    getProductWithCurrentDownloads.mockResolvedValue(products.find(product => product.id === 'xisland'));
+    const { GET } = await import('../[productId]/route');
+
+    const response = await GET(...get('xisland', 'android-apk'));
+
+    expect(response.status).toBe(302);
+    expect(response.headers.get('location')).toMatch(/^https:\/\/www\.imagentx\.top\/downloads\/xisland\/android\/XIsland-Companion-.*\.apk$/);
+    expect(createSignedReleaseUrl).not.toHaveBeenCalled();
+  });
 });

@@ -8,6 +8,7 @@ import { isSoftwareLicensingEnabled } from '@/lib/software-licenses/config';
 import { PAID_SOFTWARE_PRODUCT_IDS } from '@/lib/software-licenses/types';
 import DownloadCard from './DownloadCard';
 import { latestSnapshotRelease } from '@/data/product-changelog';
+import { readMirroredAndroidRelease } from '@/lib/product-updates/mirror';
 
 /** 下载区里的引导链接：与页面其他次级链接同一套视觉，可被键盘聚焦。 */
 const licenseLinkClass =
@@ -54,6 +55,15 @@ const iconMap: Record<string, { svg: ReactNode; color: string }> = {
     ),
     color: 'text-green-400',
   },
+  apk: {
+    svg: (
+      <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.9}>
+        <rect x="7" y="2.5" width="10" height="19" rx="2.5" />
+        <path strokeLinecap="round" d="M10.5 18.25h3" />
+      </svg>
+    ),
+    color: 'text-emerald-400',
+  },
   github: {
     svg: (
       <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
@@ -77,8 +87,21 @@ export default async function DownloadSection({
   pricingHref?: string;
 }) {
   // 过滤掉 GitHub 图标项（商业策略调整后不再对外暴露 GitHub 源码链接）
-  const downloads = product.downloads?.filter((d) => d.icon !== 'github') ?? [];
-  if (!downloads.length) return null;
+  const baseDownloads = product.downloads?.filter((d) => d.icon !== 'github') ?? [];
+  if (!baseDownloads.length) return null;
+
+  // 若自托管目录已同步最新 Android 预览包，页面自动展示最新版本号与校验前缀（免重建 Next.js）。
+  const liveAndroid = product.id === 'xisland' ? await readMirroredAndroidRelease() : null;
+  const downloads = baseDownloads.map((dl) =>
+    liveAndroid && dl.id === 'android-apk'
+      ? { ...dl, version: liveAndroid.versionName, sha256: liveAndroid.sha256, url: liveAndroid.url }
+      : dl,
+  );
+  const gridClass = downloads.length === 1
+    ? 'grid gap-3 sm:grid-cols-1 max-w-md'
+    : downloads.length === 2
+      ? 'grid gap-3 sm:grid-cols-2 max-w-3xl'
+      : 'grid gap-3 sm:grid-cols-2 lg:grid-cols-3';
 
   const t = await getTranslations('ProductDetailPage');
   /**
@@ -115,54 +138,50 @@ export default async function DownloadSection({
           <Link href="/docs/macos-cannot-open-app" className={licenseLinkClass}>{t('macInstallAlt')} →</Link>
         </details>
       )}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className={gridClass}>
         {downloads.map((dl, i) => {
           const iconInfo = iconMap[dl.icon] || iconMap.github;
-          // 下载地址一律由 /api/download 签发（私有 bucket），不在页面落地公开链接
+          // 下载地址一律经 /api/download 分发，不在页面暴露私有存储地址
           return (
-            <div key={dl.id} className="flex flex-col">
-              <DownloadCard
-                productId={product.id}
-                fileId={dl.id}
-                pricingHref={pricingHref}
-                label={dl.label}
-                note={dl.note}
-                icon={iconInfo.svg}
-                iconColor={iconInfo.color}
-                recommended={i === 0}
-                gated={Boolean(dl.gated)}
-                version={dl.version}
-                sha256={dl.sha256}
-              />
-              {/*
-                领取入口原本只在下方「定价方案」的免费档里，而页面顶部的主按钮直接
-                把人锚点跳到本区块——下载完就以为流程结束了，装好发现只能试用 7 天，
-                回头再找入口也找不到。这句把两条路接上，紧贴卡片、不额外占一屏。
-                已领过就改成指路账户页，否则会引发重复领取的疑问。
-              */}
-              {showLicenseHint && dl.icon === 'dmg' ? (
-                <p className="mt-3 px-1 text-[13px] leading-6 text-white/60">
-                  {licenseClaimed
-                    ? t.rich('licenseClaimOwned', {
-                        account: chunks => (
-                          <Link href="/account#software-licenses" className={licenseLinkClass}>
-                            {chunks}
-                          </Link>
-                        ),
-                      })
-                    : t.rich(siteFreeEnabled ? 'licenseClaimNudge' : 'licenseBuyNudge', {
-                        claim: chunks => (
-                          <Link href={pricingHref} className={licenseLinkClass}>
-                            {chunks}
-                          </Link>
-                        ),
-                      })}
-                </p>
-              ) : null}
-            </div>
+            <DownloadCard
+              key={dl.id}
+              productId={product.id}
+              fileId={dl.id}
+              pricingHref={pricingHref}
+              label={dl.label}
+              note={dl.note}
+              icon={iconInfo.svg}
+              iconColor={iconInfo.color}
+              recommended={i === 0}
+              gated={Boolean(dl.gated)}
+              version={dl.version}
+              sha256={dl.sha256}
+            />
           );
         })}
       </div>
+      {showLicenseHint && macDownload ? (
+        <p className="mt-4 px-1 text-[13px] leading-6 text-white/60">
+          {licenseClaimed
+            ? t.rich('licenseClaimOwned', {
+                account: chunks => (
+                  <Link href="/account#software-licenses" className={licenseLinkClass}>
+                    {chunks}
+                  </Link>
+                ),
+              })
+            : t.rich(siteFreeEnabled ? 'licenseClaimNudge' : 'licenseBuyNudge', {
+                claim: chunks => (
+                  <Link href={pricingHref} className={licenseLinkClass}>
+                    {chunks}
+                  </Link>
+                ),
+              })}
+        </p>
+      ) : null}
+      {product.id === 'xisland' ? (
+        <p className="mt-2 px-1 text-[13px] leading-6 text-white/50">{t('iosComingSoon')}</p>
+      ) : null}
 
     </section>
   );

@@ -226,4 +226,25 @@ describe('产品更新后台任务（隔离安装包与存储）', () => {
     expect(deps.upload).not.toHaveBeenCalled(); expect(deps.download).not.toHaveBeenCalled();
     expect((await readCurrentCatalog()).catalog.downloads.omnicrawl.pypi.version).toBe('0.3.0');
   });
+  it('目录切换成功后才执行自托管镜像，镜像成功显示双同步文案', async () => {
+    const record = await queue([row('xisland')]); const deps = dependencies();
+    deps.mirror.mockImplementation(async () => {
+      expect((await readCurrentCatalog()).catalog.downloads.xisland.dmg.version).toBe('2.1.0');
+      return { mirrored: true, androidSynced: true };
+    });
+    await runProductUpdateJob(record.job.id, deps);
+    expect(deps.mirror).toHaveBeenCalledTimes(1);
+    expect((await readStateFile<JobRecord>('job'))?.job.rows[0]).toMatchObject({
+      status: 'synced', message: '已更新网站下载与自托管更新源（含 Android）',
+    });
+  });
+  it('自托管镜像失败时不回滚已成功的网页下载，并给出明确提示', async () => {
+    const record = await queue([row('xnook')]); const deps = dependencies();
+    deps.mirror.mockRejectedValue(new Error('disk full'));
+    await runProductUpdateJob(record.job.id, deps);
+    expect((await readCurrentCatalog()).catalog.downloads.xnook.dmg.version).toBe('2.1.0');
+    expect((await readStateFile<JobRecord>('job'))?.job.rows[0]).toMatchObject({
+      status: 'synced', message: '已更新网站下载（自托管更新源同步失败，请稍后重试）',
+    });
+  });
 });
