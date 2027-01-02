@@ -67,6 +67,7 @@ const dependencies = () => ({
   verifyRow: vi.fn(async () => undefined),
   download: vi.fn(async (): Promise<Buffer> => body),
   upload: vi.fn(async () => undefined),
+  mirror: vi.fn(async () => ({ mirrored: false, reason: 'test-skip' })),
 });
 beforeEach(async () => { directory = await mkdtemp(path.join(os.tmpdir(), 'update-worker-')); vi.stubEnv('PRODUCT_UPDATES_DIR', directory); });
 afterEach(async () => { vi.restoreAllMocks(); vi.unstubAllEnvs(); await rm(directory, { recursive: true, force: true }); });
